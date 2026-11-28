@@ -15,7 +15,7 @@ El GET público de la API confirmó el esquema 1, 15 filas de catálogo y cabece
 
 ## Configuración de la clave
 
-Abrir **Configuración → Avanzado → Compatibilidad → Clave de la API**. Introducir la clave privada y pulsar **Guardar clave**. El dispositivo cifra la clave para su propia aplicación. **Actualizar catálogo** funciona con acceso público. **Sincronizar** usa la clave guardada. Las copias de pruebas pendientes contienen las filas y sus UUID.
+Abrir **Configuración → Avanzado → Compatibilidad → Clave de la API**. Introducir la clave privada y pulsar **Guardar clave**. El dispositivo cifra la clave para su propia aplicación. **Actualizar catálogo** funciona con acceso público. **Sincronizar** usa la clave guardada. Las copias de pruebas pendientes contienen las filas y sus UUID. Cada archivo admite hasta 500 registros y 2 MB. El panel presenta hasta 50 filas SCREEN y 30 hallazgos ANALIZER por firmware.
 
 Antes de desinstalar por un cambio de certificado, exportar las pruebas pendientes a un archivo fuera del almacenamiento de la aplicación. Exportar también los temas y perfiles que se quieran conservar. Después de instalar manualmente la 029, importar los datos y volver a introducir la clave.
 
@@ -32,7 +32,7 @@ El formato local de ANALIZER y el contrato de Sheets son formatos distintos. El 
 
 Las otras variantes de ANALIZER requieren identidad propia en el catálogo compartido para asociar pruebas. Las variantes parcheadas, como `sloop-bigscreen`, se mantienen separadas del firmware padre. SCREEN muestra las filas ANALIZER como texto en el historial y mantiene los estados LCD determinados por registros SCREEN. Las etiquetas de evidencia del catálogo local de ANALIZER no se convierten en resultados SCREEN.
 
-El APK de ANALIZER auditado todavía usa su almacenamiento y catálogo locales. Su rama y proyecto quedaron intactos durante esta integración. Probar el intercambio entre ambas apps requerirá que ANALIZER consuma el módulo compartido con el origen `ANALIZER`, conserve el contrato de UUID y utilice esos IDs al publicar. La validación de SCREEN comprueba el formato ANALIZER con una fila simulada y el GET público.
+El APK comp.004 generado por la CI de ANALIZER tiene SHA-256 `294642a89a08c2f28fd6ab17bec287a7ae4a79cc338877429de8185ad9d0bcf0`. Se verificaron el hash, el certificado y el identificador. Su CI aprobó los emuladores Android 16 de móvil y tablet. El APK todavía usa su almacenamiento y catálogo locales. [Artefacto ANALIZER](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46191647622/artifacts/15282431069) Su rama y proyecto quedaron intactos durante esta integración. Probar el intercambio entre ambas apps requerirá que ANALIZER consuma el módulo compartido con el origen `ANALIZER`, conserve el contrato de UUID y utilice esos IDs al publicar. La validación de SCREEN comprueba el formato ANALIZER con una fila simulada y el GET público.
 
 ## Prueba física del propietario
 
@@ -46,7 +46,7 @@ El APK de ANALIZER auditado todavía usa su almacenamiento y catálogo locales. 
 ## Evidencias
 
 - Rama de entrega `feat/fm1-screen-android`. Implementación en `7b99402` y empaquetado en `6c5d20efeede74423a478460f2644f9aad5e22c5`. La rama `feat/fm1-compatibility-sync` se usó como referencia. [Cambios de implementación](https://github.com/josxtm/FM1-USB-MULTIBOOT-/commit/7b99402)
-- Artefacto `FM1-SCREEN-v1.0-comp.029.apk`, `com.josxtm.fm1screen`, `versionCode 29`, Android 10 o posterior. SHA-256 `6c6026b53e0d3eec10e98a19c9566b3d46b649362e3174f8aa577673204e8bf4`. Se descargó y se verificó con `sha256sum`, `apksigner` y `aapt`. [Artefacto GitHub Actions](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46190794784/artifacts/15281174974)
+- Artefacto `FM1-SCREEN-v1.0-comp.029.apk`, `com.josxtm.fm1screen`, `versionCode 29`, Android 10 o posterior. SHA-256 `6c6026b53e0d3eec10e98a19c9566b3d46b649362e3174f8aa577673204e8bf4`. Se descargó y se verificó con `sha256sum`, `apksigner` y `aapt`. El APK instalado por las pruebas visuales coincide byte por byte con el entregable. [Artefacto GitHub Actions](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46190794784/artifacts/15281174974)
 - Firma Android Debug del runner. SHA-256 `42738c0107eb2f49ac2d93fce7e2aed682a1e5bac395d7b0f1741c47afc3a0da`. Difiere de la firma del artefacto 028 comparado. Exportar datos antes de desinstalar esa instalación.
 - 56 pruebas JVM superadas, incluidas cinco pruebas nuevas del contrato y transporte. Lint local con cero errores, 33 avisos y cinco sugerencias. La lectura pública con el propio `SheetsTransport` verificó 15 firmwares, cero filas SCREEN y cero filas ANALIZER. [GitHub Actions](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46190794784)
 - El runner Android ejecuta cada línea de su entrada como un script separado. Se corrigió la etapa visual para invocar un único archivo Bash. La etapa de compilación y el APK ya funcionaban en el primer run. [Corrección](https://github.com/josxtm/FM1-USB-MULTIBOOT-/commit/6c5d20e)
@@ -56,5 +56,9 @@ El APK de ANALIZER auditado todavía usa su almacenamiento y catálogo locales. 
 - El primer recorrido visual en móvil confirmó la geometría LCD idéntica a la 028 en las tres vistas. La verificación de Compatibilidad necesitaba desplazar el panel para alcanzar el estado LCD. Se corrigió el guion y se reutilizó el mismo APK. [Corrección visual](https://github.com/josxtm/FM1-USB-MULTIBOOT-/commit/4143a30)
 
 - Tablet horizontal de 13,4 pulgadas emuladas en Android 16. Pasaron 100 ciclos, las tres vistas, PNG, MP4 y el panel de compatibilidad. La geometría LCD coincidió con la 028. El p95 de los fotogramas de interfaz al abrir y cerrar el panel fue 216,849 ms en la 028 y 117,495 ms en la 029. [Informe y capturas de tablet](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46190794784/artifacts/15281522391)
+
+- Una reejecución móvil encontró el panel 028 abierto tras la secuencia rápida de medición. El guion ahora espera el cierre antes de comparar la geometría LCD. [Corrección del guion](https://github.com/josxtm/FM1-USB-MULTIBOOT-/commit/108ee57)
+
+- Móvil Android 16. La revalidación completa pasó en horizontal y vertical con el mismo APK. Confirmó 12 ciclos regulares, 12 rápidos, el formulario y el resultado de instrumentación. El p95 de los fotogramas de interfaz fue 133,853 ms en la 028 y 104,256 ms en la 029. La geometría del LCD coincidió en las tres vistas. [Informe y capturas de móvil](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46192160336/artifacts/15281748108)
 
 Las comparaciones de emulador son sintéticas. La compatibilidad física y la latencia óptica requieren el FM1 real.
