@@ -43,6 +43,9 @@ class DiscoveryTest {
         d.sent(Request.FULL, 89_600, damaged, 1)
         assertNull(d.poll(89_800, true, true, complete.copy(complete = 2), 1))
         assertEquals(DiscoverySession.Stage.RECOVERED, d.stage)
+        assertNull(d.poll(89_850, true, true, complete, 2))
+        assertEquals(DiscoverySession.Stage.RECOVERY_LOST, d.stage)
+        assertTrue(Finding.RECOVERY_LOST in findings(true, true, false, null, 1, 2, complete, d.stage))
         d.cancelled()
         assertNull(d.poll(89_900, true, false, complete, 2))
     }
