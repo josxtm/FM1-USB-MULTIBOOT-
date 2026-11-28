@@ -68,6 +68,12 @@ jobs:
           for file in pathlib.Path('assets').rglob('*.json'):
               json.loads(file.read_text())
           PY
+      - name: Generate approved launcher icon
+        if: steps.version.outputs.validation_run == ''
+        run: |
+          python3 -m pip install Pillow
+          python3 tools/prepare_launcher_icon.py 'design/icon/FM1-SCREEN-approved-original(4).png' --background '#101719'
+          test -f app/src/officialIcon/AndroidManifest.xml
       - name: Unit tests and lint
         if: steps.version.outputs.validation_run == ''
         run: ./gradlew --no-daemon :core:test :app:testDebugUnitTest :app:lintDebug
@@ -76,8 +82,8 @@ jobs:
         env:
           FM1_BUILD: ${{ steps.version.outputs.build }}
           FM1_LABEL: ${{ steps.version.outputs.label }}
-          PREVIOUS_BUILD: '028'
-          PREVIOUS_CERTIFICATE: f74fe747e42ef8bf2b871f6adefc9b744cccc7ae9d18c5fb30823edd880e830b
+          PREVIOUS_BUILD: '029'
+          PREVIOUS_CERTIFICATE: 42738c0107eb2f49ac2d93fce7e2aed682a1e5bac395d7b0f1741c47afc3a0da
           FM1_KEYSTORE_BASE64: ${{ secrets.FM1_KEYSTORE_BASE64 }}
           FM1_SIGNING_ALIAS: ${{ secrets.FM1_SIGNING_ALIAS }}
           FM1_SIGNING_STORE_PASSWORD: ${{ secrets.FM1_SIGNING_STORE_PASSWORD }}
@@ -104,6 +110,7 @@ jobs:
           git -C .. archive --format=zip --output="$PWD/distribution/corresponding-source.zip" HEAD fm1-screen shared/compatibility/android .github/workflows/fm1-screen-android.yml
           "$sdktools/apksigner" verify --verbose --print-certs "distribution/$apk" > distribution/apk-signature.txt
           "$sdktools/aapt" dump badging "distribution/$apk" > distribution/apk-metadata.txt
+          grep -F 'fm1_launcher' distribution/apk-metadata.txt
           grep -F "name='com.josxtm.fm1screen' versionCode='$FM1_BUILD' versionName='1.0'" distribution/apk-metadata.txt
           (
             cd distribution
