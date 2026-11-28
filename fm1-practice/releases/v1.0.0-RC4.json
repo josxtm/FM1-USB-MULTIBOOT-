@@ -1,0 +1,17 @@
+{
+  "version": "1.0.0-RC4",
+  "base": "1.0.0-RC3",
+  "archive": {
+    "bytes": 59066863,
+    "sha256": "dea414c582234c3e92b58d37ddd9ff548b3687336becec7982d8a382fd7804bb",
+    "files": 301,
+    "preserved": 297,
+    "crc_verified": true
+  },
+  "validation": {
+    "javascript_syntax": true,
+    "browser_runtime": "timeout",
+    "android_physical": false
+  },
+  "storage": "Manifest only"
+}
