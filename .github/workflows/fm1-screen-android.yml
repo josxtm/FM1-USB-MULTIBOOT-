@@ -78,7 +78,7 @@ jobs:
         if: steps.version.outputs.validation_run == ''
         run: ./gradlew --no-daemon :core:test :app:testDebugUnitTest :app:lintDebug
       - name: Build and verify APK
-        if: steps.version.outputs.validation_run == '' && (github.event_name != 'pull_request')
+        if: steps.version.outputs.validation_run == ''
         env:
           FM1_BUILD: ${{ steps.version.outputs.build }}
           FM1_LABEL: ${{ steps.version.outputs.label }}
@@ -141,7 +141,7 @@ jobs:
             fm1-screen/app/build/test-results/testDebugUnitTest/*.xml
             fm1-screen/app/build/reports/lint-results-debug.html
       - uses: actions/upload-artifact@v4
-        if: steps.version.outputs.validation_run == '' && (github.event_name != 'pull_request')
+        if: steps.version.outputs.validation_run == ''
         with:
           name: FM1-SCREEN-v1.0-comp.${{ steps.version.outputs.label }}
           path: fm1-screen/distribution/*
@@ -150,7 +150,7 @@ jobs:
           retention-days: 30
 
       - uses: actions/upload-artifact@v4
-        if: steps.version.outputs.validation_run == '' && github.event_name != 'pull_request'
+        if: steps.version.outputs.validation_run == ''
         with:
           name: FM1-SCREEN-compatibility-test-fixtures
           path: fm1-screen/test-distribution/*.apk
@@ -158,7 +158,7 @@ jobs:
           retention-days: 7
 
   visual:
-    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && (contains(github.event.head_commit.message || '', '[full-ci]') || contains(github.event.head_commit.message || '', '[visual-ci]')))
+    if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && (contains(github.event.head_commit.message || '', '[full-ci]') || contains(github.event.head_commit.message || '', '[visual-ci]')))
     needs: apk
     strategy:
       fail-fast: false
