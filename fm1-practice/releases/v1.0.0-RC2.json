@@ -1,0 +1,16 @@
+{
+  "version": "1.0.0-RC2",
+  "archive": {
+    "name": "FM1-PRACTICE-v1.0.0-RC2.zip",
+    "bytes": 47422869,
+    "sha256": "c838f2f916a0e6c07658e83e96d8a8eed7217a809d9da8067a8db7220d2d440d",
+    "files": 293,
+    "crc_verified": true,
+    "duplicate_names": 0
+  },
+  "master": "FM1-PRACTICE-v1.0.0-RC2.html",
+  "standalone": "FM1-PRACTICE-UNICO-v1.0.0-RC2.html",
+  "build": "BUILD-DOCUMENTAL-v1.0.0-RC2.py",
+  "storage": "Original recovered from user upload; full ZIP not stored in public GitHub. Manifest only.",
+  "physical_test": false
+}
