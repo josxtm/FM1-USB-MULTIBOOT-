@@ -213,23 +213,7 @@ jobs:
           target: google_apis
           disable-animations: false
           emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
-          script: |
-            set -e
-            baseline=''
-            apk="fm1-screen/distribution/FM1-SCREEN-v1.0-comp.${{ needs.apk.outputs.label }}.apk"
-            if [[ "${{ needs.apk.outputs.build }}" == '29' ]]; then
-              apk=fm1-screen/test-distribution/test-target.apk
-              baseline=fm1-screen/distribution/baseline/FM1-SCREEN-v1.0-comp.028.apk
-              adb install "$apk"
-              adb install fm1-screen/test-distribution/tests.apk
-              adb shell am instrument -w com.josxtm.fm1screen.test/com.josxtm.fm1screen.CompatibilityInstrumentation | tee /tmp/fm1-compatibility-test.txt
-              grep -F 'FM1_COMPATIBILITY_PASS' /tmp/fm1-compatibility-test.txt
-              adb uninstall com.josxtm.fm1screen.test
-              adb uninstall com.josxtm.fm1screen
-            elif [[ "${{ needs.apk.outputs.build }}" == '19' ]]; then
-              baseline=fm1-screen/distribution/baseline/FM1-SCREEN-v1.0-comp.018.apk
-            fi
-            python3 fm1-screen/tests/android_smoke.py "$apk" fm1-screen/distribution/screenshots "${{ matrix.device }}" "${{ needs.apk.outputs.build }}" "${baseline:-}"
+          script: bash fm1-screen/tests/validate_android.sh "${{ matrix.device }}" "${{ needs.apk.outputs.build }}" "${{ needs.apk.outputs.label }}"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -238,6 +222,7 @@ jobs:
             fm1-screen/distribution/screenshots/*.png
             fm1-screen/distribution/screenshots/*.mp4
             fm1-screen/distribution/screenshots/validation.json
+            fm1-screen/distribution/screenshots/compatibility-instrumentation.txt
           if-no-files-found: warn
           retention-days: 30
       - uses: actions/upload-artifact@v4
