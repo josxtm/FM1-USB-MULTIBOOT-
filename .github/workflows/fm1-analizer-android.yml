@@ -2,9 +2,9 @@ name: FM1 ANALIZER Android
 on:
   push:
     branches: [feat/fm1-analizer-android]
-    paths: ['fm1-analizer/**', '.github/workflows/fm1-analizer-android.yml']
+    paths: ['fm1-analizer/**', '!fm1-analizer/docs/**', '.github/workflows/fm1-analizer-android.yml']
   pull_request:
-    paths: ['fm1-analizer/**', '.github/workflows/fm1-analizer-android.yml']
+    paths: ['fm1-analizer/**', '!fm1-analizer/docs/**', '.github/workflows/fm1-analizer-android.yml']
   workflow_dispatch:
     inputs:
       full:
@@ -14,6 +14,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
   build:
@@ -33,9 +34,9 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - uses: android-actions/setup-android@v3
       - uses: gradle/actions/setup-gradle@v4
-      - run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+      - name: Prepare Android SDK
+        run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
       - run: ./gradlew --no-daemon -Pfm1Build="${GITHUB_RUN_NUMBER}" :core:test :app:lintDebug :app:assembleDebug
       - name: Verify and package APK
         env:
@@ -76,6 +77,15 @@ jobs:
         with:
           name: ${{ needs.build.outputs.artifact }}
           path: dist
+      - name: Retrieve the verified FM1 SCREEN 027 reference
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 46167288809 --repo "$GITHUB_REPOSITORY" --name FM1-SCREEN-v1.0-comp.027 --dir screen-reference
+          screen_apk=$(find screen-reference -name '*.apk' -print -quit)
+          test -n "$screen_apk"
+          echo "00542138a9f4f16e8cdbc1ee75b75bbd14ed5a14f8299707f84345b47114e9aa  $screen_apk" | sha256sum -c -
+          cp "$screen_apk" screen-reference-027.apk
       - name: Enable KVM for the Android emulator
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -83,10 +93,10 @@ jobs:
           sudo udevadm trigger --name-match=kvm
       - uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 35
+          api-level: 36
           arch: x86_64
           disable-animations: true
-          script: python3 fm1-analizer/tools/android_smoke.py dist/${{ needs.build.outputs.artifact }}.apk ${{ matrix.form }} captures
+          script: python3 fm1-analizer/tools/android_smoke.py dist/${{ needs.build.outputs.artifact }}.apk ${{ matrix.form }} captures --screen-apk screen-reference-027.apk
       - uses: actions/upload-artifact@v4
         if: always()
         with:

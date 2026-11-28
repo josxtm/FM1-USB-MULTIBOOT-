@@ -106,4 +106,28 @@ class DiscoveryTest {
         assertTrue(Finding.IDENTITY_TIMEOUT in after)
         assertTrue(Finding.UNKNOWN_MESSAGES in after)
     }
+
+    @Test fun firmwarePackageIdentityCannotBecomeAnActiveProfile() {
+        val n = "FM-1_742125"
+        val block = ByteArray(960)
+        repeat(20) { i -> block[48 * i + 47] = (n.getOrNull(i)?.let { it.code + i + 1 } ?: 125).toByte() }
+        val sample = files.newFile().apply { writeBytes(block) }
+        val fw = FirmwareInspector.inspect("atlatl.fwsc", sample)
+        assertEquals(n, fw.packageIdentity)
+        val m = SessionMeta.start("Atlatl", "USB MIDI", "Felucca", 0).copy(origin = "fixture sintético")
+        val record = discoveryProfile(null, Wire.BIG1, m, LcdStatus(Wire.BIG1, 240, patches = 1), "FELUCCA V1.2.5")
+        assertFalse(record.getBoolean("allowsTx"))
+        assertTrue(record.isNull("policyReference"))
+        assertEquals("P01", record.getString("protocol"))
+        assertFalse(record.has("commandBytes"))
+    }
+
+    @Test fun knowledgeCsvEscapesFormulaAndFields() {
+        val raw = """{"schema":1,"firmwares":[{"name":"=A1","scope":"USB","status":"SIMULADO","detail":"a,b"}]}"""
+        val entries = knowledge(KnowledgeTopic.COMPATIBILITY, raw)
+        assertEquals("SIMULADO", entries.single().status)
+        val csv = knowledgeCsv(entries)
+        assertTrue(csv.contains("\"'=A1\""))
+        assertTrue(csv.contains("\"a,b\""))
+    }
 }

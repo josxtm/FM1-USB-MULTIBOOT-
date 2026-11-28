@@ -10,7 +10,7 @@ import kotlin.math.ln
 
 data class FirmwareResult(val name: String, val size: Long, val hash: String, val format: String,
                           val header: String, val strings: List<String>, val entropy: List<Double>,
-                          val entries: List<String>) {
+                          val entries: List<String>, val packageIdentity: String?) {
     fun compare(old: FirmwareResult): String = when {
         old.hash == hash -> "Duplicado exacto por SHA-256"
         else -> {
@@ -25,7 +25,13 @@ object FirmwareInspector {
         require(file.length() in 1..MAX_TRANSFER)
         val header = ByteArray(32)
         val n = file.inputStream().use { it.read(header) }
+        val packageIdentity = if (name.endsWith(".fwsc", true) && file.length() >= 960) {
+            val identityBlock = ByteArray(960)
+            file.inputStream().use { input -> java.io.DataInputStream(input).readFully(identityBlock) }
+            fm1PackageIdentity(identityBlock)
+        } else null
         val format = when {
+            packageIdentity != null -> "FWSC · identidad de paquete observada"
             n >= 4 && header.sliceArray(0..3).contentEquals(byteArrayOf(0x50, 0x4b, 3, 4)) -> "ZIP"
             n >= 4 && header.sliceArray(0..3).contentEquals(byteArrayOf(0x7f, 0x45, 0x4c, 0x46)) -> "ELF (cabecera)"
             header[0] == ':'.code.toByte() && name.endsWith(".hex", true) -> {
@@ -81,7 +87,17 @@ object FirmwareInspector {
         completeString()
         val entries = if (format == "ZIP") inspectZip(file.inputStream()) else emptyList()
         return FirmwareResult(name.take(130), file.length(), file.inputStream().use(::sha256),
-            format, header.copyOf(n).hex(), strings.toList(), entropy, entries)
+            format, header.copyOf(n).hex(), strings.toList(), entropy, entries, packageIdentity)
+    }
+
+    private fun fm1PackageIdentity(block: ByteArray): String? {
+        val value = buildString {
+            for (i in 0 until 20) {
+                val marker = block[48 * i + 47].toInt() and 255
+                if (marker != 125) append(((marker - i - 1) and 255).toChar())
+            }
+        }
+        return value.takeIf { it.matches(Regex("FM-1_[0-9]{3,12}")) }
     }
 
     private fun verifyIntelHex(file: File) {

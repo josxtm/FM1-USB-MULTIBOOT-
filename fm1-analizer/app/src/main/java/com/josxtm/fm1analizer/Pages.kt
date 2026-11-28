@@ -117,6 +117,7 @@ internal fun LcdPage(app: MainActivity, state: CaptureState) {
     Section("Perfil para FM1 SCREEN") {
         Small("Exporta evidencia experimental sin mapeos, descriptores habilitantes ni comandos.")
         TinyButton("Exportar perfil experimental", available && state.lcd.wire != null) { app.profile(state) }
+        TinyButton("Exportar evidencia de protocolo", available && state.lcd.wire != null) { app.exportDiscovery(state) }
     }
 }
 
@@ -260,6 +261,7 @@ internal fun FirmwarePage(app: MainActivity) {
     app.firmware?.let { f ->
         Section(f.name) {
             Mono("${f.size} B · ${f.format}", Mint)
+            f.packageIdentity?.let { Mono("Identidad declarada por el paquete · $it", Mint) }
             Mono("SHA-256 ${f.hash}")
             Mono("Cabecera ${f.header}")
             app.versionComparison?.let { Small(it, Mint) }
@@ -365,5 +367,27 @@ internal fun Configuration() {
         Mono("192 elementos de entrada · 360 eventos recientes en pantalla")
         Small("El reloj se expresa en tiempo monotónico relativo. Las métricas internas empiezan cuando Android entrega el fragmento.")
         Small("Software GPL-3.0-only. Decodificadores reutilizados de FM1 SCREEN 027 con sus atribuciones.")
+    }
+}
+
+
+@Composable
+internal fun KnowledgePage(app: MainActivity, topic: KnowledgeTopic) {
+    val entries = app.evidence[topic].orEmpty()
+    Section(topic.heading, "${entries.size} REGISTROS") {
+        val description = when (topic) {
+            KnowledgeTopic.LINEAGE -> "Las relaciones de código y las capacidades MIDI se registran por separado."
+            KnowledgeTopic.PROTOCOLS -> "Formatos observados y alcance de la validación."
+            KnowledgeTopic.COMPATIBILITY -> "Cada registro indica el firmware, la revisión y la aplicación que aporta evidencia."
+        }
+        Small(description)
+        if (topic == KnowledgeTopic.COMPATIBILITY) TinyButton("Exportar CSV", entries.isNotEmpty(), app::exportEvidenceCsv)
+    }
+    entries.forEach { item ->
+        Section(item.title, item.status) {
+            if (item.scope.isNotEmpty()) Mono(item.scope, Mint)
+            if (item.detail.isNotEmpty()) Small(item.detail)
+            if (item.url.isNotEmpty()) androidx.compose.foundation.text.selection.SelectionContainer { Mono(item.url, Quiet) }
+        }
     }
 }

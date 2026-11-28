@@ -51,7 +51,8 @@ private val spaces = Arrangement.spacedBy(10.dp)
 internal enum class Area(val title: String, val glyph: Int) {
     LINK("Conexión", 0), MONITOR("Monitor", 1), LCD("LCD", 2), PANEL("Controles", 3),
     FIRMWARE("Firmware", 4), LAB("Discovery Lab", 5), CATALOG("Catálogo", 6),
-    REPORTS("Informes", 7), CONFIG("Configuración", 8)
+    REPORTS("Informes", 7), SYSEX("SysEx", 1), LINEAGE("Genealogía", 6),
+    PROTOCOLS("Protocolos", 4), COMPATIBILITY("Compatibilidad", 7), CONFIG("Diagnóstico", 8)
 }
 
 @Composable
@@ -131,8 +132,8 @@ internal fun Workbench(app: MainActivity) {
 
 @Composable
 private fun Page(page: Area, app: MainActivity, capture: CaptureState, transport: TransportState) {
-    if (page == Area.MONITOR) {
-        MonitorPage(capture)
+    if (page == Area.MONITOR || page == Area.SYSEX) {
+        key(page) { MonitorPage(capture, page == Area.SYSEX) }
         return
     }
     if (page == Area.CATALOG) {
@@ -148,6 +149,9 @@ private fun Page(page: Area, app: MainActivity, capture: CaptureState, transport
                 Area.FIRMWARE -> FirmwarePage(app)
                 Area.LAB -> Laboratory(app, capture, transport)
                 Area.REPORTS -> ReportsPage(app, capture)
+                Area.LINEAGE -> KnowledgePage(app, KnowledgeTopic.LINEAGE)
+                Area.PROTOCOLS -> KnowledgePage(app, KnowledgeTopic.PROTOCOLS)
+                Area.COMPATIBILITY -> KnowledgePage(app, KnowledgeTopic.COMPATIBILITY)
                 Area.CONFIG -> Configuration()
                 else -> Unit
             }
@@ -306,8 +310,8 @@ internal fun LcdPreview(c: CaptureState, modifier: Modifier = Modifier, showRegi
 }
 
 @Composable
-private fun MonitorPage(c: CaptureState) {
-    var kind by remember { mutableStateOf<MidiType?>(null) }
+private fun MonitorPage(c: CaptureState, onlySysEx: Boolean = false) {
+    var kind by remember { mutableStateOf(if (onlySysEx) MidiType.SYSEX else null) }
     var hideClock by remember { mutableStateOf(true) }
     var paused by remember { mutableStateOf(false) }
     var freeze by remember { mutableStateOf(emptyList<MidiEvent>()) }

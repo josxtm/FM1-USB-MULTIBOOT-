@@ -48,7 +48,27 @@ def picture(output, name):
     (output / f"{name}.png").write_bytes(png)
 
 
-def run(apk, form, output, offline):
+def reveal(label, form, reverse=False):
+    if form == "tablet":
+        return tap(label, exact=True)
+    for attempt in range(4):
+        try:
+            return tap_visible(label)
+        except LookupError:
+            adb("shell", "input", "swipe", *(100, 255, 975, 255, 360) if reverse else (975, 255, 100, 255, 360))
+    raise AssertionError(f"Pestaña fuera de alcance {label!r}")
+
+
+def tap_visible(label):
+    for element in screen().iter("node"):
+        if element.get("text") == label:
+            x1, y1, x2, y2 = map(int, re.findall(r"\d+", element.attrib["bounds"]))
+            if x2 > x1 and y2 > y1:
+                return adb("shell", "input", "tap", (x1 + x2) // 2, (y1 + y2) // 2)
+    raise LookupError(label)
+
+
+def run(apk, form, output, offline, screen_apk):
     output.mkdir(parents=True, exist_ok=True)
     adb("wait-for-device")
     deadline = time.monotonic() + 180
@@ -60,6 +80,9 @@ def run(apk, form, output, offline):
     adb("shell", "wm", "size", size)
     adb("shell", "wm", "density", density)
     adb("shell", "input", "keyevent", "82")
+    if screen_apk:
+        assert "Success" in adb("install", "-r", screen_apk)
+        assert "package:" in adb("shell", "pm", "path", "com.josxtm.fm1screen")
     assert "Success" in adb("install", "-r", apk)
     adb("shell", "pm", "clear", PACKAGE)
     adb("logcat", "-c")
@@ -68,7 +91,8 @@ def run(apk, form, output, offline):
     find("FM1 ANALIZER", exact=True)
     find("RX ONLY")
     picture(output, f"{form}-conexion")
-    tap("Monitor", exact=True)
+    reveal("Monitor", form)
+    find("Buscar")
     picture(output, f"{form}-monitor")
     if offline:
         fixture = output / "FM1-SINTETICO.zip"
@@ -77,9 +101,7 @@ def run(apk, form, output, offline):
         adb("shell", "am", "broadcast", "-a", "android.intent.action.MEDIA_SCANNER_SCAN_FILE",
             "-d", "file:///sdcard/Download/FM1-SINTETICO.zip")
         # On a phone the final navigation tabs are in a horizontal strip.
-        if form == "phone":
-            adb("shell", "input", "swipe", 980, 190, 100, 190, 400)
-        tap("Informes", exact=True)
+        reveal("Informes", form)
         tap("Importar sesión ZIP", exact=True)
         try:
             tap("FM1-SINTETICO.zip")
@@ -97,13 +119,15 @@ def run(apk, form, output, offline):
             tap("FM1-SINTETICO.zip")
         tap("Reproducir", exact=True)
         find("OFFLINE")
-        if form == "phone":
-            adb("shell", "input", "swipe", 100, 190, 980, 190, 400)
-        tap("LCD", exact=True)
+        reveal("LCD", form, reverse=True)
         find("Big Screen V1")
         picture(output, f"{form}-lcd-sintetico")
     crashes = adb("logcat", "-b", "crash", "-d")
     assert PACKAGE not in crashes, crashes
+    if screen_apk:
+        for package in ("com.josxtm.fm1screen", PACKAGE):
+            assert "package:" in adb("shell", "pm", "path", package)
+        print("PASS instalación simultánea de ANALIZER y SCREEN 027")
     print(f"PASS {form} · instalación, inicio y navegación" + (" · reproducción V1 sintética" if offline else ""))
 
 
@@ -113,5 +137,6 @@ if __name__ == "__main__":
     parser.add_argument("form", choices=SIZES)
     parser.add_argument("output", type=Path)
     parser.add_argument("--launch-only", action="store_true", help="Omite la importación por SAF")
+    parser.add_argument("--screen-apk", type=Path, help="APK 027 verificada para comprobar coexistencia")
     opts = parser.parse_args()
-    run(opts.apk, opts.form, opts.output, not opts.launch_only)
+    run(opts.apk, opts.form, opts.output, not opts.launch_only, opts.screen_apk)

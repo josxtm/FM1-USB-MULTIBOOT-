@@ -27,6 +27,7 @@ class MainActivity : ComponentActivity() {
     private val work = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
 
     internal var catalog by mutableStateOf<List<FirmwareEntry>>(emptyList())
+    internal var evidence by mutableStateOf<Map<KnowledgeTopic, List<KnowledgeItem>>>(emptyMap())
     internal var declared by mutableStateOf<FirmwareEntry?>(null)
     internal var firmware by mutableStateOf<FirmwareResult?>(null)
     internal var versionComparison by mutableStateOf<String?>(null)
@@ -47,6 +48,7 @@ class MainActivity : ComponentActivity() {
         if (kind != null && uri != null) read(kind, uri)
     }
     private val zip = registerForActivityResult(ActivityResultContracts.CreateDocument("application/zip"), ::write)
+    private val csv = registerForActivityResult(ActivityResultContracts.CreateDocument("text/csv"), ::write)
     private val image = registerForActivityResult(ActivityResultContracts.CreateDocument("image/png"), ::write)
     private val json = registerForActivityResult(ActivityResultContracts.CreateDocument("application/json"), ::write)
     private val markdown = registerForActivityResult(ActivityResultContracts.CreateDocument("text/markdown"), ::write)
@@ -68,8 +70,12 @@ class MainActivity : ComponentActivity() {
                 runCatching { Catalog.read(it.readText()) }.getOrDefault(emptyList())
             }.orEmpty()
             val result = Catalog.merge(bundled, extra)
+            val references = KnowledgeTopic.entries.associateWith { topic ->
+                assets.open(topic.asset).bufferedReader().use { knowledge(topic, it.readText()) }
+            }
             withContext(Dispatchers.Main) {
                 catalog = result
+                evidence = references
                 val choice = getPreferences(MODE_PRIVATE).getString("firmware", "")
                 declared = result.firstOrNull { it.id + "/" + it.version == choice }
             }
@@ -228,6 +234,20 @@ class MainActivity : ComponentActivity() {
             file?.resolve("FM1-SCREEN-PROFILE.json")?.writeText(document)
         }
         json.launch("FM1-SCREEN-PROFILE-experimental.json")
+    }
+
+    internal fun exportDiscovery(state: CaptureState) {
+        val wire = state.lcd.wire ?: return
+        if (state.lcd.patches == 0L) return
+        val bytes = discoveryProfile(declared, wire, state.meta, state.lcd, state.identity).toString(2).encodeToByteArray()
+        pending = PendingExport { it.write(bytes) }
+        json.launch("FM1-DISCOVERY-EVIDENCIA.json")
+    }
+
+    internal fun exportEvidenceCsv() {
+        val data = knowledgeCsv(evidence[KnowledgeTopic.COMPATIBILITY].orEmpty()).encodeToByteArray()
+        pending = PendingExport { it.write(data) }
+        csv.launch("FM1-COMPATIBILIDAD.csv")
     }
 
     internal fun exportPng(pixels: IntArray) {
