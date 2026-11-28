@@ -50,7 +50,7 @@ private val spaces = Arrangement.spacedBy(10.dp)
 
 internal enum class Area(val title: String, val glyph: Int) {
     LINK("Conexión", 0), MONITOR("Monitor", 1), LCD("LCD", 2), PANEL("Controles", 3),
-    FIRMWARE("Firmware", 4), LAB("Laboratorio", 5), CATALOG("Catálogo", 6),
+    FIRMWARE("Firmware", 4), LAB("Discovery Lab", 5), CATALOG("Catálogo", 6),
     REPORTS("Informes", 7), CONFIG("Configuración", 8)
 }
 
@@ -146,7 +146,7 @@ private fun Page(page: Area, app: MainActivity, capture: CaptureState, transport
                 Area.LCD -> LcdPage(app, capture)
                 Area.PANEL -> ControlsPage(app, capture)
                 Area.FIRMWARE -> FirmwarePage(app)
-                Area.LAB -> Laboratory(app, capture)
+                Area.LAB -> Laboratory(app, capture, transport)
                 Area.REPORTS -> ReportsPage(app, capture)
                 Area.CONFIG -> Configuration()
                 else -> Unit

@@ -36,7 +36,10 @@ class Analyzer(private val onEvent: (MidiEvent) -> Unit = {}) {
     fun feed(record: Record) {
         when (record.direction) {
             Direction.RX -> rx.push(record.nanos, record.bytes)
-            Direction.TX -> tx.push(record.nanos, record.bytes)
+            Direction.TX -> {
+                tx.push(record.nanos, record.bytes)
+                if (record.bytes.contentEquals(byteArrayOf(0xF0.toByte(), 0x7D, 0x46, 0x53, 1, 0xF7.toByte()))) beginRefresh()
+            }
             Direction.GAP -> {
                 rx.reset(); tx.reset()
                 sourceGaps++
@@ -97,6 +100,11 @@ class Analyzer(private val onEvent: (MidiEvent) -> Unit = {}) {
             MirrorEvent.Sync -> if (lcd.wire == Wire.BIG2) lcd = lcd.copy(syncs = lcd.syncs + 1)
             else -> Unit
         }
+    }
+
+    fun beginRefresh() {
+        framebuffer.forgetCoverage()
+        lcd = lcd.copy(coverage = 0)
     }
 
     fun pixels() = framebuffer.snapshot()

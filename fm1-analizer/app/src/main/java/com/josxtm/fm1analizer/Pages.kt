@@ -178,8 +178,44 @@ internal fun ControlsPage(app: MainActivity, capture: CaptureState) {
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-internal fun Laboratory(app: MainActivity, state: CaptureState) {
+internal fun Laboratory(app: MainActivity, state: CaptureState, transport: TransportState) {
     var request by remember { mutableStateOf<Request?>(null) }
+    var authorize by remember { mutableStateOf(false) }
+    val problem = findings(transport.usb.isNotEmpty() || transport.midi.isNotEmpty() || transport.ble.isNotEmpty(),
+        state.active, state.mode == "OFFLINE", state.identity, state.counts[MidiType.SYSEX] ?: 0,
+        state.droppedChunks, state.lcd, state.discovery)
+    Section("Discovery Lab", state.mode) {
+        Small("Recepción compatible con Big Screen V1, V2 y fm1-base. El ensayo activo se ofrece para el candidato USB Atlatl.")
+        TinyButton("Iniciar protocolo guiado", state.active && state.eligible && state.windowMs == 0L &&
+            state.discovery !in setOf(DiscoverySession.Stage.IDENTIFYING, DiscoverySession.Stage.START_PENDING)) { authorize = true }
+        if (state.active && (state.windowMs > 0 || state.discovery in setOf(DiscoverySession.Stage.IDENTIFYING, DiscoverySession.Stage.START_PENDING))) {
+            TinyButton("Cancelar detección") { app.engine.cancelWindow() }
+        }
+        val stage = when (state.discovery) {
+            DiscoverySession.Stage.IDLE -> "Escucha pasiva"
+            DiscoverySession.Stage.IDENTIFYING -> "Esperando respuesta INFO"
+            DiscoverySession.Stage.START_PENDING -> "Identidad recibida · respetando intervalo mínimo TX"
+            DiscoverySession.Stage.WAITING_LCD -> "Esperando cuadro LCD"
+            DiscoverySession.Stage.PARTIAL -> "Reconstruyendo framebuffer"
+            DiscoverySession.Stage.STREAMING -> "Flujo LCD establecido"
+            DiscoverySession.Stage.RECOVERING -> "Un repintado tras falta de datos o discontinuidad"
+            DiscoverySession.Stage.RECOVERED -> "Cobertura recuperada"
+            DiscoverySession.Stage.IDENTITY_TIMEOUT -> "Expiró la espera de la identidad"
+            DiscoverySession.Stage.LCD_TIMEOUT -> "Expiró la espera de un cuadro completo"
+            DiscoverySession.Stage.EXPIRED -> "Ventana de diagnóstico terminada"
+            DiscoverySession.Stage.CANCELLED -> "Renovaciones canceladas"
+            DiscoverySession.Stage.PORT_ERROR -> "No se pudo continuar la negociación"
+        }
+        Mono(stage, Mint)
+        problem.forEach { Small(it.label) }
+    }
+    if (authorize) AlertDialog(
+        onDismissRequest = { authorize = false },
+        title = { Text("Autorizar ensayo Atlatl") },
+        text = { Text("Consulta INFO. Si devuelve FELUCCA v1.2.5, inicia Big Screen V1 durante hasta 90 segundos. Permite una sola recuperación y puede cancelarse en cualquier momento.") },
+        confirmButton = { TextButton(onClick = { authorize = false; app.engine.discover() }) { Text("Autorizar ensayo") } },
+        dismissButton = { TextButton(onClick = { authorize = false }) { Text("Cancelar") } },
+    )
     Section("Consultas documentadas") {
         StatusBadge(state.mode, state.mode == "RX ONLY")
         Small("Solo candidatos USB Hegelton Instruments Felucca 1209:0001. Un catálogo importado no concede permisos de envío.")
@@ -206,6 +242,9 @@ internal fun Laboratory(app: MainActivity, state: CaptureState) {
             confirmButton = { TextButton(onClick = { request = null; app.engine.send(op) }) { Text("Autorizar envío") } },
             dismissButton = { TextButton(onClick = { request = null }) { Text("Cancelar") } })
     }
+    if (state.notes.isNotEmpty()) Section("Observaciones importadas") {
+        state.notes.take(16).forEach { Mono(it) }
+    }
     Section("Método de investigación") {
         Small("Activa una captura, registra reposo y repite una sola acción. Compara patrones en Monitor y confirma el origen antes de exportar un perfil.")
         Small("HYP-1 permanece pasivo. Las secuencias MIDI y los cambios del LCD son observaciones separadas del estado físico.")
@@ -216,7 +255,7 @@ internal fun Laboratory(app: MainActivity, state: CaptureState) {
 internal fun FirmwarePage(app: MainActivity) {
     Section("Inspector de archivos", "SOLO LECTURA") {
         TinyButton("Importar archivo", !app.busy, app::selectFirmware)
-        Small("BIN, FW, Intel HEX, ZIP, JSON, fuente o documentación. Límite de 40 MiB. Se inspeccionan como datos.")
+        Small("FWSC, BIN, FW, Intel HEX, ZIP, JSON, fuente o documentación. Límite de 40 MiB. Se inspeccionan como datos.")
     }
     app.firmware?.let { f ->
         Section(f.name) {
@@ -284,6 +323,7 @@ internal fun ReportsPage(app: MainActivity, c: CaptureState) {
     Section("Registro y reproducción") {
         FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             TinyButton("Importar sesión ZIP", !app.busy, app::selectArchive)
+            TinyButton("Importar captura o diagnóstico", !app.busy, app::selectArchive)
             TinyButton("Actualizar sesiones", action = app::refreshSessions)
             if (c.active) TinyButton("Sellar sesión") { app.transport.disconnect("Sesión sellada") }
         }

@@ -10,6 +10,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
+import java.util.concurrent.atomic.AtomicBoolean
 
 data class CaptureState(
     val mode: String = "RX ONLY",
@@ -41,6 +42,8 @@ data class CaptureState(
     val trialRemaining: Long = 0,
     val results: List<Trial> = emptyList(),
     val correlations: List<Correlation> = emptyList(),
+    val notes: List<String> = emptyList(),
+    val discovery: DiscoverySession.Stage = DiscoverySession.Stage.IDLE,
     val notice: String = "Abre un puerto MIDI para registrar una sesión.",
 )
 
@@ -55,6 +58,7 @@ internal class CaptureEngine(private val directory: File) {
                          val lostBytes: Long, val lostChunks: Long) : Op
         data class Stop(val reason: String, val generation: Long? = null) : Op
         data class Query(val request: Request) : Op
+        data object StartDiscovery : Op
         data object CancelWindow : Op
         data class StartTrial(val step: GuideStep) : Op
         data class Confirm(val description: String) : Op
@@ -76,6 +80,8 @@ internal class CaptureEngine(private val directory: File) {
     private var pendingLostChunks = 0L
     private var replay: Job? = null
     private val gate = QueryGate()
+    private val discovery = DiscoverySession()
+    private val txCancelled = AtomicBoolean(false)
     private var meta: SessionMeta? = null
     private var source: Source? = null
     private var current: File? = null
@@ -95,6 +101,7 @@ internal class CaptureEngine(private val directory: File) {
     private var localDelay: Long? = null
     private var notice = "Abre un puerto MIDI para registrar una sesión."
     private val visible = ArrayDeque<MidiEvent>()
+    private val notes = ArrayDeque<String>()
     private var analyzer = Analyzer(::event)
     private var bitmapPixels: IntArray? = null
     private var pixelRevision = -1L
@@ -128,8 +135,16 @@ internal class CaptureEngine(private val directory: File) {
                             localDelay = (SystemClock.elapsedRealtimeNanos() - op.captured).coerceAtLeast(0) / 1_000
                         }
                         is Op.Stop -> if (op.generation == null || op.generation == live) seal(op.reason, op.generation != null)
-                        is Op.Query -> command(op.request, true)
-                        Op.CancelWindow -> { gate.stop(); notice = "Ventana cerrada. El emisor expira por sí solo." }
+                        is Op.Query -> {
+                            txCancelled.set(false)
+                            discovery.reset()
+                            command(op.request, true)
+                        }
+                        Op.StartDiscovery -> {
+                            txCancelled.set(false)
+                            if (command(Request.INFO, true)) discovery.identifiedQuerySent(SystemClock.elapsedRealtime())
+                        }
+                        Op.CancelWindow -> { gate.stop(); discovery.cancelled(); notice = "Ventana cerrada. El emisor expira por sí solo." }
                         is Op.StartTrial -> if (writer != null) startTrial(op.step)
                         is Op.Confirm -> confirmLatest(op.description)
                         is Op.RestoreGuide -> restore(op.file)
@@ -153,7 +168,9 @@ internal class CaptureEngine(private val directory: File) {
                                 val now = SystemClock.elapsedRealtime()
                                 val elapsed = relative()
                                 timeMs = elapsed / 1_000_000
-                                if (gate.active(now)) command(Request.RENEW, false)
+                                val next = discovery.poll(now, gate.recognized, gate.active(now), analyzer.lcd, analyzer.sourceGaps)
+                                if (next != null && command(next, true)) discovery.sent(next, now, analyzer.lcd, analyzer.sourceGaps)
+                                else if (gate.active(now)) command(Request.RENEW, false)
                                 if (measuring?.let { elapsed >= it.end } == true) finishTrial(elapsed)
                             }
                             publish()
@@ -212,7 +229,11 @@ internal class CaptureEngine(private val directory: File) {
         post(Op.Stop(reason, generation))
     }
     fun send(command: Request) { if (command != Request.RENEW) post(Op.Query(command)) }
-    fun cancelWindow() = post(Op.CancelWindow)
+    fun discover() = post(Op.StartDiscovery)
+    fun cancelWindow() {
+        txCancelled.set(true)
+        post(Op.CancelWindow)
+    }
     fun guide(step: GuideStep) = post(Op.StartTrial(step))
     fun confirm(value: String) = post(Op.Confirm(value.take(180)))
     fun restoreGuide(file: File) = post(Op.RestoreGuide(file))
@@ -254,12 +275,13 @@ internal class CaptureEngine(private val directory: File) {
 
     private fun reset() {
         analyzer = Analyzer(::event)
-        visible.clear()
+        visible.clear(); notes.clear()
         rx = 0; tx = 0; loss = 0; lostChunks = 0; timeMs = 0; lastRelative = 0
         pixelRevision = -1; bitmapPixels = null; localDelay = null
         clockMs = 0; lastRx = 0; lastBlocks = 0; lastSync = 0
         bytesRate = 0; blockRate = 0; syncRate = 0; lastTxAt = null; cadence = null
         trials.clear(); measuring = null
+        discovery.reset(); txCancelled.set(false)
         source = null; isReplay = false; playbackRunning = false
     }
 
@@ -317,7 +339,10 @@ internal class CaptureEngine(private val directory: File) {
             Direction.RX -> rx += record.bytes.size
             Direction.TX -> tx += record.bytes.size
             Direction.GAP -> lostChunks++
-            Direction.MARK -> Unit
+            Direction.MARK -> {
+                if (notes.size == 100) notes.removeFirst()
+                notes.addLast(record.bytes.decodeToString().take(800))
+            }
         }
         analyzer.feed(record)
     }
@@ -344,17 +369,19 @@ internal class CaptureEngine(private val directory: File) {
         live = -1
         playbackRunning = false
         gate.bind(null)
+        if (discovery.stage != DiscoverySession.Stage.IDLE) discovery.cancelled()
         notice = reason
     }
 
-    private fun command(request: Request, approved: Boolean) {
-        if (live < 0 || writer == null || send == null) return
+    private fun command(request: Request, approved: Boolean): Boolean {
+        if (live < 0 || writer == null || send == null || txCancelled.get()) return false
         val now = SystemClock.elapsedRealtime()
         val bytes = gate.issue(request, now, approved)
         if (bytes == null) {
-            if (approved) notice = "Consulta bloqueada por la identidad, autorización o intervalo."
-            return
+            if (approved && discovery.stage == DiscoverySession.Stage.IDLE) notice = "Consulta bloqueada por la identidad, autorización o intervalo."
+            return false
         }
+        if (txCancelled.get()) return false
         if (send?.invoke(bytes) == true) {
             tx += bytes.size
             val previous = lastTxAt
@@ -362,10 +389,13 @@ internal class CaptureEngine(private val directory: File) {
             lastTxAt = now
             record(Record(Direction.TX, relative(), bytes))
             notice = "TX documentado · ${request.name} · ${bytes.hex()}"
+            return true
         } else {
             gate.bind(null)
+            discovery.failed()
             notice = "Android no abrió el puerto MIDI de entrada del instrumento. Cierra otros visores."
             record(Record(Direction.MARK, relative(), "Error al abrir/enviar por el puerto MIDI".toByteArray()))
+            return false
         }
     }
 
@@ -460,7 +490,7 @@ internal class CaptureEngine(private val directory: File) {
             analyzer.badMidi, timeMs, bytesRate, syncRate, blockRate, localDelay, cadence, source?.usb?.atlatlCandidate() == true,
             gate.recognized, gate.remaining(now), measuring?.step?.key,
             measuring?.let { (it.end - relative()).coerceAtLeast(0) / 1_000_000 } ?: 0,
-            trials.toList(), matches, notice,
+            trials.toList(), matches, notes.toList().asReversed(), discovery.stage, notice,
         )
     }
 }

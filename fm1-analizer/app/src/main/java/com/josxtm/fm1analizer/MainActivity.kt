@@ -128,11 +128,13 @@ class MainActivity : ComponentActivity() {
                         engine.sessions().sumOf { f -> f.resolve("MIDI-RAW.bin").length() } + CAPTURE_LIMIT <= 160L * 1024 * 1024) {
                         "Límite de almacenamiento local. Retira una sesión antes de importar."
                     }
-                    val f = SessionArchive.import(input, data)
+                    val f = OfflineCapture.import(display, input, data)
                     withContext(Dispatchers.Main) {
                         refreshSessions()
                         selectedSession = f
-                        message = "Sesión importada con SHA-256 comprobados. Selecciona Reproducir para examinarla."
+                        message = if (display.endsWith(".zip", true))
+                            "Sesión importada con SHA-256 comprobados. Selecciona Reproducir."
+                        else "Captura importada. Selecciona Reproducir para examinarla."
                     }
                 }
             }
