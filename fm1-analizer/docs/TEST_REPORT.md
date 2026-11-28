@@ -1,6 +1,6 @@
 # Validación Android
 
-La recuperación de Cloud traía el diario de Gradle con resolución AndroidX incompleta. Se fijó AndroidX Core 1.16.0. El primer workflow GitHub `46190701407` falló porque una acción de preparación solicitó el paquete retirado `tools`. El workflow usa ahora el SDK ya presente en el runner e instala explícitamente plataforma 35 y build-tools 35.0.0.
+La recuperación de Cloud traía el diario de Gradle con resolución AndroidX incompleta. Se fijó AndroidX Core 1.16.0. El primer workflow GitHub `46190701407` falló porque una acción de preparación solicitó el paquete retirado `tools`. La ejecución siguiente, `46191337418`, mostró que el runner tampoco tenía `sdkmanager` en PATH sin preparación. La acción de SDK se parametriza con plataforma 35 y build-tools 35.0.0, como en el workflow verificado de SCREEN.
 
 Las pruebas JVM verifican temporizadores virtuales, caducidad de un emisor simulado, reconexión, una sola recuperación, no renovar tras cancelación, entrada MIDI fragmentada con Clock F8, RGB565 de tres protocolos, checksums, cobertura y continuidad, importación y exportación, correlaciones y límites de archivos. Un ensayo virtual recorre 600 s de marcas, 144.000 bloques V1 y 144.000 Clock. Es un ensayo sintético acelerado.
 
