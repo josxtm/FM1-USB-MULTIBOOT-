@@ -376,30 +376,34 @@ def validate_tablet(out, size, build):
 
 
 def baseline(apk, out, device):
-    portrait, density = {"tablet": ((1200, 1920), 160), "phone": ((1080, 1920), 440)}[device]
+    portrait, density = {"tablet": ((1200, 1920), 169), "phone": ((1080, 1920), 440)}[device]
     landscape = portrait[::-1]
-    launch(apk, portrait, density, 1)
-    tap("Open controls, or swipe down")
+    legacy = "comp.018" in apk
+    open_label = "Open controls, or swipe down" if legacy else GEAR
+    close_label = "Cerrar" if legacy else CLOSE
+    launch(apk, portrait, density, 1, demo=not legacy)
+    tap(open_label)
     shot(out, "baseline-settings", landscape)
-    tap("Vista")
-    tap("Modo demostración")
-    tap("Cerrar")
+    if legacy:
+        tap("Vista")
+        tap("Modo demostración")
+    tap(close_label)
     info = {}
     for index, view in enumerate(VIEWS):
         if index:
             tap(PAGES[index])
         info[view] = bounds(node("FM-1 display"))
         shot(out, f"baseline-{view}", landscape)
-    gear = center(node("Open controls, or swipe down"))
+    gear = center(node(open_label))
     press(gear)
-    close = center(node("Cerrar"))
+    close = center(node(close_label))
     press(close)
     time.sleep(.28)
     result = measure(gear, close)
     expect_page(2)
     if device == "phone":
         rotate(0, portrait)
-        tap("Open controls, or swipe down")
+        tap(open_label)
         shot(out, "baseline-settings-portrait", portrait)
     adb("uninstall", PACKAGE)
     return info, result
@@ -408,7 +412,7 @@ def baseline(apk, out, device):
 def verify(apk, out, device, build, original=None):
     out.mkdir(parents=True, exist_ok=True)
     before, pre_stats = baseline(original, out, device) if original else ({}, None)
-    portrait, density = {"tablet": ((1200, 1920), 160), "phone": ((1080, 1920), 440)}[device]
+    portrait, density = {"tablet": ((1200, 1920), 169), "phone": ((1080, 1920), 440)}[device]
     landscape = portrait[::-1]
     launch(apk, portrait, density, 0 if device == "phone" else 1, demo=True)
     rotate(1, landscape)
@@ -492,6 +496,22 @@ def verify(apk, out, device, build, original=None):
 
     tap(GEAR)
     configuration_categories(out, landscape)
+    if build >= 29:
+        tap("Compatibilidad")
+        node("Buscar firmware")
+        tap("Seleccionar firmware")
+        tap("SKIFF Atlatl")
+        node("LCD · Sin probar")
+        shot(out, "compatibility-catalog", landscape)
+        reveal_and_tap("VALIDAR FIRMWARE")
+        reveal_and_tap("GUARDAR PRUEBA")
+        shot(out, "compatibility-form", landscape)
+        tap(CLOSE)
+        tap(GEAR)
+        open_category("Avanzado")
+        tree = hierarchy()
+        if find(tree, "Buscar firmware") is not None:
+            tap("Compatibilidad")
     if device == "tablet":
         validate_tablet(out, landscape, build)
     else:

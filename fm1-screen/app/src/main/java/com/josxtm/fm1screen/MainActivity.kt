@@ -84,6 +84,7 @@ import com.josxtm.fm1screen.ui.faceplate.PanelFeed
 import com.josxtm.fm1screen.ui.faceplate.Scaling
 import com.josxtm.fm1screen.ui.faceplate.ScreenProtector
 import com.josxtm.fm1screen.ui.theme.Theme
+import com.josxtm.fm1compatibility.CompatibilityStore
 import org.json.JSONObject
 import java.io.File
 import java.io.InputStream
@@ -94,6 +95,7 @@ import java.util.concurrent.Executors
 data class MidiLogEntry(val category: MidiCategory, val line: String)
 
 class MainActivity : ComponentActivity(), TransportListener {
+    internal val compatibility by lazy { CompatibilityStore(this, "SCREEN") }
     private val prefs by lazy { getSharedPreferences("preferences", MODE_PRIVATE) }
     private val main = Handler(Looper.getMainLooper())
     private val disk = Executors.newSingleThreadExecutor()
@@ -297,6 +299,7 @@ class MainActivity : ComponentActivity(), TransportListener {
             }
         }
         main.postDelayed(metrics, 1000)
+        compatibility
     }
 
     private val metrics = object : Runnable {
@@ -358,6 +361,7 @@ class MainActivity : ComponentActivity(), TransportListener {
 
     override fun onDestroy() {
         dead = true
+        compatibility.close()
         main.removeCallbacks(metrics)
         main.removeCallbacks(showPanel)
         diagnosticsWorker.shutdown()

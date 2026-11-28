@@ -171,6 +171,7 @@ internal fun Settings(app: MainActivity, theme: Theme, visible: Boolean, close: 
                                     Category.VIEW -> ScreenSettings(app, close)
                                     Category.COLORS -> AppearanceSettings(app)
                                     Category.ADVANCED -> {
+                                        Disclosure("Compatibilidad") { CompatibilitySettings(app) }
                                         Disclosure("Diagnóstico") { DiagnosticsSettings(app) }
                                         Disclosure("Información y licencias") { AboutSettings() }
                                     }

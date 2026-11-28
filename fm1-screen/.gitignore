@@ -6,3 +6,4 @@ local.properties
 *.keystore
 distribution/
 __pycache__/
+test-distribution/

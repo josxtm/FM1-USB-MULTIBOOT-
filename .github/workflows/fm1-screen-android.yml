@@ -3,9 +3,9 @@ name: FM1 SCREEN Android
 on:
   push:
     branches: [feat/fm1-screen-android]
-    paths: ['fm1-screen/**', '.github/workflows/fm1-screen-android.yml']
+    paths: ['fm1-screen/**', 'shared/compatibility/android/**', '.github/workflows/fm1-screen-android.yml']
   pull_request:
-    paths: ['fm1-screen/**', '.github/workflows/fm1-screen-android.yml']
+    paths: ['fm1-screen/**', 'shared/compatibility/android/**', '.github/workflows/fm1-screen-android.yml']
   workflow_dispatch:
 
 permissions:
@@ -43,7 +43,7 @@ jobs:
             package_sha="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$validation_run" --jq .head_sha)"
             [[ "$package_sha" =~ ^[0-9a-f]{40}$ ]]
             git fetch --no-tags --depth=1 origin "$package_sha"
-            git diff --exit-code "$package_sha" HEAD -- . ':(exclude)tests' ':(exclude,glob)**/*.md'
+            git diff --exit-code "$package_sha" HEAD -- . ../shared/compatibility/android ':(exclude)tests' ':(exclude,glob)**/*.md'
             python3 -m py_compile tests/android_smoke.py
           fi
           printf 'build=%s\nlabel=%03d\nvalidation_run=%s\n' "$build" "$build" "$validation_run" >> "$GITHUB_OUTPUT"
@@ -76,8 +76,8 @@ jobs:
         env:
           FM1_BUILD: ${{ steps.version.outputs.build }}
           FM1_LABEL: ${{ steps.version.outputs.label }}
-          PREVIOUS_BUILD: '021'
-          PREVIOUS_CERTIFICATE: 0d90f0ee699fa801adb2b6168f2518ca3e683a9e38a4c1b8f0c1f4105046eadd
+          PREVIOUS_BUILD: '028'
+          PREVIOUS_CERTIFICATE: f74fe747e42ef8bf2b871f6adefc9b744cccc7ae9d18c5fb30823edd880e830b
           FM1_KEYSTORE_BASE64: ${{ secrets.FM1_KEYSTORE_BASE64 }}
           FM1_SIGNING_ALIAS: ${{ secrets.FM1_SIGNING_ALIAS }}
           FM1_SIGNING_STORE_PASSWORD: ${{ secrets.FM1_SIGNING_STORE_PASSWORD }}
@@ -93,12 +93,15 @@ jobs:
             variant=release
             signing='owner distribution certificate'
           fi
-          ./gradlew --no-daemon ":app:assemble${variant^}"
+          ./gradlew --no-daemon ":app:assemble${variant^}" :app:assembleDebug :app:assembleDebugAndroidTest
+          mkdir -p test-distribution
+          cp app/build/outputs/apk/debug/app-debug.apk test-distribution/test-target.apk
+          cp app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk test-distribution/tests.apk
           apk="FM1-SCREEN-v1.0-comp.$FM1_LABEL.apk"
           sdktools="$ANDROID_HOME/build-tools/35.0.0"
           mkdir -p distribution
           cp "app/build/outputs/apk/$variant/app-$variant.apk" "distribution/$apk"
-          git -C .. archive --format=zip --output="$PWD/distribution/corresponding-source.zip" HEAD fm1-screen .github/workflows/fm1-screen-android.yml
+          git -C .. archive --format=zip --output="$PWD/distribution/corresponding-source.zip" HEAD fm1-screen shared/compatibility/android .github/workflows/fm1-screen-android.yml
           "$sdktools/apksigner" verify --verbose --print-certs "distribution/$apk" > distribution/apk-signature.txt
           "$sdktools/aapt" dump badging "distribution/$apk" > distribution/apk-metadata.txt
           grep -F "name='com.josxtm.fm1screen' versionCode='$FM1_BUILD' versionName='1.0'" distribution/apk-metadata.txt
@@ -139,6 +142,14 @@ jobs:
           overwrite: true
           retention-days: 30
 
+      - uses: actions/upload-artifact@v4
+        if: steps.version.outputs.validation_run == '' && github.event_name != 'pull_request'
+        with:
+          name: FM1-SCREEN-compatibility-test-fixtures
+          path: fm1-screen/test-distribution/*.apk
+          if-no-files-found: error
+          retention-days: 7
+
   visual:
     if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && (contains(github.event.head_commit.message || '', '[full-ci]') || contains(github.event.head_commit.message || '', '[visual-ci]')))
     needs: apk
@@ -159,6 +170,24 @@ jobs:
       - name: Verify the published APK digest
         working-directory: fm1-screen/distribution
         run: sha256sum -c *.apk.sha256
+      - uses: actions/download-artifact@v4
+        if: needs.apk.outputs.build == '29'
+        with:
+          name: FM1-SCREEN-compatibility-test-fixtures
+          path: fm1-screen/test-distribution
+          github-token: ${{ needs.apk.outputs.validation_run != '' && github.token || '' }}
+          run-id: ${{ needs.apk.outputs.validation_run || github.run_id }}
+      - uses: actions/download-artifact@v4
+        if: needs.apk.outputs.build == '29'
+        with:
+          name: FM1-SCREEN-v1.0-comp.028
+          path: fm1-screen/distribution/baseline
+          github-token: ${{ github.token }}
+          run-id: '46183621534'
+      - name: Verify comp.028 reference checksum
+        if: needs.apk.outputs.build == '29'
+        working-directory: fm1-screen/distribution/baseline
+        run: sha256sum -c FM1-SCREEN-v1.0-comp.028.apk.sha256
       - uses: actions/download-artifact@v4
         if: needs.apk.outputs.build == '19'
         with:
@@ -184,12 +213,23 @@ jobs:
           target: google_apis
           disable-animations: false
           emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
-          script: >-
-            python3 fm1-screen/tests/android_smoke.py
-            "fm1-screen/distribution/FM1-SCREEN-v1.0-comp.${{ needs.apk.outputs.label }}.apk"
-            fm1-screen/distribution/screenshots
-            "${{ matrix.device }}" "${{ needs.apk.outputs.build }}"
-            ${{ needs.apk.outputs.build == '19' && 'fm1-screen/distribution/baseline/FM1-SCREEN-v1.0-comp.018.apk' || '' }}
+          script: |
+            set -e
+            baseline=''
+            apk="fm1-screen/distribution/FM1-SCREEN-v1.0-comp.${{ needs.apk.outputs.label }}.apk"
+            if [[ "${{ needs.apk.outputs.build }}" == '29' ]]; then
+              apk=fm1-screen/test-distribution/test-target.apk
+              baseline=fm1-screen/distribution/baseline/FM1-SCREEN-v1.0-comp.028.apk
+              adb install "$apk"
+              adb install fm1-screen/test-distribution/tests.apk
+              adb shell am instrument -w com.josxtm.fm1screen.test/com.josxtm.fm1screen.CompatibilityInstrumentation | tee /tmp/fm1-compatibility-test.txt
+              grep -F 'FM1_COMPATIBILITY_PASS' /tmp/fm1-compatibility-test.txt
+              adb uninstall com.josxtm.fm1screen.test
+              adb uninstall com.josxtm.fm1screen
+            elif [[ "${{ needs.apk.outputs.build }}" == '19' ]]; then
+              baseline=fm1-screen/distribution/baseline/FM1-SCREEN-v1.0-comp.018.apk
+            fi
+            python3 fm1-screen/tests/android_smoke.py "$apk" fm1-screen/distribution/screenshots "${{ matrix.device }}" "${{ needs.apk.outputs.build }}" "${baseline:-}"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

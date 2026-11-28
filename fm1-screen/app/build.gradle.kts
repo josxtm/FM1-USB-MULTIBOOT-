@@ -10,7 +10,10 @@ val signingPath = providers.environmentVariable("FM1_SIGNING_PATH").orNull
 android {
     namespace = "com.josxtm.fm1screen"
     compileSdk = 35
+    sourceSets["test"].resources.srcDir(rootProject.file("../shared/compatibility/android/src/main/assets"))
+    sourceSets["main"].java.srcDir(rootProject.file("../shared/compatibility/android/src/main/java"))
     sourceSets["main"].assets.srcDir(rootProject.file("assets"))
+    sourceSets["main"].assets.srcDir(rootProject.file("../shared/compatibility/android/src/main/assets"))
     val approvedIcon = file("src/officialIcon/AndroidManifest.xml")
     if (approvedIcon.isFile) {
         sourceSets["main"].res.srcDir("src/officialIcon/res")
@@ -21,6 +24,7 @@ android {
     defaultConfig {
         applicationId = "com.josxtm.fm1screen"
         minSdk = 29
+        testInstrumentationRunner = "com.josxtm.fm1screen.CompatibilityInstrumentation"
         targetSdk = 35
         versionCode = buildNumber.get()
         versionName = "1.0"
