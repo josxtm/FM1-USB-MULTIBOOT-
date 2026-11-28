@@ -151,7 +151,7 @@ private fun Page(page: Area, app: MainActivity, capture: CaptureState, transport
                 Area.REPORTS -> ReportsPage(app, capture)
                 Area.LINEAGE -> KnowledgePage(app, KnowledgeTopic.LINEAGE)
                 Area.PROTOCOLS -> KnowledgePage(app, KnowledgeTopic.PROTOCOLS)
-                Area.COMPATIBILITY -> KnowledgePage(app, KnowledgeTopic.COMPATIBILITY)
+                Area.COMPATIBILITY -> { SharedCompatibilityPanel(app); KnowledgePage(app, KnowledgeTopic.COMPATIBILITY) }
                 Area.CONFIG -> Configuration()
                 else -> Unit
             }

@@ -15,6 +15,10 @@ android {
         versionCode = compilation.get()
         versionName = "1.0"
     }
+    sourceSets.getByName("main") {
+        java.srcDir("../../shared/compatibility/android/src/main/java")
+        assets.srcDir("../../shared/compatibility/android/src/main/assets")
+    }
     buildFeatures {
         compose = true
         buildConfig = true

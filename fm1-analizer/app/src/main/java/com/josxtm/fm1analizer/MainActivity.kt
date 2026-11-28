@@ -21,6 +21,7 @@ private enum class InputKind { FIRMWARE, CATALOG, SESSION }
 private data class PendingExport(val write: (OutputStream) -> Unit)
 
 class MainActivity : ComponentActivity() {
+    internal lateinit var compatibility: com.josxtm.fm1compatibility.CompatibilityStore
     internal lateinit var engine: CaptureEngine
     internal lateinit var transport: Transport
     private lateinit var data: File
@@ -61,6 +62,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         data = filesDir.resolve("sessions").apply { mkdirs() }
+        compatibility = com.josxtm.fm1compatibility.CompatibilityStore(this, "ANALIZER")
         engine = CaptureEngine(data)
         transport = Transport(this, engine)
         refreshSessions()
@@ -291,6 +293,7 @@ class MainActivity : ComponentActivity() {
     }
 
     override fun onDestroy() {
+        compatibility.close()
         transport.close()
         engine.close()
         work.cancel()
