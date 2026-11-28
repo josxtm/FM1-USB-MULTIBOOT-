@@ -14,3 +14,12 @@ Las pruebas JVM verifican temporizadores virtuales, caducidad de un emisor simul
 6. Sella la captura y exporta el ZIP. Anota la versión cargada, la app que tenía abierto el puerto, la hora aproximada del incidente y cualquier diferencia visible entre el LCD y Android.
 
 La latencia interna se mide desde el callback Android a la decodificación. La latencia óptica y la causa física de la congelación requieren la prueba con instrumento. Para P02, SYNC mide ráfagas de región finalizadas y no equivale al refresco físico de pantalla.
+
+## Distribución 004
+
+- Commit de la APK `8b9168cd1704a6c8f2987b29de6ec98f5cbd50b1`.
+- GitHub Actions `46191647622`, trabajo build superado. 25 pruebas JVM con 0 fallos. Lint local con 0 errores y 12 avisos. [Resultados](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46191647622/artifacts/15281777978)
+- Artefacto `15282431069`, descargado y verificado. SHA-256 de APK `294642a89a08c2f28fd6ab17bec287a7ae4a79cc338877429de8185ad9d0bcf0`. SHA-256 de ZIP `5bfbea89cf1ca1e4f5be46c6c402e980f98f5af78ce2c8287ff1185eaa3b4f63`. [Distribución](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46191647622/artifacts/15282431069)
+- Paquete `com.josxtm.fm1analizer`, versionName `1.0`, versionCode `4`, minSdk `29`, targetSdk `35`. Firma APK v2 de depuración, certificado SHA-256 `37f7a10a76825db5c5e4e154f498cb8919a208f37e6ee15db9070018052341a6`.
+
+Ambos emuladores Android 16 instalaron la misma APK 004 junto a FM1 SCREEN 027. Comprobaron inicio, RX ONLY, navegación, importación del ZIP sintético por el selector Android y reproducción Big Screen V1. El intento local por software agotó el tiempo de arranque sin KVM. Las pruebas ADB en GitHub Actions pasaron tanto en teléfono como en tablet. [Capturas teléfono](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46191647622/artifacts/15282262295) · [Capturas tablet](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46191647622/artifacts/15282257227)
