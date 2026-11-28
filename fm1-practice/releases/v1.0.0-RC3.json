@@ -1,0 +1,24 @@
+{
+  "version": "1.0.0-RC3",
+  "base": "1.0.0-RC2",
+  "archive": {
+    "name": "FM1-PRACTICE-v1.0.0-RC3.zip",
+    "bytes": 52963189,
+    "sha256": "41d32fb4fc95904f6a6064f722519dc1d807edadc2fb0792d5dd8d1ebeca770f",
+    "files": 297,
+    "preserved_byte_identical": 293,
+    "crc_verified": true
+  },
+  "new_files": [
+    "FM1-PRACTICE-v1.0.0-RC3.html",
+    "FM1-PRACTICE-PRODUCCION-v1.0.0-RC3.html",
+    "FM1-PRACTICE-UNICO-v1.0.0-RC3.html",
+    "LEEME-v1.0.0-RC3.txt"
+  ],
+  "validation": {
+    "javascript_syntax": true,
+    "browser_runtime": false,
+    "android_physical": false
+  },
+  "storage": "Manifest only; complete archive not uploaded to public repository."
+}
