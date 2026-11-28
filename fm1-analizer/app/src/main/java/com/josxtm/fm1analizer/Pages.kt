@@ -201,6 +201,7 @@ internal fun Laboratory(app: MainActivity, state: CaptureState, transport: Trans
             DiscoverySession.Stage.STREAMING -> "Flujo LCD establecido"
             DiscoverySession.Stage.RECOVERING -> "Un repintado tras falta de datos o discontinuidad"
             DiscoverySession.Stage.RECOVERED -> "Cobertura recuperada"
+            DiscoverySession.Stage.RECOVERY_LOST -> "Nueva discontinuidad · recuperación automática agotada"
             DiscoverySession.Stage.IDENTITY_TIMEOUT -> "Expiró la espera de la identidad"
             DiscoverySession.Stage.LCD_TIMEOUT -> "Expiró la espera de un cuadro completo"
             DiscoverySession.Stage.EXPIRED -> "Ventana de diagnóstico terminada"
