@@ -359,7 +359,7 @@ internal fun ReportsPage(app: MainActivity, c: CaptureState) {
 
 @Composable
 internal fun Configuration() {
-    Section("FM1 ANALIZER", "1.0 / 001") {
+    Section("FM1 ANALIZER", "${BuildConfig.VERSION_NAME} / ${BuildConfig.VERSION_CODE.toString().padStart(3, '0')}") {
         Small("Android 10+. Almacenamiento privado y acceso a archivos mediante el selector de Android.")
         Mono("16 MiB por sesión · 160 MiB para registros RAW locales")
         Mono("192 elementos de entrada · 360 eventos recientes en pantalla")

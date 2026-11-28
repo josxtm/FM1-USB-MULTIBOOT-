@@ -3,6 +3,8 @@ plugins {
     id("org.jetbrains.kotlin.android")
     id("org.jetbrains.kotlin.plugin.compose")
 }
+val compilation = providers.gradleProperty("fm1Build").orElse("1").map(String::toInt)
+
 android {
     namespace = "com.josxtm.fm1analizer"
     compileSdk = 35
@@ -10,10 +12,13 @@ android {
         applicationId = "com.josxtm.fm1analizer"
         minSdk = 29
         targetSdk = 35
-        versionCode = 1
+        versionCode = compilation.get()
         versionName = "1.0"
     }
-    buildFeatures { compose = true }
+    buildFeatures {
+        compose = true
+        buildConfig = true
+    }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17

@@ -57,6 +57,7 @@ class QueryGate {
         val data = when (request) {
             Request.INFO -> {
                 if (!approved || active(now) || probeAt?.let { now - it < 5000 } == true) return null
+                recognized = false
                 probeAt = now
                 query(0x4C, 1)
             }

@@ -6,3 +6,7 @@ dist/
 *.jks
 *.keystore
 __pycache__/
+
+.kotlin/
+__pycache__/
+dist/

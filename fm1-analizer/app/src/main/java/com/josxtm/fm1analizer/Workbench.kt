@@ -74,7 +74,7 @@ internal fun Workbench(app: MainActivity) {
                     Column(Modifier.padding(start = 9.dp).weight(1f)) {
                         Text("FM1 ANALIZER", fontSize = 17.sp, letterSpacing = 1.sp,
                             fontWeight = FontWeight.Bold, color = Ink, maxLines = 1)
-                        if (wide) Mono("v1.0 · comp.001")
+                        if (wide) Mono("v${BuildConfig.VERSION_NAME} · comp.${BuildConfig.VERSION_CODE.toString().padStart(3, '0')}")
                     }
                     StatusBadge(capture.mode, capture.mode == "RX ONLY")
                 }
