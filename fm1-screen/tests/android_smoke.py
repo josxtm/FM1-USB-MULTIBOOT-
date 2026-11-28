@@ -65,14 +65,12 @@ def tap(text: str, wait=0.28):
     time.sleep(wait)
 
 
-def reveal_and_tap(label):
-    for _ in range(4):
+def reveal(label, attempts=4):
+    for _ in range(attempts):
         tree = hierarchy()
         item = find(tree, label)
         if item is not None and bounds(item)[3] - bounds(item)[1] >= 13:
-            press(center(item))
-            time.sleep(.28)
-            return
+            return item
         if tree is None:
             continue
         scroll = next(n for n in tree.iter("node") if n.get("class") == "android.widget.ScrollView")
@@ -81,6 +79,11 @@ def reveal_and_tap(label):
         adb("shell", "input", "swipe", *map(str, (x, y2 - 45, x, y1 + 65, 280)))
         time.sleep(.25)
     raise AssertionError(f"Could not reach {label} within the drawer")
+
+
+def reveal_and_tap(label):
+    press(center(reveal(label)))
+    time.sleep(.28)
 
 
 def screen_at_size(expected_size: tuple[int, int]) -> bytes:
@@ -501,11 +504,12 @@ def verify(apk, out, device, build, original=None):
         node("Buscar firmware")
         tap("Seleccionar firmware")
         tap("SKIFF Atlatl")
-        node("LCD · Sin probar")
+        reveal("LCD · Sin probar")
         shot(out, "compatibility-catalog", landscape)
         reveal_and_tap("VALIDAR FIRMWARE")
-        reveal_and_tap("GUARDAR PRUEBA")
+        reveal("Versión exacta")
         shot(out, "compatibility-form", landscape)
+        reveal("GUARDAR PRUEBA", attempts=8)
         tap(CLOSE)
         tap(GEAR)
         open_category("Avanzado")
