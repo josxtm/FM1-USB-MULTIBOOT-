@@ -201,6 +201,13 @@ def measure(gear, close):
     return timings()
 
 
+def settle_after_measurement(close_label):
+    # Under emulator load a rapid final tap can leave the drawer open.
+    if find(hierarchy(), close_label) is not None:
+        tap(close_label)
+    node("FM-1 display")
+
+
 def wait_pixel(point, expected, message):
     deadline = time.monotonic() + 1.8
     while time.monotonic() < deadline:
@@ -403,6 +410,7 @@ def baseline(apk, out, device):
     press(close)
     time.sleep(.28)
     result = measure(gear, close)
+    settle_after_measurement(close_label)
     expect_page(2)
     if device == "phone":
         rotate(0, portrait)
@@ -489,6 +497,7 @@ def verify(apk, out, device, build, original=None):
     expect_page(1)
     tap(PAGES[2])
     now_stats = measure(gear, close)
+    settle_after_measurement(CLOSE)
     expect_page(2)
 
     (out / "validation.json").write_text(json.dumps({

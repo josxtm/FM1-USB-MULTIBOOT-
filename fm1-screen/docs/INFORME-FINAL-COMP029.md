@@ -21,7 +21,18 @@ Antes de desinstalar por un cambio de certificado, exportar las pruebas pendient
 
 ## FM1 ANALIZER
 
-El módulo admite filas ANALIZER de diez columnas y devuelve el historial SCREEN. Las ramas inspeccionadas carecen de un proyecto Android FM1 ANALIZER compilable. SCREEN presenta los hallazgos como texto en el historial de firmware. Para integrar una aplicación ANALIZER existente, usar el mismo código y recursos compartidos e instanciar `CompatibilityStore` con el origen `ANALIZER`. Su APK, manifiesto y almacenamiento tienen identidad propia.
+Se verificó `feat/fm1-analizer-android` en el commit `8b9168cd1704a6c8f2987b29de6ec98f5cbd50b1`. Su proyecto Gradle incluye `:app` y `:core`, usa Android 10 o posterior y tiene el identificador independiente `com.josxtm.fm1analizer`. El catálogo local usa `schema: 1` con 33 objetos `firmwares` y la genealogía vive en `firmware-lineage.json`. El estado de investigación y la exportación de perfiles son datos locales. [Proyecto ANALIZER](https://github.com/josxtm/FM1-USB-MULTIBOOT-/tree/8b9168cd1704a6c8f2987b29de6ec98f5cbd50b1/fm1-analizer)
+
+El formato local de ANALIZER y el contrato de Sheets son formatos distintos. El módulo compartido lee las tablas SCREEN y ANALIZER y admite el POST de diez columnas bajo `source: "ANALIZER"`. Para vincular un hallazgo, usar el ID canónico de `CATALOGO` y la versión exacta. Trece de los quince IDs de Sheets coinciden literalmente con el catálogo ANALIZER. Las dos correspondencias de nombre restantes son:
+
+| ID local en ANALIZER | ID canónico en Sheets |
+|---|---|
+| `baudgirl` | `baudgirl-va` |
+| `official` | `m-vave-oficial` |
+
+Las otras variantes de ANALIZER requieren identidad propia en el catálogo compartido para asociar pruebas. Las variantes parcheadas, como `sloop-bigscreen`, se mantienen separadas del firmware padre. SCREEN muestra las filas ANALIZER como texto en el historial y mantiene los estados LCD determinados por registros SCREEN. Las etiquetas de evidencia del catálogo local de ANALIZER no se convierten en resultados SCREEN.
+
+El APK de ANALIZER auditado todavía usa su almacenamiento y catálogo locales. Su rama y proyecto quedaron intactos durante esta integración. Probar el intercambio entre ambas apps requerirá que ANALIZER consuma el módulo compartido con el origen `ANALIZER`, conserve el contrato de UUID y utilice esos IDs al publicar. La validación de SCREEN comprueba el formato ANALIZER con una fila simulada y el GET público.
 
 ## Prueba física del propietario
 
@@ -39,5 +50,11 @@ El módulo admite filas ANALIZER de diez columnas y devuelve el historial SCREEN
 - Firma Android Debug del runner. SHA-256 `42738c0107eb2f49ac2d93fce7e2aed682a1e5bac395d7b0f1741c47afc3a0da`. Difiere de la firma del artefacto 028 comparado. Exportar datos antes de desinstalar esa instalación.
 - 56 pruebas JVM superadas, incluidas cinco pruebas nuevas del contrato y transporte. Lint local con cero errores, 33 avisos y cinco sugerencias. La lectura pública con el propio `SheetsTransport` verificó 15 firmwares, cero filas SCREEN y cero filas ANALIZER. [GitHub Actions](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46190794784)
 - El runner Android ejecuta cada línea de su entrada como un script separado. Se corrigió la etapa visual para invocar un único archivo Bash. La etapa de compilación y el APK ya funcionaban en el primer run. [Corrección](https://github.com/josxtm/FM1-USB-MULTIBOOT-/commit/6c5d20e)
+
+- Ensayo sintético Atlatl superado en 600,038 s. Verificó el raster final de 57.600 píxeles. [JUnit de estabilidad](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46190677530/artifacts/15281792427)
+- Instrumentación de Android 16 verificada en el móvil. Confirmó la persistencia SQLite tras reabrir la base, la recuperación con el mismo UUID después de un fallo simulado, la deduplicación de una copia y la lectura del secreto cifrado con Android Keystore. [Job de instrumentación](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46190794784/job/141121824893)
+- El primer recorrido visual en móvil confirmó la geometría LCD idéntica a la 028 en las tres vistas. La verificación de Compatibilidad necesitaba desplazar el panel para alcanzar el estado LCD. Se corrigió el guion y se reutilizó el mismo APK. [Corrección visual](https://github.com/josxtm/FM1-USB-MULTIBOOT-/commit/4143a30)
+
+- Tablet horizontal de 13,4 pulgadas emuladas en Android 16. Pasaron 100 ciclos, las tres vistas, PNG, MP4 y el panel de compatibilidad. La geometría LCD coincidió con la 028. El p95 de los fotogramas de interfaz al abrir y cerrar el panel fue 216,849 ms en la 028 y 117,495 ms en la 029. [Informe y capturas de tablet](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46190794784/artifacts/15281522391)
 
 Las comparaciones de emulador son sintéticas. La compatibilidad física y la latencia óptica requieren el FM1 real.
