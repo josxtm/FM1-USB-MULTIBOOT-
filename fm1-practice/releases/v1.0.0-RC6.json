@@ -1,0 +1,23 @@
+{
+  "version": "1.0.0-RC6",
+  "base": "1.0.0-RC5",
+  "archive": {
+    "bytes": 72957017,
+    "sha256": "6ece20294a6863b2fa899a2e327338294b237e5eff2f3985f7cc4859252afcb6",
+    "files": 309,
+    "preserved": 305,
+    "crc_verified": true
+  },
+  "audit": {
+    "modular_scripts_checked": 153,
+    "syntax_errors": 0,
+    "base_embedded_pages": 67,
+    "embedded_files": 63,
+    "shared_assets": 47,
+    "local_links_checked": 1874,
+    "historical_broken_links": 1,
+    "android_physical": false,
+    "audio_runtime": false
+  },
+  "storage": "Manifest only"
+}
