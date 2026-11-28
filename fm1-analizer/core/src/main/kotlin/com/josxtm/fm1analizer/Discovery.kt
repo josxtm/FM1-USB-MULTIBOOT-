@@ -5,7 +5,7 @@ package com.josxtm.fm1analizer
 class DiscoverySession {
     enum class Stage {
         IDLE, IDENTIFYING, START_PENDING, WAITING_LCD, PARTIAL, STREAMING, RECOVERING,
-        IDENTITY_TIMEOUT, LCD_TIMEOUT, RECOVERED, EXPIRED, CANCELLED, PORT_ERROR
+        IDENTITY_TIMEOUT, LCD_TIMEOUT, RECOVERED, EXPIRED, CANCELLED, PORT_ERROR, RECOVERY_LOST
     }
 
     var stage = Stage.IDLE
@@ -73,7 +73,10 @@ class DiscoverySession {
                 lcd.complete > fullAtStart -> { expectedGap = gaps; stage = Stage.RECOVERED }
                 now >= next -> stage = Stage.LCD_TIMEOUT
             }
-            Stage.RECOVERED -> if (!active) stage = Stage.EXPIRED
+            Stage.RECOVERED -> when {
+                !active -> stage = Stage.EXPIRED
+                gaps > expectedGap -> stage = Stage.RECOVERY_LOST
+            }
             else -> Unit
         }
         return null
@@ -93,6 +96,7 @@ enum class Finding(val label: String) {
     INCOMPLETE("Framebuffer incompleto"),
     DISCONTINUITY("Discontinuidad registrada"),
     RESTORED("Se recuperó la cobertura LCD"),
+    RECOVERY_LOST("Nueva discontinuidad tras la recuperación; no se repetirá la solicitud automáticamente"),
     FRAME_OBSERVED("Cuadro LCD reconstruido"),
 }
 
@@ -121,6 +125,7 @@ fun findings(
         if (gaps > 0 || lcd.sequenceMissing > 0) add(Finding.DISCONTINUITY)
         if (lcd.wire != null && lcd.coverage < 57_600) add(Finding.INCOMPLETE)
         if (stage == DiscoverySession.Stage.RECOVERED) add(Finding.RESTORED)
+        if (stage == DiscoverySession.Stage.RECOVERY_LOST) add(Finding.RECOVERY_LOST)
         if (lcd.coverage == 57_600) add(Finding.FRAME_OBSERVED)
     }
 }
