@@ -1,0 +1,17 @@
+{
+  "version": "1.0.0-RC5",
+  "base": "1.0.0-RC4",
+  "archive": {
+    "bytes": 65731589,
+    "sha256": "5c40b8fc927030edfc38a52dbf181ae43dc4ddd6cc6a8ccf4a9d6b2cdf4117e8",
+    "files": 305,
+    "preserved": 301,
+    "crc_verified": true
+  },
+  "validation": {
+    "chromium_offline_set_content": "home, course checkbox, genre filter, studio; no page errors",
+    "file_url": "blocked by administrator",
+    "android_physical": false
+  },
+  "storage": "Manifest only"
+}
