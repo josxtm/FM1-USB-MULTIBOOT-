@@ -131,10 +131,10 @@
       "id": "ghoulbox",
       "name": "Ghoulbox",
       "version": "2.4.1",
-      "family": "Felucca por verificar",
-      "evidence": "INVESTIGADO",
-      "source": "https://github.com/jasonpersinger/ghoulbox-fm1-dungeon-synth/tree/3b61f24384bcbe32b95c49c8e898c6a56ad92758",
-      "limits": "Variante V1 de terceros. Compatibilidad del editor debe probarse por mensajes.",
+      "family": "Felucca",
+      "evidence": "DOCUMENTADO",
+      "source": "https://github.com/jasonpersinger/ghoulbox-fm1-dungeon-synth/blob/3b61f24384bcbe32b95c49c8e898c6a56ad92758/firmware/src/editor.c#L457-L468",
+      "limits": "Comparte cabecera INFO; devuelve FELUCCA con sufijo GB. La edición completa y el LCD original requieren prueba.",
       "reviewed": "2026-11-28"
     },
     {
@@ -252,10 +252,10 @@
       "id": "jiant",
       "name": "JIANT FM",
       "version": "V10.8.48",
-      "family": "Felucca por verificar",
-      "evidence": "INVESTIGADO",
-      "source": "https://github.com/juanjiant-bit/JIANT/tree/45944befcce8b8c8147f275f4d0c697510c09e7d",
-      "limits": "Variante V1 separada. Un núcleo FM1VST no valida el editor físico.",
+      "family": "Felucca",
+      "evidence": "DOCUMENTADO",
+      "source": "https://github.com/juanjiant-bit/JIANT/blob/45944befcce8b8c8147f275f4d0c697510c09e7d/firmware/src/editor.c#L435-L446",
+      "limits": "Comparte cabecera INFO y devuelve identidad JIANT. El secuenciador tiene aportes de Sloop. LCD original pendiente.",
       "reviewed": "2026-11-28"
     },
     {
@@ -282,10 +282,10 @@
       "id": "dark",
       "name": "DARK-1",
       "version": "1.0.7",
-      "family": "desconocida",
-      "evidence": "INVESTIGADO",
-      "source": "https://github.com/sparky480v/Dark-1/tree/518372aca446b5570390307d51add77a340e48f1",
-      "limits": "Publicación parcheada identificada; el original requiere prueba propia.",
+      "family": "rama PERF/HYP/AMB",
+      "evidence": "DOCUMENTADO",
+      "source": "https://github.com/sparky480v/Dark-1/blob/518372aca446b5570390307d51add77a340e48f1/README.md#L13-L27",
+      "limits": "DARK-1 acredita PERF-1, HYP-1, AMB-1 y la plataforma Felucca. El LCD V1 corresponde a un parche separado.",
       "reviewed": "2026-11-28"
     },
     {

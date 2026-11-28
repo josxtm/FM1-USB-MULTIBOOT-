@@ -5,4 +5,4 @@
 3. Comparar las variantes originales y Big Screen de Sloop, Skiff y Felucca con el nombre de paquete, SHA-256 y evidencia de cada release. Realizar cambios de firmware únicamente por intervención manual del propietario.
 4. Confirmar telemetría de fm1-base con un firmware, revisión y captura concretos. Separar las observaciones del panel físico de mensajes producidos por el secuenciador.
 5. Implementar un adaptador opcional de sincronización de Sheets si se autoriza después. El CSV offline existe. No hay cuenta ni token requerido por el módulo.
-6. Verificar capacidades LCD nativas de Hybrid Piano y Baud Girl VA y el editor físico de GHOULBOX y JIANT. La coincidencia de cabecera o descriptor solo genera una hipótesis.
+6. Verificar capacidades LCD nativas de Hybrid Piano y Baud Girl VA y el comportamiento físico del editor de GHOULBOX y JIANT tras confirmar el INFO en código. La coincidencia de cabecera o descriptor solo genera una hipótesis.

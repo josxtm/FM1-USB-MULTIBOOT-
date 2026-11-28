@@ -98,20 +98,20 @@
     {
       "id": "ghoulbox",
       "name": "Ghoulbox",
-      "parent": null,
-      "relation": null,
-      "codeFamily": "Felucca por verificar",
-      "status": "PENDIENTE",
-      "url": "https://github.com/jasonpersinger/ghoulbox-fm1-dungeon-synth/tree/3b61f24384bcbe32b95c49c8e898c6a56ad92758"
+      "parent": "felucca",
+      "relation": "fork",
+      "codeFamily": "Felucca",
+      "status": "DOCUMENTADO",
+      "url": "https://github.com/jasonpersinger/ghoulbox-fm1-dungeon-synth/blob/3b61f24384bcbe32b95c49c8e898c6a56ad92758/README.md#L5-L7"
     },
     {
       "id": "jiant",
       "name": "JIANT FM",
-      "parent": null,
-      "relation": null,
-      "codeFamily": "Felucca por verificar",
-      "status": "PENDIENTE",
-      "url": "https://github.com/juanjiant-bit/JIANT/tree/45944befcce8b8c8147f275f4d0c697510c09e7d"
+      "parent": "felucca",
+      "relation": "fork",
+      "codeFamily": "Felucca",
+      "status": "DOCUMENTADO",
+      "url": "https://github.com/juanjiant-bit/JIANT/blob/45944befcce8b8c8147f275f4d0c697510c09e7d/README.md#L12-L16"
     },
     {
       "id": "amb",
@@ -134,11 +134,11 @@
     {
       "id": "dark",
       "name": "DARK-1",
-      "parent": null,
-      "relation": null,
-      "codeFamily": "desconocida",
-      "status": "PENDIENTE",
-      "url": "https://github.com/sparky480v/Dark-1/tree/518372aca446b5570390307d51add77a340e48f1"
+      "parent": "perf1",
+      "relation": "modificación",
+      "codeFamily": "rama PERF/HYP/AMB",
+      "status": "DOCUMENTADO",
+      "url": "https://github.com/sparky480v/Dark-1/blob/518372aca446b5570390307d51add77a340e48f1/README.md#L13-L27"
     },
     {
       "id": "nachtfahrt",
@@ -184,6 +184,27 @@
       "codeFamily": "desconocida",
       "status": "PENDIENTE",
       "url": "https://github.com/aroum/fm1-custom-fw/blob/b4ef642f650fadfc358bb252bfc9bfd99befae40/README.md#L180"
+    },
+    {
+      "id": "perf1",
+      "name": "PERF-1",
+      "parent": "hyp1",
+      "alsoBasedOn": [
+        "amb"
+      ],
+      "relation": "fork atribuido por DARK-1",
+      "codeFamily": "rama PERF/HYP/AMB",
+      "status": "DOCUMENTADO",
+      "url": "https://github.com/sparky480v/Dark-1/blob/518372aca446b5570390307d51add77a340e48f1/README.md#L13-L27"
+    },
+    {
+      "id": "hyp1",
+      "name": "HYP-1",
+      "parent": null,
+      "relation": null,
+      "codeFamily": "rama PERF/HYP/AMB",
+      "status": "PENDIENTE",
+      "url": "https://github.com/RustyPawz/fm1-HYP1"
     }
   ]
 }
