@@ -1,4 +1,4 @@
-name: FM1 Practice Knowledge
+name: FM1 Knowledge Synchronizer
 on:
   workflow_dispatch:
   push:
@@ -10,16 +10,18 @@ on:
 permissions:
   contents: read
 jobs:
-  validate-and-build:
+  validate-build-audit:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Build knowledge package
+      - name: Build separate product indexes and conflict report
         run: python3 fm1-practice/knowledge-base/build.py --out dist --version "0.1.${{ github.run_number }}-r${{ github.run_attempt }}"
-      - name: Verify ZIP
+      - name: Audit routing, indexes and integration status
+        run: python3 fm1-practice/knowledge-base/sync_audit.py --out dist
+      - name: Verify distributable ZIP
         run: python3 -m zipfile -t dist/FM1-PRACTICE-KNOWLEDGE-*.zip
       - uses: actions/upload-artifact@v4
         with:
