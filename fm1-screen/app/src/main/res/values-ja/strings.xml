@@ -50,4 +50,23 @@
     <string name="page_repository">リポジトリ</string>
     <string name="page_licenses">ライセンス</string>
     <string name="page_credits">クレジット</string>
+    <string name="appearance_saved">保存済みテーマ</string>
+    <string name="appearance_custom">カスタム配色</string>
+    <string name="appearance_reset_color">色をリセット</string>
+    <string name="appearance_accept">適用</string>
+    <string name="appearance_cancel">キャンセル</string>
+    <string name="appearance_samples">色見本</string>
+    <string name="appearance_contrast">一部のラベルのコントラストが低い</string>
+    <string name="appearance_import">テーマをインポート</string>
+    <string name="appearance_export">テーマをエクスポート</string>
+    <string name="appearance_reset">テーマをリセット</string>
+    <string name="appearance_undo">元に戻す</string>
+    <string name="appearance_manage">テーマ管理</string>
+    <string name="appearance_name">テーマ名</string>
+    <string name="appearance_save">テーマを保存</string>
+    <string name="appearance_rename">名前を変更</string>
+    <string name="appearance_duplicate">複製</string>
+    <string name="appearance_delete">削除</string>
+    <string name="appearance_delete_theme">テーマを削除</string>
+    <string name="appearance_hue">色相</string>
 </resources>
