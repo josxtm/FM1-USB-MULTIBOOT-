@@ -16,3 +16,5 @@ El validador ejecutable en `cho/coordinator.py` controla los registros al constr
 Los eventos admiten `located`, `documented`, `source_inspected`, `hypothesis`, `prepared`, `integrated`, `software_test`, `physical_external` y `physical_own`. Los eventos de documentación, código, hipótesis y pruebas requieren al menos una evidencia de su clase. Para `integrated`, la referencia debe apuntar al cambio que incorpora la integración.
 
 El historial comienza en `pending`. Las transiciones admitidas se definen en `TRANSITIONS` y cada fecha debe ser posterior a la anterior. Para publicar una respuesta antes de su revisión, se puede conservar el estado actual de la solicitud. `answered`, `validated` y `closed` requieren una respuesta registrada.
+
+Las tareas originadas en CHOA pueden incluir `finding_id`. Este identificador compartido es único entre tareas. Las propuestas de CHOCOR se publican en `choa-chocor-handoff.json`; para registrarlas, añade la tarea revisada por PR.

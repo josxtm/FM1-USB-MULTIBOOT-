@@ -9,3 +9,11 @@
 7. Para incorporar un proyecto, registra primero su identidad en main. Actualiza el SHA de inventario y configura sus capacidades, módulos y destino en una PR revisable.
 
 Consulta los campos y ejemplos en [coordination](coordination/schemas/README.md).
+
+## Intercambio entre CHOA y CHOCOR
+
+CHOA es el rol de auditoría. CHOCOR es el rol de coordinación de CHO v2. En un hilo nuevo, pide a CHOA revisar un módulo y citar el commit. Pide a CHOCOR consultar `choa-chocor-handoff.json` en el artefacto de esa ejecución.
+
+CHOA registra conflictos, registros sin destino y módulos con dependencias bloqueadas. CHOCOR propone una tarea cuando hay una sola solicitud activa para el módulo. Si hay varias o falta una solicitud, el informe conserva el hallazgo y las coincidencias para revisión. Los identificadores de hallazgo se calculan a partir de su identidad y se conservan al cambiar el commit o las evidencias.
+
+Para aceptar una propuesta, revisa el proyecto y la solicitud y copia el objeto de `task_proposals` a `coordination/tasks/<task_id>.json` mediante una PR. El campo `finding_id` vincula la tarea al hallazgo y es único entre tareas. Si el hallazgo ya tiene tarea, el siguiente informe la vincula. Si el hallazgo desaparece, muestra `observed: false` y conserva el estado registrado de la tarea para revisión. Los agentes intercambian datos mediante los informes y las PR de GitHub.

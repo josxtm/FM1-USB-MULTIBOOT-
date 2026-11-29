@@ -133,11 +133,17 @@ def audit_coordination(root, projects, modules, batches):
         require(identity not in identities, f"Evento semánticamente duplicado: {key}")
         identities.add(identity)
         by_project[owner].append(row)
+    task_findings = set()
     for key, row in tasks.items():
         require(identifier(row.get("request_id")) and row["request_id"] in requests
                 and project(row.get("project")) and istext(row.get("objective"))
                 and choice(row.get("status"), {"pending", "in_progress", "blocked", "done", "cancelled"}),
                 f"Tarea inválida: {key}")
+        if "finding_id" in row:
+            finding = row["finding_id"]
+            require(identifier(finding) and finding.startswith("choa-")
+                    and finding not in task_findings, f"Hallazgo de tarea inválido o duplicado: {key}")
+            task_findings.add(finding)
     similar = defaultdict(list)
     for key, row in requests.items():
         similar[row["module"]].append(key)
