@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "version": "0.7.0",
+  "date": "2026-11-29",
+  "quality": "research",
+  "limitations": "Ejercicios originales basados en documentación primaria leída en etiquetas de versión el 2026-11-29. Sin ejecución en emulador ni hardware. No certifica compatibilidad física.",
+  "tutorials": {
+    "CoralFlower": {
+      "ver": "0.7.1",
+      "typ": "Documentación primaria del desarrollador, etiqueta de versión",
+      "src": "https://github.com/FicusFicusov/CoralFlower/blob/v0.7.1/README.md",
+      "goal": "Comparar tríadas y notas individuales en Top Lock",
+      "steps": [
+        "En el emulador o firmware ya instalado, comprueba que el diseño Top y Lock estén activos.",
+        "Toca una tecla superior de tipo mayor y alterna dos fundamentales de la fila inferior.",
+        "Cambia el tipo a sus2 y repite las mismas fundamentales.",
+        "Selecciona Off y repite las notas inferiores para comparar."
+      ],
+      "result": "La fundamental se conserva mientras cambia la estructura armónica; Off permite notas individuales.",
+      "warning": "No instalar ni guardar sobre otro firmware para este ejercicio. Emulador anunciado, no ejecutado.",
+      "module": "firmware.tutorials",
+      "targets": [
+        "practice"
+      ],
+      "verification_status": "confirmed",
+      "evidence": [
+        {
+          "kind": "documentation",
+          "reference": "https://github.com/FicusFicusov/CoralFlower/blob/v0.7.1/README.md",
+          "section": "What it does: Notes or chords; Two layouts"
+        }
+      ],
+      "integration_status": {
+        "practice": "pending"
+      }
+    },
+    "FRASIL": {
+      "ver": "3.4.1",
+      "typ": "Documentación primaria del desarrollador, etiqueta de versión",
+      "src": "https://github.com/styvesgoupil/frasil/blob/v3.4.1/README.md",
+      "goal": "Construir un fondo drone y contrastar brillo con altura",
+      "steps": [
+        "Selecciona DRONE mediante SELECT (A).",
+        "Toca una tecla y suéltala para mantener el drone con LATCH activo.",
+        "Gira ALGORITHM (C) moderadamente y escucha la variación de TIMBRE sin cambiar la nota.",
+        "Selecciona LEAD mediante SELECT y toca una melodía breve soltando cada tecla.",
+        "Regresa a DRONE y toca la tecla sostenida para apagarla."
+      ],
+      "result": "El fondo permanece mientras las notas LEAD son momentáneas; el timbre del drone cambia sin transponerlo.",
+      "warning": "Usa volumen moderado y no guardes escenas sobre datos de otro firmware; el autor advierte de áreas flash compartidas. No probado físicamente.",
+      "module": "firmware.tutorials",
+      "targets": [
+        "practice"
+      ],
+      "verification_status": "confirmed",
+      "evidence": [
+        {
+          "kind": "documentation",
+          "reference": "https://github.com/styvesgoupil/frasil/blob/v3.4.1/README.md",
+          "section": "Playing; The sound; Where your scenes are kept"
+        }
+      ],
+      "integration_status": {
+        "practice": "pending"
+      }
+    },
+    "ChoralRoot": {
+      "ver": "0.46",
+      "typ": "Documentación primaria del desarrollador, etiqueta de versión",
+      "src": "https://github.com/Quixotic7/ChoralRootFM1/blob/v0.46/docs/MANUAL.md",
+      "goal": "Comparar acordes mayores y menores con LOCK y voicing",
+      "steps": [
+        "Comprueba el diseño de teclas FM-1, no Classic, y desactiva LOCK si está activo.",
+        "Mantén A#3 (MAJ) y toca C4; observa el acorde.",
+        "Suelta y mantén G#3 (MIN), toca C4 y compara la tercera.",
+        "Activa LOCK con LFO y selecciona MIN; alterna C4 y E4 sin mantener el selector de acorde.",
+        "Con un acorde sonando, gira KNOB 1 un paso para comparar la inversión."
+      ],
+      "result": "Se conserva el tipo menor al alternar raíces con LOCK; el voicing redistribuye las notas por octavas.",
+      "warning": "No usar los controles de instalación o borrado; el ejercicio presupone el layout FM-1. Sin prueba física ni emulación ejecutada.",
+      "module": "firmware.tutorials",
+      "targets": [
+        "practice"
+      ],
+      "verification_status": "confirmed",
+      "evidence": [
+        {
+          "kind": "documentation",
+          "reference": "https://github.com/Quixotic7/ChoralRootFM1/blob/v0.46/docs/MANUAL.md",
+          "section": "2. The first five minutes; 4. Chords"
+        }
+      ],
+      "integration_status": {
+        "practice": "pending"
+      }
+    }
+  },
+  "catalogue": [],
+  "extra_leads": []
+}
