@@ -4,22 +4,27 @@
   "project": "MWAVE-FM1",
   "module": "firmware.tutorials",
   "status": "in_progress",
-  "stage": "PR #58 fusionado",
-  "updated_at": "2026-11-29T17:07:33.282Z",
-  "last_order_summary": "Validar y fusionar PR #58.",
-  "summary": "KARMA y sloopDX integrados en docs/fm1-practice tras CI favorable. Sin pruebas propias físicas ni emuladas.",
+  "stage": "Lote v0.13.0 publicado",
+  "updated_at": "2026-11-29T17:09:12Z",
+  "last_order_summary": "Validar artefacto PR 58 e investigar tres firmwares pendientes.",
+  "summary": "Knowledge v2.1.66-r1 generado con CI favorable. PR #59 abierto con tres ejercicios documentales originales.",
   "evidence": [
-    "PR #58 fusionado: a947609a1514ff6ad74aeb0326b4c8cd64ba6979",
-    "test y validate-build-audit: success"
+    "PR #58 workflows posteriores success",
+    "PR #59 commit 13fb5f579352a23a6e60013b22a3d100a99889be"
   ],
   "blockers": [
-    "Matriz vigente no inspeccionada"
+    "Matriz vigente no inspeccionada",
+    "CI PR #59 pendiente"
   ],
-  "next_step": "Verificar workflows posteriores a la fusión y recuperar matriz vigente.",
+  "next_step": "Validar PR #59 y recuperar matriz.",
   "links": [
     {
-      "label": "PR #58",
-      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/58"
+      "label": "PR #59",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/59"
+    },
+    {
+      "label": "Knowledge v2.1.66-r1",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46287814138/artifacts/15321410193"
     }
   ],
   "progress": {
