@@ -11,15 +11,15 @@ class PipelineTests(unittest.TestCase):
         b={'pages':{manual:enc(old),'keep.html':enc('immutable'),legacy:enc('older KB stays')},'files':{'a':{'b64':'YQ=='}},'shared':{'key':'value'}}
         t='<script id="bundle" type="application/json">'+json.dumps(b)+'</script><script>const names={\''+manual+'\':\'Manual\'};</script>'
         d={'schema':1,'tutorials':[{'firmware':'Example','goal':'First loop','steps':['Play a note.'],'src':'https://example.com/manual','typ':'Manual','ver':'1','warning':'Trial only'}]}
-        return t,d,b,manual,legacy
+        return t,d,b,manual
 
     def test_integrate_and_reapply(self):
-        t,d,b,m,legacy=self.fixture();patched,r=integrate(t,d,'1.0-KB');new=json.loads(BUNDLE.search(patched).group(2));page=PAGE+'-v1.0-KB.html'
+        t,d,b,m=self.fixture();legacy='FM1-PRACTICE-KNOWLEDGE-BASE.html';patched,r=integrate(t,d,'1.0-KB');new=json.loads(BUNDLE.search(patched).group(2));page=PAGE+'-v1.0-KB.html'
         self.assertEqual(r['links'],1);self.assertEqual(new['pages']['keep.html'],b['pages']['keep.html']);self.assertEqual(new['pages'][legacy],b['pages'][legacy]);self.assertEqual(new['files'],b['files']);self.assertEqual(new['shared'],b['shared']);self.assertIn('Keep old text.',dec(new['pages'][m]));self.assertIn(page+'#'+anchor('Example'),dec(new['pages'][m]));self.assertIn('First loop',dec(new['pages'][page]))
         again,r2=integrate(patched,d,'1.0-KB');self.assertEqual(patched,again);self.assertEqual(r2['links'],1)
 
     def test_dynamic_navigation_and_manual_detection(self):
-        t,d,b,m,legacy=self.fixture();t=t.replace('<script>const names={\''+m+'\':\'Manual\'};</script>','<script>const path=(name)=>\'FM1-PRACTICE-\'+name+\'.html\';const links={manual:path(\'TUTORIALES-test\')};Object.keys(B.pages)</script>')
+        t,d,b,m=self.fixture();legacy='FM1-PRACTICE-KNOWLEDGE-BASE.html';t=t.replace('<script>const names={\''+m+'\':\'Manual\'};</script>','<script>const path=(name)=>\'FM1-PRACTICE-\'+name+\'.html\';const links={manual:path(\'TUTORIALES-test\')};Object.keys(B.pages)</script>')
         patched,r=integrate(t,d,'1.1-KB');new=json.loads(BUNDLE.search(patched).group(2));page=PAGE+'-v1.1-KB.html'
         self.assertEqual(r['manual_page'],m);self.assertEqual(r['links'],1);self.assertIn(page+'#'+anchor('Example'),dec(new['pages'][m]));self.assertEqual(new['pages'][legacy],b['pages'][legacy])
 
