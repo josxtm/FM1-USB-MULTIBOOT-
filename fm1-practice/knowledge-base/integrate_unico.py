@@ -8,7 +8,7 @@ from urllib.parse import urlparse
 BUNDLE=re.compile(r'(<script\b[^>]*\bid\s*=\s*["\']bundle["\'][^>]*>)(.*?)(</script\s*>)',re.I|re.S)
 REGISTRY=re.compile(r'(\b(?:const|let|var)\s+names\s*=\s*\{)(.*?)(\}\s*;)',re.S)
 ARTICLE=re.compile(r'(<article\b[^>]*\bdata-fw\s*=\s*["\']\d+["\'][^>]*>\s*<div\b[^>]*>\s*<h2\b[^>]*>)(.*?)(</h2>)',re.I|re.S)
-PAGE='FM1-PRACTICE-KNOWLEDGE-BASE.html'; MARKER='data-fm1-kb-link'; TITLE='Base de conocimiento / tutoriales'
+PAGE='FM1-PRACTICE-KNOWLEDGE-BASE'; MARKER='data-fm1-kb-link'; TITLE='Base de conocimiento / tutoriales'
 def sha(b):return hashlib.sha256(b).hexdigest()
 def enc(s):return base64.b64encode(gzip.compress(s.encode('utf-8'),mtime=0)).decode('ascii')
 def dec(s):return gzip.decompress(base64.b64decode(s,validate=True)).decode('utf-8')
@@ -64,14 +64,25 @@ def module(index,version):
 
 def integrate(text,index,version,manual=None):
     m=BUNDLE.search(text);r=REGISTRY.search(text)
-    if not m or not r:raise ValueError('Unsupported UNICO format: bundle or names registry not found; do not modify master')
+    if not m:raise ValueError('Unsupported UNICO format: bundle not found; do not modify master')
+    if not r and 'Object.keys(B.pages)' not in text:raise ValueError('Unsupported UNICO navigation: no names registry or dynamic pages menu')
     data=json.loads(m.group(2));pages=data.get('pages')
     if not isinstance(pages,dict) or not pages:raise ValueError('missing compressed pages')
+    page=PAGE+'-v'+version+'.html'
     original=dict(pages); g=groups(index); mod=module(index,version)
-    if not manual:
+    if page in pages and dec(pages[page])!=mod:raise ValueError('versioned knowledge page already exists and differs; do not overwrite it')
+    if not manual and r:
         matches=re.findall(r'["\'](FM1-PRACTICE-TUTORIALES-[^"\']+\.html)["\']\s*:',r.group(2))
         if len(matches)==1:manual=matches[0]
         elif len(matches)>1:raise ValueError('multiple active manual pages; pass --manual after inspection')
+    if not manual and not r:
+        # The compact UNICO shell names its active tutorial page in links.manual.
+        matches=re.findall(r'\bmanual\s*:\s*path\(\s*["\']([^"\']+)["\']\s*\)',text)
+        candidates=['FM1-PRACTICE-'+name+'.html' for name in dict.fromkeys(matches)]
+        candidates=[name for name in candidates if name in pages]
+        if len(candidates)==1:manual=candidates[0]
+        elif len(candidates)>1:raise ValueError('multiple active tutorial pages; pass --manual with the exact embedded page')
+        else:raise ValueError('dynamic UNICO manual not identified; pass --manual with the exact embedded page')
     if manual and manual not in pages:raise ValueError('active manual page not in bundle')
     linked=[]; added=0
     if manual:
@@ -83,25 +94,27 @@ def integrate(text,index,version,manual=None):
             name=plain(a.group(2));k=norm(name)
             if k not in g:return a.group(0)
             linked.append(name);added+=1
-            return a.group(0)+'<p '+MARKER+'="1"><a href="'+PAGE+'#'+anchor(g[k]['name'])+'">Base de conocimiento · '+str(len(g[k]['tutorials']))+' tutorial(es) y fuentes ↗</a></p>'
+            return a.group(0)+'<p '+MARKER+'="1"><a href="'+page+'#'+anchor(g[k]['name'])+'">Base de conocimiento · '+str(len(g[k]['tutorials']))+' tutorial(es) y fuentes ↗</a></p>'
         patched=ARTICLE.sub(patch,baseline)
         if patched!=t:pages[manual]=enc(patched)
         if re.sub(r'<p\b[^>]*\bdata-fm1-kb-link="1"[^>]*>.*?</p>','',patched,flags=re.S)!=baseline:raise AssertionError('manual preservation failed')
-    pages[PAGE]=enc(mod)
+    pages[page]=enc(mod)
     # update dropdown registry only; keep navigation and all legacy data untouched
-    reg=r.group(2)
-    if not re.search(r'["\']'+re.escape(PAGE)+r'["\']\s*:',reg):
-        reg=reg.rstrip();reg+=('' if not reg or reg.endswith(',') else ',')+json.dumps(PAGE)+':'+json.dumps(TITLE,ensure_ascii=False)
-    changed=text[:r.start(2)]+reg+text[r.end(2):]
+    changed=text
+    if r:
+        reg=r.group(2)
+        if not re.search(r'["\']'+re.escape(page)+r'["\']\s*:',reg):
+            reg=reg.rstrip();reg+=('' if not reg or reg.endswith(',') else ',')+json.dumps(page)+':'+json.dumps(TITLE,ensure_ascii=False)
+        changed=text[:r.start(2)]+reg+text[r.end(2):]
     m2=BUNDLE.search(changed);changed=changed[:m2.start(2)]+json.dumps(data,ensure_ascii=False,separators=(',',':'))+changed[m2.end(2):]
-    result=json.loads(BUNDLE.search(changed).group(2)); assert result['pages'][PAGE]==pages[PAGE]
-    unchanged=[n for n,p in original.items() if n not in (manual,PAGE) and result['pages'].get(n)==p]
-    expected=[n for n in original if n not in (manual,PAGE)]
+    result=json.loads(BUNDLE.search(changed).group(2)); assert result['pages'][page]==pages[page]
+    unchanged=[n for n,p in original.items() if n!=manual and result['pages'].get(n)==p]
+    expected=[n for n in original if n!=manual]
     if len(unchanged)!=len(expected):raise AssertionError('legacy embedded pages changed')
     for k,v in data.items():
         if k!='pages' and result[k]!=v:raise AssertionError('legacy assets changed')
-    if dec(result['pages'][PAGE])!=mod:raise AssertionError('module decode failed')
-    return changed,{'manual_page':manual,'links':added,'linked_firmwares':sorted(linked),'unmatched_firmwares':sorted(v['name'] for k,v in g.items() if k not in {norm(n) for n in linked}),'tutorials':len(index['tutorials']),'unchanged_embedded_pages':len(unchanged),'shared_assets':len(data.get('shared',{})),'embedded_files':len(data.get('files',{})),'integration_mode':'new offline module with per-firmware links; no overwrite of existing manual steps'}
+    if dec(result['pages'][page])!=mod:raise AssertionError('module decode failed')
+    return changed,{'manual_page':manual,'links':added,'linked_firmwares':sorted(linked),'unmatched_firmwares':sorted(v['name'] for k,v in g.items() if k not in {norm(n) for n in linked}),'tutorials':len(index['tutorials']),'unchanged_embedded_pages':len(unchanged),'shared_assets':len(data.get('shared',{})),'embedded_files':len(data.get('files',{})),'integration_mode':'new offline module with exact-name per-firmware links; no overwrite of existing manual steps'}
 def main():
     p=argparse.ArgumentParser();p.add_argument('--master',required=True,type=Path);p.add_argument('--index',required=True,type=Path);p.add_argument('--out',required=True,type=Path);p.add_argument('--version',required=True);p.add_argument('--entry');p.add_argument('--manual');a=p.parse_args()
     if not re.fullmatch(r'[0-9A-Za-z][0-9A-Za-z._-]{0,63}',a.version):raise ValueError('invalid version')
@@ -125,3 +138,4 @@ def main():
         if z.testzip() is not None:raise AssertionError('ZIP CRC failure')
     print(json.dumps(report,ensure_ascii=False))
 if __name__=='__main__':main()
+
