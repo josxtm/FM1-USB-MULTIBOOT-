@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "routes": [
+    {
+      "batch": "2026-11-29-manuales-v0.3.0-original.json",
+      "section": "tutorials",
+      "targets": [
+        "practice"
+      ],
+      "rationale": "Guías y pasos didácticos de uso de firmware; destino formativo PRACTICE. No son resultados analíticos ni pruebas del ANALIZER."
+    },
+    {
+      "batch": "2026-11-29-manuales-v0.3.0-original.json",
+      "section": "catalogue",
+      "targets": [
+        "practice"
+      ],
+      "rationale": "Fichas de firmware incluidas en el lote de manuales PRACTICE; se documentan como material de consulta, sin compatibilidad funcional demostrada con ANALIZER."
+    },
+    {
+      "batch": "2026-11-29-manuales-v0.3.0-original.json",
+      "section": "extra_leads",
+      "targets": [
+        "practice"
+      ],
+      "rationale": "Referencias para localizar documentación y preparar guías de PRACTICE; no contienen resultados de análisis del ANALIZER."
+    },
+    {
+      "batch": "2026-11-29-manuales-v0.3.0-seed.json",
+      "section": "tutorials",
+      "targets": [
+        "practice"
+      ],
+      "rationale": "Semilla histórica de guías didácticas de firmware PRACTICE; conserva el destino formativo explícito aunque algunas filas se consoliden con el lote original."
+    },
+    {
+      "batch": "2026-11-29-manuales-v0.3.0-seed.json",
+      "section": "catalogue",
+      "targets": [
+        "practice"
+      ],
+      "rationale": "Semilla histórica del catálogo documental PRACTICE; no se presupone que sus fichas sean consumibles por ANALIZER."
+    },
+    {
+      "batch": "2026-11-29-manuales-v0.3.0-seed.json",
+      "section": "extra_leads",
+      "targets": [
+        "practice"
+      ],
+      "rationale": "Pistas de documentación para completar guías de PRACTICE, pendientes de verificación de sus fuentes primarias."
+    },
+    {
+      "batch": "2026-11-29-prioridades-v0.4.0.json",
+      "section": "tutorials",
+      "targets": [
+        "practice"
+      ],
+      "rationale": "Tutoriales de prioridad de firmware: contenido de aprendizaje y práctica."
+    },
+    {
+      "batch": "2026-11-29-prioridades-v0.4.0.json",
+      "section": "catalogue",
+      "targets": [
+        "practice"
+      ],
+      "rationale": "Fichas y referencias de firmware del lote de investigación para PRACTICE; no expresan hallazgos analíticos."
+    },
+    {
+      "batch": "2026-11-29-prioridades-v0.5.0.json",
+      "section": "tutorials",
+      "targets": [
+        "practice"
+      ],
+      "rationale": "Tutoriales de firmware del lote de prioridades, preparados como material de aprendizaje."
+    },
+    {
+      "batch": "2026-11-29-prioridades-v0.5.0.json",
+      "section": "extra_leads",
+      "targets": [
+        "practice"
+      ],
+      "rationale": "Referencias y pistas de manuales para completar documentación PRACTICE; mantienen su nivel de verificación original."
+    },
+    {
+      "batch": "2026-11-29-prioridades-v0.6.0.json",
+      "section": "tutorials",
+      "targets": [
+        "practice"
+      ],
+      "rationale": "Tutoriales de firmware del lote de prioridades, preparados como material de aprendizaje."
+    },
+    {
+      "batch": "2026-11-29-prioridades-v0.6.0.json",
+      "section": "catalogue",
+      "targets": [
+        "practice"
+      ],
+      "rationale": "Fichas documentales de firmware incorporadas a la biblioteca de PRACTICE."
+    }
+  ]
+}
