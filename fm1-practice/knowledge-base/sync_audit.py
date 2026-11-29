@@ -13,6 +13,7 @@ from cho.registry import (
     validate_inventory,
 )
 from cho.handoff import build_handoff, publish_handoff
+from cho.integrations import integrated_claims, verify_integrations
 from cho.reporter import project_state, write_json, write_markdown
 from cho.router import SECTIONS, app_index, destinations
 
@@ -20,8 +21,9 @@ from cho.router import SECTIONS, app_index, destinations
 def build_inputs():
     registry = load_registry()
     projects, modules = registry
-    inventory = validate_inventory(projects, git_json(projects["main_commit"], "PROJECTS.json"))
-    diagnostics = {}
+    manifest = git_json(projects["main_commit"], "PROJECTS.json")
+    inventory = validate_inventory(projects, manifest)
+    diagnostics = {"repository": manifest.get("repository")}
     data = compile_batches((ROOT / "batches").glob("*.json"), registry=registry,
                            diagnostics=diagnostics)
     sources = {}
@@ -84,6 +86,13 @@ def audit(out_dir, branch_refs=None, version=None, validate_only=False):
         return
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
+    integrations = verify_integrations(integrated_claims(diagnostics["inputs"], state),
+                                       inventory, diagnostics["repository"])
+    write_json(out / "integration-verification.json", integrations)
+    for claim in integrations["claims"]:
+        if claim["status"] != "verified":
+            errors.append(f"Integración sin verificar ({claim['project']} · {claim['module']} · "
+                          f"{claim['reference']}): {claim['reason']}")
     for name, expected in {
         "all-index.json": data, "knowledge-index.json": app_index(data, "practice"),
         **{f"{target}-index.json": app_index(data, target) for target in targets},
