@@ -4,33 +4,35 @@
   "project": "MWAVE-FM1",
   "module": "connectivity.wifi",
   "status": "in_progress",
-  "stage": "Evidencia v0.2.0 validada por CI; integración de producto pendiente",
-  "updated_at": "2026-11-29T15:03:53Z",
-  "last_order_summary": "Recuperar auditoría CHO, corregir la expectativa de registros y comprobar CI de PR #52.",
-  "summary": "PR #52 aporta cinco registros de código para ANALYZER. El CI de sincronización y catálogo pasa tras actualizar la expectativa obsoleta; el artefacto genera índices y el informe CHOA/CHOCOR. PR #40 ya está fusionada. La integración del contenido en el producto ANALYZER y la validación física propia siguen pendientes; no se modificó firmware ni bootloader.",
+  "stage": "PR #52 validada; pendiente de incorporación a base central",
+  "updated_at": "2026-11-29T23:11:52Z",
+  "last_order_summary": "Contrastar PR #52, corrección #65, responsabilidades y registros de coordinación; verificar disponibilidad de auditoría.",
+  "summary": "PR #40 incorporada a la base central y estado corregido por PR #65 fusionada. PR #52 sigue abierta con cinco registros de código y CI satisfactorio; no consta integración de producto ni prueba física propia.",
   "evidence": [
-    "PR #52 · cinco registros nuevos connectivity.wifi dirigidos a analyzer.",
-    "FM1 Knowledge Synchronizer y FM1 Shared Catalogue pasan en la última ejecución.",
-    "Artefacto v2.1.52-r1: índices y auditoría CHOA/CHOCOR generados.",
-    "PR #40 fusionada; la evidencia física externa sigue limitada a Optimist original."
+    "Documentación: PR #65 fusionada, commit 52c3082d33208c1ea8bfc7d6c6abf77a851bbc61.",
+    "Código: lote v0.2.0 inspeccionado en 789821871851129afca1153b5a884694da7a72ef; cinco registros destinados a analyzer.",
+    "Software: checks validate-build-audit y test satisfactorios en ese commit.",
+    "Coordinación: solicitud screen-wifi-evidence-20261129 y respuesta analyzer-wifi-evidence-20261129 existentes; revisión SCREEN pendiente.",
+    "Artefacto FM1-PRACTICE-KNOWLEDGE-v2.1.52-r1 listado y no expirado; contenido interno no inspeccionado."
   ],
   "blockers": [
-    "La integración de estos registros en el producto ANALYZER aún no tiene commit de producto.",
-    "No se han realizado pruebas físicas propias de activación, conexión o persistencia."
+    "PR #52 aún abierta; lote v0.2.0 no localizado en batches de la rama central.",
+    "Informes internos del artefacto no recuperados.",
+    "Activación independiente y persistencia sin prueba física propia."
   ],
-  "next_step": "Revisar PR #52, integrar la evidencia aprobada en ANALYZER mediante un cambio trazable y planificar las comprobaciones físicas seguras en FM-1.",
+  "next_step": "Revisar conflictos y auditoría de PR #52 antes de incorporación; investigar reservas SPL y m-bootloader sin ejecutar firmware.",
   "links": [
     {
-      "label": "PR #52 · Evidencia Wi-Fi v0.2.0",
+      "label": "PR #52",
       "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/52"
     },
     {
-      "label": "CI e informe CHOA/CHOCOR",
-      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46275295983"
+      "label": "PR #65",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/65"
     },
     {
-      "label": "Respuesta de ANALYZER al registro SCREEN",
-      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/docs/fm1-practice/fm1-practice/knowledge-base/coordination/responses/analyzer-wifi-evidence-20261129.json"
+      "label": "CI",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46275295983"
     }
   ],
   "progress": {
