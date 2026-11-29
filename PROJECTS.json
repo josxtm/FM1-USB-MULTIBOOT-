@@ -48,7 +48,7 @@
       "branch": "fm1-wifi-connectivity-20261129",
       "entry": "fm1-practice/knowledge-base/batches/2026-11-29-connectivity-wifi-v0.1.0.json",
       "status": "documentation_verified",
-      "scope": "Lote de investigación Wi-Fi nativo dirigido a ANALYZER. La PR #40 está abierta al registrar esta referencia. Activación física propia pendiente.",
+      "scope": "Lote de investigación Wi-Fi nativo dirigido a ANALYZER. El lote de investigación fue integrado mediante la PR #40; la activación física propia sigue pendiente.",
       "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/fm1-wifi-connectivity-20261129/fm1-practice/knowledge-base/batches/2026-11-29-connectivity-wifi-v0.1.0.json",
       "physical_validation": "not_audited",
       "pull_request": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/40"
