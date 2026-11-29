@@ -1,17 +1,35 @@
 {
   "schema": 1,
   "key": "agenda",
-  "project": "ecosystem",
-  "module": "all",
-  "status": "not_started",
-  "stage": "Seguimiento del ecosistema",
-  "updated_at": null,
-  "last_order_summary": "La primera ejecución programada todavía no ha publicado un resumen.",
-  "summary": "Automatización habilitada para revisar estado por proyecto/módulo y consultar informes CHOA/CHOCOR.",
-  "evidence": [],
-  "blockers": [
-    "Primera ejecución pendiente"
+  "project": "MWAVE-FM1",
+  "module": "ecosistema",
+  "status": "in_progress",
+  "stage": "revisión documental y de repositorio",
+  "updated_at": "2026-11-29T12:40:00Z",
+  "last_order_summary": "Revisión de main, FM1 PRACTICE, ramas, PR y Actions; publicación de estado verificado.",
+  "summary": "Inventario de main revisado al 29/11/2026. La documentación confirma proyectos en curso, pero las pruebas físicas y el estado de varios artefactos no quedan certificados por el inventario.",
+  "evidence": [
+    "documentación: README.md, PROJECTS.json y STATUS.md en main; documentación FM1 PRACTICE v0.9.1 (28/11/2026)",
+    "documentación: contrato de conocimiento v2; la guía documenta separación de evidencia física y software",
+    "PR #51 de Knowledge Radar aparece fusionada; registro de PR #40 identifica investigación Wi-Fi y activación física pendiente"
   ],
-  "next_step": "Publicar el primer resumen de estado al concluir la revisión.",
-  "links": []
+  "blockers": [
+    "No se completó auditoría de todas las ramas, índices generados, registros CHOA/CHOCOR ni ejecuciones de Actions en esta ejecución.",
+    "No hay evidencia física validada para los proyectos registrados."
+  ],
+  "next_step": "Completar inventario de ramas y módulos, revisar los últimos workflows e informes CHOA/CHOCOR y actualizar la matriz por proyecto.",
+  "links": [
+    {
+      "label": "README del repositorio",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/README.md"
+    },
+    {
+      "label": "FM1 PRACTICE",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/docs/fm1-practice/fm1-practice/README.md"
+    },
+    {
+      "label": "PR #51 Knowledge Radar",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/51"
+    }
+  ]
 }
