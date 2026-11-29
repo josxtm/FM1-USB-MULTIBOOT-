@@ -3,27 +3,24 @@
   "key": "practice",
   "project": "MWAVE-FM1",
   "module": "practice",
-  "status": "waiting",
-  "stage": "Recuperación del maestro",
-  "updated_at": "2026-11-29T15:03:53Z",
-  "last_order_summary": "Corregir el generador de cobertura y regenerar la matriz; el maestro RC7 sigue sin estar disponible.",
-  "summary": "La matriz coverage v0.6.0 ya se genera con el formato modular actual y PR #53 está fusionada. No se puede modificar ni validar el maestro v1.3.0-RC7 porque no están disponibles sus bytes. No se sustituye por otra versión ni se afirma una integración privada.",
+  "status": "in_progress",
+  "stage": "Maestro recuperado; auditoría estática",
+  "updated_at": "2026-11-29T16:00:00Z",
+  "last_order_summary": "Recuperar el maestro más reciente y verificar integridad y estructura antes de continuar la reorganización.",
+  "summary": "Maestro RC14 recuperado y CRC correcto. El hash HTML coincide con su manifiesto; la navegación y audio aún no se han probado en esta ejecución.",
   "evidence": [
-    "coverage.py corregido y PR #53 fusionada.",
-    "Matriz documental v0.6.0 generada: 499 firmwares.",
-    "Inventario indica RC7, pero no hay copia binaria disponible para editar y verificar."
+    "RC14: 74 páginas embebidas, 63 archivos y 47 recursos compartidos.",
+    "Manifiesto RC14 declara 51 tutoriales y 32 enlaces por firmware.",
+    "coverage.py vigente incluye normalización de referencias objeto y legado."
   ],
   "blockers": [
-    "Falta el ZIP exacto del maestro privado FM1-PRACTICE-UNICO-v1.3.0-RC7."
+    "Auditoría CHOA/CHOCOR y estado individual de tareas aún no verificados.",
+    "Pruebas de navegador y físicas no ejecutadas."
   ],
-  "next_step": "Adjuntar el ZIP RC7 exacto para editar una copia, comprobar recursos y navegación y generar una nueva versión; conservar el original.",
+  "next_step": "Auditar navegación, ilustraciones y discrepancia de versión del título; contrastar índice vigente.",
   "links": [
     {
-      "label": "Matriz de cobertura v0.6.0",
-      "url": "https://chatgpt.com/library?file_id=libfile_d36e89e400688191b7cb3af84d9014c0&account_id=personal"
-    },
-    {
-      "label": "Base de conocimiento FM1 PRACTICE",
+      "label": "Base de conocimiento",
       "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/tree/docs/fm1-practice/fm1-practice/knowledge-base"
     }
   ],
@@ -31,7 +28,7 @@
     "overall_percent": null,
     "quality": "unknown",
     "as_of": null,
-    "basis": "No se dispone del maestro ni de estados individuales verificados de las tareas.",
+    "basis": "Sin denominador de hitos y estados individuales verificados.",
     "phases": []
   }
 }
