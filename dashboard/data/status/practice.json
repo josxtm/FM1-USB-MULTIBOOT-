@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "key": "practice",
+  "project": "practice",
+  "module": "firmware.tutorials",
+  "status": "needs_work",
+  "stage": "Integración y cierre documental",
+  "updated_at": "2026-11-29T11:55:31Z",
+  "last_order_summary": "Aún no sincronizada con el panel; se recogerá en la próxima actualización del hilo.",
+  "summary": "La última revisión confirmó la PR #49 fusionada y localizó el maestro privado v1.2.9. El estado individual de 58 tareas sigue por verificar.",
+  "evidence": [
+    "Inspección de código coverage.py",
+    "PR #49 fusionada"
+  ],
+  "blockers": [
+    "Verificar estado individual de 58 tareas",
+    "Corregir cobertura de referencias con formato v2"
+  ],
+  "next_step": "Continuar la revisión de coverage.py y validar con CI antes de dar el cambio por integrado.",
+  "links": [
+    {
+      "label": "PR #49",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/49"
+    }
+  ]
+}
