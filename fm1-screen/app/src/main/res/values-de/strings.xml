@@ -50,4 +50,23 @@
     <string name="page_repository">Repository</string>
     <string name="page_licenses">Lizenzen</string>
     <string name="page_credits">Mitwirkende</string>
+    <string name="appearance_saved">Gespeicherte Designs</string>
+    <string name="appearance_custom">Eigene Farben</string>
+    <string name="appearance_reset_color">Farbe zurücksetzen</string>
+    <string name="appearance_accept">Übernehmen</string>
+    <string name="appearance_cancel">Abbrechen</string>
+    <string name="appearance_samples">Farbmuster</string>
+    <string name="appearance_contrast">Geringer Textkontrast</string>
+    <string name="appearance_import">Design importieren</string>
+    <string name="appearance_export">Design exportieren</string>
+    <string name="appearance_reset">Design zurücksetzen</string>
+    <string name="appearance_undo">Rückgängig</string>
+    <string name="appearance_manage">Designs verwalten</string>
+    <string name="appearance_name">Designname</string>
+    <string name="appearance_save">Design speichern</string>
+    <string name="appearance_rename">Umbenennen</string>
+    <string name="appearance_duplicate">Duplizieren</string>
+    <string name="appearance_delete">Löschen</string>
+    <string name="appearance_delete_theme">Design löschen</string>
+    <string name="appearance_hue">Farbton</string>
 </resources>
