@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-29",
+  "base": "FM1-PRACTICE-v1.0.0-RC2.zip",
+  "base_sha256": "c838f2f916a0e6c07658e83e96d8a8eed7217a809d9da8067a8db7220d2d440d",
+  "tutorials": 31,
+  "links": 28,
+  "unmatched": [
+    "1971",
+    "BOOPBOX",
+    "HYP-1"
+  ],
+  "unchanged_embedded_pages": 60,
+  "shared_assets": 47,
+  "embedded_files": 63,
+  "browser": "Chromium set_content, network blocked, link, search, back; zero page errors",
+  "radar": {
+    "rows": 499,
+    "hub": 345,
+    "external": 154,
+    "historical_ratings": 8,
+    "browser": "Chromium search, table, sync against downloaded snapshot; zero page errors"
+  },
+  "limitations": "RC2 is a test base; latest master not modified in this session. No physical Android/FM1 validation. Live snapshot verified in GitHub, browser update simulated using its actual bytes."
+}

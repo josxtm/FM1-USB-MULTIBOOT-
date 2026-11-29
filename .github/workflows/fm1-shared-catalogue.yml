@@ -19,7 +19,9 @@ jobs:
       - name: Validate normalization and offline build
         run: |
           cd fm1-practice/knowledge-base
-          python3 -m unittest test_catalogue.py
+          python3 -m unittest test_catalogue.py test_pipeline.py
+          python3 package_radar.py --out /tmp/fm1-radar --version 1.4-test
+          python3 -m zipfile -t /tmp/fm1-radar/FM1-FIRMWARE-RADAR-v1.4-test.zip
           python3 build.py --out /tmp/fm1-knowledge --version 0.2.0
           python3 -m zipfile -t /tmp/fm1-knowledge/FM1-PRACTICE-KNOWLEDGE-v0.2.0.zip
   refresh:
@@ -43,6 +45,13 @@ jobs:
           git commit -m "chore(radar): refresh shared firmware catalogue"
           git pull --rebase origin docs/fm1-practice
           git push origin HEAD:docs/fm1-practice
+      - name: Build offline Radar from latest shared snapshot
+        run: python3 fm1-practice/knowledge-base/package_radar.py --out dist-radar --version "1.4.${{ github.run_number }}-r${{ github.run_attempt }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FM1-FIRMWARE-RADAR-v1.4.${{ github.run_number }}-r${{ github.run_attempt }}
+          path: dist-radar/*.zip
+          if-no-files-found: error
       - uses: actions/upload-artifact@v4
         with:
           name: FM1-shared-catalogue-${{ github.run_number }}
