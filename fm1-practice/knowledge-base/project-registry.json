@@ -15,7 +15,8 @@
       "index": true,
       "capabilities": [
         "protocol-analysis",
-        "offline-index"
+        "offline-index",
+        "firmware-compatibility"
       ]
     },
     "screen": {
@@ -23,7 +24,8 @@
       "index": false,
       "capabilities": [
         "usb-transport",
-        "display"
+        "display",
+        "compatibility-consumer"
       ]
     },
     "wifi": {
@@ -72,21 +74,10 @@
       "kind": "service",
       "index": false,
       "capabilities": [
-        "discovery"
-      ]
-    },
-    "firmware-radar": {
-      "kind": "service",
-      "index": false,
-      "capabilities": [
-        "catalogue"
-      ]
-    },
-    "compatibility": {
-      "kind": "service",
-      "index": false,
-      "capabilities": [
-        "compatibility-audit"
+        "discovery",
+        "firmware-analysis",
+        "firmware-classification",
+        "source-research"
       ]
     },
     "emulator-qa": {

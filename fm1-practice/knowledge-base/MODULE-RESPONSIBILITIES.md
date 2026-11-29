@@ -1,0 +1,73 @@
+# Responsabilidades e interconexiones de los módulos FM1
+
+**Fecha:** 29 de noviembre de 2026  
+**Propósito:** declarar el alcance de los módulos y sus interfaces de coordinación. La asignación de una responsabilidad no certifica que una implementación o prueba física ya exista.
+
+## Arquitectura principal
+
+FM1 Knowledge Radar es un módulo principal compuesto por dos compañeros que trabajan en tándem:
+
+- **FM1 Radar — descubrimiento:** busca información sobre M-VAVE FM-1 en la web, GitHub, YouTube, X, foros y redes/comunidades. Conserva URL, fecha, firmware/versión, autor, tipo de fuente y qué afirma la evidencia.
+- **FM1 Knowledge — análisis:** normaliza firmwares y variantes; contrasta la evidencia; documenta origen, capacidades y limitaciones; clasifica el uso musical con una justificación técnica y un nivel de verificación. Si falta una fuente, solicita a FM1 Radar una búsqueda concreta.
+
+No son productos independientes: son las dos funciones compañeras de **FM1 Knowledge Radar**. No se vuelve a investigar lo que ya está documentado sin comprobar primero la biblioteca.
+
+## Mapa
+
+```mermaid
+flowchart TB
+  SOURCES["Web · GitHub · YouTube · X · foros · comunidades"]
+  subgraph FKR["FM1 Knowledge Radar · módulo principal"]
+    RADAR["FM1 Radar<br/>encuentra y documenta fuentes"]
+    KNOWLEDGE["FM1 Knowledge<br/>contrasta, analiza y clasifica"]
+    RADAR --> KNOWLEDGE
+    KNOWLEDGE -. "solicita búsquedas adicionales" .-> RADAR
+  end
+  KB["Base central<br/>lotes · evidencias · índices"]
+  CHOA["CHOA<br/>audita calidad y destinos"]
+  CHOCOR["CHOCOR<br/>coordina solicitudes y tareas"]
+  PRACTICE["FM1 PRACTICE<br/>biblioteca offline"]
+  ANALYZER["FM1 ANALIZER<br/>diagnóstico y compatibilidad"]
+  SCREEN["FM1 SCREEN<br/>visualización; consume compatibilidad"]
+  OTHER["WIFI · MANAGER TO USB · MULTIBOOT OS · ZERO W · Emulator/QA"]
+
+  SOURCES --> RADAR
+  KNOWLEDGE --> KB
+  KB --> PRACTICE
+  KB --> ANALYZER
+  KB --> CHOA
+  CHOA --> CHOCOR
+  CHOCOR -. "busca, revisa o integra" .-> FKR
+  CHOCOR -. "coordina al responsable" .-> ANALYZER
+  ANALYZER -. "resultado de compatibilidad, integración por validar" .-> SCREEN
+  OTHER -. "solicitudes y destinos declarados" .-> KB
+```
+
+Las conexiones continuas representan el flujo de conocimiento definido por la arquitectura y los índices PRACTICE/ANALIZER. Las discontinuas representan coordinación o consumo que requiere contrato e integración verificables.
+
+## Responsabilidades del ecosistema
+
+| Módulo/proyecto | Función | Relación principal |
+|---|---|---|
+| **FM1 Knowledge Radar** | Fuente principal de información de firmwares. | Sus compañeros Radar y Knowledge comparten búsqueda, análisis y retroalimentación. |
+| **FM1 Radar** | Localiza y registra evidencia multi-plataforma. | Entrega hallazgos a FM1 Knowledge y atiende sus búsquedas complementarias. |
+| **FM1 Knowledge** | Clasifica técnicamente y musicalmente cada firmware, con razones y evidencia. | Publica fichas trazables en la base central. |
+| **Base de conocimiento centralizada** | Conserva lotes versionados, evidencias, destinos, índices e informes. | Entrega índices separados para PRACTICE y ANALIZER; no implica integración automática en las APK. |
+| **CHOA** | Audita datos, destino, duplicados, conflictos, dependencias y evidencia. | Emite findings trazables para la revisión. |
+| **CHOCOR** | Relaciona findings con solicitudes y coordina al proyecto responsable. | Publica tareas/propuestas mediante los registros y PRs. |
+| **FM1 PRACTICE !!** | Biblioteca y aprendizaje offline: manuales, tutoriales y ejercicios. | Consumidor prioritario de las fichas de FM1 Knowledge. |
+| **FM1 ANALIZER !!** | Protocolos, conectividad, diagnóstico y **responsabilidad de compatibilidad por firmware/protocolo**. | SCREEN consulta el resultado de compatibilidad; las pruebas físicas se registran aparte. |
+| **FM1 SCREEN !!** | Visualización de la pantalla del FM-1. | USB sigue siendo requisito; Wi-Fi es investigación opcional. Consume la compatibilidad definida por ANALIZER cuando esté integrada. |
+| **FM1 WIFI !!** | Investigación de conectividad Wi-Fi nativa. | Su lote documentado se dirige a ANALIZER; no confirma activación física propia. |
+| **FM1 MANAGER TO USB** | Gestión Android de firmwares y transporte USB experimental. | No reemplaza el análisis de compatibilidad de ANALIZER. |
+| **FM1 MULTIBOOT OS** | Investigación/prototipos de arranque y multiboot. | Su estado de seguridad física se valida por separado. |
+| **FM1 ZERO W** | Variante de control/transporte mediante Raspberry Pi Zero. | Arranque, conectividad e integración física requieren validación propia. |
+| **FM1 Emulator / QA** | Verificación de software y flujos emulados. | No sustituye pruebas en Android ni en el FM-1 físico. |
+
+## Reglas de intercambio
+
+1. Las aportaciones nuevas se publican en lotes compatibles con CONTRACT v2: `module`, `targets`, fuentes, evidencias, verificación y estado de integración.
+2. FM1 Radar recoge referencias y hallazgos; FM1 Knowledge conserva la interpretación y clasificación. No se usan instalaciones/votos como medida de adecuación musical.
+3. ANALIZER es el dueño de la evaluación de compatibilidad; SCREEN es consumidor. No se mantiene un proyecto/servicio independiente de Compatibilidad SCREEN/ANALIZER.
+4. CHOA audita cada lote; CHOCOR coordina las solicitudes y dependencias con los módulos pertinentes.
+5. Estado actual de roles declarados: documentados por esta propuesta. La ejecución de CI comprueba estructura/rutas; no certifica por sí sola uso en APK ni pruebas físicas.

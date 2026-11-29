@@ -1,9 +1,9 @@
 {
   "request_id": "practice-firmware-catalogue-closure-20261129",
   "origin_project": "practice",
-  "destination_project": "firmware-radar",
+  "destination_project": "knowledge-radar",
   "module": "firmware.catalogue",
-  "objective": "Resolver variantes de catálogo señaladas por CHOA sin confundir versiones, forks ni métricas.",
+  "objective": "Resolver variantes del catálogo y normalizar identidades/versiones como parte del trabajo de FM1 Knowledge Radar, sin confundir forks, versiones ni métricas.",
   "priority": "high",
   "status": "pending",
   "created_at": "2026-11-29T10:30:00Z",
@@ -11,7 +11,9 @@
   "related_batches": [],
   "related_pull_requests": [],
   "acceptance_criteria": [
-    "Revisar ambas variantes de cada hallazgo y citar fuente primaria y fecha.",
-    "Publicar lote compatible o justificar discrepancia pendiente; no borrar histórico."
+    "FM1 Radar localiza y enlaza fuentes primarias actuales para cada variante pendiente.",
+    "FM1 Knowledge normaliza identidad, versión y genealogía; explica discrepancias con evidencia y fecha.",
+    "No usar instalaciones, votos o estrellas como idoneidad musical; registrar limitaciones y pendientes.",
+    "Publicar el resultado mediante lote compatible con CONTRACT v2 o justificar la discrepancia sin borrar el histórico."
   ]
 }
