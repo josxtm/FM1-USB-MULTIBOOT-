@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "key": "analyzer",
+  "project": "analyzer",
+  "module": "protocol-analysis",
+  "status": "in_progress",
+  "stage": "Desarrollo incremental",
+  "updated_at": "2026-11-29T12:23:57Z",
+  "last_order_summary": "Aún no sincronizada con el panel; se recogerá en la próxima actualización del hilo.",
+  "summary": "Hay una ejecución de ANALIZER registrada en curso, sin informe final todavía.",
+  "evidence": [
+    "Sin resultado de esta ejecución"
+  ],
+  "blockers": [
+    "Esperar el cierre del ciclo para registrar hallazgos verificados."
+  ],
+  "next_step": "Publicar estado cuando termine el ciclo, distinguiendo código y pruebas.",
+  "links": []
+}
