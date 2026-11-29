@@ -3,14 +3,14 @@ Rama de trabajo existente: `docs/fm1-practice`. No modificar main, firmware, boo
 
 ## Punto de intercambio entre hilos
 - `batches/`: aportaciones JSON inmutables, una por investigación. El lote semilla incluye 31 tutoriales condensados, 44 fichas y 15 pistas documentales del módulo 0.3.0.
-- `build.py`: valida y consolida lotes v1/v2; genera un índice global, índices separados para PRACTICE y ANALYZER, un informe de conflictos y un ZIP offline versionado de PRACTICE que incluye los índices.
+- `build.py`: valida y consolida lotes v1/v2; genera `knowledge-index.json` como alias compatible de PRACTICE, `practice-index.json`, `analyzer-index.json`, `all-index.json` global y un informe de conflictos y un ZIP offline versionado de PRACTICE que incluye los índices.
 - `import_zip.py`: recupera fielmente los datos originales de un ZIP local autorizado; valida antes de escribir. No sube imágenes ni ZIP de terceros.
 - `CONTRACT.md`: contrato v2 compatible con los lotes actuales; define `module`, `targets` y precedencia de conflictos.
 - El maestro de la Biblia permanece privado/local (véase manifiesto 1.0.0-FINAL); el módulo no sustituye sus contenidos.
 
 ## Flujo para RADAR y Biblia
 Radar: leer este directorio y los lotes existentes, buscar novedades, producir un lote nuevo con fecha e identificador único, validar, crear PR a docs/fm1-practice. No sobrescribir datos previos. Para un resultado sin acceso a GitHub, entregar lote JSON versionado, sin afirmar publicación.
-Biblia/Codex: leer la rama docs/fm1-practice, ejecutar build.py, importar knowledge-index.json agrupando por firmware y objetivo, conservar capítulos previos y citar fuentes. Resolver conflictos explícitamente. Mantener manuales, tutoriales y vídeos separados. No presentar como integración realizada hasta validar el HTML maestro.
+Biblia/Codex: leer la rama docs/fm1-practice, ejecutar build.py, importar `practice-index.json` agrupando por firmware y objetivo; `knowledge-index.json` conserva el alias de PRACTICE y `all-index.json` contiene todos los destinos, conservar capítulos previos y citar fuentes. Resolver conflictos explícitamente. Mantener manuales, tutoriales y vídeos separados. No presentar como integración realizada hasta validar el HTML maestro.
 Firmware Radar: aportar catálogo y versiones como lote de catálogo (sin sustituir manuales). Distinguir descargas, instalaciones y votos; no inventar datos.
 GitHub Actions: workflow de comprobación y empaquetado, artefacto ZIP versionado; no publicar como release ni fusionar a main automáticamente.
 
