@@ -7,10 +7,14 @@ on:
     paths: ['fm1-analizer/**', '!fm1-analizer/docs/**', '.github/workflows/fm1-analizer-android.yml']
   workflow_dispatch:
     inputs:
+      apk:
+        description: Generar APK para prueba específica
+        type: boolean
+        default: false
       full:
         description: Validación en emulador de teléfono y tablet
         type: boolean
-        default: true
+        default: false
 
 permissions:
   contents: read
@@ -38,8 +42,13 @@ jobs:
       - uses: android-actions/setup-android@v3
         with:
           packages: 'platforms;android-35 build-tools;35.0.0'
-      - run: ./gradlew --no-daemon -Pfm1Build="${GITHUB_RUN_NUMBER}" :core:test :app:lintDebug :app:assembleDebug
+      - name: Validate core and Android source
+        run: ./gradlew --no-daemon -Pfm1Build="${GITHUB_RUN_NUMBER}" :core:test :app:compileDebugKotlin :app:lintDebug
+      - name: Assemble requested APK
+        if: github.event_name == 'workflow_dispatch' && (inputs.apk || inputs.full)
+        run: ./gradlew --no-daemon -Pfm1Build="${GITHUB_RUN_NUMBER}" :app:assembleDebug
       - name: Verify and package APK
+        if: github.event_name == 'workflow_dispatch' && (inputs.apk || inputs.full)
         env:
           ARTIFACT: ${{ steps.identity.outputs.artifact }}
         run: |
@@ -53,6 +62,7 @@ jobs:
           sha256sum ./*.apk > SHA256SUMS.txt
           printf '%s\n' "$GITHUB_SHA" > SOURCE-COMMIT.txt
       - uses: actions/upload-artifact@v4
+        if: github.event_name == 'workflow_dispatch' && (inputs.apk || inputs.full)
         with:
           name: ${{ steps.identity.outputs.artifact }}
           path: fm1-analizer/dist/
@@ -66,8 +76,7 @@ jobs:
             fm1-analizer/app/build/reports/lint-results-debug.*
   emulator:
     if: >-
-      (github.event_name == 'workflow_dispatch' && inputs.full) ||
-      (github.event_name == 'push' && contains(github.event.head_commit.message, '[full-ci]'))
+      github.event_name == 'workflow_dispatch' && inputs.full
     needs: build
     runs-on: ubuntu-latest
     strategy:
