@@ -54,6 +54,12 @@ fun KeybedView(theme: Theme, feed: PanelFeed, w: Float, h: Float, layout: Keybed
                offset: Float, setOffset: (Float) -> Unit, modifier: Modifier = Modifier) {
     val g = remember(w, h, layout, stepNumbers) { KeybedGeometry(PSize(w, h), layout, stepNumbers) }
     val off = if (offset < 0) g.defaultOffset else min(offset, g.maxOffset)
+    // Physical FM-1 upper-key legends, in left-to-right hardware order.
+    val upperLegends = remember(g) {
+        g.keys.filter { !it.natural }.sortedBy { it.rect.x }
+            .zip(listOf("OP1", "OP2", "OP3", "OP4", "OP5", "OP6", "PIT", "GLO", "MONO", "POLY", ""))
+            .associate { (key, legend) -> key.index to legend }
+    }
     val measurer = rememberTextMeasurer()
     val scope = rememberCoroutineScope()
     val anim = remember { Animatable(0f) }
@@ -106,7 +112,7 @@ fun KeybedView(theme: Theme, feed: PanelFeed, w: Float, h: Float, layout: Keybed
                         capFace(fill.color, theme.hi.color, theme.lo.color, k.radius * d,
                                 4 * d, dy, x = r.x * d, y = r.y * d, w = r.w * d, h = r.h * d)
                         val a = LedLevel.alpha(level)
-                        val label = if (stepNumbers && k.natural) (k.step + 1).toString() else feed.padLabel(k.index)
+                        val label = if (stepNumbers && k.natural) (k.step + 1).toString() else if (!k.natural) upperLegends[k.index].orEmpty() else feed.padLabel(k.index)
                         val font = min(15f, min(r.h * 0.18f, r.w * 0.42f))
                         val spacing = r.h * 0.055f
                         val availableWidth = r.w * d * 0.90f
