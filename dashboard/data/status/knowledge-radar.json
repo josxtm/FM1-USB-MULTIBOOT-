@@ -4,28 +4,27 @@
   "project": "MWAVE-FM1",
   "module": "firmware.tutorials",
   "status": "in_progress",
-  "stage": "Lote v0.10.0 en revisión",
-  "updated_at": "2026-11-29T16:57:52Z",
-  "last_order_summary": "Continuar investigación documental y publicar siguiente lote.",
-  "summary": "PR #55 fusionado con CI favorable. PR #56 abierto con tres ejercicios documentales nuevos; Rainbow Mode no tiene equivalencia binaria confirmada.",
+  "stage": "Lote v0.11.0 en CI",
+  "updated_at": "2026-11-29T17:01:13Z",
+  "last_order_summary": "Verificar PR 56 e investigar h1, MONO2K y CHOPPAH.",
+  "summary": "PR #56 fusionado y workflows posteriores correctos. PR #57 abierto con tres ejercicios documentales versionados.",
   "evidence": [
-    "PR #55 fusionado",
-    "Knowledge v2.1.60-r1 generado",
-    "PR #56 publicado"
+    "PR #56 CI favorable",
+    "PR #57 commit 92740414e0dc14e8f07689f812015ff189595881"
   ],
   "blockers": [
     "Matriz vigente no inspeccionada",
-    "CI del PR #56 no confirmado"
+    "CI del PR #57 pendiente"
   ],
-  "next_step": "Verificar CI del PR #56 y regenerar matriz.",
+  "next_step": "Verificar CI y recuperar matriz vigente.",
   "links": [
+    {
+      "label": "PR #57",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/57"
+    },
     {
       "label": "PR #56",
       "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/56"
-    },
-    {
-      "label": "Knowledge",
-      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46286650234/artifacts/15319549134"
     }
   ],
   "progress": {
