@@ -6,11 +6,17 @@ from urllib.parse import urlparse
 
 def norm(s): return ' '.join(s.casefold().split())
 def safe_url(s): return isinstance(s,str) and urlparse(s).scheme=='https' and bool(urlparse(s).netloc)
+def lead_fields(row):
+    if isinstance(row,dict): return str(row.get('name','')),str(row.get('url','')),str(row.get('status',''))
+    if isinstance(row,(list,tuple)) and len(row)>=3: return str(row[0]),str(row[1]),str(row[2])
+    return '','',''
 def build(snapshot, index):
     rows=snapshot['hub_rows']+snapshot['external_rows']; assert len({x['key'] for x in rows})==len(rows)
     tutorials=collections.defaultdict(list); leads=collections.defaultdict(list); old={norm(x['name']):x for x in index['catalogue']}
     for t in index['tutorials']: tutorials[norm(t['firmware'])].append(t)
-    for n,u,s in index['extra_leads']: leads[norm(n)].append({'url':u,'description':s})
+    for lead in index['extra_leads']:
+        n,u,s=lead_fields(lead)
+        if n: leads[norm(n)].append({'url':u,'description':s})
     result=[]
     for row in rows:
         n=norm(row['name']); ts=tutorials[n]; ls=leads[n]; prior=old.get(n,{})
@@ -22,7 +28,7 @@ def build(snapshot, index):
         result.append({'id':row['key'],'firmware':row['name'],'version_catalogo':row.get('version',''),'origen':row['src'],'repositorio':row.get('repo',''),'web':row.get('url',''),'emulador':row.get('play',''),'instalaciones_hub':row.get('installs'),'estado_documental':status,'tutoriales':len(ts),'referencias':refs,'prueba_fisica':'PENDIENTE / SIN EVIDENCIA','proxima_accion':nextstep})
     result.sort(key=lambda r:(0 if r['estado_documental']=='TUTORIAL DOCUMENTAL' else 1 if r['estado_documental']=='REFERENCIA LOCALIZADA' else 2,-(r['instalaciones_hub'] or 0),norm(r['firmware'])))
     known={norm(x['name']) for x in rows}
-    return {'fecha':snapshot['updated'],'total':len(rows),'estados':dict(collections.Counter(r['estado_documental'] for r in result)),'fuera_catalogo':[t['firmware'] for t in index['tutorials'] if norm(t['firmware']) not in known],'referencias_fuera_catalogo':[n for n,u,s in index['extra_leads'] if norm(n) not in known],'metodo':'Cruce por nombre exacto ignorando mayúsculas y espacios. No certifica identidad de forks ni vigencia de controles. Enlaces de proyecto no equivalen a manual. Sin prueba física.','filas':result}
+    return {'fecha':snapshot['updated'],'total':len(rows),'estados':dict(collections.Counter(r['estado_documental'] for r in result)),'fuera_catalogo':[t['firmware'] for t in index['tutorials'] if norm(t['firmware']) not in known],'referencias_fuera_catalogo':[lead_fields(row)[0] for row in index['extra_leads'] if lead_fields(row)[0] and norm(lead_fields(row)[0]) not in known],'metodo':'Cruce por nombre exacto ignorando mayúsculas y espacios. No certifica identidad de forks ni vigencia de controles. Enlaces de proyecto no equivalen a manual. Sin prueba física.','filas':result}
 def render(d,index,version):
     e=lambda s:html.escape(str(s),quote=True)
     def link(u,label): return f'<a href="{e(u)}" target="_blank" rel="noopener">{e(label)}</a>' if safe_url(u) else '—'
