@@ -288,6 +288,7 @@ internal fun FirmwarePage(app: MainActivity) {
 @Composable
 internal fun CatalogPage(app: MainActivity) {
     var search by rememberSaveable { mutableStateOf("") }
+    var documents by rememberSaveable { mutableStateOf(false) }
     Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Section("Catálogo de firmwares", "ESQUEMA 1") {
             OutlinedTextField(search, { search = it.take(100) }, modifier = Modifier.fillMaxWidth(),
@@ -296,7 +297,26 @@ internal fun CatalogPage(app: MainActivity) {
                 TinyButton("Importar CSV / JSON", !app.busy, app::selectCatalog)
                 TinyButton("Guardar catálogo", !app.busy, app::exportCatalog)
             }
+            TinyButton(if (documents) "Ver catálogo técnico" else "Ver referencias CHO") { documents = !documents }
+            if (documents) TinyButton("Importar índice documental", !app.busy, app::selectDocumentary)
             Mono("${app.catalog.size} filas · ${app.catalog.map { it.id }.distinct().size} identidades")
+        }
+        if (documents) {
+            val references = remember(app.documentary, search) {
+                app.documentary.filter { "${it.name} ${it.version} ${it.module}".contains(search, true) }
+            }
+            LazyColumn(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(7.dp)) {
+                item { Small("Referencias documentales · sin verificación física ni autorización TX. ${references.size} resultados.") }
+                items(references) { ref ->
+                    Section(ref.name) {
+                        Mono("${ref.version} · ${ref.module}", Mint)
+                        Small("Verificación · ${ref.verification}")
+                        Mono(ref.source)
+                        Small("${ref.batch} · ${ref.date}")
+                    }
+                }
+            }
+            return@Column
         }
         val shown = remember(app.catalog, search) { app.catalog.filter {
             (it.name + " " + it.family + " " + it.version).contains(search, true)
