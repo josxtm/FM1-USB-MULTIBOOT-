@@ -15,5 +15,11 @@
     "Matriz coverage.py pendiente de recuperar y consolidar"
   ],
   "next_step": "Retomar la matriz y seguir las prioridades documentales de FM1 PRACTICE.",
-  "links": []
+  "links": [],
+  "progress": {
+    "overall_percent": null,
+    "quality": "unknown",
+    "basis": "La última ejecución no tiene informe textual disponible ni una matriz de cobertura consolidada para calcular el avance.",
+    "phases": []
+  }
 }
