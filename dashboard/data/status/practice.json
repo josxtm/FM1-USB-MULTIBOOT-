@@ -4,20 +4,20 @@
   "project": "MWAVE-FM1",
   "module": "practice",
   "status": "in_progress",
-  "stage": "Maestro recuperado; auditoría estática",
-  "updated_at": "2026-11-29T16:00:00Z",
-  "last_order_summary": "Recuperar el maestro más reciente y verificar integridad y estructura antes de continuar la reorganización.",
-  "summary": "Maestro RC14 recuperado y CRC correcto. El hash HTML coincide con su manifiesto; la navegación y audio aún no se han probado en esta ejecución.",
+  "stage": "RC15: corrección de versión y validación SVG",
+  "updated_at": "2026-11-29T16:57:08Z",
+  "last_order_summary": "Auditar ilustraciones y corregir versión visible sin alterar contenidos históricos.",
+  "summary": "RC15 corrige cuatro referencias de versión del contenedor. Las 30 lecciones renderizan SVG en Chromium con red bloqueada y ancho de 390 px.",
   "evidence": [
-    "RC14: 74 páginas embebidas, 63 archivos y 47 recursos compartidos.",
-    "Manifiesto RC14 declara 51 tutoriales y 32 enlaces por firmware.",
-    "coverage.py vigente incluye normalización de referencias objeto y legado."
+    "Prueba software: 30/30 SVG con etiqueta accesible, sin desbordamiento horizontal ni excepciones JS observadas.",
+    "74 páginas embebidas preservadas byte a byte; CRC correcto.",
+    "coverage.py incluye normalización de referencias objeto y legado."
   ],
   "blockers": [
-    "Auditoría CHOA/CHOCOR y estado individual de tareas aún no verificados.",
-    "Pruebas de navegador y físicas no ejecutadas."
+    "Índice CI más reciente y tareas CHOCOR no verificados en este ciclo.",
+    "Apertura file:// bloqueada por entorno; pruebas físicas no ejecutadas."
   ],
-  "next_step": "Auditar navegación, ilustraciones y discrepancia de versión del título; contrastar índice vigente.",
+  "next_step": "Verificar índice CI, navegación contextual, audio y responsive en tablet.",
   "links": [
     {
       "label": "Base de conocimiento",
@@ -28,7 +28,7 @@
     "overall_percent": null,
     "quality": "unknown",
     "as_of": null,
-    "basis": "Sin denominador de hitos y estados individuales verificados.",
+    "basis": "Sin denominador global ni estados individuales de tareas verificados.",
     "phases": []
   }
 }
