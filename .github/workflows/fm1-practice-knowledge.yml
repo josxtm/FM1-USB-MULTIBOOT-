@@ -23,6 +23,6 @@ jobs:
         run: python3 -m zipfile -t dist/FM1-PRACTICE-KNOWLEDGE-*.zip
       - uses: actions/upload-artifact@v4
         with:
-          name: FM1-PRACTICE-KNOWLEDGE-v0.1.${{ github.run_number }}-r${{ github.run_attempt }}
-          path: dist/*.zip
+          name: FM1-KNOWLEDGE-v0.2.${{ github.run_number }}-r${{ github.run_attempt }}
+          path: dist/**
           if-no-files-found: error

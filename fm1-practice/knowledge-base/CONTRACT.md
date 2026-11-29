@@ -1,7 +1,42 @@
-# Contrato v1
-Cada archivo batches/YYYY-MM-DD-identificador.json contiene schema: 1, version (texto), date (ISO YYYY-MM-DD), quality (seed, original o research), limitations (texto), tutorials (objeto nombre de firmware -> registro), catalogue (lista), extra_leads (lista). Se admiten lotes con listas/objeto vacíos; no omitir sus claves.
-Tutorial: ver, typ (tipo de evidencia), src (URL https/http), goal (objetivo), steps (lista de texto no vacía), warning (texto). Campos adicionales conservados: summary, result, extra, etc.
-Catálogo: name, version, kind, status, url. Pueden añadirse campos con procedencia y fecha: instalaciones, valoraciones, votos, descargas. No equivalen entre sí.
-Pista documental: [firmware, URL, estado]. No afirmar manual leído si solo localizado; separar documentación primaria y comunitaria, indicar fecha, versión y limitaciones. No copiar manuales íntegros de terceros sin licencia.
-Identidad: normalizar mayúsculas y espacios de nombre y objetivo; no fusionar forks distintos. Cada objetivo distinto de un mismo firmware se conserva. Para el mismo nombre+objetivo, se prioriza original/research frente a seed, luego fecha y nombre de lote; registrar conflicto con fuente y conservar el histórico en batches. Un lote original no implica que se haya leído todo el manual.
-Los estados del catálogo representan la última observación de ese lote; cobertura del inventario local no es cobertura global. No usar la existencia de tutorial como prueba física.
+# Contrato v2 (compatible con lotes v1)
+Los lotes existentes con `schema: 1` siguen siendo válidos. Los campos modulares son opcionales; no es necesario reescribir los lotes anteriores.
+
+Cada archivo `batches/YYYY-MM-DD-identificador.json` contiene `schema`, `version`, `date`, `quality` (`seed`, `original` o `research`), `limitations`, `tutorials`, `catalogue` y `extra_leads`.
+
+## Módulos y destinos
+Cada registro de tutorial, catálogo o pista documental puede añadir:
+
+- `module`: identificador estable en minúsculas, por ejemplo `firmware.tutorials`, `firmware.catalogue`, `documentation.leads` o un módulo específico.
+- `targets`: lista explícita de cero o más destinos: `practice`, `analyzer`, `shared`. Una lista vacía mantiene el registro sin asignar hasta revisión humana.
+- `verification_status`: `confirmed`, `hypothesis`, `pending`, `unverified` o `blocked`. En registros antiguos se materializa como `unverified`; localizar una fuente no equivale a confirmar una prueba física.
+- `evidence`: lista de objetos {`kind`: `manual|video|physical_test|observation|other`, `reference`: `URL o identificador`}. Se conserva vacía si no hay evidencia registrada.
+- `dependencies`: lista opcional de identificadores de módulos requeridos.
+- `integration_status`: mapa por app (`practice`, `analyzer`) con `pending`, `prepared`, `integrated` o `blocked`. Los destinos nuevos se inicializan como `pending`; el generador conserva el estado más conservador al consolidar lotes.
+
+Un registro con destino `shared` aparece en ambos índices de app. Si faltan estos campos en un lote antiguo, el generador asigna un módulo según su sección y `targets: []`. El registro queda sin asignar y aparece solo en el índice global hasta que una revisión humana declare su destino. No se infiere compatibilidad por tipo o nombre.
+
+## Formatos de registros
+Tutorial: ver, typ (tipo de evidencia), src (URL http/https), goal (objetivo), steps (lista de texto no vacía), warning (texto). Campos adicionales, incluidos `module`, `targets`, `verification_status`, `evidence`, `dependencies` e `integration_status`, se conservan.
+
+Catálogo: name, version, kind, status, url; se admiten campos adicionales y los campos modulares/de verificación.
+
+Pista documental: el formato antiguo [nombre, URL, estado] se mantiene. El formato modular nuevo es {`name`:`…`,`url`:`https://…`,`status`:`…`,`module`:`documentation.leads`,`targets`:[`practice`]}. No afirmar que se leyó un manual si solo se localizó; separar documentación primaria y comunitaria, indicar fecha, versión y limitaciones. No copiar manuales íntegros de terceros sin licencia.
+
+## Consolidación y conflictos
+La identidad de un tutorial es módulo + firmware + objetivo normalizados. El catálogo usa módulo + nombre; las pistas, módulo + nombre + URL. No fusionar forks distintos ni objetivos distintos.
+
+Si una identidad aparece varias veces con contenido diferente, el generador registra los campos discrepantes en `conflict-report.json` y `conflict-report.md`. La selección automática prioriza `original`, luego `research`, luego `seed`; dentro del nivel, fecha y nombre del lote determinan el orden. Este criterio solo mantiene los índices construibles: los conflictos deben revisarse antes de importar. El histórico de lotes nunca se elimina.
+
+## Índices generados
+`build.py` genera:
+
+- `knowledge-index.json`: alias compatible con el índice de PRACTICE; evita que consumidores antiguos incorporen por error módulos de ANALYZER.
+- `practice-index.json`: registros destinados a PRACTICE o `shared`.
+- `analyzer-index.json`: registros destinados a ANALYZER o `shared`.
+- `all-index.json`: índice global con todos los destinos.
+- `conflict-report.json` y `conflict-report.md`.
+- ZIP de PRACTICE versionado que incluye los cuatro índices, el HTML y ambos informes.
+
+Los índices conservan `schema: 1` para consumidores actuales y añaden `contract_version: 2`. El campo `app` identifica los índices específicos de aplicación.
+
+Los estados del catálogo representan la observación de cada lote; cobertura del inventario local no es cobertura global. No usar la existencia de un tutorial como prueba física.

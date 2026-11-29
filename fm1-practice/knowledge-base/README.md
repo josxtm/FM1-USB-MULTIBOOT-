@@ -3,27 +3,27 @@ Rama de trabajo existente: `docs/fm1-practice`. No modificar main, firmware, boo
 
 ## Punto de intercambio entre hilos
 - `batches/`: aportaciones JSON inmutables, una por investigación. El lote semilla incluye 31 tutoriales condensados, 44 fichas y 15 pistas documentales del módulo 0.3.0.
-- `build.py`: valida, consolida e imprime un ZIP con HTML independiente offline y JSON para importar en el maestro.
+- `build.py`: valida y consolida lotes v1/v2; los registros sin `targets` quedan sin asignar; genera `knowledge-index.json` como alias compatible de PRACTICE, `practice-index.json`, `analyzer-index.json`, `all-index.json` global y los informes de conflictos en un ZIP offline versionado.
 - `import_zip.py`: recupera fielmente los datos originales de un ZIP local autorizado; valida antes de escribir. No sube imágenes ni ZIP de terceros.
-- `CONTRACT.md`: formato y reglas de evidencia.
+- `CONTRACT.md`: contrato v2 compatible con los lotes actuales; define `module`, `targets` y precedencia de conflictos.
 - El maestro de la Biblia permanece privado/local (véase manifiesto 1.0.0-FINAL); el módulo no sustituye sus contenidos.
 
 ## Flujo para RADAR y Biblia
 Radar: leer este directorio y los lotes existentes, buscar novedades, producir un lote nuevo con fecha e identificador único, validar, crear PR a docs/fm1-practice. No sobrescribir datos previos. Para un resultado sin acceso a GitHub, entregar lote JSON versionado, sin afirmar publicación.
-Biblia/Codex: leer la rama docs/fm1-practice, ejecutar build.py, importar knowledge-index.json agrupando por firmware y objetivo, conservar capítulos previos y citar fuentes. Resolver conflictos explícitamente. Mantener manuales, tutoriales y vídeos separados. No presentar como integración realizada hasta validar el HTML maestro.
+Biblia/Codex: leer la rama docs/fm1-practice, ejecutar build.py, importar `practice-index.json` agrupando por firmware y objetivo; `knowledge-index.json` conserva el alias de PRACTICE y `all-index.json` contiene todos los destinos, conservar capítulos previos y citar fuentes. Resolver conflictos explícitamente. Mantener manuales, tutoriales y vídeos separados. No presentar como integración realizada hasta validar el HTML maestro.
 Firmware Radar: aportar catálogo y versiones como lote de catálogo (sin sustituir manuales). Distinguir descargas, instalaciones y votos; no inventar datos.
 GitHub Actions: workflow de comprobación y empaquetado, artefacto ZIP versionado; no publicar como release ni fusionar a main automáticamente.
 
 ## Comandos (desde raíz)
 ```sh
-python3 fm1-practice/knowledge-base/build.py --out dist --version 0.1.0
+python3 fm1-practice/knowledge-base/build.py --out dist --version 0.2.0
 python3 fm1-practice/knowledge-base/import_zip.py /ruta/FM1-PRACTICE-MANUALES-v0.3.0.zip --date 2026-11-29 --id manuales-original-v0.3.0
-python3 fm1-practice/knowledge-base/build.py --out dist --version 0.1.1
+python3 fm1-practice/knowledge-base/build.py --out dist --version 0.2.1
 ```
 La semilla es una adaptación condensada, no una copia exacta; importar el original permite conservar todos sus campos, sin eliminar la semilla histórica. Ninguna prueba física ni traducción íntegra queda certificada.
 
 ## Integración privada UNICO y catálogo offline
 - `catalogue/latest.json` es la instantánea central; el 29/11 se verificaron 345 entradas Hub y 154 complementarias. El catálogo completo no implica documentación completa. No duplicar consultas del Hub. Cambiar catalogue/request.json una vez al día mediante PR, y dejar que el workflow haga la única consulta.
 - `package_radar.py --out dist --version 1.4.0` genera el HTML/ZIP offline con todas las fichas de la instantánea. Las valoraciones antiguas se etiquetan con su fecha. No descargar firmware.
-- `integrate_unico.py --master /ruta/FM1-PRACTICE-UNICO-vX.zip --index dist/knowledge-index.json --out dist-private --version X-KB.1` crea ZIP y HTML nuevos. No sobrescribe el archivo maestro. En ZIP modular con varias ediciones UNICO, indicar --entry exacto. Solo admite el contenedor gzip/base64 `bundle` y registro `names`; rechaza formatos desconocidos. Añade un módulo agrupado por firmware y enlaces a las fichas coincidentes del manual activo. Las prácticas existentes se conservan intactas; no se considera una fusión semántica de cada apartado ni una traducción íntegra. Las fichas no coincidentes están disponibles en el nuevo módulo. Si ya se incorporó ese índice, no regenerar sin novedades.
+- `integrate_unico.py --master /ruta/FM1-PRACTICE-UNICO-vX.zip --index dist/practice-index.json --out dist-private --version X-KB.1` crea ZIP y HTML nuevos. No sobrescribe el archivo maestro. En ZIP modular con varias ediciones UNICO, indicar --entry exacto. Solo admite el contenedor gzip/base64 `bundle` y registro `names`; rechaza formatos desconocidos. Añade un módulo agrupado por firmware y enlaces a las fichas coincidentes del manual activo. Las prácticas existentes se conservan intactas; no se considera una fusión semántica de cada apartado ni una traducción íntegra. Las fichas no coincidentes están disponibles en el nuevo módulo. Si ya se incorporó ese índice, no regenerar sin novedades.
 - Prueba sobre copia privada RC2: 31 tutoriales, 28 enlaces exactos por firmware, 3 firmwares accesibles desde módulo, 60 páginas embebidas originales sin cambios, 47 recursos compartidos y 63 archivos embebidos conservados. Prueba Chromium offline de navegación, filtro y retorno superada; no certifica Android ni FM1 físico. El ZIP privado de la versión vigente se genera únicamente donde se dispone del maestro autorizado (tarea de producción), nunca se sube a este repositorio público. Conservar en Biblioteca privada y entregar al usuario solo ZIP versionado.
