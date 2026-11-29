@@ -4,21 +4,22 @@
   "project": "MWAVE-FM1",
   "module": "Integración documental Android",
   "status": "in_progress",
-  "stage": "CI funcional favorable; nomenclatura CHOA/CHOCOR en validación",
-  "updated_at": "2026-11-29T16:26:38.021Z",
-  "last_order_summary": "Verificar GitHub Actions y sincronizar el estado de ANALIZER con el panel.",
-  "summary": "CI de importación, interfaz y persistencia finalizado correctamente. Cambios de nomenclatura CHOA/CHOCOR publicados y CI aún en ejecución. Sin validación física ni prueba de restauración Android.",
+  "stage": "CI favorable; pruebas de integración real pendientes",
+  "updated_at": "2026-11-29T16:34:44.957Z",
+  "last_order_summary": "Recomprobar las últimas ejecuciones CI y actualizar el panel.",
+  "summary": "Las ocho últimas ejecuciones CI consultadas finalizaron correctamente, incluida la nomenclatura CHOA/CHOCOR. Pendientes importación del índice real y restauración en Android; sin prueba física.",
   "evidence": [
     "CI importación: 46282513530 success",
     "CI interfaz: 46282527340 success",
     "CI persistencia: 46282705543 success",
     "Código nomenclatura: 59d265639d09b7ac83f3919397eda00ddfaae64c",
-    "Documentación: edd552fc4e2b5655559789462aa84d95385b6829"
+    "Documentación: edd552fc4e2b5655559789462aa84d95385b6829",
+    "CI nomenclatura y documentación: 46283924962 y 46283935405 success"
   ],
   "blockers": [
     "PR #52 pendiente de confirmar fusión antes de incorporar su lote consolidado."
   ],
-  "next_step": "Confirmar CI de nomenclatura, validar índice real y restauración Android.",
+  "next_step": "Validar índice real y restauración Android mediante prueba específica.",
   "links": [
     {
       "label": "CI persistencia",
