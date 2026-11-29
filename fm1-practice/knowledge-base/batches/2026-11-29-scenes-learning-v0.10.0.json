@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "version": "0.10.0",
+  "date": "2026-11-29",
+  "quality": "research",
+  "limitations": "Fuentes primarias consultadas 2026-11-29. Rainbow manual de rama, no equivalencia binaria confirmada. Sin ejecución física ni emulada.",
+  "tutorials": {
+    "SPAMPY": {
+      "ver": "1.2-r080",
+      "typ": "Documentación primaria",
+      "src": "https://github.com/Spampy-Droid/SPAMPY-0.0-r949/releases/tag/v1.2-r080",
+      "goal": "Comparar escenas de efectos sin conservar cambios",
+      "steps": [
+        "Con un sonido activo a volumen moderado, escucha el estado inicial.",
+        "Mantén HOME + FX hasta ver SCENE.",
+        "Pulsa una de las primeras cuatro teclas inferiores.",
+        "Escucha el cambio y pulsa HOME para recuperar los efectos anteriores.",
+        "Repite con otra tecla de escena."
+      ],
+      "result": "La escena cambia temporalmente los efectos y HOME recupera el estado previo.",
+      "warning": "La nota de lanzamiento enumera seis escenas pero describe siete teclas; no asignar nombres ni funciones individuales sin comprobar. Sin prueba física.",
+      "module": "firmware.tutorials",
+      "targets": [
+        "practice"
+      ],
+      "verification_status": "confirmed",
+      "evidence": [
+        {
+          "kind": "documentation",
+          "reference": "https://github.com/Spampy-Droid/SPAMPY-0.0-r949/releases/tag/v1.2-r080",
+          "section": "6 Scenes"
+        }
+      ],
+      "integration_status": {
+        "practice": "pending"
+      }
+    },
+    "Fart Machine One": {
+      "ver": "1.1.0",
+      "typ": "Documentación primaria",
+      "src": "https://github.com/adamcharleswilsonmusic-code/Fart-Machine-One/blob/V1.1.0/README.md",
+      "goal": "Aprender overdub y cuantización de samples",
+      "steps": [
+        "Baja MASTER y ajusta SELECT a 120 BPM.",
+        "Pulsa REC brevemente desde parado y toca varias teclas.",
+        "Pulsa REC de nuevo para escuchar sin añadir eventos.",
+        "Pulsa PLAY para parar y otra vez para recuperar el bucle.",
+        "Compara el sonido con KNOB 1 y KNOB 2 a niveles moderados."
+      ],
+      "result": "Bucle de un compás cuantizado a semicorcheas; parar no borra el patrón.",
+      "warning": "Mantener REC un segundo borra el patrón; apagar también. Sin prueba física.",
+      "module": "firmware.tutorials",
+      "targets": [
+        "practice"
+      ],
+      "verification_status": "confirmed",
+      "evidence": [
+        {
+          "kind": "documentation",
+          "reference": "https://github.com/adamcharleswilsonmusic-code/Fart-Machine-One/blob/V1.1.0/README.md",
+          "section": "Controls"
+        }
+      ],
+      "integration_status": {
+        "practice": "pending"
+      }
+    },
+    "Rainbow Mode": {
+      "ver": "1.1.5-rb (catálogo); manual rama main, commit d4816de170fbd53a68586585d6e2d6b5d1b23f7c",
+      "typ": "Documentación primaria",
+      "src": "https://github.com/joshbartlettband-web/felucca-rainbow/blob/d4816de170fbd53a68586585d6e2d6b5d1b23f7c/RAINBOW.md",
+      "goal": "Entrenar reconocimiento de notas por oído",
+      "steps": [
+        "Con volumen bajo, gira ALGORITHM hasta GUESS.",
+        "Escucha la nota y toca la tecla que creas correcta.",
+        "Si fallas, escucha la repetición y vuelve a intentar.",
+        "Pulsa PLAY para repetir la nota cuando lo necesites.",
+        "Observa cómo se amplía el conjunto de notas tras aciertos consecutivos."
+      ],
+      "result": "El juego proporciona respuesta visual y amplía progresivamente el conjunto de notas.",
+      "warning": "Manual de rama no vinculado a binario 1.1.5-rb; verificar disponibilidad del modo en la versión instalada. Sin prueba física.",
+      "module": "firmware.tutorials",
+      "targets": [
+        "practice"
+      ],
+      "verification_status": "confirmed",
+      "evidence": [
+        {
+          "kind": "documentation",
+          "reference": "https://github.com/joshbartlettband-web/felucca-rainbow/blob/d4816de170fbd53a68586585d6e2d6b5d1b23f7c/RAINBOW.md",
+          "section": "ALGORITHM: GUESS"
+        }
+      ],
+      "integration_status": {
+        "practice": "pending"
+      }
+    }
+  },
+  "catalogue": [],
+  "extra_leads": []
+}
