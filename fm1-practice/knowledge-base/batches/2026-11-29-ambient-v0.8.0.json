@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "version": "0.8.0",
+  "date": "2026-11-29",
+  "quality": "research",
+  "limitations": "Fuentes primarias consultadas 2026-11-29, ejercicios originales. Sin pruebas físicas ni emulador ejecutado. Tonitor fijado a commit de 2026-11-10, sin certificación del binario.",
+  "tutorials": {
+    "Tonitor": {
+      "ver": "2026.11.10 (documentación build 75)",
+      "typ": "Documentación primaria del desarrollador",
+      "src": "https://github.com/nzimas/tonitor/blob/b1ffc1897b3f859fa88bb934435f88d08bc139df/README.md",
+      "goal": "Superponer una textura sostenida y un bucle libre",
+      "steps": [
+        "En una sesión desechable selecciona pista 1 con FX y el motor FM con PRESETS.",
+        "Mantén una tecla blanca y pulsa SHIFT (última negra) para sostenerla; suelta la blanca.",
+        "Selecciona pista 2 con SEL y ajusta PRESETS a ANIMA.",
+        "Pulsa REC brevemente, toca una frase de duración irregular y pulsa REC de nuevo.",
+        "Pulsa PLAY para detener y reanudar el bucle de pista 2; compara con la textura sostenida."
+      ],
+      "result": "La textura y el bucle pueden coexistir sin cuadrícula de tempo común.",
+      "warning": "No mantener REC pulsado: borra bucles. No guardar sesión sobre datos de otro firmware. Sin prueba física.",
+      "module": "firmware.tutorials",
+      "targets": [
+        "practice"
+      ],
+      "verification_status": "confirmed",
+      "evidence": [
+        {
+          "kind": "documentation",
+          "reference": "https://github.com/nzimas/tonitor/blob/b1ffc1897b3f859fa88bb934435f88d08bc139df/README.md",
+          "section": "Manual / Playing it; Latching; Loopers"
+        }
+      ],
+      "integration_status": {
+        "practice": "pending"
+      }
+    },
+    "ZEN-1": {
+      "ver": "1.2",
+      "typ": "Documentación primaria del desarrollador",
+      "src": "https://github.com/aceyprime/zen-1/blob/v1.2/README.md",
+      "goal": "Comparar densidad de eventos en una escena generativa",
+      "steps": [
+        "En el emulador anunciado o firmware ya instalado, baja MASTER.",
+        "Selecciona Sakura con PRESETS y un mood con ALGORITHM.",
+        "Reduce SELECT y observa la actividad durante un intervalo de escucha.",
+        "Aumenta SELECT y compara la frecuencia de eventos sonoros.",
+        "Toca una tecla blanca para añadir una nota y cambia de mood con ALGORITHM."
+      ],
+      "result": "La densidad de eventos cambia con SELECT y las notas manuales se integran en la escena.",
+      "warning": "Los ajustes se guardan automáticamente en hardware; preferir emulador si se quieren conservar ajustes. No mantener SAVE ni ambas OCT. Sin prueba ejecutada.",
+      "module": "firmware.tutorials",
+      "targets": [
+        "practice"
+      ],
+      "verification_status": "confirmed",
+      "evidence": [
+        {
+          "kind": "documentation",
+          "reference": "https://github.com/aceyprime/zen-1/blob/v1.2/README.md",
+          "section": "Controls; The scenes"
+        }
+      ],
+      "integration_status": {
+        "practice": "pending"
+      }
+    },
+    "Niagara Drift": {
+      "ver": "0.3.1",
+      "typ": "Documentación primaria del desarrollador",
+      "src": "https://github.com/evanyerburgh/niagara-drift/blob/v0.3.1/docs/manual/reference/gestures.md",
+      "goal": "Comparar gestos Weight y Wash sobre un drone",
+      "steps": [
+        "Con un sonido ya activo y volumen moderado, mantén D5 (Weight) unos segundos y suelta.",
+        "Escucha el regreso gradual del grave y el filtro.",
+        "Mantén G5 (Wash) y suelta; compara las colas de efectos con el gesto anterior.",
+        "Toca brevemente F5 (Clean) para enclavarlo y vuelve a tocarlo para liberarlo.",
+        "Observa el indicador del gesto y la recuperación del sonido base."
+      ],
+      "result": "Weight refuerza graves, Wash prolonga el espacio y Clean reduce temporalmente efectos y movimiento.",
+      "warning": "No guardar escenas ni instalar firmware; evitar niveles altos y feedback excesivo. Sin prueba física o emulada.",
+      "module": "firmware.tutorials",
+      "targets": [
+        "practice"
+      ],
+      "verification_status": "confirmed",
+      "evidence": [
+        {
+          "kind": "documentation",
+          "reference": "https://github.com/evanyerburgh/niagara-drift/blob/v0.3.1/docs/manual/reference/gestures.md",
+          "section": "Gestures / Held gestures / Tap to latch"
+        }
+      ],
+      "integration_status": {
+        "practice": "pending"
+      }
+    }
+  },
+  "catalogue": [],
+  "extra_leads": []
+}
