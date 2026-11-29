@@ -26,6 +26,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.res.stringResource
+import com.josxtm.fm1screen.R
 import com.josxtm.fm1screen.BuildConfig
 import com.josxtm.fm1screen.MainActivity
 import com.josxtm.fm1screen.capture.CaptureKind
@@ -68,32 +70,32 @@ internal fun ConnectionSettings(app: MainActivity) {
         else -> HealthLevel.UNKNOWN
     }
     Status(level, app.connectionText)
-    ChoiceMenu("Transporte", app.link.title, LinkKind.entries, LinkKind::title, choose = app::selectLink)
+    ChoiceMenu(stringResource(R.string.page_transport), app.link.title, LinkKind.entries, LinkKind::title, choose = app::selectLink)
     if (app.deviceList.isNotEmpty()) {
         val selected = app.deviceList.firstOrNull { app.connected && app.connectionText.substringBefore(" · ") == it.name }
-        ChoiceMenu("Dispositivo MIDI", selected?.name ?: "Seleccionar dispositivo", app.deviceList, { it.name },
+        ChoiceMenu(stringResource(R.string.page_device), selected?.name ?: stringResource(R.string.page_select_device), app.deviceList, { it.name },
             choose = app::selectTarget)
     }
-    if (app.link == LinkKind.BLE) Action("Buscar BLE MIDI", Glyph.SEARCH, click = app::scanBluetooth)
+    if (app.link == LinkKind.BLE) Action(stringResource(R.string.page_scan_ble), Glyph.SEARCH, click = app::scanBluetooth)
     val identity = stats.identity
     val firmware = when {
         identity.atlatl -> "SKIFF Atlatl ${identity.version.orEmpty()}".trim()
         identity.reportedName != null -> identity.reportedName.orEmpty()
         else -> null
     }
-    Note(firmware?.let { "Identificación · $it" } ?: "Firmware sin identificar")
-    Note(stats.wire?.let { "Protocolo recibido · ${it.title}" } ?: "Protocolo sin confirmar")
-    Note(if (app.streaming) "Duplicación · ${stats.state.title}" else "Duplicación desactivada")
+    Note(firmware?.let { "Identificación · $it" } ?: stringResource(R.string.page_unknown_firmware))
+    Note(stats.wire?.let { "Protocolo recibido · ${it.title}" } ?: stringResource(R.string.page_unknown_protocol))
+    Note(if (app.streaming) "Duplicación · ${stats.state.title}" else stringResource(R.string.page_mirror_off))
     val blocked = app.requestBlocked
-    Action("Resincronizar pantalla", Glyph.REFRESH, enabled = app.streaming && blocked == null, click = app::refreshPicture)
-    Disclosure("Conexión avanzada") {
-        Toggle("Solicitar duplicación", app.streaming, app.streaming || blocked == null, app::setWatching)
+    Action(stringResource(R.string.page_resync), Glyph.REFRESH, enabled = app.streaming && blocked == null, click = app::refreshPicture)
+    Disclosure(stringResource(R.string.page_advanced_connection)) {
+        Toggle(stringResource(R.string.page_request_mirror), app.streaming, app.streaming || blocked == null, app::setWatching)
         blocked?.let { Note(it) }
-        Toggle("Solo visualización", app.viewOnly, !app.viewOnly || app.canAuthorizeControl, app::changeViewOnly)
+        Toggle(stringResource(R.string.page_view_only), app.viewOnly, !app.viewOnly || app.canAuthorizeControl, app::changeViewOnly)
         app.controlBlocked?.takeIf { it != blocked }?.let { Note(it) }
         val ports = app.midiPorts
         if (ports.rxOpen && ports.txAvailable && !ports.txOpen && ports.scope != MirrorScope.NONE) {
-            Action("Reabrir puertos MIDI", Glyph.REFRESH, click = app::reopenPorts)
+            Action(stringResource(R.string.page_reopen_midi), Glyph.REFRESH, click = app::reopenPorts)
         }
         FirmwareSettings(app)
     }
@@ -102,15 +104,16 @@ internal fun ConnectionSettings(app: MainActivity) {
 @Composable
 private fun FirmwareSettings(app: MainActivity) {
     val profile = app.profile
-    ChoiceMenu("Perfil de firmware", if (app.autoProfile) "Automático" else profile?.name ?: "Sin perfil",
-        listOf<FirmwareProfile?>(null) + app.profiles, { it?.name ?: "Automático" }, choose = app::selectProfile)
+    val automaticLabel = stringResource(R.string.page_automatic)
+    ChoiceMenu(stringResource(R.string.page_firmware_profile), if (app.autoProfile) automaticLabel else profile?.name ?: stringResource(R.string.page_no_profile),
+        listOf<FirmwareProfile?>(null) + app.profiles, { it?.name ?: automaticLabel }, choose = app::selectProfile)
     if (profile != null) Note("Perfil aplicado · ${profile.name} · ${profile.version}")
-    ChoiceMenu("Protocolo manual", app.protocol.title, Wire.entries, Wire::title, choose = app::selectProtocol)
+    ChoiceMenu(stringResource(R.string.page_manual_protocol), app.protocol.title, Wire.entries, Wire::title, choose = app::selectProtocol)
     Row(Modifier.fillMaxWidth()) {
-        Action("Importar perfil", Glyph.IMPORT, Modifier.weight(1f), click = app::importProfile)
-        Action("Exportar perfil", Glyph.EXPORT, Modifier.weight(1f), enabled = profile != null, click = app::exportProfile)
+        Action(stringResource(R.string.page_import_profile), Glyph.IMPORT, Modifier.weight(1f), click = app::importProfile)
+        Action(stringResource(R.string.page_export_profile), Glyph.EXPORT, Modifier.weight(1f), enabled = profile != null, click = app::exportProfile)
     }
-    if (profile != null) Disclosure("Compatibilidad del perfil") {
+    if (profile != null) Disclosure(stringResource(R.string.page_profile_compat)) {
         Note(profile.evidence)
         Note(profile.limits)
         Note(profile.source)
@@ -130,33 +133,33 @@ internal fun ScreenSettings(app: MainActivity, close: () -> Unit) {
     }
     Caption("FM1 LIVE")
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-        Tile("ESTÁTICO", Glyph.PANEL, !app.dynamicPanel, Modifier.weight(1f)) { app.selectDynamicPanel(false) }
-        Tile("DINÁMICO", Glyph.ACTIVITY, app.dynamicPanel, Modifier.weight(1f)) { app.selectDynamicPanel(true) }
+        Tile(stringResource(R.string.page_static), Glyph.PANEL, !app.dynamicPanel, Modifier.weight(1f)) { app.selectDynamicPanel(false) }
+        Tile(stringResource(R.string.page_dynamic), Glyph.ACTIVITY, app.dynamicPanel, Modifier.weight(1f)) { app.selectDynamicPanel(true) }
     }
-    if (app.dynamicPanel && !app.hasPanelTelemetry) Note("Telemetría física sin confirmar")
-    Action("Pantalla completa", Glyph.MAXIMIZE) {
+    if (app.dynamicPanel && !app.hasPanelTelemetry) Note(stringResource(R.string.page_telemetry_unknown))
+    Action(stringResource(R.string.page_fullscreen), Glyph.MAXIMIZE) {
         app.faceplate.displayAlone = true
         close()
     }
-    Disclosure("Capturas y grabación") {
+    Disclosure(stringResource(R.string.page_capture_record)) {
         CaptureActions(app)
-        Action(if (app.recordingActive) "Detener MP4" else "Grabar MP4", Glyph.SCREEN,
+        Action(if (app.recordingActive) stringResource(R.string.page_stop_mp4) else stringResource(R.string.page_record_mp4), Glyph.SCREEN,
             enabled = app.recordingActive || app.hasImage, click = app::record)
         if (app.videoReady) Row(Modifier.fillMaxWidth()) {
-            Action("Guardar MP4", Glyph.EXPORT, Modifier.weight(1f)) { app.exportVideo() }
-            Action("Compartir MP4", Glyph.LINK, Modifier.weight(1f)) { app.exportVideo(true) }
+            Action(stringResource(R.string.page_save_mp4), Glyph.EXPORT, Modifier.weight(1f)) { app.exportVideo() }
+            Action(stringResource(R.string.page_share_mp4), Glyph.LINK, Modifier.weight(1f)) { app.exportVideo(true) }
         }
     }
-    Disclosure("Vista avanzada") {
-        ChoiceMenu("Escalado", app.scaling.title, Scaling.entries, Scaling::title) { scaling ->
+    Disclosure(stringResource(R.string.page_advanced_view)) {
+        ChoiceMenu(stringResource(R.string.page_scaling), app.scaling.title, Scaling.entries, Scaling::title) { scaling ->
             app.selectScaling(scaling)
             if (scaling == Scaling.ZOOM) {
                 app.faceplate.displayAlone = true
                 close()
             }
         }
-        Toggle("Mantener pantalla encendida al duplicar", app.stayAwake, change = app::keepScreen)
-        Caption("Rendimiento")
+        Toggle(stringResource(R.string.page_keep_awake), app.stayAwake, change = app::keepScreen)
+        Caption(stringResource(R.string.page_performance))
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
             val performanceGlyphs = listOf(Glyph.BOLT, Glyph.BALANCE, Glyph.LEAF)
             PresentationMode.entries.forEachIndexed { index, mode ->
@@ -174,8 +177,8 @@ private fun CaptureActions(app: MainActivity) {
         val available = app.hasImage || kind == CaptureKind.INTERFACE
         Caption(kind.title)
         Row(Modifier.fillMaxWidth()) {
-            Action("Guardar PNG", Glyph.EXPORT, Modifier.weight(1f), enabled = available) { app.png(kind) }
-            Action("Compartir PNG", Glyph.LINK, Modifier.weight(1f), enabled = available) { app.png(kind, true) }
+            Action(stringResource(R.string.page_save_png), Glyph.EXPORT, Modifier.weight(1f), enabled = available) { app.png(kind) }
+            Action(stringResource(R.string.page_share_png), Glyph.LINK, Modifier.weight(1f), enabled = available) { app.png(kind, true) }
         }
     }
 }
@@ -185,7 +188,7 @@ internal fun QuickCapture(app: MainActivity, theme: Theme) {
     var open by remember { mutableStateOf(false) }
     val colors = remember(theme) { SettingsColors(theme) }
     Box {
-        IconAction("Capturas", Glyph.CAMERA, colors.gear.color) { open = true }
+        IconAction(stringResource(R.string.page_captures), Glyph.CAMERA, colors.gear.color) { open = true }
         DropdownMenu(open, { open = false }, containerColor = colors.panel.color, tonalElevation = 0.dp) {
             CompositionLocalProvider(DrawerColors provides colors) {
                 CaptureKind.entries.forEach { kind ->
@@ -208,9 +211,9 @@ internal fun AboutSettings() {
     }
     Caption("FM1 SCREEN v1.0 · comp. %03d".format(BuildConfig.COMPILATION))
     HorizontalDivider(Modifier.padding(vertical = 4.dp), color = DrawerColors.current.divider.color)
-    Action("Repositorio", Glyph.LINK) { open(repository) }
-    Action("Licencias", Glyph.FILE) { open("$module/docs/LICENCIAS-Y-ATRIBUCIONES.md") }
-    Disclosure("Créditos") {
+    Action(stringResource(R.string.page_repository), Glyph.LINK) { open(repository) }
+    Action(stringResource(R.string.page_licenses), Glyph.FILE) { open("$module/docs/LICENCIAS-Y-ATRIBUCIONES.md") }
+    Disclosure(stringResource(R.string.page_credits)) {
         Note("Panel adaptado de RemoteFM1Android. FM1 SCREEN se distribuye bajo GNU GPL v3, sin garantía.")
     }
 }
