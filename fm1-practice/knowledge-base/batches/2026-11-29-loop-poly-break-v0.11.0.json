@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "version": "0.11.0",
+  "date": "2026-11-29",
+  "quality": "research",
+  "limitations": "Documentación primaria de etiquetas consultada 2026-11-29. Sin pruebas físicas ni emuladas propias.",
+  "tutorials": {
+    "h1": {
+      "ver": "0.4.0",
+      "typ": "Documentación primaria versionada",
+      "src": "https://github.com/jakehandy/h1/blob/v0.4.0/README.md",
+      "goal": "Superponer capas de instrumentos en un loop",
+      "steps": [
+        "En sesión desechable, mantén SEQ si necesitas pasar de STEP a LOOP.",
+        "Selecciona COZY con PRESETS y verifica LAYERS activo.",
+        "Pulsa REC, toca una frase y pulsa REC para cerrar la toma.",
+        "Selecciona BONK con PRESETS y pulsa REC para añadir percusión; pulsa REC para terminar.",
+        "Mantén PLAY para abrir las capas y toca una tecla blanca para silenciar una capa."
+      ],
+      "result": "Las capas conservan instrumento y ajustes propios; mute permite comparar la mezcla.",
+      "warning": "El loop persiste al apagar; no mantener REC ni SAVE. Sin prueba propia.",
+      "module": "firmware.tutorials",
+      "targets": [
+        "practice"
+      ],
+      "verification_status": "confirmed",
+      "evidence": [
+        {
+          "kind": "documentation",
+          "reference": "https://github.com/jakehandy/h1/blob/v0.4.0/README.md",
+          "section": "Hotkeys; LAYERS"
+        }
+      ],
+      "integration_status": {
+        "practice": "pending"
+      }
+    },
+    "MONO2K": {
+      "ver": "1.13",
+      "typ": "Documentación primaria versionada",
+      "src": "https://github.com/InigoHernandez/mono2k/blob/v1.13/README.md",
+      "goal": "Comparar monofonía y asignación polifónica",
+      "steps": [
+        "En proyecto desechable, selecciona una pista con pistas posteriores disponibles.",
+        "Toca dos notas y observa el comportamiento inicial.",
+        "En ARP selecciona MODE POLY y ajusta VOIC a dos voces.",
+        "Toca dos notas simultáneas y después añade una tercera.",
+        "Desactiva POLY para recuperar la asignación anterior."
+      ],
+      "result": "POLY utiliza pistas posteriores como voces y reasigna la más antigua cuando se supera el límite.",
+      "warning": "No guardar en flash: el primer guardado puede sobrescribir datos de otros firmwares. Sin prueba propia.",
+      "module": "firmware.tutorials",
+      "targets": [
+        "practice"
+      ],
+      "verification_status": "confirmed",
+      "evidence": [
+        {
+          "kind": "documentation",
+          "reference": "https://github.com/InigoHernandez/mono2k/blob/v1.13/README.md",
+          "section": "On the FM-1: POLY"
+        }
+      ],
+      "integration_status": {
+        "practice": "pending"
+      }
+    },
+    "CHOPPAH": {
+      "ver": "1.6",
+      "typ": "Documentación primaria versionada",
+      "src": "https://github.com/profikid/fm1-break-choppah/blob/v1.6/README.md",
+      "goal": "Transformar un break con cortes y efectos momentáneos",
+      "steps": [
+        "Con volumen bajo, pulsa HOME para PERFORM y selecciona un break con ALGORITHM.",
+        "Pulsa PLAY y toca distintas teclas blancas para disparar cortes.",
+        "Mantén una de las tres primeras teclas negras para comparar subdivisiones de roll.",
+        "Suelta la tecla y escucha la vuelta al break.",
+        "En PERFORM reduce K1 gate y compara la duración de los cortes."
+      ],
+      "result": "Los cortes siguen la cuantización y los rolls subdividen temporalmente el ritmo; gate acorta cada corte.",
+      "warning": "No usar RESET ALL ni SAVE sobre patrones existentes; no redistribuir samples. Sin prueba propia.",
+      "module": "firmware.tutorials",
+      "targets": [
+        "practice"
+      ],
+      "verification_status": "confirmed",
+      "evidence": [
+        {
+          "kind": "documentation",
+          "reference": "https://github.com/profikid/fm1-break-choppah/blob/v1.6/README.md",
+          "section": "Panel"
+        }
+      ],
+      "integration_status": {
+        "practice": "pending"
+      }
+    }
+  },
+  "catalogue": [],
+  "extra_leads": []
+}
