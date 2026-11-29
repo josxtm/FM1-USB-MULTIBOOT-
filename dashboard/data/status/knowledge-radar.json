@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "key": "knowledge-radar",
+  "project": "knowledge-radar",
+  "module": "documentation.leads",
+  "status": "waiting",
+  "stage": "Cobertura documental",
+  "updated_at": "2026-11-29T10:55:27Z",
+  "last_order_summary": "Aún no sincronizada con el panel; se recogerá en la próxima actualización del hilo.",
+  "summary": "Última ejecución registrada sin informe textual disponible en el historial consultado.",
+  "evidence": [
+    "Ejecución registrada; resultado textual no disponible"
+  ],
+  "blockers": [
+    "Matriz coverage.py pendiente de recuperar y consolidar"
+  ],
+  "next_step": "Retomar la matriz y seguir las prioridades documentales de FM1 PRACTICE.",
+  "links": []
+}
