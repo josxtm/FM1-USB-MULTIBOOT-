@@ -19,3 +19,9 @@
 - `cho/dependencies.py` identifica referencias inexistentes, ciclos y bloqueos. Las relaciones de investigación y opcionales no bloquean la ejecución.
 - `cho/coordinator.py` valida solicitudes, respuestas, tareas e historial de eventos. `sync_audit.py` compara todos los índices con los datos de entrada y genera informes deterministas.
 - Se mantuvo el formato de conflictos del índice. El informe de conflictos conserva ambas variantes completas.
+
+## Fases 7 y 8 · estado y caso Wi-Fi
+
+- Se incorporaron una solicitud de SCREEN, una respuesta documental preparada por CHO, un evento documental de WIFI y una tarea de revisión. La solicitud sigue pendiente de revisión. Se mantienen USB como requisito de SCREEN y Wi-Fi como investigación.
+- Se validó el lote fijado a la PR #40 sin copiarlo. El evento documentado y la respuesta hacen referencia al commit de la PR. El informe registra la prueba física externa limitada a Optimist, junto a evidencia documental, código e hipótesis.
+- Construcción, auditoría y CRC del ZIP ejecutados localmente. Cero errores y tres avisos por conflictos históricos, cobertura de dependencias y candidato de rama Wi-Fi.

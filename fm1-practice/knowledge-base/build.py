@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Build compatible global and app-specific FM1 knowledge indexes."""
-import argparse, datetime, html, json, re, zipfile
+import argparse, datetime, hashlib, html, json, re, zipfile
 from collections import defaultdict
 from pathlib import Path
 from urllib.parse import urlparse
@@ -69,8 +69,15 @@ def validate(b, registry=None, legacy_evidence=False):
 
 def load(path, registry=None):
     try:
+        registry = registry or load_registry()
+        source = registry[0]["external_batches"].get(path.name)
+        if source:
+            raw = path.read_bytes()
+            require(hashlib.sha256(raw).hexdigest() == source["sha256"],
+                    "El lote existente difiere de su referencia publicada")
+            return validate(json.loads(raw.decode("utf-8-sig")), registry, legacy_evidence=True)
         return validate(read_json(path), registry)
-    except ValueError as exc:
+    except (ValueError, OSError) as exc:
         raise ValueError(f"{path.name}: {exc}") from exc
 
 def load_legacy_routing(path=ROUTING_PATH, targets=None):
@@ -140,7 +147,8 @@ def compile_batches(paths, routing_path=ROUTING_PATH, registry=None, diagnostics
         for section, records in sections.items():
             for raw in records:
                 record = assign_targets(raw, batch, path.name, section, routes)
-                check_record(record, defaults[section], f"{path.name}/{section}", allowed, modules["modules"])
+                check_record(record, defaults[section], f"{path.name}/{section}", allowed, modules["modules"],
+                             legacy=path.name in projects["external_batches"])
                 row = normalize_record(record, defaults[section])
                 row.update(batch=path.name, quality=batch["quality"], date=batch["date"])
                 inputs[section].append(row)

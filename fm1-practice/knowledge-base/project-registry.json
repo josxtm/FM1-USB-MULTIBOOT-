@@ -100,7 +100,8 @@
   "external_batches": {
     "2026-11-29-connectivity-wifi-v0.1.0.json": {
       "commit": "9cca05bbc21845bcb3c3a20e84e2ed4c673ae189",
-      "pull_request": 40
+      "pull_request": 40,
+      "sha256": "ccb46649d52a878282635214d0fc8077858e7a2c5dabdaf7b1356285c62fe138"
     }
   }
 }

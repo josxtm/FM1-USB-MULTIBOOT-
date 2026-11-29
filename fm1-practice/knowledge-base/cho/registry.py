@@ -70,7 +70,8 @@ def load_registry(root=ROOT):
     require(isinstance(external, dict), "external_batches")
     for batch, source in external.items():
         require(Path(batch).name == batch and batch.endswith(".json")
-                and isinstance(source, dict) and set(source) == {"commit", "pull_request"}
+                and isinstance(source, dict) and set(source) == {"commit", "pull_request", "sha256"}
+                and matches(re.compile(r"[0-9a-f]{64}"), source["sha256"])
                 and matches(SHA, source["commit"]) and type(source["pull_request"]) is int
                 and source["pull_request"] > 0, f"Lote externo inválido: {batch}")
     entries = modules.get("modules")

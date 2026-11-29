@@ -71,4 +71,13 @@ def source_candidates(records):
                 {"module": row["module"], "batch": row["batch"],
                  "name": row.get("name", row.get("firmware")), "goal": row.get("goal")}
                 for row in rows]})
+    goals = defaultdict(list)
+    for row in records:
+        if row.get("goal"):
+            goals[(row["module"], norm(row["goal"]))].append(row)
+    for (module, goal), rows in sorted(goals.items()):
+        if len({norm(row["firmware"]) for row in rows}) > 1:
+            candidates.append({"kind": "equivalent_objective", "module": module, "goal": goal,
+                               "records": [{"batch": row["batch"], "firmware": row["firmware"]}
+                                           for row in rows]})
     return candidates
