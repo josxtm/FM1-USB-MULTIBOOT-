@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "version": "0.13.0",
+  "date": "2026-11-29",
+  "quality": "research",
+  "limitations": "Documentación primaria versionada consultada 2026-11-29. Sin pruebas propias físicas ni emuladas.",
+  "tutorials": {
+    "S1Vave": {
+      "ver": "2.0.1",
+      "typ": "Documentación primaria versionada",
+      "src": "https://github.com/AndrewGG88/S1Vave/blob/v2.0.1/README.md",
+      "goal": "Comparar anchura de pulso y modulación PWM",
+      "steps": [
+        "En un preset desechable abre EDIT (OSC CORE) y aumenta Square Level con K2, reduciendo Saw y Sub con K3 y K4.",
+        "Abre EDIT (PWM), selecciona fuente manual con K1.",
+        "Mantén una nota y compara posiciones de K2 (Pulse Width).",
+        "Selecciona fuente LFO con K1 y compara el timbre sostenido."
+      ],
+      "result": "La anchura de pulso cambia el espectro y el LFO permite variación periódica.",
+      "warning": "Volumen moderado; no guardar sobre presets. Sin prueba propia.",
+      "module": "firmware.tutorials",
+      "targets": [
+        "practice"
+      ],
+      "verification_status": "confirmed",
+      "evidence": [
+        {
+          "kind": "documentation",
+          "reference": "https://github.com/AndrewGG88/S1Vave/blob/v2.0.1/README.md",
+          "section": "Hardware Panel Controls; Oscillator Core"
+        }
+      ],
+      "integration_status": {
+        "practice": "pending"
+      }
+    },
+    "LOAF BREAKER": {
+      "ver": "0.9.99",
+      "typ": "Documentación primaria versionada",
+      "src": "https://github.com/FLEXOR-R/loaf-breaker/blob/loaf-v0.9.99/README.md",
+      "goal": "Comparar ratchets y microtiming en percusión",
+      "steps": [
+        "En patrón desechable pulsa SEQ y selecciona una pista de percusión con ALGORITHM.",
+        "Activa un paso con una tecla blanca.",
+        "Mantén ese paso y ajusta K2 HITS de 1 a 3.",
+        "Pulsa PLAY y compara el resultado; mantén el paso y modifica K4 NUDGE ligeramente.",
+        "Devuelve HITS y NUDGE a sus valores iniciales."
+      ],
+      "result": "HITS subdivide el paso y NUDGE desplaza su posición temporal.",
+      "warning": "Beta; no ejecutar SEQ+REC ni guardar patrones importantes. Sin prueba propia.",
+      "module": "firmware.tutorials",
+      "targets": [
+        "practice"
+      ],
+      "verification_status": "confirmed",
+      "evidence": [
+        {
+          "kind": "documentation",
+          "reference": "https://github.com/FLEXOR-R/loaf-breaker/blob/loaf-v0.9.99/README.md",
+          "section": "Panel: SEQ"
+        }
+      ],
+      "integration_status": {
+        "practice": "pending"
+      }
+    },
+    "K-WASUB": {
+      "ver": "1.2.8b",
+      "typ": "Documentación primaria versionada",
+      "src": "https://github.com/Guizmoh/K-WASUB_Firmware_for_FM1/blob/v1.2.8b/README.md",
+      "goal": "Asignar modulación LFO a un parámetro de bajo",
+      "steps": [
+        "Selecciona un sonido de bajo desechable y abre una página de parámetros sonoros.",
+        "Escucha una nota sostenida y elige un parámetro cuyo efecto puedas reconocer.",
+        "Mantén LFO y gira el mando de ese parámetro para asignarlo a LFO 2.",
+        "Suelta LFO y compara el sonido sostenido antes y después de la asignación.",
+        "En la página LFO ajusta la modulación a un nivel moderado."
+      ],
+      "result": "La asignación permite modular periódicamente el parámetro elegido; la audibilidad depende de profundidad y destino.",
+      "warning": "Beta; evitar niveles extremos y no guardar cambios. El autor declara pruebas en hardware, no verificadas por nosotros.",
+      "module": "firmware.tutorials",
+      "targets": [
+        "practice"
+      ],
+      "verification_status": "confirmed",
+      "evidence": [
+        {
+          "kind": "documentation",
+          "reference": "https://github.com/Guizmoh/K-WASUB_Firmware_for_FM1/blob/v1.2.8b/README.md",
+          "section": "Key features: LFO learn; Three LFOs"
+        }
+      ],
+      "integration_status": {
+        "practice": "pending"
+      }
+    }
+  },
+  "catalogue": [],
+  "extra_leads": []
+}
