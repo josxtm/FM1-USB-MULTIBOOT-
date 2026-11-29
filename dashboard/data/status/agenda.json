@@ -4,42 +4,51 @@
   "project": "MWAVE-FM1",
   "module": "ecosistema",
   "status": "in_progress",
-  "stage": "Supervisión transversal de estados publicados",
-  "updated_at": "2026-11-29T18:40:00Z",
-  "last_order_summary": "Comparar estados sanitizados con inventario main y resolver excepciones confirmables.",
-  "summary": "Inventario de main actualizado el 2026-11-29: 13 módulos registrados y 5 archivos de estado publicados. Faltan estados para ocho módulos, por lo que no puede verificarse su estado técnico desde el panel. PR #52 sigue abierta; PR #61 ya está fusionada, en línea con el estado de Knowledge Radar.",
+  "stage": "Seguimiento de excepciones",
+  "updated_at": "2026-11-29T23:46:00.298Z",
+  "last_order_summary": "Contrastar el inventario vigente con los estados publicados y revisar cambios de dependencias.",
+  "summary": "Main registra 11 módulos, cuatro con estado propio y 7 sin publicar. El inventario asigna a ANALIZER la compatibilidad por firmware y protocolo que consume SCREEN. La PR #65 corrigió el estado documental de Wi-Fi y la PR #52 sigue abierta.",
   "evidence": [
-    "PROJECTS.json y STATUS.md de main (revisión 2026-11-29).",
-    "dashboard/data/status/: agenda, analyzer, knowledge-radar, practice y wifi presentes; otros ocho módulos sin archivo individual.",
-    "PR #52 abierta, mergeable; PR #61 fusionada. Comprobación de metadatos GitHub el 2026-11-29."
+    "PROJECTS.json y STATUS.md: cambio de inventario y dependencia documentada ANALIZER → SCREEN.",
+    "Listado del panel: sin estado propio para screen, multiboot, manager, zero, cho, knowledge, emulator-qa.",
+    "GitHub: PR #65 fusionada y PR #52 abierta. El estado Wi-Fi referencia CI satisfactorio para el lote de código; prueba física propia pendiente.",
+    "Seguimiento previo: fallo visual en emuladores de SCREEN y conflictos CHOA con dependencia display.screen pendientes de evidencia de cierre."
   ],
   "blockers": [
-    "Sin estado publicado para practice? (practice sí publicado); módulos sin archivo: screen, multiboot, manager, zero, cho, knowledge, firmware-radar, compatibility y emulator-qa."
+    "PR #52 abierta, pendiente para incorporar el lote Wi-Fi v0.2.0 a la base central."
   ],
-  "next_step": "Publicar estados sanitizados para los módulos registrados que carecen de archivo y actualizar el de SCREEN con el resultado vigente de sus comprobaciones visuales.",
+  "next_step": "Enlazar la salida de compatibilidad de ANALIZER y su consumo en SCREEN a evidencias de software. Revisar la auditoría de PR #52 antes de incorporar el lote. Priorizar el estado individual de SCREEN con su CI visual vigente.",
   "links": [
     {
-      "label": "Inventario de módulos",
+      "label": "Inventario",
       "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/PROJECTS.json"
     },
     {
-      "label": "Estados publicados",
+      "label": "Panel",
       "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/tree/fm1-dashboard-status/dashboard/data/status"
     },
     {
-      "label": "PR #52 Wi-Fi",
+      "label": "Corrección Wi-Fi",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/65"
+    },
+    {
+      "label": "Lote Wi-Fi",
       "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/52"
     },
     {
-      "label": "PR #61 Coverage",
-      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/61"
+      "label": "CI visual previo",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46274438571"
+    },
+    {
+      "label": "Auditoría previa",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46275295983"
     }
   ],
   "progress": {
     "overall_percent": null,
     "quality": "not_applicable",
-    "as_of": "2026-11-29",
-    "basis": "Agenda supervisa el ecosistema y sus excepciones; no tiene hitos de desarrollo.",
+    "as_of": "2026-11-30",
+    "basis": "Agenda es una función de supervisión sin hitos de desarrollo.",
     "phases": []
   }
 }
