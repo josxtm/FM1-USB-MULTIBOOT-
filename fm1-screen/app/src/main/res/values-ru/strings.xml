@@ -50,4 +50,23 @@
     <string name="page_repository">Репозиторий</string>
     <string name="page_licenses">Лицензии</string>
     <string name="page_credits">Авторы</string>
+    <string name="appearance_saved">Сохранённые темы</string>
+    <string name="appearance_custom">Свои цвета</string>
+    <string name="appearance_reset_color">Сбросить цвет</string>
+    <string name="appearance_accept">Применить</string>
+    <string name="appearance_cancel">Отмена</string>
+    <string name="appearance_samples">Образцы</string>
+    <string name="appearance_contrast">Низкий контраст надписи</string>
+    <string name="appearance_import">Импорт темы</string>
+    <string name="appearance_export">Экспорт темы</string>
+    <string name="appearance_reset">Сбросить тему</string>
+    <string name="appearance_undo">Отменить</string>
+    <string name="appearance_manage">Управление темами</string>
+    <string name="appearance_name">Название темы</string>
+    <string name="appearance_save">Сохранить тему</string>
+    <string name="appearance_rename">Переименовать</string>
+    <string name="appearance_duplicate">Дублировать</string>
+    <string name="appearance_delete">Удалить</string>
+    <string name="appearance_delete_theme">Удалить тему</string>
+    <string name="appearance_hue">Оттенок</string>
 </resources>
