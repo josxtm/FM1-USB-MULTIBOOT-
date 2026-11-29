@@ -11,7 +11,7 @@ Revisión: 2026-11-29. Este documento registra evidencia de repositorio; no es u
 | FM1 MULTIBOOT OS | source_verified | Investigación y prototipos de multiboot; no certifica instalación física segura. |
 | FM1 MANAGER TO USB | source_verified | Gestión Android de firmwares y experimentos de transporte. |
 | FM1 ZERO W | source_verified | Variante Raspberry Pi Zero y control desde Android; arranque y conectividad físicos no certificados. |
-| CHO — Agente sincronizador | merged_verified | PR #39 fusionada en la rama de conocimiento; auditoría determinista, no integra APK ni certifica hardware. |
+| CHO — CHOA y CHOCOR | merged_verified | CHOA audita el conocimiento. CHOCOR coordina solicitudes, respuestas y tareas de los proyectos. Comparten hallazgos y propuestas mediante GitHub. |
 | Base de conocimiento centralizada | documentation_verified | Contrato v2, lotes, índices y auditoría; fuente común. |
 | FM1 Knowledge Radar | documented_workflow | Flujo de aportaciones documentales descrito en la base; no certifica una automatización externa. |
 | FM1 Firmware Radar | documentation_verified | Catálogo y versiones; no equivale a manuales completos. |

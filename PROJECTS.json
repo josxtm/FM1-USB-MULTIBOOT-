@@ -84,11 +84,13 @@
     },
     {
       "id": "cho",
-      "name": "CHO — Agente sincronizador",
+      "name": "CHO — CHOA y CHOCOR",
       "branch": "docs/fm1-practice",
       "entry": "fm1-practice/knowledge-base/README.md",
       "status": "merged_verified",
-      "scope": "PR #39 fusionada en la rama de conocimiento; auditoría determinista, no integra APK ni certifica hardware.",
+      "scope": "CHOA audita el conocimiento. CHOCOR coordina solicitudes, respuestas y tareas de los proyectos. Comparten hallazgos y propuestas mediante GitHub.",
+      "coordination_guide": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/docs/fm1-practice/fm1-practice/knowledge-base/CHO-V2-USER-GUIDE.md",
+      "coordination_path": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/tree/docs/fm1-practice/fm1-practice/knowledge-base/coordination",
       "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/docs/fm1-practice/fm1-practice/knowledge-base/README.md",
       "physical_validation": "not_audited",
       "pull_request": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/39"
