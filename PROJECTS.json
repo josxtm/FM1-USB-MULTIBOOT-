@@ -44,12 +44,13 @@
     {
       "id": "wifi",
       "name": "FM1 WIFI !!",
-      "branch": null,
-      "entry": null,
-      "status": "research_unverified",
-      "scope": "Investigación de Wi-Fi nativo; no se ha localizado rama específica ni se certifica activación.",
-      "url": null,
-      "physical_validation": "not_audited"
+      "branch": "fm1-wifi-connectivity-20261129",
+      "entry": "fm1-practice/knowledge-base/batches/2026-11-29-connectivity-wifi-v0.1.0.json",
+      "status": "documentation_verified",
+      "scope": "Lote de investigación Wi-Fi nativo dirigido a ANALYZER. La PR #40 está abierta al registrar esta referencia. Activación física propia pendiente.",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/fm1-wifi-connectivity-20261129/fm1-practice/knowledge-base/batches/2026-11-29-connectivity-wifi-v0.1.0.json",
+      "physical_validation": "not_audited",
+      "pull_request": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/40"
     },
     {
       "id": "multiboot",
@@ -184,6 +185,7 @@
     "fm1-practice-integrator-v2",
     "fm1-practice-knowledge-base-v1",
     "fm1-practice-pipeline-v2",
+    "fm1-wifi-connectivity-20261129",
     "goose/fase3b-4a-preflight",
     "main",
     "test/fm1-manager-integral-validation",
