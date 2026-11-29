@@ -4,36 +4,43 @@
   "project": "MWAVE-FM1",
   "module": "firmware.tutorials",
   "status": "in_progress",
-  "stage": "Matriz v0.7.0 en validación",
-  "updated_at": "2026-11-29T17:20:01Z",
-  "last_order_summary": "Priorizar matriz v0.7.0, fusionar PR 59 y validar cobertura oficial.",
-  "summary": "PR #59 fusionado con CI favorable. PR #60 incorpora estados, evidencia y generación de matriz desde índice consolidado.",
+  "stage": "Matriz v0.7.0 validada en CI",
+  "updated_at": "2026-11-29T17:21:00Z",
+  "last_order_summary": "Comprobar PR #60 y resultado oficial de coverage.py.",
+  "summary": "PR #60 fusionado. CI ejecutó 41 tests y generó matriz desde practice-index: 57 tutoriales dentro de 499 entradas, 12 referencias, 430 pendientes.",
   "evidence": [
-    "PR #59 merge 8c8f347a4dd29e00ca67196861b71a40575c6489",
-    "PR #60 head 05a176c48f317e01b50d3e1e97a637ea53a47ec1"
+    "PR #60 merge 57d6f2566d96d2c6ea6077898d65687661ade9b8",
+    "CI job 141428150786: 41 tests y coverage.py correctos"
   ],
   "blockers": [
-    "CI y matriz oficial v0.7.0 pendientes de validación"
+    "Validación posterior a fusión en curso",
+    "Sin pruebas físicas propias"
   ],
-  "next_step": "Comprobar CI y resultado de coverage.py antes de publicar porcentaje.",
+  "next_step": "Confirmar artefacto posterior a fusión y persistencia de registros de investigación.",
   "links": [
     {
       "label": "PR #60",
       "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/60"
+    },
+    {
+      "label": "CI matriz",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46289030781/job/141428150786"
     }
   ],
   "progress": {
-    "overall_percent": null,
-    "quality": "unknown",
-    "as_of": null,
-    "basis": "Pendiente resultado de matriz generada desde índice consolidado.",
+    "overall_percent": 11,
+    "quality": "measured",
+    "as_of": "2026-11-29",
+    "basis": "57 de 499 entradas con tutorial documental (11,42% redondeado); no mide cierre exhaustivo ni pruebas físicas.",
     "phases": [
       {
         "id": "coverage",
-        "name": "Cobertura documental",
-        "status": "unknown",
-        "percent": null,
-        "evidence": []
+        "name": "Cobertura con tutorial documental",
+        "status": "in_progress",
+        "percent": 11,
+        "evidence": [
+          "coverage.py CI: 57/499"
+        ]
       }
     ]
   }
