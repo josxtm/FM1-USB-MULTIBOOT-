@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "timezone": "Europe/Madrid",
+  "updated_at": "2026-11-29T12:30:00Z",
+  "refresh_policy": "La página consulta estos datos al abrirse; botón para recargar manualmente.",
+  "actions": [
+    {
+      "key": "analyzer",
+      "title": "FM1 ANALIZER — Desarrollo",
+      "frequency": "Cada hora",
+      "minute": 20,
+      "enabled": true,
+      "modules": [
+        "protocol-analysis",
+        "connectivity.wifi",
+        "display.screen"
+      ],
+      "next_run": "2026-11-29T13:20:00+01:00"
+    },
+    {
+      "key": "knowledge-radar",
+      "title": "FM1 Knowledge Radar",
+      "frequency": "Cada 4 horas",
+      "minute": 30,
+      "enabled": true,
+      "modules": [
+        "firmware.tutorials",
+        "firmware.catalogue",
+        "documentation.leads"
+      ],
+      "next_run": "2026-11-29T13:30:00+01:00"
+    },
+    {
+      "key": "agenda",
+      "title": "Agenda general FM1",
+      "frequency": "Cada 3 horas",
+      "minute": 40,
+      "enabled": true,
+      "modules": [
+        "todos los proyectos y módulos registrados"
+      ],
+      "next_run": "2026-11-29T13:40:00+01:00"
+    },
+    {
+      "key": "practice",
+      "title": "FM1 PRACTICE — Producción",
+      "frequency": "Cada hora",
+      "minute": 0,
+      "enabled": true,
+      "modules": [
+        "firmware.tutorials",
+        "firmware.catalogue",
+        "documentation.leads"
+      ],
+      "next_run": "2026-11-29T14:00:00+01:00"
+    },
+    {
+      "key": "wifi",
+      "title": "FM1 WIFI — Desarrollo",
+      "frequency": "Cada hora",
+      "minute": 10,
+      "enabled": true,
+      "modules": [
+        "connectivity.wifi",
+        "display.screen"
+      ],
+      "next_run": "2026-11-29T14:10:00+01:00"
+    }
+  ]
+}
