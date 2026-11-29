@@ -8,7 +8,8 @@
     "branch": "docs/fm1-practice",
     "path": "fm1-practice/knowledge-base",
     "contract": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/docs/fm1-practice/fm1-practice/knowledge-base/CONTRACT.md",
-    "sync_pr": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/39"
+    "sync_pr": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/39",
+    "responsibilities": "fm1-practice/knowledge-base/MODULE-RESPONSIBILITIES.md"
   },
   "projects": [
     {
@@ -27,7 +28,7 @@
       "branch": "feat/fm1-analizer-android",
       "entry": "fm1-analizer/README.md",
       "status": "source_verified",
-      "scope": "APK Android de análisis, protocolos y diagnóstico.",
+      "scope": "APK Android de protocolos y diagnóstico. Responsable del análisis de compatibilidad por firmware/protocolo para SCREEN; la implementación e integración se validan por separado.",
       "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/feat/fm1-analizer-android/fm1-analizer/README.md",
       "physical_validation": "not_audited"
     },
@@ -37,7 +38,7 @@
       "branch": "feat/fm1-screen-android",
       "entry": "fm1-screen/README.md",
       "status": "source_verified",
-      "scope": "APK Android de visualización de pantalla; compatibilidad física por firmware pendiente de inventario validado.",
+      "scope": "APK Android de visualización de pantalla; consume el resultado de compatibilidad definido por ANALIZER. Compatibilidad física por firmware pendiente de validación.",
       "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/feat/fm1-screen-android/fm1-screen/README.md",
       "physical_validation": "not_audited"
     },
@@ -111,28 +112,8 @@
       "branch": "docs/fm1-practice",
       "entry": "fm1-practice/knowledge-base/README.md",
       "status": "documented_workflow",
-      "scope": "Flujo de aportaciones documentales descrito en la base; no certifica una automatización externa.",
+      "scope": "Módulo principal de información de firmwares formado por dos compañeros: FM1 Radar busca en web/GitHub/YouTube/X/comunidades; FM1 Knowledge contrasta, analiza y clasifica capacidades y estilos para la biblioteca. Estado documentado; no certifica automatización externa.",
       "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/docs/fm1-practice/fm1-practice/knowledge-base/README.md",
-      "physical_validation": "not_audited"
-    },
-    {
-      "id": "firmware-radar",
-      "name": "FM1 Firmware Radar",
-      "branch": "docs/fm1-practice",
-      "entry": "fm1-practice/knowledge-base/catalogue/README.md",
-      "status": "documentation_verified",
-      "scope": "Catálogo y versiones; no equivale a manuales completos.",
-      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/docs/fm1-practice/fm1-practice/knowledge-base/catalogue/README.md",
-      "physical_validation": "not_audited"
-    },
-    {
-      "id": "compatibility",
-      "name": "Compatibilidad SCREEN / ANALIZER",
-      "branch": "feat/fm1-compatibility-sync",
-      "entry": null,
-      "status": "source_verified",
-      "scope": "Rama de sincronización de compatibilidad; estado operativo no certificado.",
-      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/tree/feat/fm1-compatibility-sync",
       "physical_validation": "not_audited"
     },
     {
