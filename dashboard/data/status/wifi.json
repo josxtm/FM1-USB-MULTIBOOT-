@@ -26,5 +26,104 @@
       "label": "Última auditoría sincronizador",
       "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46255794823"
     }
-  ]
+  ],
+  "progress": {
+    "overall_percent": 37,
+    "quality": "estimated",
+    "as_of": "2026-11-29T12:07:50Z",
+    "basis": "El último informe mantiene la estimación técnica previa del 37%; no justifica aumentarla. No aporta porcentajes verificables por fase.",
+    "phases": [
+      {
+        "id": "00",
+        "name": "Auditoría inicial",
+        "status": "unknown",
+        "percent": null,
+        "evidence": []
+      },
+      {
+        "id": "01",
+        "name": "Hardware AC791N/WL82",
+        "status": "unknown",
+        "percent": null,
+        "evidence": []
+      },
+      {
+        "id": "02",
+        "name": "INTREPID, fm1-base, RemoteFM1 y SDK",
+        "status": "unknown",
+        "percent": null,
+        "evidence": []
+      },
+      {
+        "id": "03",
+        "name": "Ingeniería inversa",
+        "status": "unknown",
+        "percent": null,
+        "evidence": []
+      },
+      {
+        "id": "04",
+        "name": "Activación independiente",
+        "status": "unknown",
+        "percent": null,
+        "evidence": []
+      },
+      {
+        "id": "05",
+        "name": "Persistencia entre firmwares",
+        "status": "unknown",
+        "percent": null,
+        "evidence": []
+      },
+      {
+        "id": "06",
+        "name": "AP/STA, UDP/TCP",
+        "status": "unknown",
+        "percent": null,
+        "evidence": []
+      },
+      {
+        "id": "07",
+        "name": "Prototipo",
+        "status": "unknown",
+        "percent": null,
+        "evidence": []
+      },
+      {
+        "id": "08",
+        "name": "Rendimiento",
+        "status": "unknown",
+        "percent": null,
+        "evidence": []
+      },
+      {
+        "id": "09",
+        "name": "Compatibilidad",
+        "status": "unknown",
+        "percent": null,
+        "evidence": []
+      },
+      {
+        "id": "10",
+        "name": "SCREEN inalámbrico",
+        "status": "unknown",
+        "percent": null,
+        "evidence": []
+      },
+      {
+        "id": "11",
+        "name": "Wi-Fi Core",
+        "status": "unknown",
+        "percent": null,
+        "evidence": []
+      },
+      {
+        "id": "12",
+        "name": "Validación",
+        "status": "unknown",
+        "percent": null,
+        "evidence": []
+      }
+    ]
+  }
 }
