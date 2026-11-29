@@ -1,0 +1,48 @@
+name: FM1 Documentation Discovery
+on:
+  pull_request:
+    branches: [docs/fm1-practice]
+    paths: ['fm1-practice/knowledge-base/discover_docs.py', 'fm1-practice/knowledge-base/coverage.py', '.github/workflows/fm1-documentation-discovery.yml']
+  push:
+    branches: [docs/fm1-practice]
+    paths: ['fm1-practice/knowledge-base/discover_docs.py', '.github/workflows/fm1-documentation-discovery.yml', 'fm1-practice/knowledge-base/catalogue/discovery-request.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: fm1-documentation-discovery
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile and test candidate classification
+        run: |
+          cd fm1-practice/knowledge-base
+          python3 -m py_compile coverage.py discover_docs.py
+          python3 -c "from discover_docs import candidates; assert len(candidates([{'path':'docs/user-guide.md','type':'blob'},{'path':'README.md','type':'blob'},{'path':'sdk/manual.pdf','type':'blob'},{'path':'firmware.fwsc','type':'blob'}])) == 2"
+      - name: Build coverage offline
+        run: |
+          python3 fm1-practice/knowledge-base/build.py --out /tmp/kb --version 0.5.0
+          python3 fm1-practice/knowledge-base/coverage.py --catalogue fm1-practice/knowledge-base/catalogue/latest.json --index /tmp/kb/knowledge-index.json --out coverage --version "0.5.${{ github.run_number }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FM1-coverage-${{ github.run_number }}
+          path: coverage/*.zip
+  discover:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/docs/fm1-practice'
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Find documentation candidates in repository trees
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 fm1-practice/knowledge-base/discover_docs.py --catalogue fm1-practice/knowledge-base/catalogue/latest.json --out discovery/repositories.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FM1-documentation-discovery-${{ github.run_number }}
+          path: discovery/repositories.json
+          if-no-files-found: error
