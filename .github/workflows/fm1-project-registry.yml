@@ -1,0 +1,40 @@
+name: FM1 Project Registry
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 5 * * *'
+  push:
+    branches: [main]
+    paths:
+      - 'PROJECTS.json'
+      - 'PROJECTS.md'
+      - 'README.md'
+      - 'STATUS.md'
+      - 'AGENTS.md'
+      - 'scripts/audit-project-registry.py'
+      - '.github/workflows/fm1-project-registry.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'PROJECTS.json'
+      - 'scripts/audit-project-registry.py'
+      - '.github/workflows/fm1-project-registry.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Audit live branches
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/audit-project-registry.py
+      - name: Publish report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fm1-project-registry-audit
+          path: registry-audit/
+          if-no-files-found: warn
