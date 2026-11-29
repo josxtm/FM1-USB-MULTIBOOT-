@@ -4,27 +4,23 @@
   "project": "MWAVE-FM1",
   "module": "firmware.tutorials",
   "status": "in_progress",
-  "stage": "Lote v0.11.0 en CI",
-  "updated_at": "2026-11-29T17:01:13Z",
-  "last_order_summary": "Verificar PR 56 e investigar h1, MONO2K y CHOPPAH.",
-  "summary": "PR #56 fusionado y workflows posteriores correctos. PR #57 abierto con tres ejercicios documentales versionados.",
+  "stage": "Lote v0.12.0 en CI",
+  "updated_at": "2026-11-29T17:03:54Z",
+  "last_order_summary": "Validar PR 57 e investigar KARMA y sloopDX.",
+  "summary": "PR #57 fusionado y workflows posteriores correctos. PR #58 abierto con dos ejercicios documentales; sin pruebas propias.",
   "evidence": [
-    "PR #56 CI favorable",
-    "PR #57 commit 92740414e0dc14e8f07689f812015ff189595881"
+    "PR #57 CI favorable",
+    "PR #58 commit 67a19b03a55d78110064972ab4d34462edd74316"
   ],
   "blockers": [
     "Matriz vigente no inspeccionada",
-    "CI del PR #57 pendiente"
+    "CI del PR #58 pendiente de confirmación"
   ],
-  "next_step": "Verificar CI y recuperar matriz vigente.",
+  "next_step": "Validar PR #58 y recuperar matriz vigente.",
   "links": [
     {
-      "label": "PR #57",
-      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/57"
-    },
-    {
-      "label": "PR #56",
-      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/56"
+      "label": "PR #58",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/58"
     }
   ],
   "progress": {
@@ -32,6 +28,14 @@
     "quality": "unknown",
     "as_of": null,
     "basis": "Matriz vigente no inspeccionada.",
-    "phases": []
+    "phases": [
+      {
+        "id": "coverage",
+        "name": "Cobertura documental",
+        "status": "unknown",
+        "percent": null,
+        "evidence": []
+      }
+    ]
   }
 }
