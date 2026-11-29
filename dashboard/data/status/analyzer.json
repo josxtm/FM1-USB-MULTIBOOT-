@@ -2,26 +2,27 @@
   "schema": 1,
   "key": "analyzer",
   "project": "MWAVE-FM1",
-  "module": "knowledge-import",
+  "module": "Integración documental Android",
   "status": "in_progress",
-  "stage": "CI de importador v2 en verde; integración de evidencias Wi-Fi pendiente",
-  "updated_at": "2026-11-29T15:03:53Z",
-  "last_order_summary": "Comprobar CI del importador, índice generado y artefacto documental.",
-  "summary": "El CI más reciente de FM1 ANALIZER termina correctamente. El índice de conocimiento para ANALYZER ya se generó con 13 tutoriales y 2 pistas documentales en el artefacto v2.1.52-r1; las cinco nuevas entradas Wi-Fi del PR #52 aún no están integradas en el APK.",
+  "stage": "Interfaz CHO publicada; CI pendiente",
+  "updated_at": "2026-11-29T16:10:51.194Z",
+  "last_order_summary": "Programación directa e integración de referencias CHO en Android, con validación CI y publicación de estado.",
+  "summary": "Importación local y vista documental separada publicadas en la rama ANALIZER. CI de los cambios nuevos aún no confirmado; sin pruebas físicas.",
   "evidence": [
-    "FM1 ANALIZER Android: última ejecución de CI correcta.",
-    "Índice analyzer v2.1.52-r1 generado; 13 tutoriales y 2 pistas documentales antes de incorporar PR #52."
+    "Software: 681860aa18fae4badea9a94eeb1215b05ef86273",
+    "Software: ec1f11454285d3d55c32a689eb9a39c596ff1fd8",
+    "CI previo favorable: 46272506659"
   ],
   "blockers": [],
-  "next_step": "Revisar/ integrar el lote Wi-Fi aprobado en el producto y verificar el importador con el artefacto consolidado.",
+  "next_step": "Confirmar CI de la interfaz y validar con índices reales CHO.",
   "links": [
     {
-      "label": "CI de FM1 ANALIZER",
-      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46272506659"
+      "label": "PR ANALIZER",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/28"
     },
     {
-      "label": "PR #52 · Evidencia Wi-Fi",
-      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/52"
+      "label": "Interfaz documental",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/commit/ec1f11454285d3d55c32a689eb9a39c596ff1fd8"
     }
   ],
   "progress": {
