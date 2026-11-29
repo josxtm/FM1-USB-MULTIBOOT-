@@ -11,6 +11,8 @@ VERIFICATION = {"confirmed", "hypothesis", "pending", "unverified", "blocked"}
 INTEGRATION = {"pending", "prepared", "integrated", "blocked"}
 MODULE_RE = re.compile(r"[a-z0-9][a-z0-9._-]{0,79}")
 PROVENANCE_FIELDS = {"batch", "date", "quality"}
+ROUTING_PATH = ROOT / "legacy-routing.json"
+ROUTING_SECTIONS = {"tutorials", "catalogue", "extra_leads"}
 
 def norm(s):
     return " ".join(s.casefold().split())
@@ -100,11 +102,44 @@ def validate(b):
 def load(path):
     return validate(json.loads(path.read_text(encoding="utf-8-sig")))
 
+def load_legacy_routing(path=ROUTING_PATH):
+    if not path.exists():
+        return {}
+    data = json.loads(path.read_text(encoding="utf-8-sig"))
+    require(isinstance(data, dict) and data.get("schema") == 1, "legacy routing schema")
+    entries = data.get("routes")
+    require(isinstance(entries, list), "legacy routing routes")
+    routes = {}
+    for item in entries:
+        require(isinstance(item, dict), "legacy routing entry")
+        batch, section = item.get("batch"), item.get("section")
+        targets, rationale = item.get("targets"), item.get("rationale")
+        require(istext(batch) and Path(batch).name == batch, "legacy routing batch")
+        require(section in ROUTING_SECTIONS, "legacy routing section")
+        require(isinstance(targets, list) and all(t in TARGETS for t in targets), "legacy routing targets")
+        require(len(set(targets)) == len(targets) and istext(rationale), "legacy routing rationale")
+        key = (batch, section)
+        require(key not in routes, "legacy routing duplicate")
+        routes[key] = item
+    return routes
+
+def assign_targets(record, batch, batch_name, section, routes):
+    row = dict(record)
+    if "targets" not in row:
+        if "targets" in batch:
+            row["targets"] = batch["targets"]
+        elif isinstance(batch.get("module"), dict) and "targets" in batch["module"]:
+            row["targets"] = batch["module"]["targets"]
+        else:
+            route = routes.get((batch_name, section))
+            row["targets"] = route["targets"] if route else []
+    return row
+
 def lead_record(row):
     if isinstance(row, list):
         name, link, status = row
-        return normalize_record({"name": name, "url": link, "status": status}, "documentation.leads")
-    return normalize_record(row, "documentation.leads")
+        return {"name": name, "url": link, "status": status}
+    return dict(row)
 
 def precedence(record):
     return ({"seed": 0, "research": 1, "original": 2}.get(record.get("quality"), 0),
@@ -145,10 +180,11 @@ def add_record(bucket, key, record, conflicts, kind):
             states[app] = min(values, key=lambda value: {"pending": 0, "prepared": 1, "integrated": 2}[value])
     bucket[key]["integration_status"] = states
 
-def compile_batches(paths):
+def compile_batches(paths, routing_path=ROUTING_PATH):
     tutorials, catalogue, leads = {}, {}, {}
     conflicts, manifest = [], []
     batches = [(p, load(p)) for p in paths]
+    routes = load_legacy_routing(routing_path)
     require(bool(batches), "no batches")
     originals = {
         (b.get("source_archive", {}).get("json_sha256"), norm(name))
@@ -160,17 +196,17 @@ def compile_batches(paths):
         for name, raw in batch["tutorials"].items():
             if batch["quality"] == "seed" and (batch.get("source_archive", {}).get("json_sha256"), norm(name)) in originals:
                 continue
-            row = normalize_record({**raw, "firmware": name}, "firmware.tutorials")
+            row = normalize_record(assign_targets({**raw, "firmware": name}, batch, path.name, "tutorials", routes), "firmware.tutorials")
             row.update(batch=path.name, quality=batch["quality"], date=batch["date"])
             key = (row["module"], norm(name), norm(row["goal"]))
             add_record(tutorials, key, row, conflicts, "tutorial")
         for raw in batch["catalogue"]:
-            row = normalize_record(raw, "firmware.catalogue")
+            row = normalize_record(assign_targets(raw, batch, path.name, "catalogue", routes), "firmware.catalogue")
             row.update(batch=path.name, quality=batch["quality"], date=batch["date"])
             key = (row["module"], norm(row["name"]))
             add_record(catalogue, key, row, conflicts, "catalogue")
         for raw in batch["extra_leads"]:
-            row = lead_record(raw)
+            row = normalize_record(assign_targets(lead_record(raw), batch, path.name, "extra_leads", routes), "documentation.leads")
             row.update(batch=path.name, quality=batch["quality"], date=batch["date"])
             key = (row["module"], norm(row["name"]), row["url"])
             add_record(leads, key, row, conflicts, "lead")
@@ -179,7 +215,8 @@ def compile_batches(paths):
         "tutorials": sorted(tutorials.values(), key=lambda x: (x["module"], norm(x["firmware"]), norm(x["goal"]))),
         "catalogue": sorted(catalogue.values(), key=lambda x: (x["module"], norm(x["name"]))),
         "extra_leads": sorted(leads.values(), key=lambda x: (x["module"], norm(x["name"]))),
-        "conflicts": conflicts, "batches": manifest
+        "conflicts": conflicts, "batches": manifest,
+        "routing_manifest": {"file": routing_path.name, "entries": len(routes)}
     }
     module_counts = defaultdict(lambda: {"records": 0, "targets": set()})
     for kind in ("tutorials", "catalogue", "extra_leads"):
