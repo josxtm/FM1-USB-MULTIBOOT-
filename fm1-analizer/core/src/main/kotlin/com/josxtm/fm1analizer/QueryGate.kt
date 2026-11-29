@@ -47,7 +47,11 @@ class QueryGate {
 
     fun active(now: Long) = remaining(now) > 0
 
-    fun stop() { deadline = null }
+    fun stop() {
+        deadline = null
+        probeAt = null
+        recognized = false
+    }
 
     private fun query(family: Int, command: Int) =
         byteArrayOf(0xF0.toByte(), 0x7D, 0x46, family.toByte(), command.toByte(), 0xF7.toByte())
