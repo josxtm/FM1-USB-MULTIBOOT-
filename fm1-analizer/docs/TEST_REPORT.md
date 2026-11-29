@@ -23,3 +23,7 @@ La latencia interna se mide desde el callback Android a la decodificación. La l
 - Paquete `com.josxtm.fm1analizer`, versionName `1.0`, versionCode `4`, minSdk `29`, targetSdk `35`. Firma APK v2 de depuración, certificado SHA-256 `37f7a10a76825db5c5e4e154f498cb8919a208f37e6ee15db9070018052341a6`.
 
 Ambos emuladores Android 16 instalaron la misma APK 004 junto a FM1 SCREEN 027. Comprobaron inicio, RX ONLY, navegación, importación del ZIP sintético por el selector Android y reproducción Big Screen V1. El intento local por software agotó el tiempo de arranque sin KVM. Las pruebas ADB en GitHub Actions pasaron tanto en teléfono como en tablet. [Capturas teléfono](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46191647622/artifacts/15282262295) · [Capturas tablet](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46191647622/artifacts/15282257227)
+
+
+## 2026-11-29 — Contrato v2
+Se añaden seis pruebas unitarias sintéticas del importador (27d9377), conectadas al CI sin APK (37229ee). Cubren secciones, destinos, conflictos, URL, índice vacío y bloqueo TX. Resultado de la nueva ejecución pendiente; el CI anterior 46221324380 fue favorable, pero no ejecutaba estas pruebas. El router CHO conserva el vocabulario histórico en el índice ANALYZER; no ampliar destinos del importador a ciegas. Falta validar el artefacto real 15309865488 y la integración Android. Sin prueba física.
