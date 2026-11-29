@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_connection">接続</string>
+    <string name="settings_view">表示</string>
+    <string name="settings_colors">配色</string>
+    <string name="settings_advanced">詳細</string>
+    <string name="settings_open">設定を開く</string>
+    <string name="settings_title">設定</string>
+    <string name="settings_close">設定を閉じる</string>
+    <string name="settings_compatibility">互換性</string>
+    <string name="settings_diagnostics">診断</string>
+    <string name="settings_about">情報とライセンス</string>
+    <string name="settings_expanded">展開済み</string>
+    <string name="settings_collapsed">折りたたみ済み</string>
+</resources>
