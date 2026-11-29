@@ -4,25 +4,27 @@
   "project": "MWAVE-FM1",
   "module": "Integración documental Android",
   "status": "in_progress",
-  "stage": "Interfaz CHO publicada; CI pendiente",
-  "updated_at": "2026-11-29T16:10:51.194Z",
-  "last_order_summary": "Programación directa e integración de referencias CHO en Android, con validación CI y publicación de estado.",
-  "summary": "Importación local y vista documental separada publicadas en la rama ANALIZER. CI de los cambios nuevos aún no confirmado; sin pruebas físicas.",
+  "stage": "Persistencia documental publicada; validación pendiente",
+  "updated_at": "2026-11-29T16:12:59.243Z",
+  "last_order_summary": "Implementar persistencia local, revisar coordinación Wi-Fi y documentar las validaciones pendientes.",
+  "summary": "Persistencia AtomicFile y restauración offline publicadas. Revisados registros de coordinación Wi-Fi; PR #52 abierta, sin integrar. CI nuevo y prueba de índice real pendientes.",
   "evidence": [
-    "Software: 681860aa18fae4badea9a94eeb1215b05ef86273",
-    "Software: ec1f11454285d3d55c32a689eb9a39c596ff1fd8",
-    "CI previo favorable: 46272506659"
+    "Software: 6c243fcbeaf43ec1a17aba714a4d4241032ce851",
+    "Documentación: fdc3bd3712e726afd3cbd3cadf516f18b32f7b86",
+    "Coordinación documental: analyzer-wifi-evidence-20261129"
   ],
-  "blockers": [],
-  "next_step": "Confirmar CI de la interfaz y validar con índices reales CHO.",
+  "blockers": [
+    "PR #52 aún abierta para incorporar su lote al índice consolidado."
+  ],
+  "next_step": "Confirmar CI y validar índice consolidado real; probar restauración Android.",
   "links": [
     {
-      "label": "PR ANALIZER",
-      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/28"
+      "label": "Persistencia",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/commit/6c243fcbeaf43ec1a17aba714a4d4241032ce851"
     },
     {
-      "label": "Interfaz documental",
-      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/commit/ec1f11454285d3d55c32a689eb9a39c596ff1fd8"
+      "label": "PR #52",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/52"
     }
   ],
   "progress": {
