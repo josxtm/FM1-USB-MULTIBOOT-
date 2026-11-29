@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "version": "0.1.0",
+  "date": "2026-11-29",
+  "quality": "research",
+  "limitations": "Prueba de FM1 Radar: notas oficiales consultadas por API de GitHub. La ficha de PRACTICE original registra 1.8.3 y la guía 1.6.1; catalogue/latest.json ya registra 1.8.4. Se aportan referencias específicas y afirmaciones del autor, no una ficha duplicada ni una clasificación musical. Sin pruebas físicas propias ni inspección del código. No se modifica la guía ni se certifica compatibilidad.",
+  "tutorials": {},
+  "catalogue": [],
+  "extra_leads": [
+    {
+      "name": "Felucca",
+      "url": "https://github.com/hugelton/Felucca/releases/tag/v1.8.2",
+      "status": "Notas oficiales consultadas; análisis por FM1 Knowledge pendiente",
+      "module": "documentation.leads",
+      "targets": [
+        "practice"
+      ],
+      "verification_status": "confirmed",
+      "evidence": [
+        {
+          "kind": "documentation",
+          "reference": "https://github.com/hugelton/Felucca/releases/tag/v1.8.2"
+        }
+      ],
+      "integration_status": {
+        "practice": "pending"
+      },
+      "firmware_id": "hub:felucca",
+      "firmware_version": "1.8.2",
+      "author": "Leo Kuroshita / Hügelton Instruments",
+      "published_at": "2026-11-13T04:17:47Z",
+      "source_type": "official_release_notes",
+      "accessed_date": "2026-11-29",
+      "claim": "El autor documenta reconocimiento de la flash UC25HQ80 (JEDEC 0xB36014), persistencia de ajustes/proyectos e inicio de actualizaciones. Reporta una prueba externa por mistakenideas; no se ha verificado directamente dicha prueba."
+    },
+    {
+      "name": "Felucca",
+      "url": "https://github.com/hugelton/Felucca/releases/tag/v1.8.3",
+      "status": "Notas oficiales consultadas; análisis por FM1 Knowledge pendiente",
+      "module": "documentation.leads",
+      "targets": [
+        "practice"
+      ],
+      "verification_status": "confirmed",
+      "evidence": [
+        {
+          "kind": "documentation",
+          "reference": "https://github.com/hugelton/Felucca/releases/tag/v1.8.3"
+        }
+      ],
+      "integration_status": {
+        "practice": "pending"
+      },
+      "firmware_id": "hub:felucca",
+      "firmware_version": "1.8.3",
+      "author": "Leo Kuroshita / Hügelton Instruments",
+      "published_at": "2026-11-22T13:29:51Z",
+      "source_type": "official_release_notes",
+      "accessed_date": "2026-11-29",
+      "claim": "Las notas documentan grabación por pasos durante reproducción, corrección de reataque TRIO y cambios de interfaz USB audio para macOS 13–15. Knowledge debe contrastar el impacto en la guía de secuenciación."
+    },
+    {
+      "name": "Felucca",
+      "url": "https://github.com/hugelton/Felucca/releases/tag/v1.8.4",
+      "status": "Notas oficiales consultadas; análisis por FM1 Knowledge pendiente",
+      "module": "documentation.leads",
+      "targets": [
+        "practice"
+      ],
+      "verification_status": "confirmed",
+      "evidence": [
+        {
+          "kind": "documentation",
+          "reference": "https://github.com/hugelton/Felucca/releases/tag/v1.8.4"
+        }
+      ],
+      "integration_status": {
+        "practice": "pending"
+      },
+      "firmware_id": "hub:felucca",
+      "firmware_version": "1.8.4",
+      "author": "Leo Kuroshita / Hügelton Instruments",
+      "published_at": "2026-11-27T13:36:46Z",
+      "source_type": "official_release_notes",
+      "accessed_date": "2026-11-29",
+      "claim": "El autor documenta una corrección de inicialización del panel en unidades recientes con colores deslavados, ausencia de rojo o pantalla en blanco; informa que proyectos, presets y muestras siguen abriendo. No implica compatibilidad con captura remota."
+    }
+  ]
+}
