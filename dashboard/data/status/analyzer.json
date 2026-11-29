@@ -4,30 +4,24 @@
   "project": "MWAVE-FM1",
   "module": "knowledge-import",
   "status": "in_progress",
-  "stage": "Pruebas de contrato v2",
-  "updated_at": "2026-11-29T14:18:21.463Z",
-  "last_order_summary": "Validar importador v2 y publicar pruebas de regresión sin APK.",
-  "summary": "Se publicaron seis pruebas sintéticas y su ejecución en CI. El router CHO conserva destinos históricos en el índice ANALYZER; falta comprobar el nuevo CI y el artefacto real. Sin prueba física.",
+  "stage": "CI de importador v2 en verde; integración de evidencias Wi-Fi pendiente",
+  "updated_at": "2026-11-29T15:03:53Z",
+  "last_order_summary": "Comprobar CI del importador, índice generado y artefacto documental.",
+  "summary": "El CI más reciente de FM1 ANALIZER termina correctamente. El índice de conocimiento para ANALYZER ya se generó con 13 tutoriales y 2 pistas documentales en el artefacto v2.1.52-r1; las cinco nuevas entradas Wi-Fi del PR #52 aún no están integradas en el APK.",
   "evidence": [
-    "Código: 27d9377fceca7dbe80b69c31d62a5e000dc02ff3",
-    "CI configurado: 37229ee848a473ec7756cfca1d2b094c0ff83691",
-    "CI anterior favorable: 46221324380; sincronizador: 46259719309",
-    "Documentación: router CHO app_index conserva vocabulario compatible"
+    "FM1 ANALIZER Android: última ejecución de CI correcta.",
+    "Índice analyzer v2.1.52-r1 generado; 13 tutoriales y 2 pistas documentales antes de incorporar PR #52."
   ],
   "blockers": [],
-  "next_step": "Comprobar CI nuevo, validar índice real e integrar evidencia documental en Android.",
+  "next_step": "Revisar/ integrar el lote Wi-Fi aprobado en el producto y verificar el importador con el artefacto consolidado.",
   "links": [
     {
-      "label": "PR ANALIZER",
-      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/28"
+      "label": "CI de FM1 ANALIZER",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46272506659"
     },
     {
-      "label": "Pruebas",
-      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/commit/27d9377fceca7dbe80b69c31d62a5e000dc02ff3"
-    },
-    {
-      "label": "CI",
-      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions"
+      "label": "PR #52 · Evidencia Wi-Fi",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/52"
     }
   ],
   "progress": {
