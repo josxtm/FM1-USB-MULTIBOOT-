@@ -26,11 +26,12 @@ Si una identidad aparece varias veces con contenido diferente, el generador regi
 ## Índices generados
 `build.py` genera:
 
-- `knowledge-index.json`: índice global compatible, con todos los destinos.
+- `knowledge-index.json`: alias compatible con el índice de PRACTICE; evita que consumidores antiguos incorporen por error módulos de ANALYZER.
 - `practice-index.json`: registros destinados a PRACTICE o `shared`.
 - `analyzer-index.json`: registros destinados a ANALYZER o `shared`.
+- `all-index.json`: índice global con todos los destinos.
 - `conflict-report.json` y `conflict-report.md`.
-- ZIP de PRACTICE versionado que incluye los tres índices, el HTML y ambos informes.
+- ZIP de PRACTICE versionado que incluye los cuatro índices, el HTML y ambos informes.
 
 Los índices conservan `schema: 1` para consumidores actuales y añaden `contract_version: 2`. El campo `app` identifica los índices específicos de aplicación.
 
