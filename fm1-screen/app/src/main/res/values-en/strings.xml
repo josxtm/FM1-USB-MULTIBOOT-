@@ -50,4 +50,23 @@
     <string name="page_repository">Repository</string>
     <string name="page_licenses">Licenses</string>
     <string name="page_credits">Credits</string>
+    <string name="appearance_saved">Saved themes</string>
+    <string name="appearance_custom">Custom colors</string>
+    <string name="appearance_reset_color">Reset color</string>
+    <string name="appearance_accept">Apply</string>
+    <string name="appearance_cancel">Cancel</string>
+    <string name="appearance_samples">Swatches</string>
+    <string name="appearance_contrast">Low contrast on a label</string>
+    <string name="appearance_import">Import theme</string>
+    <string name="appearance_export">Export theme</string>
+    <string name="appearance_reset">Reset theme</string>
+    <string name="appearance_undo">Undo</string>
+    <string name="appearance_manage">Manage themes</string>
+    <string name="appearance_name">Theme name</string>
+    <string name="appearance_save">Save theme</string>
+    <string name="appearance_rename">Rename</string>
+    <string name="appearance_duplicate">Duplicate</string>
+    <string name="appearance_delete">Delete</string>
+    <string name="appearance_delete_theme">Delete theme</string>
+    <string name="appearance_hue">Hue</string>
 </resources>
