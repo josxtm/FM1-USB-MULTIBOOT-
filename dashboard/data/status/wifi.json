@@ -1,129 +1,40 @@
 {
   "schema": 1,
   "key": "wifi",
-  "project": "wifi",
+  "project": "MWAVE-FM1",
   "module": "connectivity.wifi",
-  "status": "needs_work",
-  "stage": "Investigación documental publicada",
-  "updated_at": "2026-11-29T12:07:50Z",
-  "last_order_summary": "Aún no sincronizada con el panel; se recogerá en la próxima actualización del hilo.",
-  "summary": "Última ejecución revisó coordinación; detectó que el inventario de main aún marca la PR #40 como abierta. El lote ya está fusionado. El siguiente lote técnico y la recuperación de auditorías siguen pendientes.",
+  "status": "in_progress",
+  "stage": "Ingeniería inversa RF y viabilidad RAM",
+  "updated_at": "2026-11-29T13:05:46Z",
+  "last_order_summary": "Verificar CHO v2, investigar tabla WLC y actualizar estado sanitizado.",
+  "summary": "PR #40 y #47 fusionadas; ocho lotes en la base. Inspeccionada la tabla WLC de fm1-base: 565 palabras empaquetadas en 1695 bytes; no demuestra activación universal.",
   "evidence": [
-    "Documentación y código revisados en lote v0.1.0",
-    "Ejecución de automatización completada"
+    "Código: fm1_wifi_wlc.h blob 59400f523a45c25b8e6fe36f86b55676013ba722",
+    "Documentación: artefacto CHO v2.1.48-r1 identificado en ejecución 46255794823",
+    "Coordinación: solicitud SCREEN/ANALYZER y tarea de revisión pendientes"
   ],
   "blockers": [
-    "Sin validación física propia",
-    "Integración de los 10 registros en ANALYZER pendiente"
+    "Descarga ZIP de auditoría rechazada por conector",
+    "Sin prueba física propia ni mecanismo universal validado",
+    "Lote técnico adicional pendiente de publicación"
   ],
-  "next_step": "Continuar fase técnica sin modificar firmware ni bootloader; registrar evidencias nuevas.",
+  "next_step": "Validar presupuesto RAM y restricciones DMA; consolidar evidencias sin modificar firmware.",
   "links": [
     {
-      "label": "Lote Wi-Fi / PR #40",
+      "label": "PR Wi-Fi",
       "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/40"
     },
     {
-      "label": "Última auditoría sincronizador",
+      "label": "CHO v2.1",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/47"
+    },
+    {
+      "label": "Tabla WLC",
+      "url": "https://github.com/charlesvestal/fm1-base/blob/main/device/fm1_wifi_wlc.h"
+    },
+    {
+      "label": "Auditoría",
       "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46255794823"
     }
-  ],
-  "progress": {
-    "overall_percent": 37,
-    "quality": "estimated",
-    "as_of": "2026-11-29T12:07:50Z",
-    "basis": "El último informe mantiene la estimación técnica previa del 37%; no justifica aumentarla. No aporta porcentajes verificables por fase.",
-    "phases": [
-      {
-        "id": "00",
-        "name": "Auditoría inicial",
-        "status": "unknown",
-        "percent": null,
-        "evidence": []
-      },
-      {
-        "id": "01",
-        "name": "Hardware AC791N/WL82",
-        "status": "unknown",
-        "percent": null,
-        "evidence": []
-      },
-      {
-        "id": "02",
-        "name": "INTREPID, fm1-base, RemoteFM1 y SDK",
-        "status": "unknown",
-        "percent": null,
-        "evidence": []
-      },
-      {
-        "id": "03",
-        "name": "Ingeniería inversa",
-        "status": "unknown",
-        "percent": null,
-        "evidence": []
-      },
-      {
-        "id": "04",
-        "name": "Activación independiente",
-        "status": "unknown",
-        "percent": null,
-        "evidence": []
-      },
-      {
-        "id": "05",
-        "name": "Persistencia entre firmwares",
-        "status": "unknown",
-        "percent": null,
-        "evidence": []
-      },
-      {
-        "id": "06",
-        "name": "AP/STA, UDP/TCP",
-        "status": "unknown",
-        "percent": null,
-        "evidence": []
-      },
-      {
-        "id": "07",
-        "name": "Prototipo",
-        "status": "unknown",
-        "percent": null,
-        "evidence": []
-      },
-      {
-        "id": "08",
-        "name": "Rendimiento",
-        "status": "unknown",
-        "percent": null,
-        "evidence": []
-      },
-      {
-        "id": "09",
-        "name": "Compatibilidad",
-        "status": "unknown",
-        "percent": null,
-        "evidence": []
-      },
-      {
-        "id": "10",
-        "name": "SCREEN inalámbrico",
-        "status": "unknown",
-        "percent": null,
-        "evidence": []
-      },
-      {
-        "id": "11",
-        "name": "Wi-Fi Core",
-        "status": "unknown",
-        "percent": null,
-        "evidence": []
-      },
-      {
-        "id": "12",
-        "name": "Validación",
-        "status": "unknown",
-        "percent": null,
-        "evidence": []
-      }
-    ]
-  }
+  ]
 }
