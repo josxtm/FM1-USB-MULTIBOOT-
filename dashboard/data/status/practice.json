@@ -2,20 +2,20 @@
   "schema": 1,
   "key": "practice",
   "project": "MWAVE-FM1",
-  "module": "pedagogical.reorganization",
+  "module": "practice",
   "status": "waiting",
-  "stage": "Recuperación RC7",
-  "updated_at": "2026-11-29T14:02:07Z",
-  "last_order_summary": "Continuar reorganización pedagógica y visual sin retroceder de versión.",
-  "summary": "RC7 localizado en el inventario privado, pero su recuperación binaria fue denegada. El código coverage.py aún desempaqueta referencias como ternas.",
+  "stage": "Recuperación del maestro",
+  "updated_at": "2026-11-29T15:02:04Z",
+  "last_order_summary": "Localizar maestro vigente y verificar acceso antes de continuar reorganización pedagógica.",
+  "summary": "Maestro RC12 localizado por metadatos; acceso binario no autorizado. No se ha modificado ni validado el HTML.",
   "evidence": [
-    "Inventario: v1.3.0-RC7 localizado; materialización binaria denegada.",
-    "Código: coverage.py contiene dos recorridos de referencias mediante ternas."
+    "Biblioteca: v1.3.0-RC12, 7374054 bytes (metadatos).",
+    "README, AGENTS, PROJECTS, STATUS y contrato v2 consultados."
   ],
   "blockers": [
-    "Sin acceso a los bytes del maestro RC7; no se puede editar ni validar."
+    "Materialización binaria del maestro no autorizada."
   ],
-  "next_step": "Recuperar el ZIP RC7 autorizado y verificar ilustraciones y navegación; corregir cobertura v2 con regresiones.",
+  "next_step": "Recuperar el maestro privado mediante una ruta autorizada y verificar su contenido.",
   "links": [
     {
       "label": "Base documental",
@@ -26,7 +26,7 @@
     "overall_percent": null,
     "quality": "unknown",
     "as_of": null,
-    "basis": "No se ha inspeccionado RC7 ni verificado el estado individual de las 58 tareas.",
+    "basis": "No se dispone del maestro ni de estados individuales verificados de las tareas.",
     "phases": []
   }
 }
