@@ -28,8 +28,8 @@ def url(v):
 def check_module_targets(record, default_module, label):
     module = record.get("module", default_module)
     require(istext(module) and bool(MODULE_RE.fullmatch(module)), label + " module")
-    targets = record.get("targets", ["practice"])
-    require(isinstance(targets, list) and bool(targets), label + " targets")
+    targets = record.get("targets", [])
+    require(isinstance(targets, list), label + " targets")
     require(all(isinstance(t, str) and t in TARGETS for t in targets), label + " targets must be practice, analyzer or shared")
     require(len(set(targets)) == len(targets), label + " duplicate target")
     status = record.get("verification_status", "unverified")
@@ -54,7 +54,7 @@ def destinations(targets):
 def normalize_record(record, default_module):
     row = dict(record)
     row["module"] = row.get("module", default_module)
-    row["targets"] = row.get("targets", ["practice"])
+    row["targets"] = row.get("targets", [])
     row.setdefault("verification_status", "unverified")
     row.setdefault("evidence", [])
     row.setdefault("dependencies", [])
