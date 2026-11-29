@@ -45,3 +45,5 @@ Si una identidad aparece varias veces con contenido diferente, el generador regi
 Los índices conservan `schema: 1` para consumidores actuales y añaden `contract_version: 2`. El campo `app` identifica los índices específicos de aplicación.
 
 Los estados del catálogo representan la observación de cada lote; cobertura del inventario local no es cobertura global. No usar la existencia de un tutorial como prueba física.
+
+El informe y el índice global incluyen los conflictos de todos los destinos. Los índices de producto incluyen los conflictos cuyo destino declarado afecta a ese producto. En las vistas compatibles de PRACTICE y ANALYZER, los campos de destino y estado usan el vocabulario histórico. El índice global conserva los destinos completos.

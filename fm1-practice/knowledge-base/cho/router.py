@@ -25,8 +25,22 @@ def module_counts(data):
 
 
 def app_index(data, app):
-    result = {**data, "app": app}
+    result = {**data, "app": app, "conflicts": [
+        conflict for conflict in data.get("conflicts", [])
+        if app in conflict.get("affected_targets", (app,))
+    ]}
     for section in SECTIONS:
         result[section] = [row for row in data[section] if app in destinations(row["targets"])]
+    if app in SHARED:
+        # Existing consumers accept only the schema v2 destination vocabulary.
+        compatible = SHARED | {"shared"}
+        for section in SECTIONS:
+            result[section] = [
+                {**row, "targets": [target for target in row["targets"] if target in compatible],
+                 "integration_status": {key: value for key, value in row.get("integration_status", {}).items()
+                                        if key in SHARED}}
+                if any(target not in compatible for target in row["targets"]) else row
+                for row in result[section]
+            ]
     result["modules"] = module_counts(result)
     return result

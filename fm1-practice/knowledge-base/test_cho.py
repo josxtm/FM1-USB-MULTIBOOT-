@@ -2,6 +2,7 @@
 import copy
 import hashlib
 import json
+import runpy
 import subprocess
 import tempfile
 import unittest
@@ -18,6 +19,7 @@ from integrate_unico import integrate
 import test_pipeline
 
 
+ANALYZER = "ea45b8131301d37c89310a0f86f3de2675c705f2"
 BASE = "7dfa109ad9446af8f14e6da3583350f9d9947615"
 
 
@@ -52,6 +54,8 @@ class ChoTests(unittest.TestCase):
         check_record(row, None, "fixture", targets, modules["modules"])
         data = {**{section: [] for section in SECTIONS}, "extra_leads": [row]}
         self.assertEqual(app_index(data, "new-project")["extra_leads"], [row])
+        row["targets"].append("analyzer")
+        self.assertEqual(app_index(data, "analyzer")["extra_leads"][0]["targets"], ["analyzer"])
 
     def check(self, row):
         return build.check_module_targets(row, "firmware.tutorials", "fixture", self.registry)
@@ -196,6 +200,14 @@ class ChoTests(unittest.TestCase):
             data = build.compile_batches([*historical, path])
         result = app_index(data, "analyzer")
         self.assertEqual(sum(len(result[key]) for key in SECTIONS), 10)
+        with tempfile.TemporaryDirectory() as directory:
+            importer = Path(directory) / "consumer.py"
+            importer.write_bytes(subprocess.check_output([
+                "git", "show", f"{ANALYZER}:fm1-analizer/tools/import_practice_knowledge.py"]))
+            imported = runpy.run_path(str(importer))["project"](json.dumps(result).encode())
+        self.assertEqual(len(imported["entries"]), 10)
+        self.assertFalse(imported["allowsTx"])
+        self.assertTrue(all(not row["physicalVerified"] for row in imported["entries"]))
         for key in SECTIONS:
             self.assertFalse(any(row["module"] == "connectivity.wifi"
                                  for row in app_index(data, "practice")[key]))

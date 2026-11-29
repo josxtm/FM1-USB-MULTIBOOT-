@@ -31,7 +31,7 @@ jobs:
           for research in registry["external_batches"].values():
               print(research["commit"])
           ' "$KB/project-registry.json")
-          git fetch --no-tags --depth=1 origin 7dfa109ad9446af8f14e6da3583350f9d9947615 "${refs[@]}"
+          git fetch --no-tags --depth=1 origin 7dfa109ad9446af8f14e6da3583350f9d9947615 ea45b8131301d37c89310a0f86f3de2675c705f2 "${refs[@]}"
           git ls-remote --heads origin > "$RUNNER_TEMP/fm1-branches.txt"
       - name: Validate registries, contract and coordination
         run: python3 "$KB/sync_audit.py" --out dist --validate-only

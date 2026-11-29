@@ -42,6 +42,8 @@ def consolidate(groups, conflicts, duplicates, kind):
                 "selected_batch": selected["batch"], "selected_quality": selected["quality"],
                 "rejected_batch": candidate["batch"], "rejected_quality": candidate["quality"],
                 "resolution": "automatic_precedence; review required",
+                "affected_targets": sorted(set(destinations(selected["targets"])) |
+                                           set(destinations(candidate["targets"]))),
                 "selected_record": selected, "rejected_record": candidate,
             })
         targets = selected["targets"]
