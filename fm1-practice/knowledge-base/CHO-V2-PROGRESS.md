@@ -1,0 +1,9 @@
+# Progreso de CHO v2
+
+## Fases 1 y 2 · referencia y correcciones
+
+- Base `7dfa109ad9446af8f14e6da3583350f9d9947615`. Pasaron 9 pruebas existentes. Se generaron cinco lotes con 45 tutoriales, 45 fichas, 18 pistas, 66 conflictos y cero registros sin destino. ANALIZER tenía cero registros.
+- SHA-256 de JSON normalizado mediante `json.dumps(sort_keys=True, ensure_ascii=False)`: global `fad1ac9882b0990e80dce3c0aaef5a893cdc18a63c560ca50290a4583a87296f`, PRACTICE y alias `64193fde3fead3dcf95c913b32c24e91b802453758acc5ec1bb594b9d7cf50ed`, ANALIZER `5c84b6ee8459ef585f2465faae89922ef117563f2d606ad7282477262cc96d01`.
+- Reproducidos con entradas sintéticas: propagación de contenido conflictivo, `TypeError` en estados malformados y aceptación de confirmed sin evidencia, clase de evidencia arbitraria y módulo de dependencia desconocido. ZIP y artefacto declaran versiones distintas en YAML. El generador y el auditor tienen listas de destinos separadas. Rutas huérfanas y ciclos eran riesgos sin comprobación; los lotes de referencia no presentan esos casos.
+- #39 y #41 fusionadas. #40 abierta al consultar, con rama y lote existentes. Main `ddeadd23b63ab60d9ec5eef43f54ed0d72a16556` aún declara Wi-Fi sin rama.
+- Inicio de los registros técnicos y la validación común en `cho/registry.py`, `cho/router.py` y `cho/validator.py`. Se eligió fijar un SHA de main y consultar el lote Wi-Fi de #40 como referencia externa. Pendiente conectar los módulos con el generador y ejecutar las regresiones.

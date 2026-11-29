@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "main_commit": "ddeadd23b63ab60d9ec5eef43f54ed0d72a16556",
+  "projects": {
+    "practice": {
+      "kind": "project",
+      "index": true,
+      "capabilities": [
+        "learning",
+        "offline-index"
+      ]
+    },
+    "analyzer": {
+      "kind": "project",
+      "index": true,
+      "capabilities": [
+        "protocol-analysis",
+        "offline-index"
+      ]
+    },
+    "screen": {
+      "kind": "project",
+      "index": false,
+      "capabilities": [
+        "usb-transport",
+        "display"
+      ]
+    },
+    "wifi": {
+      "kind": "project",
+      "index": false,
+      "capabilities": [
+        "connectivity-research"
+      ]
+    },
+    "multiboot": {
+      "kind": "project",
+      "index": false,
+      "capabilities": [
+        "boot-research"
+      ]
+    },
+    "manager": {
+      "kind": "project",
+      "index": false,
+      "capabilities": [
+        "firmware-management"
+      ]
+    },
+    "zero": {
+      "kind": "project",
+      "index": false,
+      "capabilities": [
+        "sbc-research"
+      ]
+    },
+    "cho": {
+      "kind": "service",
+      "index": false,
+      "capabilities": [
+        "coordination"
+      ]
+    },
+    "knowledge": {
+      "kind": "service",
+      "index": false,
+      "capabilities": [
+        "knowledge-index"
+      ]
+    },
+    "knowledge-radar": {
+      "kind": "service",
+      "index": false,
+      "capabilities": [
+        "discovery"
+      ]
+    },
+    "firmware-radar": {
+      "kind": "service",
+      "index": false,
+      "capabilities": [
+        "catalogue"
+      ]
+    },
+    "compatibility": {
+      "kind": "service",
+      "index": false,
+      "capabilities": [
+        "compatibility-audit"
+      ]
+    },
+    "emulator-qa": {
+      "kind": "service",
+      "index": false,
+      "capabilities": [
+        "software-qa"
+      ]
+    }
+  },
+  "external_batches": {
+    "2026-11-29-connectivity-wifi-v0.1.0.json": {
+      "commit": "9cca05bbc21845bcb3c3a20e84e2ed4c673ae189",
+      "pull_request": 40
+    }
+  }
+}
