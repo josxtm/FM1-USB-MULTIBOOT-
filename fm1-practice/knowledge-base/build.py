@@ -7,6 +7,8 @@ from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parent
 TARGETS = {"practice", "analyzer", "shared"}
+VERIFICATION = {"confirmed", "hypothesis", "pending", "unverified", "blocked"}
+INTEGRATION = {"pending", "prepared", "integrated", "blocked"}
 MODULE_RE = re.compile(r"[a-z0-9][a-z0-9._-]{0,79}")
 PROVENANCE_FIELDS = {"batch", "date", "quality"}
 
@@ -30,7 +32,37 @@ def check_module_targets(record, default_module, label):
     require(isinstance(targets, list) and bool(targets), label + " targets")
     require(all(isinstance(t, str) and t in TARGETS for t in targets), label + " targets must be practice, analyzer or shared")
     require(len(set(targets)) == len(targets), label + " duplicate target")
+    status = record.get("verification_status", "unverified")
+    require(status in VERIFICATION, label + " verification_status")
+    evidence = record.get("evidence", [])
+    require(isinstance(evidence, list), label + " evidence")
+    for item in evidence:
+        require(isinstance(item, dict) and istext(item.get("kind")) and istext(item.get("reference")), label + " evidence item")
+    dependencies = record.get("dependencies", [])
+    require(isinstance(dependencies, list) and all(istext(x) and MODULE_RE.fullmatch(x) for x in dependencies), label + " dependencies")
+    integration = record.get("integration_status", {})
+    require(isinstance(integration, dict), label + " integration_status")
+    require(all(k in ("practice", "analyzer") and v in INTEGRATION for k, v in integration.items()), label + " integration_status")
     return module, targets
+
+def destinations(targets):
+    out = set(targets) & {"practice", "analyzer"}
+    if "shared" in targets:
+        out.update(("practice", "analyzer"))
+    return sorted(out)
+
+def normalize_record(record, default_module):
+    row = dict(record)
+    row["module"] = row.get("module", default_module)
+    row["targets"] = row.get("targets", ["practice"])
+    row.setdefault("verification_status", "unverified")
+    row.setdefault("evidence", [])
+    row.setdefault("dependencies", [])
+    current = dict(row.get("integration_status", {}))
+    for app in destinations(row["targets"]):
+        current.setdefault(app, "pending")
+    row["integration_status"] = current
+    return row
 
 def validate(b):
     require(isinstance(b, dict) and b.get("schema") == 1, "schema")
@@ -71,17 +103,15 @@ def load(path):
 def lead_record(row):
     if isinstance(row, list):
         name, link, status = row
-        return {"name": name, "url": link, "status": status,
-                "module": "documentation.leads", "targets": ["practice"]}
-    return {**row, "module": row.get("module", "documentation.leads"),
-            "targets": row.get("targets", ["practice"])}
+        return normalize_record({"name": name, "url": link, "status": status}, "documentation.leads")
+    return normalize_record(row, "documentation.leads")
 
 def precedence(record):
     return ({"seed": 0, "research": 1, "original": 2}.get(record.get("quality"), 0),
             record.get("date", ""), record.get("batch", ""))
 
 def semantic(record):
-    return {k: v for k, v in record.items() if k not in PROVENANCE_FIELDS and k != "targets"}
+    return {k: v for k, v in record.items() if k not in PROVENANCE_FIELDS and k not in {"targets", "integration_status"}}
 
 def add_record(bucket, key, record, conflicts, kind):
     previous = bucket.get(key)
@@ -106,6 +136,14 @@ def add_record(bucket, key, record, conflicts, kind):
         # Identical content may safely serve both apps while retaining one canonical record.
         bucket[key] = record if precedence(record) >= precedence(previous) else previous
     bucket[key]["targets"] = all_targets
+    states = {}
+    for app in destinations(all_targets):
+        values = [x.get("integration_status", {}).get(app, "pending") for x in (previous, record)]
+        if "blocked" in values:
+            states[app] = "blocked"
+        else:
+            states[app] = min(values, key=lambda value: {"pending": 0, "prepared": 1, "integrated": 2}[value])
+    bucket[key]["integration_status"] = states
 
 def compile_batches(paths):
     tutorials, catalogue, leads = {}, {}, {}
@@ -122,15 +160,14 @@ def compile_batches(paths):
         for name, raw in batch["tutorials"].items():
             if batch["quality"] == "seed" and (batch.get("source_archive", {}).get("json_sha256"), norm(name)) in originals:
                 continue
-            row = {**raw, "firmware": name, "module": raw.get("module", "firmware.tutorials"),
-                   "targets": raw.get("targets", ["practice"]), "batch": path.name,
+            row = normalize_record({**raw, "firmware": name}, "firmware.tutorials")
+            row.update(batch=path.name,
                    "quality": batch["quality"], "date": batch["date"]}
             key = (row["module"], norm(name), norm(row["goal"]))
             add_record(tutorials, key, row, conflicts, "tutorial")
         for raw in batch["catalogue"]:
-            row = {**raw, "module": raw.get("module", "firmware.catalogue"),
-                   "targets": raw.get("targets", ["practice"]), "batch": path.name,
-                   "quality": batch["quality"], "date": batch["date"]}
+            row = normalize_record(raw, "firmware.catalogue")
+            row.update(batch=path.name, quality=batch["quality"], date=batch["date"])
             key = (row["module"], norm(row["name"]))
             add_record(catalogue, key, row, conflicts, "catalogue")
         for raw in batch["extra_leads"]:
