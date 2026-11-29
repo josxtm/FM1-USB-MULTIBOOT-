@@ -7,3 +7,9 @@
 - Reproducidos con entradas sintéticas: propagación de contenido conflictivo, `TypeError` en estados malformados y aceptación de confirmed sin evidencia, clase de evidencia arbitraria y módulo de dependencia desconocido. ZIP y artefacto declaran versiones distintas en YAML. El generador y el auditor tienen listas de destinos separadas. Rutas huérfanas y ciclos eran riesgos sin comprobación; los lotes de referencia no presentan esos casos.
 - #39 y #41 fusionadas. #40 abierta al consultar, con rama y lote existentes. Main `ddeadd23b63ab60d9ec5eef43f54ed0d72a16556` aún declara Wi-Fi sin rama.
 - Inicio de los registros técnicos y la validación común en `cho/registry.py`, `cho/router.py` y `cho/validator.py`. Se eligió fijar un SHA de main y consultar el lote Wi-Fi de #40 como referencia externa. Pendiente conectar los módulos con el generador y ejecutar las regresiones.
+
+## Fases 3 y 4 · registro y contrato
+
+- Registros técnico y modular, validador común y enrutamiento dinámico conectados a `build.py`. PRACTICE y ANALYZER siguen siendo los únicos destinos de shared. Se conservaron los cuatro nombres de índice y el tipo original de las secciones de entrada.
+- Se regeneró la referencia. Las únicas diferencias de JSON son los metadatos de conflictos. Los cuatro índices conservan íntegramente los registros, procedencia y estados de la base.
+- `cho/deduplicator.py` conserva todas las variantes y limita el enrutamiento de una identidad conflictiva a los destinos declarados por la variante seleccionada.
