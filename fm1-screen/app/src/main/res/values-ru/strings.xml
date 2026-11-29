@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_connection">Подключение</string>
+    <string name="settings_view">Вид</string>
+    <string name="settings_colors">Цвета</string>
+    <string name="settings_advanced">Дополнительно</string>
+    <string name="settings_open">Открыть настройки</string>
+    <string name="settings_title">Настройки</string>
+    <string name="settings_close">Закрыть настройки</string>
+    <string name="settings_compatibility">Совместимость</string>
+    <string name="settings_diagnostics">Диагностика</string>
+    <string name="settings_about">О программе и лицензиях</string>
+    <string name="settings_expanded">Развёрнуто</string>
+    <string name="settings_collapsed">Свёрнуто</string>
+</resources>
