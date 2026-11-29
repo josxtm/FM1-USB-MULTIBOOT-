@@ -1,0 +1,3 @@
+# Registro de resultados de investigación
+
+`investigations.json` es un objeto indexado por `key` del catálogo vigente. Cada entrada requiere `status` (DOCUMENTACION INSUFICIENTE, MANUAL NO LOCALIZADO o BLOQUEADO), `date` ISO, `reason` y `searches` (lista de objetos con `url` HTTPS y `result`). Registrar solo búsquedas reales. No cerrar bloqueos como ausencia de manual. Actualizar por PR documental y conservar historial Git; los lotes históricos permanecen inmutables. Un tutorial tiene prioridad sobre el resultado previo. No confundir coincidencia de nombre o versión con prueba física. El registro vacío inicial no afirma investigaciones nuevas. Revisar identificadores retirados del catálogo antes de refrescarlo.
