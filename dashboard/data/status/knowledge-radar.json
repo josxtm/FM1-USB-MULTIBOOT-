@@ -4,38 +4,35 @@
   "project": "MWAVE-FM1",
   "module": "firmware.tutorials",
   "status": "in_progress",
-  "stage": "Lote v0.9.0 en CI",
-  "updated_at": "2026-11-29T16:53:14Z",
-  "last_order_summary": "Investigar firmwares pendientes y publicar ejercicios originales.",
-  "summary": "FM-106, FoMni y Ravel documentados mediante fuentes primarias versionadas. PR #55 abierto, CI pendiente; sin pruebas físicas ni emuladas.",
+  "stage": "Lote v0.10.0 en revisión",
+  "updated_at": "2026-11-29T16:57:52Z",
+  "last_order_summary": "Continuar investigación documental y publicar siguiente lote.",
+  "summary": "PR #55 fusionado con CI favorable. PR #56 abierto con tres ejercicios documentales nuevos; Rainbow Mode no tiene equivalencia binaria confirmada.",
   "evidence": [
-    "PR #55, commit 24bba686c8c9e619fa9731015ad55c27a2dd12c1",
-    "Tres tutoriales originales en lote v0.9.0"
+    "PR #55 fusionado",
+    "Knowledge v2.1.60-r1 generado",
+    "PR #56 publicado"
   ],
   "blockers": [
-    "CI del PR #55 pendiente",
-    "Matriz vigente no inspeccionada directamente"
+    "Matriz vigente no inspeccionada",
+    "CI del PR #56 no confirmado"
   ],
-  "next_step": "Comprobar CI, fusionar si verde y regenerar matriz.",
+  "next_step": "Verificar CI del PR #56 y regenerar matriz.",
   "links": [
     {
-      "label": "PR #55",
-      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/55"
+      "label": "PR #56",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/56"
+    },
+    {
+      "label": "Knowledge",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46286650234/artifacts/15319549134"
     }
   ],
   "progress": {
     "overall_percent": null,
     "quality": "unknown",
     "as_of": null,
-    "basis": "No se ha inspeccionado la matriz vigente.",
-    "phases": [
-      {
-        "id": "coverage",
-        "name": "Cobertura documental",
-        "status": "unknown",
-        "percent": null,
-        "evidence": []
-      }
-    ]
+    "basis": "Matriz vigente no inspeccionada.",
+    "phases": []
   }
 }
