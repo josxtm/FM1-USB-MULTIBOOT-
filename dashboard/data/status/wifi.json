@@ -4,52 +4,29 @@
   "project": "MWAVE-FM1",
   "module": "connectivity.wifi",
   "status": "in_progress",
-  "stage": "Presupuesto parcial RAM y DMA",
-  "updated_at": "2026-11-29T13:07:20Z",
-  "last_order_summary": "Comprobar buffers DMA, coordinación CHO y añadir avance trazable de 13 fases.",
-  "summary": "Código inspeccionado: buffers TX/RX de fm1-base suman 1636 bytes; deben situarse por debajo de 0x01C20000. Los slots USB empiezan en ese límite, por lo que no bastan por sí solos para alojar los buffers. No hay prototipo ni prueba física propia.",
+  "stage": "Publicación de evidencias v0.2.0",
+  "updated_at": "2026-11-29T14:47:02Z",
+  "last_order_summary": "Publicar evidencias RF, DMA, RAM, CPU1 y XIP mediante PR independiente.",
+  "summary": "PR #52 abierta con cinco registros de código fuente para ANALYZER. Validación CI y física pendientes.",
   "evidence": [
-    "Código: wifi_own.c, TX 600 B y RX 1036 B; WLC empaquetado 1695 B (revisión anterior).",
-    "Código: felucca-bsp chip/fm1_wifi.h, commit fdd709fd0066b878b03c144776404d63811db13e, límite DMA documentado.",
-    "PR #40 y #47 fusionadas; 8 lotes, solicitud SCREEN/ANALYZER y tarea pendientes."
+    "PR #52 abierta; commit 8fc488dff0c1bcb8b6ae1eb7cf9998de221a0d35",
+    "Código fuente: felucca-bsp revisión fdd709fd0066b878b03c144776404d63811db13e"
   ],
   "blockers": [
-    "No se ha identificado RAM baja libre en contexto ROM USB.",
-    "Presupuesto completo requiere mapa de enlace y dependencias RF.",
-    "Informes binarios CHO no recuperados; lote adicional pendiente."
+    "Auditorías CHO no recuperadas; integración y pruebas físicas no confirmadas"
   ],
-  "next_step": "Obtener mapa de enlace y verificar reservas ROM; preparar lote técnico por PR separada.",
+  "next_step": "Verificar CI de PR #52 y revisar presupuesto de memoria y reservas ROM.",
   "links": [
     {
-      "label": "PR Wi-Fi",
-      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/40"
-    },
-    {
-      "label": "CHO v2.1",
-      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/47"
-    },
-    {
-      "label": "Tabla WLC",
-      "url": "https://github.com/charlesvestal/fm1-base/blob/main/device/fm1_wifi_wlc.h"
-    },
-    {
-      "label": "Auditoría",
-      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46255794823"
-    },
-    {
-      "label": "Límite DMA",
-      "url": "https://github.com/hugelton/felucca-bsp/blob/fdd709fd0066b878b03c144776404d63811db13e/chip/fm1_wifi.h"
-    },
-    {
-      "label": "Buffers Wi-Fi",
-      "url": "https://github.com/charlesvestal/fm1-base/blob/main/device/wifi_own.c"
+      "label": "PR #52",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/52"
     }
   ],
   "progress": {
     "overall_percent": 37,
     "quality": "estimated",
     "as_of": "2026-11-29T12:07:50Z",
-    "basis": "Última estimación histórica indicada; sin denominador medido ni porcentajes fiables por fase.",
+    "basis": "Estimación histórica; sin medición nueva ni porcentajes de fase fiables.",
     "phases": [
       {
         "id": "00",
