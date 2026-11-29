@@ -4,42 +4,40 @@
   "project": "MWAVE-FM1",
   "module": "firmware.tutorials",
   "status": "in_progress",
-  "stage": "Matriz v0.7.0 validada en CI",
-  "updated_at": "2026-11-29T17:21:00Z",
-  "last_order_summary": "Comprobar PR #60 y resultado oficial de coverage.py.",
-  "summary": "PR #60 fusionado. CI ejecutó 41 tests y generó matriz desde practice-index: 57 tutoriales dentro de 499 entradas, 12 referencias, 430 pendientes.",
+  "stage": "Matriz v0.7.0 y persistencia validadas",
+  "updated_at": "2026-11-29T17:26:23Z",
+  "last_order_summary": "Cerrar validación de matriz y persistencia tras PR 61.",
+  "summary": "PR 61 fusionado; ambos workflows posteriores correctos. 41 tests superados; 57 de 499 entradas con tutorial, 12 referencias y 430 pendientes.",
   "evidence": [
-    "PR #60 merge 57d6f2566d96d2c6ea6077898d65687661ade9b8",
-    "CI job 141428150786: 41 tests y coverage.py correctos"
+    "Merge bce8cd11691f5444f5c014fb6bc2f338326eb88d",
+    "Knowledge run 46289576871 success; carga investigations.json confirmada",
+    "Metadata run 46289581135 success"
   ],
-  "blockers": [
-    "Validación posterior a fusión en curso",
-    "Sin pruebas físicas propias"
-  ],
-  "next_step": "Confirmar artefacto posterior a fusión y persistencia de registros de investigación.",
+  "blockers": [],
+  "next_step": "Retomar investigación documental incremental; registrar resultados reales y comprobar persistencia con entradas reales.",
   "links": [
     {
-      "label": "PR #60",
-      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/60"
+      "label": "PR 61",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/61"
     },
     {
-      "label": "CI matriz",
-      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46289030781/job/141428150786"
+      "label": "Knowledge v2.1.73-r1",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46289576871/artifacts/15320414350"
     }
   ],
   "progress": {
     "overall_percent": 11,
     "quality": "measured",
     "as_of": "2026-11-29",
-    "basis": "57 de 499 entradas con tutorial documental (11,42% redondeado); no mide cierre exhaustivo ni pruebas físicas.",
+    "basis": "57/499 con tutorial documental; no equivale a cierre de investigación ni prueba física.",
     "phases": [
       {
         "id": "coverage",
-        "name": "Cobertura con tutorial documental",
+        "name": "Cobertura documental",
         "status": "in_progress",
         "percent": 11,
         "evidence": [
-          "coverage.py CI: 57/499"
+          "coverage.py run 46289576871: 57/499"
         ]
       }
     ]
