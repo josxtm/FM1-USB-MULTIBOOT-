@@ -4,20 +4,16 @@
   "project": "MWAVE-FM1",
   "module": "practice",
   "status": "in_progress",
-  "stage": "RC15: corrección de versión y validación SVG",
-  "updated_at": "2026-11-29T16:57:08Z",
-  "last_order_summary": "Auditar ilustraciones y corregir versión visible sin alterar contenidos históricos.",
-  "summary": "RC15 corrige cuatro referencias de versión del contenedor. Las 30 lecciones renderizan SVG en Chromium con red bloqueada y ancho de 390 px.",
+  "stage": "Auditoría del maestro RC15",
+  "updated_at": "2026-11-29T18:00:54Z",
+  "last_order_summary": "Verificar maestro RC15 y compatibilidad documental v2 antes de continuar el cierre pedagógico.",
+  "summary": "ZIP RC15 recuperado y CRC comprobado. El código de coverage.py admite referencias objeto y legado; CI y actualización del índice pendientes de verificar.",
   "evidence": [
-    "Prueba software: 30/30 SVG con etiqueta accesible, sin desbordamiento horizontal ni excepciones JS observadas.",
-    "74 páginas embebidas preservadas byte a byte; CRC correcto.",
-    "coverage.py incluye normalización de referencias objeto y legado."
+    "CRC del ZIP RC15 correcto",
+    "coverage.py: lead_fields admite objetos y listas"
   ],
-  "blockers": [
-    "Índice CI más reciente y tareas CHOCOR no verificados en este ciclo.",
-    "Apertura file:// bloqueada por entorno; pruebas físicas no ejecutadas."
-  ],
-  "next_step": "Verificar índice CI, navegación contextual, audio y responsive en tablet.",
+  "blockers": [],
+  "next_step": "Verificar último CI e índice CHO y ejecutar pruebas de navegación y audio.",
   "links": [
     {
       "label": "Base de conocimiento",
@@ -28,7 +24,7 @@
     "overall_percent": null,
     "quality": "unknown",
     "as_of": null,
-    "basis": "Sin denominador global ni estados individuales de tareas verificados.",
+    "basis": "No se ha verificado el estado individual de las tareas ni un denominador completo de hitos.",
     "phases": []
   }
 }
