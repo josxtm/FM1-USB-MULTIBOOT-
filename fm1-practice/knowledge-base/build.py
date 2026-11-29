@@ -28,7 +28,7 @@ def check_module_targets(record, default_module, label):
     require(istext(module) and bool(MODULE_RE.fullmatch(module)), label + " module")
     targets = record.get("targets", ["practice"])
     require(isinstance(targets, list) and bool(targets), label + " targets")
-    require(all(t in TARGETS for t in targets), label + " targets must be practice, analyzer or shared")
+    require(all(isinstance(t, str) and t in TARGETS for t in targets), label + " targets must be practice, analyzer or shared")
     require(len(set(targets)) == len(targets), label + " duplicate target")
     return module, targets
 
@@ -205,9 +205,10 @@ def main():
     analyzer = app_index(all_data, "analyzer")
     args.out.mkdir(parents=True, exist_ok=True)
     names = {
-        "knowledge-index.json": all_data,
+        "knowledge-index.json": practice,
         "practice-index.json": practice,
-        "analyzer-index.json": analyzer
+        "analyzer-index.json": analyzer,
+        "all-index.json": all_data
     }
     paths = {}
     for filename, data in names.items():
