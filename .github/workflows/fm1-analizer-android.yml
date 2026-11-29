@@ -42,6 +42,8 @@ jobs:
       - uses: android-actions/setup-android@v3
         with:
           packages: 'platforms;android-35 build-tools;35.0.0'
+      - name: Validate documentary importer (synthetic fixtures)
+        run: python3 -m unittest discover -s tools -p 'test_import_practice_knowledge.py' -v
       - name: Validate core and Android source
         run: ./gradlew --no-daemon -Pfm1Build="${GITHUB_RUN_NUMBER}" :core:test :app:compileDebugKotlin :app:lintDebug
       - name: Assemble requested APK
