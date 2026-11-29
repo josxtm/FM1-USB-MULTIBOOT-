@@ -25,3 +25,9 @@
 - Se incorporaron una solicitud de SCREEN, una respuesta documental preparada por CHO, un evento documental de WIFI y una tarea de revisión. La solicitud sigue pendiente de revisión. Se mantienen USB como requisito de SCREEN y Wi-Fi como investigación.
 - Se validó el lote fijado a la PR #40 sin copiarlo. El evento documentado y la respuesta hacen referencia al commit de la PR. El informe registra la prueba física externa limitada a Optimist, junto a evidencia documental, código e hipótesis.
 - Construcción, auditoría y CRC del ZIP ejecutados localmente. Cero errores y tres avisos por conflictos históricos, cobertura de dependencias y candidato de rama Wi-Fi.
+
+## Fases 9 y 10 · regresión y Actions
+
+- `test_cho.py` ejecutó AT-01 a AT-24. Pasaron las 24 pruebas de aceptación y las 9 preexistentes.
+- El workflow ahora valida inventario y coordinación, ejecuta las pruebas y publica los índices e informes. El nombre del contenedor de Actions coincide con el nombre base del ZIP.
+- Las referencias a main y al lote externo se fijan por SHA. Las ramas públicas observadas se leen aparte y se contrastan con el inventario.
