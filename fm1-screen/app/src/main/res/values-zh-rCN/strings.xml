@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_connection">连接</string>
+    <string name="settings_view">视图</string>
+    <string name="settings_colors">颜色</string>
+    <string name="settings_advanced">高级</string>
+    <string name="settings_open">打开设置</string>
+    <string name="settings_title">设置</string>
+    <string name="settings_close">关闭设置</string>
+    <string name="settings_compatibility">兼容性</string>
+    <string name="settings_diagnostics">诊断</string>
+    <string name="settings_about">关于与许可</string>
+    <string name="settings_expanded">已展开</string>
+    <string name="settings_collapsed">已折叠</string>
+</resources>
