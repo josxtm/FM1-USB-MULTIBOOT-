@@ -7,7 +7,7 @@ Revisión: 2026-11-29. Este documento registra evidencia de repositorio; no es u
 | FM1 PRACTICE !! | documentation_verified | Biblia y aprendizaje offline; el ZIP maestro privado no está publicado. |
 | FM1 ANALIZER !! | source_verified | APK Android de análisis, protocolos y diagnóstico. |
 | FM1 SCREEN !! | source_verified | APK Android de visualización de pantalla; compatibilidad física por firmware pendiente de inventario validado. |
-| FM1 WIFI !! | research_unverified | Investigación de Wi-Fi nativo; no se ha localizado rama específica ni se certifica activación. |
+| FM1 WIFI !! | documentation_verified | Lote de investigación Wi-Fi nativo dirigido a ANALYZER. La PR #40 está abierta al registrar esta referencia. Activación física propia pendiente. |
 | FM1 MULTIBOOT OS | source_verified | Investigación y prototipos de multiboot; no certifica instalación física segura. |
 | FM1 MANAGER TO USB | source_verified | Gestión Android de firmwares y experimentos de transporte. |
 | FM1 ZERO W | source_verified | Variante Raspberry Pi Zero y control desde Android; arranque y conectividad físicos no certificados. |
