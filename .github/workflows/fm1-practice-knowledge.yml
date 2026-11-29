@@ -41,6 +41,9 @@ jobs:
         run: python3 -m unittest discover -s "$KB" -v
       - name: Build versioned package and product indexes
         run: python3 "$KB/build.py" --out dist --version "$VERSION"
+      - name: Generate coverage v0.7.0 from consolidated practice index
+        run: |
+          python3 "$KB/coverage.py" --catalogue "$KB/catalogue/latest.json" --index dist/practice-index.json --out dist/coverage --version 0.7.0
       - name: Audit dependencies, conflicts, routing, coordination, integrations and ZIP
         env:
           GH_TOKEN: ${{ github.token }}
