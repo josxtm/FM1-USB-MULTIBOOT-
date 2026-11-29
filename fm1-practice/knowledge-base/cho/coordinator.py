@@ -125,6 +125,10 @@ def audit_coordination(root, projects, modules, batches):
         require(bool(row["evidence"]) and (EVENTS[kind] is None or
                 any(item["kind"] == EVENTS[kind] for item in row["evidence"])),
                 f"Evento {key}: evidencia incoherente con {kind}")
+        if kind == "integrated":
+            require(any(item["kind"] in {"source_code", "software_test"}
+                        and item["reference"] == row["reference"] for item in row["evidence"]),
+                    f"Evento {key}: falta evidencia del cambio que incorpora la integración")
         identity = (owner, area, kind, row["version"], row["reference"])
         require(identity not in identities, f"Evento semánticamente duplicado: {key}")
         identities.add(identity)

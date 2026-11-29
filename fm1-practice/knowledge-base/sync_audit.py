@@ -24,18 +24,21 @@ def build_inputs():
     data = compile_batches((ROOT / "batches").glob("*.json"), registry=registry,
                            diagnostics=diagnostics)
     sources = {}
+    for batch in data["batches"]:
+        sources[batch["batch"]] = {"modules": set()}
     for section in SECTIONS:
         for row in diagnostics["inputs"][section]:
-            sources.setdefault(row["batch"], {"modules": set()})["modules"].add(row["module"])
+            sources[row["batch"]]["modules"].add(row["module"])
     for name, reference in projects["external_batches"].items():
-        if (ROOT / "batches" / name).exists():
+        if name in sources:
+            sources[name].update(reference, local=True)
             continue
         batch = git_json(reference["commit"], f"fm1-practice/knowledge-base/batches/{name}")
         validate(batch, registry, legacy_evidence=True)
         records = [*batch["tutorials"].values(), *batch["catalogue"], *batch["extra_leads"]]
         require(all(isinstance(row, dict) and row.get("module") and row.get("targets")
                     for row in records), f"Lote externo sin módulo y destino explícitos: {name}")
-        sources[name] = {"modules": {row["module"] for row in records}, **reference}
+        sources[name] = {"modules": {row["module"] for row in records}, **reference, "local": False}
     dependencies = audit_dependencies(modules, diagnostics["inputs"])
     coordination, state = audit_coordination(ROOT / "coordination", projects["projects"],
                                              modules["modules"], sources)
@@ -129,6 +132,11 @@ def audit(out_dir, branch_refs=None, version=None, validate_only=False):
             "shared" in row["targets"] for section in SECTIONS for row in data[section]),
         "integration_pending": pending, "conflict_count": len(data["conflicts"]),
         "unassigned_count": len(unassigned), "unassigned_records": unassigned,
+        "unassigned_inputs": [
+            {"kind": section, "module": row["module"], "batch": row["batch"],
+             "name": row.get("name", row.get("firmware")), "goal": row.get("goal")}
+            for section in SECTIONS for row in diagnostics["inputs"][section] if not row["targets"]
+        ],
         "errors": errors, "warnings": warnings,
         "scope_note": "Auditoría de registros, rutas y referencias declaradas.",
     }

@@ -71,7 +71,8 @@ def change_reference(value):
     parts = parsed.path.strip("/").split("/")
     return parsed.netloc == "github.com" and len(parts) == 4 and (
         (parts[2] == "commit" and matches(SHA, parts[3])) or
-        (parts[2] == "pull" and parts[3].isdigit() and int(parts[3]) > 0))
+        (parts[2] == "pull" and parts[3].isascii() and parts[3].isdecimal()
+         and len(parts[3]) <= 12 and int(parts[3]) > 0))
 
 
 def check_record(record, default, label, targets, modules, legacy=False):

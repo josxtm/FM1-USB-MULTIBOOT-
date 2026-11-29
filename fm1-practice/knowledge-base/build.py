@@ -38,6 +38,8 @@ def validate(b, registry=None, legacy_evidence=False):
     for k in ("version", "date", "quality", "limitations"):
         require(istext(b.get(k)), k)
     require(isinstance(b.get("source_archive", {}), dict), "source_archive")
+    digest = b.get("source_archive", {}).get("json_sha256")
+    require(digest is None or isinstance(digest, str), "source_archive.json_sha256")
     datetime.date.fromisoformat(b["date"])
     require(b["quality"] in ("seed", "original", "research"), "quality")
     require(isinstance(b.get("tutorials"), dict), "tutorials")
@@ -84,8 +86,9 @@ def load_legacy_routing(path=ROUTING_PATH, targets=None):
     if targets is None:
         targets = set(index_targets(load_registry()[0]))
     if not path.exists():
+        require(path != ROUTING_PATH, f"Falta {path.name}")
         return {}
-    data = json.loads(path.read_text(encoding="utf-8-sig"))
+    data = read_json(path)
     require(isinstance(data, dict) and data.get("schema") == 1, "legacy routing schema")
     entries = data.get("routes")
     require(isinstance(entries, list), "legacy routing routes")

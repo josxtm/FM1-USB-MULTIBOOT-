@@ -31,3 +31,8 @@
 - `test_cho.py` ejecutó AT-01 a AT-24. Pasaron las 24 pruebas de aceptación y las 9 preexistentes.
 - El workflow ahora valida inventario y coordinación, ejecuta las pruebas y publica los índices e informes. El nombre del contenedor de Actions coincide con el nombre base del ZIP.
 - Las referencias a main y al lote externo se fijan por SHA. Las ramas públicas observadas se leen aparte y se contrastan con el inventario.
+
+## Fase 11 · documentación y entrega
+
+- README, contrato, arquitectura, guía de uso, migración, pruebas y changelog actualizados.
+- La corrección de inventario se publicó en [PR #42](https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/42). El trabajo de CHO se mantiene en una PR independiente hacia la rama de conocimiento.

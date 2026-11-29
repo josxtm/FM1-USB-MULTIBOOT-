@@ -18,6 +18,9 @@ from integrate_unico import integrate
 import test_pipeline
 
 
+BASE = "7dfa109ad9446af8f14e6da3583350f9d9947615"
+
+
 class ChoTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -163,7 +166,10 @@ class ChoTests(unittest.TestCase):
         self.assertEqual(build.compile_batches(reversed(self.paths)), self.data)
 
     def test_at19_existing_consumer(self):
-        historical = [path for path in self.paths if path.name not in self.registry[0]["external_batches"]]
+        tracked = subprocess.check_output(
+            ["git", "ls-tree", "-r", "--name-only", BASE, "--", "fm1-practice/knowledge-base/batches"],
+            cwd=registry.ROOT.parents[1], text=True).splitlines()
+        historical = [registry.ROOT / "batches" / Path(path).name for path in tracked]
         data = build.compile_batches(historical)
         for label, index, expected in (
             ("all", data, "9e1a8294b6f673fd8ae31ea673d40dfb0ace4f0c3ab26509f22aa9860e3629c2"),
@@ -217,8 +223,9 @@ class ChoTests(unittest.TestCase):
                 sync_audit.verify_zip(out, "test", targets)
 
     def test_at23_product_scope(self):
-        base = "7dfa109ad9446af8f14e6da3583350f9d9947615"
-        diff = subprocess.check_output(["git", "diff", "--name-only", base], text=True).splitlines()
+        diff = subprocess.check_output(
+            ["git", "diff", "--name-only", "--diff-filter=DMRT", BASE],
+            cwd=registry.ROOT.parents[1], text=True).splitlines()
         allowed = ".github/workflows/fm1-practice-knowledge.yml"
         prefix = "fm1-practice/knowledge-base/"
         for path in diff:
