@@ -5,20 +5,25 @@
   "module": "practice",
   "status": "waiting",
   "stage": "Recuperación del maestro",
-  "updated_at": "2026-11-29T15:02:04Z",
-  "last_order_summary": "Localizar maestro vigente y verificar acceso antes de continuar reorganización pedagógica.",
-  "summary": "Maestro RC12 localizado por metadatos; acceso binario no autorizado. No se ha modificado ni validado el HTML.",
+  "updated_at": "2026-11-29T15:03:53Z",
+  "last_order_summary": "Corregir el generador de cobertura y regenerar la matriz; el maestro RC7 sigue sin estar disponible.",
+  "summary": "La matriz coverage v0.6.0 ya se genera con el formato modular actual y PR #53 está fusionada. No se puede modificar ni validar el maestro v1.3.0-RC7 porque no están disponibles sus bytes. No se sustituye por otra versión ni se afirma una integración privada.",
   "evidence": [
-    "Biblioteca: v1.3.0-RC12, 7374054 bytes (metadatos).",
-    "README, AGENTS, PROJECTS, STATUS y contrato v2 consultados."
+    "coverage.py corregido y PR #53 fusionada.",
+    "Matriz documental v0.6.0 generada: 499 firmwares.",
+    "Inventario indica RC7, pero no hay copia binaria disponible para editar y verificar."
   ],
   "blockers": [
-    "Materialización binaria del maestro no autorizada."
+    "Falta el ZIP exacto del maestro privado FM1-PRACTICE-UNICO-v1.3.0-RC7."
   ],
-  "next_step": "Recuperar el maestro privado mediante una ruta autorizada y verificar su contenido.",
+  "next_step": "Adjuntar el ZIP RC7 exacto para editar una copia, comprobar recursos y navegación y generar una nueva versión; conservar el original.",
   "links": [
     {
-      "label": "Base documental",
+      "label": "Matriz de cobertura v0.6.0",
+      "url": "https://chatgpt.com/library?file_id=libfile_d36e89e400688191b7cb3af84d9014c0&account_id=personal"
+    },
+    {
+      "label": "Base de conocimiento FM1 PRACTICE",
       "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/tree/docs/fm1-practice/fm1-practice/knowledge-base"
     }
   ],
