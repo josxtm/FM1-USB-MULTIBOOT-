@@ -4,34 +4,29 @@
   "project": "MWAVE-FM1",
   "module": "firmware.tutorials",
   "status": "in_progress",
-  "stage": "Lote v0.13.0 publicado",
-  "updated_at": "2026-11-29T17:09:12Z",
-  "last_order_summary": "Validar artefacto PR 58 e investigar tres firmwares pendientes.",
-  "summary": "Knowledge v2.1.66-r1 generado con CI favorable. PR #59 abierto con tres ejercicios documentales originales.",
+  "stage": "Matriz v0.7.0 en validación",
+  "updated_at": "2026-11-29T17:20:01Z",
+  "last_order_summary": "Priorizar matriz v0.7.0, fusionar PR 59 y validar cobertura oficial.",
+  "summary": "PR #59 fusionado con CI favorable. PR #60 incorpora estados, evidencia y generación de matriz desde índice consolidado.",
   "evidence": [
-    "PR #58 workflows posteriores success",
-    "PR #59 commit 13fb5f579352a23a6e60013b22a3d100a99889be"
+    "PR #59 merge 8c8f347a4dd29e00ca67196861b71a40575c6489",
+    "PR #60 head 05a176c48f317e01b50d3e1e97a637ea53a47ec1"
   ],
   "blockers": [
-    "Matriz vigente no inspeccionada",
-    "CI PR #59 pendiente"
+    "CI y matriz oficial v0.7.0 pendientes de validación"
   ],
-  "next_step": "Validar PR #59 y recuperar matriz.",
+  "next_step": "Comprobar CI y resultado de coverage.py antes de publicar porcentaje.",
   "links": [
     {
-      "label": "PR #59",
-      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/59"
-    },
-    {
-      "label": "Knowledge v2.1.66-r1",
-      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46287814138/artifacts/15321410193"
+      "label": "PR #60",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/60"
     }
   ],
   "progress": {
     "overall_percent": null,
     "quality": "unknown",
     "as_of": null,
-    "basis": "Matriz vigente no inspeccionada.",
+    "basis": "Pendiente resultado de matriz generada desde índice consolidado.",
     "phases": [
       {
         "id": "coverage",
