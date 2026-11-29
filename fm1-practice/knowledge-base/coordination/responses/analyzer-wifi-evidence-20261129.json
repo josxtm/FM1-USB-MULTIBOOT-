@@ -1,0 +1,55 @@
+{
+  "request_id": "screen-wifi-evidence-20261129",
+  "response_id": "analyzer-wifi-evidence-20261129",
+  "source_project": "analyzer",
+  "findings": [
+    "INTREPID documenta Wi-Fi y su configuración; las fuentes del lote dejan abierto el mecanismo interno y la activación por Bluetooth.",
+    "RemoteFM1 0.4.0 documenta y contiene un paquete Wi-Fi separado, con validación física pendiente según el autor.",
+    "El SDK JieLi AC791N/WL82 documenta conectividad y provisión BLE. Su existencia no demuestra activación Wi-Fi en el FM-1 por Bluetooth.",
+    "El lote identifica en fm1-base una ruta JieLi/lwIP y una pila propia con coexistencia Wi-Fi/BLE. La prueba física externa citada se limita a la pila Optimist original.",
+    "Las fuentes de m-bootloader consultadas no documentan aprovisionamiento Wi-Fi. La persistencia entre cambios de firmware sigue sin verificar.",
+    "Para SCREEN, Wi-Fi queda como línea de investigación opcional. SCREEN conserva USB como transporte."
+  ],
+  "evidence": [
+    {
+      "kind": "documentation",
+      "reference": "https://danzaimusic.com/firmware/intrepid/wifi-setup/"
+    },
+    {
+      "kind": "documentation",
+      "reference": "https://github.com/Quixotic7/RemoteFM1/blob/main/docs/WIFI.md"
+    },
+    {
+      "kind": "source_code",
+      "reference": "https://github.com/Quixotic7/RemoteFM1/blob/main/firmware/src/rfm_wifi.c"
+    },
+    {
+      "kind": "documentation",
+      "reference": "https://doc.zh-jieli.com/SDKWiki/master/Jieli-Tech/fw-AC79_AIoT_SDK/5-networking/5.1-wifi-driver.html"
+    },
+    {
+      "kind": "source_code",
+      "reference": "https://github.com/charlesvestal/fm1-base/blob/main/device/wifi_own.c"
+    },
+    {
+      "kind": "documentation",
+      "reference": "https://github.com/jvitkauskas/m-bootloader/blob/main/docs/SPEC.md"
+    },
+    {
+      "kind": "physical_external",
+      "reference": "https://github.com/charlesvestal/fm1-base/blob/main/README.md#wifi-on-the-own-stack-and-ableton-link",
+      "performed_by": "Autores de la pila Optimist, según fm1-base",
+      "hardware": "M-VAVE FM-1",
+      "firmware": "Optimist original; versión exacta no indicada en el lote",
+      "result": "Resultado externo acotado a la pila Wi-Fi original; ver fuente."
+    },
+    {
+      "kind": "hypothesis",
+      "reference": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/40"
+    }
+  ],
+  "limitations": "Respuesta documental preparada por CHO a partir de la PR #40 para el caso de validación. Pendiente de revisión por SCREEN y ANALYZER. Sin pruebas físicas propias.",
+  "resulting_batches": [],
+  "integration_status": "pending",
+  "reference": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/commit/9cca05bbc21845bcb3c3a20e84e2ed4c673ae189"
+}

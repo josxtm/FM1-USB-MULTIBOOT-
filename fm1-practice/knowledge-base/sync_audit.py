@@ -1,139 +1,166 @@
 #!/usr/bin/env python3
-"""Auditor determinista para el agente de sincronización de conocimientos FM1."""
+"""Validate sources, generated indexes, coordination and packaging for CHO."""
 import argparse
-import datetime as dt
-import json
 import os
+import zipfile
 from pathlib import Path
 
-KINDS = ("tutorials", "catalogue", "extra_leads")
-APPS = ("practice", "analyzer")
-VALID_TARGETS = {"practice", "analyzer", "shared"}
+from build import compile_batches, validate
+from cho.coordinator import audit_coordination
+from cho.dependencies import audit_dependencies
+from cho.registry import (
+    ROOT, audit_branches, git_json, index_targets, load_registry, read_json, require,
+    validate_inventory,
+)
+from cho.reporter import project_state, write_json, write_markdown
+from cho.router import SECTIONS, app_index, destinations
 
 
-def load_json(path):
-    return json.loads(path.read_text(encoding="utf-8"))
+def build_inputs():
+    registry = load_registry()
+    projects, modules = registry
+    inventory = validate_inventory(projects, git_json(projects["main_commit"], "PROJECTS.json"))
+    diagnostics = {}
+    data = compile_batches((ROOT / "batches").glob("*.json"), registry=registry,
+                           diagnostics=diagnostics)
+    sources = {}
+    for batch in data["batches"]:
+        sources[batch["batch"]] = {"modules": set()}
+    for section in SECTIONS:
+        for row in diagnostics["inputs"][section]:
+            sources[row["batch"]]["modules"].add(row["module"])
+    for name, reference in projects["external_batches"].items():
+        if name in sources:
+            sources[name].update(reference, local=True)
+            continue
+        batch = git_json(reference["commit"], f"fm1-practice/knowledge-base/batches/{name}")
+        validate(batch, registry, legacy_evidence=True)
+        records = [*batch["tutorials"].values(), *batch["catalogue"], *batch["extra_leads"]]
+        require(all(isinstance(row, dict) and row.get("module") and row.get("targets")
+                    for row in records), f"Lote externo sin módulo y destino explícitos: {name}")
+        sources[name] = {"modules": {row["module"] for row in records}, **reference, "local": False}
+    dependencies = audit_dependencies(modules, diagnostics["inputs"])
+    coordination, state = audit_coordination(ROOT / "coordination", projects["projects"],
+                                             modules["modules"], sources)
+    coordination["external_batches"] = {
+        name: {**info, "modules": sorted(info["modules"])}
+        for name, info in sorted(sources.items()) if "commit" in info
+    }
+    return registry, inventory, data, diagnostics, dependencies, coordination, state
 
 
-def canonical(rows):
-    return sorted(json.dumps(row, ensure_ascii=False, sort_keys=True) for row in rows)
+def same_index(path, expected):
+    try:
+        return read_json(path) == expected
+    except ValueError:
+        return False
 
 
-def audit(out_dir):
-    out_dir = Path(out_dir)
-    all_index = load_json(out_dir / "all-index.json")
-    practice = load_json(out_dir / "practice-index.json")
-    analyzer = load_json(out_dir / "analyzer-index.json")
+def verify_zip(out, version, targets):
+    prefix = f"FM1-PRACTICE-KNOWLEDGE-v{version}"
+    expected = {"all-index.json", "knowledge-index.json", "conflict-report.json",
+                "conflict-report.md", prefix + ".html",
+                *(f"{target}-index.json" for target in targets)}
+    with zipfile.ZipFile(out / (prefix + ".zip")) as archive:
+        require(sorted(archive.namelist()) == sorted(expected), "ZIP: miembros incorrectos")
+        require(archive.testzip() is None, "ZIP: CRC incorrecto")
+        for name in sorted(expected):
+            require(archive.read(name) == (out / name).read_bytes(), f"ZIP: bytes distintos para {name}")
+
+
+def audit(out_dir, branch_refs=None, version=None, validate_only=False):
+    registry, inventory, data, diagnostics, dependencies, coordination, state = build_inputs()
+    projects, _ = registry
+    targets = index_targets(projects)
     errors, warnings = [], []
-
-    if all_index.get("contract_version") != 2:
-        errors.append("El índice global no declara contract_version 2.")
-    for app, index in (("practice", practice), ("analyzer", analyzer)):
-        if index.get("app") != app:
-            errors.append(f"El índice de {app} no identifica correctamente su app.")
-        if index.get("contract_version") != 2:
-            errors.append(f"El índice de {app} no declara contract_version 2.")
-
-    counts = {}
+    if dependencies["missing"]:
+        errors.append("Hay dependencias hacia módulos inexistentes.")
+    if dependencies["cycle_modules"]:
+        errors.append("Hay ciclos de dependencias de ejecución o integración.")
+    if validate_only:
+        require(not errors, " ".join(errors))
+        print("Registros, contrato y coordinación validados.")
+        return
+    out = Path(out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    for name, expected in {
+        "all-index.json": data, "knowledge-index.json": app_index(data, "practice"),
+        **{f"{target}-index.json": app_index(data, target) for target in targets},
+    }.items():
+        if not same_index(out / name, expected):
+            errors.append(f"{name} difiere de los registros y rutas declarados.")
     unassigned = []
-    pending = {app: 0 for app in APPS}
-    shared = 0
-    modules = set()
-
-    for kind in KINDS:
-        records = all_index.get(kind)
-        if not isinstance(records, list):
-            errors.append(f"all-index.json: {kind} no es una lista.")
-            records = []
-        counts[kind] = {"all": len(records), "practice": 0, "analyzer": 0, "unassigned": 0}
-        for position, row in enumerate(records):
-            label = f"{kind}[{position}]"
-            if not isinstance(row, dict):
-                errors.append(f"{label} no es un objeto.")
-                continue
-            targets = row.get("targets")
-            if not isinstance(targets, list) or any(t not in VALID_TARGETS for t in targets):
-                errors.append(f"{label} tiene targets no válidos.")
-                continue
-            modules.add(row.get("module", "(sin módulo)"))
-            if not targets:
-                counts[kind]["unassigned"] += 1
-                unassigned.append({"kind": kind, "name": row.get("name", row.get("firmware", "")),
-                                   "module": row.get("module", ""), "batch": row.get("batch", "")})
-            if "shared" in targets:
-                shared += 1
-            for app in APPS:
-                if app in targets or "shared" in targets:
-                    counts[kind][app] += 1
-                    if row.get("integration_status", {}).get(app, "pending") == "pending":
-                        pending[app] += 1
-
-        for app, index in (("practice", practice), ("analyzer", analyzer)):
-            expected = [row for row in records
-                        if app in row.get("targets", []) or "shared" in row.get("targets", [])]
-            actual = index.get(kind)
-            if not isinstance(actual, list) or canonical(actual) != canonical(expected):
-                errors.append(f"{app}-index.json no coincide con los destinos declarados en {kind}.")
-
-    conflicts = all_index.get("conflicts", [])
-    if not isinstance(conflicts, list):
-        errors.append("La lista global de conflictos no es válida.")
-        conflicts = []
-    if conflicts:
-        warnings.append(f"{len(conflicts)} conflicto(s) de contenido requieren revisión.")
+    counts = {}
+    pending = dict.fromkeys(targets, 0)
+    for section in SECTIONS:
+        rows = data[section]
+        counts[section] = {"all": len(rows), **dict.fromkeys(targets, 0), "unassigned": 0}
+        for row in rows:
+            if not row["targets"]:
+                counts[section]["unassigned"] += 1
+                unassigned.append({"kind": section, "name": row.get("name", row.get("firmware")),
+                                   "module": row["module"], "batch": row["batch"],
+                                   "goal": row.get("goal"), "reason": "no_effective_target"})
+            for target in destinations(row["targets"]):
+                counts[section][target] += 1
+                pending[target] += row["integration_status"][target] == "pending"
+    if data["conflicts"]:
+        warnings.append(f"{len(data['conflicts'])} conflictos de contenido requieren revisión.")
     if unassigned:
-        warnings.append(f"{len(unassigned)} registro(s) siguen sin destino explícito.")
-
+        warnings.append(f"{len(unassigned)} registros sin destino efectivo.")
+    if dependencies["blocked_modules"]:
+        warnings.append("Módulos pendientes de dependencias: " + ", ".join(dependencies["blocked_modules"]))
+    branches = audit_branches(inventory, branch_refs.read_text()) if branch_refs else None
+    if branches:
+        if branches["missing_project_branches"]:
+            errors.append("El inventario referencia ramas ausentes.")
+        if any(branches["unassigned_branch_candidates"].values()):
+            warnings.append("Hay proyectos sin rama asignada con candidatos en el repositorio.")
+    if version:
+        try:
+            verify_zip(out, version, targets)
+        except (ValueError, OSError, zipfile.BadZipFile) as exc:
+            errors.append(str(exc))
     report = {
-        "schema": 1,
-        "agent": "FM1 Knowledge Synchronizer",
+        "schema": 1, "agent": "FM1 Knowledge Synchronizer", "engine_version": 2,
         "status": "HEALTHY" if not errors and not warnings else "REVIEW_REQUIRED",
-        "checked_at_utc": dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat(),
         "source_commit": os.environ.get("GITHUB_SHA", "local"),
         "source_ref": os.environ.get("GITHUB_REF_NAME", "local"),
-        "batch_count": len(all_index.get("batches", [])),
-        "module_count": len(modules),
-        "record_counts": counts,
-        "shared_record_count": shared,
-        "integration_pending": pending,
-        "conflict_count": len(conflicts),
-        "unassigned_count": len(unassigned),
-        "unassigned_records": unassigned,
-        "errors": errors,
-        "warnings": warnings,
-        "scope_note": "Auditoría documental y de enrutamiento; no certifica integración en APK ni pruebas físicas."
+        "inventory_commit": projects["main_commit"], "branch_audit": branches,
+        "batch_count": len(data["batches"]), "module_count": len(data["modules"]),
+        "record_counts": counts, "shared_record_count": sum(
+            "shared" in row["targets"] for section in SECTIONS for row in data[section]),
+        "integration_pending": pending, "conflict_count": len(data["conflicts"]),
+        "unassigned_count": len(unassigned), "unassigned_records": unassigned,
+        "unassigned_inputs": [
+            {"kind": section, "module": row["module"], "batch": row["batch"],
+             "name": row.get("name", row.get("firmware")), "goal": row.get("goal")}
+            for section in SECTIONS for row in diagnostics["inputs"][section] if not row["targets"]
+        ],
+        "errors": errors, "warnings": warnings,
+        "scope_note": "Auditoría de registros, rutas y referencias declaradas.",
     }
-    out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "sync-audit.json").write_text(
-        json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-    )
-    lines = [
-        "# Informe del agente sincronizador FM1", "",
-        f"**Estado:** {report['status']}", "",
-        f"- Commit: `{report['source_commit']}`",
-        f"- Rama/evento: `{report['source_ref']}`",
-        f"- Lotes: {report['batch_count']} · módulos: {report['module_count']}",
-        f"- Conflictos: {report['conflict_count']} · sin destino: {report['unassigned_count']}",
-        f"- Pendientes de integración: PRACTICE {pending['practice']} · ANALIZER {pending['analyzer']}",
-        f"- Registros compartidos: {shared}", "",
-        "| Sección | Total | PRACTICE | ANALIZER | Sin destino |",
-        "|---|---:|---:|---:|---:|",
-    ]
-    for kind, value in counts.items():
-        lines.append(f"| {kind} | {value['all']} | {value['practice']} | {value['analyzer']} | {value['unassigned']} |")
-    lines += ["", "## Validaciones", ""]
-    lines += [f"- ERROR: {item}" for item in errors] or ["- Sin errores de estructura ni de separación de índices."]
-    lines += [f"- REVISAR: {item}" for item in warnings] or ["- Sin conflictos ni registros sin destino."]
-    lines += ["", report["scope_note"], ""]
-    markdown = "\n".join(lines)
-    (out_dir / "sync-audit.md").write_text(markdown, encoding="utf-8")
-    summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
-    if summary_path:
-        with open(summary_path, "a", encoding="utf-8") as stream:
-            stream.write(markdown + "\n")
-    print(json.dumps({"status": report["status"], "errors": len(errors),
-                      "warnings": len(warnings), "conflicts": len(conflicts),
-                      "unassigned": len(unassigned)}, ensure_ascii=False))
+    write_json(out / "dependency-report.json", dependencies)
+    write_json(out / "duplicate-report.json", {"schema": 1, "candidates": diagnostics["duplicates"]})
+    write_json(out / "coordination-report.json", coordination)
+    project_state(out, state)
+    write_json(out / "sync-audit.json", report)
+    columns = ["all", *targets, "unassigned"]
+    lines = ["# Informe de sincronización FM1", "", f"Estado **{report['status']}**", "",
+             f"Commit de origen `{report['source_commit']}` · Inventario `{projects['main_commit']}`", "",
+             "| Sección | " + " | ".join(columns) + " |",
+             "|---|" + "---:|" * len(columns)]
+    lines.extend(f"| {section} | " + " | ".join(str(info[key]) for key in columns) + " |"
+                 for section, info in counts.items())
+    lines.extend(["", "## Validaciones", ""])
+    lines.extend([f"- Error · {msg}" for msg in errors] + [f"- Revisar · {msg}" for msg in warnings])
+    lines.extend(f"- Sin destino · {item['module']} · {item['name']} · {item['batch']}"
+                 for item in unassigned)
+    write_markdown(out / "sync-audit.md", lines)
+    if path := os.environ.get("GITHUB_STEP_SUMMARY"):
+        with open(path, "a", encoding="utf-8") as stream:
+            stream.write((out / "sync-audit.md").read_text(encoding="utf-8"))
+    print(f"{report['status']} · {len(errors)} errores · {len(warnings)} avisos")
     if errors:
         raise SystemExit(1)
 
@@ -141,5 +168,11 @@ def audit(out_dir):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--branches", type=Path)
+    parser.add_argument("--version")
+    parser.add_argument("--validate-only", action="store_true")
     args = parser.parse_args()
-    audit(args.out)
+    try:
+        audit(args.out, args.branches, args.version, args.validate_only)
+    except (ValueError, OSError) as exc:
+        raise SystemExit(str(exc)) from None

@@ -36,3 +36,16 @@ El workflow `FM1 Knowledge Synchronizer` se ejecuta al abrir/actualizar PR y al 
 La auditoría comprueba que los índices de cada producto coincidan exactamente con `targets`, contabiliza módulos, lotes, registros compartidos, pendientes de integración, conflictos y registros sin destino. Errores de estructura o separación hacen fallar el workflow; conflictos o destinos pendientes se notifican para revisión humana sin alterar ni descartar los lotes.
 
 El informe descargable `sync-audit.md` y su JSON se adjuntan al artefacto de Actions y el resumen aparece en el job. El agente es determinista y de solo lectura: no escribe en repositorios, no integra APK y no certifica pruebas físicas. Una modificación hecha en el panel solo dispara la revisión cuando se publica como cambio en esta rama/repositorio.
+
+## CHO v2
+
+Consulta la [arquitectura](CHO-V2-ARCHITECTURE.md), la [guía](CHO-V2-USER-GUIDE.md), la [migración](CHO-V2-MIGRATION.md), el [informe de pruebas](CHO-V2-TEST-REPORT.md) y los [cambios](CHO-V2-CHANGELOG.md).
+
+```sh
+python3 -m unittest discover -s fm1-practice/knowledge-base -v
+python3 fm1-practice/knowledge-base/build.py --out dist --version 2.0.0
+git ls-remote --heads origin > /tmp/fm1-branches.txt
+python3 fm1-practice/knowledge-base/sync_audit.py --out dist --version 2.0.0 --branches /tmp/fm1-branches.txt
+```
+
+La auditoría lee las referencias Git fijadas en `project-registry.json`. El workflow realiza esa descarga antes de ejecutar los comandos. Los informes de dependencias, duplicados, coordinación y estado se publican junto al paquete.

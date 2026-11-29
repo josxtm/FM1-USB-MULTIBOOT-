@@ -12,19 +12,41 @@ permissions:
 jobs:
   validate-build-audit:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      KB: fm1-practice/knowledge-base
+      VERSION: 2.0.${{ github.run_number }}-r${{ github.run_attempt }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Build separate product indexes and conflict report
-        run: python3 fm1-practice/knowledge-base/build.py --out dist --version "0.1.${{ github.run_number }}-r${{ github.run_attempt }}"
-      - name: Audit routing, indexes and integration status
-        run: python3 fm1-practice/knowledge-base/sync_audit.py --out dist
-      - name: Verify distributable ZIP
-        run: python3 -m zipfile -t dist/FM1-PRACTICE-KNOWLEDGE-*.zip
+      - name: Fetch pinned inventory and research references
+        run: |
+          mapfile -t refs < <(python3 -c '
+          import json, sys
+          with open(sys.argv[1]) as file:
+              registry = json.load(file)
+          print(registry["main_commit"])
+          for research in registry["external_batches"].values():
+              print(research["commit"])
+          ' "$KB/project-registry.json")
+          git fetch --no-tags --depth=1 origin 7dfa109ad9446af8f14e6da3583350f9d9947615 ea45b8131301d37c89310a0f86f3de2675c705f2 "${refs[@]}"
+          git ls-remote --heads origin > "$RUNNER_TEMP/fm1-branches.txt"
+      - name: Validate registries, contract and coordination
+        run: python3 "$KB/sync_audit.py" --out dist --validate-only
+      - name: Install dependency for existing emulator tests
+        run: python3 -m pip install playwright==1.52.0
+      - name: Run unit and acceptance tests
+        run: python3 -m unittest discover -s "$KB" -v
+      - name: Build versioned package and product indexes
+        run: python3 "$KB/build.py" --out dist --version "$VERSION"
+      - name: Audit dependencies, conflicts, routing, coordination and ZIP
+        run: |
+          python3 "$KB/sync_audit.py" --out dist --version "$VERSION" --branches "$RUNNER_TEMP/fm1-branches.txt"
       - uses: actions/upload-artifact@v4
+        if: always() && hashFiles('dist/all-index.json') != ''
         with:
-          name: FM1-KNOWLEDGE-v0.2.${{ github.run_number }}-r${{ github.run_attempt }}
+          name: FM1-PRACTICE-KNOWLEDGE-v${{ env.VERSION }}
           path: dist/**
           if-no-files-found: error
