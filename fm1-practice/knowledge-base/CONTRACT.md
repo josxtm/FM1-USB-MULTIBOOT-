@@ -1,0 +1,7 @@
+# Contrato v1
+Cada archivo batches/YYYY-MM-DD-identificador.json contiene schema: 1, version (texto), date (ISO YYYY-MM-DD), quality (seed, original o research), limitations (texto), tutorials (objeto nombre de firmware -> registro), catalogue (lista), extra_leads (lista). Se admiten lotes con listas/objeto vacíos; no omitir sus claves.
+Tutorial: ver, typ (tipo de evidencia), src (URL https/http), goal (objetivo), steps (lista de texto no vacía), warning (texto). Campos adicionales conservados: summary, result, extra, etc.
+Catálogo: name, version, kind, status, url. Pueden añadirse campos con procedencia y fecha: instalaciones, valoraciones, votos, descargas. No equivalen entre sí.
+Pista documental: [firmware, URL, estado]. No afirmar manual leído si solo localizado; separar documentación primaria y comunitaria, indicar fecha, versión y limitaciones. No copiar manuales íntegros de terceros sin licencia.
+Identidad: normalizar mayúsculas y espacios de nombre y objetivo; no fusionar forks distintos. Cada objetivo distinto de un mismo firmware se conserva. Para el mismo nombre+objetivo, se prioriza original/research frente a seed, luego fecha y nombre de lote; registrar conflicto con fuente y conservar el histórico en batches. Un lote original no implica que se haya leído todo el manual.
+Los estados del catálogo representan la última observación de ese lote; cobertura del inventario local no es cobertura global. No usar la existencia de tutorial como prueba física.
