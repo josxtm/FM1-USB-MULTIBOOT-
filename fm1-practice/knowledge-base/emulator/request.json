@@ -1,0 +1,6 @@
+{
+  "schema": 1,
+  "offset": 0,
+  "limit": 12,
+  "reason": "Initial priority batch: page, frame and virtual controls only"
+}

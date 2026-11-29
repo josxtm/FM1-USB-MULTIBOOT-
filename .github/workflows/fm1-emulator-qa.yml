@@ -1,0 +1,54 @@
+name: FM1 Emulator QA
+on:
+  pull_request:
+    branches: [docs/fm1-practice]
+    paths: ['fm1-practice/knowledge-base/emulator_qa.py','fm1-practice/knowledge-base/test_emulator_qa.py','.github/workflows/fm1-emulator-qa.yml']
+  push:
+    branches: [docs/fm1-practice]
+    paths: ['fm1-practice/knowledge-base/emulator_qa.py','fm1-practice/knowledge-base/emulator/request.json','.github/workflows/fm1-emulator-qa.yml']
+permissions:
+  contents: read
+concurrency:
+  group: fm1-emulator-qa
+  cancel-in-progress: false
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.52.0
+      - name: Validate selection and syntax
+        run: |
+          cd fm1-practice/knowledge-base
+          python -m unittest test_emulator_qa.py
+          python -m py_compile emulator_qa.py
+  browser:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/docs/fm1-practice'
+    needs: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.52.0
+      - run: python -m playwright install --with-deps chromium
+      - name: Build current knowledge index
+        run: python fm1-practice/knowledge-base/build.py --out /tmp/kb --version 0.1.0
+      - name: Test requested emulator batch
+        run: |
+          cd fm1-practice/knowledge-base
+          python - <<'PY'
+          import json, subprocess, sys
+          r=json.load(open('emulator/request.json'))
+          subprocess.run([sys.executable,'emulator_qa.py','--catalogue','catalogue/latest.json','--index','/tmp/kb/knowledge-index.json','--out','/tmp/emulator-qa','--offset',str(int(r['offset'])),'--limit',str(int(r['limit']))],check=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FM1-EMULATOR-QA-v0.1.${{ github.run_number }}-r${{ github.run_attempt }}
+          path: /tmp/emulator-qa/
+          if-no-files-found: error
