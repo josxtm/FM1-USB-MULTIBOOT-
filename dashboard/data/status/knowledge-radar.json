@@ -3,19 +3,32 @@
   "key": "knowledge-radar",
   "project": "knowledge-radar",
   "module": "documentation.leads",
-  "status": "waiting",
-  "stage": "Cobertura documental",
-  "updated_at": "2026-11-29T10:55:27Z",
-  "last_order_summary": "Aún no sincronizada con el panel; se recogerá en la próxima actualización del hilo.",
-  "summary": "Última ejecución registrada sin informe textual disponible en el historial consultado.",
+  "status": "in_progress",
+  "stage": "Matriz de cobertura v0.6.0 generada",
+  "updated_at": "2026-11-29T15:03:53Z",
+  "last_order_summary": "Adaptar coverage.py a índices modulares y regenerar cobertura documental.",
+  "summary": "Matriz v0.6.0 generada sobre el catálogo del 29/11/2026 y el índice PRACTICE v2.1.52-r1: 499 firmwares, 43 con tutorial documental, 13 con referencia localizada y 443 pendientes. El generador ahora admite pistas modulares y ternas antiguas; PR #53 fusionada. La matriz no certifica pruebas físicas.",
   "evidence": [
-    "Ejecución registrada; resultado textual no disponible"
+    "Matriz documental v0.6.0: 499 entradas; 43 tutorial documental; 13 referencias localizadas; 443 pendientes.",
+    "PR #53 fusionada: compatibilidad con extra_leads modulares e históricos.",
+    "Artefacto de sincronización v2.1.52-r1 y sus índices separados."
   ],
-  "blockers": [
-    "Matriz coverage.py pendiente de recuperar y consolidar"
+  "blockers": [],
+  "next_step": "Continuar la revisión de las fichas pendientes siguiendo las prioridades de PRACTICE.",
+  "links": [
+    {
+      "label": "Matriz de cobertura v0.6.0",
+      "url": "https://chatgpt.com/library?file_id=libfile_d36e89e400688191b7cb3af84d9014c0&account_id=personal"
+    },
+    {
+      "label": "PR #53 · Corrección de coverage.py",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/53"
+    },
+    {
+      "label": "Artefacto de sincronización v2.1.52-r1",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46275295983"
+    }
   ],
-  "next_step": "Retomar la matriz y seguir las prioridades documentales de FM1 PRACTICE.",
-  "links": [],
   "progress": {
     "overall_percent": null,
     "quality": "unknown",
