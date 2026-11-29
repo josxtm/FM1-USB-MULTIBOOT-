@@ -1,38 +1,41 @@
 {
   "schema": 1,
   "key": "knowledge-radar",
-  "project": "knowledge-radar",
-  "module": "documentation.leads",
+  "project": "MWAVE-FM1",
+  "module": "firmware.tutorials",
   "status": "in_progress",
-  "stage": "Matriz de cobertura v0.6.0 generada",
-  "updated_at": "2026-11-29T15:03:53Z",
-  "last_order_summary": "Adaptar coverage.py a índices modulares y regenerar cobertura documental.",
-  "summary": "Matriz v0.6.0 generada sobre el catálogo del 29/11/2026 y el índice PRACTICE v2.1.52-r1: 499 firmwares, 43 con tutorial documental, 13 con referencia localizada y 443 pendientes. El generador ahora admite pistas modulares y ternas antiguas; PR #53 fusionada. La matriz no certifica pruebas físicas.",
+  "stage": "Lote v0.9.0 en CI",
+  "updated_at": "2026-11-29T16:53:14Z",
+  "last_order_summary": "Investigar firmwares pendientes y publicar ejercicios originales.",
+  "summary": "FM-106, FoMni y Ravel documentados mediante fuentes primarias versionadas. PR #55 abierto, CI pendiente; sin pruebas físicas ni emuladas.",
   "evidence": [
-    "Matriz documental v0.6.0: 499 entradas; 43 tutorial documental; 13 referencias localizadas; 443 pendientes.",
-    "PR #53 fusionada: compatibilidad con extra_leads modulares e históricos.",
-    "Artefacto de sincronización v2.1.52-r1 y sus índices separados."
+    "PR #55, commit 24bba686c8c9e619fa9731015ad55c27a2dd12c1",
+    "Tres tutoriales originales en lote v0.9.0"
   ],
-  "blockers": [],
-  "next_step": "Continuar la revisión de las fichas pendientes siguiendo las prioridades de PRACTICE.",
+  "blockers": [
+    "CI del PR #55 pendiente",
+    "Matriz vigente no inspeccionada directamente"
+  ],
+  "next_step": "Comprobar CI, fusionar si verde y regenerar matriz.",
   "links": [
     {
-      "label": "Matriz de cobertura v0.6.0",
-      "url": "https://chatgpt.com/library?file_id=libfile_d36e89e400688191b7cb3af84d9014c0&account_id=personal"
-    },
-    {
-      "label": "PR #53 · Corrección de coverage.py",
-      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/53"
-    },
-    {
-      "label": "Artefacto de sincronización v2.1.52-r1",
-      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46275295983"
+      "label": "PR #55",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/55"
     }
   ],
   "progress": {
     "overall_percent": null,
     "quality": "unknown",
-    "basis": "La última ejecución no tiene informe textual disponible ni una matriz de cobertura consolidada para calcular el avance.",
-    "phases": []
+    "as_of": null,
+    "basis": "No se ha inspeccionado la matriz vigente.",
+    "phases": [
+      {
+        "id": "coverage",
+        "name": "Cobertura documental",
+        "status": "unknown",
+        "percent": null,
+        "evidence": []
+      }
+    ]
   }
 }
