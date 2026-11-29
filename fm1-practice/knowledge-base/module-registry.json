@@ -3,19 +3,22 @@
   "modules": {
     "firmware.tutorials": {
       "projects": [
+        "knowledge-radar",
         "practice"
       ],
       "dependencies": []
     },
     "firmware.catalogue": {
       "projects": [
-        "practice",
-        "manager"
+        "knowledge-radar",
+        "manager",
+        "practice"
       ],
       "dependencies": []
     },
     "documentation.leads": {
       "projects": [
+        "knowledge-radar",
         "practice"
       ],
       "dependencies": []

@@ -1,0 +1,18 @@
+{
+  "request_id": "screen-analyzer-compatibility-ownership-20261129",
+  "origin_project": "screen",
+  "destination_project": "analyzer",
+  "module": "display.screen",
+  "objective": "Declarar y coordinar que ANALIZER es responsable de evaluar compatibilidad por firmware y protocolo para SCREEN; SCREEN consume el resultado, sin crear un servicio independiente de compatibilidad.",
+  "priority": "high",
+  "status": "pending",
+  "created_at": "2026-11-29T20:18:53Z",
+  "dependencies": [],
+  "related_batches": [],
+  "related_pull_requests": [],
+  "acceptance_criteria": [
+    "ANALIZER documenta el criterio o matriz de compatibilidad por firmware/protocolo y cómo registrar evidencia y limitaciones.",
+    "SCREEN documenta qué resultado necesita y cómo lo consumirá; USB sigue siendo el transporte requerido y Wi-Fi solo una línea de investigación opcional.",
+    "No se afirma integración en APK ni compatibilidad física hasta que haya referencia de cambio y prueba apropiada."
+  ]
+}

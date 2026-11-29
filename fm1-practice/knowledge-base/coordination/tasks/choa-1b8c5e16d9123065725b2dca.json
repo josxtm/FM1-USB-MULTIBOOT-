@@ -2,7 +2,7 @@
   "task_id": "choa-1b8c5e16d9123065725b2dca",
   "finding_id": "choa-1b8c5e16d9123065725b2dca",
   "request_id": "practice-firmware-catalogue-closure-20261129",
-  "project": "firmware-radar",
+  "project": "knowledge-radar",
   "objective": "Revisar las variantes y documentar la decisión de integración.",
   "status": "pending"
 }

@@ -9,11 +9,15 @@ Rama de trabajo existente: `docs/fm1-practice`. No modificar main, firmware, boo
 - `legacy-routing.json`: mapa auditable para enrutar a PRACTICE las guías, fichas y pistas documentales de los lotes antiguos; no envía contenido a ANALIZER.
 - El maestro de la Biblia permanece privado/local (véase manifiesto 1.0.0-FINAL); el módulo no sustituye sus contenidos.
 
-## Flujo para RADAR y Biblia
-Radar: leer este directorio y los lotes existentes, buscar novedades, producir un lote nuevo con fecha e identificador único, validar, crear PR a docs/fm1-practice. No sobrescribir datos previos. Para un resultado sin acceso a GitHub, entregar lote JSON versionado, sin afirmar publicación.
-Biblia/Codex: leer la rama docs/fm1-practice, ejecutar build.py, importar `practice-index.json` agrupando por firmware y objetivo; `knowledge-index.json` conserva el alias de PRACTICE y `all-index.json` contiene todos los destinos, conservar capítulos previos y citar fuentes. Resolver conflictos explícitamente. Mantener manuales, tutoriales y vídeos separados. No presentar como integración realizada hasta validar el HTML maestro.
-Firmware Radar: aportar catálogo y versiones como lote de catálogo (sin sustituir manuales). Distinguir descargas, instalaciones y votos; no inventar datos.
-GitHub Actions: workflow de comprobación y empaquetado, artefacto ZIP versionado; no publicar como release ni fusionar a main automáticamente.
+## FM1 Knowledge Radar
+
+FM1 Knowledge Radar es un módulo principal con dos compañeros que trabajan en tándem:
+
+- **FM1 Radar** busca información del FM-1 en web, GitHub, YouTube, X, foros y redes/comunidades. Registra fuente, fecha, firmware/versión, afirmación y estado de comprobación.
+- **FM1 Knowledge** contrasta esos hallazgos, normaliza versiones y variantes, analiza capacidades y limitaciones y clasifica la utilidad musical con razones y evidencias.
+- Knowledge solicita a Radar búsquedas concretas cuando encuentra lagunas. Ambos reutilizan los lotes y la biblioteca; evitan repetir investigaciones cerradas.
+
+La [declaración de responsabilidades e interconexiones](MODULE-RESPONSIBILITIES.md) describe las funciones de todos los módulos, el flujo hacia PRACTICE/ANALIZER y la coordinación de CHOA/CHOCOR. Las propuestas de cambio se publican por PR en esta rama; el sincronizador valida estructura y rutas, no automatiza por sí mismo la búsqueda en redes ni la integración en apps.
 
 ## Comandos (desde raíz)
 ```sh
