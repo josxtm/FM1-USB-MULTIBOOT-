@@ -13,10 +13,10 @@ from cho.validator import check_record, istext, url, validate_targets
 ROUTING_PATH = ROOT / "legacy-routing.json"
 
 
-def check_module_targets(record, default_module, label, registry=None):
+def check_module_targets(record, default_module, label, registry=None, legacy_evidence=False):
     projects, modules = registry or load_registry()
     return check_record(record, default_module, label, set(index_targets(projects)),
-                        modules["modules"])
+                        modules["modules"], legacy=legacy_evidence)
 
 
 def normalize_record(record, default_module):
@@ -32,7 +32,7 @@ def normalize_record(record, default_module):
     row["integration_status"] = current
     return row
 
-def validate(b, registry=None):
+def validate(b, registry=None, legacy_evidence=False):
     registry = registry or load_registry()
     require(isinstance(b, dict) and type(b.get("schema")) is int and b["schema"] == 1, "schema")
     for k in ("version", "date", "quality", "limitations"):
@@ -47,14 +47,14 @@ def validate(b, registry=None):
             require(istext(t.get(k)), name + " " + k)
         require(url(t.get("src")), name + " src")
         require(isinstance(t.get("steps"), list) and t["steps"] and all(map(istext, t["steps"])), name + " steps")
-        check_module_targets(t, "firmware.tutorials", name, registry)
+        check_module_targets(t, "firmware.tutorials", name, registry, legacy_evidence)
     require(isinstance(b.get("catalogue"), list), "catalogue")
     for row in b["catalogue"]:
         require(isinstance(row, dict), "catalogue record")
         for k in ("name", "version", "kind", "status"):
             require(istext(row.get(k)), "catalogue " + k)
         require(url(row.get("url")), "catalogue url")
-        check_module_targets(row, "firmware.catalogue", row["name"], registry)
+        check_module_targets(row, "firmware.catalogue", row["name"], registry, legacy_evidence)
     require(isinstance(b.get("extra_leads"), list), "extra_leads")
     for row in b["extra_leads"]:
         if isinstance(row, list):
@@ -64,7 +64,7 @@ def validate(b, registry=None):
             for k in ("name", "url", "status"):
                 require(istext(row.get(k)), "lead " + k)
             require(url(row.get("url")), "lead url")
-            check_module_targets(row, "documentation.leads", row["name"], registry)
+            check_module_targets(row, "documentation.leads", row["name"], registry, legacy_evidence)
     return b
 
 def load(path, registry=None):
@@ -158,10 +158,13 @@ def compile_batches(paths, routing_path=ROUTING_PATH, registry=None, diagnostics
     result = {"schema": 1, "contract_version": 2}
     for section, kind in zip(SECTIONS, ("tutorial", "catalogue", "lead")):
         result[section] = consolidate(dict(sorted(groups[section].items())), conflicts, duplicates, kind)
-    result.update(conflicts=conflicts, batches=manifest,
+    result.update(conflicts=[{key: value for key, value in item.items()
+                              if key not in {"selected_record", "rejected_record"}}
+                             for item in conflicts], batches=manifest,
                   routing_manifest={"file": routing_path.name, "entries": len(routes)})
     result["modules"] = module_counts(result)
     if diagnostics is not None:
+        diagnostics["conflicts"] = conflicts
         diagnostics["duplicates"] = duplicates + source_candidates(
             [row for rows in inputs.values() for row in rows])
         diagnostics["inputs"] = inputs
@@ -215,7 +218,7 @@ def main():
         paths[filename] = path
     report = {
         "schema": 1, "contract_version": 2, "conflict_count": len(all_data["conflicts"]),
-        "conflicts": all_data["conflicts"],
+        "conflicts": diagnostics["conflicts"],
         "note": "Automatic selection follows quality, date and batch name. Review conflicts before importing."
     }
     report_json = args.out / "conflict-report.json"

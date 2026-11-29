@@ -13,3 +13,9 @@
 - Registros técnico y modular, validador común y enrutamiento dinámico conectados a `build.py`. PRACTICE y ANALYZER siguen siendo los únicos destinos de shared. Se conservaron los cuatro nombres de índice y el tipo original de las secciones de entrada.
 - Se regeneró la referencia. Las únicas diferencias de JSON son los metadatos de conflictos. Los cuatro índices conservan íntegramente los registros, procedencia y estados de la base.
 - `cho/deduplicator.py` conserva todas las variantes y limita el enrutamiento de una identidad conflictiva a los destinos declarados por la variante seleccionada.
+
+## Fases 5 y 6 · motor y coordinación
+
+- `cho/dependencies.py` identifica referencias inexistentes, ciclos y bloqueos. Las relaciones de investigación y opcionales no bloquean la ejecución.
+- `cho/coordinator.py` valida solicitudes, respuestas, tareas e historial de eventos. `sync_audit.py` compara todos los índices con los datos de entrada y genera informes deterministas.
+- Se mantuvo el formato de conflictos del índice. El informe de conflictos conserva ambas variantes completas.
