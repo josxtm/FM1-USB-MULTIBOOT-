@@ -4,22 +4,33 @@
   "project": "MWAVE-FM1",
   "module": "connectivity.wifi",
   "status": "in_progress",
-  "stage": "Publicación de evidencias v0.2.0",
-  "updated_at": "2026-11-29T14:47:02Z",
-  "last_order_summary": "Publicar evidencias RF, DMA, RAM, CPU1 y XIP mediante PR independiente.",
-  "summary": "PR #52 abierta con cinco registros de código fuente para ANALYZER. Validación CI y física pendientes.",
+  "stage": "Evidencia v0.2.0 validada por CI; integración de producto pendiente",
+  "updated_at": "2026-11-29T15:03:53Z",
+  "last_order_summary": "Recuperar auditoría CHO, corregir la expectativa de registros y comprobar CI de PR #52.",
+  "summary": "PR #52 aporta cinco registros de código para ANALYZER. El CI de sincronización y catálogo pasa tras actualizar la expectativa obsoleta; el artefacto genera índices y el informe CHOA/CHOCOR. PR #40 ya está fusionada. La integración del contenido en el producto ANALYZER y la validación física propia siguen pendientes; no se modificó firmware ni bootloader.",
   "evidence": [
-    "PR #52 abierta; commit 8fc488dff0c1bcb8b6ae1eb7cf9998de221a0d35",
-    "Código fuente: felucca-bsp revisión fdd709fd0066b878b03c144776404d63811db13e"
+    "PR #52 · cinco registros nuevos connectivity.wifi dirigidos a analyzer.",
+    "FM1 Knowledge Synchronizer y FM1 Shared Catalogue pasan en la última ejecución.",
+    "Artefacto v2.1.52-r1: índices y auditoría CHOA/CHOCOR generados.",
+    "PR #40 fusionada; la evidencia física externa sigue limitada a Optimist original."
   ],
   "blockers": [
-    "Auditorías CHO no recuperadas; integración y pruebas físicas no confirmadas"
+    "La integración de estos registros en el producto ANALYZER aún no tiene commit de producto.",
+    "No se han realizado pruebas físicas propias de activación, conexión o persistencia."
   ],
-  "next_step": "Verificar CI de PR #52 y revisar presupuesto de memoria y reservas ROM.",
+  "next_step": "Revisar PR #52, integrar la evidencia aprobada en ANALYZER mediante un cambio trazable y planificar las comprobaciones físicas seguras en FM-1.",
   "links": [
     {
-      "label": "PR #52",
+      "label": "PR #52 · Evidencia Wi-Fi v0.2.0",
       "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/52"
+    },
+    {
+      "label": "CI e informe CHOA/CHOCOR",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46275295983"
+    },
+    {
+      "label": "Respuesta de ANALYZER al registro SCREEN",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/docs/fm1-practice/fm1-practice/knowledge-base/coordination/responses/analyzer-wifi-evidence-20261129.json"
     }
   ],
   "progress": {
