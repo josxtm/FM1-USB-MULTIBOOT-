@@ -50,4 +50,23 @@
     <string name="page_repository">Repositorio</string>
     <string name="page_licenses">Licencias</string>
     <string name="page_credits">Créditos</string>
+    <string name="appearance_saved">Temas guardados</string>
+    <string name="appearance_custom">Colores personalizados</string>
+    <string name="appearance_reset_color">Restaurar color</string>
+    <string name="appearance_accept">Aceptar</string>
+    <string name="appearance_cancel">Cancelar</string>
+    <string name="appearance_samples">Muestras</string>
+    <string name="appearance_contrast">Contraste bajo en alguna etiqueta</string>
+    <string name="appearance_import">Importar tema</string>
+    <string name="appearance_export">Exportar tema</string>
+    <string name="appearance_reset">Restaurar tema</string>
+    <string name="appearance_undo">Deshacer</string>
+    <string name="appearance_manage">Gestionar temas</string>
+    <string name="appearance_name">Nombre del tema</string>
+    <string name="appearance_save">Guardar tema</string>
+    <string name="appearance_rename">Renombrar</string>
+    <string name="appearance_duplicate">Duplicar</string>
+    <string name="appearance_delete">Eliminar</string>
+    <string name="appearance_delete_theme">Eliminar tema</string>
+    <string name="appearance_hue">Tono</string>
 </resources>
