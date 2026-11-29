@@ -12,6 +12,7 @@ from cho.registry import (
     ROOT, audit_branches, git_json, index_targets, load_registry, read_json, require,
     validate_inventory,
 )
+from cho.handoff import build_handoff, publish_handoff
 from cho.reporter import project_state, write_json, write_markdown
 from cho.router import SECTIONS, app_index, destinations
 
@@ -145,6 +146,7 @@ def audit(out_dir, branch_refs=None, version=None, validate_only=False):
     write_json(out / "coordination-report.json", coordination)
     project_state(out, state)
     write_json(out / "sync-audit.json", report)
+    publish_handoff(out, build_handoff(report, data["conflicts"], dependencies, coordination))
     columns = ["all", *targets, "unassigned"]
     lines = ["# Informe de sincronización FM1", "", f"Estado **{report['status']}**", "",
              f"Commit de origen `{report['source_commit']}` · Inventario `{projects['main_commit']}`", "",
