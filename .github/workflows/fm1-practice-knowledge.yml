@@ -35,6 +35,8 @@ jobs:
           git ls-remote --heads origin > "$RUNNER_TEMP/fm1-branches.txt"
       - name: Validate registries, contract and coordination
         run: python3 "$KB/sync_audit.py" --out dist --validate-only
+      - name: Install dependency for existing emulator tests
+        run: python3 -m pip install playwright==1.52.0
       - name: Run unit and acceptance tests
         run: python3 -m unittest discover -s "$KB" -v
       - name: Build versioned package and product indexes
@@ -43,7 +45,7 @@ jobs:
         run: |
           python3 "$KB/sync_audit.py" --out dist --version "$VERSION" --branches "$RUNNER_TEMP/fm1-branches.txt"
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: always() && hashFiles('dist/all-index.json') != ''
         with:
           name: FM1-PRACTICE-KNOWLEDGE-v${{ env.VERSION }}
           path: dist/**

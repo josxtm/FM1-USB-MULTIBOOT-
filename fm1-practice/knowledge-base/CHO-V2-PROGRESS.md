@@ -36,3 +36,6 @@
 
 - README, contrato, arquitectura, guía de uso, migración, pruebas y changelog actualizados.
 - La corrección de inventario se publicó en [PR #42](https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/42). El trabajo de CHO se mantiene en una PR independiente hacia la rama de conocimiento.
+
+- La [primera ejecución de CHO en Actions](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46227406308) validó los registros, pero la suite preexistente de emulación no pudo importar Playwright. El workflow instala ahora la misma versión que el workflow de emulación. La suite se mantiene completa.
+- Se verificó el importador real de ANALYZER y se ajustó la visibilidad de conflictos por destino. La comparación de refs remotas confirmó que el trabajo añadió las dos ramas de PR, con todas las refs previas en sus commits originales.
