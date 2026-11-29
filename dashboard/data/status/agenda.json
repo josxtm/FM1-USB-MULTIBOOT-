@@ -4,32 +4,34 @@
   "project": "MWAVE-FM1",
   "module": "ecosistema",
   "status": "in_progress",
-  "stage": "revisión documental y de repositorio",
-  "updated_at": "2026-11-29T12:40:00Z",
-  "last_order_summary": "Revisión de main, FM1 PRACTICE, ramas, PR y Actions; publicación de estado verificado.",
-  "summary": "Inventario de main revisado al 29/11/2026. La documentación confirma proyectos en curso, pero las pruebas físicas y el estado de varios artefactos no quedan certificados por el inventario.",
+  "stage": "Auditoría documental, CHO e integración CI completada",
+  "updated_at": "2026-11-29T15:03:53Z",
+  "last_order_summary": "Auditar registro, ramas de proyecto, índices, CHOA/CHOCOR y Actions recientes.",
+  "summary": "Auditoría del artefacto v2.1.52-r1: las ramas de proyectos registradas están presentes; 9 lotes, 4 módulos, índices generados y 0 registros sin asignar. CHOA registró 59 hallazgos y 58 tareas. Permanecen 66 conflictos de contenido por revisar y la dependencia display.screen. La última sincronización y catálogo compartido de Wi-Fi pasan CI tras corregir el recuento. En SCREEN, APK, pruebas unitarias y lint pasan, pero las pruebas visuales de tablet y teléfono fallan porque no aparece «Abrir configuración». No hay validación física propia.",
   "evidence": [
-    "documentación: README.md, PROJECTS.json y STATUS.md en main; documentación FM1 PRACTICE v0.9.1 (28/11/2026)",
-    "documentación: contrato de conocimiento v2; la guía documenta separación de evidencia física y software",
-    "PR #51 de Knowledge Radar aparece fusionada; registro de PR #40 identifica investigación Wi-Fi y activación física pendiente"
+    "PROJECTS.json, README.md y STATUS.md de main revisados.",
+    "sync-audit v2.1.52-r1: sin ramas de proyecto registradas ausentes; 0 registros sin asignar; 66 conflictos por revisar.",
+    "Índices all, practice y analyzer generados; CHOA→CHOCOR: 59 hallazgos y 58 tareas.",
+    "Acciones recientes: sincronización/consolidación Wi-Fi y ANALIZER en verde; SCREEN visual falla en ambos perfiles con control «Abrir configuración» ausente."
   ],
   "blockers": [
-    "No se completó auditoría de todas las ramas, índices generados, registros CHOA/CHOCOR ni ejecuciones de Actions en esta ejecución.",
+    "66 conflictos de contenido requieren revisión; el módulo display.screen mantiene una dependencia pendiente.",
+    "PR #25 de FM1 SCREEN tiene fallo visual en teléfono y tablet: no se encuentra «Abrir configuración».",
     "No hay evidencia física validada para los proyectos registrados."
   ],
-  "next_step": "Completar inventario de ramas y módulos, revisar los últimos workflows e informes CHOA/CHOCOR y actualizar la matriz por proyecto.",
+  "next_step": "Revisar los 66 conflictos y la dependencia display.screen; corregir el control de SCREEN que falla en emulador y mantener la matriz física como pendiente.",
   "links": [
     {
-      "label": "README del repositorio",
-      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/README.md"
+      "label": "Informe de sincronización v2.1.52-r1",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46275295983"
     },
     {
-      "label": "FM1 PRACTICE",
-      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/docs/fm1-practice/fm1-practice/README.md"
+      "label": "Fallo visual de FM1 SCREEN",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46274438571"
     },
     {
-      "label": "PR #51 Knowledge Radar",
-      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/51"
+      "label": "PR #53 · Corrección coverage.py",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/53"
     }
   ],
   "progress": {
