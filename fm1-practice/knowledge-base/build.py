@@ -161,8 +161,7 @@ def compile_batches(paths):
             if batch["quality"] == "seed" and (batch.get("source_archive", {}).get("json_sha256"), norm(name)) in originals:
                 continue
             row = normalize_record({**raw, "firmware": name}, "firmware.tutorials")
-            row.update(batch=path.name,
-                   "quality": batch["quality"], "date": batch["date"]}
+            row.update(batch=path.name, quality=batch["quality"], date=batch["date"])
             key = (row["module"], norm(name), norm(row["goal"]))
             add_record(tutorials, key, row, conflicts, "tutorial")
         for raw in batch["catalogue"]:
