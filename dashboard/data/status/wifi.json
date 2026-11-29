@@ -4,21 +4,21 @@
   "project": "MWAVE-FM1",
   "module": "connectivity.wifi",
   "status": "in_progress",
-  "stage": "Ingeniería inversa RF y viabilidad RAM",
-  "updated_at": "2026-11-29T13:05:46Z",
-  "last_order_summary": "Verificar CHO v2, investigar tabla WLC y actualizar estado sanitizado.",
-  "summary": "PR #40 y #47 fusionadas; ocho lotes en la base. Inspeccionada la tabla WLC de fm1-base: 565 palabras empaquetadas en 1695 bytes; no demuestra activación universal.",
+  "stage": "Presupuesto parcial RAM y DMA",
+  "updated_at": "2026-11-29T13:07:20Z",
+  "last_order_summary": "Comprobar buffers DMA, coordinación CHO y añadir avance trazable de 13 fases.",
+  "summary": "Código inspeccionado: buffers TX/RX de fm1-base suman 1636 bytes; deben situarse por debajo de 0x01C20000. Los slots USB empiezan en ese límite, por lo que no bastan por sí solos para alojar los buffers. No hay prototipo ni prueba física propia.",
   "evidence": [
-    "Código: fm1_wifi_wlc.h blob 59400f523a45c25b8e6fe36f86b55676013ba722",
-    "Documentación: artefacto CHO v2.1.48-r1 identificado en ejecución 46255794823",
-    "Coordinación: solicitud SCREEN/ANALYZER y tarea de revisión pendientes"
+    "Código: wifi_own.c, TX 600 B y RX 1036 B; WLC empaquetado 1695 B (revisión anterior).",
+    "Código: felucca-bsp chip/fm1_wifi.h, commit fdd709fd0066b878b03c144776404d63811db13e, límite DMA documentado.",
+    "PR #40 y #47 fusionadas; 8 lotes, solicitud SCREEN/ANALYZER y tarea pendientes."
   ],
   "blockers": [
-    "Descarga ZIP de auditoría rechazada por conector",
-    "Sin prueba física propia ni mecanismo universal validado",
-    "Lote técnico adicional pendiente de publicación"
+    "No se ha identificado RAM baja libre en contexto ROM USB.",
+    "Presupuesto completo requiere mapa de enlace y dependencias RF.",
+    "Informes binarios CHO no recuperados; lote adicional pendiente."
   ],
-  "next_step": "Validar presupuesto RAM y restricciones DMA; consolidar evidencias sin modificar firmware.",
+  "next_step": "Obtener mapa de enlace y verificar reservas ROM; preparar lote técnico por PR separada.",
   "links": [
     {
       "label": "PR Wi-Fi",
@@ -35,6 +35,113 @@
     {
       "label": "Auditoría",
       "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46255794823"
+    },
+    {
+      "label": "Límite DMA",
+      "url": "https://github.com/hugelton/felucca-bsp/blob/fdd709fd0066b878b03c144776404d63811db13e/chip/fm1_wifi.h"
+    },
+    {
+      "label": "Buffers Wi-Fi",
+      "url": "https://github.com/charlesvestal/fm1-base/blob/main/device/wifi_own.c"
     }
-  ]
+  ],
+  "progress": {
+    "overall_percent": 37,
+    "quality": "estimated",
+    "as_of": "2026-11-29T12:07:50Z",
+    "basis": "Última estimación histórica indicada; sin denominador medido ni porcentajes fiables por fase.",
+    "phases": [
+      {
+        "id": "00",
+        "name": "Auditoría inicial",
+        "status": "unknown",
+        "percent": null,
+        "evidence": []
+      },
+      {
+        "id": "01",
+        "name": "Hardware AC791N/WL82",
+        "status": "unknown",
+        "percent": null,
+        "evidence": []
+      },
+      {
+        "id": "02",
+        "name": "INTREPID/fm1-base/RemoteFM1/SDK",
+        "status": "unknown",
+        "percent": null,
+        "evidence": []
+      },
+      {
+        "id": "03",
+        "name": "Ingeniería inversa",
+        "status": "unknown",
+        "percent": null,
+        "evidence": []
+      },
+      {
+        "id": "04",
+        "name": "Activación independiente",
+        "status": "unknown",
+        "percent": null,
+        "evidence": []
+      },
+      {
+        "id": "05",
+        "name": "Persistencia entre firmwares",
+        "status": "unknown",
+        "percent": null,
+        "evidence": []
+      },
+      {
+        "id": "06",
+        "name": "AP/STA UDP/TCP",
+        "status": "unknown",
+        "percent": null,
+        "evidence": []
+      },
+      {
+        "id": "07",
+        "name": "Prototipo",
+        "status": "unknown",
+        "percent": null,
+        "evidence": []
+      },
+      {
+        "id": "08",
+        "name": "Rendimiento",
+        "status": "unknown",
+        "percent": null,
+        "evidence": []
+      },
+      {
+        "id": "09",
+        "name": "Compatibilidad",
+        "status": "unknown",
+        "percent": null,
+        "evidence": []
+      },
+      {
+        "id": "10",
+        "name": "SCREEN inalámbrico",
+        "status": "unknown",
+        "percent": null,
+        "evidence": []
+      },
+      {
+        "id": "11",
+        "name": "Wi-Fi Core",
+        "status": "unknown",
+        "percent": null,
+        "evidence": []
+      },
+      {
+        "id": "12",
+        "name": "Validación",
+        "status": "unknown",
+        "percent": null,
+        "evidence": []
+      }
+    ]
+  }
 }
