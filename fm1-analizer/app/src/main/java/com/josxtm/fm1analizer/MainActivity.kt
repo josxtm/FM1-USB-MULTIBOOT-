@@ -17,7 +17,7 @@ import java.io.File
 import java.io.InputStream
 import java.io.OutputStream
 
-private enum class InputKind { FIRMWARE, CATALOG, SESSION }
+private enum class InputKind { FIRMWARE, CATALOG, SESSION, DOCUMENTARY }
 private data class PendingExport(val write: (OutputStream) -> Unit)
 
 class MainActivity : ComponentActivity() {
@@ -29,6 +29,7 @@ class MainActivity : ComponentActivity() {
 
     internal var catalog by mutableStateOf<List<FirmwareEntry>>(emptyList())
     internal var evidence by mutableStateOf<Map<KnowledgeTopic, List<KnowledgeItem>>>(emptyMap())
+    internal var documentary by mutableStateOf<List<DocumentaryReference>>(emptyList())
     internal var declared by mutableStateOf<FirmwareEntry?>(null)
     internal var firmware by mutableStateOf<FirmwareResult?>(null)
     internal var versionComparison by mutableStateOf<String?>(null)
@@ -95,6 +96,7 @@ class MainActivity : ComponentActivity() {
     }
     internal fun selectFirmware() = pick(InputKind.FIRMWARE)
     internal fun selectCatalog() = pick(InputKind.CATALOG)
+    internal fun selectDocumentary() = pick(InputKind.DOCUMENTARY)
     internal fun selectArchive() = pick(InputKind.SESSION)
 
     private fun pick(kind: InputKind) {
@@ -129,6 +131,15 @@ class MainActivity : ComponentActivity() {
                     withContext(Dispatchers.Main) {
                         catalog = result
                         message = "${result.size} filas versionadas en el catálogo local."
+                    }
+                }
+                InputKind.DOCUMENTARY -> {
+                    val content = ByteArrayOutputStream()
+                    copyBounded(input, content, 2_000_000)
+                    val result = DocumentaryKnowledge.read(content.toString(Charsets.UTF_8.name()))
+                    withContext(Dispatchers.Main) {
+                        documentary = result
+                        message = "${result.size} referencias documentales cargadas. Sin autorización TX."
                     }
                 }
                 InputKind.SESSION -> {
