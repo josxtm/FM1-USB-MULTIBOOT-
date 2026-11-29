@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "timezone": "Europe/Madrid",
-  "updated_at": "2026-11-29T12:30:00Z",
+  "updated_at": "2026-11-29T14:30:39.285Z",
   "refresh_policy": "La página consulta estos datos al abrirse; botón para recargar manualmente.",
   "actions": [
     {
@@ -37,15 +37,15 @@
     {
       "key": "agenda",
       "title": "Agenda general FM1",
-      "frequency": "Cada 3 horas",
+      "frequency": "Cada 6 horas",
       "minute": 40,
       "enabled": true,
       "modules": [
         "todos los proyectos y módulos registrados"
       ],
-      "next_run": "2026-11-29T13:40:00+01:00",
+      "next_run": "2026-11-29T19:40:00+01:00",
       "start_at": "2026-11-29T12:40:00Z",
-      "interval_hours": 3
+      "interval_hours": 6
     },
     {
       "key": "practice",
