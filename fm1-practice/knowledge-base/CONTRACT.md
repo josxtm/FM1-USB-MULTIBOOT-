@@ -7,9 +7,9 @@ Cada archivo `batches/YYYY-MM-DD-identificador.json` contiene `schema`, `version
 Cada registro de tutorial, catálogo o pista documental puede añadir:
 
 - `module`: identificador estable en minúsculas, por ejemplo `firmware.tutorials`, `firmware.catalogue`, `documentation.leads` o un módulo específico.
-- `targets`: lista no vacía con uno o más destinos: `practice`, `analyzer`, `shared`.
+- `targets`: lista explícita de cero o más destinos: `practice`, `analyzer`, `shared`. Una lista vacía mantiene el registro sin asignar hasta revisión humana.
 - `verification_status`: `confirmed`, `hypothesis`, `pending`, `unverified` o `blocked`. En registros antiguos se materializa como `unverified`; localizar una fuente no equivale a confirmar una prueba física.
-- `evidence`: lista de objetos `{\"kind\":\"manual|video|physical_test|observation|other\",\"reference\":\"URL o identificador\"}`. Se conserva vacía si no hay evidencia registrada.
+- `evidence`: lista de objetos {`kind`: `manual|video|physical_test|observation|other`, `reference`: `URL o identificador`}. Se conserva vacía si no hay evidencia registrada.
 - `dependencies`: lista opcional de identificadores de módulos requeridos.
 - `integration_status`: mapa por app (`practice`, `analyzer`) con `pending`, `prepared`, `integrated` o `blocked`. Los destinos nuevos se inicializan como `pending`; el generador conserva el estado más conservador al consolidar lotes.
 
@@ -20,7 +20,7 @@ Tutorial: ver, typ (tipo de evidencia), src (URL http/https), goal (objetivo), s
 
 Catálogo: name, version, kind, status, url; se admiten campos adicionales y los campos modulares/de verificación.
 
-Pista documental: el formato antiguo `[nombre, URL, estado]` se mantiene. El formato modular nuevo es `{"name":"…","url":"https://…","status":"…","module":"documentation.leads","targets":["practice"]}`. No afirmar que se leyó un manual si solo se localizó; separar documentación primaria y comunitaria, indicar fecha, versión y limitaciones. No copiar manuales íntegros de terceros sin licencia.
+Pista documental: el formato antiguo [nombre, URL, estado] se mantiene. El formato modular nuevo es {`name`:`…`,`url`:`https://…`,`status`:`…`,`module`:`documentation.leads`,`targets`:[`practice`]}. No afirmar que se leyó un manual si solo se localizó; separar documentación primaria y comunitaria, indicar fecha, versión y limitaciones. No copiar manuales íntegros de terceros sin licencia.
 
 ## Consolidación y conflictos
 La identidad de un tutorial es módulo + firmware + objetivo normalizados. El catálogo usa módulo + nombre; las pistas, módulo + nombre + URL. No fusionar forks distintos ni objetivos distintos.
