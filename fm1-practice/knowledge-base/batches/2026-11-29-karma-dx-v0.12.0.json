@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "version": "0.12.0",
+  "date": "2026-11-29",
+  "quality": "research",
+  "limitations": "Dos candidatos prioritarios con documentación versionada consultada 2026-11-29. Sin pruebas propias físicas ni emuladas.",
+  "tutorials": {
+    "KARMA": {
+      "ver": "3.1.6",
+      "typ": "Documentación primaria versionada",
+      "src": "https://github.com/eatyourgreensstudio-dotcom/karma-fm1/blob/v3.1.6/GUIDE.md",
+      "goal": "Construir un ritmo con acentos y overdub",
+      "steps": [
+        "En proyecto desechable selecciona pista 4 con ALGORITHM y un kit con PRESETS.",
+        "Pulsa REC y toca F3 y A3 alternando golpes; cierra la toma con REC al inicio del siguiente compás.",
+        "Pulsa REC durante reproducción y añade C4 manteniendo OCT− para golpes suaves.",
+        "Pulsa REC para salir de grabación y compara con golpes normales.",
+        "Usa PLAY para detener."
+      ],
+      "result": "El ritmo se repite cuantizado y los golpes suaves aportan contraste dinámico.",
+      "warning": "No mantener REC: borra la pista. El firmware tiene autosave; usar proyecto desechable. Sin prueba propia.",
+      "module": "firmware.tutorials",
+      "targets": [
+        "practice"
+      ],
+      "verification_status": "confirmed",
+      "evidence": [
+        {
+          "kind": "documentation",
+          "reference": "https://github.com/eatyourgreensstudio-dotcom/karma-fm1/blob/v3.1.6/GUIDE.md",
+          "section": "Secciones 4, 5 y 6"
+        }
+      ],
+      "integration_status": {
+        "practice": "pending"
+      }
+    },
+    "sloopDX": {
+      "ver": "4.0.2",
+      "typ": "Documentación primaria versionada",
+      "src": "https://github.com/zvenson/dxsloop/blob/v4.0.2/README.md",
+      "goal": "Comparar filtro FM mediante control MIDI externo",
+      "steps": [
+        "En sesión desechable selecciona una pista de sintetizador y un preset.",
+        "En GLO > MIDI comprueba el canal asignado a la pista y que IN no sea CLOCK.",
+        "Desde un controlador MIDI envía notas por ese canal y compara CC74 a valores 40 y 90.",
+        "Mantén el corte constante y compara CC71 a valores 20 y 60.",
+        "Devuelve los valores iniciales y detén las notas."
+      ],
+      "result": "CC74 modifica el corte del filtro posterior al motor DX7; CC71 modifica resonancia.",
+      "warning": "La documentación advierte que la serie 4.0 es beta y no acredita prueba física de estas funciones. No guardar proyectos si se requiere volver a 3.x. Sin prueba propia.",
+      "module": "firmware.tutorials",
+      "targets": [
+        "practice"
+      ],
+      "verification_status": "confirmed",
+      "evidence": [
+        {
+          "kind": "documentation",
+          "reference": "https://github.com/zvenson/dxsloop/blob/v4.0.2/README.md",
+          "section": "From SLOOP 2.5; From SLOOP 2.6 / 2.7"
+        }
+      ],
+      "integration_status": {
+        "practice": "pending"
+      }
+    }
+  },
+  "catalogue": [],
+  "extra_leads": []
+}
