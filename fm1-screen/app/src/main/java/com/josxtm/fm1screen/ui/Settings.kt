@@ -69,17 +69,19 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.res.stringResource
+import com.josxtm.fm1screen.R
 import com.josxtm.fm1screen.MainActivity
 import com.josxtm.fm1screen.ui.theme.RfmFonts
 import com.josxtm.fm1screen.ui.theme.SettingsColors
 import com.josxtm.fm1screen.ui.theme.Theme
 import com.josxtm.fm1screen.ui.theme.color
 
-private enum class Category(val title: String, val glyph: Glyph) {
-    CONNECTION("Conexión", Glyph.USB),
-    VIEW("Vista", Glyph.SCREEN),
-    COLORS("Colores", Glyph.PALETTE),
-    ADVANCED("Avanzado", Glyph.ACTIVITY),
+private enum class Category(val title: Int, val glyph: Glyph) {
+    CONNECTION(R.string.settings_connection, Glyph.USB),
+    VIEW(R.string.settings_view, Glyph.SCREEN),
+    COLORS(R.string.settings_colors, Glyph.PALETTE),
+    ADVANCED(R.string.settings_advanced, Glyph.ACTIVITY),
 }
 
 internal val DrawerColors = staticCompositionLocalOf<SettingsColors> { error("SettingsColors missing") }
@@ -88,7 +90,7 @@ private val tileShape = RoundedCornerShape(10.dp)
 @Composable
 internal fun SettingsGear(theme: Theme, modifier: Modifier = Modifier, open: () -> Unit) {
     val colors = remember(theme) { SettingsColors(theme) }
-    IconAction("Abrir configuración", Glyph.GEAR, colors.gear.color, modifier.testTag("settings-gear"), open)
+    IconAction(stringResource(R.string.settings_open), Glyph.GEAR, colors.gear.color, modifier.testTag("settings-gear"), open)
 }
 
 @Composable
@@ -149,13 +151,13 @@ internal fun Settings(app: MainActivity, theme: Theme, visible: Boolean, close: 
                     ) {
                         var page by rememberSaveable { mutableStateOf(Category.CONNECTION) }
                         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                            Text("Configuración", color = colors.text.color, fontFamily = RfmFonts.hardware,
+                            Text(stringResource(R.string.settings_title), color = colors.text.color, fontFamily = RfmFonts.hardware,
                                 fontSize = 17.sp, modifier = Modifier.weight(1f))
-                            IconAction("Cerrar configuración", Glyph.CLOSE, colors.text.color, click = close)
+                            IconAction(stringResource(R.string.settings_close), Glyph.CLOSE, colors.text.color, click = close)
                         }
                         Row(horizontalArrangement = Arrangement.spacedBy(3.dp)) {
                             Category.entries.forEach { tab ->
-                                Tile(tab.title, tab.glyph, page == tab, Modifier.weight(1f)) { page = tab }
+                                Tile(stringResource(tab.title), tab.glyph, page == tab, Modifier.weight(1f)) { page = tab }
                             }
                         }
                         HorizontalDivider(Modifier.padding(top = 5.dp), color = colors.divider.color)
@@ -171,9 +173,9 @@ internal fun Settings(app: MainActivity, theme: Theme, visible: Boolean, close: 
                                     Category.VIEW -> ScreenSettings(app, close)
                                     Category.COLORS -> AppearanceSettings(app)
                                     Category.ADVANCED -> {
-                                        Disclosure("Compatibilidad") { CompatibilitySettings(app) }
-                                        Disclosure("Diagnóstico") { DiagnosticsSettings(app) }
-                                        Disclosure("Información y licencias") { AboutSettings() }
+                                        Disclosure(stringResource(R.string.settings_compatibility)) { CompatibilitySettings(app) }
+                                        Disclosure(stringResource(R.string.settings_diagnostics)) { DiagnosticsSettings(app) }
+                                        Disclosure(stringResource(R.string.settings_about)) { AboutSettings() }
                                     }
                                 }
                             }
@@ -255,10 +257,12 @@ internal fun Toggle(label: String, checked: Boolean, enabled: Boolean = true, ch
 internal fun Disclosure(label: String, initial: Boolean = false, content: @Composable () -> Unit) {
     var expanded by rememberSaveable { mutableStateOf(initial) }
     val colors = DrawerColors.current
+    val expandedLabel = stringResource(R.string.settings_expanded)
+    val collapsedLabel = stringResource(R.string.settings_collapsed)
     Column {
         Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).clip(tileShape).background(colors.selection.color)
             .clickable(role = Role.Button) { expanded = !expanded }
-            .semantics { stateDescription = if (expanded) "Expandido" else "Plegado" }.padding(horizontal = 9.dp),
+            .semantics { stateDescription = if (expanded) expandedLabel else collapsedLabel }.padding(horizontal = 9.dp),
             verticalAlignment = Alignment.CenterVertically) {
             Note(label, colors.onSelection.color, Modifier.weight(1f))
             SettingsIcon(if (expanded) Glyph.UP else Glyph.CARET, colors.onSelection.color, 18.dp)
