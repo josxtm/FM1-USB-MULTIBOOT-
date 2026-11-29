@@ -1,0 +1,17 @@
+{
+  "request_id": "practice-firmware-catalogue-closure-20261129",
+  "origin_project": "practice",
+  "destination_project": "firmware-radar",
+  "module": "firmware.catalogue",
+  "objective": "Resolver variantes de catálogo señaladas por CHOA sin confundir versiones, forks ni métricas.",
+  "priority": "high",
+  "status": "pending",
+  "created_at": "2026-11-29T10:30:00Z",
+  "dependencies": [],
+  "related_batches": [],
+  "related_pull_requests": [],
+  "acceptance_criteria": [
+    "Revisar ambas variantes de cada hallazgo y citar fuente primaria y fecha.",
+    "Publicar lote compatible o justificar discrepancia pendiente; no borrar histórico."
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "request_id": "practice-firmware-tutorials-closure-20261129",
+  "origin_project": "practice",
+  "destination_project": "knowledge-radar",
+  "module": "firmware.tutorials",
+  "objective": "Completar carencias de tutoriales de los manuales prioritarios con instrucciones verificadas y ejercicios propios.",
+  "priority": "high",
+  "status": "pending",
+  "created_at": "2026-11-29T10:30:00Z",
+  "dependencies": [],
+  "related_batches": [],
+  "related_pull_requests": [],
+  "acceptance_criteria": [
+    "Comparar índice PRACTICE y lotes existentes antes de investigar.",
+    "Identificar controles y versiones con evidencia primaria; etiquetar lo no verificado.",
+    "Entregar novedades mediante lote CONTRACT v2 y respuesta vinculada."
+  ]
+}

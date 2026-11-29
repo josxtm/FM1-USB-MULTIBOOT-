@@ -142,11 +142,18 @@ class ChoTests(unittest.TestCase):
 
     def test_at15_persistent_coordination(self):
         _, _, _, _, _, report, state = sync_audit.build_inputs()
-        request = report["requests"][0]
-        self.assertEqual(request["origin_project"], "screen")
-        self.assertEqual(request["destination_project"], "analyzer")
-        self.assertEqual(request["response_ids"], [report["responses"][0]["response_id"]])
-        self.assertEqual(state["projects"]["wifi"][0]["kind"], "documented")
+        requests = [row for row in report["requests"]
+                    if row["origin_project"] == "screen"
+                    and row["destination_project"] == "analyzer"
+                    and row["module"] == "connectivity.wifi"]
+        self.assertTrue(requests, "Missing SCREEN/ANALYZER Wi-Fi coordination")
+        for request in requests:
+            expected = [row["response_id"] for row in report["responses"]
+                        if row["request_id"] == request["request_id"]]
+            self.assertEqual(sorted(request["response_ids"]), sorted(expected))
+        self.assertTrue(any(row["response_ids"] for row in requests))
+        self.assertTrue(any(event["kind"] == "documented"
+                            for event in state["projects"]["wifi"]))
 
     def test_at16_invalid_transition(self):
         with self.assertRaisesRegex(ValueError, "Transición inválida"):
