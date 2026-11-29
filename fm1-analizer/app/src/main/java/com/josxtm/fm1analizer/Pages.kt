@@ -297,7 +297,7 @@ internal fun CatalogPage(app: MainActivity) {
                 TinyButton("Importar CSV / JSON", !app.busy, app::selectCatalog)
                 TinyButton("Guardar catálogo", !app.busy, app::exportCatalog)
             }
-            TinyButton(if (documents) "Ver catálogo técnico" else "Ver referencias CHO") { documents = !documents }
+            TinyButton(if (documents) "Ver catálogo técnico" else "Ver referencias CHOA / CHOCOR") { documents = !documents }
             if (documents) TinyButton("Importar índice documental", !app.busy, app::selectDocumentary)
             Mono("${app.catalog.size} filas · ${app.catalog.map { it.id }.distinct().size} identidades")
         }
