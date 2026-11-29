@@ -22,5 +22,11 @@
       "label": "Código de cobertura",
       "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/docs/fm1-practice/fm1-practice/knowledge-base/coverage.py"
     }
-  ]
+  ],
+  "progress": {
+    "overall_percent": null,
+    "quality": "unknown",
+    "basis": "Hay pendientes identificados, pero no está verificado el avance individual de las 58 tareas ni un denominador válido.",
+    "phases": []
+  }
 }
