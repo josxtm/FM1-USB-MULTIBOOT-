@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "key": "wifi",
+  "project": "wifi",
+  "module": "connectivity.wifi",
+  "status": "needs_work",
+  "stage": "Investigación documental publicada",
+  "updated_at": "2026-11-29T12:07:50Z",
+  "last_order_summary": "Aún no sincronizada con el panel; se recogerá en la próxima actualización del hilo.",
+  "summary": "Última ejecución revisó coordinación; detectó que el inventario de main aún marca la PR #40 como abierta. El lote ya está fusionado. El siguiente lote técnico y la recuperación de auditorías siguen pendientes.",
+  "evidence": [
+    "Documentación y código revisados en lote v0.1.0",
+    "Ejecución de automatización completada"
+  ],
+  "blockers": [
+    "Sin validación física propia",
+    "Integración de los 10 registros en ANALYZER pendiente"
+  ],
+  "next_step": "Continuar fase técnica sin modificar firmware ni bootloader; registrar evidencias nuevas.",
+  "links": [
+    {
+      "label": "Lote Wi-Fi / PR #40",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/40"
+    },
+    {
+      "label": "Última auditoría sincronizador",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46255794823"
+    }
+  ]
+}
