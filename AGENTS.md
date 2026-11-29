@@ -6,7 +6,15 @@
 3. Si falta una rama o ruta, verificar las ramas y PR reales; informar incertidumbre. No inventar versiones, resultados, builds, instalaciones ni pruebas físicas.
 
 ## Conocimiento compartido y CHO
-Antes de investigar o modificar conocimiento del FM1, consultar la rama docs/fm1-practice y el directorio fm1-practice/knowledge-base/: README.md, CONTRACT.md, batches/, índices generados mediante build.py (all, practice y analyzer), e informes sync-audit disponibles en Actions. Evitar duplicados y distinguir fuentes documentales, código inspeccionado, hipótesis y pruebas físicas. Aportar novedades mediante lotes compatibles con CONTRACT v2, con module, targets, fuentes y evidencias, por PR trazable a docs/fm1-practice. CHO (PR #39) audita y enruta; no escribe automáticamente en proyectos ni certifica hardware. No publicar ZIP maestros privados, credenciales ni originales protegidos.
+Antes de investigar o modificar conocimiento del FM1, consultar la rama docs/fm1-practice y el directorio fm1-practice/knowledge-base/: README.md, CONTRACT.md, batches/, índices generados mediante build.py (all, practice y analyzer), e informes sync-audit disponibles en Actions. Evitar duplicados y distinguir fuentes documentales, código inspeccionado, hipótesis y pruebas físicas. Aportar novedades mediante lotes compatibles con CONTRACT v2, con module, targets, fuentes y evidencias, por PR trazable a docs/fm1-practice. No publicar ZIP maestros privados, credenciales ni originales protegidos.
+
+## CHOA y CHOCOR
+
+- **CHOA (CHO Auditor)** revisa el enrutamiento, los conflictos y los registros sin destino. Publica los hallazgos del commit auditado en `choa-chocor-handoff.json` y `choa-chocor-handoff.md`. [FM1 Knowledge Synchronizer](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/workflows/fm1-practice-knowledge.yml)
+- **CHOCOR (CHO Coordinación, CHO v2)** cruza los hallazgos con las solicitudes activas. Propone una tarea cuando hay una sola solicitud activa para el módulo. Una tarea aceptada por PR conserva el identificador `finding_id` para que las auditorías posteriores puedan seguir el hallazgo. [Guía de uso](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/docs/fm1-practice/fm1-practice/knowledge-base/CHO-V2-USER-GUIDE.md)
+- **Colaboración entre proyectos.** Cualquier hilo con acceso al repositorio puede consultar solicitudes, respuestas y tareas, y publicar aportaciones mediante PR hacia `docs/fm1-practice`. Antes de abrir una solicitud, revisa si el módulo ya tiene una solicitud o un lote. Los hilos consultan los registros cuando se les invoca. [Registros de coordinación](https://github.com/josxtm/FM1-USB-MULTIBOOT-/tree/docs/fm1-practice/fm1-practice/knowledge-base/coordination)
+
+En un hilo nuevo puedes pedir «Usa CHOA para revisar los hallazgos de este módulo» o «Usa CHOCOR para consultar las solicitudes entre SCREEN y ANALYZER sobre `connectivity.wifi`».
 
 ## Límites
 No modificar firmware, bootloader o hardware sin autorización específica y validación apropiada. No mezclar ramas, sobrescribir archivos ajenos, publicar secretos o afirmar ejecución de pruebas sin evidencias. Mantener el inventario de main por PR documental; no usarlo como rama de integración de productos. Las investigaciones abiertas permanecen etiquetadas como tales.
