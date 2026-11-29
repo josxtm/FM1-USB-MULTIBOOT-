@@ -4,40 +4,42 @@
   "project": "MWAVE-FM1",
   "module": "ecosistema",
   "status": "in_progress",
-  "stage": "Auditoría documental, CHO e integración CI completada",
-  "updated_at": "2026-11-29T15:03:53Z",
-  "last_order_summary": "Auditar registro, ramas de proyecto, índices, CHOA/CHOCOR y Actions recientes.",
-  "summary": "Auditoría del artefacto v2.1.52-r1: las ramas de proyectos registradas están presentes; 9 lotes, 4 módulos, índices generados y 0 registros sin asignar. CHOA registró 59 hallazgos y 58 tareas. Permanecen 66 conflictos de contenido por revisar y la dependencia display.screen. La última sincronización y catálogo compartido de Wi-Fi pasan CI tras corregir el recuento. En SCREEN, APK, pruebas unitarias y lint pasan, pero las pruebas visuales de tablet y teléfono fallan porque no aparece «Abrir configuración». No hay validación física propia.",
+  "stage": "Supervisión transversal de estados publicados",
+  "updated_at": "2026-11-29T18:40:00Z",
+  "last_order_summary": "Comparar estados sanitizados con inventario main y resolver excepciones confirmables.",
+  "summary": "Inventario de main actualizado el 2026-11-29: 13 módulos registrados y 5 archivos de estado publicados. Faltan estados para ocho módulos, por lo que no puede verificarse su estado técnico desde el panel. PR #52 sigue abierta; PR #61 ya está fusionada, en línea con el estado de Knowledge Radar.",
   "evidence": [
-    "PROJECTS.json, README.md y STATUS.md de main revisados.",
-    "sync-audit v2.1.52-r1: sin ramas de proyecto registradas ausentes; 0 registros sin asignar; 66 conflictos por revisar.",
-    "Índices all, practice y analyzer generados; CHOA→CHOCOR: 59 hallazgos y 58 tareas.",
-    "Acciones recientes: sincronización/consolidación Wi-Fi y ANALIZER en verde; SCREEN visual falla en ambos perfiles con control «Abrir configuración» ausente."
+    "PROJECTS.json y STATUS.md de main (revisión 2026-11-29).",
+    "dashboard/data/status/: agenda, analyzer, knowledge-radar, practice y wifi presentes; otros ocho módulos sin archivo individual.",
+    "PR #52 abierta, mergeable; PR #61 fusionada. Comprobación de metadatos GitHub el 2026-11-29."
   ],
   "blockers": [
-    "66 conflictos de contenido requieren revisión; el módulo display.screen mantiene una dependencia pendiente.",
-    "PR #25 de FM1 SCREEN tiene fallo visual en teléfono y tablet: no se encuentra «Abrir configuración».",
-    "No hay evidencia física validada para los proyectos registrados."
+    "Sin estado publicado para practice? (practice sí publicado); módulos sin archivo: screen, multiboot, manager, zero, cho, knowledge, firmware-radar, compatibility y emulator-qa."
   ],
-  "next_step": "Revisar los 66 conflictos y la dependencia display.screen; corregir el control de SCREEN que falla en emulador y mantener la matriz física como pendiente.",
+  "next_step": "Publicar estados sanitizados para los módulos registrados que carecen de archivo y actualizar el de SCREEN con el resultado vigente de sus comprobaciones visuales.",
   "links": [
     {
-      "label": "Informe de sincronización v2.1.52-r1",
-      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46275295983"
+      "label": "Inventario de módulos",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/PROJECTS.json"
     },
     {
-      "label": "Fallo visual de FM1 SCREEN",
-      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46274438571"
+      "label": "Estados publicados",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/tree/fm1-dashboard-status/dashboard/data/status"
     },
     {
-      "label": "PR #53 · Corrección coverage.py",
-      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/53"
+      "label": "PR #52 Wi-Fi",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/52"
+    },
+    {
+      "label": "PR #61 Coverage",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/61"
     }
   ],
   "progress": {
     "overall_percent": null,
     "quality": "not_applicable",
-    "basis": "Agenda realiza seguimiento del ecosistema; no es un proyecto de desarrollo con fases propias.",
+    "as_of": "2026-11-29",
+    "basis": "Agenda supervisa el ecosistema y sus excepciones; no tiene hitos de desarrollo.",
     "phases": []
   }
 }
