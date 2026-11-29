@@ -8,7 +8,7 @@ from urllib.parse import urlparse
 BUNDLE=re.compile(r'(<script\b[^>]*\bid\s*=\s*["\']bundle["\'][^>]*>)(.*?)(</script\s*>)',re.I|re.S)
 REGISTRY=re.compile(r'(\b(?:const|let|var)\s+names\s*=\s*\{)(.*?)(\}\s*;)',re.S)
 ARTICLE=re.compile(r'(<article\b[^>]*\bdata-fw\s*=\s*["\']\d+["\'][^>]*>\s*<div\b[^>]*>\s*<h2\b[^>]*>)(.*?)(</h2>)',re.I|re.S)
-MARKER='data-fm1-kb-link'; TITLE='Base de conocimiento / tutoriales'
+PAGE='FM1-PRACTICE-KNOWLEDGE-BASE'; MARKER='data-fm1-kb-link'; TITLE='Base de conocimiento / tutoriales'
 def sha(b):return hashlib.sha256(b).hexdigest()
 def enc(s):return base64.b64encode(gzip.compress(s.encode('utf-8'),mtime=0)).decode('ascii')
 def dec(s):return gzip.decompress(base64.b64decode(s,validate=True)).decode('utf-8')
@@ -68,9 +68,9 @@ def integrate(text,index,version,manual=None):
     if not r and 'Object.keys(B.pages)' not in text:raise ValueError('Unsupported UNICO navigation: no names registry or dynamic pages menu')
     data=json.loads(m.group(2));pages=data.get('pages')
     if not isinstance(pages,dict) or not pages:raise ValueError('missing compressed pages')
-    page='FM1-PRACTICE-KNOWLEDGE-BASE-v'+version+'.html'
-    if page in pages:raise ValueError('versioned knowledge page already exists; do not overwrite it')
+    page=PAGE+'-v'+version+'.html'
     original=dict(pages); g=groups(index); mod=module(index,version)
+    if page in pages and dec(pages[page])!=mod:raise ValueError('versioned knowledge page already exists and differs; do not overwrite it')
     if not manual and r:
         matches=re.findall(r'["\'](FM1-PRACTICE-TUTORIALES-[^"\']+\.html)["\']\s*:',r.group(2))
         if len(matches)==1:manual=matches[0]
