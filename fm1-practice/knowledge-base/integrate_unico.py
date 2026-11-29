@@ -22,9 +22,11 @@ def esc(s):return html.escape(str(s),quote=True)
 def link(u,label):return '<a href="'+esc(safe(u))+'" target="_blank" rel="noopener noreferrer">'+esc(label)+' ↗</a>' if safe(u) else ''
 def groups(index):
     if index.get('schema')!=1 or not isinstance(index.get('tutorials'),list):raise ValueError('invalid index schema')
+    if index.get('app') not in (None,'practice'):raise ValueError('integrator accepts PRACTICE indexes only')
     g={};seen=set()
     for t in index['tutorials']:
-        n=t['firmware']; k=(norm(n),norm(t['goal']))
+        if t.get('targets') and not ({'practice','shared'} & set(t['targets'])):continue
+        n=t['firmware']; k=(norm(n),norm(t['goal']),t.get('module',''))
         if k in seen:raise ValueError('duplicate tutorial identity: '+str(k))
         seen.add(k)
         if not isinstance(t['steps'],list) or not t['steps'] or not safe(t['src']):raise ValueError('invalid tutorial: '+n)
@@ -51,7 +53,11 @@ def module(index,version):
             h+=['</ol><p><b>Resultado esperado:</b> '+esc(t.get('result','Comprueba el comportamiento en el emulador o proyecto de prueba.'))+'</p><p class="warning"><b>Precauciones:</b> '+esc(t['warning'])+'</p><p>'+link(t['src'],'Fuente original')+'</p></details>']
         h+=['</article>']
     h+=['<details><summary>Saber más · Vocabulario técnico</summary><p><b>Step sequencer — secuenciador por pasos:</b> distribuye eventos musicales a lo largo de una cuadrícula temporal. <b>Parameter lock — bloqueo de parámetro:</b> modifica un ajuste solo en un paso concreto cuando el firmware lo permite. <b>Envelope — envolvente:</b> determina cómo cambia una magnitud sonora con el tiempo. <b>Preset — preajuste:</b> configuración de un sonido, no necesariamente de toda una composición. <b>Scene — escena:</b> conjunto de estados musicales recuperable en un directo, cuando el instrumento lo admite.</p></details><details><summary>Fuentes pendientes y trazabilidad</summary>']
-    for n,u,st in index.get('extra_leads',[]):h+=['<p>'+esc(n)+' · '+link(u,'Referencia')+' · '+esc(st)+'</p>']
+    for lead in index.get('extra_leads',[]):
+        if isinstance(lead,dict):n,u,st=lead['name'],lead['url'],lead['status']
+        else:n,u,st=lead
+        if isinstance(lead,dict) and lead.get('targets') and not ({'practice','shared'} & set(lead['targets'])):continue
+        h+=['<p>'+esc(n)+' · '+link(u,'Referencia')+' · '+esc(st)+'</p>']
     for b in index.get('batches',[]):h+=['<p>'+esc(b.get('batch',''))+' · '+esc(b.get('limitations',''))+'</p>']
     h+=['</details><script>(function(){const q=document.getElementById("kbsearch");const items=Array.from(document.querySelectorAll("[data-kb-firmware]"));q.addEventListener("input",()=>{const v=q.value.toLowerCase();items.forEach(x=>x.hidden=!x.textContent.toLowerCase().includes(v))});const hash=typeof __fmRoute!=="undefined"?__fmRoute.hash:location.hash;if(hash){const target=document.getElementById(hash.slice(1));if(target){target.querySelectorAll("[data-kb-tutorial]").forEach(x=>x.open=true);requestAnimationFrame(()=>target.scrollIntoView({block:"start"}))}}})();</script></body></html>']
     return ''.join(h)
