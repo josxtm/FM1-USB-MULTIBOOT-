@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_connection">Connexion</string>
+    <string name="settings_view">Affichage</string>
+    <string name="settings_colors">Couleurs</string>
+    <string name="settings_advanced">Avancé</string>
+    <string name="settings_open">Ouvrir les paramètres</string>
+    <string name="settings_title">Paramètres</string>
+    <string name="settings_close">Fermer les paramètres</string>
+    <string name="settings_compatibility">Compatibilité</string>
+    <string name="settings_diagnostics">Diagnostic</string>
+    <string name="settings_about">Infos et licences</string>
+    <string name="settings_expanded">Développé</string>
+    <string name="settings_collapsed">Replié</string>
+</resources>
