@@ -76,9 +76,19 @@ class MainActivity : ComponentActivity() {
             val references = KnowledgeTopic.entries.associateWith { topic ->
                 assets.open(topic.asset).bufferedReader().use { knowledge(topic, it.readText()) }
             }
+            val savedDocumentary = android.util.AtomicFile(filesDir.resolve("documentary.json"))
+            val restored = runCatching {
+                if (savedDocumentary.baseFile.isFile || filesDir.resolve("documentary.json.bak").isFile) {
+                    val buffer = ByteArrayOutputStream()
+                    savedDocumentary.openRead().use { copyBounded(it, buffer, 2_000_000) }
+                    DocumentaryKnowledge.read(buffer.toString(Charsets.UTF_8.name()))
+                } else emptyList()
+            }
             withContext(Dispatchers.Main) {
                 catalog = result
                 evidence = references
+                documentary = restored.getOrDefault(emptyList())
+                if (restored.isFailure) message = "Índice documental local inválido; vuelve a importarlo."
                 val choice = getPreferences(MODE_PRIVATE).getString("firmware", "")
                 declared = result.firstOrNull { it.id + "/" + it.version == choice }
             }
@@ -136,7 +146,17 @@ class MainActivity : ComponentActivity() {
                 InputKind.DOCUMENTARY -> {
                     val content = ByteArrayOutputStream()
                     copyBounded(input, content, 2_000_000)
-                    val result = DocumentaryKnowledge.read(content.toString(Charsets.UTF_8.name()))
+                    val raw = content.toString(Charsets.UTF_8.name())
+                    val result = DocumentaryKnowledge.read(raw)
+                    val target = android.util.AtomicFile(filesDir.resolve("documentary.json"))
+                    val stream = target.startWrite()
+                    try {
+                        stream.write(raw.toByteArray(Charsets.UTF_8))
+                        target.finishWrite(stream)
+                    } catch (ex: Exception) {
+                        target.failWrite(stream)
+                        throw ex
+                    }
                     withContext(Dispatchers.Main) {
                         documentary = result
                         message = "${result.size} referencias documentales cargadas. Sin autorización TX."
