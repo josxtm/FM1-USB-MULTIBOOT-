@@ -50,4 +50,23 @@
     <string name="page_repository">代码仓库</string>
     <string name="page_licenses">许可证</string>
     <string name="page_credits">致谢</string>
+    <string name="appearance_saved">已保存主题</string>
+    <string name="appearance_custom">自定义颜色</string>
+    <string name="appearance_reset_color">重置颜色</string>
+    <string name="appearance_accept">应用</string>
+    <string name="appearance_cancel">取消</string>
+    <string name="appearance_samples">色样</string>
+    <string name="appearance_contrast">部分标签对比度低</string>
+    <string name="appearance_import">导入主题</string>
+    <string name="appearance_export">导出主题</string>
+    <string name="appearance_reset">重置主题</string>
+    <string name="appearance_undo">撤销</string>
+    <string name="appearance_manage">管理主题</string>
+    <string name="appearance_name">主题名称</string>
+    <string name="appearance_save">保存主题</string>
+    <string name="appearance_rename">重命名</string>
+    <string name="appearance_duplicate">复制</string>
+    <string name="appearance_delete">删除</string>
+    <string name="appearance_delete_theme">删除主题</string>
+    <string name="appearance_hue">色相</string>
 </resources>
