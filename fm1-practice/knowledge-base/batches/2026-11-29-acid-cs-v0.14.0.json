@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "version": "0.14.0",
+  "date": "2026-11-29",
+  "quality": "research",
+  "limitations": "Fuentes primarias consultadas; sin pruebas propias físicas ni emuladas. CS-1 sin correspondencia binaria confirmada.",
+  "tutorials": {
+    "ATEK303": {
+      "ver": "1.4",
+      "typ": "Documentación primaria",
+      "src": "https://github.com/animatek/FM1-Animatek/blob/atek303-v1.4/atek303/README.md",
+      "goal": "Editar una línea acid con acentos y deslizamientos",
+      "steps": [
+        "Con PLAY detenido, abre EDIT hasta llegar al editor de pasos.",
+        "Usa SELECT para elegir un paso y K1 para modificar su nota.",
+        "Ajusta K2 para la octava y K3 para comparar ACC y SLIDE.",
+        "Con K4 alterna NOTE y REST en dos pasos distintos.",
+        "Pulsa PLAY y escucha el contraste; REC permite deshacer la última edición."
+      ],
+      "result": "Patrón con articulaciones y silencios diferenciados.",
+      "warning": "GENERATE y los controles de densidad pueden regenerar el patrón y perder las ediciones; no sobrescribas presets.",
+      "module": "firmware.tutorials",
+      "targets": [
+        "practice"
+      ],
+      "verification_status": "confirmed",
+      "evidence": [
+        {
+          "kind": "documentation",
+          "reference": "https://github.com/animatek/FM1-Animatek/blob/atek303-v1.4/atek303/README.md"
+        }
+      ],
+      "integration_status": {
+        "practice": "pending"
+      }
+    },
+    "CS-1": {
+      "ver": "main consultada 2026-11-29; binario 2026.10.22 no confirmado",
+      "typ": "Documentación primaria",
+      "src": "https://github.com/twochannels/CS-1/blob/main/README.md",
+      "goal": "Comparar timbres de dos categorías de síntesis",
+      "steps": [
+        "En HOME usa ALGO para seleccionar PAD.",
+        "Recorre sonidos con PRESETS y toca un acorde de tres notas.",
+        "Cambia a BRASS mediante ALGO y selecciona otro sonido con PRESETS.",
+        "Repite el mismo acorde y compara ataque, brillo y evolución.",
+        "Si usas el emulador web, activa Switch on antes de tocar."
+      ],
+      "result": "Comparación auditiva de dos familias tímbricas con las mismas notas.",
+      "warning": "La documentación main no está vinculada a una etiqueta del binario del catálogo. No se ha ejecutado el emulador ni probado el equipo.",
+      "module": "firmware.tutorials",
+      "targets": [
+        "practice"
+      ],
+      "verification_status": "confirmed",
+      "evidence": [
+        {
+          "kind": "documentation",
+          "reference": "https://github.com/twochannels/CS-1/blob/main/README.md"
+        }
+      ],
+      "integration_status": {
+        "practice": "pending"
+      }
+    }
+  },
+  "catalogue": [],
+  "extra_leads": []
+}
