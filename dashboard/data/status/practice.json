@@ -2,31 +2,31 @@
   "schema": 1,
   "key": "practice",
   "project": "MWAVE-FM1",
-  "module": "documentation.coverage",
-  "status": "needs_work",
-  "stage": "Compatibilidad de cobertura v2",
-  "updated_at": "2026-11-29T13:02:01Z",
-  "last_order_summary": "Revisar compatibilidad de cobertura y publicar estado sanitizado.",
-  "summary": "El código vigente de coverage.py todavía desempaqueta referencias como ternas en dos puntos, pese a que CONTRACT v2 admite objetos. No se ha aplicado ni validado una corrección en este ciclo.",
+  "module": "pedagogical.reorganization",
+  "status": "waiting",
+  "stage": "Recuperación RC7",
+  "updated_at": "2026-11-29T14:02:07Z",
+  "last_order_summary": "Continuar reorganización pedagógica y visual sin retroceder de versión.",
+  "summary": "RC7 localizado en el inventario privado, pero su recuperación binaria fue denegada. El código coverage.py aún desempaqueta referencias como ternas.",
   "evidence": [
-    "Lectura de coverage.py y CONTRACT.md en docs/fm1-practice",
-    "Lectura de README, AGENTS, PROJECTS y STATUS en main"
+    "Inventario: v1.3.0-RC7 localizado; materialización binaria denegada.",
+    "Código: coverage.py contiene dos recorridos de referencias mediante ternas."
   ],
   "blockers": [
-    "Compatibilidad de referencias v2 pendiente de corrección y CI",
-    "Pruebas físicas no ejecutadas"
+    "Sin acceso a los bytes del maestro RC7; no se puede editar ni validar."
   ],
-  "next_step": "Normalizar referencias de ambos formatos y ejecutar pruebas de regresión antes de integrar el catálogo.",
+  "next_step": "Recuperar el ZIP RC7 autorizado y verificar ilustraciones y navegación; corregir cobertura v2 con regresiones.",
   "links": [
     {
-      "label": "Código de cobertura",
-      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/docs/fm1-practice/fm1-practice/knowledge-base/coverage.py"
+      "label": "Base documental",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/tree/docs/fm1-practice/fm1-practice/knowledge-base"
     }
   ],
   "progress": {
     "overall_percent": null,
     "quality": "unknown",
-    "basis": "Hay pendientes identificados, pero no está verificado el avance individual de las 58 tareas ni un denominador válido.",
+    "as_of": null,
+    "basis": "No se ha inspeccionado RC7 ni verificado el estado individual de las 58 tareas.",
     "phases": []
   }
 }
