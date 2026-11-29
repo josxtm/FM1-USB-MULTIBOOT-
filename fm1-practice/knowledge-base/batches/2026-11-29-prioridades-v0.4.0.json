@@ -1,0 +1,200 @@
+{
+  "schema": 1,
+  "version": "0.4.0",
+  "date": "2026-11-29",
+  "quality": "research",
+  "limitations": "Ejercicios originales basados en documentación primaria; no son traducciones íntegras ni pruebas físicas. Las versiones de catálogo se distinguen de las ramas documentadas.",
+  "tutorials": {
+    "Skiff Atlatl": {
+      "src": "https://github.com/LIkst4/skiff-atlatl",
+      "typ": "Documentación del autor · EN · lectura selectiva; ejercicio original ES",
+      "ver": "1.2.5",
+      "summary": "Variante de Skiff con edición de pasos del arpegiador y opciones adicionales de audio USB.",
+      "goal": "Crear una secuencia melódica hipnótica con silencios y saltos de octava.",
+      "steps": [
+        "Abre ARP y la página ARP STEP. Trabaja en un patrón de prueba.",
+        "Diseña ocho pasos con intervalos 0, +7, +12, silencio, 0, +7, −12, silencio. Usa los estados ON/OFF y los intervalos de semitonos.",
+        "Mantén una nota de referencia, escucha los intervalos y prueba STACC en un paso activo.",
+        "Compara la interpretación continua con la versión sincopada. Si quieres registrar el resultado, ensaya REC y PLAY en el proyecto de prueba.",
+        "Añade una base rítmica en otra pista solo después de comprobar que el motivo mantiene su pulso."
+      ],
+      "result": "Un motivo propio de melodic techno que combina quinta, octava y pausas.",
+      "warning": "No extrapolar funciones anunciadas para futuras versiones. No guardar sobre una sesión importante; prueba física pendiente.",
+      "extra": [
+        [
+          "Release 1.2.5",
+          "https://github.com/LIkst4/skiff-atlatl/releases/tag/V1.2.5"
+        ]
+      ]
+    },
+    "Groove OS": {
+      "src": "https://www.groove-os.com/manual/getting-started",
+      "typ": "Documentación del autor · EN · lectura selectiva; ejercicio original ES",
+      "ver": "Manual 2.0",
+      "summary": "Secuenciador por pistas con edición de eventos y página de interpretación.",
+      "goal": "Construir un groove minimal y practicar una transición en directo.",
+      "steps": [
+        "Abre el simulador del manual si está disponible. Desde HOME/TRACKS elige batería con ALGORITHM.",
+        "En SEQ selecciona un sonido de bombo mediante las teclas negras; activa 1, 5, 9 y 13 en las blancas.",
+        "Selecciona otro sonido de percusión y crea contratiempos. Usa ALGORITHM para situarte en un evento y SEL para revisar opciones como intensidad o probabilidad.",
+        "Reduce la probabilidad de un único evento y compara varias vueltas, sin modificar el bombo.",
+        "Accede a PERFORM mediante SELECT y practica retirar y devolver una pista con las primeras ocho teclas blancas. Guarda únicamente un proyecto de ensayo cuando el transporte esté parado."
+      ],
+      "result": "Un compás de cuatro bombos con detalle rítmico variable y una transición de mezcla.",
+      "warning": "Firmware comercial; no redistribuir instalador ni recursos. Mandos según manual 2.0; versión instalada y hardware no comprobados.",
+      "extra": [
+        [
+          "Manual completo",
+          "https://www.groove-os.com/manual"
+        ]
+      ]
+    },
+    "BEETLE": {
+      "src": "https://github.com/SikkenWorks/BEETLE",
+      "typ": "Documentación del autor · EN · lectura selectiva; ejercicio original ES",
+      "ver": "1.90.0 en catálogo; controles README rama principal",
+      "summary": "Secuenciación tipo tracker: eventos organizados en filas y columnas, con canales melódicos y de percusión.",
+      "goal": "Aprender a programar un ritmo y un motivo mediante filas de tracker.",
+      "steps": [
+        "Con transporte parado entra en SEQ. Selecciona CH6 con SELECT para trabajar la percusión.",
+        "Usa ALGORITHM para elegir patrón, K1 para fila, K2 para columna y K3 para valor. REC conmuta la entrada de datos.",
+        "Programa un motivo de percusión de 16 filas con cuatro golpes separados regularmente. Comprueba los datos y escucha con PLAY.",
+        "Selecciona CH1 y añade dos notas de distinta altura en filas separadas. Mantén libres las demás filas.",
+        "Corrige una celda de prueba con SEL y experimenta con el evento de corte de nota mediante ENV. No confundas corte con borrado. Guarda como copia si lo necesitas."
+      ],
+      "result": "Un pequeño patrón tracker editable por evento, con percusión y melodía independientes.",
+      "warning": "El catálogo indica 1.90.0 pero los mandos proceden de la rama principal consultada, no de una comprobación del binario exacto. No aplicar cambios a proyectos existentes.",
+      "extra": [
+        [
+          "Release 1.90.0",
+          "https://github.com/SikkenWorks/BEETLE/releases/tag/V1.90.0"
+        ]
+      ]
+    },
+    "HADAL-1": {
+      "src": "https://github.com/sparky480v/hadal-1",
+      "typ": "Documentación del autor · EN · lectura selectiva; ejercicio original ES",
+      "ver": "1.0.1; README rama principal",
+      "summary": "Generador autónomo con mundos sonoros, capas y controles de densidad, timbre y espacio.",
+      "goal": "Diseñar una introducción dark ambient y una evolución lenta.",
+      "steps": [
+        "Elige un mundo con PRESET y pon en marcha el motor con PLAY. Escucha durante unos segundos sin intervenir.",
+        "En MAIN cambia ACTIVITY y luego SPACE por separado, buscando una textura con huecos.",
+        "Con SELECT llega a LEVELS; atenúa las campanas y compara el protagonismo de drones y coro.",
+        "Mantén LFO para crear una subida y suelta para escuchar la caída. Ensaya una intervención manual breve con las teclas.",
+        "Prueba REC para detener la evolución y vuelve a liberarla. Usa ENV si quedan voces retenidas. Conserva únicamente en una ranura libre de SAVE si deseas guardar."
+      ],
+      "result": "Una introducción ambiental con subida y relajación que puede preceder a un ritmo techno.",
+      "warning": "Trabajar con volumen moderado. No confundir el congelado REC con la grabación de un secuenciador. Sin verificación física.",
+      "extra": [
+        [
+          "Release 1.0.1",
+          "https://github.com/sparky480v/hadal-1/releases/tag/v1.0.1"
+        ]
+      ]
+    },
+    "FM-1 Chimera Vocal": {
+      "src": "https://github.com/shan-sherif/fm-1-chimera-vocal",
+      "typ": "Documentación del autor · EN · lectura selectiva; ejercicio original ES",
+      "ver": "1.1.1 en catálogo; README rama principal",
+      "summary": "Síntesis de voz por modelado físico, con control de articulación y fraseo.",
+      "goal": "Crear una textura vocal mediante cambios de formantes sin emplear muestras.",
+      "steps": [
+        "Abre Studio en el navegador y trabaja en la emulación sin transferir nada al equipo.",
+        "Prueba una frase inglesa propia de tres palabras en WORDS. Toca tres alturas y compara la duración de las vocales.",
+        "En FX activa VOWEL y mantén una altura constante mientras cambias un control de la boca; identifica la modificación del timbre sin cambiar la nota.",
+        "Compara con ARP/TONGUE y vuelve a WORDS para escuchar la diferencia entre articulación manual y sílabas.",
+        "Como ejercicio de producción, registra mentalmente dos fragmentos de cuatro tiempos y deja un silencio entre ambos. Intenta una respuesta a otra altura."
+      ],
+      "result": "Dos frases vocales con timbres contrastados para una transición de melodic techno.",
+      "warning": "El diccionario de pronunciación documentado es inglés; no asumir soporte fonético español. No enviar textos ni grabar flash desde Studio durante la práctica.",
+      "extra": [
+        [
+          "Manual del autor",
+          "https://shan-sherif.github.io/fm-1-chimera-vocal/manual/"
+        ],
+        [
+          "Studio",
+          "https://shan-sherif.github.io/fm-1-chimera-vocal/studio/"
+        ]
+      ]
+    },
+    "Bunker Evolved": {
+      "src": "https://github.com/kidbee85-beep/bunker-evolved",
+      "typ": "Documentación del autor · EN · lectura selectiva; ejercicio original ES",
+      "ver": "1.0.0 (pantalla BE 1.0-RC2)",
+      "summary": "Instrumento generativo de cuatro capas derivado de Felucca, con variación de motivos y deshacer GROW.",
+      "goal": "Evolucionar un motivo ambiental sin perder su estructura.",
+      "steps": [
+        "Utiliza el simulador del autor para evitar modificar proyectos reales. Abre HOME y selecciona WORLD con SELECT.",
+        "Selecciona una capa mediante ALGORITHM. Escucha el mundo y elige un motivo de prueba en MOTIF; OCT+ aplica la elección.",
+        "Abre GROW. Ajusta raíz con K1, escala con K2, una variación SOFT con K3 y la pista objetivo con K4.",
+        "Aplica una variación con OCT+; escucha varias vueltas y usa OCT− para deshacer inmediatamente. Compara con el motivo original.",
+        "En MIX atenúa una capa secundaria y conserva una base reconocible. Prueba otra variación sin cambiar simultáneamente raíz y escala."
+      ],
+      "result": "Una textura que evoluciona por cambios controlados, con comparación antes y después.",
+      "warning": "El deshacer GROW es de un paso y puede invalidarse por otra edición; el navegador y el hardware no sincronizan proyectos automáticamente. No instalar ni restaurar firmware.",
+      "extra": [
+        [
+          "Guía del autor",
+          "https://bunker-evolved.sugarypixie10.chatgpt.site/manual.html"
+        ],
+        [
+          "Simulador",
+          "https://bunker-evolved.sugarypixie10.chatgpt.site/simulator/"
+        ]
+      ]
+    }
+  },
+  "catalogue": [
+    {
+      "name": "Skiff Atlatl",
+      "version": "1.2.5",
+      "kind": "Groovebox",
+      "status": "Tutorial",
+      "url": "https://github.com/LIkst4/skiff-atlatl",
+      "note": "Práctica original basada en documentación primaria. Pendiente prueba física."
+    },
+    {
+      "name": "Groove OS",
+      "version": "Manual 2.0",
+      "kind": "Groovebox",
+      "status": "Tutorial",
+      "url": "https://www.groove-os.com/manual/getting-started",
+      "note": "Práctica original basada en documentación primaria. Pendiente prueba física."
+    },
+    {
+      "name": "BEETLE",
+      "version": "1.90.0 en catálogo; controles README rama principal",
+      "kind": "Groovebox / tracker",
+      "status": "Tutorial",
+      "url": "https://github.com/SikkenWorks/BEETLE",
+      "note": "Práctica original basada en documentación primaria. Pendiente prueba física."
+    },
+    {
+      "name": "HADAL-1",
+      "version": "1.0.1; README rama principal",
+      "kind": "Ambient / generativo",
+      "status": "Tutorial",
+      "url": "https://github.com/sparky480v/hadal-1",
+      "note": "Práctica original basada en documentación primaria. Pendiente prueba física."
+    },
+    {
+      "name": "FM-1 Chimera Vocal",
+      "version": "1.1.1 en catálogo; README rama principal",
+      "kind": "Sintetizador vocal",
+      "status": "Tutorial",
+      "url": "https://github.com/shan-sherif/fm-1-chimera-vocal",
+      "note": "Práctica original basada en documentación primaria. Pendiente prueba física."
+    },
+    {
+      "name": "Bunker Evolved",
+      "version": "1.0.0 (pantalla BE 1.0-RC2)",
+      "kind": "Ambient / generativo",
+      "status": "Tutorial",
+      "url": "https://github.com/kidbee85-beep/bunker-evolved",
+      "note": "Práctica original basada en documentación primaria. Pendiente prueba física."
+    }
+  ],
+  "extra_leads": []
+}
