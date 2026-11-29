@@ -15,5 +15,11 @@
     "Esperar el cierre del ciclo para registrar hallazgos verificados."
   ],
   "next_step": "Publicar estado cuando termine el ciclo, distinguiendo código y pruebas.",
-  "links": []
+  "links": [],
+  "progress": {
+    "overall_percent": null,
+    "quality": "unknown",
+    "basis": "El último registro disponible no incluye hitos ni resultados de análisis medibles.",
+    "phases": []
+  }
 }
