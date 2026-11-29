@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "key": "agenda",
+  "project": "ecosystem",
+  "module": "all",
+  "status": "not_started",
+  "stage": "Seguimiento del ecosistema",
+  "updated_at": null,
+  "last_order_summary": "La primera ejecución programada todavía no ha publicado un resumen.",
+  "summary": "Automatización habilitada para revisar estado por proyecto/módulo y consultar informes CHOA/CHOCOR.",
+  "evidence": [],
+  "blockers": [
+    "Primera ejecución pendiente"
+  ],
+  "next_step": "Publicar el primer resumen de estado al concluir la revisión.",
+  "links": []
+}
