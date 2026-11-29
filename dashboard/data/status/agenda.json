@@ -31,5 +31,11 @@
       "label": "PR #51 Knowledge Radar",
       "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/51"
     }
-  ]
+  ],
+  "progress": {
+    "overall_percent": null,
+    "quality": "not_applicable",
+    "basis": "Agenda realiza seguimiento del ecosistema; no es un proyecto de desarrollo con fases propias.",
+    "phases": []
+  }
 }
