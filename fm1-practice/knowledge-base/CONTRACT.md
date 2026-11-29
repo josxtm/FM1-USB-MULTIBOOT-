@@ -13,7 +13,7 @@ Cada registro de tutorial, catálogo o pista documental puede añadir:
 - `dependencies`: lista opcional de identificadores de módulos requeridos.
 - `integration_status`: mapa por app (`practice`, `analyzer`) con `pending`, `prepared`, `integrated` o `blocked`. Los destinos nuevos se inicializan como `pending`; el generador conserva el estado más conservador al consolidar lotes.
 
-Un registro con destino `shared` aparece en ambos índices de app. Si faltan estos campos en un lote antiguo, el generador asigna un módulo según su sección y `targets: ["practice"]`. Así el contenido existente sigue disponible en PRACTICE y no se incorpora automáticamente al flujo de ANALYZER.
+Un registro con destino `shared` aparece en ambos índices de app. Si faltan estos campos en un lote antiguo, el generador asigna un módulo según su sección y `targets: []`. El registro queda sin asignar y aparece solo en el índice global hasta que una revisión humana declare su destino. No se infiere compatibilidad por tipo o nombre.
 
 ## Formatos de registros
 Tutorial: ver, typ (tipo de evidencia), src (URL http/https), goal (objetivo), steps (lista de texto no vacía), warning (texto). Campos adicionales, incluidos `module`, `targets`, `verification_status`, `evidence`, `dependencies` e `integration_status`, se conservan.
