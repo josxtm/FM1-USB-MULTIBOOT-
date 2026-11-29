@@ -1,0 +1,49 @@
+name: FM1 Shared Catalogue
+on:
+  push:
+    branches: [docs/fm1-practice]
+    paths: ['fm1-practice/knowledge-base/catalogue/request.json']
+  pull_request:
+    branches: [docs/fm1-practice]
+    paths: ['fm1-practice/knowledge-base/**', '.github/workflows/fm1-shared-catalogue.yml']
+permissions:
+  contents: read
+concurrency:
+  group: fm1-shared-catalogue
+  cancel-in-progress: false
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate normalization and offline build
+        run: |
+          cd fm1-practice/knowledge-base
+          python3 -m unittest test_catalogue.py
+          python3 build.py --out /tmp/fm1-knowledge --version 0.2.0
+          python3 -m zipfile -t /tmp/fm1-knowledge/FM1-PRACTICE-KNOWLEDGE-v0.2.0.zip
+  refresh:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/docs/fm1-practice'
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: docs/fm1-practice
+      - name: Refresh metadata once per UTC day
+        run: python3 fm1-practice/knowledge-base/refresh_catalogue.py
+      - name: Publish snapshot without touching other files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add fm1-practice/knowledge-base/catalogue/latest.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "chore(radar): refresh shared firmware catalogue"
+          git pull --rebase origin docs/fm1-practice
+          git push origin HEAD:docs/fm1-practice
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FM1-shared-catalogue-${{ github.run_number }}
+          path: fm1-practice/knowledge-base/catalogue/latest.json

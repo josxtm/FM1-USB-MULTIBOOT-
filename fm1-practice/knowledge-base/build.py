@@ -34,9 +34,12 @@ def compile_batches(paths):
     ts,cs,ls,conflicts,manifest={},{},{},[],[]
     batches=[(p,load(p)) for p in paths]
     require(bool(batches),"no batches")
+    originals={(b.get("source_archive",{}).get("json_sha256"),norm(n)) for _,b in batches if b["quality"]=="original" for n in b["tutorials"]}
     for p,b in sorted(batches,key=lambda x:(x[1]["quality"]!="seed",x[1]["date"],x[0].name)):
         manifest.append({"batch":p.name,"date":b["date"],"version":b["version"],"quality":b["quality"],"limitations":b["limitations"]})
         for n,t in b["tutorials"].items():
+            if b["quality"]=="seed" and (b.get("source_archive",{}).get("json_sha256"),norm(n)) in originals:
+                continue
             key=(norm(n),norm(t["goal"]))
             if key in ts:
                 conflicts.append({"firmware":n,"goal":t["goal"],"previous":ts[key]["batch"],"selected":p.name})
