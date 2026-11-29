@@ -69,6 +69,25 @@ class DiscoveryTest {
         assertNull(gate.issue(Request.INFO, 76_000, true))
     }
 
+    @Test fun cancellationInvalidatesPendingIdentityAndRequiresFreshProbe() {
+        val gate = QueryGate()
+        gate.bind(UsbEvidence(0x1209, 1, "Felucca", "Hegelton Instruments"))
+        val info = bytes(0xF0, 0x7D, 0x46, 0x4c, 1) + "FELUCCA V1.2.5".toByteArray() + bytes(0xF7)
+        assertNotNull(gate.issue(Request.INFO, 0, true))
+        gate.stop()
+        gate.observe(info, 100)
+        assertFalse(gate.recognized)
+        assertNull(gate.issue(Request.START, 1000, true))
+        assertNotNull(gate.issue(Request.INFO, 1100, true))
+        gate.observe(info, 1200)
+        assertTrue(gate.recognized)
+        assertNotNull(gate.issue(Request.START, 2000, true))
+        gate.stop()
+        assertFalse(gate.recognized)
+        assertNull(gate.issue(Request.SOUND, 3000, true))
+        assertNull(gate.issue(Request.RENEW, 3000))
+    }
+
     @Test fun offlineSysExReconstructsAndScreenLogCannotInventAnImage() {
         val root = files.newFolder()
         val offline = OfflineCapture.import("raw.syx", (row(0) + row(1)).inputStream(), root)
