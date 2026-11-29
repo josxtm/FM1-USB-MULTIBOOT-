@@ -17,3 +17,11 @@ CHOA es el rol de auditoría. CHOCOR es el rol de coordinación de CHO v2. En un
 CHOA registra conflictos, registros sin destino y módulos con dependencias bloqueadas. CHOCOR propone una tarea cuando hay una sola solicitud activa para el módulo. Si hay varias o falta una solicitud, el informe conserva el hallazgo y las coincidencias para revisión. Los identificadores de hallazgo se calculan a partir de su identidad y se conservan al cambiar el commit o las evidencias.
 
 Para aceptar una propuesta, revisa el proyecto y la solicitud y copia el objeto de `task_proposals` a `coordination/tasks/<task_id>.json` mediante una PR. El campo `finding_id` vincula la tarea al hallazgo y es único entre tareas. Si el hallazgo ya tiene tarea, el siguiente informe la vincula. Si el hallazgo desaparece, muestra `observed: false` y conserva el estado registrado de la tarea para revisión. Los agentes intercambian datos mediante los informes y las PR de GitHub.
+
+## Verificar el estado integrated
+
+La auditoría completa consulta GitHub en modo lectura. Para cada evento o registro con estado `integrated`, obtiene la rama del proyecto de la referencia fijada de `PROJECTS.json`. Si la referencia es una PR, comprueba que se fusionó en esa rama y toma su SHA de fusión. Luego verifica que el commit pertenece al historial del SHA de rama observado. Las respuestas de coordinación con estado `integrated` requieren su evento asociado.
+
+Consulta `integration-verification.json` en Actions para ver los commits, las ramas observadas y los motivos de cualquier fallo. Una referencia inexistente, una PR abierta, un commit fuera del historial o una consulta fallida hacen fallar la auditoría. En local se puede usar `GH_TOKEN` para la consulta. `--validate-only` comprueba estructura y referencias internas. La auditoría completa con `--out` comprueba GitHub cuando hay integraciones declaradas.
+
+La verificación acredita que el cambio entró en el historial de la rama. La revisión de su contenido y una eventual reversión requieren evidencia adicional.

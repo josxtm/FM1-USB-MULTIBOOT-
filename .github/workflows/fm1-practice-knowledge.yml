@@ -15,7 +15,7 @@ jobs:
     timeout-minutes: 10
     env:
       KB: fm1-practice/knowledge-base
-      VERSION: 2.0.${{ github.run_number }}-r${{ github.run_attempt }}
+      VERSION: 2.1.${{ github.run_number }}-r${{ github.run_attempt }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -41,7 +41,9 @@ jobs:
         run: python3 -m unittest discover -s "$KB" -v
       - name: Build versioned package and product indexes
         run: python3 "$KB/build.py" --out dist --version "$VERSION"
-      - name: Audit dependencies, conflicts, routing, coordination and ZIP
+      - name: Audit dependencies, conflicts, routing, coordination, integrations and ZIP
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           python3 "$KB/sync_audit.py" --out dist --version "$VERSION" --branches "$RUNNER_TEMP/fm1-branches.txt"
       - uses: actions/upload-artifact@v4
