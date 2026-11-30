@@ -4,21 +4,25 @@
   "project": "MWAVE-FM1",
   "module": "Integración documental Android",
   "status": "in_progress",
-  "stage": "Validación automatizada del índice real",
-  "updated_at": "2026-11-30T03:14:22.842Z",
-  "last_order_summary": "Desbloquear la validación real mediante checkout directo de la rama documental.",
-  "summary": "Workflow actualizado para generar e importar el índice real y verificar restricciones documentales. Resultado de la nueva prueba pendiente; restauración Android no verificada.",
+  "stage": "Validación documental y telemetría",
+  "updated_at": "2026-11-30T06:17:51.104Z",
+  "last_order_summary": "Validación selectiva AR-CHECK-002 y revisión de CI documental.",
+  "summary": "CI documental: ambos jobs build finalizaron correctamente; jobs emulator omitidos. Persistencia Android y prueba física pendientes.",
   "evidence": [
-    "Workflow publicado: e30a868e11cebd3bdf9c8f5b540d46cff79a602a",
-    "CI 46345792720: queued ",
-    "CI 46345787154: in_progress "
+    "Software: CI 46345792720 y 46345787154, build success, emulator skipped",
+    "Piloto GOD-TEST-001 cerrado en registro histórico; ejecución manual",
+    "Orden AR-CHECK-002: received"
   ],
   "blockers": [],
-  "next_step": "Consultar resultado del nuevo CI y corregir errores concretos; después probar restauración Android.",
+  "next_step": "Revisar rama Android y preparar prueba de persistencia en emulador.",
   "links": [
     {
-      "label": "Workflow",
-      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/commit/e30a868e11cebd3bdf9c8f5b540d46cff79a602a"
+      "label": "CI documental",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46345792720"
+    },
+    {
+      "label": "Orden central",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/docs/fm1-practice/fm1-practice/knowledge-base/auto-resolved/orders/AR-CHECK-002.json"
     }
   ],
   "progress": {
@@ -27,5 +31,16 @@
     "as_of": null,
     "basis": "Sin denominador ponderado verificable.",
     "phases": []
-  }
+  },
+  "auto_resolved_events": [
+    {
+      "id": "AR-CHECK-002-analyzer-received",
+      "order_id": "AR-CHECK-002",
+      "order_blob": "e5ec7625277468345032634392ea45d34faa40ae",
+      "edge_id": "orders:analyzer:order",
+      "timestamp": "2026-11-30T06:17:51.104Z",
+      "state": "received",
+      "evidence": "Orden integrada leída por receptor analyzer; blob e5ec7625277468345032634392ea45d34faa40ae"
+    }
+  ]
 }
