@@ -4,22 +4,28 @@
   "project": "MWAVE-FM1",
   "module": "firmware.tutorials",
   "status": "in_progress",
-  "stage": "AUTO-RESOLVED: revisión SQ-80 completada",
-  "updated_at": "2026-11-30T23:05:46Z",
+  "stage": "AUTO-RESOLVED: resultado SQ-80 integrado",
+  "updated_at": "2026-11-30T23:08:48Z",
   "last_order_summary": "AR-TASK SQ-80: revisar variantes y publicar resultado para PRACTICE.",
-  "summary": "Revisión CHOA de la discrepancia SQ-80 completada en invocación manual de Knowledge Radar; preparación del resultado documental pendiente de publicación y CI.",
+  "summary": "Resultado SQ-80 integrado mediante PR #84. Acuse recuperado a partir del commit y blob reales, sin repetir la investigación. Entrega pendiente de recepción por PRACTICE.",
   "evidence": [
     "Merge 6ea52ef8e9bab798bb67894bf1768a8128e3fe8c",
     "CI 46329750496 y 46329750440 success",
     "CHOA run 46523409568; artefacto 15427184696",
-    "Manual en 69639507670e871fb5c48e7ff49868f8ddb087eb; workflow experimental en 3d85f5d745db89c8e649a996a19809b65303588b"
+    "Manual en 69639507670e871fb5c48e7ff49868f8ddb087eb; workflow experimental en 3d85f5d745db89c8e649a996a19809b65303588b",
+    "PR 84; merge bf0c044bd244de85cfa3c56e12b5344a43bb02b6",
+    "CI 46533591968 y 46533591963; blob f6507202f60148b0b615e045328e414e30aa8aeb"
   ],
   "blockers": [],
-  "next_step": "Publicar lote inmutable único, validar CI y recuperar referencia de integración para el acuse.",
+  "next_step": "PRACTICE debe validar y acusar su propia recepción; conservar la evidencia en ciclos posteriores.",
   "links": [
     {
       "label": "PR 68",
       "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/68"
+    },
+    {
+      "label": "PR 84",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/84"
     }
   ],
   "progress": {
@@ -93,6 +99,17 @@
       "timestamp": "2026-11-30T23:05:46Z",
       "state": "received",
       "evidence": "Revisión previa completada. Manual del autor y archivos VERSION de ambos tags inspeccionados; workflow experimental contrastado. Preparación de lote único para PRACTICE."
+    },
+    {
+      "id": "AR-TASK-choa-d6005e406932fd7cbcb1483b:knowledge-radar:completed:1",
+      "order_id": "AR-TASK-choa-d6005e406932fd7cbcb1483b",
+      "order_blob": "faf67eae138ec726273976911e5d192256bf5653",
+      "edge_id": "orders:knowledge-radar:order",
+      "timestamp": "2026-11-30T23:08:48Z",
+      "state": "completed",
+      "reference": "bf0c044bd244de85cfa3c56e12b5344a43bb02b6",
+      "result_blob": "f6507202f60148b0b615e045328e414e30aa8aeb",
+      "evidence": "Acuse recuperado en una nueva invocación manual de Knowledge Radar: PR #84 fusionada, CI 46533591968 y 46533591963 correctos; resultado inmutable leído en merge y rama actual, ocho criterios exactos verificados, sin nueva ejecución ni segundo lote."
     }
   ]
 }
