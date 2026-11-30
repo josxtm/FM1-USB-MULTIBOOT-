@@ -75,11 +75,25 @@ def compare(current, previous=None):
 
 
 def publish_delta(out, current, previous=None):
+    # A bad optional baseline cannot disable an otherwise valid full audit.
+    # Validate current separately: never hide an invalid current handoff.
+    validate(current)
+    baseline_error = None
+    if previous is not None:
+        try:
+            validate(previous)
+        except (ValueError, TypeError) as exc:
+            baseline_error = type(exc).__name__ + ": invalid historical handoff"
+            previous = None
     report = compare(current, previous)
+    if baseline_error:
+        report["baseline_status"] = "rejected_fallback_full_inventory"
+        report["baseline_error"] = baseline_error
     write_json(out / "choa-findings-delta.json", report)
     lines = ["# CHOA: cambios de hallazgos", "", f"Modo: {report['mode']}",
              f"Commit actual: {report['source_commit']}",
-             f"Base: {report['baseline_commit'] or 'sin línea base'}", "",
+             f"Base: {report['baseline_commit'] or 'sin línea base'}",
+             f"Estado base: {report.get('baseline_status', 'normal')}", "",
              "No observado no equivale a resuelto. La auditoría completa sigue siendo obligatoria.",
              "", "| Cambio | Total |", "|---|---:|"]
     lines.extend(f"| {key} | {value} |" for key, value in report["counts"].items())
