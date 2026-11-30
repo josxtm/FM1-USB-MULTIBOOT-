@@ -3,7 +3,7 @@
 import argparse, asyncio, collections, csv, datetime, hashlib, json, re
 from pathlib import Path
 from urllib.parse import urlparse
-from playwright.async_api import async_playwright
+from playwright.async_api import async_playwright, Error as BrowserError
 
 # Adapters audited against the published gh-pages emulator HTML (not installer).
 ADAPTERS={
@@ -129,6 +129,30 @@ async def probe(browser,row,sem,timeout):
             result["errors"].append(str(e)[:350])
         finally: await context.close()
         return result
+async def probe_resilient(browser,row,sem,timeout):
+    """Retry only a failed read before any panel input; isolate browser failures."""
+    attempts=[]
+    for number in (1,2):
+        try:
+            result=await probe(browser,row,sem,timeout)
+        except BrowserError as exc:
+            # Unknown point of failure: never replay an action in this case.
+            result={"id":row["key"],"firmware":row["name"],
+                    "catalogue_version":row.get("version"),"url":row["play"],
+                    "physical":"NOT_EXECUTED","exercise":"NOT_EXECUTED",
+                    "startup":"NOT_CONFIRMED","controls":"NOT_CONFIRMED","status":"ERROR",
+                    "errors":[str(exc)[:350]],
+                    "observed_at_utc":datetime.datetime.now(datetime.timezone.utc).isoformat()}
+        attempts.append({"attempt":number,"status":result["status"],"http":result.get("http"),
+                         "errors":list(result.get("errors",[]))})
+        if not (number==1 and result["status"]=="HTTP_ERROR"
+                and result.get("http") in (502,504)
+                and result.get("startup")=="NOT_EXECUTED"
+                and result.get("controls")=="NOT_EXECUTED"):
+            break
+    result["attempts"]=attempts
+    return result
+
 async def main(a):
     catalogue_raw=a.catalogue.read_bytes();index_raw=a.index.read_bytes()
     snap=json.loads(catalogue_raw);idx=json.loads(index_raw)
@@ -141,7 +165,7 @@ async def main(a):
         async with async_playwright() as p:
             browser=await p.chromium.launch(headless=True,args=["--no-sandbox","--disable-dev-shm-usage"])
             sem=asyncio.Semaphore(a.concurrency)
-            fresh=await asyncio.gather(*(probe(browser,r,sem,a.timeout*1000) for r in pending))
+            fresh=await asyncio.gather(*(probe_resilient(browser,r,sem,a.timeout*1000) for r in pending))
             await browser.close()
     fresh_ids={r["id"] for r in fresh}
     result_map={**prior,**{r["id"]:r for r in fresh}}
