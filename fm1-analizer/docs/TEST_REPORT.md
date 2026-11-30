@@ -27,3 +27,7 @@ Ambos emuladores Android 16 instalaron la misma APK 004 junto a FM1 SCREEN 027. 
 
 ## 2026-11-29 — Contrato v2
 Se añaden seis pruebas unitarias sintéticas del importador (27d9377), conectadas al CI sin APK (37229ee). Cubren secciones, destinos, conflictos, URL, índice vacío y bloqueo TX. Resultado de la nueva ejecución pendiente; el CI anterior 46221324380 fue favorable, pero no ejecutaba estas pruebas. El router CHO conserva el vocabulario histórico en el índice ANALYZER; no ampliar destinos del importador a ciegas. Falta validar el artefacto real 15309865488 y la integración Android. Sin prueba física.
+
+## 2026-11-30 — Regresión documental
+
+Commit `11575516cde4b0da78bf60245fc00b0dbe266f49`: ejecuciones [46328717290](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46328717290) y [46328711784](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46328711784) completadas con éxito. El trabajo build de la primera confirma las etapas de importador con fixtures sintéticos y validación de core y código Android; ensamblado y empaquetado de APK omitidos. No acredita importación del índice consolidado real, restauración Android ni prueba física. Se conserva RX ONLY y la separación de evidencia documental y permisos TX.
