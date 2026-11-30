@@ -10,6 +10,8 @@ REGISTRY=re.compile(r'(\b(?:const|let|var)\s+names\s*=\s*\{)(.*?)(\}\s*;)',re.S)
 ARTICLE=re.compile(r'(<article\b[^>]*\bdata-fw\s*=\s*["\']\d+["\'][^>]*>\s*<div\b[^>]*>\s*<h2\b[^>]*>)(.*?)(</h2>)',re.I|re.S)
 PAGE='FM1-PRACTICE-KNOWLEDGE-BASE'; MARKER='data-fm1-kb-link'; TITLE='Base de conocimiento / tutoriales'
 def sha(b):return hashlib.sha256(b).hexdigest()
+def index_fingerprint(index):
+    return sha(json.dumps(index,ensure_ascii=False,sort_keys=True,separators=(',',':'),allow_nan=False).encode('utf-8'))
 def enc(s):return base64.b64encode(gzip.compress(s.encode('utf-8'),mtime=0)).decode('ascii')
 def dec(s):return gzip.decompress(base64.b64decode(s,validate=True)).decode('utf-8')
 def plain(s):return html.unescape(re.sub(r'<[^>]*>','',s)).strip()
@@ -60,7 +62,9 @@ def module(index,version):
         h+=['<p>'+esc(n)+' · '+link(u,'Referencia')+' · '+esc(st)+'</p>']
     for b in index.get('batches',[]):h+=['<p>'+esc(b.get('batch',''))+' · '+esc(b.get('limitations',''))+'</p>']
     h+=['</details><script>(function(){const q=document.getElementById("kbsearch");const items=Array.from(document.querySelectorAll("[data-kb-firmware]"));q.addEventListener("input",()=>{const v=q.value.toLowerCase();items.forEach(x=>x.hidden=!x.textContent.toLowerCase().includes(v))});const hash=typeof __fmRoute!=="undefined"?__fmRoute.hash:location.hash;if(hash){const target=document.getElementById(hash.slice(1));if(target){target.querySelectorAll("[data-kb-tutorial]").forEach(x=>x.open=true);requestAnimationFrame(()=>target.scrollIntoView({block:"start"}))}}})();</script></body></html>']
-    return ''.join(h)
+    # Store a full canonical index fingerprint, including conflicts and metadata.
+    marker='<meta name="fm1-kb-index-sha256" content="'+index_fingerprint(index)+'">'
+    return ''.join(h).replace('</head>',marker+'</head>',1)
 
 def integrate(text,index,version,manual=None):
     m=BUNDLE.search(text);r=REGISTRY.search(text)
@@ -115,8 +119,29 @@ def integrate(text,index,version,manual=None):
         if k!='pages' and result[k]!=v:raise AssertionError('legacy assets changed')
     if dec(result['pages'][page])!=mod:raise AssertionError('module decode failed')
     return changed,{'manual_page':manual,'links':added,'linked_firmwares':sorted(linked),'unmatched_firmwares':sorted(v['name'] for k,v in g.items() if k not in {norm(n) for n in linked}),'tutorials':len(index['tutorials']),'unchanged_embedded_pages':len(unchanged),'shared_assets':len(data.get('shared',{})),'embedded_files':len(data.get('files',{})),'integration_mode':'new offline module with exact-name per-firmware links; no overwrite of existing manual steps'}
+def already_integrated(text,index,manual=None):
+    """Only skip if the exact current index and active links reproduce the master."""
+    match=BUNDLE.search(text)
+    if not match:return None
+    data=json.loads(match.group(2))
+    pages=data.get('pages')
+    if not isinstance(pages,dict):return None
+    expected=index_fingerprint(index)
+    for name in sorted(pages):
+        candidate=re.fullmatch(re.escape(PAGE)+r'-v([0-9A-Za-z][0-9A-Za-z._-]{0,63})\.html',name)
+        if not candidate:continue
+        version=candidate.group(1)
+        marker='<meta name="fm1-kb-index-sha256" content="'+expected+'">'
+        if marker not in dec(pages[name]):continue
+        # The marker is not sufficient: verify rendered contents and active links.
+        if dec(pages[name])!=module(index,version):continue
+        rebuilt,report=integrate(text,index,version,manual)
+        if rebuilt==text:return {'version':version,'index_canonical_sha256':expected,
+                                 'manual_page':report['manual_page']}
+    return None
+
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--master',required=True,type=Path);p.add_argument('--index',required=True,type=Path);p.add_argument('--out',required=True,type=Path);p.add_argument('--version',required=True);p.add_argument('--entry');p.add_argument('--manual');a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--master',required=True,type=Path);p.add_argument('--index',required=True,type=Path);p.add_argument('--out',required=True,type=Path);p.add_argument('--version',required=True);p.add_argument('--entry');p.add_argument('--manual');p.add_argument('--skip-unchanged',action='store_true');p.add_argument('--single-html',action='store_true');a=p.parse_args()
     if not re.fullmatch(r'[0-9A-Za-z][0-9A-Za-z._-]{0,63}',a.version):raise ValueError('invalid version')
     data=json.loads(a.index.read_text(encoding='utf-8-sig'));a.out.mkdir(parents=True,exist_ok=True)
     if a.master.suffix.lower()=='.zip':
@@ -128,14 +153,28 @@ def main():
             else:raise ValueError('select exact --entry; found '+str(options))
             raw=z.read(entry)
     else:raw=a.master.read_bytes();entry=a.master.name
-    result,report=integrate(raw.decode('utf-8-sig'),data,a.version,a.manual)
+    text=raw.decode('utf-8-sig')
+    if a.skip_unchanged:
+        existing=already_integrated(text,data,a.manual)
+        if existing:
+            print(json.dumps({'status':'unchanged','generated':False,**existing},ensure_ascii=False))
+            return
+    result,report=integrate(text,data,a.version,a.manual)
     name='FM1-PRACTICE-UNICO-v'+a.version
     hp=a.out/(name+'.html');zp=a.out/(name+'.zip')
-    if hp.exists() or zp.exists():raise FileExistsError('do not overwrite a release')
+    rp=a.out/('INFORME-INTEGRACION-v'+a.version+'.json')
+    if hp.exists() or zp.exists() or (a.single_html and rp.exists()):raise FileExistsError('do not overwrite a release')
     hp.write_text(result,encoding='utf-8');report.update(base=a.master.name,base_entry=entry,base_sha256=sha(a.master.read_bytes()),html_sha256=sha(hp.read_bytes()),index_sha256=sha(a.index.read_bytes()),version=a.version,physical_validation=False)
-    with zipfile.ZipFile(zp,'x',zipfile.ZIP_DEFLATED) as z:z.write(hp,hp.name);z.writestr('INFORME-INTEGRACION-v'+a.version+'.json',json.dumps(report,ensure_ascii=False,indent=2)+'\n')
+    report.update(status='generated',generated=True,index_canonical_sha256=index_fingerprint(data))
+    report_bytes=json.dumps(report,ensure_ascii=False,indent=2)+'\n'
+    with zipfile.ZipFile(zp,'x',zipfile.ZIP_DEFLATED) as z:
+        z.write(hp,hp.name)
+        if not a.single_html:z.writestr(rp.name,report_bytes)
+    if a.single_html:
+        with rp.open('x',encoding='utf-8') as stream:stream.write(report_bytes)
     with zipfile.ZipFile(zp) as z:
         if z.testzip() is not None:raise AssertionError('ZIP CRC failure')
+        if a.single_html and z.namelist()!=[hp.name]:raise AssertionError('single HTML ZIP contract')
     print(json.dumps(report,ensure_ascii=False))
 if __name__=='__main__':main()
 
