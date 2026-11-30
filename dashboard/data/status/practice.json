@@ -3,28 +3,22 @@
   "key": "practice",
   "project": "MWAVE-FM1",
   "module": "FM1 PRACTICE",
-  "status": "needs_work",
-  "stage": "Conservación RC17 y contraste documental",
-  "updated_at": "2026-11-30T14:55:56Z",
-  "last_order_summary": "Verificar RC17, guardar maestro y manifiesto privados y contrastar catálogo y adaptador documental.",
-  "summary": "RC17 supera CRC y SHA-256, contiene un HTML único y tiene copia privada confirmada. Catálogo y adaptador consultados; índice más reciente y pruebas interactivas pendientes.",
+  "status": "in_progress",
+  "stage": "Validación interactiva offline RC17",
+  "updated_at": "2026-11-30T17:03:58Z",
+  "last_order_summary": "Validación de navegación RC17 mediante Chromium offline con carga directa del HTML.",
+  "summary": "RC17 supera pruebas de navegación en Chromium con HTML inyectado y red desactivada, sin errores JavaScript observados. La apertura file:// sigue bloqueada; integración documental actualizada pendiente.",
   "evidence": [
-    "Comparación local de 51 y 45 identidades de tutoriales; CRC del maestro correcto.",
-    "Código documental: coverage.py admite referencias objeto y legado.",
-    "RC16 SHA-256 4eb89e49eb251a4340ea0fbe0c940c83ef620893f8229e0f6c734b6731c9cd09; CRC y node --check correctos.",
-    "CRC y SHA-256 RC16 comprobados nuevamente; copia privada confirmada.",
-    "Inspección de coverage.py: lead_fields admite dict y list/tuple.",
-    "RC17 CRC correcto; SHA-256 2e8d2bbb1eff6ea7509ca3298e432979c8a297a996a2c20cb84794422e2ca37e.",
-    "Copia privada de RC17 y manifiesto confirmada.",
-    "Catálogo blob a23affb3ddd74a7a87f3308c468db1decea06bf2; adaptador blob 79450d13bf62292b025d3a0e5b8d05fef589c74a."
+    "Software: cinco apartados principales abiertos a 1366×768; cinco rutas de contenido a 390×844, sin desbordamiento horizontal del documento principal ni errores JS observados.",
+    "Software: secuenciador, producción aplicada y tutoriales CHO cargaron sus páginas embebidas.",
+    "Documentación: revisión 697c85593370c9314d86d2c56b37ab7b4750f453."
   ],
   "blockers": [
-    "El índice recuperado no aporta identidades nuevas; falta verificar el índice más reciente y diferencias de contenido.",
-    "Chromium: ERR_BLOCKED_BY_ADMINISTRATOR en prueba local y ruta interceptada.",
-    "Lectura del directorio de órdenes devuelve JSONDecodeError.",
-    "El conector de archivos individuales rechaza rutas de directorios; registros actuales no verificados."
+    "Apertura file:// bloqueada por política del navegador; buzón de órdenes no legible mediante fetch de directorio.",
+    "Último CI favorable e índice actualizado no confirmados.",
+    "Prueba física NO EJECUTADA."
   ],
-  "next_step": "Recuperar artefacto CI actualizado y contrastar diferencias antes de integrar.",
+  "next_step": "Validar controles de laboratorios y recuperar índice documental actualizado.",
   "links": [
     {
       "label": "Base documental",
@@ -35,7 +29,7 @@
     "overall_percent": null,
     "quality": "unknown",
     "as_of": null,
-    "basis": "No se ha verificado el estado individual de todas las tareas ni un denominador global.",
+    "basis": "No existe denominador de hitos verificado ni estado individual actualizado de las 58 tareas.",
     "phases": []
   },
   "auto_resolved_events": [
