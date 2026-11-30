@@ -149,3 +149,14 @@ class SelectiveOrders(unittest.TestCase):
             self.assertEqual("inactive", ar.task_context("t", "wifi", base)["eligibility"])
             with self.assertRaises(ValueError):
                 ar.task_context("../t", "wifi", base)
+
+    def test_observed_colon_separated_ids_stay_distinct(self):
+        received = dict(self.event, id="AR-CHECK-002:wifi:received:1")
+        closed = dict(self.event, id="AR-CHECK-002:wifi:completed:1",
+                      state="completed", reference="a" * 40)
+        self.assertEqual("completed", self.snapshot([received, closed])["inboxes"]["wifi"][0]["state"])
+        with self.assertRaisesRegex(ValueError, "repeated event ID"):
+            self.snapshot([received, received])
+        for bad in ["", "x y", "a" * 97, "x\ny"]:
+            with self.subTest(bad=bad), self.assertRaisesRegex(ValueError, "invalid event ID"):
+                self.snapshot([dict(received, id=bad)])

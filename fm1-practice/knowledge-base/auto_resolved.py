@@ -104,6 +104,12 @@ def load_orders(directory, edges, coordination=None):
     return orders
 
 
+def event_id(value):
+    # These identifiers never form part of a path. Producers may namespace them.
+    return (isinstance(value, str) and 0 < len(value) <= 96 and value.isprintable()
+            and not any(char.isspace() for char in value))
+
+
 def utc(value):
     instant = datetime.fromisoformat(value.replace("Z", "+00:00"))
     require("T" in value and instant.utcoffset() == timedelta(0), f"UTC required: {value}")
@@ -121,7 +127,8 @@ def report(orders, edges, feeds, topology_blob, *, check_route=None):
                     f"{key}: wrong channel")
             edge = event["edge_id"]
             require(edge == f"orders:{node}:order" and edge in edges, f"{key}: wrong edge")
-            require(ID.fullmatch(event["id"]) and (node, event["id"]) not in ids, f"{node}: repeated event ID")
+            require(event_id(event["id"]), f"{node}: invalid event ID")
+            require((node, event["id"]) not in ids, f"{node}: repeated event ID")
             ids.add((node, event["id"]))
             when = utc(event["timestamp"])
             before, last_time = state.get((key, node), (None, None))
@@ -164,7 +171,7 @@ def observe_transfers(node, records, edges, nodes):
                 f"{node}: invalid packet kind/state")
         endpoint = edge["source"] if stage == "sent" else edge["target"]
         require(node == endpoint or nodes[endpoint].get("parent") == node, f"{node}: wrong endpoint")
-        require(ID.fullmatch(event["id"]) and ID.fullmatch(event["packet_id"]) and
+        require(event_id(event["id"]) and event_id(event["packet_id"]) and
                 SHA.fullmatch(event["reference"]) and isinstance(event["evidence"], str)
                 and event["evidence"].strip(), f"{node}: incomplete packet evidence")
         utc(event["timestamp"])
