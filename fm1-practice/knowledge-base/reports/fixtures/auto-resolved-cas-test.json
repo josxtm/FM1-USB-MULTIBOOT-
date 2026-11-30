@@ -2,5 +2,10 @@
   "schema": 1,
   "fixture": true,
   "scope": "isolated GitHub CAS test; not operational telemetry",
-  "events": []
+  "events": [
+    {
+      "id": "CAS-FIXTURE-A",
+      "state": "synthetic"
+    }
+  ]
 }
