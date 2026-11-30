@@ -4,17 +4,20 @@
   "project": "MWAVE-FM1",
   "module": "Integración documental Android",
   "status": "in_progress",
-  "stage": "Validación documental y telemetría",
-  "updated_at": "2026-11-30T06:17:53.304Z",
-  "last_order_summary": "Validación selectiva AR-CHECK-002 y revisión de CI documental.",
-  "summary": "CI documental: ambos jobs build finalizaron correctamente; jobs emulator omitidos. Persistencia Android y prueba física pendientes.",
+  "stage": "CI real documentado; persistencia pendiente",
+  "updated_at": "2026-11-30T08:23:45.504Z",
+  "last_order_summary": "Reconciliar órdenes cerradas y registrar evidencia CI real en TEST_REPORT.",
+  "summary": "CI del índice real y validación Android confirmados por pasos de Actions. Informe de pruebas actualizado; persistencia en emulador y prueba física pendientes.",
   "evidence": [
     "Software: CI 46345792720 y 46345787154, build success, emulator skipped",
     "Piloto GOD-TEST-001 cerrado en registro histórico; ejecución manual",
-    "Orden AR-CHECK-002: completed"
+    "Orden AR-CHECK-002: completed",
+    "Software: pasos CI 46345792720 verificados; APK y emulador omitidos",
+    "Documentación: TEST_REPORT actualizado en 205713250e4248d7d667a3541d15ea69f44c6acd",
+    "Sincronizador 46349489815 correcto; artefacto localizado, no inspeccionado"
   ],
   "blockers": [],
-  "next_step": "Revisar rama Android y preparar prueba de persistencia en emulador.",
+  "next_step": "Preparar prueba de importación y restauración Android con fixture documental real.",
   "links": [
     {
       "label": "CI documental",
@@ -23,6 +26,10 @@
     {
       "label": "Orden central",
       "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/docs/fm1-practice/fm1-practice/knowledge-base/auto-resolved/orders/AR-CHECK-002.json"
+    },
+    {
+      "label": "Informe de pruebas",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/commit/205713250e4248d7d667a3541d15ea69f44c6acd"
     }
   ],
   "progress": {
