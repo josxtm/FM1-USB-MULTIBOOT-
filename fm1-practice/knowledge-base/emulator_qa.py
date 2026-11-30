@@ -30,6 +30,35 @@ def select(snapshot,index,offset,limit):
     rank={norm(n):i for i,n in enumerate(PRIORITY)}
     ordered=sorted((r for r in rows if safe_url(r.get("play",""))),key=lambda r:(rank.get(norm(r["name"]),999),not bool(by_name[norm(r["name"])]),-(r.get("installs") or 0),r["key"]))
     return rows,ordered,ordered[offset:offset+limit],by_name
+def plan_fingerprint(catalogue_raw,index_raw,timeout,engine_raw):
+    return {"schema":1,"catalogue_sha256":hashlib.sha256(catalogue_raw).hexdigest(),
+            "index_sha256":hashlib.sha256(index_raw).hexdigest(),
+            "engine_sha256":hashlib.sha256(engine_raw).hexdigest(),"timeout_seconds":timeout}
+
+def resume_plan(ordered,chosen,previous,plan,retest=False):
+    """Reuse only historical observations from an explicitly supplied identical plan."""
+    prior={}
+    if previous is not None:
+        if previous.get("plan")!=plan:
+            raise ValueError("resume plan differs or lacks fingerprints; start a fresh run")
+        by_id={row["key"]:row for row in ordered}
+        for result in previous["results"]:
+            key=result.get("id")
+            row=by_id.get(key)
+            if (row is None or key in prior or result.get("firmware")!=row["name"]
+                or result.get("catalogue_version")!=row.get("version")
+                or result.get("url")!=row["play"]
+                or result.get("physical")!="NOT_EXECUTED" or result.get("exercise")!="NOT_EXECUTED"
+                or not result.get("observed_at_utc")):
+                raise ValueError("invalid or duplicate historical QA result: "+str(key))
+            prior[key]=result
+    reusable={"PAGE_LOADED_ONLY","EMULATOR_FRAME_OBSERVED"}
+    pending=[row for row in chosen if retest or row["key"] not in prior
+             or prior[row["key"]].get("status") not in reusable
+             or prior[row["key"]].get("errors")
+             or prior[row["key"]].get("startup") in {"ADAPTER_MISMATCH","NO_FRAME_OBSERVED"}]
+    return prior,pending
+
 async def inspect(page):
     return await page.evaluate("""() => ({canvases:document.querySelectorAll('canvas').length,
       controls:document.querySelectorAll('button,[role=button],input,[role=slider]').length,
@@ -43,7 +72,7 @@ async def screen_hash(page):
     except Exception: return None
 async def probe(browser,row,sem,timeout):
     async with sem:
-        result={"id":row["key"],"firmware":row["name"],"catalogue_version":row.get("version"),"url":row["play"],"physical":"NOT_EXECUTED","exercise":"NOT_EXECUTED","startup":"NOT_EXECUTED","controls":"NOT_EXECUTED","status":"ERROR","errors":[]}
+        result={"id":row["key"],"firmware":row["name"],"catalogue_version":row.get("version"),"url":row["play"],"physical":"NOT_EXECUTED","exercise":"NOT_EXECUTED","startup":"NOT_EXECUTED","controls":"NOT_EXECUTED","status":"ERROR","errors":[],"observed_at_utc":datetime.datetime.now(datetime.timezone.utc).isoformat()}
         context=await browser.new_context(accept_downloads=False,service_workers="block",viewport={"width":1280,"height":800})
         await context.add_init_script(BLOCK_HARDWARE)
         async def guard(route):
@@ -101,25 +130,28 @@ async def probe(browser,row,sem,timeout):
         finally: await context.close()
         return result
 async def main(a):
-    snap=json.loads(a.catalogue.read_text());idx=json.loads(a.index.read_text())
+    catalogue_raw=a.catalogue.read_bytes();index_raw=a.index.read_bytes()
+    snap=json.loads(catalogue_raw);idx=json.loads(index_raw)
     rows,ordered,chosen,by_name=select(snap,idx,a.offset,a.limit)
-    async with async_playwright() as p:
-        browser=await p.chromium.launch(headless=True,args=["--no-sandbox","--disable-dev-shm-usage"])
-        sem=asyncio.Semaphore(a.concurrency)
-        results=await asyncio.gather(*(probe(browser,r,sem,a.timeout*1000) for r in chosen))
-        await browser.close()
-    result_map={r["id"]:r for r in results}
-    if a.resume:
-        prev=json.loads(a.resume.read_text())
-        if prev["catalogue_date"]!=snap["updated"]: raise ValueError("resume catalogue date differs")
-        for r in prev["results"]:
-            if r["id"] not in result_map: result_map[r["id"]]=r
-    results=list(result_map.values())
+    plan=plan_fingerprint(catalogue_raw,index_raw,a.timeout,Path(__file__).read_bytes())
+    previous=json.loads(a.resume.read_bytes()) if a.resume else None
+    prior,pending=resume_plan(ordered,chosen,previous,plan,a.retest)
+    fresh=[]
+    if pending:
+        async with async_playwright() as p:
+            browser=await p.chromium.launch(headless=True,args=["--no-sandbox","--disable-dev-shm-usage"])
+            sem=asyncio.Semaphore(a.concurrency)
+            fresh=await asyncio.gather(*(probe(browser,r,sem,a.timeout*1000) for r in pending))
+            await browser.close()
+    fresh_ids={r["id"] for r in fresh}
+    result_map={**prior,**{r["id"]:r for r in fresh}}
+    results=[{**result_map[key],"observation_origin":"current_run" if key in fresh_ids else "historical_resume"}
+             for key in sorted(result_map)]
     matrix=[]
     for r in rows:
         rr=result_map.get(r["key"],{})
         matrix.append({"id":r["key"],"firmware":r["name"],"version":r.get("version"),"url":r.get("play",""),"tutorials":by_name[norm(r["name"])],"browser_status":rr.get("status","PENDING" if safe_url(r.get("play","")) else "NO_CATALOGUE_LINK"),"startup":rr.get("startup","NOT_EXECUTED"),"controls":rr.get("controls","NOT_EXECUTED"),"exercise":"NOT_EXECUTED","physical":"NOT_EXECUTED"})
-    summary={"catalogue_date":snap["updated"],"timestamp_utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),"catalogue_entries":len(rows),"announced_emulators":len(ordered),"tested_urls":len(results),"status_counts":dict(collections.Counter(r["status"] for r in results)),"exercises_executed":0,"physical_tests":0,"limits":"Page loaded != emulator started. Frame observed != verified sound. Input sent and screen change do not certify the musical exercise. Version is catalogue metadata, not detected runtime version. No physical hardware. No persistent third-party data or screenshots.","results":results,"matrix":matrix}
+    summary={"catalogue_date":snap["updated"],"timestamp_utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),"catalogue_entries":len(rows),"announced_emulators":len(ordered),"tested_urls":len(results),"probed_this_run":len(fresh),"historical_observations":len(results)-len(fresh),"selected_reused":len(chosen)-len(pending),"plan":plan,"status_counts":dict(collections.Counter(r["status"] for r in results)),"exercises_executed":0,"physical_tests":0,"limits":"Page loaded != emulator started. Frame observed != verified sound. Input sent and screen change do not certify the musical exercise. Version is catalogue metadata, not detected runtime version. Historical resume results retain their original observation date and do not establish remote freshness. No physical hardware. No persistent third-party data or screenshots.","results":results,"matrix":matrix}
     a.out.mkdir(parents=True,exist_ok=True)
     (a.out/"emulator-qa.json").write_text(json.dumps(summary,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     with (a.out/"emulator-matrix.csv").open("w",encoding="utf-8-sig",newline="") as f:
@@ -128,7 +160,7 @@ async def main(a):
 if __name__=="__main__":
     p=argparse.ArgumentParser()
     for k in ("catalogue","index","out"):p.add_argument("--"+k,type=Path,required=True)
-    p.add_argument("--offset",type=int,default=0);p.add_argument("--limit",type=int,default=12);p.add_argument("--timeout",type=int,default=25);p.add_argument("--concurrency",type=int,default=3);p.add_argument("--resume",type=Path)
+    p.add_argument("--offset",type=int,default=0);p.add_argument("--limit",type=int,default=12);p.add_argument("--timeout",type=int,default=25);p.add_argument("--concurrency",type=int,default=3);p.add_argument("--resume",type=Path);p.add_argument("--retest",action="store_true",help="Reprobe the selected batch even when a historical observation exists")
     a=p.parse_args()
     if a.offset<0 or not 1<=a.limit<=40 or not 1<=a.concurrency<=3 or not 5<=a.timeout<=60: p.error("batch limits")
     asyncio.run(main(a))
