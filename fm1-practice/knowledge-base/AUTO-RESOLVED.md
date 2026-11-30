@@ -1,6 +1,6 @@
 # PROTOCOLO AUTO-RESOLVED
 
-**Guion maestro · versión 1.1 · 30 de noviembre de 2026.** Este hilo mantiene el protocolo del ecosistema MWAVE-FM1. El guion vigente vive en `docs/fm1-practice`, en este archivo. FM1 AUTO-RESOLVE GOD MODE v1.0 es su nombre histórico. Las reglas de producto, la autoridad sobre cada módulo y el contrato de evidencias siguen en sus respectivos documentos. [Responsabilidades](MODULE-RESPONSIBILITIES.md) · [Contrato](CONTRACT.md) · [Relevo original](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/572584aa445b3f6189a48209c13a38a46170379c/dashboard/data/PROTOCLO-SUTO-RRDOLVED.md)
+**Guion maestro · versión 1.2 · 30 de noviembre de 2026.** Este hilo mantiene el protocolo del ecosistema MWAVE-FM1. El guion vigente vive en `docs/fm1-practice`, en este archivo. FM1 AUTO-RESOLVE GOD MODE v1.0 es su nombre histórico. Las reglas de producto, la autoridad sobre cada módulo y el contrato de evidencias siguen en sus respectivos documentos. [Responsabilidades](MODULE-RESPONSIBILITIES.md) · [Contrato](CONTRACT.md) · [Relevo original](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/572584aa445b3f6189a48209c13a38a46170379c/dashboard/data/PROTOCLO-SUTO-RRDOLVED.md)
 
 ## Guion de cada ciclo
 
@@ -81,3 +81,23 @@ El sincronizador incluye `auto-resolved.json` en su artefacto documental junto a
 ## Incorporación de otro nodo
 
 Comprueba el responsable y el canal permitido, registra la ruta y sus extremos en la topología por cambio trazable y vincula el lector al ciclo que ya tenga autorizado. Valida primero una orden dirigida solo a él, su recepción, el resultado, la repetición sin efectos y el comportamiento de los nodos ajenos. Conserva el ritmo y los límites del proyecto. Un proyecto pausado o sin ejecutor puede mantener propuestas y dependencias a través de CHOCOR hasta que se active expresamente.
+
+## Versión 1.2 · asignaciones aceptadas, comprobación del resultado y recuperación
+
+El emisor es una función de lectura del sincronizador. Al integrar una aceptación en `auto-resolved/accepted/<task_id>.json`, el buzón materializa una orden de revisión y otra de trabajo, por ID de tarea y para un único destinatario. Cada orden tiene una huella estable calculada sobre su JSON canónico. Releer la rama reproduce los mismos identificadores. No hay un bot con permiso de escritura. Las propuestas de CHOCOR siguen en revisión hasta que se acepte expresamente una asignación. Los lotes y las órdenes históricas conservan sus identificadores.
+
+Una aceptación identifica tarea, solicitud, hallazgo, receptor, criterio de aceptación, ruta de resultado y comprobaciones de campos JSON. Para admitirla, CI verifica el propietario, el estado, las dependencias, la ruta de envío, una única solicitud candidata y la vinculación al hallazgo observado. Se conserva un extracto inmutable del intercambio CHOA en `auto-resolved/handoffs/`. En el alta se descarga el ZIP auténtico de Actions y se comprueban workflow, rama, commit, resultado, ID de artefacto, digest y contenido del hallazgo. El extracto admite verificaciones posteriores cuando expire el ZIP.
+
+El consumidor lee `auto-resolved.json` del sincronizador de la revisión integrada, o ejecuta desde la rama documental con su historial disponible:
+
+```sh
+python3 fm1-practice/knowledge-base/auto_resolved.py --ref origin/fm1-dashboard-status --work knowledge-radar
+```
+
+- **process** permite la revisión o el trabajo que el plan del receptor ya autoriza. La revisión se cierra con `run_id`, `finding_id` y `reference` igual al commit del intercambio. **await_review** espera el acuse verificado. **hold** retiene trabajo reasignado, inactivo o con dependencias abiertas.
+- **recover_receipt** exige recuperar el resultado que ya figura en la rama documental. La clave es la ruta única del resultado, vinculada al ID de la orden y a su huella. Registra `reference` y `result_blob` de `published_result`. Si ya existe un PR abierto para esa ruta, retoma ese PR. Reintenta con control del SHA y conserva las ediciones concurrentes. **closed** termina la intervención.
+- El resultado contiene el objeto `auto_resolved` con `order_id`, `order_blob`, `node` y, cuando proceda, `task_id`, `request_id` y `finding_id`. El observador recupera la primera integración del archivo en la rama, comprueba los datos contra el contrato aceptado y rechaza una referencia ajena, una modificación posterior o la recreación de la ruta. Los criterios `result.equals` son punteros JSON con valores exactos. La interpretación documental corresponde al responsable y a la revisión del PR.
+- Las directivas personalizadas mantienen la autorización explícita de ID y SHA en el receptor. Para certificar resultados usan el mismo contrato de evidencia documental. En trabajos de producto se registra el informe verificable en la base y se conserva la comprobación específica de integración en la rama del producto según CONTRACT. Para varios receptores cada uno usa su propia ruta mediante `{node}`.
+- Si la aceptación declara `deliver_to`, el resultado integrado genera un paquete de salida de la base sobre la arista declarada `kb:<destino>:index`. Su ID se deriva de la orden y del productor. La instantánea conserva la fecha de publicación, commit y blob. El receptor lee el archivo de ese commit, contrasta su huella y contenido para su destino y publica `state=received` en su propio `auto_resolved_packets`. El lector exige el mismo `packet_id`, `edge_id`, `reference` y `result_blob` y una única recepción. Acusar lectura no certifica que una edición privada haya incorporado el resultado.
+
+[Informe previo y criterios de aceptación](reports/AUTO-RESOLVED-PRUEBAS-PREVIAS-v1.2.md)

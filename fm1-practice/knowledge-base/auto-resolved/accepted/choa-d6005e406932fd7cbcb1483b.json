@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "task_id": "choa-d6005e406932fd7cbcb1483b",
+  "node": "knowledge-radar",
+  "request_id": "practice-firmware-catalogue-closure-20261129",
+  "finding_id": "choa-d6005e406932fd7cbcb1483b",
+  "seal": "0ca33765b5f48202f83533b45dbc09c9d76658e8f062c11cac73827bf022121d",
+  "priority": "high",
+  "objective": "Resolver la discrepancia del campo note entre los dos registros históricos de SQ-80 mediante fuentes del autor.",
+  "acceptance": "Publicar una decisión documental para PRACTICE que distinga el firmware estable, la compilación experimental y el manual original, y conserve los lotes históricos.",
+  "result": {
+    "path": "batches/2026-11-30-sq80-resolution-v1.0.0.json",
+    "equals": {
+      "/quality": "research",
+      "/extra_leads/0/firmware_id": "hub:sq80",
+      "/extra_leads/0/targets": [
+        "practice"
+      ],
+      "/extra_leads/0/verification_status": "confirmed",
+      "/extra_leads/0/resolution/historical_field": "note",
+      "/extra_leads/0/resolution/stable_tag": "v0.14.0",
+      "/extra_leads/0/resolution/test_tag": "buffer128-test",
+      "/extra_leads/0/url": "https://leonardolopezchavira.github.io/sq80-fm1/manual/"
+    }
+  },
+  "deliver_to": "practice"
+}
