@@ -4,27 +4,29 @@
   "project": "MWAVE-FM1",
   "module": "Integración documental Android",
   "status": "in_progress",
-  "stage": "Regresión de seguridad documental publicada",
-  "updated_at": "2026-11-30T00:24:37.309Z",
-  "last_order_summary": "Añadir prueba de regresión de autoridad TX y verificación física documental; revisar contrato y CI.",
-  "summary": "Nueva prueba sintética publicada para impedir que afirmaciones documentales otorguen TX o verificación física. CI del nuevo commit aún no confirmado; índice real y restauración Android pendientes.",
+  "stage": "Regresión documental validada en CI",
+  "updated_at": "2026-11-30T01:20:32Z",
+  "last_order_summary": "Confirmar CI de regresión documental y registrar resultados en TEST_REPORT.",
+  "summary": "Dos ejecuciones CI del commit de regresión finalizaron correctamente; fixtures sintéticos y validación de código Android superados. Emulador y APK omitidos; índice real y restauración pendientes.",
   "evidence": [
-    "CI anterior: 46283935405 success",
-    "Código de prueba: 11575516cde4b0da78bf60245fc00b0dbe266f49",
-    "Contrato v2: 27ae7cdbf149012f984ac478e19a57eaa004699e"
+    "Software: CI 46328717290 y 46328711784 success, commit 11575516cde4b0da78bf60245fc00b0dbe266f49",
+    "Documentación: TEST_REPORT actualizado en e15928137cfaf4178c4f68f08fdc5cffdf87ff0c",
+    "Base central: sincronizador 46329763129 success; contenido de artefactos no inspeccionado"
   ],
-  "blockers": [
-    "PR #52 abierta y no fusionada; su lote no se incorpora todavía."
-  ],
-  "next_step": "Confirmar CI nuevo y validar índice real generado; comprobar restauración Android.",
+  "blockers": [],
+  "next_step": "Validar índice consolidado real y restauración Android; consultar artefactos de auditoría.",
   "links": [
     {
-      "label": "Prueba de regresión",
-      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/commit/11575516cde4b0da78bf60245fc00b0dbe266f49"
+      "label": "CI de regresión",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46328717290"
     },
     {
-      "label": "CI anterior",
-      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46283935405"
+      "label": "Informe actualizado",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/commit/e15928137cfaf4178c4f68f08fdc5cffdf87ff0c"
+    },
+    {
+      "label": "Sincronizador central",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46329763129"
     }
   ],
   "progress": {
