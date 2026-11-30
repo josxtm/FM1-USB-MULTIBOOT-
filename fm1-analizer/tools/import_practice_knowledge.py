@@ -3,6 +3,8 @@
 import argparse
 import hashlib
 import json
+import os
+import tempfile
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -35,15 +37,48 @@ def project(raw):
             "batches": data["batches"], "conflicts": data["conflicts"],
             "allowsTx": False}
 
+def sync_index(index, output, manifest=None):
+    """Validate every input; avoid redundant writes and preserve the previous valid output."""
+    raw = index.read_bytes()
+    if manifest is not None:
+        report = json.loads(manifest.read_bytes())
+        if report.get("schema") != 1 or not report.get("source_commit"):
+            raise ValueError("Invalid index fingerprint manifest")
+        entry = report["indexes"]["analyzer-index.json"]
+        canonical = json.dumps(json.loads(raw), ensure_ascii=False, sort_keys=True,
+                               separators=(",", ":"), allow_nan=False).encode("utf-8")
+        if (entry.get("app") != "analyzer"
+                or entry.get("bytes_sha256") != hashlib.sha256(raw).hexdigest()
+                or entry.get("canonical_sha256") != hashlib.sha256(canonical).hexdigest()
+                or entry.get("size_bytes") != len(raw)):
+            raise ValueError("Analyzer index does not match manifest")
+    result = project(raw)
+    expected = (json.dumps(result, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+    if output.exists() and output.read_bytes() == expected:
+        return result, False
+    output.parent.mkdir(parents=True, exist_ok=True)
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile(dir=output.parent, prefix=".documentary-", delete=False) as stream:
+            temporary = Path(stream.name)
+            stream.write(expected)
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.replace(temporary, output)
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
+    return result, True
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("index", type=Path)
     p.add_argument("output", type=Path)
+    p.add_argument("--manifest", type=Path, help="Verified index-fingerprints.json from the knowledge audit")
     args = p.parse_args()
-    result = project(args.index.read_bytes())
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"{len(result['entries'])} documentary entries; TX disabled")
+    result, changed = sync_index(args.index, args.output, args.manifest)
+    print(f"{len(result['entries'])} documentary entries; TX disabled; {'updated' if changed else 'unchanged'}")
 
 if __name__ == "__main__":
     main()
