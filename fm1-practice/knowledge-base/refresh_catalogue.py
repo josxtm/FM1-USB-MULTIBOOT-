@@ -3,6 +3,7 @@
 import argparse, datetime as dt, json, re, sys, urllib.request
 from pathlib import Path
 from urllib.parse import urljoin,urlparse
+from cho.reporter import write_text
 ROOT=Path(__file__).resolve().parent
 HUB="https://thefirmwarehub.com/"
 COL="https://raw.githubusercontent.com/2bbb/fm1-firmware-collection/main/catalog/firmwares.json"
@@ -94,6 +95,6 @@ def main():
     except Exception as e:
         snap["status"]["collection"]="error; last good snapshot preserved";errors.append("Collection: "+str(e))
     snap["errors"]=errors
-    dest.write_text(json.dumps(snap,ensure_ascii=False,indent=2,allow_nan=False)+"\n")
+    write_text(dest,json.dumps(snap,ensure_ascii=False,indent=2,allow_nan=False)+"\n")
     print(json.dumps({"hub":len(snap["hub_rows"]),"external":len(snap["external_rows"]),"status":snap["status"],"errors":errors},ensure_ascii=False))
 if __name__=="__main__":main()

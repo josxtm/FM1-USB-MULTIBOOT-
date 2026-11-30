@@ -161,7 +161,15 @@ def audit(out_dir, branch_refs=None, version=None, validate_only=False, previous
     write_json(out / "sync-audit.json", report)
     handoff = build_handoff(report, data["conflicts"], dependencies, coordination)
     publish_handoff(out, handoff)
-    publish_delta(out, handoff, read_json(previous_handoff) if previous_handoff else None)
+    previous = None
+    if previous_handoff:
+        try:
+            previous = read_json(previous_handoff)
+        except (ValueError, OSError):
+            # Reject the optional baseline and let CHOA emit the full inventory.
+            # Do not suppress errors from the current input or audit.
+            previous = {"invalid_optional_baseline": True}
+    publish_delta(out, handoff, previous)
     publish_queue(out, coordination, handoff)
     if not errors:
         publish_manifest(out, targets, report["source_commit"])

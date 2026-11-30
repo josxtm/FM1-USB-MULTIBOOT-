@@ -1,6 +1,34 @@
 # PROTOCOLO AUTO-RESOLVED
 
-**Guion maestro · versión 1.2 · 30 de noviembre de 2026.** Este hilo mantiene el protocolo del ecosistema MWAVE-FM1. El guion vigente vive en `docs/fm1-practice`, en este archivo. FM1 AUTO-RESOLVE GOD MODE v1.0 es su nombre histórico. Las reglas de producto, la autoridad sobre cada módulo y el contrato de evidencias siguen en sus respectivos documentos. [Responsabilidades](MODULE-RESPONSIBILITIES.md) · [Contrato](CONTRACT.md) · [Relevo original](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/572584aa445b3f6189a48209c13a38a46170379c/dashboard/data/PROTOCLO-SUTO-RRDOLVED.md)
+**Guion maestro · versión 1.3 · 1 de diciembre de 2026.** Este hilo mantiene el protocolo del ecosistema MWAVE-FM1. El guion vigente vive en `docs/fm1-practice`, en este archivo. FM1 AUTO-RESOLVE GOD MODE v1.0 es su nombre histórico. Las reglas de producto, la autoridad sobre cada módulo y el contrato de evidencias siguen en sus respectivos documentos. [Responsabilidades](MODULE-RESPONSIBILITIES.md) · [Contrato](CONTRACT.md) · [Relevo original](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/572584aa445b3f6189a48209c13a38a46170379c/dashboard/data/PROTOCLO-SUTO-RRDOLVED.md)
+
+## Principio de autonomía interna (v1.3)
+
+AUTO-RESOLVED es el procedimiento operativo propio de cada nodo, no un nodo, una capa de ejecución, un servicio adicional ni una autorización central. CHOA mantiene la auditoría; CHOCOR mantiene la coordinación; la base central conserva conocimiento y evidencias; Agenda supervisa. El buzón y el observador v1.2 solo intercambian y comprueban pruebas de las actuaciones que cada nodo realiza. El plan habitual sigue siendo ejecutable sin orden externa, aprobación general de CHOCOR ni tráfico de paquetes. No se crea una nueva automatización.
+
+### Ciclo resolutivo local obligatorio
+
+1. Recuperar: leer estado propio, revisión, último efecto, PR y evidencia; no repetir lo ya validado. Si el historial es incompleto, buscar su referencia antes de ejecutar.
+2. Analizar y priorizar: combinar el plan local con las órdenes admisibles, dependencias, errores actuales y trabajo pendiente. Elegir la actuación ejecutable de mayor impacto dentro del alcance propio. No iniciar una segunda implementación concurrente del mismo cambio.
+3. Resolver: intentar una vía concreta; ante error clasificarlo (transitorio, dato ausente, dependencia, permiso, incompatibilidad, validación fallida o riesgo). Usar como máximo un reintento seguro de una lectura transitoria o una alternativa documentada por bloqueo en ese ciclo, solo si hay evidencia nueva o vía distinta; no repetir una escritura ambigua ni ampliar permisos. Detener un efecto que no se pueda validar.
+4. Cooperar: reutilizar primero evidencia existente; solicitar a CHOCOR exclusivamente dependencias reales o información externa, sin duplicar solicitudes. No esperar al coordinador para trabajo propio que no lo requiera.
+5. Continuar: si el impedimento persiste, conservar el bloqueo con causa, evidencia y condición de reintento, y pasar a una tarea independiente de su propio plan. Si no hay ninguna admisible, informar bloqueo real sin fabricar trabajo. No repetir automáticamente una alternativa fallida sin cambio de condiciones.
+6. Validar y registrar: ejecutar comprobaciones adecuadas al resultado; distinguir cambios de código, CI, pruebas funcionales y físicas. Registrar en el informe/estado habitual qué se intentó, alternativa, evidencia, resultado, bloqueo restante y próximo paso. Conservar acuses y paquetes por ID, sin añadir telemetría de tráfico inexistente. No exigir escrituras de estado nuevas a procesos que solo producen artefactos.
+
+### Adaptación a los nodos existentes
+
+| Nodo | Decisión local y alternativa | Evidencia propia |
+|---|---|---|
+| PRACTICE | Si falta el maestro privado o el índice es conflictivo, no reconstruir una versión falsa; recuperar la fuente autorizada o preparar otro ejercicio verificable separado. No regenerar por índice idéntico sin otro cambio. | ZIP privado, manifiesto, pruebas offline y estado propio. |
+| ANALIZER | Si no se puede validar un transporte físico, conservar RX ONLY y avanzar con capturas autorizadas, fixtures, parser, persistencia o contrato documental. Si CI falta, no fusionar como validado. | PR, resultados de pruebas, captura y estado propio; no certificar compatibilidad física por documentación. |
+| Knowledge Radar (Radar + Knowledge) | Buscar fuentes existentes y contrastar revisiones; si una fuente falla, usar otra fuente primaria o evidencia fijada; si no es suficiente, registrar pendiente y pasar a otro candidato. Mantener el límite diario del Hub. | Lotes inmutables, fuentes y estado propio. |
+| CHOA | Rechazar una línea base opcional ilegible o inválida y continuar auditoría completa; errores de datos actuales siguen siendo errores. | Informe completo y delta con motivo explícito de fallback. |
+| CHOCOR | Mantener bloqueos y dependencias; exponer candidato independiente por responsable sin aceptar ni cerrar tareas automáticamente. | Cola de revisión y registros de coordinación. |
+| Base central | Validar antes de publicar, conservar bytes anteriores ante fallo de escritura; sustituir archivos locales atómicamente, verificar ZIP antes de reemplazarlo. No afirmar atomicidad de todo el conjunto ni escritura concurrente multiarchivo. | Índices, informes, huellas y ZIP verificado. |
+| Emulator / QA | Reusar resultados históricos compatibles; reintentar una vez únicamente lectura HTTP 502/504 sin acciones de panel; aislar errores de navegador por firmware, no repetir acción de efecto incierto y seguir con otros candidatos. | Matriz y resultados con intentos, sin certificación musical/física. |
+| Agenda | Resolver únicamente problemas de observación: intentar fuente verificable alternativa, conservar estado desconocido si falta evidencia y continuar con otras incidencias; no ejecutar trabajo de producto ni emitir órdenes. | Informe de excepciones y estado propio, sin modificar visor en este despliegue. |
+
+WIFI y SCREEN permanecen pausados; Manager, Zero W y Multiboot aplazados. No activar ni programar nuevos ciclos. Adaptar cuando exista autorización de reanudación. Los roles Radar/Knowledge y CHOA/CHOCOR no se duplican como nuevos productos o agentes.
 
 ## Guion de cada ciclo
 

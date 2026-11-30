@@ -1,5 +1,6 @@
 import unittest
-from emulator_qa import safe_url,select,plan_fingerprint,resume_plan
+from emulator_qa import safe_url,select,plan_fingerprint,resume_plan,probe_resilient,BrowserError
+from unittest.mock import AsyncMock, patch
 class SelectionTests(unittest.TestCase):
     def test_urls(self):
         self.assertTrue(safe_url("https://example.org/emu/"))
@@ -46,5 +47,45 @@ class ResumeTests(unittest.TestCase):
                 resume_plan([self.row],[self.row],previous,self.plan)
     def test_no_resume_fresh_plan(self):
         self.assertEqual(resume_plan([self.row],[self.row],None,self.plan),({},[self.row]))
+
+class LocalProbeRecoveryTests(unittest.IsolatedAsyncioTestCase):
+    def setUp(self):
+        self.row={"key":"a","name":"AMB-1","version":"1","play":"https://example.org/a"}
+        self.error={"status":"HTTP_ERROR","http":502,"startup":"NOT_EXECUTED",
+                    "controls":"NOT_EXECUTED","errors":[]}
+        self.good={"status":"PAGE_LOADED_ONLY","http":200,"startup":"NOT_EXECUTED",
+                   "controls":"NOT_EXECUTED","errors":[]}
+
+    async def test_transient_read_retry_once(self):
+        with patch("emulator_qa.probe", new_callable=AsyncMock) as probe:
+            probe.side_effect=[dict(self.error),dict(self.good)]
+            result=await probe_resilient(None,self.row,None,25000)
+            self.assertEqual(probe.await_count,2)
+            self.assertEqual(result["status"],"PAGE_LOADED_ONLY")
+            self.assertEqual([x["status"] for x in result["attempts"]],
+                             ["HTTP_ERROR","PAGE_LOADED_ONLY"])
+
+    async def test_permanent_or_rate_limit_not_retried(self):
+        for code in (403,404,429):
+            with patch("emulator_qa.probe", new_callable=AsyncMock) as probe:
+                probe.return_value=dict(self.error,http=code)
+                result=await probe_resilient(None,self.row,None,25000)
+                self.assertEqual(probe.await_count,1)
+                self.assertEqual(result["http"],code)
+
+    async def test_unknown_action_point_does_not_repeat(self):
+        with patch("emulator_qa.probe", new_callable=AsyncMock) as probe:
+            probe.side_effect=BrowserError("context failure")
+            result=await probe_resilient(None,self.row,None,25000)
+            self.assertEqual(probe.await_count,1)
+            self.assertEqual(result["controls"],"NOT_CONFIRMED")
+            self.assertEqual(result["physical"],"NOT_EXECUTED")
+
+    async def test_second_failure_stops(self):
+        with patch("emulator_qa.probe", new_callable=AsyncMock) as probe:
+            probe.side_effect=[dict(self.error),dict(self.error)]
+            result=await probe_resilient(None,self.row,None,25000)
+            self.assertEqual(probe.await_count,2)
+            self.assertEqual(len(result["attempts"]),2)
 
 if __name__=="__main__": unittest.main()
