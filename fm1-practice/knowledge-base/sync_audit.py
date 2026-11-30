@@ -16,6 +16,7 @@ from cho.handoff import build_handoff, publish_handoff
 from cho.delta import publish_delta
 from cho.task_queue import publish_queue
 from cho.index_fingerprints import publish_manifest
+from cho.source_inventory import publish_inventory
 from cho.integrations import integrated_claims, verify_integrations
 from cho.reporter import project_state, write_json, write_markdown
 from cho.router import SECTIONS, app_index, destinations
@@ -164,6 +165,7 @@ def audit(out_dir, branch_refs=None, version=None, validate_only=False, previous
     publish_queue(out, coordination, handoff)
     if not errors:
         publish_manifest(out, targets, report["source_commit"])
+        publish_inventory(out, diagnostics["inputs"], report["source_commit"])
     columns = ["all", *targets, "unassigned"]
     lines = ["# Informe de sincronización FM1", "", f"Estado **{report['status']}**", "",
              f"Commit de origen `{report['source_commit']}` · Inventario `{projects['main_commit']}`", "",
