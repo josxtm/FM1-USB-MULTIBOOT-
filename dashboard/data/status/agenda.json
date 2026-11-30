@@ -5,30 +5,32 @@
   "module": "ecosistema",
   "status": "in_progress",
   "stage": "Seguimiento de excepciones",
-  "updated_at": "2026-11-30T06:38:56Z",
+  "updated_at": "2026-11-30T12:38:24Z",
   "last_order_summary": "Contrastar el inventario vigente con los estados publicados y revisar cambios de dependencias.",
-  "summary": "PRACTICE necesita contrastar contenidos con el índice nuevo de Knowledge Synchronizer. WIFI queda en pausa hasta autorización expresa. ANALIZER tiene compilaciones documentales satisfactorias con emuladores omitidos y sigue pendiente de verificar la persistencia y el consumo en SCREEN.",
+  "summary": "PRACTICE RC16 supera controles estáticos y su prueba de navegación queda bloqueada por la política de Chromium. ANALIZER valida en CI el índice documental real y el código Android; quedan pendientes la persistencia y el consumo en SCREEN. WIFI sigue en pausa.",
   "evidence": [
-    "PROJECTS.json y STATUS.md: cambio de inventario y dependencia documentada ANALIZER → SCREEN.",
+    "PROJECTS.json y STATUS.md: inventario vigente y dependencia documentada ANALIZER → SCREEN.",
     "Listado del panel: sin estado propio para screen, multiboot, manager, zero, cho, knowledge, emulator-qa.",
     "Seguimiento previo: fallo visual en emuladores de SCREEN y conflictos CHOA con dependencia display.screen pendientes de evidencia de cierre.",
-    "Software: CI de ANALIZER 46328717290 satisfactorio para 11575516cde4b0da78bf60245fc00b0dbe266f49; índice real, restauración Android e integración con SCREEN pendientes.",
     "Software: auditoría de metadatos 46329770569 satisfactoria en el commit de fusión de PR #62; el estado de Knowledge Radar señala PR #68 como solicitud de refresco, con matriz posterior pendiente.",
-    "Estado publicado analyzer: in_progress; 2026-11-30T06:17:53.304Z; blob 53878f997b64a7794832589cfe9bd09543732529.",
-    "Estado publicado knowledge-radar: in_progress; 2026-11-30T00:35:00Z; blob 59abfa750e5a9c484c3ad15f3047fdc6f8bc7343.",
-    "Estado publicado practice: needs_work; 2026-11-30T03:55:23Z; blob 2d205e46854191d04553b7cc65f05f7a41d71954.",
-    "Estado publicado wifi: waiting; 2026-11-30T04:03:50.558Z; blob 24d9ccf759219c4c7b98ceb2408c72b521f8036d.",
     "Documentación: PRACTICE declara que el índice recuperado no añade identidades de tutoriales; comparación de contenidos pendiente.",
     "Software: run 46349489815 satisfactorio y artefacto 15345900962 disponible; contenido sin verificar. Auditoría de metadatos 46349495427 satisfactoria.",
     "Software: builds 46345792720 y 46345787154 satisfactorios; ambos jobs emulator omitidos.",
     "GitHub: PR #68 abierta; la matriz posterior al refresco sigue pendiente de verificación.",
-    "Coordinación: WIFI publica pausa por orden del usuario. PR #52 queda como incidencia previa en pausa."
+    "Coordinación: WIFI publica pausa por orden del usuario. PR #52 queda como incidencia previa en pausa.",
+    "Estado publicado analyzer: in_progress; 2026-11-30T08:23:45.504Z; blob 94ee8f06cdae983fe4454dd9dcfe53d85c7dc249.",
+    "Estado publicado knowledge-radar: in_progress; 2026-11-30T00:35:00Z; blob 59abfa750e5a9c484c3ad15f3047fdc6f8bc7343.",
+    "Estado publicado practice: needs_work; 2026-11-30T10:02:36.229Z; blob 811c031af8e905b9768f28a0d8c3fc9ec753b8ef.",
+    "Estado publicado wifi: waiting; 2026-11-30T04:03:50.558Z; blob 24d9ccf759219c4c7b98ceb2408c72b521f8036d.",
+    "Software, QA estática declarada en PRACTICE: CRC, SHA-256 del manifiesto y sintaxis JS principal correctos; Chromium devolvió ERR_BLOCKED_BY_ADMINISTRATOR.",
+    "Software, pasos de Actions 46345792720: Validate real documentary index y Validate core and Android source satisfactorios; ensamblado de APK y emulador omitidos."
   ],
   "blockers": [
     "PRACTICE: el índice recuperado no aporta identidades nuevas y falta contrastar el índice más reciente y su contenido.",
-    "WIFI: pausa por orden del usuario hasta autorización expresa."
+    "WIFI: pausa por orden del usuario hasta autorización expresa.",
+    "PRACTICE: la política de Chromium bloqueó la prueba de navegación local (ERR_BLOCKED_BY_ADMINISTRATOR)."
   ],
-  "next_step": "PRACTICE: recuperar el índice del artefacto 15345900962 y contrastar contenidos. ANALIZER: verificar persistencia Android y consumo en SCREEN. Radar: verificar la matriz cuando se integre PR #68. WIFI: esperar autorización expresa.",
+  "next_step": "PRACTICE: probar la navegación offline en un navegador autorizado y contrastar el índice más reciente. ANALIZER: probar importación y restauración Android con el índice real y verificar el consumo en SCREEN. Radar: verificar matriz tras PR #68. WIFI: esperar autorización expresa.",
   "links": [
     {
       "label": "Inventario",
@@ -89,6 +91,10 @@
     {
       "label": "CI documental reciente de ANALIZER",
       "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46345792720"
+    },
+    {
+      "label": "Informe de pruebas ANALIZER",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/commit/205713250e4248d7d667a3541d15ea69f44c6acd"
     }
   ],
   "progress": {
