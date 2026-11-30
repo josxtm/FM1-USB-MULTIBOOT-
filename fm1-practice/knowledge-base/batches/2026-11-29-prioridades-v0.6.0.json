@@ -1,0 +1,129 @@
+{
+  "schema": 1,
+  "version": "0.6.0",
+  "date": "2026-11-29",
+  "quality": "research",
+  "limitations": "Lectura selectiva de cuatro manuales/README primarios, no traducción íntegra ni ejecución física. Tres coincidencias de repositorio en el catálogo; Lowtide se conserva como externo hasta comprobar identidad.",
+  "tutorials": {
+    "Sillage": {
+      "ver": "3.0.0 (manual V3; identidad beta 1)",
+      "typ": "Manual de referencia del autor · FR · lectura selectiva",
+      "src": "https://github.com/lelacnoir-lab/Sillage/blob/main/Manuel-de-reference.md",
+      "summary": "Groovebox de ocho pistas, secuencias de hasta 64 pasos y evolución melódica temporal. Los cambios EVOLVE permiten improvisar sin reescribir el motivo original.",
+      "goal": "Crear una variación melódica reversible para un directo de melodic techno.",
+      "steps": [
+        "En un proyecto de prueba, elige una pista melódica con ALGORITHM y un sonido desde HOME mediante PRESETS.",
+        "En SEQ → PATTERN ajusta K1 a 16 pasos; graba una frase breve con REC y escucha con PLAY.",
+        "En SEL → SCALE elige una escala menor. En SEQ → EVOLVE aumenta gradualmente K1 y compara con la frase original.",
+        "Prueba K3 en +1 y K4 para modificar la duración de las nuevas notas; escucha el contraste durante cuatro vueltas.",
+        "Pulsa OCT− en EVOLVE para restaurar solo la pista y comprueba que se conserva el motivo inicial."
+      ],
+      "result": "Variación temporal de un motivo sin destruir las notas originales.",
+      "warning": "EVOLVE no se guarda con el proyecto. OCT+ en EVOLVE restablece todas las pistas. No usar el emulador como medida de CPU real.",
+      "source_blob_sha": "36bb8b42f7dad913a3779b66f613693546e983f8",
+      "extra": [
+        [
+          "Demostración",
+          "https://lelacnoir-lab.github.io/Sillage/demo.html"
+        ]
+      ]
+    },
+    "Sill": {
+      "ver": "1.0.4",
+      "typ": "Manual del autor · EN · lectura selectiva",
+      "src": "https://github.com/delirioux/sill/blob/main/docs/MANUAL.md",
+      "summary": "Generador de eurodance con cuatro partes: acordes, bajo, motivo y batería/coro. Es apropiado para practicar estructura musical y transiciones más que edición de notas individuales.",
+      "goal": "Transformar una base piano house mediante filtros, dinámica y ruptura.",
+      "steps": [
+        "En un proyecto de prueba gira PRESETS hasta PIANOHOUSE y pulsa PLAY; observa el cambio de secciones.",
+        "Desde HOME prueba LIFT con K1 y PUMP con K2, primero por separado. Escucha cómo se distingue la apertura tímbrica de la modulación de nivel.",
+        "Ajusta ENERGY con K4 para comparar una textura ligera y una densa. Mantén el volumen de escucha moderado.",
+        "Pulsa brevemente REC durante una sección llena y cuenta el retorno al estribillo: tres compases reducidos y uno de redoble.",
+        "En GLO → MIX reajusta el balance de las cuatro partes y detén la reproducción con PLAY."
+      ],
+      "result": "Una interpretación house con contraste dinámico y una ruptura sincronizada.",
+      "warning": "REC aquí dispara BREAK, no graba notas. SEQ transpone la canción. Los ajustes se guardan automáticamente al detener; ensayar en un estado desechable y conservar copia de seguridad.",
+      "source_blob_sha": "3625da6290025f910e20e267b685aec9e19db0a8",
+      "extra": [
+        [
+          "Emulador",
+          "https://delirioux.github.io/sill/try/"
+        ]
+      ]
+    },
+    "SY1": {
+      "ver": "1.0.0",
+      "typ": "Manual y README del autor · EN · lectura selectiva",
+      "src": "https://fenderberg.github.io/fm1-sy1/manual/",
+      "summary": "Sintetizador compatible con patches Synth1, con modos de una, dos o cuatro partes. Incluye biblioteca de fábrica y edición de parámetros desde el dispositivo.",
+      "goal": "Diseñar un bajo y una capa armónica para producción electrónica sin alterar presets de fábrica.",
+      "steps": [
+        "En el emulador selecciona un bajo de FACTORY con ALGORITHM y PRESETS.",
+        "Pulsa SEL para localizar el filtro y modifica sus valores mediante los mandos indicados en pantalla; vuelve a BASE si utilizas la variación de HOME.",
+        "En GLO → MODE elige Bitimbral y en GLO → PART selecciona otra parte; elige un pad de contraste.",
+        "Usa GLO → MIDI CHANNELS para asignar canales distintos si lo controlas desde un secuenciador externo. Reproduce una frase de bajo y acordes separados.",
+        "Consulta GLO → DIAGNOSTIC para comprobar actividad y límites de voz; pulsa PLAY para liberar todas las notas."
+      ],
+      "result": "Dos partes de timbre contrastado para secuenciación externa.",
+      "warning": "No se requiere instalar ni sincronizar bancos para este ejercicio. SAVE escribe una copia de usuario. Los datos de otro firmware pueden ser sobrescritos al instalar SY1; no hacerlo para esta práctica.",
+      "source_blob_sha": "96b432f8f8a9af61d747c99bbf0ac5244b763fda",
+      "extra": [
+        [
+          "Repositorio",
+          "https://github.com/fenderberg/fm1-sy1"
+        ],
+        [
+          "Emulador",
+          "https://fenderberg.github.io/fm1-sy1/emu/"
+        ]
+      ]
+    },
+    "Lowtide": {
+      "ver": "2.8.5 (guía); README indica 2.8",
+      "typ": "Guía y README del autor · EN · lectura selectiva",
+      "src": "https://github.com/Cosmo-K-444/lowtide-fm1/blob/main/GUIDE.md",
+      "summary": "Derivado de SLOOP con asignación MIDI flexible y edición detallada de notas por pasos. Útil para controlar varios parámetros desde un controlador externo.",
+      "goal": "Editar una línea de bajo y asignar un mando MIDI para una actuación.",
+      "steps": [
+        "Con una pista melódica de prueba seleccionada, abre SEQ → NOTES.",
+        "Utiliza KNOB 1 para seleccionar una nota, KNOB 2 para ajustar altura y KNOB 3 para modificar duración. Compara dos duraciones manteniendo el mismo motivo.",
+        "En una nota elegida, mantén OCT+ para consultar las opciones por paso; prueba NUDGE en la copia de prueba.",
+        "Para asignar un controlador MIDI ya conectado, mantén GLO y pulsa F#3; acciona el mando del FM1 que deseas asignar y después el control externo.",
+        "Comprueba el mensaje de confirmación y el efecto del mando; escucha la variación sin cambiar otros parámetros."
+      ],
+      "result": "Una secuencia ajustada y una asignación MIDI comprobable sin modificar firmware.",
+      "warning": "El modo de aprendizaje realiza una asignación y sale; usar una configuración respaldada. No actualizar ni instalar para esta práctica. Lowtide no aparece con coincidencia de repositorio en la instantánea de 499.",
+      "source_blob_sha": "c1bf14006ee8aad55ac0b78471d1717a1b00d4e2",
+      "extra": [
+        [
+          "Repositorio",
+          "https://github.com/Cosmo-K-444/lowtide-fm1"
+        ]
+      ]
+    }
+  },
+  "catalogue": [
+    {
+      "name": "Sillage",
+      "version": "3.0.0",
+      "kind": "Groovebox",
+      "status": "Tutorial",
+      "url": "https://github.com/lelacnoir-lab/Sillage/blob/main/Manuel-de-reference.md"
+    },
+    {
+      "name": "Sill",
+      "version": "1.0.4",
+      "kind": "Groovebox",
+      "status": "Tutorial",
+      "url": "https://github.com/delirioux/sill/blob/main/docs/MANUAL.md"
+    },
+    {
+      "name": "SY1",
+      "version": "1.0.0",
+      "kind": "Sintetizador",
+      "status": "Tutorial",
+      "url": "https://fenderberg.github.io/fm1-sy1/manual/"
+    }
+  ],
+  "extra_leads": []
+}

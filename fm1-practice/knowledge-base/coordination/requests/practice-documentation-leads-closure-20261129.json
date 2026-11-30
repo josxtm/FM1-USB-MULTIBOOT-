@@ -1,0 +1,18 @@
+{
+  "request_id": "practice-documentation-leads-closure-20261129",
+  "origin_project": "practice",
+  "destination_project": "knowledge-radar",
+  "module": "documentation.leads",
+  "objective": "Resolver referencias documentales conflictivas y comprobar cobertura de los 15 manuales prioritarios de PRACTICE.",
+  "priority": "high",
+  "status": "pending",
+  "created_at": "2026-11-29T10:30:00Z",
+  "dependencies": [],
+  "related_batches": [],
+  "related_pull_requests": [],
+  "acceptance_criteria": [
+    "Distinguir enlace localizado, documentación consultada y prueba física.",
+    "Revisar Felucca, Skiff, Sloop, Nachtfahrt, Nachtbar, AMB-1, CTL-1, LOOM-8, JIANT FM, X0X, Melodee, Ghoulbox, Baud Girl VA, Hybrid Piano y M-VAVE original.",
+    "Publicar fuentes, versiones, limitaciones y lote trazable sin duplicar contenido."
+  ]
+}

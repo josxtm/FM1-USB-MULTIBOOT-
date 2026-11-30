@@ -1,0 +1,20 @@
+{
+  "request_id": "screen-wifi-evidence-20261129",
+  "origin_project": "screen",
+  "destination_project": "analyzer",
+  "module": "connectivity.wifi",
+  "objective": "Localizar evidencia reutilizable para evaluar un transporte inalámbrico opcional en SCREEN.",
+  "priority": "normal",
+  "status": "pending",
+  "created_at": "2026-11-29T05:00:00Z",
+  "dependencies": [],
+  "related_batches": [
+    "2026-11-29-connectivity-wifi-v0.1.0.json"
+  ],
+  "related_pull_requests": [
+    "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/40"
+  ],
+  "acceptance_criteria": [
+    "Identificar el lote original y distinguir documentación, código, hipótesis y evidencia física por procedencia."
+  ]
+}

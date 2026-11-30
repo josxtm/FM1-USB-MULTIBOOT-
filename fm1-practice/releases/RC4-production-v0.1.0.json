@@ -1,0 +1,20 @@
+{
+  "version": "RC4-production-v0.1.0",
+  "kind": "standalone supplement, not master",
+  "html": {
+    "path": "fm1-practice/production/v0.1.0/FM1-PRACTICE-RC4-Produccion-v0.1.0.html",
+    "bytes": 9016,
+    "sha256": "fdc2c12aa7b6885693a52f184ef18f7ba91e5710cb79672373aca6dda74e0c32",
+    "git_blob": "83b6828944027e308537c97f75da8825dba8be30"
+  },
+  "zip": {
+    "name": "FM1-PRACTICE-RC4-Produccion-v0.1.0.zip",
+    "bytes": 4257,
+    "sha256": "ca8009a062eb428da70085ac2487d2a16a637de334e67cacd94ec8b46e019e2b",
+    "crc_verified": true,
+    "html_identical": true,
+    "stored_in_git": false
+  },
+  "master_rc2": "not recovered",
+  "physical_test": false
+}

@@ -1,0 +1,18 @@
+{
+  "version": "1.0.0-FINAL",
+  "status": "acceptance candidate",
+  "base": "RC6",
+  "archive": {
+    "bytes": 80744814,
+    "sha256": "81b33ed24103ca0340cb392bc928355887eca8ad44b31677467a5858ff75ccdb",
+    "files": 313,
+    "preserved": 309,
+    "crc_verified": true
+  },
+  "pending": [
+    "Android physical acceptance",
+    "acoustic validation",
+    "full private backup"
+  ],
+  "storage": "manifest only"
+}

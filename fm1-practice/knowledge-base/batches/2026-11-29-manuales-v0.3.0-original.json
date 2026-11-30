@@ -1,0 +1,1184 @@
+{
+  "tutorials": {
+    "1971": {
+      "src": "https://github.com/synthi/fm1-1971",
+      "typ": "README del autor · EN · secciones consultadas",
+      "ver": "Rama documentada; versión exacta sin fijar",
+      "summary": "Derivado de Melodee 1.3.5 con cuatro pistas, navegación Stage y grabación de patrones.",
+      "goal": "Crear una pieza ambiental en capas con patrones y efectos.",
+      "steps": [
+        "En Stage selecciona T1 mediante ALGORITHM y un timbre sostenido con PRESETS.",
+        "Arma REC y reproduce o toca la primera nota para iniciar una toma. Graba una base armónica breve.",
+        "En T2 añade una frase corta; en otra pista deja espacio para respuestas. Mantén las notas largas separadas en el registro.",
+        "En FX gira SELECT para escoger un inserto; ajusta MIX para dar profundidad sin tapar el motivo principal.",
+        "En SEQ explora PATTERNS y cambia a otro patrón con la combinación SEQ y una de las ocho primeras blancas. Escucha el cambio al terminar su ciclo."
+      ],
+      "result": "Capas ambientales que pueden alternarse sin perder su identidad armónica.",
+      "warning": "El guardado automático puede escribir sobre el proyecto activo tras unos segundos parado. Trabaja en una copia. No asumir funciones idénticas a Melodee actual.",
+      "extra": []
+    },
+    "Skiff": {
+      "src": "https://illuminus5.github.io/skiff/learn/",
+      "typ": "Manual del autor · EN",
+      "ver": "2.7.x (documentación web)",
+      "summary": "Groovebox de seis pistas con catorce motores de síntesis y percusión. Cada pista dispone de patrón y sonido; el arreglo utiliza listas de patrones y escenas. HOME mantenido actúa como SHIFT.",
+      "goal": "Crear un patrón de techno de cuatro compases y una transición.",
+      "steps": [
+        "En el emulador o en un proyecto de prueba, selecciona una pista de percusión con ALGORITHM. Usa SEQ para entrar en el secuenciador.",
+        "Programa un bombo en 1, 5, 9 y 13 del primer compás; pulsa PLAY y comprueba el pulso. Añade un sonido de charles en los contratiempos.",
+        "Selecciona otra pista mediante ALGORITHM; cambia el sonido con PRESETS. Graba una frase corta de bajo con REC.",
+        "En una pista de síntesis, mantén EDIT para elegir un motor. Compara ANALOG y FM6 con la misma frase.",
+        "En la rejilla, mantén un paso y gira un mando para experimentar con un bloqueo de parámetro. Escucha qué cambia únicamente en ese paso.",
+        "Prueba PERFORM y crea un contraste entre la base y una escena con una pista silenciada. Consulta el capítulo de escenas antes de guardar el proyecto."
+      ],
+      "result": "Un bucle con bombo, bajo y variación de filtro que puedes desarrollar en un directo.",
+      "warning": "SHIFT + SAVE captura la toma reciente; no confundirlo con el guardado de un sonido. El editor ofrece copia de seguridad.",
+      "extra": [
+        [
+          "Repositorio y releases",
+          "https://github.com/illuminus5/skiff"
+        ]
+      ]
+    },
+    "SLOOP": {
+      "src": "https://github.com/isod89/sloop-fm1/blob/main/GUIDE.md",
+      "typ": "Manual del autor · EN",
+      "ver": "2.7.1 (chuleta); guía viva",
+      "summary": "Cuatro pistas: tres de sintetizador y una de batería. ALGORITHM selecciona la pista; HOME retorna a TRACKS. SELECT modifica el tempo en esa pantalla. Las secciones A–D permiten organizar variaciones.",
+      "goal": "Montar una base minimal a 125 BPM (propuesta didáctica).",
+      "steps": [
+        "Pulsa HOME y ajusta el tempo con SELECT. Selecciona la pista 4 con ALGORITHM y escucha el kit con las teclas.",
+        "Activa PLAY; usa REC para introducir una base repetitiva. Si está parado, REC arma la grabación hasta la primera nota.",
+        "Cambia a la pista 1 y elige un preset de bajo con PRESETS. Graba una figura de dos o tres notas.",
+        "Abre ENV y reduce la duración percibida del bajo con DECAY y RELEASE. Ajusta el nivel en TRACKS mediante KNOB 2.",
+        "Para un patrón alternativo, mantén SAVE y utiliza una de las teclas blancas 5–8 para almacenar una sección. Las blancas 1–4 recuperan A–D en esa capa.",
+        "Alterna las dos secciones durante la reproducción y comprueba el cambio al compás siguiente."
+      ],
+      "result": "Dos secciones compatibles para alternar sin perder el pulso.",
+      "warning": "REC mantenido puede borrar la pista; evita esa acción si contiene material importante. Las combinaciones corresponden a la chuleta 2.7.1.",
+      "extra": [
+        [
+          "Mapa de controles",
+          "https://thefirmwarehub.com/cs/sloop/"
+        ],
+        [
+          "Editor",
+          "https://isod89.github.io/sloop-fm1/webapp/editor/"
+        ]
+      ]
+    },
+    "JIANT FM": {
+      "src": "https://juanjiant-bit.github.io/JIANT/docs/guide/manual.es.html",
+      "typ": "Manual del autor · ES",
+      "ver": "V10.8.48",
+      "summary": "Estación de seis pistas con motores de sonido, secuenciación, escenas y edición de proyectos. El manual castellano es referencia directa para SAVE, las capas, MIDI y el editor.",
+      "goal": "Construir un proyecto de directo con una escena de contraste y conservarlo.",
+      "steps": [
+        "Abre el emulador del autor y localiza el mapa interactivo. Identifica las pistas, el transporte y el acceso a las páginas de sonido.",
+        "Elige una pista para el bombo y otra para el bajo; introduce una frase breve siguiendo la sección de secuenciación del manual.",
+        "Construye una segunda variación reduciendo la densidad de percusión o cambiando una textura.",
+        "Abre la familia SAVE y diferencia TOOLS, PROJECT y SOUND: guardar una sección del proyecto no equivale a guardar un timbre.",
+        "Consulta la función SCENE para ensayar el disparo conjunto. Graba una prueba y compara ambos estados.",
+        "Exporta una copia completa con el editor antes de cambiar de firmware."
+      ],
+      "result": "Una base de varias pistas, dos estados musicales y copia de seguridad identificada.",
+      "warning": "Los menús evolucionan entre versiones. Se conserva el español original del autor mediante enlace, no se sustituye por una traducción innecesaria.",
+      "extra": [
+        [
+          "Manual interactivo",
+          "https://juanjiant-bit.github.io/JIANT/manual/"
+        ],
+        [
+          "Emulador",
+          "https://juanjiant-bit.github.io/JIANT/emu/"
+        ]
+      ]
+    },
+    "Felucca": {
+      "src": "https://github.com/hugelton/Felucca/wiki",
+      "typ": "Wiki del autor · EN",
+      "ver": "Guía práctica contrastada: 1.6.1",
+      "summary": "Sintetizador de cuatro pistas y múltiples motores. Una pulsación abre una familia de páginas; mantener un botón suele activar una capa. ALGORITHM selecciona pista y PRESETS cambia timbre.",
+      "goal": "Aprender a diseñar un bajo y una textura en pistas independientes.",
+      "steps": [
+        "Selecciona T1 y prueba varios sonidos con PRESETS. Mantén EDIT y selecciona ANALOG en el mapa de motores.",
+        "Toca una nota repetida. Cambia los parámetros del motor en EDIT, uno por uno, para reconocer su efecto.",
+        "Pasa a T2 y prueba FM6; utiliza una frase diferente para distinguir las capas.",
+        "Usa SEQ para examinar la rejilla y los detalles de cada paso. Crea una variación con probabilidad en DETAIL.",
+        "Mantén FX para probar efectos momentáneos; deja que el eco termine antes de añadir otro.",
+        "Con reproducción parada, abre SAVE → USER y guarda el timbre en una posición libre. Revisa PROJECT para conservar la composición."
+      ],
+      "result": "Dos pistas diferenciadas y un sonido de usuario guardado.",
+      "warning": "La navegación aquí se contrastó con la guía 1.6.1, no con todas las revisiones de la rama 1.8.",
+      "extra": [
+        [
+          "Guía de iniciación",
+          "https://fuleo.github.io/fm1-guide/felucca.html"
+        ]
+      ]
+    },
+    "AMB-1": {
+      "src": "https://charlesvestal.github.io/fm1-amb/manual/",
+      "typ": "Manual del autor · EN",
+      "ver": "Manual web (versión no fijada)",
+      "summary": "Generador ambiental con cuatro capas: pad, campanas, bajo y pulsos. Los ciclos de campanas tienen diferentes longitudes, creando combinaciones que evolucionan sin repetir rápidamente.",
+      "goal": "Crear una atmósfera de ambient de tres minutos sin secuenciar cada nota.",
+      "steps": [
+        "Selecciona una pieza con PRESETS. En HOME observa el acorde y los ciclos que se iluminan.",
+        "Prueba dos modos con ALGORITHM; elige uno que encaje con el carácter buscado.",
+        "Mantén HOME y gira SELECT para ensayar un tempo más lento.",
+        "En Garden modifica EVOLVE y MOTION de forma separada. Espera varios ciclos antes de juzgar cada cambio.",
+        "Accede a Pad con SELECT y compara una textura oscura con una más brillante. Reduce capas que compitan con ella.",
+        "Pulsa SAVE para conservar el resultado si has elegido una pieza de prueba."
+      ],
+      "result": "Una textura armónica que cambia lentamente, con espacio para tocar encima.",
+      "warning": "Mantener SAVE durante más tiempo restaura la receta de la pieza; no es un guardado prolongado.",
+      "extra": [
+        [
+          "Web del autor",
+          "https://charlesvestal.github.io/fm1-amb/"
+        ]
+      ]
+    },
+    "FMini-1": {
+      "src": "https://thefirmwarehub.com/cs/fmini/",
+      "typ": "Chuleta comunitaria · EN",
+      "ver": "Chuleta web; sitio autor anuncia 2.6.7",
+      "summary": "Sintetizador inspirado en Minimoog, con tres osciladores, filtro resonante y envolventes de amplitud y filtro; incorpora arpegiador y un secuenciador breve.",
+      "goal": "Diseñar un bajo monofónico de electrónica.",
+      "steps": [
+        "Elige MOOG BASS mediante PRESETS como punto de partida.",
+        "Pulsa SEL para OSC; compara registros graves y medios de los osciladores. En MIX reduce los que ensucien la nota fundamental.",
+        "En EDIT abre FILT y compara el barrido de CUTOFF con distintos niveles de EMPHASIS.",
+        "Pulsa ENV para la envolvente del filtro y otra vez para la de amplitud. Busca un ataque corto y una caída controlada.",
+        "En SEQ prueba una frase de ocho notas con REC; pulsa PLAY y escucha el resultado.",
+        "Abre SAVE, selecciona una posición de usuario libre y confirma con SAVE."
+      ],
+      "result": "Un bajo con carácter analógico, preparado para repetir y variar en tiempo real.",
+      "warning": "El primer ingreso de nota en REC sustituye la toma anterior. Los nombres de preset se verificaron en el sitio del autor; la chuleta no es un manual completo.",
+      "extra": [
+        [
+          "Web del autor",
+          "https://ruppert.github.io/fmini-1/"
+        ]
+      ]
+    },
+    "Melodee": {
+      "src": "https://keremimo.github.io/melodee/webapp/manual/",
+      "typ": "Manual del autor · EN",
+      "ver": "1.6.1",
+      "summary": "Cuatro pistas instrumentales y hasta cuatro MIDI externas, con motores Prophet, FM6, CZ-1, SID y Drum, secuenciación y escalas. El editor y el guardado de proyectos son parte importante del flujo.",
+      "goal": "Comparar síntesis FM y analógica con una misma frase.",
+      "steps": [
+        "Crea un proyecto de prueba. Selecciona una pista instrumental y el motor Prophet en la página de motores.",
+        "Escribe una frase de cuatro notas en el secuenciador y repítela.",
+        "En otra pista elige FM6, introduce la misma frase y alterna la escucha de las dos pistas.",
+        "Ensaya una escala distinta en la sección Scales and chords; verifica auditivamente las notas disponibles.",
+        "Añade un ritmo simple con Drum y ajusta la mezcla para que ambas texturas se distingan.",
+        "Exporta el proyecto y los sonidos de usuario mediante el editor antes de experimentar con versiones."
+      ],
+      "result": "Una comparación A/B y una pequeña composición de tres pistas.",
+      "warning": "Los backups nuevos pueden ser incompatibles con versiones anteriores. No se ensayó físicamente la migración.",
+      "extra": []
+    },
+    "X0X": {
+      "src": "https://charlesvestal.github.io/fm1-x0x/manual/",
+      "typ": "Manual del autor · EN",
+      "ver": "Manual web",
+      "summary": "Groovebox con cinco partes: 909, 808, dos líneas 303 y BREAK. Cada parte tiene patrón independiente, automatización y edición por pasos.",
+      "goal": "Crear un groove acid propio y añadir una automatización.",
+      "steps": [
+        "Con ALGORITHM selecciona 909. Elige el bombo con la primera tecla negra y coloca golpes en los pasos blancos 1, 5, 9 y 13.",
+        "Pulsa PLAY. Añade charles a contratiempo y comprueba el ritmo con los dos sonidos solos.",
+        "Selecciona 303A; abre ARP y prueba OCT+ para generar una línea. Conserva una que deje hueco al bombo.",
+        "En EDIT, mueve KNOB 1 para el filtro y KNOB 2 para la resonancia. Limita la resonancia si destaca demasiado.",
+        "Con REC activo graba un barrido de filtro de dos compases. Desactiva REC y verifica que vuelve a reproducirse.",
+        "Para conservarlo, detén PLAY y guarda con SAVE."
+      ],
+      "result": "Patrón acid con una línea de bajo que evoluciona a cada vuelta.",
+      "warning": "ALGORITHM selecciona partes, no un preset global. Trabaja en un patrón de prueba.",
+      "extra": [
+        [
+          "Chuleta",
+          "https://thefirmwarehub.com/cs/x0x/"
+        ]
+      ]
+    },
+    "Clipper": {
+      "src": "https://github.com/isod89/clipper-fm1/blob/main/QUICKSTART.md",
+      "typ": "Inicio rápido del autor · EN",
+      "ver": "1.3",
+      "summary": "Sintetizador de propósito sonoro, no una groovebox de pistas. Dispone de múltiples motores, secuenciador y arpegiador; el editor ofrece generadores de patrones y herramientas de edición.",
+      "goal": "Diseñar un lead y secuenciarlo como instrumento independiente.",
+      "steps": [
+        "Abre un sonido de prueba en el editor y elige HYBRID si está disponible.",
+        "Escucha primero un único oscilador y añade el resto gradualmente; compara la respuesta de los filtros.",
+        "Crea un patrón de ocho pasos en Sequencer; deja silencios entre notas para que respire.",
+        "Prueba una transposición y un acento en el editor. Compara con la frase sin modificar.",
+        "Guarda el timbre y el patrón de forma separada según el editor; exporta una copia de seguridad."
+      ],
+      "result": "Un lead repetible que se puede grabar sobre otra base.",
+      "warning": "No buscar una pista de batería como en SLOOP: la guía 1.3 lo describe como un sintetizador. No se verificó cada función de MULTI.",
+      "extra": [
+        [
+          "Editor",
+          "https://isod89.github.io/clipper-fm1/webapp/editor/"
+        ],
+        [
+          "Chuleta",
+          "https://thefirmwarehub.com/cs/clipper/"
+        ]
+      ]
+    },
+    "Hortator": {
+      "src": "https://deadactive.github.io/hortator/manual/",
+      "typ": "Manual del autor · EN",
+      "ver": "Edición web; versión local 1.0.1",
+      "summary": "Caja de ritmos de ocho pistas con modelos de percusión, probabilidad, ratchets, modulación, generación Grids y efectos. El índice del manual documenta grabación y proyectos.",
+      "goal": "Programar una base de percusión con variación rítmica.",
+      "steps": [
+        "En el emulador abre Quick start y localiza la página de secuenciador. Selecciona un sonido de bombo.",
+        "Introduce cuatro golpes regulares y añade caja en los tiempos 2 y 4 de un compás de 4/4.",
+        "En otra pista crea charles de corcheas; aplica probabilidad a algunos golpes secundarios.",
+        "Utiliza ratchets en un único paso para producir un redoble. Comprueba que no cambie el resto del patrón.",
+        "Explora Grids en una pista libre y compara el patrón generado con tu patrón manual. Guarda un proyecto de prueba siguiendo Projects and tools."
+      ],
+      "result": "Una base de percusión con cambios de densidad controlables.",
+      "warning": "La página del manual carga capítulos dinámicamente; se verificó el índice, no todos los controles físicos. No se asignan atajos que no se hayan comprobado.",
+      "extra": []
+    },
+    "zp12": {
+      "src": "https://thefirmwarehub.com/cs/zp12/",
+      "typ": "Chuleta comunitaria · EN",
+      "ver": "2.5 en catálogo local",
+      "summary": "Sampler de percusión de estética 12 bits con pads, secuencias y edición de muestras. AUTO CORRECT cuantiza la grabación; los bancos contienen variaciones de los sonidos.",
+      "goal": "Producir un beat hip-hop de textura granulada.",
+      "steps": [
+        "Usa el kit de fábrica y empieza con REC y PLAY. Tras la cuenta de entrada, toca bombo y caja en las primeras teclas blancas.",
+        "Detén REC y escucha el loop. Ajusta AUTO CORRECT en SEQ → LOOP a 1/16 si necesitas una rejilla regular.",
+        "Añade charles y un golpe de percusión secundario. Compara el banco A con los sonidos más graves del banco B.",
+        "Durante una toma, modifica TUNE o DECAY en golpes concretos para darles carácter.",
+        "En SEQ → SONG encadena dos loops. Antes de reemplazar una muestra propia, exporta el contenido desde el editor."
+      ],
+      "result": "Dos loops con textura de sampler y articulación diferente.",
+      "warning": "Grabar sobre un pad de muestra puede reemplazarlo. La ruta de grabación de audio por USB depende del host.",
+      "extra": [
+        [
+          "Repositorio",
+          "https://github.com/zvenson/zp12"
+        ]
+      ]
+    },
+    "DUB-1": {
+      "src": "https://sbegueria.github.io/fm1-dub/manual/",
+      "typ": "Manual del autor · EN",
+      "ver": "1.5.0",
+      "summary": "Instrumento generativo de dub con capas de acordes, pulsos, bajo, batería y ruido. Organiza ocho piezas y permite agruparlas en sets transportables.",
+      "goal": "Crear una transición dub techno de baja densidad.",
+      "steps": [
+        "Abre el emulador y elige Basic o Steppers. Escucha primero la combinación de bajo y percusión.",
+        "En la página Chord compara dos voces; mantén el volumen bajo para dejar espacio al eco.",
+        "En la sección del espacio añade profundidad gradualmente y escucha cómo se superponen las colas.",
+        "Explora Arrangement para disminuir y recuperar capas en intervalos regulares.",
+        "En GLO → Set ensaya una transición Mix entre piezas. Guarda y exporta un set de prueba siguiendo Saving."
+      ],
+      "result": "Una transición prolongada, sin saturar la mezcla, que puede formar parte de un set.",
+      "warning": "Cargar un set puede sustituir las piezas actuales. Las operaciones de escritura requieren parar la reproducción.",
+      "extra": [
+        [
+          "Emulador",
+          "https://sbegueria.github.io/fm1-dub/emu/"
+        ],
+        [
+          "Chuletas",
+          "https://sbegueria.github.io/fm1-dub/cheatsheets/"
+        ]
+      ]
+    },
+    "Felucca [Salt]": {
+      "src": "https://chancethemaker.github.io/Felucca/webapp/installer/",
+      "typ": "Guía de controles del autor · EN",
+      "ver": "0.9-salt14",
+      "summary": "Variante de Felucca con mejoras de expresión MIDI, favoritos, pantalla y editor Studio. ALGORITHM selecciona T1–T4 y PRESETS el sonido; SELECT controla el tempo.",
+      "goal": "Preparar un sonido expresivo y una interfaz legible.",
+      "steps": [
+        "Abre Studio en modo Browser para elegir y probar un motor sin conectar el FM1.",
+        "Selecciona un preset y compara su respuesta al tocar suave y fuerte si el controlador lo permite.",
+        "En FM-1 mode, con el instrumento compatible conectado, visita Settings → Device display y prueba una paleta de alto contraste.",
+        "Activa el monitor Notes y toca un acorde. Comprueba las notas mostradas.",
+        "Marca como favorito el sonido que utilizas y guarda los cambios de timbre en un slot de usuario."
+      ],
+      "result": "Un sonido de acceso rápido y una pantalla ajustada para tocar.",
+      "warning": "Browser mode no reproduce el secuenciador multipista ni los proyectos del hardware.",
+      "extra": [
+        [
+          "Studio",
+          "https://chancethemaker.github.io/Felucca/webapp/editor/"
+        ]
+      ]
+    },
+    "Baud Girl (FM-1+VA)": {
+      "src": "https://baudgirl.com/work/FM-1%2BVA/manual/102",
+      "typ": "Manual del autor · EN",
+      "ver": "102",
+      "summary": "Firmware que amplía la base original con síntesis VA, funciones de patrones y motor de notas. El manual diferencia Arp, Auto-Arp y Auto-Chord; el gestor separa Library y Studio.",
+      "goal": "Componer una frase armónica con arpegio y conservar los presets.",
+      "steps": [
+        "En un preset de prueba abre el motor de notas y compara Arp con Auto-Chord.",
+        "Elige una tonalidad y toca una progresión de cuatro notas raíz; observa la diferencia entre tocar notas separadas y acordes completos.",
+        "En el secuenciador utiliza una longitud superior a 16 pasos si quieres que la frase evolucione.",
+        "Abre Device Manager con un navegador compatible y comprueba que el dispositivo se identifica correctamente.",
+        "En Library conserva una copia local del preset y del patrón. Revisa las posiciones antes de enviar cambios."
+      ],
+      "result": "Una frase armónica con patrón largo y copia independiente.",
+      "warning": "Send escribe sobre las posiciones seleccionadas. Mantén la copia previa activada y no envíes patrones mientras el secuenciador esté reproduciendo.",
+      "extra": []
+    },
+    "DARK-1": {
+      "src": "https://github.com/sparky480v/Dark-1",
+      "typ": "README del autor; manual localizado · EN",
+      "ver": "1.0.7 en catálogo; README dinámico",
+      "summary": "Generador de electrónica oscura derivado de PERF-1. El README describe piezas por género y un modo Wander que altera capas y sonidos con el tiempo.",
+      "goal": "Preparar una sesión de dark techno generativo.",
+      "steps": [
+        "Abre el emulador web del autor; elige una pieza dark techno y escucha su estado inicial.",
+        "Con SEL + FX accede a WANDER siguiendo el README; ajusta una evolución moderada.",
+        "Compara la misma pieza sin Wander y con Wander durante varios compases.",
+        "Usa el cambio aleatorio SEL + PLAY solo en una sesión de prueba y observa cómo se transforma el arreglo.",
+        "Registra el resultado y anota el género y el estado inicial para poder repetir la sesión."
+      ],
+      "result": "Una pieza que evoluciona sola, con referencias para repetir la prueba.",
+      "warning": "El archivo docs/MANUAL.md se localizó pero su lectura directa falló. No se da por traducido ni se afirman los procedimientos de guardado no comprobados.",
+      "extra": [
+        [
+          "Emulador",
+          "https://sparky480v.github.io/Dark-1/play/"
+        ]
+      ]
+    },
+    "M-VAVE Stock": {
+      "src": "https://www.manualslib.es/manual/988219/M-Vave-Fm-1.html",
+      "typ": "Manual multilingüe localizado; guía V15 consultada",
+      "ver": "V15 (ejercicio); catálogo V16",
+      "summary": "Firmware original con síntesis FM de seis operadores, presets, efectos, arpegiador y secuenciador. V16 amplía la arquitectura; no se presupone que la navegación sea idéntica.",
+      "goal": "Aprender la diferencia entre interpretación, patrón y preset.",
+      "steps": [
+        "Selecciona un sonido de fábrica y prueba notas aisladas y acordes.",
+        "Activa el arpegiador y compara la frase sostenida con la interpretación manual.",
+        "En el secuenciador de V15 crea una frase corta siguiendo la guía enlazada; reproduce y compara el tempo.",
+        "Escucha la misma frase con una reverb discreta y otra más larga.",
+        "Documenta la versión que utilizaste y conserva los presets antes de instalar otro firmware."
+      ],
+      "result": "Primer ejercicio con el firmware original y una referencia clara de versión.",
+      "warning": "No se trasladan las instrucciones de V15 a V16 sin verificar. No se modifica el bootloader.",
+      "extra": [
+        [
+          "Guía de secuenciador V15",
+          "https://fuleo.github.io/fm1-guide/sequencer.html"
+        ],
+        [
+          "M-VAVE",
+          "https://www.m-vave.com/product?id=fm-1"
+        ]
+      ]
+    },
+    "CTL-1": {
+      "src": "https://charlesvestal.github.io/fm1-ctl/manual/",
+      "typ": "Manual del autor · EN",
+      "ver": "Manual web",
+      "summary": "Controlador MIDI con sonidos internos; las cuatro perillas envían mensajes CC en Play y SELECT cambia de banco. Puede utilizar escalas y secuenciación.",
+      "goal": "Controlar un sintetizador virtual desde Android sin confundir audio con MIDI.",
+      "steps": [
+        "En un host MIDI compatible conecta el FM1 por USB y selecciona su entrada.",
+        "Toca una nota y verifica que el instrumento virtual responde.",
+        "En Play gira KNOB 1 y observa el número de controlador que sale. Asigna ese CC al filtro del instrumento virtual mediante MIDI Learn.",
+        "Gira SELECT para comparar otro banco de controladores.",
+        "Graba una frase en el host y comprueba que la salida MIDI no devuelve notas al FM1 si quieres escuchar solo el instrumento virtual."
+      ],
+      "result": "Una pista de software controlada desde el FM1.",
+      "warning": "La compatibilidad del host Android y el retorno de audio deben verificarse por separado.",
+      "extra": []
+    },
+    "EchoNET": {
+      "src": "https://www.darrenlock.com/echonet/manual/",
+      "typ": "Manual del autor · EN · secciones consultadas",
+      "ver": "2.2",
+      "summary": "Instrumento ambiental con cuatro bucles que repiten notas y atenúan progresivamente su presencia. Cada bucle puede utilizar un timbre distinto. HOME reúne WEAR, TONE, ECHO y SPACE; SEQ da acceso a los bucles.",
+      "goal": "Componer una textura ambiental evolutiva sin metrónomo.",
+      "steps": [
+        "Escoge un timbre de campanas o piano con ALGO; toca tres notas espaciadas de una misma escala, por ejemplo do, sol y re.",
+        "En SEQ, localiza LENGTHS y prueba duraciones de 7, 11, 17 y 23 segundos. Son valores propuestos para evitar que todas las repeticiones coincidan.",
+        "Regresa a HOME. Compara dos valores de WEAR y ajusta SPACE con moderación. Deja de tocar y escucha cómo se transforma la textura.",
+        "Pulsa PLAY para detener y reanudar los bucles. Mantén PLAY si quieres terminar con un fundido."
+      ],
+      "result": "Una textura que se reorganiza sin repetir exactamente la misma frase.",
+      "warning": "Los bucles registran notas, no audio. Antes de cambiar firmware, respalda las escenas. Para consultar el manual integrado, mantén HOME y pulsa OCT+ en SETTINGS.",
+      "extra": [
+        [
+          "Web del instrumento",
+          "https://www.darrenlock.com/echonet/"
+        ],
+        [
+          "Copia de escenas",
+          "https://www.darrenlock.com/echonet/backup/"
+        ]
+      ]
+    },
+    "InfeKt-FM1": {
+      "src": "https://j0kerpack.github.io/InfeKt-FM1/guide.html",
+      "typ": "Guía del autor · EN · secciones consultadas",
+      "ver": "1.19.8 (guía web)",
+      "summary": "Sintetizador de inspiración Access Virus. SEL abre filtros y osciladores, ENV las envolventes, LFO la modulación. SELECT navega, REC confirma y HOME retrocede.",
+      "goal": "Crear una secuencia hipnótica y modificar su timbre durante la reproducción.",
+      "steps": [
+        "En HOME gira PRESET y busca INIT. Toca una nota y entra en SEL para ajustar el filtro.",
+        "Pulsa SEQ, activa las posiciones blancas 1, 4, 7, 11 y 15; mantén un paso para editar su evento. Ajusta notas de una escala común.",
+        "Pulsa PLAY. Mantén PLAY brevemente para acceder al modo de interpretación; los controles asignados permiten modificar el timbre sin detener el patrón.",
+        "Para conservar el sonido, usa SAVE, selecciona una posición libre con SELECT, confirma con REC, asigna un nombre y confirma."
+      ],
+      "result": "Un patrón repetitivo sobre el que puedes practicar cambios de filtro y modulación.",
+      "warning": "En HOME, REC activa HOLD, no grabación. OCT− + OCT+ mantenidos brevemente ejecutan PANIC. Shimmer requiere desactivar Bluetooth, guardar y reiniciar.",
+      "extra": [
+        [
+          "Instalación y copia de bancos",
+          "https://j0kerpack.github.io/InfeKt-FM1/install.html"
+        ],
+        [
+          "Inicio rápido PDF (localizado, no leído en esta entrega)",
+          "https://j0kerpack.github.io/InfeKt-FM1/downloads/InfeKt-FM1_Quickstart_EN.pdf"
+        ]
+      ]
+    },
+    "FREITAKT": {
+      "src": "https://github.com/StripedBear/freitakt",
+      "typ": "README del autor · EN · manual completo localizado",
+      "ver": "1.0.1 (Hub)",
+      "summary": "Groovebox de seis pistas derivada de Hortator. Permite longitudes independientes, divisiones FIT, bloqueos de parámetro y de máquina; dispone de cuatro patrones con ocho variaciones cada uno.",
+      "goal": "Introducir una variación tímbrica y un ciclo polimétrico.",
+      "steps": [
+        "En una sesión de prueba, prepara una pista de percusión con ciclo de 16 pasos y otra con ciclo de 12; verifica primero cada longitud en la interfaz.",
+        "Con SEL apagado, mantén un paso y modifica un parámetro para que su cambio quede limitado a ese evento.",
+        "En otra posición, mantén el paso y gira MODEL para asignar una máquina distinta. Compara ambos cambios.",
+        "Ensaya una cadena de variaciones A1, B3, A2 utilizando las instrucciones del manual de la release; no se ha verificado aquí la combinación exacta de encadenado."
+      ],
+      "result": "Un ciclo donde el acento tímbrico y la relación entre las pistas cambian con el tiempo.",
+      "warning": "No abre proyectos de Hortator de ocho pistas. El manual completo EN/RU está indicado por el autor; este ejercicio se apoya en el README, no en una lectura íntegra del manual.",
+      "extra": [
+        [
+          "Capítulos fuente del manual",
+          "https://github.com/StripedBear/freitakt/tree/main/docs/manual"
+        ],
+        [
+          "Ficha y versión",
+          "https://thefirmwarehub.com/firmware/freitakt/"
+        ]
+      ]
+    },
+    "fm1-dock": {
+      "src": "https://joakimeriksson.github.io/fm1-dock/guide.html",
+      "typ": "Guía del autor · EN · secciones consultadas",
+      "ver": "Guía viva: funciones 1.0; Hub 0.9.0 localizado",
+      "summary": "Un firmware anfitrión para sintetizadores adaptados como módulos. No admite paquetes .fwsc arbitrarios como módulos; instalarlos sustituye el anfitrión.",
+      "goal": "Comparar dos sintetizadores sin reinstalar el firmware entre ellos.",
+      "steps": [
+        "En un dock ya instalado o en su emulador, mantén HOME aproximadamente 1,5 segundos para abrir la lista.",
+        "Selecciona CS-1 con SELECT y carga con SEL o PLAY; interpreta un acorde breve.",
+        "Vuelve al listado y abre Scintilla si está incluido. Repite el mismo acorde y compara el ataque, el movimiento y la respuesta.",
+        "En la web del dock, revisa el espacio antes de incorporar módulos; prueba primero Try it."
+      ],
+      "result": "Comprender qué es un módulo y cómo cambiar entre motores.",
+      "warning": "La guía describe funciones de presets y paquetes de la versión 1.0; comprueba ABOUT antes de aplicarlas. No se ha comprobado compatibilidad con tu m-bootloader. No instales ni borres nada para realizar esta práctica en emulador.",
+      "extra": [
+        [
+          "Catálogo y emuladores",
+          "https://joakimeriksson.github.io/fm1-dock/"
+        ],
+        [
+          "Releases",
+          "https://github.com/joakimeriksson/fm1-dock/releases"
+        ]
+      ]
+    },
+    "FM1 Move": {
+      "src": "https://nicodesy06.github.io/FM1-MOVE/manual/",
+      "typ": "Manual del autor · EN · secciones consultadas",
+      "ver": "Guía de beta 0.3.x (versión exacta por comprobar)",
+      "summary": "Groovebox de ocho pistas con motor derivado de SLOOP y procesamiento de groove. SELECT cambia de pista, PRESETS cambia el sonido y GLO abre la mezcla.",
+      "goal": "Crear una base house y practicar cortes de directo.",
+      "steps": [
+        "En el simulador, selecciona una pista de batería con SELECT. Elige el bombo tocándolo y, con SEQ mantenido, marca 1, 5, 9 y 13.",
+        "Selecciona otra percusión y añade contratiempos. En una pista melódica graba una frase corta con PLAY y REC.",
+        "En ARP prueba distintas cantidades de swing; compara la misma base antes y después.",
+        "Mantén GLO y pulsa la tecla blanca de la pista que quieres silenciar; vuelve a activarla. Ensaya un efecto momentáneo con FX mantenido y una tecla."
+      ],
+      "result": "Base house con contraste rítmico y una transición por silenciamiento.",
+      "warning": "El autor declara beta experimental y ausencia de una validación estructurada del hardware. Practicar en el simulador antes de considerar una instalación.",
+      "extra": [
+        [
+          "Manual y simulador",
+          "https://nicodesy06.github.io/FM1-MOVE/manual/"
+        ]
+      ]
+    },
+    "Guru-600": {
+      "src": "https://github.com/MarcGoudy/guru-600",
+      "typ": "README multilingüe del autor · ES disponible · PDF localizado",
+      "ver": "1.4.1",
+      "summary": "Emulación Prophet-600 con síntesis sustractiva, dos osciladores principales por voz y funciones MORPH y MUTATE. Conserva funciones de Felucca, incluidas cuatro pistas.",
+      "goal": "Comparar timbres analógicos y construir una evolución de acordes.",
+      "steps": [
+        "Abre el emulador de la web oficial. Interpreta la misma progresión de cuatro acordes con dos presets diferentes.",
+        "Mantén ENV mientras giras PRESETS si necesitas saltar de diez en diez; localiza un sonido inicial y uno de contraste.",
+        "En el editor explora MORPH entre ambos sonidos; compara el principio, la mitad y el final de la transformación. Usa la guía del editor para identificar su control exacto.",
+        "Antes de experimentar con guardado real, utiliza la función de copia completa del editor."
+      ],
+      "result": "Una comparación reproducible de timbres y una transición gradual.",
+      "warning": "La documentación original anuncia PDF en siete idiomas, incluido español; no se ha leído el PDF ni se ha comprobado aquí el gesto físico de MORPH.",
+      "extra": [
+        [
+          "Web oficial",
+          "https://guru-600.com"
+        ],
+        [
+          "Editor con guía",
+          "https://marcgoudy.github.io/guru-600/editor/"
+        ],
+        [
+          "Releases y manuales",
+          "https://github.com/MarcGoudy/guru-600/releases"
+        ]
+      ]
+    },
+    "Caravel": {
+      "src": "https://bonszaimusic.github.io/caravel/tutorials/start-here/",
+      "typ": "Tutorial del autor · EN · secciones consultadas",
+      "ver": "1.2.1 (sitio de referencia; guía 1.x)",
+      "summary": "Cuatro pistas con motores independientes. ALGORITHM selecciona la pista; en HOME los controles CUT, RES, ATK y REL permiten modificar el sonido.",
+      "goal": "Programar un motivo melódico de cuatro notas y conservar un proyecto de prueba.",
+      "steps": [
+        "Selecciona una pista melódica con ALGORITHM. Elige un preset que permita distinguir notas cortas y largas.",
+        "Abre SEQ, arma REC e introduce do, mi bemol, sol y si bemol (propuesta musical). Desarma REC e inicia PLAY.",
+        "Regresa a HOME y compara un filtro cerrado con uno abierto. Detén la secuencia antes de guardar.",
+        "En SAVE avanza a PROJECT 4/5. Usa KNOB 1 para una posición vacía, KNOB 4 para SAVE y OCT+ para abrir el nombre y confirmarlo."
+      ],
+      "result": "Motivo menor repetible y un proyecto guardado en una posición de prueba.",
+      "warning": "La rama 1.x rompe la compatibilidad con proyectos anteriores a 1.0. No sobrescribas una posición ocupada. Si aparece RAM ONLY, detener la reproducción es necesario para completar el guardado.",
+      "extra": [
+        [
+          "Sitio y generaciones",
+          "https://bonszaimusic.github.io/caravel/"
+        ],
+        [
+          "Editor",
+          "https://bonszaimusic.github.io/caravel/webapp/editor/index.html"
+        ]
+      ]
+    },
+    "NACHTFAHRT": {
+      "src": "https://fartypants.github.io/fm1-nachtfahrt/manual/",
+      "typ": "Manual del autor · EN · secciones consultadas",
+      "ver": "Manual 1.0; web anuncia 1.0.2",
+      "summary": "Instrumento generativo Berlin School, derivado de DUB-1 y AMB-1. Combina dos secuencias, fondo sostenido, melodía y ambiente.",
+      "goal": "Construir una introducción hipnótica y una transición de directo.",
+      "steps": [
+        "En el emulador, selecciona Timewind con PRESETS. Escucha la apertura antes de cambiar nada.",
+        "Pulsa HOME dos veces para acceder a Key; prueba 124 BPM como adaptación personal al techno.",
+        "Pulsa ARP para la primera secuencia. Prueba una longitud de 16 pasos; en SEQ explora una segunda de 15. Escucha cómo se desplazan entre sí.",
+        "Pulsa SEL para PERFORM. Compara una mezcla con poca Energy y otra más activa. Reduce Wet si la cola del eco oculta las notas.",
+        "En PERFORM, silencia la segunda secuencia con la cuarta tecla blanca; recupérala tras ocho compases. Practica una transición sin añadir notas."
+      ],
+      "result": "Dos secuencias con distintas longitudes y un cambio de densidad progresivo; no es una groovebox de batería convencional.",
+      "warning": "GLO mantenido guarda y una pulsación prolongada puede restaurar la receta. No experimentar con guardado sobre datos importantes. Parámetros musicales sugeridos, no presets oficiales.",
+      "extra": [
+        [
+          "Emulador",
+          "https://fartypants.github.io/fm1-nachtfahrt/emu/"
+        ],
+        [
+          "Versión y web",
+          "https://fartypants.github.io/fm1-nachtfahrt/"
+        ]
+      ]
+    },
+    "LOOM-8": {
+      "src": "https://charlesvestal.github.io/fm1-loom/manual/",
+      "typ": "Manual del autor · EN · secciones consultadas",
+      "ver": "Manual web dinámico; versión exacta no fijada",
+      "summary": "Groovebox de ocho pistas con patrones, escenas y Conductor para coordinar armonía.",
+      "goal": "Preparar una base minimal con una variación de ocho compases.",
+      "steps": [
+        "Selecciona una pista de batería con ALGORITHM. En SEQ, elige bombo con la primera negra y activa las blancas 1, 5, 9 y 13.",
+        "Cambia a una pista melódica. En Steps, mantén SEQ y toca una nota; suelta y activa los pasos donde quieras repetirla.",
+        "Pulsa PLAY. En un paso concreto, mantenlo y entra en ENV; modifica el filtro para fijar un valor en ese paso.",
+        "Pulsa HOME y selecciona una tecla blanca de escena vacía para duplicar la activa. En la copia cambia el patrón o retira la batería.",
+        "Alterna las dos escenas y escucha la transición al siguiente compás. En FX, localiza Throws y prueba un efecto momentáneo. Guarda solo un proyecto de prueba."
+      ],
+      "result": "Base repetitiva con automatización puntual y dos escenas compatibles para directo.",
+      "warning": "No restaurar backups ni cambiar muestras en un proyecto importante. El manual en línea evoluciona; no se ha probado físicamente.",
+      "extra": [
+        [
+          "Emulador",
+          "https://charlesvestal.github.io/fm1-loom/emu/"
+        ],
+        [
+          "Releases",
+          "https://github.com/charlesvestal/fm1-loom/releases"
+        ]
+      ]
+    },
+    "NACHTBAR": {
+      "src": "https://github.com/FartyPants/fm1-nachtbar",
+      "typ": "README del autor · EN · manual anunciado no accesible",
+      "ver": "Build preliminar; versión exacta sin verificar",
+      "summary": "Acompañamiento automático de jazz con saxo tenor interpretado en las teclas; cuerdas, piano y percusión suave.",
+      "goal": "Improvisar frases expresivas sobre una progresión automática.",
+      "steps": [
+        "Abre el emulador nightly; empieza con MASTER bajo.",
+        "Usa PRESETS para elegir Dorian Night o Blues Hour. Escucha dos vueltas antes de intervenir.",
+        "Toca una frase propia de tres notas y deja un silencio. Repite la frase cambiando solo su última nota.",
+        "En una segunda vuelta, prueba notas largas y frases de respuesta. Evita tocar continuamente: deja espacio al piano.",
+        "Cambia de tema y escucha qué notas encajan con la armonía. No se prescribe un mapa de escalas o de efectos sin el manual."
+      ],
+      "result": "Improvisación con contraste entre silencio, frase y respuesta sobre un acompañamiento autónomo.",
+      "warning": "El manual enlazado por el autor no respondió durante esta revisión. SAVE puede sobrescribir ajustes de otros firmwares; ejercicio solo en emulador o entorno de prueba.",
+      "extra": [
+        [
+          "Manual anunciado (pendiente de acceso)",
+          "https://fartypants.github.io/fm1-nachtbar/manual/"
+        ],
+        [
+          "Emulador nightly",
+          "https://fartypants.github.io/fm1-nachtbar/nightly/emu/"
+        ]
+      ]
+    },
+    "HYP-1": {
+      "src": "https://rustypawz.github.io/fm1-HYP1/manual/",
+      "typ": "Manual del autor · EN · secciones consultadas",
+      "ver": "1.5.70 (manual)",
+      "summary": "Máquina generativa de techno y acid: pad, drone, línea 303, textura granular y batería programable.",
+      "goal": "Crear un breakdown y una subida de acid techno.",
+      "steps": [
+        "Arranca el emulador y escucha el tema generativo. Ajusta el tempo manteniendo HOME mientras giras SELECT; 128 BPM es una propuesta.",
+        "Entra en batería con SEQ; mantenlo para el editor de pasos. Ajusta el ritmo usando las teclas blancas.",
+        "Explora PRESETS y mantén un mismo tema durante la práctica. En lugar de cambiarlo todo, altera un único parámetro de la voz acid.",
+        "Pulsa SAVE para solicitar la ruptura al próximo compás. Vuelve a pulsarlo para lanzar la subida de cuatro compases.",
+        "En FX prueba un efecto momentáneo, dejándolo libre antes de volver al ritmo principal."
+      ],
+      "result": "Transición de reducción, subida y regreso al pulso; práctica idónea para techno hipnótico.",
+      "warning": "En GLO, SAVE tiene función de almacenamiento. No confundir con el gesto de actuación. PDF anunciado, no analizado en esta revisión.",
+      "extra": [
+        [
+          "Emulador",
+          "https://rustypawz.github.io/fm1-HYP1/emu/"
+        ],
+        [
+          "Repositorio",
+          "https://github.com/RustyPawz/fm1-HYP1"
+        ]
+      ]
+    },
+    "GHOULBOX": {
+      "src": "https://github.com/jasonpersinger/ghoulbox-fm1-dungeon-synth",
+      "typ": "README y cambios del autor · EN · secciones consultadas",
+      "ver": "2.4 / 2.4.1 (cambios del autor)",
+      "summary": "Derivado de Felucca para dark ambient. DREAM crea material generativo; SCENES permite cambiar el ambiente musical.",
+      "goal": "Crear un paisaje oscuro y conservar una variación generada.",
+      "steps": [
+        "En un proyecto desechable, pulsa HOME sucesivamente hasta DREAM. Elige MOOD y una tonalidad tocando una tecla; confirma solo si puedes perder los patrones.",
+        "Escucha los cuatro instrumentos y activa EVOL para oír cómo cambia el material. Modifica DENS de forma moderada.",
+        "Pasa a SCENES desde HOME y compara dos ambientes mediante las primeras teclas blancas.",
+        "En versión 2.4 o posterior, mantén SEQ y pulsa F4 para fijar en la pista seleccionada la última vuelta generada. Compara la repetición antes y después.",
+        "Experimenta con KEYS y el modo LAYER para tocar dos timbres simultáneamente; SPLIT permite separar registros."
+      ],
+      "result": "Textura generativa con una variación estable y control de dos timbres.",
+      "warning": "DREAM sustituye los cuatro patrones tras confirmación. 2.4.1 añade soporte al chip UC25HQ80 de unidades nuevas. No se ha probado el hardware; no se recomienda flashear para esta práctica.",
+      "extra": [
+        [
+          "Emulador / sitio",
+          "https://ghoulbox.messy.quest/"
+        ],
+        [
+          "Releases",
+          "https://github.com/jasonpersinger/ghoulbox-fm1-dungeon-synth/releases"
+        ]
+      ]
+    },
+    "BOOPBOX": {
+      "src": "https://github.com/Josh-McFarlin/boopbox",
+      "typ": "README del autor · EN · secciones consultadas",
+      "ver": "Documentación web; versión no fijada",
+      "summary": "Groovebox orientada a actuación y grabación de bucles.",
+      "goal": "Crear un loop house tocado a mano y liberar el teclado cromático.",
+      "steps": [
+        "Selecciona la pista 4 con ALGORITHM y un kit con PRESETS. Inicia REC y toca un ritmo sencillo durante un compás.",
+        "Pulsa REC en el primer tiempo del siguiente compás para cerrar el bucle. Escucha el tempo resultante.",
+        "Cambia a la pista 1 y graba un bajo con pocas notas. Para tocar cromáticamente, mantén SEL y ajusta CHORD y KEYS a OFF (KNOB 1 y 3).",
+        "Añade un redoble manteniendo ARP y la tecla del charles en la pista de batería.",
+        "Prueba un efecto de FX momentáneo. Si grabas USB con nivel bajo, consulta USB AUDIO en HOME y compara FULL."
+      ],
+      "result": "Loop interpretado y bajo cromático, con un gesto de variación para directo.",
+      "warning": "El cierre del primer loop fija el tempo. Prueba en un proyecto libre y comprueba versión en SYSTEM / ABOUT.",
+      "extra": [
+        [
+          "Web del autor",
+          "https://josh-mcfarlin.github.io/boopbox/"
+        ]
+      ]
+    }
+  },
+  "catalogue": [
+    {
+      "name": "SLOOP",
+      "version": "2.8.5",
+      "kind": "Groovebox",
+      "status": "Tutorial",
+      "url": "https://github.com/isod89/sloop-fm1/blob/main/GUIDE.md",
+      "note": "Manual del autor · EN"
+    },
+    {
+      "name": "JIANT FM",
+      "version": "V10.8.48",
+      "kind": "Groovebox",
+      "status": "Tutorial",
+      "url": "https://juanjiant-bit.github.io/JIANT/docs/guide/manual.es.html",
+      "note": "Manual del autor · ES"
+    },
+    {
+      "name": "Skiff",
+      "version": "2.7.2",
+      "kind": "Groovebox",
+      "status": "Tutorial",
+      "url": "https://illuminus5.github.io/skiff/learn/",
+      "note": "Manual del autor · EN"
+    },
+    {
+      "name": "Felucca",
+      "version": "1.8.3",
+      "kind": "Groovebox",
+      "status": "Tutorial",
+      "url": "https://github.com/hugelton/Felucca/wiki",
+      "note": "Wiki del autor · EN"
+    },
+    {
+      "name": "AMB-1",
+      "version": "1.3.2",
+      "kind": "Ambient / generativo",
+      "status": "Tutorial",
+      "url": "https://charlesvestal.github.io/fm1-amb/manual/",
+      "note": "Manual del autor · EN"
+    },
+    {
+      "name": "FMini-1",
+      "version": "2.6.0",
+      "kind": "Sintetizador",
+      "status": "Tutorial",
+      "url": "https://thefirmwarehub.com/cs/fmini/",
+      "note": "Chuleta comunitaria · EN"
+    },
+    {
+      "name": "Melodee",
+      "version": "1.6.1",
+      "kind": "Sintetizador",
+      "status": "Tutorial",
+      "url": "https://keremimo.github.io/melodee/webapp/manual/",
+      "note": "Manual del autor · EN"
+    },
+    {
+      "name": "X0X",
+      "version": "1.3",
+      "kind": "Groovebox",
+      "status": "Tutorial",
+      "url": "https://charlesvestal.github.io/fm1-x0x/manual/",
+      "note": "Manual del autor · EN"
+    },
+    {
+      "name": "Clipper",
+      "version": "1.3.1",
+      "kind": "Sintetizador",
+      "status": "Tutorial",
+      "url": "https://github.com/isod89/clipper-fm1/blob/main/QUICKSTART.md",
+      "note": "Inicio rápido del autor · EN"
+    },
+    {
+      "name": "Rainbow Mode",
+      "version": "1.1.5",
+      "kind": "Otros",
+      "status": "Pendiente de documentación",
+      "url": "https://thefirmwarehub.com/",
+      "note": "Solo ficha del catálogo local; manual no verificado en esta revisión."
+    },
+    {
+      "name": "Hortator",
+      "version": "1.0.1",
+      "kind": "Percusión",
+      "status": "Tutorial",
+      "url": "https://deadactive.github.io/hortator/manual/",
+      "note": "Manual del autor · EN"
+    },
+    {
+      "name": "zp12",
+      "version": "2.5",
+      "kind": "Sampler",
+      "status": "Tutorial",
+      "url": "https://thefirmwarehub.com/cs/zp12/",
+      "note": "Chuleta comunitaria · EN"
+    },
+    {
+      "name": "Guru-600",
+      "version": "1.4.1",
+      "kind": "Sintetizador",
+      "status": "Tutorial",
+      "url": "https://github.com/MarcGoudy/guru-600",
+      "note": "README multilingüe del autor · ES disponible · PDF localizado"
+    },
+    {
+      "name": "Hortator (Bluetooth)",
+      "version": "1.0.1",
+      "kind": "Percusión",
+      "status": "Referencia localizada",
+      "url": "https://deadactive.github.io/hortator/manual/",
+      "note": "Manual compartido con Hortator; capítulo Bluetooth"
+    },
+    {
+      "name": "SLOOP Floyd FM",
+      "version": "2.4",
+      "kind": "Sintetizador",
+      "status": "Pendiente de documentación",
+      "url": "https://github.com/renebohne/sloop-fm1",
+      "note": "Solo ficha del catálogo local; manual no verificado en esta revisión."
+    },
+    {
+      "name": "SLOOP DX7 Banks",
+      "version": "2.5-b28-test",
+      "kind": "Groovebox",
+      "status": "Pendiente de documentación",
+      "url": "https://github.com/majnikool/sloop-fm1",
+      "note": "Solo ficha del catálogo local; manual no verificado en esta revisión."
+    },
+    {
+      "name": "Felucca [Salt]",
+      "version": "0.9-salt14",
+      "kind": "Groovebox",
+      "status": "Tutorial",
+      "url": "https://chancethemaker.github.io/Felucca/webapp/installer/",
+      "note": "Guía de controles del autor · EN"
+    },
+    {
+      "name": "WaveLoop FM-1",
+      "version": "1.0.5.2",
+      "kind": "Groovebox",
+      "status": "Pendiente de documentación",
+      "url": "https://thefirmwarehub.com/",
+      "note": "Solo ficha del catálogo local; manual no verificado en esta revisión."
+    },
+    {
+      "name": "sloop-DUB",
+      "version": "1.8",
+      "kind": "Groovebox",
+      "status": "Pendiente de documentación",
+      "url": "https://thefirmwarehub.com/",
+      "note": "Solo ficha del catálogo local; manual no verificado en esta revisión."
+    },
+    {
+      "name": "ARTIHIVE",
+      "version": "2.0.6",
+      "kind": "Ambient / generativo",
+      "status": "Pendiente de documentación",
+      "url": "https://thefirmwarehub.com/",
+      "note": "Solo ficha del catálogo local; manual no verificado en esta revisión."
+    },
+    {
+      "name": "Bunker Evolved",
+      "version": "1.0.0",
+      "kind": "Ambient / generativo",
+      "status": "Referencia localizada",
+      "url": "https://github.com/kidbee85-beep/bunker-evolved",
+      "note": "Manual indicado en dist/manual.html; acceso no confirmado"
+    },
+    {
+      "name": "Caravel",
+      "version": "1.2.1",
+      "kind": "Sintetizador",
+      "status": "Tutorial",
+      "url": "https://bonszaimusic.github.io/caravel/tutorials/start-here/",
+      "note": "Tutorial del autor · EN · secciones consultadas"
+    },
+    {
+      "name": "FM-1 Chimera Vocal",
+      "version": "1.1.1",
+      "kind": "Sintetizador",
+      "status": "Referencia localizada",
+      "url": "https://shan-sherif.github.io/fm-1-chimera-vocal/",
+      "note": "Web del autor con manual anunciado"
+    },
+    {
+      "name": "SAMSARA",
+      "version": "1.0.0",
+      "kind": "Ambient / generativo",
+      "status": "Pendiente de documentación",
+      "url": "https://thefirmwarehub.com/",
+      "note": "Solo ficha del catálogo local; manual no verificado en esta revisión."
+    },
+    {
+      "name": "Viber",
+      "version": "1.2",
+      "kind": "Groovebox",
+      "status": "Pendiente de documentación",
+      "url": "https://thefirmwarehub.com/firmware/viber/",
+      "note": "Solo ficha del catálogo local; manual no verificado en esta revisión."
+    },
+    {
+      "name": "Skiff Atlatl",
+      "version": "1.2.5",
+      "kind": "Groovebox",
+      "status": "Referencia localizada",
+      "url": "https://github.com/LIkst4/skiff-atlatl",
+      "note": "Repositorio con referencia al manual de Skiff"
+    },
+    {
+      "name": "M-VAVE Stock",
+      "version": "V16",
+      "kind": "Oficial",
+      "status": "Tutorial",
+      "url": "https://www.manualslib.es/manual/988219/M-Vave-Fm-1.html",
+      "note": "Manual multilingüe localizado; guía V15 consultada"
+    },
+    {
+      "name": "FM1 Open",
+      "version": "V14",
+      "kind": "Oficial",
+      "status": "Pendiente de documentación",
+      "url": "https://open.m-vave.com",
+      "note": "Solo ficha del catálogo local; manual no verificado en esta revisión."
+    },
+    {
+      "name": "Baud Girl (FM-1+VA)",
+      "version": "FM-1_102",
+      "kind": "Groovebox",
+      "status": "Tutorial",
+      "url": "https://baudgirl.com/work/FM-1%2BVA/manual/102",
+      "note": "Manual del autor · EN"
+    },
+    {
+      "name": "Groove OS",
+      "version": "—",
+      "kind": "Groovebox",
+      "status": "Pendiente de documentación",
+      "url": "https://www.groove-os.com",
+      "note": "Solo ficha del catálogo local; manual no verificado en esta revisión."
+    },
+    {
+      "name": "DARK-1",
+      "version": "1.0.7",
+      "kind": "Ambient / generativo",
+      "status": "Tutorial",
+      "url": "https://github.com/sparky480v/Dark-1",
+      "note": "README del autor; manual localizado · EN"
+    },
+    {
+      "name": "HADAL-1",
+      "version": "1.0.1",
+      "kind": "Ambient / generativo",
+      "status": "Pendiente de documentación",
+      "url": "https://fm1-editor.com/firmware/",
+      "note": "Solo ficha del catálogo local; manual no verificado en esta revisión."
+    },
+    {
+      "name": "DUB-1",
+      "version": "1.5.0",
+      "kind": "Ambient / generativo",
+      "status": "Tutorial",
+      "url": "https://sbegueria.github.io/fm1-dub/manual/",
+      "note": "Manual del autor · EN"
+    },
+    {
+      "name": "Sillage",
+      "version": "3.0.0",
+      "kind": "Groovebox",
+      "status": "Pendiente de documentación",
+      "url": "https://lelacnoir-lab.github.io",
+      "note": "Solo ficha del catálogo local; manual no verificado en esta revisión."
+    },
+    {
+      "name": "BEETLE",
+      "version": "1.90.0",
+      "kind": "Groovebox",
+      "status": "Pendiente de documentación",
+      "url": "https://sikkenworks.github.io",
+      "note": "Solo ficha del catálogo local; manual no verificado en esta revisión."
+    },
+    {
+      "name": "SIX MACHINES",
+      "version": "0.1.7",
+      "kind": "Percusión",
+      "status": "Pendiente de documentación",
+      "url": "https://fm1-editor.com/firmware/",
+      "note": "Solo ficha del catálogo local; manual no verificado en esta revisión."
+    },
+    {
+      "name": "HYPNOTIC MIKE",
+      "version": "—",
+      "kind": "Ambient / generativo",
+      "status": "Pendiente de documentación",
+      "url": "https://fm1-editor.com/firmware/",
+      "note": "Solo ficha del catálogo local; manual no verificado en esta revisión."
+    },
+    {
+      "name": "GR!MM",
+      "version": "2.0.2",
+      "kind": "Ambient / generativo",
+      "status": "Pendiente de documentación",
+      "url": "https://thefirmwarehub.com/firmware/grimm/",
+      "note": "Solo ficha del catálogo local; manual no verificado en esta revisión."
+    },
+    {
+      "name": "Sill",
+      "version": "1.0.4",
+      "kind": "Ambient / generativo",
+      "status": "Pendiente de documentación",
+      "url": "https://delirioux.github.io",
+      "note": "Solo ficha del catálogo local; manual no verificado en esta revisión."
+    },
+    {
+      "name": "SQ-80",
+      "version": "0.14.0",
+      "kind": "Sintetizador",
+      "status": "Referencia localizada",
+      "url": "https://leonardolopezchavira.github.io/",
+      "note": "Web del autor; manual anunciado en FM1 Editor"
+    },
+    {
+      "name": "OPX",
+      "version": "0.2.0",
+      "kind": "Sintetizador",
+      "status": "Pendiente de documentación",
+      "url": "https://thomasgregorymarsden-code.github.io",
+      "note": "Solo ficha del catálogo local; manual no verificado en esta revisión."
+    },
+    {
+      "name": "DUB-BOX",
+      "version": "1.0.9",
+      "kind": "Otros",
+      "status": "Pendiente de documentación",
+      "url": "https://altessproduction.github.io",
+      "note": "Solo ficha del catálogo local; manual no verificado en esta revisión."
+    },
+    {
+      "name": "Amenity",
+      "version": "2.1.1",
+      "kind": "Sampler",
+      "status": "Pendiente de documentación",
+      "url": "https://fm1-editor.com/firmware/",
+      "note": "Solo ficha del catálogo local; manual no verificado en esta revisión."
+    },
+    {
+      "name": "Dark Funk Durcal Synt",
+      "version": "1.8.2-dfd10",
+      "kind": "Groovebox",
+      "status": "Pendiente de documentación",
+      "url": "https://fm1-editor.com/firmware/",
+      "note": "Solo ficha del catálogo local; manual no verificado en esta revisión."
+    }
+  ],
+  "extra_leads": [
+    [
+      "PERF-1",
+      "https://github.com/deamonSLINKY/PERF-1/blob/main/docs/MANUAL.md",
+      "Manual del autor localizado"
+    ],
+    [
+      "After Images",
+      "https://fm1-editor.com/firmware/",
+      "Directorio anuncia guía de usuario"
+    ],
+    [
+      "DABKE",
+      "https://fm1-editor.com/firmware/",
+      "Directorio anuncia manual"
+    ],
+    [
+      "GRAIN PIANO",
+      "https://fm1-editor.com/firmware/",
+      "Directorio anuncia manuales EN/DE"
+    ],
+    [
+      "FM-1 Ear Trainer",
+      "https://fm1-editor.com/firmware/",
+      "Directorio anuncia guía"
+    ],
+    [
+      "MB-1",
+      "https://fm1-editor.com/firmware/",
+      "Directorio anuncia manual"
+    ],
+    [
+      "STACK",
+      "https://fm1-editor.com/firmware/",
+      "Directorio anuncia manual"
+    ],
+    [
+      "OG Synth",
+      "https://fm1-editor.com/firmware/",
+      "Directorio anuncia manual"
+    ],
+    [
+      "Ombak",
+      "https://fm1-editor.com/firmware/",
+      "Directorio enlaza manual"
+    ],
+    [
+      "ReplicantFM1",
+      "https://fm1-editor.com/firmware/",
+      "Directorio anuncia manual"
+    ],
+    [
+      "RhinoTiger",
+      "https://fm1-editor.com/firmware/",
+      "Directorio anuncia manuales EN/JA"
+    ],
+    [
+      "JAN3000",
+      "https://fm1-editor.com/firmware/",
+      "Directorio anuncia manual EN/DE"
+    ],
+    [
+      "Nauclerus",
+      "https://reverbose.com/f/nauclerus",
+      "Manual interactivo anunciado; falta localizar y leer origen"
+    ],
+    [
+      "MNM-1",
+      "https://altstrument.org/firmware/m-vave-fm-1/mnm1",
+      "Ficha técnica localizada; falta manual primario"
+    ],
+    [
+      "FM1 Quest",
+      "https://fm1.quest/es/",
+      "Web del autor en español; falta estudiar controles"
+    ]
+  ],
+  "schema": 1,
+  "version": "0.3.0",
+  "research_update": {
+    "date": "2026-11-29",
+    "new_tutorials": [
+      "NACHTFAHRT",
+      "LOOM-8",
+      "NACHTBAR",
+      "HYP-1",
+      "GHOULBOX",
+      "BOOPBOX",
+      "1971"
+    ],
+    "limitations": "Lectura selectiva de HTML y README; NACHTBAR parcial. Sin traducciones íntegras, sin pruebas físicas y sin acceso al maestro de la Biblia. Inventario local de 44 sin cambios; siete ampliaciones externas."
+  },
+  "date": "2026-11-29",
+  "quality": "original",
+  "limitations": "Lectura selectiva de HTML y README; NACHTBAR parcial. Sin traducciones íntegras, sin pruebas físicas y sin acceso al maestro de la Biblia. Inventario local de 44 sin cambios; siete ampliaciones externas.",
+  "source_archive": {
+    "name": "FM1-PRACTICE-MANUALES-v0.3.0.zip",
+    "sha256": "f53101b594e31b727d02927bcc56f6adfd23a5aa45f50432c82805b53179dbba",
+    "json_sha256": "e5eafe75a799b3310ba293215fd95bae2dc7efa1281722fb84c16f66d18fce03"
+  }
+}

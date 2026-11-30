@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "version": "0.9.0",
+  "date": "2026-11-29",
+  "quality": "research",
+  "limitations": "README primarios de etiquetas de versión consultados el 2026-11-29. Ejercicios originales, sin ejecución física ni emulada.",
+  "tutorials": {
+    "FM-106": {
+      "ver": "1.02",
+      "typ": "Documentación primaria versionada",
+      "src": "https://github.com/PatttF/fm-106/blob/1.02/README.md",
+      "goal": "Distinguir corte y resonancia en un bajo sustractivo",
+      "steps": [
+        "Selecciona un preset de fábrica con ALGORITHM y PRESETS, a volumen bajo.",
+        "Pulsa HOME para acceder a VCF.",
+        "Repite una nota mientras reduces KNOB 1 (FREQ).",
+        "Sube moderadamente KNOB 2 (RES) y repite la comparación.",
+        "Pulsa ENV y compara ataques cortos y largos con KNOB 1."
+      ],
+      "result": "El corte modifica el brillo, la resonancia enfatiza la zona de corte y el ataque modifica el inicio.",
+      "warning": "Evita resonancia extrema y SAVE; no se ha ejecutado prueba física ni emulada.",
+      "module": "firmware.tutorials",
+      "targets": [
+        "practice"
+      ],
+      "verification_status": "confirmed",
+      "evidence": [
+        {
+          "kind": "documentation",
+          "reference": "https://github.com/PatttF/fm-106/blob/1.02/README.md",
+          "section": "Hardware Controls; Parameter Edit Pages"
+        }
+      ],
+      "integration_status": {
+        "practice": "pending"
+      }
+    },
+    "FoMni": {
+      "ver": "0.5",
+      "typ": "Documentación primaria versionada",
+      "src": "https://github.com/charlesvestal/fm1-fomni/blob/v0.5/README.md",
+      "goal": "Comparar continuidad armónica Ring y Follow",
+      "steps": [
+        "En HOME ajusta Sustain con KNOB 3.",
+        "Mantén un acorde con una tecla negra y desliza el dedo sobre las blancas.",
+        "Pulsa ARP para activar CHORD HOLD y cambia de acorde.",
+        "En GLO selecciona Ring con KNOB 4 y repite el cambio mientras suenan cuerdas.",
+        "Selecciona Follow con KNOB 4 y repite el mismo gesto."
+      ],
+      "result": "Ring conserva las alturas de cuerdas activas; Follow las adapta al nuevo acorde.",
+      "warning": "No pulsar SAVE si se desean conservar ajustes anteriores. Sin prueba física ni emulada.",
+      "module": "firmware.tutorials",
+      "targets": [
+        "practice"
+      ],
+      "verification_status": "confirmed",
+      "evidence": [
+        {
+          "kind": "documentation",
+          "reference": "https://github.com/charlesvestal/fm1-fomni/blob/v0.5/README.md",
+          "section": "Playing; The pages"
+        }
+      ],
+      "integration_status": {
+        "practice": "pending"
+      }
+    },
+    "Ravel": {
+      "ver": "1.48.0",
+      "typ": "Documentación primaria versionada",
+      "src": "https://github.com/De-Pattern/Ravel_FM1/blob/v1.48.0/README.md",
+      "goal": "Explorar repetición y variación generativa CHANCE",
+      "steps": [
+        "En un proyecto desechable selecciona una pista melódica.",
+        "En SEQ › TRACK › MODE selecciona CHANCE.",
+        "Inicia reproducción y compara valores bajos y altos de DENS.",
+        "Ajusta MEMORY para comparar repetición y variación.",
+        "Pulsa REC brevemente para fijar una frase y REC + OCT+ para variarla."
+      ],
+      "result": "La densidad modifica la frecuencia de notas y MEMORY controla la repetición; se puede fijar y variar una frase.",
+      "warning": "Preferir emulador; no usar REC + SAVE sobre patrones importantes. Sin prueba física ni emulada.",
+      "module": "firmware.tutorials",
+      "targets": [
+        "practice"
+      ],
+      "verification_status": "confirmed",
+      "evidence": [
+        {
+          "kind": "documentation",
+          "reference": "https://github.com/De-Pattern/Ravel_FM1/blob/v1.48.0/README.md",
+          "section": "What's new: CHANCE; Sequencer"
+        }
+      ],
+      "integration_status": {
+        "practice": "pending"
+      }
+    }
+  },
+  "catalogue": [],
+  "extra_leads": []
+}

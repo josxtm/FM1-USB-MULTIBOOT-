@@ -1,0 +1,15 @@
+{
+  "event_id": "wifi-research-documented",
+  "project": "wifi",
+  "module": "connectivity.wifi",
+  "version": "0.1.0",
+  "kind": "documented",
+  "created_at": "2026-11-29T04:16:08Z",
+  "evidence": [
+    {
+      "kind": "documentation",
+      "reference": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/commit/9cca05bbc21845bcb3c3a20e84e2ed4c673ae189"
+    }
+  ],
+  "reference": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/commit/9cca05bbc21845bcb3c3a20e84e2ed4c673ae189"
+}

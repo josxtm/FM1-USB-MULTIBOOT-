@@ -1,0 +1,98 @@
+{
+  "schema": 1,
+  "main_commit": "52c3082d33208c1ea8bfc7d6c6abf77a851bbc61",
+  "projects": {
+    "practice": {
+      "kind": "project",
+      "index": true,
+      "capabilities": [
+        "learning",
+        "offline-index"
+      ]
+    },
+    "analyzer": {
+      "kind": "project",
+      "index": true,
+      "capabilities": [
+        "protocol-analysis",
+        "offline-index",
+        "firmware-compatibility"
+      ]
+    },
+    "screen": {
+      "kind": "project",
+      "index": false,
+      "capabilities": [
+        "usb-transport",
+        "display",
+        "compatibility-consumer"
+      ]
+    },
+    "wifi": {
+      "kind": "project",
+      "index": false,
+      "capabilities": [
+        "connectivity-research"
+      ]
+    },
+    "multiboot": {
+      "kind": "project",
+      "index": false,
+      "capabilities": [
+        "boot-research"
+      ]
+    },
+    "manager": {
+      "kind": "project",
+      "index": false,
+      "capabilities": [
+        "firmware-management"
+      ]
+    },
+    "zero": {
+      "kind": "project",
+      "index": false,
+      "capabilities": [
+        "sbc-research"
+      ]
+    },
+    "cho": {
+      "kind": "service",
+      "index": false,
+      "capabilities": [
+        "coordination"
+      ]
+    },
+    "knowledge": {
+      "kind": "service",
+      "index": false,
+      "capabilities": [
+        "knowledge-index"
+      ]
+    },
+    "knowledge-radar": {
+      "kind": "service",
+      "index": false,
+      "capabilities": [
+        "discovery",
+        "firmware-analysis",
+        "firmware-classification",
+        "source-research"
+      ]
+    },
+    "emulator-qa": {
+      "kind": "service",
+      "index": false,
+      "capabilities": [
+        "software-qa"
+      ]
+    }
+  },
+  "external_batches": {
+    "2026-11-29-connectivity-wifi-v0.1.0.json": {
+      "commit": "9cca05bbc21845bcb3c3a20e84e2ed4c673ae189",
+      "pull_request": 40,
+      "sha256": "ccb46649d52a878282635214d0fc8077858e7a2c5dabdaf7b1356285c62fe138"
+    }
+  }
+}

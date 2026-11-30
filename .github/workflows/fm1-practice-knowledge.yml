@@ -1,0 +1,74 @@
+name: FM1 Knowledge Synchronizer
+on:
+  workflow_dispatch:
+  push:
+    branches: [docs/fm1-practice, fm1-practice-knowledge-base-v1]
+    paths: ['fm1-practice/knowledge-base/**', '.github/workflows/fm1-practice-knowledge.yml']
+  pull_request:
+    branches: [docs/fm1-practice]
+    paths: ['fm1-practice/knowledge-base/**', '.github/workflows/fm1-practice-knowledge.yml']
+permissions:
+  contents: read
+jobs:
+  validate-build-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      KB: fm1-practice/knowledge-base
+      VERSION: 2.1.${{ github.run_number }}-r${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch pinned inventory and research references
+        run: |
+          mapfile -t refs < <(python3 -c '
+          import json, sys
+          with open(sys.argv[1]) as file:
+              registry = json.load(file)
+          print(registry["main_commit"])
+          for research in registry["external_batches"].values():
+              print(research["commit"])
+          ' "$KB/project-registry.json")
+          git fetch --no-tags --depth=1 origin 7dfa109ad9446af8f14e6da3583350f9d9947615 ea45b8131301d37c89310a0f86f3de2675c705f2 "${refs[@]}"
+          git ls-remote --heads origin > "$RUNNER_TEMP/fm1-branches.txt"
+      - name: Validate registries, contract and coordination
+        run: python3 "$KB/sync_audit.py" --out dist --validate-only
+      - name: Install dependency for existing emulator tests
+        run: python3 -m pip install playwright==1.52.0
+      - name: Run unit and acceptance tests
+        run: python3 -m unittest discover -s "$KB" -v
+      - name: Build versioned package and product indexes
+        run: python3 "$KB/build.py" --out dist --version "$VERSION"
+      - name: Generate coverage v0.7.0 from consolidated practice index
+        run: |
+          python3 "$KB/coverage.py" --catalogue "$KB/catalogue/latest.json" --index dist/practice-index.json --out dist/coverage --version 0.7.0 --investigations "$KB/catalogue/investigations.json"
+      - name: Audit dependencies, conflicts, routing, coordination, integrations and ZIP
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 "$KB/sync_audit.py" --out dist --version "$VERSION" --branches "$RUNNER_TEMP/fm1-branches.txt"
+      - name: Verify immutable selective orders and observed AUTO-RESOLVED packets
+        env:
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PUSH_BASE: ${{ github.event.before }}
+        run: |
+          base="${PR_BASE:-$PUSH_BASE}"
+          if [[ -n "$base" && ! "$base" =~ ^0+$ ]]; then
+            git fetch --no-tags --depth=1 origin "$base"
+            if ! git diff --no-renames --exit-code --diff-filter=MDT "$base" HEAD -- "$KB/auto-resolved/orders"; then
+              echo "Published order files are immutable. Add a new order ID."
+              exit 1
+            fi
+          fi
+          git fetch --no-tags origin refs/heads/fm1-dashboard-status
+          snapshot=$(git rev-parse FETCH_HEAD)
+          python3 "$KB/auto_resolved.py" --ref "$snapshot" --handoff dist/choa-chocor-handoff.json > "$RUNNER_TEMP/auto-resolved.json"
+          mv "$RUNNER_TEMP/auto-resolved.json" dist/auto-resolved.json
+      - uses: actions/upload-artifact@v4
+        if: always() && hashFiles('dist/all-index.json') != ''
+        with:
+          name: FM1-PRACTICE-KNOWLEDGE-v${{ env.VERSION }}
+          path: dist/**
+          if-no-files-found: error

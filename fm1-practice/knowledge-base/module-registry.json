@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "modules": {
+    "firmware.tutorials": {
+      "projects": [
+        "knowledge-radar",
+        "practice"
+      ],
+      "dependencies": []
+    },
+    "firmware.catalogue": {
+      "projects": [
+        "knowledge-radar",
+        "manager",
+        "practice"
+      ],
+      "dependencies": []
+    },
+    "documentation.leads": {
+      "projects": [
+        "knowledge-radar",
+        "practice"
+      ],
+      "dependencies": []
+    },
+    "connectivity.wifi": {
+      "projects": [
+        "wifi",
+        "analyzer"
+      ],
+      "dependencies": []
+    },
+    "display.screen": {
+      "projects": [
+        "screen"
+      ],
+      "dependencies": [
+        {
+          "module": "transport.usb",
+          "kind": "required"
+        },
+        {
+          "module": "connectivity.wifi",
+          "kind": "research"
+        }
+      ]
+    },
+    "transport.usb": {
+      "projects": [
+        "screen",
+        "analyzer"
+      ],
+      "dependencies": []
+    }
+  }
+}

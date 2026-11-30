@@ -1,0 +1,348 @@
+{
+  "schema": 1,
+  "version": "0.1.0",
+  "date": "2026-11-29",
+  "quality": "research",
+  "limitations": "Revisión documental y de código público al 2026-11-29. No se modificó ni instaló firmware/bootloader y no se hicieron pruebas físicas en este trabajo. La documentación de RemoteFM1 Wi-Fi dice que su paquete es una compilación de prueba y que aún necesita validación en el FM-1. La validación física publicada para la pila Wi-Fi propia de fm1-base corresponde a la pila original Optimist en firmware Optimist, no a cada firmware posterior. INTREPID no publica en las fuentes consultadas el detalle de su implementación interna.",
+  "tutorials": {
+    "INTREPID 1.0 — Wi-Fi de usuario": {
+      "ver": "1.0; documentación consultada 2026-11-29",
+      "typ": "Documentación primaria del desarrollador; comportamiento y procedimiento documentados, sin código de activación publicado ni prueba física de este trabajo.",
+      "src": "https://danzaimusic.com/firmware/intrepid/",
+      "goal": "Separar lo que está documentado sobre la conexión Wi-Fi de INTREPID de lo que no se conoce sobre su mecanismo interno.",
+      "steps": [
+        "La página del producto y la configuración Wi-Fi describen INTREPID como un firmware personalizado que conecta el FM-1 a una red Wi-Fi de 2,4 GHz.",
+        "La conexión se configura en el propio FM-1 mediante SEL, SELECT y SAVE, o mediante la página WiFi Setup por USB/Web MIDI.",
+        "La página de configuración dice que la contraseña se envía por el cable USB al FM-1 y que este conserva la red para posteriores arranques.",
+        "El artículo del desarrollador indica que el firmware original no activa Wi-Fi y que INTREPID lo habilita, pero también dice expresamente que no publicará los detalles de cómo se abre el Wi-Fi."
+      ],
+      "result": "Está documentado el flujo de uso y la afirmación del autor sobre INTREPID. Las fuentes revisadas no identifican si utiliza la biblioteca Wi-Fi de JieLi, fm1-base u otra implementación; tampoco demuestran que Bluetooth sea el mecanismo de activación.",
+      "warning": "La documentación del producto confirma lo que afirma su autor, no una prueba independiente del hardware. No inferir que Bluetooth por sí solo habilita Wi-Fi. La instalación de INTREPID reemplaza el firmware de aplicación y este trabajo no la ha realizado.",
+      "module": "connectivity.wifi",
+      "targets": [
+        "analyzer"
+      ],
+      "verification_status": "confirmed",
+      "evidence": [
+        {
+          "kind": "manual",
+          "reference": "https://danzaimusic.com/firmware/intrepid/"
+        },
+        {
+          "kind": "manual",
+          "reference": "https://danzaimusic.com/firmware/intrepid/wifi-setup/"
+        },
+        {
+          "kind": "manual",
+          "reference": "https://danzaimusic.com/news/intrepid-fm1-firmware-hidden-wifi-live-weather/"
+        }
+      ],
+      "integration_status": {
+        "analyzer": "pending"
+      }
+    },
+    "AC791N/WL82 — capacidades Wi-Fi y Bluetooth del SoC": {
+      "ver": "SDK AC79, documentación en línea consultada 2026-11-29",
+      "typ": "Documentación oficial JieLi contrastada con la especificación del bootloader FM-1.",
+      "src": "https://doc.zh-jieli.com/SDKWiki/master/Jieli-Tech/fw-AC79_AIoT_SDK/1-overview/1.1-sdk-overview.html",
+      "goal": "Confirmar la capacidad inalámbrica del chip y distinguirla de las funciones habilitadas por cada firmware.",
+      "steps": [
+        "La documentación JieLi identifica AC791N como plataforma WL82 con Wi-Fi y Bluetooth, y describe baseband/MAC Wi-Fi y radio integrados.",
+        "El SDK documenta modos Wi-Fi STA, AP y monitor, además de conexión, escaneo, DHCP y sockets lwIP.",
+        "La especificación de m-bootloader identifica el M-VAVE FM-1 como JieLi AC791N/WL82."
+      ],
+      "result": "La capacidad Wi-Fi del SoC usado por el FM-1 está respaldada por documentación del fabricante. La presencia de Bluetooth no demuestra por sí sola que una aplicación haya inicializado el driver Wi-Fi.",
+      "warning": "La capacidad del SoC y del SDK no demuestra que el firmware original del FM-1 incluya o active estas funciones. El SDK entrega parte de sus bibliotecas como binarios precompilados.",
+      "module": "connectivity.wifi",
+      "targets": [
+        "analyzer"
+      ],
+      "verification_status": "confirmed",
+      "evidence": [
+        {
+          "kind": "manual",
+          "reference": "https://doc.zh-jieli.com/SDKWiki/master/Jieli-Tech/fw-AC79_AIoT_SDK/1-overview/1.1-sdk-overview.html"
+        },
+        {
+          "kind": "manual",
+          "reference": "https://doc.zh-jieli.com/SDKWiki/master/Jieli-Tech/fw-AC79_AIoT_SDK/5-networking/5.1-wifi-driver.html"
+        },
+        {
+          "kind": "manual",
+          "reference": "https://github.com/jvitkauskas/m-bootloader/blob/main/docs/SPEC.md"
+        }
+      ],
+      "integration_status": {
+        "analyzer": "pending"
+      }
+    },
+    "RemoteFM1 0.4.0 — paquete Wi-Fi": {
+      "ver": "0.4.0; documentación del proyecto consultada 2026-11-29",
+      "typ": "Código y documentación del autor; compilación y simulador verificados por el proyecto, prueba física pendiente.",
+      "src": "https://github.com/Quixotic7/RemoteFM1/blob/main/docs/WIFI.md",
+      "goal": "Verificar qué transporte inalámbrico ofrece RemoteFM1 y qué limitaciones declara su propio proyecto.",
+      "steps": [
+        "La documentación describe un paquete Wi-Fi separado que conecta el FM-1 a una red como panel de un host en la misma red.",
+        "El paquete sirve el protocolo de panel por TCP en el puerto 7740 y responde al descubrimiento por UDP en el puerto 7741.",
+        "El firmware almacena hasta seis redes en OBJ_WIFI y vuelve a intentar la conexión al arrancar o tras una caída.",
+        "El código y la configuración declaran un paquete Wi-Fi distinto; esa compilación omite Bluetooth y USB audio por límites de RAM.",
+        "El propio documento clasifica el paquete como test build: confirma build/simulador y deja pendiente validar arranque, unión a red, latencia y pantalla en un FM-1 real."
+      ],
+      "result": "RemoteFM1 demuestra una implementación de conectividad Wi-Fi para control remoto de panel, pero las fuentes del proyecto revisadas no confirman aún su funcionamiento físico en el FM-1.",
+      "warning": "No confundir la ruta Bluetooth de versiones anteriores de RemoteFM1 con el paquete Wi-Fi separado. El SET de credenciales de este paquete se envía por USB; la red transporta después el panel.",
+      "module": "connectivity.wifi",
+      "targets": [
+        "analyzer"
+      ],
+      "verification_status": "confirmed",
+      "evidence": [
+        {
+          "kind": "observation",
+          "reference": "https://github.com/Quixotic7/RemoteFM1/blob/main/docs/WIFI.md"
+        },
+        {
+          "kind": "observation",
+          "reference": "https://github.com/Quixotic7/RemoteFM1/blob/main/firmware/src/rfm_wifi.c"
+        },
+        {
+          "kind": "observation",
+          "reference": "https://github.com/Quixotic7/RemoteFM1/blob/main/firmware/sa/sa_wifi.c"
+        },
+        {
+          "kind": "observation",
+          "reference": "https://github.com/Quixotic7/RemoteFM1/blob/main/firmware/fm1-wifi.toml"
+        }
+      ],
+      "integration_status": {
+        "analyzer": "pending"
+      }
+    },
+    "fm1-base — Wi-Fi mediante biblioteca JieLi y lwIP": {
+      "ver": "fm1-base, rama principal consultada 2026-11-29",
+      "typ": "Código fuente público verificado; el estado físico se mantiene separado.",
+      "src": "https://github.com/charlesvestal/fm1-base/blob/main/device/wifi.c",
+      "goal": "Documentar la ruta Wi-Fi de fm1-base que usa las bibliotecas de JieLi.",
+      "steps": [
+        "La configuración wifi=true enlaza la biblioteca Wi-Fi JieLi y lwIP; la interfaz expone encendido, escaneo, unión, estado, IP y sockets.",
+        "El código guarda la configuración de redes en el objeto de almacenamiento OBJ_WIFI y vuelve a unirse al iniciar Wi-Fi.",
+        "El README de fm1-base advierte que, con las bibliotecas JieLi, la compilación de Wi-Fi y la de Bluetooth no caben simultáneamente en la RAM del FM-1."
+      ],
+      "result": "Hay código abierto de aplicación que usa la capacidad Wi-Fi nativa del AC791N por medio del SDK JieLi. En esta ruta Wi-Fi y Bluetooth son opciones de compilación mutuamente excluyentes según fm1-base.",
+      "warning": "La revisión verifica la existencia y el diseño del código, no el funcionamiento de cada firmware que lo use en una unidad física.",
+      "module": "connectivity.wifi",
+      "targets": [
+        "analyzer"
+      ],
+      "verification_status": "confirmed",
+      "evidence": [
+        {
+          "kind": "observation",
+          "reference": "https://github.com/charlesvestal/fm1-base/blob/main/device/wifi.c"
+        },
+        {
+          "kind": "observation",
+          "reference": "https://github.com/charlesvestal/fm1-base/blob/main/README.md"
+        },
+        {
+          "kind": "manual",
+          "reference": "https://doc.zh-jieli.com/SDKWiki/master/Jieli-Tech/fw-AC79_AIoT_SDK/5-networking/5.1-wifi-driver.html"
+        }
+      ],
+      "integration_status": {
+        "analyzer": "pending"
+      }
+    },
+    "fm1-base — Wi-Fi y BLE con pilas propias": {
+      "ver": "fm1-base, documentación y código consultados 2026-11-29",
+      "typ": "Código y pruebas software verificados; la documentación del autor incluye una prueba física de la pila Optimist original, no una prueba repetida en este trabajo.",
+      "src": "https://github.com/charlesvestal/fm1-base/blob/main/device/wifi_own.c",
+      "goal": "Determinar si Wi-Fi y Bluetooth pueden coexistir y qué funciones de red están disponibles en la implementación propia de fm1-base.",
+      "steps": [
+        "Con wifi_stack=own y ble_stack=own, el código de fm1-base implementa Wi-Fi y Bluetooth usando las pilas propias.",
+        "El código inicia Wi-Fi sobre la radio que inicializa el stack Bluetooth; si aún no está iniciada, plat_wifi_on solicita su arranque. Esto es gestión de la radio compartida, no transporte Wi-Fi por Bluetooth.",
+        "La pila propia implementa estación WPA2, DHCP, ARP, IGMP y UDP; no implementa TCP ni DNS.",
+        "Con wifi_ap=true hay un modo opcional de punto de acceso con DHCP y hasta cuatro clientes.",
+        "La documentación de fm1-base atribuye a la pila original Optimist una conexión real a una red desde FM-1 y una prueba de cliente conectándose al AP del instrumento; esto no certifica cada build de fm1-base."
+      ],
+      "result": "La coexistencia Wi-Fi/BLE es posible en el stack propio documentado, mientras que no lo es en la combinación de bibliotecas binarias JieLi que usa la ruta Wi-Fi estándar de fm1-base. El código propio ofrece AP/UDP como opciones explorables, con validación física acotada a la pila original reportada.",
+      "warning": "No atribuir a RemoteFM1 Wi-Fi la coexistencia Wi-Fi/Bluetooth: su build 0.4 usa la ruta JieLi y deshabilita BLE. El stack propio no ofrece TCP/DNS según el README revisado.",
+      "module": "connectivity.wifi",
+      "targets": [
+        "analyzer"
+      ],
+      "verification_status": "confirmed",
+      "evidence": [
+        {
+          "kind": "observation",
+          "reference": "https://github.com/charlesvestal/fm1-base/blob/main/device/wifi_own.c"
+        },
+        {
+          "kind": "observation",
+          "reference": "https://github.com/charlesvestal/fm1-base/blob/main/docs/wifi/README.md"
+        },
+        {
+          "kind": "observation",
+          "reference": "https://github.com/charlesvestal/fm1-base/blob/main/wifi/wifi_nets.c"
+        },
+        {
+          "kind": "physical_test",
+          "reference": "https://github.com/charlesvestal/fm1-base/blob/main/README.md#wifi-on-the-own-stack-and-ableton-link"
+        }
+      ],
+      "integration_status": {
+        "analyzer": "pending"
+      }
+    },
+    "JieLi AC79 SDK — provisión de credenciales Wi-Fi por BLE": {
+      "ver": "SDK AC79, documentación en línea consultada 2026-11-29",
+      "typ": "Documentación oficial del SDK; capacidad genérica del SDK, no integración demostrada en firmware FM-1.",
+      "src": "https://doc.zh-jieli.com/SDKWiki/master/Jieli-Tech/fw-AC79_AIoT_SDK/4-bluetooth/4.2-ble.html",
+      "goal": "Evaluar si Bluetooth podría servir como canal de configuración inicial de una red Wi-Fi.",
+      "steps": [
+        "El SDK JieLi documenta un demo BLE GATT de provisión Wi-Fi que recibe SSID y contraseña desde una aplicación.",
+        "Ese demo es un protocolo de provisión de credenciales; requiere que el firmware implemente tanto el servicio BLE como la inicialización y conexión del driver Wi-Fi.",
+        "No se encontró evidencia en las fuentes revisadas de que el firmware original, INTREPID o RemoteFM1 integren ese demo como activador de Wi-Fi."
+      ],
+      "result": "Bluetooth puede servir como canal de aprovisionamiento en firmware construido con el SDK JieLi, pero no es por sí mismo un interruptor de Wi-Fi y no hay integración FM-1 confirmada en los proyectos revisados.",
+      "warning": "No extrapolar el demo del SDK a firmware ya instalado. La radio 2,4 GHz compartida requiere manejo de coexistencia y la implementación debe incluir explícitamente ambos servicios.",
+      "module": "connectivity.wifi",
+      "targets": [
+        "analyzer"
+      ],
+      "verification_status": "confirmed",
+      "evidence": [
+        {
+          "kind": "manual",
+          "reference": "https://doc.zh-jieli.com/SDKWiki/master/Jieli-Tech/fw-AC79_AIoT_SDK/4-bluetooth/4.2-ble.html"
+        },
+        {
+          "kind": "manual",
+          "reference": "https://doc.zh-jieli.com/SDKWiki/master/Jieli-Tech/fw-AC79_AIoT_SDK/5-networking/5.1-wifi-driver.html"
+        }
+      ],
+      "integration_status": {
+        "analyzer": "pending"
+      }
+    },
+    "m-bootloader — ausencia de provisión inalámbrica": {
+      "ver": "m-bootloader specification 1.0",
+      "typ": "Especificación y README originales del proyecto, contrastados con el alcance del código.",
+      "src": "https://github.com/jvitkauskas/m-bootloader/blob/main/docs/SPEC.md",
+      "goal": "Comprobar si Wi-Fi puede activarse desde m-bootloader o persistir como servicio independiente del firmware.",
+      "steps": [
+        "La especificación define m-bootloader como arranque de aplicación, menú de recuperación y cargador de flash por USB.",
+        "Su alcance excluye expresamente la provisión RF; no describe un driver Wi-Fi, pila de red ni servicio de configuración inalámbrica.",
+        "El README indica que no existe una opción de borrado general porque cada firmware conserva ajustes en zonas distintas."
+      ],
+      "result": "No hay evidencia de que m-bootloader active Wi-Fi o mantenga un servicio Wi-Fi común a firmwares. La conectividad descrita depende de código ejecutado por el firmware de aplicación.",
+      "warning": "Esto describe el alcance documentado del bootloader; no demuestra que el chip carezca de capacidades RF Wi-Fi.",
+      "module": "connectivity.wifi",
+      "targets": [
+        "analyzer"
+      ],
+      "verification_status": "confirmed",
+      "evidence": [
+        {
+          "kind": "manual",
+          "reference": "https://github.com/jvitkauskas/m-bootloader/blob/main/docs/SPEC.md"
+        },
+        {
+          "kind": "manual",
+          "reference": "https://github.com/jvitkauskas/m-bootloader/blob/main/README.md"
+        }
+      ],
+      "integration_status": {
+        "analyzer": "pending"
+      }
+    },
+    "Persistencia Wi-Fi entre cambios de firmware": {
+      "ver": "Estado documental al 2026-11-29",
+      "typ": "Distinción entre almacenamiento verificado dentro de fm1-base e hipótesis no probada entre firmwares distintos.",
+      "src": "https://github.com/charlesvestal/fm1-base/blob/main/device/wifi.c",
+      "goal": "Determinar si una red Wi-Fi configurada una vez permanece disponible tras instalar cualquier otro firmware.",
+      "steps": [
+        "En fm1-base, las redes se guardan en OBJ_WIFI y se vuelven a conectar al arrancar; la pila propia guarda SSID y clave derivada en el almacenamiento de la aplicación.",
+        "RemoteFM1 documenta su propio objeto OBJ_WIFI y conservación de redes entre reinicios de ese build.",
+        "m-bootloader no borra ajustes de forma global y su documentación advierte que los firmwares guardan datos en ubicaciones diferentes.",
+        "No se encontró un contrato de almacenamiento Wi-Fi compartido entre fm1-base, INTREPID, RemoteFM1 y el firmware original."
+      ],
+      "result": "La persistencia está documentada entre reinicios dentro de determinados firmwares. Que sobreviva a cambios arbitrarios de firmware no está demostrado y no debe presentarse como función común o independiente del firmware.",
+      "warning": "La posible reutilización de OBJ_WIFI entre dos builds compatibles es una inferencia que depende del mapa de almacenamiento y de que el instalador preserve esos datos; no se verificó en hardware.",
+      "module": "connectivity.wifi",
+      "targets": [
+        "analyzer"
+      ],
+      "verification_status": "unverified",
+      "evidence": [
+        {
+          "kind": "observation",
+          "reference": "https://github.com/charlesvestal/fm1-base/blob/main/device/wifi.c"
+        },
+        {
+          "kind": "observation",
+          "reference": "https://github.com/charlesvestal/fm1-base/blob/main/device/wifi_own.c"
+        },
+        {
+          "kind": "observation",
+          "reference": "https://github.com/Quixotic7/RemoteFM1/blob/main/docs/WIFI.md"
+        },
+        {
+          "kind": "manual",
+          "reference": "https://github.com/jvitkauskas/m-bootloader/blob/main/README.md"
+        }
+      ],
+      "integration_status": {
+        "analyzer": "pending"
+      }
+    }
+  },
+  "catalogue": [],
+  "extra_leads": [
+    {
+      "name": "INTREPID — código del mecanismo Wi-Fi",
+      "url": "https://danzaimusic.com/news/intrepid-fm1-firmware-hidden-wifi-live-weather/",
+      "status": "La documentación primaria confirma el uso y la configuración de Wi-Fi, pero el autor declara que no publicará el detalle de activación. No se localizó código fuente del firmware en las fuentes consultadas.",
+      "module": "connectivity.wifi",
+      "targets": [
+        "analyzer"
+      ],
+      "verification_status": "pending",
+      "evidence": [
+        {
+          "kind": "manual",
+          "reference": "https://danzaimusic.com/firmware/intrepid/"
+        },
+        {
+          "kind": "manual",
+          "reference": "https://danzaimusic.com/news/intrepid-fm1-firmware-hidden-wifi-live-weather/"
+        }
+      ],
+      "integration_status": {
+        "analyzer": "pending"
+      }
+    },
+    {
+      "name": "Wi-Fi global independiente del firmware",
+      "url": "https://github.com/jvitkauskas/m-bootloader/blob/main/docs/SPEC.md",
+      "status": "Hipótesis sin demostrar: las fuentes revisadas no muestran un servicio Wi-Fi residente en bootloader ni un formato global de configuración compartido por todos los firmwares.",
+      "module": "connectivity.wifi",
+      "targets": [
+        "analyzer"
+      ],
+      "verification_status": "hypothesis",
+      "evidence": [
+        {
+          "kind": "manual",
+          "reference": "https://github.com/jvitkauskas/m-bootloader/blob/main/docs/SPEC.md"
+        },
+        {
+          "kind": "manual",
+          "reference": "https://github.com/jvitkauskas/m-bootloader/blob/main/README.md"
+        }
+      ],
+      "integration_status": {
+        "analyzer": "pending"
+      }
+    }
+  ]
+}
