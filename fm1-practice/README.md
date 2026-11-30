@@ -2,7 +2,22 @@
  
 Directorio independiente de la Biblia. Rama de trabajo: `docs/fm1-practice`. No modificar firmware, bootloader, módulos FM1 SCREEN/ANALIZER, ni fusionar automáticamente a main.
 
-## Estado de referencia — v0.9.1 (2026-11-28)
+## Estado vigente — v1.3.0-RC37 (2026-11-30)
+
+- Última entrega privada registrada: RC37, ZIP con un único HTML autónomo offline. Objetivo: v2.0.0 FINAL.
+- RC35: normalización gráfica y contraste; RC36: tipografía, glosario junto a configuración, tarjetas, diagramas y compactación; RC37: documentación y vídeos en dos columnas adaptativas y barra compacta de progreso.
+- 40 resúmenes prioritarios y 16 estilos musicales registrados en entregas anteriores. Las afinidades musicales no son estadísticas de popularidad.
+- Validación comunicada de RC37: sintaxis JavaScript e integridad ZIP; revisión visual y funcional Android/iPad pendiente. No constituye certificación física ni auditoría independiente del archivo privado.
+- Pendientes: comprobar contraste y navegación, laboratorios sonoros, ampliar los 15 manuales prioritarios y prácticas, integrar clasificación contrastada del catálogo y cerrar regresiones antes de FINAL.
+- Producción programada cada hora (minuto 00, según planificación registrada); no implica que cada ejecución genere una versión.
+
+## Coordinación y mantenimiento
+
+Consultar [responsabilidades](knowledge-base/MODULE-RESPONSIBILITIES.md), [contrato](knowledge-base/CONTRACT.md) y [base central](knowledge-base/README.md) antes de integrar novedades. FM1 Radar descubre fuentes; FM1 Knowledge contrasta, analiza y clasifica. PRACTICE consume el índice pedagógico; ANALIZER analiza compatibilidad y SCREEN consume sus resultados. CHOA audita y CHOCOR coordina solicitudes y dependencias mediante registros persistentes. No duplicar investigaciones ni simular comunicaciones entre hilos.
+
+Cada entrega nueva debe actualizar este README con versión, fecha, cambios, evidencias disponibles, limitaciones y pendientes. Separar inventario histórico, resultados documentales, pruebas automatizadas y pruebas físicas. Registrar SHA-256 del paquete cuando esté disponible y no publicar el ZIP privado. No actualizar cifras sin evidencia.
+
+## Inventario histórico de referencia — v0.9.1 (2026-11-28)
 - 40 perfiles / 800 apartados; 15 firmwares prioritarios; 49 prácticas, 183 pasos; 15 rutas de 6 etapas.
 - 5 cursos por géneros, 8 recetas de síntesis, compositor y mezclador.
 - 33 referencias visuales offline (28 con hash Git).
