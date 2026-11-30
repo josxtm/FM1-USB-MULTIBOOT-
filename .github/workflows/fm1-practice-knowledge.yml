@@ -49,6 +49,23 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           python3 "$KB/sync_audit.py" --out dist --version "$VERSION" --branches "$RUNNER_TEMP/fm1-branches.txt"
+      - name: Verify immutable selective orders and observed AUTO-RESOLVED packets
+        env:
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PUSH_BASE: ${{ github.event.before }}
+        run: |
+          base="${PR_BASE:-$PUSH_BASE}"
+          if [[ -n "$base" && ! "$base" =~ ^0+$ ]]; then
+            git fetch --no-tags --depth=1 origin "$base"
+            if ! git diff --no-renames --exit-code --diff-filter=MDT "$base" HEAD -- "$KB/auto-resolved/orders"; then
+              echo "Published order files are immutable. Add a new order ID."
+              exit 1
+            fi
+          fi
+          git fetch --no-tags origin refs/heads/fm1-dashboard-status
+          snapshot=$(git rev-parse FETCH_HEAD)
+          python3 "$KB/auto_resolved.py" --ref "$snapshot" --handoff dist/choa-chocor-handoff.json > "$RUNNER_TEMP/auto-resolved.json"
+          mv "$RUNNER_TEMP/auto-resolved.json" dist/auto-resolved.json
       - uses: actions/upload-artifact@v4
         if: always() && hashFiles('dist/all-index.json') != ''
         with:
