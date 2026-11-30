@@ -4,41 +4,48 @@
   "project": "MWAVE-FM1",
   "module": "firmware.tutorials",
   "status": "in_progress",
-  "stage": "Matriz v0.7.0 y persistencia validadas",
-  "updated_at": "2026-11-29T17:26:23Z",
-  "last_order_summary": "Cerrar validación de matriz y persistencia tras PR 61.",
-  "summary": "PR 61 fusionado; ambos workflows posteriores correctos. 41 tests superados; 57 de 499 entradas con tutorial, 12 referencias y 430 pendientes.",
+  "stage": "PR 62 integrado; refresco diario solicitado",
+  "updated_at": "2026-11-30T00:35:00Z",
+  "last_order_summary": "Fusionar lote ATEK303/CS-1 y solicitar catálogo diario.",
+  "summary": "PR 62 fusionado tras CI verde. PR 68 solicita refresco UTC 30/11. Última matriz comprobada: 57/499 tutoriales, pendiente consolidación posterior.",
   "evidence": [
-    "Merge bce8cd11691f5444f5c014fb6bc2f338326eb88d",
-    "Knowledge run 46289576871 success; carga investigations.json confirmada",
-    "Metadata run 46289581135 success"
+    "PR 62 merge 9742b17aa738776a89b314512160ad5460f67e89",
+    "Run 46309556506: 41 tests, 57/499, 0 errores y 2 avisos",
+    "PR 68 solicitud diaria"
   ],
   "blockers": [],
-  "next_step": "Retomar investigación documental incremental; registrar resultados reales y comprobar persistencia con entradas reales.",
+  "next_step": "Validar PR 68 y matriz posterior; enriquecer fichas musicales prioritarias.",
   "links": [
     {
-      "label": "PR 61",
-      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/61"
+      "label": "PR 62",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/62"
     },
     {
-      "label": "Knowledge v2.1.73-r1",
-      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46289576871/artifacts/15320414350"
+      "label": "PR 68",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/68"
     }
   ],
   "progress": {
     "overall_percent": 11,
     "quality": "measured",
     "as_of": "2026-11-29",
-    "basis": "57/499 con tutorial documental; no equivale a cierre de investigación ni prueba física.",
+    "basis": "Última matriz CI verificada 57/499; no incluye PR 62 ni mide clasificación musical.",
     "phases": [
       {
-        "id": "coverage",
-        "name": "Cobertura documental",
+        "id": "documentation",
+        "name": "Tutoriales documentales",
         "status": "in_progress",
         "percent": 11,
         "evidence": [
-          "coverage.py run 46289576871: 57/499"
+          "Run 46309556506"
         ]
+      },
+      {
+        "id": "musical",
+        "name": "Clasificación musical",
+        "status": "unknown",
+        "percent": null,
+        "evidence": []
       }
     ]
   }
