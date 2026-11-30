@@ -6,6 +6,10 @@
     {
       "id": "CAS-FIXTURE-A",
       "state": "synthetic"
+    },
+    {
+      "id": "CAS-FIXTURE-B",
+      "state": "synthetic"
     }
   ]
 }
