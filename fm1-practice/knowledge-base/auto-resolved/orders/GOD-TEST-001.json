@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "id": "GOD-TEST-001",
+  "targets": ["analyzer"],
+  "priority": "high",
+  "mode": "once",
+  "action": "verify-route",
+  "objective": "Comprobar la ruta de órdenes de ANALIZER.",
+  "acceptance": "Leer el blob de topología, verificar schema 1 y la arista orders:analyzer:order, registrar recepción y cierre."
+}

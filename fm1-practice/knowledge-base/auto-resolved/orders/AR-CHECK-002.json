@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "id": "AR-CHECK-002",
+  "targets": ["practice", "wifi", "analyzer", "knowledge-radar"],
+  "priority": "high",
+  "mode": "once",
+  "action": "verify-route",
+  "objective": "Comprobar que cada receptor habilitado encuentra este pedido en la rama documental durante su propio ciclo.",
+  "acceptance": "Cada destinatario registra recepción y cierre en su estado habitual, con el blob de esta orden y el del mapa verificado. Cada cierre se cuenta individualmente."
+}

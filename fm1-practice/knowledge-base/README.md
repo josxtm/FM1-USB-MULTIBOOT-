@@ -53,3 +53,7 @@ python3 fm1-practice/knowledge-base/sync_audit.py --out dist --version 2.0.0 --b
 ```
 
 La auditoría lee las referencias Git fijadas en `project-registry.json`. El workflow realiza esa descarga antes de ejecutar los comandos. Los informes de dependencias, duplicados, coordinación y estado se publican junto al paquete.
+
+## PROTOCOLO AUTO-RESOLVED
+
+El [guion maestro](AUTO-RESOLVED.md) documenta las órdenes selectivas, los acuses de cada nodo y la lectura de la telemetría verificada.
