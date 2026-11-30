@@ -31,3 +31,7 @@ Se añaden seis pruebas unitarias sintéticas del importador (27d9377), conectad
 ## 2026-11-30 — Regresión documental
 
 Commit `11575516cde4b0da78bf60245fc00b0dbe266f49`: ejecuciones [46328717290](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46328717290) y [46328711784](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46328711784) completadas con éxito. El trabajo build de la primera confirma las etapas de importador con fixtures sintéticos y validación de core y código Android; ensamblado y empaquetado de APK omitidos. No acredita importación del índice consolidado real, restauración Android ni prueba física. Se conserva RX ONLY y la separación de evidencia documental y permisos TX.
+
+## 2026-11-30 — Índice consolidado real
+
+Commit `e30a868e11cebd3bdf9c8f5b540d46cff79a602a`, PR #28. [CI 46345792720](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46345792720): verificados los pasos de fixtures sintéticos, checkout documental, generación y proyección del índice real, comprobación de entradas no vacías y flags TX/físico desactivados, y validación core/Android. Ensamblado, empaquetado y emulador omitidos. El resultado no acredita persistencia tras reinicio ni prueba física. El sincronizador documental posterior [46349489815](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46349489815) terminó correctamente sobre `e6341d588bc42e3b756ad59084a62c87017a1ccb`; su artefacto 15345900962 está localizado, no inspeccionado en este ciclo.
