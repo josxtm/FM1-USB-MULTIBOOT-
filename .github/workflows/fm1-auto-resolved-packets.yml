@@ -27,6 +27,9 @@ jobs:
           OBSERVED: ${{ github.event.pull_request.base.sha || github.sha }}
           BEFORE: ${{ github.event.before }}
         run: |
+          if [[ $(git rev-parse --is-shallow-repository) == true ]]; then
+            git fetch --no-tags --unshallow origin "$(git rev-parse HEAD)"
+          fi
           git fetch --no-tags origin refs/heads/fm1-dashboard-status
           if ! git cat-file -e "$OBSERVED^{commit}"; then git fetch --no-tags origin "$OBSERVED"; fi
           python3 fm1-practice/knowledge-base/auto_resolved.py --ref "$OBSERVED" > auto-resolved.json
