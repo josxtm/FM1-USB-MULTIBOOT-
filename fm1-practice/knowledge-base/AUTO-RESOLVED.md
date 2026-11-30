@@ -15,7 +15,7 @@
 | Receptor de órdenes | Ciclo configurado (Madrid) | Responsabilidad y límites |
 |---|---|---|
 | `practice` | Cada hora, :00 | Biblioteca y aprendizaje. El ZIP maestro y los materiales privados permanecen en su circuito privado. |
-| `wifi` | Cada hora, :10 | Investigación Wi-Fi nativa. Entrega evidencia técnica a ANALIZER mediante `connectivity.wifi`. Las transmisiones experimentales y las pruebas físicas requieren autorización propia. |
+| `wifi` | Cada hora, :10, **en pausa por orden del usuario** | Investigación Wi-Fi nativa. Entrega evidencia técnica a ANALIZER mediante `connectivity.wifi`. Las transmisiones experimentales y las pruebas físicas requieren autorización propia. |
 | `analyzer` | Cada hora, :20 | Protocolos, diagnóstico y compatibilidad por firmware. RX por defecto. Los documentos y las órdenes del buzón carecen de autoridad para habilitar TX, escribir Flash o modificar hardware o bootloader. SCREEN consume los resultados verificados. |
 | `knowledge-radar` | Cada cuatro horas, :30 | Radar localiza y registra fuentes. Knowledge contrasta y clasifica. Ambos pertenecen al mismo nodo programado y comparten su límite de consulta al catálogo. |
 
@@ -56,6 +56,17 @@ En la ejecución 46329763129, el intercambio del commit `9742b17a` contiene 59 h
 **GOD-TEST-001.** La orden histórica figuraba únicamente en la automatización de ANALIZER. Su invocación manual en línea leyó el blob `6db7a7ba56d05515296082aa6ed5d05afc328c5c`, verificó esquema 1, ambos extremos y una única arista `orders:analyzer:order`. Se publicaron recepción y cierre en dos commits. Esta evidencia identifica la modalidad de ejecución. [Recepción](https://github.com/josxtm/FM1-USB-MULTIBOOT-/commit/824c31a617e8c64315e244c1109e3ce8c527cc5d) · [Cierre](https://github.com/josxtm/FM1-USB-MULTIBOOT-/commit/b187a158ce8024c507233361d0695f812b189f48)
 
 **AR-CHECK-002.** Comprueba el transporte en los ciclos ordinarios de los cuatro receptores habilitados. Cada ciclo descubre la orden central, valida su propia arista y conserva recepción y cierre en el estado de su nodo. La medida de adopción es el número de destinatarios con cierre verificable sobre cuatro. El informe en vivo permite distinguir pendiente, recibido, bloqueado y completado por destinatario.
+
+**Resultado observado el 30 de noviembre.** Tres de los cuatro destinatarios publicaron recepción y cierre. Coinciden con los tres receptores activos. WIFI quedó en pausa por orden del usuario antes de ejecutar la comprobación. Su orden se conserva pendiente y su ciclo permanece desactivado. SCREEN sigue pausado. El ensayo acredita la lectura de órdenes y la emisión de telemetría por esos tres receptores.
+
+| Destinatario | Resultado comprobado | Evidencia |
+|---|---|---|
+| PRACTICE | Recepción y cierre. | [Commit](https://github.com/josxtm/FM1-USB-MULTIBOOT-/commit/d2d0f13f98e4efac79f4cf8a9c268b521b9494b5) |
+| Knowledge Radar | Recepción y cierre. | [Commit](https://github.com/josxtm/FM1-USB-MULTIBOOT-/commit/943594cf51e31fd5111ca2f7387378c2ab6f2870) |
+| ANALIZER | Recepción y cierre. | [Commit](https://github.com/josxtm/FM1-USB-MULTIBOOT-/commit/0515ef71bcbbcfc6ed1e2605b6d8f731daa3eaa3) |
+| WIFI | Parado por orden expresa, sin acuse. | [Commit](https://github.com/josxtm/FM1-USB-MULTIBOOT-/commit/263e8a9a5afef615639d95690fe1fc172c8bb025) |
+
+La primera lectura automática de los acuses de PRACTICE rechazó los IDs con dos puntos. La corrección del lector acepta ese formato y conserva la detección de duplicados. Los productores conservan el registro original. [Corrección del observador](https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/72)
 
 Desde una copia de la rama documental se puede obtener el estado observado sin permisos de escritura. La opción `--node wifi` limita la lectura y la salida al destinatario. `--handoff ruta/choa-chocor-handoff.json` incorpora el resumen del artefacto de Actions identificando su commit y su huella SHA-256.
 
