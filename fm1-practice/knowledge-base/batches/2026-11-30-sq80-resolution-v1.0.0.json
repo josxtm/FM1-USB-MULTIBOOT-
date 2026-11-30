@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "version": "1.0.0",
+  "date": "2026-11-30",
+  "quality": "research",
+  "limitations": "Investigación documental del receptor Knowledge Radar en invocación manual en línea. No se instaló firmware, ejecutó emulador ni realizó prueba física. El tag v0.14.0 es la referencia ordinaria histórica de los lotes, no una afirmación de que sea la última versión estable. La URL web del manual no pudo abrirse mediante el buscador, pero su fuente Markdown original del mismo autor y revisión se leyó en GitHub. Se conservan ambos lotes históricos y su hallazgo; la decisión no altera automáticamente el algoritmo de consolidación.",
+  "tutorials": {},
+  "catalogue": [],
+  "extra_leads": [
+    {
+      "name": "SQ-80 — resolución documental de variantes (AR-TASK)",
+      "url": "https://leonardolopezchavira.github.io/sq80-fm1/manual/",
+      "status": "Manual original inspeccionado en el repositorio del autor; distinción versión ordinaria histórica y pre-release experimental confirmada documentalmente.",
+      "module": "firmware.catalogue",
+      "targets": [
+        "practice"
+      ],
+      "firmware_id": "hub:sq80",
+      "verification_status": "confirmed",
+      "evidence": [
+        {
+          "kind": "documentation",
+          "reference": "https://github.com/leonardolopezchavira/sq80-fm1/blob/69639507670e871fb5c48e7ff49868f8ddb087eb/app/docs/MANUAL.md",
+          "detail": "Manual original del tag v0.14.0, secciones panel, interpretación, edición, efectos, arpegiador y secuenciador."
+        },
+        {
+          "kind": "source_code",
+          "reference": "https://github.com/leonardolopezchavira/sq80-fm1/blob/69639507670e871fb5c48e7ff49868f8ddb087eb/app/VERSION",
+          "detail": "app/VERSION contiene 0.14.0."
+        },
+        {
+          "kind": "source_code",
+          "reference": "https://github.com/leonardolopezchavira/sq80-fm1/blob/3d85f5d745db89c8e649a996a19809b65303588b/.github/workflows/buffer128.yml",
+          "detail": "Workflow de rama buffer128 define pre-release buffer128-test, bloques de 128 muestras frente a 256; notas declaran compilación experimental basada en 0.14.1, no publicada en el sitio."
+        },
+        {
+          "kind": "source_code",
+          "reference": "https://github.com/leonardolopezchavira/sq80-fm1/blob/3d85f5d745db89c8e649a996a19809b65303588b/app/VERSION",
+          "detail": "app/VERSION del tag experimental contiene 0.14.90."
+        },
+        {
+          "kind": "documentation",
+          "reference": "https://github.com/leonardolopezchavira/sq80-fm1/blob/3d85f5d745db89c8e649a996a19809b65303588b/README.md",
+          "detail": "El README del autor enlaza explícitamente la página del manual."
+        }
+      ],
+      "integration_status": {
+        "practice": "pending"
+      },
+      "resolution": {
+        "historical_field": "note",
+        "finding_id": "choa-d6005e406932fd7cbcb1483b",
+        "historical_batches": [
+          "2026-11-29-manuales-v0.3.0-original.json",
+          "2026-11-29-manuales-v0.3.0-seed.json"
+        ],
+        "stable_tag": "v0.14.0",
+        "stable_commit": "69639507670e871fb5c48e7ff49868f8ddb087eb",
+        "test_tag": "buffer128-test",
+        "test_commit": "3d85f5d745db89c8e649a996a19809b65303588b",
+        "test_version": "0.14.90",
+        "manual_source": "https://github.com/leonardolopezchavira/sq80-fm1/blob/69639507670e871fb5c48e7ff49868f8ddb087eb/app/docs/MANUAL.md",
+        "decision": "Mantener la referencia original al manual; la omisión en el lote semilla no implica ausencia de manual. No tratar buffer128-test como actualización estable ni combinar sus resultados con la versión de referencia. El manual documenta edición de osciladores, envolventes y LFO, filtro, efectos, ARP y SEQ; usar la revisión exacta al redactar prácticas. La publicación del resultado no implica que la Biblia privada ya lo haya incorporado.",
+        "observed_date": "2026-11-30"
+      }
+    }
+  ],
+  "auto_resolved": {
+    "order_id": "AR-TASK-choa-d6005e406932fd7cbcb1483b",
+    "order_blob": "faf67eae138ec726273976911e5d192256bf5653",
+    "node": "knowledge-radar",
+    "task_id": "choa-d6005e406932fd7cbcb1483b",
+    "request_id": "practice-firmware-catalogue-closure-20261129",
+    "finding_id": "choa-d6005e406932fd7cbcb1483b"
+  }
+}
