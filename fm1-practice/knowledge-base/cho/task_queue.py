@@ -42,8 +42,14 @@ def build_queue(coordination, handoff):
     for row in rows:
         counts[row["state"]] += 1
         by_project.setdefault(row["project"], []).append(row["task_id"])
+    # Each owner can examine its next independent candidate without waiting
+    # for a higher priority task that is blocked. This never grants authority.
+    next_review = {}
+    for row in rows:
+        if row["state"] == "candidate_for_review":
+            next_review.setdefault(row["project"], row["task_id"])
     return {"schema": 1, "source_commit": handoff["source_commit"], "counts": counts,
-            "tasks": rows, "by_project": by_project,
+            "tasks": rows, "by_project": by_project, "next_review_by_project": next_review,
             "unaccepted_proposals": sorted(p["task_id"] for p in handoff["task_proposals"]),
             "scope": "Advisory only. Not dispatch authority; respect pauses, accepted orders and node permissions."}
 
