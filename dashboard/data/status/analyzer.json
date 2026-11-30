@@ -4,29 +4,21 @@
   "project": "MWAVE-FM1",
   "module": "Integración documental Android",
   "status": "in_progress",
-  "stage": "Regresión documental validada en CI",
-  "updated_at": "2026-11-30T01:20:32Z",
-  "last_order_summary": "Confirmar CI de regresión documental y registrar resultados en TEST_REPORT.",
-  "summary": "Dos ejecuciones CI del commit de regresión finalizaron correctamente; fixtures sintéticos y validación de código Android superados. Emulador y APK omitidos; índice real y restauración pendientes.",
+  "stage": "Validación automatizada del índice real",
+  "updated_at": "2026-11-30T03:14:22.842Z",
+  "last_order_summary": "Desbloquear la validación real mediante checkout directo de la rama documental.",
+  "summary": "Workflow actualizado para generar e importar el índice real y verificar restricciones documentales. Resultado de la nueva prueba pendiente; restauración Android no verificada.",
   "evidence": [
-    "Software: CI 46328717290 y 46328711784 success, commit 11575516cde4b0da78bf60245fc00b0dbe266f49",
-    "Documentación: TEST_REPORT actualizado en e15928137cfaf4178c4f68f08fdc5cffdf87ff0c",
-    "Base central: sincronizador 46329763129 success; contenido de artefactos no inspeccionado"
+    "Workflow publicado: e30a868e11cebd3bdf9c8f5b540d46cff79a602a",
+    "CI 46345792720: queued ",
+    "CI 46345787154: in_progress "
   ],
   "blockers": [],
-  "next_step": "Validar índice consolidado real y restauración Android; consultar artefactos de auditoría.",
+  "next_step": "Consultar resultado del nuevo CI y corregir errores concretos; después probar restauración Android.",
   "links": [
     {
-      "label": "CI de regresión",
-      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46328717290"
-    },
-    {
-      "label": "Informe actualizado",
-      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/commit/e15928137cfaf4178c4f68f08fdc5cffdf87ff0c"
-    },
-    {
-      "label": "Sincronizador central",
-      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46329763129"
+      "label": "Workflow",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/commit/e30a868e11cebd3bdf9c8f5b540d46cff79a602a"
     }
   ],
   "progress": {
