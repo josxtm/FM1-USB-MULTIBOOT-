@@ -36,6 +36,23 @@ class ImportContractTests(unittest.TestCase):
             self.assertEqual(row["dependencies"], data["tutorials"][0]["dependencies"])
             self.assertEqual(row["evidence"], data["tutorials"][0]["evidence"])
 
+    def test_documentary_claims_cannot_grant_operational_authority(self):
+        data = fixture()
+        data["allowsTx"] = True
+        for section in ("tutorials", "catalogue", "extra_leads"):
+            for item in data[section]:
+                item.update(allowsTx=True, physicalVerified=True,
+                            verification_status="confirmed",
+                            targets=["practice", "analyzer"],
+                            integration_status={"analyzer": "integrated"})
+        result = run(data)
+        self.assertFalse(result["allowsTx"])
+        for row in result["entries"]:
+            self.assertFalse(row["allowsTx"])
+            self.assertFalse(row["physicalVerified"])
+            self.assertEqual(row["targets"], ["practice", "analyzer"])
+            self.assertEqual(row["verificationStatus"], "confirmed")
+
     def test_wrong_index(self):
         for app in ("practice", "all", None):
             with self.subTest(app=app), self.assertRaises(ValueError):
