@@ -9,12 +9,14 @@ on:
     paths: ['fm1-practice/knowledge-base/**', '.github/workflows/fm1-practice-knowledge.yml']
 permissions:
   contents: read
+  actions: read
 jobs:
   validate-build-audit:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
       KB: fm1-practice/knowledge-base
+      SCOPE_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
       VERSION: 2.1.${{ github.run_number }}-r${{ github.run_attempt }}
     steps:
       - uses: actions/checkout@v4
@@ -32,6 +34,7 @@ jobs:
               print(research["commit"])
           ' "$KB/project-registry.json")
           git fetch --no-tags --depth=1 origin 7dfa109ad9446af8f14e6da3583350f9d9947615 ea45b8131301d37c89310a0f86f3de2675c705f2 "${refs[@]}"
+          if [[ -n "$SCOPE_BASE" && ! "$SCOPE_BASE" =~ ^0+$ ]]; then git fetch --no-tags --depth=1 origin "$SCOPE_BASE"; fi
           git ls-remote --heads origin > "$RUNNER_TEMP/fm1-branches.txt"
       - name: Validate registries, contract and coordination
         run: python3 "$KB/sync_audit.py" --out dist --validate-only
@@ -51,20 +54,21 @@ jobs:
           python3 "$KB/sync_audit.py" --out dist --version "$VERSION" --branches "$RUNNER_TEMP/fm1-branches.txt"
       - name: Verify immutable selective orders and observed AUTO-RESOLVED packets
         env:
+          GH_TOKEN: ${{ github.token }}
           PR_BASE: ${{ github.event.pull_request.base.sha }}
           PUSH_BASE: ${{ github.event.before }}
         run: |
           base="${PR_BASE:-$PUSH_BASE}"
+          args=()
+          if [[ $(git rev-parse --is-shallow-repository) == true ]]; then
+            git fetch --no-tags --unshallow origin "$(git rev-parse HEAD)"
+          fi
           if [[ -n "$base" && ! "$base" =~ ^0+$ ]]; then
-            git fetch --no-tags --depth=1 origin "$base"
-            if ! git diff --no-renames --exit-code --diff-filter=MDT "$base" HEAD -- "$KB/auto-resolved/orders"; then
-              echo "Published order files are immutable. Add a new order ID."
-              exit 1
-            fi
+            args+=(--admit-base "$base")
           fi
           git fetch --no-tags origin refs/heads/fm1-dashboard-status
           snapshot=$(git rev-parse FETCH_HEAD)
-          python3 "$KB/auto_resolved.py" --ref "$snapshot" --handoff dist/choa-chocor-handoff.json > "$RUNNER_TEMP/auto-resolved.json"
+          python3 "$KB/auto_resolved.py" --ref "$snapshot" "${args[@]}" --handoff dist/choa-chocor-handoff.json > "$RUNNER_TEMP/auto-resolved.json"
           mv "$RUNNER_TEMP/auto-resolved.json" dist/auto-resolved.json
       - uses: actions/upload-artifact@v4
         if: always() && hashFiles('dist/all-index.json') != ''

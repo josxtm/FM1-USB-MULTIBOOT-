@@ -8,6 +8,8 @@ import re
 import subprocess
 import sys
 
+import auto_resolved_proof as proof
+
 KB = Path(__file__).resolve().parent
 ORDERS = KB / "auto-resolved" / "orders"
 DATA = "dashboard/data/"
@@ -101,7 +103,17 @@ def load_orders(directory, edges, coordination=None):
             context["coordination"] = task_context(order["task_id"], targets[0],
                                                    coordination or KB / "coordination")
         orders[key] = {**order, "blob": blob_id(data), **context}
-    return orders
+    dispatched = proof.generated(directory.parent.parent, edges, task_context, blob_id)
+    require(not orders.keys() & dispatched.keys(), "order ID collision")
+    for manual in orders.values():
+        require(not manual["id"].startswith(("AR-TASK-", "AR-REVIEW-")), "reserved dispatch ID")
+        if manual["action"] in {"resume-task", "directive"}:
+            proof.check_spec(manual.get("result"))
+            require(len(manual["targets"]) == 1 or "{node}" in manual["result"]["path"],
+                    "each work recipient needs its own result path")
+        if manual["action"] == "review-handoff":
+            proof.load_seal(directory.parent.parent, manual["seal"])
+    return {**orders, **dispatched}
 
 
 def event_id(value):
@@ -116,7 +128,7 @@ def utc(value):
     return instant
 
 
-def report(orders, edges, feeds, topology_blob, *, check_route=None):
+def report(orders, edges, feeds, topology_blob, *, check_route=None, check_effect=None):
     packets, state, ids = [], {}, set()
     for node, events, legacy in feeds:
         require(isinstance(events, list), f"{node}: events must be a list")
@@ -142,8 +154,16 @@ def report(orders, edges, feeds, topology_blob, *, check_route=None):
                 require(event["order_blob"] == orders[key]["blob"], f"{key}: order version mismatch")
                 if stage == "completed":
                     require(SHA.fullmatch(event["reference"]), f"{key}: missing evidence SHA")
-                    if check_route and orders[key]["action"] == "verify-route":
-                        check_route(event["reference"], edge)
+                    order = orders[key]
+                    if order["action"] == "verify-route":
+                        if check_route:
+                            check_route(event["reference"], edge)
+                    else:
+                        require(check_effect is not None, "work proof verifier required")
+                        if "review_id" in order:
+                            require(state.get((order["review_id"], node), (None,))[0] == "completed",
+                                    "handoff review must precede work closure")
+                        check_effect(order, node, event)
             state[key, node] = stage, when
             packets.append({**event, "source": "orders", "target": node, "kind": "order",
                             "channel": "pilot" if legacy else "status"})
@@ -237,7 +257,64 @@ def observe(ref, directory=ORDERS, node_filter=None):
 
     if any(legacy and events for _, events, legacy in feeds):
         check_route(LEGACY_BLOB, "orders:analyzer:order")
-    result = report(orders, edges, feeds, blob_id(data), check_route=check_route)
+    kb = directory.parent.parent
+    effects = {}
+    outbound = {}
+    for key, order in orders.items():
+        if order["action"] not in {"resume-task", "directive"}:
+            continue
+        for node in order["targets"]:
+            effect = proof.published_result(kb, git, order, node)
+            if not effect:
+                continue
+            effects[key, node] = effect
+            target = order.get("deliver_to")
+            if target:
+                packet = "AR-DATA-" + hashlib.sha256((key + "/" + node).encode()).hexdigest()[:24]
+                outbound[packet] = {**effect, "source": "kb", "target": target, "kind": "index",
+                                    "edge_id": f"kb:{target}:index", "id": packet+"-sent",
+                                    "packet_id": packet, "order_id": key, "state": "sent", "observer": "kb",
+                                    "channel": "documentary-outbox", "evidence": effect["path"]}
+
+    def check_effect(order, node, event):
+        if order["action"] == "review-handoff":
+            proof.validate_review(kb, order, event)
+        else:
+            effect = effects.get((order["id"], node))
+            require(effect and all(effect[k] == event.get(k) for k in ("reference", "result_blob")),
+                    "unknown, unrelated or unpublished work result")
+
+    result = report(orders, edges, feeds, blob_id(data), check_route=check_route, check_effect=check_effect)
+    for node, box in result["inboxes"].items():
+        states = {o["id"]: o["state"] for o in box}
+        for order in box:
+            key = order["id"]
+            effect = effects.get((key, node))
+            if effect:
+                order["published_result"] = effect
+            if order["state"] == "completed":
+                order["next_action"] = "closed"
+            elif order.get("coordination", {}).get("eligibility", "eligible") != "eligible" and not effect:
+                order["next_action"] = "hold"
+            elif "review_id" in order and states.get(order["review_id"]) != "completed":
+                order["next_action"] = "await_review"
+            elif effect:
+                order["next_action"] = "recover_receipt"
+            else:
+                order["next_action"] = "process"
+    acknowledgements = set()
+    for event in transfers:
+        packet = event["packet_id"]
+        if packet.startswith("AR-DATA-"):
+            sent = outbound.get(packet)
+            require(sent and event["state"] == "received" and
+                    all(event.get(k) == sent[k] for k in ("edge_id","reference","result_blob")) and
+                    utc(event["timestamp"]) >= utc(sent["timestamp"]) and packet not in acknowledgements,
+                    "invalid or repeated delivery acknowledgement")
+            acknowledgements.add(packet)
+    result["deliveries"] = [{**event, "received": key in acknowledgements}
+                            for key,event in outbound.items() if node_filter in {None,event["target"]}]
+    result["packets"].extend(event for event in outbound.values() if node_filter in {None,event["target"]})
     result["packets"].extend(transfers)
     result["packets"].sort(key=lambda e: utc(e["timestamp"]))
     result["dashboard_commit"] = head
@@ -249,11 +326,18 @@ def main():
     parser.add_argument("--ref", required=True, help="Fetched fm1-dashboard-status revision")
     parser.add_argument("--node", help="Only show orders addressed to this recipient")
     parser.add_argument("--handoff", type=Path, help="Optional CHOA/CHOCOR handoff from Actions")
+    parser.add_argument("--work", help="Recipient inbox, recoverable effects and incoming deliveries")
+    parser.add_argument("--admit-base", help="Validate newly accepted assignments and handoffs for CI")
     args = parser.parse_args()
-    result = observe(args.ref, node_filter=args.node)
+    if args.admit_base:
+        proof.admit_changes(args.admit_base, KB, task_context)
+    result = observe(args.ref, node_filter=args.work or args.node)
     if args.handoff:
         result["handoff"] = handoff_evidence(args.handoff)
-    if args.node:
+    if args.work:
+        result = {"inbox": result["inboxes"].get(args.work, []), "deliveries": result["deliveries"],
+                  "dashboard_commit": result["dashboard_commit"]}
+    elif args.node:
         result = result["inboxes"].get(args.node, [])
     print(json.dumps(result, ensure_ascii=False, indent=2))
 

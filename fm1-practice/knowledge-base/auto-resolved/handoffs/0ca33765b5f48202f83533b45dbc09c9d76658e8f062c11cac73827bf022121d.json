@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "run_id": 46523409568,
+  "artifact_id": 15427184696,
+  "source_commit": "8eb8ccac1110c789baee8301f500c7f34e9d4645",
+  "handoff_sha256": "b53985d1cddfac54ea30dfbc60aef3a94e091b2b0eee2d8a63f3d15508d2bf08",
+  "finding": {
+    "finding_id": "choa-d6005e406932fd7cbcb1483b",
+    "kind": "conflict",
+    "module": "firmware.catalogue",
+    "identity": [
+      "catalogue",
+      [
+        "firmware.catalogue",
+        "sq-80"
+      ]
+    ],
+    "evidence": [
+      {
+        "selected_batch": "2026-11-29-manuales-v0.3.0-original.json",
+        "rejected_batch": "2026-11-29-manuales-v0.3.0-seed.json",
+        "fields": [
+          "note"
+        ]
+      }
+    ],
+    "objective": "Revisar las variantes y documentar la decisión de integración.",
+    "candidate_requests": [
+      "practice-firmware-catalogue-closure-20261129"
+    ],
+    "tracked_by": "choa-d6005e406932fd7cbcb1483b"
+  }
+}
