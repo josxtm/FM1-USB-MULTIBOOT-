@@ -4,44 +4,37 @@
   "project": "MWAVE-FM1",
   "module": "firmware.tutorials",
   "status": "in_progress",
-  "stage": "PR 62 integrado; refresco diario solicitado",
-  "updated_at": "2026-11-30T00:35:00Z",
-  "last_order_summary": "Fusionar lote ATEK303/CS-1 y solicitar catálogo diario.",
-  "summary": "PR 62 fusionado tras CI verde. PR 68 solicita refresco UTC 30/11. Última matriz comprobada: 57/499 tutoriales, pendiente consolidación posterior.",
+  "stage": "Refresco diario solicitado y fusionado",
+  "updated_at": "2026-11-30T16:28:15Z",
+  "last_order_summary": "Validar y fusionar PR 68 de actualización diaria del catálogo.",
+  "summary": "PR 68 fusionado tras CI favorable y ausencia de conflictos. Pendiente comprobar la instantánea posterior a la fusión.",
   "evidence": [
-    "PR 62 merge 9742b17aa738776a89b314512160ad5460f67e89",
-    "Run 46309556506: 41 tests, 57/499, 0 errores y 2 avisos",
-    "PR 68 solicitud diaria"
+    "Merge 6ea52ef8e9bab798bb67894bf1768a8128e3fe8c",
+    "CI 46329750496 y 46329750440 success"
   ],
   "blockers": [],
-  "next_step": "Validar PR 68 y matriz posterior; enriquecer fichas musicales prioritarias.",
+  "next_step": "Verificar catálogo consolidado y matriz; continuar investigación documental y musical.",
   "links": [
-    {
-      "label": "PR 62",
-      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/62"
-    },
     {
       "label": "PR 68",
       "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/68"
     }
   ],
   "progress": {
-    "overall_percent": 11,
-    "quality": "measured",
-    "as_of": "2026-11-29",
-    "basis": "Última matriz CI verificada 57/499; no incluye PR 62 ni mide clasificación musical.",
+    "overall_percent": null,
+    "quality": "unknown",
+    "as_of": null,
+    "basis": "Matriz posterior al refresco aún no verificada.",
     "phases": [
       {
-        "id": "documentation",
-        "name": "Tutoriales documentales",
-        "status": "in_progress",
-        "percent": 11,
-        "evidence": [
-          "Run 46309556506"
-        ]
+        "id": "coverage",
+        "name": "Cobertura documental",
+        "status": "unknown",
+        "percent": null,
+        "evidence": []
       },
       {
-        "id": "musical",
+        "id": "music",
         "name": "Clasificación musical",
         "status": "unknown",
         "percent": null,
