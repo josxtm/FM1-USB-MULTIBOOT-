@@ -3,11 +3,11 @@
   "key": "wifi",
   "project": "MWAVE-FM1",
   "module": "connectivity.wifi",
-  "status": "in_progress",
-  "stage": "PR #52 fusionable; revisión de auditoría pendiente",
-  "updated_at": "2026-11-30T02:06:38Z",
-  "last_order_summary": "Verificar fusionabilidad, registros de coordinación y logs CI; identificar alcance de conflictos antes de integrar.",
-  "summary": "PR #52 abierta y fusionable sin conflictos Git; CI confirma 39 pruebas y generación de índices. El informe global registra 66 conflictos de datos, aún sin clasificación por módulo; no consta prueba física propia.",
+  "status": "waiting",
+  "stage": "PARADO — hasta nueva orden",
+  "updated_at": "2026-11-30T04:03:50.558Z",
+  "last_order_summary": "Orden de parada del usuario; suspender investigación hasta autorización expresa.",
+  "summary": "FM1 WIFI !! parado por orden del usuario. Se conserva el trabajo previo y la estimación histórica; no se autorizan nuevas actuaciones de desarrollo.",
   "evidence": [
     "Documentación: PR #65 fusionada, commit 52c3082d33208c1ea8bfc7d6c6abf77a851bbc61.",
     "Código: lote v0.2.0 inspeccionado en 789821871851129afca1153b5a884694da7a72ef; cinco registros destinados a analyzer.",
@@ -23,7 +23,7 @@
     "Informes internos del artefacto no recuperados; logs sí inspeccionados.",
     "Activación independiente y persistencia sin prueba física propia."
   ],
-  "next_step": "Clasificar los conflictos de datos de CHOA y verificar si afectan a connectivity.wifi; revisar reservas SPL sin ejecutar firmware.",
+  "next_step": "Esperar autorización expresa del usuario para reanudar.",
   "links": [
     {
       "label": "PR #52",
