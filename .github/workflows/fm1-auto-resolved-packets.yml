@@ -1,0 +1,77 @@
+name: FM1 AUTO-RESOLVED · paquetes
+on:
+  push:
+    branches: [fm1-dashboard-status]
+    paths:
+      - 'dashboard/data/god-mode-topology.json'
+      - 'dashboard/data/god-mode-events/analyzer.json'
+      - 'dashboard/data/status/*.json'
+      - '!dashboard/data/status/agenda.json'
+      - '.github/workflows/fm1-auto-resolved-packets.yml'
+  pull_request:
+    branches: [fm1-dashboard-status]
+    paths: ['.github/workflows/fm1-auto-resolved-packets.yml']
+permissions:
+  contents: read
+jobs:
+  observe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: docs/fm1-practice
+          persist-credentials: false
+      - name: Leer los paquetes en el commit que disparó la comprobación
+        env:
+          OBSERVED: ${{ github.event.pull_request.base.sha || github.sha }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          git fetch --no-tags origin refs/heads/fm1-dashboard-status
+          if ! git cat-file -e "$OBSERVED^{commit}"; then git fetch --no-tags origin "$OBSERVED"; fi
+          python3 fm1-practice/knowledge-base/auto_resolved.py --ref "$OBSERVED" > auto-resolved.json
+          python3 - <<'PY'
+          import json
+          import os
+          import subprocess
+          from pathlib import Path
+
+          def git(*args):
+              return subprocess.check_output(["git", *args])
+
+          data = json.loads(Path("auto-resolved.json").read_bytes())
+          before = os.environ.get("BEFORE")
+          after = data["dashboard_commit"]
+          if before and before.strip("0"):
+              if subprocess.run(["git", "cat-file", "-e", before + "^{commit}"]).returncode:
+                  git("fetch", "--no-tags", "origin", before)
+              old_paths = set(git("ls-tree", "-r", "--name-only", before, "--", "dashboard/data").decode().splitlines())
+              new_paths = set(git("ls-tree", "-r", "--name-only", after, "--", "dashboard/data").decode().splitlines())
+              channels = {f"dashboard/data/status/{node}.json": ["auto_resolved_events", "auto_resolved_packets"]
+                          for node in data["inboxes"]}
+              channels["dashboard/data/god-mode-events/analyzer.json"] = ["events"]
+              for path, fields in channels.items():
+                  if path not in old_paths:
+                      continue
+                  old = json.loads(git("show", f"{before}:{path}"))
+                  new = json.loads(git("show", f"{after}:{path}")) if path in new_paths else {}
+                  for field in fields:
+                      history = old.get(field, [])
+                      if history != new.get(field, [])[:len(history)]:
+                          raise SystemExit(f"Se ha perdido o modificado el historial: {path} {field}")
+
+          data["protocol_commit"] = git("rev-parse", "HEAD").decode().strip()
+          Path("auto-resolved.json").write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
+          lines = ["# PROTOCOLO AUTO-RESOLVED", "", f"Estado observado en `{after}`.",
+                   "", "| Orden | Destinatario | Estado observado |", "|---|---|---|"]
+          for node, inbox in sorted(data["inboxes"].items()):
+              for order in inbox:
+                  lines.append(f'| {order["id"]} | {node} | {order["state"]} |')
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
+              summary.write("\n".join(lines) + "\n")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FM1-AUTO-RESOLVED-paquetes-${{ github.run_id }}-${{ github.run_attempt }}
+          path: auto-resolved.json
+          if-no-files-found: error
