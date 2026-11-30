@@ -4,16 +4,18 @@
   "project": "MWAVE-FM1",
   "module": "firmware.tutorials",
   "status": "in_progress",
-  "stage": "Refresco diario solicitado y fusionado",
-  "updated_at": "2026-11-30T16:28:15Z",
-  "last_order_summary": "Validar y fusionar PR 68 de actualización diaria del catálogo.",
-  "summary": "PR 68 fusionado tras CI favorable y ausencia de conflictos. Pendiente comprobar la instantánea posterior a la fusión.",
+  "stage": "AUTO-RESOLVED: revisión SQ-80 completada",
+  "updated_at": "2026-11-30T23:05:46Z",
+  "last_order_summary": "AR-TASK SQ-80: revisar variantes y publicar resultado para PRACTICE.",
+  "summary": "Revisión CHOA de la discrepancia SQ-80 completada en invocación manual de Knowledge Radar; preparación del resultado documental pendiente de publicación y CI.",
   "evidence": [
     "Merge 6ea52ef8e9bab798bb67894bf1768a8128e3fe8c",
-    "CI 46329750496 y 46329750440 success"
+    "CI 46329750496 y 46329750440 success",
+    "CHOA run 46523409568; artefacto 15427184696",
+    "Manual en 69639507670e871fb5c48e7ff49868f8ddb087eb; workflow experimental en 3d85f5d745db89c8e649a996a19809b65303588b"
   ],
   "blockers": [],
-  "next_step": "Verificar catálogo consolidado y matriz; continuar investigación documental y musical.",
+  "next_step": "Publicar lote inmutable único, validar CI y recuperar referencia de integración para el acuse.",
   "links": [
     {
       "label": "PR 68",
@@ -61,6 +63,36 @@
       "state": "completed",
       "reference": "6db7a7ba56d05515296082aa6ed5d05afc328c5c",
       "evidence": "Schema 1, ambos extremos y arista única de tipo order verificados."
+    },
+    {
+      "id": "AR-REVIEW-choa-d6005e406932fd7cbcb1483b:knowledge-radar:received:1",
+      "order_id": "AR-REVIEW-choa-d6005e406932fd7cbcb1483b",
+      "order_blob": "cd5f68c24668c5ebc95148053832f745a7e5817e",
+      "edge_id": "orders:knowledge-radar:order",
+      "timestamp": "2026-11-30T23:05:46Z",
+      "state": "received",
+      "evidence": "Invocación manual en línea de la tarea Knowledge Radar. Asignación integrada 920dcaf53d623d27564ddae69d624c847870e55d; solicitud pendiente sin dependencias."
+    },
+    {
+      "id": "AR-REVIEW-choa-d6005e406932fd7cbcb1483b:knowledge-radar:completed:1",
+      "order_id": "AR-REVIEW-choa-d6005e406932fd7cbcb1483b",
+      "order_blob": "cd5f68c24668c5ebc95148053832f745a7e5817e",
+      "edge_id": "orders:knowledge-radar:order",
+      "timestamp": "2026-11-30T23:05:46Z",
+      "state": "completed",
+      "evidence": "Run 46523409568 correcto, artefacto 15427184696 identificado. Extracto admitido por CI #73; ambos lotes históricos leídos: solo difiere note.",
+      "reference": "8eb8ccac1110c789baee8301f500c7f34e9d4645",
+      "run_id": 46523409568,
+      "finding_id": "choa-d6005e406932fd7cbcb1483b"
+    },
+    {
+      "id": "AR-TASK-choa-d6005e406932fd7cbcb1483b:knowledge-radar:received:1",
+      "order_id": "AR-TASK-choa-d6005e406932fd7cbcb1483b",
+      "order_blob": "faf67eae138ec726273976911e5d192256bf5653",
+      "edge_id": "orders:knowledge-radar:order",
+      "timestamp": "2026-11-30T23:05:46Z",
+      "state": "received",
+      "evidence": "Revisión previa completada. Manual del autor y archivos VERSION de ambos tags inspeccionados; workflow experimental contrastado. Preparación de lote único para PRACTICE."
     }
   ]
 }
