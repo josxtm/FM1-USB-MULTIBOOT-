@@ -4,29 +4,26 @@
   "project": "MWAVE-FM1",
   "module": "Integración documental Android",
   "status": "in_progress",
-  "stage": "CI favorable; pruebas de integración real pendientes",
-  "updated_at": "2026-11-29T16:34:44.957Z",
-  "last_order_summary": "Recomprobar las últimas ejecuciones CI y actualizar el panel.",
-  "summary": "Las ocho últimas ejecuciones CI consultadas finalizaron correctamente, incluida la nomenclatura CHOA/CHOCOR. Pendientes importación del índice real y restauración en Android; sin prueba física.",
+  "stage": "Regresión de seguridad documental publicada",
+  "updated_at": "2026-11-30T00:24:37.309Z",
+  "last_order_summary": "Añadir prueba de regresión de autoridad TX y verificación física documental; revisar contrato y CI.",
+  "summary": "Nueva prueba sintética publicada para impedir que afirmaciones documentales otorguen TX o verificación física. CI del nuevo commit aún no confirmado; índice real y restauración Android pendientes.",
   "evidence": [
-    "CI importación: 46282513530 success",
-    "CI interfaz: 46282527340 success",
-    "CI persistencia: 46282705543 success",
-    "Código nomenclatura: 59d265639d09b7ac83f3919397eda00ddfaae64c",
-    "Documentación: edd552fc4e2b5655559789462aa84d95385b6829",
-    "CI nomenclatura y documentación: 46283924962 y 46283935405 success"
+    "CI anterior: 46283935405 success",
+    "Código de prueba: 11575516cde4b0da78bf60245fc00b0dbe266f49",
+    "Contrato v2: 27ae7cdbf149012f984ac478e19a57eaa004699e"
   ],
   "blockers": [
-    "PR #52 pendiente de confirmar fusión antes de incorporar su lote consolidado."
+    "PR #52 abierta y no fusionada; su lote no se incorpora todavía."
   ],
-  "next_step": "Validar índice real y restauración Android mediante prueba específica.",
+  "next_step": "Confirmar CI nuevo y validar índice real generado; comprobar restauración Android.",
   "links": [
     {
-      "label": "CI persistencia",
-      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46282705543"
+      "label": "Prueba de regresión",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/commit/11575516cde4b0da78bf60245fc00b0dbe266f49"
     },
     {
-      "label": "CI nomenclatura",
+      "label": "CI anterior",
       "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46283935405"
     }
   ],
