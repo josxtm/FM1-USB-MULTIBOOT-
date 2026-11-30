@@ -116,3 +116,36 @@ class SelectiveOrders(unittest.TestCase):
                 self.assertEqual(2, len(view["packets"]))
                 with self.assertRaises(ValueError):
                     ar.observe("HEAD", directory)
+
+            (data / "god-mode-topology.json").write_text(json.dumps(dict(topology, revision=2)))
+            commit = ["git", "-C", tmp, "-c", "user.name=Test", "-c", "user.email=test@invalid",
+                      "commit", "-qam", "migrate topology"]
+            subprocess.run(commit, check=True)
+            with patch.object(ar, "KB", kb):
+                self.assertEqual(2, len(ar.observe("HEAD", directory, node_filter="wifi")["packets"]))
+            rogue = subprocess.check_output(["git", "-C", tmp, "hash-object", "-w", "--stdin"],
+                                            input=json.dumps(dict(topology, revision=3)).encode()).decode().strip()
+            final["reference"] = rogue
+            (data / "status/wifi.json").write_text(json.dumps(status))
+            subprocess.run(commit, check=True)
+            with patch.object(ar, "KB", kb), self.assertRaisesRegex(ValueError, "not a published topology"):
+                ar.observe("HEAD", directory, node_filter="wifi")
+
+    def test_resume_existing_task_blocks_foreign_closed_and_unmet_dependencies(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            for name in ("tasks", "requests"):
+                (base / name).mkdir()
+            task = {"task_id": "t", "request_id": "r", "project": "wifi", "status": "pending"}
+            (base / "tasks/t.json").write_text(json.dumps(task))
+            request = {"request_id": "r", "dependencies": ["d"], "module": "connectivity.wifi",
+                       "status": "in_progress"}
+            (base / "requests/r.json").write_text(json.dumps(request))
+            for state, expected in [("pending", "waiting_dependencies"), ("closed", "eligible")]:
+                (base / "requests/d.json").write_text(json.dumps({"request_id": "d", "status": state}))
+                self.assertEqual(expected, ar.task_context("t", "wifi", base)["eligibility"])
+            self.assertEqual("reassigned", ar.task_context("t", "practice", base)["eligibility"])
+            (base / "tasks/t.json").write_text(json.dumps(dict(task, status="done")))
+            self.assertEqual("inactive", ar.task_context("t", "wifi", base)["eligibility"])
+            with self.assertRaises(ValueError):
+                ar.task_context("../t", "wifi", base)

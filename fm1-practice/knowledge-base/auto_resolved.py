@@ -52,7 +52,33 @@ def routes(topology):
     return edges
 
 
-def load_orders(directory, edges):
+def task_context(task_id, node, coordination):
+    """Resolve an existing CHOCOR assignment without granting new authority."""
+    def record(folder, key, identity):
+        require(isinstance(key, str) and re.fullmatch(r"[a-z0-9][a-z0-9_-]*", key),
+                f"invalid coordination ID: {key}")
+        row = json.loads((coordination / folder / (key + ".json")).read_bytes())
+        require(row[identity] == key, f"{folder}/{key}: wrong ID")
+        return row
+
+    task = record("tasks", task_id, "task_id")
+    request = record("requests", task["request_id"], "request_id")
+    dependencies = [record("requests", key, "request_id") for key in request["dependencies"]]
+    waiting = [d["request_id"] for d in dependencies if d["status"] not in {"validated", "closed"}]
+    if task["project"] != node:
+        eligibility = "reassigned"
+    elif (task["status"] not in {"pending", "in_progress"}
+          or request["status"] not in {"pending", "accepted", "in_progress"}):
+        eligibility = "inactive"
+    elif waiting:
+        eligibility = "waiting_dependencies"
+    else:
+        eligibility = "eligible"
+    return {"eligibility": eligibility, "request_id": request["request_id"], "module": request["module"],
+            "task_status": task["status"], "waiting_for": waiting, "finding_id": task.get("finding_id")}
+
+
+def load_orders(directory, edges, coordination=None):
     require(directory.is_dir(), "order directory missing")
     orders = {}
     for path in sorted(directory.glob("*.json")):
@@ -66,10 +92,15 @@ def load_orders(directory, edges):
                 and all(f"orders:{t}:order" in edges and t != "agenda" for t in targets),
                 f"{key}: unknown, empty or duplicate destination")
         require(order["mode"] in {"once", "standing"} and order["priority"] in PRIORITIES and
-                order["action"] in {"verify-route", "review-handoff", "directive"}, f"{key}: type")
+                order["action"] in {"verify-route", "review-handoff", "resume-task", "directive"}, f"{key}: type")
         require(all(isinstance(order[k], str) and order[k].strip() for k in ("objective", "acceptance")),
                 f"{key}: missing objective or acceptance")
-        orders[key] = {**order, "blob": blob_id(data)}
+        context = {}
+        if order["action"] == "resume-task":
+            require(len(targets) == 1 and order["mode"] == "once", f"{key}: one assigned task owner")
+            context["coordination"] = task_context(order["task_id"], targets[0],
+                                                   coordination or KB / "coordination")
+        orders[key] = {**order, "blob": blob_id(data), **context}
     return orders
 
 
@@ -182,9 +213,18 @@ def observe(ref, directory=ORDERS, node_filter=None):
             require(pilot["node"] == node and pilot["schema"] == 1, "pilot owner/schema")
             feeds.append((node, pilot["events"], True))
     verified = {blob_id(data): edges}
+    historical_maps = set()
 
     def check_route(blob, edge):
         if blob not in verified:
+            if not historical_maps:
+                filename = DATA + "god-mode-topology.json"
+                revisions = git("log", "--format=%H", head, "--", ":(top)" + filename)
+                for revision in revisions.decode().splitlines():
+                    objects = git("ls-tree", "--full-tree", revision, "--", filename).split()
+                    if objects:
+                        historical_maps.add(objects[2].decode())
+            require(blob in historical_maps, f"{blob}: not a published topology on this branch")
             verified[blob] = routes(json.loads(git("cat-file", "blob", blob)))
         require(edge in verified[blob], f"{blob}: missing {edge}")
 
