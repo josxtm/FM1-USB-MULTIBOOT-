@@ -54,6 +54,79 @@ jobs:
           git -C ../knowledge-source rev-parse HEAD
           python3 ../knowledge-source/fm1-practice/knowledge-base/build.py --out "$RUNNER_TEMP/fm1-knowledge" --version ci
           python3 tools/import_practice_knowledge.py "$RUNNER_TEMP/fm1-knowledge/analyzer-index.json" "$RUNNER_TEMP/fm1-knowledge/documentary.json"
+          python3 tools/import_practice_knowledge.py "$RUNNER_TEMP/fm1-knowledge/analyzer-index.json" "$RUNNER_TEMP/fm1-knowledge/documentary.json" | grep 'TX disabled; unchanged          python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["entries"] and d["allowsTx"] is False; assert all(x["allowsTx"] is False and x["physicalVerified"] is False for x in d["entries"])' "$RUNNER_TEMP/fm1-knowledge/documentary.json"
+      - name: Validate core and Android source
+        run: ./gradlew --no-daemon -Pfm1Build="${GITHUB_RUN_NUMBER}" :core:test :app:compileDebugKotlin :app:lintDebug
+      - name: Assemble requested APK
+        if: github.event_name == 'workflow_dispatch' && (inputs.apk || inputs.full)
+        run: ./gradlew --no-daemon -Pfm1Build="${GITHUB_RUN_NUMBER}" :app:assembleDebug
+      - name: Verify and package APK
+        if: github.event_name == 'workflow_dispatch' && (inputs.apk || inputs.full)
+        env:
+          ARTIFACT: ${{ steps.identity.outputs.artifact }}
+        run: |
+          mkdir -p dist
+          cp app/build/outputs/apk/debug/app-debug.apk dist/"${ARTIFACT}.apk"
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose --print-certs dist/*.apk | tee dist/APK-SIGNING.txt
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging dist/*.apk > dist/APK-METADATA.txt
+          grep "name='com.josxtm.fm1analizer' versionCode='$GITHUB_RUN_NUMBER' versionName='1.0'" dist/APK-METADATA.txt
+          git -C .. archive --format=zip --output="$PWD/dist/corresponding-source.zip" "$GITHUB_SHA" fm1-analizer .github/workflows/fm1-analizer-android.yml
+          cd dist
+          sha256sum ./*.apk > SHA256SUMS.txt
+          printf '%s\n' "$GITHUB_SHA" > SOURCE-COMMIT.txt
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'workflow_dispatch' && (inputs.apk || inputs.full)
+        with:
+          name: ${{ steps.identity.outputs.artifact }}
+          path: fm1-analizer/dist/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: FM1-ANALIZER-Android-validation
+          path: |
+            fm1-analizer/core/build/reports/tests/test/
+            fm1-analizer/app/build/reports/lint-results-debug.*
+  emulator:
+    if: >-
+      github.event_name == 'workflow_dispatch' && inputs.full
+    needs: build
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        form: [phone, tablet]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ needs.build.outputs.artifact }}
+          path: dist
+      - name: Retrieve the verified FM1 SCREEN 027 reference
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 46167288809 --repo "$GITHUB_REPOSITORY" --name FM1-SCREEN-v1.0-comp.027 --dir screen-reference
+          screen_apk=$(find screen-reference -name '*.apk' -print -quit)
+          test -n "$screen_apk"
+          echo "00542138a9f4f16e8cdbc1ee75b75bbd14ed5a14f8299707f84345b47114e9aa  $screen_apk" | sha256sum -c -
+          cp "$screen_apk" screen-reference-027.apk
+      - name: Enable KVM for the Android emulator
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 36
+          arch: x86_64
+          disable-animations: true
+          script: python3 fm1-analizer/tools/android_smoke.py dist/${{ needs.build.outputs.artifact }}.apk ${{ matrix.form }} captures --screen-apk screen-reference-027.apk
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: FM1-ANALIZER-Android-${{ matrix.form }}
+          path: captures/
+
           python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["entries"] and d["allowsTx"] is False; assert all(x["allowsTx"] is False and x["physicalVerified"] is False for x in d["entries"])' "$RUNNER_TEMP/fm1-knowledge/documentary.json"
       - name: Validate core and Android source
         run: ./gradlew --no-daemon -Pfm1Build="${GITHUB_RUN_NUMBER}" :core:test :app:compileDebugKotlin :app:lintDebug
