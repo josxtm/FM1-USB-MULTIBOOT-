@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Build compatible global and app-specific FM1 knowledge indexes."""
-import argparse, datetime, hashlib, html, json, re, zipfile
+import argparse, datetime, hashlib, html, json, os, re, tempfile, zipfile
 from collections import defaultdict
 from pathlib import Path
 from urllib.parse import urlparse
@@ -206,6 +206,29 @@ def render(data, version):
     parts.append('<p>Conflictos: '+str(len(data["conflicts"]))+'</p><script>document.getElementById("q").addEventListener("input",function(){let q=this.value.toLowerCase();document.querySelectorAll("[data-search]").forEach(x=>x.hidden=!x.textContent.toLowerCase().includes(q))})</script></html>')
     return "".join(parts)
 
+def publish_zip(zip_path, paths):
+    """Check all bytes before replacing a previous local package."""
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile(dir=zip_path.parent, prefix=".fm1-zip-", delete=False) as stream:
+            temporary = Path(stream.name)
+        with zipfile.ZipFile(temporary, "w", zipfile.ZIP_DEFLATED) as archive:
+            for path in paths:
+                archive.writestr(zipfile.ZipInfo(path.name), path.read_bytes(), zipfile.ZIP_DEFLATED)
+        with zipfile.ZipFile(temporary) as archive:
+            require(archive.testzip() is None, "ZIP CRC")
+            require(archive.namelist() == [path.name for path in paths], "ZIP inventory")
+            for path in paths:
+                require(archive.read(path.name) == path.read_bytes(), "ZIP contents changed")
+        if zip_path.exists() and zip_path.read_bytes() == temporary.read_bytes():
+            return False
+        os.replace(temporary, zip_path)
+        return True
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", type=Path, required=True)
@@ -247,11 +270,7 @@ def main():
     html_path = args.out / ("FM1-PRACTICE-KNOWLEDGE-v" + args.version + ".html")
     write_text(html_path, render(practice, args.version))
     zip_path = args.out / ("FM1-PRACTICE-KNOWLEDGE-v" + args.version + ".zip")
-    with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as archive:
-        for path in [*paths.values(), report_json, report_md, html_path]:
-            archive.writestr(zipfile.ZipInfo(path.name), path.read_bytes(), zipfile.ZIP_DEFLATED)
-    with zipfile.ZipFile(zip_path) as archive:
-        require(archive.testzip() is None, "ZIP CRC")
+    publish_zip(zip_path, [*paths.values(), report_json, report_md, html_path])
     print(json.dumps({
         "tutorials": len(all_data["tutorials"]), "practice_tutorials": len(practice["tutorials"]),
         "analyzer_tutorials": len(names["analyzer-index.json"]["tutorials"]), "catalogue": len(all_data["catalogue"]),
