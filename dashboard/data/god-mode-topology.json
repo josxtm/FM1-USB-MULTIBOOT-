@@ -1,0 +1,263 @@
+{
+  "schema": 1,
+  "protocol": "FM1 AUTO-RESOLVE GOD MODE v1.0",
+  "status": "proposed",
+  "source": "docs/fm1-practice/fm1-practice/knowledge-base/MODULE-RESPONSIBILITIES.md",
+  "nodes": [
+    {
+      "id": "knowledge-radar",
+      "parent": null
+    },
+    {
+      "id": "radar",
+      "parent": "knowledge-radar"
+    },
+    {
+      "id": "knowledge",
+      "parent": "knowledge-radar"
+    },
+    {
+      "id": "wifi",
+      "parent": null
+    },
+    {
+      "id": "analyzer",
+      "parent": null
+    },
+    {
+      "id": "practice",
+      "parent": null
+    },
+    {
+      "id": "screen",
+      "parent": null
+    },
+    {
+      "id": "manager",
+      "parent": null
+    },
+    {
+      "id": "multiboot",
+      "parent": null
+    },
+    {
+      "id": "zero",
+      "parent": null
+    },
+    {
+      "id": "emulator-qa",
+      "parent": null
+    },
+    {
+      "id": "choa",
+      "parent": null
+    },
+    {
+      "id": "chocor",
+      "parent": null
+    },
+    {
+      "id": "kb",
+      "parent": null
+    },
+    {
+      "id": "proposals",
+      "parent": null
+    },
+    {
+      "id": "orders",
+      "parent": null
+    }
+  ],
+  "edges": [
+    {
+      "id": "radar:knowledge:evidence",
+      "source": "radar",
+      "target": "knowledge",
+      "kind": "evidence",
+      "status": "declared"
+    },
+    {
+      "id": "knowledge:radar:request",
+      "source": "knowledge",
+      "target": "radar",
+      "kind": "request",
+      "status": "declared"
+    },
+    {
+      "id": "knowledge:proposals:proposal",
+      "source": "knowledge",
+      "target": "proposals",
+      "kind": "proposal",
+      "status": "declared"
+    },
+    {
+      "id": "wifi:proposals:proposal",
+      "source": "wifi",
+      "target": "proposals",
+      "kind": "proposal",
+      "status": "declared"
+    },
+    {
+      "id": "analyzer:proposals:proposal",
+      "source": "analyzer",
+      "target": "proposals",
+      "kind": "proposal",
+      "status": "declared"
+    },
+    {
+      "id": "practice:proposals:proposal",
+      "source": "practice",
+      "target": "proposals",
+      "kind": "proposal",
+      "status": "declared"
+    },
+    {
+      "id": "screen:proposals:proposal",
+      "source": "screen",
+      "target": "proposals",
+      "kind": "proposal",
+      "status": "declared"
+    },
+    {
+      "id": "manager:proposals:proposal",
+      "source": "manager",
+      "target": "proposals",
+      "kind": "proposal",
+      "status": "declared"
+    },
+    {
+      "id": "multiboot:proposals:proposal",
+      "source": "multiboot",
+      "target": "proposals",
+      "kind": "proposal",
+      "status": "declared"
+    },
+    {
+      "id": "zero:proposals:proposal",
+      "source": "zero",
+      "target": "proposals",
+      "kind": "proposal",
+      "status": "declared"
+    },
+    {
+      "id": "emulator-qa:proposals:proposal",
+      "source": "emulator-qa",
+      "target": "proposals",
+      "kind": "proposal",
+      "status": "declared"
+    },
+    {
+      "id": "proposals:choa:audit",
+      "source": "proposals",
+      "target": "choa",
+      "kind": "audit",
+      "status": "declared"
+    },
+    {
+      "id": "proposals:chocor:routing",
+      "source": "proposals",
+      "target": "chocor",
+      "kind": "routing",
+      "status": "declared"
+    },
+    {
+      "id": "choa:chocor:finding",
+      "source": "choa",
+      "target": "chocor",
+      "kind": "finding",
+      "status": "declared"
+    },
+    {
+      "id": "choa:kb:review",
+      "source": "choa",
+      "target": "kb",
+      "kind": "review",
+      "status": "declared"
+    },
+    {
+      "id": "chocor:kb:routing",
+      "source": "chocor",
+      "target": "kb",
+      "kind": "routing",
+      "status": "declared"
+    },
+    {
+      "id": "kb:practice:index",
+      "source": "kb",
+      "target": "practice",
+      "kind": "index",
+      "status": "declared"
+    },
+    {
+      "id": "kb:analyzer:index",
+      "source": "kb",
+      "target": "analyzer",
+      "kind": "index",
+      "status": "declared"
+    },
+    {
+      "id": "analyzer:screen:compatibility",
+      "source": "analyzer",
+      "target": "screen",
+      "kind": "compatibility",
+      "status": "declared"
+    },
+    {
+      "id": "orders:knowledge-radar:order",
+      "source": "orders",
+      "target": "knowledge-radar",
+      "kind": "order",
+      "status": "declared"
+    },
+    {
+      "id": "orders:wifi:order",
+      "source": "orders",
+      "target": "wifi",
+      "kind": "order",
+      "status": "declared"
+    },
+    {
+      "id": "orders:analyzer:order",
+      "source": "orders",
+      "target": "analyzer",
+      "kind": "order",
+      "status": "declared"
+    },
+    {
+      "id": "orders:practice:order",
+      "source": "orders",
+      "target": "practice",
+      "kind": "order",
+      "status": "declared"
+    }
+  ],
+  "consolidation": {
+    "requires": [
+      "choa",
+      "chocor"
+    ],
+    "asynchronous": true
+  },
+  "telemetry": {
+    "mode": "polling",
+    "events": "dashboard/data/god-mode-events/<node>.json",
+    "event_fields": [
+      "id",
+      "order_id",
+      "edge_id",
+      "timestamp",
+      "state",
+      "evidence"
+    ],
+    "states": [
+      "queued",
+      "sent",
+      "received",
+      "completed",
+      "blocked"
+    ],
+    "animate_only_observed": true
+  },
+  "note": "Proposed hybrid topology; edges are not evidence of operational transport. Agenda remains unchanged."
+}
