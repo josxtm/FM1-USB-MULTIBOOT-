@@ -51,7 +51,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          python3 "$KB/sync_audit.py" --out dist --version "$VERSION" --branches "$RUNNER_TEMP/fm1-branches.txt"
+          baseline="$RUNNER_TEMP/choa-baseline.json"
+          python3 "$KB/choa_baseline.py" --base "$SCOPE_BASE" --repository "$GITHUB_REPOSITORY" --out "$baseline" --status dist/choa-baseline-status.json
+          args=()
+          if [[ -f "$baseline" ]]; then args+=(--previous-handoff "$baseline"); fi
+          python3 "$KB/sync_audit.py" --out dist --version "$VERSION" --branches "$RUNNER_TEMP/fm1-branches.txt" "${args[@]}"
       - name: Verify immutable selective orders and observed AUTO-RESOLVED packets
         env:
           GH_TOKEN: ${{ github.token }}
