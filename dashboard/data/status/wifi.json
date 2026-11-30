@@ -4,23 +4,26 @@
   "project": "MWAVE-FM1",
   "module": "connectivity.wifi",
   "status": "in_progress",
-  "stage": "PR #52 validada; pendiente de incorporación a base central",
-  "updated_at": "2026-11-29T23:11:52Z",
-  "last_order_summary": "Contrastar PR #52, corrección #65, responsabilidades y registros de coordinación; verificar disponibilidad de auditoría.",
-  "summary": "PR #40 incorporada a la base central y estado corregido por PR #65 fusionada. PR #52 sigue abierta con cinco registros de código y CI satisfactorio; no consta integración de producto ni prueba física propia.",
+  "stage": "PR #52 fusionable; revisión de auditoría pendiente",
+  "updated_at": "2026-11-30T02:06:38Z",
+  "last_order_summary": "Verificar fusionabilidad, registros de coordinación y logs CI; identificar alcance de conflictos antes de integrar.",
+  "summary": "PR #52 abierta y fusionable sin conflictos Git; CI confirma 39 pruebas y generación de índices. El informe global registra 66 conflictos de datos, aún sin clasificación por módulo; no consta prueba física propia.",
   "evidence": [
     "Documentación: PR #65 fusionada, commit 52c3082d33208c1ea8bfc7d6c6abf77a851bbc61.",
     "Código: lote v0.2.0 inspeccionado en 789821871851129afca1153b5a884694da7a72ef; cinco registros destinados a analyzer.",
     "Software: checks validate-build-audit y test satisfactorios en ese commit.",
     "Coordinación: solicitud screen-wifi-evidence-20261129 y respuesta analyzer-wifi-evidence-20261129 existentes; revisión SCREEN pendiente.",
-    "Artefacto FM1-PRACTICE-KNOWLEDGE-v2.1.52-r1 listado y no expirado; contenido interno no inspeccionado."
+    "Artefacto FM1-PRACTICE-KNOWLEDGE-v2.1.52-r1 listado y no expirado; contenido interno no inspeccionado.",
+    "Software: job 141385067458, 39 pruebas OK; índices con 13 tutoriales analyzer y 66 conflictos globales.",
+    "Git: PR #52 mergeable=true, mergeable_state=clean; dos archivos modificados.",
+    "Coordinación: nueva solicitud screen-analyzer-compatibility-ownership-20261129, módulo display.screen, destinada a analyzer."
   ],
   "blockers": [
-    "PR #52 aún abierta; lote v0.2.0 no localizado en batches de la rama central.",
-    "Informes internos del artefacto no recuperados.",
+    "PR #52 abierta; falta revisar los conflictos de datos por módulo antes de incorporar.",
+    "Informes internos del artefacto no recuperados; logs sí inspeccionados.",
     "Activación independiente y persistencia sin prueba física propia."
   ],
-  "next_step": "Revisar conflictos y auditoría de PR #52 antes de incorporación; investigar reservas SPL y m-bootloader sin ejecutar firmware.",
+  "next_step": "Clasificar los conflictos de datos de CHOA y verificar si afectan a connectivity.wifi; revisar reservas SPL sin ejecutar firmware.",
   "links": [
     {
       "label": "PR #52",
@@ -33,6 +36,10 @@
     {
       "label": "CI",
       "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46275295983"
+    },
+    {
+      "label": "Log CI",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46275295983/job/141385067458"
     }
   ],
   "progress": {
