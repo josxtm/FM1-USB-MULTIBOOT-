@@ -13,6 +13,7 @@ from cho.registry import (
     validate_inventory,
 )
 from cho.handoff import build_handoff, publish_handoff
+from cho.delta import publish_delta
 from cho.integrations import integrated_claims, verify_integrations
 from cho.reporter import project_state, write_json, write_markdown
 from cho.router import SECTIONS, app_index, destinations
@@ -71,7 +72,7 @@ def verify_zip(out, version, targets):
             require(archive.read(name) == (out / name).read_bytes(), f"ZIP: bytes distintos para {name}")
 
 
-def audit(out_dir, branch_refs=None, version=None, validate_only=False):
+def audit(out_dir, branch_refs=None, version=None, validate_only=False, previous_handoff=None):
     registry, inventory, data, diagnostics, dependencies, coordination, state = build_inputs()
     projects, _ = registry
     targets = index_targets(projects)
@@ -155,7 +156,9 @@ def audit(out_dir, branch_refs=None, version=None, validate_only=False):
     write_json(out / "coordination-report.json", coordination)
     project_state(out, state)
     write_json(out / "sync-audit.json", report)
-    publish_handoff(out, build_handoff(report, data["conflicts"], dependencies, coordination))
+    handoff = build_handoff(report, data["conflicts"], dependencies, coordination)
+    publish_handoff(out, handoff)
+    publish_delta(out, handoff, read_json(previous_handoff) if previous_handoff else None)
     columns = ["all", *targets, "unassigned"]
     lines = ["# Informe de sincronización FM1", "", f"Estado **{report['status']}**", "",
              f"Commit de origen `{report['source_commit']}` · Inventario `{projects['main_commit']}`", "",
@@ -182,8 +185,10 @@ if __name__ == "__main__":
     parser.add_argument("--branches", type=Path)
     parser.add_argument("--version")
     parser.add_argument("--validate-only", action="store_true")
+    parser.add_argument("--previous-handoff", type=Path,
+                        help="Previous complete CHOA handoff for triage only")
     args = parser.parse_args()
     try:
-        audit(args.out, args.branches, args.version, args.validate_only)
+        audit(args.out, args.branches, args.version, args.validate_only, args.previous_handoff)
     except (ValueError, OSError) as exc:
         raise SystemExit(str(exc)) from None
