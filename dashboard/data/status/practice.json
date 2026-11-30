@@ -2,21 +2,23 @@
   "schema": 1,
   "key": "practice",
   "project": "MWAVE-FM1",
-  "module": "practice",
-  "status": "in_progress",
-  "stage": "Auditoría del maestro RC15",
-  "updated_at": "2026-11-29T18:00:54Z",
-  "last_order_summary": "Verificar maestro RC15 y compatibilidad documental v2 antes de continuar el cierre pedagógico.",
-  "summary": "ZIP RC15 recuperado y CRC comprobado. El código de coverage.py admite referencias objeto y legado; CI y actualización del índice pendientes de verificar.",
+  "module": "FM1 PRACTICE",
+  "status": "needs_work",
+  "stage": "Contraste de índices",
+  "updated_at": "2026-11-30T01:01:36Z",
+  "last_order_summary": "Contraste individual de tutoriales del maestro con el artefacto documental recuperado.",
+  "summary": "La comparación local identifica 45 tutoriales coincidentes por firmware y objetivo, seis exclusivos del maestro y ninguno exclusivo del índice recuperado. No se ha sustituido el maestro ni certificado equivalencia de contenidos.",
   "evidence": [
-    "CRC del ZIP RC15 correcto",
-    "coverage.py: lead_fields admite objetos y listas"
+    "Comparación local de 51 y 45 identidades de tutoriales; CRC del maestro correcto.",
+    "Código documental: coverage.py admite referencias objeto y legado."
   ],
-  "blockers": [],
-  "next_step": "Verificar último CI e índice CHO y ejecutar pruebas de navegación y audio.",
+  "blockers": [
+    "El índice recuperado no aporta identidades nuevas; falta verificar el índice más reciente y diferencias de contenido."
+  ],
+  "next_step": "Contrastar contenidos y recuperar índice posterior antes de integrar de forma aditiva.",
   "links": [
     {
-      "label": "Base de conocimiento",
+      "label": "Base documental",
       "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/tree/docs/fm1-practice/fm1-practice/knowledge-base"
     }
   ],
@@ -24,7 +26,7 @@
     "overall_percent": null,
     "quality": "unknown",
     "as_of": null,
-    "basis": "No se ha verificado el estado individual de las tareas ni un denominador completo de hitos.",
+    "basis": "No se ha verificado el estado individual de todas las tareas ni un denominador global.",
     "phases": []
   }
 }
