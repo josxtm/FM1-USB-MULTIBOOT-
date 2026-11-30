@@ -2,6 +2,7 @@
 import copy
 import hashlib
 import json
+import os
 import runpy
 import subprocess
 import tempfile
@@ -242,14 +243,18 @@ class ChoTests(unittest.TestCase):
                 sync_audit.verify_zip(out, "test", targets)
 
     def test_at23_product_scope(self):
+        # Check this change against its actual target; historical batch hashes are tested in AT19.
+        base = os.environ.get("SCOPE_BASE") or "HEAD"
+        if not base.strip("0"):
+            base = "HEAD"
         diff = subprocess.check_output(
-            ["git", "diff", "--name-only", "--diff-filter=DMRT", BASE],
+            ["git", "diff", "--no-renames", "--name-status", base],
             cwd=registry.ROOT.parents[1], text=True).splitlines()
-        allowed = ".github/workflows/fm1-practice-knowledge.yml"
         prefix = "fm1-practice/knowledge-base/"
-        for path in diff:
-            self.assertTrue(path == allowed or path.startswith(prefix), path)
-            if path.startswith(prefix + "batches/"):
+        for entry in diff:
+            status, path = entry.split("\t", 1)
+            self.assertTrue(path == ".github/workflows/fm1-practice-knowledge.yml" or path.startswith(prefix), path)
+            if status != "A" and path.startswith(prefix + "batches/"):
                 self.assertIn(Path(path).name, self.registry[0]["external_batches"])
 
     def test_at24_controlled_bad_records(self):

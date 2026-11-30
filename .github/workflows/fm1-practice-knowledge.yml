@@ -16,6 +16,7 @@ jobs:
     timeout-minutes: 10
     env:
       KB: fm1-practice/knowledge-base
+      SCOPE_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
       VERSION: 2.1.${{ github.run_number }}-r${{ github.run_attempt }}
     steps:
       - uses: actions/checkout@v4
@@ -33,6 +34,7 @@ jobs:
               print(research["commit"])
           ' "$KB/project-registry.json")
           git fetch --no-tags --depth=1 origin 7dfa109ad9446af8f14e6da3583350f9d9947615 ea45b8131301d37c89310a0f86f3de2675c705f2 "${refs[@]}"
+          if [[ -n "$SCOPE_BASE" && ! "$SCOPE_BASE" =~ ^0+$ ]]; then git fetch --no-tags --depth=1 origin "$SCOPE_BASE"; fi
           git ls-remote --heads origin > "$RUNNER_TEMP/fm1-branches.txt"
       - name: Validate registries, contract and coordination
         run: python3 "$KB/sync_audit.py" --out dist --validate-only
