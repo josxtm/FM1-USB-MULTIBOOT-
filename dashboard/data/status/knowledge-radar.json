@@ -48,5 +48,16 @@
         "evidence": []
       }
     ]
-  }
+  },
+  "auto_resolved_events": [
+    {
+      "id": "AR-CHECK-002:knowledge-radar:received",
+      "order_id": "AR-CHECK-002",
+      "order_blob": "e5ec7625277468345032634392ea45d34faa40ae",
+      "edge_id": "orders:knowledge-radar:order",
+      "timestamp": "2026-11-30T04:26:31Z",
+      "state": "received",
+      "evidence": "Orden integrada en e6341d588bc42e3b756ad59084a62c87017a1ccb; destinatario explícito."
+    }
+  ]
 }
