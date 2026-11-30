@@ -5,8 +5,8 @@
   "module": "FM1 PRACTICE",
   "status": "needs_work",
   "stage": "Contraste de índices",
-  "updated_at": "2026-11-30T01:01:36Z",
-  "last_order_summary": "Contraste individual de tutoriales del maestro con el artefacto documental recuperado.",
+  "updated_at": "2026-11-30T03:55:23Z",
+  "last_order_summary": "Verificación de ruta AR-CHECK-002 del nodo PRACTICE; recepción y cierre registrados.",
   "summary": "La comparación local identifica 45 tutoriales coincidentes por firmware y objetivo, seis exclusivos del maestro y ninguno exclusivo del índice recuperado. No se ha sustituido el maestro ni certificado equivalencia de contenidos.",
   "evidence": [
     "Comparación local de 51 y 45 identidades de tutoriales; CRC del maestro correcto.",
@@ -28,5 +28,26 @@
     "as_of": null,
     "basis": "No se ha verificado el estado individual de todas las tareas ni un denominador global.",
     "phases": []
-  }
+  },
+  "auto_resolved_events": [
+    {
+      "order_id": "AR-CHECK-002",
+      "order_blob": "e5ec7625277468345032634392ea45d34faa40ae",
+      "edge_id": "orders:practice:order",
+      "timestamp": "2026-11-30T03:55:23Z",
+      "id": "AR-CHECK-002:practice:received:1",
+      "state": "received",
+      "evidence": "Orden schema 1, destinatario practice, verify-route, once, leída en rama documental."
+    },
+    {
+      "order_id": "AR-CHECK-002",
+      "order_blob": "e5ec7625277468345032634392ea45d34faa40ae",
+      "edge_id": "orders:practice:order",
+      "timestamp": "2026-11-30T03:55:23Z",
+      "id": "AR-CHECK-002:practice:completed:1",
+      "state": "completed",
+      "evidence": "Mapa schema 1; nodos orders y practice presentes; una arista orders:practice:order con source orders, target practice, kind order.",
+      "reference": "6db7a7ba56d05515296082aa6ed5d05afc328c5c"
+    }
+  ]
 }
