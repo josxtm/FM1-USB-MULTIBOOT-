@@ -4,18 +4,21 @@
   "project": "MWAVE-FM1",
   "module": "FM1 PRACTICE",
   "status": "needs_work",
-  "stage": "QA local RC16",
-  "updated_at": "2026-11-30T10:02:36.229Z",
-  "last_order_summary": "Validación estática RC16 y tentativa de navegador offline.",
-  "summary": "RC16 supera CRC, SHA-256 del manifiesto y sintaxis JavaScript principal. Chromium bloquea la navegación por política del entorno; no se certifica interacción ni integración CHOA.",
+  "stage": "Conservación privada y revisión documental RC16",
+  "updated_at": "2026-11-30T13:03:04Z",
+  "last_order_summary": "Verificar maestro RC16, conservar copia privada y revisar compatibilidad de coverage.py.",
+  "summary": "RC16 supera CRC y conserva un HTML único; copia privada guardada. coverage.py admite referencias objeto y legado en el código consultado; CI y pruebas físicas no verificados.",
   "evidence": [
     "Comparación local de 51 y 45 identidades de tutoriales; CRC del maestro correcto.",
     "Código documental: coverage.py admite referencias objeto y legado.",
-    "RC16 SHA-256 4eb89e49eb251a4340ea0fbe0c940c83ef620893f8229e0f6c734b6731c9cd09; CRC y node --check correctos."
+    "RC16 SHA-256 4eb89e49eb251a4340ea0fbe0c940c83ef620893f8229e0f6c734b6731c9cd09; CRC y node --check correctos.",
+    "CRC y SHA-256 RC16 comprobados nuevamente; copia privada confirmada.",
+    "Inspección de coverage.py: lead_fields admite dict y list/tuple."
   ],
   "blockers": [
     "El índice recuperado no aporta identidades nuevas; falta verificar el índice más reciente y diferencias de contenido.",
-    "Chromium: ERR_BLOCKED_BY_ADMINISTRATOR en prueba local y ruta interceptada."
+    "Chromium: ERR_BLOCKED_BY_ADMINISTRATOR en prueba local y ruta interceptada.",
+    "Lectura del directorio de órdenes devuelve JSONDecodeError."
   ],
   "next_step": "Validar navegación en un entorno autorizado y contrastar el índice documental más reciente.",
   "links": [
