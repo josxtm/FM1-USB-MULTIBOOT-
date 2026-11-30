@@ -4,25 +4,30 @@
   "project": "MWAVE-FM1",
   "module": "FM1 PRACTICE",
   "status": "in_progress",
-  "stage": "Validación interactiva offline RC17",
-  "updated_at": "2026-11-30T17:03:58Z",
-  "last_order_summary": "Validación de navegación RC17 mediante Chromium offline con carga directa del HTML.",
-  "summary": "RC17 supera pruebas de navegación en Chromium con HTML inyectado y red desactivada, sin errores JavaScript observados. La apertura file:// sigue bloqueada; integración documental actualizada pendiente.",
+  "stage": "AUTO-RESOLVED: recepción documental SQ-80",
+  "updated_at": "2026-11-30T23:09:27Z",
+  "last_order_summary": "Recepción del paquete documental SQ-80 desde la base central.",
+  "summary": "PRACTICE ha leído el resultado de PR #84 en el commit de integración y registrado su recepción documental. Incorporación al maestro privado y validación Android siguen pendientes.",
   "evidence": [
     "Software: cinco apartados principales abiertos a 1366×768; cinco rutas de contenido a 390×844, sin desbordamiento horizontal del documento principal ni errores JS observados.",
     "Software: secuenciador, producción aplicada y tutoriales CHO cargaron sus páginas embebidas.",
-    "Documentación: revisión 697c85593370c9314d86d2c56b37ab7b4750f453."
+    "Documentación: revisión 697c85593370c9314d86d2c56b37ab7b4750f453.",
+    "Recepción AR-DATA-1d242ccad0b1f03d20a32a9b; commit bf0c044bd244de85cfa3c56e12b5344a43bb02b6; blob f6507202f60148b0b615e045328e414e30aa8aeb"
   ],
   "blockers": [
     "Apertura file:// bloqueada por política del navegador; buzón de órdenes no legible mediante fetch de directorio.",
     "Último CI favorable e índice actualizado no confirmados.",
     "Prueba física NO EJECUTADA."
   ],
-  "next_step": "Validar controles de laboratorios y recuperar índice documental actualizado.",
+  "next_step": "Incorporar el resultado al maestro privado cuando se disponga de la versión e índice verificados; conservar acuses.",
   "links": [
     {
       "label": "Base documental",
       "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/tree/docs/fm1-practice/fm1-practice/knowledge-base"
+    },
+    {
+      "label": "Resultado SQ-80",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/84"
     }
   ],
   "progress": {
@@ -51,6 +56,19 @@
       "state": "completed",
       "evidence": "Mapa schema 1; nodos orders y practice presentes; una arista orders:practice:order con source orders, target practice, kind order.",
       "reference": "6db7a7ba56d05515296082aa6ed5d05afc328c5c"
+    }
+  ],
+  "auto_resolved_packets": [
+    {
+      "id": "AR-DATA-1d242ccad0b1f03d20a32a9b-received",
+      "packet_id": "AR-DATA-1d242ccad0b1f03d20a32a9b",
+      "order_id": "AR-TASK-choa-d6005e406932fd7cbcb1483b",
+      "edge_id": "kb:practice:index",
+      "timestamp": "2026-11-30T23:09:27Z",
+      "state": "received",
+      "reference": "bf0c044bd244de85cfa3c56e12b5344a43bb02b6",
+      "result_blob": "f6507202f60148b0b615e045328e414e30aa8aeb",
+      "evidence": "Invocación manual independiente de PRACTICE: lote integrado leído por commit y rama actual; blob idéntico, destino practice explícito, resolución SQ-80 y fuentes comprobadas. Recepción documental, no integración en ZIP privado."
     }
   ]
 }
