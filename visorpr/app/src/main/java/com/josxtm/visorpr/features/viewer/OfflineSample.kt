@@ -14,16 +14,19 @@ data class SamplePr(
     val base: String,
     val sha: String,
     val updated: String,
-    val lifecycle: PrLifecycle
+    val lifecycle: PrLifecycle,
+    val repository: String = OfflineSample.repository,
+    val observedAt: String = OfflineSample.observedAt,
+    val live: Boolean = false
 ) {
-    val url get() = "https://github.com/${OfflineSample.repository}/pull/$number"
+    val url get() = "https://github.com/$repository/pull/$number"
     val prId get() = "pr:$number"
-    val headId get() = "branch:$head"
-    val baseId get() = "branch:$base"
+    val headId get() = if (live) "origin:$head" else "branch:$head"
+    val baseId get() = if (live) "destination:$base" else "branch:$base"
 
     fun relations(): GraphSnapshot {
-        val source = Evidence(url, OfflineSample.observedAt)
-        return GraphSnapshot(OfflineSample.repository, sha,
+        val source = Evidence(url, observedAt)
+        return GraphSnapshot(if (live) "authorized:$repository" else repository, sha,
             listOf(GraphNode(headId, "Origen"), GraphNode(prId, "PR #$number"), GraphNode(baseId, "Destino")),
             listOf(GraphEdge("$prId:head", headId, prId, "Rama de origen", source),
                 GraphEdge("$prId:base", prId, baseId, "Rama de destino", source)),

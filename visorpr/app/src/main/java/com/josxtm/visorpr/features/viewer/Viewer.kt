@@ -23,6 +23,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.josxtm.visorpr.core.FeedbackScreen
 import com.josxtm.visorpr.core.PrLifecycle
+import com.josxtm.visorpr.features.repositories.RepositoryAccessState
 import java.time.Instant
 import java.time.ZoneOffset
 import java.time.format.DateTimeFormatter
@@ -54,7 +55,9 @@ fun Viewer(
     screen: FeedbackScreen, pr: SamplePr, selectedNode: String, positions: RelationPositions,
     navigate: (FeedbackScreen) -> Unit, selectPr: (SamplePr) -> Unit, selectNode: (String) -> Unit,
     openFeedback: () -> Unit, dark: Boolean, toggleTheme: () -> Unit, openRepositories: () -> Unit,
-    fm1Mode: Boolean, selectFm1Mode: (Boolean) -> Unit, fm1Selection: String?, selectFm1: (String?) -> Unit
+    fm1Mode: Boolean, selectFm1Mode: (Boolean) -> Unit, fm1Selection: String?, selectFm1: (String?) -> Unit,
+    liveState: RepositoryAccessState? = null, onLiveRefresh: () -> Unit = {},
+    onLiveChecks: (Int) -> Unit = {}, onExitLive: () -> Unit = {}
 ) {
     val context = LocalContext.current
     var linkError by remember(pr) { mutableStateOf(false) }
@@ -67,7 +70,9 @@ fun Viewer(
         }
     }
     val body: @Composable () -> Unit = {
-        Column(Modifier.fillMaxSize().padding(10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        if (liveState != null) {
+            LiveRepositoryBody(liveState,screen,positions,navigate,openRepositories,onLiveRefresh,onLiveChecks,onExitLive)
+        } else Column(Modifier.fillMaxSize().padding(10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text("Muestra sin conexión · " + date(OfflineSample.observedAt),
                     modifier = Modifier.weight(1f), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
@@ -159,7 +164,7 @@ fun Viewer(
             }
             entry("Agenda", "◷", screen == FeedbackScreen.AGENDA) { navigate(FeedbackScreen.AGENDA) }
             entry("Relaciones", "⇄", screen == FeedbackScreen.RELATIONS) { navigate(FeedbackScreen.RELATIONS) }
-            entry("Feedback", "✎", false, openFeedback)
+            if (liveState == null) entry("Feedback", "✎", false, openFeedback)
             val themeAction = if (dark) "Activar modo claro" else "Activar modo oscuro"
             IconButton(onClick = toggleTheme, modifier = Modifier.semantics { contentDescription = themeAction }) {
                 Text(if (dark) "☼" else "◐", color = Color.White)

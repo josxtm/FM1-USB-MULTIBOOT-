@@ -13,7 +13,7 @@ fun isAllowedRepositoryRead(repository:AuthorizedRepository,path:String):Boolean
         path.matches(Regex(Regex.escape(prefix)+"/commits/[0-9a-f]{40}/check-runs\\?filter=latest&per_page=100&page=1"))
 }
 data class ObservedPull(val number:Int,val title:String,val head:String,val base:String,val headSha:String,
-    val lifecycle:PrLifecycle,val updatedAt:Instant) {
+    val lifecycle:PrLifecycle,val updatedAt:Instant,val headRepository:String? = null) {
     init { require(number>0 && title.isNotBlank() && head.isNotBlank() && base.isNotBlank() && shaPattern.matches(headSha)) }
 }
 data class PullSnapshot(val repository:AuthorizedRepository,val observedAt:Instant,val pulls:List<ObservedPull>,val moreAvailable:Boolean)
@@ -31,7 +31,8 @@ fun decodePull(row:JSONObject,repository:AuthorizedRepository):ObservedPull {
         else -> PrLifecycle.UNKNOWN
     }
     return ObservedPull(row.getInt("number"),row.getString("title"),head.getString("ref"),base.getString("ref"),
-        head.getString("sha"),lifecycle,Instant.parse(row.getString("updated_at")))
+        head.getString("sha"),lifecycle,Instant.parse(row.getString("updated_at")),
+        head.optJSONObject("repo")?.optString("full_name")?.takeIf { it.matches(Regex("[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+")) })
 }
 class RepositoryPullReader(private val repository:AuthorizedRepository,private val transport:InstallationReadTransport,
     private val clock:()->Instant={Instant.now()}) {

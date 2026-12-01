@@ -28,6 +28,8 @@ class MainActivity : ComponentActivity() {
         speech = LocalSpeech(this)
         setContent {
             var repositoriesOpen by remember { mutableStateOf(false) }
+            var liveMode by remember { mutableStateOf(false) }
+            val repositoryState by repositoryAccess.state.collectAsState()
             var dark by remember { mutableStateOf(prefs.getBoolean("dark", true)) }
             MaterialTheme(colorScheme = if (dark) agendaDarkColors else agendaLightColors) {
                 var screen by remember { mutableStateOf(if (prefs.getString("screen", null) == "RELATIONS")
@@ -49,12 +51,7 @@ class MainActivity : ComponentActivity() {
                 val history by feedback.history.collectAsState()
                 val historyMessage by feedback.historyMessage.collectAsState()
                 Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-                    FeedbackOverlay(state, feedback::edit, feedback::retry, feedback::flush,
-                        speech, attachments, attachmentBusy, attachmentMessage,
-                        feedback::addAttachment, feedback::removeAttachment,
-                        feedback::addCapture, feedback::preview, history, historyMessage,
-                        feedback::refreshHistory, feedback::openDraft, { feedback.newDraft(current) },
-                        current, feedback::activate, modifier = Modifier.safeDrawingPadding().imePadding()) { openFeedback ->
+                    val renderViewer: @Composable (() -> Unit) -> Unit = { openFeedback ->
                         Viewer(screen, pr, node, positions, navigate = {
                             screen = it
                             prefs.edit().putString("screen", it.name).apply()
@@ -73,10 +70,33 @@ class MainActivity : ComponentActivity() {
                         }, fm1Selection = fm1Selection, selectFm1 = {
                             fm1Selection = it
                             prefs.edit().putString("fm1-selection",it).apply()
-                        })
+                        }, liveState = if (liveMode) repositoryState else null,
+                            onLiveRefresh = repositoryAccess::readPulls,
+                            onLiveChecks = repositoryAccess::readChecks,
+                            onExitLive = { liveMode = false })
+                    }
+                    if (liveMode) {
+                        // Do not record authorized repository content in the offline
+                        // feedback workspace. Re-enable only after account-scoped storage.
+                        Box(Modifier.fillMaxSize().safeDrawingPadding().imePadding()) { renderViewer {} }
+                    } else {
+                        FeedbackOverlay(state, feedback::edit, feedback::retry, feedback::flush,
+                            speech, attachments, attachmentBusy, attachmentMessage,
+                            feedback::addAttachment, feedback::removeAttachment,
+                            feedback::addCapture, feedback::preview, history, historyMessage,
+                            feedback::refreshHistory, feedback::openDraft, { feedback.newDraft(current) },
+                            current, feedback::activate, modifier = Modifier.safeDrawingPadding().imePadding()) { openFeedback ->
+                            renderViewer(openFeedback)
+                        }
                     }
                 }
-                if (repositoriesOpen) RepositoryAccessDialog(repositoryAccess) { repositoriesOpen = false }
+                if (repositoriesOpen) RepositoryAccessDialog(repositoryAccess, onOpenViewer = {
+                    speech.cancel()
+                    feedback.flush()
+                    liveMode = true
+                    screen = FeedbackScreen.AGENDA
+                    repositoriesOpen = false
+                }) { repositoriesOpen = false }
             }
         }
     }

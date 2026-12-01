@@ -21,7 +21,7 @@ import com.josxtm.visorpr.core.PrLifecycle
 import com.josxtm.visorpr.core.github.validClientId
 
 @Composable
-fun RepositoryAccessDialog(vm:RepositoryAccessViewModel,onClose:()->Unit) {
+fun RepositoryAccessDialog(vm:RepositoryAccessViewModel,onOpenViewer:()->Unit = {},onClose:()->Unit) {
     val state by vm.state.collectAsState()
     val context=LocalContext.current
     var clientId by remember { mutableStateOf("") }
@@ -35,7 +35,7 @@ fun RepositoryAccessDialog(vm:RepositoryAccessViewModel,onClose:()->Unit) {
                     Text("Repositorios GitHub",modifier=Modifier.weight(1f),style=MaterialTheme.typography.titleLarge)
                     TextButton(onClick=close){Text("Cerrar")}
                 }
-                Text("Directorio y PR de solo lectura. Agenda y Relaciones principales conservan la muestra histórica.")
+                Text("Directorio y PR de solo lectura. Abre el visor del repositorio para consultar Agenda y Relaciones.")
                 if(!state.connected && state.userCode==null) {
                     OutlinedTextField(clientId,{clientId=it},label={Text("Client ID público")},singleLine=true,
                         enabled=!state.loading,modifier=Modifier.fillMaxWidth())
@@ -80,6 +80,8 @@ fun RepositoryAccessDialog(vm:RepositoryAccessViewModel,onClose:()->Unit) {
                 if(state.pullLoading || state.checkLoading) LinearProgressIndicator(Modifier.fillMaxWidth())
                 if(state.pullMessage.isNotBlank()) Text(state.pullMessage,color=MaterialTheme.colorScheme.onSurfaceVariant)
                 state.pullSnapshot?.let { snapshot ->
+                    Button(enabled=state.connected && !state.loading && !state.pullLoading &&
+                        state.selectedId==snapshot.repository.id,onClick=onOpenViewer) { Text("Abrir en Agenda y Relaciones") }
                     PullDirectoryPreview(snapshot,state.checks,state.checkLoading,vm::readChecks,vm::closePulls)
                 }
             }

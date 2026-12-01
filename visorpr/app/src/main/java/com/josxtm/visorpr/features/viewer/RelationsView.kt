@@ -29,12 +29,13 @@ import com.josxtm.visorpr.core.*
 import kotlin.math.roundToInt
 
 @Composable
-fun RelationsView(pr: SamplePr, selected: String, select: (String) -> Unit, positions: RelationPositions) {
+fun RelationsView(pr: SamplePr, selected: String, select: (String) -> Unit, positions: RelationPositions,
+    sessionLayouts: MutableMap<String,Map<String,NormalizedPosition>>? = null) {
     val graph = remember(pr) { pr.relations() }
     val orientation = if (LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE)
         "landscape" else "portrait"
-    LaunchedEffect(orientation) { positions.load(orientation) }
-    val saved = positions.layout(orientation)
+    LaunchedEffect(orientation,sessionLayouts == null) { if (sessionLayouts == null) positions.load(orientation) }
+    val saved = if (sessionLayouts == null) positions.layout(orientation) else sessionLayouts[orientation] ?: emptyMap()
     val colors = MaterialTheme.colorScheme
     val detail = when (selected) {
         pr.headId -> "Rama de origen · ${pr.head}"
@@ -104,7 +105,10 @@ fun RelationsView(pr: SamplePr, selected: String, select: (String) -> Unit, posi
                             .pointerInput(node.id) {
                                 detectDragGestures(
                                     onDragEnd = {
-                                        dragging.remove(node.id)?.let { positions.move(orientation, node.id, it) }
+                                        dragging.remove(node.id)?.let { point ->
+                                            if (sessionLayouts == null) positions.move(orientation,node.id,point)
+                                            else sessionLayouts[orientation] = (sessionLayouts[orientation] ?: emptyMap()) + (node.id to point)
+                                        }
                                     },
                                     onDragCancel = { dragging.remove(node.id) }
                                 ) { change, delta ->
@@ -122,6 +126,6 @@ fun RelationsView(pr: SamplePr, selected: String, select: (String) -> Unit, posi
         }
         Text(detail, style = MaterialTheme.typography.bodyMedium, maxLines = 3,
             overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
-        positions.warning(orientation)?.let { Text(it, color = colors.error) }
+        if (sessionLayouts == null) positions.warning(orientation)?.let { Text(it, color = colors.error) }
     }
 }
