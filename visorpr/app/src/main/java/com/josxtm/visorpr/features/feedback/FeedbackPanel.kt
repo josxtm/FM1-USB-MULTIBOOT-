@@ -118,8 +118,7 @@ fun FeedbackOverlay(
         val vh = with(density) { maxHeight.toPx() }
         val currentSize by rememberUpdatedState(panelSize)
         val position = restorePosition(NormalizedPosition(nx,ny),vw,vh,panelSize.width.toFloat(),panelSize.height.toFloat())
-        // Record only the host content. The panel and launch button are siblings,
-        // never drawn into this layer. Record on demand only while the editor is open.
+        // The floating editor is a sibling of the recorded viewer content.
         Box(Modifier.fillMaxSize().onSizeChanged { backgroundSize = it }
             .drawWithContent {
                 if (visible && !minimized) {
@@ -183,7 +182,7 @@ fun FeedbackOverlay(
                                 Text(listOfNotNull(origin, draft.context.selectedObject).joinToString(" · "),
                                     style = MaterialTheme.typography.labelMedium)
                                 if (draft.context != currentContext) Text(
-                                    "Para capturar la vista actual, vuelve al origen de la nota o pulsa Nueva nota.",
+                                    "Para añadir una captura, vuelve al origen de esta nota. Nueva nota toma la vista actual.",
                                     style = MaterialTheme.typography.labelSmall)
                                 OutlinedTextField(
                                     value = editor, onValueChange = { value -> editor = value; onEdit(value.text) },

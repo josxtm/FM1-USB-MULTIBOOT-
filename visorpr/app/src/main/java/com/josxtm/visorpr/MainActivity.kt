@@ -24,7 +24,8 @@ class MainActivity : ComponentActivity() {
         val prefs = getSharedPreferences("offline_sample_viewer", MODE_PRIVATE)
         speech = LocalSpeech(this)
         setContent {
-            MaterialTheme(colorScheme = agendaColors) {
+            var dark by remember { mutableStateOf(prefs.getBoolean("dark", true)) }
+            MaterialTheme(colorScheme = if (dark) agendaDarkColors else agendaLightColors) {
                 var screen by remember { mutableStateOf(if (prefs.getString("screen", null) == "RELATIONS")
                     FeedbackScreen.RELATIONS else FeedbackScreen.AGENDA) }
                 var pr by remember { mutableStateOf(OfflineSample.pulls.firstOrNull {
@@ -40,7 +41,7 @@ class MainActivity : ComponentActivity() {
                 val attachmentMessage by feedback.attachmentMessage.collectAsState()
                 val history by feedback.history.collectAsState()
                 val historyMessage by feedback.historyMessage.collectAsState()
-                Surface(Modifier.fillMaxSize(), color = agendaColors.background) {
+                Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
                     FeedbackOverlay(state, feedback::edit, feedback::retry, feedback::flush,
                         speech, attachments, attachmentBusy, attachmentMessage,
                         feedback::addAttachment, feedback::removeAttachment,
@@ -56,7 +57,10 @@ class MainActivity : ComponentActivity() {
                         }, selectNode = {
                             node = it
                             prefs.edit().putString("node-${pr.number}", it).apply()
-                        }, openFeedback = openFeedback)
+                        }, openFeedback = openFeedback, dark = dark, toggleTheme = {
+                            dark = !dark
+                            prefs.edit().putBoolean("dark", dark).apply()
+                        })
                     }
                 }
             }

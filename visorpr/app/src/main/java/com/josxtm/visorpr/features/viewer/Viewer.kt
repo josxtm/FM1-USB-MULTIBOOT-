@@ -16,6 +16,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -26,13 +28,22 @@ import java.time.ZoneOffset
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 
-val agendaColors = darkColorScheme(
+val agendaDarkColors = darkColorScheme(
     background = Color(0xFF0B1110), onBackground = Color(0xFFF1F6F3),
     surface = Color(0xFF141C1A), onSurface = Color(0xFFF1F6F3),
     surfaceVariant = Color(0xFF192421), onSurfaceVariant = Color(0xFFB4C0BA),
     primary = Color(0xFF69D9B6), onPrimary = Color(0xFF0B1110),
     primaryContainer = Color(0xFF183A30), onPrimaryContainer = Color(0xFFF1F6F3),
     outline = Color(0xFF293833), error = Color(0xFFFF9A8E)
+)
+
+val agendaLightColors = lightColorScheme(
+    background = Color(0xFFEFF0E9), onBackground = Color(0xFF171A16),
+    surface = Color.White, onSurface = Color(0xFF171A16),
+    surfaceVariant = Color(0xFFF8F8F3), onSurfaceVariant = Color(0xFF5F655B),
+    primary = Color(0xFF586D08), onPrimary = Color.White,
+    primaryContainer = Color(0xFFF0F6D4), onPrimaryContainer = Color(0xFF171A16),
+    outline = Color(0xFFE2E4DA), error = Color(0xFFA63D35)
 )
 
 private val dateFormat = DateTimeFormatter.ofPattern("dd/MM/yyyy · HH:mm 'UTC'", Locale.ROOT).withZone(ZoneOffset.UTC)
@@ -42,7 +53,7 @@ private fun date(iso: String): String = dateFormat.format(Instant.parse(iso))
 fun Viewer(
     screen: FeedbackScreen, pr: SamplePr, selectedNode: String, positions: RelationPositions,
     navigate: (FeedbackScreen) -> Unit, selectPr: (SamplePr) -> Unit, selectNode: (String) -> Unit,
-    openFeedback: () -> Unit
+    openFeedback: () -> Unit, dark: Boolean, toggleTheme: () -> Unit
 ) {
     val context = LocalContext.current
     var linkError by remember(pr) { mutableStateOf(false) }
@@ -102,24 +113,52 @@ fun Viewer(
         }
     }
     BoxWithConstraints(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).padding(6.dp)) {
-        val side = maxWidth >= 900.dp || (maxWidth >= 580.dp && maxHeight < 520.dp)
+        val wide = maxWidth >= 900.dp
+        val side = wide || (maxWidth >= 580.dp && maxHeight < 520.dp)
         val nav: @Composable () -> Unit = {
-            @Composable fun entry(label: String, selected: Boolean, action: () -> Unit) {
-                TextButton(onClick = action, colors = ButtonDefaults.textButtonColors(
-                    contentColor = if (selected) Color(0xFFD9EE43) else Color(0xFFC4C9BD)
-                )) { Text(label, fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium) }
+            val lime = Color(0xFFD9EE43)
+            val charcoal = Color(0xFF171A16)
+            @Composable fun entry(label: String, symbol: String, selected: Boolean, action: () -> Unit) {
+                val shape = RoundedCornerShape(13.dp)
+                val width = if (side) Modifier.fillMaxWidth() else Modifier
+                Surface(shape = shape, modifier = width.padding(2.dp),
+                    color = if (selected) lime else charcoal,
+                    contentColor = if (selected) charcoal else Color(0xFFC4C9BD)) {
+                    Row(Modifier.clickable(role = if (label == "Feedback") Role.Button else Role.Tab, onClick = action).heightIn(min = 44.dp)
+                        .padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                        if (side) {
+                            Text(symbol, fontWeight = FontWeight.Bold)
+                            Spacer(Modifier.width(6.dp))
+                        }
+                        Text(label, style = MaterialTheme.typography.labelLarge,
+                            fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium)
+                    }
+                }
             }
             if (side) {
-                Text("VisorPR", Modifier.padding(12.dp), color = Color(0xFFD9EE43), fontWeight = FontWeight.Bold)
+                Row(Modifier.padding(6.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Box(Modifier.size(34.dp).background(lime, RoundedCornerShape(10.dp)),
+                        contentAlignment = Alignment.Center) {
+                        Text("PR", color = charcoal, fontWeight = FontWeight.Black)
+                    }
+                    if (wide) {
+                        Spacer(Modifier.width(8.dp))
+                        Text("VisorPR", color = Color.White, fontWeight = FontWeight.Bold)
+                    }
+                }
             }
-            entry("Agenda", screen == FeedbackScreen.AGENDA) { navigate(FeedbackScreen.AGENDA) }
-            entry("Relaciones", screen == FeedbackScreen.RELATIONS) { navigate(FeedbackScreen.RELATIONS) }
-            entry("Feedback", false, openFeedback)
+            entry("Agenda", "◷", screen == FeedbackScreen.AGENDA) { navigate(FeedbackScreen.AGENDA) }
+            entry("Relaciones", "⇄", screen == FeedbackScreen.RELATIONS) { navigate(FeedbackScreen.RELATIONS) }
+            entry("Feedback", "✎", false, openFeedback)
+            val themeAction = if (dark) "Activar modo claro" else "Activar modo oscuro"
+            IconButton(onClick = toggleTheme, modifier = Modifier.semantics { contentDescription = themeAction }) {
+                Text(if (dark) "☼" else "◐", color = Color.White)
+            }
         }
         val navBackground = Modifier.background(Color(0xFF171A16), RoundedCornerShape(18.dp))
         if (side) {
             Row {
-                Column(Modifier.width(if (maxWidth >= 900.dp) 160.dp else 108.dp).fillMaxHeight()
+                Column(Modifier.width(if (wide) 180.dp else 120.dp).fillMaxHeight()
                     .then(navBackground).verticalScroll(rememberScrollState()), content = { nav() })
                 Box(Modifier.weight(1f)) { body() }
             }
