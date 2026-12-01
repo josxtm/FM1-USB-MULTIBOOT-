@@ -20,7 +20,7 @@ Fecha de auditoría: 2026-12-01. Índice de las compilaciones localizadas en la 
 | 028 | APK correcta; visual y resistencia omitidos en run consultado | [Informe 028](../INFORME-FINAL-COMP028.md) · [CI](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46183621534) |
 | 029 | APK correcta, móvil falló inicialmente; revalidación de ambos emuladores correcta | [Informe 029](../INFORME-FINAL-COMP029.md) · [CI inicial](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46190794784) · [Revalidación](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46192160336) |
 | 030 | Sin ficha individual recuperada | Pendiente. |
-| 031 | Referencia visual correcta; revisión posterior con dos fallos visuales | [Ficha 031](031.md) |
+| 031 | Referencia visual correcta; dos intentos fallidos y corrección #92 validada en móvil/tablet | [Ficha 031](031.md) |
 | 032 | En desarrollo, no compilación 032 acreditada | [Plan y ficha](032-in-progress.md) |
 
 ## Plantilla para una nueva ficha
