@@ -39,3 +39,6 @@ Se releyó el cierre del lote anterior (57 pruebas registradas) y se comprobó d
 
 ## Directiva de ejecución agrupada
 El usuario solicita realizar varias fases cuando sea compatible para agilizar. Se documenta en AGENTS.md y LOTES-DESARROLLO.md, manteniendo las puertas de validación. CI [46573790107](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46573790107) observado in_progress, por lo que este cambio exclusivamente documental no incorpora código ni fuerza una nueva ejecución. No APK ni cambios a otros módulos.
+
+## Lote agrupado B/C — F3/F4/F5
+CI anterior [46573790107](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46573790107) SUCCESS, job 142391105741 verificado en logs; compilación, tests y lint correctos. Nuevo lote: lector FM1 sobre extractos históricos de seis documentos públicos fijados por commit, manifiesto Feedback con consentimiento y outbox local inmutable, 11 pruebas nuevas escritas. Ver IMPLEMENTATION-GROUPED-B-C.md. Sin conexión real, sin envío, sin APK; CI nuevo pendiente. GUI v24 recuperada pero aceptación física pendiente. Se registra la orden abreviada del usuario en AGENTS.md.
