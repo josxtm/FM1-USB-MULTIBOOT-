@@ -8,7 +8,7 @@ La documentación se mantiene independientemente de los errores de producto. Val
 
 | Función | Documentación vigente a conservar | Mantenimiento obligatorio |
 |---|---|---|
-| FM1 Radar | [Catálogo auxiliar](catalogue/README.md), [investigaciones](catalogue/INVESTIGATIONS.md), lotes | Describir finalidad, fuentes, fecha, revisión, firmware y hallazgo; registrar búsquedas fallidas y alternativa sin repetir consultas. Mantener historial de investigaciones. |
+| FM1 Radar | [Documentación Radar](radar/README.md), [Catálogo auxiliar](catalogue/README.md), [investigaciones](catalogue/INVESTIGATIONS.md), lotes | Describir finalidad, fuentes, fecha, revisión, firmware y hallazgo; registrar búsquedas fallidas y alternativa sin repetir consultas. Mantener historial de investigaciones. |
 | FM1 Knowledge | [Responsabilidades](MODULE-RESPONSIBILITIES.md), [contrato](CONTRACT.md), lotes | Contrastar evidencias y variantes, registrar clasificación técnica/musical justificada, discrepancias, niveles de verificación y destinos. No equiparar descargas con utilidad ni afirmar integración privada. |
 | Base central | [README](README.md), [contrato](CONTRACT.md), [CHO v2 cambios](CHO-V2-CHANGELOG.md) | Documentar esquemas, generadores, entradas/salidas, índices y huellas, versiones, conflictos, artefactos CI, errores/avisos y recuperación. Mantener lotes inmutables. |
 | FM1 Emulator / QA | [Banco de pruebas](emulator/README.md) | Describir motor, entradas, adaptadores, límites, revisión/huellas, pruebas y resultados por nivel. Registrar fallos y reanudación; no equiparar prueba emulada con física. |
