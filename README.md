@@ -30,4 +30,4 @@ Repositorio central de proyectos independientes de software, investigación y do
 El inventario separa código localizado, documentación y líneas de investigación. No implica que las APK estén publicadas, que el firmware sea seguro para instalar ni que se hayan realizado pruebas físicas. Última revisión manual: 2026-11-29.
 
 ## Estándar documental del ecosistema
-[FM1 DOCUMENTATION STANDARD v1.0](FM1-DOCUMENTATION-STANDARD.md) — directiva común obligatoria para todos los módulos: funciones, características, manuales, cambios, compilaciones/ejecuciones, errores y evidencias. La documentación se mantiene en cada rama y no exige resolver previamente fallos de producto. Consultar el procedimiento en [AGENTS.md](AGENTS.md).
+[FM1 DOCUMENTATION STANDARD v1.0](FM1-DOCUMENTATION-STANDARD.md) — directiva común obligatoria para los módulos incluidos, excepto FM1 Manager To USB por decisión del propietario: funciones, características, manuales, cambios, compilaciones/ejecuciones, errores y evidencias. La documentación se mantiene en cada rama y no exige resolver previamente fallos de producto. Consultar el procedimiento en [AGENTS.md](AGENTS.md).
