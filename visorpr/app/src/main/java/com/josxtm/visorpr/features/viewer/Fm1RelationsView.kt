@@ -2,6 +2,8 @@ package com.josxtm.visorpr.features.viewer
 
 import android.content.res.Configuration
 import androidx.compose.foundation.Canvas
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -35,7 +37,9 @@ import kotlin.math.roundToInt
 
 @Composable
 fun Fm1RelationsView(selection: String?, select: (String?) -> Unit, positions: RelationPositions,
-    query: Fm1QueryState? = null, refresh: () -> Unit = {}) {
+    query: Fm1QueryState? = null, refresh: () -> Unit = {},
+    setAuto:(Boolean)->Unit={}, setInterval:(Int)->Unit={}, finishAnimation:(Long)->Unit={},
+    active:Boolean=false) {
     val context = LocalContext.current
     var error by remember { mutableStateOf(false) }
     val data by produceState<Fm1ReadResult?>(null,context,query == null) {
@@ -52,6 +56,7 @@ fun Fm1RelationsView(selection: String?, select: (String?) -> Unit, positions: R
             Text("FM1 · consulta pública",style=MaterialTheme.typography.titleLarge)
             Text("Consulta una revisión concreta de fm1-dashboard-status. No es tráfico en directo.")
             Button(onClick=refresh,enabled=!query.loading) { Text("Consultar GitHub") }
+            Fm1PollingControls(query,setAuto,setInterval)
             if(query.loading) LinearProgressIndicator(Modifier.fillMaxWidth())
             if(query.message.isNotBlank()) Text(query.message)
         }
@@ -70,6 +75,21 @@ fun Fm1RelationsView(selection: String?, select: (String?) -> Unit, positions: R
     val packets = remember(graph) { graph.events.map { it.packetId }.distinct().sorted() }
     var choosePacket by remember { mutableStateOf(false) }
     val colors = MaterialTheme.colorScheme
+    var marker by remember { mutableStateOf<PacketEvent?>(null) }
+    val pulse=remember { Animatable(0f) }
+    val batch=query?.batch
+    LaunchedEffect(batch?.id,active) {
+        marker=null
+        if(batch != null && active) {
+            try {
+                for(event in batch.events) {
+                    marker=event
+                    pulse.snapTo(0f)
+                    pulse.animateTo(1f,tween(650))
+                }
+            } finally { marker=null; finishAnimation(batch.id) }
+        }
+    }
     Column(Modifier.fillMaxSize(),verticalArrangement=Arrangement.spacedBy(4.dp)) {
         Text(if(query == null) "FM1 · Topología histórica" else "FM1 · Revisión consultada",style=MaterialTheme.typography.titleLarge)
         Text((if(query == null) "Sin conexión · 01/12/2026 04:14 UTC" else "Consulta UTC · ${query.snapshot?.observedAt}") +
@@ -79,6 +99,12 @@ fun Fm1RelationsView(selection: String?, select: (String?) -> Unit, positions: R
                 TextButton(onClick=refresh,enabled=!query.loading) { Text("Actualizar") }
                 Text("${graph.events.size} eventos registrados · no en directo",style=MaterialTheme.typography.labelSmall)
             }
+            Fm1PollingControls(query,setAuto,setInterval)
+            Text("Último chequeo correcto: ${query.snapshot?.checkedAt}",style=MaterialTheme.typography.labelSmall)
+            if(query.loading) LinearProgressIndicator(Modifier.fillMaxWidth())
+            if(query.message.isNotBlank()) Text(query.message,color=colors.error,style=MaterialTheme.typography.labelSmall)
+            if(query.newCount>0) Text("${query.newCount} nuevos registros detectados · aviso visual, no tránsito en tiempo real",style=MaterialTheme.typography.labelSmall)
+            marker?.let { Text("${it.packetId} · ${it.state}",color=colors.primary,style=MaterialTheme.typography.labelSmall) }
         }
         Row(verticalAlignment=Alignment.CenterVertically) {
             Box {
@@ -125,6 +151,16 @@ fun Fm1RelationsView(selection: String?, select: (String?) -> Unit, positions: R
                         val active=edge.id in highlighted
                         drawLine(if(active) colors.primary else colors.outline.copy(alpha=.65f),Offset(a.x,a.y),Offset(b.x,b.y),
                             (if(active) 3.dp else 1.dp).toPx())
+                        marker?.takeIf { it.edgeId==edge.id }?.let { event ->
+                            val progress=pulse.value
+                            // SENT receives a directional visual marker. Receipts,
+                            // completions and blocks are pulses, not inferred transit.
+                            val fraction=if(event.state==PacketState.SENT) progress else .5f
+                            val center=Offset(a.x+(b.x-a.x)*fraction,a.y+(b.y-a.y)*fraction)
+                            val color=if(event.state==PacketState.BLOCKED) colors.error else colors.primary
+                            drawCircle(color.copy(alpha=(1f-progress*.65f).coerceIn(0f,1f)),
+                                radius=(if(event.state==PacketState.SENT) 5.dp else (5+5*progress).dp).toPx(),center=center)
+                        }
                     }
                 }
                 graph.nodes.forEach { n ->
@@ -158,9 +194,26 @@ fun Fm1RelationsView(selection: String?, select: (String?) -> Unit, positions: R
                 history.forEach { event -> Text("${event.at} · ${event.state} · ${event.edgeId}",style=MaterialTheme.typography.labelSmall) }
             } else if(selection?.startsWith("node:")==true) {
                 Text("Nodo ${selection.removePrefix("node:")} · ${highlighted.size} relaciones declaradas",color=colors.primary)
-            } else Text("Selecciona un nodo o paquete. No hay animación de tráfico en directo.",style=MaterialTheme.typography.labelSmall)
+            } else Text("Selecciona un nodo o paquete. Los avisos representan registros observados.",style=MaterialTheme.typography.labelSmall)
             Text("Fuente: ${graph.revision.take(12)} · mapa ${result.declaredTopologyStatus}",style=MaterialTheme.typography.labelSmall)
             positions.warning(orientation,positionScope)?.let { Text(it,color=colors.error) }
+        }
+    }
+}
+
+@Composable
+private fun Fm1PollingControls(query:Fm1QueryState,setAuto:(Boolean)->Unit,setInterval:(Int)->Unit) {
+    var expanded by remember { mutableStateOf(false) }
+    Row(verticalAlignment=Alignment.CenterVertically) {
+        Switch(checked=query.autoEnabled,onCheckedChange=setAuto)
+        Text("Auto",modifier=Modifier.padding(horizontal=4.dp),style=MaterialTheme.typography.labelSmall)
+        Box {
+            TextButton(onClick={expanded=true}) { Text("${query.intervalSeconds/60} min") }
+            DropdownMenu(expanded=expanded,onDismissRequest={expanded=false}) {
+                fm1PollingIntervals.forEach { seconds ->
+                    DropdownMenuItem(text={Text("${seconds/60} min")},onClick={setInterval(seconds);expanded=false})
+                }
+            }
         }
     }
 }

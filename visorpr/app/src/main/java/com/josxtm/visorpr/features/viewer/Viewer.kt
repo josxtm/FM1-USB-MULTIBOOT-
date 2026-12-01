@@ -64,7 +64,9 @@ fun Viewer(
     fm1Current: Boolean = false, onFm1Current: (Boolean) -> Unit = {},
     fm1QueryState: Fm1QueryState = Fm1QueryState(),
     fm1CurrentSelection: String? = null, onFm1CurrentSelection: (String?) -> Unit = {},
-    onFm1Query: () -> Unit = {}
+    onFm1Query: () -> Unit = {},
+    onFm1Auto: (Boolean) -> Unit = {}, onFm1Interval: (Int) -> Unit = {},
+    onFm1AnimationDone: (Long) -> Unit = {}, fm1Active: Boolean = false
 ) {
     val context = LocalContext.current
     var linkError by remember(pr) { mutableStateOf(false) }
@@ -95,7 +97,8 @@ fun Viewer(
                     Spacer(Modifier.width(6.dp))
                     FilterChip(selected = fm1Mode && fm1Current, onClick = { selectFm1Mode(true); onFm1Current(true) }, label = { Text("FM1 consulta") })
                 }
-                if (fm1Mode && fm1Current) Fm1RelationsView(fm1CurrentSelection,onFm1CurrentSelection,positions,fm1QueryState,onFm1Query)
+                if (fm1Mode && fm1Current) Fm1RelationsView(fm1CurrentSelection,onFm1CurrentSelection,positions,fm1QueryState,onFm1Query,
+                    onFm1Auto,onFm1Interval,onFm1AnimationDone,fm1Active)
                 else if (fm1Mode) Fm1RelationsView(fm1Selection, selectFm1, positions)
                 else RelationsView(pr, selectedNode, selectNode, positions)
             } else {

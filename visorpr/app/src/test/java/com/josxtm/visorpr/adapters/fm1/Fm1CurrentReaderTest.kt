@@ -47,6 +47,16 @@ class Fm1CurrentReaderTest {
         assertEquals(6,snapshot.result.sourceBlobs.size)
         assertEquals(now,snapshot.observedAt)
     }
+    @Test fun unchangedRevisionChecksOnlyReference()=runBlocking {
+        val seen=mutableListOf<String>()
+        val first=Fm1CurrentReader(transport(seen)){now}.read()
+        seen.clear()
+        val second=Fm1CurrentReader(transport(seen)){now.plusSeconds(120)}.read(first)
+        assertEquals(listOf(fm1PublicRef),seen)
+        assertSame(first.result,second.result)
+        assertEquals(first.observedAt,second.observedAt)
+        assertEquals(now.plusSeconds(120),second.checkedAt)
+    }
     @Test fun rejectsTamperedBlobAndPath() {
         val path=fm1PublicPaths.first()
         val valid=JSONObject(envelope(path,json(path)))

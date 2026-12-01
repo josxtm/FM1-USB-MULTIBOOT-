@@ -19,13 +19,15 @@ class MainActivity : ComponentActivity() {
     private lateinit var feedback: FeedbackViewModel
     private lateinit var scopedFeedback: ScopedTextFeedbackViewModel
     private lateinit var speech: LocalSpeech
+    private lateinit var fm1Query: Fm1QueryViewModel
+    private var foreground by mutableStateOf(false)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         feedback = ViewModelProvider(this)[FeedbackViewModel::class.java]
         scopedFeedback = ViewModelProvider(this)[ScopedTextFeedbackViewModel::class.java]
         val positions = ViewModelProvider(this)[RelationPositions::class.java]
-        val fm1Query = ViewModelProvider(this)[Fm1QueryViewModel::class.java]
+        fm1Query = ViewModelProvider(this)[Fm1QueryViewModel::class.java]
         val repositoryAccess = ViewModelProvider(this)[RepositoryAccessViewModel::class.java]
         val prefs = getSharedPreferences("offline_sample_viewer", MODE_PRIVATE)
         speech = LocalSpeech(this)
@@ -48,6 +50,17 @@ class MainActivity : ComponentActivity() {
                 var currentSelection by remember { mutableStateOf<String?>(null) }
                 val fm1State by fm1Query.state.collectAsState()
                 val currentFm1Visible = !liveMode && screen == FeedbackScreen.RELATIONS && fm1Mode && fm1Current
+                val fm1Active = currentFm1Visible && foreground && !repositoriesOpen
+                DisposableEffect(fm1Active) {
+                    fm1Query.setVisible(fm1Active)
+                    onDispose { fm1Query.setVisible(false) }
+                }
+                LaunchedEffect(fm1Active,fm1State.autoEnabled,fm1State.intervalSeconds) {
+                    while(fm1Active && fm1State.autoEnabled) {
+                        kotlinx.coroutines.delay(fm1State.intervalSeconds * 1000L)
+                        fm1Query.refresh()
+                    }
+                }
                 val current = FeedbackContext("local-lab", "visorpr-lab", screen,
                     if (screen == FeedbackScreen.RELATIONS && fm1Mode) "FM1 histórico / ${fm1Selection ?: "topología"}"
                     else if (screen == FeedbackScreen.RELATIONS) "PR #${pr.number} / $node" else "PR #${pr.number}")
@@ -110,7 +123,9 @@ class MainActivity : ComponentActivity() {
                                 currentSelection = null
                             }, fm1QueryState = fm1State,
                             fm1CurrentSelection = currentSelection, onFm1CurrentSelection = { currentSelection = it },
-                            onFm1Query = { currentSelection = null; fm1Query.refresh() })
+                            onFm1Query = { fm1Query.refresh() },
+                            onFm1Auto = fm1Query::setAuto, onFm1Interval = fm1Query::setInterval,
+                            onFm1AnimationDone = fm1Query::finishAnimation, fm1Active = fm1Active)
                     }
                     if (liveMode) {
                         if (lease != null && liveContext != null) {
@@ -157,7 +172,13 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    override fun onStart() {
+        super.onStart()
+        foreground = true
+    }
     override fun onStop() {
+        foreground = false
+        fm1Query.setVisible(false)
         speech.cancel()
         feedback.flush()
         scopedFeedback.flush()

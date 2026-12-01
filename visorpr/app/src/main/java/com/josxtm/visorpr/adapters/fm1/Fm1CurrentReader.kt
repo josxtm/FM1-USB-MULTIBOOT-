@@ -84,14 +84,15 @@ fun verifiedFm1Document(revision:String,path:String,body:String):Fm1Document {
     require(bytes.size==size && gitBlobSha(bytes)==sha) { "FM1 blob mismatch" }
     return Fm1Document(revision,path,sha,strictUtf8(bytes))
 }
-data class Fm1CurrentSnapshot(val result:Fm1ReadResult,val observedAt:Instant)
+data class Fm1CurrentSnapshot(val result:Fm1ReadResult,val observedAt:Instant,val checkedAt:Instant=observedAt)
 class Fm1CurrentReader(private val transport:Fm1PublicTransport,private val clock:()->Instant={Instant.now()}) {
-    suspend fun read():Fm1CurrentSnapshot {
+    suspend fun read(previous:Fm1CurrentSnapshot?=null):Fm1CurrentSnapshot {
         val ref=JSONObject(transport.get(fm1PublicRef))
         require(ref.getString("ref")=="refs/heads/fm1-dashboard-status")
         val obj=ref.getJSONObject("object")
         val revision=obj.getString("sha")
         require(obj.getString("type")=="commit" && shaPattern.matches(revision))
+        if(previous?.result?.graph?.revision==revision) return previous.copy(checkedAt=clock())
         // Pin every request to the same commit, even if the branch moves mid-read.
         val docs=fm1PublicPaths.map { path -> verifiedFm1Document(revision,path,transport.get(fm1ContentPath(path,revision))) }
         val now=clock()
