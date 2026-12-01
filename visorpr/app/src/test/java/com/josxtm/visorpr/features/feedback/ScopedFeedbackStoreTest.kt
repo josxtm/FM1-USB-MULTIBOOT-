@@ -47,6 +47,41 @@ class ScopedFeedbackStoreTest {
         assertTrue(second.list().isEmpty())
         assertEquals(note,first.read(note.id))
     }
+    @Test fun mediaCannotBeReadOrWrittenByOtherWorkspace()=runBlocking {
+        val context=RuntimeEnvironment.getApplication()
+        val note=ScopedFeedbackStore(db.feedback(),a).create(a.feedback(FeedbackScreen.AGENDA),"fixture")
+        val own=ScopedAttachments(context,db.feedback(),a)
+        val items=own.addBytes(note.id,"text/plain","fixture".toByteArray())
+        val key=items.single().key
+        for(other in listOf(b,c)) {
+            val foreign=ScopedAttachments(context,db.feedback(),other)
+            assertTrue(runCatching { foreign.list(note.id) }.isFailure)
+            assertTrue(runCatching { foreign.addBytes(note.id,"text/plain","bad".toByteArray()) }.isFailure)
+            assertTrue(runCatching { foreign.remove(note.id,key) }.isFailure)
+            assertTrue(runCatching { foreign.preview(note.id,key) }.isFailure)
+        }
+        assertEquals(items,own.list(note.id))
+        assertTrue(LocalAttachments(context).list(note.id).isEmpty())
+        assertTrue(own.remove(note.id,key).isEmpty())
+    }
+    @Test fun mediaIsIndependentAcrossNotesAndRecoveredInstances()=runBlocking {
+        val context=RuntimeEnvironment.getApplication()
+        val store=ScopedFeedbackStore(db.feedback(),a)
+        val first=store.create(a.feedback(FeedbackScreen.AGENDA),"fixture")
+        val second=store.create(a.feedback(FeedbackScreen.RELATIONS),"fixture")
+        val own=ScopedAttachments(context,db.feedback(),a)
+        val items=own.addBytes(first.id,"text/plain","persisted".toByteArray())
+        assertEquals(items,ScopedAttachments(context,db.feedback(),a).list(first.id))
+        assertTrue(own.list(second.id).isEmpty())
+        assertEquals(items,own.addBytes(first.id,"text/plain","persisted".toByteArray()))
+        assertTrue(own.remove(first.id,items.single().key).isEmpty())
+    }
+    @Test fun mediaRequiresPersistedNote()=runBlocking {
+        val own=ScopedAttachments(RuntimeEnvironment.getApplication(),db.feedback(),a)
+        val missing=java.util.UUID.randomUUID()
+        assertTrue(runCatching { own.addBytes(missing,"text/plain","fixture".toByteArray()) }.isFailure)
+        assertTrue(runCatching { own.list(missing) }.isFailure)
+    }
     @Test fun recoveredStoreKeepsOriginalContextAndText()=runBlocking {
         val first=ScopedFeedbackStore(db.feedback(),a)
         val note=first.create(a.feedback(FeedbackScreen.RELATIONS,"PR #5"),"fixture")

@@ -1,6 +1,8 @@
 package com.josxtm.visorpr.features.feedback
 
 import android.app.Application
+import android.net.Uri
+import android.graphics.Bitmap
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.josxtm.visorpr.BuildConfig
@@ -18,7 +20,8 @@ import kotlinx.coroutines.sync.withLock
 
 data class EditorLease(val workspace:RepositoryWorkspace,val instance:UUID)
 data class ScopedTextState(val lease:EditorLease?=null,val editor:FeedbackEditorState=FeedbackEditorState(),
-    val history:List<FeedbackDraft> = emptyList(),val message:String="")
+    val history:List<FeedbackDraft> = emptyList(),val message:String="",
+    val attachments:List<LocalAttachment> = emptyList(),val mediaBusy:Boolean=false,val mediaMessage:String="")
 
 // Main-thread ViewModel operations; database work serialized by mutex. Keep
 // unsaved revisions by UUID, not a single conflated global draft.
@@ -42,6 +45,11 @@ class ScopedTextFeedbackViewModel(application:Application):AndroidViewModel(appl
     private val wake=Channel<Unit>(Channel.CONFLATED)
     private val lock=Mutex()
     private fun store(workspace:RepositoryWorkspace)=ScopedFeedbackStore(dao,workspace)
+    private fun media(workspace:RepositoryWorkspace)=ScopedAttachments(getApplication<Application>(),dao,workspace)
+    private fun isCurrent(lease:EditorLease,id:UUID):Boolean {
+        val current=_state.value
+        return current.lease==lease && current.editor.draft?.let { it.id==id && lease.workspace.owns(it.context) }==true
+    }
     private fun scopeOf(draft:FeedbackDraft):RepositoryWorkspace {
         require(draft.context.accountId.startsWith("github-user:") && draft.context.repositoryId.startsWith("github-repo:"))
         return RepositoryWorkspace(draft.context.accountId.removePrefix("github-user:").toLong(),
@@ -90,8 +98,10 @@ class ScopedTextFeedbackViewModel(application:Application):AndroidViewModel(appl
                     val items=mergedHistory(storage.list(),unsaved)
                     val draft=unsaved.maxByOrNull { it.updatedAt } ?: items.firstOrNull()
                         ?: storage.create(context,BuildConfig.VERSION_NAME)
+                    val attachments=media(lease.workspace).list(draft.id)
                     if(_state.value.lease==lease) _state.value=ScopedTextState(lease,
-                        FeedbackEditorState(draft,if(draft.id in failed) DraftSaveState.ERROR else DraftSaveState.SAVED_LOCAL),items)
+                        FeedbackEditorState(draft,if(draft.id in failed) DraftSaveState.ERROR else DraftSaveState.SAVED_LOCAL),items,
+                        attachments=attachments)
                 } catch(cancel:CancellationException) { throw cancel }
                 catch(_:Exception) {
                     if(_state.value.lease==lease) _state.value=ScopedTextState(lease,FeedbackEditorState(saveState=DraftSaveState.ERROR))
@@ -145,10 +155,49 @@ class ScopedTextFeedbackViewModel(application:Application):AndroidViewModel(appl
         if(!lease.workspace.owns(context)) return
         switch(lease) { store(lease.workspace).create(context,BuildConfig.VERSION_NAME) }
     }
+    fun addAttachment(lease:EditorLease,id:UUID?,uri:Uri) =
+        changeMedia(lease,id) { store,note -> store.add(note,uri) }
+    fun addCapture(lease:EditorLease,id:UUID?,bitmap:Bitmap) =
+        changeMedia(lease,id) { store,note -> store.capture(note,bitmap) }
+    fun removeAttachment(lease:EditorLease,id:UUID?,key:String) =
+        changeMedia(lease,id) { store,note -> store.remove(note,key) }
+
+    private fun changeMedia(lease:EditorLease,id:UUID?,action:suspend (ScopedAttachments,UUID)->List<LocalAttachment>) {
+        if(id==null || !isCurrent(lease,id) || _state.value.mediaBusy) return
+        _state.value=_state.value.copy(mediaBusy=true,mediaMessage="")
+        viewModelScope.launch {
+            lock.withLock {
+                // A request waiting for the lock is discarded if its editor has
+                // gone away. An already accepted disk write stays in its original note.
+                if(!isCurrent(lease,id)) return@withLock
+                try {
+                    drain()
+                    if(!isCurrent(lease,id)) return@withLock
+                    val items=action(media(lease.workspace),id)
+                    if(isCurrent(lease,id)) _state.value=_state.value.copy(attachments=items)
+                } catch(cancel:CancellationException) { throw cancel }
+                catch(_:Exception) {
+                    if(isCurrent(lease,id)) _state.value=_state.value.copy(mediaMessage="No se pudo procesar el archivo. Revisa tipo, tamaño o acceso.")
+                } finally {
+                    if(isCurrent(lease,id)) _state.value=_state.value.copy(mediaBusy=false)
+                }
+            }
+        }
+    }
+    suspend fun preview(lease:EditorLease,id:UUID,key:String):Bitmap? {
+        if(!isCurrent(lease,id)) return null
+        return lock.withLock {
+            if(!isCurrent(lease,id)) return@withLock null
+            val bitmap=try { media(lease.workspace).preview(id,key) }
+                catch(cancel:CancellationException) { throw cancel }
+                catch(_:Exception) { null }
+            bitmap.takeIf { isCurrent(lease,id) }
+        }
+    }
     private fun switch(lease:EditorLease,read:suspend ()->FeedbackDraft) {
         val previous=_state.value
-        if(previous.lease!=lease || previous.editor.saveState!=DraftSaveState.SAVED_LOCAL) return
-        _state.value=previous.copy(editor=FeedbackEditorState(),message="")
+        if(previous.lease!=lease || previous.editor.saveState!=DraftSaveState.SAVED_LOCAL || previous.mediaBusy) return
+        _state.value=previous.copy(editor=FeedbackEditorState(),message="",attachments=emptyList(),mediaMessage="")
         viewModelScope.launch {
             lock.withLock {
                 if(_state.value.lease!=lease) return@withLock
@@ -156,8 +205,10 @@ class ScopedTextFeedbackViewModel(application:Application):AndroidViewModel(appl
                     drain()
                     val draft=read()
                     check(lease.workspace.owns(draft.context))
+                    val attachments=media(lease.workspace).list(draft.id)
                     if(_state.value.lease==lease) _state.value=previous.copy(editor=FeedbackEditorState(draft,
-                        if(draft.id in failed) DraftSaveState.ERROR else DraftSaveState.SAVED_LOCAL))
+                        if(draft.id in failed) DraftSaveState.ERROR else DraftSaveState.SAVED_LOCAL),
+                        attachments=attachments,mediaBusy=false,mediaMessage="")
                 } catch(cancel:CancellationException) { throw cancel }
                 catch(_:Exception) {
                     if(_state.value.lease==lease) _state.value=previous.copy(message="No se pudo abrir la anotación.")

@@ -10,6 +10,7 @@ import java.nio.ByteBuffer
 import java.nio.charset.CodingErrorAction
 import java.security.MessageDigest
 import java.util.UUID
+import com.josxtm.visorpr.core.github.RepositoryWorkspace
 
 data class LocalAttachment(val key: String, val bytes: Long, val mime: String)
 object AttachmentPolicy {
@@ -47,10 +48,15 @@ object AttachmentPolicy {
         val output = java.io.ByteArrayOutputStream()
         val buffer = ByteArray(8192)
         var total = 0L
+        var emptyReads = 0
         while (true) {
             val n = input.read(buffer)
             if (n < 0) break
-            if (n == 0) continue
+            if (n == 0) {
+                require(++emptyReads <= 16) { "El proveedor no entrega datos." }
+                continue
+            }
+            emptyReads = 0
             total += n
             require(total <= MAX_FILE) { "Máximo 10 MiB por archivo." }
             output.write(buffer,0,n)
@@ -58,11 +64,15 @@ object AttachmentPolicy {
         return output.toByteArray()
     }
 }
-class LocalAttachments(private val context: Context) {
+class LocalAttachments(private val context: Context, private val workspace: RepositoryWorkspace? = null) {
     private val keyPattern = Regex("[0-9a-f]{64}\\.(png|jpg|webp|mp4|txt|json)")
     private val types = mapOf("png" to "image/png","jpg" to "image/jpeg","webp" to "image/webp",
         "mp4" to "video/mp4","txt" to "text/plain","json" to "application/json")
-    private fun dir(id: UUID) = File(context.filesDir,"feedback-attachments/$id")
+    private fun dir(id: UUID): File {
+        val root = if (workspace == null) "feedback-attachments"
+            else "feedback-scoped/${workspace.accountId}/${workspace.repositoryId}"
+        return File(context.filesDir,"$root/$id")
+    }
     @Synchronized fun list(id: UUID): List<LocalAttachment> =
         dir(id).listFiles()?.filter { it.isFile && keyPattern.matches(it.name) }
             ?.map { LocalAttachment(it.name,it.length(),types.getValue(it.extension)) }?.sortedBy { it.key } ?: emptyList()

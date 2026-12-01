@@ -33,7 +33,7 @@ fun LiveRepositoryBody(state:RepositoryAccessState,screen:FeedbackScreen,positio
             TextButton(onClick=exit){Text("Volver a muestra histórica")}
             TextButton(enabled=state.connected && state.selectedId!=null && !state.pullLoading && !state.loading,onClick=refresh){Text("Actualizar")}
         }
-        Text(if (feedbackEnabled) "Feedback de texto y dictado local · sin sincronización"
+        Text(if (feedbackEnabled) "Feedback local · texto, dictado, captura y adjuntos · sin sincronización"
             else "Feedback no disponible en este modo · datos de sesión en memoria",style=MaterialTheme.typography.labelSmall)
         if(state.pullLoading || state.loading) LinearProgressIndicator(Modifier.fillMaxWidth())
         if(state.pullMessage.isNotBlank()) Text(state.pullMessage,style=MaterialTheme.typography.bodySmall)

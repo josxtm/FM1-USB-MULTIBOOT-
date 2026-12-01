@@ -106,12 +106,17 @@ class MainActivity : ComponentActivity() {
                                 val editor = active?.editor ?: FeedbackEditorState()
                                 FeedbackOverlay(editor, { text -> scopedFeedback.edit(lease,editor.draft?.id,text) },
                                     { scopedFeedback.retry(lease,liveContext) }, scopedFeedback::flush,
-                                    speech, emptyList(), false, "", {}, {}, {}, { _,_ -> null },
+                                    speech, active?.attachments ?: emptyList(), active?.mediaBusy ?: false,
+                                    active?.mediaMessage.orEmpty(),
+                                    { scopedFeedback.addAttachment(lease,editor.draft?.id,it) },
+                                    { scopedFeedback.removeAttachment(lease,editor.draft?.id,it) },
+                                    { scopedFeedback.addCapture(lease,editor.draft?.id,it) },
+                                    { id,key -> scopedFeedback.preview(lease,id,key) },
                                     active?.history ?: emptyList(), active?.message.orEmpty(),
                                     { scopedFeedback.history(lease) }, { scopedFeedback.open(lease,it) },
                                     { scopedFeedback.create(lease,liveContext) }, liveContext,
                                     { scopedFeedback.activate(lease,it) }, modifier=Modifier.safeDrawingPadding().imePadding(),
-                                    allowMedia=false, allowDictation=true) { openFeedback -> renderViewer(openFeedback) }
+                                    allowMedia=true, allowDictation=true) { openFeedback -> renderViewer(openFeedback) }
                             }
                         } else Box(Modifier.fillMaxSize().safeDrawingPadding().imePadding()) { renderViewer {} }
                     } else {

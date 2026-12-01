@@ -87,3 +87,6 @@ CI [46756741036](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46756
 
 ## F3/F5 — guardas multimedia y dictado autorizado
 CI [46760725597](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46760725597) SUCCESS; logs job 143048276905, compileDebugKotlin/testDebugUnitTest/lintDebug, 3m21s. Se integra FeedbackOperationGate y callbacks de permiso, voz, captura, SAF y límite de preview offline. Se habilita dictado local en repos públicos autorizados; cámara/adjuntos autorizados y Feedback privado siguen deshabilitados. Cinco pruebas nuevas escritas (115 previsto), CI pendiente. Ver IMPLEMENTATION-MEDIA-GATE.md. Sin nueva APK, sin cambios a Agenda ni prueba de cuenta/dispositivo real.
+
+## F3/F5 — multimedia local por workspace
+CI [46761996684](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46761996684) SUCCESS, job 143052747270, logs compilación/tests/lint, 3m02s. Nuevo ScopedAttachments y conexión de captura/SAF/preview/borrado al editor público autorizado, propiedad de UUID y directorios cuenta/repo/nota, guardas de lease y resultados, límite sin progreso. Cuatro tests escritos (119 previsto); CI pendiente. Ver IMPLEMENTATION-SCOPED-MEDIA.md. Privados y sincronización remota deshabilitados. Sin APK nueva ni prueba física ni cambios a Agenda.
