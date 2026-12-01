@@ -1,5 +1,13 @@
 package com.josxtm.visorpr.features.feedback
 
+import android.Manifest
+import android.content.pm.PackageManager
+import android.net.Uri
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.TextRange
+import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -30,6 +38,12 @@ fun FeedbackOverlay(
     onEdit: (String) -> Unit,
     onRetry: () -> Unit,
     onFlush: () -> Unit,
+    speech: LocalSpeech,
+    attachments: List<LocalAttachment>,
+    attachmentBusy: Boolean,
+    attachmentMessage: String,
+    onAttach: (Uri) -> Unit,
+    onRemoveAttachment: (String) -> Unit,
     modifier: Modifier = Modifier,
     content: @Composable () -> Unit
 ) {
@@ -39,6 +53,28 @@ fun FeedbackOverlay(
     var x by rememberSaveable { mutableStateOf(0f) }
     var y by rememberSaveable { mutableStateOf(0f) }
     var panelSize by remember { mutableStateOf(IntSize.Zero) }
+    val ctx = LocalContext.current
+    val draftId = state.draft?.id
+    var editor by remember(draftId) { mutableStateOf(TextFieldValue(state.draft?.text.orEmpty(),TextRange(state.draft?.text?.length ?: 0))) }
+    LaunchedEffect(state.draft?.text) {
+        val text = state.draft?.text.orEmpty()
+        if (editor.text != text) editor = TextFieldValue(text,TextRange(text.length))
+    }
+    val onFinal by rememberUpdatedState<(String) -> Unit> { spoken ->
+        if (visible && !minimized && draftId != null) {
+            val result = insertDictation(editor.text,editor.selection.start,editor.selection.end,spoken)
+            editor = TextFieldValue(result.text,TextRange(result.cursor))
+            onEdit(result.text)
+        }
+    }
+    val startVoice = { speech.start { onFinal(it) } }
+    val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        if (granted && visible && !minimized && draftId != null) startVoice()
+        else if (!granted) speech.permissionDenied()
+    }
+    val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null && draftId != null) onAttach(uri)
+    }
 
     BoxWithConstraints(modifier.fillMaxSize()) {
         val density = LocalDensity.current
@@ -84,10 +120,10 @@ fun FeedbackOverlay(
                                     }
                                 },
                             style = MaterialTheme.typography.titleSmall)
-                        TextButton(onClick = { onFlush(); minimized = !minimized }) { Text(if (minimized) "Abrir" else "−", color = Color.White) }
+                        TextButton(onClick = { speech.cancel(); onFlush(); minimized = !minimized }) { Text(if (minimized) "Abrir" else "−", color = Color.White) }
                         if (!minimized) {
                             TextButton(onClick = { expanded = !expanded }) { Text(if (expanded) "↙" else "↗", color = Color.White, modifier = Modifier.semantics { contentDescription = if (expanded) "Contraer" else "Expandir" }) }
-                            TextButton(onClick = { onFlush(); visible = false }) { Text("×", color = Color.White, modifier = Modifier.semantics { contentDescription = "Cerrar Feedback" }) }
+                            TextButton(onClick = { speech.cancel(); onFlush(); visible = false }) { Text("×", color = Color.White, modifier = Modifier.semantics { contentDescription = "Cerrar Feedback" }) }
                         }
                     }
                     if (!minimized) {
@@ -96,7 +132,7 @@ fun FeedbackOverlay(
                             val draft = state.draft
                             if (draft != null) {
                                 OutlinedTextField(
-                                    value = draft.text, onValueChange = onEdit,
+                                    value = editor, onValueChange = { value -> editor = value; onEdit(value.text) },
                                     modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp),
                                     placeholder = { Text("Escribe tu anotación…") },
                                     minLines = 3, maxLines = if (expanded) 14 else 8,
@@ -119,7 +155,29 @@ fun FeedbackOverlay(
                             if (state.saveState == DraftSaveState.ERROR) {
                                 TextButton(onClick = onRetry) { Text("Reintentar", color = Color.White) }
                             }
-                            Text("Cámara, clip, voz y envío: pendientes de integrar.", style = MaterialTheme.typography.labelSmall,
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                TextButton(enabled = draft != null && !speech.finishing, onClick = {
+                                    if (speech.listening) speech.stop()
+                                    else if (ctx.checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) startVoice()
+                                    else permission.launch(Manifest.permission.RECORD_AUDIO)
+                                }) { Text(if (speech.listening) "■ Detener" else "🎙 Voz", color = Color(0xFF62DFB5)) }
+                                TextButton(enabled = draft != null && !attachmentBusy, onClick = {
+                                    speech.cancel()
+                                    picker.launch(AttachmentPolicy.mimeTypes)
+                                }) { Text("📎 Adjuntar", color = Color(0xFF62DFB5)) }
+                            }
+                            if (speech.listening || speech.finishing) Text(if (speech.listening) "Escuchando…" else "Transcribiendo…", color = Color(0xFF62DFB5))
+                            if (speech.partial.isNotBlank()) Text(speech.partial, color = Color(0xFFB6C5D3))
+                            if (speech.message.isNotBlank()) Text(speech.message, style = MaterialTheme.typography.labelMedium)
+                            if (attachmentBusy) Text("Procesando archivo…")
+                            if (attachmentMessage.isNotBlank()) Text(attachmentMessage, color = Color(0xFFFFB4AB))
+                            attachments.forEachIndexed { index, item ->
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    Text("Adjunto ${index+1} · ${item.mime} · ${item.bytes / 1024} KiB", modifier = Modifier.weight(1f), style = MaterialTheme.typography.labelSmall)
+                                    TextButton(enabled = !attachmentBusy, onClick = { onRemoveAttachment(item.key) }) { Text("Quitar", color = Color.White) }
+                                }
+                            }
+                            Text("Captura y envío pendientes. Dictado solo local.", style = MaterialTheme.typography.labelSmall,
                                 color = Color(0xFFB6C5D3))
                         }
                     }

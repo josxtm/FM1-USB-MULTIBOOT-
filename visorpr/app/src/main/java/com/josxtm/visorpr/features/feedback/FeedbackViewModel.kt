@@ -1,6 +1,9 @@
 package com.josxtm.visorpr.features.feedback
 
 import android.app.Application
+import android.net.Uri
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.josxtm.visorpr.core.FeedbackContext
@@ -23,6 +26,30 @@ class FeedbackViewModel(application: Application) : AndroidViewModel(application
     private val _state = MutableStateFlow(FeedbackEditorState())
     val state = _state.asStateFlow()
     private val writes = Channel<FeedbackDraft>(Channel.CONFLATED)
+    private val attachmentStore = LocalAttachments(application)
+    private val _attachments = MutableStateFlow<List<LocalAttachment>>(emptyList())
+    val attachments = _attachments.asStateFlow()
+    private val _attachmentBusy = MutableStateFlow(false)
+    val attachmentBusy = _attachmentBusy.asStateFlow()
+    private val _attachmentMessage = MutableStateFlow("")
+    val attachmentMessage = _attachmentMessage.asStateFlow()
+
+    fun addAttachment(uri: Uri) = changeAttachments { id -> attachmentStore.add(id,uri) }
+    fun removeAttachment(key: String) = changeAttachments { id -> attachmentStore.remove(id,key) }
+    private fun changeAttachments(action: (java.util.UUID) -> List<LocalAttachment>) {
+        val id = _state.value.draft?.id ?: return
+        if (_attachmentBusy.value) return
+        _attachmentBusy.value = true
+        _attachmentMessage.value = ""
+        viewModelScope.launch {
+            try {
+                val result = withContext(Dispatchers.IO) { action(id) }
+                if (_state.value.draft?.id == id) _attachments.value = result
+            } catch (cancel: CancellationException) { throw cancel }
+            catch (_: Exception) { _attachmentMessage.value = "Archivo no admitido, inaccesible o límite superado (5 archivos / 10 MiB cada uno / 20 MiB total)." }
+            finally { _attachmentBusy.value = false }
+        }
+    }
 
     init {
         viewModelScope.launch {
@@ -42,6 +69,7 @@ class FeedbackViewModel(application: Application) : AndroidViewModel(application
             try {
                 val draft = dao.list(context.accountId, context.repositoryId).firstOrNull()?.toDomain()
                     ?: FeedbackDraft.create(context, "0.1.0-dev")
+                _attachments.value = withContext(Dispatchers.IO) { attachmentStore.list(draft.id) }
                 _state.value = FeedbackEditorState(draft, DraftSaveState.SAVING)
                 writes.send(draft)
             } catch (cancel: CancellationException) { throw cancel }

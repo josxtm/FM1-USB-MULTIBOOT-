@@ -12,18 +12,26 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModelProvider
 import com.josxtm.visorpr.features.feedback.FeedbackOverlay
 import com.josxtm.visorpr.features.feedback.FeedbackViewModel
+import com.josxtm.visorpr.features.feedback.LocalSpeech
 
 // Explicitly marked lab, not a reconstruction of Agenda.
 class MainActivity : ComponentActivity() {
     private lateinit var feedback: FeedbackViewModel
+    private lateinit var speech: LocalSpeech
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         feedback = ViewModelProvider(this)[FeedbackViewModel::class.java]
+        speech = LocalSpeech(this)
         setContent {
             MaterialTheme(colorScheme = darkColorScheme()) {
                 Surface(Modifier.fillMaxSize()) {
                     val state by feedback.state.collectAsState()
+                    val attachments by feedback.attachments.collectAsState()
+                    val attachmentBusy by feedback.attachmentBusy.collectAsState()
+                    val attachmentMessage by feedback.attachmentMessage.collectAsState()
                     FeedbackOverlay(state, feedback::edit, feedback::retry, feedback::flush,
+                        speech, attachments, attachmentBusy, attachmentMessage,
+                        feedback::addAttachment, feedback::removeAttachment,
                         modifier = Modifier.safeDrawingPadding().imePadding()) {
                         var touches by remember { mutableIntStateOf(0) }
                         Column(Modifier.fillMaxSize().padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally,
@@ -39,6 +47,7 @@ class MainActivity : ComponentActivity() {
         }
     }
     override fun onStop() {
+        speech.cancel()
         feedback.flush()
         super.onStop()
     }
