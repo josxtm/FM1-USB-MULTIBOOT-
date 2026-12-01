@@ -1,0 +1,130 @@
+package com.josxtm.visorpr.features.feedback
+
+import androidx.compose.foundation.gestures.detectDragGestures
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.dp
+import com.josxtm.visorpr.core.Point
+import com.josxtm.visorpr.core.clampPosition
+import kotlin.math.roundToInt
+
+// Reusable internal overlay. No Dialog or system overlay; only the panel consumes touches.
+// The parent supplies an IME-safe viewport.
+@Composable
+fun FeedbackOverlay(
+    state: FeedbackEditorState,
+    onEdit: (String) -> Unit,
+    onRetry: () -> Unit,
+    onFlush: () -> Unit,
+    modifier: Modifier = Modifier,
+    content: @Composable () -> Unit
+) {
+    var visible by rememberSaveable { mutableStateOf(false) }
+    var minimized by rememberSaveable { mutableStateOf(false) }
+    var expanded by rememberSaveable { mutableStateOf(false) }
+    var x by rememberSaveable { mutableStateOf(0f) }
+    var y by rememberSaveable { mutableStateOf(0f) }
+    var panelSize by remember { mutableStateOf(IntSize.Zero) }
+
+    BoxWithConstraints(modifier.fillMaxSize()) {
+        val density = LocalDensity.current
+        val vw = with(density) { maxWidth.toPx() }
+        val vh = with(density) { maxHeight.toPx() }
+        val currentSize by rememberUpdatedState(panelSize)
+        val position = clampPosition(Point(x,y), vw,vh,panelSize.width.toFloat(),panelSize.height.toFloat())
+        content()
+        if (!visible) {
+            Button(onClick = { visible = true; minimized = false },
+                modifier = Modifier.align(Alignment.BottomEnd).padding(12.dp)) { Text("Feedback") }
+        } else {
+            val width = if (minimized) minOf(maxWidth, 200.dp)
+                else if (expanded) minOf(maxWidth, 720.dp) else minOf(maxWidth * .94f, 460.dp)
+            val limit = if (expanded) maxHeight else maxHeight * .88f
+            Surface(
+                modifier = Modifier
+                    .offset { IntOffset(position.x.roundToInt(),position.y.roundToInt()) }
+                    .width(width)
+                    .heightIn(max = limit)
+                    .onSizeChanged { panelSize = it },
+                shape = MaterialTheme.shapes.large,
+                color = Color(0xF2222D39),
+                contentColor = Color(0xFFF0F4F7),
+                shadowElevation = 6.dp
+            ) {
+                Column(Modifier.padding(8.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(if (minimized) "Feedback" else "Feedback · mover",
+                            modifier = Modifier.weight(1f)
+                                .heightIn(min = 40.dp)
+                                .semantics { contentDescription = "Arrastrar ventana de Feedback" }
+                                .pointerInput(vw,vh) {
+                                    detectDragGestures(
+                                        onDragStart = {
+                                            val p = clampPosition(Point(x,y),vw,vh,currentSize.width.toFloat(),currentSize.height.toFloat())
+                                            x = p.x; y = p.y
+                                        }
+                                    ) { change, amount ->
+                                        change.consume()
+                                        val p = clampPosition(Point(x+amount.x,y+amount.y),vw,vh,currentSize.width.toFloat(),currentSize.height.toFloat())
+                                        x = p.x; y = p.y
+                                    }
+                                },
+                            style = MaterialTheme.typography.titleSmall)
+                        TextButton(onClick = { onFlush(); minimized = !minimized }) { Text(if (minimized) "Abrir" else "−", color = Color.White) }
+                        if (!minimized) {
+                            TextButton(onClick = { expanded = !expanded }) { Text(if (expanded) "↙" else "↗", color = Color.White, modifier = Modifier.semantics { contentDescription = if (expanded) "Contraer" else "Expandir" }) }
+                            TextButton(onClick = { onFlush(); visible = false }) { Text("×", color = Color.White, modifier = Modifier.semantics { contentDescription = "Cerrar Feedback" }) }
+                        }
+                    }
+                    if (!minimized) {
+                        Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState())) {
+                            Text("Prueba local · no sincronizado", style = MaterialTheme.typography.labelMedium, color = Color(0xFFB6C5D3))
+                            val draft = state.draft
+                            if (draft != null) {
+                                OutlinedTextField(
+                                    value = draft.text, onValueChange = onEdit,
+                                    modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp),
+                                    placeholder = { Text("Escribe tu anotación…") },
+                                    minLines = 3, maxLines = if (expanded) 14 else 8,
+                                    colors = OutlinedTextFieldDefaults.colors(
+                                        focusedTextColor = Color.White, unfocusedTextColor = Color.White,
+                                        cursorColor = Color(0xFF62DFB5),
+                                        focusedBorderColor = Color(0xFF62DFB5),
+                                        unfocusedBorderColor = Color(0xFF8290A0),
+                                        focusedPlaceholderColor = Color(0xFFB6C5D3),
+                                        unfocusedPlaceholderColor = Color(0xFFB6C5D3))
+                                )
+                            }
+                            Text(when(state.saveState) {
+                                DraftSaveState.LOADING -> "Cargando borrador…"
+                                DraftSaveState.SAVING -> "Guardando en dispositivo…"
+                                DraftSaveState.SAVED_LOCAL -> "Guardado local"
+                                DraftSaveState.ERROR -> "No se pudo guardar o recuperar el borrador"
+                            }, style = MaterialTheme.typography.labelMedium,
+                                color = if (state.saveState == DraftSaveState.ERROR) Color(0xFFFFB4AB) else Color(0xFFB6C5D3))
+                            if (state.saveState == DraftSaveState.ERROR) {
+                                TextButton(onClick = onRetry) { Text("Reintentar", color = Color.White) }
+                            }
+                            Text("Cámara, clip, voz y envío: pendientes de integrar.", style = MaterialTheme.typography.labelSmall,
+                                color = Color(0xFFB6C5D3))
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

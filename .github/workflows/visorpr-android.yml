@@ -45,4 +45,5 @@ jobs:
           path: |
             visorpr/app/build/reports/tests/testDebugUnitTest/
             visorpr/app/build/reports/lint-results-debug.*
+            visorpr/app/schemas/
           if-no-files-found: warn
