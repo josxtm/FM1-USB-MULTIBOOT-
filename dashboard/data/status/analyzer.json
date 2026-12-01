@@ -5,9 +5,9 @@
   "module": "Integración documental Android",
   "status": "in_progress",
   "stage": "Importador Python integrado; persistencia Android pendiente",
-  "updated_at": "2026-12-01T00:16:31Z",
-  "last_order_summary": "Recuperar efecto PR #80 y verificar CI del head antes de continuar.",
-  "summary": "PR #80 fusionada en la rama ANALIZER; CI del head correcto. Persistencia Android y prueba física no verificadas en este ciclo.",
+  "updated_at": "2026-12-01T06:24:48Z",
+  "last_order_summary": "Verificar CI documental #93 y recuperar NEXT_TASKS y TEST_REPORT.",
+  "summary": "CI de #93 confirmado success; NEXT_TASKS y TEST_REPORT recuperados. Persistencia Android y SQ-80 aún no acreditados.",
   "evidence": [
     "Software: CI 46345792720 y 46345787154, build success, emulator skipped",
     "Piloto GOD-TEST-001 cerrado en registro histórico; ejecución manual",
@@ -17,10 +17,12 @@
     "Sincronizador 46349489815 correcto; artefacto localizado, no inspeccionado",
     "Código: PR #80 integrada en db8e1767f806ba05e3a32df27f813e244606d5d9",
     "Software: CI 46540105903 success para fa50983d7ba5b9bc70df3240cd40ca703bb5c339",
-    "Documentación: AUTO-RESOLVED v1.3 blob cc4caeb5f0ba1cac07149c4fb1ae58b32a7d1d79"
+    "Documentación: AUTO-RESOLVED v1.3 blob cc4caeb5f0ba1cac07149c4fb1ae58b32a7d1d79",
+    "Software: CI 46552440598 success para head documental 90410bcc96657d225795c4d5ef0fc8dc0d4952e9",
+    "Documentación: NEXT_TASKS blob 8cb32239fa440a11e1b8fc0604e0c18a2f034602; TEST_REPORT blob 17d3456e160bb04138540932ba8043a9396bec1c"
   ],
   "blockers": [],
-  "next_step": "Revisar prueba de restauración AtomicFile Android y recuperar instantánea de órdenes y entregas SQ-80.",
+  "next_step": "Completar registro de CI #80 en TEST_REPORT y validar restauración AtomicFile; recuperar evidencia SQ-80.",
   "links": [
     {
       "label": "CI documental",
@@ -41,6 +43,10 @@
     {
       "label": "CI PR #80",
       "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46540105903"
+    },
+    {
+      "label": "CI PR #93",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46552440598"
     }
   ],
   "progress": {
