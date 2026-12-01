@@ -14,4 +14,6 @@ Abre **Agenda**, elige una PR y pulsa **Ver relaciones**. La muestra pública de
 
 En **Relaciones**, toca Origen o Destino para leer la rama completa. Arrastra un nodo para recolocarlo. La app recupera la posición de cada orientación y la última selección. Desde cualquiera de las vistas, **Feedback** abre el editor local. Una nota conserva su origen al navegar. **Nueva nota** toma la selección actual. La captura solo se habilita cuando la nota corresponde a la vista y selección visibles.
 
+El botón de tema alterna entre claro y oscuro y conserva tu elección al volver a abrir la app.
+
 Validación de desarrollo con JDK 17, Gradle 8.13 y SDK Android 35, desde `visorpr/`: `gradle :app:compileDebugKotlin :app:testDebugUnitTest :app:lintDebug`. El CI rápido genera informes. La entrega de APK corresponde al hito de empaquetado.
