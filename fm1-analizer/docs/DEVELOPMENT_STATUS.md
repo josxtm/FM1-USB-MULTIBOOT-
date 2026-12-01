@@ -1,9 +1,16 @@
 # Estado de desarrollo
 
-La base Kotlin y Compose recuperada ya compila con AndroidX 1.16. El módulo tiene inspección USB, MIDI USB/BLE, capturas progresivas, decodificación RGB565, análisis SysEx y de archivos, catálogo, asistente físico y exportación de sesiones.
+Instantánea 2026-12-01, [código auditado](https://github.com/josxtm/FM1-USB-MULTIBOOT-/commit/db8e1767f806ba05e3a32df27f813e244606d5d9).
 
-El laboratorio añade diagnóstico por etapas, negociación Atlatl con autorización, recuperación acotada y reproducción de múltiples formatos. Se conserva RX ONLY como estado inicial.
+| Área | Estado |
+|---|---|
+| Base Android | Kotlin/JVM, Compose, JDK 17 y SDK 35. |
+| Captura y protocolos | RX ONLY inicial, V1/V2/fm1-base, diagnóstico y ensayo limitado Atlatl con consentimiento. |
+| Distribución | [004](builds/004.md), última APK completa localizada. |
+| CI reciente | [46540521543](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46540521543) PASS: 12 pruebas, índice real de 10 entradas y Android correcto; APK/emulador omitidos. |
+| Conocimiento | Importador incremental integrado (#80); persistencia Android implementada en código, falta ensayo real tras reinicio. |
+| Compatibilidad | ANALIZER evalúa firmware/protocolo; panel compartido existente, intercambio extremo a extremo pendiente. |
+| Física | No acreditada en ANALIZER; captura física de SCREEN no la sustituye. |
+| AUTO-RESOLVED | [Procedimiento local](AUTO-RESOLVED.md), certificación ordinaria separada. |
 
-Quedan pendientes las pruebas instrumentadas de transporte real, la activación de otras familias y la validación del bloqueo descrito en Atlatl 1.2.5 con capturas físicas.
-
-La compilación 004 pasó 25 pruebas JVM, Android Lint y los smoke tests de teléfono y tablet con Android 16. Los emuladores instalaron ANALIZER junto a SCREEN 027 y reprodujeron el fixture sintético V1. Las referencias de protocolo figuran con alcance y revisión en los datos del módulo. [Distribución y validación](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46191647622)
+[Validaciones posteriores](builds/documentary-validation.md) · [Roadmap](../ROADMAP.md) · [Errores](../KNOWN_ISSUES.md).
