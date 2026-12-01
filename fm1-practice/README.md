@@ -1,40 +1,59 @@
 # FM1 PRACTICE !!
- 
-Directorio independiente de la Biblia. Rama de trabajo: `docs/fm1-practice`. No modificar firmware, bootloader, módulos FM1 SCREEN/ANALIZER, ni fusionar automáticamente a main.
 
-## Estado vigente — v1.3.0-RC37 (2026-11-30)
+**Aprende, experimenta y crea con M-VAVE FM-1.**
 
-- Última entrega privada registrada: RC37, ZIP con un único HTML autónomo offline. Objetivo: v2.0.0 FINAL.
-- RC35: normalización gráfica y contraste; RC36: tipografía, glosario junto a configuración, tarjetas, diagramas y compactación; RC37: documentación y vídeos en dos columnas adaptativas y barra compacta de progreso.
-- 40 resúmenes prioritarios y 16 estilos musicales registrados en entregas anteriores. Las afinidades musicales no son estadísticas de popularidad.
-- Validación comunicada de RC37: sintaxis JavaScript e integridad ZIP; revisión visual y funcional Android/iPad pendiente. No constituye certificación física ni auditoría independiente del archivo privado.
-- Pendientes: comprobar contraste y navegación, laboratorios sonoros, ampliar los 15 manuales prioritarios y prácticas, integrar clasificación contrastada del catálogo y cerrar regresiones antes de FINAL.
-- Producción programada cada hora (minuto 00, según planificación registrada); no implica que cada ejecución genere una versión.
+Biblioteca y entorno de aprendizaje musical en español, diseñado para trabajar offline desde un navegador. Entrega privada en ZIP versionado con un único HTML autónomo; tablet Android en horizontal como dispositivo prioritario.
 
-## Coordinación y mantenimiento
+[Instalación](docs/INSTALLATION.md) · [Guía de usuario](docs/USER_GUIDE.md) · [Historial](CHANGELOG.md) · [Errores y límites](KNOWN_ISSUES.md) · [Plan de desarrollo](ROADMAP.md)
 
-Consultar [responsabilidades](knowledge-base/MODULE-RESPONSIBILITIES.md), [contrato](knowledge-base/CONTRACT.md) y [base central](knowledge-base/README.md) antes de integrar novedades. FM1 Radar descubre fuentes; FM1 Knowledge contrasta, analiza y clasifica. PRACTICE consume el índice pedagógico; ANALIZER analiza compatibilidad y SCREEN consume sus resultados. CHOA audita y CHOCOR coordina solicitudes y dependencias mediante registros persistentes. No duplicar investigaciones ni simular comunicaciones entre hilos.
+## Funciones principales
 
-Cada entrega nueva debe actualizar este README con versión, fecha, cambios, evidencias disponibles, limitaciones y pendientes. Separar inventario histórico, resultados documentales, pruebas automatizadas y pruebas físicas. Registrar SHA-256 del paquete cuando esté disponible y no publicar el ZIP privado. No actualizar cifras sin evidencia.
+| Área | Finalidad |
+|---|---|
+| Aprender | Conceptos de síntesis, MIDI, secuencias, escalas, acordes y glosario. |
+| Firmwares | Fichas, características, versiones, fuentes, manuales y tutoriales. |
+| Practicar | Ejercicios guiados, laboratorios sonoros, secuenciador y herramientas didácticas. |
+| Producir | Rutas y ejercicios para crear patrones y música; estilos electrónicos como etiquetas justificadas, no estadísticas de popularidad. |
+| Biblioteca offline | Navegación local, contenido y recursos autorizados; los enlaces externos son opcionales y necesitan red. |
+| Conocimiento | Consume el índice específico PRACTICE de la base central; no sustituye al módulo ANALIZER. |
 
-## Inventario histórico de referencia — v0.9.1 (2026-11-28)
-- 40 perfiles / 800 apartados; 15 firmwares prioritarios; 49 prácticas, 183 pasos; 15 rutas de 6 etapas.
-- 5 cursos por géneros, 8 recetas de síntesis, compositor y mezclador.
-- 33 referencias visuales offline (28 con hash Git).
-- 18 pendientes revisados: 15 siguen pendientes de investigación; 257 verificados documentalmente.
-- Conservar v0.9.0 y v0.9.1 completos, y mantener historial. Las pruebas Android/FM1 físicas no están certificadas.
-- La edición UNICO usa módulos comprimidos gzip y un iframe para navegar sin enlaces entre archivos Android. Mantener también la edición modular.
+Las funciones reflejan el alcance del producto y antecedentes registrados, no una prueba independiente de todas ellas en la última entrega.
 
-## Política de archivos
-Este repositorio es público. No subir originales gráficos de terceros, grabaciones, fuentes de licencia no comprobada, claves, tokens ni ZIP íntegros que los contengan. Conservar los ZIP personales fuera de GitHub; subir código propio, scripts de reconstrucción, manifiestos y documentación original. No se ha cargado todavía el conjunto completo de fuentes de la aplicación.
+## Versiones y estado
 
-## Flujo
-1. Partir del ZIP de la última versión, verificar su SHA-256 e integridad.
-2. Aplicar cambios con scripts versionados; conservar archivos anteriores.
-3. Verificar coherencia matriz HTML/CSV, rutas, controles, sonidos y navegación offline.
-4. Entregar ZIP y HTML con versión explícita. No generar APK sin autorización literal G E N E R A A P K (sin espacios internos).
-5. Registrar limitaciones y cambios, y conservar evidencia de pruebas.
+| Referencia | Estado de evidencia |
+|---|---|
+| v0.9.1 (28-11-2026) | Inventario histórico conservado en [registro de entregas](docs/releases/README.md). |
+| v1.3.0-RC35–RC37 | Últimas versiones privadas registradas en el README anterior: normalización visual, compactación y documentación. RC37 comunicada; integridad ZIP y sintaxis JS comunicadas, no revalidadas aquí. |
+| RC17 | Último ciclo de producción consultado, 01-12-2026 00:59 UTC, informó acceso a una referencia RC17; no produjo RC18. No sustituir RC37 por una versión anterior ni afirmar que RC17 es el maestro vigente. |
+| v2.0.0 FINAL | Objetivo, no entrega certificada. |
 
-La recuperación de imágenes se ensayó en la rama `docs/fm1-practice-visual-v083` (PR #26); no es necesario fusionarla a main para trabajar en la Biblia.
+**Maestro privado vigente: pendiente de reconciliar.** Esta revisión no ha recuperado ni validado los bytes del ZIP RC37. No generar una entrega desde un maestro antiguo por conveniencia. El historial conserva ambas observaciones y sus diferentes niveles de evidencia.
 
-No confundir este registro con una copia completa del código ni con una certificación de manuales.
+## Primeros pasos
+
+1. Obtén el ZIP privado autorizado y verifica el manifiesto/hash cuando exista.
+2. Descomprime y abre el HTML de la misma versión en el navegador; permite audio tras una interacción explícita si el navegador lo requiere.
+3. Selecciona Aprender, Firmwares, Practicar o Producir. Usa la guía y las prácticas de la versión disponible.
+4. Si el navegador no permite acceso local o falla el audio, consulta [resolución de problemas](docs/TROUBLESHOOTING.md).
+
+## Documentación
+
+| Usuarios | Desarrollo |
+|---|---|
+| [Guía de instalación](docs/INSTALLATION.md) | [Arquitectura](ARCHITECTURE.md) |
+| [Manual de usuario](docs/USER_GUIDE.md) | [Producción y empaquetado](docs/BUILD.md) |
+| [Errores](KNOWN_ISSUES.md) | [Pruebas](docs/TESTING.md) |
+| [Historial](CHANGELOG.md) | [Registro de entregas](docs/releases/README.md) |
+| [Plan](ROADMAP.md) | [AUTO-RESOLVED](docs/AUTO-RESOLVED.md) |
+| [Seguridad y privacidad](SECURITY.md) | [Mantenimiento documental](docs/DOCUMENTATION.md) |
+
+## Repositorio y responsabilidades
+
+La rama `docs/fm1-practice` contiene documentación, scripts e infraestructura; no el código completo del maestro privado. [Base central](knowledge-base/README.md) · [Contrato v2](knowledge-base/CONTRACT.md) · [Responsabilidades](knowledge-base/MODULE-RESPONSIBILITIES.md).
+
+Radar descubre fuentes, Knowledge contrasta y clasifica, PRACTICE transforma evidencias en aprendizaje, CHOA audita y CHOCOR coordina. No duplicar investigaciones ni presentar una recepción de índice como incorporación privada.
+
+No subir ZIP maestro ni recursos de terceros sin licencia, no generar APK sin autorización literal GENERAAPK, no modificar firmware, bootloader ni otros productos. No fusionar a main por conveniencia.
+
+[Instantánea auditada](https://github.com/josxtm/FM1-USB-MULTIBOOT-/commit/3740c9b86ffd1795bd4677e422f336dd504c94e9) · [Historial previo del README](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/3740c9b86ffd1795bd4677e422f336dd504c94e9/fm1-practice/README.md).
