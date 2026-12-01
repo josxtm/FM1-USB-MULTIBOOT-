@@ -84,3 +84,6 @@ CI [46756741036](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46756
 
 ## F3/F5 — integración restringida de Feedback de texto
 [CI 46757730200](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46757730200), intento 2 SUCCESS; job 143044707530, logs compilación/tests/lint 2m27s. Incidencia de resolución superada sin cambios de dependencias. Se integra editor de texto local en modo público autorizado, lease/workspace, contexto PR/nodo, cola por UUID y guardas de resultado. Repos privados y media del modo autorizado aún deshabilitados. Tres tests nuevos escritos (110 previsto), CI pendiente. Ver IMPLEMENTATION-SCOPED-TEXT.md. Sin conexión real probada, sin APK ni envío remoto.
+
+## F3/F5 — guardas multimedia y dictado autorizado
+CI [46760725597](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46760725597) SUCCESS; logs job 143048276905, compileDebugKotlin/testDebugUnitTest/lintDebug, 3m21s. Se integra FeedbackOperationGate y callbacks de permiso, voz, captura, SAF y límite de preview offline. Se habilita dictado local en repos públicos autorizados; cámara/adjuntos autorizados y Feedback privado siguen deshabilitados. Cinco pruebas nuevas escritas (115 previsto), CI pendiente. Ver IMPLEMENTATION-MEDIA-GATE.md. Sin nueva APK, sin cambios a Agenda ni prueba de cuenta/dispositivo real.

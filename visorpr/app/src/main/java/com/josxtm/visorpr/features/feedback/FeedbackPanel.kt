@@ -73,6 +73,7 @@ fun FeedbackOverlay(
     activate: (FeedbackContext) -> Unit,
     modifier: Modifier = Modifier,
     allowMedia: Boolean = true,
+    allowDictation: Boolean = allowMedia,
     content: @Composable (openFeedback: () -> Unit) -> Unit
 ) {
     var visible by rememberSaveable { mutableStateOf(false) }
@@ -95,21 +96,68 @@ fun FeedbackOverlay(
     var editor by remember(draftId) { mutableStateOf(TextFieldValue(state.draft?.text.orEmpty(),TextRange(state.draft?.text?.length ?: 0))) }
     // Seed on draft change only. Typing and dictation update editor synchronously.
     // Reapplying earlier text from a composition can discard newer IME characters.
-    val onFinal by rememberUpdatedState<(String) -> Unit> { spoken ->
-        if (visible && !minimized && draftId != null) {
+    val gate = remember { FeedbackOperationGate() }
+    val editorInstance = remember { UUID.randomUUID() }
+    // Bind every operation to this mounted editor, the note and the visible view.
+    // ActivityResult launch slots deliberately survive origin changes until the result
+    // returns; a second launch must never replace a still outstanding ticket.
+    var permissionTicket by remember { mutableStateOf<FeedbackOperationGate.Ticket?>(null) }
+    var attachmentTicket by remember { mutableStateOf<FeedbackOperationGate.Ticket?>(null) }
+    var dictationTicket by remember { mutableStateOf<FeedbackOperationGate.Ticket?>(null) }
+    val origin = draftId?.takeIf { visible && !minimized && (allowMedia || allowDictation) }?.let {
+        FeedbackOperationGate.Origin(editorInstance,it,currentContext.toString())
+    }
+    DisposableEffect(origin) {
+        gate.update(origin)
+        onDispose {
+            gate.invalidate()
+            speech.cancel()
+        }
+    }
+    val cancelVoice: () -> Unit = {
+        dictationTicket?.let(gate::cancel)
+        dictationTicket = null
+        speech.cancel()
+    }
+    LaunchedEffect(speech.listening,speech.finishing) {
+        if (!speech.listening && !speech.finishing) {
+            dictationTicket?.let(gate::cancel)
+            dictationTicket = null
+        }
+    }
+    val onFinal by rememberUpdatedState<(FeedbackOperationGate.Ticket,String) -> Unit> { ticket,spoken ->
+        if (gate.finish(ticket) && allowDictation && visible && !minimized && draftId == ticket.origin.draft) {
             val result = insertDictation(editor.text,editor.selection.start,editor.selection.end,spoken)
             editor = TextFieldValue(result.text,TextRange(result.cursor))
             onEdit(result.text)
         }
+        if (dictationTicket == ticket) dictationTicket = null
     }
-    val startVoice = { speech.start { onFinal(it) } }
+    val startVoice: () -> Unit = {
+        if (allowDictation && !speech.listening && !speech.finishing) {
+            gate.begin(FeedbackOperationGate.Kind.DICTATION)?.let { ticket ->
+                dictationTicket = ticket
+                speech.start { onFinal(ticket,it) }
+                if (!speech.listening && !speech.finishing) {
+                    gate.cancel(ticket)
+                    dictationTicket = null
+                }
+            }
+        }
+    }
     val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-        if (granted && visible && !minimized && draftId != null) startVoice()
-        else if (!granted) speech.permissionDenied()
+        val ticket = permissionTicket
+        permissionTicket = null
+        if (ticket != null && gate.finish(ticket) && allowDictation) {
+            if (granted) startVoice() else speech.permissionDenied()
+        }
     }
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-        if (uri != null && draftId != null) onAttach(uri)
+        val ticket = attachmentTicket
+        attachmentTicket = null
+        if (ticket != null && gate.finish(ticket) && allowMedia && uri != null && draftId == ticket.origin.draft) onAttach(uri)
     }
+    val currentCapture by rememberUpdatedState(onCapture)
 
     BoxWithConstraints(modifier.fillMaxSize()) {
         val density = LocalDensity.current
@@ -163,10 +211,10 @@ fun FeedbackOverlay(
                                     }
                                 },
                             style = MaterialTheme.typography.titleSmall)
-                        TextButton(onClick = { speech.cancel(); onFlush(); minimized = !minimized }) { Text(if (minimized) "Abrir" else "−", color = Color.White) }
+                        TextButton(onClick = { gate.invalidate(); cancelVoice(); onFlush(); minimized = !minimized }) { Text(if (minimized) "Abrir" else "−", color = Color.White) }
                         if (!minimized) {
                             TextButton(onClick = { expanded = !expanded }) { Text(if (expanded) "↙" else "↗", color = Color.White, modifier = Modifier.semantics { contentDescription = if (expanded) "Contraer" else "Expandir" }) }
-                            TextButton(onClick = { speech.cancel(); onFlush(); visible = false }) { Text("×", color = Color.White, modifier = Modifier.semantics { contentDescription = "Cerrar Feedback" }) }
+                            TextButton(onClick = { gate.invalidate(); cancelVoice(); onFlush(); visible = false }) { Text("×", color = Color.White, modifier = Modifier.semantics { contentDescription = "Cerrar Feedback" }) }
                         }
                     }
                     if (!minimized) {
@@ -211,32 +259,45 @@ fun FeedbackOverlay(
                                 TextButton(onClick = onRetry) { Text("Reintentar", color = Color.White) }
                             }
                             val switchingAllowed = canSwitchDraft(state.saveState,attachmentBusy || captureBusy)
-                            if (allowMedia) Row(verticalAlignment = Alignment.CenterVertically) {
-                                TextButton(enabled = draft?.context == currentContext && !attachmentBusy && !captureBusy && captureSizeAllowed(backgroundSize.width,backgroundSize.height), onClick = {
-                                    speech.cancel()
-                                    captureBusy = true
-                                    captureMessage = ""
-                                    scope.launch {
-                                        try { onCapture(backgroundLayer.toImageBitmap().asAndroidBitmap()) }
-                                        catch (cancel: CancellationException) { throw cancel }
-                                        catch (_: Exception) { captureMessage = "No se pudo capturar el fondo de la app." }
-                                        finally { captureBusy = false }
+                            if (allowMedia || allowDictation) Row(verticalAlignment = Alignment.CenterVertically) {
+                                if (allowMedia) TextButton(enabled = draft?.context == currentContext && !attachmentBusy && !captureBusy && captureSizeAllowed(backgroundSize.width,backgroundSize.height), onClick = {
+                                    val ticket = gate.begin(FeedbackOperationGate.Kind.CAPTURE)
+                                    if (ticket != null) {
+                                        cancelVoice()
+                                        captureBusy = true
+                                        captureMessage = ""
+                                        scope.launch {
+                                            try {
+                                                val bitmap = backgroundLayer.toImageBitmap().asAndroidBitmap()
+                                                if (gate.finish(ticket)) currentCapture(bitmap)
+                                            } catch (cancel: CancellationException) { throw cancel }
+                                            catch (_: Exception) { captureMessage = "No se pudo capturar el fondo de la app." }
+                                            finally { gate.cancel(ticket); captureBusy = false }
+                                        }
                                     }
                                 }) { Text("📷 Captura", color = Color(0xFF62DFB5)) }
-                                TextButton(enabled = draft != null && !speech.finishing, onClick = {
+                                if (allowDictation) TextButton(enabled = draft != null && !speech.finishing && permissionTicket == null, onClick = {
                                     if (speech.listening) speech.stop()
                                     else if (ctx.checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) startVoice()
-                                    else permission.launch(Manifest.permission.RECORD_AUDIO)
+                                    else gate.begin(FeedbackOperationGate.Kind.PERMISSION)?.let { ticket ->
+                                        permissionTicket = ticket
+                                        try { permission.launch(Manifest.permission.RECORD_AUDIO) }
+                                        catch (_: Exception) { gate.cancel(ticket); permissionTicket = null; speech.permissionDenied() }
+                                    }
                                 }) { Text(if (speech.listening) "■ Detener" else "🎙 Voz", color = Color(0xFF62DFB5)) }
-                                TextButton(enabled = draft != null && !attachmentBusy && !captureBusy, onClick = {
-                                    speech.cancel()
-                                    picker.launch(AttachmentPolicy.mimeTypes)
+                                if (allowMedia) TextButton(enabled = draft != null && !attachmentBusy && !captureBusy && attachmentTicket == null, onClick = {
+                                    gate.begin(FeedbackOperationGate.Kind.ATTACH)?.let { ticket ->
+                                        cancelVoice()
+                                        attachmentTicket = ticket
+                                        try { picker.launch(AttachmentPolicy.mimeTypes) }
+                                        catch (_: Exception) { gate.cancel(ticket); attachmentTicket = null; captureMessage = "No se pudo abrir el selector de archivos." }
+                                    }
                                 }) { Text("📎 Adjuntar", color = Color(0xFF62DFB5)) }
                             }
-                            if (!allowMedia) Text("Solo texto por ahora. Cámara, adjuntos y dictado pendientes de validación.",style=MaterialTheme.typography.labelSmall)
-                            if (allowMedia && (speech.listening || speech.finishing)) Text(if (speech.listening) "Escuchando…" else "Transcribiendo…", color = Color(0xFF62DFB5))
-                            if (allowMedia && speech.partial.isNotBlank()) Text(speech.partial, color = Color(0xFFB6C5D3))
-                            if (allowMedia && speech.message.isNotBlank()) Text(speech.message, style = MaterialTheme.typography.labelMedium)
+                            if (!allowMedia) Text(if (allowDictation) "Texto y dictado local. Cámara y adjuntos pendientes de validación." else "Solo texto por ahora.",style=MaterialTheme.typography.labelSmall)
+                            if (allowDictation && (speech.listening || speech.finishing)) Text(if (speech.listening) "Escuchando…" else "Transcribiendo…", color = Color(0xFF62DFB5))
+                            if (allowDictation && speech.partial.isNotBlank()) Text(speech.partial, color = Color(0xFFB6C5D3))
+                            if (allowDictation && speech.message.isNotBlank()) Text(speech.message, style = MaterialTheme.typography.labelMedium)
                             if (captureBusy || attachmentBusy) Text("Procesando archivo…")
                             if (captureMessage.isNotBlank()) Text(captureMessage,color=Color(0xFFFFB4AB))
                             if (attachmentMessage.isNotBlank()) Text(attachmentMessage, color = Color(0xFFFFB4AB))
@@ -253,9 +314,9 @@ fun FeedbackOverlay(
                                 }
                             }
                             Row(verticalAlignment = Alignment.CenterVertically) {
-                                TextButton(enabled = switchingAllowed,onClick = { speech.cancel(); onNewDraft() }) { Text("Nueva nota",color=Color(0xFF62DFB5)) }
+                                TextButton(enabled = switchingAllowed,onClick = { cancelVoice(); onNewDraft() }) { Text("Nueva nota",color=Color(0xFF62DFB5)) }
                                 TextButton(enabled = switchingAllowed,onClick = {
-                                    speech.cancel(); historyOpen = !historyOpen
+                                    cancelVoice(); historyOpen = !historyOpen
                                     if(historyOpen) onHistory()
                                 }) { Text(if(historyOpen) "Ocultar historial" else "Historial",color=Color(0xFF62DFB5)) }
                             }
@@ -264,13 +325,13 @@ fun FeedbackOverlay(
                                 if(history.isEmpty()) Text("Sin anotaciones.")
                                 history.take(100).forEach { old ->
                                     TextButton(enabled = switchingAllowed && old.id != draftId,onClick = {
-                                        speech.cancel(); onOpenDraft(old.id); historyOpen = false
+                                        cancelVoice(); onOpenDraft(old.id); historyOpen = false
                                     }) { Text((old.text.lineSequence().firstOrNull().orEmpty().take(80).ifBlank { "Sin texto" }) +
                                         if(old.id == draftId) " · actual" else "",color=Color.White) }
                                 }
                             }
                             if(historyMessage.isNotBlank()) Text(historyMessage,color=Color(0xFFFFB4AB))
-                            Text(if (allowMedia) "Solo en este dispositivo · Dictado local" else "Texto guardado solo en este dispositivo", style = MaterialTheme.typography.labelSmall,
+                            Text(if (allowDictation) "Solo en este dispositivo · Dictado local" else "Texto guardado solo en este dispositivo", style = MaterialTheme.typography.labelSmall,
                                 color = Color(0xFFB6C5D3))
                         }
                     }

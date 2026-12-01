@@ -87,8 +87,17 @@ class FeedbackViewModel(application: Application) : AndroidViewModel(application
             }
         }
     }
-    suspend fun preview(id: java.util.UUID,key: String): Bitmap? = withContext(Dispatchers.IO) {
-        try { attachmentStore.preview(id,key) } catch (_: Exception) { null }
+    suspend fun preview(id: java.util.UUID,key: String): Bitmap? {
+        val context = initialContext ?: return null
+        val draft = _state.value.draft ?: return null
+        if (draft.id != id || draft.context.accountId != context.accountId ||
+            draft.context.repositoryId != context.repositoryId) return null
+        val bitmap = withContext(Dispatchers.IO) {
+            try { attachmentStore.preview(id,key) }
+            catch (cancel: CancellationException) { throw cancel }
+            catch (_: Exception) { null }
+        }
+        return bitmap.takeIf { _state.value.draft?.id == id }
     }
 
     fun addCapture(bitmap: Bitmap) = changeAttachments { id ->

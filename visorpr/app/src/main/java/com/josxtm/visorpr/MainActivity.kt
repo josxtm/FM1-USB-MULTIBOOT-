@@ -111,7 +111,7 @@ class MainActivity : ComponentActivity() {
                                     { scopedFeedback.history(lease) }, { scopedFeedback.open(lease,it) },
                                     { scopedFeedback.create(lease,liveContext) }, liveContext,
                                     { scopedFeedback.activate(lease,it) }, modifier=Modifier.safeDrawingPadding().imePadding(),
-                                    allowMedia=false) { openFeedback -> renderViewer(openFeedback) }
+                                    allowMedia=false, allowDictation=true) { openFeedback -> renderViewer(openFeedback) }
                             }
                         } else Box(Modifier.fillMaxSize().safeDrawingPadding().imePadding()) { renderViewer {} }
                     } else {
