@@ -96,3 +96,6 @@ CI [46763292032](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46763
 
 ## F4/F5 — refresco incremental FM1 y avisos visuales
 CI [46764606410](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46764606410) SUCCESS, job 143061837448, logs compilación/tests/lint, 2m48s. Nuevo polling opt-in visible/foreground 2/5/10 min, SHA igual evita seis descargas, último snapshot verificado con checkedAt separado, pausa auto ante errores, guardas de continuidad e indicadores locales solo para nuevos eventos no queued. Siete pruebas nuevas escritas (131 previsto); CI pendiente. Ver IMPLEMENTATION-FM1-INCREMENTAL.md. No se acredita tráfico en directo ni prueba Android real. Sin APK nueva ni cambios a Agenda.
+
+## F3/F5 — controlador de reintentos de Feedback
+CI [46771751497](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46771751497) SUCCESS; job 143086786250, logs compilación/tests/lint, 3m22s. Política de reintentos y controlador explícito sobre outbox; journal por nota/destino/hash, intento registrado antes de escritura, reintento acotado y revisión ante conflicto/cancelación. Diez tests nuevos escritos (141 previsto), CI pendiente. Sin transporte real, worker ni envío ni APK. Ver IMPLEMENTATION-OUTBOX-RETRY.md. Repositorio privado y firma siguen bloqueados.
