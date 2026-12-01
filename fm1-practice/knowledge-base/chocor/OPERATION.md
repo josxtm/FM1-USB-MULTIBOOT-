@@ -1,0 +1,44 @@
+# Arquitectura y operación de CHOCOR
+
+~~~mermaid
+flowchart LR
+  A[CHOA: hallazgos] --> H[Handoff]
+  S[Solicitudes y dependencias] --> H
+  H --> P[Propuestas]
+  P --> V[Revisión autorizada]
+  V --> T[Tareas registradas]
+  T --> Q[Cola consultiva]
+  Q -. candidato .-> R[Responsable del módulo]
+  R --> E[Respuesta / evidencia]
+  E --> S
+~~~
+
+El diagrama es una relación lógica, no tráfico observado ni despacho automático.
+
+| Fuente | Uso |
+|---|---|
+| [coordinator.py](../cho/coordinator.py) | Validar registros, relaciones, historial, evidencias y dependencias. |
+| [handoff.py](../cho/handoff.py) | Relacionar hallazgos y solicitudes, conservar tareas asociadas. |
+| [task_queue.py](../cho/task_queue.py) | Derivar cola consultiva y candidato independiente por proyecto. |
+| [integrations.py](../cho/integrations.py) | Verificar referencias de integración mediante GitHub en lectura. |
+| [Esquemas de coordinación](../coordination/schemas/README.md) | Campos de solicitudes, respuestas, tareas y eventos. |
+
+## Ciclo operativo
+
+1. Recuperar revisión integrada, informes de CHOA y registros existentes. Comprobar si la necesidad está ya cubierta por una solicitud, un lote o una tarea. No duplicar investigaciones.
+2. Relacionar finding con solicitudes activas del mismo módulo. El handoff produce propuesta si existe una sola candidata y no hay tarea vinculada; si hay cero o varias, revisar sin asignación automática.
+3. Revisar propietario, objetivo, dependencias, permisos, pausas y criterios de aceptación. La propuesta solo pasa al registro persistente mediante actuación autorizada y PR. Conservar finding_id único.
+4. Consultar cola y bloqueos. Una tarea bloqueada no impide revisar otro candidato independiente del mismo propietario. No reasignar ni reactivar por prioridad.
+5. El responsable registra respuesta, evidencia y referencia real; el coordinador conserva el historial cronológico. No inventar conversaciones, ejecución o integración.
+6. Verificar evidencia de aceptación y estado correcto. El cierre de una orden AUTO-RESOLVED no cambia automáticamente la tarea ni la solicitud CHOCOR; revisar sus criterios por separado.
+7. Mantener documentación, informes y referencias; registrar no-op justificado cuando no haya cambios.
+
+## Estados de la solicitud
+
+pending → accepted → in_progress → answered → validated → closed. Rutas alternativas: pending/accepted/in_progress/blocked pueden cancelar; accepted/in_progress pueden bloquear; blocked puede volver a in_progress; answered/validated pueden retornar a in_progress. Consultar TRANSITIONS en el código para la regla exacta. Cada transición tiene fecha UTC estrictamente posterior; answered, validated y closed requieren respuesta.
+
+Las tareas tienen su propio estado (pending, in_progress, blocked, done, cancelled); no aplicar las transiciones de solicitud a las tareas.
+
+## Cola consultiva
+
+Prioridad urgent, high, normal, low; después proyecto e ID. El algoritmo distingue terminal, owner_review, waiting_dependencies, blocked, inactive_request, finding_not_observed y candidate_for_review. Las dependencias se consideran satisfechas únicamente con solicitud validated o closed. El primer candidato independiente por proyecto aparece en next_review_by_project. No es autorización de ejecución. [Criterios](TESTING.md).
