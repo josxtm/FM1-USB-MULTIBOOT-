@@ -47,17 +47,26 @@ jobs:
             visorpr/app/build/reports/lint-results-debug.*
             visorpr/app/schemas/
           if-no-files-found: warn
-      - name: Prepare milestone emulator and installable test build
+      - name: Enable acceleration for milestone emulator
         if: github.event_name == 'push' && (contains(github.event.head_commit.message, '[device-test]') || contains(github.event.head_commit.message, '[alpha-candidate]'))
         run: |
           sudo setfacl -m "u:$(id -un):rw" /dev/kvm
-          gradle --no-daemon :app:assembleDebug
+      - name: Assemble debug for standalone device checks
+        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[device-test]') && !contains(github.event.head_commit.message, '[alpha-candidate]')
+        run: gradle --no-daemon :app:assembleDebug
       - name: Prepare release candidate and its temporary emulator copy
         if: github.event_name == 'push' && contains(github.event.head_commit.message, '[alpha-candidate]')
         run: |
           gradle --no-daemon :app:assembleRelease
           python3 tools/alpha_package.py prepare app/build/outputs/apk/release/app-release-unsigned.apk app/build/alpha-candidate
-          printf 'android\n' | python3 tools/alpha_package.py sign app/build/alpha-candidate "$HOME/.android/debug.keystore" androiddebugkey app/build/alpha-emulator
+          umask 077
+          qa_store="$RUNNER_TEMP/visorpr-emulator.p12"
+          trap 'rm -f "$qa_store"' EXIT
+          export VISORPR_QA_PASSWORD
+          VISORPR_QA_PASSWORD="$(openssl rand -hex 24)"
+          keytool -genkeypair -noprompt -storetype PKCS12 -keystore "$qa_store" -alias emulator \
+            -storepass:env VISORPR_QA_PASSWORD -keyalg RSA -keysize 2048 -validity 2 -dname "CN=VisorPR emulator"
+          printf '%s\n' "$VISORPR_QA_PASSWORD" | python3 tools/alpha_package.py sign app/build/alpha-candidate "$qa_store" emulator app/build/alpha-emulator
       - name: Exercise restart, rotation and the Android keyboard
         if: github.event_name == 'push' && (contains(github.event.head_commit.message, '[device-test]') || contains(github.event.head_commit.message, '[alpha-candidate]'))
         uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0

@@ -58,3 +58,5 @@ Base de integración d363a60, con [CI completado](https://github.com/josxtm/FM1-
 ## Lote D — candidato de distribución
 
 La variante release usa la versión 0.1.0-alpha y el código 2. Cada nota nueva toma la versión del binario que la creó. El hito valida paquete, versión y alineación, ejecuta el recorrido en una copia firmada para el emulador y conserva el original sin firmar para la custodia del propietario. El procedimiento de firma y los formatos de los manifiestos figuran en el README. La APK instalable para el usuario requiere una firma persistente.
+
+[Primer intento de empaquetado](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46581689102): las pruebas y assembleRelease pasaron. Falló la firma de la copia de emulador porque el runner carecía de la ruta de keystore de depuración implícita. Se genera una clave efímera explícita para ese único ensayo y se retira al terminar la etapa. La custodia de distribución sigue separada.
