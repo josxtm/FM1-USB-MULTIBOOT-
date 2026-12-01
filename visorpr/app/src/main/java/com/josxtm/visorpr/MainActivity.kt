@@ -12,6 +12,8 @@ import com.josxtm.visorpr.core.FeedbackContext
 import com.josxtm.visorpr.core.FeedbackScreen
 import com.josxtm.visorpr.features.feedback.*
 import com.josxtm.visorpr.features.viewer.*
+import com.josxtm.visorpr.features.repositories.RepositoryAccessViewModel
+import com.josxtm.visorpr.features.repositories.RepositoryAccessDialog
 
 class MainActivity : ComponentActivity() {
     private lateinit var feedback: FeedbackViewModel
@@ -21,9 +23,11 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         feedback = ViewModelProvider(this)[FeedbackViewModel::class.java]
         val positions = ViewModelProvider(this)[RelationPositions::class.java]
+        val repositoryAccess = ViewModelProvider(this)[RepositoryAccessViewModel::class.java]
         val prefs = getSharedPreferences("offline_sample_viewer", MODE_PRIVATE)
         speech = LocalSpeech(this)
         setContent {
+            var repositoriesOpen by remember { mutableStateOf(false) }
             var dark by remember { mutableStateOf(prefs.getBoolean("dark", true)) }
             MaterialTheme(colorScheme = if (dark) agendaDarkColors else agendaLightColors) {
                 var screen by remember { mutableStateOf(if (prefs.getString("screen", null) == "RELATIONS")
@@ -63,7 +67,7 @@ class MainActivity : ComponentActivity() {
                         }, openFeedback = openFeedback, dark = dark, toggleTheme = {
                             dark = !dark
                             prefs.edit().putBoolean("dark", dark).apply()
-                        }, fm1Mode = fm1Mode, selectFm1Mode = {
+                        }, openRepositories = { repositoriesOpen = true }, fm1Mode = fm1Mode, selectFm1Mode = {
                             fm1Mode = it
                             prefs.edit().putBoolean("fm1-mode",it).apply()
                         }, fm1Selection = fm1Selection, selectFm1 = {
@@ -72,6 +76,7 @@ class MainActivity : ComponentActivity() {
                         })
                     }
                 }
+                if (repositoriesOpen) RepositoryAccessDialog(repositoryAccess) { repositoriesOpen = false }
             }
         }
     }

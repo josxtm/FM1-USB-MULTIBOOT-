@@ -53,7 +53,7 @@ private fun date(iso: String): String = dateFormat.format(Instant.parse(iso))
 fun Viewer(
     screen: FeedbackScreen, pr: SamplePr, selectedNode: String, positions: RelationPositions,
     navigate: (FeedbackScreen) -> Unit, selectPr: (SamplePr) -> Unit, selectNode: (String) -> Unit,
-    openFeedback: () -> Unit, dark: Boolean, toggleTheme: () -> Unit,
+    openFeedback: () -> Unit, dark: Boolean, toggleTheme: () -> Unit, openRepositories: () -> Unit,
     fm1Mode: Boolean, selectFm1Mode: (Boolean) -> Unit, fm1Selection: String?, selectFm1: (String?) -> Unit
 ) {
     val context = LocalContext.current
@@ -68,8 +68,11 @@ fun Viewer(
     }
     val body: @Composable () -> Unit = {
         Column(Modifier.fillMaxSize().padding(10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text("Muestra sin conexión · " + date(OfflineSample.observedAt),
-                style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text("Muestra sin conexión · " + date(OfflineSample.observedAt),
+                    modifier = Modifier.weight(1f), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+                TextButton(onClick = openRepositories) { Text("Repositorios") }
+            }
             if (screen == FeedbackScreen.RELATIONS) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     FilterChip(selected = !fm1Mode, onClick = { selectFm1Mode(false) }, label = { Text("PR") })

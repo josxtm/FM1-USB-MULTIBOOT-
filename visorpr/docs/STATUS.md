@@ -45,3 +45,6 @@ CI anterior [46573790107](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/r
 
 ## Lote agrupado — integración FM1 y robustez
 CI anterior [46574646658](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46574646658) SUCCESS, job 142393978619, Gradle 2m43s; compilación, tests y lint correctos. Nuevo modo FM1 histórico integrado en Relaciones, selección de nodos/paquetes, recorrido observado, posiciones por modo y orientación, alternativa de lista en viewport reducido; outbox impide reencolar nota con recibo. Cuatro pruebas nuevas escritas, CI pendiente. Ver IMPLEMENTATION-FM1-VIEW.md. Sin conexión real, sin envío, sin APK ni cambios fuera de VisorPR.
+
+## Lote F3/F5 — autorización y selector de repositorios
+CI anterior [46575826126](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46575826126) SUCCESS, job 142397929822, logs compilación/tests/lint, 2m55s. Se añade Device Flow GitHub App y diálogo del directorio con búsqueda/favoritos/selección temporal, sin conectar aún las PR ni telemetría real. Token solo en memoria; falta GitHub App registrada, prueba real, Keystore y vínculo a datos de repositorio. Seis tests escritos; nuevo CI pendiente. Ver IMPLEMENTATION-GITHUB-DEVICE.md. Sin envío Feedback, sin APK ni cambios a Agenda.
