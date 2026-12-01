@@ -21,3 +21,6 @@ No modificar firmware, bootloader o hardware sin autorización específica y val
 
 ## FM1 DOCUMENTATION STANDARD v1.0 — directiva obligatoria
 Leer y aplicar [FM1 DOCUMENTATION STANDARD v1.0](FM1-DOCUMENTATION-STANDARD.md) a todos los módulos, incluidos los pausados, dentro de sus responsabilidades y sin alterar su programación. Documentar funciones, características, instrucciones, cambios, compilaciones/ejecuciones, errores y evidencias. Reutilizar documentos y mantener historial. Normalización documental y resolución de errores de producto son trabajos independientes: registrar el fallo, no arreglar PR ajenas para documentar; validar Markdown/enlaces/diff, respetar protecciones y continuar otro módulo si la integración queda pendiente. No crear automatizaciones, ampliar permisos ni reactivar proyectos. AUTO-RESOLVED solo donde ya esté autorizado.
+
+### Mantenimiento permanente
+Aplicar el ciclo de la sección 7 del estándar en cada ejecución autorizada: recuperar, detectar, mantener, compartir conocimiento reutilizable por CONTRACT v2, comprobar y registrar. La finalización de la implantación o de una fase no termina la obligación documental. No crear versiones/commits si no cambia nada; justificar no-op en el informe ordinario. La mejora transversal conserva esta revisión permanente, sin activar pausados ni sustituir el desarrollo de los módulos.

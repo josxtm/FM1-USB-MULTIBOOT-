@@ -94,4 +94,27 @@ Separar los estados de implantación:
 
 Mantener un informe por módulo, indicando alcance, archivos, validación, referencias, limitaciones y siguiente módulo. No declarar 15/15 documentación completada por el mero hecho de publicar esta directiva.
 
+## 7. Mantenimiento permanente — corazón documental del universo FM1
+
+La base central conserva la memoria verificable del ecosistema; esta directiva mantiene esa memoria viva. La implantación inicial puede cerrarse por módulo, pero **la obligación de mantenimiento no termina** al finalizar un producto, una fase, una PR o la certificación de AUTO-RESOLVED. No equivale a ejecución ininterrumpida: se cumple dentro de las invocaciones y frecuencias existentes y de los cambios autorizados. No crear un agente o una tarea nueva.
+
+### Ciclo obligatorio en cada ejecución autorizada
+1. **Recuperar:** leer la documentación canónica, última revisión, cambios, PR/CI, informes y conocimiento disponible. Comparar lo documentado con lo realmente observado; comprobar fuentes, versiones y referencias afectadas.
+2. **Detectar:** identificar novedades útiles, errores, resoluciones, contradicciones, lagunas, referencias obsoletas, registros duplicados y pruebas que falten. Clasificar hallazgos por impacto, propietario y evidencia. Separar hechos de hipótesis.
+3. **Mantener:** actualizar los documentos propios afectados y preservar historia. Si no hay avance técnico, revisar una carencia documental independiente que pueda resolverse sin cambiar código de producto. Si no hay novedades ni carencia comprobable, registrar no-op en el informe ordinario; no crear commits, PR, versiones ni informes redundantes.
+4. **Compartir:** si el hallazgo es conocimiento reutilizable por otros módulos, consultar primero la base central y aportar únicamente lo nuevo o lo corregido mediante lote conforme a CONTRACT v2, con identidad, módulo, destinos, procedencia, verificación y estado de integración. Para documentación de producto conservar una referencia al documento, commit o PR canónico; no duplicar manuales o logs en la base ni introducirlos en índices de producto sin pertinencia y destino autorizado.
+5. **Comprobar:** validar alcance, enlaces, coherencia, SHA y evidencia; conservar el error original y enlazar su resolución cuando exista. Si falta acceso o falla una validación, registrar motivo, referencia y condición de reintento; avanzar en otro trabajo documental posible. No arreglar errores de producto como condición de normalización.
+6. **Cerrar el ciclo, no la obligación:** consignar en el informe ordinario revisión inspeccionada, documentos actualizados o motivo no-op, aporte a la base o motivo de no aplicabilidad, evidencia, pendientes y próxima prioridad. Revisar de nuevo en el siguiente turno autorizado; no desactivar una tarea por haber completado la implantación inicial.
+
+### Responsabilidad permanente
+- Cada módulo conserva autoridad sobre sus documentos, cambios y resultados. No necesita aprobación de otro agente para mantenimiento propio autorizado.
+- La base central conserva aportaciones conforme al contrato y los enlaces a fuentes canónicas; no es una segunda copia de todos los repositorios.
+- Radar busca fuentes, Knowledge contrasta y clasifica; CHOA verifica calidad, coherencia, destinos, duplicidades y referencias disponibles; CHOCOR coordina únicamente dependencias reales y las deriva al responsable. Los workflows deterministas conservan su alcance actual; no se presume que comprueban automáticamente toda la documentación externa.
+- La tarea existente de mejora transversal revisa documentación en sus ciclos ordinarios, sin sustituir el desarrollo de los módulos. Un cierre de fase no cancela esta función permanente. Revisar cobertura por nodos de forma incremental, priorizar hallazgos reales, informar cambios y bloqueos y evitar reescritura sin novedades.
+- Agenda sigue siendo observador. WIFI, Agenda y cualquier otro nodo pausado conservan su estado; se puede revisar su documentación ya publicada desde una tarea autorizada sin reactivar su ejecución. No modificar estado operativo, hardware, firmware, permisos, frecuencia o alcance de AUTO-RESOLVED.
+
+### Evidencia de mantenimiento
+En el informe habitual incluir un bloque breve: nodo, fecha UTC, revisión inspeccionada, referencias revisadas, resultado (actualizado / sin cambios justificado / pendiente / bloqueado), cambios y evidencia, conocimiento reutilizable (lote/ref o no aplica), pendientes y siguiente revisión. No crear otro registro de tráfico ni una base paralela. La adopción se acredita con instrucciones y documentos integrados; la operación permanente se acredita por ciclos ordinarios observados, no por promesas ni por una prueba de fixture.
+
+
 Referencias: [GitHub README](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes) · [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Diátaxis](https://diataxis.fr/).
