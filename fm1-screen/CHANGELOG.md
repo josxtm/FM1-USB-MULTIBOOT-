@@ -8,8 +8,9 @@ El historial distingue cambios de producto, resultados de CI y pruebas físicas.
 - Localización de la futura compilación 032: recursos de siete idiomas y cambios parciales en textos de ajustes. La propiedad `fm1Build` todavía vale 31 en la revisión auditada; no existe una APK 032 acreditada.
 - [Contrato 032](docs/MULTILINGUAL-032.md) · [Ficha de desarrollo](docs/builds/032-in-progress.md).
 
-### Errores conocidos
-- La ejecución 46274438571 genera una APK 031, pero las dos pruebas visuales fallan con `Visible control missing: Abrir configuración`. Causa pendiente de determinar. [Issue #90](https://github.com/josxtm/FM1-USB-MULTIBOOT-/issues/90) · [Ficha 031](docs/builds/031.md).
+### Corregido
+- Regresión de idioma inicial: español mediante contexto local de Activity, sin alterar idioma global. PR #92 fusionada, CI 46551044662 satisfactorio en teléfono y tablet, sistema en-US. Se conserva versionCode 31; 032 aún incompleta.
+- La ejecución 46274438571 y la revalidación documental 46549881002 fallaron ambas con `Visible control missing: Abrir configuración`; antecedentes preservados. [Issue #90](https://github.com/josxtm/FM1-USB-MULTIBOOT-/issues/90) · [Ficha 031](docs/builds/031.md).
 
 ### Documentación
 - FM1 DOCUMENTATION STANDARD v1.0: portada, instalación, uso, errores, plan, pruebas, AUTO-RESOLVED local e historial de compilaciones. Esta revisión es documental; no cambia APK, código ni versión.
@@ -20,7 +21,7 @@ El historial distingue cambios de producto, resultados de CI y pruebas físicas.
 - Leyendas superiores de las teclas conforme al panel físico, commit [732022d](https://github.com/josxtm/FM1-USB-MULTIBOOT-/commit/732022d4d3471ae34211c284ec70a12d3c6aadc8).
 ### Validación
 - CI de referencia 46205609544: APK, JVM/lint, móvil y tablet PASS; resistencia omitida. No acredita prueba física.
-- El intento posterior con cambios de internacionalización conserva versionCode 31 pero otro hash y certificado; las pruebas móvil/tablet fallan. [Ficha de ambos intentos](docs/builds/031.md).
+- El intento posterior con cambios de internacionalización conserva versionCode 31 pero otro hash y certificado; las pruebas móvil/tablet fallaron. El 01-12 se validó la corrección #92 con una APK 031 distinta. [Ficha de intentos y corrección](docs/builds/031.md).
 
 ## v1.0 · compilación 030
 
