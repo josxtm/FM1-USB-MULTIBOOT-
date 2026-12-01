@@ -4,7 +4,7 @@
 
 ## 1. Propósito y alcance
 
-Normalizar y mantener la documentación de todos los módulos y componentes, activos, pausados o en investigación. No es un módulo nuevo, una automatización, una capa de coordinación ni un encargo de corregir errores de producto. Cada responsable mantiene la documentación de su propio alcance, independientemente de AUTO-RESOLVED. Esta directiva no incorpora AUTO-RESOLVED a nodos no autorizados, no amplía permisos, no cambia frecuencias, no reactiva proyectos ni autoriza publicaciones o pruebas físicas.
+Normalizar y mantener la documentación de todos los módulos y componentes incluidos en el alcance, activos, pausados o en investigación. **Excepción expresa del propietario (2026-12-01): FM1 Manager To USB queda excluido de la implantación y del mantenimiento documental obligatorio hasta nueva orden.** Conservar su código, documentación e historial existentes; no reactivar el proyecto ni dedicarle ciclos de revisión o normalización. No es un módulo nuevo, una automatización, una capa de coordinación ni un encargo de corregir errores de producto. Cada responsable mantiene la documentación de su propio alcance, independientemente de AUTO-RESOLVED. Esta directiva no incorpora AUTO-RESOLVED a nodos no autorizados, no amplía permisos, no cambia frecuencias, no reactiva proyectos ni autoriza publicaciones o pruebas físicas.
 
 La portada de main es el punto de descubrimiento; los documentos técnicos y registros de ejecución pertenecen a la rama y directorio del módulo. Leer AGENTS.md, PROJECTS.json y las instrucciones locales. Para la base de conocimiento rige además CONTRACT v2 y MODULE-RESPONSIBILITIES.md de docs/fm1-practice.
 
@@ -75,7 +75,7 @@ En investigación registrar URL, autor, revisión, fecha, afirmación, tipo de e
 | AUTO-RESOLVED | misma base central / AUTO-RESOLVED.md | Guion versionado, pruebas y adopción individual; protocolo, no un nodo ni nuevo permiso. |
 | Agenda / Dashboard | fm1-dashboard-status / dashboard/ y entrada de implementación que se compruebe | GUI, topología, esquema de estado, cambios y pruebas de rendimiento; observador, no ejecutor. |
 | FM1 WIFI | fm1-wifi-connectivity-20261129 / lote documentado PR #40; base central | Investigación no invasiva, evidencias por SDK/protocolo, hipótesis, límites y pruebas no realizadas; no reactivar. |
-| FM1 Manager | feat/android-fm1-manager-to-usb / android/ | Gestión Android, flujo USB, requisitos, artefactos, versiones, seguridad y limitaciones. |
+| FM1 Manager | feat/android-fm1-manager-to-usb / android/ | **Excluido por orden del propietario.** Gestor histórico de catálogo y preparación microSD desde Android; conservar referencias existentes, sin mantenimiento obligatorio. |
 | FM1 Zero W | zero-w-android / zero-w-android/ | Imagen/APK, preparación SD, AP, primer arranque, diagnóstico y validación física. |
 | FM1 Multiboot OS | feat/fm1-autonomous-flash-multiboot-5x2r / README.md | Fases de ingeniería, requisitos, evidencia de RAM/USB, riesgos, pruebas y límites de hardware. |
 
@@ -83,7 +83,7 @@ Radar y Knowledge son dos funciones de FM1 Knowledge Radar; comparten tarea prog
 
 ## 6. Implantación y mantenimiento
 
-Cada nodo registra una referencia local a la directiva y mantiene los documentos mínimos adaptados a su función. El responsable verifica cambios y evidencias en el ciclo habitual, incluso si hay un bloqueo de desarrollo. Los nodos pausados mantienen documentación existente; no se reanudan para aplicar esta regla. No crear tareas programadas adicionales.
+Cada nodo incluido en el alcance registra una referencia local a la directiva y mantiene los documentos mínimos adaptados a su función. El responsable verifica cambios y evidencias en el ciclo habitual, incluso si hay un bloqueo de desarrollo. Los nodos pausados mantienen documentación existente; no se reanudan para aplicar esta regla. No crear tareas programadas adicionales.
 
 Separar los estados de implantación:
 - **Directiva vigente**: regla común aprobada y accesible desde AGENTS.md.
@@ -110,7 +110,7 @@ La base central conserva la memoria verificable del ecosistema; esta directiva m
 - Cada módulo conserva autoridad sobre sus documentos, cambios y resultados. No necesita aprobación de otro agente para mantenimiento propio autorizado.
 - La base central conserva aportaciones conforme al contrato y los enlaces a fuentes canónicas; no es una segunda copia de todos los repositorios.
 - Radar busca fuentes, Knowledge contrasta y clasifica; CHOA verifica calidad, coherencia, destinos, duplicidades y referencias disponibles; CHOCOR coordina únicamente dependencias reales y las deriva al responsable. Los workflows deterministas conservan su alcance actual; no se presume que comprueban automáticamente toda la documentación externa.
-- La tarea existente de mejora transversal revisa documentación en sus ciclos ordinarios, sin sustituir el desarrollo de los módulos. Un cierre de fase no cancela esta función permanente. Revisar cobertura por nodos de forma incremental, priorizar hallazgos reales, informar cambios y bloqueos y evitar reescritura sin novedades.
+- La tarea existente de mejora transversal revisa documentación de los nodos incluidos (excepto Manager) en sus ciclos ordinarios, sin sustituir el desarrollo de los módulos. Un cierre de fase no cancela esta función permanente. Revisar cobertura por nodos de forma incremental, priorizar hallazgos reales, informar cambios y bloqueos y evitar reescritura sin novedades.
 - Agenda sigue siendo observador. WIFI, Agenda y cualquier otro nodo pausado conservan su estado; se puede revisar su documentación ya publicada desde una tarea autorizada sin reactivar su ejecución. No modificar estado operativo, hardware, firmware, permisos, frecuencia o alcance de AUTO-RESOLVED.
 
 ### Evidencia de mantenimiento
