@@ -60,3 +60,6 @@ El [guion maestro](AUTO-RESOLVED.md) documenta las órdenes selectivas, los acus
 
 ## Estándar documental obligatorio
 Aplicar [instrucciones locales](AGENTS.md) y [FM1 DOCUMENTATION STANDARD v1.0](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/FM1-DOCUMENTATION-STANDARD.md). Cada función conserva documentación e historial propios; registrar errores de producto sin repararlos como condición de normalización.
+
+## Mantenimiento continuo — corazón documental
+La base central es la memoria verificable del ecosistema. [FM1 DOCUMENTATION STANDARD v1.0](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/FM1-DOCUMENTATION-STANDARD.md) establece un ciclo permanente de recuperación, detección, mantenimiento, aportación de conocimiento, comprobación y registro. No termina con la documentación inicial de los nodos. Consultar el [procedimiento local](DOCUMENTATION-MAINTENANCE.md) y [AGENTS.md](AGENTS.md). Conservar fuentes canónicas, lotes y evidencias; no duplicar manuales, logs o índices. Los responsables mantienen su documentación; CHOA audita y CHOCOR coordina dependencias. Se utilizan los ciclos existentes, no un nuevo ejecutor; no se reanudan proyectos pausados.
