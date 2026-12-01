@@ -22,3 +22,8 @@ Radar y Knowledge son dos funciones del mismo módulo Knowledge Radar; comparten
 Cada responsable mantiene README o sección equivalente, cambios, instrucciones, límites, roadmap, errores conocidos, pruebas e historial de ciclos. En módulos sin compilación registrar ejecución real con fecha UTC, revisión, entradas/salidas, referencias, PASS/FAIL/SKIPPED/NO ACREDITADO, errores y alternativas. No crear versiones ni informes ficticios. El trabajo inicial detallado se revisa por módulo, sin confundir esta adopción normativa con auditoría integral de cada manual.
 
 No crear otra automatización, activar nodos pausados ni publicar datos privados.
+
+## Ciclo permanente de conservación del conocimiento
+Aplicar la sección 7 del [estándar común](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/FM1-DOCUMENTATION-STANDARD.md) en cada ejecución autorizada. Recuperar revisión y evidencia; detectar novedades, contradicciones, lagunas, referencias obsoletas y duplicados; mantener documentos propios; aportar conocimiento reutilizable por CONTRACT v2; comprobar y registrar en el informe habitual. Si no hay cambio, no-op justificado sin reescritura. Una fase terminada no cancela mantenimiento. No esperar una orden externa para una actuación documental propia autorizada.
+
+Radar y Knowledge conservan evidencias diferenciadas; CHOA registra hallazgos de calidad con revisión y referencia; CHOCOR deriva dependencias reales a su propietario; la base central conserva lotes inmutables, fuentes y punteros canónicos. No ampliar esquema, destinos, permisos ni convertir cada log en un lote. No simular eventos, no reactivar WIFI o Agenda. Usar la tarea transversal existente para revisión incremental; no crear otra tarea. [Procedimiento local](DOCUMENTATION-MAINTENANCE.md).

@@ -71,3 +71,6 @@ Las conexiones continuas representan el flujo de conocimiento definido por la ar
 3. ANALIZER es el dueño de la evaluación de compatibilidad; SCREEN es consumidor. No se mantiene un proyecto/servicio independiente de Compatibilidad SCREEN/ANALIZER.
 4. CHOA audita cada lote; CHOCOR coordina las solicitudes y dependencias con los módulos pertinentes.
 5. Estado actual de roles declarados: documentados por esta propuesta. La ejecución de CI comprueba estructura/rutas; no certifica por sí sola uso en APK ni pruebas físicas.
+
+## Mantenimiento documental permanente
+[FM1 DOCUMENTATION STANDARD v1.0](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/FM1-DOCUMENTATION-STANDARD.md) es una directiva transversal, no un nuevo nodo. La base central conserva conocimiento y referencias canónicas; cada módulo conserva su documentación técnica. Radar y Knowledge aportan fuentes y contraste, CHOA audita y CHOCOR coordina hallazgos con dependencias reales. La mejora transversal existente verifica el mantenimiento de forma incremental y no termina por cerrar la implantación inicial. No cambia la topología, autoridad, horarios o pausas. [Procedimiento](DOCUMENTATION-MAINTENANCE.md).
