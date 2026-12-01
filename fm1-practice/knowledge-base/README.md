@@ -57,3 +57,13 @@ La auditoría lee las referencias Git fijadas en `project-registry.json`. El wor
 ## PROTOCOLO AUTO-RESOLVED
 
 El [guion maestro](AUTO-RESOLVED.md) documenta las órdenes selectivas, los acuses de cada nodo y la lectura de la telemetría verificada.
+
+## Base de Conocimiento Central — documentación y operación
+
+Este directorio es la fuente persistente de conocimiento compartido del ecosistema FM1, no una base de datos almacenada en un hilo de conversación. Los consumidores consultan primero los lotes e índices y solicitan al responsable únicamente la información que falta. No tiene una automatización propia ni integra aplicaciones por sí solo.
+
+- [Manual de operación y mantenimiento](MAINTENANCE.md): funciones, requisitos, ejecución, historial de cambios, roadmap, errores conocidos, registro de ciclos, huellas y criterios de aceptación.
+- [FM1 DOCUMENTATION STANDARD v1.0](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/FM1-DOCUMENTATION-STANDARD.md): directiva obligatoria; aplicación local sin cambios de permisos, datos ni programación.
+- [FM1 Knowledge Synchronizer](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/workflows/fm1-practice-knowledge.yml): ejecuciones e índices versionados; comprobar SHA y run antes de reutilizar un artefacto.
+
+Estado: infraestructura documental y workflow existentes; cumplimiento efectivo de todos los consumidores e integración física no acreditados por esta revisión. La documentación se actualiza por PR sin corregir fallos de producto ajenos.
