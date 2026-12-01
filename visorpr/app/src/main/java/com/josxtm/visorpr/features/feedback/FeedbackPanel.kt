@@ -92,10 +92,8 @@ fun FeedbackOverlay(
     val scope = rememberCoroutineScope()
     val draftId = state.draft?.id
     var editor by remember(draftId) { mutableStateOf(TextFieldValue(state.draft?.text.orEmpty(),TextRange(state.draft?.text?.length ?: 0))) }
-    LaunchedEffect(state.draft?.text) {
-        val text = state.draft?.text.orEmpty()
-        if (editor.text != text) editor = TextFieldValue(text,TextRange(text.length))
-    }
+    // Seed on draft change only. Typing and dictation update editor synchronously.
+    // Reapplying earlier text from a composition can discard newer IME characters.
     val onFinal by rememberUpdatedState<(String) -> Unit> { spoken ->
         if (visible && !minimized && draftId != null) {
             val result = insertDictation(editor.text,editor.selection.start,editor.selection.end,spoken)
