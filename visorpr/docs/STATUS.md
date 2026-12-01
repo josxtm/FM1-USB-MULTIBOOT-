@@ -1,0 +1,5 @@
+# VisorPR — estado inicial 2026-12-01
+
+Guion y plan aprobados. Orden de inicio recibida. Rama de producto creada desde main, documentación publicada. F0: contrato AUTO-RESOLVED y topología recuperados; aceptación de GUI bloqueada por falta de fuente exacta (GUI-BASELINE.md). F1: infraestructura Kotlin/Compose y dos componentes de dominio (normalización de estados por evidencia y acotación geométrica); nueve pruebas unitarias escritas, pendientes de ejecución CI al registrar este documento. Pantalla de entrada solo para infraestructura, no GUI aprobada. Sin autenticación, caché, red ni feedback conectado. Sin APK, sin prueba física.
+
+Toolchain propuesto basado en FM1 ANALIZER: JDK17, Gradle 8.13, AGP 8.11.1, Kotlin 2.1.21, SDK35, Compose BOM 2025.06.01; minSdk26 propuesto; CI verificará compatibilidad. Gradle wrapper no incorporado aún, usar distribución fijada en CI. Entorno local dispone de Java/Kotlin, no SDK Android ni Gradle detectados. No publicar información privada ni alterar otros nodos. Próximo: validar CI rápido, recuperar baseline original, completar navegación/caché y ventana de Feedback.
