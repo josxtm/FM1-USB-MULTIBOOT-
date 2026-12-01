@@ -1,5 +1,13 @@
-# Base de conocimiento FM1 PRACTICE
+# Base de conocimiento central — MWAVE-FM1
 Rama de trabajo existente: `docs/fm1-practice`. No modificar main, firmware, bootloader, SCREEN ni ANALYZER. El repositorio es público: solo textos propios, enlaces públicos y código; no subir originales protegidos, datos privados ni credenciales.
+
+## Documentación y estado de referencia
+
+[Arquitectura](ARCHITECTURE.md) · [Operación y validación](OPERATION.md) · [Historial](HISTORY.md) · [Incidencias y prioridades](KNOWN_ISSUES.md) · [Contrato](CONTRACT.md) · [Mantenimiento permanente](DOCUMENTATION-MAINTENANCE.md).
+
+[FM1 Radar](radar/README.md) y [FM1 Knowledge](knowledge/README.md) mantienen sus funciones diferenciadas. La base central conserva datos, procedencia e índices, no sustituye a los consumidores ni al maestro privado.
+
+Última validación consultada (PR #107): 111 pruebas, 0 errores y 2 avisos (REVIEW_REQUIRED), baseline CHOA verificada; artefacto 2.1.129-r1. [Ficha y evidencia](HISTORY.md). No implica auditoría física ni nueva entrega de producto.
 
 ## Punto de intercambio entre hilos
 - `batches/`: aportaciones JSON inmutables, una por investigación. El lote semilla incluye 31 tutoriales condensados, 44 fichas y 15 pistas documentales del módulo 0.3.0.
@@ -28,7 +36,7 @@ python3 fm1-practice/knowledge-base/build.py --out dist --version 0.2.1
 La semilla es una adaptación condensada, no una copia exacta; importar el original permite conservar todos sus campos, sin eliminar la semilla histórica. Ninguna prueba física ni traducción íntegra queda certificada.
 
 ## Integración privada UNICO y catálogo offline
-- `catalogue/latest.json` es la instantánea central; el 29/11 se verificaron 345 entradas Hub y 154 complementarias. El catálogo completo no implica documentación completa. No duplicar consultas del Hub. Cambiar catalogue/request.json una vez al día mediante PR, y dejar que el workflow haga la única consulta.
+- `catalogue/latest.json` es la instantánea central; el 29/11 se verificaron 345 entradas Hub y 154 complementarias; la instantánea del 30/11 contiene 355 Hub y 154 externas según la revisión auditada (no un recuento global deduplicado). El catálogo completo no implica documentación completa. No duplicar consultas del Hub. Cambiar catalogue/request.json una vez al día mediante PR, y dejar que el workflow haga la única consulta.
 - `package_radar.py --out dist --version 1.4.0` genera el HTML/ZIP offline con todas las fichas de la instantánea. Las valoraciones antiguas se etiquetan con su fecha. No descargar firmware.
 - `integrate_unico.py --master /ruta/FM1-PRACTICE-UNICO-vX.zip --index dist/practice-index.json --out dist-private --version X-KB.1` crea ZIP y HTML nuevos. No sobrescribe el archivo maestro. En ZIP modular con varias ediciones UNICO, indicar --entry exacto. Admite el contenedor gzip/base64 `bundle` con registro `names` o navegación dinámica `Object.keys(B.pages)`. En menús dinámicos identifica el manual mediante `links.manual:path(...)` o permite fijarlo con `--manual`. Añade un módulo nuevo con nombre versionado, conserva cualquier módulo anterior aunque se llame `FM1-PRACTICE-KNOWLEDGE-BASE.html` y agrega enlaces de coincidencia exacta por firmware al manual activo. Los tutoriales sin ficha coincidente siguen disponibles en el nuevo módulo. Las prácticas existentes se conservan intactas; no se considera una fusión semántica de cada apartado ni una traducción íntegra. Si ya se incorporó ese índice, no regenerar sin novedades.
 - Prueba sobre copia privada RC2: 31 tutoriales, 28 enlaces exactos por firmware, 3 firmwares accesibles desde módulo, 60 páginas embebidas originales sin cambios, 47 recursos compartidos y 63 archivos embebidos conservados. Prueba Chromium offline de navegación, filtro y retorno superada; no certifica Android ni FM1 físico. El ZIP privado de la versión vigente se genera únicamente donde se dispone del maestro autorizado (tarea de producción), nunca se sube a este repositorio público. Conservar en Biblioteca privada y entregar al usuario solo ZIP versionado.
