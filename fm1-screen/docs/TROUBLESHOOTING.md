@@ -7,7 +7,7 @@
 | Imagen congelada | Registrar tiempo, actividad/reposo, contadores y conexión; distinguir LCD estático normal de ausencia de actualizaciones. | Mantener audio físico; analizar captura y sesiones conocidas, enviar evidencia a ANALIZER si falta compatibilidad. |
 | Control táctil no disponible | Solo visualización, identidad, capacidad de panel, consentimiento vigente. | Dejar pasivo si falta evidencia; no intentar SAVE ni comandos nuevos. |
 | No instala/actualiza | applicationId, versionCode, certificado y SHA-256. | [Instalación](INSTALLATION.md); exportar datos antes de desinstalar. |
-| CI no localiza configuración | Revisar [#90](https://github.com/josxtm/FM1-USB-MULTIBOOT-/issues/90), jerarquía accesible, captura y orientación. | No ocultar la prueba ni declarar causa aún no confirmada. |
+| CI no localiza configuración | Revisar [#90](https://github.com/josxtm/FM1-USB-MULTIBOOT-/issues/90), jerarquía accesible, captura y orientación. | La corrección del español inicial #92 pasó ambos emuladores en-US; conservar la prueba, revisar si reaparece. |
 
 ## Información mínima para una incidencia
 
