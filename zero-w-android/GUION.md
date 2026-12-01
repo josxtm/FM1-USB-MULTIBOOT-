@@ -71,3 +71,11 @@ Al repetir la preparación, conservar los paquetes y archivos existentes. Verifi
 | M-VAVE FM-1 con batería cargada | Seleccionar el modo del bootloader y arrancar el firmware instalado. |
 
 **Montaje.** Powerbank a PWR IN. Puerto USB de la Zero al USB-C del sintetizador. Móvil a la Wi-Fi de la Zero. La carcasa aloja únicamente la placa. [Ficha de la Zero W](https://www.raspberrypi.com/products/raspberry-pi-zero-w/) · [Raspberry Pi OS Lite](https://www.raspberrypi.com/software/operating-systems/)
+
+## FM1 DOCUMENTATION STANDARD v1.0
+
+Directiva obligatoria: [FM1 DOCUMENTATION STANDARD v1.0](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/FM1-DOCUMENTATION-STANDARD.md) (PR #95, main). Cada responsable conserva su ámbito, permisos y estado operativo.
+
+Mantener funciones previstas y realizadas de preparación SD, imagen OS, AP local, web de control y APK Android; distinguir diseño de hardware probado. Registrar versiones de imagen/APK, hashes, particiones, primer arranque, conectividad y errores de inicio/SSID por intento. No grabar tarjetas ni transmitir firmware por esta adopción; conservar restricciones y pausa.
+
+Mantener README o equivalente, características, instalación/operación, arquitectura, cambios, plan, errores, pruebas e historial de compilaciones/ejecuciones. Registrar fecha UTC, revisión/PR/run, versión real, artefacto/hash cuando conste, PASS/FAIL/SKIPPED/NO ACREDITADO, síntoma, evidencia, causa confirmada o hipótesis y seguimiento. Reutilizar documentos existentes. No inventar resultados ni crear versiones por cambios Markdown. Normalización documental y corrección de producto son trabajos independientes: validar enlaces y diff, documentar el fallo sin arreglar PR ajenas, respetar protecciones y continuar otro módulo si queda integración pendiente. No crear automatizaciones, cambiar frecuencias ni activar un proyecto pausado. La adopción de la norma no equivale a auditoría integral de manuales.
