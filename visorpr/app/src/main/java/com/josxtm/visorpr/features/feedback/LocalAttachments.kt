@@ -2,6 +2,8 @@ package com.josxtm.visorpr.features.feedback
 
 import android.content.Context
 import android.net.Uri
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import java.io.File
 import java.io.InputStream
 import java.nio.ByteBuffer
@@ -71,6 +73,9 @@ class LocalAttachments(private val context: Context) {
         require(mime in AttachmentPolicy.mimeTypes)
         val data = context.contentResolver.openInputStream(uri)?.use(AttachmentPolicy::readBounded)
             ?: throw IllegalArgumentException("Archivo no accesible.")
+        return addBytes(id,mime,data)
+    }
+    @Synchronized fun addBytes(id: UUID, mime: String, data: ByteArray): List<LocalAttachment> {
         val ext = AttachmentPolicy.extension(mime,data)
         // Validate JSON syntax on Android, without interpreting it as instructions.
         if (ext == "json") {
@@ -92,6 +97,16 @@ class LocalAttachments(private val context: Context) {
             check(tmp.renameTo(target)) { "No se pudo guardar el archivo." }
         } finally { tmp.delete() }
         return list(id)
+    }
+    @Synchronized fun preview(id: UUID,key: String): Bitmap? {
+        require(keyPattern.matches(key))
+        if (key.substringAfterLast('.') !in setOf("png","jpg","webp")) return null
+        val file = File(dir(id),key)
+        if (!file.isFile || file.length() !in 1..AttachmentPolicy.MAX_FILE) return null
+        val options = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        BitmapFactory.decodeFile(file.path,options)
+        val sample = previewSample(options.outWidth,options.outHeight) ?: return null
+        return BitmapFactory.decodeFile(file.path,BitmapFactory.Options().apply { inSampleSize = sample })
     }
     @Synchronized fun remove(id: UUID,key: String): List<LocalAttachment> {
         require(keyPattern.matches(key))

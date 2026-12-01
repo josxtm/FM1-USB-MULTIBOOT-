@@ -29,9 +29,13 @@ class MainActivity : ComponentActivity() {
                     val attachments by feedback.attachments.collectAsState()
                     val attachmentBusy by feedback.attachmentBusy.collectAsState()
                     val attachmentMessage by feedback.attachmentMessage.collectAsState()
+                    val history by feedback.history.collectAsState()
+                    val historyMessage by feedback.historyMessage.collectAsState()
                     FeedbackOverlay(state, feedback::edit, feedback::retry, feedback::flush,
                         speech, attachments, attachmentBusy, attachmentMessage,
                         feedback::addAttachment, feedback::removeAttachment,
+                        feedback::addCapture, feedback::preview, history, historyMessage,
+                        feedback::refreshHistory, feedback::openDraft, feedback::newDraft,
                         modifier = Modifier.safeDrawingPadding().imePadding()) {
                         var touches by remember { mutableIntStateOf(0) }
                         Column(Modifier.fillMaxSize().padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally,

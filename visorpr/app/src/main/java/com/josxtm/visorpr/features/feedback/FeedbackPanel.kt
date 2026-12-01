@@ -1,6 +1,22 @@
 package com.josxtm.visorpr.features.feedback
 
 import android.Manifest
+import android.graphics.Bitmap
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.rememberGraphicsLayer
+import androidx.compose.ui.graphics.layer.drawLayer
+import androidx.compose.ui.layout.ContentScale
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.launch
+import java.util.UUID
+import com.josxtm.visorpr.core.FeedbackDraft
+import com.josxtm.visorpr.core.NormalizedPosition
+import com.josxtm.visorpr.core.normalizePosition
+import com.josxtm.visorpr.core.restorePosition
 import android.content.pm.PackageManager
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -44,16 +60,31 @@ fun FeedbackOverlay(
     attachmentMessage: String,
     onAttach: (Uri) -> Unit,
     onRemoveAttachment: (String) -> Unit,
+    onCapture: (Bitmap) -> Unit,
+    onPreview: suspend (UUID,String) -> Bitmap?,
+    history: List<FeedbackDraft>,
+    historyMessage: String,
+    onHistory: () -> Unit,
+    onOpenDraft: (UUID) -> Unit,
+    onNewDraft: () -> Unit,
     modifier: Modifier = Modifier,
     content: @Composable () -> Unit
 ) {
     var visible by rememberSaveable { mutableStateOf(false) }
     var minimized by rememberSaveable { mutableStateOf(false) }
     var expanded by rememberSaveable { mutableStateOf(false) }
-    var x by rememberSaveable { mutableStateOf(0f) }
-    var y by rememberSaveable { mutableStateOf(0f) }
-    var panelSize by remember { mutableStateOf(IntSize.Zero) }
     val ctx = LocalContext.current
+    // Scoped to the isolated lab; future hosts provide account/repo/screen keys.
+    val prefs = remember(ctx) { ctx.getSharedPreferences("feedback_panel_lab",0) }
+    var nx by rememberSaveable { mutableStateOf(prefs.getFloat("x",0f).takeIf { it.isFinite() }?.coerceIn(0f,1f) ?: 0f) }
+    var ny by rememberSaveable { mutableStateOf(prefs.getFloat("y",0f).takeIf { it.isFinite() }?.coerceIn(0f,1f) ?: 0f) }
+    var panelSize by remember { mutableStateOf(IntSize.Zero) }
+    var backgroundSize by remember { mutableStateOf(IntSize.Zero) }
+    var historyOpen by rememberSaveable { mutableStateOf(false) }
+    var captureBusy by remember { mutableStateOf(false) }
+    var captureMessage by remember { mutableStateOf("") }
+    val backgroundLayer = rememberGraphicsLayer()
+    val scope = rememberCoroutineScope()
     val draftId = state.draft?.id
     var editor by remember(draftId) { mutableStateOf(TextFieldValue(state.draft?.text.orEmpty(),TextRange(state.draft?.text?.length ?: 0))) }
     LaunchedEffect(state.draft?.text) {
@@ -81,8 +112,14 @@ fun FeedbackOverlay(
         val vw = with(density) { maxWidth.toPx() }
         val vh = with(density) { maxHeight.toPx() }
         val currentSize by rememberUpdatedState(panelSize)
-        val position = clampPosition(Point(x,y), vw,vh,panelSize.width.toFloat(),panelSize.height.toFloat())
-        content()
+        val position = restorePosition(NormalizedPosition(nx,ny),vw,vh,panelSize.width.toFloat(),panelSize.height.toFloat())
+        // Record only the host content. The panel and launch button are siblings,
+        // never drawn into this layer. Lab-only recording; profile before graph use.
+        Box(Modifier.fillMaxSize().onSizeChanged { backgroundSize = it }
+            .drawWithContent {
+                backgroundLayer.record { this@drawWithContent.drawContent() }
+                drawLayer(backgroundLayer)
+            }.background(MaterialTheme.colorScheme.background)) { content() }
         if (!visible) {
             Button(onClick = { visible = true; minimized = false },
                 modifier = Modifier.align(Alignment.BottomEnd).padding(12.dp)) { Text("Feedback") }
@@ -109,14 +146,15 @@ fun FeedbackOverlay(
                                 .semantics { contentDescription = "Arrastrar ventana de Feedback" }
                                 .pointerInput(vw,vh) {
                                     detectDragGestures(
-                                        onDragStart = {
-                                            val p = clampPosition(Point(x,y),vw,vh,currentSize.width.toFloat(),currentSize.height.toFloat())
-                                            x = p.x; y = p.y
-                                        }
+                                        onDragEnd = { prefs.edit().putFloat("x",nx).putFloat("y",ny).apply() },
+                                        onDragCancel = { prefs.edit().putFloat("x",nx).putFloat("y",ny).apply() }
                                     ) { change, amount ->
                                         change.consume()
-                                        val p = clampPosition(Point(x+amount.x,y+amount.y),vw,vh,currentSize.width.toFloat(),currentSize.height.toFloat())
-                                        x = p.x; y = p.y
+                                        val w = currentSize.width.toFloat()
+                                        val h = currentSize.height.toFloat()
+                                        val previous = restorePosition(NormalizedPosition(nx,ny),vw,vh,w,h)
+                                        val next = normalizePosition(Point(previous.x+amount.x,previous.y+amount.y),vw,vh,w,h)
+                                        nx = next.x; ny = next.y
                                     }
                                 },
                             style = MaterialTheme.typography.titleSmall)
@@ -155,13 +193,25 @@ fun FeedbackOverlay(
                             if (state.saveState == DraftSaveState.ERROR) {
                                 TextButton(onClick = onRetry) { Text("Reintentar", color = Color.White) }
                             }
+                            val switchingAllowed = canSwitchDraft(state.saveState,attachmentBusy || captureBusy)
                             Row(verticalAlignment = Alignment.CenterVertically) {
+                                TextButton(enabled = draft != null && !attachmentBusy && !captureBusy && captureSizeAllowed(backgroundSize.width,backgroundSize.height), onClick = {
+                                    speech.cancel()
+                                    captureBusy = true
+                                    captureMessage = ""
+                                    scope.launch {
+                                        try { onCapture(backgroundLayer.toImageBitmap().asAndroidBitmap()) }
+                                        catch (cancel: CancellationException) { throw cancel }
+                                        catch (_: Exception) { captureMessage = "No se pudo capturar el fondo de la app." }
+                                        finally { captureBusy = false }
+                                    }
+                                }) { Text("📷 Captura", color = Color(0xFF62DFB5)) }
                                 TextButton(enabled = draft != null && !speech.finishing, onClick = {
                                     if (speech.listening) speech.stop()
                                     else if (ctx.checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) startVoice()
                                     else permission.launch(Manifest.permission.RECORD_AUDIO)
                                 }) { Text(if (speech.listening) "■ Detener" else "🎙 Voz", color = Color(0xFF62DFB5)) }
-                                TextButton(enabled = draft != null && !attachmentBusy, onClick = {
+                                TextButton(enabled = draft != null && !attachmentBusy && !captureBusy, onClick = {
                                     speech.cancel()
                                     picker.launch(AttachmentPolicy.mimeTypes)
                                 }) { Text("📎 Adjuntar", color = Color(0xFF62DFB5)) }
@@ -169,15 +219,40 @@ fun FeedbackOverlay(
                             if (speech.listening || speech.finishing) Text(if (speech.listening) "Escuchando…" else "Transcribiendo…", color = Color(0xFF62DFB5))
                             if (speech.partial.isNotBlank()) Text(speech.partial, color = Color(0xFFB6C5D3))
                             if (speech.message.isNotBlank()) Text(speech.message, style = MaterialTheme.typography.labelMedium)
-                            if (attachmentBusy) Text("Procesando archivo…")
+                            if (captureBusy || attachmentBusy) Text("Procesando archivo…")
+                            if (captureMessage.isNotBlank()) Text(captureMessage,color=Color(0xFFFFB4AB))
                             if (attachmentMessage.isNotBlank()) Text(attachmentMessage, color = Color(0xFFFFB4AB))
                             attachments.forEachIndexed { index, item ->
-                                Row(verticalAlignment = Alignment.CenterVertically) {
-                                    Text("Adjunto ${index+1} · ${item.mime} · ${item.bytes / 1024} KiB", modifier = Modifier.weight(1f), style = MaterialTheme.typography.labelSmall)
-                                    TextButton(enabled = !attachmentBusy, onClick = { onRemoveAttachment(item.key) }) { Text("Quitar", color = Color.White) }
+                                key(item.key,draftId) {
+                                    val bitmap by produceState<Bitmap?>(null,item.key,draftId) {
+                                        value = if (draftId != null && item.mime.startsWith("image/")) onPreview(draftId,item.key) else null
+                                    }
+                                    Row(verticalAlignment = Alignment.CenterVertically) {
+                                        bitmap?.let { Image(it.asImageBitmap(),"Vista previa de imagen",Modifier.size(52.dp).padding(2.dp),contentScale=ContentScale.Fit) }
+                                        Text("Adjunto ${index+1} · ${item.mime} · ${item.bytes / 1024} KiB", modifier = Modifier.weight(1f), style = MaterialTheme.typography.labelSmall)
+                                        TextButton(enabled = !attachmentBusy && !captureBusy, onClick = { onRemoveAttachment(item.key) }) { Text("Quitar", color = Color.White) }
+                                    }
                                 }
                             }
-                            Text("Captura y envío pendientes. Dictado solo local.", style = MaterialTheme.typography.labelSmall,
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                TextButton(enabled = switchingAllowed,onClick = { speech.cancel(); onNewDraft() }) { Text("Nueva nota",color=Color(0xFF62DFB5)) }
+                                TextButton(enabled = switchingAllowed,onClick = {
+                                    speech.cancel(); historyOpen = !historyOpen
+                                    if(historyOpen) onHistory()
+                                }) { Text(if(historyOpen) "Ocultar historial" else "Historial",color=Color(0xFF62DFB5)) }
+                            }
+                            if(historyOpen) {
+                                Text("Anotaciones guardadas en este dispositivo",style=MaterialTheme.typography.labelMedium)
+                                if(history.isEmpty()) Text("Sin anotaciones.")
+                                history.take(100).forEach { old ->
+                                    TextButton(enabled = switchingAllowed && old.id != draftId,onClick = {
+                                        speech.cancel(); onOpenDraft(old.id); historyOpen = false
+                                    }) { Text((old.text.lineSequence().firstOrNull().orEmpty().take(80).ifBlank { "Sin texto" }) +
+                                        if(old.id == draftId) " · actual" else "",color=Color.White) }
+                                }
+                            }
+                            if(historyMessage.isNotBlank()) Text(historyMessage,color=Color(0xFFFFB4AB))
+                            Text("Envío pendiente. Dictado solo local.", style = MaterialTheme.typography.labelSmall,
                                 color = Color(0xFFB6C5D3))
                         }
                     }

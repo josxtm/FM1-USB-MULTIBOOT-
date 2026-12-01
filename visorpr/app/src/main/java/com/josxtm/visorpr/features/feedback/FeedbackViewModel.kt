@@ -2,6 +2,7 @@ package com.josxtm.visorpr.features.feedback
 
 import android.app.Application
 import android.net.Uri
+import android.graphics.Bitmap
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import androidx.lifecycle.AndroidViewModel
@@ -34,6 +35,57 @@ class FeedbackViewModel(application: Application) : AndroidViewModel(application
     private val _attachmentMessage = MutableStateFlow("")
     val attachmentMessage = _attachmentMessage.asStateFlow()
 
+    private val _history = MutableStateFlow<List<FeedbackDraft>>(emptyList())
+    val history = _history.asStateFlow()
+    private val _historyMessage = MutableStateFlow("")
+    val historyMessage = _historyMessage.asStateFlow()
+
+    fun refreshHistory() {
+        viewModelScope.launch {
+            try {
+                _history.value = dao.list(context.accountId,context.repositoryId).map { it.toDomain() }.sortedByDescending { it.updatedAt }
+                _historyMessage.value = ""
+            } catch (cancel: CancellationException) { throw cancel }
+            catch (_: Exception) { _historyMessage.value = "No se pudo leer el historial local." }
+        }
+    }
+
+    fun openDraft(id: java.util.UUID) = switchDraft {
+        val row = dao.read(id.toString()) ?: error("Draft missing")
+        row.toDomain().also { require(it.context == context) }
+    }
+    fun newDraft() = switchDraft {
+        FeedbackDraft.create(context,"0.1.0-dev").also { check(dao.save(FeedbackDraftRow.from(it))) }
+    }
+    private fun switchDraft(getDraft: suspend () -> FeedbackDraft) {
+        val previous = _state.value
+        if (!canSwitchDraft(previous.saveState, _attachmentBusy.value)) return
+        _state.value = FeedbackEditorState()
+        _historyMessage.value = ""
+        viewModelScope.launch {
+            try {
+                val draft = getDraft()
+                val items = withContext(Dispatchers.IO) { attachmentStore.list(draft.id) }
+                _attachments.value = items
+                _state.value = FeedbackEditorState(draft,DraftSaveState.SAVED_LOCAL)
+                refreshHistory()
+            } catch (cancel: CancellationException) { throw cancel }
+            catch (_: Exception) {
+                _state.value = previous
+                _historyMessage.value = "No se pudo abrir la anotación. Se conserva la anterior."
+            }
+        }
+    }
+    suspend fun preview(id: java.util.UUID,key: String): Bitmap? = withContext(Dispatchers.IO) {
+        try { attachmentStore.preview(id,key) } catch (_: Exception) { null }
+    }
+
+    fun addCapture(bitmap: Bitmap) = changeAttachments { id ->
+        require(captureSizeAllowed(bitmap.width,bitmap.height))
+        val buffer = java.io.ByteArrayOutputStream()
+        check(bitmap.compress(Bitmap.CompressFormat.PNG,100,buffer))
+        attachmentStore.addBytes(id,"image/png",buffer.toByteArray())
+    }
     fun addAttachment(uri: Uri) = changeAttachments { id -> attachmentStore.add(id,uri) }
     fun removeAttachment(key: String) = changeAttachments { id -> attachmentStore.remove(id,key) }
     private fun changeAttachments(action: (java.util.UUID) -> List<LocalAttachment>) {
