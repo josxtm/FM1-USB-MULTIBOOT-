@@ -5,9 +5,9 @@
   "module": "ecosistema",
   "status": "in_progress",
   "stage": "Seguimiento de excepciones",
-  "updated_at": "2026-11-30T18:38:07Z",
-  "last_order_summary": "Contrastar el inventario vigente con los estados publicados y revisar cambios de dependencias.",
-  "summary": "Tras fusionar PR #68, el catálogo compartido pasó CI y el sincronizador falló al validar un ID de evento repetido de Knowledge Radar. PRACTICE RC17 verificó navegación con HTML inyectado sin red; la apertura directa sigue bloqueada. Queda pendiente validar el índice consolidado para PRACTICE y ANALIZER.",
+  "updated_at": "2026-12-01T00:40:46Z",
+  "last_order_summary": "Contrastar estados, verificar efectos de PR y CI y publicar las excepciones de Agenda.",
+  "summary": "AUTO-RESOLVED v1.3 se fusionó mediante PR #86 y su CI superó la verificación de órdenes y paquetes. PRACTICE publicó el acuse documental de SQ-80; queda pendiente su incorporación al maestro privado. ANALIZER integró el importador Python y sigue pendiente de validar la restauración en Android.",
   "evidence": [
     "PROJECTS.json y STATUS.md: inventario vigente y dependencia documentada ANALIZER → SCREEN.",
     "Listado del panel: sin estado propio para screen, multiboot, manager, zero, cho, knowledge, emulator-qa.",
@@ -17,22 +17,23 @@
     "Software: run 46349489815 satisfactorio y artefacto 15345900962 disponible; contenido sin verificar. Auditoría de metadatos 46349495427 satisfactoria.",
     "Software: builds 46345792720 y 46345787154 satisfactorios; ambos jobs emulator omitidos.",
     "Coordinación: WIFI publica pausa por orden del usuario. PR #52 queda como incidencia previa en pausa.",
-    "Estado publicado analyzer: in_progress; 2026-11-30T08:23:45.504Z; blob 94ee8f06cdae983fe4454dd9dcfe53d85c7dc249.",
-    "Estado publicado wifi: waiting; 2026-11-30T04:03:50.558Z; blob 24d9ccf759219c4c7b98ceb2408c72b521f8036d.",
     "Software, pasos de Actions 46345792720: Validate real documentary index y Validate core and Android source satisfactorios; ensamblado de APK y emulador omitidos.",
-    "Estado publicado practice: in_progress; 2026-11-30T17:03:58Z; blob fbc6585498fddfda06429910eb19dec009a6fad3.",
-    "Estado publicado knowledge-radar: in_progress; 2026-11-30T16:28:15Z; blob 25b8b58eedf66adf29f6b02ea2a3eb5ae51bce2e.",
     "GitHub: PR #68 fusionada en 6ea52ef8e9bab798bb67894bf1768a8128e3fe8c.",
     "Software: el catálogo compartido 46462402077 pasó; el sincronizador 46462402081 falló en la verificación AUTO-RESOLVED por ID repetido de Knowledge Radar. La generación de índices y la subida del artefacto pasaron.",
-    "Software declarado por PRACTICE: navegación en Chromium con red desactivada y HTML inyectado a 1366×768 y 390×844; file:// sigue bloqueado. Prueba física pendiente."
+    "Software declarado por PRACTICE: navegación en Chromium con red desactivada y HTML inyectado a 1366×768 y 390×844; file:// sigue bloqueado. Prueba física pendiente.",
+    "Estado publicado practice: in_progress; 2026-11-30T23:09:27Z; blob baeea8b721db72cfd77964f6e33322e67e99fcf3. Recepción documental de SQ-80 mediante PR #84; queda pendiente incorporarlo al maestro privado y validar apertura directa offline en Android.",
+    "Estado publicado knowledge-radar: in_progress; 2026-11-30T23:08:48Z; blob 90d97e69467c9e63089a303435ed4af2e3b46f0e. PR #84 fusionada; PRACTICE ya publicó su acuse para el mismo blob f6507202f60148b0b615e045328e414e30aa8aeb.",
+    "Estado publicado analyzer: in_progress; 2026-12-01T00:16:31Z; blob 230a27db72a2b87660fbf4f8b72f77ce3be6520b. PR #80 fusionada; CI validó importador, índice real y código Android. Ensamblado APK y emulador omitidos; restauración Android pendiente.",
+    "Estado publicado wifi: waiting; 2026-11-30T04:03:50.558Z; blob 24d9ccf759219c4c7b98ceb2408c72b521f8036d. Pausa por orden expresa.",
+    "Código: PR #86 fusionada en a353c49f0f617c2b482a54ecae02a5c3427da917. Software: CI de PR 46536562358 aprobó auditoría y verificación de paquetes AUTO-RESOLVED; 46536562245 validó selección y sintaxis con browser omitido. Índices de CI generados; consumo en producto pendiente.",
+    "Lectura del directorio por GitHub: JSONDecodeError: Expecting value: line 1 column 1 (char 0). Alternativa: lectura por ruta registrada; cuatro blobs válidos y siete rutas con 404. Los siete conservan estado operativo desconocido."
   ],
   "blockers": [
     "PRACTICE: el índice recuperado no aporta identidades nuevas y falta contrastar el índice más reciente y su contenido.",
     "WIFI: pausa por orden del usuario hasta autorización expresa.",
-    "Base central: fallo CI de verificación de eventos AUTO-RESOLVED por ID repetido de Knowledge Radar.",
     "PRACTICE: la política de Chromium bloquea la apertura directa file://."
   ],
-  "next_step": "CHO y Knowledge Radar: localizar el ID repetido en los paquetes observados y confirmar auditoría verde. PRACTICE y ANALIZER: verificar los índices consolidados tras la auditoría. PRACTICE: probar controles y apertura directa offline. ANALIZER: verificar restauración y consumo en SCREEN. WIFI: esperar autorización expresa.",
+  "next_step": "Verificar el índice del sincronizador en la rama integrada antes de dar por cerrada la incidencia histórica. Contrastar incorporación SQ-80 y apertura directa offline cuando PRACTICE publique evidencia. Contrastar restauración Android cuando ANALIZER publique la prueba.",
   "links": [
     {
       "label": "Inventario",
@@ -105,12 +106,40 @@
     {
       "label": "CI del catálogo",
       "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46462402077"
+    },
+    {
+      "label": "AUTO-RESOLVED v1.3",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/86"
+    },
+    {
+      "label": "CI AUTO-RESOLVED",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46536562358"
+    },
+    {
+      "label": "SQ-80",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/84"
+    },
+    {
+      "label": "Recepción PRACTICE",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/fm1-dashboard-status/dashboard/data/status/practice.json"
+    },
+    {
+      "label": "Estado Knowledge Radar",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/fm1-dashboard-status/dashboard/data/status/knowledge-radar.json"
+    },
+    {
+      "label": "Importador ANALIZER",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/80"
+    },
+    {
+      "label": "CI del importador",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46540105903"
     }
   ],
   "progress": {
     "overall_percent": null,
     "quality": "not_applicable",
-    "as_of": "2026-11-30",
+    "as_of": "2026-12-01",
     "basis": "Agenda es una función de supervisión sin hitos de desarrollo.",
     "phases": []
   }
