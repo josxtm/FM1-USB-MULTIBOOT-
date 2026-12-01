@@ -1,14 +1,17 @@
 # Agenda / Dashboard — documentación del módulo
 
-**Revisión documental:** 1.1 · **Revisado:** 2026-12-01 UTC · **Estado:** guía operativa en revisión por PR.  
+**Revisión documental:** 1.2 · **Revisado:** 2026-12-01 UTC · **Estado:** guía operativa integrada (PR #102), mantenimiento permanente.  
 **Directiva:** [FM1 DOCUMENTATION STANDARD v1.0](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/FM1-DOCUMENTATION-STANDARD.md).  
-**Adopción inicial:** [PR #100](https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/100), fusionada el 2026-12-01 a `fm1-dashboard-status`. Esta revisión completa la documentación local; no es una versión nueva de la aplicación.
+**Adopción inicial:** [PR #100](https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/100), fusionada el 2026-12-01 a `fm1-dashboard-status`. La normalización detallada se integró mediante [PR #102](https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/102), fusión `b8e850e0f6bfbc0cbde158efb446a4718413801c`, comprobada en el historial de la rama. Esta revisión es solo documental; no es una versión nueva de la aplicación.
 
 ## 1. Finalidad, estado y límites
 
 Agenda/Dashboard supervisa y presenta estados publicados, horarios declarados, relaciones entre módulos y metadatos de PR. **Es un visor de seguimiento**: no ejecuta las tareas de los módulos, no envía órdenes, no cambia repositorios ni administra sus programaciones.
 
 La última evidencia disponible en la rama es [status/agenda.json](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/fm1-dashboard-status/dashboard/data/status/agenda.json), con `updated_at: 2026-12-01T00:40:46Z` y estado `in_progress`. Ese JSON es una declaración de seguimiento, no una prueba de que Agenda haya ejecutado una tarea en esa fecha. La orden del propietario de mantener pausada Agenda sigue siendo el límite operativo; los datos desactualizados descritos en [incidencias conocidas](#7-incidencias-conocidas) no la reactivan.
+
+### Contraste documental del 01-12-2026
+En la revisión de datos `69d17fb337e5cb83fa1d865604352f4ea8f3e6dd`, el blob de horarios `2e93bfe3dc9ac9e09f32fe5c6d1ae6a434b1b608` mantiene la fecha 29-11 15:03:53 UTC. La consulta de configuración de tareas confirma Agenda deshabilitada (intervalo configurado de 6 horas) y WIFI deshabilitado; el snapshot todavía declara ambos enabled. SCREEN está habilitado en el planificador, pero no figura entre las cinco acciones de esa instantánea. Estos datos amplían AGENDA-DOC-001: el horario publicado no refleja íntegramente el estado efectivo. No se modifican horarios ni datos de seguimiento. El blob de topología `6db7a7ba56d05515296082aa6ed5d05afc328c5c` conserva 16 nodos y 23 conexiones; no equivale al número de nodos renderizados hoy. La evidencia de UI de §5 sigue siendo histórica; no se ha repetido una prueba del sitio ni de móvil físico.
 
 ## 2. Funciones y características
 
@@ -62,6 +65,12 @@ Criterios documentales y de revisión:
 
 ## 6. Historial de cambios y entregas
 
+### 2026-12-01 — mantenimiento documental 1.2
+
+- Confirmada la fusión de PR #102 y su presencia en el historial de la rama. La consulta de workflows por head de esa PR no devolvió ejecuciones: CI NO ACREDITADO, no PASS.
+- Contrastados los blobs de horarios, estado de Agenda y topología con la configuración de tareas consultada. Persiste la divergencia de horarios; no se corrigen datos ni se reactivan tareas.
+- Se conserva el documento canónico único, sin nuevos manuales duplicados. No se verifica nuevamente el despliegue privado, ni se genera una versión de producto.
+
 ### Unreleased — documentación
 
 - **Añadido:** guía funcional, operación, arquitectura, entradas, límites, incidencias, plan de mantenimiento y registro de evidencia para Agenda.
@@ -105,7 +114,7 @@ No se fijan porcentajes ni fechas de entrega: Agenda es seguimiento y no tiene h
 - La página consulta información pública y datos estáticos del repositorio. La API de PR se usa en lectura; no se envían órdenes o escrituras.
 - No guardar credenciales, tokens, datos privados ni contenido de paquetes en estados públicos. La caché de preferencias y PR es local al navegador.
 - La documentación y el visor no autorizan cambiar frecuencias, activar módulos pausados, modificar ramas de producto ni incorporar AUTO-RESOLVED en nodos no autorizados.
-- Actualizar este documento cuando cambie el esquema, fuente, UI, flujo de publicación, prueba relevante o límite de autoridad. Fechar cada registro en UTC y separar evidencia de hipótesis.
+- Aplicar el [mantenimiento permanente de la base central](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/docs/fm1-practice/fm1-practice/knowledge-base/DOCUMENTATION-MAINTENANCE.md) desde las actuaciones autorizadas, aunque Agenda permanezca pausada. Actualizar este documento cuando cambie el esquema, fuente, UI, flujo de publicación, prueba relevante o límite de autoridad; no generar commits por no-op. Fechar cada registro en UTC y separar evidencia de hipótesis.
 - Mantener `dashboard/DOCUMENTATION.md` como fuente operativa canónica; no crear manuales duplicados mientras este documento cubra el alcance.
 
 ## Referencias
