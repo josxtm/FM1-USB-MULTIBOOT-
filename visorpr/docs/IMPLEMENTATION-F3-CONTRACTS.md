@@ -1,0 +1,9 @@
+# F3 — contratos de acceso a repositorios y feedback privado
+
+Base: 40a0367, último CI de código fa18dc7 / 46572507726 satisfactorio. No se repite F2. La referencia Agenda v24 ya recuperada; falta aceptación visual y física.
+
+VP-031: lector de instalaciones GitHub App por /user/installations y /user/installations/{id}/repositories, paginado y con deduplicación por ID, filtros/favoritos y clave de generación para evitar respuestas obsoletas. Fuente: https://docs.github.com/en/rest/apps/installations?apiversion=2022-11-28 . Transporte GET exclusivamente a api.github.com, HTTPS, sin redirects ni endpoints arbitrarios; token inyectado. No se añade permiso INTERNET ni se conecta a UI todavía; falta Device Flow, Keystore, conexión efectiva, caché y prueba de una cuenta real. El listado falla cerrado ante error o resultado parcial.
+
+VP-034: motor de entrega inyectable, verificación previa de repositorio ID/instalación/rama/visibilidad private/escritura, rutas de adjuntos por hash y UUID, manifest al final; lectura posterior, conflicto sin sobrescritura, reconciliación de escritura incierta en siguiente intento. No existe aún transporte de escritura real, serializador definitivo, outbox durable ni credenciales. La consulta del repositorio propuesto josxtm/VisorPR-feedback devuelve 404, que no permite distinguir inexistencia de falta de acceso. Mantener envío deshabilitado. La inspección del destino no elimina carreras externas: el transporte definitivo debe volver a comprobar configuración/privacidad y limitar el permiso de escritura a una instalación dedicada.
+
+10 tests nuevos escritos (4 directorio, 6 entrega). Pruebas exclusivamente con fixtures, no se afirma autenticación o envío. CI del lote nuevo pendiente. No APK, no cambios a Agenda ni otros módulos. Siguiente: verificar CI, alta de GitHub Apps/privacidad por canal autorizado, UI del selector y persistencia de cuenta, empaquetado Alpha cuando corresponda.
