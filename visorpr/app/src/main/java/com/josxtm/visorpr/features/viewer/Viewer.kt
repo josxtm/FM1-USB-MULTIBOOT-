@@ -53,7 +53,8 @@ private fun date(iso: String): String = dateFormat.format(Instant.parse(iso))
 fun Viewer(
     screen: FeedbackScreen, pr: SamplePr, selectedNode: String, positions: RelationPositions,
     navigate: (FeedbackScreen) -> Unit, selectPr: (SamplePr) -> Unit, selectNode: (String) -> Unit,
-    openFeedback: () -> Unit, dark: Boolean, toggleTheme: () -> Unit
+    openFeedback: () -> Unit, dark: Boolean, toggleTheme: () -> Unit,
+    fm1Mode: Boolean, selectFm1Mode: (Boolean) -> Unit, fm1Selection: String?, selectFm1: (String?) -> Unit
 ) {
     val context = LocalContext.current
     var linkError by remember(pr) { mutableStateOf(false) }
@@ -70,7 +71,13 @@ fun Viewer(
             Text("Muestra sin conexión · " + date(OfflineSample.observedAt),
                 style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
             if (screen == FeedbackScreen.RELATIONS) {
-                RelationsView(pr, selectedNode, selectNode, positions)
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    FilterChip(selected = !fm1Mode, onClick = { selectFm1Mode(false) }, label = { Text("PR") })
+                    Spacer(Modifier.width(6.dp))
+                    FilterChip(selected = fm1Mode, onClick = { selectFm1Mode(true) }, label = { Text("FM1 · histórico") })
+                }
+                if (fm1Mode) Fm1RelationsView(fm1Selection, selectFm1, positions)
+                else RelationsView(pr, selectedNode, selectNode, positions)
             } else {
                 Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text("Agenda de PR", style = MaterialTheme.typography.headlineSmall)

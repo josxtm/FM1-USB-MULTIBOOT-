@@ -14,7 +14,8 @@ import kotlinx.coroutines.launch
 class RelationPositions(application: Application) : AndroidViewModel(application) {
     private val dao = LocalDatabase.get(application).positions()
     private val account = "offline-sample"
-    private val view = "relations"
+    private fun view(scope: String) = if (scope == "pr") "relations" else "relations:$scope"
+    private fun key(orientation: String, scope: String) = "$scope:$orientation"
     private val writes = Channel<NodePositionRow>(Channel.UNLIMITED)
     private val layouts = mutableStateMapOf<String, Map<String, NormalizedPosition>>()
     private val warnings = mutableStateMapOf<String, String>()
@@ -27,31 +28,33 @@ class RelationPositions(application: Application) : AndroidViewModel(application
                 } catch (cancel: CancellationException) {
                     throw cancel
                 } catch (_: Exception) {
-                    warnings[row.orientation] = "Una posición solo se ha guardado en esta sesión."
+                    warnings[key(row.orientation, if (row.view == "relations") "pr" else row.view.removePrefix("relations:"))] = "Una posición solo se ha guardado en esta sesión."
                 }
             }
         }
     }
 
-    fun layout(orientation: String) = layouts[orientation]
-    fun warning(orientation: String) = warnings[orientation]
+    fun layout(orientation: String, scope: String = "pr") = layouts[key(orientation,scope)]
+    fun warning(orientation: String, scope: String = "pr") = warnings[key(orientation,scope)]
 
-    suspend fun load(orientation: String) {
-        if (layouts.containsKey(orientation)) return
-        layouts[orientation] = try {
-            dao.read(account, OfflineSample.repository, view, orientation)
+    suspend fun load(orientation: String, scope: String = "pr") {
+        val k = key(orientation,scope)
+        if (layouts.containsKey(k)) return
+        layouts[k] = try {
+            dao.read(account, OfflineSample.repository, view(scope), orientation)
                 .associate { it.nodeId to NormalizedPosition(it.x, it.y) }
         } catch (cancel: CancellationException) {
             throw cancel
         } catch (_: Exception) {
-            warnings[orientation] = "No se pudieron recuperar las posiciones guardadas."
+            warnings[k] = "No se pudieron recuperar las posiciones guardadas."
             emptyMap()
         }
     }
 
-    fun move(orientation: String, node: String, point: NormalizedPosition) {
-        val current = layouts[orientation] ?: return
-        layouts[orientation] = current + (node to point)
-        writes.trySend(NodePositionRow(account, OfflineSample.repository, view, orientation, node, point.x, point.y))
+    fun move(orientation: String, node: String, point: NormalizedPosition, scope: String = "pr") {
+        val k = key(orientation,scope)
+        val current = layouts[k] ?: return
+        layouts[k] = current + (node to point)
+        writes.trySend(NodePositionRow(account, OfflineSample.repository, view(scope), orientation, node, point.x, point.y))
     }
 }

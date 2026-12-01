@@ -1,0 +1,144 @@
+package com.josxtm.visorpr.features.viewer
+
+import android.content.res.Configuration
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectDragGestures
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.dp
+import com.josxtm.visorpr.adapters.fm1.Fm1ReadResult
+import com.josxtm.visorpr.core.*
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.CancellationException
+import kotlin.math.roundToInt
+
+@Composable
+fun Fm1RelationsView(selection: String?, select: (String?) -> Unit, positions: RelationPositions) {
+    val context = LocalContext.current
+    var error by remember { mutableStateOf(false) }
+    val data by produceState<Fm1ReadResult?>(null,context) {
+        try { value = withContext(Dispatchers.IO) { Fm1HistoricalSource.load(context) } }
+        catch (cancel: CancellationException) { throw cancel }
+        catch (_: Exception) { error = true }
+    }
+    val result = data
+    if(result == null) {
+        Text(if(error) "No se pudo leer el extracto FM1." else "Cargando extracto histórico FM1…")
+        return
+    }
+    val graph = result.graph
+    val orientation = if(LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE) "landscape" else "portrait"
+    LaunchedEffect(orientation) { positions.load(orientation,"fm1") }
+    val saved = positions.layout(orientation,"fm1")
+    val highlighted = remember(graph,selection) { selectedFm1Edges(graph,selection) }
+    val packets = remember(graph) { graph.events.map { it.packetId }.distinct().sorted() }
+    var choosePacket by remember { mutableStateOf(false) }
+    val colors = MaterialTheme.colorScheme
+    Column(Modifier.fillMaxSize(),verticalArrangement=Arrangement.spacedBy(4.dp)) {
+        Text("FM1 · Topología histórica",style=MaterialTheme.typography.titleLarge)
+        Text("Sin conexión · 01/12/2026 04:14 UTC · ${graph.nodes.size} nodos / ${graph.edges.size} aristas declaradas",style=MaterialTheme.typography.labelSmall)
+        Row(verticalAlignment=Alignment.CenterVertically) {
+            Box {
+                TextButton(onClick={choosePacket=true}) { Text("Paquetes registrados (${packets.size})") }
+                DropdownMenu(expanded=choosePacket,onDismissRequest={choosePacket=false}) {
+                    packets.forEach { id ->
+                        DropdownMenuItem(text={Text(id,maxLines=2,overflow=TextOverflow.Ellipsis)},onClick={
+                            select("packet:$id"); choosePacket=false
+                        })
+                    }
+                }
+            }
+            TextButton(onClick={select(null)}) { Text("Limpiar selección") }
+        }
+        if(saved == null) { Text("Recuperando posiciones…"); return@Column }
+        val shape = RoundedCornerShape(14.dp)
+        BoxWithConstraints(Modifier.weight(1f).fillMaxWidth().clip(shape).background(colors.surfaceVariant)
+            .border(1.dp,colors.outline,shape).padding(6.dp)) {
+            val density=LocalDensity.current
+            val width=with(density){maxWidth.toPx()}
+            val height=with(density){maxHeight.toPx()}
+            val nw=with(density){108.dp.toPx()}
+            val nh=with(density){44.dp.toPx()}
+            val gap=with(density){10.dp.toPx()}
+            val grid=remember(graph,width,height,nw,nh,gap) { graphGrid(graph.nodes.map { it.id },width,height,nw,nh,gap) }
+            if(grid == null) {
+                Column(Modifier.verticalScroll(rememberScrollState())) {
+                    Text("Área reducida · lista de nodos",style=MaterialTheme.typography.labelSmall)
+                    graph.nodes.forEach { n ->
+                        Text(n.label,Modifier.fillMaxWidth().clickable { select("node:${n.id}") }.padding(9.dp),
+                            color=if(selection=="node:${n.id}") colors.primary else colors.onSurface)
+                    }
+                }
+            } else {
+                val dragging=remember(orientation,width,height){mutableStateMapOf<String,NormalizedPosition>()}
+                fun rect(id:String):NodeRect {
+                    val point=restorePosition(dragging[id] ?: saved[id] ?: grid.positions.getValue(id),width,height,nw,nh)
+                    return NodeRect(point.x,point.y,nw,nh)
+                }
+                Canvas(Modifier.fillMaxSize()) {
+                    for(edge in graph.edges) {
+                        val src=rect(edge.source); val dst=rect(edge.target)
+                        val a=edgeAnchor(src,dst.center); val b=edgeAnchor(dst,src.center)
+                        val active=edge.id in highlighted
+                        drawLine(if(active) colors.primary else colors.outline.copy(alpha=.65f),Offset(a.x,a.y),Offset(b.x,b.y),
+                            (if(active) 3.dp else 1.dp).toPx())
+                    }
+                }
+                graph.nodes.forEach { n ->
+                    val active=selection=="node:${n.id}" || graph.edges.any { it.id in highlighted && (it.source==n.id || it.target==n.id) }
+                    val nodeShape=RoundedCornerShape(10.dp)
+                    val currentRect by rememberUpdatedState({rect(n.id)})
+                    Box(Modifier.offset { val r=rect(n.id); IntOffset(r.left.roundToInt(),r.top.roundToInt()) }
+                        .size(108.dp,44.dp).clip(nodeShape).background(if(active) colors.primaryContainer else colors.surface)
+                        .border(if(active) 2.dp else 1.dp,if(active) colors.primary else colors.outline,nodeShape)
+                        .semantics { contentDescription="Nodo FM1 ${n.id}" }
+                        .clickable(role=Role.Button){select("node:${n.id}")}
+                        .pointerInput(n.id,width,height,orientation) {
+                            detectDragGestures(onDragEnd={dragging.remove(n.id)?.let { positions.move(orientation,n.id,it,"fm1") }},
+                                onDragCancel={dragging.remove(n.id)}) { change,delta ->
+                                change.consume()
+                                val r=currentRect()
+                                dragging[n.id]=normalizePosition(Point(r.left+delta.x,r.top+delta.y),width,height,nw,nh)
+                            }
+                        },contentAlignment=Alignment.Center) {
+                        Text(n.label,style=MaterialTheme.typography.labelMedium,maxLines=1,overflow=TextOverflow.Ellipsis)
+                    }
+                }
+            }
+        }
+        val history = remember(graph,selection) {
+            if(selection?.startsWith("packet:")==true) graph.packetHistory(selection.removePrefix("packet:")) else emptyList()
+        }
+        Column(Modifier.heightIn(max=120.dp).verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(3.dp)) {
+            if(selection?.startsWith("packet:")==true) {
+                Text("Recorrido observado · ${highlighted.size} aristas",color=colors.primary,style=MaterialTheme.typography.labelLarge)
+                history.forEach { event -> Text("${event.at} · ${event.state} · ${event.edgeId}",style=MaterialTheme.typography.labelSmall) }
+            } else if(selection?.startsWith("node:")==true) {
+                Text("Nodo ${selection.removePrefix("node:")} · ${highlighted.size} relaciones declaradas",color=colors.primary)
+            } else Text("Selecciona un nodo o paquete. No hay animación de tráfico en directo.",style=MaterialTheme.typography.labelSmall)
+            Text("Fuente: ${graph.revision.take(12)} · mapa ${result.declaredTopologyStatus}",style=MaterialTheme.typography.labelSmall)
+            positions.warning(orientation,"fm1")?.let { Text(it,color=colors.error) }
+        }
+    }
+}

@@ -42,3 +42,6 @@ El usuario solicita realizar varias fases cuando sea compatible para agilizar. S
 
 ## Lote agrupado B/C — F3/F4/F5
 CI anterior [46573790107](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46573790107) SUCCESS, job 142391105741 verificado en logs; compilación, tests y lint correctos. Nuevo lote: lector FM1 sobre extractos históricos de seis documentos públicos fijados por commit, manifiesto Feedback con consentimiento y outbox local inmutable, 11 pruebas nuevas escritas. Ver IMPLEMENTATION-GROUPED-B-C.md. Sin conexión real, sin envío, sin APK; CI nuevo pendiente. GUI v24 recuperada pero aceptación física pendiente. Se registra la orden abreviada del usuario en AGENTS.md.
+
+## Lote agrupado — integración FM1 y robustez
+CI anterior [46574646658](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46574646658) SUCCESS, job 142393978619, Gradle 2m43s; compilación, tests y lint correctos. Nuevo modo FM1 histórico integrado en Relaciones, selección de nodos/paquetes, recorrido observado, posiciones por modo y orientación, alternativa de lista en viewport reducido; outbox impide reencolar nota con recibo. Cuatro pruebas nuevas escritas, CI pendiente. Ver IMPLEMENTATION-FM1-VIEW.md. Sin conexión real, sin envío, sin APK ni cambios fuera de VisorPR.

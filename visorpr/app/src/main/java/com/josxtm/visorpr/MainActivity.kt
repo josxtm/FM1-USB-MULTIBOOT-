@@ -33,8 +33,11 @@ class MainActivity : ComponentActivity() {
                 } ?: OfflineSample.pulls.first()) }
                 var node by remember(pr) { mutableStateOf(prefs.getString("node-${pr.number}", null)
                     ?.takeIf { id -> id == pr.headId || id == pr.baseId } ?: pr.prId) }
+                var fm1Mode by remember { mutableStateOf(prefs.getBoolean("fm1-mode",false)) }
+                var fm1Selection by remember { mutableStateOf(prefs.getString("fm1-selection",null)) }
                 val current = FeedbackContext("local-lab", "visorpr-lab", screen,
-                    if (screen == FeedbackScreen.RELATIONS) "PR #${pr.number} / $node" else "PR #${pr.number}")
+                    if (screen == FeedbackScreen.RELATIONS && fm1Mode) "FM1 histórico / ${fm1Selection ?: "topología"}"
+                    else if (screen == FeedbackScreen.RELATIONS) "PR #${pr.number} / $node" else "PR #${pr.number}")
                 val state by feedback.state.collectAsState()
                 val attachments by feedback.attachments.collectAsState()
                 val attachmentBusy by feedback.attachmentBusy.collectAsState()
@@ -60,6 +63,12 @@ class MainActivity : ComponentActivity() {
                         }, openFeedback = openFeedback, dark = dark, toggleTheme = {
                             dark = !dark
                             prefs.edit().putBoolean("dark", dark).apply()
+                        }, fm1Mode = fm1Mode, selectFm1Mode = {
+                            fm1Mode = it
+                            prefs.edit().putBoolean("fm1-mode",it).apply()
+                        }, fm1Selection = fm1Selection, selectFm1 = {
+                            fm1Selection = it
+                            prefs.edit().putString("fm1-selection",it).apply()
                         })
                     }
                 }

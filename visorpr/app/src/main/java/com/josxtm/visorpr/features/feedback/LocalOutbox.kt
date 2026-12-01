@@ -12,6 +12,13 @@ class LocalOutbox(private val root: File) {
     private fun file(id: UUID) = File(root,"$id.pending")
     @Synchronized fun stage(bundle: FeedbackBundle) {
         check(root.isDirectory || root.mkdirs())
+        val receipt = File(root,"${bundle.id}.receipt")
+        if (receipt.exists()) {
+            val lines = receipt.readLines()
+            check(lines.size == 3 && lines[0] == bundle.id.toString() && lines[1] == bundle.manifest.hash &&
+                lines[2].matches(Regex("[0-9a-f]{40,64}"))) { "Previously acknowledged note differs" }
+            return
+        }
         val target = file(bundle.id)
         if(target.exists()) {
             val existing = read(bundle.id) ?: error("Pending bundle missing")

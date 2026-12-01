@@ -50,6 +50,14 @@ class ManifestAndOutboxTest {
         assertTrue(runCatching { store.acknowledge(DeliveryReceipt(draft.id,"a".repeat(40),"b".repeat(64))) }.isFailure)
         assertEquals(listOf(draft.id),store.pending())
     }
+    @Test fun acknowledgedBundleCannotBeRestaged() {
+        val store = LocalOutbox(folder.newFolder())
+        store.stage(bundle())
+        store.acknowledge(DeliveryReceipt(draft.id,"a".repeat(40),bundle().manifest.hash))
+        store.stage(bundle())
+        assertTrue(store.pending().isEmpty())
+        assertTrue(runCatching { store.stage(bundle(draft.edit("changed",now))) }.isFailure)
+    }
     @Test fun verifiedReceiptClearsPendingAndPersistsEvidence() {
         val root = folder.newFolder()
         val store = LocalOutbox(root)
