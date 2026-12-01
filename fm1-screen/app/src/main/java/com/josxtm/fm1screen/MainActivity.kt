@@ -3,6 +3,8 @@ package com.josxtm.fm1screen
 
 import android.Manifest
 import android.content.ClipData
+import android.content.Context
+import android.content.res.Configuration
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Bitmap
@@ -90,11 +92,21 @@ import java.io.File
 import java.io.InputStream
 import java.io.OutputStream
 import java.time.Instant
+import java.util.Locale
 import java.util.concurrent.Executors
 
 data class MidiLogEntry(val category: MidiCategory, val line: String)
 
 class MainActivity : ComponentActivity(), TransportListener {
+    override fun attachBaseContext(newBase: Context) {
+        // Until the 032 language selector is complete, preserve the approved
+        // Spanish default even on a device with a different system language.
+        // Override only the Activity's resource locale, not the global Locale
+        // or the remaining configuration (orientation, density, font scale).
+        val localized = Configuration().apply { setLocale(Locale.forLanguageTag("es")) }
+        super.attachBaseContext(newBase.createConfigurationContext(localized))
+    }
+
     internal val compatibility by lazy { CompatibilityStore(this, "SCREEN") }
     private val prefs by lazy { getSharedPreferences("preferences", MODE_PRIVATE) }
     private val main = Handler(Looper.getMainLooper())

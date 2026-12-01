@@ -427,7 +427,15 @@ def verify(apk, out, device, build, original=None):
     landscape = portrait[::-1]
     launch(apk, portrait, density, 0 if device == "phone" else 1, demo=True)
     rotate(1, landscape)
-    node(GEAR)
+    # The approved default is Spanish, independent of the emulator's locale.
+    # Do not accept the English alias or skip the actual UI check.
+    system_locale = adb("shell", "getprop", "persist.sys.locale").strip()
+    if not system_locale:
+        system_locale = adb("shell", "getprop", "ro.product.locale").strip()
+    print(f"{device}: system locale={system_locale!r}; expecting Spanish settings accessibility label", flush=True)
+    gear = node(GEAR)
+    assert gear.get("content-desc") == GEAR, "Settings gear accessibility label is not Spanish"
+    assert find(hierarchy(), "Open settings") is None, "Unexpected English settings label"
     if device == "tablet":
         test_media(out)
     tap(GEAR)
