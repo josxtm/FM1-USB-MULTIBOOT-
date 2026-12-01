@@ -36,3 +36,6 @@ Dos pruebas de interfaz en Robolectric (API 35, configuración apaisada 1100 × 
 
 ## F3 — preparación de acceso y entrega privada
 Se releyó el cierre del lote anterior (57 pruebas registradas) y se comprobó directamente el job 142386834613 del CI 46572507726, SUCCESS, compilación/tests/lint, 2m28s Gradle. Se añade directorio paginado de instalaciones GitHub App y motor privado de entrega verificable, ambos desacoplados de la UI, con 10 tests nuevos escritos. Ver IMPLEMENTATION-F3-CONTRACTS.md. Consulta del destino privado propuesto: 404; sin autenticación, envío efectivo ni APK. No se cambia el baseline ni los visores existentes. CI nuevo pendiente de comprobar.
+
+## Directiva de ejecución agrupada
+El usuario solicita realizar varias fases cuando sea compatible para agilizar. Se documenta en AGENTS.md y LOTES-DESARROLLO.md, manteniendo las puertas de validación. CI [46573790107](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46573790107) observado in_progress, por lo que este cambio exclusivamente documental no incorpora código ni fuerza una nueva ejecución. No APK ni cambios a otros módulos.
