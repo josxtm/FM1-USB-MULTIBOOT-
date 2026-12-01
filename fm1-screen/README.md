@@ -1,31 +1,63 @@
-# FM1 SCREEN v1.0 · compilación 027
+# FM1 SCREEN !!
 
-Visor Android para el sintetizador físico M-VAVE FM-1. El FM-1 ejecuta el firmware y produce el sonido. La tablet recibe la pantalla de los firmwares que ofrecen mirroring.
+**Visor, control autorizado y diagnóstico Android para M-VAVE FM-1.**
 
-1. Enciende el FM-1 normalmente y conéctalo con un cable USB-C de datos.
-2. Abre FM1 SCREEN. Toca el engranaje superior derecho y revisa **Conexión**. Si aparecen varios puertos, selecciona el del FM-1.
-3. En **Conexión › Conexión avanzada**, activa **Solicitar duplicación**. Empieza con **Auto**.
-4. Desliza el fondo o pulsa los puntos inferiores para cambiar de vista. Un doble toque sobre la pantalla abre o cierra el modo inmersivo.
-5. Para un protocolo con panel compatible, desactiva **Solo visualización** si quieres usar los controles táctiles.
+Android 10+ (API 29) · Kotlin/JVM + Jetpack Compose · GNU GPL v3 · Funcionamiento local sin Internet para el visor.
 
-**Vista** reúne modos y capturas. **Vista avanzada** contiene escalado, energía y rendimiento. **Colores** ofrece muestras de todos los temas y edita los 15 roles desde **CUSTOM**. **Avanzado › Diagnóstico** muestra la sesión, las métricas y la exportación.
+El sintetizador ejecuta el firmware y genera el audio. SCREEN recibe y representa el LCD de 240 × 240 de las ediciones compatibles; no emula ni programa el FM-1.
 
-La app funciona sin Internet desde Android 10. Guarda las preferencias, los perfiles y los temas en almacenamiento privado.
+[Instalación](docs/INSTALLATION.md) · [Manual de usuario](docs/USER_GUIDE.md) · [Compatibilidad](FIRMWARE-COMPATIBILITY.md) · [Cambios](CHANGELOG.md) · [Errores conocidos](KNOWN_ISSUES.md) · [Compilaciones](docs/builds/README.md)
 
-- [GUI RemoteFM1](docs/GUI-REMOTE-FM1.md)
-- [Arquitectura](ARCHITECTURE.md)
-- [Informe final 027](docs/INFORME-FINAL-COMP027.md)
-- [Historial de cambios](CHANGELOG.md)
-- [Fase 5 · configuración Android](docs/FASE-5-CONFIGURACION.md)
-- [Fase 4 · rendimiento y latencia](docs/FASE-4-LATENCIA.md)
-- [Protocolos](PROTOCOLS.md)
-- [Fase 3 · diagnóstico y corrección USB MIDI](docs/FASE-3-COMUNICACIONES.md)
-- [Compatibilidad de firmwares](FIRMWARE-COMPATIBILITY.md)
-- [Perfiles JSON](docs/PERFILES-JSON.md)
-- [Temas](docs/TEMAS-PERSONALIZADOS.md)
-- [Seguridad](SECURITY.md)
-- [Pruebas físicas](PHYSICAL-TEST-PLAN.md)
-- [Investigación TFT](docs/INVESTIGACION-TFT.md)
-- [Compilación y descarga](docs/COMPILACION-APK.md)
-- [Licencias](docs/LICENCIAS-Y-ATRIBUCIONES.md)
-- [Estado del desarrollo](docs/ESTADO-DESARROLLO.md)
+## Estado y descargas
+
+| Revisión | Estado acreditado | Evidencia |
+|---|---|---|
+| v1.0 / 031 de referencia, 29-11-2026 | APK, JVM/lint, móvil y tablet correctos; validación física no acreditada para esta compilación | [Ficha 031](docs/builds/031.md) · [Artefacto de referencia](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46205609544/artifacts/15287651931) |
+| v1.0 / 031, revisión de internacionalización posterior | APK generada, CI visual fallido en móvil y tablet. No recomendar como versión validada | [Ficha 031](docs/builds/031.md) · [Incidencia #90](https://github.com/josxtm/FM1-USB-MULTIBOOT-/issues/90) |
+| 032 Multilingual Edition | En desarrollo; versión configurada sigue siendo 31. No hay APK 032 acreditada | [Objetivo](docs/MULTILINGUAL-032.md) · [Plan](ROADMAP.md) |
+
+Instantánea de auditoría documental: 1 de diciembre de 2026, código de referencia [129aa2a](https://github.com/josxtm/FM1-USB-MULTIBOOT-/commit/129aa2a2ee7f60176cedf57517edf5f2949baebd). La descarga de Actions puede caducar; no equivale a una release oficial. Verificar firma y SHA-256 antes de instalar.
+
+## Funcionalidades principales
+
+| Función | Alcance |
+|---|---|
+| LCD y mirroring | RGB565 240 × 240, Big Screen V1/V2 y fm1-base; depende de emisor y versión. |
+| Comunicaciones | USB MIDI y BLE MIDI, selección de puerto y diagnóstico; BLE LCD no universal. |
+| Interfaz | FULL CONTROL, SCREEN + CONTROL y BIG SCREEN, modo inmersivo y zoom. |
+| FM1 LIVE | Modo estático y telemetría dinámica si el protocolo publica estados. |
+| Control remoto | Solo con sesión autorizada y protocolo compatible; SAVE bloqueado. |
+| Rendimiento | Perfiles de latencia, cola y diagnóstico de sesión. |
+| Multimedia | Capturas PNG y grabación MP4 de vídeo; audio sigue en el instrumento. |
+| Personalización | Temas, perfiles JSON, 15 roles de color en la documentación 027+. |
+| Compatibilidad | Historial y datos de ANALIZER; cola local de observaciones explícitas y sincronización opcional. |
+
+## Inicio rápido
+
+1. Instala la APK de referencia siguiendo [instalación y firma](docs/INSTALLATION.md).
+2. Arranca el FM-1 normalmente y conecta USB-C de datos con Android como host.
+3. En **Conexión**, selecciona el puerto. Empieza en **Solo visualización**.
+4. Si el firmware y la identidad lo permiten, habilita **Solicitar duplicación** y usa Auto.
+5. Cambia de vista mediante los gestos o puntos de navegación. Si no aparece imagen, consulta [diagnóstico](docs/TROUBLESHOOTING.md).
+
+## Documentación
+
+| Usuarios | Desarrollo |
+|---|---|
+| [Manual](docs/USER_GUIDE.md) | [Arquitectura](ARCHITECTURE.md) |
+| [Instalación](docs/INSTALLATION.md) | [Compilación y firma](docs/COMPILACION-APK.md) |
+| [Protocolos](PROTOCOLS.md) | [Pruebas](docs/TESTING.md) |
+| [Compatibilidad](FIRMWARE-COMPATIBILITY.md) | [Historial de compilaciones](docs/builds/README.md) |
+| [Diagnóstico](docs/TROUBLESHOOTING.md) | [Hoja de ruta](ROADMAP.md) |
+| [Temas](docs/TEMAS-PERSONALIZADOS.md) y [perfiles](docs/PERFILES-JSON.md) | [AUTO-RESOLVED](docs/AUTO-RESOLVED.md) y [mantenimiento documental](docs/DOCUMENTATION.md) |
+| [Seguridad](SECURITY.md) | [Estado de desarrollo](docs/ESTADO-DESARROLLO.md) |
+
+## Responsabilidad y límites
+
+ANALIZER evalúa compatibilidad por firmware/protocolo; SCREEN consume resultados y verifica su propia visualización. Los perfiles no autorizan transmisiones. No hay flasheo, instalación de firmwares, modificación del bootloader ni hardware. La evidencia de emulador no sustituye pruebas físicas. Consultar [seguridad](SECURITY.md) y [plan físico](PHYSICAL-TEST-PLAN.md).
+
+Rama de producto: `feat/fm1-screen-android` · [PR #25](https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/25) · [Issues](https://github.com/josxtm/FM1-USB-MULTIBOOT-/issues) · [Actions](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/workflows/fm1-screen-android.yml).
+
+## Licencia y créditos
+
+[GNU GPL v3](LICENSE) · [Atribuciones y licencias de componentes](docs/LICENCIAS-Y-ATRIBUCIONES.md). Interfaz basada en RemoteFM1Android; protocolos y fuentes documentados en [PROTOCOLS.md](PROTOCOLS.md).
