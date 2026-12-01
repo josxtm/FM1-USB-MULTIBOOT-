@@ -4,10 +4,10 @@
   "project": "MWAVE-FM1",
   "module": "Integración documental Android",
   "status": "in_progress",
-  "stage": "Importador Python integrado; persistencia Android pendiente",
-  "updated_at": "2026-12-01T06:24:48Z",
-  "last_order_summary": "Verificar CI documental #93 y recuperar NEXT_TASKS y TEST_REPORT.",
-  "summary": "CI de #93 confirmado success; NEXT_TASKS y TEST_REPORT recuperados. Persistencia Android y SQ-80 aún no acreditados.",
+  "stage": "CI importador confirmado; restauración Android pendiente",
+  "updated_at": "2026-12-01T22:47:34.343Z",
+  "last_order_summary": "Verificar fusiones #80/#93 y trabajos CI; actualizar TEST_REPORT.",
+  "summary": "PR #80 y #93 fusionadas; CI del importador y código Android confirmado. Informe de pruebas actualizado; restauración Android, SQ-80 y prueba física no acreditados en este ciclo.",
   "evidence": [
     "Software: CI 46345792720 y 46345787154, build success, emulator skipped",
     "Piloto GOD-TEST-001 cerrado en registro histórico; ejecución manual",
@@ -19,10 +19,13 @@
     "Software: CI 46540105903 success para fa50983d7ba5b9bc70df3240cd40ca703bb5c339",
     "Documentación: AUTO-RESOLVED v1.3 blob cc4caeb5f0ba1cac07149c4fb1ae58b32a7d1d79",
     "Software: CI 46552440598 success para head documental 90410bcc96657d225795c4d5ef0fc8dc0d4952e9",
-    "Documentación: NEXT_TASKS blob 8cb32239fa440a11e1b8fc0604e0c18a2f034602; TEST_REPORT blob 17d3456e160bb04138540932ba8043a9396bec1c"
+    "Documentación: NEXT_TASKS blob 8cb32239fa440a11e1b8fc0604e0c18a2f034602; TEST_REPORT blob 17d3456e160bb04138540932ba8043a9396bec1c",
+    "Documentación: PR #93 fusionada e4ac095f3bc0e0bddc98e3776ec355b1378bbde2",
+    "Software: jobs 46540105903 y 46540521543 verificados, APK/emulador SKIPPED",
+    "Documentación: TEST_REPORT commit e6672ac6e866d87bda7422dad9b290ee805c0b3b"
   ],
   "blockers": [],
-  "next_step": "Completar registro de CI #80 en TEST_REPORT y validar restauración AtomicFile; recuperar evidencia SQ-80.",
+  "next_step": "Validar restauración AtomicFile con índice real y recuperar evidencia SQ-80.",
   "links": [
     {
       "label": "CI documental",
@@ -47,6 +50,10 @@
     {
       "label": "CI PR #93",
       "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46552440598"
+    },
+    {
+      "label": "Informe actualizado",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/commit/e6672ac6e866d87bda7422dad9b290ee805c0b3b"
     }
   ],
   "progress": {
