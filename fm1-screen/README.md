@@ -12,11 +12,12 @@ El sintetizador ejecuta el firmware y genera el audio. SCREEN recibe y represent
 
 | Revisión | Estado acreditado | Evidencia |
 |---|---|---|
+| v1.0 / 031 corregida, 01-12-2026 | APK, JVM/lint y ambos emuladores correctos, español inicial revalidado; física pendiente | [Ficha 031](docs/builds/031.md) · [Artefacto corregido](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46551044662/artifacts/15440153944) |
 | v1.0 / 031 de referencia, 29-11-2026 | APK, JVM/lint, móvil y tablet correctos; validación física no acreditada para esta compilación | [Ficha 031](docs/builds/031.md) · [Artefacto de referencia](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46205609544/artifacts/15287651931) |
-| v1.0 / 031, revisión de internacionalización posterior | APK generada, CI visual fallido en móvil y tablet. No recomendar como versión validada | [Ficha 031](docs/builds/031.md) · [Incidencia #90](https://github.com/josxtm/FM1-USB-MULTIBOOT-/issues/90) |
+| v1.0 / 031, revisión de internacionalización posterior | APK generada, CI visual fallido en móvil y tablet; antecedente corregido por #92. No recomendar esta APK | [Ficha 031](docs/builds/031.md) · [Incidencia #90](https://github.com/josxtm/FM1-USB-MULTIBOOT-/issues/90) |
 | 032 Multilingual Edition | En desarrollo; versión configurada sigue siendo 31. No hay APK 032 acreditada | [Objetivo](docs/MULTILINGUAL-032.md) · [Plan](ROADMAP.md) |
 
-Instantánea de auditoría documental: 1 de diciembre de 2026, código de referencia [129aa2a](https://github.com/josxtm/FM1-USB-MULTIBOOT-/commit/129aa2a2ee7f60176cedf57517edf5f2949baebd). La descarga de Actions puede caducar; no equivale a una release oficial. Verificar firma y SHA-256 antes de instalar.
+Instantánea de auditoría documental: 1 de diciembre de 2026; corrección posterior integrada en [30a0ba0](https://github.com/josxtm/FM1-USB-MULTIBOOT-/commit/30a0ba013d6d83a457184feffed64a9c0d86b8f9), código inicial de referencia [129aa2a](https://github.com/josxtm/FM1-USB-MULTIBOOT-/commit/129aa2a2ee7f60176cedf57517edf5f2949baebd). La descarga de Actions puede caducar; no equivale a una release oficial. Verificar firma y SHA-256 antes de instalar.
 
 ## Funcionalidades principales
 
