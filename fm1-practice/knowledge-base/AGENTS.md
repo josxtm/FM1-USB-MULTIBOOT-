@@ -1,0 +1,24 @@
+# Instrucciones documentales locales — base central
+
+Aplicar [FM1 DOCUMENTATION STANDARD v1.0](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/FM1-DOCUMENTATION-STANDARD.md), integrada en main por PR #95. Este archivo es la adaptación local de la directiva, no un nuevo agente, capa, catálogo o registro de tráfico. Conserva [responsabilidades](MODULE-RESPONSIBILITIES.md), [contrato](CONTRACT.md) y [protocolo autorizado](AUTO-RESOLVED.md).
+
+La documentación se mantiene independientemente de los errores de producto. Validar Markdown, enlaces, evidencias y alcance; respetar protecciones de rama. No reparar PR de otros módulos para completar documentación. No modificar lotes históricos, índices, contratos, workflows, programación, permisos o estados operativos por esta adopción.
+
+## Aplicación por función
+
+| Función | Documentación vigente a conservar | Mantenimiento obligatorio |
+|---|---|---|
+| FM1 Radar | [Catálogo auxiliar](catalogue/README.md), [investigaciones](catalogue/INVESTIGATIONS.md), lotes | Describir finalidad, fuentes, fecha, revisión, firmware y hallazgo; registrar búsquedas fallidas y alternativa sin repetir consultas. Mantener historial de investigaciones. |
+| FM1 Knowledge | [Responsabilidades](MODULE-RESPONSIBILITIES.md), [contrato](CONTRACT.md), lotes | Contrastar evidencias y variantes, registrar clasificación técnica/musical justificada, discrepancias, niveles de verificación y destinos. No equiparar descargas con utilidad ni afirmar integración privada. |
+| Base central | [README](README.md), [contrato](CONTRACT.md), [CHO v2 cambios](CHO-V2-CHANGELOG.md) | Documentar esquemas, generadores, entradas/salidas, índices y huellas, versiones, conflictos, artefactos CI, errores/avisos y recuperación. Mantener lotes inmutables. |
+| FM1 Emulator / QA | [Banco de pruebas](emulator/README.md) | Describir motor, entradas, adaptadores, límites, revisión/huellas, pruebas y resultados por nivel. Registrar fallos y reanudación; no equiparar prueba emulada con física. |
+| CHOA | [Arquitectura](CHO-V2-ARCHITECTURE.md), [informe](CHO-V2-TEST-REPORT.md), informes de auditoría | Registrar cada auditoría relevante con SHA, reglas, baseline y procedencia, findings, avisos, errores, informe/artefacto y limitaciones. |
+| CHOCOR | [Guía](CHO-V2-USER-GUIDE.md), [esquemas](coordination/schemas/README.md) | Documentar solicitudes, dependencias, propuestas, IDs, estados, evidencia y criterio de cierre. No simular mensajes ni aceptar tareas sin autoridad. |
+| AUTO-RESOLVED | [Guion maestro](AUTO-RESOLVED.md), [cierre técnico](reports/AUTO-RESOLVED-CIERRE-TECNICO-v1.3.md) | Versionar procedimiento, pruebas, fallos y adopción individual; distinguir fixtures, invocaciones manuales y ciclos ordinarios. No ampliar autorización. |
+| FM1 WIFI | [Investigación original](batches/2026-11-29-connectivity-wifi-v0.1.0.json) | Documentar funciones previstas, fuentes/revisión, hipótesis, errores de investigación y validación pendiente. Es investigación no invasiva; mantener pausa y dirigir resultados a ANALIZER. |
+
+Radar y Knowledge son dos funciones del mismo módulo Knowledge Radar; comparten tarea, conservan informes diferenciados. Orders/proposals son registros de coordinación/protocolo, no nuevos agentes.
+
+Cada responsable mantiene README o sección equivalente, cambios, instrucciones, límites, roadmap, errores conocidos, pruebas e historial de ciclos. En módulos sin compilación registrar ejecución real con fecha UTC, revisión, entradas/salidas, referencias, PASS/FAIL/SKIPPED/NO ACREDITADO, errores y alternativas. No crear versiones ni informes ficticios. El trabajo inicial detallado se revisa por módulo, sin confundir esta adopción normativa con auditoría integral de cada manual.
+
+No crear otra automatización, activar nodos pausados ni publicar datos privados.
