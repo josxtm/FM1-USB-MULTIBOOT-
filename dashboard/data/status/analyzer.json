@@ -4,10 +4,10 @@
   "project": "MWAVE-FM1",
   "module": "Integración documental Android",
   "status": "in_progress",
-  "stage": "CI importador confirmado; restauración Android pendiente",
-  "updated_at": "2026-12-01T22:47:34.343Z",
-  "last_order_summary": "Verificar fusiones #80/#93 y trabajos CI; actualizar TEST_REPORT.",
-  "summary": "PR #80 y #93 fusionadas; CI del importador y código Android confirmado. Informe de pruebas actualizado; restauración Android, SQ-80 y prueba física no acreditados en este ciclo.",
+  "stage": "Prueba de persistencia Android implementada; ejecución pendiente",
+  "updated_at": "2026-12-01T22:55:25.046Z",
+  "last_order_summary": "Ampliar android_smoke.py con importación, reinicio y rechazo TX.",
+  "summary": "Prueba ADB optativa publicada en rama propia. No ejecutada todavía; persistencia y compatibilidad física no acreditadas.",
   "evidence": [
     "Software: CI 46345792720 y 46345787154, build success, emulator skipped",
     "Piloto GOD-TEST-001 cerrado en registro histórico; ejecución manual",
@@ -22,10 +22,11 @@
     "Documentación: NEXT_TASKS blob 8cb32239fa440a11e1b8fc0604e0c18a2f034602; TEST_REPORT blob 17d3456e160bb04138540932ba8043a9396bec1c",
     "Documentación: PR #93 fusionada e4ac095f3bc0e0bddc98e3776ec355b1378bbde2",
     "Software: jobs 46540105903 y 46540521543 verificados, APK/emulador SKIPPED",
-    "Documentación: TEST_REPORT commit e6672ac6e866d87bda7422dad9b290ee805c0b3b"
+    "Documentación: TEST_REPORT commit e6672ac6e866d87bda7422dad9b290ee805c0b3b",
+    "Código: prueba ADB optativa commit 64d2c3d10b2146b2439df6d48496dc14d0519f36"
   ],
   "blockers": [],
-  "next_step": "Validar restauración AtomicFile con índice real y recuperar evidencia SQ-80.",
+  "next_step": "Validar sintaxis y ejecutar prueba en emulador con índice proyectado y APK compatible; comprobar CI.",
   "links": [
     {
       "label": "CI documental",
@@ -54,6 +55,10 @@
     {
       "label": "Informe actualizado",
       "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/commit/e6672ac6e866d87bda7422dad9b290ee805c0b3b"
+    },
+    {
+      "label": "Prueba persistencia",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/commit/64d2c3d10b2146b2439df6d48496dc14d0519f36"
     }
   ],
   "progress": {
