@@ -1,5 +1,48 @@
 # Cambios de FM1 SCREEN
 
+El historial distingue cambios de producto, resultados de CI y pruebas físicas. Las fichas por compilación conservan los intentos fallidos y sus referencias. [Índice](docs/builds/README.md).
+
+## [Unreleased]
+
+### En desarrollo
+- Localización de la futura compilación 032: recursos de siete idiomas y cambios parciales en textos de ajustes. La propiedad `fm1Build` todavía vale 31 en la revisión auditada; no existe una APK 032 acreditada.
+- [Contrato 032](docs/MULTILINGUAL-032.md) · [Ficha de desarrollo](docs/builds/032-in-progress.md).
+
+### Corregido
+- Regresión de idioma inicial: español mediante contexto local de Activity, sin alterar idioma global. PR #92 fusionada, CI 46551044662 satisfactorio en teléfono y tablet, sistema en-US. Se conserva versionCode 31; 032 aún incompleta.
+- La ejecución 46274438571 y la revalidación documental 46549881002 fallaron ambas con `Visible control missing: Abrir configuración`; antecedentes preservados. [Issue #90](https://github.com/josxtm/FM1-USB-MULTIBOOT-/issues/90) · [Ficha 031](docs/builds/031.md).
+
+### Documentación
+- FM1 DOCUMENTATION STANDARD v1.0: portada, instalación, uso, errores, plan, pruebas, AUTO-RESOLVED local e historial de compilaciones. Esta revisión es documental; no cambia APK, código ni versión.
+
+## v1.0 · compilación 031 — 2026-11-29 UTC
+
+### Cambiado
+- Leyendas superiores de las teclas conforme al panel físico, commit [732022d](https://github.com/josxtm/FM1-USB-MULTIBOOT-/commit/732022d4d3471ae34211c284ec70a12d3c6aadc8).
+### Validación
+- CI de referencia 46205609544: APK, JVM/lint, móvil y tablet PASS; resistencia omitida. No acredita prueba física.
+- El intento posterior con cambios de internacionalización conserva versionCode 31 pero otro hash y certificado; las pruebas móvil/tablet fallaron. El 01-12 se validó la corrección #92 con una APK 031 distinta. [Ficha de intentos y corrección](docs/builds/031.md).
+
+## v1.0 · compilación 030
+
+Sin ficha individual ni CI acreditados en esta revisión documental. Pendiente reconstrucción con fuentes originales; no se atribuyen cambios por proximidad de numeración.
+
+## v1.0 · compilación 029 — 2026-11-28/29 UTC
+
+### Añadido
+- Panel de compatibilidad y sincronización opcional: historial, catálogo, cola SQLite y exportación/importación de pendientes. Consumo de datos ANALIZER sin atribuirse su responsabilidad.
+### Corregido
+- Guion visual unificado en Bash y espera explícita de cierre del panel de referencia 028. El fallo visual móvil inicial se conserva en el historial.
+### Validación
+- APK y tablet correctas en 46190794784; móvil inicialmente fallido. Revalidación 46192160336: móvil y tablet correctos. Las pruebas sintéticas no certifican compatibilidad física. [Informe completo](docs/INFORME-FINAL-COMP029.md).
+
+## v1.0 · compilación 028
+
+### Cambiado
+- Retirada del actualizador integrado; distribución manual de APK, conservando base 027.
+### Validación
+- CI 46183621534: APK correcta; visual y resistencia omitidos. [Informe](docs/INFORME-FINAL-COMP028.md).
+
 ## v1.0 · compilación 027
 
 - Cuatro apartados en configuración y cambio de vista con el panel abierto.
