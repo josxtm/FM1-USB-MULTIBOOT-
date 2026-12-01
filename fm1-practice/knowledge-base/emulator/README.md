@@ -1,5 +1,14 @@
-# Banco de pruebas FM1 PRACTICE
-El catálogo 29/11/2026 anuncia 254 enlaces de emulador entre 499 entradas. El banco distingue URL disponible, página cargada, arranque con frame observado, acción enviada al panel, ejercicio musical y prueba física. Nunca equiparar las seis categorías.
+# FM1 Emulator / QA — Banco de pruebas no invasivo
+
+Servicio de validación de emuladores en navegador para el ecosistema. Selecciona enlaces, registra observaciones, comprueba controles virtuales auditados y conserva resultados trazables. No sustituye a ANALIZER ni prueba el FM-1 físico.
+
+[Operación y arquitectura](OPERATION.md) · [Criterios de prueba](TESTING.md) · [Historial](HISTORY.md) · [Incidencias y prioridades](KNOWN_ISSUES.md) · [Mantenimiento permanente](../DOCUMENTATION-MAINTENANCE.md)
+
+## Estado y alcance
+Como referencia histórica, el catálogo 29/11/2026 anunciaba 254 enlaces de emulador entre 499 entradas. El banco distingue URL disponible, página cargada, arranque con frame observado, acción enviada al panel, ejercicio musical y prueba física. Nunca equiparar las seis categorías.
 Los adaptadores iniciales AMB-1, LOOM-8 y SY1 se basan en código HTML de los autores (gh-pages, SHA en emulator_qa.py); en los demás solo se abre la página, sin pulsar controles no auditados. La prueba del panel envía FX/HOME en una sesión de navegador aislada y conserva huellas de la pantalla, no certifica la respuesta musical. No se permiten peticiones de escritura, descargas FWSC ni APIs de hardware. No se almacenan capturas de terceros. Los resultados se publican como JSON y CSV de GitHub Actions.
 Para continuar, cambia emulator/request.json con offset y limit (máximo 40) mediante PR a docs/fm1-practice. No repitas lotes completados salvo regresión o nueva versión. El orden depende de la instantánea y del índice de conocimientos; no acumular resultados de distintas fechas sin reconciliar los identificadores. Para unir resultados usa `--resume` con un JSON previo de procedencia comprobada y huellas idénticas del catálogo, índice, motor de pruebas y timeout. Se reutilizan observaciones históricas válidas de la selección sin volver a abrir el navegador; errores y arranques no confirmados se reintentan. `--retest` fuerza la repetición del lote seleccionado. Informes anteriores sin huellas requieren un lote nuevo. La fecha original de cada observación y su procedencia se conservan; una coincidencia de huellas locales no confirma que la página remota siga igual. No se modifica la Biblia maestra ni el firmware.
 La siguiente fase consiste en añadir adaptadores por firmware y expectativas observables por paso, con evidencia de versión. Solo contar un ejercicio como probado si se ejecutan todos sus pasos aplicables. Los ensayos físicos quedan pendientes hasta disponer de un equipo real.
+
+## Evidencia consultada
+PR #82 y #86 fusionadas; CI de QA de ambas correcto en validación, browser omitido. En #86 se verificaron 12 pruebas del motor. No se ha recuperado el último artefacto de navegación ni ejecutado nuevo lote en esta normalización; no afirmar cobertura vigente. La reanudación está disponible en CLI, pero el workflow actual no pasa --resume. Ver [historial](HISTORY.md). No hay nueva tarea programada ni cambios del motor.
