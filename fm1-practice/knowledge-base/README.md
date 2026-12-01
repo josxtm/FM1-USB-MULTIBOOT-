@@ -60,3 +60,10 @@ El [guion maestro](AUTO-RESOLVED.md) documenta las órdenes selectivas, los acus
 
 ## Estándar documental obligatorio
 Aplicar [instrucciones locales](AGENTS.md) y [FM1 DOCUMENTATION STANDARD v1.0](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/FM1-DOCUMENTATION-STANDARD.md). Cada función conserva documentación e historial propios; registrar errores de producto sin repararlos como condición de normalización.
+
+### Base de Conocimiento Central
+
+- [Manual de operación y mantenimiento](MAINTENANCE.md): funciones, requisitos, ejecución, cambios, roadmap, errores conocidos, registro de ciclos, huellas y criterios de aceptación.
+- [FM1 Knowledge Synchronizer](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/workflows/fm1-practice-knowledge.yml): comprobar SHA y run antes de reutilizar índices versionados.
+
+La fuente persistente es GitHub; los consumidores consultan primero los lotes e índices y solicitan al responsable únicamente la información que falta. No se crea una automatización propia ni se integra ninguna aplicación desde la base. El cumplimiento efectivo de todos los consumidores y la integración física requieren evidencia independiente.
