@@ -89,10 +89,10 @@ class RepositoryAccessViewModel : ViewModel() {
         }
     }
     private suspend fun loadDirectory(attempt:Long,credential:UserAccessToken) {
-        val directory=RepositoryDirectory(GitHubInstallationReader(GitHubInstallationTransport {
+        val directory=RepositoryDirectory(GitHubInstallationReader(GitHubInstallationTransport(token = {
             check(generation==attempt && SystemClock.elapsedRealtime()<expiresAt)
             credential.value
-        }))
+        })))
         val items=directory.list()
         if(generation!=attempt || SystemClock.elapsedRealtime()>=expiresAt) return
         val old=_state.value
@@ -138,7 +138,7 @@ class RepositoryAccessViewModel : ViewModel() {
         _state.value=old.copy(pullSnapshot=null,pullLoading=true,pullMessage="Consultando GitHub…",checks=null,checkLoading=false)
         pullJob=viewModelScope.launch {
             try {
-                val reader=RepositoryPullReader(repository,GitHubInstallationTransport({credential.value},repository))
+                val reader=RepositoryPullReader(repository,GitHubInstallationTransport(token = { credential.value }, repository = repository))
                 val snapshot=reader.readPulls()
                 if(generation==attempt && readGeneration==request && _state.value.selectedId==repository.id && SystemClock.elapsedRealtime()<expiresAt)
                     _state.value=_state.value.copy(pullSnapshot=snapshot,pullLoading=false,pullMessage="")
@@ -161,7 +161,7 @@ class RepositoryAccessViewModel : ViewModel() {
         _state.value=old.copy(checks=null,checkLoading=true,pullMessage="")
         checkJob=viewModelScope.launch {
             try {
-                val reader=RepositoryPullReader(snapshot.repository,GitHubInstallationTransport({credential.value},snapshot.repository))
+                val reader=RepositoryPullReader(snapshot.repository,GitHubInstallationTransport(token = { credential.value }, repository = snapshot.repository))
                 val checks=reader.readChecks(pull)
                 if(generation==attempt && readGeneration==request && _state.value.selectedId==snapshot.repository.id && SystemClock.elapsedRealtime()<expiresAt)
                     _state.value=_state.value.copy(checks=checks,checkLoading=false)
