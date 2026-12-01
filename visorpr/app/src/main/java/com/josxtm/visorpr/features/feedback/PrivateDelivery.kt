@@ -69,6 +69,7 @@ class PrivateFeedbackDelivery(private val approved: ApprovedFeedbackDestination,
         return verify(file,remote)
     }
     suspend fun deliver(bundle: FeedbackBundle): DeliveryReceipt {
+        FeedbackEndpointPolicy.checkBudget(bundle.manifest.size,bundle.attachments.map { it.size })
         checkDestination()
         // A conflicting manifest must be rejected before uploading attachments.
         val existing = transport.read(bundle.manifest.path)

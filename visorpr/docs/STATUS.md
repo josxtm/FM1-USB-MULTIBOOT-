@@ -99,3 +99,6 @@ CI [46764606410](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46764
 
 ## F3/F5 — controlador de reintentos de Feedback
 CI [46771751497](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46771751497) SUCCESS; job 143086786250, logs compilación/tests/lint, 3m22s. Política de reintentos y controlador explícito sobre outbox; journal por nota/destino/hash, intento registrado antes de escritura, reintento acotado y revisión ante conflicto/cancelación. Diez tests nuevos escritos (141 previsto), CI pendiente. Sin transporte real, worker ni envío ni APK. Ver IMPLEMENTATION-OUTBOX-RETRY.md. Repositorio privado y firma siguen bloqueados.
+
+## F3/F5 — política de rutas y adaptador Contents API
+CI [46772681811](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46772681811) SUCCESS; job 143090015258, logs compilación/tests/lint, 3m26s. Nuevo adaptador inyectable y política de rutas/limites aplicada antes de contacto remoto. Verificación App B, repositorio privado, permisos y lectura por revisión, creación sin sobrescritura, comprobación de bytes. Diez tests nuevos escritos (151 previsto); CI pendiente. Intercambio HTTPS real, autorización App B, consentimiento y UI todavía pendientes; no envío ni nueva APK ni cambios a Agenda. Ver IMPLEMENTATION-FEEDBACK-API.md.
