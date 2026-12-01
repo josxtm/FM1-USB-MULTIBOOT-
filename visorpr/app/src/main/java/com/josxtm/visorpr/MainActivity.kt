@@ -25,6 +25,7 @@ class MainActivity : ComponentActivity() {
         feedback = ViewModelProvider(this)[FeedbackViewModel::class.java]
         scopedFeedback = ViewModelProvider(this)[ScopedTextFeedbackViewModel::class.java]
         val positions = ViewModelProvider(this)[RelationPositions::class.java]
+        val fm1Query = ViewModelProvider(this)[Fm1QueryViewModel::class.java]
         val repositoryAccess = ViewModelProvider(this)[RepositoryAccessViewModel::class.java]
         val prefs = getSharedPreferences("offline_sample_viewer", MODE_PRIVATE)
         speech = LocalSpeech(this)
@@ -43,6 +44,10 @@ class MainActivity : ComponentActivity() {
                     ?.takeIf { id -> id == pr.headId || id == pr.baseId } ?: pr.prId) }
                 var fm1Mode by remember { mutableStateOf(prefs.getBoolean("fm1-mode",false)) }
                 var fm1Selection by remember { mutableStateOf(prefs.getString("fm1-selection",null)) }
+                var fm1Current by remember { mutableStateOf(false) }
+                var currentSelection by remember { mutableStateOf<String?>(null) }
+                val fm1State by fm1Query.state.collectAsState()
+                val currentFm1Visible = !liveMode && screen == FeedbackScreen.RELATIONS && fm1Mode && fm1Current
                 val current = FeedbackContext("local-lab", "visorpr-lab", screen,
                     if (screen == FeedbackScreen.RELATIONS && fm1Mode) "FM1 histórico / ${fm1Selection ?: "topología"}"
                     else if (screen == FeedbackScreen.RELATIONS) "PR #${pr.number} / $node" else "PR #${pr.number}")
@@ -97,7 +102,15 @@ class MainActivity : ComponentActivity() {
                             onLiveChecks = repositoryAccess::readChecks,
                             onExitLive = { liveMode = false }, liveNumber = livePull?.number,
                             onLiveNumber = { liveNumber = it }, liveNode = effectiveNode,
-                            onLiveNode = { liveNode = it }, liveFeedbackEnabled = lease != null)
+                            onLiveNode = { liveNode = it }, liveFeedbackEnabled = lease != null,
+                            fm1Current = fm1Current, onFm1Current = { enabled ->
+                                speech.cancel()
+                                feedback.flush()
+                                fm1Current = enabled
+                                currentSelection = null
+                            }, fm1QueryState = fm1State,
+                            fm1CurrentSelection = currentSelection, onFm1CurrentSelection = { currentSelection = it },
+                            onFm1Query = { currentSelection = null; fm1Query.refresh() })
                     }
                     if (liveMode) {
                         if (lease != null && liveContext != null) {
@@ -119,6 +132,9 @@ class MainActivity : ComponentActivity() {
                                     allowMedia=true, allowDictation=true) { openFeedback -> renderViewer(openFeedback) }
                             }
                         } else Box(Modifier.fillMaxSize().safeDrawingPadding().imePadding()) { renderViewer {} }
+                    } else if (currentFm1Visible) {
+                        // Never capture a current FM1 query into an historical note.
+                        Box(Modifier.fillMaxSize().safeDrawingPadding().imePadding()) { renderViewer {} }
                     } else {
                         FeedbackOverlay(state, feedback::edit, feedback::retry, feedback::flush,
                             speech, attachments, attachmentBusy, attachmentMessage,

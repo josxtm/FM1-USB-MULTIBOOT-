@@ -60,7 +60,11 @@ fun Viewer(
     onLiveChecks: (Int) -> Unit = {}, onExitLive: () -> Unit = {},
     liveNumber: Int? = null, onLiveNumber: (Int) -> Unit = {},
     liveNode: String? = null, onLiveNode: (String) -> Unit = {},
-    liveFeedbackEnabled: Boolean = false
+    liveFeedbackEnabled: Boolean = false,
+    fm1Current: Boolean = false, onFm1Current: (Boolean) -> Unit = {},
+    fm1QueryState: Fm1QueryState = Fm1QueryState(),
+    fm1CurrentSelection: String? = null, onFm1CurrentSelection: (String?) -> Unit = {},
+    onFm1Query: () -> Unit = {}
 ) {
     val context = LocalContext.current
     var linkError by remember(pr) { mutableStateOf(false) }
@@ -78,7 +82,8 @@ fun Viewer(
                 liveNumber,onLiveNumber,liveNode,onLiveNode,liveFeedbackEnabled)
         } else Column(Modifier.fillMaxSize().padding(10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text("Muestra sin conexión · " + date(OfflineSample.observedAt),
+                Text(if (screen == FeedbackScreen.RELATIONS && fm1Mode && fm1Current)
+                    "FM1 · consulta pública manual" else "Muestra sin conexión · " + date(OfflineSample.observedAt),
                     modifier = Modifier.weight(1f), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
                 TextButton(onClick = openRepositories) { Text("Repositorios") }
             }
@@ -86,9 +91,12 @@ fun Viewer(
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     FilterChip(selected = !fm1Mode, onClick = { selectFm1Mode(false) }, label = { Text("PR") })
                     Spacer(Modifier.width(6.dp))
-                    FilterChip(selected = fm1Mode, onClick = { selectFm1Mode(true) }, label = { Text("FM1 · histórico") })
+                    FilterChip(selected = fm1Mode && !fm1Current, onClick = { selectFm1Mode(true); onFm1Current(false) }, label = { Text("FM1 histórico") })
+                    Spacer(Modifier.width(6.dp))
+                    FilterChip(selected = fm1Mode && fm1Current, onClick = { selectFm1Mode(true); onFm1Current(true) }, label = { Text("FM1 consulta") })
                 }
-                if (fm1Mode) Fm1RelationsView(fm1Selection, selectFm1, positions)
+                if (fm1Mode && fm1Current) Fm1RelationsView(fm1CurrentSelection,onFm1CurrentSelection,positions,fm1QueryState,onFm1Query)
+                else if (fm1Mode) Fm1RelationsView(fm1Selection, selectFm1, positions)
                 else RelationsView(pr, selectedNode, selectNode, positions)
             } else {
                 Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -168,7 +176,8 @@ fun Viewer(
             }
             entry("Agenda", "◷", screen == FeedbackScreen.AGENDA) { navigate(FeedbackScreen.AGENDA) }
             entry("Relaciones", "⇄", screen == FeedbackScreen.RELATIONS) { navigate(FeedbackScreen.RELATIONS) }
-            if (liveState == null || liveFeedbackEnabled) entry("Feedback", "✎", false, openFeedback)
+            if (liveFeedbackEnabled || (liveState == null && !(screen == FeedbackScreen.RELATIONS && fm1Mode && fm1Current)))
+                entry("Feedback", "✎", false, openFeedback)
             val themeAction = if (dark) "Activar modo claro" else "Activar modo oscuro"
             IconButton(onClick = toggleTheme, modifier = Modifier.semantics { contentDescription = themeAction }) {
                 Text(if (dark) "☼" else "◐", color = Color.White)

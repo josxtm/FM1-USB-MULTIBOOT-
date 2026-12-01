@@ -34,30 +34,52 @@ import kotlinx.coroutines.CancellationException
 import kotlin.math.roundToInt
 
 @Composable
-fun Fm1RelationsView(selection: String?, select: (String?) -> Unit, positions: RelationPositions) {
+fun Fm1RelationsView(selection: String?, select: (String?) -> Unit, positions: RelationPositions,
+    query: Fm1QueryState? = null, refresh: () -> Unit = {}) {
     val context = LocalContext.current
     var error by remember { mutableStateOf(false) }
-    val data by produceState<Fm1ReadResult?>(null,context) {
+    val data by produceState<Fm1ReadResult?>(null,context,query == null) {
+        value = null
+        if(query != null) return@produceState
+        error = false
         try { value = withContext(Dispatchers.IO) { Fm1HistoricalSource.load(context) } }
         catch (cancel: CancellationException) { throw cancel }
         catch (_: Exception) { error = true }
     }
-    val result = data
+    val result = if(query == null) data else query.snapshot?.result
+    if(query != null && result == null) {
+        Column(Modifier.fillMaxSize(),verticalArrangement=Arrangement.spacedBy(8.dp)) {
+            Text("FM1 · consulta pública",style=MaterialTheme.typography.titleLarge)
+            Text("Consulta una revisión concreta de fm1-dashboard-status. No es tráfico en directo.")
+            Button(onClick=refresh,enabled=!query.loading) { Text("Consultar GitHub") }
+            if(query.loading) LinearProgressIndicator(Modifier.fillMaxWidth())
+            if(query.message.isNotBlank()) Text(query.message)
+        }
+        return
+    }
     if(result == null) {
         Text(if(error) "No se pudo leer el extracto FM1." else "Cargando extracto histórico FM1…")
         return
     }
     val graph = result.graph
     val orientation = if(LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE) "landscape" else "portrait"
-    LaunchedEffect(orientation) { positions.load(orientation,"fm1") }
-    val saved = positions.layout(orientation,"fm1")
+    val positionScope = if(query == null) "fm1" else "fm1-current"
+    LaunchedEffect(orientation,positionScope) { positions.load(orientation,positionScope) }
+    val saved = positions.layout(orientation,positionScope)
     val highlighted = remember(graph,selection) { selectedFm1Edges(graph,selection) }
     val packets = remember(graph) { graph.events.map { it.packetId }.distinct().sorted() }
     var choosePacket by remember { mutableStateOf(false) }
     val colors = MaterialTheme.colorScheme
     Column(Modifier.fillMaxSize(),verticalArrangement=Arrangement.spacedBy(4.dp)) {
-        Text("FM1 · Topología histórica",style=MaterialTheme.typography.titleLarge)
-        Text("Sin conexión · 01/12/2026 04:14 UTC · ${graph.nodes.size} nodos / ${graph.edges.size} aristas declaradas",style=MaterialTheme.typography.labelSmall)
+        Text(if(query == null) "FM1 · Topología histórica" else "FM1 · Revisión consultada",style=MaterialTheme.typography.titleLarge)
+        Text((if(query == null) "Sin conexión · 01/12/2026 04:14 UTC" else "Consulta UTC · ${query.snapshot?.observedAt}") +
+            " · ${graph.nodes.size} nodos / ${graph.edges.size} aristas declaradas",style=MaterialTheme.typography.labelSmall)
+        if(query != null) {
+            Row(verticalAlignment=Alignment.CenterVertically) {
+                TextButton(onClick=refresh,enabled=!query.loading) { Text("Actualizar") }
+                Text("${graph.events.size} eventos registrados · no en directo",style=MaterialTheme.typography.labelSmall)
+            }
+        }
         Row(verticalAlignment=Alignment.CenterVertically) {
             Box {
                 TextButton(onClick={choosePacket=true}) { Text("Paquetes registrados (${packets.size})") }
@@ -91,7 +113,7 @@ fun Fm1RelationsView(selection: String?, select: (String?) -> Unit, positions: R
                     }
                 }
             } else {
-                val dragging=remember(orientation,width,height){mutableStateMapOf<String,NormalizedPosition>()}
+                val dragging=remember(positionScope,graph.revision,orientation,width,height){mutableStateMapOf<String,NormalizedPosition>()}
                 fun rect(id:String):NodeRect {
                     val point=restorePosition(dragging[id] ?: saved[id] ?: grid.positions.getValue(id),width,height,nw,nh)
                     return NodeRect(point.x,point.y,nw,nh)
@@ -114,8 +136,8 @@ fun Fm1RelationsView(selection: String?, select: (String?) -> Unit, positions: R
                         .border(if(active) 2.dp else 1.dp,if(active) colors.primary else colors.outline,nodeShape)
                         .semantics { contentDescription="Nodo FM1 ${n.id}" }
                         .clickable(role=Role.Button){select("node:${n.id}")}
-                        .pointerInput(n.id,width,height,orientation) {
-                            detectDragGestures(onDragEnd={dragging.remove(n.id)?.let { positions.move(orientation,n.id,it,"fm1") }},
+                        .pointerInput(n.id,width,height,orientation,positionScope,graph.revision) {
+                            detectDragGestures(onDragEnd={dragging.remove(n.id)?.let { positions.move(orientation,n.id,it,positionScope) }},
                                 onDragCancel={dragging.remove(n.id)}) { change,delta ->
                                 change.consume()
                                 val r=currentRect()
@@ -138,7 +160,7 @@ fun Fm1RelationsView(selection: String?, select: (String?) -> Unit, positions: R
                 Text("Nodo ${selection.removePrefix("node:")} · ${highlighted.size} relaciones declaradas",color=colors.primary)
             } else Text("Selecciona un nodo o paquete. No hay animación de tráfico en directo.",style=MaterialTheme.typography.labelSmall)
             Text("Fuente: ${graph.revision.take(12)} · mapa ${result.declaredTopologyStatus}",style=MaterialTheme.typography.labelSmall)
-            positions.warning(orientation,"fm1")?.let { Text(it,color=colors.error) }
+            positions.warning(orientation,positionScope)?.let { Text(it,color=colors.error) }
         }
     }
 }
