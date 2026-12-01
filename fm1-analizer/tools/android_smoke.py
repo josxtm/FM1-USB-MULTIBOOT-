@@ -68,7 +68,65 @@ def tap_visible(label):
     raise LookupError(label)
 
 
-def run(apk, form, output, offline, screen_apk):
+def documentary_persistence(index, form, output):
+    """Explicit emulator-only test with a projected real documentary index."""
+    import json
+    raw = index.read_bytes()
+    root = json.loads(raw)
+    count = len(root["entries"])
+    assert count > 0 and root["allowsTx"] is False
+    invalid = dict(root, allowsTx=True)
+    bad = output / "FM1-DOC-INVALID.json"
+    bad.write_text(json.dumps(invalid), encoding="utf-8")
+
+    def import_index(source, name):
+        adb("push", source, "/sdcard/Download/" + name)
+        adb("shell", "am", "broadcast", "-a", "android.intent.action.MEDIA_SCANNER_SCAN_FILE",
+            "-d", "file:///sdcard/Download/" + name)
+        tap("Importar índice documental", exact=True)
+        try:
+            tap(name)
+        except AssertionError:
+            try:
+                tap("Show roots")
+            except AssertionError:
+                tap("Mostrar raíces")
+            try:
+                tap("Downloads", exact=True)
+            except AssertionError:
+                tap("Descargas", exact=True)
+            tap(name)
+
+    def open_documents():
+        reveal("Catálogo", form)
+        tap("Ver referencias CHOA / CHOCOR", exact=True)
+
+    def stored():
+        return adb("exec-out", "run-as", PACKAGE, "cat", "files/documentary.json", binary=True)
+
+    def restart():
+        adb("shell", "am", "force-stop", PACKAGE)
+        opened = adb("shell", "am", "start", "-W", "-n", f"{PACKAGE}/.MainActivity")
+        assert "Status: ok" in opened, opened
+        find("RX ONLY")
+        open_documents()
+        find(f"{count} resultados.")
+
+    open_documents()
+    import_index(index, "FM1-DOC-VALID.json")
+    find(f"{count} referencias documentales cargadas")
+    assert stored() == raw, "Persisted bytes differ from valid input"
+    restart()
+    import_index(bad, "FM1-DOC-INVALID.json")
+    find("Cerrar aviso", exact=True)
+    assert stored() == raw, "Rejected import changed persisted bytes"
+    restart()
+    assert stored() == raw
+    picture(output, f"{form}-documentary-restored")
+    print("PASS documentary persistence, restart and rejected TX index")
+
+
+def run(apk, form, output, offline, screen_apk, documentary_index=None):
     output.mkdir(parents=True, exist_ok=True)
     adb("wait-for-device")
     deadline = time.monotonic() + 180
@@ -122,6 +180,8 @@ def run(apk, form, output, offline, screen_apk):
         reveal("LCD", form, reverse=True)
         find("Big Screen V1")
         picture(output, f"{form}-lcd-sintetico")
+    if documentary_index:
+        documentary_persistence(documentary_index, form, output)
     crashes = adb("logcat", "-b", "crash", "-d")
     assert PACKAGE not in crashes, crashes
     if screen_apk:
@@ -138,5 +198,6 @@ if __name__ == "__main__":
     parser.add_argument("output", type=Path)
     parser.add_argument("--launch-only", action="store_true", help="Omite la importación por SAF")
     parser.add_argument("--screen-apk", type=Path, help="APK 027 verificada para comprobar coexistencia")
+    parser.add_argument("--documentary-index", type=Path, help="Índice real proyectado; prueba explícita de persistencia en emulador")
     opts = parser.parse_args()
-    run(opts.apk, opts.form, opts.output, not opts.launch_only, opts.screen_apk)
+    run(opts.apk, opts.form, opts.output, not opts.launch_only, opts.screen_apk, opts.documentary_index)
