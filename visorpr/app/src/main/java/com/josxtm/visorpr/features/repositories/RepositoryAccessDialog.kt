@@ -52,6 +52,7 @@ fun RepositoryAccessDialog(vm:RepositoryAccessViewModel,onOpenViewer:()->Unit = 
                     TextButton(onClick=vm::disconnect){Text("Cancelar autorización")}
                 }
                 if(state.loading) LinearProgressIndicator(Modifier.fillMaxWidth())
+                state.account?.let { Text("Cuenta verificada: @${it.login}",style=MaterialTheme.typography.labelMedium) }
                 if(state.message.isNotBlank()) Text(state.message,style=MaterialTheme.typography.bodySmall)
                 if(state.connected && state.pullSnapshot==null) {
                     OutlinedTextField(query,{query=it},label={Text("Buscar repositorio")},singleLine=true,modifier=Modifier.fillMaxWidth())

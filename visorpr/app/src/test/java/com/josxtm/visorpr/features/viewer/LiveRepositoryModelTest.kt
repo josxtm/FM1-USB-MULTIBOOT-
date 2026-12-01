@@ -12,14 +12,20 @@ class LiveRepositoryModelTest {
     private val repo=AuthorizedRepository(8,"owner/repo",true)
     private val pull=ObservedPull(7,"Fix","main","main","a".repeat(40),PrLifecycle.OPEN,now,"fork/repo")
     private val snapshot=PullSnapshot(repo,now,listOf(pull),false)
-    private val state=RepositoryAccessState(connected=true,repositories=listOf(repo),selectedId=repo.id,pullSnapshot=snapshot)
+    private val state=RepositoryAccessState(connected=true,repositories=listOf(repo),selectedId=repo.id,pullSnapshot=snapshot,account=GitHubAccount(42,"fixture"))
     @Test fun onlyAuthorizedCurrentSnapshotVisible() {
         assertEquals(snapshot,authorizedSnapshot(state))
         assertNull(authorizedSnapshot(state.copy(connected=false)))
+        assertNull(authorizedSnapshot(state.copy(account=null)))
         assertNull(authorizedSnapshot(state.copy(selectedId=9)))
         assertNull(authorizedSnapshot(state.copy(repositories=emptyList())))
         assertNull(authorizedSnapshot(state.copy(pullLoading=true)))
         assertNull(authorizedSnapshot(state.copy(loading=true)))
+    }
+    @Test fun workspaceSeparatesAccountsAndRepositories() {
+        assertEquals(RepositoryWorkspace(42,8),authorizedWorkspace(state))
+        assertEquals(RepositoryWorkspace(99,8),authorizedWorkspace(state.copy(account=GitHubAccount(99,"another"))))
+        assertNull(authorizedWorkspace(state.copy(account=null)))
     }
     @Test fun graphUsesActualRepositoryAndDistinctBranchRoles() {
         val model=liveGraphPr(snapshot,pull)

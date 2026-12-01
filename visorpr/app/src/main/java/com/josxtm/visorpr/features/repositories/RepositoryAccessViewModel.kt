@@ -13,7 +13,8 @@ data class RepositoryAccessState(
     val repositories: List<AuthorizedRepository> = emptyList(),val connected: Boolean = false,
     val selectedId: Long? = null,val favorites: Set<Long> = emptySet(),
     val pullSnapshot: PullSnapshot? = null, val pullLoading: Boolean = false,
-    val pullMessage: String = "", val checks: PullChecks? = null, val checkLoading: Boolean = false
+    val pullMessage: String = "", val checks: PullChecks? = null, val checkLoading: Boolean = false,
+    val account: GitHubAccount? = null
 )
 class RepositoryAccessViewModel : ViewModel() {
     private val _state=MutableStateFlow(RepositoryAccessState())
@@ -34,6 +35,7 @@ class RepositoryAccessViewModel : ViewModel() {
     private val auth: DeviceAuthorization=GitHubDeviceAuthorization()
     fun connect(clientId:String) {
         if(!validClientId(clientId)) {
+            disconnect()
             _state.value=RepositoryAccessState(message="Introduce el Client ID público de tu GitHub App de lectura.")
             return
         }
@@ -89,14 +91,18 @@ class RepositoryAccessViewModel : ViewModel() {
         }
     }
     private suspend fun loadDirectory(attempt:Long,credential:UserAccessToken) {
-        val directory=RepositoryDirectory(GitHubInstallationReader(GitHubInstallationTransport(token = {
+        val transport=GitHubInstallationTransport(token = {
             check(generation==attempt && SystemClock.elapsedRealtime()<expiresAt)
             credential.value
-        })))
-        val items=directory.list()
+        })
+        val account=readGitHubAccount(transport)
+        val items=RepositoryDirectory(GitHubInstallationReader(transport)).list()
+        val confirmed=readGitHubAccount(transport)
+        require(confirmed.id==account.id) { "Account changed during directory query" }
         if(generation!=attempt || SystemClock.elapsedRealtime()>=expiresAt) return
         val old=_state.value
-        _state.value=old.copy(loading=false,repositories=items,connected=true,userCode=null,
+        require(old.account == null || old.account.id == confirmed.id) { "Account changed during session" }
+        _state.value=old.copy(loading=false,repositories=items,connected=true,userCode=null,account=confirmed,
             selectedId=old.selectedId?.takeIf { id -> items.any { it.id==id } },
             favorites=old.favorites.intersect(items.map { it.id }.toSet()),
             pullSnapshot=null,pullLoading=false,pullMessage="",checks=null,checkLoading=false,
@@ -131,6 +137,7 @@ class RepositoryAccessViewModel : ViewModel() {
         val old=_state.value
         val repository=old.repositories.firstOrNull { it.id==old.selectedId } ?: return
         val credential=token ?: return
+        val account=old.account ?: return
         if(!old.connected || old.loading || old.pullLoading || SystemClock.elapsedRealtime()>=expiresAt) return
         cancelPullReads()
         val attempt=generation
@@ -138,9 +145,14 @@ class RepositoryAccessViewModel : ViewModel() {
         _state.value=old.copy(pullSnapshot=null,pullLoading=true,pullMessage="Consultando GitHub…",checks=null,checkLoading=false)
         pullJob=viewModelScope.launch {
             try {
-                val reader=RepositoryPullReader(repository,GitHubInstallationTransport(token = { credential.value }, repository = repository))
-                val snapshot=reader.readPulls()
-                if(generation==attempt && readGeneration==request && _state.value.selectedId==repository.id && SystemClock.elapsedRealtime()<expiresAt)
+                val transport=GitHubInstallationTransport(token = {
+                    check(generation==attempt && readGeneration==request && SystemClock.elapsedRealtime()<expiresAt)
+                    credential.value
+                }, repository = repository)
+                require(readGitHubAccount(transport).id==account.id)
+                val snapshot=RepositoryPullReader(repository,transport).readPulls()
+                require(readGitHubAccount(transport).id==account.id)
+                if(generation==attempt && readGeneration==request && _state.value.account?.id==account.id && _state.value.selectedId==repository.id && SystemClock.elapsedRealtime()<expiresAt)
                     _state.value=_state.value.copy(pullSnapshot=snapshot,pullLoading=false,pullMessage="")
             } catch(cancel:CancellationException) { throw cancel }
             catch(_:Exception) {
@@ -152,6 +164,7 @@ class RepositoryAccessViewModel : ViewModel() {
     fun readChecks(number:Int) {
         val old=_state.value
         val snapshot=old.pullSnapshot ?: return
+        val account=old.account ?: return
         val pull=snapshot.pulls.firstOrNull { it.number==number } ?: return
         val credential=token ?: return
         if(!old.connected || old.pullLoading || old.checkLoading || old.selectedId!=snapshot.repository.id || SystemClock.elapsedRealtime()>=expiresAt) return
@@ -161,9 +174,14 @@ class RepositoryAccessViewModel : ViewModel() {
         _state.value=old.copy(checks=null,checkLoading=true,pullMessage="")
         checkJob=viewModelScope.launch {
             try {
-                val reader=RepositoryPullReader(snapshot.repository,GitHubInstallationTransport(token = { credential.value }, repository = snapshot.repository))
-                val checks=reader.readChecks(pull)
-                if(generation==attempt && readGeneration==request && _state.value.selectedId==snapshot.repository.id && SystemClock.elapsedRealtime()<expiresAt)
+                val transport=GitHubInstallationTransport(token = {
+                    check(generation==attempt && readGeneration==request && SystemClock.elapsedRealtime()<expiresAt)
+                    credential.value
+                }, repository = snapshot.repository)
+                require(readGitHubAccount(transport).id==account.id)
+                val checks=RepositoryPullReader(snapshot.repository,transport).readChecks(pull)
+                require(readGitHubAccount(transport).id==account.id)
+                if(generation==attempt && readGeneration==request && _state.value.account?.id==account.id && _state.value.selectedId==snapshot.repository.id && SystemClock.elapsedRealtime()<expiresAt)
                     _state.value=_state.value.copy(checks=checks,checkLoading=false)
             } catch(cancel:CancellationException) { throw cancel }
             catch(_:Exception) {

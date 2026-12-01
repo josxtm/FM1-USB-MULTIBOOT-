@@ -6,7 +6,7 @@ import com.josxtm.visorpr.features.repositories.RepositoryAccessState
 // No implicit fallback to historical or previously authorized content.
 fun authorizedSnapshot(state: RepositoryAccessState): PullSnapshot? {
     val snapshot = state.pullSnapshot ?: return null
-    if (!state.connected || state.loading || state.pullLoading || state.selectedId != snapshot.repository.id) return null
+    if (!state.connected || state.account == null || state.loading || state.pullLoading || state.selectedId != snapshot.repository.id) return null
     return snapshot.takeIf { state.repositories.any { repo -> repo == snapshot.repository } }
 }
 fun liveGraphPr(snapshot: PullSnapshot,pull: ObservedPull): SamplePr {
@@ -28,4 +28,10 @@ fun observedChecksLabel(checks: PullChecks?): String {
     if(checks.runs.any { it.status != "completed" }) return "Checks no finalizados$suffix"
     if(checks.runs.all { it.conclusion == "success" }) return "Checks observados correctos$suffix"
     return "Checks sin éxito concluyente$suffix"
+}
+
+fun authorizedWorkspace(state: RepositoryAccessState): RepositoryWorkspace? {
+    val snapshot=authorizedSnapshot(state) ?: return null
+    val account=state.account ?: return null
+    return RepositoryWorkspace(account.id,snapshot.repository.id)
 }

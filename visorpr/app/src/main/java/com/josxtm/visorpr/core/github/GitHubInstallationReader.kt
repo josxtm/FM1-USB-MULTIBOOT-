@@ -18,7 +18,7 @@ class GitHubInstallationTransport(private val token: () -> String,
     private val repository: AuthorizedRepository? = null) : InstallationReadTransport {
     override suspend fun get(path: String): GitHubReadResponse = withContext(Dispatchers.IO) {
         val directory = path.matches(Regex("/user/installations(?:/[1-9][0-9]*/repositories)?\\?per_page=100&page=[1-9][0-9]*"))
-        require(directory || (repository != null && isAllowedRepositoryRead(repository,path)))
+        require(path == "/user" || directory || (repository != null && isAllowedRepositoryRead(repository,path)))
         val credential = token()
         require(credential.isNotBlank())
         val connection = URL("https://api.github.com" + path).openConnection() as HttpsURLConnection

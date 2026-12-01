@@ -20,6 +20,7 @@ fun LiveRepositoryBody(state:RepositoryAccessState,screen:FeedbackScreen,positio
     navigate:(FeedbackScreen)->Unit,openRepositories:()->Unit,refresh:()->Unit,
     requestChecks:(Int)->Unit,exit:()->Unit) {
     val snapshot = authorizedSnapshot(state)
+    val workspace = authorizedWorkspace(state)
     val context = LocalContext.current
     Column(Modifier.fillMaxSize().padding(10.dp),verticalArrangement=Arrangement.spacedBy(6.dp)) {
         Row(verticalAlignment=Alignment.CenterVertically) {
@@ -34,26 +35,27 @@ fun LiveRepositoryBody(state:RepositoryAccessState,screen:FeedbackScreen,positio
         Text("Feedback desactivado temporalmente para este modo · datos de sesión en memoria",style=MaterialTheme.typography.labelSmall)
         if(state.pullLoading || state.loading) LinearProgressIndicator(Modifier.fillMaxWidth())
         if(state.pullMessage.isNotBlank()) Text(state.pullMessage,style=MaterialTheme.typography.bodySmall)
-        if(snapshot == null) {
+        if(snapshot == null || workspace == null) {
             Text(if(!state.connected) "Sesión cerrada o caducada. Conecta GitHub." else "Consulta las PR del repositorio seleccionado.",style=MaterialTheme.typography.bodyMedium)
             return@Column
         }
         Text(snapshot.repository.fullName,style=MaterialTheme.typography.titleMedium)
+        Text("Cuenta: @${state.account?.login.orEmpty()}",style=MaterialTheme.typography.labelSmall)
         Text("Observado: ${snapshot.observedAt} · ${snapshot.pulls.size} PR"+if(snapshot.moreAvailable) " · listado parcial" else "",
             style=MaterialTheme.typography.labelSmall)
         if(snapshot.pulls.isEmpty()) {
             Text("No hay PR en la consulta.")
             return@Column
         }
-        var selectedNumber by remember(snapshot.repository.id) { mutableStateOf(snapshot.pulls.first().number) }
+        var selectedNumber by remember(workspace) { mutableStateOf(snapshot.pulls.first().number) }
         val selected = snapshot.pulls.firstOrNull { it.number == selectedNumber } ?: snapshot.pulls.first()
         val model = remember(snapshot,selected) { liveGraphPr(snapshot,selected) }
-        var node by remember(snapshot.repository.id,selected.number,selected.headSha) { mutableStateOf(model.prId) }
+        var node by remember(workspace,selected.number,selected.headSha) { mutableStateOf(model.prId) }
         // Never save branch names or IDs for an authorized repository in the offline Room layout.
-        val sessionPositions = remember(snapshot.repository.id,selected.number,selected.headSha) {
+        val sessionPositions = remember(workspace,selected.number,selected.headSha) {
             mutableStateMapOf<String,Map<String,NormalizedPosition>>()
         }
-        var linkError by remember(snapshot.repository.id,selected.number) { mutableStateOf(false) }
+        var linkError by remember(workspace,selected.number) { mutableStateOf(false) }
         if(screen == FeedbackScreen.RELATIONS) {
             Text("Relación de ramas declarada por la PR · no representa tráfico",style=MaterialTheme.typography.labelSmall)
             Box(Modifier.weight(1f)) {
