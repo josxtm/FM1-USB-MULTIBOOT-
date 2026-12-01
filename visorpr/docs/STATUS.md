@@ -52,3 +52,9 @@ CI anterior [46575826126](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/r
 ## Lote A — móvil, reinicio de proceso y teclado
 
 Base de integración d363a60, con [CI completado](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46577212406). Se incorpora un ensayo por hito en un emulador Android API 35. Arranca la app desde su lanzador, desplaza y selecciona un nodo, escribe usando el IME, gira el móvil y recupera la nota y la posición tras detener el proceso. Se ajusta el editor a ventanas de poca altura. El CI guarda capturas de la muestra pública e informe de los pasos ejecutados. El APK de depuración se utiliza solo dentro del emulador; la distribución Alpha requiere su propia firma persistente.
+
+**Lote A verificado.** El [CI 46580711713](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46580711713) de `cef3945` pasó 88 pruebas, lint con 0 errores y el recorrido en un emulador Android API 35. El [informe y cuatro capturas](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46580711713/artifacts/15454948024) registran arrastre, escritura con IME visible en las dos orientaciones, restauración del encuadre y recuperación tras force-stop con PID distinto. El hardware del usuario sigue pendiente de prueba.
+
+## Lote D — candidato de distribución
+
+La variante release usa la versión 0.1.0-alpha y el código 2. Cada nota nueva toma la versión del binario que la creó. El hito valida paquete, versión y alineación, ejecuta el recorrido en una copia firmada para el emulador y conserva el original sin firmar para la custodia del propietario. El procedimiento de firma y los formatos de los manifiestos figuran en el README. La APK instalable para el usuario requiere una firma persistente.

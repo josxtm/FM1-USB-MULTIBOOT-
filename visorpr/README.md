@@ -17,3 +17,15 @@ En **Relaciones**, toca Origen o Destino para leer la rama completa. Arrastra un
 El botón de tema alterna entre claro y oscuro y conserva tu elección al volver a abrir la app.
 
 Validación de desarrollo con JDK 17, Gradle 8.13 y SDK Android 35, desde `visorpr/`: `gradle :app:compileDebugKotlin :app:testDebugUnitTest :app:lintDebug`. El CI rápido genera informes. La entrega de APK corresponde al hito de empaquetado.
+
+### Firma de la Alpha
+
+Un commit de hito con `[alpha-candidate]` en la rama de VisorPR compila la variante release y prueba en el emulador una copia con la firma temporal del runner. Tras superar el ensayo, el artefacto `VisorPR-v0.1.0-alpha-for-signing` conserva el APK sin firmar y su manifiesto con commit, ejecución y SHA-256. El código de versión es 2.
+
+Para producir la APK instalable en el equipo que custodia la clave de pruebas, extrae el artefacto y ejecuta desde `visorpr/`, con Python 3.11+ y Android SDK Build Tools 35.0.0:
+
+```sh
+python3 tools/alpha_package.py sign directorio-del-candidato ruta-al-almacen alias directorio-de-entrega
+```
+
+El firmador pide la contraseña en el terminal, verifica identidad, versión, alineación y certificado, y escribe `VisorPR-v0.1.0-alpha.apk` y `signed.json`. Conserva la misma clave para las actualizaciones y contrasta la huella del certificado con la de la entrega anterior. Un cambio de clave puede impedir la actualización in situ.

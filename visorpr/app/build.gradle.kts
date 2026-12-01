@@ -11,10 +11,16 @@ android {
         applicationId = "com.josxtm.visorpr"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "0.1.0-dev"
+        versionCode = 2
+        versionName = "0.1.0-alpha"
     }
-    buildFeatures { compose = true }
+    buildTypes {
+        debug { versionNameSuffix = "-dev" }
+    }
+    buildFeatures {
+        compose = true
+        buildConfig = true
+    }
     testOptions { unitTests.isIncludeAndroidResources = true }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17

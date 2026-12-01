@@ -48,12 +48,18 @@ jobs:
             visorpr/app/schemas/
           if-no-files-found: warn
       - name: Prepare milestone emulator and installable test build
-        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[device-test]')
+        if: github.event_name == 'push' && (contains(github.event.head_commit.message, '[device-test]') || contains(github.event.head_commit.message, '[alpha-candidate]'))
         run: |
           sudo setfacl -m "u:$(id -un):rw" /dev/kvm
           gradle --no-daemon :app:assembleDebug
+      - name: Prepare release candidate and its temporary emulator copy
+        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[alpha-candidate]')
+        run: |
+          gradle --no-daemon :app:assembleRelease
+          python3 tools/alpha_package.py prepare app/build/outputs/apk/release/app-release-unsigned.apk app/build/alpha-candidate
+          printf 'android\n' | python3 tools/alpha_package.py sign app/build/alpha-candidate "$HOME/.android/debug.keystore" androiddebugkey app/build/alpha-emulator
       - name: Exercise restart, rotation and the Android keyboard
-        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[device-test]')
+        if: github.event_name == 'push' && (contains(github.event.head_commit.message, '[device-test]') || contains(github.event.head_commit.message, '[alpha-candidate]'))
         uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
         with:
           api-level: 35
@@ -64,12 +70,19 @@ jobs:
           disable-spellchecker: true
           working-directory: visorpr
           script: |
-            adb install -r app/build/outputs/apk/debug/app-debug.apk
+            adb install -r "${{ contains(github.event.head_commit.message, '[alpha-candidate]') && 'app/build/alpha-emulator/VisorPR-v0.1.0-alpha.apk' || 'app/build/outputs/apk/debug/app-debug.apk' }}"
             python3 qa/device_smoke.py
       - name: Keep milestone test evidence
-        if: always() && github.event_name == 'push' && contains(github.event.head_commit.message, '[device-test]')
+        if: always() && github.event_name == 'push' && (contains(github.event.head_commit.message, '[device-test]') || contains(github.event.head_commit.message, '[alpha-candidate]'))
         uses: actions/upload-artifact@v4
         with:
           name: VisorPR-device-evidence
           path: visorpr/app/build/reports/device/
           if-no-files-found: warn
+      - name: Keep validated unsigned Alpha candidate
+        if: success() && github.event_name == 'push' && contains(github.event.head_commit.message, '[alpha-candidate]')
+        uses: actions/upload-artifact@v4
+        with:
+          name: VisorPR-v0.1.0-alpha-for-signing
+          path: visorpr/app/build/alpha-candidate/
+          if-no-files-found: error

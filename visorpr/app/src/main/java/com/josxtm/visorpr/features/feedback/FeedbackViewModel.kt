@@ -1,6 +1,7 @@
 package com.josxtm.visorpr.features.feedback
 
 import android.app.Application
+import com.josxtm.visorpr.BuildConfig
 import android.net.Uri
 import android.graphics.Bitmap
 import kotlinx.coroutines.Dispatchers
@@ -64,7 +65,7 @@ class FeedbackViewModel(application: Application) : AndroidViewModel(application
             it.context.repositoryId == initialContext?.repositoryId) }
     }
     fun newDraft(context: FeedbackContext) = switchDraft {
-        FeedbackDraft.create(context,"0.1.0-dev").also { check(dao.save(FeedbackDraftRow.from(it))) }
+        FeedbackDraft.create(context,BuildConfig.VERSION_NAME).also { check(dao.save(FeedbackDraftRow.from(it))) }
     }
     private fun switchDraft(getDraft: suspend () -> FeedbackDraft) {
         val previous = _state.value
@@ -131,7 +132,7 @@ class FeedbackViewModel(application: Application) : AndroidViewModel(application
                 val previous = prefs.getString("lastDraft", null)?.let { dao.read(it)?.toDomain() }
                 val draft = previous?.takeIf { it.context.accountId == context.accountId && it.context.repositoryId == context.repositoryId }
                     ?: dao.list(context.accountId, context.repositoryId).firstOrNull()?.toDomain()
-                    ?: FeedbackDraft.create(context, "0.1.0-dev")
+                    ?: FeedbackDraft.create(context, BuildConfig.VERSION_NAME)
                 _attachments.value = withContext(Dispatchers.IO) { attachmentStore.list(draft.id) }
                 _state.value = FeedbackEditorState(draft, DraftSaveState.SAVING)
                 writes.send(draft)
