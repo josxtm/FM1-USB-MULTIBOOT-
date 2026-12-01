@@ -57,3 +57,6 @@ La auditoría lee las referencias Git fijadas en `project-registry.json`. El wor
 ## PROTOCOLO AUTO-RESOLVED
 
 El [guion maestro](AUTO-RESOLVED.md) documenta las órdenes selectivas, los acuses de cada nodo y la lectura de la telemetría verificada.
+
+## Estándar documental obligatorio
+Aplicar [instrucciones locales](AGENTS.md) y [FM1 DOCUMENTATION STANDARD v1.0](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/FM1-DOCUMENTATION-STANDARD.md). Cada función conserva documentación e historial propios; registrar errores de producto sin repararlos como condición de normalización.
