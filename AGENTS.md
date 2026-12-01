@@ -18,3 +18,6 @@ En un hilo nuevo puedes pedir «Usa CHOA para revisar los hallazgos de este mód
 
 ## Límites
 No modificar firmware, bootloader o hardware sin autorización específica y validación apropiada. No mezclar ramas, sobrescribir archivos ajenos, publicar secretos o afirmar ejecución de pruebas sin evidencias. Mantener el inventario de main por PR documental; no usarlo como rama de integración de productos. Las investigaciones abiertas permanecen etiquetadas como tales.
+
+## FM1 DOCUMENTATION STANDARD v1.0 — directiva obligatoria
+Leer y aplicar [FM1 DOCUMENTATION STANDARD v1.0](FM1-DOCUMENTATION-STANDARD.md) a todos los módulos, incluidos los pausados, dentro de sus responsabilidades y sin alterar su programación. Documentar funciones, características, instrucciones, cambios, compilaciones/ejecuciones, errores y evidencias. Reutilizar documentos y mantener historial. Normalización documental y resolución de errores de producto son trabajos independientes: registrar el fallo, no arreglar PR ajenas para documentar; validar Markdown/enlaces/diff, respetar protecciones y continuar otro módulo si la integración queda pendiente. No crear automatizaciones, ampliar permisos ni reactivar proyectos. AUTO-RESOLVED solo donde ya esté autorizado.
