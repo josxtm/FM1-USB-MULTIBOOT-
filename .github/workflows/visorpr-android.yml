@@ -47,3 +47,29 @@ jobs:
             visorpr/app/build/reports/lint-results-debug.*
             visorpr/app/schemas/
           if-no-files-found: warn
+      - name: Prepare milestone emulator and installable test build
+        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[device-test]')
+        run: |
+          sudo setfacl -m "u:$(id -un):rw" /dev/kvm
+          gradle --no-daemon :app:assembleDebug
+      - name: Exercise restart, rotation and the Android keyboard
+        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[device-test]')
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disk-size: 2048M
+          disable-spellchecker: true
+          working-directory: visorpr
+          script: |
+            adb install -r app/build/outputs/apk/debug/app-debug.apk
+            python3 qa/device_smoke.py
+      - name: Keep milestone test evidence
+        if: always() && github.event_name == 'push' && contains(github.event.head_commit.message, '[device-test]')
+        uses: actions/upload-artifact@v4
+        with:
+          name: VisorPR-device-evidence
+          path: visorpr/app/build/reports/device/
+          if-no-files-found: warn

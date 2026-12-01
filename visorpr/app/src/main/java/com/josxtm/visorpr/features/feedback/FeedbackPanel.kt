@@ -131,7 +131,8 @@ fun FeedbackOverlay(
         if (visible) {
             val width = if (minimized) minOf(maxWidth, 200.dp)
                 else if (expanded) minOf(maxWidth, 720.dp) else minOf(maxWidth * .94f, 460.dp)
-            val limit = if (expanded) maxHeight else maxHeight * .88f
+            val compactHeight = maxHeight < 300.dp
+            val limit = if (expanded || compactHeight) maxHeight else maxHeight * .88f
             Surface(
                 modifier = Modifier
                     .offset { IntOffset(position.x.roundToInt(),position.y.roundToInt()) }
@@ -188,7 +189,8 @@ fun FeedbackOverlay(
                                     value = editor, onValueChange = { value -> editor = value; onEdit(value.text) },
                                     modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp),
                                     placeholder = { Text("Escribe tu anotación…") },
-                                    minLines = 3, maxLines = if (expanded) 14 else 8,
+                                    minLines = if (compactHeight) 1 else 3,
+                                    maxLines = if (compactHeight) 3 else if (expanded) 14 else 8,
                                     colors = OutlinedTextFieldDefaults.colors(
                                         focusedTextColor = Color.White, unfocusedTextColor = Color.White,
                                         cursorColor = Color(0xFF62DFB5),

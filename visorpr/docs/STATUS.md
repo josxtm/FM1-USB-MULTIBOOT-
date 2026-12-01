@@ -48,3 +48,7 @@ CI anterior [46574646658](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/r
 
 ## Lote F3/F5 — autorización y selector de repositorios
 CI anterior [46575826126](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46575826126) SUCCESS, job 142397929822, logs compilación/tests/lint, 2m55s. Se añade Device Flow GitHub App y diálogo del directorio con búsqueda/favoritos/selección temporal, sin conectar aún las PR ni telemetría real. Token solo en memoria; falta GitHub App registrada, prueba real, Keystore y vínculo a datos de repositorio. Seis tests escritos; nuevo CI pendiente. Ver IMPLEMENTATION-GITHUB-DEVICE.md. Sin envío Feedback, sin APK ni cambios a Agenda.
+
+## Lote A — móvil, reinicio de proceso y teclado
+
+Base de integración d363a60, con [CI completado](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46577212406). Se incorpora un ensayo por hito en un emulador Android API 35. Arranca la app desde su lanzador, desplaza y selecciona un nodo, escribe usando el IME, gira el móvil y recupera la nota y la posición tras detener el proceso. Se ajusta el editor a ventanas de poca altura. El CI guarda capturas de la muestra pública e informe de los pasos ejecutados. El APK de depuración se utiliza solo dentro del emulador; la distribución Alpha requiere su propia firma persistente.
