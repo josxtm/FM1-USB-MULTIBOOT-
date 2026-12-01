@@ -15,7 +15,7 @@ La documentación se mantiene independientemente de los errores de producto. Val
 | CHOA | [Documentación CHOA](choa/README.md), [Arquitectura](CHO-V2-ARCHITECTURE.md), [informe](CHO-V2-TEST-REPORT.md), informes de auditoría | Registrar cada auditoría relevante con SHA, reglas, baseline y procedencia, findings, avisos, errores, informe/artefacto y limitaciones. |
 | CHOCOR | [Documentación CHOCOR](chocor/README.md), [Guía](CHO-V2-USER-GUIDE.md), [esquemas](coordination/schemas/README.md) | Documentar solicitudes, dependencias, propuestas, IDs, estados, evidencia y criterio de cierre. No simular mensajes ni aceptar tareas sin autoridad. |
 | AUTO-RESOLVED | [Guion maestro](AUTO-RESOLVED.md), [cierre técnico](reports/AUTO-RESOLVED-CIERRE-TECNICO-v1.3.md) | Versionar procedimiento, pruebas, fallos y adopción individual; distinguir fixtures, invocaciones manuales y ciclos ordinarios. No ampliar autorización. |
-| FM1 WIFI | [Investigación original](batches/2026-11-29-connectivity-wifi-v0.1.0.json) | Documentar funciones previstas, fuentes/revisión, hipótesis, errores de investigación y validación pendiente. Es investigación no invasiva; mantener pausa y dirigir resultados a ANALIZER. |
+| FM1 WIFI | [Documentación WIFI](wifi/README.md), [Investigación original](batches/2026-11-29-connectivity-wifi-v0.1.0.json) | Documentar funciones previstas, fuentes/revisión, hipótesis, errores de investigación y validación pendiente. Es investigación no invasiva; mantener pausa y dirigir resultados a ANALIZER. |
 
 Radar y Knowledge son dos funciones del mismo módulo Knowledge Radar; comparten tarea, conservan informes diferenciados. Orders/proposals son registros de coordinación/protocolo, no nuevos agentes.
 
