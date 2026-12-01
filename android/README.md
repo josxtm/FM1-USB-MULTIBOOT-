@@ -31,3 +31,11 @@ El APK local se genera en `app/build/outputs/apk/debug/app-debug.apk`. GitHub Ac
 ## FM1 Manager To USB
 
 La variante `manager` del módulo existente genera el gestor de catálogo y microSD con otro ID de aplicación. El APK `loader` permanece en su variante histórica. [Guía de Manager](../docs/FM1-MANAGER-USB.md) · [Descubrimiento y FM1CAT v2](../docs/FM1-MANAGER-USB-CATALOGO.md)
+
+## FM1 DOCUMENTATION STANDARD v1.0
+
+Directiva obligatoria: [FM1 DOCUMENTATION STANDARD v1.0](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/FM1-DOCUMENTATION-STANDARD.md) (PR #95, main). Cada responsable conserva su ámbito, permisos y estado operativo.
+
+Mantener funciones reales de biblioteca microSD SAF, identificación USB, inspección APP1 y diagnóstico; distinguir simulación de carga real. Documentar APK, versión, requisitos, comandos de compilación, hash/firma, CI, errores USB y pruebas de dispositivos por revisión. Cargar en RAM sigue bloqueado según esta entrada. No convertir documentación en autorización de flasheo, escritura de firmware ni reanudación del producto.
+
+Mantener README o equivalente, características, instalación/operación, arquitectura, cambios, plan, errores, pruebas e historial de compilaciones/ejecuciones. Registrar fecha UTC, revisión/PR/run, versión real, artefacto/hash cuando conste, PASS/FAIL/SKIPPED/NO ACREDITADO, síntoma, evidencia, causa confirmada o hipótesis y seguimiento. Reutilizar documentos existentes. No inventar resultados ni crear versiones por cambios Markdown. Normalización documental y corrección de producto son trabajos independientes: validar enlaces y diff, documentar el fallo sin arreglar PR ajenas, respetar protecciones y continuar otro módulo si queda integración pendiente. No crear automatizaciones, cambiar frecuencias ni activar un proyecto pausado. La adopción de la norma no equivale a auditoría integral de manuales.
