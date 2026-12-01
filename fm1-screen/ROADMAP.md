@@ -4,7 +4,7 @@ Revisión documental: 2026-12-01. No cambia prioridades de producto ni fecha de 
 
 | Prioridad | Objetivo | Criterio de aceptación |
 |---|---|---|
-| 1 | Regresión visual [#90](https://github.com/josxtm/FM1-USB-MULTIBOOT-/issues/90) | Móvil y tablet: localizar y operar configuración; identificar causa sin ocultar pruebas; mantener GUI 031. |
+| Cerrado por software | Regresión visual [#90](https://github.com/josxtm/FM1-USB-MULTIBOOT-/issues/90) | [#92](https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/92), móvil y tablet PASS, CI 46551044662. Mantener regresión cubierta durante 032. |
 | 2 | [032 Multilingual Edition](docs/MULTILINGUAL-032.md) | Siete idiomas, cobertura, argumentos, persistencia, selector compacto, geometría y cambio de idioma sin desconexión. Incrementar versionCode al completar según contrato. |
 | 3 | Estabilidad y diagnóstico de duplicación | Validar parser/render, desconexión, reconexión y rendimiento; pruebas físicas solo con autorización y dispositivo. |
 | 4 | Perfiles y estados de controles | Consumir compatibilidad respaldada por ANALIZER; no añadir comandos experimentales. |
