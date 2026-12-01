@@ -1,7 +1,117 @@
-# Agenda / Dashboard — mantenimiento documental
+# Agenda / Dashboard — documentación del módulo
 
-Directiva obligatoria: [FM1 DOCUMENTATION STANDARD v1.0](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/FM1-DOCUMENTATION-STANDARD.md) (PR #95, main). Cada responsable conserva su ámbito, permisos y estado operativo.
+**Revisión documental:** 1.1 · **Revisado:** 2026-12-01 UTC · **Estado:** guía operativa en revisión por PR.  
+**Directiva:** [FM1 DOCUMENTATION STANDARD v1.0](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/FM1-DOCUMENTATION-STANDARD.md).  
+**Adopción inicial:** [PR #100](https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/100), fusionada el 2026-12-01 a `fm1-dashboard-status`. Esta revisión completa la documentación local; no es una versión nueva de la aplicación.
 
-Agenda/Dashboard es observador del ecosistema: registra estado, topología, conexiones y evidencias de los módulos; no ejecuta sus trabajos. Mantener instrucciones de uso, funciones de visualización, esquema y procedencia de datos, cambios de interfaz, pruebas de fluidez, errores y limitaciones de telemetría por revisión. La rama de estado contiene registros existentes; no afirmar que un estado equivale a una ejecución física o interacción real. No modificar GUI, topología, JSON de estado ni activar la tarea pausada por esta adopción.
+## 1. Finalidad, estado y límites
 
-Mantener README o equivalente, características, instalación/operación, arquitectura, cambios, plan, errores, pruebas e historial de compilaciones/ejecuciones. Registrar fecha UTC, revisión/PR/run, versión real, artefacto/hash cuando conste, PASS/FAIL/SKIPPED/NO ACREDITADO, síntoma, evidencia, causa confirmada o hipótesis y seguimiento. Reutilizar documentos existentes. No inventar resultados ni crear versiones por cambios Markdown. Normalización documental y corrección de producto son trabajos independientes: validar enlaces y diff, documentar el fallo sin arreglar PR ajenas, respetar protecciones y continuar otro módulo si queda integración pendiente. No crear automatizaciones, cambiar frecuencias ni activar un proyecto pausado. La adopción de la norma no equivale a auditoría integral de manuales.
+Agenda/Dashboard supervisa y presenta estados publicados, horarios declarados, relaciones entre módulos y metadatos de PR. **Es un visor de seguimiento**: no ejecuta las tareas de los módulos, no envía órdenes, no cambia repositorios ni administra sus programaciones.
+
+La última evidencia disponible en la rama es [status/agenda.json](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/fm1-dashboard-status/dashboard/data/status/agenda.json), con `updated_at: 2026-12-01T00:40:46Z` y estado `in_progress`. Ese JSON es una declaración de seguimiento, no una prueba de que Agenda haya ejecutado una tarea en esa fecha. La orden del propietario de mantener pausada Agenda sigue siendo el límite operativo; los datos desactualizados descritos en [incidencias conocidas](#7-incidencias-conocidas) no la reactivan.
+
+## 2. Funciones y características
+
+- Resume el estado publicado de ANALIZER, Knowledge Radar, Agenda, PRACTICE y WIFI; indica etapa, resumen, evidencias, bloqueos y siguiente paso cuando existen en el registro.
+- Presenta las ejecuciones declaradas en una tira horaria y recalcula la próxima hora a partir del inicio e intervalo guardados. La cuenta atrás es un cálculo visual, no confirma un workflow.
+- Filtra módulos y muestra seguimientos prioritarios y cambios desde la consulta anterior.
+- Representa la topología declarada y las relaciones de PR. El grafo actual tiene 15 nodos visibles en la interfaz; la instantánea de topología contiene 16 nodos y 23 conexiones, y conserva `status: proposed`. Una arista expresa una relación documentada, no transporte operativo.
+- Consulta metadatos de hasta 100 PR recientes mediante el endpoint público de GitHub, permite seleccionar una PR y resaltar su ruta, y conserva una caché local para recuperación visual.
+- Muestra el registro estático de coordinación empaquetado con el sitio y puede mostrar señales de AUTO-RESOLVED que encuentra en los registros de estado. Estas representaciones no envían ni ejecutan paquetes.
+- Permite tema claro/oscuro y guardar selección/posición/ajustes del grafo en el almacenamiento local del navegador.
+
+## 3. Arquitectura e interfaces
+
+La interfaz publicada se mantiene como un sitio estático privado de FM1; la rama pública `fm1-dashboard-status` mantiene las instantáneas de estado y topología, no el código de la interfaz. La página desplegada está disponible en [FM1 · Panel de módulos](https://fm1-module-dashboard.honedlapis5.chatgpt.site/).
+
+| Entrada | Contenido que consume la interfaz | Límite |
+|---|---|---|
+| [`dashboard/data/schedules.json`](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/fm1-dashboard-status/dashboard/data/schedules.json) | `timezone`, `updated_at`, `refresh_policy` y `actions[]` con `key`, `title`, `frequency`, `minute`, `enabled`, `modules`, `start_at` e `interval_hours`. | Horario publicado; no prueba de ejecución ni estado del planificador real. |
+| [`dashboard/data/status/*.json`](https://github.com/josxtm/FM1-USB-MULTIBOOT-/tree/fm1-dashboard-status/dashboard/data/status) | Por registro: `schema`, `key`, `project`, `module`, `status`, `stage`, `updated_at`, `summary`, `evidence[]`, `blockers[]`, `next_step`, `links[]` y `progress`. | El estado no sustituye logs, CI ni pruebas físicas. La interfaz solicita cinco claves; las claves ausentes o fallidas quedan sin datos. |
+| [`dashboard/data/god-mode-topology.json`](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/fm1-dashboard-status/dashboard/data/god-mode-topology.json) | `schema`, `protocol`, `status`, `source`, `nodes[]`, `edges[]`, `consolidation`, `telemetry` y `note`. | `proposed`; sus conexiones no acreditan un canal operativo. |
+| GitHub REST API, `GET /repos/josxtm/FM1-USB-MULTIBOOT-/pulls?state=all&per_page=100&sort=updated&direction=desc` | Metadatos públicos de PR; refresco periódico, botón manual y caché del navegador. | Lectura pública, limitada a la primera página de 100; no crea, comenta, fusiona ni modifica PR. |
+| `coordination-events.json` | Fuente estática incluida con la versión publicada del sitio: workflow, auditoría, traspaso, coordinación, eventos y referencias. | Registro empaquetado; no es telemetría en tiempo real. |
+
+El flujo es: cargar datos públicos al abrir o solicitar actualización → validar cada respuesta HTTP/JSON → renderizar estado o indicar fallo → permitir consulta del grafo/PR. Los registros de estado se descargan sin caché HTTP; la caché local de PR sirve como respaldo visual. Las posiciones y preferencias del grafo solo se guardan en el navegador del usuario.
+
+## 4. Instalación, operación y requisitos
+
+1. Abrir [FM1 · Panel de módulos](https://fm1-module-dashboard.honedlapis5.chatgpt.site/) en un navegador moderno con acceso a Internet.
+2. Esperar a que termine la consulta. Revisar la hora de consulta y el origen mostrado; “datos recibidos” indica una respuesta, no una validación independiente de su contenido.
+3. Usar **Actualizar** para volver a consultar estados y horarios. El mapa de PR tiene su propio control de actualización.
+4. Filtrar o seleccionar nodos; al seleccionar un paquete de PR se muestra su ficha y se enfatiza el recorrido que la interfaz deduce de sus metadatos.
+5. Usar pantalla completa cuando haga falta. Las posiciones/selecciones locales pueden restablecerse desde los controles del mapa.
+
+Se necesita JavaScript, acceso a GitHub Raw y GitHub REST, y almacenamiento local del navegador para conservar preferencias. Sin red, los estados no se actualizan; la caché de PR puede permitir mostrar datos anteriores. No se ofrece funcionamiento offline certificado.
+
+## 5. Compilación, ejecución y criterios de aceptación
+
+La rama `fm1-dashboard-status` contiene documentación y datos, no el código de la interfaz ni un sistema de compilación. **No hay comando de build reproducible desde esa rama**; la publicación se gestiona desde el Site privado. No se deben inventar compilaciones a partir de una PR documental.
+
+Criterios documentales y de revisión:
+
+- JSON de entrada válido y enlace a su fuente; errores HTTP o datos ausentes se presentan como fallo/desconocido, nunca como estado correcto.
+- Ningún control de lectura debe producir órdenes, escrituras o cambios de programación.
+- El mapa debe dejar accesibles sus nodos y las fichas de PR; el menú de controles no debe cubrir el área dibujada.
+- Las pruebas de layout y fluidez se registran por viewport y entorno. Una revisión de navegador no equivale a prueba en móvil físico.
+- Validar Markdown, destinos de enlaces y alcance del diff antes de integrar documentación.
+
+**Ejecución documentada de la interfaz:** revisión manual de navegador del despliegue cuyo código fuente es `adc571e719b9038c0d4f2888d1967aa7dd295206` (2026-12-01). Se observaron 93 PR cargadas, 15 nodos visibles y 8 paquetes; seleccionar PR #94 resaltó su paquete y abrió la ficha. En esa versión se quitó el aro rojo, se dejó la barra fuera del área gráfica y se sustituyó el movimiento por fotograma JavaScript por animación SVG nativa. Resultado de esta revisión de interacción: **PASS** para los elementos observados. **NO ACREDITADO:** medición de fluidez en dispositivo móvil físico, pruebas offline y una compilación reproducible desde la rama GitHub de datos.
+
+**Estado de CI documental:** el commit de fusión de PR #100 es `1ff68711a9131a98eaf67c3612ab443cf627cb8a`. La consulta de estados combinados no devolvió checks asociados; queda como **NO ACREDITADO**, no como CI verde. No se ejecutó una compilación de producto para esa PR.
+
+## 6. Historial de cambios y entregas
+
+### Unreleased — documentación
+
+- **Añadido:** guía funcional, operación, arquitectura, entradas, límites, incidencias, plan de mantenimiento y registro de evidencia para Agenda.
+- **Añadido:** discrepancia entre la orden de pausa y la instantánea de horarios, sin modificar esos datos.
+- **No cambiado:** código, datos JSON, topología, workflows, programación, permisos o AUTO-RESOLVED.
+
+### 2026-12-01 — revisión de visor publicada
+
+- **Revisión:** Site source `adc571e719b9038c0d4f2888d1967aa7dd295206`; despliegue en [FM1 · Panel de módulos](https://fm1-module-dashboard.honedlapis5.chatgpt.site/).
+- **Cambios de interfaz:** eliminado el aro rojo animado; controles colocados en una columna propia anclada; animación de paquetes gestionada por SVG para reducir trabajo por fotograma en JavaScript.
+- **Verificación:** conteos y selección de PR #94 indicados en §5. No se midió el rendimiento en móvil físico.
+
+### 2026-12-01 — adopción inicial del estándar
+
+- [PR #100](https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/100), fusionada a `fm1-dashboard-status` a las 03:00:28Z; merge commit `1ff68711a9131a98eaf67c3612ab443cf627cb8a`.
+- Alcance: `dashboard/DOCUMENTATION.md` únicamente. No cambió producto ni programación.
+
+## 7. Incidencias conocidas
+
+| ID | Síntoma y evidencia | Estado / impacto | Seguimiento |
+|---|---|---|---|
+| AGENDA-DOC-001 | [`schedules.json`](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/fm1-dashboard-status/dashboard/data/schedules.json) declara Agenda `enabled: true`, cada 6 horas y fue actualizado el 2026-11-29T15:03:53Z. La orden posterior del propietario mantiene Agenda general pausada. | Abierta. La tarjeta puede mostrar una ejecución que ya no representa el estado autorizado. Es probable que el snapshot esté desactualizado; la causa concreta no se ha verificado. | No cambiar la programación ni reactivar Agenda. Cuando el propietario autorice reanudar, reconciliar primero el registro con la fuente real de programación y publicar evidencia verificable. |
+| AGENDA-DOC-002 | [`status/agenda.json`](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/fm1-dashboard-status/dashboard/data/status/agenda.json) mantiene `in_progress` con fecha 2026-12-01T00:40:46Z, pero no aporta run ID ni log propio de una ejecución de Agenda. | Abierta. El resumen no basta para atribuir una ejecución nueva ni para calcular progreso; el JSON fija `progress.quality: not_applicable`. | Mantenerlo como estado declarado hasta que exista una fuente de ejecución enlazable. No inventar porcentaje ni run. |
+| AGENDA-DOC-003 | El estado sólo se publica para algunos módulos aunque la topología tenga más nodos. | Abierta. Un módulo sin archivo/consulta válida debe mostrarse como no disponible/desconocido, no como completado. | Registrar fuente y hora por nodo; extender cobertura solo con estados publicados y evidencia. |
+| AGENDA-DOC-004 | El mapa de topología indica `status: proposed`; la telemetría de su propio esquema limita la animación a eventos observados. | Abierta por diseño. Las líneas del mapa no prueban transporte real. | No representar una orden como enviada/recibida/completada sin evento con ID y evidencia verificable. |
+
+No hay en esta documentación un error de producto reproducido pendiente de reparación. Si aparece uno, se conserva el síntoma, entorno, versión y enlace al log/issue; su corrección corresponde a la tarea técnica separada.
+
+## 8. Hoja de ruta documental
+
+1. **Pendiente:** corregir snapshots de horario y estado solo tras autorización del propietario y lectura de la fuente operativa vigente.
+2. **Pendiente:** conservar por ciclo los IDs de ejecución, job y artefacto cuando los datos de origen los publiquen.
+3. **Pendiente:** añadir verificación de diseño en móvil/tablet, indicando tamaño de viewport y dispositivo; medir rendimiento antes de afirmar fluidez.
+4. **Pendiente:** exponer estados faltantes de nodos solo cuando exista una fuente canónica con formato y responsable definidos.
+5. **Hecho:** mantener separadas topología propuesta, telemetría observada y PR reales en el mapa.
+
+No se fijan porcentajes ni fechas de entrega: Agenda es seguimiento y no tiene hitos de producto acreditados en esta fuente.
+
+## 9. Seguridad, autoridad y mantenimiento
+
+- La página consulta información pública y datos estáticos del repositorio. La API de PR se usa en lectura; no se envían órdenes o escrituras.
+- No guardar credenciales, tokens, datos privados ni contenido de paquetes en estados públicos. La caché de preferencias y PR es local al navegador.
+- La documentación y el visor no autorizan cambiar frecuencias, activar módulos pausados, modificar ramas de producto ni incorporar AUTO-RESOLVED en nodos no autorizados.
+- Actualizar este documento cuando cambie el esquema, fuente, UI, flujo de publicación, prueba relevante o límite de autoridad. Fechar cada registro en UTC y separar evidencia de hipótesis.
+- Mantener `dashboard/DOCUMENTATION.md` como fuente operativa canónica; no crear manuales duplicados mientras este documento cubra el alcance.
+
+## Referencias
+
+- [AGENTS.md — reglas del ecosistema](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/AGENTS.md)
+- [FM1 DOCUMENTATION STANDARD v1.0](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/FM1-DOCUMENTATION-STANDARD.md)
+- [MODULE-RESPONSIBILITIES.md — base central](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/docs/fm1-practice/fm1-practice/knowledge-base/MODULE-RESPONSIBILITIES.md)
+- [PR #100 — adopción inicial de Agenda](https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/100)
+- [Datos de Agenda y nodos](https://github.com/josxtm/FM1-USB-MULTIBOOT-/tree/fm1-dashboard-status/dashboard/data)
