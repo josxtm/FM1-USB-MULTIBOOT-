@@ -4,22 +4,23 @@
   "project": "MWAVE-FM1",
   "module": "FM1 PRACTICE",
   "status": "in_progress",
-  "stage": "AUTO-RESOLVED: recepción documental SQ-80",
-  "updated_at": "2026-11-30T23:09:27Z",
-  "last_order_summary": "Recepción del paquete documental SQ-80 desde la base central.",
-  "summary": "PRACTICE ha leído el resultado de PR #84 en el commit de integración y registrado su recepción documental. Incorporación al maestro privado y validación Android siguen pendientes.",
+  "stage": "Maestro RC37 recuperado y verificado",
+  "updated_at": "2026-12-01T11:55:37Z",
+  "last_order_summary": "Recuperación y comprobación de integridad del maestro privado vigente.",
+  "summary": "Maestro privado recuperado; integridad ZIP, HTML único y versión interna comprobados. Integración del índice actualizado y pruebas de navegador pendientes.",
   "evidence": [
     "Software: cinco apartados principales abiertos a 1366×768; cinco rutas de contenido a 390×844, sin desbordamiento horizontal del documento principal ni errores JS observados.",
     "Software: secuenciador, producción aplicada y tutoriales CHO cargaron sus páginas embebidas.",
     "Documentación: revisión 697c85593370c9314d86d2c56b37ab7b4750f453.",
-    "Recepción AR-DATA-1d242ccad0b1f03d20a32a9b; commit bf0c044bd244de85cfa3c56e12b5344a43bb02b6; blob f6507202f60148b0b615e045328e414e30aa8aeb"
+    "Recepción AR-DATA-1d242ccad0b1f03d20a32a9b; commit bf0c044bd244de85cfa3c56e12b5344a43bb02b6; blob f6507202f60148b0b615e045328e414e30aa8aeb",
+    "Software: ZIP privado recuperado, CRC correcto, único HTML y versión interna coherente.",
+    "SQ-80: 1 recepción existente; sin nuevo acuse."
   ],
   "blockers": [
-    "Apertura file:// bloqueada por política del navegador; buzón de órdenes no legible mediante fetch de directorio.",
-    "Último CI favorable e índice actualizado no confirmados.",
-    "Prueba física NO EJECUTADA."
+    "Índice actualizado y revisión CI exacta todavía no verificados.",
+    "Pruebas de navegador de esta versión pendientes; prueba física NO EJECUTADA."
   ],
-  "next_step": "Incorporar el resultado al maestro privado cuando se disponga de la versión e índice verificados; conservar acuses.",
+  "next_step": "Obtener índice validado, comparar con maestro y ejecutar integración solo si hay cambios.",
   "links": [
     {
       "label": "Base documental",
