@@ -14,9 +14,11 @@ class GitHubReadFailure(val status: Int) : Exception("GitHub read failed: HTTP $
 
 // The token is injected by the future authenticated session, never embedded or logged.
 // Requests are GET only, fixed HTTPS origin, with redirects disabled.
-class GitHubInstallationTransport(private val token: () -> String) : InstallationReadTransport {
+class GitHubInstallationTransport(private val token: () -> String,
+    private val repository: AuthorizedRepository? = null) : InstallationReadTransport {
     override suspend fun get(path: String): GitHubReadResponse = withContext(Dispatchers.IO) {
-        require(path.matches(Regex("/user/installations(?:/[1-9][0-9]*/repositories)?\\?per_page=100&page=[1-9][0-9]*")))
+        val directory = path.matches(Regex("/user/installations(?:/[1-9][0-9]*/repositories)?\\?per_page=100&page=[1-9][0-9]*"))
+        require(directory || (repository != null && isAllowedRepositoryRead(repository,path)))
         val credential = token()
         require(credential.isNotBlank())
         val connection = URL("https://api.github.com" + path).openConnection() as HttpsURLConnection

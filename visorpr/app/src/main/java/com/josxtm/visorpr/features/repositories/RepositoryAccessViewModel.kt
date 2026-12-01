@@ -11,13 +11,23 @@ import kotlinx.coroutines.flow.asStateFlow
 data class RepositoryAccessState(
     val loading: Boolean = false,val userCode: String? = null,val message: String = "",
     val repositories: List<AuthorizedRepository> = emptyList(),val connected: Boolean = false,
-    val selectedId: Long? = null,val favorites: Set<Long> = emptySet()
+    val selectedId: Long? = null,val favorites: Set<Long> = emptySet(),
+    val pullSnapshot: PullSnapshot? = null, val pullLoading: Boolean = false,
+    val pullMessage: String = "", val checks: PullChecks? = null, val checkLoading: Boolean = false
 )
 class RepositoryAccessViewModel : ViewModel() {
     private val _state=MutableStateFlow(RepositoryAccessState())
     val state=_state.asStateFlow()
     private var job: Job?=null
     private var generation=0L
+    private var pullJob: Job?=null
+    private var checkJob: Job?=null
+    private var readGeneration=0L
+    private fun cancelPullReads() {
+        readGeneration++
+        pullJob?.cancel(); pullJob=null
+        checkJob?.cancel(); checkJob=null
+    }
     private var token: UserAccessToken?=null
     private var expiresAt=0L
     private var expiration: Job?=null
@@ -89,14 +99,16 @@ class RepositoryAccessViewModel : ViewModel() {
         _state.value=old.copy(loading=false,repositories=items,connected=true,userCode=null,
             selectedId=old.selectedId?.takeIf { id -> items.any { it.id==id } },
             favorites=old.favorites.intersect(items.map { it.id }.toSet()),
-            message=if(items.isEmpty()) "No hay repositorios instalados y autorizados." else "Directorio autorizado · visor aún en modo histórico")
+            pullSnapshot=null,pullLoading=false,pullMessage="",checks=null,checkLoading=false,
+            message=if(items.isEmpty()) "No hay repositorios instalados y autorizados." else "Directorio autorizado · abre las PR del repositorio seleccionado")
     }
     fun refresh() {
         val credential=token ?: return
         if(_state.value.loading) return
         if(SystemClock.elapsedRealtime()>=expiresAt) { disconnect(); return }
         val attempt=generation
-        _state.value=_state.value.copy(loading=true,message="Actualizando directorio…")
+        cancelPullReads()
+        _state.value=_state.value.copy(loading=true,message="Actualizando directorio…",pullSnapshot=null,pullLoading=false,pullMessage="",checks=null,checkLoading=false)
         job=viewModelScope.launch {
             try { loadDirectory(attempt,credential) }
             catch(cancel:CancellationException) { throw cancel }
@@ -110,8 +122,59 @@ class RepositoryAccessViewModel : ViewModel() {
     }
     fun select(id:Long) {
         val old=_state.value
-        if(old.connected && !old.loading && old.repositories.any { it.id==id })
-            _state.value=old.copy(selectedId=id)
+        if(old.connected && !old.loading && old.repositories.any { it.id==id } && old.selectedId!=id) {
+            cancelPullReads()
+            _state.value=old.copy(selectedId=id,pullSnapshot=null,pullLoading=false,pullMessage="",checks=null,checkLoading=false)
+        }
+    }
+    fun readPulls() {
+        val old=_state.value
+        val repository=old.repositories.firstOrNull { it.id==old.selectedId } ?: return
+        val credential=token ?: return
+        if(!old.connected || old.loading || old.pullLoading || SystemClock.elapsedRealtime()>=expiresAt) return
+        cancelPullReads()
+        val attempt=generation
+        val request=readGeneration
+        _state.value=old.copy(pullSnapshot=null,pullLoading=true,pullMessage="Consultando GitHub…",checks=null,checkLoading=false)
+        pullJob=viewModelScope.launch {
+            try {
+                val reader=RepositoryPullReader(repository,GitHubInstallationTransport({credential.value},repository))
+                val snapshot=reader.readPulls()
+                if(generation==attempt && readGeneration==request && _state.value.selectedId==repository.id && SystemClock.elapsedRealtime()<expiresAt)
+                    _state.value=_state.value.copy(pullSnapshot=snapshot,pullLoading=false,pullMessage="")
+            } catch(cancel:CancellationException) { throw cancel }
+            catch(_:Exception) {
+                if(generation==attempt && readGeneration==request)
+                    _state.value=_state.value.copy(pullLoading=false,pullMessage="No se pudieron leer las PR. Comprueba permisos y conexión.")
+            }
+        }
+    }
+    fun readChecks(number:Int) {
+        val old=_state.value
+        val snapshot=old.pullSnapshot ?: return
+        val pull=snapshot.pulls.firstOrNull { it.number==number } ?: return
+        val credential=token ?: return
+        if(!old.connected || old.pullLoading || old.checkLoading || old.selectedId!=snapshot.repository.id || SystemClock.elapsedRealtime()>=expiresAt) return
+        checkJob?.cancel()
+        val attempt=generation
+        val request=readGeneration
+        _state.value=old.copy(checks=null,checkLoading=true,pullMessage="")
+        checkJob=viewModelScope.launch {
+            try {
+                val reader=RepositoryPullReader(snapshot.repository,GitHubInstallationTransport({credential.value},snapshot.repository))
+                val checks=reader.readChecks(pull)
+                if(generation==attempt && readGeneration==request && _state.value.selectedId==snapshot.repository.id && SystemClock.elapsedRealtime()<expiresAt)
+                    _state.value=_state.value.copy(checks=checks,checkLoading=false)
+            } catch(cancel:CancellationException) { throw cancel }
+            catch(_:Exception) {
+                if(generation==attempt && readGeneration==request)
+                    _state.value=_state.value.copy(checkLoading=false,pullMessage="Checks no disponibles. No se puede determinar el CI.")
+            }
+        }
+    }
+    fun closePulls() {
+        cancelPullReads()
+        _state.value=_state.value.copy(pullSnapshot=null,pullLoading=false,pullMessage="",checks=null,checkLoading=false)
     }
     fun favorite(id:Long) {
         val old=_state.value
@@ -120,6 +183,7 @@ class RepositoryAccessViewModel : ViewModel() {
     }
     fun disconnect() {
         generation++
+        cancelPullReads()
         job?.cancel(); job=null
         expiration?.cancel(); expiration=null
         token=null; expiresAt=0

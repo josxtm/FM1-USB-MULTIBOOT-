@@ -38,6 +38,7 @@ class GraphSnapshot(
     fun packetHistory(packetId: String) = events.filter { it.packetId == packetId }
         .sortedWith(compareBy<PacketEvent> { it.at }.thenBy { it.id })
     fun packetEdges(packetId: String) = packetHistory(packetId)
+        .filter { it.state != PacketState.QUEUED }
         .map { byEdge.getValue(it.edgeId) }.distinctBy { it.id }
     // No animation on initial load, scope change, or repeated ID. A removed or
     // altered historical event must be reconciled, not silently replayed.

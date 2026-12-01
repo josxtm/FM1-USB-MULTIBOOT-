@@ -13,6 +13,11 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import com.josxtm.visorpr.core.github.filterRepositories
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import com.josxtm.visorpr.core.github.PullSnapshot
+import com.josxtm.visorpr.core.github.PullChecks
+import com.josxtm.visorpr.core.PrLifecycle
 import com.josxtm.visorpr.core.github.validClientId
 
 @Composable
@@ -25,12 +30,12 @@ fun RepositoryAccessDialog(vm:RepositoryAccessViewModel,onClose:()->Unit) {
     val close={vm.dismiss();onClose()}
     Dialog(onDismissRequest=close) {
         Surface(shape=MaterialTheme.shapes.large) {
-            Column(Modifier.fillMaxWidth().padding(16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
+            Column(Modifier.fillMaxWidth().heightIn(max=600.dp).verticalScroll(rememberScrollState()).padding(16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
                 Row(verticalAlignment=Alignment.CenterVertically) {
                     Text("Repositorios GitHub",modifier=Modifier.weight(1f),style=MaterialTheme.typography.titleLarge)
                     TextButton(onClick=close){Text("Cerrar")}
                 }
-                Text("Directorio de solo lectura. Agenda y Relaciones siguen mostrando la muestra histórica hasta conectar sus datos.")
+                Text("Directorio y PR de solo lectura. Agenda y Relaciones principales conservan la muestra histórica.")
                 if(!state.connected && state.userCode==null) {
                     OutlinedTextField(clientId,{clientId=it},label={Text("Client ID público")},singleLine=true,
                         enabled=!state.loading,modifier=Modifier.fillMaxWidth())
@@ -48,7 +53,7 @@ fun RepositoryAccessDialog(vm:RepositoryAccessViewModel,onClose:()->Unit) {
                 }
                 if(state.loading) LinearProgressIndicator(Modifier.fillMaxWidth())
                 if(state.message.isNotBlank()) Text(state.message,style=MaterialTheme.typography.bodySmall)
-                if(state.connected) {
+                if(state.connected && state.pullSnapshot==null) {
                     OutlinedTextField(query,{query=it},label={Text("Buscar repositorio")},singleLine=true,modifier=Modifier.fillMaxWidth())
                     LazyColumn(Modifier.heightIn(max=270.dp)) {
                         items(filterRepositories(state.repositories,query,state.favorites),key={it.id}) { repo ->
@@ -63,13 +68,48 @@ fun RepositoryAccessDialog(vm:RepositoryAccessViewModel,onClose:()->Unit) {
                         }
                     }
                     state.repositories.firstOrNull { it.id==state.selectedId }?.let {
-                        Text("Seleccionado: ${it.fullName} · lectura de PR pendiente de integración",color=MaterialTheme.colorScheme.primary)
+                        Text("Seleccionado: ${it.fullName}",color=MaterialTheme.colorScheme.primary)
+                        Button(enabled=!state.loading && !state.pullLoading,onClick=vm::readPulls) { Text("Consultar PR") }
                     }
                     Row {
                         TextButton(enabled=!state.loading,onClick=vm::refresh){Text("Actualizar")}
                         TextButton(onClick=vm::disconnect){Text("Cerrar sesión local")}
                     }
                     Text("Sesión temporal en memoria. Al reiniciar el proceso se pierde la conexión.",style=MaterialTheme.typography.labelSmall)
+                }
+                if(state.pullLoading || state.checkLoading) LinearProgressIndicator(Modifier.fillMaxWidth())
+                if(state.pullMessage.isNotBlank()) Text(state.pullMessage,color=MaterialTheme.colorScheme.onSurfaceVariant)
+                state.pullSnapshot?.let { snapshot ->
+                    PullDirectoryPreview(snapshot,state.checks,state.checkLoading,vm::readChecks,vm::closePulls)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun PullDirectoryPreview(snapshot:PullSnapshot,checks:PullChecks?,busy:Boolean,onChecks:(Int)->Unit,onBack:()->Unit) {
+    Text(snapshot.repository.fullName,style=MaterialTheme.typography.titleMedium)
+    Text("Consulta GitHub · ${snapshot.observedAt}",style=MaterialTheme.typography.labelSmall)
+    Text(if(snapshot.moreAvailable) "50 PR recientes; hay más resultados." else "${snapshot.pulls.size} PR recuperadas.",style=MaterialTheme.typography.labelSmall)
+    TextButton(onClick=onBack){Text("Volver a repositorios")}
+    LazyColumn(Modifier.heightIn(max=300.dp),verticalArrangement=Arrangement.spacedBy(6.dp)) {
+        items(snapshot.pulls,key={it.number}) { pull ->
+            Surface(color=MaterialTheme.colorScheme.surfaceVariant,shape=MaterialTheme.shapes.medium) {
+                Column(Modifier.fillMaxWidth().padding(8.dp)) {
+                    Text("#${pull.number} · "+when(pull.lifecycle) {
+                        PrLifecycle.OPEN->"Abierta"; PrLifecycle.DRAFT->"Borrador"
+                        PrLifecycle.MERGED->"Fusionada"; PrLifecycle.CLOSED->"Cerrada"; else->"Desconocida"
+                    },color=MaterialTheme.colorScheme.primary)
+                    Text(pull.title,style=MaterialTheme.typography.bodyMedium)
+                    Text("${pull.head} → ${pull.base} · ${pull.headSha.take(12)}",style=MaterialTheme.typography.labelSmall)
+                    TextButton(enabled=!busy,onClick={onChecks(pull.number)}){Text("Consultar checks de este commit")}
+                    if(checks?.number==pull.number && checks.headSha==pull.headSha) {
+                        Text(if(checks.moreAvailable) "Checks parciales" else "Checks recuperados",style=MaterialTheme.typography.labelMedium)
+                        if(checks.runs.isEmpty()) Text("Sin checks observados; CI indeterminado.")
+                        checks.runs.forEach { run -> Text("${run.name} · ${run.status} · ${run.conclusion ?: "sin conclusión"}",style=MaterialTheme.typography.labelSmall) }
+                        Text("Estos checks no acreditan aprobación, protección de rama ni validación física.",style=MaterialTheme.typography.labelSmall)
+                    }
                 }
             }
         }
