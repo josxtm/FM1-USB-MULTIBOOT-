@@ -14,7 +14,7 @@ data class RepositoryAccessState(
     val selectedId: Long? = null,val favorites: Set<Long> = emptySet(),
     val pullSnapshot: PullSnapshot? = null, val pullLoading: Boolean = false,
     val pullMessage: String = "", val checks: PullChecks? = null, val checkLoading: Boolean = false,
-    val account: GitHubAccount? = null
+    val account: GitHubAccount? = null, val sessionId: Long? = null
 )
 class RepositoryAccessViewModel : ViewModel() {
     private val _state=MutableStateFlow(RepositoryAccessState())
@@ -102,7 +102,7 @@ class RepositoryAccessViewModel : ViewModel() {
         if(generation!=attempt || SystemClock.elapsedRealtime()>=expiresAt) return
         val old=_state.value
         require(old.account == null || old.account.id == confirmed.id) { "Account changed during session" }
-        _state.value=old.copy(loading=false,repositories=items,connected=true,userCode=null,account=confirmed,
+        _state.value=old.copy(loading=false,repositories=items,connected=true,userCode=null,account=confirmed,sessionId=attempt,
             selectedId=old.selectedId?.takeIf { id -> items.any { it.id==id } },
             favorites=old.favorites.intersect(items.map { it.id }.toSet()),
             pullSnapshot=null,pullLoading=false,pullMessage="",checks=null,checkLoading=false,

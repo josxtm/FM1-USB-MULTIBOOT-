@@ -57,7 +57,10 @@ fun Viewer(
     openFeedback: () -> Unit, dark: Boolean, toggleTheme: () -> Unit, openRepositories: () -> Unit,
     fm1Mode: Boolean, selectFm1Mode: (Boolean) -> Unit, fm1Selection: String?, selectFm1: (String?) -> Unit,
     liveState: RepositoryAccessState? = null, onLiveRefresh: () -> Unit = {},
-    onLiveChecks: (Int) -> Unit = {}, onExitLive: () -> Unit = {}
+    onLiveChecks: (Int) -> Unit = {}, onExitLive: () -> Unit = {},
+    liveNumber: Int? = null, onLiveNumber: (Int) -> Unit = {},
+    liveNode: String? = null, onLiveNode: (String) -> Unit = {},
+    liveFeedbackEnabled: Boolean = false
 ) {
     val context = LocalContext.current
     var linkError by remember(pr) { mutableStateOf(false) }
@@ -71,7 +74,8 @@ fun Viewer(
     }
     val body: @Composable () -> Unit = {
         if (liveState != null) {
-            LiveRepositoryBody(liveState,screen,positions,navigate,openRepositories,onLiveRefresh,onLiveChecks,onExitLive)
+            LiveRepositoryBody(liveState,screen,positions,navigate,openRepositories,onLiveRefresh,onLiveChecks,onExitLive,
+                liveNumber,onLiveNumber,liveNode,onLiveNode,liveFeedbackEnabled)
         } else Column(Modifier.fillMaxSize().padding(10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text("Muestra sin conexión · " + date(OfflineSample.observedAt),
@@ -164,7 +168,7 @@ fun Viewer(
             }
             entry("Agenda", "◷", screen == FeedbackScreen.AGENDA) { navigate(FeedbackScreen.AGENDA) }
             entry("Relaciones", "⇄", screen == FeedbackScreen.RELATIONS) { navigate(FeedbackScreen.RELATIONS) }
-            if (liveState == null) entry("Feedback", "✎", false, openFeedback)
+            if (liveState == null || liveFeedbackEnabled) entry("Feedback", "✎", false, openFeedback)
             val themeAction = if (dark) "Activar modo claro" else "Activar modo oscuro"
             IconButton(onClick = toggleTheme, modifier = Modifier.semantics { contentDescription = themeAction }) {
                 Text(if (dark) "☼" else "◐", color = Color.White)

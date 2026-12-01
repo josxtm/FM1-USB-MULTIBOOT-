@@ -72,6 +72,7 @@ fun FeedbackOverlay(
     currentContext: FeedbackContext,
     activate: (FeedbackContext) -> Unit,
     modifier: Modifier = Modifier,
+    allowMedia: Boolean = true,
     content: @Composable (openFeedback: () -> Unit) -> Unit
 ) {
     var visible by rememberSaveable { mutableStateOf(false) }
@@ -119,7 +120,7 @@ fun FeedbackOverlay(
         // The floating editor is a sibling of the recorded viewer content.
         Box(Modifier.fillMaxSize().onSizeChanged { backgroundSize = it }
             .drawWithContent {
-                if (visible && !minimized) {
+                if (allowMedia && visible && !minimized) {
                     backgroundLayer.record { this@drawWithContent.drawContent() }
                     drawLayer(backgroundLayer)
                 } else drawContent()
@@ -181,7 +182,8 @@ fun FeedbackOverlay(
                                 Text(listOfNotNull(origin, draft.context.selectedObject).joinToString(" · "),
                                     style = MaterialTheme.typography.labelMedium)
                                 if (draft.context != currentContext) Text(
-                                    "Para añadir una captura, vuelve al origen de esta nota. Nueva nota toma la vista actual.",
+                                    if (allowMedia) "Para añadir una captura, vuelve al origen de esta nota. Nueva nota toma la vista actual."
+                                    else "La nota conserva su origen. Nueva nota toma la vista actual.",
                                     style = MaterialTheme.typography.labelSmall)
                                 OutlinedTextField(
                                     value = editor, onValueChange = { value -> editor = value; onEdit(value.text) },
@@ -209,7 +211,7 @@ fun FeedbackOverlay(
                                 TextButton(onClick = onRetry) { Text("Reintentar", color = Color.White) }
                             }
                             val switchingAllowed = canSwitchDraft(state.saveState,attachmentBusy || captureBusy)
-                            Row(verticalAlignment = Alignment.CenterVertically) {
+                            if (allowMedia) Row(verticalAlignment = Alignment.CenterVertically) {
                                 TextButton(enabled = draft?.context == currentContext && !attachmentBusy && !captureBusy && captureSizeAllowed(backgroundSize.width,backgroundSize.height), onClick = {
                                     speech.cancel()
                                     captureBusy = true
@@ -231,9 +233,10 @@ fun FeedbackOverlay(
                                     picker.launch(AttachmentPolicy.mimeTypes)
                                 }) { Text("📎 Adjuntar", color = Color(0xFF62DFB5)) }
                             }
-                            if (speech.listening || speech.finishing) Text(if (speech.listening) "Escuchando…" else "Transcribiendo…", color = Color(0xFF62DFB5))
-                            if (speech.partial.isNotBlank()) Text(speech.partial, color = Color(0xFFB6C5D3))
-                            if (speech.message.isNotBlank()) Text(speech.message, style = MaterialTheme.typography.labelMedium)
+                            if (!allowMedia) Text("Solo texto por ahora. Cámara, adjuntos y dictado pendientes de validación.",style=MaterialTheme.typography.labelSmall)
+                            if (allowMedia && (speech.listening || speech.finishing)) Text(if (speech.listening) "Escuchando…" else "Transcribiendo…", color = Color(0xFF62DFB5))
+                            if (allowMedia && speech.partial.isNotBlank()) Text(speech.partial, color = Color(0xFFB6C5D3))
+                            if (allowMedia && speech.message.isNotBlank()) Text(speech.message, style = MaterialTheme.typography.labelMedium)
                             if (captureBusy || attachmentBusy) Text("Procesando archivo…")
                             if (captureMessage.isNotBlank()) Text(captureMessage,color=Color(0xFFFFB4AB))
                             if (attachmentMessage.isNotBlank()) Text(attachmentMessage, color = Color(0xFFFFB4AB))
@@ -267,7 +270,7 @@ fun FeedbackOverlay(
                                 }
                             }
                             if(historyMessage.isNotBlank()) Text(historyMessage,color=Color(0xFFFFB4AB))
-                            Text("Solo en este dispositivo · Dictado local", style = MaterialTheme.typography.labelSmall,
+                            Text(if (allowMedia) "Solo en este dispositivo · Dictado local" else "Texto guardado solo en este dispositivo", style = MaterialTheme.typography.labelSmall,
                                 color = Color(0xFFB6C5D3))
                         }
                     }

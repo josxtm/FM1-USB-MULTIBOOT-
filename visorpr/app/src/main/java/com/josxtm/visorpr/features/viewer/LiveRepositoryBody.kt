@@ -18,7 +18,8 @@ import com.josxtm.visorpr.features.repositories.RepositoryAccessState
 @Composable
 fun LiveRepositoryBody(state:RepositoryAccessState,screen:FeedbackScreen,positions:RelationPositions,
     navigate:(FeedbackScreen)->Unit,openRepositories:()->Unit,refresh:()->Unit,
-    requestChecks:(Int)->Unit,exit:()->Unit) {
+    requestChecks:(Int)->Unit,exit:()->Unit,selectedNumber:Int?,selectNumber:(Int)->Unit,
+    selectedNode:String?,selectNode:(String)->Unit,feedbackEnabled:Boolean) {
     val snapshot = authorizedSnapshot(state)
     val workspace = authorizedWorkspace(state)
     val context = LocalContext.current
@@ -32,7 +33,8 @@ fun LiveRepositoryBody(state:RepositoryAccessState,screen:FeedbackScreen,positio
             TextButton(onClick=exit){Text("Volver a muestra histórica")}
             TextButton(enabled=state.connected && state.selectedId!=null && !state.pullLoading && !state.loading,onClick=refresh){Text("Actualizar")}
         }
-        Text("Feedback desactivado temporalmente para este modo · datos de sesión en memoria",style=MaterialTheme.typography.labelSmall)
+        Text(if (feedbackEnabled) "Feedback de texto local · sin sincronización"
+            else "Feedback no disponible en este modo · datos de sesión en memoria",style=MaterialTheme.typography.labelSmall)
         if(state.pullLoading || state.loading) LinearProgressIndicator(Modifier.fillMaxWidth())
         if(state.pullMessage.isNotBlank()) Text(state.pullMessage,style=MaterialTheme.typography.bodySmall)
         if(snapshot == null || workspace == null) {
@@ -47,10 +49,9 @@ fun LiveRepositoryBody(state:RepositoryAccessState,screen:FeedbackScreen,positio
             Text("No hay PR en la consulta.")
             return@Column
         }
-        var selectedNumber by remember(workspace) { mutableStateOf(snapshot.pulls.first().number) }
         val selected = snapshot.pulls.firstOrNull { it.number == selectedNumber } ?: snapshot.pulls.first()
         val model = remember(snapshot,selected) { liveGraphPr(snapshot,selected) }
-        var node by remember(workspace,selected.number,selected.headSha) { mutableStateOf(model.prId) }
+        val node = selectedNode?.takeIf { it in setOf(model.prId,model.headId,model.baseId) } ?: model.prId
         // Never save branch names or IDs for an authorized repository in the offline Room layout.
         val sessionPositions = remember(workspace,selected.number,selected.headSha) {
             mutableStateMapOf<String,Map<String,NormalizedPosition>>()
@@ -59,7 +60,7 @@ fun LiveRepositoryBody(state:RepositoryAccessState,screen:FeedbackScreen,positio
         if(screen == FeedbackScreen.RELATIONS) {
             Text("Relación de ramas declarada por la PR · no representa tráfico",style=MaterialTheme.typography.labelSmall)
             Box(Modifier.weight(1f)) {
-                RelationsView(model,node,{node=it},positions,sessionPositions)
+                RelationsView(model,node,selectNode,positions,sessionPositions)
             }
         } else {
             LazyColumn(Modifier.weight(1f),verticalArrangement=Arrangement.spacedBy(8.dp)) {
@@ -67,7 +68,7 @@ fun LiveRepositoryBody(state:RepositoryAccessState,screen:FeedbackScreen,positio
                     val active=pull.number == selected.number
                     Surface(shape=MaterialTheme.shapes.medium,color=if(active) MaterialTheme.colorScheme.surfaceVariant else MaterialTheme.colorScheme.surface) {
                         Column(Modifier.fillMaxWidth().padding(10.dp)) {
-                            Column(Modifier.fillMaxWidth().clickable { selectedNumber=pull.number }) {
+                            Column(Modifier.fillMaxWidth().clickable { selectNumber(pull.number) }) {
                                 val status=when(pull.lifecycle) {
                                     PrLifecycle.OPEN->"Abierta"; PrLifecycle.DRAFT->"Borrador"
                                     PrLifecycle.CLOSED->"Cerrada"; PrLifecycle.MERGED->"Fusionada"; else->"Desconocida"

@@ -17,11 +17,13 @@ import com.josxtm.visorpr.features.repositories.RepositoryAccessDialog
 
 class MainActivity : ComponentActivity() {
     private lateinit var feedback: FeedbackViewModel
+    private lateinit var scopedFeedback: ScopedTextFeedbackViewModel
     private lateinit var speech: LocalSpeech
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         feedback = ViewModelProvider(this)[FeedbackViewModel::class.java]
+        scopedFeedback = ViewModelProvider(this)[ScopedTextFeedbackViewModel::class.java]
         val positions = ViewModelProvider(this)[RelationPositions::class.java]
         val repositoryAccess = ViewModelProvider(this)[RepositoryAccessViewModel::class.java]
         val prefs = getSharedPreferences("offline_sample_viewer", MODE_PRIVATE)
@@ -44,6 +46,26 @@ class MainActivity : ComponentActivity() {
                 val current = FeedbackContext("local-lab", "visorpr-lab", screen,
                     if (screen == FeedbackScreen.RELATIONS && fm1Mode) "FM1 histórico / ${fm1Selection ?: "topología"}"
                     else if (screen == FeedbackScreen.RELATIONS) "PR #${pr.number} / $node" else "PR #${pr.number}")
+                val workspace = if (liveMode) authorizedWorkspace(repositoryState) else null
+                val snapshot = if (liveMode) authorizedSnapshot(repositoryState) else null
+                // Local text notes may contain sensitive material. Private repositories
+                // stay disabled pending the additional storage protection policy.
+                val lease = remember(workspace,repositoryState.sessionId,snapshot?.repository?.private) {
+                    if (workspace != null && repositoryState.sessionId != null && snapshot?.repository?.private == false)
+                        EditorLease(workspace,java.util.UUID.randomUUID()) else null
+                }
+                var liveNumber by remember(workspace,repositoryState.sessionId) { mutableStateOf<Int?>(null) }
+                val livePull = snapshot?.pulls?.firstOrNull { it.number == liveNumber } ?: snapshot?.pulls?.firstOrNull()
+                val liveModel = if (snapshot != null && livePull != null) liveGraphPr(snapshot,livePull) else null
+                var liveNode by remember(workspace,livePull?.number,livePull?.headSha) { mutableStateOf<String?>(null) }
+                val effectiveNode = liveNode ?: liveModel?.prId
+                val liveContext = workspace?.feedback(screen,livePull?.let {
+                    if (screen == FeedbackScreen.RELATIONS) "PR #${it.number} / ${effectiveNode.orEmpty()}" else "PR #${it.number}"
+                })
+                val scopedState by scopedFeedback.state.collectAsState()
+                DisposableEffect(lease) {
+                    onDispose { lease?.let(scopedFeedback::deactivate); speech.cancel() }
+                }
                 val state by feedback.state.collectAsState()
                 val attachments by feedback.attachments.collectAsState()
                 val attachmentBusy by feedback.attachmentBusy.collectAsState()
@@ -73,12 +95,25 @@ class MainActivity : ComponentActivity() {
                         }, liveState = if (liveMode) repositoryState else null,
                             onLiveRefresh = repositoryAccess::readPulls,
                             onLiveChecks = repositoryAccess::readChecks,
-                            onExitLive = { liveMode = false })
+                            onExitLive = { liveMode = false }, liveNumber = livePull?.number,
+                            onLiveNumber = { liveNumber = it }, liveNode = effectiveNode,
+                            onLiveNode = { liveNode = it }, liveFeedbackEnabled = lease != null)
                     }
                     if (liveMode) {
-                        // Do not record authorized repository content in the offline
-                        // feedback workspace. Re-enable only after account-scoped storage.
-                        Box(Modifier.fillMaxSize().safeDrawingPadding().imePadding()) { renderViewer {} }
+                        if (lease != null && liveContext != null) {
+                            key(lease) {
+                                val active = scopedState.takeIf { it.lease == lease }
+                                val editor = active?.editor ?: FeedbackEditorState()
+                                FeedbackOverlay(editor, { text -> scopedFeedback.edit(lease,editor.draft?.id,text) },
+                                    { scopedFeedback.retry(lease,liveContext) }, scopedFeedback::flush,
+                                    speech, emptyList(), false, "", {}, {}, {}, { _,_ -> null },
+                                    active?.history ?: emptyList(), active?.message.orEmpty(),
+                                    { scopedFeedback.history(lease) }, { scopedFeedback.open(lease,it) },
+                                    { scopedFeedback.create(lease,liveContext) }, liveContext,
+                                    { scopedFeedback.activate(lease,it) }, modifier=Modifier.safeDrawingPadding().imePadding(),
+                                    allowMedia=false) { openFeedback -> renderViewer(openFeedback) }
+                            }
+                        } else Box(Modifier.fillMaxSize().safeDrawingPadding().imePadding()) { renderViewer {} }
                     } else {
                         FeedbackOverlay(state, feedback::edit, feedback::retry, feedback::flush,
                             speech, attachments, attachmentBusy, attachmentMessage,
@@ -104,6 +139,7 @@ class MainActivity : ComponentActivity() {
     override fun onStop() {
         speech.cancel()
         feedback.flush()
+        scopedFeedback.flush()
         super.onStop()
     }
 }
