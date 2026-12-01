@@ -6,50 +6,63 @@ import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModelProvider
-import com.josxtm.visorpr.features.feedback.FeedbackOverlay
-import com.josxtm.visorpr.features.feedback.FeedbackViewModel
-import com.josxtm.visorpr.features.feedback.LocalSpeech
+import com.josxtm.visorpr.core.FeedbackContext
+import com.josxtm.visorpr.core.FeedbackScreen
+import com.josxtm.visorpr.features.feedback.*
+import com.josxtm.visorpr.features.viewer.*
 
-// Explicitly marked lab, not a reconstruction of Agenda.
 class MainActivity : ComponentActivity() {
     private lateinit var feedback: FeedbackViewModel
     private lateinit var speech: LocalSpeech
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         feedback = ViewModelProvider(this)[FeedbackViewModel::class.java]
+        val positions = ViewModelProvider(this)[RelationPositions::class.java]
+        val prefs = getSharedPreferences("offline_sample_viewer", MODE_PRIVATE)
         speech = LocalSpeech(this)
         setContent {
-            MaterialTheme(colorScheme = darkColorScheme()) {
-                Surface(Modifier.fillMaxSize()) {
-                    val state by feedback.state.collectAsState()
-                    val attachments by feedback.attachments.collectAsState()
-                    val attachmentBusy by feedback.attachmentBusy.collectAsState()
-                    val attachmentMessage by feedback.attachmentMessage.collectAsState()
-                    val history by feedback.history.collectAsState()
-                    val historyMessage by feedback.historyMessage.collectAsState()
+            MaterialTheme(colorScheme = agendaColors) {
+                var screen by remember { mutableStateOf(if (prefs.getString("screen", null) == "RELATIONS")
+                    FeedbackScreen.RELATIONS else FeedbackScreen.AGENDA) }
+                var pr by remember { mutableStateOf(OfflineSample.pulls.firstOrNull {
+                    it.number == prefs.getInt("pr", -1)
+                } ?: OfflineSample.pulls.first()) }
+                var node by remember(pr) { mutableStateOf(prefs.getString("node-${pr.number}", null)
+                    ?.takeIf { id -> id == pr.headId || id == pr.baseId } ?: pr.prId) }
+                val current = FeedbackContext("local-lab", "visorpr-lab", screen,
+                    if (screen == FeedbackScreen.RELATIONS) "PR #${pr.number} / $node" else "PR #${pr.number}")
+                val state by feedback.state.collectAsState()
+                val attachments by feedback.attachments.collectAsState()
+                val attachmentBusy by feedback.attachmentBusy.collectAsState()
+                val attachmentMessage by feedback.attachmentMessage.collectAsState()
+                val history by feedback.history.collectAsState()
+                val historyMessage by feedback.historyMessage.collectAsState()
+                Surface(Modifier.fillMaxSize(), color = agendaColors.background) {
                     FeedbackOverlay(state, feedback::edit, feedback::retry, feedback::flush,
                         speech, attachments, attachmentBusy, attachmentMessage,
                         feedback::addAttachment, feedback::removeAttachment,
                         feedback::addCapture, feedback::preview, history, historyMessage,
-                        feedback::refreshHistory, feedback::openDraft, feedback::newDraft,
-                        modifier = Modifier.safeDrawingPadding().imePadding()) {
-                        var touches by remember { mutableIntStateOf(0) }
-                        Column(Modifier.fillMaxSize().padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally,
-                            verticalArrangement = Arrangement.Center) {
-                            Text("VisorPR · Laboratorio de desarrollo")
-                            Text("GUI original de Agenda pendiente")
-                            Button(onClick = { touches++ }) { Text("Prueba de fondo: $touches") }
-                            Text("Sin acceso a GitHub · Datos locales")
-                        }
+                        feedback::refreshHistory, feedback::openDraft, { feedback.newDraft(current) },
+                        current, feedback::activate, modifier = Modifier.safeDrawingPadding().imePadding()) { openFeedback ->
+                        Viewer(screen, pr, node, positions, navigate = {
+                            screen = it
+                            prefs.edit().putString("screen", it.name).apply()
+                        }, selectPr = {
+                            pr = it
+                            prefs.edit().putInt("pr", it.number).apply()
+                        }, selectNode = {
+                            node = it
+                            prefs.edit().putString("node-${pr.number}", it).apply()
+                        }, openFeedback = openFeedback)
                     }
                 }
             }
         }
     }
+
     override fun onStop() {
         speech.cancel()
         feedback.flush()

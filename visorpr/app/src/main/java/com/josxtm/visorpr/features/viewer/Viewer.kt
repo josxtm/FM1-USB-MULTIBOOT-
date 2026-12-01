@@ -1,0 +1,133 @@
+package com.josxtm.visorpr.features.viewer
+
+import android.content.ActivityNotFoundException
+import android.content.Intent
+import android.net.Uri
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import com.josxtm.visorpr.core.FeedbackScreen
+import com.josxtm.visorpr.core.PrLifecycle
+import java.time.Instant
+import java.time.ZoneOffset
+import java.time.format.DateTimeFormatter
+import java.util.Locale
+
+val agendaColors = darkColorScheme(
+    background = Color(0xFF0B1110), onBackground = Color(0xFFF1F6F3),
+    surface = Color(0xFF141C1A), onSurface = Color(0xFFF1F6F3),
+    surfaceVariant = Color(0xFF192421), onSurfaceVariant = Color(0xFFB4C0BA),
+    primary = Color(0xFF69D9B6), onPrimary = Color(0xFF0B1110),
+    primaryContainer = Color(0xFF183A30), onPrimaryContainer = Color(0xFFF1F6F3),
+    outline = Color(0xFF293833), error = Color(0xFFFF9A8E)
+)
+
+private val dateFormat = DateTimeFormatter.ofPattern("dd/MM/yyyy · HH:mm 'UTC'", Locale.ROOT).withZone(ZoneOffset.UTC)
+private fun date(iso: String): String = dateFormat.format(Instant.parse(iso))
+
+@Composable
+fun Viewer(
+    screen: FeedbackScreen, pr: SamplePr, selectedNode: String, positions: RelationPositions,
+    navigate: (FeedbackScreen) -> Unit, selectPr: (SamplePr) -> Unit, selectNode: (String) -> Unit,
+    openFeedback: () -> Unit
+) {
+    val context = LocalContext.current
+    var linkError by remember(pr) { mutableStateOf(false) }
+    val openSource: () -> Unit = {
+        try {
+            context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(pr.url)))
+            linkError = false
+        } catch (_: ActivityNotFoundException) {
+            linkError = true
+        }
+    }
+    val body: @Composable () -> Unit = {
+        Column(Modifier.fillMaxSize().padding(10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Text("Muestra sin conexión · " + date(OfflineSample.observedAt),
+                style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+            if (screen == FeedbackScreen.RELATIONS) {
+                RelationsView(pr, selectedNode, selectNode, positions)
+            } else {
+                Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text("Agenda de PR", style = MaterialTheme.typography.headlineSmall)
+                    Text(OfflineSample.repository, style = MaterialTheme.typography.bodyMedium)
+                    OfflineSample.pulls.forEach { item ->
+                        val active = item.number == pr.number
+                        val shape = RoundedCornerShape(18.dp)
+                        Surface(shape = shape, color = if (active) MaterialTheme.colorScheme.surfaceVariant else MaterialTheme.colorScheme.surface,
+                            modifier = Modifier.fillMaxWidth().border(1.dp, if (active) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline, shape)) {
+                            Column {
+                                Column(Modifier.fillMaxWidth().clickable(role = Role.Button) { selectPr(item) }.padding(12.dp)) {
+                                    val status = when (item.lifecycle) {
+                                        PrLifecycle.OPEN -> "Abierta"
+                                        PrLifecycle.MERGED -> "Fusionada"
+                                        PrLifecycle.DRAFT -> "Borrador"
+                                        PrLifecycle.CLOSED -> "Cerrada"
+                                        PrLifecycle.UNKNOWN -> "Sin determinar"
+                                    }
+                                    Text("#${item.number} · $status", color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
+                                    Text(item.title, style = MaterialTheme.typography.titleMedium)
+                                }
+                                if (active) {
+                                    Column(Modifier.padding(start = 12.dp, end = 12.dp, bottom = 8.dp)) {
+                                        Text("${item.author} · " + date(item.updated), style = MaterialTheme.typography.labelMedium)
+                                        Text("Origen · ${item.head}\nDestino · ${item.base}", style = MaterialTheme.typography.bodyMedium)
+                                        Text("Commit · ${item.sha.take(12)}", style = MaterialTheme.typography.bodyMedium)
+                                        Text("CI y revisión sin datos en esta muestra", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                        Row {
+                                            TextButton(onClick = { navigate(FeedbackScreen.RELATIONS) }) { Text("Ver relaciones") }
+                                            TextButton(onClick = openSource) { Text("Abrir PR en GitHub") }
+                                        }
+                                        if (linkError) Text("No hay una aplicación para abrir el enlace.", color = MaterialTheme.colorScheme.error)
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    BoxWithConstraints(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).padding(6.dp)) {
+        val side = maxWidth >= 900.dp || (maxWidth >= 580.dp && maxHeight < 520.dp)
+        val nav: @Composable () -> Unit = {
+            @Composable fun entry(label: String, selected: Boolean, action: () -> Unit) {
+                TextButton(onClick = action, colors = ButtonDefaults.textButtonColors(
+                    contentColor = if (selected) Color(0xFFD9EE43) else Color(0xFFC4C9BD)
+                )) { Text(label, fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium) }
+            }
+            if (side) {
+                Text("VisorPR", Modifier.padding(12.dp), color = Color(0xFFD9EE43), fontWeight = FontWeight.Bold)
+            }
+            entry("Agenda", screen == FeedbackScreen.AGENDA) { navigate(FeedbackScreen.AGENDA) }
+            entry("Relaciones", screen == FeedbackScreen.RELATIONS) { navigate(FeedbackScreen.RELATIONS) }
+            entry("Feedback", false, openFeedback)
+        }
+        val navBackground = Modifier.background(Color(0xFF171A16), RoundedCornerShape(18.dp))
+        if (side) {
+            Row {
+                Column(Modifier.width(if (maxWidth >= 900.dp) 160.dp else 108.dp).fillMaxHeight()
+                    .then(navBackground).verticalScroll(rememberScrollState()), content = { nav() })
+                Box(Modifier.weight(1f)) { body() }
+            }
+        } else {
+            Column {
+                Row(Modifier.fillMaxWidth().then(navBackground), verticalAlignment = Alignment.CenterVertically) { nav() }
+                Box(Modifier.weight(1f)) { body() }
+            }
+        }
+    }
+}

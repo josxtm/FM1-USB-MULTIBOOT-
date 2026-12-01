@@ -14,6 +14,8 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import java.util.UUID
 import com.josxtm.visorpr.core.FeedbackDraft
+import com.josxtm.visorpr.core.FeedbackContext
+import com.josxtm.visorpr.core.FeedbackScreen
 import com.josxtm.visorpr.core.NormalizedPosition
 import com.josxtm.visorpr.core.normalizePosition
 import com.josxtm.visorpr.core.restorePosition
@@ -67,17 +69,20 @@ fun FeedbackOverlay(
     onHistory: () -> Unit,
     onOpenDraft: (UUID) -> Unit,
     onNewDraft: () -> Unit,
+    currentContext: FeedbackContext,
+    activate: (FeedbackContext) -> Unit,
     modifier: Modifier = Modifier,
-    content: @Composable () -> Unit
+    content: @Composable (openFeedback: () -> Unit) -> Unit
 ) {
     var visible by rememberSaveable { mutableStateOf(false) }
     var minimized by rememberSaveable { mutableStateOf(false) }
     var expanded by rememberSaveable { mutableStateOf(false) }
     val ctx = LocalContext.current
-    // Scoped to the isolated lab; future hosts provide account/repo/screen keys.
+    LaunchedEffect(visible) { if (visible) activate(currentContext) }
+    val screenKey = currentContext.screen.name
     val prefs = remember(ctx) { ctx.getSharedPreferences("feedback_panel_lab",0) }
-    var nx by rememberSaveable { mutableStateOf(prefs.getFloat("x",0f).takeIf { it.isFinite() }?.coerceIn(0f,1f) ?: 0f) }
-    var ny by rememberSaveable { mutableStateOf(prefs.getFloat("y",0f).takeIf { it.isFinite() }?.coerceIn(0f,1f) ?: 0f) }
+    var nx by remember(screenKey) { mutableStateOf(prefs.getFloat("x-$screenKey", prefs.getFloat("x",0f)).takeIf { it.isFinite() }?.coerceIn(0f,1f) ?: 0f) }
+    var ny by remember(screenKey) { mutableStateOf(prefs.getFloat("y-$screenKey", prefs.getFloat("y",0f)).takeIf { it.isFinite() }?.coerceIn(0f,1f) ?: 0f) }
     var panelSize by remember { mutableStateOf(IntSize.Zero) }
     var backgroundSize by remember { mutableStateOf(IntSize.Zero) }
     var historyOpen by rememberSaveable { mutableStateOf(false) }
@@ -114,16 +119,17 @@ fun FeedbackOverlay(
         val currentSize by rememberUpdatedState(panelSize)
         val position = restorePosition(NormalizedPosition(nx,ny),vw,vh,panelSize.width.toFloat(),panelSize.height.toFloat())
         // Record only the host content. The panel and launch button are siblings,
-        // never drawn into this layer. Lab-only recording; profile before graph use.
+        // never drawn into this layer. Record on demand only while the editor is open.
         Box(Modifier.fillMaxSize().onSizeChanged { backgroundSize = it }
             .drawWithContent {
-                backgroundLayer.record { this@drawWithContent.drawContent() }
-                drawLayer(backgroundLayer)
-            }.background(MaterialTheme.colorScheme.background)) { content() }
-        if (!visible) {
-            Button(onClick = { visible = true; minimized = false },
-                modifier = Modifier.align(Alignment.BottomEnd).padding(12.dp)) { Text("Feedback") }
-        } else {
+                if (visible && !minimized) {
+                    backgroundLayer.record { this@drawWithContent.drawContent() }
+                    drawLayer(backgroundLayer)
+                } else drawContent()
+            }.background(MaterialTheme.colorScheme.background)) {
+            content { visible = true; minimized = false }
+        }
+        if (visible) {
             val width = if (minimized) minOf(maxWidth, 200.dp)
                 else if (expanded) minOf(maxWidth, 720.dp) else minOf(maxWidth * .94f, 460.dp)
             val limit = if (expanded) maxHeight else maxHeight * .88f
@@ -144,10 +150,10 @@ fun FeedbackOverlay(
                             modifier = Modifier.weight(1f)
                                 .heightIn(min = 40.dp)
                                 .semantics { contentDescription = "Arrastrar ventana de Feedback" }
-                                .pointerInput(vw,vh) {
+                                .pointerInput(vw,vh,screenKey) {
                                     detectDragGestures(
-                                        onDragEnd = { prefs.edit().putFloat("x",nx).putFloat("y",ny).apply() },
-                                        onDragCancel = { prefs.edit().putFloat("x",nx).putFloat("y",ny).apply() }
+                                        onDragEnd = { prefs.edit().putFloat("x-$screenKey",nx).putFloat("y-$screenKey",ny).apply() },
+                                        onDragCancel = { prefs.edit().putFloat("x-$screenKey",nx).putFloat("y-$screenKey",ny).apply() }
                                     ) { change, amount ->
                                         change.consume()
                                         val w = currentSize.width.toFloat()
@@ -169,6 +175,16 @@ fun FeedbackOverlay(
                             Text("Prueba local · no sincronizado", style = MaterialTheme.typography.labelMedium, color = Color(0xFFB6C5D3))
                             val draft = state.draft
                             if (draft != null) {
+                                val origin = when (draft.context.screen) {
+                                    FeedbackScreen.AGENDA -> "Agenda"
+                                    FeedbackScreen.RELATIONS -> "Relaciones"
+                                    FeedbackScreen.SETTINGS -> "Laboratorio"
+                                }
+                                Text(listOfNotNull(origin, draft.context.selectedObject).joinToString(" · "),
+                                    style = MaterialTheme.typography.labelMedium)
+                                if (draft.context != currentContext) Text(
+                                    "Para capturar la vista actual, vuelve al origen de la nota o pulsa Nueva nota.",
+                                    style = MaterialTheme.typography.labelSmall)
                                 OutlinedTextField(
                                     value = editor, onValueChange = { value -> editor = value; onEdit(value.text) },
                                     modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp),
@@ -195,7 +211,7 @@ fun FeedbackOverlay(
                             }
                             val switchingAllowed = canSwitchDraft(state.saveState,attachmentBusy || captureBusy)
                             Row(verticalAlignment = Alignment.CenterVertically) {
-                                TextButton(enabled = draft != null && !attachmentBusy && !captureBusy && captureSizeAllowed(backgroundSize.width,backgroundSize.height), onClick = {
+                                TextButton(enabled = draft?.context == currentContext && !attachmentBusy && !captureBusy && captureSizeAllowed(backgroundSize.width,backgroundSize.height), onClick = {
                                     speech.cancel()
                                     captureBusy = true
                                     captureMessage = ""
@@ -252,7 +268,7 @@ fun FeedbackOverlay(
                                 }
                             }
                             if(historyMessage.isNotBlank()) Text(historyMessage,color=Color(0xFFFFB4AB))
-                            Text("Envío pendiente. Dictado solo local.", style = MaterialTheme.typography.labelSmall,
+                            Text("Solo en este dispositivo · Dictado local", style = MaterialTheme.typography.labelSmall,
                                 color = Color(0xFFB6C5D3))
                         }
                     }

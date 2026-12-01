@@ -21,3 +21,9 @@ CI anterior [46568465734](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/r
 
 ## F2 — quinto lote (captura, historial y posición)
 CI anterior [46569184633](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46569184633) SUCCESS; logs job 142375733237: compileDebugKotlin, testDebugUnitTest y lintDebug, BUILD SUCCESSFUL 1m58s. Aviso kapt no bloqueante. Artefacto 15450250254 localizado (contenido no inspeccionado). Nuevo lote: captura del contenido Compose sin overlay, PNG privado, miniaturas de imágenes con decodificación acotada, selección de borradores y creación de nueva nota tras guardado confirmado, posición relativa persistida en preferencias del laboratorio. 9 tests nuevos escritos (53 total), CI pendiente. Límites y pendientes en IMPLEMENTATION-FEEDBACK-CAPTURE.md. No APK, pruebas físicas ni cambios fuera de VisorPR.
+
+## F2 — Agenda y Relaciones sin conexión
+
+Verificado el [CI del quinto lote](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46570182375) en `455ef53`. El job fast terminó correctamente con compilación Kotlin, pruebas y lint. Se recuperó la fuente de Agenda v24 y se registró su huella en [GUI-BASELINE.md](GUI-BASELINE.md).
+
+La entrada de la app abre una muestra histórica local de dos PR públicas. Incluye detalle por PR, fuente, grafo de ramas, arrastre y posiciones Room por orientación. El mismo panel de Feedback funciona en las dos vistas y conserva el origen de cada nota. Se incorporan pruebas de navegación y contexto en Android simulado. Pendientes: verificación de CI de este lote, comparación visual, dispositivos, lectura GitHub autenticada y canal privado.

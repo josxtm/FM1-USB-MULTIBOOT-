@@ -9,7 +9,7 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.josxtm.visorpr.core.FeedbackContext
 import com.josxtm.visorpr.core.FeedbackDraft
-import com.josxtm.visorpr.core.FeedbackScreen
+import android.content.Context
 import com.josxtm.visorpr.core.data.FeedbackDraftRow
 import com.josxtm.visorpr.core.data.LocalDatabase
 import java.time.Instant
@@ -19,11 +19,18 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
-// Isolated development lab; real repository context is supplied in the future host.
+// Notes for the offline viewer share its original local workspace, including older lab notes.
 // No credentials, uploads or network calls.
 class FeedbackViewModel(application: Application) : AndroidViewModel(application) {
     private val dao = LocalDatabase.get(application).feedback()
-    private val context = FeedbackContext("local-lab", "visorpr-lab", FeedbackScreen.SETTINGS)
+    private var initialContext: FeedbackContext? = null
+    private val prefs = application.getSharedPreferences("local_feedback", Context.MODE_PRIVATE)
+
+    fun activate(context: FeedbackContext) {
+        if (initialContext != null) return
+        initialContext = context
+        load(context)
+    }
     private val _state = MutableStateFlow(FeedbackEditorState())
     val state = _state.asStateFlow()
     private val writes = Channel<FeedbackDraft>(Channel.CONFLATED)
@@ -41,6 +48,7 @@ class FeedbackViewModel(application: Application) : AndroidViewModel(application
     val historyMessage = _historyMessage.asStateFlow()
 
     fun refreshHistory() {
+        val context = initialContext ?: return
         viewModelScope.launch {
             try {
                 _history.value = dao.list(context.accountId,context.repositoryId).map { it.toDomain() }.sortedByDescending { it.updatedAt }
@@ -52,9 +60,10 @@ class FeedbackViewModel(application: Application) : AndroidViewModel(application
 
     fun openDraft(id: java.util.UUID) = switchDraft {
         val row = dao.read(id.toString()) ?: error("Draft missing")
-        row.toDomain().also { require(it.context == context) }
+        row.toDomain().also { require(it.context.accountId == initialContext?.accountId &&
+            it.context.repositoryId == initialContext?.repositoryId) }
     }
-    fun newDraft() = switchDraft {
+    fun newDraft(context: FeedbackContext) = switchDraft {
         FeedbackDraft.create(context,"0.1.0-dev").also { check(dao.save(FeedbackDraftRow.from(it))) }
     }
     private fun switchDraft(getDraft: suspend () -> FeedbackDraft) {
@@ -67,6 +76,7 @@ class FeedbackViewModel(application: Application) : AndroidViewModel(application
                 val draft = getDraft()
                 val items = withContext(Dispatchers.IO) { attachmentStore.list(draft.id) }
                 _attachments.value = items
+                prefs.edit().putString("lastDraft", draft.id.toString()).apply()
                 _state.value = FeedbackEditorState(draft,DraftSaveState.SAVED_LOCAL)
                 refreshHistory()
             } catch (cancel: CancellationException) { throw cancel }
@@ -112,14 +122,15 @@ class FeedbackViewModel(application: Application) : AndroidViewModel(application
                 _state.value = _state.value.saved(draft.id, draft.revision, ok)
             }
         }
-        load()
     }
 
-    private fun load() {
+    private fun load(context: FeedbackContext) {
         _state.value = FeedbackEditorState()
         viewModelScope.launch {
             try {
-                val draft = dao.list(context.accountId, context.repositoryId).firstOrNull()?.toDomain()
+                val previous = prefs.getString("lastDraft", null)?.let { dao.read(it)?.toDomain() }
+                val draft = previous?.takeIf { it.context.accountId == context.accountId && it.context.repositoryId == context.repositoryId }
+                    ?: dao.list(context.accountId, context.repositoryId).firstOrNull()?.toDomain()
                     ?: FeedbackDraft.create(context, "0.1.0-dev")
                 _attachments.value = withContext(Dispatchers.IO) { attachmentStore.list(draft.id) }
                 _state.value = FeedbackEditorState(draft, DraftSaveState.SAVING)
@@ -139,7 +150,7 @@ class FeedbackViewModel(application: Application) : AndroidViewModel(application
         val current = _state.value
         val draft = current.draft
         if (draft == null) {
-            if (current.saveState == DraftSaveState.ERROR) load()
+            if (current.saveState == DraftSaveState.ERROR) initialContext?.let(::load)
             return
         }
         _state.value = current.copy(saveState = DraftSaveState.SAVING)

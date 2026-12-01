@@ -1,0 +1,127 @@
+package com.josxtm.visorpr.features.viewer
+
+import android.content.res.Configuration
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectDragGestures
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.dp
+import com.josxtm.visorpr.core.*
+import kotlin.math.roundToInt
+
+@Composable
+fun RelationsView(pr: SamplePr, selected: String, select: (String) -> Unit, positions: RelationPositions) {
+    val graph = remember(pr) { pr.relations() }
+    val orientation = if (LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE)
+        "landscape" else "portrait"
+    LaunchedEffect(orientation) { positions.load(orientation) }
+    val saved = positions.layout(orientation)
+    val colors = MaterialTheme.colorScheme
+    val detail = when (selected) {
+        pr.headId -> "Rama de origen · ${pr.head}"
+        pr.baseId -> "Rama de destino · ${pr.base}"
+        else -> "PR #${pr.number} · ${pr.title}"
+    }
+    Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Text("Relaciones · PR #${pr.number}", style = MaterialTheme.typography.titleLarge)
+        if (saved == null) {
+            Text("Recuperando posiciones…")
+            return@Column
+        }
+        val shell = RoundedCornerShape(18.dp)
+        BoxWithConstraints(Modifier.weight(1f).fillMaxWidth().clip(shell)
+            .background(colors.surfaceVariant).border(1.dp, colors.outline, shell).padding(6.dp)) {
+            val horizontal = maxWidth >= 350.dp
+            // When the keyboard or split screen leaves too little room, expose all three
+            // objects as a scrollable list with the same selection and evidence.
+            if (maxWidth < 104.dp || maxHeight < (if (horizontal) 58.dp else 156.dp)) {
+                Column(Modifier.verticalScroll(rememberScrollState())) {
+                    graph.nodes.forEach { node ->
+                        Text(node.label, Modifier.clickable { select(node.id) }.padding(12.dp))
+                    }
+                }
+            } else {
+                val density = LocalDensity.current
+                val width = with(density) { maxWidth.toPx() }
+                val height = with(density) { maxHeight.toPx() }
+                val nodeWidth = with(density) { 100.dp.toPx() }
+                val nodeHeight = with(density) { 48.dp.toPx() }
+                key(pr.number, orientation, width, height) {
+                    val dragging = remember { mutableStateMapOf<String, NormalizedPosition>() }
+                    val defaults = if (horizontal)
+                        listOf(NormalizedPosition(0f,.5f), NormalizedPosition(.5f,.5f), NormalizedPosition(1f,.5f))
+                    else listOf(NormalizedPosition(.5f,0f), NormalizedPosition(.5f,.5f), NormalizedPosition(.5f,1f))
+                    val initial = remember(graph, horizontal) { graph.nodes.mapIndexed { i, n -> n.id to defaults[i] }.toMap() }
+                    fun rect(id: String): NodeRect {
+                        val point = restorePosition(dragging[id] ?: saved[id] ?: initial.getValue(id),
+                            width, height, nodeWidth, nodeHeight)
+                        return NodeRect(point.x, point.y, nodeWidth, nodeHeight)
+                    }
+                    Canvas(Modifier.fillMaxSize()) {
+                        for (edge in graph.edges) {
+                            val source = rect(edge.source)
+                            val target = rect(edge.target)
+                            val a = edgeAnchor(source, target.center)
+                            val b = edgeAnchor(target, source.center)
+                            drawLine(colors.primary, Offset(a.x, a.y), Offset(b.x, b.y), 2.dp.toPx())
+                        }
+                    }
+                    graph.nodes.forEach { node ->
+                        val active = selected == node.id
+                        val shape = RoundedCornerShape(12.dp)
+                        val currentRect by rememberUpdatedState({ rect(node.id) })
+                        Box(Modifier.offset {
+                            val p = rect(node.id)
+                            IntOffset(p.left.roundToInt(), p.top.roundToInt())
+                        }.size(100.dp, 48.dp).clip(shape)
+                            .background(if (active) colors.primaryContainer else colors.surface)
+                            .border(if (active) 2.dp else 1.dp, if (active) colors.primary else colors.outline, shape)
+                            .semantics { contentDescription = when (node.id) {
+                                pr.headId -> "Rama de origen ${pr.head}"
+                                pr.baseId -> "Rama de destino ${pr.base}"
+                                else -> node.label
+                            } }
+                            .clickable(role = Role.Button) { select(node.id) }
+                            .pointerInput(node.id) {
+                                detectDragGestures(
+                                    onDragEnd = {
+                                        dragging.remove(node.id)?.let { positions.move(orientation, node.id, it) }
+                                    },
+                                    onDragCancel = { dragging.remove(node.id) }
+                                ) { change, delta ->
+                                    change.consume()
+                                    val p = currentRect()
+                                    dragging[node.id] = normalizePosition(Point(p.left + delta.x, p.top + delta.y),
+                                        width, height, nodeWidth, nodeHeight)
+                                }
+                            }, contentAlignment = Alignment.Center) {
+                            Text(node.label, style = MaterialTheme.typography.labelLarge)
+                        }
+                    }
+                }
+            }
+        }
+        Text(detail, style = MaterialTheme.typography.bodyMedium, maxLines = 3,
+            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+        positions.warning(orientation)?.let { Text(it, color = colors.error) }
+    }
+}
