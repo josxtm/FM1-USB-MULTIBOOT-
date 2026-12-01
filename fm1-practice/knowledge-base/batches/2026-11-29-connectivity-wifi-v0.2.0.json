@@ -1,0 +1,131 @@
+{
+  "schema": 1,
+  "version": "0.2.0",
+  "date": "2026-11-29",
+  "quality": "research",
+  "limitations": "Hallazgos de código, no pruebas físicas propias ni autorización de ejecución. No demuestra activación independiente ni persistencia.",
+  "tutorials": {
+    "felucca-bsp — RF": {
+      "ver": "fdd709fd0066b878b03c144776404d63811db13e",
+      "typ": "Código fuente inspeccionado",
+      "src": "https://github.com/hugelton/felucca-bsp/blob/fdd709fd0066b878b03c144776404d63811db13e/chip/fm1_ble_rf.h",
+      "goal": "Documentar dependencias de calibración RF",
+      "steps": [
+        "La secuencia procede de captura de V15; existen operaciones omitidas y calibración dependiente de la unidad."
+      ],
+      "warning": "No demuestra inicialización universal.",
+      "module": "connectivity.wifi",
+      "targets": [
+        "analyzer"
+      ],
+      "verification_status": "confirmed",
+      "evidence": [
+        {
+          "kind": "source_code",
+          "reference": "https://github.com/hugelton/felucca-bsp/blob/fdd709fd0066b878b03c144776404d63811db13e/chip/fm1_ble_rf.h"
+        }
+      ],
+      "integration_status": {
+        "analyzer": "pending"
+      }
+    },
+    "felucca-bsp — DMA": {
+      "ver": "fdd709fd0066b878b03c144776404d63811db13e",
+      "typ": "Código fuente inspeccionado",
+      "src": "https://github.com/hugelton/felucca-bsp/blob/fdd709fd0066b878b03c144776404d63811db13e/chip/fm1_wifi.h",
+      "goal": "Delimitar memoria direccionable por DMA",
+      "steps": [
+        "El controlador exige buffers alineados por debajo de 0x01C20000."
+      ],
+      "warning": "No implica que toda la región inferior esté libre.",
+      "module": "connectivity.wifi",
+      "targets": [
+        "analyzer"
+      ],
+      "verification_status": "confirmed",
+      "evidence": [
+        {
+          "kind": "source_code",
+          "reference": "https://github.com/hugelton/felucca-bsp/blob/fdd709fd0066b878b03c144776404d63811db13e/chip/fm1_wifi.h"
+        }
+      ],
+      "integration_status": {
+        "analyzer": "pending"
+      }
+    },
+    "felucca-bsp — RAM": {
+      "ver": "fdd709fd0066b878b03c144776404d63811db13e",
+      "typ": "Código fuente inspeccionado",
+      "src": "https://github.com/hugelton/felucca-bsp/blob/fdd709fd0066b878b03c144776404d63811db13e/examples/hwtest/app.ld",
+      "goal": "Identificar reservas de memoria del ejemplo BSP",
+      "steps": [
+        "RAMTEXT comienza en 0x01C00000 y RAM de datos en 0x01C08000 con 96 KiB."
+      ],
+      "warning": "Mapa específico del ejemplo, no universal.",
+      "module": "connectivity.wifi",
+      "targets": [
+        "analyzer"
+      ],
+      "verification_status": "confirmed",
+      "evidence": [
+        {
+          "kind": "source_code",
+          "reference": "https://github.com/hugelton/felucca-bsp/blob/fdd709fd0066b878b03c144776404d63811db13e/examples/hwtest/app.ld"
+        }
+      ],
+      "integration_status": {
+        "analyzer": "pending"
+      }
+    },
+    "felucca-bsp — CPU1": {
+      "ver": "fdd709fd0066b878b03c144776404d63811db13e",
+      "typ": "Código fuente inspeccionado",
+      "src": "https://github.com/hugelton/felucca-bsp/blob/fdd709fd0066b878b03c144776404d63811db13e/chip/fm1_cpu1.h",
+      "goal": "Identificar dependencias de concurrencia",
+      "steps": [
+        "El trabajador CPU1 utiliza buzón compartido y coordinación con CPU0; no se puede asumir que esté libre."
+      ],
+      "warning": "No acredita coexistencia con firmware arbitrario.",
+      "module": "connectivity.wifi",
+      "targets": [
+        "analyzer"
+      ],
+      "verification_status": "confirmed",
+      "evidence": [
+        {
+          "kind": "source_code",
+          "reference": "https://github.com/hugelton/felucca-bsp/blob/fdd709fd0066b878b03c144776404d63811db13e/chip/fm1_cpu1.h"
+        }
+      ],
+      "integration_status": {
+        "analyzer": "pending"
+      }
+    },
+    "felucca-bsp — XIP": {
+      "ver": "fdd709fd0066b878b03c144776404d63811db13e",
+      "typ": "Código fuente inspeccionado",
+      "src": "https://github.com/hugelton/felucca-bsp/blob/fdd709fd0066b878b03c144776404d63811db13e/chip/fm1_ble_rf.h",
+      "goal": "Identificar riesgo de ejecución durante calibración",
+      "steps": [
+        "El código contempla ráfagas RF ejecutadas desde RAM para mitigar bloqueos asociados a accesos XIP."
+      ],
+      "warning": "Mitigación documentada, no prueba propia.",
+      "module": "connectivity.wifi",
+      "targets": [
+        "analyzer"
+      ],
+      "verification_status": "confirmed",
+      "evidence": [
+        {
+          "kind": "source_code",
+          "reference": "https://github.com/hugelton/felucca-bsp/blob/fdd709fd0066b878b03c144776404d63811db13e/chip/fm1_ble_rf.h"
+        }
+      ],
+      "integration_status": {
+        "analyzer": "pending"
+      }
+    }
+  },
+  "catalogue": [],
+  "extra_leads": []
+}
