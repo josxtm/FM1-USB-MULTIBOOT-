@@ -66,19 +66,36 @@ def tap(text: str, wait=0.28):
 
 
 def reveal(label, attempts=4):
-    for _ in range(attempts):
-        tree = hierarchy()
-        item = find(tree, label)
-        if item is not None and bounds(item)[3] - bounds(item)[1] >= 13:
-            return item
-        if tree is None:
-            continue
-        scroll = next(n for n in tree.iter("node") if n.get("class") == "android.widget.ScrollView")
-        x1, y1, x2, y2 = bounds(scroll)
-        x = (x1 + x2) // 2
-        adb("shell", "input", "swipe", *map(str, (x, y2 - 45, x, y1 + 65, 280)))
-        time.sleep(.25)
-    raise AssertionError(f"Could not reach {label} within the drawer")
+    # Search both directions: opening a section can preserve the previous
+    # scroll offset. Never treat a missing control as a successful check.
+    for direction in (1, -1):
+        for step in range(attempts + 1):
+            tree = hierarchy()
+            item = find(tree, label)
+            if item is not None:
+                x1, y1, x2, y2 = bounds(item)
+                if x2 > x1 and y2 - y1 >= 13:
+                    return item
+            if tree is None or step == attempts:
+                continue
+            scrolls = []
+            for n in tree.iter("node"):
+                if n.get("class") == "android.widget.ScrollView" or n.get("scrollable") == "true":
+                    x1, y1, x2, y2 = bounds(n)
+                    if x2 - x1 > 40 and y2 - y1 > 100:
+                        scrolls.append((x1, y1, x2, y2))
+            if not scrolls:
+                continue
+            # The settings drawer is on the right. Prefer its rightmost
+            # scrollable region over any exposed background content.
+            x1, y1, x2, y2 = max(scrolls, key=lambda b: (b[0], (b[2]-b[0])*(b[3]-b[1])))
+            x = (x1 + x2) // 2
+            top = y1 + (y2 - y1) // 5
+            bottom = y2 - (y2 - y1) // 5
+            a, b = (bottom, top) if direction == 1 else (top, bottom)
+            adb("shell", "input", "swipe", *map(str, (x, a, x, b, 280)))
+            time.sleep(.25)
+    raise AssertionError(f"Could not reach {label} within the drawer after searching both directions")
 
 
 def reveal_and_tap(label):
