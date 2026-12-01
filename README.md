@@ -1,4 +1,10 @@
-# FM1 USB Multiboot · Fase 1
+# FM1 MULTIBOOT OS — Fase 5X.2-R
+
+**Estado técnico de referencia:** fase 5X.2-R, NO-GO para multiboot autónomo físico. Proyecto aplazado. La arquitectura vigente conserva selector textual, catálogo, auditor y Flash virtual; descarta RAM como medio para ejecutar firmwares completos. [Estado y arquitectura](docs/PROJECT-STATUS.md) · [Validación y compilaciones](docs/VALIDATION.md) · [Historial](docs/HISTORY.md) · [Incidencias y prioridades](docs/KNOWN_ISSUES.md).
+
+El bootloader y hardware se mantienen intactos; ninguna instalación física se habilita. La documentación y resultados de fase 1 se conservan a continuación como antecedente, no como estado integral del proyecto.
+
+## Antecedente — diagnóstico USB Host (fase 1)
 
 Prototipo de diagnóstico USB Host para **M-VAVE FM-1 con AC791N**. La configuración objetivo es Flash Puya `0x856014`, de 1 MiB, con DARK-1. El binario es una aplicación experimental **de RAM**. La compilación produce un ELF de auditoría y un binario plano APP1. No se han ejecutado en un FM-1 físico.
 
