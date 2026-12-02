@@ -22,3 +22,6 @@ Base fda9648, CI 46785826107 SUCCESS, job 143135366836, logs compileDebugKotlin/
 | A14 | Cambios restringidos a visorpr y workflow exclusivo | Auditoría final |
 
 No se ha creado una clave persistente, ni configurado una App GitHub, ni enviado datos. El artefacto candidato todavía no existe; depende del resultado de Actions. La firma de emulador no es distribuible. La prueba física no se sustituye por pruebas de fixture. Se mantiene feedback privado de repositorios monitorizados deshabilitado hasta protección de almacenamiento adicional. Rendimiento no medido todavía. Sin cambios a Agenda ni otros módulos.
+
+## Incidencia del primer empaquetado
+CI 46787211410, job 143140156665, FAILURE en Verify validation reports and packaging tools: Unknown lint severity. Gradle SUCCESS 2m40s y cinco tests Python OK. Artefacto 15559154197 descargado y examinado: 45 suites XML, 216 tests, 0 failures/errors/skipped; Lint 25 Warning y 2 Hint, sin errores. El parser omitía Hint. Se admite explícitamente Hint y se añade regresión con Warning/Hint/Fatal/Error/desconocido. Se mantiene la puerta estricta, sin ignorar errores ni desconocidos. No se generó APK en esa ejecución. Nuevo candidato con misma versión y código por [alpha-candidate]; pendiente CI completo. Firma persistente, prueba real GitHub y física pendientes.

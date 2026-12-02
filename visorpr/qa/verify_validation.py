@@ -33,8 +33,8 @@ def summarize(test_dir, lint_file):
     severity = {}
     for issue in lint.findall("issue"):
         value = issue.get("severity", "").lower()
-        if value not in {"fatal", "error", "warning", "information", "ignore"}:
-            raise ValueError("Unknown lint severity")
+        if value not in {"fatal", "error", "warning", "information", "ignore", "hint"}:
+            raise ValueError(f"Unknown lint severity: {value!r}")
         severity[value] = severity.get(value, 0) + 1
     if severity.get("fatal", 0) or severity.get("error", 0):
         raise ValueError("Lint gate failed")

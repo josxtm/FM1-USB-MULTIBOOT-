@@ -53,6 +53,16 @@ class ValidationReportsTest(unittest.TestCase):
         with self.assertRaises(FileNotFoundError):
             summarize(self.root, self.lint)
 
+    def test_real_android_lint_hint_severity(self):
+        (self.root / "TEST-ok.xml").write_text(
+            '<testsuite tests="1" failures="0" errors="0" skipped="0"><testcase/></testsuite>')
+        self.lint.write_text('<issues><issue severity="Warning"/><issue severity="Hint"/></issues>')
+        self.assertEqual(summarize(self.root, self.lint)["lint"], {"warning": 1, "hint": 1})
+        for severity in ("Fatal", "Error", "unexpected"):
+            with self.subTest(severity=severity), self.assertRaises(ValueError):
+                self.lint.write_text(f'<issues><issue severity="{severity}"/></issues>')
+                summarize(self.root, self.lint)
+
     def test_candidate_metadata_binding(self):
         metadata = dict(application_id=APP_ID, version_name=VERSION, version_code=CODE,
                         file=UNSIGNED, source_commit="a"*40, unsigned_sha256="b"*64)
