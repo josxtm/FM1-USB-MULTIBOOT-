@@ -105,3 +105,6 @@ CI [46772681811](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46772
 
 ## F3/F5 — capa HTTPS de Feedback
 CI [46773849661](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46773849661) SUCCESS; job 143094050917, logs compilación/tests/lint, 2m55s. Nuevo intercambio HTTPS cerrado, autorización App B en memoria y comprobación de rutas/payload/respuestas/límites. Factory interna del adaptador, sin conexión a la UI o worker. Siete tests nuevos escritos (158 previsto); CI pendiente. Sin prueba de cuenta ni envíos reales; destino privado sin verificar, firma y APK nueva pendientes. Ver IMPLEMENTATION-FEEDBACK-HTTPS.md.
+
+## F3/F5 — revisión de consentimiento y staging local
+CI [46776240310](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46776240310) SUCCESS; job 143102363178, logs compilación/tests/lint, 2m51s. FeedbackReviewGate y ReviewedFeedbackQueue verifican identidad/revisión/hash del paquete y consentimiento de un uso antes de staging segregado. Once tests nuevos escritos (169 previsto), seis de gate comprobados localmente; CI pendiente. Sin UI conectada ni envío, sin autorización real ni APK nueva. Ver IMPLEMENTATION-FEEDBACK-REVIEW.md.
