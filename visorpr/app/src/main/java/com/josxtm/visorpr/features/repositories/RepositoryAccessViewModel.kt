@@ -100,7 +100,9 @@ class RepositoryAccessViewModel : ViewModel() {
         })
         val account=readGitHubAccount(transport)
         val items=RepositoryDirectory(GitHubInstallationReader(transport)).list()
-        val appId=readSingleAppId(transport)
+        val appId=try { readSingleAppId(transport) }
+            catch(cancel:CancellationException) { throw cancel }
+            catch(_:Exception) { null }
         val confirmed=readGitHubAccount(transport)
         require(confirmed.id==account.id) { "Account changed during directory query" }
         if(generation!=attempt || SystemClock.elapsedRealtime()>=expiresAt) return

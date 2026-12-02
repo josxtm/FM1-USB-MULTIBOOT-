@@ -29,12 +29,21 @@ class MainActivity : ComponentActivity() {
         val positions = ViewModelProvider(this)[RelationPositions::class.java]
         fm1Query = ViewModelProvider(this)[Fm1QueryViewModel::class.java]
         val repositoryAccess = ViewModelProvider(this)[RepositoryAccessViewModel::class.java]
+        val feedbackAuthorization = ViewModelProvider(this)[FeedbackAuthorizationViewModel::class.java]
         val prefs = getSharedPreferences("offline_sample_viewer", MODE_PRIVATE)
         speech = LocalSpeech(this)
         setContent {
             var repositoriesOpen by remember { mutableStateOf(false) }
             var liveMode by remember { mutableStateOf(false) }
             val repositoryState by repositoryAccess.state.collectAsState()
+            val writerState by feedbackAuthorization.state.collectAsState()
+            val readerIdentity = feedbackReaderIdentity(repositoryState)
+            var writerOpen by remember(readerIdentity) { mutableStateOf(false) }
+            LaunchedEffect(repositoryAccess,feedbackAuthorization) {
+                repositoryAccess.state.collect { state ->
+                    feedbackAuthorization.updateReader(feedbackReaderIdentity(state))
+                }
+            }
             var dark by remember { mutableStateOf(prefs.getBoolean("dark", true)) }
             MaterialTheme(colorScheme = if (dark) agendaDarkColors else agendaLightColors) {
                 var screen by remember { mutableStateOf(if (prefs.getString("screen", null) == "RELATIONS")
@@ -146,6 +155,12 @@ class MainActivity : ComponentActivity() {
                                     { scopedFeedback.activate(lease,it) }, modifier=Modifier.safeDrawingPadding().imePadding(),
                                     allowMedia=true, allowDictation=true,
                                     reviewRepository=snapshot?.repository?.fullName,
+                                    writerState=writerState.takeIf { readerIdentity!=null },
+                                    onWriterSettings=if(readerIdentity!=null) ({
+                                        speech.cancel()
+                                        scopedFeedback.flush()
+                                        writerOpen=true
+                                    }) else null,
                                     onReviewCandidate={ id,revision,keys,includeContext ->
                                         val before=repositoryAccess.state.value
                                         val currentRepo=authorizedSnapshot(before)?.repository
@@ -176,6 +191,20 @@ class MainActivity : ComponentActivity() {
                             renderViewer(openFeedback)
                         }
                     }
+                }
+                if(writerOpen && readerIdentity!=null) {
+                    FeedbackAuthorizationDialog(readerIdentity,writerState,
+                        onConnect={ config ->
+                            val current=feedbackReaderIdentity(repositoryAccess.state.value)
+                            feedbackAuthorization.updateReader(current)
+                            if(current==readerIdentity) feedbackAuthorization.connect(config)
+                        },
+                        onDisconnect=feedbackAuthorization::disconnect,
+                        onClose={
+                            if(feedbackAuthorization.state.value.phase!=FeedbackAuthorizationPhase.VERIFIED)
+                                feedbackAuthorization.disconnect()
+                            writerOpen=false
+                        })
                 }
                 if (repositoriesOpen) RepositoryAccessDialog(repositoryAccess, onOpenViewer = {
                     speech.cancel()

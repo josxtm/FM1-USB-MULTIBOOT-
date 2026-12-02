@@ -114,3 +114,6 @@ CI [46777007305](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46777
 
 ## F3/F5 — autorización independiente App B
 CI [46780501147](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46780501147) SUCCESS, job 143117115023, logs Kotlin/tests/lint 2m36s. Identidad de app lectora observada y nuevo ViewModel de autorización B, lease con caducidad y verificación GET-only. Siete tests escritos (181 previsto); CI pendiente. Sin GUI conectada, sin prueba de cuenta ni envíos ni APK nueva. Ver IMPLEMENTATION-FEEDBACK-AUTH.md.
+
+## F3/F5 — configuración UI de autorización Feedback
+CI [46781670436](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46781670436) SUCCESS; job 143121162564, logs compilación/tests/lint 3m23s. Diálogo App B desde Feedback, Device Flow, configuración pública y confirmación de propietario, observer de identidad lectora, cierre/caducidad y estado GET-only. Cuatro tests nuevos escritos (185 previsto), CI pendiente. Enviar desactivado; falta prueba cuenta/destino real, cola conectada y firma/APK. Ver IMPLEMENTATION-FEEDBACK-AUTH-UI.md.

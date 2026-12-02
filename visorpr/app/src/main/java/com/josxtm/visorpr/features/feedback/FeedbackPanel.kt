@@ -75,6 +75,8 @@ fun FeedbackOverlay(
     allowMedia: Boolean = true,
     allowDictation: Boolean = allowMedia,
     reviewRepository: String? = null,
+    writerState: FeedbackAuthorizationState? = null,
+    onWriterSettings: (() -> Unit)? = null,
     onReviewCandidate: (suspend (UUID,Long,Set<String>,Boolean)->FeedbackBundle?)? = null,
     content: @Composable (openFeedback: () -> Unit) -> Unit
 ) {
@@ -169,7 +171,7 @@ fun FeedbackOverlay(
     if(reviewOpen && visible && !minimized && reviewDraft!=null &&
         state.saveState==DraftSaveState.SAVED_LOCAL && !attachmentBusy && !captureBusy &&
         onReviewCandidate!=null && reviewRepository!=null) {
-        FeedbackTransferReview(reviewDraft,attachments,reviewRepository,
+        FeedbackTransferReview(reviewDraft,attachments,reviewRepository,writerState=writerState,
             onPrepare={ keys,context -> onReviewCandidate(reviewDraft.id,reviewDraft.revision,keys,context) },
             onDismiss={reviewOpen=false})
     }
@@ -351,7 +353,13 @@ fun FeedbackOverlay(
                                     onClick={cancelVoice();onFlush();reviewOpen=true}) {
                                     Text("Revisar envío",color=Color(0xFF62DFB5))
                                 }
-                                Text("Envío remoto no habilitado · revisión local disponible",style=MaterialTheme.typography.labelSmall)
+                                Text(if(writerState?.phase==FeedbackAuthorizationPhase.VERIFIED)
+                                    "Destino comprobado por lectura · envío aún deshabilitado"
+                                    else "Envío remoto no habilitado · revisión local disponible",style=MaterialTheme.typography.labelSmall)
+                                if(onWriterSettings!=null) TextButton(onClick={
+                                    cancelVoice();onFlush();onWriterSettings()
+                                }) { Text("Configurar autorización Feedback",color=Color(0xFF62DFB5)) }
+                                else Text("Identidad de aplicación lectora no disponible.",style=MaterialTheme.typography.labelSmall)
                             }
                             if(historyMessage.isNotBlank()) Text(historyMessage,color=Color(0xFFFFB4AB))
                             Text(if (allowDictation) "Solo en este dispositivo · Dictado local" else "Texto guardado solo en este dispositivo", style = MaterialTheme.typography.labelSmall,

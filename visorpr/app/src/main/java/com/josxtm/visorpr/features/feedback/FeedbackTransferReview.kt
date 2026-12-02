@@ -19,6 +19,7 @@ private data class PreviewState(val loading:Boolean=false,val bundle:FeedbackBun
  * a verified, independent Feedback App destination is available. */
 @Composable
 fun FeedbackTransferReview(draft:FeedbackDraft,attachments:List<LocalAttachment>,repositoryName:String,
+    writerState:FeedbackAuthorizationState?=null,
     onPrepare:suspend (Set<String>,Boolean)->FeedbackBundle?,onDismiss:()->Unit) {
     var selected by remember(draft.id,draft.revision) { mutableStateOf(emptySet<String>()) }
     var includeContext by remember(draft.id,draft.revision) { mutableStateOf(false) }
@@ -43,7 +44,10 @@ fun FeedbackTransferReview(draft:FeedbackDraft,attachments:List<LocalAttachment>
         text={
             Column(Modifier.fillMaxWidth().heightIn(max=480.dp).verticalScroll(rememberScrollState()),
                 verticalArrangement=Arrangement.spacedBy(8.dp)) {
-                Text("Destino previsto: ${FeedbackEndpointPolicy.REPOSITORY} (sin verificar). No se enviará ni se pondrá en cola ningún archivo.",style=MaterialTheme.typography.bodySmall)
+                val verified=writerState?.phase==FeedbackAuthorizationPhase.VERIFIED
+                Text("Destino previsto: ${FeedbackEndpointPolicy.REPOSITORY} " +
+                    (if(verified) "(comprobado por lectura)" else "(sin verificar)") +
+                    ". No se enviará ni se pondrá en cola ningún archivo.",style=MaterialTheme.typography.bodySmall)
                 Text("Texto de la anotación · $textSize bytes",style=MaterialTheme.typography.labelLarge)
                 Text(draft.text)
                 Text("Adjuntos opcionales · ninguno seleccionado por defecto",style=MaterialTheme.typography.labelLarge)
