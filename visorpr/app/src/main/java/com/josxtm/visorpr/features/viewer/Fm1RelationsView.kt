@@ -78,6 +78,7 @@ fun Fm1RelationsView(selection: String?, select: (String?) -> Unit, positions: R
     val edgesById = remember(graph) { graph.edges.associateBy { it.id } }
     val packets = remember(graph) { graph.events.map { it.packetId }.distinct().sorted() }
     var choosePacket by remember { mutableStateOf(false) }
+    var showSources by remember { mutableStateOf(false) }
     val colors = MaterialTheme.colorScheme
     var marker by remember { mutableStateOf<PacketEvent?>(null) }
     val pulse=remember { Animatable(0f) }
@@ -122,6 +123,26 @@ fun Fm1RelationsView(selection: String?, select: (String?) -> Unit, positions: R
                 }
             }
             TextButton(onClick={select(null)}) { Text("Limpiar selección") }
+            TextButton(onClick={showSources=true}) { Text("Fuentes") }
+        }
+        if(showSources) {
+            AlertDialog(onDismissRequest={showSources=false},
+                title={Text("Cobertura de telemetría FM1")},
+                text={
+                    Column(Modifier.heightIn(max=320.dp).verticalScroll(rememberScrollState()),
+                        verticalArrangement=Arrangement.spacedBy(8.dp)) {
+                        Text("Mapa: " + (result.mapProtocol ?: "versión no indicada"))
+                        Text("Estado del mapa: ${result.declaredTopologyStatus} · revisión ${graph.revision}")
+                        Text("Contrato v1.3: referencia documental auditada el 02/12/2026; no es la versión del mapa ni una consulta en vivo.")
+                        Text("Cobertura parcial: las fuentes no incluidas no acreditan actividad, pausa ni ausencia de trabajo.")
+                        result.producerCoverage.forEach { source ->
+                            Text("${source.producer} · " + (source.eventCount?.let { "$it registros" } ?: "fuente no disponible"),
+                                style=MaterialTheme.typography.labelLarge)
+                            Text(source.path + " · " + (source.blob ?: "sin blob observado"),
+                                style=MaterialTheme.typography.labelSmall)
+                        }
+                    }
+                },confirmButton={TextButton(onClick={showSources=false}) { Text("Cerrar") }})
         }
         if(saved == null) { Text("Recuperando posiciones…"); return@Column }
         val shape = RoundedCornerShape(14.dp)

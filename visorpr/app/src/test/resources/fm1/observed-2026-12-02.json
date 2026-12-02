@@ -1,0 +1,444 @@
+[
+  {
+    "path": "dashboard/data/god-mode-topology.json",
+    "sourceBlob": "6db7a7ba56d05515296082aa6ed5d05afc328c5c",
+    "body": {
+      "schema": 1,
+      "protocol": "FM1 AUTO-RESOLVE GOD MODE v1.0",
+      "status": "proposed",
+      "source": "docs/fm1-practice/fm1-practice/knowledge-base/MODULE-RESPONSIBILITIES.md",
+      "nodes": [
+        {
+          "id": "knowledge-radar",
+          "parent": null
+        },
+        {
+          "id": "radar",
+          "parent": "knowledge-radar"
+        },
+        {
+          "id": "knowledge",
+          "parent": "knowledge-radar"
+        },
+        {
+          "id": "wifi",
+          "parent": null
+        },
+        {
+          "id": "analyzer",
+          "parent": null
+        },
+        {
+          "id": "practice",
+          "parent": null
+        },
+        {
+          "id": "screen",
+          "parent": null
+        },
+        {
+          "id": "manager",
+          "parent": null
+        },
+        {
+          "id": "multiboot",
+          "parent": null
+        },
+        {
+          "id": "zero",
+          "parent": null
+        },
+        {
+          "id": "emulator-qa",
+          "parent": null
+        },
+        {
+          "id": "choa",
+          "parent": null
+        },
+        {
+          "id": "chocor",
+          "parent": null
+        },
+        {
+          "id": "kb",
+          "parent": null
+        },
+        {
+          "id": "proposals",
+          "parent": null
+        },
+        {
+          "id": "orders",
+          "parent": null
+        }
+      ],
+      "edges": [
+        {
+          "id": "radar:knowledge:evidence",
+          "source": "radar",
+          "target": "knowledge",
+          "kind": "evidence",
+          "status": "declared"
+        },
+        {
+          "id": "knowledge:radar:request",
+          "source": "knowledge",
+          "target": "radar",
+          "kind": "request",
+          "status": "declared"
+        },
+        {
+          "id": "knowledge:proposals:proposal",
+          "source": "knowledge",
+          "target": "proposals",
+          "kind": "proposal",
+          "status": "declared"
+        },
+        {
+          "id": "wifi:proposals:proposal",
+          "source": "wifi",
+          "target": "proposals",
+          "kind": "proposal",
+          "status": "declared"
+        },
+        {
+          "id": "analyzer:proposals:proposal",
+          "source": "analyzer",
+          "target": "proposals",
+          "kind": "proposal",
+          "status": "declared"
+        },
+        {
+          "id": "practice:proposals:proposal",
+          "source": "practice",
+          "target": "proposals",
+          "kind": "proposal",
+          "status": "declared"
+        },
+        {
+          "id": "screen:proposals:proposal",
+          "source": "screen",
+          "target": "proposals",
+          "kind": "proposal",
+          "status": "declared"
+        },
+        {
+          "id": "manager:proposals:proposal",
+          "source": "manager",
+          "target": "proposals",
+          "kind": "proposal",
+          "status": "declared"
+        },
+        {
+          "id": "multiboot:proposals:proposal",
+          "source": "multiboot",
+          "target": "proposals",
+          "kind": "proposal",
+          "status": "declared"
+        },
+        {
+          "id": "zero:proposals:proposal",
+          "source": "zero",
+          "target": "proposals",
+          "kind": "proposal",
+          "status": "declared"
+        },
+        {
+          "id": "emulator-qa:proposals:proposal",
+          "source": "emulator-qa",
+          "target": "proposals",
+          "kind": "proposal",
+          "status": "declared"
+        },
+        {
+          "id": "proposals:choa:audit",
+          "source": "proposals",
+          "target": "choa",
+          "kind": "audit",
+          "status": "declared"
+        },
+        {
+          "id": "proposals:chocor:routing",
+          "source": "proposals",
+          "target": "chocor",
+          "kind": "routing",
+          "status": "declared"
+        },
+        {
+          "id": "choa:chocor:finding",
+          "source": "choa",
+          "target": "chocor",
+          "kind": "finding",
+          "status": "declared"
+        },
+        {
+          "id": "choa:kb:review",
+          "source": "choa",
+          "target": "kb",
+          "kind": "review",
+          "status": "declared"
+        },
+        {
+          "id": "chocor:kb:routing",
+          "source": "chocor",
+          "target": "kb",
+          "kind": "routing",
+          "status": "declared"
+        },
+        {
+          "id": "kb:practice:index",
+          "source": "kb",
+          "target": "practice",
+          "kind": "index",
+          "status": "declared"
+        },
+        {
+          "id": "kb:analyzer:index",
+          "source": "kb",
+          "target": "analyzer",
+          "kind": "index",
+          "status": "declared"
+        },
+        {
+          "id": "analyzer:screen:compatibility",
+          "source": "analyzer",
+          "target": "screen",
+          "kind": "compatibility",
+          "status": "declared"
+        },
+        {
+          "id": "orders:knowledge-radar:order",
+          "source": "orders",
+          "target": "knowledge-radar",
+          "kind": "order",
+          "status": "declared"
+        },
+        {
+          "id": "orders:wifi:order",
+          "source": "orders",
+          "target": "wifi",
+          "kind": "order",
+          "status": "declared"
+        },
+        {
+          "id": "orders:analyzer:order",
+          "source": "orders",
+          "target": "analyzer",
+          "kind": "order",
+          "status": "declared"
+        },
+        {
+          "id": "orders:practice:order",
+          "source": "orders",
+          "target": "practice",
+          "kind": "order",
+          "status": "declared"
+        }
+      ],
+      "consolidation": {
+        "requires": [
+          "choa",
+          "chocor"
+        ],
+        "asynchronous": true
+      },
+      "telemetry": {
+        "mode": "polling",
+        "events": "dashboard/data/god-mode-events/<node>.json",
+        "event_fields": [
+          "id",
+          "order_id",
+          "edge_id",
+          "timestamp",
+          "state",
+          "evidence"
+        ],
+        "states": [
+          "queued",
+          "sent",
+          "received",
+          "completed",
+          "blocked"
+        ],
+        "animate_only_observed": true
+      },
+      "note": "Proposed hybrid topology; edges are not evidence of operational transport. Agenda remains unchanged."
+    }
+  },
+  {
+    "path": "dashboard/data/god-mode-events/analyzer.json",
+    "sourceBlob": "88fe91f9cc1fbf2cc8881a2fcba51779585556ce",
+    "body": {
+      "schema": 1,
+      "node": "analyzer",
+      "events": [
+        {
+          "id": "GOD-TEST-001-received",
+          "order_id": "GOD-TEST-001",
+          "edge_id": "orders:analyzer:order",
+          "timestamp": "2026-11-30T03:36:20.438Z",
+          "state": "received",
+          "evidence": "Topología leída, blob Git 6db7a7ba56d05515296082aa6ed5d05afc328c5c. Orden recibida en ejecución manual en línea de la automatización ANALIZER (run_now)."
+        },
+        {
+          "id": "GOD-TEST-001-completed",
+          "order_id": "GOD-TEST-001",
+          "edge_id": "orders:analyzer:order",
+          "timestamp": "2026-11-30T03:36:44.480Z",
+          "state": "completed",
+          "evidence": "Validación software en ejecución manual en línea. schema=1, arista única orders → analyzer de tipo order y ambos nodos presentes. Blob 6db7a7ba56d05515296082aa6ed5d05afc328c5c, commit leído 824c31a617e8c64315e244c1109e3ce8c527cc5d."
+        }
+      ]
+    }
+  },
+  {
+    "path": "dashboard/data/status/analyzer.json",
+    "sourceBlob": "9d3296cfe9e07d4b26e82c1cdcd94bcc55272136",
+    "body": {
+      "schema": 1,
+      "key": "analyzer",
+      "auto_resolved_events": [
+        {
+          "id": "AR-CHECK-002-analyzer-received",
+          "order_id": "AR-CHECK-002",
+          "order_blob": "e5ec7625277468345032634392ea45d34faa40ae",
+          "edge_id": "orders:analyzer:order",
+          "timestamp": "2026-11-30T06:17:51.104Z",
+          "state": "received",
+          "evidence": "Orden integrada leída por receptor analyzer; blob e5ec7625277468345032634392ea45d34faa40ae"
+        },
+        {
+          "id": "AR-CHECK-002-analyzer-completed",
+          "order_id": "AR-CHECK-002",
+          "order_blob": "e5ec7625277468345032634392ea45d34faa40ae",
+          "edge_id": "orders:analyzer:order",
+          "timestamp": "2026-11-30T06:17:53.304Z",
+          "state": "completed",
+          "evidence": "Validación software: schema 1, extremos únicos y arista única de tipo order; mapa 6db7a7ba56d05515296082aa6ed5d05afc328c5c",
+          "reference": "6db7a7ba56d05515296082aa6ed5d05afc328c5c"
+        }
+      ]
+    }
+  },
+  {
+    "path": "dashboard/data/status/practice.json",
+    "sourceBlob": "1cf4dbf963bd62d4f3ae456156277634466a58ac",
+    "body": {
+      "schema": 1,
+      "key": "practice",
+      "auto_resolved_events": [
+        {
+          "order_id": "AR-CHECK-002",
+          "order_blob": "e5ec7625277468345032634392ea45d34faa40ae",
+          "edge_id": "orders:practice:order",
+          "timestamp": "2026-11-30T03:55:23Z",
+          "id": "AR-CHECK-002:practice:received:1",
+          "state": "received",
+          "evidence": "Orden schema 1, destinatario practice, verify-route, once, leída en rama documental."
+        },
+        {
+          "order_id": "AR-CHECK-002",
+          "order_blob": "e5ec7625277468345032634392ea45d34faa40ae",
+          "edge_id": "orders:practice:order",
+          "timestamp": "2026-11-30T03:55:23Z",
+          "id": "AR-CHECK-002:practice:completed:1",
+          "state": "completed",
+          "evidence": "Mapa schema 1; nodos orders y practice presentes; una arista orders:practice:order con source orders, target practice, kind order.",
+          "reference": "6db7a7ba56d05515296082aa6ed5d05afc328c5c"
+        }
+      ],
+      "auto_resolved_packets": [
+        {
+          "id": "AR-DATA-1d242ccad0b1f03d20a32a9b-received",
+          "packet_id": "AR-DATA-1d242ccad0b1f03d20a32a9b",
+          "order_id": "AR-TASK-choa-d6005e406932fd7cbcb1483b",
+          "edge_id": "kb:practice:index",
+          "timestamp": "2026-11-30T23:09:27Z",
+          "state": "received",
+          "reference": "bf0c044bd244de85cfa3c56e12b5344a43bb02b6",
+          "result_blob": "f6507202f60148b0b615e045328e414e30aa8aeb",
+          "evidence": "Invocación manual independiente de PRACTICE: lote integrado leído por commit y rama actual; blob idéntico, destino practice explícito, resolución SQ-80 y fuentes comprobadas. Recepción documental, no integración en ZIP privado."
+        }
+      ]
+    }
+  },
+  {
+    "path": "dashboard/data/status/knowledge-radar.json",
+    "sourceBlob": "90d97e69467c9e63089a303435ed4af2e3b46f0e",
+    "body": {
+      "schema": 1,
+      "key": "knowledge-radar",
+      "auto_resolved_events": [
+        {
+          "id": "AR-CHECK-002:knowledge-radar:received",
+          "order_id": "AR-CHECK-002",
+          "order_blob": "e5ec7625277468345032634392ea45d34faa40ae",
+          "edge_id": "orders:knowledge-radar:order",
+          "timestamp": "2026-11-30T04:26:31Z",
+          "state": "received",
+          "evidence": "Orden integrada en e6341d588bc42e3b756ad59084a62c87017a1ccb; destinatario explícito."
+        },
+        {
+          "id": "AR-CHECK-002:knowledge-radar:completed",
+          "order_id": "AR-CHECK-002",
+          "order_blob": "e5ec7625277468345032634392ea45d34faa40ae",
+          "edge_id": "orders:knowledge-radar:order",
+          "timestamp": "2026-11-30T04:26:32Z",
+          "state": "completed",
+          "reference": "6db7a7ba56d05515296082aa6ed5d05afc328c5c",
+          "evidence": "Schema 1, ambos extremos y arista única de tipo order verificados."
+        },
+        {
+          "id": "AR-REVIEW-choa-d6005e406932fd7cbcb1483b:knowledge-radar:received:1",
+          "order_id": "AR-REVIEW-choa-d6005e406932fd7cbcb1483b",
+          "order_blob": "cd5f68c24668c5ebc95148053832f745a7e5817e",
+          "edge_id": "orders:knowledge-radar:order",
+          "timestamp": "2026-11-30T23:05:46Z",
+          "state": "received",
+          "evidence": "Invocación manual en línea de la tarea Knowledge Radar. Asignación integrada 920dcaf53d623d27564ddae69d624c847870e55d; solicitud pendiente sin dependencias."
+        },
+        {
+          "id": "AR-REVIEW-choa-d6005e406932fd7cbcb1483b:knowledge-radar:completed:1",
+          "order_id": "AR-REVIEW-choa-d6005e406932fd7cbcb1483b",
+          "order_blob": "cd5f68c24668c5ebc95148053832f745a7e5817e",
+          "edge_id": "orders:knowledge-radar:order",
+          "timestamp": "2026-11-30T23:05:46Z",
+          "state": "completed",
+          "evidence": "Run 46523409568 correcto, artefacto 15427184696 identificado. Extracto admitido por CI #73; ambos lotes históricos leídos: solo difiere note.",
+          "reference": "8eb8ccac1110c789baee8301f500c7f34e9d4645",
+          "run_id": 46523409568,
+          "finding_id": "choa-d6005e406932fd7cbcb1483b"
+        },
+        {
+          "id": "AR-TASK-choa-d6005e406932fd7cbcb1483b:knowledge-radar:received:1",
+          "order_id": "AR-TASK-choa-d6005e406932fd7cbcb1483b",
+          "order_blob": "faf67eae138ec726273976911e5d192256bf5653",
+          "edge_id": "orders:knowledge-radar:order",
+          "timestamp": "2026-11-30T23:05:46Z",
+          "state": "received",
+          "evidence": "Revisión previa completada. Manual del autor y archivos VERSION de ambos tags inspeccionados; workflow experimental contrastado. Preparación de lote único para PRACTICE."
+        },
+        {
+          "id": "AR-TASK-choa-d6005e406932fd7cbcb1483b:knowledge-radar:completed:1",
+          "order_id": "AR-TASK-choa-d6005e406932fd7cbcb1483b",
+          "order_blob": "faf67eae138ec726273976911e5d192256bf5653",
+          "edge_id": "orders:knowledge-radar:order",
+          "timestamp": "2026-11-30T23:08:48Z",
+          "state": "completed",
+          "reference": "bf0c044bd244de85cfa3c56e12b5344a43bb02b6",
+          "result_blob": "f6507202f60148b0b615e045328e414e30aa8aeb",
+          "evidence": "Acuse recuperado en una nueva invocación manual de Knowledge Radar: PR #84 fusionada, CI 46533591968 y 46533591963 correctos; resultado inmutable leído en merge y rama actual, ocho criterios exactos verificados, sin nueva ejecución ni segundo lote."
+        }
+      ]
+    }
+  },
+  {
+    "path": "dashboard/data/status/wifi.json",
+    "sourceBlob": "24d9ccf759219c4c7b98ceb2408c72b521f8036d",
+    "body": {
+      "schema": 1,
+      "key": "wifi"
+    }
+  }
+]

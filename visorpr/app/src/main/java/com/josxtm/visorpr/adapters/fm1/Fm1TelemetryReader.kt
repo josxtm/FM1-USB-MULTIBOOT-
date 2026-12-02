@@ -8,7 +8,13 @@ import org.json.JSONObject
 
 data class Fm1Document(val commit: String, val path: String, val blob: String, val json: String)
 data class Fm1ReadResult(val graph: GraphSnapshot, val sourceBlobs: Map<String,String>,
-    val unavailableProducers: Set<String>, val declaredTopologyStatus: String)
+    val unavailableProducers: Set<String>, val declaredTopologyStatus: String,
+    val mapProtocol: String? = null,
+    val producerCoverage: List<Fm1ProducerCoverage> = emptyList())
+
+data class Fm1ProducerCoverage(val producer: String, val path: String, val blob: String?, val eventCount: Int?) {
+    init { require((blob == null) == (eventCount == null)); require(eventCount == null || eventCount >= 0) }
+}
 
 object Fm1TelemetryReader {
     private const val topologyPath = "dashboard/data/god-mode-topology.json"
@@ -85,16 +91,26 @@ object Fm1TelemetryReader {
             pilot.getJSONArray("events").objects().forEach { add(it,"analyzer",pilotPath,"pilot") }
         }
         val unavailable = mutableSetOf<String>()
+        val coverage = mutableListOf<Fm1ProducerCoverage>()
+        coverage += Fm1ProducerCoverage("analyzer (piloto)",pilotPath,byPath[pilotPath]?.blob,
+            if(byPath[pilotPath] == null) null else events.size)
         for(producer in knownProducers) {
             val path = "dashboard/data/status/$producer.json"
             val doc = byPath[path]
-            if(doc == null) { unavailable += producer; continue }
+            if(doc == null) {
+                unavailable += producer
+                coverage += Fm1ProducerCoverage(producer,path,null,null)
+                continue
+            }
+            val before = events.size
             val status = JSONObject(doc.json)
             require(status.getInt("schema") == 1 && status.text("key") == producer)
             status.arrayOrEmpty("auto_resolved_events").objects().forEach { add(it,producer,path,"order") }
             status.arrayOrEmpty("auto_resolved_packets").objects().forEach { add(it,producer,path,"packet") }
+            coverage += Fm1ProducerCoverage(producer,path,doc.blob,events.size-before)
         }
+        val protocol = map.optString("protocol","").takeIf { it.isNotBlank() }
         return Fm1ReadResult(GraphSnapshot("fm1:auto-resolved",commit,nodes,edges,events),
-            documents.associate { it.path to it.blob },unavailable,topologyStatus)
+            documents.associate { it.path to it.blob },unavailable,topologyStatus,protocol,coverage.toList())
     }
 }
