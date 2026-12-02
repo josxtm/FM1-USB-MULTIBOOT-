@@ -254,6 +254,44 @@ class ScopedTextFeedbackViewModel(application:Application):AndroidViewModel(appl
         }
     }
 
+    /** A manual, separately authorized delivery of a previously reviewed
+     * immutable envelope. No automatic transfer, no credential in the VM. */
+    internal suspend fun deliverReviewed(lease:EditorLease,id:UUID,revision:Long,selected:Set<String>,
+        repositoryName:String?,expectedHash:String,binding:FeedbackAppBinding,
+        scopeCurrent:()->Boolean,
+        transportFor:(suspend ()->Boolean)->PrivateFeedbackTransport?):FeedbackSyncStatus? {
+        if(!isCurrent(lease,id) || !scopeCurrent()) return null
+        return lock.withLock {
+            val current=_state.value
+            val draft=current.editor.draft ?: return@withLock null
+            fun currentEditor():Boolean {
+                val now=_state.value
+                return isCurrent(lease,id) && now.editor.draft==draft &&
+                    now.editor.saveState==DraftSaveState.SAVED_LOCAL && !now.mediaBusy &&
+                    now.attachments==current.attachments && scopeCurrent()
+            }
+            if(draft.revision!=revision || !currentEditor()) return@withLock null
+            try {
+                require(store(lease.workspace).read(id)==draft)
+                val chosen=media(lease.workspace).reviewFiles(id,selected)
+                val bundle=withContext(Dispatchers.IO) {
+                    buildReviewCandidate(draft,FeedbackBuild(BuildConfig.VERSION_CODE,BuildConfig.SOURCE_COMMIT),
+                        FeedbackConsent(true,selected.isNotEmpty(),repositoryName!=null),chosen,repositoryName)
+                }
+                if(bundle.manifest.hash!=expectedHash || !currentEditor()) return@withLock null
+                val checkScope:suspend ()->Boolean={withContext(Dispatchers.Main.immediate) { currentEditor() }}
+                val transport=transportFor(checkScope) ?: return@withLock null
+                val result=withContext(Dispatchers.IO) {
+                    val queue=reviewedQueue(lease,binding)
+                    if(!checkScope()) return@withContext null
+                    queue.attemptReviewed(id,expectedHash,transport)
+                }
+                result.takeIf { currentEditor() }
+            } catch(cancel:CancellationException) { throw cancel }
+            catch(_:Exception) { FeedbackSyncStatus.ReviewRequired.takeIf { currentEditor() } }
+        }
+    }
+
     suspend fun preview(lease:EditorLease,id:UUID,key:String):Bitmap? {
         if(!isCurrent(lease,id)) return null
         return lock.withLock {

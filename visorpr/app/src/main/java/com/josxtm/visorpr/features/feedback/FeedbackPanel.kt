@@ -80,6 +80,7 @@ fun FeedbackOverlay(
     onReviewCandidate: (suspend (UUID,Long,Set<String>,Boolean)->FeedbackBundle?)? = null,
     onReviewStatus: (suspend (UUID,String)->FeedbackSyncStatus?)? = null,
     onStageReviewed: (suspend (UUID,Long,Set<String>,Boolean,String)->FeedbackSyncStatus?)? = null,
+    onDeliverReviewed: (suspend (UUID,Long,Set<String>,Boolean,String)->FeedbackSyncStatus?)? = null,
     content: @Composable (openFeedback: () -> Unit) -> Unit
 ) {
     var visible by rememberSaveable { mutableStateOf(false) }
@@ -177,6 +178,9 @@ fun FeedbackOverlay(
             onPrepare={ keys,context -> onReviewCandidate(reviewDraft.id,reviewDraft.revision,keys,context) },
             onStatus={ hash -> onReviewStatus?.invoke(reviewDraft.id,hash) },
             onStage={ keys,context,hash -> onStageReviewed?.invoke(reviewDraft.id,reviewDraft.revision,keys,context,hash) },
+            onDeliver=onDeliverReviewed?.let { deliver ->
+                { keys,context,hash -> deliver(reviewDraft.id,reviewDraft.revision,keys,context,hash) }
+            },
             onDismiss={reviewOpen=false})
     }
     BoxWithConstraints(modifier.fillMaxSize()) {
@@ -358,7 +362,7 @@ fun FeedbackOverlay(
                                     Text("Revisar envío",color=Color(0xFF62DFB5))
                                 }
                                 Text(if(writerState?.phase==FeedbackAuthorizationPhase.VERIFIED)
-                                    "Destino comprobado por lectura · envío aún deshabilitado"
+                                    "Destino comprobado por lectura · entrega manual desde revisión"
                                     else "Envío remoto no habilitado · revisión local disponible",style=MaterialTheme.typography.labelSmall)
                                 if(onWriterSettings!=null) TextButton(onClick={
                                     cancelVoice();onFlush();onWriterSettings()

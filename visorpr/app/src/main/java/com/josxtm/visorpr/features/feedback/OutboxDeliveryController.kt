@@ -58,10 +58,13 @@ class OutboxDeliveryController(private val outbox:LocalOutbox,private val journa
     private val clock:()->Instant={Instant.now()}) {
     private val lock=Mutex()
     private val delivery=PrivateFeedbackDelivery(approved,transport)
-    suspend fun attempt(id:UUID):OutboxDeliveryResult=lock.withLock {
+    suspend fun attempt(id:UUID,expectedHash:String?=null):OutboxDeliveryResult=lock.withLock {
+        require(expectedHash==null || expectedHash.matches(Regex("[0-9a-f]{64}")))
         val bundle=outbox.read(id)
         val old=journal.read(id)
         val confirmed=outbox.receipt(id)
+        if(expectedHash!=null && (bundle?.manifest?.hash ?: confirmed?.manifestHash)!=expectedHash)
+            return@withLock OutboxDeliveryResult.ReviewRequired
         if(confirmed!=null) {
             if(old?.destination!=approved || old.manifestHash!=confirmed.manifestHash ||
                 (bundle!=null && bundle.manifest.hash!=confirmed.manifestHash))

@@ -89,7 +89,7 @@ class FeedbackAuthorizationViewModel:ViewModel() {
                             lease=issued
                             candidate=null
                             _state.value=FeedbackAuthorizationState(FeedbackAuthorizationPhase.VERIFIED,
-                                message="Destino verificado por lectura; envío aún deshabilitado.",destination=issued.binding.destination,
+                                message="Destino verificado por lectura; entrega manual disponible tras revisar el paquete.",destination=issued.binding.destination,
                                 verificationId=java.util.UUID.randomUUID())
                             expiry=viewModelScope.launch {
                                 val lifetime=requireNotNull(result.token.expiresSeconds)*1000
@@ -119,6 +119,12 @@ class FeedbackAuthorizationViewModel:ViewModel() {
             _state.value.verificationId!=verificationId) return null
         val current=lease ?: return null
         return runCatching { current.credential(); current.binding }.getOrNull()
+    }
+    internal fun verifiedTransport(identity:FeedbackReaderIdentity?,verificationId:java.util.UUID?,
+        note:java.util.UUID,stillAuthorized:suspend ()->Boolean):PrivateFeedbackTransport? {
+        if(verifiedBinding(identity,verificationId)==null) return null
+        val current=lease ?: return null
+        return GuardedFeedbackTransport(privateFeedbackTransport(current,note,stillAuthorized),stillAuthorized)
     }
     fun disconnect() {
         generation++

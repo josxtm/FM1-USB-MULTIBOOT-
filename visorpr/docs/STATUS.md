@@ -123,3 +123,6 @@ CI [46782492199](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46782
 
 ## F3/F5 — revisión y cola local desde la interfaz
 CI [46784069714](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46784069714) SUCCESS; job 143129388632, Kotlin/tests/lint 3m11s. Presentación de estado y Guardar en cola con sesión B verificada, consentimiento y comprobación exacta del hash. Ocho tests nuevos escritos (203 previsto), cinco escenarios de presentación comprobados localmente; CI pendiente. No envío remoto ni worker ni cuenta real comprobada, no nueva APK. Ver IMPLEMENTATION-FEEDBACK-LOCAL-STAGE-UI.md.
+
+## F3/F5/F6 parcial — lote de entrega manual
+CI [46784919327](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46784919327) SUCCESS. Se agrupan consentimiento de envío individual, guarda de sesión y HTTP, conexión outbox/controlador/GUI y pruebas de recuperación con transporte simulado. Trece tests nuevos escritos (216 previsto), nueve escenarios locales superados; CI pendiente. Sin transferencia real ejecutada, sin cuenta privada validada, sin APK nueva. Ver IMPLEMENTATION-FEEDBACK-MANUAL-DELIVERY.md.

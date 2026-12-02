@@ -198,6 +198,17 @@ class MainActivity : ComponentActivity() {
                                             snapshot?.repository?.fullName?.takeIf { includeContext },hash,binding,true) {
                                             currentBinding()==binding
                                         }
+                                    },
+                                    onDeliverReviewed={ id,revision,keys,includeContext,hash ->
+                                        val binding=currentBinding()
+                                        if(binding==null || !foreground) null
+                                        else scopedFeedback.deliverReviewed(lease,id,revision,keys,
+                                            snapshot?.repository?.fullName?.takeIf { includeContext },hash,binding,
+                                            scopeCurrent={foreground && currentBinding()==binding},
+                                            transportFor={ guard ->
+                                                feedbackAuthorization.verifiedTransport(
+                                                    feedbackReaderIdentity(repositoryAccess.state.value),verificationId,id,guard)
+                                            })
                                     }) { openFeedback -> renderViewer(openFeedback) }
                             }
                         } else Box(Modifier.fillMaxSize().safeDrawingPadding().imePadding()) { renderViewer {} }

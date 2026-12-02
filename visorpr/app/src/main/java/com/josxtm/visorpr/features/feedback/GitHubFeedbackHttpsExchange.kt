@@ -111,7 +111,8 @@ internal fun readFeedbackBody(input:InputStream,limit:Int=2*1024*1024):String {
 // Kept private: consumers get the verifying adapter, not raw HTTP access.
 // No custom origins, redirects, request logging or insecure TLS overrides.
 private class GitHubFeedbackHttpsExchange(private val lease:FeedbackWriteLease,note:UUID,
-    private val writesEnabled:Boolean):FeedbackApiExchange {
+    private val writesEnabled:Boolean,
+    private val stillAuthorized:suspend ()->Boolean={true}):FeedbackApiExchange {
     private val policy=FeedbackHttpPolicy(lease.binding,note)
     override suspend fun get(path:String):FeedbackApiReply {
         require(policy.getAllowed(path))
@@ -122,7 +123,12 @@ private class GitHubFeedbackHttpsExchange(private val lease:FeedbackWriteLease,n
         val payload=policy.validateCreate(path,body)
         return request("PUT",path,payload)
     }
+    private suspend fun requireCurrent() {
+        if(!stillAuthorized()) throw kotlinx.coroutines.CancellationException("Feedback scope changed")
+        lease.credential()
+    }
     private suspend fun request(method:String,path:String,payload:ByteArray?):FeedbackApiReply=withContext(Dispatchers.IO) {
+        requireCurrent()
         val credential=lease.credential()
         val connection=URL("https://api.github.com"+path).openConnection() as HttpsURLConnection
         try {
@@ -138,9 +144,10 @@ private class GitHubFeedbackHttpsExchange(private val lease:FeedbackWriteLease,n
                 connection.doOutput=true
                 connection.setRequestProperty("Content-Type","application/json; charset=utf-8")
                 connection.setFixedLengthStreamingMode(payload.size)
-                lease.credential()
+                requireCurrent()
                 connection.outputStream.use { it.write(payload) }
             }
+            requireCurrent()
             val status=connection.responseCode
             require(status in 200..299 || status in 400..599) { "Unexpected GitHub response" }
             // Error bodies can contain server-generated sensitive details. Do
@@ -149,7 +156,7 @@ private class GitHubFeedbackHttpsExchange(private val lease:FeedbackWriteLease,n
             val next=connection.getHeaderField("Link")?.contains("rel=\"next\"")==true
             val retry=feedbackRetryAfter(status,connection.getHeaderField("Retry-After"),
                 connection.getHeaderField("X-RateLimit-Remaining"),connection.getHeaderField("X-RateLimit-Reset"),Instant.now())
-            lease.credential()
+            requireCurrent()
             FeedbackApiReply(status,body,next,retry)
         } finally { connection.disconnect() }
     }
@@ -157,8 +164,9 @@ private class GitHubFeedbackHttpsExchange(private val lease:FeedbackWriteLease,n
 
 /** No call site in the Android UI or a worker yet. Requires owner setup and
  * actual account/installation verification before enabling delivery. */
-internal fun privateFeedbackTransport(lease:FeedbackWriteLease,note:UUID):PrivateFeedbackTransport =
-    GitHubPrivateFeedbackAdapter(lease.binding,note,GitHubFeedbackHttpsExchange(lease,note,true))
+internal fun privateFeedbackTransport(lease:FeedbackWriteLease,note:UUID,
+    stillAuthorized:suspend ()->Boolean):PrivateFeedbackTransport =
+    GitHubPrivateFeedbackAdapter(lease.binding,note,GitHubFeedbackHttpsExchange(lease,note,true,stillAuthorized))
 
 /** Authorization probe cannot issue PUT, even if an adapter is misused. */
 internal suspend fun inspectFeedbackAuthorization(lease:FeedbackWriteLease):DestinationObservation {

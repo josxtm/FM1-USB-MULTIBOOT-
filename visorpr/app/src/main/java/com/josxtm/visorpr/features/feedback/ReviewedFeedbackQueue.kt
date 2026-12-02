@@ -63,6 +63,20 @@ class ReviewedFeedbackQueue(private val root:File,private val workspace:Reposito
         outbox.stage(bundle)
         return true
     }
+    /** Explicit delivery of an already staged exact package. The caller
+     * serializes this with all editor operations and supplies a session-guarded
+     * transport. No worker or automatic retry is created here. */
+    internal suspend fun attemptReviewed(id:UUID,expectedHash:String,transport:PrivateFeedbackTransport,
+        clock:()->java.time.Instant={java.time.Instant.now()}):FeedbackSyncStatus {
+        val before=status(id,expectedHash,clock())
+        if(!deliveryActionAllowed(before,true,true,false)) return before
+        val controller=OutboxDeliveryController(outbox,journal,destination,transport,clock)
+        val result=controller.attempt(id,expectedHash)
+        return when(result) {
+            OutboxDeliveryResult.ReviewRequired,OutboxDeliveryResult.NothingPending -> FeedbackSyncStatus.ReviewRequired
+            else -> status(id,expectedHash,clock())
+        }
+    }
     @Synchronized fun cancelReview() { gate.invalidate() }
     // Read only within the configured origin/account/destination scope.
     fun pending():List<UUID> = outbox.pending()
