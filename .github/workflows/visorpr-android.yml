@@ -86,7 +86,7 @@ jobs:
           disable-spellchecker: true
           working-directory: visorpr
           script: |
-            adb install -r "${{ (contains(github.event.head_commit.message, '[alpha-candidate]') || contains(github.event.head_commit.message, '[release-test]')) && 'app/build/alpha-emulator/VisorPR-v0.2.0-alpha.apk' || 'app/build/outputs/apk/debug/app-debug.apk' }}"
+            adb install -r "${{ (contains(github.event.head_commit.message, '[alpha-candidate]') || contains(github.event.head_commit.message, '[release-test]')) && 'app/build/alpha-emulator/VisorPR-v0.3.0-alpha.apk' || 'app/build/outputs/apk/debug/app-debug.apk' }}"
             python3 qa/device_smoke.py
             VISORPR_TEST_VARIANT=${{ (contains(github.event.head_commit.message, '[alpha-candidate]') || contains(github.event.head_commit.message, '[release-test]')) && 'release-qa' || 'debug' }} python3 qa/device_performance.py
       - name: Keep milestone test evidence
@@ -100,6 +100,6 @@ jobs:
         if: success() && github.event_name == 'push' && contains(github.event.head_commit.message, '[alpha-candidate]')
         uses: actions/upload-artifact@v4
         with:
-          name: VisorPR-v0.2.0-alpha-for-signing
+          name: VisorPR-v0.3.0-alpha-for-signing
           path: visorpr/app/build/alpha-candidate/
           if-no-files-found: error

@@ -11,8 +11,8 @@ android {
         applicationId = "com.josxtm.visorpr"
         minSdk = 26
         targetSdk = 35
-        versionCode = 3
-        versionName = "0.2.0-alpha"
+        versionCode = 4
+        versionName = "0.3.0-alpha"
         // Only a valid CI revision is accepted for review provenance. A local
         // build without provenance must not invent a commit or queue a package.
         val sourceCommit = providers.environmentVariable("GITHUB_SHA").orNull.orEmpty()

@@ -2,6 +2,8 @@
 
 Android project for read-only monitoring of authorized GitHub repositories, with Agenda and Relations views and a private development feedback channel.
 
+Current milestone: v0.3.0-alpha (code 4), unsigned candidate requested via CI; not yet validated or published. The v0.2.0-alpha candidate and its evidence remain historical. Use the signing tool from the exact candidate revision. See `docs/MILESTONE-0.3.0-ALPHA.md`.
+
 Status: development started 2026-12-01; unsigned v0.2.0-alpha candidate (code 3) verified by CI 46787801557 and emulator; not an accepted release. Owner signing, real GitHub authorization and physical visual acceptance remain pending. The user approved the master specification and implementation plan and authorized starting development. Main remains the ecosystem index; this product stays on `feat/visorpr-android`.
 
 Mandatory: reproduce the original Agenda GUI, with fixed side menu, no rings/zoom, persistent node positions, and real evidence for states and packets. The movable non-modal Feedback window supports adaptive text, draft, capture, attachments and editable Spanish dictation. Private feedback only; never send it to this public repository. Group APK packaging by test milestones. No changes to Agenda, other modules, agents or schedules.
@@ -18,7 +20,9 @@ El botón de tema alterna entre claro y oscuro y conserva tu elección al volver
 
 Validación de desarrollo con JDK 17, Gradle 8.13 y SDK Android 35, desde `visorpr/`: `gradle :app:compileDebugKotlin :app:testDebugUnitTest :app:lintDebug`. El CI rápido genera informes. La entrega de APK corresponde al hito de empaquetado.
 
-### Firma de la Alpha
+### Firma de la Alpha v0.2.0 (referencia histórica)
+
+**Importante:** las instrucciones y huellas siguientes pertenecen exclusivamente a v0.2.0-alpha. Para esa versión recupera la herramienta de firma de su revisión `0dd9c4bd0340c6096fb6a2b018a710fae67f96cd` o la revisión posterior compatible `0d6de8d1d9b916365b5f92d01e03c1e38777bc13` (esta última contiene la puerta owner-sign). No uses las huellas anteriores ni el firmador de otra versión para v0.3.0-alpha. Para el nuevo candidato se requieren SHA y run independientes de su propio CI.
 
 Un commit de hito con `[alpha-candidate]` en la rama de VisorPR compila la variante release y prueba en el emulador una copia con la firma temporal del runner. Tras superar el ensayo, el artefacto `VisorPR-v0.2.0-alpha-for-signing` conserva el APK sin firmar y su manifiesto con commit, ejecución y SHA-256. El código de versión es 3.
 

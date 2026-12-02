@@ -26,3 +26,7 @@ Actualmente versionName=0.2.0-alpha y versionCode=3 en visorpr/app/build.gradle.
 
 ## Decisión actual
 No promover el hito hasta cerrar el ensayo activo y revisar regresiones. No cambiar Agenda, otros módulos, permisos ni automatizaciones. No hay acceso a feedback privado autorizado ni dispositivo físico en este ciclo. La matriz registra límites; no asigna porcentajes inventados.
+
+
+## F4/F5/F6 — hito 0.3.0-alpha solicitado
+CI [46862737330](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46862737330) SUCCESS, job 143395978621. Gradle 2m52s, release 1m43s. 227 Android, 20 Python, 0 errores/omisiones, 25 Warning/2 Hint. Emulador: 4 arrastres correctos, panel Fuentes, selección de paquete histórico, captura/preview/recuperación tras reinicio/retirada UI correctas. Exclusión de píxeles del overlay no verificada. Lanzamiento 1532 ms, 114/114 muestras sobre 16.67 ms; P50 86.221/66.796/55.237/83.525 ms. Evidencia 15594941844. Se promueve identidad de hito 0.3.0-alpha/code 4, alineación Gradle/packager/workflow y prueba cruzada adicional (21 Python previstos). Se solicita [alpha-candidate], artefacto sin firmar solo tras CI correcto. No es aprobación de F4/F5/F6 ni release distribuible. Firma persistente, App A/B, pruebas físicas, captura píxeles, carga de grafos grandes y fluidez pendientes. Sin modificación de otros módulos.
