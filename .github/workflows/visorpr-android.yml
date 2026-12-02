@@ -38,12 +38,18 @@ jobs:
           packages: 'platforms;android-35 build-tools;35.0.0'
       - name: Compile source and run unit tests
         run: gradle --no-daemon :app:compileDebugKotlin :app:testDebugUnitTest :app:lintDebug
+      - name: Verify validation reports and packaging tools
+        run: |
+          python3 -m unittest discover -s qa -p 'test_*.py'
+          python3 qa/verify_validation.py app/build/test-results/testDebugUnitTest app/build/reports/lint-results-debug.xml app/build/reports/validation-summary.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: VisorPR-validation
           path: |
             visorpr/app/build/reports/tests/testDebugUnitTest/
+            visorpr/app/build/test-results/testDebugUnitTest/TEST-*.xml
+            visorpr/app/build/reports/validation-summary.json
             visorpr/app/build/reports/lint-results-debug.*
             visorpr/app/schemas/
           if-no-files-found: warn
@@ -59,6 +65,7 @@ jobs:
         run: |
           gradle --no-daemon :app:assembleRelease
           python3 tools/alpha_package.py prepare app/build/outputs/apk/release/app-release-unsigned.apk app/build/alpha-candidate
+          cp app/build/reports/validation-summary.json app/build/alpha-candidate/validation-summary.json
           umask 077
           qa_store="$RUNNER_TEMP/visorpr-emulator.p12"
           trap 'rm -f "$qa_store"' EXIT
@@ -79,7 +86,7 @@ jobs:
           disable-spellchecker: true
           working-directory: visorpr
           script: |
-            adb install -r "${{ contains(github.event.head_commit.message, '[alpha-candidate]') && 'app/build/alpha-emulator/VisorPR-v0.1.0-alpha.apk' || 'app/build/outputs/apk/debug/app-debug.apk' }}"
+            adb install -r "${{ contains(github.event.head_commit.message, '[alpha-candidate]') && 'app/build/alpha-emulator/VisorPR-v0.2.0-alpha.apk' || 'app/build/outputs/apk/debug/app-debug.apk' }}"
             python3 qa/device_smoke.py
       - name: Keep milestone test evidence
         if: always() && github.event_name == 'push' && (contains(github.event.head_commit.message, '[device-test]') || contains(github.event.head_commit.message, '[alpha-candidate]'))
@@ -92,6 +99,6 @@ jobs:
         if: success() && github.event_name == 'push' && contains(github.event.head_commit.message, '[alpha-candidate]')
         uses: actions/upload-artifact@v4
         with:
-          name: VisorPR-v0.1.0-alpha-for-signing
+          name: VisorPR-v0.2.0-alpha-for-signing
           path: visorpr/app/build/alpha-candidate/
           if-no-files-found: error

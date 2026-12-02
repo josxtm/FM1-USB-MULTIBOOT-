@@ -126,3 +126,6 @@ CI [46784069714](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46784
 
 ## F3/F5/F6 parcial — lote de entrega manual
 CI [46784919327](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46784919327) SUCCESS. Se agrupan consentimiento de envío individual, guarda de sesión y HTTP, conexión outbox/controlador/GUI y pruebas de recuperación con transporte simulado. Trece tests nuevos escritos (216 previsto), nueve escenarios locales superados; CI pendiente. Sin transferencia real ejecutada, sin cuenta privada validada, sin APK nueva. Ver IMPLEMENTATION-FEEDBACK-MANUAL-DELIVERY.md.
+
+## F3/F5/F6 — hito candidato v0.2.0-alpha
+CI [46785826107](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46785826107) SUCCESS, job 143135366836, logs Kotlin/tests/lint 2m48s. 216 tests Android escritos en base; nuevo lote añade cinco pruebas Python y puerta de evidencia XML, revisión de firma/metadata, versión code 3 y dos escenarios de emulador. [alpha-candidate] activa build por hito. CI nuevo pendiente; no afirmar APK disponible hasta artefacto verificado. Firma persistente, autorización real, rendimiento y aceptación física pendientes. Ver MILESTONE-0.2.0-ALPHA.md.

@@ -164,6 +164,17 @@ def run():
     find("Guardado local")
     result["passed"].append("cold_start_map_selection_and_draft")
 
+    # The historical FM1 graph is included in the APK. No GitHub login or
+    # network transfer is necessary; this test never opens the current query.
+    tap(description="Cerrar Feedback")
+    tap("FM1 histórico")
+    find("FM1 · Topología histórica")
+    screenshot("05-fm1-historical")
+    result["passed"].append("historical_fm1_topology_loaded")
+    tap("Agenda")
+    find("Agenda de PR")
+    result["passed"].append("return_to_agenda")
+
 
 if __name__ == "__main__":
     try:

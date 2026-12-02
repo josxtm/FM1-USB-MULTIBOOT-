@@ -10,8 +10,8 @@ import subprocess
 import tempfile
 
 APP_ID = "com.josxtm.visorpr"
-VERSION = "0.1.0-alpha"
-CODE = 2
+VERSION = "0.2.0-alpha"
+CODE = 3
 STEM = f"VisorPR-v{VERSION}"
 UNSIGNED = STEM + "-unsigned.apk"
 
@@ -44,20 +44,37 @@ def inspect_apk(path):
     subprocess.run([sdk_tool("zipalign"), "-c", "-P", "16", "4", str(path)], check=True)
 
 
+def validate_candidate_metadata(metadata):
+    if (metadata.get("application_id"), metadata.get("version_name"),
+            metadata.get("version_code"), metadata.get("file")) != (APP_ID, VERSION, CODE, UNSIGNED):
+        raise ValueError("Identidad del manifiesto inesperada")
+    for key, pattern in (("source_commit", r"[0-9a-f]{40}"), ("unsigned_sha256", r"[0-9a-f]{64}")):
+        if not isinstance(metadata.get(key), str) or not re.fullmatch(pattern, metadata[key]):
+            raise ValueError(f"Campo inválido: {key}")
+
+
 def prepare(apk, out):
     inspect_apk(apk)
     source = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+    if not re.fullmatch(r"[0-9a-f]{40}", source):
+        raise ValueError("Revisión Git inválida")
+    if os.getenv("GITHUB_SHA") and os.environ["GITHUB_SHA"] != source:
+        raise ValueError("El checkout no corresponde al SHA del CI")
     out.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(apk, out / UNSIGNED)
     data = {"application_id": APP_ID, "version_name": VERSION, "version_code": CODE,
             "source_commit": source, "run_id": os.getenv("GITHUB_RUN_ID"),
             "file": UNSIGNED, "unsigned_sha256": digest(out / UNSIGNED)}
+    validate_candidate_metadata(data)
     (out / "candidate.json").write_text(json.dumps(data, indent=2) + "\n")
     print(source, data["unsigned_sha256"])
 
 
-def sign(candidate, keystore, alias, out):
+def sign(candidate, keystore, alias, out, expected_cert=None):
     metadata = json.loads((candidate / "candidate.json").read_text())
+    validate_candidate_metadata(metadata)
+    if expected_cert is not None and not re.fullmatch(r"[0-9a-fA-F]{64}", expected_cert):
+        raise ValueError("Huella del certificado esperada inválida")
     apk = candidate / UNSIGNED
     if digest(apk) != metadata["unsigned_sha256"]:
         raise ValueError("La huella del candidato difiere del manifiesto")
@@ -76,8 +93,10 @@ def sign(candidate, keystore, alias, out):
         match = re.search(r"^Signer #1 certificate SHA-256 digest: ([0-9a-f]{64})$", proof, re.M | re.I)
         if not match:
             raise ValueError("No se pudo identificar el certificado de firma")
+        if expected_cert is not None and match[1].lower() != expected_cert.lower():
+            raise ValueError("El certificado no coincide con la entrega anterior")
         inspect_apk(signed)
-        metadata.update(file=final.name, signed_sha256=digest(signed), certificate_sha256=match[1])
+        metadata.update(file=final.name, signed_sha256=digest(signed), certificate_sha256=match[1].lower())
         signed.replace(final)
     (out / "signed.json").write_text(json.dumps(metadata, indent=2) + "\n")
     print(final.name, metadata["signed_sha256"], metadata["certificate_sha256"])
@@ -94,8 +113,9 @@ if __name__ == "__main__":
     seal.add_argument("keystore", type=Path)
     seal.add_argument("alias")
     seal.add_argument("out", type=Path)
+    seal.add_argument("--expected-cert", help="SHA-256 del certificado de la entrega anterior")
     args = parser.parse_args()
     if args.action == "prepare":
         prepare(args.apk, args.out)
     else:
-        sign(args.candidate, args.keystore, args.alias, args.out)
+        sign(args.candidate, args.keystore, args.alias, args.out, args.expected_cert)
