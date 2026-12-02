@@ -88,6 +88,7 @@ jobs:
           script: |
             adb install -r "${{ contains(github.event.head_commit.message, '[alpha-candidate]') && 'app/build/alpha-emulator/VisorPR-v0.2.0-alpha.apk' || 'app/build/outputs/apk/debug/app-debug.apk' }}"
             python3 qa/device_smoke.py
+            VISORPR_TEST_VARIANT=${{ contains(github.event.head_commit.message, '[alpha-candidate]') && 'release-qa' || 'debug' }} python3 qa/device_performance.py
       - name: Keep milestone test evidence
         if: always() && github.event_name == 'push' && (contains(github.event.head_commit.message, '[device-test]') || contains(github.event.head_commit.message, '[alpha-candidate]'))
         uses: actions/upload-artifact@v4

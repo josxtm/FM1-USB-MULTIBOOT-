@@ -141,3 +141,7 @@ Nuevo lote: comando owner-sign con evidencia independiente obligatoria de commit
 
 ## F5 — VP-051 geometría incremental FM1
 CI [46840779884](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46840779884) SUCCESS, job 143320547840, 216/216 Android y 8/8 Python, 0 errores Lint. Lote de cache por extremos, capa de pulso independiente, selección indexada y lista perezosa. Cuatro tests escritos (220 previstos), CI pendiente. Ver IMPLEMENTATION-GRAPH-PERFORMANCE.md. Sin mediciones FPS ni APK nueva; firma y pruebas reales pendientes.
+
+
+## F4/F5/F6 — ensayo conjunto de rendimiento y regresión
+CI [46841790910](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46841790910) SUCCESS, job 143324010435, 220 Android, 8 Python, 0 errores ni omisiones. Se incorpora instrumental de medición, cuatro tests Python y validación de topología visible. Hito [device-test] ejecuta smoke y cuatro arrastres con framestats; CI pendiente. Ver IMPLEMENTATION-PERFORMANCE-TRIAL.md. Sin nueva APK de distribución ni mediciones físicas.
