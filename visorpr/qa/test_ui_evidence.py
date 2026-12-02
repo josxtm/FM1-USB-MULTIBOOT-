@@ -1,6 +1,6 @@
 import unittest
 import xml.etree.ElementTree as ET
-from ui_evidence import APP, matching_text, png_rows, single_png_preview, same_bounds
+from ui_evidence import APP, matching_text, png_rows, single_png_preview, same_bounds, launcher_anr_close_bounds
 
 
 def node(text='', desc='', package=APP):
@@ -35,3 +35,20 @@ class UiEvidenceTest(unittest.TestCase):
         self.assertFalse(same_bounds(a,{'a':(1,2,100),'b':a['b']}))
         self.assertFalse(same_bounds(a,{'a':(9,2,100,44),'b':a['b']}))
         self.assertFalse(same_bounds({},{}))
+
+    def test_launcher_recovery_is_specific_and_fail_closed(self):
+        title = ET.Element('node', {'package':'android', 'resource-id':'android:id/alertTitle',
+                                    'text':"Pixel Launcher isn't responding"})
+        close = ET.Element('node', {'package':'android', 'resource-id':'android:id/aerr_close',
+                                    'clickable':'true', 'enabled':'true', 'bounds':'[70,1044][1010,1170]'})
+        self.assertEqual(launcher_anr_close_bounds([title, close]), (70,1044,1010,1170))
+        self.assertIsNone(launcher_anr_close_bounds([close]))
+        self.assertIsNone(launcher_anr_close_bounds([title, close, close]))
+        title.set('text', "VisorPR isn't responding")
+        self.assertIsNone(launcher_anr_close_bounds([title, close]))
+        title.set('text', "Pixel Launcher isn't responding")
+        title.set('package', APP)
+        self.assertIsNone(launcher_anr_close_bounds([title, close]))
+        title.set('package', 'android')
+        close.set('bounds', '[70,1044][70,1170]')
+        self.assertIsNone(launcher_anr_close_bounds([title, close]))

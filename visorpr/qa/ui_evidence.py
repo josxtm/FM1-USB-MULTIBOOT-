@@ -39,3 +39,20 @@ def same_bounds(before, after, tolerance=3):
     return all(len(a) == len(after[key]) == 4 and
                all(abs(x-y) <= tolerance for x,y in zip(a, after[key]))
                for key,a in before.items())
+
+
+def launcher_anr_close_bounds(nodes):
+    """Recognize only the observed Android system dialog for Pixel Launcher."""
+    titles = [n for n in nodes if n.get('package') == 'android'
+              and n.get('resource-id') == 'android:id/alertTitle'
+              and n.get('text') == "Pixel Launcher isn't responding"]
+    buttons = [n for n in nodes if n.get('package') == 'android'
+               and n.get('resource-id') == 'android:id/aerr_close'
+               and n.get('clickable') == 'true' and n.get('enabled') == 'true']
+    if len(titles) != 1 or len(buttons) != 1:
+        return None
+    match = re.fullmatch(r'\[(\d+),(\d+)\]\[(\d+),(\d+)\]', buttons[0].get('bounds', ''))
+    if not match:
+        return None
+    x1, y1, x2, y2 = map(int, match.groups())
+    return (x1, y1, x2, y2) if x2 > x1 and y2 > y1 else None

@@ -6,6 +6,7 @@ import time
 import xml.etree.ElementTree as ET
 from pathlib import Path
 from rotation_evidence import display_rotation
+from ui_evidence import launcher_anr_close_bounds, matching_text
 
 APP = "com.josxtm.visorpr"
 NOTE = "VisorPR rotation test"
@@ -104,6 +105,36 @@ def rotate(rotation):
           lambda: display_rotation(shell("dumpsys", "window", "displays")) == rotation)
 
 
+
+def start_for_smoke():
+    """Recover once from the specifically observed launcher ANR, never an app ANR."""
+    shell("am", "start", "-W", "-n", APP + "/.MainActivity")
+    recovered = False
+
+    def ready():
+        nonlocal recovered
+        nodes = hierarchy()
+        rect = launcher_anr_close_bounds(nodes)
+        if rect is not None:
+            windows = shell("dumpsys", "window", "displays")
+            if not any("mCurrentFocus=" in line and
+                       "Application Not Responding: com.google.android.apps.nexuslauncher" in line
+                       for line in windows.splitlines()):
+                raise AssertionError("Unexpected ANR window identity")
+            if recovered:
+                raise AssertionError("Pixel Launcher ANR repeated during startup")
+            screenshot("00-launcher-anr")
+            (OUT / "launcher-anr-window.txt").write_text(windows)
+            result["startup_recovery"] = "pixel_launcher_anr_closed_once"
+            recovered = True
+            shell("input", "tap", *center(rect))
+            shell("am", "start", "-W", "-n", APP + "/.MainActivity")
+            return False
+        return bool(matching_text(nodes, "Relaciones"))
+
+    until("VisorPR startup with Relaciones visible", ready, seconds=60)
+
+
 def run():
     if "1" not in (shell("getprop", "ro.kernel.qemu"), shell("getprop", "ro.boot.qemu")):
         raise RuntimeError("Run on a disposable Android emulator")
@@ -115,7 +146,7 @@ def run():
     shell("settings", "put", "system", "accelerometer_rotation", "0")
     shell("settings", "put", "secure", "show_ime_with_hard_keyboard", "1")
     rotate(0)
-    shell("am", "start", "-W", "-n", APP + "/.MainActivity")
+    start_for_smoke()
     tap("Relaciones")
     origin = "Rama de origen docs/radar-documentation-standard-v1"
     before = find(description=origin)
