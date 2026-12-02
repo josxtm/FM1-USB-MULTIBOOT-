@@ -159,3 +159,7 @@ Corrección: elegir trayectoria libre de colisiones dentro de la envolvente obse
 ## F4/F5 — cobertura y continuidad del protocolo
 CI [46850590726](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46850590726) SUCCESS, job 143353978372. 220/220 Android, 16/16 Python, 0 errores/omisiones, 25 Warning/2 Hint. Emulador debug API35: cuatro arrastres correctos y sin mover terceros; 110 muestras, 109 sobre 16.67 ms; P50 70.911/68.434/67.401/68.875 ms, lanzamiento 2064 ms. Evidencia 15589647465. Rendimiento no certificado; medir release y dispositivo físico.
 Lote: diálogo Fuentes en FM1, protocolo del mapa separado de referencia documental v1.3, cobertura por fuente (ausente distinta de cero), ruta y blob; no altera allowlist ni lectura fail-closed. Fixture posterior fijado a 6d110b2251fe0b881819afd72c2a7338be4d18ec con extractos de seis documentos. Comparación de las 13 filas JSON de eventos con el histórico: iguales. Tres nuevas pruebas Android escritas (223 previstas), incluida continuidad sin replay; CI pendiente. No se añade nueva APK ni se cambia Agenda. Fuentes no incluidas no acreditan inactividad; autorización real, firma y rendimiento físico pendientes.
+
+
+## F5/F6 — preparación de ensayo release
+Revisión de condiciones del workflow para [release-test] sin distribución, tabla de verdad de 12 combinaciones comprobada en memoria. Ver PLAN-RELEASE-PERFORMANCE.md. CI 46853325257 in_progress; no se modifica workflow ni código en este lote documental. Pendiente aplicar y ejecutar cuando base validada.
