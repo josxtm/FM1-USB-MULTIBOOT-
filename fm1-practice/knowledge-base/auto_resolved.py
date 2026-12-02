@@ -321,6 +321,44 @@ def observe(ref, directory=ORDERS, node_filter=None):
     return result
 
 
+def chocor_reconciliation(observed):
+    """Report concrete evidence gaps on existing tasks, never change their status.
+
+    Only consume output of observe(), which validates the published effect,
+    order completion and the receiver's acknowledgement against pinned Git.
+    """
+    rows = []
+    for owner, orders in observed["inboxes"].items():
+        for order in orders:
+            context = order.get("coordination", {})
+            effect = order.get("published_result")
+            if (order["action"] != "resume-task" or not effect
+                    or context.get("eligibility") != "eligible"
+                    or context.get("task_status") not in {"pending", "in_progress"}):
+                continue
+            recipient = order.get("deliver_to")
+            delivered = any(
+                delivery["received"] is True and delivery["order_id"] == order["id"]
+                and delivery["target"] == recipient
+                and all(delivery[key] == effect[key] for key in ("reference", "result_blob"))
+                for delivery in observed["deliveries"]
+            )
+            if order["state"] != "completed":
+                state = "awaiting_work_receipt"
+            elif recipient and not delivered:
+                state = "awaiting_delivery_receipt"
+            else:
+                state = "review_task_closure"
+            rows.append({"task_id": order["task_id"], "finding_id": context["finding_id"],
+                         "request_id": context["request_id"], "owner": owner,
+                         "order_id": order["id"], "task_status": context["task_status"],
+                         "order_status": order["state"], "action": state,
+                         "recipient": recipient, "delivery_received": delivered,
+                         "result": effect})
+    return {"scope": "Advisory only; no task or request is closed by this report.",
+            "tasks": sorted(rows, key=lambda row: (row["task_id"], row["order_id"], row["owner"]))}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--ref", required=True, help="Fetched fm1-dashboard-status revision")
@@ -334,6 +372,8 @@ def main():
     result = observe(args.ref, node_filter=args.work or args.node)
     if args.handoff:
         result["handoff"] = handoff_evidence(args.handoff)
+    if not (args.work or args.node):
+        result["chocor_reconciliation"] = chocor_reconciliation(result)
     if args.work:
         result = {"inbox": result["inboxes"].get(args.work, []), "deliveries": result["deliveries"],
                   "dashboard_commit": result["dashboard_commit"]}
