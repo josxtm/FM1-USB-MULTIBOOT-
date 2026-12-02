@@ -23,7 +23,8 @@ def check_identity(test, gradle, workflow):
     test.assertEqual(re.findall(r"app/build/alpha-emulator/(VisorPR-v[^']+\.apk)", workflow),
                      [f"VisorPR-v{VERSION}.apk"])
     names = [line.strip().split(":", 1)[1].strip() for line in workflow.splitlines()
-             if line.strip().startswith("name: VisorPR-v")]
+             if line.strip().startswith("name: VisorPR-v")
+             and line.strip().endswith("-for-signing")]
     test.assertEqual(names, [f"VisorPR-v{VERSION}-for-signing"])
     test.assertEqual(UNSIGNED, f"VisorPR-v{VERSION}-unsigned.apk")
 
@@ -48,6 +49,18 @@ class ReleaseIdentityTest(unittest.TestCase):
     def test_wrong_artifact(self):
         with self.assertRaises(AssertionError):
             check_identity(self, self.gradle, self.workflow.replace(f"VisorPR-v{VERSION}", "VisorPR-v0.0.0-invalid"))
+
+    def test_wrong_signing_artifact_only(self):
+        with self.assertRaises(AssertionError):
+            check_identity(self, self.gradle, self.workflow.replace(
+                f"VisorPR-v{VERSION}-for-signing", "VisorPR-v0.0.0-invalid-for-signing"))
+
+    def test_missing_and_duplicate_signing_artifacts(self):
+        name = f"VisorPR-v{VERSION}-for-signing"
+        for workflow in (self.workflow.replace(name, "unrelated-report"),
+                         self.workflow + f"\n          name: {name}\n"):
+            with self.subTest(workflow=workflow[-100:]), self.assertRaises(AssertionError):
+                check_identity(self, self.gradle, workflow)
 
 
 class ValidationReportsTest(unittest.TestCase):
