@@ -54,6 +54,6 @@ La cola de CI distingue esos estados del trabajo nuevo. Continúa recomendando
 la revisión independiente de MB-1 a Knowledge Radar, con su ID original
 `choa-04f57df496e4155ce11d44c5`. El estado discrepante proviene del mismo enlace
 de directorio en los lotes semilla y original: el original indica que falta
-leer la fuente. No hay un resultado de MB-1, una orden nueva ni acuse acreditado.
+leer la fuente. La comprobación independiente localizó el [repositorio del autor](https://github.com/leonardolopezchavira/minibrute-fm1) y abrió el [manual primario de MB-1](https://leonardolopezchavira.github.io/minibrute-fm1/manual/) (HTTP 200; título MB1: MB-1 manual). Es una referencia para el responsable, no un resultado publicado por Knowledge Radar. No hay orden nueva ni acuse acreditado.
 Pasaron 121 pruebas locales; este replay histórico no constituye un ciclo
 programado nuevo ni certifica el 100 % operativo.
