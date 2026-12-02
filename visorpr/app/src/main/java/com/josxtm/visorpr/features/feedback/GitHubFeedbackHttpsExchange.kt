@@ -110,13 +110,15 @@ internal fun readFeedbackBody(input:InputStream,limit:Int=2*1024*1024):String {
 
 // Kept private: consumers get the verifying adapter, not raw HTTP access.
 // No custom origins, redirects, request logging or insecure TLS overrides.
-private class GitHubFeedbackHttpsExchange(private val lease:FeedbackWriteLease,note:UUID):FeedbackApiExchange {
+private class GitHubFeedbackHttpsExchange(private val lease:FeedbackWriteLease,note:UUID,
+    private val writesEnabled:Boolean):FeedbackApiExchange {
     private val policy=FeedbackHttpPolicy(lease.binding,note)
     override suspend fun get(path:String):FeedbackApiReply {
         require(policy.getAllowed(path))
         return request("GET",path,null)
     }
     override suspend fun create(path:String,body:String):FeedbackApiReply {
+        check(writesEnabled) { "Feedback writes disabled" }
         val payload=policy.validateCreate(path,body)
         return request("PUT",path,payload)
     }
@@ -156,4 +158,11 @@ private class GitHubFeedbackHttpsExchange(private val lease:FeedbackWriteLease,n
 /** No call site in the Android UI or a worker yet. Requires owner setup and
  * actual account/installation verification before enabling delivery. */
 internal fun privateFeedbackTransport(lease:FeedbackWriteLease,note:UUID):PrivateFeedbackTransport =
-    GitHubPrivateFeedbackAdapter(lease.binding,note,GitHubFeedbackHttpsExchange(lease,note))
+    GitHubPrivateFeedbackAdapter(lease.binding,note,GitHubFeedbackHttpsExchange(lease,note,true))
+
+/** Authorization probe cannot issue PUT, even if an adapter is misused. */
+internal suspend fun inspectFeedbackAuthorization(lease:FeedbackWriteLease):DestinationObservation {
+    val note=UUID.randomUUID()
+    val adapter=GitHubPrivateFeedbackAdapter(lease.binding,note,GitHubFeedbackHttpsExchange(lease,note,false))
+    return adapter.inspect()
+}

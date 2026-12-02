@@ -111,3 +111,6 @@ CI [46776240310](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46776
 
 ## F3/F5 — revisión local de envío desde Feedback
 CI [46777007305](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46777007305) SUCCESS, job 143105020938. Se conecta Revisar envío al editor público autorizado, selección opt-in, manifiesto/hash y lectura acotada de bytes seleccionados bajo lease/workspace. Builder compartido con cola futura, build SHA CI. Cinco tests nuevos escritos (174 previsto), CI pendiente. Enviar permanece deshabilitado; no staging, autorización real ni red de escritura. Sin nueva APK, sin cambios a Agenda. Ver IMPLEMENTATION-FEEDBACK-REVIEW-UI.md.
+
+## F3/F5 — autorización independiente App B
+CI [46780501147](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46780501147) SUCCESS, job 143117115023, logs Kotlin/tests/lint 2m36s. Identidad de app lectora observada y nuevo ViewModel de autorización B, lease con caducidad y verificación GET-only. Siete tests escritos (181 previsto); CI pendiente. Sin GUI conectada, sin prueba de cuenta ni envíos ni APK nueva. Ver IMPLEMENTATION-FEEDBACK-AUTH.md.

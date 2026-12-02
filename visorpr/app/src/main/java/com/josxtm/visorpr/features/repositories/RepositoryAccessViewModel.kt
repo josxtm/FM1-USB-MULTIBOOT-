@@ -14,7 +14,8 @@ data class RepositoryAccessState(
     val selectedId: Long? = null,val favorites: Set<Long> = emptySet(),
     val pullSnapshot: PullSnapshot? = null, val pullLoading: Boolean = false,
     val pullMessage: String = "", val checks: PullChecks? = null, val checkLoading: Boolean = false,
-    val account: GitHubAccount? = null, val sessionId: Long? = null
+    val account: GitHubAccount? = null, val sessionId: Long? = null,
+    val readerAppId:Long?=null, val readerClientId:String?=null
 )
 class RepositoryAccessViewModel : ViewModel() {
     private val _state=MutableStateFlow(RepositoryAccessState())
@@ -30,6 +31,7 @@ class RepositoryAccessViewModel : ViewModel() {
         checkJob?.cancel(); checkJob=null
     }
     private var token: UserAccessToken?=null
+    private var activeClientId:String?=null
     private var expiresAt=0L
     private var expiration: Job?=null
     private val auth: DeviceAuthorization=GitHubDeviceAuthorization()
@@ -41,6 +43,7 @@ class RepositoryAccessViewModel : ViewModel() {
         }
         disconnect()
         val attempt=generation
+        activeClientId=clientId
         _state.value=RepositoryAccessState(loading=true,message="Solicitando autorización…")
         job=viewModelScope.launch {
             try {
@@ -97,12 +100,14 @@ class RepositoryAccessViewModel : ViewModel() {
         })
         val account=readGitHubAccount(transport)
         val items=RepositoryDirectory(GitHubInstallationReader(transport)).list()
+        val appId=readSingleAppId(transport)
         val confirmed=readGitHubAccount(transport)
         require(confirmed.id==account.id) { "Account changed during directory query" }
         if(generation!=attempt || SystemClock.elapsedRealtime()>=expiresAt) return
         val old=_state.value
         require(old.account == null || old.account.id == confirmed.id) { "Account changed during session" }
         _state.value=old.copy(loading=false,repositories=items,connected=true,userCode=null,account=confirmed,sessionId=attempt,
+            readerAppId=appId,readerClientId=activeClientId,
             selectedId=old.selectedId?.takeIf { id -> items.any { it.id==id } },
             favorites=old.favorites.intersect(items.map { it.id }.toSet()),
             pullSnapshot=null,pullLoading=false,pullMessage="",checks=null,checkLoading=false,
@@ -204,7 +209,7 @@ class RepositoryAccessViewModel : ViewModel() {
         cancelPullReads()
         job?.cancel(); job=null
         expiration?.cancel(); expiration=null
-        token=null; expiresAt=0
+        token=null; expiresAt=0; activeClientId=null
         _state.value=RepositoryAccessState()
     }
     fun dismiss() {
