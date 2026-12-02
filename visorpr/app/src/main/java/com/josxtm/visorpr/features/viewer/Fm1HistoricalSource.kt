@@ -5,7 +5,7 @@ import com.josxtm.visorpr.adapters.fm1.*
 import com.josxtm.visorpr.core.*
 import java.time.Instant
 import org.json.JSONArray
-import kotlin.math.ceil
+import kotlin.math.min
 
 object Fm1HistoricalSource {
     const val revision = "b8e850e0f6bfbc0cbde158efb446a4718413801c"
@@ -27,15 +27,41 @@ fun graphGrid(ids: List<String>, width: Float,height: Float,nodeWidth: Float,nod
     require(nodeWidth > 0 && nodeHeight > 0)
     if(ids.isEmpty()) return GraphGrid(0,0,emptyMap())
     if(width < nodeWidth || height < nodeHeight) return null
-    val capacity = ((width+gap)/(nodeWidth+gap)).toInt().coerceAtLeast(1)
-    val columns = minOf(ids.size,capacity)
-    val rows = ceil(ids.size.toDouble()/columns).toInt()
-    if(rows * nodeHeight + (rows-1)*gap > height) return null
-    return GraphGrid(columns,rows,ids.mapIndexed { i,id ->
-        val x = if(columns == 1) .5f else (i%columns).toFloat()/(columns-1)
-        val y = if(rows == 1) .5f else (i/columns).toFloat()/(rows-1)
-        id to NormalizedPosition(x,y)
-    }.toMap())
+    if(ids.size == 1) return GraphGrid(1,1,mapOf(ids.single() to NormalizedPosition(.5f,.5f)))
+    val columnCapacity = ((width+gap)/(nodeWidth+gap)).toInt().coerceIn(1,ids.size)
+    val rowCapacity = ((height+gap)/(nodeHeight+gap)).toInt().coerceIn(1,ids.size)
+    // Choose a feasible grid that maximizes the minimum centre-to-centre
+    // distance on occupied axes. No dependency on selection or event order.
+    var bestRows = 0
+    var bestColumns = 0
+    var bestSpacing = -1f
+    for(rows in 1..rowCapacity) {
+        val columns = (ids.size-1)/rows+1
+        if(columns > columnCapacity) continue
+        val dx = if(columns == 1) Float.POSITIVE_INFINITY else (width-nodeWidth)/(columns-1)
+        val dy = if(rows == 1) Float.POSITIVE_INFINITY else (height-nodeHeight)/(rows-1)
+        val spacing = min(dx,dy)
+        if(spacing > bestSpacing) {
+            bestRows = rows
+            bestColumns = columns
+            bestSpacing = spacing
+        }
+    }
+    if(bestRows == 0) return null
+    // Distribute the remainder across rows instead of leaving a short last row.
+    // Keep each row centred with the same horizontal spacing.
+    val positions = linkedMapOf<String,NormalizedPosition>()
+    var index = 0
+    for(row in 0 until bestRows) {
+        val count = ids.size/bestRows + if(row < ids.size%bestRows) 1 else 0
+        val y = if(bestRows == 1) .5f else row.toFloat()/(bestRows-1)
+        for(column in 0 until count) {
+            val x = if(bestColumns == 1) .5f
+                else (column+(bestColumns-count)/2f)/(bestColumns-1)
+            positions[ids[index++]] = NormalizedPosition(x,y)
+        }
+    }
+    return GraphGrid(bestColumns,bestRows,positions)
 }
 fun selectedFm1Edges(graph: GraphSnapshot,selection: String?): Set<String> = when {
     selection == null -> emptySet()
