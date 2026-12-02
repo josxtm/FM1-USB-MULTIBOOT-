@@ -5,6 +5,7 @@ import subprocess
 import time
 import xml.etree.ElementTree as ET
 from pathlib import Path
+from rotation_evidence import display_rotation
 
 APP = "com.josxtm.visorpr"
 NOTE = "VisorPR rotation test"
@@ -94,10 +95,13 @@ def ime_top():
 
 
 def rotate(rotation):
-    shell("settings", "put", "system", "user_rotation", rotation)
-    until(f"display rotation {rotation}", lambda: re.search(
-        rf'(?:mCurrentOrientation={rotation}\b|\borientation={rotation}\b|\bmRotation=ROTATION_{90 * rotation}\b)',
-        shell("dumpsys", "window", "displays")))
+    if rotation not in (0, 1, 2, 3):
+        raise ValueError("Invalid rotation")
+    # UiAutomation restores the previous user rotation mode after each dump.
+    # Lock via WindowManager itself instead of changing only the setting.
+    shell("wm", "user-rotation", "lock", rotation)
+    until(f"display rotation {rotation}",
+          lambda: display_rotation(shell("dumpsys", "window", "displays")) == rotation)
 
 
 def run():
