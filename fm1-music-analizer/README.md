@@ -6,6 +6,7 @@ Motor experimental para extraer eventos de nota de una grabación. La entrada ac
 
 | Fecha UTC | Versión | Estado | Evidencia |
 |---|---|---|---|
+| 2026-12-02 | v2.77 | Candidata experimental; comparación v2.76, audio real y simulador FM1-GM | [Verificación independiente](docs/builds/v2.77-verificacion.md) |
 | 2026-12-02 | v2.64 | Rescate aditivo experimental; 12 mezclas, 580 notas | [Ficha de la v2.64](docs/builds/v2.64.md) |
 | 2026-12-02 | v2.63 multiumbral | Variante experimental; 12 mezclas, 577 notas | [Ficha multiumbral](docs/builds/v2.63-multiumbral.md) |
 | 2026-12-02 | v2.63 | Experimental, validada localmente con audio sintético | [Ficha de la v2.63](docs/builds/v2.63.md) |
