@@ -42,3 +42,21 @@ Las tareas tienen su propio estado (pending, in_progress, blocked, done, cancell
 ## Cola consultiva
 
 Prioridad urgent, high, normal, low; después proyecto e ID. El algoritmo distingue terminal, owner_review, waiting_dependencies, blocked, inactive_request, finding_not_observed y candidate_for_review. Las dependencias se consideran satisfechas únicamente con solicitud validated o closed. El primer candidato independiente por proyecto aparece en next_review_by_project. No es autorización de ejecución. [Criterios](TESTING.md).
+
+## Reconciliar trabajo publicado con la tarea
+
+El informe completo `auto-resolved.json` del sincronizador incluye
+`chocor_reconciliation.tasks`. Utiliza resultados, cierres y entregas que el
+observador ya ha validado en Git. No cambia la cola original, las solicitudes,
+las órdenes, el estado de ningún nodo ni los permisos.
+
+- `awaiting_work_receipt`: resultado publicado, pero falta un cierre de la orden.
+  Recuperar el acuse por la vía autorizada sin repetir el efecto.
+- `awaiting_delivery_receipt`: la orden está cerrada, pero falta una recepción
+  de la revisión y el blob exactos por el destinatario declarado.
+- `review_task_closure`: el responsable puede contrastar la evidencia para
+  cerrar **solo la tarea concreta**. La solicitud general conserva sus propios
+  criterios; una recepción documental no equivale a integrar un ZIP privado.
+
+Si no hay resultado validado o la tarea dejó de ser elegible, no se propone
+un cierre. Consultar [verificación operativa](../reports/CHOA-CHOCOR-VALIDACION-2026-12-02.md).
