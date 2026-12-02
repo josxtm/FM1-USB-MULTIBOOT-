@@ -99,8 +99,8 @@ class FeedbackCapturePixelsTest {
             }
             val decoded = checkNotNull(BitmapFactory.decodeByteArray(png, 0, png.size))
             try {
-                assertEquals(background.width.value.roundToInt(), decoded.width)
-                assertEquals(background.height.value.roundToInt(), decoded.height)
+                assertEquals((background.right.value - background.left.value).roundToInt(), decoded.width)
+                assertEquals((background.bottom.value - background.top.value).roundToInt(), decoded.height)
                 for (dy in -4..4) for (dx in -4..4) {
                     assertEquals("Unexpected pixel underneath Feedback", expected, decoded.getPixel(x + dx, y + dy))
                 }
