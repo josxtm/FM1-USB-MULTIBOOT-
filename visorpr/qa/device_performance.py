@@ -5,10 +5,25 @@ import re
 import time
 from pathlib import Path
 
-from device_smoke import APP, adb, shell, rotate, find, tap, center, close_enough, hierarchy, screenshot
+from device_smoke import APP, shell, rotate, find, tap, center, close_enough, hierarchy, screenshot, bounds_pattern
+from drag_geometry import safe_drag_delta
 from frame_stats import summarize_frames
 
 OUT = Path('app/build/reports/device/performance')
+
+
+def visible_nodes():
+    result = {}
+    for n in hierarchy():
+        label = n.get('content-desc', '')
+        if n.get('package') != APP or not label.startswith('Nodo FM1 '):
+            continue
+        match = bounds_pattern.fullmatch(n.get('bounds', ''))
+        if match:
+            rect = tuple(map(int, match.groups()))
+            if rect[2] > rect[0] and rect[3] > rect[1]:
+                result[label] = rect
+    return result
 
 
 def run():
@@ -29,11 +44,12 @@ def run():
     tap('FM1 histórico')
     find('FM1 · Topología histórica')
     find('Sin conexión · 01/12/2026 04:14 UTC · 16 nodos / 23 aristas declaradas')
-    nodes = {n.get('content-desc') for n in hierarchy()
-             if n.get('package') == APP and n.get('content-desc', '').startswith('Nodo FM1 ')}
+    node = 'Nodo FM1 analyzer'
+    tap(description=node)
+    find(description=node)
+    nodes = visible_nodes()
     if len(nodes) != 16:
         raise AssertionError(f'Expected 16 visible historical nodes, got {len(nodes)}')
-    node = 'Nodo FM1 analyzer'
     data = {'environment': 'disposable emulator', 'model': shell('getprop', 'ro.product.model'),
             'api': shell('getprop', 'ro.build.version.sdk'), 'size': shell('wm', 'size'),
             'density': shell('wm', 'density'), 'source_commit': os.getenv('GITHUB_SHA'),
@@ -43,19 +59,33 @@ def run():
     try:
         # Measure a known actual drag; hierarchy inspection stays outside the interval.
         for i in range(4):
-            rect = find(description=node)
+            before = visible_nodes()
+            if set(before) != set(nodes):
+                raise AssertionError('Visible topology changed before drag')
+            rect = before[node]
             x, y = center(rect)
-            dx = 80 if i % 2 == 0 else -80
+            # Choose a swept rectangle free of other nodes, preferring vertical
+            # travel. Horizontal spacing is tight in the default FM1 grid.
+            dx, dy = safe_drag_delta(before, node, preferred_sign=1 if i % 2 == 0 else -1)
             shell('dumpsys', 'gfxinfo', APP, 'reset')
-            shell('input', 'swipe', x, y, x + dx, y, 850)
+            shell('input', 'swipe', x, y, x + dx, y + dy, 850)
             time.sleep(0.35)
             raw = shell('dumpsys', 'gfxinfo', APP, 'framestats')
             (OUT / f'trial-{i+1}.txt').write_text(raw + '\n')
+            after = visible_nodes()
             stats = summarize_frames(raw)
-            stats['drag_moved_node'] = not close_enough(rect, find(description=node))
-            if not stats['drag_moved_node']:
-                raise AssertionError('The test gesture did not move the node')
+            stats['gesture_delta_px'] = [dx, dy]
+            stats['before_bounds'] = before
+            stats['after_bounds'] = after
+            stats['drag_moved_node'] = node in after and not close_enough(rect, after[node])
+            stats['other_nodes_unchanged'] = set(before) == set(after) and all(
+                close_enough(before[key], after[key]) for key in before if key != node)
             data['trials'].append(stats)
+            if not stats['drag_moved_node'] or not stats['other_nodes_unchanged']:
+                raise AssertionError('Drag did not move only the intended node')
+            moved_x, moved_y = center(after[node])
+            if (moved_x-x)*dx + (moved_y-y)*dy <= 0:
+                raise AssertionError('Drag moved in the wrong direction')
         screenshot('06-performance-tablet')
         tap('Agenda')
         find('Agenda de PR')
@@ -63,6 +93,7 @@ def run():
     except Exception as exc:
         data['error'] = str(exc)
         screenshot('performance-failure')
+        (OUT / 'last-ui.json').write_text(json.dumps(visible_nodes(), indent=2) + '\n')
         raise
     finally:
         (OUT / 'summary.json').write_text(json.dumps(data, indent=2) + '\n')
