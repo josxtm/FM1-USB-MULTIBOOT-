@@ -207,6 +207,53 @@ class ScopedTextFeedbackViewModel(application:Application):AndroidViewModel(appl
             catch(_:Exception) { null }
         }
     }
+    private fun reviewedQueue(lease:EditorLease,binding:FeedbackAppBinding)=
+        ReviewedFeedbackQueue(getApplication<Application>().filesDir,lease.workspace,binding)
+
+    suspend fun reviewSyncStatus(lease:EditorLease,id:UUID,hash:String,binding:FeedbackAppBinding,
+        scopeCurrent:()->Boolean):FeedbackSyncStatus? {
+        if(!isCurrent(lease,id) || !scopeCurrent()) return null
+        val result=withContext(Dispatchers.IO) {
+            reviewedQueue(lease,binding).status(id,hash,Instant.now())
+        }
+        return result.takeIf { isCurrent(lease,id) && scopeCurrent() }
+    }
+
+    suspend fun stageReviewed(lease:EditorLease,id:UUID,revision:Long,selected:Set<String>,
+        repositoryName:String?,expectedHash:String,binding:FeedbackAppBinding,explicitConsent:Boolean,
+        scopeCurrent:()->Boolean):FeedbackSyncStatus? {
+        if(!explicitConsent || !isCurrent(lease,id) || !scopeCurrent()) return null
+        return lock.withLock {
+            val current=_state.value
+            val draft=current.editor.draft ?: return@withLock null
+            if(!isCurrent(lease,id) || draft.revision!=revision ||
+                current.editor.saveState!=DraftSaveState.SAVED_LOCAL || current.mediaBusy || !scopeCurrent()) return@withLock null
+            try {
+                require(store(lease.workspace).read(id)==draft)
+                val chosen=media(lease.workspace).reviewFiles(id,selected)
+                val bundle=withContext(Dispatchers.IO) {
+                    buildReviewCandidate(draft,FeedbackBuild(BuildConfig.VERSION_CODE,BuildConfig.SOURCE_COMMIT),
+                        FeedbackConsent(true,selected.isNotEmpty(),repositoryName!=null),chosen,repositoryName)
+                }
+                val after=_state.value
+                if(!isCurrent(lease,id) || after.editor.draft!=draft ||
+                    after.editor.saveState!=DraftSaveState.SAVED_LOCAL || after.mediaBusy ||
+                    after.attachments!=current.attachments || !scopeCurrent() ||
+                    bundle.manifest.hash!=expectedHash) return@withLock null
+                // An accepted local disk write stays in its original scope.
+                // No network access, and no UI result after scope changes.
+                val result=withContext(Dispatchers.IO) {
+                    val queue=reviewedQueue(lease,binding)
+                    if(queue.stageReviewed(lease,draft,bundle,expectedHash,true,Instant.now()))
+                        queue.status(id,expectedHash,Instant.now())
+                    else null
+                }
+                result.takeIf { isCurrent(lease,id) && scopeCurrent() }
+            } catch(cancel:CancellationException) { throw cancel }
+            catch(_:Exception) { null }
+        }
+    }
+
     suspend fun preview(lease:EditorLease,id:UUID,key:String):Bitmap? {
         if(!isCurrent(lease,id)) return null
         return lock.withLock {

@@ -120,3 +120,6 @@ CI [46781670436](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46781
 
 ## F3/F5 — estado persistente de sincronización
 CI [46782492199](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46782492199) SUCCESS, job 143123982093, logs compilación/tests/lint 3m16s. Se integra estado por hash/recibo/journal y recuperación de limpieza interrumpida sin red. Diez tests nuevos escritos (195 previsto); CI pendiente. Sin UI conectada al estado, envío desactivado, no APK nueva ni cambios a Agenda. Ver IMPLEMENTATION-FEEDBACK-SYNC-STATE.md.
+
+## F3/F5 — revisión y cola local desde la interfaz
+CI [46784069714](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46784069714) SUCCESS; job 143129388632, Kotlin/tests/lint 3m11s. Presentación de estado y Guardar en cola con sesión B verificada, consentimiento y comprobación exacta del hash. Ocho tests nuevos escritos (203 previsto), cinco escenarios de presentación comprobados localmente; CI pendiente. No envío remoto ni worker ni cuenta real comprobada, no nueva APK. Ver IMPLEMENTATION-FEEDBACK-LOCAL-STAGE-UI.md.

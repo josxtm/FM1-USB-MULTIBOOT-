@@ -22,7 +22,8 @@ data class FeedbackAuthorizationConfig(val clientId:String,val appId:Long,val re
 }
 enum class FeedbackAuthorizationPhase { DISCONNECTED, REQUESTING, WAITING, VERIFYING, VERIFIED, ERROR }
 data class FeedbackAuthorizationState(val phase:FeedbackAuthorizationPhase=FeedbackAuthorizationPhase.DISCONNECTED,
-    val userCode:String?=null,val message:String="",val destination:ApprovedFeedbackDestination?=null)
+    val userCode:String?=null,val message:String="",val destination:ApprovedFeedbackDestination?=null,
+    val verificationId:java.util.UUID?=null)
 
 internal fun feedbackLease(reader:FeedbackReaderIdentity,config:FeedbackAuthorizationConfig,
     token:UserAccessToken,elapsed:()->Long={SystemClock.elapsedRealtime()}):FeedbackWriteLease {
@@ -88,7 +89,8 @@ class FeedbackAuthorizationViewModel:ViewModel() {
                             lease=issued
                             candidate=null
                             _state.value=FeedbackAuthorizationState(FeedbackAuthorizationPhase.VERIFIED,
-                                message="Destino verificado por lectura; envío aún deshabilitado.",destination=issued.binding.destination)
+                                message="Destino verificado por lectura; envío aún deshabilitado.",destination=issued.binding.destination,
+                                verificationId=java.util.UUID.randomUUID())
                             expiry=viewModelScope.launch {
                                 val lifetime=requireNotNull(result.token.expiresSeconds)*1000
                                 delay((lifetime-(SystemClock.elapsedRealtime()-started)).coerceAtLeast(0))
@@ -110,6 +112,13 @@ class FeedbackAuthorizationViewModel:ViewModel() {
                 }
             } finally { candidate?.revoke() }
         }
+    }
+    internal fun verifiedBinding(identity:FeedbackReaderIdentity?,verificationId:java.util.UUID?):FeedbackAppBinding? {
+        if(identity==null || reader!=identity || verificationId==null ||
+            _state.value.phase!=FeedbackAuthorizationPhase.VERIFIED ||
+            _state.value.verificationId!=verificationId) return null
+        val current=lease ?: return null
+        return runCatching { current.credential(); current.binding }.getOrNull()
     }
     fun disconnect() {
         generation++

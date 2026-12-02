@@ -78,6 +78,8 @@ fun FeedbackOverlay(
     writerState: FeedbackAuthorizationState? = null,
     onWriterSettings: (() -> Unit)? = null,
     onReviewCandidate: (suspend (UUID,Long,Set<String>,Boolean)->FeedbackBundle?)? = null,
+    onReviewStatus: (suspend (UUID,String)->FeedbackSyncStatus?)? = null,
+    onStageReviewed: (suspend (UUID,Long,Set<String>,Boolean,String)->FeedbackSyncStatus?)? = null,
     content: @Composable (openFeedback: () -> Unit) -> Unit
 ) {
     var visible by rememberSaveable { mutableStateOf(false) }
@@ -98,7 +100,7 @@ fun FeedbackOverlay(
     val scope = rememberCoroutineScope()
     val draftId = state.draft?.id
     // Do not save an open consent/review across rotation, note edits or origin changes.
-    var reviewOpen by remember(draftId,state.draft?.revision,attachments,currentContext,visible,minimized,reviewRepository) {
+    var reviewOpen by remember(draftId,state.draft?.revision,attachments,currentContext,visible,minimized,reviewRepository,writerState?.verificationId) {
         mutableStateOf(false)
     }
     var editor by remember(draftId) { mutableStateOf(TextFieldValue(state.draft?.text.orEmpty(),TextRange(state.draft?.text?.length ?: 0))) }
@@ -173,6 +175,8 @@ fun FeedbackOverlay(
         onReviewCandidate!=null && reviewRepository!=null) {
         FeedbackTransferReview(reviewDraft,attachments,reviewRepository,writerState=writerState,
             onPrepare={ keys,context -> onReviewCandidate(reviewDraft.id,reviewDraft.revision,keys,context) },
+            onStatus={ hash -> onReviewStatus?.invoke(reviewDraft.id,hash) },
+            onStage={ keys,context,hash -> onStageReviewed?.invoke(reviewDraft.id,reviewDraft.revision,keys,context,hash) },
             onDismiss={reviewOpen=false})
     }
     BoxWithConstraints(modifier.fillMaxSize()) {

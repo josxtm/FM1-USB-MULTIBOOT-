@@ -50,6 +50,19 @@ class ReviewedFeedbackQueue(private val root:File,private val workspace:Reposito
         outbox.stage(bundle)
         return true
     }
+    /** Explicit local staging of the same freshly reconstructed package the
+     * user reviewed. The caller must own the editor and verified destination. */
+    @Synchronized fun stageReviewed(lease:EditorLease,draft:FeedbackDraft,bundle:FeedbackBundle,
+        expectedHash:String,explicitConsent:Boolean,now:java.time.Instant):Boolean {
+        require(lease.workspace==workspace && workspace.owns(draft.context) && bundle.id==draft.id)
+        if(!explicitConsent || bundle.manifest.hash!=expectedHash) return false
+        FeedbackEndpointPolicy.checkBudget(bundle.manifest.size,bundle.attachments.map { it.size })
+        if(status(bundle.id,expectedHash,now)!=FeedbackSyncStatus.Draft) return false
+        val ticket=gate.begin(identity(lease,draft,bundle))
+        if(!gate.confirm(ticket,identity(lease,draft,bundle),true)) return false
+        outbox.stage(bundle)
+        return true
+    }
     @Synchronized fun cancelReview() { gate.invalidate() }
     // Read only within the configured origin/account/destination scope.
     fun pending():List<UUID> = outbox.pending()

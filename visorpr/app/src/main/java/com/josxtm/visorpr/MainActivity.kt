@@ -141,6 +141,16 @@ class MainActivity : ComponentActivity() {
                             key(lease) {
                                 val active = scopedState.takeIf { it.lease == lease }
                                 val editor = active?.editor ?: FeedbackEditorState()
+                                val verificationId=writerState.verificationId
+                                fun currentBinding():FeedbackAppBinding? {
+                                    val now=repositoryAccess.state.value
+                                    val repo=authorizedSnapshot(now)?.repository
+                                    if(authorizedWorkspace(now)!=lease.workspace ||
+                                        now.sessionId!=repositoryState.sessionId || repo?.private!=false ||
+                                        repo.fullName!=snapshot?.repository?.fullName) return null
+                                    return feedbackAuthorization.verifiedBinding(feedbackReaderIdentity(now),verificationId)
+                                        ?.takeIf { it.destination.repositoryId!=lease.workspace.repositoryId }
+                                }
                                 FeedbackOverlay(editor, { text -> scopedFeedback.edit(lease,editor.draft?.id,text) },
                                     { scopedFeedback.retry(lease,liveContext) }, scopedFeedback::flush,
                                     speech, active?.attachments ?: emptyList(), active?.mediaBusy ?: false,
@@ -174,6 +184,19 @@ class MainActivity : ComponentActivity() {
                                             prepared?.takeIf { authorizedWorkspace(after)==lease.workspace &&
                                                 after.sessionId==before.sessionId &&
                                                 authorizedSnapshot(after)?.repository==currentRepo }
+                                        }
+                                    },
+                                    onReviewStatus={ id,hash ->
+                                        val binding=currentBinding()
+                                        if(binding==null) null else scopedFeedback.reviewSyncStatus(lease,id,hash,binding) {
+                                            currentBinding()==binding
+                                        }
+                                    },
+                                    onStageReviewed={ id,revision,keys,includeContext,hash ->
+                                        val binding=currentBinding()
+                                        if(binding==null) null else scopedFeedback.stageReviewed(lease,id,revision,keys,
+                                            snapshot?.repository?.fullName?.takeIf { includeContext },hash,binding,true) {
+                                            currentBinding()==binding
                                         }
                                     }) { openFeedback -> renderViewer(openFeedback) }
                             }
