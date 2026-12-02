@@ -1,0 +1,21 @@
+# FM1 MUSIC ANALIZER
+
+Motor experimental para extraer eventos de nota de una grabación. La entrada actual usa WAV mono o estéreo, hasta 60 segundos y con tempo conocido. La salida es un CSV con altura MIDI, inicio y final. Este módulo es independiente de **FM1 ANALIZER**, que investiga protocolos y compatibilidad del sintetizador.
+
+## Historial de compilaciones y ensayos
+
+| Fecha UTC | Versión | Estado | Evidencia |
+|---|---|---|---|
+| 2026-12-02 | v2.63 | Experimental, validada localmente con audio sintético | [Ficha de la v2.63](docs/builds/v2.63.md) |
+
+Para cada entrega o intento relevante, registrar fecha UTC, fuente de evidencia, cambios, artefactos, resultados, errores y próximo paso. Distinguir pruebas locales, CI, audio sintético y grabaciones reales. Conservar los intentos fallidos y no crear una versión de producto para un cambio solo documental.
+
+## Prioridad de desarrollo
+
+1. Validar la transcripción con grabaciones electrónicas reales y anotaciones alineadas.
+2. Identificar dónde se pierden notas y comprobar que las mejoras no introducen falsas detecciones.
+3. Evaluar la integración con la interfaz y FM1 PRACTICE cuando la validación externa lo justifique.
+
+Esta rama es documental. Los ZIP privados, las grabaciones, el código del motor y los enlaces privados no se publican aquí.
+
+[FM1 DOCUMENTATION STANDARD v1.0](../FM1-DOCUMENTATION-STANDARD.md) · [Inventario del ecosistema](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/PROJECTS.json)
