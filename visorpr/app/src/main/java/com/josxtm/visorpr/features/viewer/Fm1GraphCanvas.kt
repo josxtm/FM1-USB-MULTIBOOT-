@@ -81,12 +81,16 @@ internal fun Fm1GraphCanvas(
                 val point=restorePosition(moved,width,height,nw,nh)
                 return NodeRect(point.x,point.y,nw,nh)
             }
-            // Base graph and transient marker have independent draw invalidations.
+            // Keep static segment geometry and original draw order. Only active
+            // drag cells are observed by the base Canvas; marker cache is independent.
+            val edgePlan=remember(graph,resting) { OrderedEdgeDrawPlan(graph.edges,resting) }
             val geometry=remember(graph,width,height,nw,nh) { EdgeGeometryCache() }
             Canvas(Modifier.fillMaxSize()) {
-                // Resting rectangles are cached; only moving endpoints need conversion.
-                for(edge in graph.edges) {
-                    val line=geometry.segment(edge.id,rect(edge.source),rect(edge.target))
+                val moved = dragging.movedPositions().mapValues { (_, position) ->
+                    val point=restorePosition(position,width,height,nw,nh)
+                    NodeRect(point.x,point.y,nw,nh)
+                }
+                edgePlan.draw(moved) { edge,line ->
                     val selectedEdge=edge.id in highlighted
                     drawLine(if(selectedEdge) colors.primary else colors.outline.copy(alpha=.65f),
                         Offset(line.start.x,line.start.y),Offset(line.end.x,line.end.y),
