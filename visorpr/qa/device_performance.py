@@ -9,6 +9,9 @@ from device_smoke import APP, shell, rotate, find, tap, center, close_enough, hi
 from ui_evidence import app_nodes, matching_text, png_rows, single_png_preview, same_bounds
 from drag_geometry import safe_drag_delta
 from frame_stats import summarize_frames
+from paired_feedback import compare_pair
+from paired_ui_geometry import graph_geometry, verify_path
+from scale_drag import comparable_drag
 
 OUT = Path('app/build/reports/device/performance')
 
@@ -89,6 +92,100 @@ def exercise_packet_and_capture(data, node):
     data['capture_excludes_overlay_pixels'] = 'not_verified'
 
 
+
+def exercise_feedback_pair(data):
+    """Exploratory paired measurement. Incomparable geometry is explicitly
+    recorded, not passed as a valid benchmark. Existing smoke gates stay strict.
+    """
+    report = {'status': 'not_comparable', 'trials': [], 'physical_fps': 'not_measured'}
+    data['feedback_pair'] = report
+    is_open = False
+
+    def snapshot(mode):
+        # Store the exact hierarchy used for the last geometry check.
+        nodes = hierarchy()
+        (OUT / f'pair-{mode}-last-ui.json').write_text(json.dumps([n.attrib for n in nodes], indent=2))
+        return graph_geometry(nodes, mode, data['nodes'])
+
+    def open_feedback():
+        nonlocal is_open
+        tap('Feedback')
+        is_open = True
+        find('Guardado local')
+        find(description='Cerrar Feedback')
+
+    def close_feedback():
+        nonlocal is_open
+        tap(description='Cerrar Feedback')
+        is_open = False
+
+    def measure(mode, initial, plan):
+        verify_path(initial, plan.node, plan.delta)
+        x,y = center(initial['nodes'][plan.node])
+        dx,dy = plan.delta
+        shell('dumpsys','gfxinfo',APP,'reset')
+        shell('input','swipe',x,y,x+dx,y+dy,850)
+        time.sleep(.35)
+        raw = shell('dumpsys','gfxinfo',APP,'framestats')
+        (OUT / f'pair-{mode}-frames.txt').write_text(raw+'\n')
+        after = snapshot(mode)
+        trial = {'feedback':mode, 'source_commit':data['source_commit'],
+                 'run_id':data['run_id'],'build':data['build'],
+                 'viewport':initial['viewport'],'node':plan.node,
+                 'delta':plan.delta,'duration_ms':850,'path_verified':True,
+                 'before':initial['nodes'],'after':after['nodes']}
+        report['trials'].append(trial)
+        if after['viewport'] != initial['viewport'] or after['panel'] != initial['panel']:
+            raise ValueError('Viewport or panel moved during gesture')
+        if after['nodes'].keys() != initial['nodes'].keys():
+            raise AssertionError('Topology changed during paired drag')
+        if any(not close_enough(initial['nodes'][k],after['nodes'][k]) for k in initial['nodes'] if k != plan.node):
+            raise AssertionError('Another node moved during paired drag')
+        a,b = initial['nodes'][plan.node],after['nodes'][plan.node]
+        ax,ay=center(a); bx,by=center(b)
+        if close_enough(a,b) or (bx-ax)*dx+(by-ay)*dy <= 0:
+            raise AssertionError('Paired drag did not move its intended node')
+        trial['stats']=summarize_frames(raw)
+        return trial,after
+
+    try:
+        initial = snapshot('closed')
+        open_feedback()
+        opened = snapshot('open')
+        if initial['viewport'] != opened['viewport']:
+            raise ValueError('Feedback changed viewport')
+        plan = comparable_drag(initial['nodes'],opened['nodes'],initial['viewport'],[opened['panel']])
+        if plan is None:
+            raise ValueError('No common safe path')
+        report['plan'] = {'node':plan.node,'delta':plan.delta,'swept':plan.swept,'panel':opened['panel']}
+        screenshot('12-paired-feedback-open')
+        close_feedback()
+        current = snapshot('closed')
+        if current != initial:
+            raise ValueError('Initial layout changed after panel close')
+        closed,after = measure('closed',current,plan)
+        # Reverse the actual gesture. A nonidentical start is not a comparison.
+        reverse = (-plan.delta[0],-plan.delta[1])
+        verify_path(after,plan.node,reverse)
+        x,y=center(after['nodes'][plan.node])
+        shell('input','swipe',x,y,x+reverse[0],y+reverse[1],850)
+        reset = snapshot('closed')
+        if not same_bounds(initial['nodes'],reset['nodes']):
+            raise ValueError('Reverse gesture did not restore starting layout')
+        open_feedback()
+        current = snapshot('open')
+        if current['viewport'] != initial['viewport'] or current['panel'] != opened['panel'] or not same_bounds(initial['nodes'],current['nodes']):
+            raise ValueError('Open trial does not match starting geometry')
+        opened_trial,_ = measure('open',current,plan)
+        report.update(compare_pair(closed,opened_trial))
+    except ValueError as exc:
+        report['reason'] = str(exc)
+    finally:
+        if is_open:
+            close_feedback()
+        (OUT / 'feedback-pair.json').write_text(json.dumps(report,indent=2)+'\n')
+
+
 def run():
     if '1' not in (shell('getprop', 'ro.kernel.qemu'), shell('getprop', 'ro.boot.qemu')):
         raise RuntimeError('Only a disposable Android emulator is supported')
@@ -164,6 +261,7 @@ def run():
             raise AssertionError('Opening source coverage changed graph positions')
         data['source_dialog_preserved_layout'] = True
         exercise_packet_and_capture(data, node)
+        exercise_feedback_pair(data)
         tap('Agenda')
         find('Agenda de PR')
         data['completed'] = True

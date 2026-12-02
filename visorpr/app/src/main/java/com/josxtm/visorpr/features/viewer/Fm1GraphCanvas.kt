@@ -13,6 +13,8 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.pointer.pointerInput
@@ -50,7 +52,8 @@ internal fun Fm1GraphCanvas(
     val currentMove by rememberUpdatedState(onMove)
     val shape = RoundedCornerShape(14.dp)
     BoxWithConstraints(modifier.fillMaxWidth().clip(shape).background(colors.surfaceVariant)
-        .border(1.dp,colors.outline,shape).padding(6.dp)) {
+        .border(1.dp,colors.outline,shape).padding(6.dp)
+        .semantics { testTagsAsResourceId = true }.testTag("visorpr_graph_viewport")) {
         val density=LocalDensity.current
         val width=with(density){maxWidth.toPx()}
         val height=with(density){maxHeight.toPx()}

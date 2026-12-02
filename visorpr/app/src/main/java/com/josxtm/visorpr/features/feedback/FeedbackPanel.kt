@@ -35,6 +35,8 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
@@ -194,7 +196,8 @@ fun FeedbackOverlay(
                     .offset { IntOffset(position.x.roundToInt(),position.y.roundToInt()) }
                     .width(width)
                     .heightIn(max = limit)
-                    .onSizeChanged { panelSize = it },
+                    .onSizeChanged { panelSize = it }
+                    .semantics { testTagsAsResourceId = true }.testTag("visorpr_feedback_panel"),
                 shape = MaterialTheme.shapes.large,
                 color = Color(0xF2222D39),
                 contentColor = Color(0xFFF0F4F7),
