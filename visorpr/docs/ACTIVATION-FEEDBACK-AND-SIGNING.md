@@ -1,3 +1,6 @@
+# AVISO DE VIGENCIA (02/12/2026)
+El usuario ha descartado repositorios privados. Los pasos de alta de repositorio privado y App B de este documento quedan históricos y no deben ejecutarse. La firma persistente sigue siendo necesaria. Nuevo destino y criterios: [PUBLIC-FEEDBACK-CHANNEL.md](PUBLIC-FEEDBACK-CHANNEL.md).
+
 # Activación de Feedback privado y primera instalación
 
 Prioridad A10/A11/A13. El código local, cola de envío revisada, autorizaciones separadas y readback existen, pero no hay evidencia E2E real. El 02/12/2026 GET de josxtm/VisorPR-feedback devuelve 404; no consta si falta el repo o el acceso. El conector disponible no permite crear repo, registrar GitHub Apps o gestionar secretos. No sustituir por un PAT amplio ni escribir a FM1 público.

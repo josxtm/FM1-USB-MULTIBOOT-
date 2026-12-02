@@ -6,7 +6,7 @@ Current milestone: v0.3.0-alpha (code 4), unsigned candidate verified in CI 4689
 
 Status: development started 2026-12-01; unsigned v0.2.0-alpha candidate (code 3) verified by CI 46787801557 and emulator; not an accepted release. Owner signing, real GitHub authorization and physical visual acceptance remain pending. The user approved the master specification and implementation plan and authorized starting development. Main remains the ecosystem index; this product stays on `feat/visorpr-android`.
 
-Mandatory: reproduce the original Agenda GUI, with fixed side menu, no rings/zoom, persistent node positions, and real evidence for states and packets. The movable non-modal Feedback window supports adaptive text, draft, capture, attachments and editable Spanish dictation. Private feedback only; never send it to this public repository. Group APK packaging by test milestones. No changes to Agenda, other modules, agents or schedules.
+Mandatory: reproduce the original Agenda GUI, with fixed side menu, no rings/zoom, persistent node positions, and real evidence for states and packets. The movable non-modal Feedback window supports adaptive text, draft, capture, attachments and editable Spanish dictation. Feedback destination updated by the owner on 2026-12-02: public Issues in josxtm/FM1-USB-MULTIBOOT-. No source-code write permission, explicit per-note public review, and no automatic publication of previous drafts or attachments. The old private delivery path is historical until the replacement is implemented. Group APK packaging by test milestones. No changes to Agenda, other modules, agents or schedules.
 
 See `docs/STATUS.md` and `docs/GUI-BASELINE.md` for evidence and pending gates.
 
@@ -49,3 +49,6 @@ Los valores anteriores proceden del log del CI validado, no del ZIP. Usa `--firs
 
 ### Candidato 0.3.0-alpha (actual)
 [Descargar candidato sin firmar](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46890445754/artifacts/15610175605). SHA-256 del APK, comprobado tras descargar: `9244f2af3412456cafd466ad8e68c9cd41a41215338293edcce10f1883bf9d00`. Commit `76142902ea988e9ef7ac6461fd3cc430f97f40a9`, run `46890445754`. Utilizar el firmador de ese commit. Requiere clave persistente custodiada por el propietario; seguir instrucciones owner-sign de arriba sustituyendo las tres referencias por las de este candidato y elegir primera instalación o certificado previo. No instalar una copia firmada para emulador.
+
+## Cambio de destino de Feedback
+La activación privada descrita en documentación previa queda sustituida por el canal público de Issues. Ver `docs/PUBLIC-FEEDBACK-CHANNEL.md`. La APK existente aún no incorpora este cambio.
