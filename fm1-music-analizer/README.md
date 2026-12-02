@@ -12,6 +12,10 @@ Motor experimental para extraer eventos de nota de una grabación. La entrada ac
 
 Para cada entrega o intento relevante, registrar fecha UTC, fuente de evidencia, cambios, artefactos, resultados, errores y próximo paso. Distinguir pruebas locales, CI, audio sintético y grabaciones reales. Conservar los intentos fallidos y no crear una versión de producto para un cambio solo documental.
 
+## Validación externa
+
+- [Prueba de diagnóstico con 17 grabaciones de bajo eléctrico](docs/builds/banco-externo-bajo-2026-12-02.md): no valida el motor para techno.
+
 ## Prioridad de desarrollo
 
 1. Validar la transcripción con grabaciones electrónicas reales y anotaciones alineadas.
