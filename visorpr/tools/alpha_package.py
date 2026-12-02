@@ -70,24 +70,61 @@ def prepare(apk, out):
     print(source, data["unsigned_sha256"])
 
 
-def sign(candidate, keystore, alias, out, expected_cert=None):
+def verify_owner_binding(metadata, expected_source, expected_digest, expected_run):
+    """Compare with independently obtained CI evidence, not just the ZIP manifest."""
+    validate_candidate_metadata(metadata)
+    if not re.fullmatch(r"[0-9a-f]{40}", expected_source):
+        raise ValueError("SHA del commit esperado inválido")
+    if not re.fullmatch(r"[0-9a-f]{64}", expected_digest):
+        raise ValueError("SHA-256 esperado inválido")
+    if not re.fullmatch(r"[1-9][0-9]*", expected_run):
+        raise ValueError("ID del CI esperado inválido")
+    if (metadata["source_commit"], metadata["unsigned_sha256"], metadata.get("run_id")) != (
+            expected_source, expected_digest, expected_run):
+        raise ValueError("El candidato no coincide con la evidencia independiente del CI")
+
+
+def read_candidate(candidate):
     metadata = json.loads((candidate / "candidate.json").read_text())
     validate_candidate_metadata(metadata)
-    if expected_cert is not None and not re.fullmatch(r"[0-9a-fA-F]{64}", expected_cert):
-        raise ValueError("Huella del certificado esperada inválida")
     apk = candidate / UNSIGNED
     if digest(apk) != metadata["unsigned_sha256"]:
         raise ValueError("La huella del candidato difiere del manifiesto")
     inspect_apk(apk)
+    return metadata
+
+
+def owner_sign(candidate, keystore, alias, out, expected_source, expected_digest, expected_run,
+               first_install=False, expected_cert=None):
+    if first_install == (expected_cert is not None):
+        raise ValueError("Indica primera instalación o certificado previo, no ambos")
+    metadata = read_candidate(candidate)
+    verify_owner_binding(metadata, expected_source, expected_digest, expected_run)
+    sign(candidate, keystore, alias, out, expected_cert, trusted_metadata=metadata)
+
+
+def sign(candidate, keystore, alias, out, expected_cert=None, trusted_metadata=None):
+    metadata = read_candidate(candidate)
+    if trusted_metadata is not None and metadata != trusted_metadata:
+        raise ValueError("El manifiesto cambió después de la verificación")
+    if expected_cert is not None and not re.fullmatch(r"[0-9a-fA-F]{64}", expected_cert):
+        raise ValueError("Huella del certificado esperada inválida")
+    apk = candidate / UNSIGNED
     out.mkdir(parents=True, exist_ok=True)
     final = out / (STEM + ".apk")
     if final.exists():
         raise FileExistsError(final)
     with tempfile.TemporaryDirectory(dir=out) as temporary:
         signed = Path(temporary) / final.name
+        # Freeze the validated bytes in a private temporary directory before signing.
+        frozen = Path(temporary) / UNSIGNED
+        shutil.copyfile(apk, frozen)
+        if digest(frozen) != metadata["unsigned_sha256"]:
+            raise ValueError("El APK cambió antes de la firma")
+        inspect_apk(frozen)
         # apksigner prompts for private credentials. They stay outside source, arguments and logs.
         subprocess.run([sdk_tool("apksigner"), "sign", "--ks", str(keystore), "--ks-key-alias",
-                        alias, "--out", str(signed), str(apk)], check=True)
+                        alias, "--out", str(signed), str(frozen)], check=True)
         proof = subprocess.check_output([sdk_tool("apksigner"), "verify", "--verbose", "--print-certs",
                                         str(signed)], text=True)
         match = re.search(r"^Signer #1 certificate SHA-256 digest: ([0-9a-f]{64})$", proof, re.M | re.I)
@@ -113,9 +150,24 @@ if __name__ == "__main__":
     seal.add_argument("keystore", type=Path)
     seal.add_argument("alias")
     seal.add_argument("out", type=Path)
-    seal.add_argument("--expected-cert", help="SHA-256 del certificado de la entrega anterior")
+    seal.add_argument("--emulator-test", action="store_true", required=True,
+                      help="Solo copia de ensayo; nunca distribuir")
+    owner = sub.add_parser("owner-sign", help="Firma persistente bajo custodia del propietario")
+    owner.add_argument("candidate", type=Path)
+    owner.add_argument("keystore", type=Path)
+    owner.add_argument("alias")
+    owner.add_argument("out", type=Path)
+    owner.add_argument("--expected-source", required=True)
+    owner.add_argument("--expected-digest", required=True)
+    owner.add_argument("--expected-run", required=True)
+    identity = owner.add_mutually_exclusive_group(required=True)
+    identity.add_argument("--first-install", action="store_true")
+    identity.add_argument("--expected-cert", help="SHA-256 del certificado de la entrega anterior")
     args = parser.parse_args()
     if args.action == "prepare":
         prepare(args.apk, args.out)
+    elif args.action == "sign":
+        sign(args.candidate, args.keystore, args.alias, args.out)
     else:
-        sign(args.candidate, args.keystore, args.alias, args.out, args.expected_cert)
+        owner_sign(args.candidate, args.keystore, args.alias, args.out, args.expected_source,
+                   args.expected_digest, args.expected_run, args.first_install, args.expected_cert)

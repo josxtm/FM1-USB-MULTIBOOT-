@@ -2,7 +2,7 @@
 
 Android project for read-only monitoring of authorized GitHub repositories, with Agenda and Relations views and a private development feedback channel.
 
-Status: development started 2026-12-01; unsigned v0.1.0-alpha candidate verified in CI and emulator. v0.2.0-alpha (code 3) is the next candidate, not an accepted release. Owner signing, real GitHub authorization and physical visual acceptance remain pending. The user approved the master specification and implementation plan and authorized starting development. Main remains the ecosystem index; this product stays on `feat/visorpr-android`.
+Status: development started 2026-12-01; unsigned v0.2.0-alpha candidate (code 3) verified by CI 46787801557 and emulator; not an accepted release. Owner signing, real GitHub authorization and physical visual acceptance remain pending. The user approved the master specification and implementation plan and authorized starting development. Main remains the ecosystem index; this product stays on `feat/visorpr-android`.
 
 Mandatory: reproduce the original Agenda GUI, with fixed side menu, no rings/zoom, persistent node positions, and real evidence for states and packets. The movable non-modal Feedback window supports adaptive text, draft, capture, attachments and editable Spanish dictation. Private feedback only; never send it to this public repository. Group APK packaging by test milestones. No changes to Agenda, other modules, agents or schedules.
 
@@ -25,12 +25,15 @@ Un commit de hito con `[alpha-candidate]` en la rama de VisorPR compila la varia
 Para producir la APK instalable en el equipo que custodia la clave de pruebas, extrae el artefacto y ejecuta desde `visorpr/`, con Python 3.11+ y Android SDK Build Tools 35.0.0:
 
 ```sh
-python3 tools/alpha_package.py sign directorio-del-candidato ruta-al-almacen alias directorio-de-entrega
+python3 tools/alpha_package.py owner-sign directorio-del-candidato ruta-al-almacen alias directorio-de-entrega \
+  --expected-source 0dd9c4bd0340c6096fb6a2b018a710fae67f96cd \
+  --expected-digest 2891c8566c4442637d43b80e980142805741e5e01a9df8f66558f98f71f6a2fa \
+  --expected-run 46787801557 --first-install
 ```
 
 El firmador pide la contraseña en el terminal, verifica identidad, versión, alineación y certificado, y escribe `VisorPR-v0.2.0-alpha.apk` y `signed.json`. Conserva la misma clave para las actualizaciones y contrasta la huella del certificado con la de la entrega anterior. Un cambio de clave puede impedir la actualización in situ.
 
-Para actualizar una instalación anterior, añade `--expected-cert SHA256_DEL_CERTIFICADO_ANTERIOR` al comando de firma. La comprobación de informes CI exige XML de pruebas completo y sin fallos, errores ni omisiones, además de Lint sin errores. El emulador usa únicamente una firma efímera y no prueba la autorización GitHub real.
+Los valores anteriores proceden del log del CI validado, no del ZIP. Usa `--first-install` solo si no existe instalación anterior que deba conservar datos. Para actualizar, reemplázalo obligatoriamente por `--expected-cert SHA256_DEL_CERTIFICADO_ANTERIOR`. No desinstales una instalación existente para resolver una incompatibilidad de firma. `sign --emulator-test` es exclusivamente para ensayos y no genera una identidad de distribución. La comprobación de informes CI exige XML de pruebas completo y sin fallos, errores ni omisiones, además de Lint sin errores. El emulador usa únicamente una firma efímera y no prueba la autorización GitHub real.
 
 ### Prueba del hito 0.2.0-alpha
 

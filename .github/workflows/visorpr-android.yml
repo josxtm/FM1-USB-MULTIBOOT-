@@ -73,7 +73,7 @@ jobs:
           VISORPR_QA_PASSWORD="$(openssl rand -hex 24)"
           keytool -genkeypair -noprompt -storetype PKCS12 -keystore "$qa_store" -alias emulator \
             -storepass:env VISORPR_QA_PASSWORD -keyalg RSA -keysize 2048 -validity 2 -dname "CN=VisorPR emulator"
-          printf '%s\n' "$VISORPR_QA_PASSWORD" | python3 tools/alpha_package.py sign app/build/alpha-candidate "$qa_store" emulator app/build/alpha-emulator
+          printf '%s\n' "$VISORPR_QA_PASSWORD" | python3 tools/alpha_package.py sign app/build/alpha-candidate "$qa_store" emulator app/build/alpha-emulator --emulator-test
       - name: Exercise restart, rotation and the Android keyboard
         if: github.event_name == 'push' && (contains(github.event.head_commit.message, '[device-test]') || contains(github.event.head_commit.message, '[alpha-candidate]'))
         uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
