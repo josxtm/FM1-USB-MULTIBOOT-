@@ -77,6 +77,9 @@ jobs:
           keytool -genkeypair -noprompt -storetype PKCS12 -keystore "$qa_store" -alias emulator \
             -storepass:env VISORPR_QA_PASSWORD -keyalg RSA -keysize 2048 -validity 2 -dname "CN=VisorPR emulator"
           printf '%s\n' "$VISORPR_QA_PASSWORD" | python3 tools/alpha_package.py sign app/build/alpha-candidate "$qa_store" emulator app/build/alpha-emulator --emulator-test
+      - name: Assemble instrumented capture checks
+        if: github.event_name == 'push' && (contains(github.event.head_commit.message, '[device-test]') || contains(github.event.head_commit.message, '[alpha-candidate]') || contains(github.event.head_commit.message, '[release-test]'))
+        run: gradle --no-daemon :app:assembleDebug :app:assembleDebugAndroidTest
       - name: Exercise restart, rotation and the Android keyboard
         if: github.event_name == 'push' && (contains(github.event.head_commit.message, '[device-test]') || contains(github.event.head_commit.message, '[alpha-candidate]') || contains(github.event.head_commit.message, '[release-test]'))
         uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
@@ -89,6 +92,16 @@ jobs:
           disable-spellchecker: true
           working-directory: visorpr
           script: |
+            adb shell wm size 1200x1920
+            adb shell wm density 160
+            adb shell wm user-rotation lock 1
+            mkdir -p app/build/reports/device/instrumentation
+            adb logcat -c
+            gradle --no-daemon :app:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.josxtm.visorpr.features.feedback.FeedbackCapturePixelsTest || { adb logcat -d -s VisorPRCapture:D > app/build/reports/device/instrumentation/capture-log.txt; exit 1; }
+            adb logcat -d -s VisorPRCapture:D > app/build/reports/device/instrumentation/capture-log.txt
+            python3 qa/verify_capture_instrumentation.py app/build/outputs/androidTest-results/connected app/build/reports/device/instrumentation/summary.json || exit 1
+            if adb shell pm path com.josxtm.visorpr.test | grep -q '^package:'; then adb uninstall com.josxtm.visorpr.test || exit 1; fi
+            if adb shell pm path com.josxtm.visorpr | grep -q '^package:'; then adb uninstall com.josxtm.visorpr || exit 1; fi
             adb install -r "${{ (contains(github.event.head_commit.message, '[alpha-candidate]') || contains(github.event.head_commit.message, '[release-test]')) && 'app/build/alpha-emulator/VisorPR-v0.3.0-alpha.apk' || 'app/build/outputs/apk/debug/app-debug.apk' }}"
             python3 qa/device_smoke.py
             VISORPR_TEST_VARIANT=${{ (contains(github.event.head_commit.message, '[alpha-candidate]') || contains(github.event.head_commit.message, '[release-test]')) && 'release-qa' || 'debug' }} python3 qa/device_performance.py
@@ -97,7 +110,10 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: VisorPR-device-evidence
-          path: visorpr/app/build/reports/device/
+          path: |
+            visorpr/app/build/reports/device/
+            visorpr/app/build/outputs/androidTest-results/connected/
+            visorpr/app/build/reports/androidTests/connected/
           if-no-files-found: warn
       - name: Keep validated unsigned Alpha candidate
         if: success() && github.event_name == 'push' && contains(github.event.head_commit.message, '[alpha-candidate]')

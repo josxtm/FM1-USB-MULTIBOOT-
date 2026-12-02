@@ -19,6 +19,7 @@ import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import com.josxtm.visorpr.MainActivity
@@ -32,17 +33,12 @@ import org.junit.Assert.*
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
-import org.robolectric.annotation.Config
-import org.robolectric.annotation.GraphicsMode
-import org.robolectric.shadows.ShadowLog
+import androidx.test.ext.junit.runners.AndroidJUnit4
 
 /** Tests the production capture callback with a synthetic solid background.
  * Does not extract private app files or claim physical-device validation.
  */
-@RunWith(RobolectricTestRunner::class)
-@Config(sdk = [35], qualifiers = "w1100dp-h700dp-land-mdpi")
-@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@RunWith(AndroidJUnit4::class)
 class FeedbackCapturePixelsTest {
     @get:Rule val ui = createAndroidComposeRule<MainActivity>()
 
@@ -87,35 +83,28 @@ class FeedbackCapturePixelsTest {
         val rootY = (panel.top.value + panel.bottom.value) / 2f
         assertTrue(rootX > background.left.value && rootX < background.right.value)
         assertTrue(rootY > background.top.value && rootY < background.bottom.value)
-        val x = (rootX - background.left.value).roundToInt()
-        val y = (rootY - background.top.value).roundToInt()
+        val density = activity.resources.displayMetrics.density
+        val x = ((rootX - background.left.value) * density).roundToInt()
+        val y = ((rootY - background.top.value) * density).roundToInt()
 
         fun captureAndCheck(expected: Int) {
             captured.set(null)
-            val previous = ShadowLog.getLogsForTag("VisorPRCapture").size
-            fun stages() = ShadowLog.getLogsForTag("VisorPRCapture").drop(previous).map { it.msg }
             ui.onNodeWithText("📷 Captura").assertIsEnabled().performClick()
-            try {
-                ui.waitUntil(10_000) {
-                    captured.get() != null || stages().any {
-                        it.startsWith("failed:") || it == "discarded-origin" ||
-                            it == "request-rejected" || it == "cancelled" || it == "finished"
-                    }
-                }
-            } catch (failure: AssertionError) {
-                throw AssertionError("Capture did not complete; stages: ${stages()}", failure)
-            } catch (failure: Exception) {
-                throw AssertionError("Capture did not complete; stages: ${stages()}", failure)
+            ui.waitUntil(10_000) {
+                captured.get() != null ||
+                    ui.onAllNodesWithText("No se pudo capturar el fondo de la app.")
+                        .fetchSemanticsNodes().isNotEmpty()
             }
-            val bitmap = captured.get() ?: throw AssertionError("No bitmap delivered; stages: ${stages()}")
+            val bitmap = captured.get() ?: throw AssertionError("Android graphics readback failed; inspect VisorPRCapture logcat")
             val png = ByteArrayOutputStream().use { out ->
                 assertTrue(bitmap.compress(Bitmap.CompressFormat.PNG, 100, out))
                 out.toByteArray()
             }
             val decoded = checkNotNull(BitmapFactory.decodeByteArray(png, 0, png.size))
             try {
-                assertEquals((background.right.value - background.left.value).roundToInt(), decoded.width)
-                assertEquals((background.bottom.value - background.top.value).roundToInt(), decoded.height)
+                assertEquals(((background.right.value - background.left.value) * density).roundToInt(), decoded.width)
+                assertEquals(((background.bottom.value - background.top.value) * density).roundToInt(), decoded.height)
+                assertTrue(x >= 4 && y >= 4 && x + 4 < decoded.width && y + 4 < decoded.height)
                 for (dy in -4..4) for (dx in -4..4) {
                     assertEquals("Unexpected pixel underneath Feedback", expected, decoded.getPixel(x + dx, y + dy))
                 }
