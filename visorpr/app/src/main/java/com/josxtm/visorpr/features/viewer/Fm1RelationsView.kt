@@ -164,18 +164,26 @@ fun Fm1RelationsView(selection: String?, select: (String?) -> Unit, positions: R
                     }
                 }
             } else {
-                val dragging=remember(positionScope,graph.revision,orientation,width,height){mutableStateMapOf<String,NormalizedPosition>()}
+                val dragging=remember(positionScope,graph.revision,orientation,width,height){
+                    NodeDragPositions(graph.nodes.map { it.id })
+                }
+                val resting=remember(graph,grid,saved,width,height,nw,nh) {
+                    graph.nodes.associate { n ->
+                        val point=restorePosition(saved[n.id] ?: grid.positions.getValue(n.id),width,height,nw,nh)
+                        n.id to NodeRect(point.x,point.y,nw,nh)
+                    }
+                }
                 fun rect(id:String):NodeRect {
-                    val point=restorePosition(dragging[id] ?: saved[id] ?: grid.positions.getValue(id),width,height,nw,nh)
+                    val moved=dragging[id] ?: return resting.getValue(id)
+                    val point=restorePosition(moved,width,height,nw,nh)
                     return NodeRect(point.x,point.y,nw,nh)
                 }
                 // Base graph and transient marker have independent draw invalidations.
                 val geometry=remember(graph,width,height,nw,nh) { EdgeGeometryCache() }
                 Canvas(Modifier.fillMaxSize()) {
-                    // Resolve each node once, not once for every incident edge.
-                    val rects=graph.nodes.associate { it.id to rect(it.id) }
+                    // Resting rectangles are cached; only moving endpoints need conversion.
                     for(edge in graph.edges) {
-                        val line=geometry.segment(edge.id,rects.getValue(edge.source),rects.getValue(edge.target))
+                        val line=geometry.segment(edge.id,rect(edge.source),rect(edge.target))
                         val selectedEdge=edge.id in highlighted
                         drawLine(if(selectedEdge) colors.primary else colors.outline.copy(alpha=.65f),
                             Offset(line.start.x,line.start.y),Offset(line.end.x,line.end.y),
@@ -196,7 +204,7 @@ fun Fm1RelationsView(selection: String?, select: (String?) -> Unit, positions: R
                     drawCircle(color.copy(alpha=(1f-progress*.65f).coerceIn(0f,1f)),
                         radius=(if(event.state==PacketState.SENT) 5.dp else (5+5*progress).dp).toPx(),center=center)
                 }
-                graph.nodes.forEach { n ->
+                graph.nodes.forEach { n -> key(n.id) {
                     val active=selection=="node:${n.id}" || n.id in highlightedNodes
                     val nodeShape=RoundedCornerShape(10.dp)
                     val currentRect by rememberUpdatedState({rect(n.id)})
@@ -205,9 +213,9 @@ fun Fm1RelationsView(selection: String?, select: (String?) -> Unit, positions: R
                         .border(if(active) 2.dp else 1.dp,if(active) colors.primary else colors.outline,nodeShape)
                         .semantics { contentDescription="Nodo FM1 ${n.id}" }
                         .clickable(role=Role.Button){select("node:${n.id}")}
-                        .pointerInput(n.id,width,height,orientation,positionScope,graph.revision) {
-                            detectDragGestures(onDragEnd={dragging.remove(n.id)?.let { positions.move(orientation,n.id,it,positionScope) }},
-                                onDragCancel={dragging.remove(n.id)}) { change,delta ->
+                        .pointerInput(n.id,dragging) {
+                            detectDragGestures(onDragEnd={dragging.finish(n.id)?.let { positions.move(orientation,n.id,it,positionScope) }},
+                                onDragCancel={dragging.cancel(n.id)}) { change,delta ->
                                 change.consume()
                                 val r=currentRect()
                                 dragging[n.id]=normalizePosition(Point(r.left+delta.x,r.top+delta.y),width,height,nw,nh)
@@ -215,7 +223,7 @@ fun Fm1RelationsView(selection: String?, select: (String?) -> Unit, positions: R
                         },contentAlignment=Alignment.Center) {
                         Text(n.label,style=MaterialTheme.typography.labelMedium,maxLines=1,overflow=TextOverflow.Ellipsis)
                     }
-                }
+                } }
             }
         }
         val history = remember(graph,selection) {

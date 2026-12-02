@@ -1,0 +1,8 @@
+# VP-051 — aislamiento de estado temporal y baseline release
+
+
+## F5/F6 — baseline release y aislamiento de arrastre
+CI [46857964250](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46857964250) SUCCESS, job 143379348934. Gradle 2m34s, release 1m26s, 223 Android/16 Python sin fallos ni omisiones, Lint 25 Warning/2 Hint. Emulador release-qa: 4/4 arrastres, panel Fuentes preserva posiciones, lanzamiento 1278 ms, 135 muestras válidas, 134 sobre presupuesto 60 Hz. P50 66.802/56.630/51.835/50.141 ms; P95 116.852/83.529/84.018/82.812 ms. Evidencia 15592187704. Comparación con debug no controlada; no certificación física ni FPS.
+Lote: estado temporal independiente por nodo en ambos visores; rectángulos en reposo memorizados, se evita crear el mapa de rectángulos por cada dibujo; claves estables y recreación del estado temporal al cambiar grafo/viewport. Conserva normalización, cancelación, persistencia al finalizar, caché de aristas y capa de pulso. Cuatro nuevos tests escritos (227 Android previstos) incluidos lectura observable por celda, tamaños 10/25/50/100, cancelación y claves inválidas. Se ejecuta [release-test] para comparar la misma variante y validar arrastres, Fuentes, rotación y persistencia. Sin APK distribuible ni cambios a Agenda. CI pendiente, mejora de latencia no medida. Firma persistente, App A/B, pruebas físicas y carga de grafos grandes pendientes.
+
+El Canvas base aún visita todas las aristas y convierte coordenadas de extremos en movimiento. No se afirma invalidación exclusivamente de aristas incidentes. La prueba Snapshot.observe verifica objetos observables distintos, no mide recomposición o frames. Las pruebas 10/25/50/100 son unitarias de estado, no render de grafos grandes. No se desactiva captura ni cambia estilo.

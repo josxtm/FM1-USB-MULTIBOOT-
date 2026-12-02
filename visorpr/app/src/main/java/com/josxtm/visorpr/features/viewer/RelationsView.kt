@@ -67,14 +67,21 @@ fun RelationsView(pr: SamplePr, selected: String, select: (String) -> Unit, posi
                 val nodeWidth = with(density) { 100.dp.toPx() }
                 val nodeHeight = with(density) { 48.dp.toPx() }
                 key(pr.number, orientation, width, height) {
-                    val dragging = remember { mutableStateMapOf<String, NormalizedPosition>() }
+                    val dragging = remember(graph) { NodeDragPositions(graph.nodes.map { it.id }) }
                     val defaults = if (horizontal)
                         listOf(NormalizedPosition(0f,.5f), NormalizedPosition(.5f,.5f), NormalizedPosition(1f,.5f))
                     else listOf(NormalizedPosition(.5f,0f), NormalizedPosition(.5f,.5f), NormalizedPosition(.5f,1f))
                     val initial = remember(graph, horizontal) { graph.nodes.mapIndexed { i, n -> n.id to defaults[i] }.toMap() }
+                    val resting = remember(graph,initial,saved,width,height,nodeWidth,nodeHeight) {
+                        graph.nodes.associate { n ->
+                            val point=restorePosition(saved[n.id] ?: initial.getValue(n.id),
+                                width,height,nodeWidth,nodeHeight)
+                            n.id to NodeRect(point.x,point.y,nodeWidth,nodeHeight)
+                        }
+                    }
                     fun rect(id: String): NodeRect {
-                        val point = restorePosition(dragging[id] ?: saved[id] ?: initial.getValue(id),
-                            width, height, nodeWidth, nodeHeight)
+                        val moved=dragging[id] ?: return resting.getValue(id)
+                        val point = restorePosition(moved,width,height,nodeWidth,nodeHeight)
                         return NodeRect(point.x, point.y, nodeWidth, nodeHeight)
                     }
                     Canvas(Modifier.fillMaxSize()) {
@@ -86,7 +93,7 @@ fun RelationsView(pr: SamplePr, selected: String, select: (String) -> Unit, posi
                             drawLine(colors.primary, Offset(a.x, a.y), Offset(b.x, b.y), 2.dp.toPx())
                         }
                     }
-                    graph.nodes.forEach { node ->
+                    graph.nodes.forEach { node -> key(node.id) {
                         val active = selected == node.id
                         val shape = RoundedCornerShape(12.dp)
                         val currentRect by rememberUpdatedState({ rect(node.id) })
@@ -102,15 +109,15 @@ fun RelationsView(pr: SamplePr, selected: String, select: (String) -> Unit, posi
                                 else -> node.label
                             } }
                             .clickable(role = Role.Button) { select(node.id) }
-                            .pointerInput(node.id) {
+                            .pointerInput(node.id,dragging) {
                                 detectDragGestures(
                                     onDragEnd = {
-                                        dragging.remove(node.id)?.let { point ->
+                                        dragging.finish(node.id)?.let { point ->
                                             if (sessionLayouts == null) positions.move(orientation,node.id,point)
                                             else sessionLayouts[orientation] = (sessionLayouts[orientation] ?: emptyMap()) + (node.id to point)
                                         }
                                     },
-                                    onDragCancel = { dragging.remove(node.id) }
+                                    onDragCancel = { dragging.cancel(node.id) }
                                 ) { change, delta ->
                                     change.consume()
                                     val p = currentRect()
@@ -120,7 +127,7 @@ fun RelationsView(pr: SamplePr, selected: String, select: (String) -> Unit, posi
                             }, contentAlignment = Alignment.Center) {
                             Text(node.label, style = MaterialTheme.typography.labelLarge)
                         }
-                    }
+                    } }
                 }
             }
         }
