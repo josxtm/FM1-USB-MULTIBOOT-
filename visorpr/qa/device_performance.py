@@ -10,7 +10,7 @@ from ui_evidence import app_nodes, matching_text, png_rows, single_png_preview, 
 from drag_geometry import safe_drag_delta
 from frame_stats import summarize_frames
 from paired_feedback import compare_pair
-from paired_ui_geometry import graph_geometry, verify_path
+from paired_ui_geometry import graph_geometry, verify_path, reconcile_occlusion
 from scale_drag import comparable_drag
 
 OUT = Path('app/build/reports/device/performance')
@@ -94,18 +94,18 @@ def exercise_packet_and_capture(data, node):
 
 
 def exercise_feedback_pair(data):
-    """Exploratory paired measurement. Incomparable geometry is explicitly
-    recorded, not passed as a valid benchmark. Existing smoke gates stay strict.
+    """Paired measurement with full closed evidence before and after the open drag.
+    Accessibility may omit fully covered nodes, never exposed nodes.
+    Existing smoke gates stay strict; incomparable measurements are reported.
     """
     report = {'status': 'not_comparable', 'trials': [], 'physical_fps': 'not_measured'}
     data['feedback_pair'] = report
     is_open = False
 
-    def snapshot(mode):
-        # Store the exact hierarchy used for the last geometry check.
+    def snapshot(mode, label):
         nodes = hierarchy()
-        (OUT / f'pair-{mode}-last-ui.json').write_text(json.dumps([n.attrib for n in nodes], indent=2))
-        return graph_geometry(nodes, mode, data['nodes'])
+        (OUT / f'pair-{label}-ui.json').write_text(json.dumps([n.attrib for n in nodes], indent=2))
+        return graph_geometry(nodes, mode, data['nodes'], allow_occluded=(mode == 'open'))
 
     def open_feedback():
         nonlocal is_open
@@ -121,6 +121,8 @@ def exercise_feedback_pair(data):
 
     def measure(mode, initial, plan):
         verify_path(initial, plan.node, plan.delta)
+        if mode == 'open' and plan.node not in initial['accessible_nodes']:
+            raise ValueError('Drag target is not accessible with Feedback open')
         x,y = center(initial['nodes'][plan.node])
         dx,dy = plan.delta
         shell('dumpsys','gfxinfo',APP,'reset')
@@ -128,12 +130,31 @@ def exercise_feedback_pair(data):
         time.sleep(.35)
         raw = shell('dumpsys','gfxinfo',APP,'framestats')
         (OUT / f'pair-{mode}-frames.txt').write_text(raw+'\n')
-        after = snapshot(mode)
+        observed = snapshot(mode, f'{mode}-after')
+        if mode == 'open':
+            # Capture timings before closing. Recheck all nodes independently,
+            # including nodes unavailable to accessibility behind the panel.
+            close_feedback()
+            full_after = snapshot('closed','open-after-uncovered')
+            if full_after['nodes'].keys() != initial['nodes'].keys():
+                raise AssertionError('Topology changed after uncovering Feedback')
+            if any(not close_enough(initial['nodes'][k], full_after['nodes'][k])
+                   for k in initial['nodes'] if k != plan.node):
+                raise AssertionError('Another node moved during open paired drag')
+            after = reconcile_occlusion(full_after, observed)
+            if plan.node not in after['accessible_nodes']:
+                raise ValueError('Drag target disappeared behind Feedback')
+        else:
+            after = observed
         trial = {'feedback':mode, 'source_commit':data['source_commit'],
                  'run_id':data['run_id'],'build':data['build'],
                  'viewport':initial['viewport'],'node':plan.node,
                  'delta':plan.delta,'duration_ms':850,'path_verified':True,
                  'before':initial['nodes'],'after':after['nodes']}
+        if mode == 'open':
+            trial['occluded_before'] = initial['occluded_nodes']
+            trial['occluded_after'] = after['occluded_nodes']
+            trial['full_after_uncovered'] = True
         report['trials'].append(trial)
         if after['viewport'] != initial['viewport'] or after['panel'] != initial['panel']:
             raise ValueError('Viewport or panel moved during gesture')
@@ -149,33 +170,31 @@ def exercise_feedback_pair(data):
         return trial,after
 
     try:
-        initial = snapshot('closed')
+        initial = snapshot('closed','closed-initial')
         open_feedback()
-        opened = snapshot('open')
-        if initial['viewport'] != opened['viewport']:
-            raise ValueError('Feedback changed viewport')
+        opened = reconcile_occlusion(initial, snapshot('open','open-initial'))
+        report['initial_occluded_nodes'] = opened['occluded_nodes']
         plan = comparable_drag(initial['nodes'],opened['nodes'],initial['viewport'],[opened['panel']])
-        if plan is None:
-            raise ValueError('No common safe path')
+        if plan is None or plan.node not in opened['accessible_nodes']:
+            raise ValueError('No common safe path to accessible node')
         report['plan'] = {'node':plan.node,'delta':plan.delta,'swept':plan.swept,'panel':opened['panel']}
         screenshot('12-paired-feedback-open')
         close_feedback()
-        current = snapshot('closed')
+        current = snapshot('closed','closed-before')
         if current != initial:
             raise ValueError('Initial layout changed after panel close')
         closed,after = measure('closed',current,plan)
-        # Reverse the actual gesture. A nonidentical start is not a comparison.
         reverse = (-plan.delta[0],-plan.delta[1])
         verify_path(after,plan.node,reverse)
         x,y=center(after['nodes'][plan.node])
         shell('input','swipe',x,y,x+reverse[0],y+reverse[1],850)
-        reset = snapshot('closed')
-        if not same_bounds(initial['nodes'],reset['nodes']):
+        reset = snapshot('closed','closed-reset')
+        if reset['viewport'] != initial['viewport'] or not same_bounds(initial['nodes'],reset['nodes']):
             raise ValueError('Reverse gesture did not restore starting layout')
         open_feedback()
-        current = snapshot('open')
-        if current['viewport'] != initial['viewport'] or current['panel'] != opened['panel'] or not same_bounds(initial['nodes'],current['nodes']):
-            raise ValueError('Open trial does not match starting geometry')
+        current = reconcile_occlusion(reset, snapshot('open','open-before'))
+        if current['panel'] != opened['panel']:
+            raise ValueError('Open trial does not match panel geometry')
         opened_trial,_ = measure('open',current,plan)
         report.update(compare_pair(closed,opened_trial))
     except ValueError as exc:

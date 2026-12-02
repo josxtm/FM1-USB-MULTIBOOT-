@@ -1,6 +1,6 @@
 import unittest
 from xml.etree.ElementTree import Element
-from paired_ui_geometry import APP, VIEWPORT_ID, PANEL_ID, graph_geometry, verify_path
+from paired_ui_geometry import APP, VIEWPORT_ID, PANEL_ID, graph_geometry, verify_path, reconcile_occlusion
 
 
 def node(bounds, desc='', rid='', package=APP):
@@ -49,3 +49,55 @@ class GeometryEvidenceTest(unittest.TestCase):
         for bad in ['[790,20][850,60]','[20,20][20,60]','missing']:
             rows=scene();rows[1].set('bounds',bad)
             with self.subTest(bad=bad),self.assertRaises(ValueError): graph_geometry(rows,'closed',2)
+
+
+    def test_occlusion_requires_explicit_opt_in_and_full_containment(self):
+        full=graph_geometry(scene(),'closed',2)
+        rows=scene(True)
+        rows[3].set('bounds','[0,0][300,400]')
+        del rows[1]
+        with self.assertRaises(ValueError): graph_geometry(rows,'open',2)
+        observed=graph_geometry(rows,'open',2,allow_occluded=True)
+        recovered=reconcile_occlusion(full,observed)
+        self.assertEqual(recovered['nodes'],full['nodes'])
+        self.assertEqual(recovered['occluded_nodes'],['Nodo FM1 a'])
+        self.assertEqual(recovered['accessible_nodes'],['Nodo FM1 b'])
+        self.assertEqual(verify_path(recovered,'Nodo FM1 b',(0,100)),(420,20,528,164))
+
+    def test_missing_exposed_or_partially_covered_node_rejected(self):
+        full=graph_geometry(scene(),'closed',2)
+        for panel in ('[0,100][300,400]','[0,0][50,100]'):
+            rows=scene(True)
+            rows[3].set('bounds',panel)
+            del rows[1]
+            with self.subTest(panel=panel),self.assertRaises(ValueError):
+                reconcile_occlusion(full,graph_geometry(rows,'open',2,allow_occluded=True))
+
+    def test_new_identity_or_shifted_visible_node_rejected(self):
+        full=graph_geometry(scene(),'closed',2)
+        for key,value in [('content-desc','Nodo FM1 unknown'),('bounds','[430,20][538,64]')]:
+            rows=scene(True)
+            rows[2].set(key,value)
+            with self.subTest(key=key),self.assertRaises(ValueError):
+                reconcile_occlusion(full,graph_geometry(rows,'open',2,allow_occluded=True))
+
+    def test_changed_viewport_and_missing_all_nodes_rejected(self):
+        full=graph_geometry(scene(),'closed',2)
+        rows=scene(True)
+        rows[0].set('bounds','[0,0][801,400]')
+        with self.assertRaises(ValueError):
+            reconcile_occlusion(full,graph_geometry(rows,'open',2,allow_occluded=True))
+        with self.assertRaises(ValueError):
+            graph_geometry([rows[0],*rows[3:]],'open',2,allow_occluded=True)
+
+    def test_after_uncover_independently_reconciles_new_target_bounds(self):
+        rows=scene()
+        rows[2].set('bounds','[420,120][528,164]')
+        full_after=graph_geometry(rows,'closed',2)
+        opened=scene(True)
+        opened[2].set('bounds','[420,120][528,164]')
+        opened[3].set('bounds','[0,0][300,400]')
+        del opened[1]
+        recovered=reconcile_occlusion(full_after,graph_geometry(opened,'open',2,allow_occluded=True))
+        self.assertEqual(recovered['nodes']['Nodo FM1 b'],(420,120,528,164))
+        self.assertEqual(recovered['nodes']['Nodo FM1 a'],(20,20,128,64))

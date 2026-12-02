@@ -1,6 +1,6 @@
 """Read explicit, same-snapshot QA bounds; do not infer covered panel geometry."""
 import re
-from paired_feedback import valid_rect
+from paired_feedback import valid_rect, same_rect
 
 APP = 'com.josxtm.visorpr'
 VIEWPORT_ID = 'visorpr_graph_viewport'
@@ -28,7 +28,7 @@ def separated(a, b, margin=4):
             or a[3]+margin <= b[1] or b[3]+margin <= a[1])
 
 
-def graph_geometry(hierarchy, feedback, expected_nodes):
+def graph_geometry(hierarchy, feedback, expected_nodes, *, allow_occluded=False):
     if feedback not in ('closed', 'open') or type(expected_nodes) is not int or expected_nodes < 1:
         raise ValueError('Invalid requested scene')
     nodes = [n for n in hierarchy if n.get('package') == APP]
@@ -51,9 +51,32 @@ def graph_geometry(hierarchy, feedback, expected_nodes):
         if not inside(bounds, viewport):
             raise ValueError('Node outside viewport')
         found[names[0]] = bounds
-    if len(found) != expected_nodes:
+    partial = allow_occluded and feedback == 'open'
+    if (not partial and len(found) != expected_nodes) or (partial and not 0 < len(found) <= expected_nodes):
         raise ValueError('Incomplete graph visibility')
     return {'viewport': viewport, 'panel': panel, 'nodes': found}
+
+
+
+def reconcile_occlusion(full, opened, tolerance=3):
+    """Use a complete closed scene to account for nodes fully covered by Feedback.
+    Never accept an absent exposed node, new identity or shifted exposed bounds.
+    Before and after the open gesture, obtain independent complete closed scenes.
+    """
+    if full['panel'] is not None or opened['panel'] is None or full['viewport'] != opened['viewport']:
+        raise ValueError('Noncomparable viewport or panel state')
+    all_nodes, visible = full['nodes'], opened['nodes']
+    if not visible or not visible.keys() <= all_nodes.keys():
+        raise ValueError('Unexpected open graph identity')
+    for key, bounds in visible.items():
+        if not same_rect(all_nodes[key], bounds, tolerance):
+            raise ValueError('Visible node geometry changed')
+    missing = sorted(all_nodes.keys() - visible.keys())
+    if any(not inside(all_nodes[key], opened['panel']) for key in missing):
+        raise ValueError('Missing node not fully covered by Feedback')
+    return {'viewport': opened['viewport'], 'panel': opened['panel'],
+            'nodes': dict(all_nodes), 'accessible_nodes': sorted(visible),
+            'occluded_nodes': missing}
 
 
 def verify_path(scene, target, delta, margin=4):
