@@ -86,9 +86,10 @@ def reveal(label, attempts=4):
                         scrolls.append((x1, y1, x2, y2))
             if not scrolls:
                 continue
-            # The settings drawer is on the right. Prefer its rightmost
-            # scrollable region over any exposed background content.
-            x1, y1, x2, y2 = max(scrolls, key=lambda b: (b[0], (b[2]-b[0])*(b[3]-b[1])))
+            # Try each distinct scrollable region, including nested editors.
+            # Do not assume the drawer is on a particular side of the screen.
+            regions = sorted(set(scrolls), key=lambda b: (b[2]-b[0])*(b[3]-b[1]))
+            x1, y1, x2, y2 = regions[step % len(regions)]
             x = (x1 + x2) // 2
             top = y1 + (y2 - y1) // 5
             bottom = y2 - (y2 - y1) // 5
