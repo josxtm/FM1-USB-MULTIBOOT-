@@ -2,7 +2,7 @@
 
 Android project for read-only monitoring of authorized GitHub repositories, with Agenda and Relations views and a private development feedback channel.
 
-Current milestone: v0.3.0-alpha (code 4), unsigned candidate requested via CI; not yet validated or published. The v0.2.0-alpha candidate and its evidence remain historical. Use the signing tool from the exact candidate revision. See `docs/MILESTONE-0.3.0-ALPHA.md`.
+Current milestone: v0.3.0-alpha (code 4), unsigned candidate verified in CI 46890445754 and independently downloaded and hash-checked. Not an installable or accepted release. The v0.2.0-alpha candidate and its evidence remain historical. Use the signing tool from the exact candidate revision. See `docs/MILESTONE-0.3.0-ALPHA.md`.
 
 Status: development started 2026-12-01; unsigned v0.2.0-alpha candidate (code 3) verified by CI 46787801557 and emulator; not an accepted release. Owner signing, real GitHub authorization and physical visual acceptance remain pending. The user approved the master specification and implementation plan and authorized starting development. Main remains the ecosystem index; this product stays on `feat/visorpr-android`.
 
@@ -46,3 +46,6 @@ Los valores anteriores proceden del log del CI validado, no del ZIP. Usa `--firs
 3. Instalar en tablet y móvil (actualizar con la misma firma si ya existe instalación), probar Agenda, Relaciones, FM1 histórico, rotación, teclado, arrastre y recuperación local.
 4. Solo con las dos GitHub Apps configuradas, probar lectura de un repo autorizado y una anotación de ensayo con destino privado dedicado. No usar datos sensibles ni repositorios públicos como destino.
 5. Registrar resultado por criterio A01–A14. No declarar estable hasta aceptación.
+
+### Candidato 0.3.0-alpha (actual)
+[Descargar candidato sin firmar](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46890445754/artifacts/15610175605). SHA-256 del APK, comprobado tras descargar: `9244f2af3412456cafd466ad8e68c9cd41a41215338293edcce10f1883bf9d00`. Commit `76142902ea988e9ef7ac6461fd3cc430f97f40a9`, run `46890445754`. Utilizar el firmador de ese commit. Requiere clave persistente custodiada por el propietario; seguir instrucciones owner-sign de arriba sustituyendo las tres referencias por las de este candidato y elegir primera instalación o certificado previo. No instalar una copia firmada para emulador.

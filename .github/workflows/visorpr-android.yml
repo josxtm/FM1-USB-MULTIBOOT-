@@ -36,11 +36,14 @@ jobs:
       - uses: android-actions/setup-android@v3
         with:
           packages: 'platforms;android-35 build-tools;35.0.0'
+      - name: Preflight Python validation and packaging tools
+        run: |
+          python3 -m compileall -q qa tools
+          python3 -m unittest discover -s qa -p 'test_*.py'
       - name: Compile source and run unit tests
         run: gradle --no-daemon :app:compileDebugKotlin :app:testDebugUnitTest :app:lintDebug
-      - name: Verify validation reports and packaging tools
+      - name: Verify Android validation reports
         run: |
-          python3 -m unittest discover -s qa -p 'test_*.py'
           python3 qa/verify_validation.py app/build/test-results/testDebugUnitTest app/build/reports/lint-results-debug.xml app/build/reports/validation-summary.json
       - uses: actions/upload-artifact@v4
         if: always()
