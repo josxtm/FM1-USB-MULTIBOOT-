@@ -2,40 +2,31 @@
   "schema": 1,
   "key": "practice",
   "project": "MWAVE-FM1",
-  "module": "FM1 PRACTICE",
+  "module": "FM1 PRACTICE !!",
   "status": "in_progress",
-  "stage": "Maestro RC37 recuperado y verificado",
-  "updated_at": "2026-12-01T11:55:37Z",
-  "last_order_summary": "Recuperación y comprobación de integridad del maestro privado vigente.",
-  "summary": "Maestro privado recuperado; integridad ZIP, HTML único y versión interna comprobados. Integración del índice actualizado y pruebas de navegador pendientes.",
+  "stage": "RC38 preservado; QA funcional pendiente",
+  "updated_at": "2026-12-02T05:56:00Z",
+  "last_order_summary": "Verificar RC38, preservar copia privada y comprobar arranque offline.",
+  "summary": "RC38 verificado por CRC y SHA-256, guardado en Biblioteca privada. Chromium headless no terminó dentro del límite; no se acredita navegación ni prueba física.",
   "evidence": [
-    "Software: cinco apartados principales abiertos a 1366×768; cinco rutas de contenido a 390×844, sin desbordamiento horizontal del documento principal ni errores JS observados.",
-    "Software: secuenciador, producción aplicada y tutoriales CHO cargaron sus páginas embebidas.",
-    "Documentación: revisión 697c85593370c9314d86d2c56b37ab7b4750f453.",
-    "Recepción AR-DATA-1d242ccad0b1f03d20a32a9b; commit bf0c044bd244de85cfa3c56e12b5344a43bb02b6; blob f6507202f60148b0b615e045328e414e30aa8aeb",
-    "Software: ZIP privado recuperado, CRC correcto, único HTML y versión interna coherente.",
-    "SQ-80: 1 recepción existente; sin nuevo acuse."
+    "RC38 SHA-256 5bdcb54aac5a2279352af0b4397df28547d6bf3baf6269f1b0ffff511290c5c8",
+    "Artefacto 2.1.129-r1 SHA-256 a979a44caaf52b5b6a0b8e881fca767d4c2b21c6e6f12267e5cb752967185ad5"
   ],
   "blockers": [
-    "Índice actualizado y revisión CI exacta todavía no verificados.",
-    "Pruebas de navegador de esta versión pendientes; prueba física NO EJECUTADA."
+    "Arranque Chromium headless agotó tiempo; prueba física no ejecutada."
   ],
-  "next_step": "Obtener índice validado, comparar con maestro y ejecutar integración solo si hay cambios.",
+  "next_step": "Validar navegación offline y revisar índice posterior antes de otra edición.",
   "links": [
     {
-      "label": "Base documental",
-      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/tree/docs/fm1-practice/fm1-practice/knowledge-base"
-    },
-    {
-      "label": "Resultado SQ-80",
-      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/84"
+      "label": "CI de referencia",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46573709591"
     }
   ],
   "progress": {
     "overall_percent": null,
     "quality": "unknown",
     "as_of": null,
-    "basis": "No existe denominador de hitos verificado ni estado individual actualizado de las 58 tareas.",
+    "basis": "No hay denominador de hitos verificados.",
     "phases": []
   },
   "auto_resolved_events": [
