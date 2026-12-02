@@ -59,8 +59,19 @@ class OutboxDeliveryController(private val outbox:LocalOutbox,private val journa
     private val lock=Mutex()
     private val delivery=PrivateFeedbackDelivery(approved,transport)
     suspend fun attempt(id:UUID):OutboxDeliveryResult=lock.withLock {
-        val bundle=outbox.read(id) ?: return@withLock OutboxDeliveryResult.NothingPending
+        val bundle=outbox.read(id)
         val old=journal.read(id)
+        val confirmed=outbox.receipt(id)
+        if(confirmed!=null) {
+            if(old?.destination!=approved || old.manifestHash!=confirmed.manifestHash ||
+                (bundle!=null && bundle.manifest.hash!=confirmed.manifestHash))
+                return@withLock OutboxDeliveryResult.ReviewRequired
+            // Recover only an exact, previously persisted receipt. Never issue
+            // another network request to clean up after a local interruption.
+            if(bundle!=null) outbox.acknowledge(confirmed)
+            return@withLock OutboxDeliveryResult.Confirmed(confirmed)
+        }
+        if(bundle==null) return@withLock if(old==null) OutboxDeliveryResult.NothingPending else OutboxDeliveryResult.ReviewRequired
         if(old!=null) {
             // A note cannot be retried under a different destination or manifest.
             if(old.destination!=approved || old.manifestHash!=bundle.manifest.hash)

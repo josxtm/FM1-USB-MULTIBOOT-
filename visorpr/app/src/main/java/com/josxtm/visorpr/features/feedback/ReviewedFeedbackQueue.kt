@@ -20,6 +20,7 @@ class ReviewedFeedbackQueue(private val root:File,private val workspace:Reposito
     }
     private val scopedRoot=File(root,"reviewed/${workspace.accountId}/${workspace.repositoryId}/${binding.feedbackAppId}/${destination.repositoryId}/${destination.installationId}/${destination.branch}")
     private val outbox=LocalOutbox(File(scopedRoot,"outbox"))
+    private val journal=DeliveryAttemptJournal(File(scopedRoot,"attempts"))
 
     private fun candidate(lease:EditorLease,draft:FeedbackDraft,build:FeedbackBuild,consent:FeedbackConsent,
         attachments:List<ManifestAttachment>,repositoryName:String?):FeedbackBundle {
@@ -53,4 +54,18 @@ class ReviewedFeedbackQueue(private val root:File,private val workspace:Reposito
     // Read only within the configured origin/account/destination scope.
     fun pending():List<UUID> = outbox.pending()
     fun read(id:UUID):FeedbackBundle? = outbox.read(id)
+    /** Read persisted evidence only. Caller supplies a freshly verified current
+     * package hash; missing hash must not be presented as confirmed delivery. */
+    @Synchronized fun status(id:UUID,currentHash:String?,now:java.time.Instant):FeedbackSyncStatus =
+        try {
+            val pending=outbox.read(id)
+            val proof=outbox.receipt(id)
+            val attempt=journal.read(id)
+            if(attempt!=null && attempt.destination!=destination) FeedbackSyncStatus.ReviewRequired
+            else if(proof!=null && attempt==null) FeedbackSyncStatus.ReviewRequired
+            else feedbackSyncStatus(currentHash,pending?.manifest?.hash,
+                proof?.let { SyncReceiptEvidence(it.manifestHash,it.manifestCommit) },
+                attempt?.let { SyncAttemptEvidence(it.manifestHash,it.count,SyncAttemptPhase.valueOf(it.phase.name),it.notBefore) },
+                false,now)
+        } catch(_:Exception) { FeedbackSyncStatus.ReviewRequired }
 }

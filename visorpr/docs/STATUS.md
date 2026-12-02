@@ -117,3 +117,6 @@ CI [46780501147](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46780
 
 ## F3/F5 — configuración UI de autorización Feedback
 CI [46781670436](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46781670436) SUCCESS; job 143121162564, logs compilación/tests/lint 3m23s. Diálogo App B desde Feedback, Device Flow, configuración pública y confirmación de propietario, observer de identidad lectora, cierre/caducidad y estado GET-only. Cuatro tests nuevos escritos (185 previsto), CI pendiente. Enviar desactivado; falta prueba cuenta/destino real, cola conectada y firma/APK. Ver IMPLEMENTATION-FEEDBACK-AUTH-UI.md.
+
+## F3/F5 — estado persistente de sincronización
+CI [46782492199](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46782492199) SUCCESS, job 143123982093, logs compilación/tests/lint 3m16s. Se integra estado por hash/recibo/journal y recuperación de limpieza interrumpida sin red. Diez tests nuevos escritos (195 previsto); CI pendiente. Sin UI conectada al estado, envío desactivado, no APK nueva ni cambios a Agenda. Ver IMPLEMENTATION-FEEDBACK-SYNC-STATE.md.

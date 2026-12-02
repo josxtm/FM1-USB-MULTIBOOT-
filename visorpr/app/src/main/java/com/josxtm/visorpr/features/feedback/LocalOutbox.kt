@@ -10,13 +10,22 @@ import java.util.UUID
 class LocalOutbox(private val root: File) {
     private val magic = 0x56505231
     private fun file(id: UUID) = File(root,"$id.pending")
+    @Synchronized fun receipt(id:UUID):DeliveryReceipt? {
+        val path=File(root,"$id.receipt")
+        if(!path.exists()) return null
+        require(path.isFile && path.length() in 1..512)
+        val fields=path.readLines()
+        require(fields.size==3 && fields[0]==id.toString() &&
+            fields[1].matches(Regex("[0-9a-f]{64}")) && fields[2].matches(Regex("[0-9a-f]{40,64}")))
+        return DeliveryReceipt(id,fields[2],fields[1])
+    }
     @Synchronized fun stage(bundle: FeedbackBundle) {
         check(root.isDirectory || root.mkdirs())
-        val receipt = File(root,"${bundle.id}.receipt")
-        if (receipt.exists()) {
-            val lines = receipt.readLines()
-            check(lines.size == 3 && lines[0] == bundle.id.toString() && lines[1] == bundle.manifest.hash &&
-                lines[2].matches(Regex("[0-9a-f]{40,64}"))) { "Previously acknowledged note differs" }
+        val confirmed = receipt(bundle.id)
+        if(confirmed!=null) {
+            check(confirmed.manifestHash==bundle.manifest.hash) { "Previously acknowledged note differs" }
+            val pending=read(bundle.id)
+            check(pending==null || same(pending,bundle)) { "Pending bundle differs from receipt" }
             return
         }
         val target = file(bundle.id)
