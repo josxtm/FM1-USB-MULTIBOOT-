@@ -74,6 +74,8 @@ fun FeedbackOverlay(
     modifier: Modifier = Modifier,
     allowMedia: Boolean = true,
     allowDictation: Boolean = allowMedia,
+    reviewRepository: String? = null,
+    onReviewCandidate: (suspend (UUID,Long,Set<String>,Boolean)->FeedbackBundle?)? = null,
     content: @Composable (openFeedback: () -> Unit) -> Unit
 ) {
     var visible by rememberSaveable { mutableStateOf(false) }
@@ -93,6 +95,10 @@ fun FeedbackOverlay(
     val backgroundLayer = rememberGraphicsLayer()
     val scope = rememberCoroutineScope()
     val draftId = state.draft?.id
+    // Do not save an open consent/review across rotation, note edits or origin changes.
+    var reviewOpen by remember(draftId,state.draft?.revision,attachments,currentContext,visible,minimized,reviewRepository) {
+        mutableStateOf(false)
+    }
     var editor by remember(draftId) { mutableStateOf(TextFieldValue(state.draft?.text.orEmpty(),TextRange(state.draft?.text?.length ?: 0))) }
     // Seed on draft change only. Typing and dictation update editor synchronously.
     // Reapplying earlier text from a composition can discard newer IME characters.
@@ -159,6 +165,14 @@ fun FeedbackOverlay(
     }
     val currentCapture by rememberUpdatedState(onCapture)
 
+    val reviewDraft=state.draft
+    if(reviewOpen && visible && !minimized && reviewDraft!=null &&
+        state.saveState==DraftSaveState.SAVED_LOCAL && !attachmentBusy && !captureBusy &&
+        onReviewCandidate!=null && reviewRepository!=null) {
+        FeedbackTransferReview(reviewDraft,attachments,reviewRepository,
+            onPrepare={ keys,context -> onReviewCandidate(reviewDraft.id,reviewDraft.revision,keys,context) },
+            onDismiss={reviewOpen=false})
+    }
     BoxWithConstraints(modifier.fillMaxSize()) {
         val density = LocalDensity.current
         val vw = with(density) { maxWidth.toPx() }
@@ -329,6 +343,15 @@ fun FeedbackOverlay(
                                     }) { Text((old.text.lineSequence().firstOrNull().orEmpty().take(80).ifBlank { "Sin texto" }) +
                                         if(old.id == draftId) " · actual" else "",color=Color.White) }
                                 }
+                            }
+                            if (onReviewCandidate != null && reviewRepository != null) {
+                                TextButton(enabled=switchingAllowed && draft?.canQueue==true &&
+                                    editor.text==draft.text && !speech.listening && !speech.finishing &&
+                                    permissionTicket==null && attachmentTicket==null,
+                                    onClick={cancelVoice();onFlush();reviewOpen=true}) {
+                                    Text("Revisar envío",color=Color(0xFF62DFB5))
+                                }
+                                Text("Envío remoto no habilitado · revisión local disponible",style=MaterialTheme.typography.labelSmall)
                             }
                             if(historyMessage.isNotBlank()) Text(historyMessage,color=Color(0xFFFFB4AB))
                             Text(if (allowDictation) "Solo en este dispositivo · Dictado local" else "Texto guardado solo en este dispositivo", style = MaterialTheme.typography.labelSmall,

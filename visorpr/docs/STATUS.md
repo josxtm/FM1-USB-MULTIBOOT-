@@ -108,3 +108,6 @@ CI [46773849661](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46773
 
 ## F3/F5 — revisión de consentimiento y staging local
 CI [46776240310](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46776240310) SUCCESS; job 143102363178, logs compilación/tests/lint, 2m51s. FeedbackReviewGate y ReviewedFeedbackQueue verifican identidad/revisión/hash del paquete y consentimiento de un uso antes de staging segregado. Once tests nuevos escritos (169 previsto), seis de gate comprobados localmente; CI pendiente. Sin UI conectada ni envío, sin autorización real ni APK nueva. Ver IMPLEMENTATION-FEEDBACK-REVIEW.md.
+
+## F3/F5 — revisión local de envío desde Feedback
+CI [46777007305](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46777007305) SUCCESS, job 143105020938. Se conecta Revisar envío al editor público autorizado, selección opt-in, manifiesto/hash y lectura acotada de bytes seleccionados bajo lease/workspace. Builder compartido con cola futura, build SHA CI. Cinco tests nuevos escritos (174 previsto), CI pendiente. Enviar permanece deshabilitado; no staging, autorización real ni red de escritura. Sin nueva APK, sin cambios a Agenda. Ver IMPLEMENTATION-FEEDBACK-REVIEW-UI.md.

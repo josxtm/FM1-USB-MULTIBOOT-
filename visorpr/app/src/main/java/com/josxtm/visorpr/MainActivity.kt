@@ -144,7 +144,23 @@ class MainActivity : ComponentActivity() {
                                     { scopedFeedback.history(lease) }, { scopedFeedback.open(lease,it) },
                                     { scopedFeedback.create(lease,liveContext) }, liveContext,
                                     { scopedFeedback.activate(lease,it) }, modifier=Modifier.safeDrawingPadding().imePadding(),
-                                    allowMedia=true, allowDictation=true) { openFeedback -> renderViewer(openFeedback) }
+                                    allowMedia=true, allowDictation=true,
+                                    reviewRepository=snapshot?.repository?.fullName,
+                                    onReviewCandidate={ id,revision,keys,includeContext ->
+                                        val before=repositoryAccess.state.value
+                                        val currentRepo=authorizedSnapshot(before)?.repository
+                                        if(authorizedWorkspace(before)!=lease.workspace ||
+                                            before.sessionId!=repositoryState.sessionId || currentRepo?.private!=false ||
+                                            currentRepo.fullName!=snapshot?.repository?.fullName) null
+                                        else {
+                                            val prepared=scopedFeedback.reviewCandidate(lease,id,revision,keys,
+                                                currentRepo.fullName.takeIf { includeContext })
+                                            val after=repositoryAccess.state.value
+                                            prepared?.takeIf { authorizedWorkspace(after)==lease.workspace &&
+                                                after.sessionId==before.sessionId &&
+                                                authorizedSnapshot(after)?.repository==currentRepo }
+                                        }
+                                    }) { openFeedback -> renderViewer(openFeedback) }
                             }
                         } else Box(Modifier.fillMaxSize().safeDrawingPadding().imePadding()) { renderViewer {} }
                     } else if (currentFm1Visible) {

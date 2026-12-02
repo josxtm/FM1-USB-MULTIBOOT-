@@ -184,6 +184,29 @@ class ScopedTextFeedbackViewModel(application:Application):AndroidViewModel(appl
             }
         }
     }
+    suspend fun reviewCandidate(lease:EditorLease,id:UUID,revision:Long,selected:Set<String>,
+        repositoryName:String?):FeedbackBundle? {
+        if(!isCurrent(lease,id)) return null
+        return lock.withLock {
+            val current=_state.value
+            val draft=current.editor.draft ?: return@withLock null
+            if(!isCurrent(lease,id) || draft.revision!=revision ||
+                current.editor.saveState!=DraftSaveState.SAVED_LOCAL || current.mediaBusy) return@withLock null
+            try {
+                require(store(lease.workspace).read(id)==draft)
+                val chosen=media(lease.workspace).reviewFiles(id,selected)
+                val bundle=withContext(Dispatchers.IO) {
+                    buildReviewCandidate(draft,FeedbackBuild(BuildConfig.VERSION_CODE,BuildConfig.SOURCE_COMMIT),
+                        FeedbackConsent(true,selected.isNotEmpty(),repositoryName!=null),chosen,repositoryName)
+                }
+                val after=_state.value
+                bundle.takeIf { isCurrent(lease,id) && after.editor.draft==draft &&
+                    after.editor.saveState==DraftSaveState.SAVED_LOCAL && !after.mediaBusy &&
+                    after.attachments==current.attachments }
+            } catch(cancel:CancellationException) { throw cancel }
+            catch(_:Exception) { null }
+        }
+    }
     suspend fun preview(lease:EditorLease,id:UUID,key:String):Bitmap? {
         if(!isCurrent(lease,id)) return null
         return lock.withLock {

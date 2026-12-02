@@ -24,12 +24,7 @@ class ReviewedFeedbackQueue(private val root:File,private val workspace:Reposito
     private fun candidate(lease:EditorLease,draft:FeedbackDraft,build:FeedbackBuild,consent:FeedbackConsent,
         attachments:List<ManifestAttachment>,repositoryName:String?):FeedbackBundle {
         require(lease.workspace==workspace && workspace.owns(draft.context))
-        require(draft.text.toByteArray(Charsets.UTF_8).size in 1..65536)
-        require(attachments.size<=5)
-        require(attachments.all { it.file.size in 1..FeedbackEndpointPolicy.MAX_ATTACHMENT_BYTES })
-        val bundle=buildFeedbackBundle(draft,build,consent,attachments,repositoryName)
-        FeedbackEndpointPolicy.checkBudget(bundle.manifest.size,bundle.attachments.map { it.size })
-        return bundle
+        return buildReviewCandidate(draft,build,consent,attachments,repositoryName)
     }
     private fun identity(lease:EditorLease,draft:FeedbackDraft,bundle:FeedbackBundle)=FeedbackReviewIdentity(
         lease.instance,workspace.accountId,workspace.repositoryId,draft.id,draft.revision,

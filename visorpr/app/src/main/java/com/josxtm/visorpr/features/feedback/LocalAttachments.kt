@@ -108,6 +108,21 @@ class LocalAttachments(private val context: Context, private val workspace: Repo
         } finally { tmp.delete() }
         return list(id)
     }
+    @Synchronized fun reviewFiles(id:UUID,keys:Set<String>):List<ManifestAttachment> {
+        require(keys.size<=AttachmentPolicy.MAX_FILES && keys.all(keyPattern::matches))
+        val available=list(id).associateBy { it.key }
+        val selected=keys.sorted().map { key -> available[key] ?: error("Attachment missing") }
+        require(selected.all { it.bytes in 1L..FeedbackEndpointPolicy.MAX_ATTACHMENT_BYTES.toLong() })
+        require(selected.sumOf { it.bytes } < FeedbackEndpointPolicy.MAX_NOTE_BYTES)
+        return selected.map { item ->
+            val file=File(dir(id),item.key)
+            val bytes=file.inputStream().use(AttachmentPolicy::readBounded)
+            require(bytes.size.toLong()==item.bytes && sha256(bytes)==item.key.substringBefore('.'))
+            require(AttachmentPolicy.extension(item.mime,bytes)==item.key.substringAfterLast('.'))
+            ManifestAttachment(DeliveryFile("attachments/$id/${item.key}",bytes),item.mime)
+        }
+    }
+
     @Synchronized fun preview(id: UUID,key: String): Bitmap? {
         require(keyPattern.matches(key))
         if (key.substringAfterLast('.') !in setOf("png","jpg","webp")) return null

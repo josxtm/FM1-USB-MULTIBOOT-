@@ -20,6 +20,7 @@ class ScopedAttachments(context:Context,dao:FeedbackDao,workspace:RepositoryWork
         return withContext(Dispatchers.IO) { action() }
     }
     suspend fun list(id:UUID)=owned(id) { files.list(id) }
+    suspend fun reviewFiles(id:UUID,keys:Set<String>)=owned(id) { files.reviewFiles(id,keys) }
     suspend fun add(id:UUID,uri:Uri)=owned(id) { files.add(id,uri) }
     suspend fun addBytes(id:UUID,mime:String,bytes:ByteArray)=owned(id) { files.addBytes(id,mime,bytes) }
     suspend fun capture(id:UUID,bitmap:Bitmap)=owned(id) {

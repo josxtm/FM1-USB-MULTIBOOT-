@@ -82,6 +82,33 @@ class ScopedFeedbackStoreTest {
         assertTrue(runCatching { own.addBytes(missing,"text/plain","fixture".toByteArray()) }.isFailure)
         assertTrue(runCatching { own.list(missing) }.isFailure)
     }
+    @Test fun reviewReturnsOnlySelectedOwnedBytes()=runBlocking {
+        val context=RuntimeEnvironment.getApplication()
+        val note=ScopedFeedbackStore(db.feedback(),a).create(a.feedback(FeedbackScreen.AGENDA),"fixture")
+        val own=ScopedAttachments(context,db.feedback(),a)
+        val first="selected".toByteArray()
+        val key=own.addBytes(note.id,"text/plain",first).single().key
+        own.addBytes(note.id,"text/plain","excluded".toByteArray())
+        val result=own.reviewFiles(note.id,setOf(key))
+        assertEquals(1,result.size)
+        assertArrayEquals(first,result.single().file.bytes())
+        assertEquals("attachments/${note.id}/$key",result.single().file.path)
+        assertTrue(own.reviewFiles(note.id,emptySet()).isEmpty())
+        assertTrue(runCatching { ScopedAttachments(context,db.feedback(),b).reviewFiles(note.id,setOf(key)) }.isFailure)
+    }
+    @Test fun reviewRejectsMissingOversizedOrAlteredBytes()=runBlocking {
+        val context=RuntimeEnvironment.getApplication()
+        val note=ScopedFeedbackStore(db.feedback(),a).create(a.feedback(FeedbackScreen.AGENDA),"fixture")
+        val own=ScopedAttachments(context,db.feedback(),a)
+        val item=own.addBytes(note.id,"text/plain","original".toByteArray()).single()
+        val file=java.io.File(context.filesDir,"feedback-scoped/${a.accountId}/${a.repositoryId}/${note.id}/${item.key}")
+        file.writeText("modified")
+        assertTrue(runCatching { own.reviewFiles(note.id,setOf(item.key)) }.isFailure)
+        assertTrue(runCatching { own.reviewFiles(note.id,setOf("a".repeat(64)+".txt")) }.isFailure)
+        val large=own.addBytes(note.id,"text/plain",ByteArray(FeedbackEndpointPolicy.MAX_ATTACHMENT_BYTES+1){65})
+            .single { it.bytes>FeedbackEndpointPolicy.MAX_ATTACHMENT_BYTES }
+        assertTrue(runCatching { own.reviewFiles(note.id,setOf(large.key)) }.isFailure)
+    }
     @Test fun recoveredStoreKeepsOriginalContextAndText()=runBlocking {
         val first=ScopedFeedbackStore(db.feedback(),a)
         val note=first.create(a.feedback(FeedbackScreen.RELATIONS,"PR #5"),"fixture")

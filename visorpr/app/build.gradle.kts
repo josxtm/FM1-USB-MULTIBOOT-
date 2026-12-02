@@ -13,6 +13,11 @@ android {
         targetSdk = 35
         versionCode = 2
         versionName = "0.1.0-alpha"
+        // Only a valid CI revision is accepted for review provenance. A local
+        // build without provenance must not invent a commit or queue a package.
+        val sourceCommit = providers.environmentVariable("GITHUB_SHA").orNull.orEmpty()
+            .takeIf { it.matches(Regex("[0-9a-f]{40}")) }.orEmpty()
+        buildConfigField("String", "SOURCE_COMMIT", "\"$sourceCommit\"")
     }
     buildTypes {
         debug { versionNameSuffix = "-dev" }
