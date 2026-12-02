@@ -102,3 +102,6 @@ CI [46771751497](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46771
 
 ## F3/F5 — política de rutas y adaptador Contents API
 CI [46772681811](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46772681811) SUCCESS; job 143090015258, logs compilación/tests/lint, 3m26s. Nuevo adaptador inyectable y política de rutas/limites aplicada antes de contacto remoto. Verificación App B, repositorio privado, permisos y lectura por revisión, creación sin sobrescritura, comprobación de bytes. Diez tests nuevos escritos (151 previsto); CI pendiente. Intercambio HTTPS real, autorización App B, consentimiento y UI todavía pendientes; no envío ni nueva APK ni cambios a Agenda. Ver IMPLEMENTATION-FEEDBACK-API.md.
+
+## F3/F5 — capa HTTPS de Feedback
+CI [46773849661](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46773849661) SUCCESS; job 143094050917, logs compilación/tests/lint, 2m55s. Nuevo intercambio HTTPS cerrado, autorización App B en memoria y comprobación de rutas/payload/respuestas/límites. Factory interna del adaptador, sin conexión a la UI o worker. Siete tests nuevos escritos (158 previsto); CI pendiente. Sin prueba de cuenta ni envíos reales; destino privado sin verificar, firma y APK nueva pendientes. Ver IMPLEMENTATION-FEEDBACK-HTTPS.md.
