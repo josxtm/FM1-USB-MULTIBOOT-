@@ -15,6 +15,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
@@ -34,6 +35,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import org.robolectric.shadows.ShadowLog
 
 /** Tests the production capture callback with a synthetic solid background.
  * Does not extract private app files or claim physical-device validation.
@@ -90,9 +92,22 @@ class FeedbackCapturePixelsTest {
 
         fun captureAndCheck(expected: Int) {
             captured.set(null)
-            ui.onNodeWithText("📷 Captura").performClick()
-            ui.waitUntil(10_000) { captured.get() != null }
-            val bitmap = checkNotNull(captured.get())
+            val previous = ShadowLog.getLogsForTag("VisorPRCapture").size
+            fun stages() = ShadowLog.getLogsForTag("VisorPRCapture").drop(previous).map { it.msg }
+            ui.onNodeWithText("📷 Captura").assertIsEnabled().performClick()
+            try {
+                ui.waitUntil(10_000) {
+                    captured.get() != null || stages().any {
+                        it.startsWith("failed:") || it == "discarded-origin" ||
+                            it == "request-rejected" || it == "cancelled" || it == "finished"
+                    }
+                }
+            } catch (failure: AssertionError) {
+                throw AssertionError("Capture did not complete; stages: ${stages()}", failure)
+            } catch (failure: Exception) {
+                throw AssertionError("Capture did not complete; stages: ${stages()}", failure)
+            }
+            val bitmap = captured.get() ?: throw AssertionError("No bitmap delivered; stages: ${stages()}")
             val png = ByteArrayOutputStream().use { out ->
                 assertTrue(bitmap.compress(Bitmap.CompressFormat.PNG, 100, out))
                 out.toByteArray()

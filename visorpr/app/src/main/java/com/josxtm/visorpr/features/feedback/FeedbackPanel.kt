@@ -50,6 +50,11 @@ import com.josxtm.visorpr.core.Point
 import com.josxtm.visorpr.core.clampPosition
 import kotlin.math.roundToInt
 
+// Debug-only lifecycle evidence. Never record the note, bitmap, IDs or exception message.
+private fun captureTrace(stage: String) {
+    if (com.josxtm.visorpr.BuildConfig.DEBUG) android.util.Log.d("VisorPRCapture", stage)
+}
+
 // Reusable internal overlay. No Dialog or system overlay; only the panel consumes touches.
 // The parent supplies an IME-safe viewport.
 @Composable
@@ -275,18 +280,31 @@ fun FeedbackOverlay(
                                 if (allowMedia) TextButton(enabled = draft?.context == currentContext && !attachmentBusy && !captureBusy && captureSizeAllowed(backgroundSize.width,backgroundSize.height), onClick = {
                                     val ticket = gate.begin(FeedbackOperationGate.Kind.CAPTURE)
                                     if (ticket != null) {
+                                        captureTrace("request-accepted")
                                         cancelVoice()
                                         captureBusy = true
                                         captureMessage = ""
                                         scope.launch {
                                             try {
+                                                captureTrace("readback-start")
                                                 val bitmap = backgroundLayer.toImageBitmap().asAndroidBitmap()
-                                                if (gate.finish(ticket)) currentCapture(bitmap)
-                                            } catch (cancel: CancellationException) { throw cancel }
-                                            catch (_: Exception) { captureMessage = "No se pudo capturar el fondo de la app." }
-                                            finally { gate.cancel(ticket); captureBusy = false }
+                                                captureTrace("bitmap-ready")
+                                                if (gate.finish(ticket)) {
+                                                    currentCapture(bitmap)
+                                                    captureTrace("delivered")
+                                                } else captureTrace("discarded-origin")
+                                            } catch (cancel: CancellationException) {
+                                                captureTrace("cancelled")
+                                                throw cancel
+                                            } catch (failure: Exception) {
+                                                captureTrace("failed:" + failure.javaClass.name)
+                                                captureMessage = "No se pudo capturar el fondo de la app."
+                                            } finally {
+                                                gate.cancel(ticket); captureBusy = false
+                                                captureTrace("finished")
+                                            }
                                         }
-                                    }
+                                    } else captureTrace("request-rejected")
                                 }) { Text("📷 Captura", color = Color(0xFF62DFB5)) }
                                 if (allowDictation) TextButton(enabled = draft != null && !speech.finishing && permissionTicket == null, onClick = {
                                     if (speech.listening) speech.stop()
