@@ -72,7 +72,7 @@ jobs:
           fi
           git fetch --no-tags origin refs/heads/fm1-dashboard-status
           snapshot=$(git rev-parse FETCH_HEAD)
-          python3 "$KB/auto_resolved.py" --ref "$snapshot" "${args[@]}" --handoff dist/choa-chocor-handoff.json > "$RUNNER_TEMP/auto-resolved.json"
+          python3 "$KB/auto_resolved.py" --ref "$snapshot" "${args[@]}" --handoff dist/choa-chocor-handoff.json --queue-dir dist > "$RUNNER_TEMP/auto-resolved.json"
           mv "$RUNNER_TEMP/auto-resolved.json" dist/auto-resolved.json
       - uses: actions/upload-artifact@v4
         if: always() && hashFiles('dist/all-index.json') != ''

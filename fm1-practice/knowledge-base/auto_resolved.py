@@ -9,6 +9,7 @@ import subprocess
 import sys
 
 import auto_resolved_proof as proof
+from cho.task_queue import reconcile_queue, write_queue
 
 KB = Path(__file__).resolve().parent
 ORDERS = KB / "auto-resolved" / "orders"
@@ -366,7 +367,10 @@ def main():
     parser.add_argument("--handoff", type=Path, help="Optional CHOA/CHOCOR handoff from Actions")
     parser.add_argument("--work", help="Recipient inbox, recoverable effects and incoming deliveries")
     parser.add_argument("--admit-base", help="Validate newly accepted assignments and handoffs for CI")
+    parser.add_argument("--queue-dir", type=Path, help="Reconcile the existing queue with observed evidence")
     args = parser.parse_args()
+    require(not args.queue_dir or (args.handoff and not (args.work or args.node)),
+            "--queue-dir requires the full observer with --handoff")
     if args.admit_base:
         proof.admit_changes(args.admit_base, KB, task_context)
     result = observe(args.ref, node_filter=args.work or args.node)
@@ -379,6 +383,9 @@ def main():
                   "dashboard_commit": result["dashboard_commit"]}
     elif args.node:
         result = result["inboxes"].get(args.node, [])
+    if args.queue_dir:
+        queue = json.loads((args.queue_dir / "chocor-task-queue.json").read_bytes())
+        write_queue(args.queue_dir, reconcile_queue(queue, result))
     print(json.dumps(result, ensure_ascii=False, indent=2))
 
 

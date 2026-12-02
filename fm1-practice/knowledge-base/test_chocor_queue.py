@@ -59,3 +59,50 @@ class ChocorQueueTests(unittest.TestCase):
             first = (out / "chocor-task-queue.json").read_bytes()
             publish_queue(out, coordination, handoff)
             self.assertEqual(first, (out / "chocor-task-queue.json").read_bytes())
+
+
+class ReconciledQueueTests(unittest.TestCase):
+    def setUp(self):
+        self.queue = queue([request()], [task("a", finding="f"), task("z")], findings=[{"finding_id": "f"}])
+        self.entry = {"task_id": "a", "request_id": "r", "finding_id": "f", "owner": "practice",
+                      "task_status": "pending", "order_id": "AR-TASK-f", "action": "review_task_closure"}
+        self.observed = {"handoff": {"source_commit": "abc"}, "dashboard_commit": "def",
+                         "chocor_reconciliation": {"tasks": [self.entry]}}
+
+    def test_move_reviewed_effect_out_of_new_work_queue(self):
+        from cho.task_queue import reconcile_queue
+        report = reconcile_queue(self.queue, self.observed)
+        self.assertEqual(self.queue["next_review_by_project"], {"practice": "a"})
+        self.assertEqual(report["next_review_by_project"], {"practice": "z"})
+        self.assertEqual(report["counts"]["review_task_closure"], 1)
+        self.assertEqual(report["tasks"][0]["task_status"], "pending")
+        self.assertEqual(report["observation_commit"], "def")
+        self.assertEqual(reconcile_queue(report, self.observed), report)
+
+    def test_wrong_audit_commit_rejected(self):
+        from cho.task_queue import reconcile_queue
+        self.observed["handoff"]["source_commit"] = "other"
+        with self.assertRaises(ValueError):
+            reconcile_queue(self.queue, self.observed)
+
+    def test_other_owner_and_blocked_task_unchanged(self):
+        from cho.task_queue import reconcile_queue
+        self.entry["owner"] = "screen"
+        self.assertEqual(reconcile_queue(self.queue, self.observed)["tasks"], self.queue["tasks"])
+        self.entry["owner"] = "practice"
+        self.queue["tasks"][0]["state"] = "waiting_dependencies"
+        self.assertEqual(reconcile_queue(self.queue, self.observed)["tasks"], self.queue["tasks"])
+
+    def test_multiple_orders_require_assessment_not_redispatch(self):
+        from cho.task_queue import reconcile_queue
+        self.observed["chocor_reconciliation"]["tasks"].append({**self.entry, "order_id": "AR-TASK-other"})
+        self.assertEqual(reconcile_queue(self.queue, self.observed)["counts"]["review_multiple_effects"], 1)
+
+    def test_new_snapshot_does_not_inherit_stale_evidence(self):
+        from cho.task_queue import reconcile_queue
+        report = reconcile_queue(self.queue, self.observed)
+        self.observed["dashboard_commit"] = "new"
+        self.observed["chocor_reconciliation"]["tasks"] = []
+        fresh = reconcile_queue(report, self.observed)
+        self.assertEqual(fresh["tasks"], self.queue["tasks"])
+        self.assertEqual(fresh["observation_commit"], "new")

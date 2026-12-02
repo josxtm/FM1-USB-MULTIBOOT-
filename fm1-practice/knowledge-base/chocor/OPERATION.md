@@ -47,7 +47,7 @@ Prioridad urgent, high, normal, low; después proyecto e ID. El algoritmo distin
 
 El informe completo `auto-resolved.json` del sincronizador incluye
 `chocor_reconciliation.tasks`. Utiliza resultados, cierres y entregas que el
-observador ya ha validado en Git. No cambia la cola original, las solicitudes,
+observador ya ha validado en Git. No cambia los registros persistentes, las solicitudes,
 las órdenes, el estado de ningún nodo ni los permisos.
 
 - `awaiting_work_receipt`: resultado publicado, pero falta un cierre de la orden.
@@ -60,3 +60,12 @@ las órdenes, el estado de ningún nodo ni los permisos.
 
 Si no hay resultado validado o la tarea dejó de ser elegible, no se propone
 un cierre. Consultar [verificación operativa](../reports/CHOA-CHOCOR-VALIDACION-2026-12-02.md).
+
+En el mismo workflow, la cola publicada `chocor-task-queue.json` y su Markdown
+reflejan la evidencia observada para las tareas coincidentes. Cuando hay resultado
+publicado, la tarea ya no aparece como candidata a trabajo nuevo: conserva su
+estado persistido y muestra el acuse o revisión que falta. Si varias órdenes
+acreditan efectos para la misma tarea, queda en `review_multiple_effects`.
+La revisión siguiente por propietario puede pasar a una tarea independiente.
+Se conserva el SHA de los estados observados; una cola sin ese campo solo
+representa el inventario estático del auditor.

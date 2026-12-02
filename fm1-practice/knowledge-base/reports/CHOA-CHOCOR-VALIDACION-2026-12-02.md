@@ -36,3 +36,24 @@ fijadas por el workflow. Sin escrituras de estado ni invocaciones a nodos.
    SQ-80. Si falta un acuse, conservarlo como pendiente; no simularlo.
 4. **Dejar trazabilidad:** informe con SHA, evidencia y límites. No reactivar
    Agenda ni Wi-Fi ni crear otra automatización.
+
+## Relectura histórica y cola operativa
+
+Reproducción de solo lectura con snapshots reales de la rama de estado. Los
+cuatro pasos verificaron el mismo resultado de SQ-80, sin escribir acuses ni
+volver a ejecutar la tarea:
+
+| Estado Git | Resultado en cola |
+|---|---|
+| `62c93da29dad47b5f9fe0984b00bccb3d899e4c8` | `awaiting_work_receipt` |
+| `680d1d9ffcc59f66d508948eced06306a381abef` | `awaiting_delivery_receipt` |
+| `c6b9eab3ccf03f6288286d4ad94ef82198094def` | `review_task_closure` |
+| `d8cae0805e0c56fc4be5efe79b3f8a5d163f73e2` | Mismo resultado y estado; sin segundo efecto observado. |
+
+La cola de CI distingue esos estados del trabajo nuevo. Continúa recomendando
+la revisión independiente de MB-1 a Knowledge Radar, con su ID original
+`choa-04f57df496e4155ce11d44c5`. El estado discrepante proviene del mismo enlace
+de directorio en los lotes semilla y original: el original indica que falta
+leer la fuente. No hay un resultado de MB-1, una orden nueva ni acuse acreditado.
+Pasaron 121 pruebas locales; este replay histórico no constituye un ciclo
+programado nuevo ni certifica el 100 % operativo.
