@@ -4,18 +4,20 @@
   "project": "MWAVE-FM1",
   "module": "FM1 PRACTICE !!",
   "status": "in_progress",
-  "stage": "RC38 preservado; QA funcional pendiente",
-  "updated_at": "2026-12-02T05:56:00Z",
-  "last_order_summary": "Verificar RC38, preservar copia privada y comprobar arranque offline.",
-  "summary": "RC38 verificado por CRC y SHA-256, guardado en Biblioteca privada. Chromium headless no terminó dentro del límite; no se acredita navegación ni prueba física.",
+  "stage": "RC38: auditoría estática de contenidos embebidos",
+  "updated_at": "2026-12-02T14:58:13Z",
+  "last_order_summary": "Verificar integridad de páginas y recursos embebidos de RC38 sin regenerar el maestro.",
+  "summary": "RC38: 73 páginas y 47 recursos compartidos descomprimidos correctamente, sin referencias a recursos compartidos ausentes. Sintaxis JS exterior válida; navegación y prueba física no acreditadas.",
   "evidence": [
     "RC38 SHA-256 5bdcb54aac5a2279352af0b4397df28547d6bf3baf6269f1b0ffff511290c5c8",
-    "Artefacto 2.1.129-r1 SHA-256 a979a44caaf52b5b6a0b8e881fca767d4c2b21c6e6f12267e5cb752967185ad5"
+    "Artefacto 2.1.129-r1 SHA-256 a979a44caaf52b5b6a0b8e881fca767d4c2b21c6e6f12267e5cb752967185ad5",
+    "Auditoría local RC38: 73 páginas, 47 recursos gzip/base64, cero referencias compartidas ausentes; node --check exterior PASS.",
+    "SQ-80: 1 recepción documental existente; no se añadió otra."
   ],
   "blockers": [
     "Arranque Chromium headless agotó tiempo; prueba física no ejecutada."
   ],
-  "next_step": "Validar navegación offline y revisar índice posterior antes de otra edición.",
+  "next_step": "Obtener índice CI posterior y validar interacción offline antes de generar nueva edición.",
   "links": [
     {
       "label": "CI de referencia",
