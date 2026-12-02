@@ -168,6 +168,30 @@ def run():
     find("Guardado local")
     result["passed"].append("cold_start_map_selection_and_draft")
 
+    # Public feedback regression: no browser launch or network submission.
+    # A foreign issue URL is rejected locally; closing review must preserve
+    # the original note and must not create a verified receipt.
+    tap("Preparar incidencia pública")
+    find("Revisar incidencia pública")
+    find("Número o enlace de una incidencia existente")
+    tap(kind=field)
+    shell("input", "text", "https://example.com/issues/42")
+    shell("input", "keyevent", "KEYCODE_BACK")
+    tap("Verificar recepción")
+    find("Introduce un número o el enlace de Issues del repositorio FM1.")
+    screenshot("05-public-feedback-rejected-reference")
+    tap("Cerrar")
+    find(NOTE, kind=field)
+    find("Guardado local")
+    tap("Preparar incidencia pública")
+    find("Revisar incidencia pública")
+    find("Número o enlace de una incidencia existente")
+    assert not any("Recepción verificada en GitHub" in n.get("text", "").splitlines()
+                   for n in hierarchy() if n.get("package") == APP), "Unexpected receipt"
+    tap("Cerrar")
+    find(NOTE, kind=field)
+    result["passed"].append("public_feedback_invalid_reference_and_cancel")
+
     # The historical FM1 graph is included in the APK. No GitHub login or
     # network transfer is necessary; this test never opens the current query.
     tap(description="Cerrar Feedback")
