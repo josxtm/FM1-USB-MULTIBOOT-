@@ -5,7 +5,8 @@ import re
 import time
 from pathlib import Path
 
-from device_smoke import APP, shell, rotate, find, tap, center, close_enough, hierarchy, screenshot, bounds_pattern
+from device_smoke import APP, shell, rotate, find, tap, center, close_enough, hierarchy, screenshot, bounds_pattern, until
+from ui_evidence import app_nodes, matching_text, png_rows, single_png_preview, same_bounds
 from drag_geometry import safe_drag_delta
 from frame_stats import summarize_frames
 
@@ -24,6 +25,68 @@ def visible_nodes():
             if rect[2] > rect[0] and rect[3] > rect[1]:
                 result[label] = rect
     return result
+
+
+def exercise_packet_and_capture(data, node):
+    before = visible_nodes()
+    tap('Paquetes registrados (7)')
+    tap('GOD-TEST-001:analyzer')
+    find('Recorrido observado · 1 aristas')
+    find('2026-11-30T03:36:20.438Z · RECEIVED · orders:analyzer:order')
+    find('2026-11-30T03:36:44.480Z · COMPLETED · orders:analyzer:order')
+    screenshot('08-historical-packet')
+    tap('Limpiar selección')
+    find('Selecciona un nodo o paquete. Los avisos representan registros observados.')
+    tap(description=node)
+    if not same_bounds(before, visible_nodes()):
+        raise AssertionError('Packet selection changed saved graph layout')
+    data['historical_packet_selection'] = True
+
+    # Fresh historical note: the earlier smoke note has a different origin.
+    tap('Feedback')
+    tap('Nueva nota')
+    find('Relaciones · FM1 histórico / node:analyzer')
+    find('Guardado local')
+    if png_rows(hierarchy()):
+        raise AssertionError('Fresh note unexpectedly has PNG attachments')
+    tap(kind='android.widget.EditText')
+    note = 'FM1 capture regression'
+    shell('input', 'text', note.replace(' ', '%s'))
+    find(note, kind='android.widget.EditText')
+    shell('input', 'keyevent', 'KEYCODE_BACK')
+    find('Guardado local')
+    screenshot('09-feedback-before-capture')
+    tap('📷 Captura')
+    until('one PNG attachment and preview', lambda: single_png_preview(hierarchy()))
+    screenshot('10-feedback-capture-preview')
+    tap(description='Cerrar Feedback')
+    # A true process restart, rather than only reopening the same UI.
+    old_pid = shell('pidof', APP)
+    shell('am', 'force-stop', APP)
+    shell('am', 'start', '-W', '-n', APP + '/.MainActivity')
+    new_pid = shell('pidof', APP)
+    if not old_pid or not new_pid or old_pid == new_pid:
+        raise AssertionError('Process restart not established')
+    find('FM1 · Topología histórica')
+    tap('Feedback')
+    find(note, kind='android.widget.EditText')
+    until('PNG restored after restart', lambda: single_png_preview(hierarchy()))
+    screenshot('11-feedback-restored-capture')
+    tap('Quitar')
+
+    def attachment_removed():
+        nodes = app_nodes(hierarchy())
+        return (bool(matching_text(nodes, 'Nueva nota')) and not png_rows(nodes)
+                and not any('Vista previa de imagen' in n.get('content-desc','').splitlines() for n in nodes))
+
+    until('PNG removed from note', attachment_removed)
+    tap(description='Cerrar Feedback')
+    find(description=node)
+    if not same_bounds(before, visible_nodes()):
+        raise AssertionError('Capture/restart changed FM1 layout')
+    data['capture_preview_restart_and_removal'] = True
+    # Release is non-debuggable; UI preview does not establish exact PNG pixels.
+    data['capture_excludes_overlay_pixels'] = 'not_verified'
 
 
 def run():
@@ -100,6 +163,7 @@ def run():
                 close_enough(before_sources[key], after_sources[key]) for key in before_sources):
             raise AssertionError('Opening source coverage changed graph positions')
         data['source_dialog_preserved_layout'] = True
+        exercise_packet_and_capture(data, node)
         tap('Agenda')
         find('Agenda de PR')
         data['completed'] = True

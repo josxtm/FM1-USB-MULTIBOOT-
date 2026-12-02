@@ -180,3 +180,8 @@ Lote: estado temporal independiente por nodo en ambos visores; rectángulos en r
 
 ## F4/F5/F6 — puerta de integración 0.3.0-alpha
 Matriz A01–A14 y lote de regresiones de paquetes/captura, más inventario de cuatro superficies del contrato de versión. Ver READINESS-0.3.0-ALPHA.md. CI 46860970947 activo; no se modifica código ni versión, no se empaqueta ni publica APK. Firma persistente, App A/B, pruebas físicas y rendimiento pendientes.
+
+
+## F4/F5/F6 — regresión de paquetes y captura
+CI [46860970947](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46860970947) SUCCESS, job 143389849702. Gradle 2m50s, release 1m40s; 227/227 Android, 16/16 Python, 0 errores/omisiones, 25 Warning/2 Hint. Emulador release: 4 arrastres correctos, Fuentes conserva posiciones; lanzamiento 1685 ms; P50 69.372/68.678/66.801/75.337 ms; P95 102.717/101.863/87.867/104.841 ms, 114/116 muestras sobre presupuesto. Evidencia 15593707143. El aislamiento supera regresión funcional, pero no acredita mejora de tiempo; comparación entre hosts no controlada.
+Lote independiente: selección GOD-TEST-001:analyzer y dos eventos observados, limpieza y selección restaurada; nueva nota local con contexto histórico correcto, captura PNG y preview, reinicio de proceso, persistencia y eliminación UI, comprobación de posiciones. Cuatro tests Python puros de evidencia UI superados localmente (20 previstos en CI). El ensayo de captura aún no se ha ejecutado. La prueba de preview no verifica píxeles de exclusión del overlay ni borrado físico de archivo; se mantienen pendientes. No habilita debug en release ni exporta datos privados. Nuevo [release-test], sin APK distribuible. La medición con panel abierto y la prueba física siguen pendientes. No se toca Agenda ni otros módulos.
