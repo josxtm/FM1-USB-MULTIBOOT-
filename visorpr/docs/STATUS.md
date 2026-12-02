@@ -145,3 +145,7 @@ CI [46840779884](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46840
 
 ## F4/F5/F6 — ensayo conjunto de rendimiento y regresión
 CI [46841790910](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46841790910) SUCCESS, job 143324010435, 220 Android, 8 Python, 0 errores ni omisiones. Se incorpora instrumental de medición, cuatro tests Python y validación de topología visible. Hito [device-test] ejecuta smoke y cuatro arrastres con framestats; CI pendiente. Ver IMPLEMENTATION-PERFORMANCE-TRIAL.md. Sin nueva APK de distribución ni mediciones físicas.
+
+
+## F4 — auditoría de cobertura del protocolo
+Durante CI 46842776319 activo, lectura fijada del mapa y registros en 6d110b2251fe0b881819afd72c2a7338be4d18ec. Contrato v1.3 y mapa con nombre histórico v1.0: 16 nodos, 23 aristas, 13 eventos; cuatro productores configurados disponibles, Agenda sin eventos. No hay nuevos productores de telemetría en directorio consultado. No inferir estado operativo ni tráfico. Ver AUDIT-AUTO-RESOLVED-COVERAGE-2026-12-02.md para alcance y siguiente lote. Solo documentación, sin cambio de código ni APK.
