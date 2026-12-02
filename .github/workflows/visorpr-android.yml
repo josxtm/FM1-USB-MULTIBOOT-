@@ -54,14 +54,14 @@ jobs:
             visorpr/app/schemas/
           if-no-files-found: warn
       - name: Enable acceleration for milestone emulator
-        if: github.event_name == 'push' && (contains(github.event.head_commit.message, '[device-test]') || contains(github.event.head_commit.message, '[alpha-candidate]'))
+        if: github.event_name == 'push' && (contains(github.event.head_commit.message, '[device-test]') || contains(github.event.head_commit.message, '[alpha-candidate]') || contains(github.event.head_commit.message, '[release-test]'))
         run: |
           sudo setfacl -m "u:$(id -un):rw" /dev/kvm
       - name: Assemble debug for standalone device checks
-        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[device-test]') && !contains(github.event.head_commit.message, '[alpha-candidate]')
+        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[device-test]') && !contains(github.event.head_commit.message, '[alpha-candidate]') && !contains(github.event.head_commit.message, '[release-test]')
         run: gradle --no-daemon :app:assembleDebug
-      - name: Prepare release candidate and its temporary emulator copy
-        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[alpha-candidate]')
+      - name: Prepare release build and its temporary emulator copy
+        if: github.event_name == 'push' && (contains(github.event.head_commit.message, '[alpha-candidate]') || contains(github.event.head_commit.message, '[release-test]'))
         run: |
           gradle --no-daemon :app:assembleRelease
           python3 tools/alpha_package.py prepare app/build/outputs/apk/release/app-release-unsigned.apk app/build/alpha-candidate
@@ -75,7 +75,7 @@ jobs:
             -storepass:env VISORPR_QA_PASSWORD -keyalg RSA -keysize 2048 -validity 2 -dname "CN=VisorPR emulator"
           printf '%s\n' "$VISORPR_QA_PASSWORD" | python3 tools/alpha_package.py sign app/build/alpha-candidate "$qa_store" emulator app/build/alpha-emulator --emulator-test
       - name: Exercise restart, rotation and the Android keyboard
-        if: github.event_name == 'push' && (contains(github.event.head_commit.message, '[device-test]') || contains(github.event.head_commit.message, '[alpha-candidate]'))
+        if: github.event_name == 'push' && (contains(github.event.head_commit.message, '[device-test]') || contains(github.event.head_commit.message, '[alpha-candidate]') || contains(github.event.head_commit.message, '[release-test]'))
         uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
         with:
           api-level: 35
@@ -86,11 +86,11 @@ jobs:
           disable-spellchecker: true
           working-directory: visorpr
           script: |
-            adb install -r "${{ contains(github.event.head_commit.message, '[alpha-candidate]') && 'app/build/alpha-emulator/VisorPR-v0.2.0-alpha.apk' || 'app/build/outputs/apk/debug/app-debug.apk' }}"
+            adb install -r "${{ (contains(github.event.head_commit.message, '[alpha-candidate]') || contains(github.event.head_commit.message, '[release-test]')) && 'app/build/alpha-emulator/VisorPR-v0.2.0-alpha.apk' || 'app/build/outputs/apk/debug/app-debug.apk' }}"
             python3 qa/device_smoke.py
-            VISORPR_TEST_VARIANT=${{ contains(github.event.head_commit.message, '[alpha-candidate]') && 'release-qa' || 'debug' }} python3 qa/device_performance.py
+            VISORPR_TEST_VARIANT=${{ (contains(github.event.head_commit.message, '[alpha-candidate]') || contains(github.event.head_commit.message, '[release-test]')) && 'release-qa' || 'debug' }} python3 qa/device_performance.py
       - name: Keep milestone test evidence
-        if: always() && github.event_name == 'push' && (contains(github.event.head_commit.message, '[device-test]') || contains(github.event.head_commit.message, '[alpha-candidate]'))
+        if: always() && github.event_name == 'push' && (contains(github.event.head_commit.message, '[device-test]') || contains(github.event.head_commit.message, '[alpha-candidate]') || contains(github.event.head_commit.message, '[release-test]'))
         uses: actions/upload-artifact@v4
         with:
           name: VisorPR-device-evidence

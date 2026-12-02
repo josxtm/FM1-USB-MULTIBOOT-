@@ -163,3 +163,7 @@ Lote: diálogo Fuentes en FM1, protocolo del mapa separado de referencia documen
 
 ## F5/F6 — preparación de ensayo release
 Revisión de condiciones del workflow para [release-test] sin distribución, tabla de verdad de 12 combinaciones comprobada en memoria. Ver PLAN-RELEASE-PERFORMANCE.md. CI 46853325257 in_progress; no se modifica workflow ni código en este lote documental. Pendiente aplicar y ejecutar cuando base validada.
+
+
+## F5/F6 — ensayo release activado y regresión Fuentes
+CI [46853325257](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46853325257) SUCCESS, job 143363381544, Gradle 3m28s, 223/223 Android, 16/16 Python, 0 errores/omisiones, 25 Warning/2 Hint. Se aplica modalidad [release-test] al workflow de VisorPR: build release, firma efímera exclusiva de ensayo y ejecución de smoke/performance; ningún APK nuevo se publica. Se añade al ensayo de tablet, fuera de intervalos de medición, abrir Fuentes, confirmar título y protocolo del mapa, capturar pantalla, cerrar y comprobar todos los rectángulos preservados. La subida de candidato sigue condicionada exclusivamente a [alpha-candidate] y success. Nueva ejecución pendiente. No cambia versión, permisos, firma persistente ni Agenda. La comparación debug/release usa commits y hosts posiblemente distintos; no acredita A/B causal ni rendimiento físico.

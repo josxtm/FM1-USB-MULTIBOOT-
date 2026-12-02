@@ -87,6 +87,19 @@ def run():
             if (moved_x-x)*dx + (moved_y-y)*dy <= 0:
                 raise AssertionError('Drag moved in the wrong direction')
         screenshot('06-performance-tablet')
+        # Inspect the new source dialog outside the measured frame intervals.
+        before_sources = visible_nodes()
+        tap('Fuentes')
+        find('Cobertura de telemetría FM1')
+        find('Mapa: FM1 AUTO-RESOLVE GOD MODE v1.0')
+        screenshot('07-fm1-source-coverage')
+        tap('Cerrar')
+        find(description=node)
+        after_sources = visible_nodes()
+        if set(before_sources) != set(after_sources) or not all(
+                close_enough(before_sources[key], after_sources[key]) for key in before_sources):
+            raise AssertionError('Opening source coverage changed graph positions')
+        data['source_dialog_preserved_layout'] = True
         tap('Agenda')
         find('Agenda de PR')
         data['completed'] = True

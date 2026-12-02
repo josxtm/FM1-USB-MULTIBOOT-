@@ -16,3 +16,9 @@ Comprobación de tabla de verdad en JS, 12 combinaciones de evento/marca: normal
 Mismo emulador API 35, override 1200x1920, densidad 160, orientación apaisada, 16 nodos/23 conexiones, cuatro gestos verificados. Comparar distribución P50/P95/P99 por ensayo, recuento válido, muestras descartadas, fracción sobre presupuesto y TotalTime. No comparar como benchmark A/B estricto si cambian commit o host; debug previo 25665d3d, release futuro nueva revisión. El diagnóstico no prueba selección <100 ms ni carga de 100 nodos; conservar pendientes.
 Si release sigue lento, perfilar primero invalidación de captura/composición y renderizado de capas; no deshabilitar captura ni alterar funcionalidad sin prueba. No declarar 60 FPS ni aceptación física.
 Próxima ejecución: tras CI verde y reconciliación de HEAD, aplicar condiciones y lanzar [release-test]. Si falla CI de base, resolver antes. Sin cambios en Agenda, otros módulos, permisos ni automatizaciones.
+
+## Aplicación
+
+
+## F5/F6 — ensayo release activado y regresión Fuentes
+CI [46853325257](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46853325257) SUCCESS, job 143363381544, Gradle 3m28s, 223/223 Android, 16/16 Python, 0 errores/omisiones, 25 Warning/2 Hint. Se aplica modalidad [release-test] al workflow de VisorPR: build release, firma efímera exclusiva de ensayo y ejecución de smoke/performance; ningún APK nuevo se publica. Se añade al ensayo de tablet, fuera de intervalos de medición, abrir Fuentes, confirmar título y protocolo del mapa, capturar pantalla, cerrar y comprobar todos los rectángulos preservados. La subida de candidato sigue condicionada exclusivamente a [alpha-candidate] y success. Nueva ejecución pendiente. No cambia versión, permisos, firma persistente ni Agenda. La comparación debug/release usa commits y hosts posiblemente distintos; no acredita A/B causal ni rendimiento físico.
