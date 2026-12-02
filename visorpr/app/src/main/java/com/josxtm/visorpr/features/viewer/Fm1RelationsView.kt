@@ -9,6 +9,8 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -72,6 +74,8 @@ fun Fm1RelationsView(selection: String?, select: (String?) -> Unit, positions: R
     LaunchedEffect(orientation,positionScope) { positions.load(orientation,positionScope) }
     val saved = positions.layout(orientation,positionScope)
     val highlighted = remember(graph,selection) { selectedFm1Edges(graph,selection) }
+    val highlightedNodes = remember(graph, highlighted) { highlightedNodeIds(graph.edges, highlighted) }
+    val edgesById = remember(graph) { graph.edges.associateBy { it.id } }
     val packets = remember(graph) { graph.events.map { it.packetId }.distinct().sorted() }
     var choosePacket by remember { mutableStateOf(false) }
     val colors = MaterialTheme.colorScheme
@@ -131,9 +135,9 @@ fun Fm1RelationsView(selection: String?, select: (String?) -> Unit, positions: R
             val gap=with(density){10.dp.toPx()}
             val grid=remember(graph,width,height,nw,nh,gap) { graphGrid(graph.nodes.map { it.id },width,height,nw,nh,gap) }
             if(grid == null) {
-                Column(Modifier.verticalScroll(rememberScrollState())) {
-                    Text("Área reducida · lista de nodos",style=MaterialTheme.typography.labelSmall)
-                    graph.nodes.forEach { n ->
+                LazyColumn(Modifier.fillMaxSize()) {
+                    item { Text("Área reducida · lista de nodos",style=MaterialTheme.typography.labelSmall) }
+                    items(graph.nodes,key={it.id}) { n ->
                         Text(n.label,Modifier.fillMaxWidth().clickable { select("node:${n.id}") }.padding(9.dp),
                             color=if(selection=="node:${n.id}") colors.primary else colors.onSurface)
                     }
@@ -144,27 +148,35 @@ fun Fm1RelationsView(selection: String?, select: (String?) -> Unit, positions: R
                     val point=restorePosition(dragging[id] ?: saved[id] ?: grid.positions.getValue(id),width,height,nw,nh)
                     return NodeRect(point.x,point.y,nw,nh)
                 }
+                // Base graph and transient marker have independent draw invalidations.
+                val geometry=remember(graph,width,height,nw,nh) { EdgeGeometryCache() }
                 Canvas(Modifier.fillMaxSize()) {
+                    // Resolve each node once, not once for every incident edge.
+                    val rects=graph.nodes.associate { it.id to rect(it.id) }
                     for(edge in graph.edges) {
-                        val src=rect(edge.source); val dst=rect(edge.target)
-                        val a=edgeAnchor(src,dst.center); val b=edgeAnchor(dst,src.center)
-                        val active=edge.id in highlighted
-                        drawLine(if(active) colors.primary else colors.outline.copy(alpha=.65f),Offset(a.x,a.y),Offset(b.x,b.y),
-                            (if(active) 3.dp else 1.dp).toPx())
-                        marker?.takeIf { it.edgeId==edge.id }?.let { event ->
-                            val progress=pulse.value
-                            // SENT receives a directional visual marker. Receipts,
-                            // completions and blocks are pulses, not inferred transit.
-                            val fraction=if(event.state==PacketState.SENT) progress else .5f
-                            val center=Offset(a.x+(b.x-a.x)*fraction,a.y+(b.y-a.y)*fraction)
-                            val color=if(event.state==PacketState.BLOCKED) colors.error else colors.primary
-                            drawCircle(color.copy(alpha=(1f-progress*.65f).coerceIn(0f,1f)),
-                                radius=(if(event.state==PacketState.SENT) 5.dp else (5+5*progress).dp).toPx(),center=center)
-                        }
+                        val line=geometry.segment(edge.id,rects.getValue(edge.source),rects.getValue(edge.target))
+                        val selectedEdge=edge.id in highlighted
+                        drawLine(if(selectedEdge) colors.primary else colors.outline.copy(alpha=.65f),
+                            Offset(line.start.x,line.start.y),Offset(line.end.x,line.end.y),
+                            (if(selectedEdge) 3.dp else 1.dp).toPx())
                     }
                 }
+                // Do not observe animation progress from the base Canvas. No graph-wide
+                // geometry rebuild is necessary for a packet pulse.
+                Canvas(Modifier.fillMaxSize()) {
+                    val event=marker ?: return@Canvas
+                    val edge=edgesById[event.edgeId] ?: return@Canvas
+                    val line=geometry.segment(edge.id,rect(edge.source),rect(edge.target))
+                    val progress=pulse.value
+                    val fraction=if(event.state==PacketState.SENT) progress else .5f
+                    val center=Offset(line.start.x+(line.end.x-line.start.x)*fraction,
+                        line.start.y+(line.end.y-line.start.y)*fraction)
+                    val color=if(event.state==PacketState.BLOCKED) colors.error else colors.primary
+                    drawCircle(color.copy(alpha=(1f-progress*.65f).coerceIn(0f,1f)),
+                        radius=(if(event.state==PacketState.SENT) 5.dp else (5+5*progress).dp).toPx(),center=center)
+                }
                 graph.nodes.forEach { n ->
-                    val active=selection=="node:${n.id}" || graph.edges.any { it.id in highlighted && (it.source==n.id || it.target==n.id) }
+                    val active=selection=="node:${n.id}" || n.id in highlightedNodes
                     val nodeShape=RoundedCornerShape(10.dp)
                     val currentRect by rememberUpdatedState({rect(n.id)})
                     Box(Modifier.offset { val r=rect(n.id); IntOffset(r.left.roundToInt(),r.top.roundToInt()) }
