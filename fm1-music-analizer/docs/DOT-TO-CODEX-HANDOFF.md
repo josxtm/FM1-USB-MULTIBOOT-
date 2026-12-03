@@ -1,6 +1,6 @@
 # FM1 MUSIC ANALIZER: traspaso de Dot a Codex
 
-**Revisión 1.2 · 3 de diciembre de 2026 · Consolidación científica.** Punto de entrada para [EXTERNAL INTELLIGENCE v1.0](external-intelligence-v1.0.md), la [verificación v2.77](builds/v2.77-verificacion.md) y la [PR #119](https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/119). No es una autorización de fusión o una nueva versión. El maestro privado v2.77 permanece congelado. Dot valida acústica, transcripción y timbre; Codex implementa el coordinador. Este documento vive en la rama documental, no en la rama de Codex.
+**Revisión 1.3 · 3 de diciembre de 2026 · Consolidación científica.** Punto de entrada para [EXTERNAL INTELLIGENCE v1.0](external-intelligence-v1.0.md), la [verificación v2.77](builds/v2.77-verificacion.md) y la [PR #119](https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/119). No es una autorización de fusión o una nueva versión. El maestro privado v2.77 permanece congelado. Dot valida acústica, transcripción y timbre; Codex implementa el coordinador. Este documento vive en la rama documental, no en la rama de Codex.
 
 ## 1. Qué puede pasar a implementación
 
@@ -10,7 +10,7 @@
 | BP-ONSET-OWNER | **PASS como componente experimental; integración pendiente** | Conservar para un módulo opcional de Basic Pitch. No aplicar a otros motores ni habilitar por defecto. |
 | FM-FMP2-PACK | **PASS de compresión y reproducción offline en el alcance ensayado** | Reutilizar el contrato del perfil para una prueba de software. No importar perfiles privados ni producir presets de firmware a partir de este resultado. |
 | DET-2.0.1 | **PASS de ejecución; FAIL de sustitución** | Candidato de investigación, no motor por defecto. Probar contra v2.77 y motores complementarios. |
-| CONSENSUS-119 | **FAIL de integración en la revisión probada** | El coordinador se mantiene en borrador. Corregir el contrato de evaluación y repetir los bancos. |
+| CONSENSUS-119 | **PASS de abstención segura en `3a63b59`; integración SKIPPED** | No sustituir entradas válidas. Pendientes adaptadores y evidencia temporal calibrada en reserva independiente. |
 
 **Estados:** PASS solo dentro del alcance indicado. FAIL no se promueve. SKIPPED significa no medido o no aplicable. BLOCKED significa que falta un permiso, artefacto o referencia adecuada. No sumar pruebas distintas como si fueran una sola métrica.
 
@@ -82,3 +82,9 @@ CPU por ventana, medianas de inferencia del equipo de prueba: v2.77 **23,67 s**,
 - **Activación y abstención:** exigir referencias aisladas reproducibles de la misma cadena, sin saturación, y residuo RMS relativo ≤ 0,015 tras escalar óptimamente cada anclaje frente a la forma a velocidad 100, en la parte activa antes de Note Off. No aplicar con velocidad desconocida, mezcla, procesado dinámico, cambio de armónicos o falta de calibración. Un residuo bajo en sustain no valida por sí solo el ataque ni la cola. FM1-GM en modo MULTI acepta velocidades MIDI; no equivale a teclas sensibles ni a velocidad por nota en sus canciones internas.
 - **Comparación ciega por programa, altura y velocidades intermedias:** 180 notas de reserva del mismo host, seis programas, tres alturas, dos duraciones y cinco velocidades sin usar en la calibración. Error absoluto mediano de nivel: **3,575 dB sin respuesta, 1,777 dB con ganancia lineal y 0,025 dB con la curva calibrada**; máximo calibrado 0,126 dB; mediana del residuo 0,00306; 0/180 regresiones por encima de 0,20 dB. La prueba de forma rechazó los cuatro controles FM cuyo índice cambiaba con la velocidad y aceptó dos controles de ganancia pura. Aceptar esos dos controles no transfiere la curva de FM1-GM a ellos.
 - **Reproducción y coste:** 318 capturas regeneradas, manifiesto y evaluación idénticos. Cálculo de métricas en Linux x86: 1,141 s y 206 MiB pico para el lote, no la latencia o memoria del reproductor. Huella del resultado: `a29e005f765840c29957c4da4a81ead703672e578a41cee4550252ea77be608f`. TP/FP/FN y F1 de notas: no aplican a esta comparación de nivel; no se ejecutó transcripción. No hay prueba en hardware ni identificación de preset. Maestro v2.77 y PR #119 sin cambios.
+
+## 10. REAL-MSHOXX-013 · PASS de banco exploratorio; integración SKIPPED
+
+En la [reserva de tempo variable](external-intelligence-v1.0.md#reserva-de-tempo-variable-maldito-8-bit), con el MIDI original intacto, Dettato obtuvo F1 de altura/inicio 38,04 % y F1 completo 33,65 %. Basic Pitch obtuvo 25,24/17,11 % y v2.77 16,97/12,97 %. No se modificaron umbrales, tempo del audio ni el denominador para favorecer a un motor. En el subconjunto preestablecido de una pista melódica con inicios acústicos, Dettato 11/11 y los otros 10/11; no es una métrica de precisión ni cubre el registro de bajo.
+
+**No aplicar una corrección global del final.** Entre las parejas válidas por altura e inicio, Dettato tiene 32 finales adelantados y 26 atrasados respecto a Note Off fuera de tolerancia; Basic Pitch 23 y 68. Esta comparación descriptiva no observa el final audible. Se necesitan más ataques acústicos de reserva y finales separados antes de cambiar eventos. La mejor puntuación de Dettato no compensa automáticamente sus errores ni el coste de 135–140 s por 30 s de mezcla.
