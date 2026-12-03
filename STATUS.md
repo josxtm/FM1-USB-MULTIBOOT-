@@ -15,6 +15,7 @@ Revisión: 2026-11-29. Este documento registra evidencia de repositorio; no es u
 | Base de conocimiento centralizada | documentation_verified | Contrato v2, lotes, índices y auditoría; fuente común. |
 | FM1 Knowledge Radar | documented_workflow | Módulo principal; FM1 Radar busca información y FM1 Knowledge analiza/clasifica firmwares. La automatización externa no está certificada. |
 | FM1 Emulator / QA | documentation_verified | Documentación y flujo QA; no sustituye pruebas físicas. |
+| FM1 LINK !! | source_verified | Prototipo de rutas ALSA; reloj, web, imagen y pruebas físicas pendientes. |
 
 ## Criterios
 - source_verified: se localizaron archivos de código o scripts en la rama, no implica compilación ni ejecución correcta.

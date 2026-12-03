@@ -125,6 +125,16 @@
       "scope": "Documentación y flujo QA; no sustituye pruebas físicas.",
       "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/docs/fm1-practice/fm1-practice/knowledge-base/emulator/README.md",
       "physical_validation": "not_audited"
+    },
+    {
+      "id": "link",
+      "name": "FM1 LINK !!",
+      "branch": "feat/fm1-link",
+      "entry": "fm1-link/README.md",
+      "status": "source_verified",
+      "scope": "Prototipo de router ALSA para Raspberry Pi Zero W original, dos FM-1 y MiniLab 3; reloj, web, imagen y pruebas físicas pendientes.",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/feat/fm1-link/fm1-link/README.md",
+      "physical_validation": "not_audited"
     }
   ],
   "observed_branches": [
@@ -172,6 +182,7 @@
     "goose/fase3b-4a-preflight",
     "main",
     "test/fm1-manager-integral-validation",
-    "zero-w-android"
+    "zero-w-android",
+    "feat/fm1-link"
   ]
 }
