@@ -1,5 +1,5 @@
 # FM1 LINK !!
-Unreleased — revisión 7: editor de rutas, biblioteca y borradores validados.
+Unreleased — revisión 8: activación de perfiles con transporte detenido.
 
 Router MIDI autónomo para Raspberry Pi Zero W original (ARMv6, 512 MB), dos M-VAVE FM-1 y Arturia MiniLab 3. No modifica firmware, bootloader ni hardware. Audio independiente del MIDI.
 
@@ -129,3 +129,10 @@ Si el directorio existe, comprobar propietario y permisos 0700. Para ensayar un 
 ### Evidencia
 CI #40 PASS 98/98 (12 nuevas), [run 47228854248](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47228854248), job 144690254006, checkout 0a603d6a7caa89a82c965a57c00c76883b3e4122. Pruebas de almacenamiento, autenticación, entradas inválidas, permisos, enlaces simbólicos y aislamiento de configuración activa; Node syntax PASS.
 CI #42 FAIL infraestructura de navegador, [run 47228951645](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47228951645), checkout 5313034d1176c507de44213283e43dd0adeae23e; fixtures PASS, instalación Playwright FAIL (Ubuntu 26.04 no soportado por versión 1.51), smoke test SKIPPED. Corrección: runner browser fijado a ubuntu-24.04 en 7a73c5e6c0d168a17d9598bca0d33c67ed0e09c3, sin desactivar pruebas. Consultar nueva ejecución antes de declarar navegador PASS. ARMv6, ALSA real, AP, latencia, iPad/Android físico: SKIPPED.
+
+## Revisión 8 — activación controlada desde la GUI
+- CI #43 y #44: PASS en fixtures y Chromium 1280x800 y 390x844 (emulación táctil); logs de los jobs 144690930257 y 144691209357. [CI #44](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47229124521). No es prueba en tablet física.
+- Botón Aplicar a sesión detenida: validación de perfil completo, confirmación explícita, revisión de configuración activa para rechazar solicitudes obsoletas, solo maestro interno sin reproducción, sin teclas/pedales registrados y 300 ms sin mensajes musicales MiniLab. Envía Panic a los canales anteriores antes de sustituir motor lógico y reloj; no crea ni elimina suscripciones ALSA, no emite Start/Continue, no escribe profile.json ni cambia maestro. El borrador puede guardarse de forma independiente. La revisión de perfil se reinicia al arrancar otra sesión; no garantiza detección de revisiones entre procesos.
+- Los mensajes de entrada se procesan antes de las órdenes locales en cada vuelta. El registro de teclas/pedales se basa en los mensajes recibidos, no confirma estado físico ni detecta toda pérdida/overflow; no tocar instrumentos durante el cambio, detener arpegiador y secuenciadores y liberar pedales. No garantiza ausencia de carreras de entrada/USB; cambio de maestro y reconexión del modo filtrado siguen requiriendo rearme manual. Si falla el envío Panic, no se sustituye el perfil y la sesión termina; algunas órdenes Panic anteriores pueden haberse enviado. No utilizar esta operación durante actuación.
+- API autenticada apply_profile: perfil limitado y expected_revision. Comandos ordinarios conservan límite 1024 bytes; solo activación admite hasta 17408 bytes en canal local/HTTP, con perfil normalizado máximo 16 KiB.
+- CI #50: fixtures PASS 108 pruebas, 10 nuevas (guardas, teclas y pedales, revisión, fallo de envío, canales y validación HTTP). [run 47229999843](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47229999843), job 144694262578, checkout 17be91d7dfdedf15a70930b619acc4691319ac30. CI #51 añade ensayo de activación en navegador, en ejecución al documentar; no declarar PASS hasta consultar logs. ARMv6/USB físico, Wi-Fi, latencia y recuperación filtrada siguen sin certificar.
