@@ -79,7 +79,10 @@ class Recovery:
             monitor=self.make_monitor(bridge)
             monitor.start()
             monitor.assert_healthy()
-            session=Session(engine,clock,bridge.send)
+            def send(role,message):
+                try: bridge.send(role,message)
+                except Exception as exc: raise RuntimeError('MIDI send failed') from exc
+            session=Session(engine,clock,send)
             session.start(self.now(),autoplay=False)
             session.profile_revision=self.revision
             self.bridge,self.monitor,self.session=bridge,monitor,session
