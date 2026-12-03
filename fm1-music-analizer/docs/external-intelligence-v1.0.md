@@ -1254,7 +1254,7 @@ La prueba previa para ataques aislados no confirmó ninguno en estas dos ventana
 
 En la pista de bajo, el criterio apoyó **50 de 65** notas aislables de los dos fragmentos y **28 de 31** en una tercera ventana de la misma composición, no puntuada por motores. Las 78 alturas medidas quedaron dos octavas por debajo de sus etiquetas, con evidencias en dos observaciones por evento. En los 50 casos de la mezcla canónica, cerca del inicio **nominal del MIDI** (no un inicio audible certificado), Dettato produjo la altura acústica en 34, Basic Pitch en 19 y v2.77 en 0. Las 34 coincidencias acústicas se repartieron entre GM 0 (15) y GM 80 (19), sin etiquetar el rol de bajo. No se reescribió el banco ni se aprobó una corrección de octava general.
 
-Como reserva exploratoria se congeló otra composición de distinto compositor original, Maldito (8-Bit), del mismo productor del dataset. Se corroboraron once ataques de una pista por separado; la comparación con el maestro está **SKIPPED** hasta fijar un tratamiento del tempo variable. Ninguna de sus etiquetas se usó para ajustar estos motores.
+Como reserva exploratoria se congeló otra composición de distinto compositor original, Maldito (8-Bit), del mismo productor del dataset. Se corroboraron once ataques de una pista por separado; la comparación con el maestro quedó **SKIPPED en ese corte** hasta fijar un tratamiento del tempo variable. Se completó en el apartado «Reserva de tempo variable» de este documento. Ninguna de sus etiquetas se usó para ajustar estos motores.
 
 ### Separar detección y rol de bajo al añadir percusión (3 de diciembre de 2026, 21:44 CET)
 
@@ -1273,3 +1273,22 @@ Son positivos de altura corroborada contra el tiempo del MIDI, no inicios acúst
 ### PR #119: controles nuevos verificados sin tocar la rama
 
 El [CI de la PR #119](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47197694023) pasó en el head `3a63b59`. Se repitió localmente el consenso de ese head sobre las salidas ya archivadas de seis fragmentos anteriores y dos de la nueva composición. Sin confianza calibrada y evidencia temporal comparables, **no aceptó propuestas** y conservó todos los eventos originales como entradas. Entre Basic Pitch Python y Dettato, 274 grupos en los seis fragmentos anteriores y 129 en los dos nuevos se abstuvieron por esa falta de respaldo temporal calibrado, entre otros motivos. Python y TypeScript de Basic Pitch ya no obtuvieron dos votos. Esto verifica la abstención con datos sin calibrar, no la precisión de un motor híbrido ni el comportamiento de sus adaptadores en inferencia real. No se inventaron puntuaciones ni se intercambiaron los finales detectados por Note Off.
+
+
+### Reserva de tempo variable: Maldito (8-Bit)
+
+**PASS de ejecución y puntuación reproducible; sin elegibilidad de integración.** Se usaron dos ventanas ya congeladas, 15–45 s y 60–90 s, de una composición 8-bit/punk no utilizada para ajustar los motores. Comparte productor con otras piezas del banco; no se conoce su pertenencia al conjunto de entrenamiento de cada motor. Las tres pistas MIDI originales comparten 30 marcas de cambio de tempo. Antes de inferir se fijó para v2.77 el escalar predominante en cada ventana, 168 y 167 BPM, respectivamente. Ese dato auxiliar no equivale a una rejilla variable ni altera los tiempos de la referencia. Dettato y Basic Pitch no recibieron un BPM; todos recibieron el mismo audio canónico de cada ventana.
+
+| Motor | Altura e inicio: TP/FP/FN | P/S/F1 (%) | Nota completa: TP/FP/FN | P/S/F1 (%) | Intervalo por WAV de 30 s; pico RSS |
+| --- | ---: | ---: | ---: | ---: | --- |
+| v2.77 | 174/677/1.026 | 20,45/14,50/16,97 | 133/718/1.067 | 15,63/11,08/12,97 | 30,09–31,61 s; 362 MiB |
+| Dettato | 494/903/706 | 35,36/41,17/38,04 | 437/960/763 | 31,28/36,42/33,65 | 134,60–139,58 s; 1.924 MiB |
+| Basic Pitch Python | 273/690/927 | 28,35/22,75/25,24 | 185/778/1.015 | 19,21/15,42/17,11 | 0,44–0,64 s; 370 MiB |
+
+P: precisión; S: sensibilidad. Los 1.200 eventos se evalúan contra el MIDI publicado, no contra una transcripción acústica total. En un carril separado, sobre 11 ataques y alturas que se corroboraron en **una** pista melódica aislada antes de inferir, Dettato detectó 11 cerca del ataque audible y los otros motores 10 cada uno (±50 ms). Al usar los inicios nominales de esos mismos eventos el recuento no cambió. Este conjunto positivo pequeño no estima falsos positivos, duración, rol instrumental ni rendimiento sobre los bajos.
+
+Como diagnóstico, se emparejó por altura e inicio sin usar el final para decidir la pareja. Frente a Note Off, en Dettato hubo 32 finales demasiado tempranos y 26 demasiado tardíos; en Basic Pitch, 23 y 68; en v2.77, 19 y 24. «Demasiado» significa superar la tolerancia de 50 ms o 20 % de la duración, lo que sea mayor. Las parejas pueden diferir de las usadas para F1 completo. No se midió el final audible ni se justifica un desplazamiento global de finales. Las métricas se recalcularon dos veces con idéntico resultado; no se declara una segunda inferencia. Huella del agregado: `9a5fabe98e719c207590bff183cd19d82097855bb273e351cbeb076321f68252`. No se cambió el maestro, no se promovió un motor y no se intervino en #119.
+
+### FMP2: nivel por velocidad, separado del timbre
+
+En FM1-GM simulado, una curva de ganancia calibrada redujo el error absoluto mediano de 1,777 dB (ganancia lineal) a **0,025 dB** en 180 notas de reserva; máximo de 0,126 dB y sin regresiones mayores de 0,20 dB. La prueba rechazó cuatro controles FM donde la velocidad cambia los armónicos. Este **PASS de calibración aislada** no resuelve la velocidad original de un audio, el timbre dependiente de velocidad ni la exactitud física del FM-1. Véase [FMP2-VELOCITY-GAIN en el traspaso](DOT-TO-CODEX-HANDOFF.md#9-fmp2-velocity-gain--pass-en-calibración-aislada-integración-skipped). No se cambió el perfil compactado ni el reproductor.
