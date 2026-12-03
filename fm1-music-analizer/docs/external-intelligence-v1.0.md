@@ -675,3 +675,63 @@ inferencia verificados. No se descargaron pesos para
 ejecutarlos, no se cargaron presets en hardware y no se
 publicaron WAV, código ni paquetes privados. Maestro v2.77
 conservado íntegro.
+
+
+## Decimotercer corte: rescate de ataques graves con Basic Pitch
+
+La ruta de laboratorio conserva todas las notas de Dettato:
+solo propone añadir ataques de Basic Pitch ausentes en el
+registro grave (MIDI 28–49). Se exige evidencia independiente
+de periodicidad en la mezcla pasada por una banda grave,
+coincidencia de altura y ataque, y se rechazan duplicados o
+candidatos graves concurrentes. Esto no separa fuentes ni
+clasifica una nota como instrumento bajo. Como contraste,
+se midió también la unión por registro sin ese control.
+
+La regla se congeló antes de inferir cinco mezclas nuevas
+de seis segundos (138 notas: 48 bajo, 90 teclas). Incluyen
+bajo débil, teclas en registro grave, distorsión, un bajo FM
+y un control de teclas con bombo sin bajo. Se verificó el
+MIDI de ida y vuelta y la presencia de la frecuencia
+fundamental en cada voz aislada. Todos recibieron el mismo
+WAV; la duración se puntuó contra Note Off, no contra la
+cola audible. El primer intento del banco de desarrollo
+falló al serializar un entero NumPy; se corrigió el guardado
+sin cambiar ninguna regla, tolerancia ni predicción.
+
+| Ruta en reserva | Altura e inicio TP/FP/FN | Completas contra Note Off TP/FP/FN | Ataques de bajo anotados |
+|---|---:|---:|---:|
+| v2.77 | 63/131/75 | 25/169/113 | 7/48 |
+| Basic Pitch Python | 117/68/21 | 24/161/114 | 41/48 |
+| Dettato | 137/0/1 | 112/25/26 | 48/48 |
+| Unión por registro | 137/10/1 | 112/35/26 | 48/48 |
+| Adición con evidencia periódica | 137/0/1 | 112/25/26 | 48/48 |
+
+Con el filtro no se añadió ningún evento en la reserva. El
+ataque perdido por Dettato era de teclas. Por tanto, el banco
+no demuestra recuperación de notas de bajo omitidas aunque la ruta
+conserve los aciertos. Los recuentos se contrastaron con
+mir_eval. CPU, medianas por WAV de 6 s: 34,81 s de Dettato,
+73 ms de Basic Pitch, 56 ms adicionales del filtro y 4,69 s
+de v2.77; RSS pico del proceso combinado 1.849 MiB. No es
+una comparación de uso de RAM por motor ni un ensayo Android.
+
+**Contraste con material grabado.** Se reprodujeron sin
+reentrenar las notas archivadas de seis ventanas de mshoxxDB
+(1.038 referencias en el diagnóstico anterior). La unión
+por registro pasa de 452/580/586 a 455/689/583 ataques: tres
+aciertos más a costa de 109 falsos según el MIDI publicado.
+El filtro pasa a 452/582/586: añade dos falsos y recupera
+cero ataques. Se conservó la misma exclusión de bordes y no
+se corrigieron las etiquetas del conjunto. Además, en el
+control parcial anterior, Basic Pitch conserva los dos
+ataques de bajo corroborados acústicamente: **ninguno de
+los dos obtiene apoyo del detector periódico**. Es una
+explicación de por qué la evidencia de ambos enfoques no
+se puede convertir en una adición automática.
+
+**FAIL de integración.** No se fusionan salidas ni se cambia
+el motor maestro. El contraste con etiquetas parciales no
+determina precisión y el de seis ventanas es diagnóstico,
+no otra reserva independiente. Solo se publicaron agregados
+y metodología; la v2.77 conserva su SHA-256.
