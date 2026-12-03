@@ -15,6 +15,7 @@ Fuente estructurada: [PROJECTS.json](PROJECTS.json). Cada fila representa un pro
 | Base de conocimiento centralizada | [docs/fm1-practice](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/docs/fm1-practice/fm1-practice/knowledge-base/CONTRACT.md) | `documentation_verified` | Contrato v2, lotes, índices y auditoría; fuente común. |
 | FM1 Knowledge Radar | [docs/fm1-practice](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/docs/fm1-practice/fm1-practice/knowledge-base/MODULE-RESPONSIBILITIES.md) | `documented_workflow` | Módulo principal con FM1 Radar (búsqueda multi-plataforma) y FM1 Knowledge (análisis y clasificación) como compañeros. |
 | FM1 Emulator / QA | [docs/fm1-practice](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/docs/fm1-practice/fm1-practice/knowledge-base/emulator/README.md) | `documentation_verified` | Documentación y flujo QA; no sustituye pruebas físicas. |
+| FM1 LINK !! | [feat/fm1-link](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/feat/fm1-link/fm1-link/README.md) | `source_verified` | Router MIDI para Zero W original; prototipo de rutas explícitas. Validación física pendiente. |
 
 ## Ramas observadas durante el inventario
 
@@ -39,6 +40,7 @@ Fuente estructurada: [PROJECTS.json](PROJECTS.json). Cada fila representa un pro
 - `feat/fm1-knowledge-sync-agent`
 - `feat/fm1-manager-details-pane-redesign`
 - `feat/fm1-manager-v1-1-updates-progress-ui`
+- `feat/fm1-link`
 - `feat/fm1-screen-android`
 - `feat/fm1-sd-readonly-catalog`
 - `feat/fm1-usbc-msc-readonly-explorer`
