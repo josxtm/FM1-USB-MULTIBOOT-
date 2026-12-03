@@ -32,7 +32,7 @@ class ViewerJourneyTest {
     @get:Rule val ui = createAndroidComposeRule<MainActivity>()
 
     @Test fun selectedPullAndMovedNodeSurviveReopeningTheMap() {
-        ui.onNodeWithText("PR").performClick()
+        ui.onNodeWithContentDescription("Modo PR").performClick()
         ui.onNodeWithText("Agenda", ignoreCase=false).performClick()
         val pr = OfflineSample.pulls.last()
         ui.onNodeWithText(pr.title).performScrollTo().performClick()
@@ -55,7 +55,7 @@ class ViewerJourneyTest {
 
     @Test fun feedbackIsAbsentFromAllViewerModes() {
         ui.onNodeWithText("Feedback").assertDoesNotExist()
-        ui.onNodeWithText("PR").performClick()
+        ui.onNodeWithContentDescription("Modo PR").performClick()
         ui.onNodeWithText("Agenda",ignoreCase=false).performClick()
         ui.onNodeWithText("Feedback").assertDoesNotExist()
         ui.onNodeWithText("Relaciones",ignoreCase=false).performClick()

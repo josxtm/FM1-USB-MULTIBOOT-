@@ -90,7 +90,8 @@ fun Viewer(
                 TextButton(onClick = openRepositories) { Text("Repositorios") }
             }
             Row(verticalAlignment = Alignment.CenterVertically) {
-                    FilterChip(selected = !fm1Mode, onClick = { selectFm1Mode(false) }, label = { Text("PR") })
+                    FilterChip(selected = !fm1Mode, onClick = { selectFm1Mode(false) },
+                        modifier = Modifier.semantics { contentDescription = "Modo PR" }, label = { Text("PR") })
                     Spacer(Modifier.width(6.dp))
                     FilterChip(selected = fm1Mode && !fm1Current, onClick = { selectFm1Mode(true); onFm1Current(false) }, label = { Text("FM1 histórico") })
                     Spacer(Modifier.width(6.dp))
