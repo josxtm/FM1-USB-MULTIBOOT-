@@ -1,5 +1,5 @@
 # FM1 LINK !!
-Unreleased — segunda revisión de desarrollo, identificación USB y recuperación de rutas.
+Unreleased — revisión 3: núcleo de filtrado MIDI y sincronización.
 
 Router MIDI autónomo para Raspberry Pi Zero W original (ARMv6, 512 MB), dos M-VAVE FM-1 y Arturia MiniLab 3. No modifica firmware, bootloader ni hardware. Audio independiente del MIDI.
 
@@ -15,7 +15,7 @@ python3 -m unittest discover -s tests -v
 ```
 Copiar routes.example.json a routes.json y sustituir todos los endpoints por los observados en aconnect. Comprobar manualmente los puertos de entrada/salida y que no exista ningún retorno MIDI. Los identificadores ALSA son temporales; no reutilizar tras desconexión. apply verifica capacidades y añade rutas explícitas; no elimina rutas existentes. No ejecutar como root salvo necesidad justificada. No se instala servicio automático todavía.
 ## Arquitectura
-MiniLab -> ALSA -> FM-1 A/B; opcionalmente reloj A -> B (solo con firmware y filtro comprobados). No habilitar esa ruta sin filtrar si también transporta notas. El supervisor USB configura fanout unidireccional del MiniLab a los dos FM-1; filtrado, motor de reloj C/ALSA y web serán etapas separadas. Un único reloj maestro; prohibidos bucles. Sin audio USB ni flasheo.
+MiniLab -> ALSA -> FM-1 A/B; opcionalmente reloj A -> B (solo con firmware y filtro comprobados). No habilitar esa ruta sin filtrar si también transporta notas. El supervisor USB configura fanout unidireccional del MiniLab a los dos FM-1; el núcleo lógico de filtrado y reloj está implementado; el adaptador ALSA de eventos y su ejecución temporal real siguen pendientes, así como la interfaz web. Un único reloj maestro; prohibidos bucles. Sin audio USB ni flasheo.
 ## Guion y aceptación
 1. Prototipo de inventario y rutas explícitas, pruebas de fixtures.
 2. Identidad por topología USB/serial, hotplug y reconciliación; no asumir que dos FM-1 iguales tienen serial distinto.
@@ -36,7 +36,7 @@ No se incorpora código de terceros en esta revisión; verificar SHA, licencia y
 - Las conexiones externas pueden formar bucles: aplicar solo con topología controlada, revisar aconnect -l; el prototipo comprueba ciclos en el conjunto solicitado, no en conexiones externas.
 - Si falla una conexión, pueden quedar las anteriores activas; inspeccionar aconnect -l y desconectar manualmente con aconnect -d origen destino.
 - Compatibilidad Clock/CC/USB y temporización de cada firmware: no acreditadas físicamente.
-- El prototipo no filtra eventos ni asegura ejecución en tiempo real.
+- El supervisor USB directo no filtra eventos; el núcleo lógico aún no está conectado al transporte ALSA. No se garantiza ejecución en tiempo real.
 ## Mantenimiento y seguridad
 Aplicar [FM1 DOCUMENTATION STANDARD v1.0](../FM1-DOCUMENTATION-STANDARD.md), AGENTS.md y CONTRACT v2. No publicar secretos, imágenes privadas ni pruebas ficticias. Mantener historial, referencias, pruebas PASS/FAIL/SKIPPED y compartir únicamente hallazgos nuevos validados mediante PR documental. Sin AUTO-RESOLVED ni automatización nueva autorizada. Mantener rama de producto fuera de main; registro central por PR documental separada.
 
@@ -52,3 +52,11 @@ Fuentes: https://manpages.debian.org/testing/alsa-utils/aconnect.1.en.html (fano
 - PR #120: fusionada, solo inventario.
 - 13 pruebas nuevas de identificación, parser, reconexión, idempotencia, conflicto y carrera; CI #5 PASS, 21/21 totales (13 nuevas + 8 previas), run 47222851385, job 144669362932, checkout 05bed0cd13468f9ca3333266e55ff023582b5276, 2026-12-03 22:58 UTC. [Logs](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47222851385). ARMv6 y pruebas físicas SKIPPED: sin acceso. No hay medición física.
 - Siguiente: validar parser ALSA real y desarrollar filtro por canal/clase y motor de reloj; mantener un único maestro.
+
+## Revisión 3 — motor musical y reloj (núcleo sin I/O)
+- `midi_engine.py`: mensajes MIDI completos, canales 1–16, remapeo, Note On/Off (incluye velocidad cero), pitch bend, lista positiva de CC por ruta, bloqueo de SysEx/SPP y mensajes no habilitados; rutas musicales unidireccionales MiniLab -> FM-1. Evita solapamiento de canales de salida y duplicación. Panic explícito (sustain off + All Notes Off); eficacia depende del firmware.
+- `profile.example.json`: ejemplo de perfil validado por `load_profile`, 125 BPM, canal 1 hacia A, canal 2 hacia B, CC bloqueados por defecto. Los canales y los CC son configurables; no representan mapas confirmados del firmware.
+- Reloj: una fuente (internal, minilab, fm1_a, fm1_b), mensajes F8/FA/FB/FC, sin retorno al emisor. El reloj interno usa plazos absolutos racionales a 24 PPQN y 40–240 BPM; tras un retraso omite los pulsos vencidos y contabiliza pérdidas, en vez de enviarlos en ráfaga. No es un PLL, no repone fase de un esclavo ni garantiza continuidad tras un retraso. La prueba de una hora virtual a 137 BPM comprueba redondeo, no jitter, latencia ni carga CPU.
+- **No desplegar como reloj real todavía:** este núcleo recibe mensajes completos y devuelve eventos destinados a roles; falta adaptador ALSA con suscripciones exclusivas, decodificación, temporización monotónica real, selección segura de destino, hotplug y transición de maestro. El supervisor USB directo sigue siendo un modo independiente y debe detenerse antes de activar el futuro modo filtrado; nunca crear ambos caminos en paralelo. No hay GUI ni imagen SD.
+- Pruebas: `python3 -m unittest discover -s tests -v` desde fm1-link. CI #10 PASS 44 pruebas; CI #12 PASS 48/48 (27 nuevas respecto de revisión 2), run [47223415520](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47223415520), job 144671309818, checkout 09db4a3f788d0b13c0fcb56f565a00bf0592d4a8, 2026-12-03 23:01 UTC. Comprobados logs de tests y éxito de validación JSON inicial y compileall. ARMv6, ALSA físico, jitter, latencia y MiniLab/FM-1: SKIPPED por falta de hardware.
+- Siguiente: adaptador ALSA y supervisor exclusivo, validación de integración por transporte virtual, build ARMv6, prueba de pérdida de reloj y hotplug. Después interfaz web.
