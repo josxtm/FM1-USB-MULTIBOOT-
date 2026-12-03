@@ -1062,3 +1062,15 @@ Los seis WAV de 30 s de mshoxxDB y las referencias MIDI fueron exactamente los d
 Desde la lectura del WAV hasta las notas transcurrieron 3,62–4,98 s por recorte en Chromium x86, incluida la carga local en el primer recorte; la descarga del CSV se verificó aparte. Pico de memoria proporcional del árbol del navegador: 391 MiB. No se observaron peticiones externas. Admite PCM16 mono o estéreo de 0,25 a 30 s a 16, 22,05, 44,1 o 48 kHz. Controles de silencio y entradas inválidas correctos; un tono sintético generó una nota adicional a 48 kHz. No identifica instrumento ni interpreta el fin estimado como MIDI Note Off. No es una medición en Android físico.
 
 **Decisión:** la ruta WAV nuevo → CSV funciona sin Internet. No se integra: la mejora modesta de F1 de inicio no compensa la regresión fuerte de notas completas.
+
+## Fin audible por nota en pistas alineadas: mejora parcial, sin integración
+
+Se probó una columna opcional de fin audible que no sustituye el fin original ni modifica altura, ataque, etiquetas o número de eventos. Solo estima el cruce del 1 % del nivel de pico cuando las pistas reconstruyen la mezcla, hay una nota dominante y coinciden la envolvente de la pista y la energía de su altura. No es un umbral de audición humana ni un mensaje MIDI Note Off. Margen de evaluación: 50 ms.
+
+- **Nueve mezclas de muestras grabadas, con las 174 detecciones originales intactas:** ofreció 32 finales, de los que 31 coincidieron con la referencia; se abstuvo en 142. Al conservar el fin anterior cuando se abstiene, los aciertos suben de 134 a 136 sobre 168 notas de referencia. También ofreció un fin para un evento de altura errónea ya presente en el motor.
+- **Reserva de 69 notas con inicios conocidos y perturbados, a partir de las mismas familias de muestras y con nuevos montajes:** acertó las 35 estimaciones que emitió; se abstuvo en 44 filas, incluidos diez eventos señuelo. Conservar el fin anterior en las abstenciones da 60 aciertos frente a 53. Es una prueba condicional al ataque disponible, no una prueba de transcripción libre ni de intérpretes nuevos.
+- **Caso de octava:** el evento incorrecto coincidía con el segundo armónico de la nota real. Un veto de subarmónicos bloqueó 6 de 6 falsos de octava sintéticos y conservó 6 de 6 notas altas sin interferencia; se abstuvo también en 6 mezclas con ambas octavas. No bloqueó el error de octava de la grabación. Un componente de octava grave débil no basta para decidir qué nota se tocó.
+
+Las dos evaluaciones se repitieron con resultados idénticos.
+
+**Decisión:** conservar el auxiliar como prueba privada. La baja cobertura y el evento incorrecto impiden ofrecer una actualización fiable. El maestro v2.77 no cambia.
