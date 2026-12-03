@@ -1155,3 +1155,11 @@ Basic Pitch detectó 15 reataques solo donde estaban presentes. Aunque redujo lo
 Ningún WAV perdió un acierto previamente identificado ni empeoró en las tres métricas. Se reprodujeron las salidas de los tres fragmentos que cambiaron. Es una corrección de inicio dentro de un motor externo experimental; no corrige por sí sola el final ni justifica sustituir v2.77.
 
 **FAIL, consenso para notas cortas.** Para evitar bajar globalmente la duración mínima, se probó aceptar una nota corta solo cuando un pico descartado de Basic Pitch coincidía con una nota corta de Dettato. No añadió notas en los dos bancos de grabaciones. En el banco electrónico emitió 22 eventos adicionales frente al mismo MIDI: un acierto más y 21 falsos más. La regla se descarta. Maestro y datos de aceptación intactos.
+
+### Estabilidad ante un cambio de encuadre del mismo WAV (2026-12-03, 17:44 CET)
+
+**PASS, diagnóstico reproducido; FAIL, no integrar el consenso.** En los mismos 22 WAV se añadió silencio inicial de 64, 128 o 11.025 muestras a 22,05 kHz. El resto de cada señal quedó idéntico. Al comparar solo se restó el retraso exacto, sin ajustar tiempos a las referencias. Dos señales completas y el cálculo de las métricas se repitieron con el mismo resultado.
+
+- En los seis fragmentos de electrónica, de 701 notas emitidas por Basic Pitch sin añadir silencio, **516** conservaron altura e inicio (±50 ms) en las tres variantes. **419** conservaron además el final (±80 ms). De los 151 aciertos frente al MIDI publicado, 134 fueron estables; también fueron estables 382 de los 550 eventos sin correspondencia. La estabilidad no sirve por sí sola para decidir qué nota es real.
+- Con el desplazamiento de medio segundo, se mantuvo el inicio de 102/138 eventos cerca de los límites nominales de ventana y de 478/563 lejos de ellos. La diferencia orienta el diagnóstico; no demuestra por sí sola que cruzar un límite cause el error.
+- Aceptar solo propuestas adicionales presentes en las tres variantes añadió 12 eventos al banco electrónico: **un acierto y once falsos más** frente al MIDI publicado. No mejoró la nota completa. Tampoco añadió reataques correctos en FM1-GM y produjo un falso más en los controles de ausencia. No se elige un desplazamiento según el resultado del banco ni se modifica v2.77.
