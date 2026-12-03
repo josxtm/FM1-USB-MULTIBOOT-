@@ -5,7 +5,7 @@ import re
 import time
 from pathlib import Path
 
-from device_smoke import APP, shell, rotate, find, tap, center, close_enough, hierarchy, screenshot, bounds_pattern, until
+from device_smoke import APP, shell, rotate, find, tap, center, close_enough, hierarchy, screenshot, bounds_pattern, until, reveal_feedback, tap_feedback
 from ui_evidence import app_nodes, matching_text, png_rows, single_png_preview, same_bounds
 from drag_geometry import safe_drag_delta
 from frame_stats import summarize_frames
@@ -47,7 +47,7 @@ def exercise_packet_and_capture(data, node):
 
     # Fresh historical note: the earlier smoke note has a different origin.
     tap('Feedback')
-    tap('Nueva nota')
+    tap_feedback('Nueva nota')
     find('Relaciones · FM1 histórico / node:analyzer')
     find('Guardado local')
     if png_rows(hierarchy()):
@@ -59,8 +59,8 @@ def exercise_packet_and_capture(data, node):
     shell('input', 'keyevent', 'KEYCODE_BACK')
     find('Guardado local')
     screenshot('09-feedback-before-capture')
-    tap('📷 Captura')
-    until('one PNG attachment and preview', lambda: single_png_preview(hierarchy()))
+    tap_feedback('📷 Captura')
+    reveal_feedback(lambda: single_png_preview(hierarchy()))
     screenshot('10-feedback-capture-preview')
     tap(description='Cerrar Feedback')
     # A true process restart, rather than only reopening the same UI.
@@ -73,16 +73,16 @@ def exercise_packet_and_capture(data, node):
     find('FM1 · Topología histórica')
     tap('Feedback')
     find(note, kind='android.widget.EditText')
-    until('PNG restored after restart', lambda: single_png_preview(hierarchy()))
+    reveal_feedback(lambda: single_png_preview(hierarchy()))
     screenshot('11-feedback-restored-capture')
-    tap('Quitar')
+    tap_feedback('Quitar')
 
     def attachment_removed():
         nodes = app_nodes(hierarchy())
         return (bool(matching_text(nodes, 'Nueva nota')) and not png_rows(nodes)
                 and not any('Vista previa de imagen' in n.get('content-desc','').splitlines() for n in nodes))
 
-    until('PNG removed from note', attachment_removed)
+    reveal_feedback(attachment_removed)
     tap(description='Cerrar Feedback')
     find(description=node)
     if not same_bounds(before, visible_nodes()):

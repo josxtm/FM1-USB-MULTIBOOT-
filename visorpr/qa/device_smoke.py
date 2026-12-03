@@ -43,25 +43,49 @@ def hierarchy():
     return list(ET.fromstring(shell("cat", path)).iter("node"))
 
 
-def find(label=None, *, description=None, kind=None):
-    def lookup():
-        for node in hierarchy():
-            if node.get("package") != APP:
-                continue
-            if label and label not in node.get("text", "").splitlines():
-                continue
-            if description and description not in node.get("content-desc", "").splitlines():
-                continue
-            if kind and node.get("class") != kind:
-                continue
-            match = bounds_pattern.fullmatch(node.get("bounds", ""))
-            if match:
-                x1, y1, x2, y2 = map(int, match.groups())
-                if x2 > x1 and y2 > y1:
-                    return x1, y1, x2, y2
-        return None
+def find_bounds(label=None, *, description=None, kind=None, resource_id=None):
+    for node in hierarchy():
+        if node.get("package") != APP:
+            continue
+        if label and label not in node.get("text", "").splitlines():
+            continue
+        if description and description not in node.get("content-desc", "").splitlines():
+            continue
+        if kind and kind != node.get("class"):
+            continue
+        if resource_id and resource_id != node.get("resource-id"):
+            continue
+        match = bounds_pattern.fullmatch(node.get("bounds", ""))
+        if match:
+            x1, y1, x2, y2 = map(int, match.groups())
+            if x2 > x1 and y2 > y1:
+                return x1, y1, x2, y2
+    return None
 
-    return until(label or description or kind, lookup)
+
+def find(label=None, **options):
+    return until(label or next(iter(options.values())), lambda: find_bounds(label, **options))
+
+
+def reveal_feedback(probe):
+    """Find a visible control by scrolling inside the dock body only."""
+    for direction in (1, -1):
+        for _ in range(5):
+            if found := probe():
+                return found
+            left, top, right, bottom = find(resource_id="visorpr_feedback_panel")
+            x = right - (right - left) // 8
+            upper = top + (bottom - top) // 2
+            lower = bottom - (bottom - top) // 12
+            start, end = (lower, upper) if direction == 1 else (upper, lower)
+            shell("input", "swipe", x, start, x, end, 450)
+    if found := probe():
+        return found
+    raise AssertionError("Feedback control did not appear after scrolling")
+
+
+def tap_feedback(label):
+    shell("input", "tap", *center(reveal_feedback(lambda: find_bounds(label))))
 
 
 def center(rect):
@@ -169,6 +193,11 @@ def run():
     result["passed"].append("portrait_drag")
     screenshot("01-map-portrait", expected_rotation=0)
     tap("Feedback")
+    tap("−")
+    find("Abrir")
+    tap("Abrir")
+    find(description="Cerrar Feedback")
+    result["passed"].append("feedback_collapse_and_reopen")
     field = "android.widget.EditText"
     tap(kind=field)
     top = until("visible portrait IME", ime_top)
@@ -220,7 +249,7 @@ def run():
     # Public feedback regression: no browser launch or network submission.
     # A foreign issue URL is rejected locally; closing review must preserve
     # the original note and must not create a verified receipt.
-    tap("Preparar incidencia pública")
+    tap_feedback("Preparar incidencia pública")
     find("Revisar incidencia pública")
     find("Número o enlace de una incidencia existente")
     tap(kind=field)
@@ -230,15 +259,15 @@ def run():
     find("Introduce un número o el enlace de Issues del repositorio FM1.")
     screenshot("05-public-feedback-rejected-reference")
     tap("Cerrar")
-    find(NOTE, kind=field)
+    reveal_feedback(lambda: find_bounds(NOTE, kind=field))
     find("Guardado local")
-    tap("Preparar incidencia pública")
+    tap_feedback("Preparar incidencia pública")
     find("Revisar incidencia pública")
     find("Número o enlace de una incidencia existente")
     assert not any("Recepción verificada en GitHub" in n.get("text", "").splitlines()
                    for n in hierarchy() if n.get("package") == APP), "Unexpected receipt"
     tap("Cerrar")
-    find(NOTE, kind=field)
+    reveal_feedback(lambda: find_bounds(NOTE, kind=field))
     result["passed"].append("public_feedback_invalid_reference_and_cancel")
 
     # The historical FM1 graph is included in the APK. No GitHub login or

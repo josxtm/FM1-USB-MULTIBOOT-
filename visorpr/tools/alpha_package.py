@@ -10,8 +10,8 @@ import subprocess
 import tempfile
 
 APP_ID = "com.josxtm.visorpr"
-VERSION = "0.3.0-alpha"
-CODE = 4
+VERSION = "0.4.0-alpha"
+CODE = 5
 STEM = f"VisorPR-v{VERSION}"
 UNSIGNED = STEM + "-unsigned.apk"
 

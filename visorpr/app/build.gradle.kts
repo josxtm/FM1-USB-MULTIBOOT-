@@ -12,8 +12,8 @@ android {
         minSdk = 26
         targetSdk = 35
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-        versionCode = 4
-        versionName = "0.3.0-alpha"
+        versionCode = 5
+        versionName = "0.4.0-alpha"
         // Only a valid CI revision is accepted for review provenance. A local
         // build without provenance must not invent a commit or queue a package.
         val sourceCommit = providers.environmentVariable("GITHUB_SHA").orNull.orEmpty()
