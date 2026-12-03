@@ -72,6 +72,11 @@ def main():
                         expect(page.locator("#draft-status")).to_contain_text("Borrador guardado")
                         assert store.read()["bpm"]==142
                         assert session.status()["bpm"]==130
+                        page.once("dialog",lambda dialog:dialog.accept())
+                        page.locator("#activate-draft").click()
+                        expect(page.locator("#draft-status")).to_contain_text("Perfil aplicado")
+                        assert session.status()["bpm"]==142
+                        assert not session.status()["running"]
                         page.locator('[data-tab="profiles"]').click()
                         page.locator("#profile-name").fill("Prueba")
                         page.locator("#save-profile").click()
