@@ -1329,3 +1329,24 @@ En los cuatro casos exploratorios de solapamiento en octava, Dettato emitió las
 
 - **[WaivOps EDM-TECH](https://doi.org/10.5281/zenodo.17584890), CC BY 4.0:** se verificaron los 11.270 JSON oficiales; contienen clases presentes, tempo y compás, no instantes de golpe ni Note Off. 48 tienen solo la clase kick y 8 solo la clase sub kick rumble. Sin audio examinado ni tiempos, queda **SKIPPED** para medir ataques.
 - **[Groove MIDI Dataset](https://magenta.withgoogle.com/datasets/groove), CC BY 4.0:** se verificaron el MIDI oficial y tres miembros WAV canónicos por extracción selectiva. De cinco golpes de bombo preseleccionados (tres intérpretes de batería electrónica, sin otro ataque MIDI en ±250 ms), tres superaron la comprobación de energía acústica en dos bandas cerca del golpe; dos requirieron abstención. Los tres pueden usarse como controles positivos de percusión para una futura adición causal a bajo grabado. Pueden contener colas de otros golpes. No representan mezclas comerciales ni sustituyen un banco de bajo y bombo con pistas separadas. Aún no se ejecutó ningún transcriptor sobre esos controles.
+
+
+### Interferencia causal de un bombo grabado sobre el bajo
+
+Tres pistas de bajo de [mshoxxDB](https://doi.org/10.5281/zenodo.19599752) y tres controles de golpe de [Groove MIDI Dataset](https://magenta.withgoogle.com/datasets/groove) se combinaron en tres celdas, fijadas antes de consultar la salida de los motores. Se compararon cuatro WAV mono de 7,2 s: bajo solo, percusión sola, suma digital alineada por MIDI y suma con el golpe 120 ms después. La percusión se escaló a +6 dB RMS comparando los primeros 150 ms de cada evento respecto al bajo; ganancia común final, sin recorte. Son mezclas controladas de fuentes grabadas, no canciones comerciales ni una prueba del balance habitual.
+
+| Motor | Bajo solo | Percusión sola | Suma alineada | Golpe 120 ms después | Salidas tonales en percusión sola |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| v2.77 original | 0/3 | 0/3 | 0/3 | Excepción | 7 |
+| Dettato | 3/3 | 0/3 | 2/3 | 1/3 | 2 |
+| Basic Pitch Python | 2/3 | 0/3 | 2/3 | 2/3 | 2 |
+
+La tabla mide coincidencias de altura de bajo corroborada cerca del inicio **nominal** (±50 ms). No mide F1, final audible ni precisión poblacional de rol. En la suma alineada, Basic Pitch y Dettato conservaron los mismos dos testigos. En la suma retrasada, los dos de Basic Pitch fueron distintos del único de Dettato: los resultados se complementan en estos tres positivos, **pero no hay una regla validada para aceptar esa unión**. Dettato etiquetó como sintetizador lead todas las coincidencias de bajo en las tres condiciones; en percusión sola marcó los tres golpes cercanos como clase 36, y dos de tres en cada suma. Los fragmentos de percusión pueden contener colas de otros golpes; no deben considerarse una anotación negativa exhaustiva de todas las salidas.
+
+El observador acústico, sin usar transcripción y con intervalos conocidos, corroboró 3/3 en bajo solo, 2/3 en la suma alineada y 1/3 con retraso, con abstenciones y sin alterar alturas. En Linux x86, Dettato tardó 46,22–48,31 s por 7,2 s, con pico de 1.608 MiB; Basic Pitch 0,10–0,27 s y 267 MiB; v2.77 4,74–5,86 s y 408 MiB, incluida la entrada fallida. Recuento reproducido exactamente a partir de las salidas. Huella: `f33476c3a0e49b6b517ae28b28e38b869a605f5333f7ca755b9e0fd71a4ded91`.
+
+**STAB-277-EMPTY-MASK: tercera configuración reproducida.** La suma con golpe retrasado provocó la misma excepción de conjunto vacío en `harmonic275.resolve`. En las copias de QA, la corrección conservó las tres salidas que ya funcionaban y produjo 39 eventos en la cuarta; en WAV→CSV, el original devolvió error con solo la cabecera y la copia validada devolvió 39 filas. Ninguna de esas 39 filas coincidió con los tres testigos de altura cerca del inicio: la corrección es de estabilidad, no de transcripción. Se conserva aparte de las 135 inferencias históricas y no se modifica el maestro.
+
+### PR #119: pérdidas y duplicados reproducidos en límites de bloques fraccionarios
+
+En el head `6a153f6`, [el CI ligero pasó 29 pruebas](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47220296491/job/144660452910). El informe de Codex verifica la ejecución de ambos motores y declara pendiente la paridad musical de la ruta por bloques. En una revisión independiente del archivo de ese mismo head, un oráculo determinista colocó eventos exactamente en los límites de los núcleos y a una muestra de distancia. Entre 20 configuraciones, hubo 19 omisiones y 15 duplicados, todos exactamente en el límite y con duraciones fraccionarias. Las cuatro tasas de muestreo con los parámetros por defecto 20/2 s pasaron este control específico; eso no demuestra paridad con música. No se modificó, comentó ni fusionó la PR.
