@@ -1,5 +1,5 @@
 # FM1 LINK !!
-Unreleased — primera revisión de desarrollo, 2026-12-03 UTC.
+Unreleased — segunda revisión de desarrollo, identificación USB y recuperación de rutas.
 
 Router MIDI autónomo para Raspberry Pi Zero W original (ARMv6, 512 MB), dos M-VAVE FM-1 y Arturia MiniLab 3. No modifica firmware, bootloader ni hardware. Audio independiente del MIDI.
 
@@ -15,7 +15,7 @@ python3 -m unittest discover -s tests -v
 ```
 Copiar routes.example.json a routes.json y sustituir todos los endpoints por los observados en aconnect. Comprobar manualmente los puertos de entrada/salida y que no exista ningún retorno MIDI. Los identificadores ALSA son temporales; no reutilizar tras desconexión. apply verifica capacidades y añade rutas explícitas; no elimina rutas existentes. No ejecutar como root salvo necesidad justificada. No se instala servicio automático todavía.
 ## Arquitectura
-MiniLab -> ALSA -> FM-1 A/B; opcionalmente reloj A -> B (solo con firmware y filtro comprobados). No habilitar esa ruta sin filtrar si también transporta notas. La primera revisión solo configura rutas completas; filtrado, identificación persistente, motor de reloj C/ALSA y web serán etapas separadas. Un único reloj maestro; prohibidos bucles. Sin audio USB ni flasheo.
+MiniLab -> ALSA -> FM-1 A/B; opcionalmente reloj A -> B (solo con firmware y filtro comprobados). No habilitar esa ruta sin filtrar si también transporta notas. El supervisor USB configura fanout unidireccional del MiniLab a los dos FM-1; filtrado, motor de reloj C/ALSA y web serán etapas separadas. Un único reloj maestro; prohibidos bucles. Sin audio USB ni flasheo.
 ## Guion y aceptación
 1. Prototipo de inventario y rutas explícitas, pruebas de fixtures.
 2. Identidad por topología USB/serial, hotplug y reconciliación; no asumir que dos FM-1 iguales tienen serial distinto.
@@ -30,12 +30,25 @@ MiniLab -> ALSA -> FM-1 A/B; opcionalmente reloj A -> B (solo con firmware y fil
 - https://www.alsa-project.org/alsa-doc/alsa-lib/seq.html — API ALSA.
 No se incorpora código de terceros en esta revisión; verificar SHA, licencia y dependencias antes de reutilizar.
 ## Cambios / historial
-2026-12-03: rama inicial; inventario y validación de rutas unidireccionales explícitas. CI #1: PASS, 8/8 pruebas unitarias con fixtures/mocks, validación de JSON y compileall. Checkout b42f134f09d4bc2c26e010544b4f446920c33785; [run 47206987568](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47206987568), job 144613774057; 2026-12-03 21:28 UTC. ARMv6 y hardware físico: SKIPPED (sin acceso). [PR de inventario #120](https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/120) abierta, no integrada. No hay release, imagen SD ni validación física.
+2026-12-03: rama inicial; inventario y validación de rutas unidireccionales explícitas. CI #1: PASS, 8/8 pruebas unitarias con fixtures/mocks, validación de JSON y compileall. Checkout b42f134f09d4bc2c26e010544b4f446920c33785; [run 47206987568](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47206987568), job 144613774057; 2026-12-03 21:28 UTC. ARMv6 y hardware físico: SKIPPED (sin acceso). [PR de inventario #120](https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/120) fusionada en main, commit 6bb3bbc64a978c88a179eba3f5f0157e1745a383. No hay release, imagen SD ni validación física.
 ## Incidencias conocidas
-- Identidad ALSA cambia al reconectar: no hay persistencia ni hotplug.
+- Identidad ALSA cambia al reconectar: supervisor experimental por topología USB disponible; pruebas físicas pendientes.
 - Las conexiones externas pueden formar bucles: aplicar solo con topología controlada, revisar aconnect -l; el prototipo comprueba ciclos en el conjunto solicitado, no en conexiones externas.
 - Si falla una conexión, pueden quedar las anteriores activas; inspeccionar aconnect -l y desconectar manualmente con aconnect -d origen destino.
 - Compatibilidad Clock/CC/USB y temporización de cada firmware: no acreditadas físicamente.
 - El prototipo no filtra eventos ni asegura ejecución en tiempo real.
 ## Mantenimiento y seguridad
 Aplicar [FM1 DOCUMENTATION STANDARD v1.0](../FM1-DOCUMENTATION-STANDARD.md), AGENTS.md y CONTRACT v2. No publicar secretos, imágenes privadas ni pruebas ficticias. Mantener historial, referencias, pruebas PASS/FAIL/SKIPPED y compartir únicamente hallazgos nuevos validados mediante PR documental. Sin AUTO-RESOLVED ni automatización nueva autorizada. Mantener rama de producto fuera de main; registro central por PR documental separada.
+
+## Identificación y reconexión USB — revisión 2
+En una instalación dedicada, sin otros programas MIDI activos:
+1. Conectar los instrumentos en posiciones fijas del hub alimentado. Identificar uno por uno mediante `python3 usb_router.py scan`; guardar slot, vid, pid y nombre exacto de puerto lógico. Seleccionar el puerto musical del MiniLab, no el DAW.
+2. Copiar `bindings.example.json` a `bindings.json` y sustituir TODOS los datos de ejemplo (son ficticios, no VID/PID comprobados). No compartir bindings privados.
+3. `python3 usb_router.py plan bindings.json` muestra los roles y conexiones pendientes sin escribir en ALSA.
+4. `python3 usb_router.py apply bindings.json` crea solo las conexiones ausentes. `python3 usb_router.py watch bindings.json` repite cada dos segundos; detener con Ctrl+C. Tras detener, las suscripciones del kernel pueden persistir; comprobar `aconnect -l` y desconectar selectivamente con `aconnect -d origen destino`. Nunca utilizar aconnect -x.
+La identificación sigue la posición física, VID/PID y puerto lógico, no el instrumento individual si se intercambian dos equipos idénticos. No mover el hub ni sus cables; si cambia la enumeración USB o el firmware, revisar bindings. Rechaza duplicados, coincidencias ambiguas, conexiones ajenas en los slots gestionados y direcciones inválidas. Relee la topología y devnum antes de escribir; no elimina totalmente la carrera entre consulta y conexión. No modifica ni retira rutas de terceros; si aparece una ruta inesperada se detiene la creación, no se garantiza que desaparezca una conexión existente. Sin persistencia automática de notas ni recuperación de notas sostenidas: pulsar Stop/Panic del firmware si corresponde. No usar simultáneamente router.py apply y watch. Aún no se instala como servicio.
+Fuentes: https://manpages.debian.org/testing/alsa-utils/aconnect.1.en.html (fanout ALSA); https://github.com/torvalds/linux/blob/master/Documentation/ABI/testing/sysfs-bus-usb (identificación sysfs). Las pruebas usan salidas simuladas y un árbol sysfs temporal; falta verificar el formato de aconnect, tiempos y enumeración en ARMv6.
+### Evidencia de revisión 2
+- PR #120: fusionada, solo inventario.
+- 13 pruebas nuevas de identificación, parser, reconexión, idempotencia, conflicto y carrera; CI pendiente de consulta. No hay medición física.
+- Siguiente: validar parser ALSA real y desarrollar filtro por canal/clase y motor de reloj; mantener un único maestro.
