@@ -6,3 +6,10 @@
 - SKIPPED: motores y maestro privado, mir_eval, WAV, bancos, CPU/RAM, offline en dispositivos, CI y certificación. No disponibles o aún no implementados.
 - Regresiones musicales: desconocidas; no se ha ejecutado el motor original. Ninguna mejora se aprueba con este resultado.
 - Siguiente: comparar por caso con referencias acústicas validadas y banco reservado separado.
+
+## Fase 2 — 2026-12-03 UTC
+
+- PASS local: 15 pruebas sintéticas con Python 3.12 y mir_eval 0.8.2, jsonschema 4.23.0; incluye contraste independiente limitado a un caso, esquema y puerta por caso.
+- PASS simulado: conversión de resultados de Dettato con objeto falso; no equivale a inferencia.
+- SKIPPED: inferencia real de todos los motores, benchmark musical, pruebas de hardware y no regresión musical; faltan dependencias/modelos y maestro. Prueba real de CI pendiente de ejecución en GitHub.
+- Hallazgo Dot: el consenso anterior empeoró nota completa y perdió ataques correctos en mshoxxDB; no se acepta para integración.

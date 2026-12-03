@@ -3,3 +3,13 @@
 2026-12-03 UTC. Base Dot f2848d8: la recuperación aditiva falló no regresión; el fin audible y Note Off son referencias diferentes. El HTML privado no contiene el motor v2.77. El maestro privado no está disponible: no se ha verificado su SHA ni modificado. No hay resultados de motores nuevos. No se autoriza una versión maestra.
 
 `hybrid.py` define eventos con campos desconocidos, cargador JSON normalizado, consenso experimental y métricas de emparejamiento máximo por altura e inicio, opcionalmente final. Pruebas: `python -m unittest discover -s fm1-music-analizer/hybrid/tests -v` desde raíz. Python estándar, sin instalaciones ni red. El consenso es codicioso y depende del orden de anclaje; no se ha validado en música. El evaluador no implementa mir_eval, métricas instrumentales ni evaluación de recursos. Alternativas de Dot: external-intelligence-v1.0.md.
+
+## Fase 2 — 2026-12-03 UTC
+
+Base documental sincronizada d0bbd0d. Dot encontró regresión de nota completa y pérdida de ataques en el consenso anterior, y falsos al añadir propuestas estables. Ninguna regla de consenso está aprobada para integrar en el maestro.
+
+Se exige identidad de familia, modelo y revisión, y se abstiene ante eventos de una misma familia o modelo, cadenas ambiguas y posibles reataques. El coordinador conserva las entradas. Detecta discrepancias de octava sin decidir cuál es correcta. Cuando los tiempos difieren, exige evidencia espectral declarada y confianza comparable con identificador de calibración; esos campos son suministrados por quien ejecuta, no verificados acústicamente aquí. No se deduce independencia de modelos por sus nombres: el proveedor debe asignar familias correctas.
+
+Adaptadores `adapters.py`: Basic Pitch Python requiere modelo ONNX local y paquete; Dettato requiere instancia ya inicializada. Sin pesos ni dependencias locales de motores, inferencia real SKIPPED. TS/WASM, FM1, YourMT3+, MR-MT3, Demucs y ZFTurbo están BLOCKED explícitamente: no son adaptadores funcionales todavía. Los separadores deben entregar pistas de audio, no notas. Revisar licencias y versiones antes de instalar pesos. El workflow ligero solo instala mir_eval y jsonschema; no descarga modelos ni datos protegidos.
+
+`V278-INTEGRATION.md` describe requisitos de transferencia. La puerta de regresión por caso es una condición necesaria, no certificación. No se han ejecutado ensayos de audio ni validado precisión, regresión musical, perfiles de dispositivo o uso offline con motores.

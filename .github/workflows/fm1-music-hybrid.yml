@@ -1,0 +1,22 @@
+name: FM1 Music Hybrid QA
+on:
+  push:
+    branches: [feat/fm1-music-analizer-hybrid-engine]
+    paths: ['fm1-music-analizer/hybrid/**', '.github/workflows/fm1-music-hybrid.yml']
+  pull_request:
+    paths: ['fm1-music-analizer/hybrid/**', '.github/workflows/fm1-music-hybrid.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lightweight:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install mir_eval==0.8.2 jsonschema==4.23.0
+      - run: python -m unittest discover -s fm1-music-analizer/hybrid/tests -v
+        env:
+          FM1_REQUIRE_QA_DEPS: "1"
