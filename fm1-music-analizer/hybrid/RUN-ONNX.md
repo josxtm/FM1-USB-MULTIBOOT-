@@ -18,11 +18,14 @@ La ruta actual ejecuta únicamente Basic Pitch ONNX. Dettato necesita dependenci
 
 ## Dettato CPU y comparación conservadora
 
-En un entorno separado se instaló `torch==2.6.0` desde el índice CPU oficial de PyTorch y `dettato==2.0.1`, NumPy 1.26.4. Las cuatro tarjetas oficiales declaran Apache-2.0; revisar también restricciones de fuentes de entrenamiento antes de distribuir. `fetch_dettato.py` descarga cuatro revisiones fijadas y verifica SHA-256 de cada archivo contra `DETTATO-MANIFEST.json`. No se incluyen pesos ni audio en el repositorio.
+En Linux x86-64/Python 3.12 se instaló en un entorno separado `torch==2.6.0+cpu` desde el índice oficial de PyTorch y las versiones fijadas en `requirements-dettato-lock.txt`. Las cuatro tarjetas oficiales declaran Apache-2.0; revisar también restricciones de fuentes de entrenamiento antes de distribuir. `fetch_dettato.py` descarga cuatro revisiones fijadas y verifica SHA-256 de cada archivo contra `DETTATO-MANIFEST.json`. No se incluyen pesos ni audio en el repositorio.
 
 ```sh
+python3.12 -m venv /tmp/fm1-dettato
+/tmp/fm1-dettato/bin/pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+/tmp/fm1-dettato/bin/pip install -r fm1-music-analizer/hybrid/requirements-dettato-lock.txt
 python fm1-music-analizer/hybrid/fetch_dettato.py /ruta/nueva/pesos
-python fm1-music-analizer/hybrid/pipeline.py entrada.wav --engine dettato --model /ruta/nueva/pesos/manifest.json --sha256 0aaffa4a736ec77bd4085903f7fa08aad3db5b5109b84266623bcee888fd9e52 --out dettato.zip
+/tmp/fm1-dettato/bin/python fm1-music-analizer/hybrid/pipeline.py entrada.wav --engine dettato --model /ruta/nueva/pesos/manifest.json --sha256 0aaffa4a736ec77bd4085903f7fa08aad3db5b5109b84266623bcee888fd9e52 --out dettato.zip
 python fm1-music-analizer/hybrid/combine.py basic-pitch.zip dettato.zip --out combinado.zip
 ```
 
