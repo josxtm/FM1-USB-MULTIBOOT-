@@ -74,7 +74,7 @@ class Session:
             self.clock.start(now)
             self.emit(self.engine.receive("internal",(0xFA,)))
 
-    def receive(self,role,message,now):
+    def receive(self,role,message,now,forward=True):
         if not self.started or self.closed:
             raise RuntimeError("session inactive")
         if role==self.engine.master and tuple(message) in ((0xF8,),(0xFA,),(0xFB,)):
@@ -97,7 +97,8 @@ class Session:
             # Never include arbitrary SysEx or device-private payload in monitor.
             if message[0]<0xF0 or message[0] in (0xFA,0xFB,0xFC):
                 self.record('in',role,tuple(message[:3]))
-        self.emit(events)
+        if forward:
+            self.emit(events)
 
     def tick(self,now):
         if not self.started or self.closed:
