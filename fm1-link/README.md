@@ -1,5 +1,5 @@
 # FM1 LINK !!
-Unreleased — revisión 6: primera GUI web y telemetría MIDI.
+Unreleased — revisión 7: editor de rutas, biblioteca y borradores validados.
 
 Router MIDI autónomo para Raspberry Pi Zero W original (ARMv6, 512 MB), dos M-VAVE FM-1 y Arturia MiniLab 3. No modifica firmware, bootloader ni hardware. Audio independiente del MIDI.
 
@@ -115,3 +115,17 @@ Abrir http://127.0.0.1:8080 en el equipo local o mediante túnel SSH a loopback.
 
 ### Evidencia y seguimiento
 CI #33 PASS 86/86 (15 nuevas respecto a 71), [run 47228014948](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47228014948), job 144687343573, checkout 688f8f6316cc812a6a7449013a67c2cdf87d3ec3, 2026-12-03 23:30 UTC. HTTP real loopback contra backend simulado; autenticación, Host/Origin, errores, recursos, límites y telemetría verificados; sintaxis JS y Python PASS. Renderizado y eventos de navegador, Android/iPad, ARMv6, ALSA real y Wi-Fi: SKIPPED (sin ensayo en este ciclo). No hay release ni imagen SD. Siguiente: pruebas de navegador y ajuste táctil, reconexión filtrada, editor de perfiles con rearme controlado y preparación de AP.
+
+## Revisión 7 — editor de conexiones y biblioteca de perfiles
+- Matriz activa de solo lectura y editor independiente: maestro, BPM, hasta 32 rutas MiniLab -> FM-1, canales 1–16, tipos MIDI, CC permitidos. Validación de Note On/Off conjuntamente, colisiones de canales, CC 0–119, tipos duplicados y límite de 16 KiB. No cambia la sesión al editar.
+- Biblioteca de hasta 40 perfiles con nombre en almacenamiento local del navegador (no sincronizado entre dispositivos); importación/exportación JSON, copia de configuración activa cuando BPM conocido, confirmación de sustitución/borrado. Los presets anteriores solo cambian BPM; no equivalen a mapas de firmware.
+- Borrador persistente opcional en Zero W: crear directorio privado y ejecutar gateway con `--draft-dir "$HOME/.fm1-link-drafts"`. El endpoint autenticado GET/POST /api/draft solo consulta/escribe profile.pending.json con validación y sustitución atómica; no invoca el puente MIDI ni toca profile.json.
+```sh
+mkdir -m 700 "$HOME/.fm1-link-drafts"
+python3 web_gateway.py "$XDG_RUNTIME_DIR/fm1-link" "$HOME/.fm1-link-token" --draft-dir "$HOME/.fm1-link-drafts"
+```
+Si el directorio existe, comprobar propietario y permisos 0700. Para ensayar un borrador: detener reproducción desde el maestro y soltar teclas/pedal, detener el bridge previo (systemctl --user stop fm1-link si se usa esa unidad), comprobar que no haya rutas directas ni sesión activa; realizar preflight `python3 alsa_bridge.py bindings.json "$HOME/.fm1-link-drafts/profile.pending.json"`. Solo si es correcto, arrancar manualmente con ese archivo, --run y --control-dir "$XDG_RUNTIME_DIR/fm1-link". No usar --autostart. No reemplazar profile.json sin copia y validación. Para maestro externo el bridge seguirá sus mensajes; detener el maestro antes de arrancar. La activación desde GUI/rearme automatizado y recuperación de notas se mantienen pendientes.
+- Ajustes táctiles en CSS y compatibilidad JS (AbortController con timeout explícito, clonación JSON y comprobación de propiedades compatible). No se declara certificación Safari ni Android físico.
+### Evidencia
+CI #40 PASS 98/98 (12 nuevas), [run 47228854248](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47228854248), job 144690254006, checkout 0a603d6a7caa89a82c965a57c00c76883b3e4122. Pruebas de almacenamiento, autenticación, entradas inválidas, permisos, enlaces simbólicos y aislamiento de configuración activa; Node syntax PASS.
+CI #42 FAIL infraestructura de navegador, [run 47228951645](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47228951645), checkout 5313034d1176c507de44213283e43dd0adeae23e; fixtures PASS, instalación Playwright FAIL (Ubuntu 26.04 no soportado por versión 1.51), smoke test SKIPPED. Corrección: runner browser fijado a ubuntu-24.04 en 7a73c5e6c0d168a17d9598bca0d33c67ed0e09c3, sin desactivar pruebas. Consultar nueva ejecución antes de declarar navegador PASS. ARMv6, ALSA real, AP, latencia, iPad/Android físico: SKIPPED.
