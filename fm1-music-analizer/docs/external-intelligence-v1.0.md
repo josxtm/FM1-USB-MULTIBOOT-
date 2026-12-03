@@ -991,3 +991,27 @@ Se dejó idéntica la pista de percusión de cada par. Las variantes añadieron 
 Dettato asignó correctamente una categoría amplia de bajo eléctrico a los seis ataques del desarrollo. La v2.77 no emitió esas alturas graves. En reserva se analizaron los cuatro negativos; dos de los pares asignados no tenían un ataque de bajo corroborable en el intervalo prefijado y no se puntuaron como positivos. La regla aditiva no quita eventos que ya emitía la v2.77. En las dos pérdidas de reserva en que Basic Pitch sí proponía la nota, la regla volvía a admitirla al sustraer la pista exacta del bombo conocida por el evaluador. Eso aísla un efecto de enmascaramiento, pero esa pista no está disponible en una mezcla del usuario y no es una solución de producto.
 
 **FAIL de integración.** La misma regla rápida, sin reajustar, aumenta los aciertos de ataque de 37 a 69 en 109 notas de la reserva FM anterior, pero añade dos falsos de ataque y pasa de 16/81/93 a 18/113/91 en nota completa respecto al Note Off (TP/FP/FN). En mshoxxDB conserva el MIDI original: los aciertos de ataque pasan de 158 a 164 y los eventos sin correspondencia MIDI, de 708 a 782. Por separado, recupera 32 de 37 ataques graves corroborados acústicamente. No se toman los eventos sin correspondencia MIDI como falsos acústicos confirmados. No hay candidata aprobada ni cambios en la v2.77.
+
+## Instrumento, final audible y decisión de integración
+
+**Altura correcta no equivale a función musical correcta.** En los 37 ataques de bajo corroborados de una misma pieza de mshoxxDB, Dettato acierta altura e inicio en 37 y asigna los 37 a *synth lead* en vez de al rol de bajo aportado por la pista. En dos reejecuciones con la pista de bajo original aislada (30 s cada una), vuelve a dar 37 aciertos de altura e inicio y la misma categoría en los 37. Por tanto, en este caso la mezcla no es la causa necesaria de la discrepancia. YourMT3+ acierta altura e inicio en 17 y también el rol amplio de bajo en 15. Basic Pitch no aporta etiquetas de instrumento. Las seis pruebas de bajo eléctrico grabado sí dieron la categoría correcta con Dettato; no se extrapola entre timbres. El rol de una pista no identifica el preset empleado. Las 27 anclas YM2413 bajo MIDI 45 de la preprueba proceden de selecciones de timbre de tipo guitarra, otro motivo para no etiquetar por altura sola.
+
+**Final audible medido por separado.** En las 109 notas FM controladas, la v2.77 da 7/90/102 contra final audible (TP/FP/FN). La regla rápida, con o sin estimación armónica derivada de una [separación por medianas](https://www.dafx.de/paper-archive/details.php?id=DsmIVcydPX66AuaqEmKyTQ), da 23/108/86. Hay más aciertos y también 18 falsos adicionales en esta métrica. Contra MIDI Note Off da 18/113/91, comparado con 16/81/93 de v2.77. En la prueba electrónica, la corrección armónica deja igual la recuperación acústica de 32/37 y agrega seis eventos sin correspondencia MIDI respecto a la regla rápida anterior. No supera la prueba de no regresión. El control reproducible de aceptación comprueba el SHA del maestro, conserva cada caso y denominador, y no permite aprobar por mejora agregada, evidencia incompleta o resultados diagnósticos. **No se publica una candidata.**
+
+Como fuente adicional, se verificaron los metadatos de [WaivOps EDM-TECH](https://zenodo.org/records/17584890), CC BY 4.0: 11.270 inventarios de sonidos por bucle, 258 que incluyen la etiqueta de sintetizador de acordes y ningún campo con marcas temporales por nota o golpe. No se descargó el audio de 12,1 GB ni se admite como banco de transcripción alineado. El inventario por bucle no certifica por sí solo negativos acústicos.
+
+## Equivalencia de timbre FM bajo ecualización: reserva sintética
+
+Se contrastó un estimador de modulación de fase estacionaria de dos operadores, con altura de portadora conocida. Usa las parejas de bandas laterales para estimar la influencia de una ecualización suave antes de aproximar relación e índice de modulación, a partir de las magnitudes de Bessel descritas por [Chowning](https://aes.org/publications/elibrary/elibrary-page/?id=1954). El protocolo y los 84 WAV de reserva quedaron fijados antes de mirar resultados. Se cambió el generador respecto al ensayo de desarrollo y se variaron notas, fases, índices y filtros. Acierto exige relación exacta e índice dentro de 0,04 radianes; no identificar un caso cuenta como abstención.
+
+| Condición, 12 por fila | Estimador anterior: aciertos | Estimador nuevo: aciertos |
+|---|---:|---:|
+| Sin filtro | 12 | 12 |
+| Pasa-altos variado | 1 | 10 |
+| Pasa-bajos variado | 2 | 6 |
+| Banda de ecualización destacada o atenuada | 0 | 1 |
+| Ecualización combinada | 0 | 6 |
+| Nota superpuesta | 0 | 0 |
+| Relación no entera fuera del modelo | 0 | 0 |
+
+**PASS en el protocolo sintético acotado:** 35 aciertos, 49 abstenciones, ninguna estimación errónea (antes: 15 aciertos, 68 abstenciones, 1 errónea). Se repitió la ejecución y se obtuvo el mismo resultado. Sigue siendo una equivalencia de sonido en señales controladas, no una recuperación del preset o topología reales del FM-1 ni una garantía en una mezcla musical. Solo investigación offline, sin integración y sin cambios al maestro.
