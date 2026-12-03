@@ -1,0 +1,91 @@
+# Contratos científicos transferibles: FMP2 y BP-ONSET-OWNER
+
+**Revisión 1.0, 4 de diciembre de 2026.** Alcance: especificaciones de interoperabilidad y vectores artificiales, no autorización de integración o lanzamiento. [Estado y evidencias](DOT-TO-CODEX-HANDOFF.md). Los bancos, perfiles privados, pesos, implementaciones propias y ZIP maestro quedan fuera del repositorio. Estos vectores son datos matemáticos creados para la prueba, sin audio o perfiles de terceros.
+
+## FMP2/2 · PASS de lectura y conformance; integración SKIPPED
+
+- **Contenedor:** cuatro bytes ASCII `FMP2` (46 4D 50 32 en hexadecimal); el identificador es también la versión. No hay un campo de versión adicional ni metadatos de instrumento MIDI. Sigue **un solo flujo zlib RFC 1950**, no gzip, ni DEFLATE sin envoltura. El escritor ensayado usa nivel 9, pero no se exige reproducir los bytes comprimidos al volver a codificar un perfil. Límite de admisión: 6 a 16.384 bytes de archivo, **11.672 bytes exactos** de salida. Límite de salida durante la descompresión: un byte por encima basta para detectar y rechazar. Comprobar fin de flujo, Adler-32 propio del zlib y ausencia de bytes posteriores. Para identidad externa, verificar SHA-256 del archivo completo; no hay firma dentro de FMP2.
+- **Cuerpo:** seis matrices, en orden `48.sustain, 48.release190, 48.release720, 60.sustain, 60.release190, 60.release720`. Las alturas son MIDI; los números de release se refieren a puertas de entrenamiento de 190 y 720 ms, no a duración de la cola. Filas 200/82/82/200/82/82. Cada matriz empieza con escala `float32 IEEE 754 little-endian` finita y estrictamente positiva, seguida de `uint8` diferenciales, orden fila primero, 16 columnas de armónicos del 1 al 16. La rejilla es de 10 ms; el perfil principal representa 0 a 1,99 s con ataque de referencia en 0,100 s, y cada cola tiene tiempo relativo al final de la puerta, 0 a 0,81 s. La cola usa factores relativos por armónico, no amplitudes absolutas.
+- **Codificación:** por matriz, escala = máximo de sus magnitudes o 1e-12, lo que sea mayor, almacenada como float32. Bajo −72 dB relativos, código 0; si no, redondear al entero más cercano, empates al par, `1 + 254 * (dB+72)/72` limitado a 1…255. En cada armónico, empezar en 0 y guardar `(q_actual−q_previa) mod 256`. Al leer, reconstruir `q = (q_previa+d) mod 256`; 0 → 0; en otro caso `escala × 10^((-72+(q−1)×72/254)/20)`. Reiniciar acumuladores en cada matriz. Desconocer versión, longitud, checksum o escala implica error sin resultado parcial. El contrato de admisión estricto se verificó aparte del lector histórico; no se presume que todos los lectores anteriores rechacen cada variante no canónica.
+- **Compatibilidad:** lector y reproductor histórico interpretan 16 kHz, segundos de longitud 2 y zona operativa de la interfaz MIDI 40…68 / puerta 190…910 ms; fuera de los anclajes 48…60 y 190…720 el prototipo limita interpolaciones, no garantiza fidelidad. El reproductor suma senos armónicos con amplitud interpolada, recorta parciales por encima de 0,43 de la frecuencia de muestreo y aplica margen anticlipping. Una nota reconstruida no identifica un instrumento, firmware, fase o preset. No confundir FMP2 con FMP1 ni una salida WAV con el perfil.
+- **Verificación y dependencias:** codificador Python/NumPy/zlib, código privado SHA-256 `7dd7000153053e6d422ff9975e362a0ef0575b98f771eaf70dbfc850de1a570f`; lector de cuerpo JavaScript `132134621bc8d82cd0107d9119518d768dbb212acbcc3d771eaf006c52b48192`; reproductor HTML offline v3, JS `2d4cc6326ec960436cf872cc58c1342f8fe620900d0c13789050b54fab217fd9`, con descompresión local Web Streams. Son implementaciones privadas propias, no se conceden ni presuponen licencias públicas sobre su código. Esta especificación permite implementar un lector independiente. El núcleo MSFA de las pruebas de dinámica es [Apache 2.0](https://github.com/google/music-synthesizer-for-android/blob/f67d41d313b7dc85f6fb99e79e515cc9d208cfff/COPYING); no es una dependencia del formato ni un preset redistribuido. 
+- **Vectores de salida (índices desde cero):** mínimo: todo cero; normal: en la fila 10 de todas las matrices los dos primeros valores son `1, 0,015848931924611134`, y son cero en filas 9 y 40; complejo: matriz 2, fila 3, armónico de índice 4 → `0,48774067657986764`. En el vector de acumulación modular `base_valid`, primer par de la primera matriz en filas 0–4: `[1, 0,000251188643151]`, `[0,000251188643151, 0,015848931924611]`, `[0,967891713376021,0]`, `[0,1]`, `[0,0]`. Python y el lector de cuerpo JS anterior coinciden en todas las entradas válidas, tolerancia absoluta 1e-10. Las mutaciones se describen abajo. No se modificó el reproductor.
+
+## FMP2-VELOCITY-GAIN · PASS acotado; integración SKIPPED
+
+**Entradas/salidas:** perfil de nivel a velocidad 100, una velocidad MIDI explícita y curva de ganancia de la misma voz, renderer y cadena. Sin binario propio ni modificación de FMP2. Interpolar linealmente los dB respecto de `ln(velocidad)`; convertir a amplitud con `10^(dB/20)`. Devolver solo ese factor, sin alterar la forma, fase, ataque o cola. Para la equivalencia de FM1-GM emulado:
+
+| Velocidad | Ganancia (dB) |
+| ---: | ---: |
+| 24 | −18,29468123014464 |
+| 48 | −9,940157154807064 |
+| 72 | −4,587497004882004 |
+| 100 | 0 |
+| 116 | +2,5648148109159408 |
+| 127 | +4,1321997537930475 |
+
+**Activación:** cadena conocida, anclajes aislados, sin recorte y residuo RMS relativo ≤0,015 tras escalar óptimamente cada velocidad frente a la forma de v100 en sustain. Abstenerse fuera de 24…127, sin velocidad explícita, con compresión o con cambio de armónicos; no trasladar la tabla a otra cadena. Controles: v48 → 0,318413991019282; v100 → 1; v116 → 1,34350949645833; v23 → fuera de rango, no extrapolar. En 180 notas emuladas de reserva, mediana 1,777 → 0,025 dB frente a ganancia lineal; cuatro controles de modulación no escalar rechazados. Dependencias de evaluación: Python/NumPy/SciPy y [FM1-GM](https://github.com/jartificer/fm1-gm) en host de prueba; no redistribuye código o datos de firmware. Este resultado no mide timbre por nota en el secuenciador ni hardware.
+
+## FMP2-VELOCITY-SHAPE / FVS1 · PASS emulado; integración SKIPPED
+
+**Bloque de exactamente 285 bytes, sin compresión.** Desplazamiento 0–3: ASCII `FVS1`; 4: bandera 0 (leer pero no aplicar) o 1 (aplicable si pasan las demás puertas); 5–244: 240 `int8` de cambio de forma, −127…127 y −128 reservado; 245–284: 20 `int16 little-endian` de logaritmo de razón escalar. Orden de ambas tablas: altura [48,60], velocidad [25,50,80,104,124], tramo [56–116 ms,172–252 ms] relativo al ataque; en forma hay además 12 armónicos, primero el fundamental. Logaritmos naturales, pasos respectivos `4/127` y `1/2048`. No incluye identidad, perfil base ni checksum. **Exigir asociación explícita a un perfil de la misma voz/cadena y velocidad base 80 mediante SHA-256 externo de ambos archivos**, como regla de admisión propuesta, no como campo del binario. Error de cabecera, tamaño o valores reservados → no utilizar suplemento; conservar el perfil base intacto. Los 16 armónicos FMP2 no se sustituyen por 12 de manera implícita; aún no se especifica un reproductor combinado o una transición entre los dos tramos.
+
+**Pseudocódigo del modelo de magnitudes por tramo:** calcular norma L2 y forma normalizada de los 12 armónicos de v80 de la misma altura; interpolar linealmente las razones logarítmicas en velocidad y luego en altura; para la forma aplicar `max(0,(forma80+0,0005)*exp(log_forma)−0,0005)`, normalizar a norma unitaria, y multiplicar por `norma80 * exp(log_nivel)`. Con bandera 0 solo aplica el cálculo escalar cuando la cadena se conoce; no reutilizar la tabla v100 de la sección anterior. Admitir cambio de forma solo con velocidad explícita, perfil condicionado a v80 de la misma cadena, norma de calibración ≥0,0002 y distancia coseno máxima de calibración ≥0,004, dentro de alturas 48…60 y velocidades 25…124. En señal sin evidencia suficiente o fuera de rango, abstenerse del suplemento. **No** reconstruye fase, envolvente completa, ADSR, efectos, preset o mezcla. Prototipo de emulación y transporte privado, evaluado con MSFA Apache 2.0 y parches propios; no licencia pública para los programas de transporte propios. Transportador verificado `4e96b07e522a21105345d3fe9613ce241a9ef73bbfa230b9209885523984633f`. La prueba de 16 casos interiores (0,065633→0,000466 distancia mediana, 0 regresiones sobre 0,010) usó como entrada un perfil medido a v80 de la altura objetivo; no demuestra que pueda estimarse ese perfil desde una canción.
+
+**Vector VFS1:** bandera 1; primeros valores de forma `[-127,127]` y último 32, demás cero; valores de nivel iniciales `[-2048,1024]` y último 4096, demás cero. Interpretación: `[-4,4,…,1,00787401574803]` y `[-1,0,5,…,2]` (el segundo valor de nivel es 0,5). El vector comprueba **lectura**, no elegibilidad de un ajuste real. Si la bandera se cambia a 0, la lectura es válida y se omite la modificación espectral.
+
+### Bytes artificiales exactos
+
+- **base_minimum:** `Rk1QMnja7ddBDQAACAOxOcMa0ueCB2lFXHLJTgAAAM54EACNBNBIAADAgwBoJMA/BTeqBHs=`
+- **base_normal:** `Rk1QMnja7dcBCQAwDAPBTNms1XlnY7R3FgIPSermc11hsGNfAIBlfBB8ENBINBI0Eo0EAMAH8UHwQdBIjUQjmecBjpYQew==`
+- **base_complex:** `Rk1QMnja7dfBZ4JxAMbxH9EtRreILq16W61tEV0S0S0iOkREh4gxNiKmxYhRiohSxCiLEaUR0RRjjEaMsYgxOoyIDrHo8P4D7fY9fq7fw8MjRMolVBqD3e0Lxa7SuUqz+6w/NBhNkvnIYj22nZye2THGGGOMMcZ4XxbbD6KVHB5/OJ64LdRaT+P3GY0wxljeSKc3EDlPZor1x/7LdP67oRHGGMsbGYxeXN+V7tuD14/vpVBpaIQxxhhjjDH+zw9yeZMtNzrDt8+fleJAKzlohDHG8kbmqw+90eRrsVaqdRanN0AjjDHe+Q9N5g3D`
+- **base_valid:** `Rk1QMnja7di5DYBADATAhcKAzrjSqIuf9NCJkGhGcmBZTjZw4KSMV5dKP9f9UV7zq+7z2gcAAPgwigCg6XxqEgNA05GUQQwAAMBP9mTxywZo25LJjQRoW29mSAxn`
+- **velocity_valid:** `RlZTMQGBfwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAA+AAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ`
+
+Las demás pruebas se obtienen del vector `base_valid`: cambiar los cuatro primeros bytes a BAD2 o FMP3; eliminar el último byte; cambiar solo el bit 0 del último byte (checksum); añadir un byte cero tras el flujo; volver a comprimir el cuerpo sustituyendo el primer float32 por `0x7FC00000`; volver a comprimirlo añadiendo un cero o quitando 16 bytes. Todas se rechazan. Para `velocity_valid`: quitar el último byte, poner 2 en offset 4 o 0x80 en offset 5; se rechazan. Con 0 en offset 4 se lee y se aplica solo la ruta escalar elegible. Las mutaciones que recomprimen se generaron con zlib nivel 9; otros encoders válidos pueden producir otra huella, no otra decisión.
+
+| Vector | Bytes | SHA-256 |
+| --- | ---: | --- |
+| base_bad_checksum | 93 | `b1997e5c495c213e3b6435b4f2726dbce22c874bfa776ef902aba901c895c653` |
+| base_bad_scale | 93 | `f9c45c9f3e11102139a8f6149726d0a095133af3fc8acf3355fe0233f9afef22` |
+| base_complex | 237 | `2921c1dd13d1fd6e087573ca51b0c8ddf7914a78005c039bd14624447a1fc7a2` |
+| base_minimum | 53 | `28c686f6571fe01c96bf929fb414e4cf10e14c77805228da8a17ae6e5b5f23db` |
+| base_normal | 70 | `8608635f7d23c547eaa1b33538defb7dda983a4574c50aa6e13dd48dc2266770` |
+| base_overflow | 94 | `62f84b0eb67c2a536079d23a5e312b30d6223c4793ee2a65c6af86c456ec236e` |
+| base_short_body | 93 | `01a1dae04eeece86adf741e173a3a000f22d576aafc1d9894150c586d737a592` |
+| base_trailing | 94 | `f3a2195dde460f5c0e76a76b2484cd33f6acccc855be0aa7367337d2148d3fdb` |
+| base_truncated | 92 | `07c2c56167c343b3f9edd484bb31c5d9d1671bda0f64c9cfbbd4fbcfd96353f3` |
+| base_valid | 93 | `487d083b90f224fc52c3b4e11e3817263b8ff8e8fa2a91c9ea23fd877bf5fe59` |
+| base_version | 93 | `4a96f07e3831dd48e5059daff399f26ac44cc95148a19f56eb03dac9de7e78ed` |
+| base_wrong_magic | 93 | `79a24e96e8fb80266db6194a2cc42aa712cd5440b1330487c58a0243ec2f6c39` |
+| velocity_disabled | 285 | `1d0f70c203fed22fae65e0888bd1a6112fb0b3a57a973fecb6cd7aa63b313670` |
+| velocity_flag | 285 | `c72525e783d3accd36c525cddbbb33e25b1daa26a3b813c8b477f2e289a67732` |
+| velocity_noncanonical_ratio | 285 | `b52ecc7caa04640c2f2cdfb8b2056596c7f515318ec837f5dded77463346bfc2` |
+| velocity_short | 284 | `5393402ec5143b9f2aac7cb993b7037ed849edbf00374a61703d67c71cee6ff5` |
+| velocity_valid | 285 | `4698cb1531405390020b5038d905762ee431ef58a84ed91a0b3284c5926ac6b2` |
+
+Huellas de resultados de conformance: `43b76982d62ca77cac39c7b600645de23e90e9f5a8c24b23bb6d8667d625998e` y `c9b135ac579653946c6a0317d0b4f2753985e31b2c19606003770de8ab690d2a`.
+
+## BP-ONSET-OWNER · PASS de vectores; activación en producto SKIPPED
+
+**Entradas.** Salida stock de Basic Pitch, audio mono normalizado a 16 kHz para el verificador, matrices originales de activación `onset` y `frame` (88 columnas MIDI 21…108) y traza del decodificador alineada por tiempo oficial de frame. Se verificó el trazador en `@spotify/basic-pitch 1.0.1` (Apache 2.0; modelo TS ensayado SHA `b142a95737a52e1e412d5f92e73d8bb80dfe8d04941acc0702f11f4524fb377c`). No se ha certificado un adaptador de traza equivalente para Python ONNX.
+
+**Procedencia.** Conservar máximos locales estrictos de ataques crudos y de la matriz tras inferir ataques desde `frame`. En la ruta dirigida por ataques, recorrer máximos de puntuación >0,5 de atrás hacia adelante (empate por altura descendente). Cada entrada de traza aporta frame, altura, tiempo, puntuación, duración sin/con máscara y razón `kept/mask/duration/edge`. Desde el frame siguiente, medir soporte sobre corte 0,3, tolerando 11 frames de baja activación según el decodificador. Conservar su duración y origen; para un evento aceptado se enmascaran su columna y las dos adyacentes durante su tramo. Registrar cuál fue el último evento a escribir cada celda. En un ataque vetado por máscara, contar propietarios en la columna original donde `frame ≥ 0,3`. Un pico con duración original ≤11 no es un ataque ocultado recuperable. La regla solo reconsidera si el primer propietario por frecuencia coincide con la misma altura y el ataque stock tardío; los empates de propietario de la implementación de prueba no se han certificado para integración y deben abstenerse en una futura ruta.
+
+**Condiciones.** Para nota stock `(p,t,e)` y candidato anterior `s`: rango MIDI 31…84, `59 ms ≤ t−s ≤ 148 ms`, traza `mask`, ≥12 frames sin máscara, propietario tardío exacto (tolerancia numérica 1e-8 s), y ninguna otra nota stock de esa altura ya ocupa el intervalo. Medir proyecciones complejas Hann a la fundamental y dos armónicos siguientes, con ventanas simétricas de longitud `2*floor(max(0,018;1,05/f)*16000)` muestras. Centrar en desplazamientos [−68,−52,−38,+23,+39,+52] ms de `s`; en `t`, desplazar +12 ms solo las tres ventanas anteriores. Corregir avance de fase por la posición de cada centro. Si alguna ventana rebasa WAV, abstenerse. Denominar B/E las medianas de módulo fundamental antes/después de `s`, P/L antes/después de `t`. Solo aceptar si E≥0,0016, E≥3,5×max(0,00025,B), E≥0,37×max(0,00025,L), P≥0,60×max(0,00025,E), L≤1,65×max(0,00025,P), variación de fase circular antes/después de `t`≤0,70 rad y coherencia de cada grupo `|sum(z)|/sum(|z|)≥0,76`. Usar piso numérico 1e-8 para el denominador de coherencia. Una única alternativa aceptable cambia solo inicio; cero o varias → conservar stock. **No cambiar pitch, número de notas, finales ni metadatos de Note Off.**
+
+**Vectores de política, no de modelo.** Audio de 1 s, 16 kHz, `x=n/16000`, p48 (frecuencia MIDI estándar), matriz artificial 100×88 con columna p48 =0,9 y resto cero; traza normal dueño p48/frame60/tiempo 0,6 s/con máscara 31, pico p48/frame50/0,5 s vetado `mask`, sin máscara 25, con máscara 8. Stock `(48,0,6 s,0,9 s)`. Fragmento continuo `0,06 sin(2πfx)` entre 0,5 y 0,9 s, cero fuera.
+
+| Variante | Resultado esperado |
+| --- | --- |
+| Fragmento continuo y único pico | Mover el inicio a 0,500 s |
+| Genuino reataque: onda solo 0,5…0,555 s y 0,6…0,9 s, invirtiendo fase del segundo tramo | Abstenerse |
+| Transitorio junto al tramo tardío: sumar desde 0,6 s `0,55 exp(-u/0,085) sin(2π(fu+105u²))`, `u=x−0,6` | Abstenerse |
+| Solo armónico superior, sustituir onda por `0,075 sin(4πfx)` | Abstenerse |
+| Sin pico vetado, ataque stock correcto | No cambiar |
+| Propietario p49 | No cambiar |
+| Dos candidatos admisibles p48, 0,48 y 0,50 s, frames 48 y 50 | Abstenerse aunque ambos pasen |
+| Stock ya tiene dos ataques, 0,500→0,555 y 0,600→0,900 s | Conservar ambos |
+| Candidato a 0,542 s (58 ms antes) | No cambiar |
+
+Estas nueve variantes se ejecutaron contra el verificador privado original sin cambiar parámetros; registro repetido SHA `15a289afe9b7b885fd890f6eb8599c89741f1fba3379853cf1637d4795cf493e`. Traza sintética no demuestra precisión real o aptitud del motor de producción. Para empleo con el coordinador se exige conservar procedencia comprobable, repetir en un banco independiente y no ocultar regresiones. No es un voto de consenso ni una probabilidad.
