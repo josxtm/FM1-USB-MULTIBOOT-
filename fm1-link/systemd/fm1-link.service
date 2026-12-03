@@ -4,7 +4,9 @@ Description=FM1 LINK experimental ALSA MIDI session
 [Service]
 Type=simple
 WorkingDirectory=%h/fm1-link
-ExecStart=/usr/bin/python3 %h/fm1-link/alsa_bridge.py %h/fm1-link/bindings.json %h/fm1-link/profile.json --run
+ExecStart=/usr/bin/python3 %h/fm1-link/alsa_bridge.py %h/fm1-link/bindings.json %h/fm1-link/profile.json --run --control-dir %t/fm1-link
+RuntimeDirectory=fm1-link
+RuntimeDirectoryMode=0700
 Restart=no
 TimeoutStopSec=15
 NoNewPrivileges=yes
