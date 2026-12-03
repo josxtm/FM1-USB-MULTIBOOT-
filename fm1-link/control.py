@@ -110,7 +110,7 @@ def request(directory,command,timeout=2):
             sock.settimeout(timeout)
             sock.connect(str(directory/"control.sock"))
             sock.send(json.dumps(command).encode())
-            return json.loads(sock.recv(8192))
+            return json.loads(sock.recv(65536))
 
 def main():
     import argparse
