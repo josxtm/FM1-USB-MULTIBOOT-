@@ -1,4 +1,4 @@
-# VP-051 · Decisión condicional sobre disposición de Feedback
+# VP-051 · Decisión definitiva sobre disposición de Feedback
 Fecha: 2026-12-03. Rama feat/visorpr-android. Autorización del usuario: «ok pbues prueba y si no pues modificalo para ppner el otro modelo». Se mantiene el panel flotante mientras se evalúa el CI actual; si sigue siendo una fuente de problemas, se autoriza sustituirlo por el modelo inferior fijo plegable, no cambiar otras áreas del proyecto.
 
 ## Puerta de decisión
@@ -20,3 +20,7 @@ Fecha: 2026-12-03. Rama feat/visorpr-android. Autorización del usuario: «ok pb
 5. Validar CI instrumentado y Release antes de distribuir APK, conservar firma y datos. Dispositivo físico/aceptación visual pendientes.
 
 Estado: alternativa diseñada, todavía no implementada ni seleccionada definitivamente. Se respeta el CI activo. No modificar Agenda, otras ramas, permisos, automatizaciones ni módulos.
+
+
+## Decisión definitiva posterior del usuario
+«si mejor, elimina lo de la venta flotante, lomharemos con venta fija, que sea desplegable en la posicion que has comentado y cracteristicas que has descrito». Esta orden sustituye la puerta condicional anterior: retirar el modelo flotante aunque el CI actual sea verde. Los criterios de pruebas y conservación de funciones anteriores siguen vigentes. El panel irá debajo del área de contenido y fuera del lienzo; el menú lateral se mantiene anclado, no se reintroduce zoom ni aro. No usar preferencias antiguas de desplazamiento de Feedback para el nuevo layout, ni borrar datos históricos. Estado de código: todavía no integrado; CI de la base activo en ejercicio de reinicio, rotación y teclado. Preparar migración de layout y pruebas, publicar el lote solo después de comprobar el CI de base.

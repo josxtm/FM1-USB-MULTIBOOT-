@@ -311,3 +311,7 @@ Artefacto real 15671356785 del CI 47001826998 descargado; ZIP CRC correcto. Cuat
 
 ## 03/12/2026 · VP-051 · alternativa Feedback inferior autorizada condicionalmente
 El usuario autoriza probar la versión flotante y, si sigue dando problemas, sustituirla por panel inferior fijo plegable con las demás funciones. Se documenta [FEEDBACK-LAYOUT-DECISION.md](FEEDBACK-LAYOUT-DECISION.md): puerta de decisión basada en CI/ABBA, preservación de funciones y GUI, prueba de captura sobre región disjunta, comparación de rendimiento a viewport equivalente y adaptación a IME. CI 47005018976 activo; compilación, tests Android y verificación de informes ya correctos, instrumentación pendiente. No se toca código productivo en este lote ni se afirma mejora de la alternativa sin probar. No se publica APK.
+
+
+## 03/12/2026 · VP-051 · decisión definitiva: Feedback inferior fijo
+El usuario ordena retirar el modelo flotante sin condición de rendimiento. Directiva permanente actualizada en AGENTS.md y FEEDBACK-LAYOUT-DECISION.md; supersede la decisión condicional anterior. Se mantiene la funcionalidad completa, datos existentes, captura bajo demanda de la región superior, revisión explícita pública y menú lateral sin superposición. CI 47005018976 activo en pruebas de dispositivo; sin cambio productivo todavía ni distribución de APK. Próximo lote: layout fijo, prueba instrumentada de límites disjuntos y píxeles actuales, plegado/reapertura, IME y posiciones; comparativa de rendimiento con nueva geometría sin relajar ABBA.
