@@ -1026,3 +1026,16 @@ Referencia independiente del generador analítico anterior: [emu2413](https://gi
 Ambas evaluaciones se repitieron desde procesos nuevos con resultados idénticos.
 
 **Decisión:** conservar la reproducción por semejanza como experimento. No prueba equivalencia de fase, identificación de preset, fidelidad perceptiva, ni funcionamiento sobre mezclas o hardware real. No pasa el criterio de ausencia de regresiones ni cambia el estado de aceptación del transcriptor. v2.77 sigue intacta.
+
+## Exportación offline de rol aportado por pistas alineadas
+
+Se verificó un CSV auxiliar sobre nueve mezclas preparadas con grabaciones de dos bancos acústicos. El programa solo acepta que las pistas sumen el WAV de mezcla muestra a muestra dentro de la tolerancia de redondeo PCM16. Usa la subida local de armónicos para respaldar, nota a nota, un rol **declarado por quien aporta la pista**. Mantiene el orden, altura, inicio, fin y etiqueta original del motor en las 174 filas. No separa una mezcla y no verifica por sí mismo que la pista llamada «bajo» contenga un bajo.
+
+| Banco | Rol de bajo correcto / falsos / omitidos | Piano correcto / falsos / omitidos | Bajos correctos con piano en la misma altura |
+|---|---:|---:|---:|
+| Registros graves de Iowa | 27 / 3 / 3 | 18 / 3 / 0 | 12 / 12 |
+| Segundo banco de fuentes grabadas | 39 / 3 / 3 | 77 / 0 / 1 | 12 / 12 |
+
+En los mismos eventos, el criterio de pista más fuerte acertó 18 de esos 24 bajos solapados; la etiqueta del motor por sí sola, ninguno. De 164 ataques con altura e inicio emparejados, el CSV respaldó bien 161 y se abstuvo en tres. Asignó además nueve roles a eventos sin correspondencia en la referencia: no corrige los falsos de transcripción. Dos ejecuciones dieron resultados idénticos. Con pistas desplazadas 20 ms, ausentes o duplicadas se abstuvo; rechazó un registro ligado a otro WAV y no sobrescribió archivos.
+
+**Decisión:** conservar el auxiliar como prueba privada. No generaliza a canciones masterizadas, no arregla las duraciones ni acredita una interfaz offline final. No se integra ni cambia v2.77.
