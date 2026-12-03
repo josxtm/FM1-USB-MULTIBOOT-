@@ -1100,3 +1100,16 @@ En el MIDI electrónico, incluso pudiendo corregir idealmente una o dos octavas 
 - **PASS, contraste parcial.** En dos segmentos congelados de 30 s de una misma pieza de mshoxxDB se revisaron las nueve parejas de pista aislada y MIDI. La prueba para notas largas no obtuvo casos corroborables. Una regla separada, para eventos cortos, contrastó inicio de energía, espectro y periodicidad en dos ventanas de 50 ms antes de abrir las predicciones. Corroboró 5 de 147 etiquetas de aproximadamente 119 ms; las otras 142 no quedaron validadas por esta prueba, no se contaron como errores ni se cambiaron. Los cinco controles de inicio desplazado no se activaron.
 - Con la mezcla original, sin alterar WAV ni MIDI canónicos, v2.77 coincidió con 2/5 ataques corroborados, Dettato y Basic Pitch con 5/5 cada uno y YourMT3+ con 2/5; la unión dio 5/5. Las cinco alturas también coincidían con las etiquetas originales. Solo es una verificación de positivos en una pista aislada, no una estimación de precisión, de duración ni un conjunto nuevo de aceptación. No confirma que todas las omisiones frente a las etiquetas se deban al motor.
 - **FAIL, sustracción de fuentes.** En ninguno de los 60 bloques de un segundo la suma de las nueve pistas reprodujo la mezcla dentro de la tolerancia de cuantización. Ajustar ganancias en un segmento y aplicarlas al otro dejó residuos RMS del 110 % y 103 % del nivel de la mezcla. No se usó esa resta para etiquetar falsos positivos. Las comprobaciones se repitieron con resultados idénticos. Sin integración ni modificación de v2.77.
+
+### Reataques cortos sobre colas: prueba con ausencia emparejada (2026-12-03, 15:14 CET)
+
+**FAIL, no integrar el detector.** Se compararon dos formas de buscar un ataque nuevo: aumento espectral directo y cambio que sigue siendo visible tras estimar la cola previa. Se fijaron los ajustes en cinco pares con síntesis FM. La reserva fue de ocho pares con otra síntesis y otras secuencias: señal idéntica en cada par salvo cinco reataques del mismo tono a distintos niveles. Se verificaron referencias y WAV por hash. Solo se evaluó altura e inicio (±50 ms), sin inferir duración.
+
+| Método | Mezcla con reataques: aciertos / falsos / omitidos | Reataques detectados de 40 | Control sin reataques: aciertos / falsos / omitidos | Falsas detecciones en los 40 huecos de control |
+| --- | ---: | ---: | ---: | ---: |
+| v2.77 | 74 / 56 / 86 | 1 | 76 / 43 / 44 | 0 |
+| v2.77 + aumento directo | 131 / 310 / 29 | 12 | 116 / 219 / 4 | 0 |
+| v2.77 + estimación de la cola | 132 / 241 / 28 | 14 | 116 / 154 / 4 | 0 |
+| Basic Pitch TS, CPU, sin ajustar | 148 / 24 / 12 | 32 | 116 / 42 / 4 | 11 |
+
+Basic Pitch detectó 21 reataques solo donde estaban presentes. En otros 11 pares también los detectó cuando solo seguía sonando la cola; en 8 no detectó el reataque en ninguna variante. La prueba sugiere que merece la pena validar sus propuestas, no aceptarlas automáticamente. El criterio de no regresión impide integrar cualquiera de las adiciones espectrales. La batería electrónica real, los resultados de nota completa y el maestro v2.77 permanecen intactos.
