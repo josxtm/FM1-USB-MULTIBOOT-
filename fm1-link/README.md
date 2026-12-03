@@ -1,5 +1,5 @@
 # FM1 LINK !!
-Unreleased — revisión 3: núcleo de filtrado MIDI y sincronización.
+Unreleased — revisión 4: adaptador ALSA experimental y sesión controlada.
 
 Router MIDI autónomo para Raspberry Pi Zero W original (ARMv6, 512 MB), dos M-VAVE FM-1 y Arturia MiniLab 3. No modifica firmware, bootloader ni hardware. Audio independiente del MIDI.
 
@@ -15,7 +15,7 @@ python3 -m unittest discover -s tests -v
 ```
 Copiar routes.example.json a routes.json y sustituir todos los endpoints por los observados en aconnect. Comprobar manualmente los puertos de entrada/salida y que no exista ningún retorno MIDI. Los identificadores ALSA son temporales; no reutilizar tras desconexión. apply verifica capacidades y añade rutas explícitas; no elimina rutas existentes. No ejecutar como root salvo necesidad justificada. No se instala servicio automático todavía.
 ## Arquitectura
-MiniLab -> ALSA -> FM-1 A/B; opcionalmente reloj A -> B (solo con firmware y filtro comprobados). No habilitar esa ruta sin filtrar si también transporta notas. El supervisor USB configura fanout unidireccional del MiniLab a los dos FM-1; el núcleo lógico de filtrado y reloj está implementado; el adaptador ALSA de eventos y su ejecución temporal real siguen pendientes, así como la interfaz web. Un único reloj maestro; prohibidos bucles. Sin audio USB ni flasheo.
+MiniLab -> ALSA -> FM-1 A/B; opcionalmente reloj A -> B (solo con firmware y filtro comprobados). No habilitar esa ruta sin filtrar si también transporta notas. El supervisor USB configura fanout unidireccional del MiniLab a los dos FM-1; el núcleo lógico de filtrado y reloj está implementado; el adaptador ALSA experimental está disponible; su validación sobre el kernel ALSA y ARMv6 sigue pendiente, así como la interfaz web. Un único reloj maestro; prohibidos bucles. Sin audio USB ni flasheo.
 ## Guion y aceptación
 1. Prototipo de inventario y rutas explícitas, pruebas de fixtures.
 2. Identidad por topología USB/serial, hotplug y reconciliación; no asumir que dos FM-1 iguales tienen serial distinto.
@@ -36,7 +36,7 @@ No se incorpora código de terceros en esta revisión; verificar SHA, licencia y
 - Las conexiones externas pueden formar bucles: aplicar solo con topología controlada, revisar aconnect -l; el prototipo comprueba ciclos en el conjunto solicitado, no en conexiones externas.
 - Si falla una conexión, pueden quedar las anteriores activas; inspeccionar aconnect -l y desconectar manualmente con aconnect -d origen destino.
 - Compatibilidad Clock/CC/USB y temporización de cada firmware: no acreditadas físicamente.
-- El supervisor USB directo no filtra eventos; el núcleo lógico aún no está conectado al transporte ALSA. No se garantiza ejecución en tiempo real.
+- El supervisor USB directo no filtra eventos; el núcleo lógico cuenta con adaptador experimental ALSA/RtMidi (solo probado con mocks). No se garantiza ejecución en tiempo real.
 ## Mantenimiento y seguridad
 Aplicar [FM1 DOCUMENTATION STANDARD v1.0](../FM1-DOCUMENTATION-STANDARD.md), AGENTS.md y CONTRACT v2. No publicar secretos, imágenes privadas ni pruebas ficticias. Mantener historial, referencias, pruebas PASS/FAIL/SKIPPED y compartir únicamente hallazgos nuevos validados mediante PR documental. Sin AUTO-RESOLVED ni automatización nueva autorizada. Mantener rama de producto fuera de main; registro central por PR documental separada.
 
@@ -60,3 +60,17 @@ Fuentes: https://manpages.debian.org/testing/alsa-utils/aconnect.1.en.html (fano
 - **No desplegar como reloj real todavía:** este núcleo recibe mensajes completos y devuelve eventos destinados a roles; falta adaptador ALSA con suscripciones exclusivas, decodificación, temporización monotónica real, selección segura de destino, hotplug y transición de maestro. El supervisor USB directo sigue siendo un modo independiente y debe detenerse antes de activar el futuro modo filtrado; nunca crear ambos caminos en paralelo. No hay GUI ni imagen SD.
 - Pruebas: `python3 -m unittest discover -s tests -v` desde fm1-link. CI #10 PASS 44 pruebas; CI #12 PASS 48/48 (27 nuevas respecto de revisión 2), run [47223415520](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47223415520), job 144671309818, checkout 09db4a3f788d0b13c0fcb56f565a00bf0592d4a8, 2026-12-03 23:01 UTC. Comprobados logs de tests y éxito de validación JSON inicial y compileall. ARMv6, ALSA físico, jitter, latencia y MiniLab/FM-1: SKIPPED por falta de hardware.
 - Siguiente: adaptador ALSA y supervisor exclusivo, validación de integración por transporte virtual, build ARMv6, prueba de pérdida de reloj y hotplug. Después interfaz web.
+
+## Revisión 4 — integración de sesión y adaptador ALSA
+`alsa_bridge.py` conecta el núcleo mediante puertos virtuales RtMidi y suscripciones ALSA. El programa exige los tres dispositivos, comprueba los puertos físicos y rechaza rutas previas en los slots gestionados. Verifica cada suscripción y revalida identidad y rutas aproximadamente cada 500 ms. Al detectar pérdida de reloj externo durante reproducción (>1 s sin Clock/Start/Continue) o cambio de topología, finaliza. No reanuda automáticamente: exige revisión y nuevo arranque. Stop, sustain off y All Notes Off son best effort; si la identidad o rutas no son verificables, se bloquea el envío para no alcanzar otro instrumento. Puede ser necesario detener manualmente los FM-1.
+### Ensayo local, no instalación de producción
+- Raspberry Pi OS Lite 32 bits oficial compatible Zero W, comprobar primero `uname -m`, `apt-cache policy python3-rtmidi` y la disponibilidad ARMv6 del paquete en sus repositorios (no instalar binarios Debian armhf genéricos sin comprobar ISA).
+- Instalar `alsa-utils python3-rtmidi` solo desde repositorios compatibles. Comprobar `python3 -c 'import rtmidi; print(rtmidi.get_compiled_api())'` y que ALSA esté incluido.
+- Detener cualquier supervisor directo y retirar exclusivamente sus rutas verificadas mediante aconnect -d. No ejecutar dos caminos simultáneos. Configurar bindings y perfil con datos reales.
+- `python3 alsa_bridge.py bindings.json profile.json` solo comprueba; no transmite. Con volumen bajo y los instrumentos preparados, `python3 alsa_bridge.py bindings.json profile.json --run` inicia sesión (con maestro interno emite Start inmediatamente). Ctrl+C solicita parada. No es un modo de escucha pasiva.
+- Plantilla `systemd/fm1-link.service`: para instalación manual bajo ~/fm1-link y ~/.config/systemd/user/, sin enable, sin reinicio automático. No ejecutar como root. Todavía no se ha probado systemd en la Pi.
+### Límites
+El control de rutas es cooperativo, no exclusividad impuesta por el kernel; existe una ventana entre comprobaciones y escrituras. La consulta síncrona a aconnect puede bloquear la planificación de Clock; el poll de 1 ms y la cola RtMidi no garantizan jitter o ausencia de pérdida. No se contabiliza aún el overflow de entrada RtMidi. Debe separarse la supervisión del bucle temporal y medir después. No hay recuperación de notas sostenidas garantizada, ni cambio dinámico de maestro, ni reconexión del modo filtrado.
+Referencias: https://spotlightkid.github.io/python-rtmidi/rtmidi.html y https://packages.debian.org/trixie/python3-rtmidi (disponibilidad Debian no implica ARMv6).
+### Evidencia
+CI #16 PASS 58/58 pruebas (10 nuevas); [run 47224026002](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47224026002), job 144673428422, checkout 5d1c23cea5374ffa4980822c9c7b90a27d290a82, 2026-12-03 23:05 UTC. Integración con adaptador simulado, sesión, watchdog y guardas. Sintaxis de todos los módulos validada. ARMv6, kernel ALSA, servicio systemd, USB real, jitter y latencia: SKIPPED. Plantilla systemd posterior al checkout verificado. Siguiente: ensayo ALSA real con puertos virtuales, supervisión asíncrona y controles de sesión antes de AP/GUI.
