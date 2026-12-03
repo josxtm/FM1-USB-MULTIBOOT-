@@ -6,7 +6,8 @@ import signal
 import time
 import uuid
 from pathlib import Path
-from midi_engine import load_profile, DESTINATIONS
+from midi_engine import load_profile, DESTINATIONS, NANOSECONDS, PPQN
+from control import RouteMonitor, ControlSocket
 from usb_router import validate_config, resolve, snapshot, run, parse_listing
 
 def bindings_state(config, snap, engine):
@@ -46,11 +47,11 @@ class Session:
         for role,message in events:
             self.send(role,message)
 
-    def start(self,now):
+    def start(self,now,autoplay=True):
         if self.started or self.closed:
             raise RuntimeError("session already started or closed")
         self.started=True
-        if self.engine.master=="internal":
+        if self.engine.master=="internal" and autoplay:
             self.clock.start(now)
             self.emit(self.engine.receive("internal",(0xFA,)))
 
@@ -70,6 +71,42 @@ class Session:
                 self.emit(self.engine.receive("internal",pulse))
         elif self.engine.running and self.last_external is not None and now-self.last_external>1_000_000_000:
             raise RuntimeError("external MIDI clock lost")
+
+    def status(self):
+        return {"master":self.engine.master,"running":self.engine.running,
+                "bpm":float(60*NANOSECONDS/(PPQN*self.clock.period)) if self.engine.master=="internal" else None,
+                "skipped_clock_ticks":self.clock.skipped}
+
+    def command(self,data,now):
+        if not self.started or self.closed:
+            raise RuntimeError("session inactive")
+        if not isinstance(data,dict) or not isinstance(data.get("action"),str):
+            raise ValueError("invalid command")
+        action=data["action"]
+        if action not in ("status","start","stop","continue","bpm","panic") or set(data)!=({"action","bpm"} if action=="bpm" else {"action"}):
+            raise ValueError("unsupported command")
+        if action=="status":
+            return self.status()
+        if action=="panic":
+            self.emit(self.engine.panic())
+            return self.status()
+        if self.engine.master!="internal":
+            raise ValueError("transport and tempo controlled by external master")
+        if action=="bpm":
+            if type(data["bpm"]) not in (int,float):
+                raise ValueError("BPM must be numeric")
+            self.clock.set_tempo(data["bpm"],now)
+        elif action=="stop":
+            if self.engine.running:
+                self.clock.stop()
+                self.emit(self.engine.receive("internal",(0xFC,)))
+                self.emit(self.engine.panic())
+        else:
+            if self.engine.running:
+                raise ValueError("stop before start or continue")
+            self.clock.start(now)
+            self.emit(self.engine.receive("internal",(0xFA if action=="start" else 0xFB,)))
+        return self.status()
 
     def shutdown(self):
         if self.closed:
@@ -169,6 +206,8 @@ def main():
     parser.add_argument("bindings",type=Path)
     parser.add_argument("profile",type=Path)
     parser.add_argument("--run",action="store_true",help="explicitly enable live transport")
+    parser.add_argument("--autostart",action="store_true",help="start internal clock immediately (opt-in)")
+    parser.add_argument("--control-dir",type=Path,help="private local control socket directory")
     args=parser.parse_args()
     config=validate_config(json.loads(args.bindings.read_text()))
     engine,clock=load_profile(json.loads(args.profile.read_text()))
@@ -177,6 +216,8 @@ def main():
         verify_routes(snapshot(),state,(),set())
         print(json.dumps({"bindings":state[0],"master":engine.master,"mode":"preflight"}))
         return
+    if engine.master=="internal" and not args.autostart and not args.control_dir:
+        parser.error("internal master requires --control-dir or explicit --autostart")
     import rtmidi
     stop=False
     def request_stop(*_):
@@ -185,21 +226,32 @@ def main():
     signal.signal(signal.SIGTERM,request_stop)
     signal.signal(signal.SIGINT,request_stop)
     bridge=AlsaBridge(config,engine,rtmidi)
+    monitor=RouteMonitor(lambda:verify_routes(bridge.scan(),bridge.state,bridge.virtual,bridge.expected))
     session=Session(engine,clock,bridge.send)
+    control=None
     try:
-        session.start(time.monotonic_ns())
-        next_check=time.monotonic_ns()+500_000_000
+        if args.control_dir:
+            control=ControlSocket(args.control_dir)
+        monitor.start()
+        monitor.assert_healthy()
+        session.start(time.monotonic_ns(),autoplay=args.autostart)
         while not stop:
-            now=time.monotonic_ns()
-            if now>=next_check:
-                bridge.check()
-                next_check=time.monotonic_ns()+500_000_000
+            monitor.assert_healthy()
             session.tick(time.monotonic_ns())
+            if control:
+                def handle(data):
+                    monitor.assert_healthy()
+                    return session.command(data,time.monotonic_ns())
+                control.poll(handle)
             for role,msg in bridge.receive():
+                monitor.assert_healthy()
                 session.receive(role,msg,time.monotonic_ns())
                 session.tick(time.monotonic_ns())
             time.sleep(0.001)
     finally:
+        monitor.close()
+        if control:
+            control.close()
         try:
             bridge.check()
         except Exception:
