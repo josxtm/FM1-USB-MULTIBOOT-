@@ -1113,3 +1113,16 @@ En el MIDI electrónico, incluso pudiendo corregir idealmente una o dos octavas 
 | Basic Pitch TS, CPU, sin ajustar | 148 / 24 / 12 | 32 | 116 / 42 / 4 | 11 |
 
 Basic Pitch detectó 21 reataques solo donde estaban presentes. En otros 11 pares también los detectó cuando solo seguía sonando la cola; en 8 no detectó el reataque en ninguna variante. La prueba sugiere que merece la pena validar sus propuestas, no aceptarlas automáticamente. El criterio de no regresión impide integrar cualquiera de las adiciones espectrales. La batería electrónica real, los resultados de nota completa y el maestro v2.77 permanecen intactos.
+
+### Validación de propuestas de Basic Pitch con continuidad de fase (2026-12-03, 15:44 CET)
+
+**FAIL, no integrar.** Se limitaron las nuevas propuestas a notas que Basic Pitch ya detectaba y v2.77 no emitía en el mismo instante. Se comparó aumento de amplitud con cambio de fase respecto de la cola prevista. Se fijaron los ajustes en los cinco pares FM anteriores y se validaron en ocho pares nuevos generados por FM1-GM, con 32 reataques y sus 32 controles de ausencia. Los WAV y las referencias se reprodujeron byte a byte; los resultados de ataque se repitieron idénticos. No hubo prueba con un equipo físico.
+
+| Método | Presencia: aciertos / falsos / omitidos de inicio | Reataques de 32 | Ausencia: aciertos / falsos / omitidos de inicio | Falsos en los 32 puntos de control |
+| --- | ---: | ---: | ---: | ---: |
+| v2.77 | 54 / 125 / 74 | 6 | 47 / 124 / 49 | 0 |
+| v2.77 + propuestas validadas por amplitud | 69 / 135 / 59 | 8 | 59 / 133 / 37 | 0 |
+| v2.77 + propuestas validadas por fase | 65 / 131 / 63 | 10 | 53 / 131 / 43 | 1 |
+| Basic Pitch TS, CPU, sin ajustar | 78 / 62 / 50 | 18 | 54 / 68 / 42 | 3 |
+
+Basic Pitch detectó 15 reataques solo donde estaban presentes. Aunque redujo los falsos de inicio, perdió aciertos de inicio frente a v2.77 en cuatro segmentos. En nota completa contra el Note Off programado, pasó de 17 a 14 aciertos en presencia y de 14 a 11 en ausencia, también con menos falsos. No se convierte una mejora global de inicio en aprobación de nota completa. Los filtros añadieron falsos; el maestro y el banco de aceptación original siguen intactos.
