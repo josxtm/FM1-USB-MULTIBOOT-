@@ -80,6 +80,17 @@ class MainActivity : ComponentActivity() {
                         fm1Query.refresh()
                     }
                 }
+                val prMonitorActive=liveMode && foreground && !repositoriesOpen && repositoryState.connected && repositoryState.selectedId!=null
+                DisposableEffect(prMonitorActive,repositoryState.sessionId,repositoryState.selectedId) {
+                    repositoryAccess.setMonitorVisible(prMonitorActive)
+                    onDispose { repositoryAccess.setMonitorVisible(false) }
+                }
+                LaunchedEffect(prMonitorActive,repositoryState.sessionId,repositoryState.selectedId) {
+                    while(prMonitorActive) {
+                        repositoryAccess.refreshMonitor()
+                        kotlinx.coroutines.delay(60_000)
+                    }
+                }
                 val workspace = if (liveMode) authorizedWorkspace(repositoryState) else null
                 val snapshot = if (liveMode) authorizedSnapshot(repositoryState) else null
                 var liveNumber by remember(workspace,repositoryState.sessionId) { mutableStateOf<Int?>(null) }
@@ -109,7 +120,7 @@ class MainActivity : ComponentActivity() {
                             fm1Selection = it
                             prefs.edit().putString("fm1-selection",it).apply()
                         }, liveState = if (liveMode) repositoryState else null,
-                            onLiveRefresh = repositoryAccess::readPulls,
+                            onLiveRefresh = repositoryAccess::refreshMonitor,
                             onLiveChecks = repositoryAccess::readChecks,
                             onExitLive = { liveMode = false }, liveNumber = livePull?.number,
                             onLiveNumber = { liveNumber = it }, liveNode = effectiveNode,

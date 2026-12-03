@@ -48,6 +48,12 @@ class LiveRepositoryModelTest {
         assertNull(matchingChecks(pull,check.copy(number=8)))
         assertNull(matchingChecks(pull,check.copy(headSha="b".repeat(40))))
     }
+    @Test fun cachedChecksMustMatchPrAndHead() {
+        val valid=PullChecks(7,pull.headSha,now,listOf(ObservedCheck("build","completed","success")),false)
+        assertEquals(valid,checksForPull(state.copy(checksByPull=mapOf(7 to valid)),pull))
+        assertNull(checksForPull(state.copy(checksByPull=mapOf(7 to valid.copy(headSha="b".repeat(40)))),pull))
+        assertNull(checksForPull(state.copy(checksByPull=mapOf(7 to valid.copy(number=8))),pull))
+    }
     @Test fun partialAndUnknownChecksAreNotValidation() {
         val check=PullChecks(7,pull.headSha,now,listOf(ObservedCheck("build","completed","success")),true)
         assertEquals("Checks observados correctos (parcial)",observedChecksLabel(check))

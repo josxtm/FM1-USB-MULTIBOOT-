@@ -35,10 +35,13 @@ fun LiveRepositoryBody(state:RepositoryAccessState,screen:FeedbackScreen,positio
         }
         Row(verticalAlignment=Alignment.CenterVertically) {
             TextButton(onClick=exit){Text("Volver a muestra histórica")}
-            TextButton(enabled=state.connected && state.selectedId!=null && !state.pullLoading && !state.loading,onClick=refresh){Text("Actualizar")}
+            TextButton(enabled=state.connected && state.selectedId!=null && !state.pullLoading && !state.loading && !state.monitorLoading,onClick=refresh){Text("Actualizar")}
         }
-        Text("Datos de sesión en memoria · solo lectura",style=MaterialTheme.typography.labelSmall)
-        if(state.pullLoading || state.loading) LinearProgressIndicator(Modifier.fillMaxWidth())
+        Text("Auto · 1 min",style=MaterialTheme.typography.labelSmall)
+        state.monitorRetryAt?.takeIf { it.isAfter(now) }?.let {
+            Text("Límite GitHub · reintento pendiente",color=MaterialTheme.colorScheme.error,style=MaterialTheme.typography.labelSmall)
+        }
+        if(state.pullLoading || state.loading || state.monitorLoading) LinearProgressIndicator(Modifier.fillMaxWidth())
         if(state.pullMessage.isNotBlank()) Text(state.pullMessage,style=MaterialTheme.typography.bodySmall)
         }
         if(snapshot == null || workspace == null) {
@@ -48,7 +51,7 @@ fun LiveRepositoryBody(state:RepositoryAccessState,screen:FeedbackScreen,positio
         if(!immersive) {
         Text(snapshot.repository.fullName,style=MaterialTheme.typography.titleMedium)
         Text("Cuenta: @${state.account?.login.orEmpty()}",style=MaterialTheme.typography.labelSmall)
-        Text("Observado: ${snapshot.observedAt} · ${snapshot.pulls.size} PR"+if(snapshot.moreAvailable) " · listado parcial" else "",
+        Text("PR: ${fm1AgeLabel(snapshot.observedAt,now)} · checks ${state.checksByPull.size}/${snapshot.pulls.size}"+if(snapshot.moreAvailable) " · listado parcial" else "",
             style=MaterialTheme.typography.labelSmall)
         }
         if(snapshot.pulls.isEmpty()) {
@@ -67,15 +70,15 @@ fun LiveRepositoryBody(state:RepositoryAccessState,screen:FeedbackScreen,positio
             if(!immersive) Text("Relación de ramas declarada por la PR · no representa tráfico",style=MaterialTheme.typography.labelSmall)
             Box(Modifier.weight(1f)) {
                 RelationsView(model,node,selectNode,positions,sessionPositions,immersive=immersive,
-                    signal=prSignal(selected,state.checks,now),prDetails={
+                    signal=prSignal(selected,checksForPull(state,selected),now),prDetails={
                         Text("HEAD ${selected.headSha.take(12)}")
                         Text("Último cambio PR: ${selected.updatedAt}")
                         Text("Antigüedad: ${fm1AgeLabel(selected.updatedAt,now)}")
-                        val checks=matchingChecks(selected,state.checks)
+                        val checks=checksForPull(state,selected)
                         Text(observedChecksLabel(checks))
                         checks?.runs?.forEach { run -> Text("${run.name} · ${run.status} · ${run.conclusion ?: "sin conclusión"}") }
                         Text("Revisión, protección de rama y fusión: no determinadas.")
-                        TextButton(enabled=!state.checkLoading,onClick={requestChecks(selected.number)}) { Text("Consultar checks") }
+                        TextButton(enabled=!state.checkLoading && !state.monitorLoading,onClick={requestChecks(selected.number)}) { Text("Consultar checks") }
                         TextButton(onClick={linkError=runCatching { context.startActivity(Intent(Intent.ACTION_VIEW,Uri.parse(model.url))) }.isFailure}) { Text("Abrir PR en GitHub") }
                         if(linkError) Text("No se pudo abrir el navegador.",color=MaterialTheme.colorScheme.error)
                     })
@@ -91,7 +94,7 @@ fun LiveRepositoryBody(state:RepositoryAccessState,screen:FeedbackScreen,positio
                                     PrLifecycle.OPEN->"Abierta"; PrLifecycle.DRAFT->"Borrador"
                                     PrLifecycle.CLOSED->"Cerrada"; PrLifecycle.MERGED->"Fusionada"; else->"Desconocida"
                                 }
-                                val signal=prSignal(pull,state.checks,now)
+                                val signal=prSignal(pull,checksForPull(state,pull),now)
                                 Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(6.dp)) {
                                     Box(Modifier.size(10.dp).background(signal.color,CircleShape))
                                     Text("#${pull.number} · $status",color=signal.color)
@@ -103,10 +106,10 @@ fun LiveRepositoryBody(state:RepositoryAccessState,screen:FeedbackScreen,positio
                             if(active) {
                                 Text("${model.head} → ${model.base}",style=MaterialTheme.typography.bodySmall)
                                 Text("HEAD ${pull.headSha.take(12)} · ${pull.updatedAt}",style=MaterialTheme.typography.labelSmall)
-                                val checks=matchingChecks(pull,state.checks)
+                                val checks=checksForPull(state,pull)
                                 Text(observedChecksLabel(checks),style=MaterialTheme.typography.labelMedium)
                                 if(state.checkLoading) LinearProgressIndicator(Modifier.fillMaxWidth())
-                                TextButton(enabled=!state.checkLoading,onClick={requestChecks(pull.number)}) { Text("Consultar checks") }
+                                TextButton(enabled=!state.checkLoading && !state.monitorLoading,onClick={requestChecks(pull.number)}) { Text("Consultar checks") }
                                 checks?.let {
                                     Text("Observados: ${it.observedAt}",style=MaterialTheme.typography.labelSmall)
                                     it.runs.forEach { run -> Text("${run.name} · ${run.status} · ${run.conclusion ?: "sin conclusión"}",style=MaterialTheme.typography.labelSmall) }

@@ -55,6 +55,34 @@ class RepositoryPullReader(private val repository:AuthorizedRepository,private v
     }
     suspend fun readChecks(pull:ObservedPull):PullChecks {
         verifyRepository()
+        val checks=readChecksForHead(pull)
+        verifyRepository()
+        return checks
+    }
+    // One bounded, verified batch for the current page; no N*2 metadata calls.
+    // Open/draft PRs first; duplicate SHAs share the same observed checks.
+    suspend fun readCheckBatch(snapshot:PullSnapshot):Map<Int,PullChecks> {
+        require(snapshot.repository==repository && snapshot.pulls.size<=50)
+        verifyRepository()
+        val result=linkedMapOf<Int,PullChecks>()
+        val bySha=mutableMapOf<String,PullChecks>()
+        val missing=mutableSetOf<String>()
+        val ordered=snapshot.pulls.sortedByDescending { it.lifecycle in setOf(PrLifecycle.OPEN,PrLifecycle.DRAFT) }
+        for(pull in ordered) {
+            if(pull.headSha in missing) continue
+            val checks=bySha[pull.headSha]?.copy(number=pull.number) ?: try {
+                readChecksForHead(pull).also { bySha[pull.headSha]=it }
+            } catch(failure:GitHubReadFailure) {
+                // A missing commit/check endpoint is unknown, never green.
+                if(failure.status==404) { missing+=pull.headSha; continue }
+                throw failure
+            }
+            result[pull.number]=checks
+        }
+        verifyRepository()
+        return result.toMap()
+    }
+    private suspend fun readChecksForHead(pull:ObservedPull):PullChecks {
         val response=transport.get(prefix+"/commits/${pull.headSha}/check-runs?filter=latest&per_page=100&page=1")
         val body=JSONObject(response.body)
         val rows=body.getJSONArray("check_runs")
@@ -69,7 +97,6 @@ class RepositoryPullReader(private val repository:AuthorizedRepository,private v
         }
         val total=body.getInt("total_count")
         require(total>=checks.size)
-        verifyRepository()
         return PullChecks(pull.number,pull.headSha,clock(),checks,total>checks.size || response.link?.contains("rel=\"next\"")==true)
     }
 }

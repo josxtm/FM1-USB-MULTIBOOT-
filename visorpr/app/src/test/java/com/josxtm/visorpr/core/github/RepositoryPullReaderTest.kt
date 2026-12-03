@@ -47,6 +47,39 @@ class RepositoryPullReaderTest {
         })
         assertTrue(runCatching { reader.readChecks(decodePull(JSONObject(row()),repo)) }.isFailure)
     }
+    @Test fun batchDeduplicatesHeadsAndKeepsPrIdentity() = runBlocking {
+        val paths=mutableListOf<String>()
+        val reader=RepositoryPullReader(repo,object:InstallationReadTransport {
+            override suspend fun get(path:String):GitHubReadResponse {
+                paths+=path
+                return if(path.endsWith("owner/project")) GitHubReadResponse(metadata,null)
+                else GitHubReadResponse("""{"total_count":1,"check_runs":[{"name":"build","status":"completed","conclusion":"success","head_sha":"$sha"}]}""",null)
+            }
+        })
+        val p=decodePull(JSONObject(row()),repo)
+        val snapshot=PullSnapshot(repo,java.time.Instant.now(),listOf(p,p.copy(number=8)),false)
+        val batch=reader.readCheckBatch(snapshot)
+        assertEquals(setOf(7,8),batch.keys)
+        assertEquals(8,batch.getValue(8).number)
+        assertEquals(1,paths.count { it.contains("/check-runs") })
+        assertEquals(3,paths.size)
+    }
+    @Test fun unavailableCheckDoesNotBecomeSuccess() = runBlocking {
+        val reader=RepositoryPullReader(repo,object:InstallationReadTransport {
+            override suspend fun get(path:String):GitHubReadResponse =
+                if(path.endsWith("owner/project")) GitHubReadResponse(metadata,null) else throw GitHubReadFailure(404)
+        })
+        val p=decodePull(JSONObject(row()),repo)
+        assertTrue(reader.readCheckBatch(PullSnapshot(repo,java.time.Instant.now(),listOf(p),false)).isEmpty())
+    }
+    @Test fun rateLimitAbortsBatchRatherThanInventingChecks() = runBlocking {
+        val reader=RepositoryPullReader(repo,object:InstallationReadTransport {
+            override suspend fun get(path:String):GitHubReadResponse =
+                if(path.endsWith("owner/project")) GitHubReadResponse(metadata,null) else throw GitHubReadFailure(429)
+        })
+        val p=decodePull(JSONObject(row()),repo)
+        assertTrue(runCatching { reader.readCheckBatch(PullSnapshot(repo,java.time.Instant.now(),listOf(p),false)) }.exceptionOrNull() is GitHubReadFailure)
+    }
     @Test fun identityChangeFailsClosed() = runBlocking {
         val reader=RepositoryPullReader(repo,object:InstallationReadTransport {
             override suspend fun get(path:String)=GitHubReadResponse("""{"id":99,"full_name":"owner/project","private":false}""",null)

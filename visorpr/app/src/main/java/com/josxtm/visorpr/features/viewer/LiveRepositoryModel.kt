@@ -19,6 +19,10 @@ fun liveGraphPr(snapshot: PullSnapshot,pull: ObservedPull): SamplePr {
 fun matchingChecks(pull: ObservedPull,checks: PullChecks?): PullChecks? =
     checks?.takeIf { it.number == pull.number && it.headSha == pull.headSha }
 
+fun checksForPull(state:RepositoryAccessState,pull:ObservedPull):PullChecks? =
+    listOfNotNull(matchingChecks(pull,state.checksByPull[pull.number]),matchingChecks(pull,state.checks))
+        .maxByOrNull { it.observedAt }
+
 fun observedChecksLabel(checks: PullChecks?): String {
     if(checks == null) return "Checks sin consultar"
     if(checks.runs.isEmpty()) return "Sin checks observados · CI desconocido"

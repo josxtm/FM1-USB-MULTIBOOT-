@@ -3,6 +3,7 @@ package com.josxtm.visorpr.core.github
 import java.net.URL
 import javax.net.ssl.HttpsURLConnection
 import org.json.JSONObject
+import java.time.Instant
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -10,7 +11,7 @@ data class GitHubReadResponse(val body: String, val link: String?)
 interface InstallationReadTransport {
     suspend fun get(path: String): GitHubReadResponse
 }
-class GitHubReadFailure(val status: Int) : Exception("GitHub read failed: HTTP $status")
+class GitHubReadFailure(val status: Int,val retryAt:Instant?=null) : Exception("GitHub read failed: HTTP $status")
 
 // The token is injected by the future authenticated session, never embedded or logged.
 // Requests are GET only, fixed HTTPS origin, with redirects disabled.
@@ -31,7 +32,19 @@ class GitHubInstallationTransport(private val token: () -> String,
             connection.setRequestProperty("X-GitHub-Api-Version","2022-11-28")
             connection.setRequestProperty("Authorization","Bearer $credential")
             val status = connection.responseCode
-            if (status != 200) throw GitHubReadFailure(status)
+            if(status != 200) {
+                val now=Instant.now()
+                val retry=connection.getHeaderField("Retry-After")?.toLongOrNull()
+                val reset=connection.getHeaderField("X-RateLimit-Reset")?.toLongOrNull()
+                val retryAt=when {
+                    retry!=null && retry in 1..86400 -> now.plusSeconds(retry)
+                    status in setOf(403,429) && connection.getHeaderField("X-RateLimit-Remaining")=="0" && reset!=null ->
+                        Instant.ofEpochSecond(reset.coerceIn(now.epochSecond+60,now.epochSecond+86400))
+                    status in setOf(403,429) -> now.plusSeconds(300)
+                    else -> null
+                }
+                throw GitHubReadFailure(status,retryAt)
+            }
             val bytes = connection.inputStream.use { input ->
                 val out = java.io.ByteArrayOutputStream()
                 val buffer = ByteArray(8192)
