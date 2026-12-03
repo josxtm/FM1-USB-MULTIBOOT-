@@ -47,3 +47,10 @@ class ExternalTests(unittest.TestCase):
         pitches=lambda xs: mir_eval.util.midi_to_hz(np.array([x.pitch for x in xs]))
         matches=mir_eval.transcription.match_notes(intervals(ref),pitches(ref),intervals(pred),pitches(pred),onset_tolerance=.05,offset_ratio=.2,offset_min_tolerance=.05)
         self.assertEqual((result['tp'],result['fp'],result['fn']),(len(matches),len(pred)-len(matches),len(ref)-len(matches)))
+
+class IdentityTests(unittest.TestCase):
+    def test_aggregate_gain_cannot_hide_lost_reference(self):
+        from acceptance import check_note_identities
+        self.assertFalse(check_note_identities({'a':['note1','note2']},{'a':['note2','note3','note4']})['pass'])
+        self.assertTrue(check_note_identities({'a':['note1']},{'a':['note1','note2']})['pass'])
+        self.assertFalse(check_note_identities({'a':['note1']},{})['pass'])

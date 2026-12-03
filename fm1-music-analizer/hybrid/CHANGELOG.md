@@ -17,3 +17,9 @@
 - Ejecución WAV con Basic Pitch ONNX, empaquetado atómico sin sobrescritura y exportaciones originales; evaluación reproducible de dos anotadores de Vocadito con mir_eval.
 - Sincronización de documentación Dot hasta 55a8586. Inferencia real del maestro y Dettato pendientes.
 - Ejecutado Dettato 2.0.1 con pesos locales verificados; combinación conservadora de ambas salidas WAV sin reemplazar el motor de referencia.
+
+## Fase 4 — 2026-12-03 UTC
+
+- Ensayo FluidSynth de desarrollo contra MIDI conocido, comparación de motores y contraste con mir_eval; resultado sintético no extrapolable.
+- Exportación MIDI multipista y procedencia de programa, velocidad y final. Inspector de ZIP privado y prueba sintética aislada.
+- Procesamiento experimental por bloques y puerta por identidad; la paridad de bloques falló y no se promueve.

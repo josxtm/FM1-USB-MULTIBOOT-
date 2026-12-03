@@ -26,6 +26,9 @@ class Event:
     model_revision: Optional[str] = None
     calibration_id: Optional[str] = None
     raw_score: Optional[float] = None
+    gm_program: Optional[int] = None  # zero-based predicted/known GM program
+    program_source: Optional[str] = None
+    velocity_source: Optional[str] = None
 
     def __post_init__(self):
         if isinstance(self.pitch, bool) or not isinstance(self.pitch, int) or not 0 <= self.pitch <= 127:
@@ -43,6 +46,8 @@ class Event:
             raise ValueError('confidence requires calibration and range 0..1')
         if self.raw_score is not None and not isfinite(self.raw_score):
             raise ValueError('invalid raw score')
+        if self.gm_program is not None and (isinstance(self.gm_program, bool) or not isinstance(self.gm_program, int) or not 0 <= self.gm_program <= 127 or not self.program_source):
+            raise ValueError('GM program requires provenance and range 0..127')
         if self.velocity is not None and (isinstance(self.velocity, bool) or not isinstance(self.velocity, int) or not 0 <= self.velocity <= 127):
             raise ValueError('invalid velocity')
 

@@ -14,3 +14,16 @@ def check_regression(baseline, candidate):
         if after['tp'] < before['tp'] or after['fp'] > before['fp'] or after['fn'] > before['fn']:
             regressions.append(key)
     return {'pass':not regressions,'regressions':regressions}
+
+def check_note_identities(baseline, candidate):
+    """Set of previously correct reference IDs must remain matched, per case."""
+    if not baseline or set(baseline)!=set(candidate):
+        return {'pass':False,'reason':'missing or mismatched cases'}
+    missing={}
+    for case in baseline:
+        old=baseline[case]; new=candidate[case]
+        if not isinstance(old,list) or not isinstance(new,list) or not all(isinstance(x,str) and x for x in old+new) or len(set(old))!=len(old) or len(set(new))!=len(new):
+            return {'pass':False,'reason':f'invalid reference identities: {case}'}
+        lost=sorted(set(old)-set(new))
+        if lost: missing[case]=lost
+    return {'pass':not missing,'lost':missing}

@@ -54,7 +54,7 @@ class HybridTests(unittest.TestCase):
             with self.assertRaises(AdapterBlocked): adapter.transcribe('missing.wav')
     def test_dettato_converts_tracks(self):
         class Track:
-            name='synth'; is_drum=False; notes=[(0.,1.,60,80)]
+            name='synth'; is_drum=False; program=80; notes=[(0.,1.,60,80)]
         class Model:
             def transcribe(self,path):
                 return type('Result',(),{'tracks':[Track()]})()

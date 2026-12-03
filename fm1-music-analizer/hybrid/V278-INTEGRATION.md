@@ -11,3 +11,9 @@ Las mejoras de Dot permanecen en pruebas privadas. No hay código fuente ni arte
 | Instrumento y rol | Campos separados en el contrato de eventos; el rol no se infiere de la etiqueta | Solo formato experimental; falta validación acústica. |
 
 La puerta `acceptance.check_regression` detecta regresiones por caso en conteos equivalentes, no certifica por sí sola el producto ni valida procedencia, igualdad de WAV, hashes, licencias, referencias, pruebas offline, recursos, rollback o independencia de reserva. Esos requisitos deben verificarse y documentarse antes de autorizar un maestro. Nunca usar resultados reservados para ajustar parámetros.
+
+## Inspector local y fixture de ensayo
+
+`private_integrator.py` verifica el SHA-256 del maestro y exige un inventario JSON explícito de todos sus archivos: `python fm1-music-analizer/hybrid/private_integrator.py /ruta/maestro.zip --inventory /ruta/inventario.json`. Rechaza rutas inseguras, miembros no esperados, duplicados, enlaces, cifrado, tamaños excesivos y diferencias de hash. Solo inspecciona el maestro; no lo extrae ni modifica. El constructor probado únicamente acepta un ZIP sintético y una adición identificada como `TEST_ONLY`, verifica los bytes originales, crea manifiesto y no sobrescribe la salida. Rollback del ensayo: conservar el ZIP fuente.
+
+**BLOCKED:** faltan el ZIP real, inventario comprobado, parche compatible y batería de regresión ejecutable. El programa prohíbe usar el maestro real en el constructor sintético y no crea ni declara una v2.78. La función de estabilidad de máscara es solo un contrato aislado; no está aplicada al transcriptor.

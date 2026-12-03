@@ -81,5 +81,69 @@
     "accepted_proposals": 0,
     "abstentions": 41,
     "selected_output": "Basic Pitch baseline unchanged"
+  },
+  "phase4": {
+    "status": "development_only_not_acceptance",
+    "audio": "original FluidSynth-generated electronic-style mixture with bass, lead, pad and kick; not a natural recording",
+    "wav_sha256": "c364d12a2f83fc39fb838cfd605753df1b7ff14d1ae9800f6250060657966163",
+    "reference_sha256": "942e2bdc234ad283b0790916b050be371132e398d7e5db6d857355329fb5bac6",
+    "soundfont_sha256": "c5378b62028c920cb11e4803327983fee2f2cdff5dc89c708e39da417e51c854",
+    "soundfont": "TimGM6mb, GPL-2, not redistributed",
+    "reference": "27 scheduled notes; detected ends measured against scheduled MIDI Note Off",
+    "basic_pitch": {
+      "onset": [
+        24,
+        23,
+        3
+      ],
+      "complete": [
+        3,
+        44,
+        24
+      ],
+      "seconds": 2.947
+    },
+    "dettato": {
+      "onset": [
+        26,
+        0,
+        1
+      ],
+      "complete": [
+        24,
+        2,
+        3
+      ],
+      "seconds": 33.02
+    },
+    "hybrid": {
+      "onset": [
+        24,
+        23,
+        3
+      ],
+      "complete": [
+        3,
+        44,
+        24
+      ],
+      "abstentions": 49,
+      "accepted": 0,
+      "baseline": "basic-pitch"
+    },
+    "metrics": "TP FP FN; independently crosschecked mir_eval 0.8.2; CPU times overlap and are not benchmark comparisons",
+    "long_test": {
+      "duration_s": 70.5902947845805,
+      "method": "13 concatenations of same synthetic development clip",
+      "full_events": 569,
+      "block_events": 562,
+      "onset_match": 555,
+      "block_only": 7,
+      "full_only": 14,
+      "complete_match": 546,
+      "complete_block_only": 16,
+      "complete_full_only": 23,
+      "conclusion": "FAIL parity; experimental only"
+    }
   }
 }

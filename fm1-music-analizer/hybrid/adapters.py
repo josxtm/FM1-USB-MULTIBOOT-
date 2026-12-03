@@ -32,7 +32,7 @@ class Dettato:
         events = []
         for idx,track in enumerate(result.tracks):
             for start,end,pitch,velocity in track.notes:
-                events.append(Event(int(pitch),float(start),float(end),'dettato',velocity=int(velocity),instrument=str(track.name),role='percussion' if track.is_drum else None,track_id=str(idx),model_family='dettato',model_id='dettato-pipeline',model_revision=self.revision))
+                events.append(Event(int(pitch),float(start),float(end),'dettato',velocity=int(velocity),velocity_source='engine_estimated',gm_program=int(track.program) if not track.is_drum else None,program_source='engine_predicted' if not track.is_drum else None,instrument=str(track.name),role='percussion' if track.is_drum else None,track_id=str(idx),model_family='dettato',model_id='dettato-pipeline',model_revision=self.revision))
         return events
 
 class UnavailableAdapter:

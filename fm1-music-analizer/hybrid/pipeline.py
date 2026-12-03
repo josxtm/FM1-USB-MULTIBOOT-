@@ -7,6 +7,7 @@ import argparse, csv, hashlib, io, json, os, tempfile, time, wave, zipfile
 from pathlib import Path
 from adapters import BasicPitchONNX, Dettato
 from hybrid import consensus, evaluate, load_json
+from midi_export import export_midi
 
 
 def digest(path):
@@ -19,9 +20,13 @@ def check_wav(path):
     with wave.open(str(path),'rb') as w:
         if w.getnchannels() not in (1,2) or w.getsampwidth() not in (1,2,3,4) or w.getframerate() <= 0 or w.getnframes() == 0:
             raise ValueError('unsupported or empty PCM WAV')
-        expected = w.getnframes()*w.getnchannels()*w.getsampwidth()
-        if len(w.readframes(w.getnframes())) != expected:
-            raise ValueError('truncated WAV')
+        remaining = w.getnframes()
+        frame_bytes = w.getnchannels()*w.getsampwidth()
+        while remaining:
+            count = min(65536, remaining)
+            if len(w.readframes(count)) != count * frame_bytes:
+                raise ValueError('truncated WAV')
+            remaining -= count
         return {'channels':w.getnchannels(),'sample_rate':w.getframerate(),'frames':w.getnframes()}
 
 def run(wav, model, expected_sha, output, reference=None, engine="basic-pitch"):
@@ -51,18 +56,10 @@ def run(wav, model, expected_sha, output, reference=None, engine="basic-pitch"):
     proposal=consensus(events)
     rows=[e.export() for e in events]
     csv_io=io.StringIO(newline='')
-    columns=['pitch','onset','end','note_off','audible_end','velocity','instrument','family','role','engine','model_family','model_id','model_revision','raw_score']
+    columns=['pitch','onset','end','note_off','audible_end','velocity','instrument','family','role','engine','model_family','model_id','model_revision','raw_score','gm_program','program_source','velocity_source']
     writer=csv.DictWriter(csv_io,fieldnames=columns,extrasaction='ignore'); writer.writeheader(); writer.writerows(rows)
-    midi=pretty_midi.PrettyMIDI()
-    tracks={}
-    for e in events:
-        key=(e.track_id,e.role == 'percussion',e.instrument)
-        if key not in tracks:
-            tracks[key]=pretty_midi.Instrument(program=0,is_drum=key[1],name=e.instrument or 'unknown instrument')
-        tracks[key].notes.append(pretty_midi.Note(velocity=e.velocity if e.velocity is not None else 100,pitch=e.pitch,start=e.onset,end=e.end))
-    midi.instruments.extend(tracks.values())
-    midi_io=io.BytesIO(); midi.write(midi_io)
-    report={'wav_sha256':digest(wav),'wav':metadata,'model_sha256':sha,'engine':engine,'events':len(rows),'inference_seconds':elapsed,'consensus':'experimental; original output preserved','midi_note_ends':'detected end, not verified MIDI Note Off','midi_velocity':'100 where unknown, playback placeholder','audio_preprocessing':'native engine loader and resampling'}
+    midi_bytes, midi_provenance=export_midi(events)
+    report={'wav_sha256':digest(wav),'wav':metadata,'model_sha256':sha,'engine':engine,'events':len(rows),'inference_seconds':elapsed,'consensus':'experimental; original output preserved','midi_note_ends':'note_off when known, otherwise detected end playback fallback','midi_velocity':'100 where unknown, playback placeholder','audio_preprocessing':'native engine loader and resampling'}
     if reference is not None:
         refs=load_json(reference)
         report['reference_sha256']=digest(reference)
@@ -75,7 +72,8 @@ def run(wav, model, expected_sha, output, reference=None, engine="basic-pitch"):
             with zipfile.ZipFile(f,'w',zipfile.ZIP_DEFLATED) as z:
                 z.writestr('events.json',json.dumps(rows,indent=2,allow_nan=False))
                 z.writestr('events.csv',csv_io.getvalue())
-                z.writestr('events.mid',midi_io.getvalue())
+                z.writestr('events.mid',midi_bytes)
+                z.writestr('midi-provenance.json',json.dumps(midi_provenance,indent=2,allow_nan=False))
                 z.writestr('consensus.json',json.dumps(proposal,indent=2,allow_nan=False))
                 z.writestr('report.json',json.dumps(report,indent=2,allow_nan=False))
             f.flush(); os.fsync(f.fileno())
