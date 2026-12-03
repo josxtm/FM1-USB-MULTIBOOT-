@@ -157,3 +157,42 @@ verificable» para sonidos no calibrados. La separación de timestamps queda
 como prueba privada, no como cambio de v2.77 ni como ajuste validado para
 grabaciones arbitrarias. La siguiente fase debe validar la protección con
 otros motores y timbres de reserva antes de promoverla.
+
+
+## Cuarto corte: calibrar el detector, no solo el timbre (2026-12-03 UTC)
+
+Se probó el detector aislado en dos motores independientes, FluidSynth
+(TimGM6mb) y FM1-GM simulado. No se usó el FM-1 físico. Altura e inicio
+eran entradas conocidas, y el fin audible usado por el detector se midió
+por nivel de la señal; el Note Off real se reservó para la evaluación.
+No se puede trasladar este resultado de fin de nota a la exactitud total.
+
+**Fallo descubierto.** Que la onda cambie al soltar la tecla no garantiza
+que el estimador detecte el cambio correcto. En la primera tanda de 160
+casos, la protección que solo verificaba la respuesta del timbre conservó
+86 aciertos pero dejó pasar **9 estimaciones incorrectas**. Por ejemplo,
+los cuatro finales estimados para el programa 95 de FM1-GM quedaron fuera
+de tolerancia. Los sonidos demasiado débiles para verificar se mantuvieron
+como no concluyentes.
+
+**Cambio de laboratorio.** La protección nueva exige tres pares de
+calibración en alturas y duraciones controladas, sin casos de evaluación.
+Como mínimo dos pares tienen que acertar los dos finales (±50 ms) y seguir
+el desplazamiento real del Note Off (±30 ms), sin estimaciones de calibración
+erróneas. Luego se congela la regla y se puntúan notas nuevas con otras
+velocidades, alturas y duraciones. La ausencia de evidencia sigue produciendo
+`sin estimar`, sin editar el comienzo ni el fin audible.
+
+| Reserva nueva | Sin filtro: correctos / incorrectos / sin estimar | Con calibración del detector | Error absoluto mediano / máximo de los emitidos |
+|---|---:|---:|---:|
+| FluidSynth: 100 notas, 10 programas | 50 / 10 / 40 | **44 / 0 / 56** | 3 / 34 ms |
+| FM1-GM: 60 notas, 6 programas | 37 / 4 / 19 | **30 / 0 / 30** | 2 / 10 ms |
+| Total: 160 notas aisladas | 87 / 14 / 59 | **74 / 0 / 86** | — |
+
+**Decisión:** conservar el resultado experimental de precisión, pero no
+promoverlo todavía. Evita las 14 estimaciones erróneas en esta reserva a
+cambio de abstenerse en 13 casos que antes acertaba. No es validación de
+mezclas ni de programas desconocidos. Siguiente prueba: aplicar el perfil
+a notas con interferencia independiente y con perfiles deliberadamente
+equivocados, sin recalibrar con la reserva. No se modifica la v2.77 ni se
+publican datos privados.
