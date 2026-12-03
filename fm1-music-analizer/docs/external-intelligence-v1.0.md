@@ -330,3 +330,41 @@ YourMT3 y MuScriptor como transcriptores; de una arquitectura/peso fijo
 de ZFTurbo como separador; y de Sound2Synth y Syntheon para timbre.
 El checkpoint preparado no cuenta como prueba con audio. La v2.77 y
 sus artefactos siguen sin cambios.
+
+
+## Octavo corte: MR-MT3 evaluado en CPU, sin red
+
+Se ejecutó el adaptador MR-MT3 de [MT3-Infer, revisión fijada](https://github.com/openmirlab/mt3-infer/tree/2ea7d3ebbce9ea7bb65110a779e59ac357f2d7e4),
+con PyTorch 2.7.1 CPU, Transformers 5.13.1 y los pesos verificados en el
+corte anterior. En la copia local se exigió carga solo de pesos; se
+bloquearon conexiones durante inferencia y la carga devolvió **cero
+claves faltantes o inesperadas**. El primer intento no guardó el JSON
+por un tipo NumPy; se corrigió el serializador sin alterar la inferencia.
+Hay avisos de compatibilidad y filtros mel, por lo que se conserva el
+entorno fijado, no se presupone que cualquier versión sea equivalente.
+
+### Tres mezclas controladas de FluidSynth, 87 notas
+
+| Ruta | Ataques TP/FP/FN | Completas TP/FP/FN | F1 completo |
+|---|---:|---:|---:|
+| v2.77 | 22/112/65 | 10/124/77 | 9,05 % |
+| Basic Pitch Python | 45/69/42 | 11/103/76 | 10,95 % |
+| Dettato | 86/1/1 | 51/36/36 | 58,62 % |
+| MR-MT3 | 41/66/46 | 13/94/74 | 13,40 % |
+
+MR-MT3 terminó en una mediana de 6,36 s por cada 6,5 s de audio y
+817 MiB RSS, sin medir Android. No acertó programa GM ni familia
+con altura e inicio en esta reserva. Más rápido que Dettato en esos
+ensayos, no sustituto de Dettato, y sin prueba de identificación
+generalizada.
+
+
+### Primer contraste electrónico completado: Beneath, dos ventanas, 93 referencias
+
+v2.77: 6/197/87 ataques y 0/203/93 completas. Basic Pitch Python:
+24/153/69 y 4/173/89. Dettato: 29/78/64 y 23/84/70. MR-MT3:
+8/172/85 y 2/178/91 (F1 completo 1,47 %). CPU MR-MT3: mediana 36,53 s
+por 30 s de audio. Se mantuvo el MIDI de referencia tal como se publicó,
+sin corregir octavas. Exigir acuerdo con MR-MT3 para aceptar Dettato
+eliminaría 24 inicios correctos en estas ventanas; no se aplica ningún
+filtro ni se altera la ruta estable.
