@@ -291,3 +291,42 @@ filtro, no se modifica ninguna salida ni se retocan umbrales sobre este
 banco diagnóstico. La siguiente vía debe combinar la confianza del motor
 con evidencia de voces, y medirse en audios de reserva sin desalineación
 de altura entre audio y MIDI.
+
+
+## Séptimo corte: acuerdo entre motores y preparación de MR-MT3
+
+**PASS para conservar la salida original; FAIL como filtro automático.**
+Se emparejaron uno a uno altura e inicio (±50 ms) de Dettato con v2.77 y
+Basic Pitch sobre los seis WAV ya congelados. Las etiquetas 0/1/2 apoyos
+no cambian ni borran las notas. Las métricas siguientes son diagnósticas:
+
+| Grupo de Dettato | Aciertos de inicio | Falsos | Precisión de inicio |
+|---|---:|---:|---:|
+| Salida completa | 452 | 580 | 43,80 % |
+| Corroborada por al menos otro motor | 194 | 150 | 56,40 % |
+| Corroborada por los dos | 45 | 15 | 75,00 % |
+| No corroborada | 258 | 430 | 37,50 % |
+
+El acuerdo indica dónde mirar primero, no qué borrar: exigir al menos
+un apoyo habría quitado 430 falsos, pero también **258 ataques
+correctos**. Tampoco confirma Note Off: entre las 60 corroboradas
+por ambos motores solo 12 acertaron la nota completa. No se integra
+la marca como confianza validada sin reserva nueva.
+
+**PASS de suministro, SKIPPED de inferencia MR-MT3.** Descargado solo
+`mt3.pth` (183.672.643 bytes) de la [revisión fijada en Hugging Face](https://huggingface.co/gudgud1014/MR-MT3/tree/7bd24c3e1dc26468a6a9354c0a4f174405c9bad8).
+Su SHA-256 `b8a3807ed265059abd25ad7f68142c06c35e8f6144dcaa45bd55946a3745398f`
+coincide con el [catálogo de MT3-Infer](https://github.com/openmirlab/mt3-infer/blob/2ea7d3ebbce9ea7bb65110a779e59ac357f2d7e4/mt3_infer/config/checkpoints.toml).
+Lectura estática del contenedor, sin deserializar objetos; quedan
+preparar dependencias y verificar carga solo pesos e inferencia local.
+El catálogo declara el mismo hash para `mr_mt3` y `mt3_pytorch`;
+no tratarlos como evidencia independiente sin separar adaptadores y
+comprobar la procedencia. No se ha homologado ningún backend nuevo.
+
+Inventario: 12 fuentes con revisión inicial. Ejecución con audio:
+Dettato, Basic Pitch Python/TS y Demucs. Usados también mshoxxDB como
+banco y mir_eval como evaluador. Pendientes las pruebas de MT3-Infer,
+YourMT3 y MuScriptor como transcriptores; de una arquitectura/peso fijo
+de ZFTurbo como separador; y de Sound2Synth y Syntheon para timbre.
+El checkpoint preparado no cuenta como prueba con audio. La v2.77 y
+sus artefactos siguen sin cambios.
