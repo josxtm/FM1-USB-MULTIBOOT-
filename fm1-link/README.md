@@ -30,7 +30,7 @@ MiniLab -> ALSA -> FM-1 A/B; opcionalmente reloj A -> B (solo con firmware y fil
 - https://www.alsa-project.org/alsa-doc/alsa-lib/seq.html — API ALSA.
 No se incorpora código de terceros en esta revisión; verificar SHA, licencia y dependencias antes de reutilizar.
 ## Cambios / historial
-2026-12-03: rama inicial; inventario y validación de rutas unidireccionales explícitas. Pruebas unitarias incluidas, ejecución y CI pendientes de evidencia. No hay release, imagen SD ni validación física.
+2026-12-03: rama inicial; inventario y validación de rutas unidireccionales explícitas. CI #1: PASS, 8/8 pruebas unitarias con fixtures/mocks, validación de JSON y compileall. Checkout b42f134f09d4bc2c26e010544b4f446920c33785; [run 47206987568](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47206987568), job 144613774057; 2026-12-03 21:28 UTC. ARMv6 y hardware físico: SKIPPED (sin acceso). [PR de inventario #120](https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/120) abierta, no integrada. No hay release, imagen SD ni validación física.
 ## Incidencias conocidas
 - Identidad ALSA cambia al reconectar: no hay persistencia ni hotplug.
 - Las conexiones externas pueden formar bucles: aplicar solo con topología controlada, revisar aconnect -l; el prototipo comprueba ciclos en el conjunto solicitado, no en conexiones externas.
