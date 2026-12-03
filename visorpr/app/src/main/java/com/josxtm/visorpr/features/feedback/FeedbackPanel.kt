@@ -255,13 +255,12 @@ fun FeedbackOverlay(
                                 }
                                 val switchingAllowed = canSwitchDraft(state.saveState,attachmentBusy || captureBusy)
                                 if (allowMedia || allowDictation) Row(verticalAlignment = Alignment.CenterVertically) {
-                                    if (allowMedia) TextButton(enabled = draft?.context == currentContext && !attachmentBusy && !captureBusy && captureSizeAllowed(backgroundSize.width,backgroundSize.height), onClick = {
+                                    if (allowMedia) TextButton(enabled = draft?.context == currentContext && !attachmentBusy && !captureBusy && !speech.listening && !speech.finishing &&
+                                        captureSizeAllowed(backgroundSize.width,backgroundSize.height), onClick = {
                                         val ticket = gate.begin(FeedbackOperationGate.Kind.CAPTURE)
                                         if (ticket != null) {
                                             captureTrace("request-accepted")
-                                            cancelVoice()
                                             captureBusy = true
-                                            captureMessage = ""
                                             val request = CaptureFrameGate(backgroundSize.width, backgroundSize.height)
                                             pendingCapture = request
                                             scope.launch {
@@ -270,7 +269,9 @@ fun FeedbackOverlay(
                                                         request.awaitRecording()
                                                         // Read after the recording draw has returned.
                                                         withFrameNanos { }
-                                                        check(request.validFor(backgroundSize.width, backgroundSize.height))
+                                                        if (!request.validFor(backgroundSize.width, backgroundSize.height)) {
+                                                            throw CancellationException("Viewer resized before capture readback")
+                                                        }
                                                         captureTrace("readback-start")
                                                         backgroundLayer.toImageBitmap().asAndroidBitmap()
                                                     } ?: error("Capture frame/readback timed out")
@@ -278,6 +279,7 @@ fun FeedbackOverlay(
                                                     if (request.validFor(backgroundSize.width, backgroundSize.height) &&
                                                         bitmap.width == request.width && bitmap.height == request.height &&
                                                         gate.finish(ticket)) {
+                                                        captureMessage = ""
                                                         currentCapture(bitmap)
                                                         captureTrace("delivered")
                                                     } else {
@@ -321,7 +323,8 @@ fun FeedbackOverlay(
                                 if (allowDictation && (speech.listening || speech.finishing)) Text(if (speech.listening) "Escuchando…" else "Transcribiendo…", color = Color(0xFF62DFB5))
                                 if (allowDictation && speech.partial.isNotBlank()) Text(speech.partial, color = Color(0xFFB6C5D3))
                                 if (allowDictation && speech.message.isNotBlank()) Text(speech.message, style = MaterialTheme.typography.labelMedium)
-                                if (captureBusy || attachmentBusy) Text("Procesando archivo…")
+                                // Capture must keep the viewer at the size recorded by the request.
+                                if (attachmentBusy && !captureBusy) Text("Procesando archivo…")
                                 if (captureMessage.isNotBlank()) Text(captureMessage,color=Color(0xFFFFB4AB))
                                 if (attachmentMessage.isNotBlank()) Text(attachmentMessage, color = Color(0xFFFFB4AB))
                                 attachments.forEachIndexed { index, item ->

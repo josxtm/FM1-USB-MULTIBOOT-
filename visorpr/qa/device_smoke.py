@@ -217,7 +217,7 @@ def run():
     screenshot("03-editor-ime-landscape", expected_rotation=1)
     result["passed"].append("rotation_and_landscape_ime")
     shell("input", "keyevent", "KEYCODE_BACK")
-    find("Guardado local")
+    reveal_feedback(lambda: find_bounds("Guardado local"))
     tap(description="Cerrar Feedback")
     find(description=origin)
     screenshot("04-map-landscape", expected_rotation=1)
