@@ -492,3 +492,59 @@ referencias parciales.
 No se publicaron WAV, MIDI, pesos, código de las pruebas ni paquetes
 privados. La v2.77 conserva su SHA-256 verificado; no se libera ninguna
 candidata.
+
+
+## Décimo corte: estimación separada del final audible
+
+Se añadió un experimento de solo lectura sobre la salida de Dettato:
+proyectar la mezcla en la frecuencia de la nota y compensar frecuencias
+vecinas. Se comparó el cruce directo del umbral con extrapolar una
+pendiente estable de decaimiento. Se dejan marcas en blanco ante
+armónicos indistinguibles, reataques o evidencia insuficiente. Se
+conservan íntegros altura, inicio y fin original; ningún valor
+estimado se presenta como Note Off MIDI.
+
+Se congeló una reserva nueva de cuatro mezclas FM de seis segundos
+(80 notas): mezcla seca, bajo débil, mezcla con ruido y reataques.
+Cambian los patrones y las envolventes respecto a calibración; se
+incluyen colas de uno y dos decaimientos. Se verificaron los MIDI de
+referencia por lectura de vuelta y la altura de cada voz aislada. El
+final acústico es el último bloque de 10 ms a no más de 40 dB por
+debajo del máximo RMS de la voz aislada; en estas notas queda entre
+0,124 y 0,580 s después del Note Off. El algoritmo se fijó antes de
+evaluar la reserva. Criterio principal: tolerancia de inicio de
+50 ms y de final de 50 ms o el 20 % de la duración, si es mayor.
+
+| Resultado sobre las mismas 80 referencias | Final audible TP/FP/FN | Instalado en el maestro |
+|---|---:|---|
+| v2.77, fin original | 17/72/63 | Sin cambios |
+| Dettato, fin original | 0/81/80 | No |
+| Campo opcional, cruce directo | 37/9/43 | No |
+| Campo opcional, ajuste de decaimiento | 43/0/37 | No |
+
+El ajuste de decaimiento acertó 43 de los 43 finales estimados y
+dejó el resto sin estimar: sensibilidad 53,75 %, F1 69,92 %. En la
+comprobación más estricta, con ±50 ms en el final de todas las
+notas, acertó 42 de 43 (mediana de error absoluto 10,76 ms y P95
+35,74 ms en los 43 aciertos del criterio principal). Por caso
+acertó 12, 12, 12 y 7; en reataques el cruce directo acertó 11,
+por lo que el ajuste no domina en todos los casos. Se descartó
+estimar 21 marcas por colisión armónica. La salida completa de
+Dettato conserva 80/1/0 tanto en inicio como en Note Off; el
+falso ataque no se ha corregido. No se midió identificación por
+programa GM: las dos voces son roles de síntesis sin etiqueta GM.
+
+Los recuentos se repitieron con mir_eval 0.8.2, sin diferencias.
+Los controles de silencio y reataque cercano no emitieron una
+marca indebida. En CPU local sin conexiones durante la inferencia:
+carga 2,56 s, mediana 34,53 s de Dettato por 6 s de audio y 47 ms
+adicionales para ambos cálculos de finales; RSS pico del proceso
+1.732 MiB, incluyendo los evaluadores y v2.77. No es una prueba de
+latencia en Android.
+
+**PASS del campo opcional en reserva FM controlada; no apto todavía
+para integración.** La cobertura es parcial, hay un ataque falso
+y falta una validación de finales con otro renderizador y con
+referencias reales verificadas. No se activa el campo ni se anuncia
+una versión. El maestro v2.77 conserva su SHA-256. Solo se
+publicaron agregados; no se publicaron WAV, MIDI, pesos, ZIP ni código.
