@@ -1,5 +1,7 @@
 import unittest
-from midi_engine import Route, Engine, Clock, validate_message, PPQN
+import json
+from pathlib import Path
+from midi_engine import Route, Engine, Clock, validate_message, PPQN, load_profile
 
 def default_engine(master="internal"):
     return Engine([Route("minilab","fm1_a",1,10,cc_allow=(74,71)),
@@ -113,6 +115,24 @@ class ClockTests(unittest.TestCase):
         for value in (0,39,241,"nan","inf","bad"):
             with self.assertRaises(ValueError): Clock(value)
         for value in (40,240,"125.5"): Clock(value)
+
+class ProfileTests(unittest.TestCase):
+    def test_example_profile(self):
+        data=json.loads((Path(__file__).resolve().parents[1]/"profile.example.json").read_text())
+        engine,clock=load_profile(data)
+        self.assertEqual(engine.master,"internal")
+        self.assertEqual(clock.period,20_000_000)
+        self.assertEqual(engine.receive("minilab",(0x90,60,100)),[("fm1_a",(0x90,60,100))])
+        self.assertEqual(engine.receive("minilab",(0xB0,74,127)),[])
+    def test_output_collision(self):
+        with self.assertRaises(ValueError):
+            Engine([Route("minilab","fm1_a",1,1),Route("minilab","fm1_a",2,1)])
+    def test_invalid_profile(self):
+        for data in ({}, {"master":"internal","bpm":125,"routes":{}},
+                     {"master":"internal","bpm":125,"routes":[{}]}):
+            with self.assertRaises(ValueError): load_profile(data)
+    def test_invalid_transport(self):
+        with self.assertRaises(ValueError): Engine().transport("internal",0xFF)
 
 if __name__ == "__main__":
     unittest.main()
