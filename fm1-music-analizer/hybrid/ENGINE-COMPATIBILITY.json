@@ -1,1 +1,40 @@
-{"schema_version":2,"date_utc":"2026-12-03","engines":{"FM1":{"status":"BLOCKED","reason":"private engine unavailable"},"Dettato":{"status":"adapter_implemented_unverified_inference","requires":"locally initialized Dettato and local weights"},"Basic Pitch ONNX":{"status":"adapter_implemented_unverified_inference","requires":"Basic Pitch Python and local ONNX model"},"Basic Pitch TS/WASM":{"status":"BLOCKED","reason":"backend bridge not implemented"},"Demucs":{"status":"BLOCKED","reason":"stem adapter not implemented"},"MR-MT3":{"status":"BLOCKED","reason":"backend not implemented"},"YourMT3+":{"status":"BLOCKED","reason":"backend not implemented"},"ZFTurbo":{"status":"BLOCKED","reason":"stem adapter not implemented"}}}
+{
+  "schema_version": 2,
+  "date_utc": "2026-12-03",
+  "engines": {
+    "FM1": {
+      "status": "BLOCKED",
+      "reason": "private engine unavailable"
+    },
+    "Dettato": {
+      "status": "local_cpu_inference_verified_limited",
+      "requires": "dettato 2.0.1, torch CPU and four local SHA-verified models",
+      "scope": "one vocal WAV; no promotion"
+    },
+    "Basic Pitch ONNX": {
+      "status": "local_cpu_inference_verified_limited",
+      "requires": "Basic Pitch 0.4.0, ONNX Runtime and local SHA-verified model",
+      "scope": "one vocal WAV and synthetic silence; no promotion"
+    },
+    "Basic Pitch TS/WASM": {
+      "status": "BLOCKED",
+      "reason": "backend bridge not implemented"
+    },
+    "Demucs": {
+      "status": "BLOCKED",
+      "reason": "stem adapter not implemented"
+    },
+    "MR-MT3": {
+      "status": "BLOCKED",
+      "reason": "backend not implemented"
+    },
+    "YourMT3+": {
+      "status": "BLOCKED",
+      "reason": "backend not implemented"
+    },
+    "ZFTurbo": {
+      "status": "BLOCKED",
+      "reason": "stem adapter not implemented"
+    }
+  }
+}

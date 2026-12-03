@@ -44,5 +44,42 @@
     "duration_s": 2,
     "events": 0
   },
-  "limits": "one recording; no electronic music, no master comparison, no independent holdout; inference only Basic Pitch"
+  "limits": "one solo voice recording, no electronic music or independent holdout; no master comparison; hybrid preserves baseline and is not an accuracy improvement",
+  "dettato": {
+    "version": "2.0.1",
+    "model_manifest_sha256": "0aaffa4a736ec77bd4085903f7fa08aad3db5b5109b84266623bcee888fd9e52",
+    "events": 27,
+    "annotator_A1": {
+      "onset": {
+        "tp": 13,
+        "fp": 14,
+        "fn": 22
+      },
+      "complete": {
+        "tp": 9,
+        "fp": 18,
+        "fn": 26
+      }
+    },
+    "annotator_A2": {
+      "onset": {
+        "tp": 14,
+        "fp": 13,
+        "fn": 13
+      },
+      "complete": {
+        "tp": 10,
+        "fp": 17,
+        "fn": 17
+      }
+    },
+    "inference_seconds_including_load": 55.195864923,
+    "separate_run_seconds_including_load": 45.177390841,
+    "separate_run_peak_rss_kib": 1588988
+  },
+  "consensus": {
+    "accepted_proposals": 0,
+    "abstentions": 41,
+    "selected_output": "Basic Pitch baseline unchanged"
+  }
 }

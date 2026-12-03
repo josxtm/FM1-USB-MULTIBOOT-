@@ -15,3 +15,15 @@ sha256sum "$MODEL"
 La huella es del modelo incluido en el wheel 0.4.0 que se usó en la prueba, no una firma independiente del editor. No se publica el modelo. El resultado ZIP contiene transcripción original JSON/CSV/MIDI, consenso y metadatos. La ruta de salida no se sobrescribe y se publica mediante enlace duro después de finalizar el ZIP: si el sistema no admite enlaces duros falla sin publicar. Una interrupción abrupta puede dejar un archivo temporal oculto. El MIDI usa el final detectado como fin de nota y velocidad 100 para reproducción cuando se desconoce; no son mediciones de Note Off o velocidad. Los eventos originales permanecen en el archivo aunque el consenso se abstenga. La evaluación `--reference` acepta eventos JSON del contrato y usa tono MIDI entero; para referencias en Hz y desviaciones microtonales utilizar mir_eval directamente.
 
 La ruta actual ejecuta únicamente Basic Pitch ONNX. Dettato necesita dependencias y pesos locales y no se ha ejecutado. No se ha certificado aislamiento de red a nivel del sistema ni portabilidad de escritura en Android. Sin archivo de entrada maestro autorizado no se puede aplicar la corrección STAB al motor ni producir v2.78.
+
+## Dettato CPU y comparación conservadora
+
+En un entorno separado se instaló `torch==2.6.0` desde el índice CPU oficial de PyTorch y `dettato==2.0.1`, NumPy 1.26.4. Las cuatro tarjetas oficiales declaran Apache-2.0; revisar también restricciones de fuentes de entrenamiento antes de distribuir. `fetch_dettato.py` descarga cuatro revisiones fijadas y verifica SHA-256 de cada archivo contra `DETTATO-MANIFEST.json`. No se incluyen pesos ni audio en el repositorio.
+
+```sh
+python fm1-music-analizer/hybrid/fetch_dettato.py /ruta/nueva/pesos
+python fm1-music-analizer/hybrid/pipeline.py entrada.wav --engine dettato --model /ruta/nueva/pesos/manifest.json --sha256 0aaffa4a736ec77bd4085903f7fa08aad3db5b5109b84266623bcee888fd9e52 --out dettato.zip
+python fm1-music-analizer/hybrid/combine.py basic-pitch.zip dettato.zip --out combinado.zip
+```
+
+La combinación exige el mismo hash WAV, conserva ambos resultados y utiliza intacto el primer motor como salida de referencia. El consenso queda separado y no promueve propuestas. En MIDI el programa se deja en 0 como marcador; los nombres originales y la condición de percusión se conservan, no se afirma un programa GM. El experimento con sockets Python bloqueados no prueba aislamiento de red de librerías nativas.

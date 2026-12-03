@@ -5,7 +5,7 @@ import mir_eval
 
 def evaluate(dataset, result, track):
     with zipfile.ZipFile(result) as z:
-        events=json.loads(z.read('events.json'))
+        events=[e for e in json.loads(z.read('events.json')) if e.get('role') != 'percussion']
     if not events: raise ValueError('empty predictions: handle silence separately')
     intervals=np.array([[e['onset'],e['end']] for e in events])
     pitch=mir_eval.util.midi_to_hz(np.array([e['pitch'] for e in events]))

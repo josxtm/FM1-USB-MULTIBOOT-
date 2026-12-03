@@ -23,3 +23,10 @@ El workflow de GitHub Actions pasó en la PR: ejecuciones 47197422757 y 47197484
 - PASS control sintético: dos segundos de silencio, 0 eventos. Tiempo de inferencia 1,89 s y pico de proceso 306900 KiB en ensayo separado; no comparable con la grabación vocal.
 - PASS 20 pruebas unitarias locales, que incluyen WAV inválido/truncado. No sobrescritura y lectura JSON/MIDI verificadas por separado.
 - SKIPPED: Dettato, v2.77, comparación híbrida, polifonía, mezcla bajo/percusión, canciones completas, banco independiente y no regresión musical. No se ha medido RAM de la grabación vocal. `unshare -n` fue rechazado por el entorno; no se certifica offline a nivel de red. Dependencias ONNX instaladas con `--no-deps` por incompatibilidad declarada de TensorFlow en Python 3.12, ver RUN-ONNX.md.
+
+### Dettato y combinación
+
+- PASS ejecución real Dettato 2.0.1 CPU, el mismo WAV, 27 eventos vocales. Cuatro pesos y cuatro configuraciones locales fijados por revisiones y SHA-256 en `DETTATO-MANIFEST.json`. Pipeline: 55,20 s incluida carga. Una ejecución separada, con sockets Python bloqueados, 45,18 s y pico 1.588.988 KiB; no certifica bloqueo de red nativo.
+- Anotación A1: inicio 13/14/22 TP/FP/FN (F1 41,94 %), completa 9/18/26 (29,03 %). A2: inicio 14/13/13 (51,85 %), completa 10/17/17 (37,04 %). Misma comparación y límites que Basic Pitch. No indica generalización ni mejora híbrida.
+- PASS combinación de ambas salidas: 41 abstenciones, cero propuestas aceptadas, CSV/JSON/MIDI de Basic Pitch idénticos byte a byte; los dos archivos originales se conservan. Es una ruta de referencia con análisis de desacuerdos, no consenso validado. CI de la fase anterior: 47217336479 PASS.
+- PASS 21 pruebas locales ligeras; CI del último cambio pendiente. `eval_vocadito.py` excluye percusión para la comparación melódica.

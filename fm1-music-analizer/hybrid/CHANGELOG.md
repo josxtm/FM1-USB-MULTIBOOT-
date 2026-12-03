@@ -16,3 +16,4 @@
 
 - Ejecución WAV con Basic Pitch ONNX, empaquetado atómico sin sobrescritura y exportaciones originales; evaluación reproducible de dos anotadores de Vocadito con mir_eval.
 - Sincronización de documentación Dot hasta 55a8586. Inferencia real del maestro y Dettato pendientes.
+- Ejecutado Dettato 2.0.1 con pesos locales verificados; combinación conservadora de ambas salidas WAV sin reemplazar el motor de referencia.

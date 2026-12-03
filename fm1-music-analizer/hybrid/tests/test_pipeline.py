@@ -20,3 +20,19 @@ class PipelineInputTests(unittest.TestCase):
                 w.setparams((1,2,22050,100,'NONE','not compressed')); w.writeframes(bytes(200))
             p.write_bytes(p.read_bytes()[:-10])
             with self.assertRaises(ValueError): check_wav(p)
+
+class CombineTests(unittest.TestCase):
+    def test_refuses_different_inputs_and_existing_output(self):
+        import json, zipfile
+        from combine import combine
+        with tempfile.TemporaryDirectory() as d:
+            a,b,out=(Path(d)/x for x in ('a.zip','b.zip','out.zip'))
+            for path,sha,engine in [(a,'one','a'),(b,'two','b')]:
+                with zipfile.ZipFile(path,'w') as z:
+                    z.writestr('report.json',json.dumps({'wav_sha256':sha,'engine':engine}))
+                    for n in ('events.json','events.csv','events.mid'): z.writestr(n,'[]')
+            with self.assertRaises(ValueError): combine(a,b,out)
+            self.assertFalse(out.exists())
+            out.write_bytes(b'original')
+            with self.assertRaises(FileExistsError): combine(a,b,out)
+            self.assertEqual(out.read_bytes(),b'original')

@@ -17,3 +17,5 @@ Adaptadores `adapters.py`: Basic Pitch Python requiere modelo ONNX local y paque
 ## Fase 3 — ejecución WAV
 
 El pipeline ejecuta Basic Pitch ONNX real sobre WAV PCM y conserva eventos originales en ZIP con CSV, JSON, MIDI, consenso y metadatos. Un solo motor implica abstención del consenso, nunca borrado de la salida. Los resultados de la voz real y silencio se detallan en QA-REPORT.md y BENCHMARK-RESULTS.json; son diagnósticos, no prueba de mejora ni aceptación. `RUN-ONNX.md` describe instalación y límites. No se ejecutó Dettato, ni hay un integrador funcional del maestro privado. No se calibra confianza ni se aplican transposiciones.
+
+Dettato 2.0.1 también se ejecutó sobre el mismo WAV y el combinador real conserva ambos resultados, usa una salida de referencia intacta y registra abstenciones. No se ha certificado mejora de consenso. La carga de los cuatro modelos exige manifiesto local comprobado; no se publican pesos. Véanse resultados por anotador en QA-REPORT.md.
