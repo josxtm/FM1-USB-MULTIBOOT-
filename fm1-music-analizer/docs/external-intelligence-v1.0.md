@@ -396,3 +396,25 @@ original en dos mezclas controladas de 6,5 s: 9,14 → 5,55 s y
 ni se presupone equivalencia en mezclas densas. Quedan validar Ecco
 60–90 y Uridium 2 15–45 y comprobar equivalencia ampliada de la
 optimización, sin modificar v2.77 ni publicar audio o pesos.
+
+
+### Variante rápida: control real y dos ventanas restantes
+
+El control Beneath 15–45 produjo **exactamente las mismas notas, pistas
+y métricas** con ambos decodificadores; inferencia 28,33 → 17,91 s. Las
+otras dos ventanas se terminaron solo con la variante rápida: no se
+suman a las cuatro de la ruta original como si la equivalencia estuviera
+probada allí. En la ruta original, Ecco 60–90 agotó el límite de 240 s;
+Uridium 2 15–45 no produjo resultado en la tanda agrupada.
+
+| Ventana (mismas referencias) | MR-MT3 rápido · ataques TP/FP/FN | MR-MT3 rápido · completas TP/FP/FN | v2.77 completas TP/FP/FN | Dettato completas TP/FP/FN |
+|---|---:|---:|---:|---:|
+| Ecco 60–90 (96) | 25/453/71 | 14/464/82 | 8/186/88 | 5/97/91 |
+| Uridium 2 15–45 (420) | 17/262/403 | 7/272/413 | 44/176/376 | 97/254/323 |
+
+Tiempo variante rápida: 98,50 s y 66,07 s en CPU, respectivamente.
+Ecco mejora en aciertos absolutos de final, pero genera demasiadas
+notas falsas; Uridium pierde muchos aciertos. **No se incorpora
+MR-MT3 ni se activa la optimización en el motor de producto.**
+La v2.77 permanece intacta. Se cierra esta tanda y se espera a la
+siguiente revisión, sin arrancar otra fase en paralelo.
