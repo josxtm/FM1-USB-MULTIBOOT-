@@ -1292,3 +1292,18 @@ Como diagnóstico, se emparejó por altura e inicio sin usar el final para decid
 ### FMP2: nivel por velocidad, separado del timbre
 
 En FM1-GM simulado, una curva de ganancia calibrada redujo el error absoluto mediano de 1,777 dB (ganancia lineal) a **0,025 dB** en 180 notas de reserva; máximo de 0,126 dB y sin regresiones mayores de 0,20 dB. La prueba rechazó cuatro controles FM donde la velocidad cambia los armónicos. Este **PASS de calibración aislada** no resuelve la velocidad original de un audio, el timbre dependiente de velocidad ni la exactitud física del FM-1. Véase [FMP2-VELOCITY-GAIN en el traspaso](DOT-TO-CODEX-HANDOFF.md#9-fmp2-velocity-gain--pass-en-calibración-aislada-integración-skipped). No se cambió el perfil compactado ni el reproductor.
+
+
+### Fundamental de bajo: una octava distinta no implica una transposición segura
+
+Se congelaron dos composiciones no usadas para ajustar el observador: **A Haunted Dream** y **Good Times**, del mismo productor de [mshoxxDB v1.2](https://doi.org/10.5281/zenodo.19599752). En dos ventanas fijas por pieza se probó, sin cambiar parámetros, el método de parciales coprimos y periodo temporal sobre dos pistas de bajo aisladas por composición. Los intervalos se tomaron del MIDI publicado, pero su altura no fue una entrada al observador.
+
+| Composición | Eventos aislados aptos por duración | Alturas corroboradas | Diferencia frente al MIDI |
+| --- | ---: | ---: | --- |
+| A Haunted Dream | 5 | 4 | 4 a −12 semitonos |
+| Good Times | 135 | 106 | 105 a −12; 1 a −9 semitonos |
+| Total | 140 | 110 | 109 a −12; 1 a −9 |
+
+Son estimaciones de altura dentro del intervalo, no ataques ni finales certificados. En 51 casos el parcial dominante no fue la fundamental en al menos una de las dos vistas; en 50 ocurrió en ambas. En el caso de −9 semitonos, un tercer análisis descriptivo de cruces ascendentes dio 92,04 Hz en 16 ciclos, frente a 103,37 Hz en el intervalo precedente. No se confirma la causa de la diferencia ni se modifica el MIDI. Este resultado no es intercambiable con los −24 semitonos observados en The Soulmate. No hay suficientes controles reales negativos (uno en estos tramos) para dar una precisión poblacional de las confirmaciones.
+
+**FAIL de transferencia a mezcla.** Con las 110 alturas ya fijadas y usando los mismos intervalos nominales como ayuda, se aplicó el observador sin cambios a las mezclas originales. En A Haunted Dream se abstuvo 4 veces; en Good Times coincidió 23 veces, se abstuvo 79 y dio 4 resultados incompatibles con la altura de la pista objetivo. En los cuatro, el resultado de mezcla fue una octava inferior a la del bajo objetivo; el otro bajo mostraba parciales cerca de 46, 93 y 139 Hz en el intervalo solapado, compatibles con una fuente simultánea. El análisis estricto de ese otro bajo no llegó a certificar su altura en esos intervalos: las cuatro discrepancias son fallos de atribución, no cuatro notas falsas demostradas. Con estos datos no se debe usar esta comprobación para añadir, eliminar o transponer notas de una mezcla, ni para identificar el instrumento. Evaluaciones aislada y de mezcla repetidas con resultados idénticos. No hubo inferencia de transcriptores, ensayos de hardware ni cambios en el maestro o #119.
