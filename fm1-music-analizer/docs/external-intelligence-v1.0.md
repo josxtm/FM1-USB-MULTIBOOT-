@@ -368,3 +368,31 @@ por 30 s de audio. Se mantuvo el MIDI de referencia tal como se publicó,
 sin corregir octavas. Exigir acuerdo con MR-MT3 para aceptar Dettato
 eliminaría 24 inicios correctos en estas ventanas; no se aplica ningún
 filtro ni se altera la ruta estable.
+
+
+### Cuatro ventanas electrónicas terminadas, 522 referencias
+
+Contraste sobre exactamente Beneath 15–45 y 60–90, Ecco 15–45 y
+Uridium 2 60–90. Todavía no es una comparación de las seis ventanas.
+
+| Ruta | Ataques TP/FP/FN | Completas TP/FP/FN | F1 completo |
+|---|---:|---:|---:|
+| v2.77 | 47/405/475 | 27/425/495 | 5,54 % |
+| Basic Pitch Python | 54/333/468 | 8/379/514 | 1,76 % |
+| Dettato | 225/354/297 | 109/470/413 | 19,80 % |
+| MR-MT3 | 48/482/474 | 28/502/494 | 5,32 % |
+
+La mediana de MR-MT3 fue 79,00 s y 858 MiB RSS por ventana de
+30 s, con carga de CPU variable. **FAIL de integración:** aunque
+acierta una completa más que v2.77 en este subconjunto, introduce
+77 falsos adicionales y su F1 es menor. El acuerdo con MR-MT3
+suprimiría 324 ataques falsos de Dettato a cambio de perder **200
+correctos**; no se activa para borrar eventos.
+
+**Prueba de rendimiento en laboratorio.** Evitar volver a decodificar
+segmentos que ya emitieron su fin produjo tokens idénticos a la ruta
+original en dos mezclas controladas de 6,5 s: 9,14 → 5,55 s y
+5,95 → 4,51 s para la decodificación medida. No se aplica por defecto
+ni se presupone equivalencia en mezclas densas. Quedan validar Ecco
+60–90 y Uridium 2 15–45 y comprobar equivalencia ampliada de la
+optimización, sin modificar v2.77 ni publicar audio o pesos.
