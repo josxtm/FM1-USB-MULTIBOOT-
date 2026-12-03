@@ -106,3 +106,12 @@ La mejor ruta separada con Basic Pitch quedó por debajo del **8,30 %** de F1 co
 En un caso pareado de FluidSynth que ya tenía resultado directo, Dettato pasó de **23/6/6 a 25/4/4** completas (TP/FP/FN, 29 referencias), conservando los 29 ataques y sin ataques falsos. El tiempo pasó de ≈58 s a ≈109 s (≈8 s de separación y ≈101 s de transcripción en las dos pistas), con ≈1,95 GiB RSS. Los roles del separador no son el programa GM predicho por Dettato; no se usan como prueba de identificación instrumental. El resultado de un solo clip no valida integración.
 
 **Decisión:** conservar v2.77 y no activar Demucs por defecto. Guardar la reducción de percusión y la ruta Dettato con separación como opciones en evaluación, sometidas a una reserva nueva, comparación por clip, coste y regresión. Ningún cambio de hardware, firmware ni artefactos publicados.
+
+
+### Dettato: comparación completa de los seis fragmentos
+
+**PASS de ejecución; FAIL de integración por ahora.** En el manifiesto común de mshoxxDB, Dettato 2.0.1 obtuvo **452/580/586** (TP/FP/FN) para altura e inicio, P/S/F1 **43,80/43,55/43,67 %**; para nota completa, **211/821/827**, P/S/F1 **20,45/20,33/20,39 %**. En esos mismos WAV, la v2.77 obtuvo 158 ataques y 79 completas (F1 completo 8,30 %); Basic Pitch, 151 y 15 (1,73 %). Las cifras no demuestran 100 % ni equivalen a transcribir altura acústica sin corrección del MIDI. `mir_eval` volvió a reproducir los 72 conteos del conjunto de herramientas contrastado.
+
+Dettato tardó una mediana de 141,08 s en CPU por fragmento de 30 s y registró ≈1.910 MiB RSS, sin medición Android. La última ventana no completó la primera ejecución en paralelo (proceso terminado, causa no confirmada); repetirla sola validó su resultado. Ecco muestra un problema de duración útil para la siguiente etapa: **133 de 142** ataques emparejados tuvieron un final posterior al umbral permitido, con retraso mediano de **114–117 ms** por fragmento. No se aplica una compensación fija: hay que distinguir la cola audible de Note Off con evidencia del audio y una reserva fresca.
+
+**Siguiente comprobación:** evaluar la reparación acotada de finales y la ruta de Dettato con y sin separación en una reserva no usada para decidir los parámetros. Priorizar el inicio, la tasa de eventos falsos y la duración, y medir los roles sin confundirlos con el nombre de la pista. No cambiar el motor propio ni el paquete maestro.
