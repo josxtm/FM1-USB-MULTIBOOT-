@@ -31,6 +31,8 @@ Los componentes y pruebas siguientes fueron incorporados en el commit `22c0f07`;
 
 ## Traspaso de ingeniería de fase 7 — experimental, no integrar por defecto
 
+Componente introducido en el commit `5e77ee2`.
+
 - **BP-STREAM-NATIVE-22050:** `activation_inference.py` SHA-256 `c0d05fcd3bb21d04e0d515c7e7ca1c87c38bb54c73e2a7f36a4a0ced0064f3a9`; requiere `hybrid.py`, Basic Pitch 0.4.0, NumPy, librosa, soundfile y ONNX Runtime. Entrada: WAV local mono/estéreo 22.050 Hz, ruta de modelo local y SHA del modelo; salida: eventos y metadatos de rejilla. Invocar `transcribe_global(wav, model, sha, audio_mode='stream-native')`. Otras tasas se rechazan; el modo `whole` conserva el comportamiento anterior con remuestreo de librosa. Sin acceso a Internet durante la inferencia por diseño, pero aislamiento de red de sistema no certificado.
 - `benchmark_activation.py` SHA-256 `617cf6da60a24a7ce08a6da2b9a82130277c65afd607dbb90180b8eb3f39faf8`; Linux: `python benchmark_activation.py WAV --model MODELO --sha256 HASH --mode stream-native`. Prueba pesada: `FM1_BP_MODEL=MODELO FM1_BP_WAV=WAV python -m unittest discover -s fm1-music-analizer/hybrid/tests_heavy -v`. Modelo probado SHA `2c3c1d144bfa61ad236e92e169c13535c880469a12a047d4e73451f2c059a0ec`.
 - Compatibilidad ensayada: Linux x86/Python 3.12; aún sin validación en Android, otros formatos, tasas o arquitecturas. Fallos antes de completar no producen exportación final; las activaciones están en un directorio temporal. La decodificación global no es memoria acotada. Integrar solo tras reserva independiente y revisión; rollback: usar `audio_mode='whole'` o la versión previa. No se prepara ni aplica parche al maestro privado.
