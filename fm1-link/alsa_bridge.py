@@ -5,6 +5,7 @@ import json
 import signal
 import time
 import uuid
+from collections import deque
 from pathlib import Path
 from midi_engine import load_profile, DESTINATIONS, NANOSECONDS, PPQN
 from control import RouteMonitor, ControlSocket
@@ -42,10 +43,22 @@ class Session:
         self.last_external=None
         self.started=False
         self.closed=False
+        self.received=0
+        self.sent=0
+        self.recent=deque(maxlen=16)
+        self.sequence=0
+
+    def record(self,direction,role,message):
+        if message[0] == 0xF8:
+            return
+        self.sequence+=1
+        self.recent.append(dict(seq=self.sequence,direction=direction,role=role,bytes=list(message)))
 
     def emit(self,events):
         for role,message in events:
             self.send(role,message)
+            self.sent+=1
+            self.record('out',role,message)
 
     def start(self,now,autoplay=True):
         if self.started or self.closed:
@@ -60,7 +73,13 @@ class Session:
             raise RuntimeError("session inactive")
         if role==self.engine.master and tuple(message) in ((0xF8,),(0xFA,),(0xFB,)):
             self.last_external=now
-        self.emit(self.engine.receive(role,message))
+        events=self.engine.receive(role,message)
+        self.received+=1
+        if message:
+            # Never include arbitrary SysEx or device-private payload in monitor.
+            if message[0]<0xF0 or message[0] in (0xFA,0xFB,0xFC):
+                self.record('in',role,tuple(message[:3]))
+        self.emit(events)
 
     def tick(self,now):
         if not self.started or self.closed:
@@ -75,7 +94,11 @@ class Session:
     def status(self):
         return {"master":self.engine.master,"running":self.engine.running,
                 "bpm":float(60*NANOSECONDS/(PPQN*self.clock.period)) if self.engine.master=="internal" else None,
-                "skipped_clock_ticks":self.clock.skipped}
+                "skipped_clock_ticks":self.clock.skipped,
+                "received":self.received,"sent":self.sent,
+                "routes":[dict(source=r.source,destination=r.destination,input_channel=r.input_channel,
+                               output_channel=r.output_channel,kinds=list(r.kinds),cc_allow=list(r.cc_allow)) for r in self.engine.routes],
+                "recent":list(self.recent)}
 
     def command(self,data,now):
         if not self.started or self.closed:
