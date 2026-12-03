@@ -785,3 +785,18 @@ Pitch. RSS pico combinado: 1.805 MiB. La v2.77 usó 128 BPM
 como ajuste diagnóstico; no se infería el tempo a partir de
 etiquetas. No se publica audio, MIDI, código ni versión
 candidata; la v2.77 conserva su SHA-256.
+
+## Diagnóstico instrumental: las notas de bajo llegan al agrupador
+
+**PASS, reproducción.** Se repitió la inferencia offline sobre los cuatro WAV congelados de Iowa, con 108 anotaciones, y se verificó igualdad exacta con las salidas archivadas. De las tres mezclas se reprodujeron también las seis contribuciones aisladas conservando su ganancia original. Solo se observaron las probabilidades anteriores al agrupamiento; no se cambiaron pesos, umbrales, notas ni archivos de referencia.
+
+| Referencia y condición | Clase más probable de cada nota, antes de agrupar | Etiqueta de la pista exportada |
+|---|---|---|
+| Contrabajo en mezcla, 36 notas | 30 bajo eléctrico, 5 bajo sintético, 1 contrabajo | 36 piano |
+| Piano en mezcla o control negativo, 72 notas | 72 piano | 72 piano |
+| Contrabajo aislado, 36 notas | 17 bajo eléctrico, 7 bajo sintético, 12 lead sintético | 24 bajo eléctrico, 12 lead sintético |
+| Piano aislado, 54 notas | 53 piano, 1 lead sintético | 54 piano |
+
+**Interpretación.** En esta mezcla el modelo reconoció un rol amplio de bajo en las 36 notas correctas antes de agruparlas, pero el resultado por pista perdió ese rol. Identificó la clase acústica exacta como primera opción solo en 1/36; apareció entre las tres primeras en 36/36. Prescindir del agrupador no es aún una solución: en solo, el resultado por nota empeoró para un ataque de piano y no recuperó el contrabajo exacto. Los dos falsos de transcripción se mantienen. No se puede inferir robustez cuando ambos instrumentos comparten el mismo registro a partir del banco de Iowa.
+
+**PASS, admisión preliminar de una fuente de contraste.** Once registros de piano vertical de [VSCO 2 CE (CC0)](https://github.com/sgossner/VSCO-2-CE/tree/440300901dfe9275fd84e0b7763af1f8443ae62e) y ocho anclas de contrabajo acústico de [Karoryfer Meatbass (CC0)](https://github.com/sfzinstruments/karoryfer.meatbass/tree/ac9e859564bda286ab5ec672d00ff1aa2fef2895) pasaron una comprobación independiente de altura y periodicidad. El subconjunto de contrabajo de VSCO inspeccionado no pasó y no se admite. Existe al menos una altura de referencia compartida por los dos instrumentos admitidos. **SKIPPED, ensayo de transferencia:** el protocolo se congeló antes de inferir sobre esas fuentes. Separará rol, clase exacta y detección de notas, con un control de piano grave y eventos del mismo registro en ambos instrumentos. La v2.77 permanece intacta; no se ha integrado ningún cambio.
