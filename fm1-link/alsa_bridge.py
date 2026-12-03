@@ -9,6 +9,7 @@ from collections import deque
 from pathlib import Path
 from midi_engine import load_profile, DESTINATIONS, NANOSECONDS, PPQN
 from control import RouteMonitor, ControlSocket
+from profile_store import normalize_profile
 from usb_router import validate_config, resolve, snapshot, run, parse_listing
 
 def bindings_state(config, snap, engine):
@@ -47,6 +48,10 @@ class Session:
         self.sent=0
         self.recent=deque(maxlen=16)
         self.sequence=0
+        self.held=set()
+        self.pedals=set()
+        self.last_musical=None
+        self.profile_revision=0
 
     def record(self,direction,role,message):
         if message[0] == 0xF8:
@@ -64,6 +69,7 @@ class Session:
         if self.started or self.closed:
             raise RuntimeError("session already started or closed")
         self.started=True
+        self.last_musical=now
         if self.engine.master=="internal" and autoplay:
             self.clock.start(now)
             self.emit(self.engine.receive("internal",(0xFA,)))
@@ -75,6 +81,18 @@ class Session:
             self.last_external=now
         events=self.engine.receive(role,message)
         self.received+=1
+        if role=='minilab' and message and message[0]<0xF0:
+            self.last_musical=now
+            kind=message[0]&0xF0
+            channel=message[0]&15
+            if kind in (0x80,0x90):
+                key=(channel,message[1])
+                if kind==0x90 and message[2]>0: self.held.add(key)
+                else: self.held.discard(key)
+            elif kind==0xB0 and message[1] in (64,66,69):
+                key=(channel,message[1])
+                if message[2]>=64: self.pedals.add(key)
+                else: self.pedals.discard(key)
         if message:
             # Never include arbitrary SysEx or device-private payload in monitor.
             if message[0]<0xF0 or message[0] in (0xFA,0xFB,0xFC):
@@ -96,6 +114,8 @@ class Session:
                 "bpm":float(60*NANOSECONDS/(PPQN*self.clock.period)) if self.engine.master=="internal" else None,
                 "skipped_clock_ticks":self.clock.skipped,
                 "received":self.received,"sent":self.sent,
+                "held_notes":len(self.held),"held_pedals":len(self.pedals),
+                "profile_revision":self.profile_revision,
                 "routes":[dict(source=r.source,destination=r.destination,input_channel=r.input_channel,
                                output_channel=r.output_channel,kinds=list(r.kinds),cc_allow=list(r.cc_allow)) for r in self.engine.routes],
                 "recent":list(self.recent)}
@@ -106,6 +126,10 @@ class Session:
         if not isinstance(data,dict) or not isinstance(data.get("action"),str):
             raise ValueError("invalid command")
         action=data["action"]
+        if action=="apply_profile":
+            if set(data)!={"action","profile","expected_revision"} or type(data["expected_revision"]) is not int:
+                raise ValueError("invalid activation request")
+            return self.apply_profile(data["profile"],data["expected_revision"],now)
         if action not in ("status","start","stop","continue","bpm","panic") or set(data)!=({"action","bpm"} if action=="bpm" else {"action"}):
             raise ValueError("unsupported command")
         if action=="status":
@@ -129,6 +153,24 @@ class Session:
                 raise ValueError("stop before start or continue")
             self.clock.start(now)
             self.emit(self.engine.receive("internal",(0xFA if action=="start" else 0xFB,)))
+        return self.status()
+
+    def apply_profile(self,profile,expected_revision,now):
+        if self.engine.master!="internal" or self.engine.running:
+            raise ValueError("Detén el reloj interno antes de aplicar")
+        if expected_revision!=self.profile_revision:
+            raise ValueError("Perfil activo cambiado; actualiza el estado")
+        candidate=normalize_profile(profile)
+        if candidate["master"]!=self.engine.master:
+            raise ValueError("Cambiar maestro requiere rearme manual")
+        if self.held or self.pedals or now-self.last_musical<300_000_000:
+            raise ValueError("Suelta teclas y pedales y espera 300 ms sin actividad")
+        engine,clock=load_profile(candidate)
+        # Clear the OLD channels before switching; no Start/Continue is emitted.
+        # If a send fails the outer session shuts down; no partial profile commit.
+        self.emit(self.engine.panic())
+        self.engine,self.clock=engine,clock
+        self.profile_revision+=1
         return self.status()
 
     def shutdown(self):
@@ -265,11 +307,12 @@ def main():
                 def handle(data):
                     monitor.assert_healthy()
                     return session.command(data,time.monotonic_ns())
-                control.poll(handle)
             for role,msg in bridge.receive():
                 monitor.assert_healthy()
                 session.receive(role,msg,time.monotonic_ns())
                 session.tick(time.monotonic_ns())
+            if control:
+                control.poll(handle)
             time.sleep(0.001)
     finally:
         monitor.close()
@@ -281,7 +324,7 @@ def main():
             pass  # do not send to unverified endpoints after topology change
         errors=session.shutdown()
         bridge.close()
-        print(json.dumps({"skipped_clock_ticks":clock.skipped,"shutdown_errors":errors}),flush=True)
+        print(json.dumps({"skipped_clock_ticks":session.clock.skipped,"shutdown_errors":errors}),flush=True)
 
 if __name__=="__main__":
     main()
