@@ -933,3 +933,22 @@ Se probó añadir una nota grave externa solo si su fundamental subía al menos 
 | Seis fragmentos de mshoxxDB, 1.038 notas melódicas evaluables | 200/892/838 | 72/1020/966 | N/D |
 
 En transferencia recuperó 21/42 etiquetas amplias de bajo y 77/78 de piano; en la altura compartida acertó 3/12 ataques de bajo y 12/12 de piano. En el audio electrónico, la nota completa quedó por debajo incluso de la v2.77 (79 aciertos, 787 falsos), a pesar de encontrar más ataques. Las 1.053 salidas de percusión no se puntuaron por falta de referencia comparable. Medianas: 1,29 s por seis segundos en transferencia y 6,47 s por 30 segundos en mshoxxDB; pico máximo de RSS 934 MiB. No se reemplaza el motor. [MuScriptor small](https://huggingface.co/MuScriptor/muscriptor-small) sigue con aceptación de condiciones para acceder y no se ejecutó ni se descargó mediante copias de terceros. La v2.77 permanece intacta.
+
+
+## Límite de las combinaciones y auditoría de la referencia electrónica
+
+Se midió un **techo teórico de cobertura**, no un motor combinado: con las referencias ya conocidas, el evaluador eligió la mejor coincidencia uno a uno de entre las notas realmente emitidas. No se combinaron trozos de notas ni se generó una salida de usuario.
+
+| Alcance | Mejor motor solo | Techo sin YourMT3+ | Techo con YourMT3+ |
+|---|---:|---:|---:|
+| mshoxxDB, altura e inicio (1.038 etiquetas) | 452 | 529 | 574 |
+| mshoxxDB, nota completa contra el MIDI publicado (1.038 etiquetas) | 211 | 271 | 311 |
+| FM reservada, nota completa contra el final audible (109 notas) | 64 | 64 | 66 |
+| Transferencia instrumental, nota completa contra el final audible (120 notas) | 107 | 108 | 108 |
+| Transferencia instrumental, rol amplio de bajo (42 notas) | 21 | 8 | 22 |
+
+El conjunto de transferencia compara Dettato, Basic Pitch, MR-MT3 y YourMT3+; en los demás se usa v2.77 en lugar de MR-MT3. Para rol se excluye Basic Pitch, que no da instrumentos. El techo no mide precisión y no garantiza que exista una regla para elegir esas notas sin saber la respuesta.
+
+**Aclaración: nota sin correspondencia MIDI no equivale siempre a nota falsa.** Se revisaron las pistas originales disponibles sin cambiar el banco. En dos ventanas de la misma canción, el bajo ofreció 37 ataques aislables donde hubo acuerdo entre pico espectral, periodicidad y ataque. La altura audible estaba dos octavas por debajo de lo anotado en el MIDI de control en esos 37 casos. Contra la altura realmente observada, Dettato acertó 37/37, Basic Pitch 32/37, YourMT3+ 17/37 y la v2.77 0/37 en la mezcla original. Son ataques positivos, no una prueba de precisión ni de Note Off.
+
+La regla de ataque grave de la prueba anterior recuperó los 37 ataques corroborados; 33 de esos eventos están entre los 91 que habían quedado sin correspondencia con el MIDI. Por tanto, al menos 33 no son falsos acústicos. El resto no queda validado ni automáticamente descartado por esta revisión. Se conservan las métricas históricas contra MIDI y el resultado acústico por separado; no se cambia ningún denominador y no se integra la regla ni se altera la v2.77.
