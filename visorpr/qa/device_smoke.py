@@ -5,7 +5,7 @@ import subprocess
 import time
 import xml.etree.ElementTree as ET
 from pathlib import Path
-from rotation_evidence import display_rotation
+from rotation_evidence import display_rotation, screenshot_orientation
 from ui_evidence import launcher_anr_close_bounds, matching_text
 
 APP = "com.josxtm.visorpr"
@@ -73,9 +73,16 @@ def tap(label=None, **options):
     shell("input", "tap", *center(find(label, **options)))
 
 
-def screenshot(name):
-    with (OUT / f"{name}.png").open("wb") as file:
+def screenshot(name, expected_rotation=None):
+    path = OUT / f"{name}.png"
+    with path.open("wb") as file:
         subprocess.run(["adb", "exec-out", "screencap", "-p"], stdout=file, check=True, timeout=15)
+    if expected_rotation is not None:
+        actual = display_rotation(shell("dumpsys", "window", "displays"))
+        orientation = screenshot_orientation(path.read_bytes())
+        expected = "portrait" if expected_rotation % 2 == 0 else "landscape"
+        if actual != expected_rotation or orientation != expected:
+            raise AssertionError(f"Unverified orientation at {name}: rotation={actual}, image={orientation}, expected={expected_rotation}/{expected}")
 
 
 def close_enough(a, b):
@@ -147,16 +154,20 @@ def run():
     shell("settings", "put", "secure", "show_ime_with_hard_keyboard", "1")
     rotate(0)
     start_for_smoke()
+    # Startup recovery can restore the rotation used by the earlier instrumented
+    # test. Reapply the requested lock after the launcher recovery, not only before it.
+    rotate(0)
     tap("Relaciones")
     origin = "Rama de origen docs/radar-documentation-standard-v1"
     before = find(description=origin)
+    screenshot("00-before-portrait-drag", expected_rotation=0)
     tap(description=origin)
     x, y = center(before)
     shell("input", "swipe", x, y, x + 120, y + 100, 550)
     moved = find(description=origin)
     assert not close_enough(before, moved), (before, moved)
     result["passed"].append("portrait_drag")
-    screenshot("01-map-portrait")
+    screenshot("01-map-portrait", expected_rotation=0)
     tap("Feedback")
     field = "android.widget.EditText"
     tap(kind=field)
@@ -164,7 +175,7 @@ def run():
     assert find(kind=field)[3] <= top + 2, "Editor overlaps portrait IME"
     shell("input", "text", NOTE.replace(" ", "%s"))
     find(NOTE, kind=field)
-    screenshot("02-editor-ime-portrait")
+    screenshot("02-editor-ime-portrait", expected_rotation=0)
     result["passed"].append("portrait_ime_and_typing")
 
     rotate(1)
@@ -174,15 +185,18 @@ def run():
     rect = find(NOTE, kind=field)
     assert rect[3] <= top + 2, "Editor overlaps landscape IME"
     find(description="Cerrar Feedback")
-    screenshot("03-editor-ime-landscape")
+    screenshot("03-editor-ime-landscape", expected_rotation=1)
     result["passed"].append("rotation_and_landscape_ime")
     shell("input", "keyevent", "KEYCODE_BACK")
     find("Guardado local")
     tap(description="Cerrar Feedback")
     find(description=origin)
-    screenshot("04-map-landscape")
+    screenshot("04-map-landscape", expected_rotation=1)
     rotate(0)
-    assert close_enough(moved, find(description=origin)), "Portrait layout lost on rotation"
+    restored = find(description=origin)
+    screenshot("04-map-portrait-restored", expected_rotation=0)
+    result["portrait_bounds"] = {"before":before, "moved":moved, "restored":restored}
+    assert close_enough(moved, restored), f"Portrait layout lost on rotation: {moved} != {restored}"
     result["passed"].append("portrait_layout_restored")
 
     old_pid = shell("pidof", APP)
@@ -192,7 +206,11 @@ def run():
     shell("am", "start", "-W", "-n", APP + "/.MainActivity")
     new_pid = shell("pidof", APP)
     assert new_pid and new_pid != old_pid
-    assert close_enough(moved, find(description=origin)), "Position lost after force-stop"
+    rotate(0)
+    restarted = find(description=origin)
+    screenshot("04-map-portrait-restarted", expected_rotation=0)
+    result["portrait_bounds"]["restarted"] = restarted
+    assert close_enough(moved, restarted), f"Position lost after force-stop: {moved} != {restarted}"
     find("Rama de origen · docs/radar-documentation-standard-v1")
     tap("Feedback")
     find(NOTE, kind=field)

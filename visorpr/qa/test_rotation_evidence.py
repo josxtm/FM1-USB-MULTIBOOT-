@@ -1,5 +1,6 @@
 import unittest
-from rotation_evidence import display_rotation
+import struct
+from rotation_evidence import display_rotation, screenshot_orientation
 
 
 class RotationEvidenceTest(unittest.TestCase):
@@ -23,3 +24,18 @@ class RotationEvidenceTest(unittest.TestCase):
     def test_default_display_after_external(self):
         dump = "  Display: mDisplayId=2\n    mRotation=1\n  Display: mDisplayId=0\n    mRotation=0\n"
         self.assertEqual(display_rotation(dump), 0)
+
+
+class ScreenshotOrientationTest(unittest.TestCase):
+    @staticmethod
+    def header(width,height):
+        return b'\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR'+struct.pack('>II',width,height)+bytes(9)
+
+    def test_real_dimensions_not_filename(self):
+        self.assertEqual(screenshot_orientation(self.header(1080,2160)), 'portrait')
+        self.assertEqual(screenshot_orientation(self.header(2160,1080)), 'landscape')
+
+    def test_missing_or_ambiguous_dimensions(self):
+        for png in (b'',bytes(33),self.header(0,2160),self.header(1080,1080)):
+            with self.subTest(png=png),self.assertRaises(ValueError):
+                screenshot_orientation(png)
