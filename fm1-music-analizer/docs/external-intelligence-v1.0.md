@@ -1350,3 +1350,24 @@ El observador acústico, sin usar transcripción y con intervalos conocidos, cor
 ### PR #119: pérdidas y duplicados reproducidos en límites de bloques fraccionarios
 
 En el head `6a153f6`, [el CI ligero pasó 29 pruebas](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47220296491/job/144660452910). El informe de Codex verifica la ejecución de ambos motores y declara pendiente la paridad musical de la ruta por bloques. En una revisión independiente del archivo de ese mismo head, un oráculo determinista colocó eventos exactamente en los límites de los núcleos y a una muestra de distancia. Entre 20 configuraciones, hubo 19 omisiones y 15 duplicados, todos exactamente en el límite y con duraciones fraccionarias. Las cuatro tasas de muestreo con los parámetros por defecto 20/2 s pasaron este control específico; eso no demuestra paridad con música. No se modificó, comentó ni fusionó la PR.
+
+
+### FMP2: modelar armónicos que cambian con la velocidad
+
+La prueba previa de FM1-GM modelaba una ganancia dependiente de velocidad, no cambios de timbre. Para ensayar ese otro efecto se ejecutó sin interfaz el núcleo de [Google Music Synthesizer for Android](https://github.com/google/music-synthesizer-for-android/tree/f67d41d313b7dc85f6fb99e79e515cc9d208cfff), revisión `f67d41d`, Apache 2.0. Se prepararon cuatro voces FM propias con moduladores sensibles a velocidad y dos controles de ganancia. No se usaron bancos de fábrica, código de firmware ni presets del usuario.
+
+A partir de cinco velocidades de calibración en dos alturas se interpoló el cambio por armónico en dos tramos de la nota (ataque y sostenido). Los dos métodos comparados recibieron el perfil a velocidad 80 de la altura objetivo; ninguno recibió los perfiles a las velocidades de prueba. A y B tienen el mismo nivel total de parciales predicho. A conserva la forma y cambia solo su ganancia; B también predice la redistribución de energía entre 12 armónicos.
+
+| Reserva | Casos | Distancia coseno mediana: A → B | Error espectral ponderado: A → B |
+| --- | ---: | ---: | ---: |
+| Cuatro voces, altura interior 53 | 16 | 0,065633 → **0,000466** | 3,146 → **0,575 dB** |
+| Mismas voces a alturas 43 y 65, fuera de anclajes | 32 | 0,065671 → 0,000467 | 3,146 → 0,574 dB |
+| Controles de escala, sin activar cambio de forma | 24 | 0,000000125 → 0,000000125 | 0,116 → 0,116 dB |
+
+No hubo regresiones por encima del margen fijado; los dos controles rechazaron activar cambio de forma. Los 32 casos fuera de anclajes son diagnósticos, no autorización para extrapolar. Se regeneraron 150 capturas y sus puntajes de forma idéntica (60 anclajes, 18 entradas objetivo a velocidad 80 y 72 velocidades de reserva). Los resultados miden **magnitudes armónicas en notas aisladas**, no fase, identidad exacta del preset, calidad de una reconstrucción de audio completo, ni transferencia física al FM-1. No hubo trabajo en el transcriptor.
+
+Como comprobación de transporte, se empaquetó el ajuste por velocidad en un **bloque experimental de 285 bytes por perfil**. En los 16 casos interiores, la desviación máxima frente al ajuste sin comprimir fue de 0,0004824 en distancia coseno y 0,035 dB en la métrica espectral, sin nuevas regresiones. Se repitió la lectura y la evaluación byte por byte; no se cambió el formato FMP2 original, el reproductor ni el maestro. **PASS de banco emulado y de compacidad; integración SKIPPED**. Los bloques no incluyen el perfil base a velocidad 80.
+
+### PR #119: corrección numérica de límites verificada de forma independiente
+
+En el head `56b89d3` se comprobó la asignación al núcleo en muestras, sin cambiar el tiempo al exportar. El mismo oráculo de 20 configuraciones y 528 eventos del ensayo anterior obtuvo 528/528, sin omisiones ni duplicados. [El CI ligero del head también pasó](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47222709937). Este **PASS numérico no cambia el FAIL de paridad con música por bloques**: el oráculo no reinfiere audio ni comprueba continuidad. La ruta sigue experimental y no se modifica, comenta ni fusiona la PR.
