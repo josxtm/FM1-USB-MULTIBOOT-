@@ -10,7 +10,11 @@ data class Fm1Document(val commit: String, val path: String, val blob: String, v
 data class Fm1ReadResult(val graph: GraphSnapshot, val sourceBlobs: Map<String,String>,
     val unavailableProducers: Set<String>, val declaredTopologyStatus: String,
     val mapProtocol: String? = null,
-    val producerCoverage: List<Fm1ProducerCoverage> = emptyList())
+    val producerCoverage: List<Fm1ProducerCoverage> = emptyList(),
+    val moduleStatuses:Map<String,Fm1ModuleStatus> = emptyMap())
+
+data class Fm1ModuleStatus(val key:String,val publishedState:String,val updatedAt:Instant,val stage:String,
+    val summary:String,val nextStep:String,val blockers:List<String>,val sourceBlob:String)
 
 data class Fm1ProducerCoverage(val producer: String, val path: String, val blob: String?, val eventCount: Int?) {
     init { require((blob == null) == (eventCount == null)); require(eventCount == null || eventCount >= 0) }
@@ -109,8 +113,20 @@ object Fm1TelemetryReader {
             status.arrayOrEmpty("auto_resolved_packets").objects().forEach { add(it,producer,path,"packet") }
             coverage += Fm1ProducerCoverage(producer,path,doc.blob,events.size-before)
         }
+        val statuses=(knownProducers+"agenda").mapNotNull { producer ->
+            val doc=byPath["dashboard/data/status/$producer.json"] ?: return@mapNotNull null
+            val row=JSONObject(doc.json)
+            require(row.getInt("schema")==1 && row.text("key")==producer)
+            val state=row.optString("status","").takeIf { it.isNotBlank() } ?: return@mapNotNull null
+            val stamp=row.optString("updated_at","").takeIf { it.isNotBlank() } ?: return@mapNotNull null
+            val at=Instant.parse(stamp)
+            require(!at.isAfter(observedAt))
+            val blocks=row.arrayOrEmpty("blockers")
+            producer to Fm1ModuleStatus(producer,state,at,row.optString("stage",""),row.optString("summary",""),
+                row.optString("next_step",""),(0 until blocks.length()).map { blocks.getString(it) },doc.blob)
+        }.toMap()
         val protocol = map.optString("protocol","").takeIf { it.isNotBlank() }
         return Fm1ReadResult(GraphSnapshot("fm1:auto-resolved",commit,nodes,edges,events),
-            documents.associate { it.path to it.blob },unavailable,topologyStatus,protocol,coverage.toList())
+            documents.associate { it.path to it.blob },unavailable,topologyStatus,protocol,coverage.toList(),statuses)
     }
 }

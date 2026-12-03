@@ -84,23 +84,25 @@ fun Viewer(
                 liveNumber,onLiveNumber,liveNode,onLiveNode,liveFeedbackEnabled)
         } else Column(Modifier.fillMaxSize().padding(10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(if (screen == FeedbackScreen.RELATIONS && fm1Mode && fm1Current)
-                    "FM1 · consulta pública manual" else "Muestra sin conexión · " + date(OfflineSample.observedAt),
+                Text(if (fm1Mode && fm1Current)
+                    "MWAVE-FM1 · estado publicado" else "Muestra sin conexión · " + date(OfflineSample.observedAt),
                     modifier = Modifier.weight(1f), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
                 TextButton(onClick = openRepositories) { Text("Repositorios") }
             }
-            if (screen == FeedbackScreen.RELATIONS) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
                     FilterChip(selected = !fm1Mode, onClick = { selectFm1Mode(false) }, label = { Text("PR") })
                     Spacer(Modifier.width(6.dp))
                     FilterChip(selected = fm1Mode && !fm1Current, onClick = { selectFm1Mode(true); onFm1Current(false) }, label = { Text("FM1 histórico") })
                     Spacer(Modifier.width(6.dp))
-                    FilterChip(selected = fm1Mode && fm1Current, onClick = { selectFm1Mode(true); onFm1Current(true) }, label = { Text("FM1 consulta") })
+                    FilterChip(selected = fm1Mode && fm1Current, onClick = { selectFm1Mode(true); onFm1Current(true) }, label = { Text("FM1 actual") })
                 }
+            if (screen == FeedbackScreen.RELATIONS) {
                 if (fm1Mode && fm1Current) Fm1RelationsView(fm1CurrentSelection,onFm1CurrentSelection,positions,fm1QueryState,onFm1Query,
                     onFm1Auto,onFm1Interval,onFm1AnimationDone,fm1Active)
                 else if (fm1Mode) Fm1RelationsView(fm1Selection, selectFm1, positions)
                 else RelationsView(pr, selectedNode, selectNode, positions)
+            } else if (fm1Mode && fm1Current) {
+                Fm1ModuleAgenda(fm1QueryState,onFm1Query,onFm1Auto,onFm1Interval)
             } else {
                 Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text("Agenda de PR", style = MaterialTheme.typography.headlineSmall)
@@ -154,7 +156,7 @@ fun Viewer(
                 Surface(shape = shape, modifier = width.padding(2.dp),
                     color = if (selected) lime else charcoal,
                     contentColor = if (selected) charcoal else Color(0xFFC4C9BD)) {
-                    Row(Modifier.clickable(role = if (label == "Feedback") Role.Button else Role.Tab, onClick = action).heightIn(min = 44.dp)
+                    Row(Modifier.clickable(role = Role.Tab, onClick = action).heightIn(min = 44.dp)
                         .padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                         if (side) {
                             Text(symbol, fontWeight = FontWeight.Bold)
@@ -179,8 +181,6 @@ fun Viewer(
             }
             entry("Agenda", "◷", screen == FeedbackScreen.AGENDA) { navigate(FeedbackScreen.AGENDA) }
             entry("Relaciones", "⇄", screen == FeedbackScreen.RELATIONS) { navigate(FeedbackScreen.RELATIONS) }
-            if (liveFeedbackEnabled || (liveState == null && !(screen == FeedbackScreen.RELATIONS && fm1Mode && fm1Current)))
-                entry("Feedback", "✎", false, openFeedback)
             val themeAction = if (dark) "Activar modo claro" else "Activar modo oscuro"
             IconButton(onClick = toggleTheme, modifier = Modifier.semantics { contentDescription = themeAction }) {
                 Text(if (dark) "☼" else "◐", color = Color.White)

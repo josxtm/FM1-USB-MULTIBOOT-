@@ -32,6 +32,8 @@ class ViewerJourneyTest {
     @get:Rule val ui = createAndroidComposeRule<MainActivity>()
 
     @Test fun selectedPullAndMovedNodeSurviveReopeningTheMap() {
+        ui.onNodeWithText("PR").performClick()
+        ui.onNodeWithText("Agenda", ignoreCase=false).performClick()
         val pr = OfflineSample.pulls.last()
         ui.onNodeWithText(pr.title).performScrollTo().performClick()
         ui.onNodeWithText("Ver relaciones").performScrollTo().performClick()
@@ -51,18 +53,12 @@ class ViewerJourneyTest {
         ui.onNodeWithText("Rama de origen · ${pr.head}").assertIsDisplayed()
     }
 
-    @Test fun existingNoteKeepsItsOriginWhenTheViewerChanges() {
-        val pr = OfflineSample.pulls.first()
-        ui.onNodeWithText("Feedback").performClick()
-        ui.waitUntil(15_000) {
-            ui.onAllNodesWithText("Guardado local").fetchSemanticsNodes().isNotEmpty()
-        }
-        ui.onNode(hasSetTextAction()).performTextInput("Comprobar el origen")
-        ui.onNodeWithContentDescription("Cerrar Feedback").performClick()
-        ui.onNodeWithText("Relaciones").performClick()
-        ui.onNodeWithText("Feedback").performClick()
-        ui.onNodeWithText("Comprobar el origen").assertIsDisplayed()
-        ui.onNodeWithText("Agenda · PR #${pr.number}").assertIsDisplayed()
-        ui.onNodeWithText("📷 Captura").assertIsNotEnabled()
+    @Test fun feedbackIsAbsentFromAllViewerModes() {
+        ui.onNodeWithText("Feedback").assertDoesNotExist()
+        ui.onNodeWithText("PR").performClick()
+        ui.onNodeWithText("Agenda",ignoreCase=false).performClick()
+        ui.onNodeWithText("Feedback").assertDoesNotExist()
+        ui.onNodeWithText("Relaciones",ignoreCase=false).performClick()
+        ui.onNodeWithText("Feedback").assertDoesNotExist()
     }
 }

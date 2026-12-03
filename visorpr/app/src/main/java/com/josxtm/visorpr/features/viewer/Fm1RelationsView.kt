@@ -39,7 +39,8 @@ fun Fm1RelationsView(selection: String?, select: (String?) -> Unit, positions: R
     if(query != null && result == null) {
         Column(Modifier.fillMaxSize(),verticalArrangement=Arrangement.spacedBy(8.dp)) {
             Text("FM1 · consulta pública",style=MaterialTheme.typography.titleLarge)
-            Text("Consulta una revisión concreta de fm1-dashboard-status. No es tráfico en directo.")
+            Text("Esperando la revisión publicada de FM1. No es tráfico en directo.")
+            Fm1Freshness(query,monitorNow())
             Button(onClick=refresh,enabled=!query.loading) { Text("Consultar GitHub") }
             Fm1PollingControls(query,setAuto,setInterval)
             if(query.loading) LinearProgressIndicator(Modifier.fillMaxWidth())
@@ -52,6 +53,8 @@ fun Fm1RelationsView(selection: String?, select: (String?) -> Unit, positions: R
         return
     }
     val graph = result.graph
+    val now=monitorNow()
+    val published=if(query==null) emptyMap() else result.moduleStatuses
     val orientation = if(LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE) "landscape" else "portrait"
     val positionScope = if(query == null) "fm1" else "fm1-current"
     LaunchedEffect(orientation,positionScope) { positions.load(orientation,positionScope) }
@@ -77,7 +80,7 @@ fun Fm1RelationsView(selection: String?, select: (String?) -> Unit, positions: R
         }
     }
     Column(Modifier.fillMaxSize(),verticalArrangement=Arrangement.spacedBy(4.dp)) {
-        Text(if(query == null) "FM1 · Topología histórica" else "FM1 · Revisión consultada",style=MaterialTheme.typography.titleLarge)
+        Text(if(query == null) "FM1 · Topología histórica" else "FM1 · Estado publicado",style=MaterialTheme.typography.titleLarge)
         Text((if(query == null) "Sin conexión · 01/12/2026 04:14 UTC" else "Consulta UTC · ${query.snapshot?.observedAt}") +
             " · ${graph.nodes.size} nodos / ${graph.edges.size} aristas declaradas",style=MaterialTheme.typography.labelSmall)
         if(query != null) {
@@ -86,9 +89,8 @@ fun Fm1RelationsView(selection: String?, select: (String?) -> Unit, positions: R
                 Text("${graph.events.size} eventos registrados · no en directo",style=MaterialTheme.typography.labelSmall)
             }
             Fm1PollingControls(query,setAuto,setInterval)
-            Text("Último chequeo correcto: ${query.snapshot?.checkedAt}",style=MaterialTheme.typography.labelSmall)
+            Fm1Freshness(query,now)
             if(query.loading) LinearProgressIndicator(Modifier.fillMaxWidth())
-            if(query.message.isNotBlank()) Text(query.message,color=colors.error,style=MaterialTheme.typography.labelSmall)
             if(query.newCount>0) Text("${query.newCount} nuevos registros detectados · aviso visual, no tránsito en tiempo real",style=MaterialTheme.typography.labelSmall)
             marker?.let { Text("${it.packetId} · ${it.state}",color=colors.primary,style=MaterialTheme.typography.labelSmall) }
         }
@@ -97,9 +99,14 @@ fun Fm1RelationsView(selection: String?, select: (String?) -> Unit, positions: R
                 TextButton(onClick={choosePacket=true}) { Text("Paquetes registrados (${packets.size})") }
                 DropdownMenu(expanded=choosePacket,onDismissRequest={choosePacket=false}) {
                     packets.forEach { id ->
-                        DropdownMenuItem(text={Text(id,maxLines=2,overflow=TextOverflow.Ellipsis)},onClick={
-                            select("packet:$id"); choosePacket=false
-                        })
+                        val last=graph.packetHistory(id).lastOrNull()
+                        val edge=graph.edges.firstOrNull { it.id==last?.edgeId }
+                        DropdownMenuItem(text={Column {
+                            Text(id,maxLines=2,overflow=TextOverflow.Ellipsis)
+                            if(last!=null) Text("${edge?.source ?: "?"} → ${edge?.target ?: "?"} · ${packetLabel(last.state)}",
+                                style=MaterialTheme.typography.labelMedium)
+                            if(last!=null) Text("Hace ${fm1AgeLabel(last.at,now)}",style=MaterialTheme.typography.labelSmall)
+                        }},onClick={select("packet:$id"); choosePacket=false})
                     }
                 }
             }
@@ -129,17 +136,26 @@ fun Fm1RelationsView(selection: String?, select: (String?) -> Unit, positions: R
         Fm1GraphCanvas(graph, selection, select, saved, positionScope, orientation,
             onMove = { id, point -> positions.move(orientation,id,point,positionScope) },
             modifier = Modifier.weight(1f),
-            marker = { marker }, pulseProgress = { pulse.value })
+            marker = { marker }, pulseProgress = { pulse.value },
+            publishedStatuses=published,now=now,showRecordedPackets=true)
         val history = remember(graph,selection) {
             if(selection?.startsWith("packet:")==true) graph.packetHistory(selection.removePrefix("packet:")) else emptyList()
         }
         Column(Modifier.heightIn(max=120.dp).verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(3.dp)) {
             if(selection?.startsWith("packet:")==true) {
                 Text("Recorrido observado · ${highlighted.size} aristas",color=colors.primary,style=MaterialTheme.typography.labelLarge)
-                history.forEach { event -> Text("${event.at} · ${event.state} · ${event.edgeId}",style=MaterialTheme.typography.labelSmall) }
+                history.forEach { event ->
+                    Text("${event.at} · ${event.state} · ${event.edgeId}",style=MaterialTheme.typography.labelSmall)
+                    val edge=graph.edges.firstOrNull { it.id==event.edgeId }
+                    Text("${edge?.source ?: "?"} → ${edge?.target ?: "?"} · ${packetLabel(event.state)} · hace ${fm1AgeLabel(event.at,now)}",
+                        style=MaterialTheme.typography.labelMedium)
+                }
             } else if(selection?.startsWith("node:")==true) {
-                Text("Nodo ${selection.removePrefix("node:")} · ${highlighted.size} relaciones declaradas",color=colors.primary)
+                val id=selection.removePrefix("node:")
+                Text("Nodo $id · ${highlighted.size} relaciones declaradas",color=colors.primary)
+                if(query!=null) Fm1ModuleDetails(published[id],now)
             } else Text("Selecciona un nodo o paquete. Los avisos representan registros observados.",style=MaterialTheme.typography.labelSmall)
+            Text("Cuadrados en cables: últimos registros por conexión, no tráfico en directo.",style=MaterialTheme.typography.labelSmall)
             Text("Fuente: ${graph.revision.take(12)} · mapa ${result.declaredTopologyStatus}",style=MaterialTheme.typography.labelSmall)
             positions.warning(orientation,positionScope)?.let { Text(it,color=colors.error) }
         }
@@ -147,7 +163,7 @@ fun Fm1RelationsView(selection: String?, select: (String?) -> Unit, positions: R
 }
 
 @Composable
-private fun Fm1PollingControls(query:Fm1QueryState,setAuto:(Boolean)->Unit,setInterval:(Int)->Unit) {
+internal fun Fm1PollingControls(query:Fm1QueryState,setAuto:(Boolean)->Unit,setInterval:(Int)->Unit) {
     var expanded by remember { mutableStateOf(false) }
     Row(verticalAlignment=Alignment.CenterVertically) {
         Switch(checked=query.autoEnabled,onCheckedChange=setAuto)

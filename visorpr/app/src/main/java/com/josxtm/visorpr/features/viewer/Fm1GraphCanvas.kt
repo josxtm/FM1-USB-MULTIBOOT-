@@ -17,6 +17,10 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
+import com.josxtm.visorpr.adapters.fm1.Fm1ModuleStatus
+import java.time.Instant
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
@@ -43,12 +47,18 @@ internal fun Fm1GraphCanvas(
     onMove: (String, NormalizedPosition) -> Unit,
     modifier: Modifier = Modifier,
     marker: () -> PacketEvent? = { null },
-    pulseProgress: () -> Float = { 0f }
+    pulseProgress: () -> Float = { 0f },
+    publishedStatuses:Map<String,Fm1ModuleStatus> = emptyMap(),
+    now:Instant=Instant.EPOCH,
+    showRecordedPackets:Boolean=false
 ) {
     val colors = MaterialTheme.colorScheme
     val highlighted = remember(graph,selection) { selectedFm1Edges(graph,selection) }
     val highlightedNodes = remember(graph,highlighted) { highlightedNodeIds(graph.edges,highlighted) }
     val edgesById = remember(graph) { graph.edges.associateBy { it.id } }
+    val recorded=remember(graph,selection,showRecordedPackets) {
+        if(!showRecordedPackets) emptyMap() else latestPacketEdges(if(selection?.startsWith("packet:")==true) graph.packetHistory(selection.removePrefix("packet:")) else graph.events)
+    }
     val currentMove by rememberUpdatedState(onMove)
     val shape = RoundedCornerShape(14.dp)
     BoxWithConstraints(modifier.fillMaxWidth().clip(shape).background(colors.surfaceVariant)
@@ -100,6 +110,23 @@ internal fun Fm1GraphCanvas(
                         (if(selectedEdge) 3.dp else 1.dp).toPx())
                 }
             }
+            Canvas(Modifier.fillMaxSize()) {
+                recorded.forEach { (id,event) ->
+                    val edge=edgesById[id] ?: return@forEach
+                    val line=geometry.segment(id,rect(edge.source),rect(edge.target))
+                    val center=Offset((line.start.x+line.end.x)/2,(line.start.y+line.end.y)/2)
+                    val color=when(event.state) {
+                        PacketState.BLOCKED -> colors.error
+                        PacketState.COMPLETED -> Color(0xFF54B995)
+                        PacketState.RECEIVED -> Color(0xFF46A6DF)
+                        PacketState.SENT -> Color(0xFFE0AD4F)
+                        PacketState.QUEUED -> colors.onSurfaceVariant
+                    }
+                    val half=6.dp.toPx()
+                    drawRect(colors.background,Offset(center.x-half-1,center.y-half-1),Size(2*half+2,2*half+2))
+                    drawRect(color,Offset(center.x-half,center.y-half),Size(2*half,2*half))
+                }
+            }
             // Do not observe animation progress from the base Canvas. No graph-wide
             // geometry rebuild is necessary for a packet pulse.
             Canvas(Modifier.fillMaxSize()) {
@@ -132,7 +159,12 @@ internal fun Fm1GraphCanvas(
                                 ?.let { dragging[n.id]=it }
                         }
                     },contentAlignment=Alignment.Center) {
-                    Text(n.label,style=MaterialTheme.typography.labelMedium,maxLines=1,overflow=TextOverflow.Ellipsis)
+                    Column(horizontalAlignment=Alignment.CenterHorizontally) {
+                        Text(n.label,style=MaterialTheme.typography.labelMedium,maxLines=1,overflow=TextOverflow.Ellipsis)
+                        if(now!=Instant.EPOCH && showRecordedPackets) Text(fm1StatusLabel(publishedStatuses[n.id],now),
+                            style=MaterialTheme.typography.labelSmall,maxLines=1,overflow=TextOverflow.Ellipsis,
+                            color=colors.onSurfaceVariant)
+                    }
                 }
             } }
         }

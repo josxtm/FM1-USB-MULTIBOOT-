@@ -44,7 +44,7 @@ class Fm1CurrentReaderTest {
         assertEquals(2,snapshot.result.graph.nodes.size)
         assertEquals(1,snapshot.result.graph.edges.size)
         assertEquals(0,snapshot.result.graph.events.size)
-        assertEquals(6,snapshot.result.sourceBlobs.size)
+        assertEquals(fm1PublicPaths.size,snapshot.result.sourceBlobs.size)
         assertEquals(now,snapshot.observedAt)
     }
     @Test fun unchangedRevisionChecksOnlyReference()=runBlocking {

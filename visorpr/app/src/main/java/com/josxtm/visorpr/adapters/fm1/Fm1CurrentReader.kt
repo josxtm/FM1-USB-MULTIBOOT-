@@ -20,7 +20,8 @@ val fm1PublicPaths = listOf(
     "dashboard/data/status/analyzer.json",
     "dashboard/data/status/practice.json",
     "dashboard/data/status/knowledge-radar.json",
-    "dashboard/data/status/wifi.json"
+    "dashboard/data/status/wifi.json",
+    "dashboard/data/status/agenda.json"
 )
 fun fm1ContentPath(path:String,revision:String):String {
     require(path in fm1PublicPaths && shaPattern.matches(revision))
@@ -46,7 +47,19 @@ class GitHubFm1PublicTransport: Fm1PublicTransport {
             connection.setRequestProperty("Accept","application/vnd.github+json")
             connection.setRequestProperty("X-GitHub-Api-Version","2022-11-28")
             val status=connection.responseCode
-            if(status!=200) throw Fm1PublicReadFailure(status)
+            if(status!=200) {
+                val now=Instant.now()
+                val retry=connection.getHeaderField("Retry-After")?.toLongOrNull()
+                val reset=connection.getHeaderField("X-RateLimit-Reset")?.toLongOrNull()
+                val retryAt=when {
+                    retry!=null && retry in 1..86400 -> now.plusSeconds(retry)
+                    status in setOf(403,429) && connection.getHeaderField("X-RateLimit-Remaining")=="0" && reset!=null ->
+                        Instant.ofEpochSecond(reset.coerceIn(now.epochSecond+60,now.epochSecond+86400))
+                    status in setOf(403,429) -> now.plusSeconds(300)
+                    else -> null
+                }
+                throw Fm1PublicReadFailure(status,retryAt)
+            }
             val bytes=connection.inputStream.use { input ->
                 val out=java.io.ByteArrayOutputStream()
                 val buffer=ByteArray(8192)
@@ -62,7 +75,7 @@ class GitHubFm1PublicTransport: Fm1PublicTransport {
         } finally { connection.disconnect() }
     }
 }
-class Fm1PublicReadFailure(val status:Int):Exception("FM1 public read HTTP $status")
+class Fm1PublicReadFailure(val status:Int,val retryAt:Instant?=null):Exception("FM1 public read HTTP $status")
 private fun strictUtf8(bytes:ByteArray):String=Charsets.UTF_8.newDecoder()
     .onMalformedInput(CodingErrorAction.REPORT).onUnmappableCharacter(CodingErrorAction.REPORT)
     .decode(ByteBuffer.wrap(bytes)).toString()
@@ -94,7 +107,12 @@ class Fm1CurrentReader(private val transport:Fm1PublicTransport,private val cloc
         require(obj.getString("type")=="commit" && shaPattern.matches(revision))
         if(previous?.result?.graph?.revision==revision) return previous.copy(checkedAt=clock())
         // Pin every request to the same commit, even if the branch moves mid-read.
-        val docs=fm1PublicPaths.map { path -> verifiedFm1Document(revision,path,transport.get(fm1ContentPath(path,revision))) }
+        val docs=fm1PublicPaths.mapNotNull { path ->
+            try { verifiedFm1Document(revision,path,transport.get(fm1ContentPath(path,revision))) }
+            catch(failure:Fm1PublicReadFailure) {
+                if(path.endsWith("/agenda.json") && failure.status==404) null else throw failure
+            }
+        }
         val now=clock()
         return Fm1CurrentSnapshot(Fm1TelemetryReader.read(revision,docs,now),now)
     }
