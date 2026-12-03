@@ -976,3 +976,18 @@ Se usa emparejamiento uno a uno (±50 ms al inicio, y el mayor de 50 ms o el 20 
 - En dos fragmentos que solo contienen bombo, caja y charles, la v2.77 emitió 66 eventos melódicos sin referencia y Dettato no emitió ninguno. La regla no añadió graves, pero tampoco quita los 66 eventos previos porque es solo aditiva. No se puntuó el reconocimiento de golpes.
 - La subida de energía grave por sí sola no certifica el rol musical: 31 de 901 hipótesis distintas de altura y tiempo colocadas en golpes de batería pasaron la regla. Eran propuestas artificiales del evaluador, no falsos positivos medidos del motor. El siguiente contraste debe separar bombo solo de bombo con bajo coincidente, sin vetar por coincidencia temporal.
 - Ejecutar solo el camino melódico de Dettato reprodujo exactamente las 93 salidas de altura de las dos prepruebas YM2413, en el mismo orden; no se verificó una mejora de velocidad. No se incorpora un modo nuevo ni se modifica la v2.77.
+
+## Bajo contra el mismo bombo: prueba causal y reserva
+
+Se dejó idéntica la pista de percusión de cada par. Las variantes añadieron bajo eléctrico grabado a nivel igual o 6 dB por debajo, con el ataque coincidente con el bombo o separado 180 ms. La ventana y el ataque de referencia se fijaron antes de ejecutar los motores; cada ataque tenía respaldo acústico en la toma aislada. Son mezclas privadas de control, no canciones naturales completas. No se publica el material de origen ni sus derivados.
+
+| Alcance | v2.77 | Basic Pitch | Dettato | Regla rápida aditiva |
+|---|---:|---:|---:|---:|
+| Desarrollo: ataques controlados de bajo (6) | 0 | 6 | 6 | 6 |
+| Desarrollo: salidas melódicas en dos negativos de percusión | 67 | 3 | 0 | 67 existentes, 0 añadidas |
+| Reserva: ataques controlados de bajo (6) | 0 | 5 | No ejecutado | 3 |
+| Reserva: salidas melódicas en cuatro negativos de percusión | 151 | 10 | No ejecutado | 151 existentes, 0 añadidas |
+
+Dettato asignó correctamente una categoría amplia de bajo eléctrico a los seis ataques del desarrollo. La v2.77 no emitió esas alturas graves. En reserva se analizaron los cuatro negativos; dos de los pares asignados no tenían un ataque de bajo corroborable en el intervalo prefijado y no se puntuaron como positivos. La regla aditiva no quita eventos que ya emitía la v2.77. En las dos pérdidas de reserva en que Basic Pitch sí proponía la nota, la regla volvía a admitirla al sustraer la pista exacta del bombo conocida por el evaluador. Eso aísla un efecto de enmascaramiento, pero esa pista no está disponible en una mezcla del usuario y no es una solución de producto.
+
+**FAIL de integración.** La misma regla rápida, sin reajustar, aumenta los aciertos de ataque de 37 a 69 en 109 notas de la reserva FM anterior, pero añade dos falsos de ataque y pasa de 16/81/93 a 18/113/91 en nota completa respecto al Note Off (TP/FP/FN). En mshoxxDB conserva el MIDI original: los aciertos de ataque pasan de 158 a 164 y los eventos sin correspondencia MIDI, de 708 a 782. Por separado, recupera 32 de 37 ataques graves corroborados acústicamente. No se toman los eventos sin correspondencia MIDI como falsos acústicos confirmados. No hay candidata aprobada ni cambios en la v2.77.
