@@ -13,3 +13,5 @@
 - PASS simulado: conversión de resultados de Dettato con objeto falso; no equivale a inferencia.
 - SKIPPED: inferencia real de todos los motores, benchmark musical, pruebas de hardware y no regresión musical; faltan dependencias/modelos y maestro. Prueba real de CI pendiente de ejecución en GitHub.
 - Hallazgo Dot: el consenso anterior empeoró nota completa y perdió ataques correctos en mshoxxDB; no se acepta para integración.
+
+El workflow de GitHub Actions pasó en la PR: ejecuciones 47197422757 y 47197484692. Posteriormente se añadieron pruebas de borde mir_eval y un contrato aislado de la máscara vacía; no constituye una ejecución del motor privado ni demuestra su integración. La compuerta de conteos no comprueba que las identidades de las notas acertadas se conserven: eso requiere evidencia adicional antes de aceptar.

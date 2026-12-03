@@ -135,13 +135,13 @@ def evaluate(reference, predicted, onset_tolerance=0.05, offset_tolerance=None, 
         if any(getattr(e,end_field) is None for e in list(reference)+list(predicted)):
             raise ValueError('selected end is unknown')
     def matches(r,p):
-        if p.pitch != r.pitch or abs(p.onset-r.onset) > onset_tolerance:
+        if p.pitch != r.pitch or round(abs(p.onset-r.onset), 4) > onset_tolerance:
             return False
         if offset_mode == 'mirex':
             limit = max(.05, .2*(getattr(r,end_field)-r.onset))
         else:
             limit = offset_tolerance
-        return limit is None or abs(getattr(p,end_field)-getattr(r,end_field)) <= limit
+        return limit is None or round(abs(getattr(p,end_field)-getattr(r,end_field)), 4) <= limit
     edges = [[j for j,p in enumerate(predicted) if matches(r,p)] for r in reference]
     matched = {}
     def visit(i, seen):

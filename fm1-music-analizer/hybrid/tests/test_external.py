@@ -30,6 +30,15 @@ class ExternalTests(unittest.TestCase):
         self.assertEqual(event_from_dict(row).export(),row)
         row['pitch']=200
         with self.assertRaises(jsonschema.ValidationError): jsonschema.validate(row,schema)
+    def test_mir_eval_boundaries(self):
+        for onset, end in [(1.05,1.15), (1.0501,1.15), (1.0,1.15), (1.0,1.1501)]:
+            ref=[Event(60,1.0,1.1,'ref')]
+            pred=[Event(60,onset,end,'pred')]
+            a=np.array([[1.0,1.1]]); b=np.array([[onset,end]])
+            hz=mir_eval.util.midi_to_hz(np.array([60]))
+            expected=len(mir_eval.transcription.match_notes(a,hz,b,hz))
+            self.assertEqual(evaluate(ref,pred,offset_mode='mirex')['tp'],expected)
+
     def test_mir_eval_independent_matching(self):
         ref=[Event(60,0,2,'ref'),Event(62,3,3.2,'ref')]
         pred=[Event(60,.02,2.35,'test'),Event(62,3.02,3.24,'test'),Event(62,3.02,3.24,'test')]
