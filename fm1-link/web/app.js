@@ -19,11 +19,15 @@ $("theme").onclick=()=>save("light",document.body.classList.toggle("light"));
 $("full").onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else notice("Este navegador no permite pantalla completa; usa Añadir a inicio si está disponible.")}catch{notice("Pantalla completa no disponible.")}};
 function valid(s){return s&&typeof s.running==="boolean"&&Object.prototype.hasOwnProperty.call(names,s.master)&&(s.bpm===null||Number.isFinite(s.bpm))&&Array.isArray(s.routes)&&Array.isArray(s.recent)&&["received","sent","skipped_clock_ticks"].every(k=>Number.isSafeInteger(s[k])&&s[k]>=0)}
 function render(){
-  const live=state!==null, internal=live&&state.master==="internal", enabled=internal&&!busy;
-  $("connection").textContent=live?"Sesión activa":"Sin sesión";
+  const phase=state?.recovery_state, ready=!phase||phase==="ready";
+  const live=state!==null&&ready, internal=live&&state.master==="internal", enabled=internal&&!busy;
+  $("recovery-panel").hidden=!phase||phase==="ready";
+  $("recovery-reason").textContent=phase==="waiting"?"Esperando USB: "+(state.recovery_reason||""):phase==="disarmed"?"USB verificado. Detén los secuenciadores, suelta teclas y pedales. Rearma antes de tocar.":"";
+  $("arm").disabled=busy||draftBusy||phase!=="disarmed"||state.held_notes!==0||state.held_pedals!==0;
+  $("connection").textContent=live?"Sesión activa":phase==="waiting"?"Esperando USB":phase==="disarmed"?"Rearme requerido":"Sin sesión";
   $("master").textContent=live?names[state.master]:"—";
   $("tempo").textContent=live&&state.bpm!==null?String(Math.round(state.bpm*10)/10):"—";
-  $("transport").textContent=live?(state.running?"RUNNING":"STOPPED"):"SIN DATOS";
+  $("transport").textContent=live?(state.running?"RUNNING":"STOPPED"):phase==="disarmed"?"REARME":phase==="waiting"?"ESPERANDO USB":"SIN DATOS";
   if(live&&state.bpm!==null&&!dirty)$("bpm").value=state.bpm;
   $("bpm").disabled=!enabled;
   all("[data-delta], [data-preset], #apply-bpm").forEach(b=>b.disabled=!enabled);
@@ -63,13 +67,14 @@ async function api(action=null){
     state=data.state;
     if(action?.action==="bpm"||action?.action==="apply_profile")dirty=false;
     if(action?.action==="apply_profile")draftNotice("Perfil aplicado a la sesión. Transporte detenido; no persistido como perfil de arranque.");
-    if(action?.action!=="apply_profile")notice("Sesión conectada · Estado confirmado por el servicio");
+    if(action?.action!=="apply_profile")notice(state.recovery_state&&state.recovery_state!=="ready"?"Recuperación USB · "+state.recovery_state:"Sesión conectada · Estado confirmado por el servicio");
   }catch(e){if(g===generation){state=null;const msg="Sin confirmación del servicio. "+(action?"Consulta el estado antes de repetir. ":"")+e.message;if(action?.action==="apply_profile")draftNotice(msg);else notice(msg)}}
   finally{clearTimeout(timer);busy=false;render()}
 }
 $("connect").onclick=()=>{generation++;token=$("token").value.trim();$("token").value="";state=null;if(!token){notice("Introduce la clave local.");render();return}if(!busy)api()};
 $("disconnect").onclick=()=>{generation++;token="";state=null;notice("Interfaz desconectada; el motor puede seguir funcionando.");render()};
 all("[data-action]").forEach(b=>b.onclick=()=>api({action:b.dataset.action}));
+$("arm").onclick=()=>{if(state?.recovery_state==="disarmed"&&confirm("¿Rearmar MIDI? Detén los secuenciadores y libera las teclas y pedales. No inicia el reloj."))api({action:"arm",expected_revision:state.profile_revision})};
 $("bpm").oninput=()=>{dirty=true};
 all("[data-delta]").forEach(b=>b.onclick=()=>{dirty=true;$("bpm").value=Math.max(40,Math.min(240,(Number($("bpm").value)||125)+Number(b.dataset.delta)))});
 $("apply-bpm").onclick=()=>{const bpm=Number($("bpm").value);if(!Number.isFinite(bpm)||bpm<40||bpm>240){notice("BPM debe estar entre 40 y 240.");return}api({action:"bpm",bpm})};
@@ -80,7 +85,7 @@ function drawGraph(){
   const svg=$("cables");svg.replaceChildren();
   const ns="http://www.w3.org/2000/svg";
   function cable(a,b,color){const line=document.createElementNS(ns,"line");const [x,y]=positions[a],[u,v]=positions[b];for(const [k,val] of Object.entries({x1:x*10,y1:y*6,x2:u*10,y2:v*6,stroke:color,"stroke-width":4,"vector-effect":"non-scaling-stroke","stroke-linecap":"round"}))line.setAttribute(k,val);svg.append(line)}
-  if(state){if(state.routes.some(r=>r.source==="minilab"))cable("minilab","router","#9caeaa");for(const [i,role] of ["fm1_a","fm1_b"].entries())if(state.routes.some(r=>r.destination===role))cable("router",role,colors[i])}
+  if(state&&(!state.recovery_state||state.recovery_state==="ready")){if(state.routes.some(r=>r.source==="minilab"))cable("minilab","router","#9caeaa");for(const [i,role] of ["fm1_a","fm1_b"].entries())if(state.routes.some(r=>r.destination===role))cable("router",role,colors[i])}
 }
 for(const n of all("[data-node]")){
   function move(x,y){const rect=$("graph").getBoundingClientRect();const mx=Math.min(48,50*n.offsetWidth/rect.width+1),my=Math.min(48,50*n.offsetHeight/rect.height+1);positions[n.dataset.node]=[Math.min(100-mx,Math.max(mx,x)),Math.min(100-my,Math.max(my,y))];drawGraph()}
