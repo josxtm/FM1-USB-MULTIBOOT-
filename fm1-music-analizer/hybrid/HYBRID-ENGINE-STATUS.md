@@ -31,3 +31,7 @@ Corregida propiedad de eventos en límites fraccionarios según el traspaso de D
 ## Fase 6 — activaciones alineadas
 
 Nueva ruta opt-in de Basic Pitch con ventanas de la rejilla original y decodificación global, descrita en QA-REPORT.md. En un audio sintético largo y uno vocal resampleado reprodujo exactamente la salida completa; conserva la precisión y limitaciones de Basic Pitch. No es streaming completo, no demuestra reducción de RAM ni se activa por defecto. El adaptador reutiliza la instancia del modelo por objeto. `calibration_gate.py` verifica integridad de procedencia solamente; no habilita selección ni certifica independencia o calibración de Dot.
+
+## Fase 7 — lectura progresiva nativa
+
+`activation_inference.transcribe_global(..., audio_mode='stream-native')` evita cargar el WAV completo cuando es mono o estéreo a 22.050 Hz. Conserva los eventos en las pruebas limitadas de QA, con menor RSS en dos mediciones de una ejecución; todavía usa activaciones y decodificación globales. Rechaza otras tasas para no introducir remuestreo por ventanas no validado. Continúa opt-in, no es memoria acotada ni demuestra mejora musical. `benchmark_activation.py` ejecuta un modo por proceso y registra hash, CPU, RSS y espacio de activaciones. La validación en música electrónica real y la calibración permanecen pendientes.

@@ -33,3 +33,8 @@
 
 - Prototipo opt-in de rejilla y activaciones Basic Pitch con una sola decodificación global; paridad exacta en dos WAV de prueba, sin promoción ni mejora de precisión afirmada.
 - Reutilización de instancia ONNX y comprobador de procedencia para futuras calibraciones; selección automática permanece deshabilitada.
+
+## Fase 7 — 2026-12-03 UTC
+
+- Lectura progresiva optativa para WAV 22.050 Hz con rejilla y decodificación global; pruebas de paridad y mediciones de proceso separadas. Sin promoción para producción.
+- Herramienta reproducible para medir huella de eventos, CPU, RSS y almacenamiento de activaciones. Otras tasas y memoria acotada siguen pendientes.

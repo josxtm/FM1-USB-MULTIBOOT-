@@ -259,5 +259,100 @@
       "exact_ordered_pitch_onset_end_raw_score": true
     },
     "limitations": "full WAV resampled in RAM and global decoder allocates memory; memmapped activations do not establish streaming, lower peak RAM, offline certification, independent holdout or musical gain"
+  },
+  "phase7": {
+    "status": "experimental_native_rate_only",
+    "model_sha256": "2c3c1d144bfa61ad236e92e169c13535c880469a12a047d4e73451f2c059a0ec",
+    "benchmark_single_runs": [
+      {
+        "duration_s": 30,
+        "wav_sha256": "fc16436bbfb9f9f7a9e8f900e065ff9d6b758460026442a127d3f235bd55dc44",
+        "events": 249,
+        "event_fields_sha256": "91922b9b8a47a666ff045aea7860eaad2212ebbfcaa56143221923a204fa6fd3",
+        "whole": {
+          "elapsed_s": 2.006,
+          "cpu_s": 2.686,
+          "peak_rss_kib": 303808
+        },
+        "stream_native": {
+          "elapsed_s": 1.542,
+          "cpu_s": 2.418,
+          "peak_rss_kib": 234952
+        },
+        "temp_activation_bytes": 4540800
+      },
+      {
+        "duration_s": 70.5902947846,
+        "wav_sha256": "0b8ba5e640925f76c5be98f82b6859cbbde685080c02a61bdeee87ea8185da96",
+        "events": 569,
+        "event_fields_sha256": "964bc9e28080adcad1120f9904cd5e2174f9e9039706790b249d2a592e67e00f",
+        "whole": {
+          "elapsed_s": 3.325,
+          "cpu_s": 4.967,
+          "peak_rss_kib": 329504
+        },
+        "stream_native": {
+          "elapsed_s": 2.972,
+          "cpu_s": 5.245,
+          "peak_rss_kib": 258392
+        },
+        "temp_activation_bytes": 10683200
+      },
+      {
+        "duration_s": 195.4808163,
+        "wav_sha256": "903fcada0d9d687af87e9780607a65f4cac873d1fb208ab0aeaa5784e5f8bfdb",
+        "events": 1563,
+        "event_fields_sha256": "7e0b470cf226b38fd324d7123d50a0b869d1ed4f60ea94bd23e0dc8898d33960",
+        "whole": {
+          "elapsed_s": 6.528,
+          "cpu_s": 10.678,
+          "peak_rss_kib": 410692
+        },
+        "stream_native": {
+          "elapsed_s": 5.415,
+          "cpu_s": 9.643,
+          "peak_rss_kib": 328340
+        },
+        "temp_activation_bytes": 29587360
+      },
+      {
+        "duration_s": 325.8013605,
+        "wav_sha256": "497c125e77b34b4e9aed9e8faed71fb8a8cb4b77ea3587e839f3ed753d523910",
+        "events": 2606,
+        "event_fields_sha256": "5aab4fc3e24ff3b28feb092715dc0d383bbda3dfa997b80f0f145771c92e0234",
+        "whole": {
+          "elapsed_s": 9.921,
+          "cpu_s": 16.193,
+          "peak_rss_kib": 487020
+        },
+        "stream_native": {
+          "elapsed_s": 9.668,
+          "cpu_s": 16.216,
+          "peak_rss_kib": 393096
+        },
+        "temp_activation_bytes": 49311680
+      },
+      {
+        "duration_s": 651.6027210884,
+        "wav_sha256": "260e271d8382a3e9d96d89cdf20a740bb7292b7f51fd23c2e9c3d84df93f3c0b",
+        "events": 5191,
+        "event_fields_sha256": "72b49fca1227e9d66304318b7812de2198d8309d94c0a2a56d90c80172903ba9",
+        "whole": {
+          "elapsed_s": 23.798,
+          "cpu_s": 35.434,
+          "peak_rss_kib": 715244
+        },
+        "stream_native": {
+          "elapsed_s": 25.054,
+          "cpu_s": 38.56,
+          "peak_rss_kib": 578264
+        },
+        "temp_activation_bytes": 98625120
+      }
+    ],
+    "caveat": "one run per mode, separate processes; 10-minute runs overlapped with another experiment; synthetic repeated clip, 22050 Hz stereo; no broad accuracy or speed claim",
+    "rate_contrast": "eight resampled variants of same 5.4s synthetic clip, 16/22.05/44.1/48 kHz mono/stereo; whole mode exact event parity, not independent",
+    "fresh_vocal": "Vocadito v3 track 1 SHA b509768315efad8120183b48e01d6090f1649d5bcc691241940dc7a100274ab8; exact event parity whole mode, model training overlap unknown; not electronic",
+    "stream_limits": "only native 22050 Hz WAV mono/stereo; no streaming resampling, global decoding and activation storage remain unbounded in duration; not default"
   }
 }
