@@ -1,6 +1,12 @@
 package com.josxtm.visorpr.features.viewer
 
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.ui.Alignment
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.*
@@ -74,6 +80,15 @@ private val localTime=DateTimeFormatter.ofPattern("dd/MM HH:mm:ss").withZone(Zon
 @Composable internal fun Fm1ModuleAgenda(query:Fm1QueryState,refresh:()->Unit,setAuto:(Boolean)->Unit,setInterval:(Int)->Unit) {
     val now=monitorNow()
     val result=query.snapshot?.result
+    var detailId by remember { mutableStateOf<String?>(null) }
+    detailId?.let { id ->
+        AlertDialog(onDismissRequest={detailId=null},title={Text(id)},text={
+            Column(Modifier.heightIn(max=400.dp).verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(4.dp)) {
+                Fm1ModuleDetails(result?.moduleStatuses?.get(id),now)
+                Fm1Freshness(query,now)
+            }
+        },confirmButton={TextButton(onClick={detailId=null}) { Text("Cerrar") }})
+    }
     Column(Modifier.fillMaxSize(),verticalArrangement=Arrangement.spacedBy(4.dp)) {
         Row { Text("Agenda FM1",Modifier.weight(1f),style=MaterialTheme.typography.titleLarge)
             TextButton(onClick=refresh,enabled=!query.loading) { Text("Actualizar") } }
@@ -85,10 +100,13 @@ private val localTime=DateTimeFormatter.ofPattern("dd/MM HH:mm:ss").withZone(Zon
             val ids=(result.graph.nodes.map { it.id }+result.moduleStatuses.keys).distinct().sorted()
             LazyColumn(Modifier.weight(1f),verticalArrangement=Arrangement.spacedBy(6.dp)) {
                 items(ids,key={it}) { id ->
-                    Card(Modifier.fillMaxWidth()) {
-                        Column(Modifier.padding(10.dp),verticalArrangement=Arrangement.spacedBy(3.dp)) {
-                            Text(id,style=MaterialTheme.typography.titleMedium)
-                            Fm1ModuleDetails(result.moduleStatuses[id],now)
+                    val signal=moduleSignal(result.moduleStatuses[id],now)
+                    Card(Modifier.fillMaxWidth().clickable { detailId=id }) {
+                        Row(Modifier.padding(12.dp),verticalAlignment=Alignment.CenterVertically,
+                            horizontalArrangement=Arrangement.spacedBy(8.dp)) {
+                            Box(Modifier.size(10.dp).background(signal.color,CircleShape))
+                            Text(id,Modifier.weight(1f),style=MaterialTheme.typography.titleMedium)
+                            Text(signal.label,color=signal.color,style=MaterialTheme.typography.labelMedium)
                         }
                     }
                 }

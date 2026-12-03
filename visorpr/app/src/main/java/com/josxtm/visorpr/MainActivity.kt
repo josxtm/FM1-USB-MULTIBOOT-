@@ -3,6 +3,11 @@ package com.josxtm.visorpr
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.activity.compose.BackHandler
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -16,6 +21,21 @@ import com.josxtm.visorpr.features.repositories.RepositoryAccessDialog
 class MainActivity : ComponentActivity() {
     private lateinit var fm1Query: Fm1QueryViewModel
     private var foreground by mutableStateOf(false)
+    private var immersiveRequested=false
+
+    private fun updateSystemBars(immersive:Boolean) {
+        val controller=WindowCompat.getInsetsController(window,window.decorView)
+        controller.systemBarsBehavior=if(immersive)
+            WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+        else WindowInsetsControllerCompat.BEHAVIOR_DEFAULT
+        if(immersive) controller.hide(WindowInsetsCompat.Type.systemBars())
+        else controller.show(WindowInsetsCompat.Type.systemBars())
+    }
+
+    override fun onWindowFocusChanged(hasFocus:Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if(hasFocus && immersiveRequested) updateSystemBars(true)
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -25,20 +45,28 @@ class MainActivity : ComponentActivity() {
         val prefs = getSharedPreferences("offline_sample_viewer", MODE_PRIVATE)
         setContent {
             var repositoriesOpen by remember { mutableStateOf(false) }
-            var liveMode by remember { mutableStateOf(false) }
+            var liveMode by rememberSaveable { mutableStateOf(false) }
             val repositoryState by repositoryAccess.state.collectAsState()
             var dark by remember { mutableStateOf(prefs.getBoolean("dark", true)) }
             MaterialTheme(colorScheme = if (dark) agendaDarkColors else agendaLightColors) {
-                var screen by remember { mutableStateOf(FeedbackScreen.RELATIONS) }
+                var screen by rememberSaveable { mutableStateOf(FeedbackScreen.RELATIONS) }
+                var fullscreen by rememberSaveable { mutableStateOf(false) }
+                val immersive=fullscreen && screen==FeedbackScreen.RELATIONS
+                BackHandler(enabled=immersive) { fullscreen=false }
+                DisposableEffect(immersive,foreground) {
+                    immersiveRequested=immersive && foreground
+                    updateSystemBars(immersiveRequested)
+                    onDispose { immersiveRequested=false; updateSystemBars(false) }
+                }
                 var pr by remember { mutableStateOf(OfflineSample.pulls.firstOrNull {
                     it.number == prefs.getInt("pr", -1)
                 } ?: OfflineSample.pulls.first()) }
                 var node by remember(pr) { mutableStateOf(prefs.getString("node-${pr.number}", null)
                     ?.takeIf { id -> id == pr.headId || id == pr.baseId } ?: pr.prId) }
-                var fm1Mode by remember { mutableStateOf(true) }
-                var fm1Selection by remember { mutableStateOf(prefs.getString("fm1-selection",null)) }
-                var fm1Current by remember { mutableStateOf(true) }
-                var currentSelection by remember { mutableStateOf<String?>(null) }
+                var fm1Mode by rememberSaveable { mutableStateOf(true) }
+                var fm1Selection by rememberSaveable { mutableStateOf(prefs.getString("fm1-selection",null)) }
+                var fm1Current by rememberSaveable { mutableStateOf(true) }
+                var currentSelection by rememberSaveable { mutableStateOf<String?>(null) }
                 val fm1State by fm1Query.state.collectAsState()
                 val currentFm1Visible = !liveMode && fm1Mode && fm1Current
                 val fm1Active = currentFm1Visible && foreground && !repositoriesOpen
@@ -63,6 +91,7 @@ class MainActivity : ComponentActivity() {
                     val renderViewer: @Composable () -> Unit = {
                         Viewer(screen, pr, node, positions, navigate = {
                             screen = it
+                            if(it!=FeedbackScreen.RELATIONS) fullscreen=false
                             prefs.edit().putString("screen", it.name).apply()
                         }, selectPr = {
                             pr = it
@@ -92,11 +121,15 @@ class MainActivity : ComponentActivity() {
                             fm1CurrentSelection = currentSelection, onFm1CurrentSelection = { currentSelection = it },
                             onFm1Query = { fm1Query.refresh() },
                             onFm1Auto = fm1Query::setAuto, onFm1Interval = fm1Query::setInterval,
-                            onFm1AnimationDone = fm1Query::finishAnimation, fm1Active = fm1Active)
+                            onFm1AnimationDone = fm1Query::finishAnimation, fm1Active = fm1Active,
+                            immersive=immersive,onImmersive={fullscreen=it})
                     }
-                    Box(Modifier.fillMaxSize().safeDrawingPadding().imePadding()) { renderViewer() }
+                    Box(Modifier.fillMaxSize().then(if(immersive)
+                        Modifier.windowInsetsPadding(WindowInsets.displayCutout)
+                        else Modifier.safeDrawingPadding().imePadding())) { renderViewer() }
                 }
                 if (repositoriesOpen) RepositoryAccessDialog(repositoryAccess, onOpenViewer = {
+                    fullscreen=false
                     liveMode = true
                     screen = FeedbackScreen.AGENDA
                     repositoriesOpen = false

@@ -24,7 +24,7 @@ import kotlinx.coroutines.CancellationException
 fun Fm1RelationsView(selection: String?, select: (String?) -> Unit, positions: RelationPositions,
     query: Fm1QueryState? = null, refresh: () -> Unit = {},
     setAuto:(Boolean)->Unit={}, setInterval:(Int)->Unit={}, finishAnimation:(Long)->Unit={},
-    active:Boolean=false) {
+    active:Boolean=false,immersive:Boolean=false) {
     val context = LocalContext.current
     var error by remember { mutableStateOf(false) }
     val data by produceState<Fm1ReadResult?>(null,context,query == null) {
@@ -63,6 +63,7 @@ fun Fm1RelationsView(selection: String?, select: (String?) -> Unit, positions: R
     val packets = remember(graph) { graph.events.map { it.packetId }.distinct().sorted() }
     var choosePacket by remember { mutableStateOf(false) }
     var showSources by remember { mutableStateOf(false) }
+    var showDetail by remember { mutableStateOf(false) }
     val colors = MaterialTheme.colorScheme
     var marker by remember { mutableStateOf<PacketEvent?>(null) }
     val pulse=remember { Animatable(0f) }
@@ -80,19 +81,20 @@ fun Fm1RelationsView(selection: String?, select: (String?) -> Unit, positions: R
         }
     }
     Column(Modifier.fillMaxSize(),verticalArrangement=Arrangement.spacedBy(4.dp)) {
+        if(!immersive) {
         Text(if(query == null) "FM1 · Topología histórica" else "FM1 · Estado publicado",style=MaterialTheme.typography.titleLarge)
-        Text((if(query == null) "Sin conexión · 01/12/2026 04:14 UTC" else "Consulta UTC · ${query.snapshot?.observedAt}") +
-            " · ${graph.nodes.size} nodos / ${graph.edges.size} aristas declaradas",style=MaterialTheme.typography.labelSmall)
+        if(query==null) Text("Sin conexión · 01/12/2026 04:14 UTC · ${graph.nodes.size} nodos / ${graph.edges.size} aristas declaradas",style=MaterialTheme.typography.labelSmall)
         if(query != null) {
             Row(verticalAlignment=Alignment.CenterVertically) {
                 TextButton(onClick=refresh,enabled=!query.loading) { Text("Actualizar") }
-                Text("${graph.events.size} eventos registrados · no en directo",style=MaterialTheme.typography.labelSmall)
+                Text("${graph.events.size} registros",style=MaterialTheme.typography.labelSmall)
             }
-            Fm1PollingControls(query,setAuto,setInterval)
-            Fm1Freshness(query,now)
+            val checked=query.snapshot?.checkedAt
+            Text(if(checked==null) "Sin consulta" else "Consulta: ${fm1AgeLabel(checked,now)}",
+                color=if(checked==null || fm1AgeSeconds(checked,now)>75) colors.error else colors.primary,
+                style=MaterialTheme.typography.labelSmall)
             if(query.loading) LinearProgressIndicator(Modifier.fillMaxWidth())
-            if(query.newCount>0) Text("${query.newCount} nuevos registros detectados · aviso visual, no tránsito en tiempo real",style=MaterialTheme.typography.labelSmall)
-            marker?.let { Text("${it.packetId} · ${it.state}",color=colors.primary,style=MaterialTheme.typography.labelSmall) }
+            if(query.message.isNotBlank()) Text("Consulta pendiente · ver Fuentes",color=colors.error,style=MaterialTheme.typography.labelSmall)
         }
         Row(verticalAlignment=Alignment.CenterVertically) {
             Box {
@@ -106,19 +108,24 @@ fun Fm1RelationsView(selection: String?, select: (String?) -> Unit, positions: R
                             if(last!=null) Text("${edge?.source ?: "?"} → ${edge?.target ?: "?"} · ${packetLabel(last.state)}",
                                 style=MaterialTheme.typography.labelMedium)
                             if(last!=null) Text("Hace ${fm1AgeLabel(last.at,now)}",style=MaterialTheme.typography.labelSmall)
-                        }},onClick={select("packet:$id"); choosePacket=false})
+                        }},onClick={select("packet:$id"); choosePacket=false; if(query!=null) showDetail=true})
                     }
                 }
             }
             TextButton(onClick={select(null)}) { Text("Limpiar selección") }
             TextButton(onClick={showSources=true}) { Text("Fuentes") }
         }
-        if(showSources) {
+        }
+        if(showSources && !immersive) {
             AlertDialog(onDismissRequest={showSources=false},
                 title={Text("Cobertura de telemetría FM1")},
                 text={
                     Column(Modifier.heightIn(max=320.dp).verticalScroll(rememberScrollState()),
                         verticalArrangement=Arrangement.spacedBy(8.dp)) {
+                        if(query!=null) {
+                            Fm1Freshness(query,now)
+                            Fm1PollingControls(query,setAuto,setInterval)
+                        }
                         Text("Mapa: " + (result.mapProtocol ?: "versión no indicada"))
                         Text("Estado del mapa: ${result.declaredTopologyStatus} · revisión ${graph.revision}")
                         Text("Contrato v1.3: referencia documental auditada el 02/12/2026; no es la versión del mapa ni una consulta en vivo.")
@@ -133,15 +140,16 @@ fun Fm1RelationsView(selection: String?, select: (String?) -> Unit, positions: R
                 },confirmButton={TextButton(onClick={showSources=false}) { Text("Cerrar") }})
         }
         if(saved == null) { Text("Recuperando posiciones…"); return@Column }
-        Fm1GraphCanvas(graph, selection, select, saved, positionScope, orientation,
+        Fm1GraphCanvas(graph, selection, { id -> select(id); if(id!=null && (query!=null || immersive)) showDetail=true }, saved, positionScope, orientation,
             onMove = { id, point -> positions.move(orientation,id,point,positionScope) },
             modifier = Modifier.weight(1f),
             marker = { marker }, pulseProgress = { pulse.value },
-            publishedStatuses=published,now=now,showRecordedPackets=true)
+            publishedStatuses=published,now=now,showRecordedPackets=true,immersive=immersive)
         val history = remember(graph,selection) {
             if(selection?.startsWith("packet:")==true) graph.packetHistory(selection.removePrefix("packet:")) else emptyList()
         }
-        Column(Modifier.heightIn(max=120.dp).verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(3.dp)) {
+        val detail:@Composable ()->Unit = {
+        Column(Modifier.heightIn(max=400.dp).verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(3.dp)) {
             if(selection?.startsWith("packet:")==true) {
                 Text("Recorrido observado · ${highlighted.size} aristas",color=colors.primary,style=MaterialTheme.typography.labelLarge)
                 history.forEach { event ->
@@ -158,6 +166,13 @@ fun Fm1RelationsView(selection: String?, select: (String?) -> Unit, positions: R
             Text("Cuadrados en cables: últimos registros por conexión, no tráfico en directo.",style=MaterialTheme.typography.labelSmall)
             Text("Fuente: ${graph.revision.take(12)} · mapa ${result.declaredTopologyStatus}",style=MaterialTheme.typography.labelSmall)
             positions.warning(orientation,positionScope)?.let { Text(it,color=colors.error) }
+        }
+        }
+        if(showDetail && selection!=null) {
+            AlertDialog(onDismissRequest={showDetail=false},title={Text("Ficha")},
+                text={detail()},confirmButton={TextButton(onClick={showDetail=false}) { Text("Cerrar") }})
+        } else if(query==null && !immersive) {
+            Box(Modifier.heightIn(max=120.dp)) { detail() }
         }
     }
 }

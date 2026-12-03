@@ -66,7 +66,8 @@ fun Viewer(
     fm1CurrentSelection: String? = null, onFm1CurrentSelection: (String?) -> Unit = {},
     onFm1Query: () -> Unit = {},
     onFm1Auto: (Boolean) -> Unit = {}, onFm1Interval: (Int) -> Unit = {},
-    onFm1AnimationDone: (Long) -> Unit = {}, fm1Active: Boolean = false
+    onFm1AnimationDone: (Long) -> Unit = {}, fm1Active: Boolean = false,
+    immersive:Boolean=false,onImmersive:(Boolean)->Unit={}
 ) {
     val context = LocalContext.current
     var linkError by remember(pr) { mutableStateOf(false) }
@@ -81,8 +82,9 @@ fun Viewer(
     val body: @Composable () -> Unit = {
         if (liveState != null) {
             LiveRepositoryBody(liveState,screen,positions,navigate,openRepositories,onLiveRefresh,onLiveChecks,onExitLive,
-                liveNumber,onLiveNumber,liveNode,onLiveNode,liveFeedbackEnabled)
-        } else Column(Modifier.fillMaxSize().padding(10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                liveNumber,onLiveNumber,liveNode,onLiveNode,liveFeedbackEnabled,immersive=immersive)
+        } else Column(Modifier.fillMaxSize().padding(if(immersive) 0.dp else 10.dp), verticalArrangement = Arrangement.spacedBy(if(immersive) 0.dp else 6.dp)) {
+            if(!immersive) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(if (fm1Mode && fm1Current)
                     "MWAVE-FM1 · estado publicado" else "Muestra sin conexión · " + date(OfflineSample.observedAt),
@@ -97,11 +99,12 @@ fun Viewer(
                     Spacer(Modifier.width(6.dp))
                     FilterChip(selected = fm1Mode && fm1Current, onClick = { selectFm1Mode(true); onFm1Current(true) }, label = { Text("FM1 actual") })
                 }
+            }
             if (screen == FeedbackScreen.RELATIONS) {
                 if (fm1Mode && fm1Current) Fm1RelationsView(fm1CurrentSelection,onFm1CurrentSelection,positions,fm1QueryState,onFm1Query,
-                    onFm1Auto,onFm1Interval,onFm1AnimationDone,fm1Active)
-                else if (fm1Mode) Fm1RelationsView(fm1Selection, selectFm1, positions)
-                else RelationsView(pr, selectedNode, selectNode, positions)
+                    onFm1Auto,onFm1Interval,onFm1AnimationDone,fm1Active,immersive=immersive)
+                else if (fm1Mode) Fm1RelationsView(fm1Selection, selectFm1, positions,immersive=immersive)
+                else RelationsView(pr, selectedNode, selectNode, positions,immersive=immersive)
             } else if (fm1Mode && fm1Current) {
                 Fm1ModuleAgenda(fm1QueryState,onFm1Query,onFm1Auto,onFm1Interval)
             } else {
@@ -145,7 +148,7 @@ fun Viewer(
             }
         }
     }
-    BoxWithConstraints(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).padding(6.dp)) {
+    BoxWithConstraints(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).padding(if(immersive) 0.dp else 6.dp)) {
         val wide = maxWidth >= 900.dp
         val side = wide || (maxWidth >= 580.dp && maxHeight < 520.dp)
         val nav: @Composable () -> Unit = {
@@ -182,22 +185,34 @@ fun Viewer(
             }
             entry("Agenda", "◷", screen == FeedbackScreen.AGENDA) { navigate(FeedbackScreen.AGENDA) }
             entry("Relaciones", "⇄", screen == FeedbackScreen.RELATIONS) { navigate(FeedbackScreen.RELATIONS) }
+            if(screen==FeedbackScreen.RELATIONS)
+                IconButton(onClick={onImmersive(true)},modifier=Modifier.semantics { contentDescription="Pantalla completa" }) {
+                    Text("⛶",color=Color.White)
+                }
             val themeAction = if (dark) "Activar modo claro" else "Activar modo oscuro"
             IconButton(onClick = toggleTheme, modifier = Modifier.semantics { contentDescription = themeAction }) {
                 Text(if (dark) "☼" else "◐", color = Color.White)
             }
         }
         val navBackground = Modifier.background(Color(0xFF171A16), RoundedCornerShape(18.dp))
-        if (side) {
-            Row {
-                Column(Modifier.width(if (wide) 180.dp else 120.dp).fillMaxHeight()
-                    .then(navBackground).verticalScroll(rememberScrollState()), content = { nav() })
-                Box(Modifier.weight(1f)) { body() }
+        Column(Modifier.fillMaxSize()) {
+            if(!side && !immersive) {
+                Row(Modifier.fillMaxWidth().then(navBackground),verticalAlignment=Alignment.CenterVertically) { nav() }
             }
-        } else {
-            Column {
-                Row(Modifier.fillMaxWidth().then(navBackground), verticalAlignment = Alignment.CenterVertically) { nav() }
-                Box(Modifier.weight(1f)) { body() }
+            Row(Modifier.weight(1f).fillMaxWidth()) {
+                if(side && !immersive) {
+                    Column(Modifier.width(if(wide) 180.dp else 120.dp).fillMaxHeight()
+                        .then(navBackground).verticalScroll(rememberScrollState())) { nav() }
+                }
+                Box(Modifier.weight(1f).fillMaxHeight()) {
+                    body()
+                    if(immersive) Surface(modifier=Modifier.align(Alignment.TopEnd).padding(4.dp),
+                        shape=RoundedCornerShape(12.dp),color=MaterialTheme.colorScheme.surface.copy(alpha=.85f)) {
+                        IconButton(onClick={onImmersive(false)},modifier=Modifier.semantics { contentDescription="Salir de pantalla completa" }) {
+                            Text("⤢",style=MaterialTheme.typography.titleLarge)
+                        }
+                    }
+                }
             }
         }
     }

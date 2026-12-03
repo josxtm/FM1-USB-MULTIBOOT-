@@ -53,6 +53,17 @@ class ViewerJourneyTest {
         ui.onNodeWithText("Rama de origen · ${pr.head}").assertIsDisplayed()
     }
 
+    @Test fun fullscreenHidesNavigationAndRestoresIt() {
+        ui.onNodeWithContentDescription("Modo PR").performClick()
+        ui.onNodeWithContentDescription("Pantalla completa").performClick()
+        ui.onNodeWithText("Agenda",ignoreCase=false).assertDoesNotExist()
+        ui.onNodeWithContentDescription("Modo PR").assertDoesNotExist()
+        ui.onNodeWithContentDescription("Salir de pantalla completa").assertIsDisplayed()
+        ui.onNodeWithContentDescription("Salir de pantalla completa").performClick()
+        ui.onNodeWithText("Agenda",ignoreCase=false).assertIsDisplayed()
+        ui.onNodeWithContentDescription("Modo PR").assertIsDisplayed()
+    }
+
     @Test fun feedbackIsAbsentFromAllViewerModes() {
         ui.onNodeWithText("Feedback").assertDoesNotExist()
         ui.onNodeWithContentDescription("Modo PR").performClick()

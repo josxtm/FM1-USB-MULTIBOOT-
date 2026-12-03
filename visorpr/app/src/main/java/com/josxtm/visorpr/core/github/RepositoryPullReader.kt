@@ -17,7 +17,8 @@ data class ObservedPull(val number:Int,val title:String,val head:String,val base
     init { require(number>0 && title.isNotBlank() && head.isNotBlank() && base.isNotBlank() && shaPattern.matches(headSha)) }
 }
 data class PullSnapshot(val repository:AuthorizedRepository,val observedAt:Instant,val pulls:List<ObservedPull>,val moreAvailable:Boolean)
-data class ObservedCheck(val name:String,val status:String,val conclusion:String?)
+data class ObservedCheck(val name:String,val status:String,val conclusion:String?,
+    val startedAt:Instant?=null,val completedAt:Instant?=null)
 data class PullChecks(val number:Int,val headSha:String,val observedAt:Instant,val runs:List<ObservedCheck>,val moreAvailable:Boolean)
 
 fun decodePull(row:JSONObject,repository:AuthorizedRepository):ObservedPull {
@@ -62,7 +63,9 @@ class RepositoryPullReader(private val repository:AuthorizedRepository,private v
             val row=rows.getJSONObject(it)
             require(row.getString("head_sha")==pull.headSha)
             ObservedCheck(row.getString("name"),row.getString("status"),
-                if(row.isNull("conclusion")) null else row.getString("conclusion"))
+                if(row.isNull("conclusion")) null else row.getString("conclusion"),
+                row.optString("started_at","").takeIf { it.isNotBlank() && it!="null" }?.let(Instant::parse),
+                row.optString("completed_at","").takeIf { it.isNotBlank() && it!="null" }?.let(Instant::parse))
         }
         val total=body.getInt("total_count")
         require(total>=checks.size)

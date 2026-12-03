@@ -19,6 +19,10 @@ import androidx.compose.ui.test.swipe
 import androidx.compose.ui.unit.dp
 import com.josxtm.visorpr.MainActivity
 import com.josxtm.visorpr.core.NormalizedPosition
+import com.josxtm.visorpr.core.GraphNode
+import com.josxtm.visorpr.core.GraphSnapshot
+import com.josxtm.visorpr.core.GraphEdge
+import com.josxtm.visorpr.core.Evidence
 import org.junit.Assert.*
 import org.junit.Rule
 import org.junit.Test
@@ -65,6 +69,35 @@ class Fm1GraphCanvasTest {
         ui.onNodeWithText("Área reducida · lista de nodos").assertIsDisplayed()
         ui.onNodeWithText("QA 1").performClick()
         ui.runOnIdle { assertEquals("node:qa-1",selected.value) }
+    }
+
+    @Test fun radarAndKnowledgeRemainIndependentInImmersiveMode() {
+        val graph=GraphSnapshot("fm1:test","fixture",listOf(
+            GraphNode("knowledge-radar","Knowledge Radar"),GraphNode("radar","RADAR"),GraphNode("knowledge","KNOWLEDGE")),
+            listOf(GraphEdge("e","radar","knowledge","evidence",Evidence("fixture","2026-12-03T00:00:00Z"))),emptyList())
+        val saved=mutableStateOf<Map<String,NormalizedPosition>>(emptyMap())
+        val activity=ui.activity
+        ui.runOnUiThread {
+            activity.setContent {
+                MaterialTheme {
+                    Box(Modifier.size(1200.dp,700.dp)) {
+                        Fm1GraphCanvas(graph,null,{},saved.value,"qa","landscape",
+                            { id,point -> saved.value=saved.value+(id to point) },immersive=true)
+                    }
+                }
+            }
+        }
+        val radar=ui.onNodeWithContentDescription("Nodo FM1 radar")
+        val knowledge=ui.onNodeWithContentDescription("Nodo FM1 knowledge")
+        val parent=ui.onNodeWithContentDescription("Nodo FM1 knowledge-radar")
+        val before=radar.getUnclippedBoundsInRoot()
+        val knowledgeBefore=knowledge.getUnclippedBoundsInRoot()
+        val parentBefore=parent.getUnclippedBoundsInRoot()
+        radar.performTouchInput { swipe(center,center+Offset(60f,40f),400) }
+        assertNotEquals(before,radar.getUnclippedBoundsInRoot())
+        assertEquals(knowledgeBefore,knowledge.getUnclippedBoundsInRoot())
+        assertEquals(parentBefore,parent.getUnclippedBoundsInRoot())
+        ui.runOnIdle { assertEquals(setOf("radar"),saved.value.keys) }
     }
 
     @Test fun dragPersistsOnlyTheMovedNodeThroughRendererRecreation() {

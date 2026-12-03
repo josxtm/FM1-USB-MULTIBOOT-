@@ -3,6 +3,8 @@ package com.josxtm.visorpr.features.viewer
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.background
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -19,11 +21,13 @@ import com.josxtm.visorpr.features.repositories.RepositoryAccessState
 fun LiveRepositoryBody(state:RepositoryAccessState,screen:FeedbackScreen,positions:RelationPositions,
     navigate:(FeedbackScreen)->Unit,openRepositories:()->Unit,refresh:()->Unit,
     requestChecks:(Int)->Unit,exit:()->Unit,selectedNumber:Int?,selectNumber:(Int)->Unit,
-    selectedNode:String?,selectNode:(String)->Unit,feedbackEnabled:Boolean) {
+    selectedNode:String?,selectNode:(String)->Unit,feedbackEnabled:Boolean,immersive:Boolean=false) {
     val snapshot = authorizedSnapshot(state)
     val workspace = authorizedWorkspace(state)
     val context = LocalContext.current
-    Column(Modifier.fillMaxSize().padding(10.dp),verticalArrangement=Arrangement.spacedBy(6.dp)) {
+    val now=monitorNow()
+    Column(Modifier.fillMaxSize().padding(if(immersive) 0.dp else 10.dp),verticalArrangement=Arrangement.spacedBy(if(immersive) 0.dp else 6.dp)) {
+        if(!immersive) {
         Row(verticalAlignment=Alignment.CenterVertically) {
             Text("Consulta GitHub · solo lectura",modifier=Modifier.weight(1f),color=MaterialTheme.colorScheme.primary,
                 style=MaterialTheme.typography.labelMedium)
@@ -36,14 +40,17 @@ fun LiveRepositoryBody(state:RepositoryAccessState,screen:FeedbackScreen,positio
         Text("Datos de sesión en memoria · solo lectura",style=MaterialTheme.typography.labelSmall)
         if(state.pullLoading || state.loading) LinearProgressIndicator(Modifier.fillMaxWidth())
         if(state.pullMessage.isNotBlank()) Text(state.pullMessage,style=MaterialTheme.typography.bodySmall)
+        }
         if(snapshot == null || workspace == null) {
             Text(if(!state.connected) "Sesión cerrada o caducada. Conecta GitHub." else "Consulta las PR del repositorio seleccionado.",style=MaterialTheme.typography.bodyMedium)
             return@Column
         }
+        if(!immersive) {
         Text(snapshot.repository.fullName,style=MaterialTheme.typography.titleMedium)
         Text("Cuenta: @${state.account?.login.orEmpty()}",style=MaterialTheme.typography.labelSmall)
         Text("Observado: ${snapshot.observedAt} · ${snapshot.pulls.size} PR"+if(snapshot.moreAvailable) " · listado parcial" else "",
             style=MaterialTheme.typography.labelSmall)
+        }
         if(snapshot.pulls.isEmpty()) {
             Text("No hay PR en la consulta.")
             return@Column
@@ -57,9 +64,21 @@ fun LiveRepositoryBody(state:RepositoryAccessState,screen:FeedbackScreen,positio
         }
         var linkError by remember(workspace,selected.number) { mutableStateOf(false) }
         if(screen == FeedbackScreen.RELATIONS) {
-            Text("Relación de ramas declarada por la PR · no representa tráfico",style=MaterialTheme.typography.labelSmall)
+            if(!immersive) Text("Relación de ramas declarada por la PR · no representa tráfico",style=MaterialTheme.typography.labelSmall)
             Box(Modifier.weight(1f)) {
-                RelationsView(model,node,selectNode,positions,sessionPositions)
+                RelationsView(model,node,selectNode,positions,sessionPositions,immersive=immersive,
+                    signal=prSignal(selected,state.checks,now),prDetails={
+                        Text("HEAD ${selected.headSha.take(12)}")
+                        Text("Último cambio PR: ${selected.updatedAt}")
+                        Text("Antigüedad: ${fm1AgeLabel(selected.updatedAt,now)}")
+                        val checks=matchingChecks(selected,state.checks)
+                        Text(observedChecksLabel(checks))
+                        checks?.runs?.forEach { run -> Text("${run.name} · ${run.status} · ${run.conclusion ?: "sin conclusión"}") }
+                        Text("Revisión, protección de rama y fusión: no determinadas.")
+                        TextButton(enabled=!state.checkLoading,onClick={requestChecks(selected.number)}) { Text("Consultar checks") }
+                        TextButton(onClick={linkError=runCatching { context.startActivity(Intent(Intent.ACTION_VIEW,Uri.parse(model.url))) }.isFailure}) { Text("Abrir PR en GitHub") }
+                        if(linkError) Text("No se pudo abrir el navegador.",color=MaterialTheme.colorScheme.error)
+                    })
             }
         } else {
             LazyColumn(Modifier.weight(1f),verticalArrangement=Arrangement.spacedBy(8.dp)) {
@@ -72,8 +91,14 @@ fun LiveRepositoryBody(state:RepositoryAccessState,screen:FeedbackScreen,positio
                                     PrLifecycle.OPEN->"Abierta"; PrLifecycle.DRAFT->"Borrador"
                                     PrLifecycle.CLOSED->"Cerrada"; PrLifecycle.MERGED->"Fusionada"; else->"Desconocida"
                                 }
-                                Text("#${pull.number} · $status",color=MaterialTheme.colorScheme.primary)
-                                Text(pull.title,style=MaterialTheme.typography.titleMedium)
+                                val signal=prSignal(pull,state.checks,now)
+                                Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(6.dp)) {
+                                    Box(Modifier.size(10.dp).background(signal.color,CircleShape))
+                                    Text("#${pull.number} · $status",color=signal.color)
+                                    Text(signal.label,style=MaterialTheme.typography.labelSmall,color=signal.color)
+                                }
+                                Text(pull.title,style=MaterialTheme.typography.titleMedium,maxLines=1,
+                                    overflow=androidx.compose.ui.text.style.TextOverflow.Ellipsis)
                             }
                             if(active) {
                                 Text("${model.head} → ${model.base}",style=MaterialTheme.typography.bodySmall)

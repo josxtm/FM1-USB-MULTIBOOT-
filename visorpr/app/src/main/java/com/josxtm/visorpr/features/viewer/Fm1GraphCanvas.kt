@@ -24,6 +24,7 @@ import java.time.Instant
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
@@ -50,7 +51,8 @@ internal fun Fm1GraphCanvas(
     pulseProgress: () -> Float = { 0f },
     publishedStatuses:Map<String,Fm1ModuleStatus> = emptyMap(),
     now:Instant=Instant.EPOCH,
-    showRecordedPackets:Boolean=false
+    showRecordedPackets:Boolean=false,
+    immersive:Boolean=false
 ) {
     val colors = MaterialTheme.colorScheme
     val highlighted = remember(graph,selection) { selectedFm1Edges(graph,selection) }
@@ -61,8 +63,9 @@ internal fun Fm1GraphCanvas(
     }
     val currentMove by rememberUpdatedState(onMove)
     val shape = RoundedCornerShape(14.dp)
-    BoxWithConstraints(modifier.fillMaxWidth().clip(shape).background(colors.surfaceVariant)
-        .border(1.dp,colors.outline,shape).padding(6.dp)
+    val frame=if(immersive) Modifier.background(colors.surfaceVariant) else
+        Modifier.clip(shape).background(colors.surfaceVariant).border(1.dp,colors.outline,shape).padding(6.dp)
+    BoxWithConstraints(modifier.fillMaxWidth().then(frame)
         .semantics { testTagsAsResourceId = true }.testTag("visorpr_graph_viewport")) {
         val density=LocalDensity.current
         val width=with(density){maxWidth.toPx()}
@@ -143,12 +146,14 @@ internal fun Fm1GraphCanvas(
             }
             graph.nodes.forEach { n -> key(n.id) {
                 val active=selection=="node:${n.id}" || n.id in highlightedNodes
+                val signal=if(showRecordedPackets && now!=Instant.EPOCH) moduleSignal(publishedStatuses[n.id],now) else MonitorSignal.UNKNOWN
+                val nodeBorder=if(showRecordedPackets) signal.color else if(active) colors.primary else colors.outline
                 val nodeShape=RoundedCornerShape(10.dp)
                 val currentRect by rememberUpdatedState({rect(n.id)})
                 Box(Modifier.offset { val r=rect(n.id); IntOffset(r.left.roundToInt(),r.top.roundToInt()) }
                     .size(108.dp,44.dp).clip(nodeShape).background(if(active) colors.primaryContainer else colors.surface)
-                    .border(if(active) 2.dp else 1.dp,if(active) colors.primary else colors.outline,nodeShape)
-                    .semantics { contentDescription="Nodo FM1 ${n.id}" }
+                    .border(if(active || showRecordedPackets) 2.dp else 1.dp,nodeBorder,nodeShape)
+                    .semantics { contentDescription="Nodo FM1 ${n.id}"; if(showRecordedPackets) stateDescription=signal.label }
                     .clickable(role=Role.Button){select("node:${n.id}")}
                     .pointerInput(n.id,dragging) {
                         detectDragGestures(onDragEnd={dragging.finish(n.id)?.let { currentMove(n.id,it) }},
@@ -159,11 +164,10 @@ internal fun Fm1GraphCanvas(
                                 ?.let { dragging[n.id]=it }
                         }
                     },contentAlignment=Alignment.Center) {
-                    Column(horizontalAlignment=Alignment.CenterHorizontally) {
+                    Row(Modifier.padding(horizontal=5.dp),verticalAlignment=Alignment.CenterVertically,
+                        horizontalArrangement=Arrangement.spacedBy(4.dp)) {
+                        if(showRecordedPackets) Box(Modifier.size(8.dp).background(signal.color,RoundedCornerShape(50)))
                         Text(n.label,style=MaterialTheme.typography.labelMedium,maxLines=1,overflow=TextOverflow.Ellipsis)
-                        if(now!=Instant.EPOCH && showRecordedPackets) Text(fm1StatusLabel(publishedStatuses[n.id],now),
-                            style=MaterialTheme.typography.labelSmall,maxLines=1,overflow=TextOverflow.Ellipsis,
-                            color=colors.onSurfaceVariant)
                     }
                 }
             } }
