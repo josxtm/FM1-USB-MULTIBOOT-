@@ -1231,3 +1231,27 @@ En ocho clips distintos el CSV conservó exactamente los bytes del comando origi
 La [PR #119](https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/119) sigue abierta en borrador. Pasaron sus cuatro pruebas locales; no se localizaron ejecuciones de GitHub Actions para la revisión probada. Además se reprodujeron el fallo al reimportar su propio JSON, el doble voto por nombre de una misma familia de modelo y las diferencias de tolerancia y de criterio para los finales. No se escribió ni se fusionó la rama.
 
 En los seis WAV fijos de mshoxxDB, se ejecutó el consenso sobre predicciones archivadas de esos WAV, sin volver a ejecutar motores. Basic Pitch Python y TypeScript por sí solos reprodujeron exactamente las cifras de Python (151 ataques correctos, 550 sin correspondencia y 887 omitidos frente al MIDI). Al votar con los tres nombres, 461 de 735 eventos aceptados antes de excluir los bordes solo tenían los dos votos de Basic Pitch. Contar una sola implementación de esa familia y Dettato produjo 139/128/899 en ataques y 40/227/998 en notas completas. Frente al maestro, subió el F1 de ataques de 16,60 % a 21,30 %, pero bajó el de nota completa de 8,30 % a 6,13 % y se perdieron 19 ataques correctos. Las cifras se refieren al MIDI publicado, con las limitaciones ya documentadas. **FAIL de integración:** no hay mejora sin regresión y el prototipo no ejecuta todavía los motores por sí mismo.
+
+## Consolidación científica · reserva por composición (3 de diciembre de 2026)
+
+El [traspaso técnico a Codex](DOT-TO-CODEX-HANDOFF.md) separa las mejoras que se pueden implementar, las que solo sirven como pruebas acotadas y las descartadas. Mantiene la recuperación de estabilidad STAB-277-EMPTY-MASK como primera transferencia. No se modificó ni se fusionó la PR #119.
+
+### Mezcla no usada para ajustar: The Soulmate (Inst)
+
+En [mshoxxDB v1.2](https://zenodo.org/records/19599752) se congelaron antes de ejecutar los motores dos ventanas de 30 s de una composición EDM/Pop distinta de las tres del diagnóstico anterior. Se usaron los mismos WAV y MIDI originales, con 251 notas melódicas evaluables al excluir los bordes. El autor coincide con el de algunas piezas ya vistas; la pertenencia al entrenamiento de los motores es desconocida. La reproducción del recuento fue exacta. Este ensayo no representa canciones comerciales ni una prueba ciega por artista.
+
+| Motor | Inicio: TP/FP/FN · F1 | Completa: TP/FP/FN · F1 | Tiempo CPU por 30 s · mayor pico RSS |
+| --- | ---: | ---: | ---: |
+| v2.77 | 60/366/191 · 17,73 % | 26/400/225 · 7,68 % | 24–25 s · 385 MiB |
+| Dettato 2.0.1 | 164/102/87 · 63,44 % | 147/119/104 · 56,87 % | 139–143 s · 1.949 MiB |
+| Basic Pitch Python | 83/181/168 · 32,23 % | 42/222/209 · 16,31 % | 0,45–0,73 s · 308 MiB |
+
+**PASS de ejecución; no se promueve Dettato.** En esta composición mejoró los conteos de inicio y final MIDI, pero sigue fallando en el rol del bajo y el tiempo/coste impiden tratarlo como un sustituto general. El banco contrastado no aporta por sí solo evidencia de ausencia de regresiones ni de precisión en audio comercial.
+
+### Altura física y etiqueta MIDI, en carriles separados
+
+La prueba previa para ataques aislados no confirmó ninguno en estas dos ventanas. El diagnóstico de flujo espectral de los stems no mostró un gran desplazamiento temporal común (picos a 0–10 ms en las seis combinaciones de pista/ventana con muestra suficiente). Un criterio complementario de **altura sostenida**, no de ataque, confrontó el periodo de la onda con armónicos espectrales de órdenes coprimos. Así puede identificar una fundamental aunque el segundo o tercer armónico domine, y permite abstenerse ante ambigüedad. Pasaron cuatro controles con fundamental ausente del espectro, cuatro de octava real y uno de ruido sin detección.
+
+En la pista de bajo, el criterio apoyó **50 de 65** notas aislables de los dos fragmentos y **28 de 31** en una tercera ventana de la misma composición, no puntuada por motores. Las 78 alturas medidas quedaron dos octavas por debajo de sus etiquetas, con evidencias en dos observaciones por evento. En los 50 casos de la mezcla canónica, cerca del inicio **nominal del MIDI** (no un inicio audible certificado), Dettato produjo la altura acústica en 34, Basic Pitch en 19 y v2.77 en 0. Las 34 coincidencias acústicas se repartieron entre GM 0 (15) y GM 80 (19), sin etiquetar el rol de bajo. No se reescribió el banco ni se aprobó una corrección de octava general.
+
+Como reserva exploratoria se congeló otra composición de distinto compositor original, Maldito (8-Bit), del mismo productor del dataset. Se corroboraron once ataques de una pista por separado; la comparación con el maestro está **SKIPPED** hasta fijar un tratamiento del tempo variable. Ninguna de sus etiquetas se usó para ajustar estos motores.
