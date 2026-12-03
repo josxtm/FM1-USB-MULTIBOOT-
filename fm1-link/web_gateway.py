@@ -35,6 +35,10 @@ def validate_command(data):
     if not isinstance(data,dict) or not isinstance(data.get("action"),str):
         raise ValueError("invalid command")
     action=data["action"]
+    if action=="apply_profile":
+        if set(data)!={"action","profile","expected_revision"} or type(data["expected_revision"]) is not int or data["expected_revision"]<0:
+            raise ValueError("invalid activation request")
+        return dict(action=action,profile=normalize_profile(data["profile"]),expected_revision=data["expected_revision"])
     if action not in ACTIONS or set(data)!=({"action","bpm"} if action=="bpm" else {"action"}):
         raise ValueError("unsupported command")
     if action=="bpm" and (type(data["bpm"]) not in (int,float) or not 40<=data["bpm"]<=240):
@@ -117,9 +121,11 @@ class Handler(BaseHTTPRequestHandler):
             if self.headers.get("Transfer-Encoding") or self.headers.get_content_type()!="application/json":
                 raise ValueError("JSON required")
             size=int(self.headers.get("Content-Length","0"))
-            limit=MAX_PROFILE if self.path=="/api/draft" else 1024
+            limit=MAX_PROFILE if self.path=="/api/draft" else MAX_PROFILE+1024
             if not 0<size<=limit: raise ValueError("invalid body length")
             data=json.loads(self.rfile.read(size))
+            if self.path=="/api/command" and size>1024 and (not isinstance(data,dict) or data.get("action")!="apply_profile"):
+                raise ValueError("invalid body length")
             data=normalize_profile(data) if self.path=="/api/draft" else validate_command(data)
         except (ValueError,UnicodeError):
             self.reply(400,{"ok":False,"error":"invalid command"}); return
