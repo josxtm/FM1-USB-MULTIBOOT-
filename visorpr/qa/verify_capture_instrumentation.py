@@ -5,7 +5,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 CLASS = 'com.josxtm.visorpr.features.feedback.FeedbackCapturePixelsTest'
-METHOD = 'capturedPngContainsCurrentViewerPixelsUnderTheFloatingPanel'
+METHOD = 'capturedPngContainsOnlyCurrentViewerAboveDock'
 
 
 def verify(directory):

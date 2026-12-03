@@ -21,6 +21,7 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performClick
 import com.josxtm.visorpr.MainActivity
 import com.josxtm.visorpr.core.FeedbackContext
@@ -42,15 +43,13 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 class FeedbackCapturePixelsTest {
     @get:Rule val ui = createAndroidComposeRule<MainActivity>()
 
-    @Test fun capturedPngContainsCurrentViewerPixelsUnderTheFloatingPanel() {
+    @Test fun capturedPngContainsOnlyCurrentViewerAboveDock() {
         val activity = ui.activity
         val context = FeedbackContext("qa", "capture-fixture", FeedbackScreen.RELATIONS)
         val draft = FeedbackDraft.create(context, "qa")
         val color = mutableStateOf(Color(0xFF31A247))
         val captured = AtomicReference<Bitmap?>()
         ui.runOnUiThread {
-            activity.getSharedPreferences("feedback_panel_lab", 0).edit()
-                .putFloat("x-RELATIONS", 0f).putFloat("y-RELATIONS", 0f).commit()
             val speech = LocalSpeech(activity)
             activity.setContent {
                 MaterialTheme {
@@ -74,22 +73,21 @@ class FeedbackCapturePixelsTest {
         }
         ui.onNodeWithText("Abrir panel QA").performClick()
         ui.onNodeWithText("Guardado local").assertIsDisplayed()
-        val background = ui.onNodeWithTag("qa_capture_background", useUnmergedTree = true)
-            .getUnclippedBoundsInRoot()
-        val panel = ui.onNodeWithTag("visorpr_feedback_panel", useUnmergedTree = true)
-            .getUnclippedBoundsInRoot()
-        // The probe is strictly inside the overlay, away from rounded corners.
-        val rootX = (panel.left.value + panel.right.value) / 2f
-        val rootY = (panel.top.value + panel.bottom.value) / 2f
-        assertTrue(rootX > background.left.value && rootX < background.right.value)
-        assertTrue(rootY > background.top.value && rootY < background.bottom.value)
+        val viewer = ui.onNodeWithTag("qa_capture_background", useUnmergedTree = true)
+        val dock = ui.onNodeWithTag("visorpr_feedback_panel", useUnmergedTree = true)
+        val background = viewer.getUnclippedBoundsInRoot()
+        val panel = dock.getUnclippedBoundsInRoot()
+        assertTrue(background.height.value > 0 && panel.height.value > 0)
+        assertTrue(background.bottom <= panel.top)
+        ui.onNodeWithText("−").performClick()
+        assertTrue(viewer.getUnclippedBoundsInRoot().height > background.height)
+        ui.onNodeWithText("Abrir").performClick()
+        assertEquals(background, viewer.getUnclippedBoundsInRoot())
         val density = activity.resources.displayMetrics.density
-        val x = ((rootX - background.left.value) * density).roundToInt()
-        val y = ((rootY - background.top.value) * density).roundToInt()
 
         fun captureAndCheck(expected: Int) {
             captured.set(null)
-            ui.onNodeWithText("📷 Captura").assertIsEnabled().performClick()
+            ui.onNodeWithText("📷 Captura").performScrollTo().assertIsEnabled().performClick()
             ui.waitUntil(10_000) {
                 captured.get() != null ||
                     ui.onAllNodesWithText("No se pudo capturar el fondo de la app.")
@@ -104,9 +102,11 @@ class FeedbackCapturePixelsTest {
             try {
                 assertEquals(((background.right.value - background.left.value) * density).roundToInt(), decoded.width)
                 assertEquals(((background.bottom.value - background.top.value) * density).roundToInt(), decoded.height)
-                assertTrue(x >= 4 && y >= 4 && x + 4 < decoded.width && y + 4 < decoded.height)
-                for (dy in -4..4) for (dx in -4..4) {
-                    assertEquals("Unexpected pixel underneath Feedback", expected, decoded.getPixel(x + dx, y + dy))
+                // Probe all four corners and the center, outside the viewer button's text.
+                for ((x, y) in listOf(0 to 0, decoded.width - 1 to 0,
+                    0 to decoded.height - 1, decoded.width - 1 to decoded.height - 1,
+                    decoded.width / 2 to decoded.height / 2)) {
+                    assertEquals("Unexpected viewer pixel", expected, decoded.getPixel(x, y))
                 }
             } finally { decoded.recycle() }
         }
