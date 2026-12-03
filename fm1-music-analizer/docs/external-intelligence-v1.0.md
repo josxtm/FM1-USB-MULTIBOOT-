@@ -234,3 +234,46 @@ sonido, ni que pueda procesar mezclas comerciales.
 normales. Si el origen/calibración no son verificables, informar solo el fin
 audible y dejar Note Off sin estimar. La v2.77 no se modificó, no se publicaron
 WAV ni presets y no se probó hardware.
+
+
+## Sexto corte: exportación separada y protección del formato original (2026-12-03 UTC)
+
+Se probó un adaptador privado CSV. `end` conserva la marca de fin
+detectada y se distingue de `midi_note_off`. El CSV ampliado añade estado
+y perfil, no cambia el original. En la ruta normal (audio de origen no
+verificado), Note Off queda vacío; un valor ausente no se convierte en
+cero, silencio o fin audible. Solo el productor de una prueba controlada
+puede aportar una estimación vinculada al hash del WAV y al hash de las
+notas. El CLI normal no admite esa entrada ni la confianza de un perfil
+declarado por el usuario. La vinculación es integridad del ensayo local,
+no autenticación general de un timbre.
+
+- **PASS: formato y regresión.** Los 3.794 eventos archivados de 89 casos
+  conservaron altura, inicio y fin; no se presentó como reinferencia
+  el bloque histórico. Se regeneraron los ocho WAV reservados verificando
+  su hash de muestras y se ejecutó el motor v2.77 de nuevo: 267 eventos
+  iguales a sus archivos de referencia (tolerancia numérica 1e−8).
+  Paso real WAV → CLI de v2.77 → CSV ampliado: 18 eventos sin cambios, y
+  el archivo original permaneció idéntico.
+- **PASS: aceptación limitada.** Cuatro perfiles, dos de cada motor,
+  calibrados independientemente. En 16 notas nuevas de origen
+  comprobado el CSV registró 16 estimaciones correctas (±50 ms) sin
+  alterar el fin detectado. Los 16 casos con origen no coincidente
+  no emitieron Note Off. La ruta normal dejó vacío el campo en los 32
+  controles. Se rechazaron evidencia obsoleta, índices duplicados,
+  tiempos no finitos, archivos existentes y valores fuera de rango.
+- **Error encontrado y corregido en el importador experimental.** En
+  los seis WAV diagnósticos compartidos, Dettato devolvió 1.056 eventos
+  brutos. Dos finales quedaron 5,90 ms y 0,50 ms más allá del último
+  fotograma de audio. El importador recortó solo esos dos al límite del
+  WAV y registró ambos cambios; se conservaron los 1.056 eventos, los
+  resultados originales del motor y todas las métricas de los cortes
+  previos. Los 1.056 campos Note Off quedaron vacíos al tratarse de
+  grabaciones de origen no certificado. Los 1.056 eventos brutos no se
+  comparan con los 1.032 puntuados en el banco, que aplica un margen
+  de bordes.
+
+**Decisión:** fase de exportación comprobada en laboratorio, sin nueva
+compilación ni cambios en la v2.77. La validación global sigue abierta:
+reducir falsos positivos de transcripción y validar una mezcla de reserva
+con marcas acústicas y MIDI separadas, sin relajar la no regresión.
