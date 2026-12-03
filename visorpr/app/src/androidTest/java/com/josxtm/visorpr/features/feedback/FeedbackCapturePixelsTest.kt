@@ -77,10 +77,11 @@ class FeedbackCapturePixelsTest {
         val dock = ui.onNodeWithTag("visorpr_feedback_panel", useUnmergedTree = true)
         val background = viewer.getUnclippedBoundsInRoot()
         val panel = dock.getUnclippedBoundsInRoot()
-        assertTrue(background.height.value > 0 && panel.height.value > 0)
+        assertTrue(background.bottom > background.top && panel.bottom > panel.top)
         assertTrue(background.bottom <= panel.top)
         ui.onNodeWithText("−").performClick()
-        assertTrue(viewer.getUnclippedBoundsInRoot().height > background.height)
+        val folded = viewer.getUnclippedBoundsInRoot()
+        assertTrue(folded.bottom - folded.top > background.bottom - background.top)
         ui.onNodeWithText("Abrir").performClick()
         assertEquals(background, viewer.getUnclippedBoundsInRoot())
         val density = activity.resources.displayMetrics.density
