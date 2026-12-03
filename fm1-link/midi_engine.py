@@ -65,9 +65,14 @@ class Engine:
         keys = [(r.source,r.destination,r.input_channel) for r in self.routes]
         if len(keys) != len(set(keys)):
             raise ValueError("duplicate or overlapping route")
+        outputs = [(r.destination,r.output_channel) for r in self.routes]
+        if len(outputs) != len(set(outputs)):
+            raise ValueError("overlapping output channels")
         self.running = False
 
     def transport(self,source,status):
+        if status not in TRANSPORT:
+            raise ValueError("invalid transport status")
         if source != self.master:
             return []
         if status in (0xFA,0xFB):
@@ -144,3 +149,17 @@ class Clock:
             self.origin = next_ns
             self.index = 0
         self.period = period
+
+def load_profile(data):
+    """Validate a JSON-compatible static profile, return a fresh engine and clock."""
+    if not isinstance(data,dict) or set(data) != {"master","bpm","routes"} or not isinstance(data["routes"],list):
+        raise ValueError("invalid profile")
+    routes = []
+    fields = {"source","destination","input_channel","output_channel","kinds","cc_allow"}
+    for row in data["routes"]:
+        if not isinstance(row,dict) or set(row) != fields:
+            raise ValueError("invalid route fields")
+        if not isinstance(row["kinds"],list) or not isinstance(row["cc_allow"],list):
+            raise ValueError("kinds and cc_allow must be lists")
+        routes.append(Route(**{**row,"kinds":tuple(row["kinds"]),"cc_allow":tuple(row["cc_allow"])}))
+    return Engine(routes,data["master"]),Clock(data["bpm"])
