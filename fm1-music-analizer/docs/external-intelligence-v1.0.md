@@ -1080,3 +1080,17 @@ Las dos evaluaciones se repitieron con resultados idénticos.
 Se probó una segunda comprobación que retira la energía explicada por la nota alta y busca, en dos ventanas, armónicos que solo encajan en la octava grave. En siete ataques aislados de bajo grabado, tanto la comprobación anterior como la nueva rechazaron los siete candidatos provocados una octava por encima. Ninguna rechazó los siete candidatos correctos de bajo ni los nueve de piano. Son consultas con ataques conocidos, no nuevas detecciones. El ensayo sintético mantuvo el mismo patrón que la comprobación anterior.
 
 La nueva comprobación tampoco resolvió el error del pasaje de bajo que motivó esta fase: la afinación estimada no fue estable entre ventanas y los armónicos graves no se distinguieron del entorno con suficiente margen. Se conservó la evidencia sin modificar la nota, rebajar los umbrales sobre el mismo ejemplo o tocar v2.77. Los resultados se reprodujeron en otra ejecución. No hay mejora comprobada que justifique integrar esta alternativa.
+
+## Qué limita más la transcripción: altura, ataque o duración
+
+Se reevaluaron las mismas predicciones y referencias congeladas, emparejando cada evento como máximo una vez. Los ensayos de corrección ideal miran la referencia: son techos, no resultados del motor. No cambian el criterio oficial de 50 ms de inicio ni el de nota completa.
+
+| Banco y motor | Notas de referencia | Altura e inicio exactos | Completas | Techo si solo se arregla el final |
+|---|---:|---:|---:|---:|
+| Electrónica, etiquetas MIDI publicadas, v2.77 | 1.038 | 158 | 79 | 158 |
+| FM controlado, v2.77, Note Off | 109 | 37 | 16 | 37 |
+| Grabaciones ensambladas, Dettato, fin audible | 120 | 118 | 107 | 118 |
+
+En el MIDI electrónico, incluso pudiendo corregir idealmente una o dos octavas por evento, sin perder aciertos previos, v2.77 solo ganaría 99 inicios; corregir el tiempo individual dentro de 250 ms sin cambiar la altura aportaría como máximo 142. Los techos no se suman. Un solo ajuste de reloj elegido sin usar la pieza que se evalúa redujo los aciertos de 158 a 150; ni siquiera eligiendo ese ajuste conociendo cada recorte se pasa de 181. Las discrepancias entre el MIDI publicado y el audio del bajo ya verificadas se mantienen aparte: no todo emparejamiento por octava representa un error del motor.
+
+**Prioridad:** en las mezclas, recuperar ataques con altura respaldada por el audio antes de retocar duración de forma general. En grabaciones aisladas o con fuentes verificables, donde la geometría ya es buena, sigue teniendo sentido mejorar la estimación del fin audible. En FM controlado, las salidas de Dettato coincidieron con los 109 Note Off pero quedaron antes de los 109 finales acústicos: son referencias distintas. Ambas reevaluaciones se repitieron con resultados idénticos. No se modificó ni se publicó otra versión del transcriptor.
