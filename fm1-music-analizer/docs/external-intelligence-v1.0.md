@@ -914,3 +914,22 @@ En FM1-GM, nueve de los once cambios corrigieron finales, uno siguió dentro de 
 La regla de adelanto no distingue por sí sola el último caso: emitió el mismo resultado ante los dos comandos distintos. Una calibración separada en seco, con alturas y duraciones ajenas a las mezclas, sí clasificó ese timbre como no observable. Los otros tres perfiles respondieron al cambio de tecla, pero eso no certifica el instante exacto: quedaron tres propuestas erróneas en la caída lenta y una abstención. La inferencia externa tardó una mediana de 35,70 s por WAV de 7 s y el proceso combinado alcanzó 1.706 MiB de RSS.
 
 **PASS del exportador conservador.** Se ejecutó la salida normal con los 105 eventos del motor propio de estos ocho WAV: conservó todas las alturas y duraciones de entrada y dejó vacíos los 105 campos de Note Off no verificado, aunque en paralelo existían sugerencias experimentales. El exportador no confunde el último punto audible con el mensaje MIDI. La v2.77 sigue intacta; no se integra la regla automática.
+
+
+## Comprobar el ataque grave antes de añadirlo
+
+**FAIL de integración.** En ocho mezclas emuladas con pistas originales verificadas, la v2.77 omitió las 40 notas de bajo por debajo de MIDI 45. Para 30 de ellas había una predicción sin pareja una o dos octavas por encima, cerca del ataque. Un análisis fijo del fundamental confirmó el ataque de 34 de las 40 en la mezcla y de 36 en sus pistas aisladas. La coincidencia temporal con la octava no demuestra que esa predicción sea la misma nota.
+
+Se probó añadir una nota grave externa solo si su fundamental subía al menos 6 dB respecto al tramo previo y sobresalía al menos 6 dB sobre las bandas vecinas. Recuperó 39 de las 43 omisiones graves en la reserva FM sin sumar falsos, pero en mshoxxDB el total pasó de 158/708/880 a 165/799/873 (TP/FP/FN). Como en las otras pruebas, los MIDI de mshoxxDB no son una certificación acústica. El aumento de falsos frente a esas referencias impide promoverlo.
+
+## YourMT3+: comparación offline con pesos oficiales
+
+**PASS para acceso y ejecución; FAIL de integración.** La [ficha oficial de los pesos](https://huggingface.co/mimbres/YourMT3/tree/e45ebd70398682d54b7bb1901a5216e18f3b1824) indica Apache-2.0 y el depósito oficial permite descargar sin aceptación previa. Esto es independiente de la licencia GPL-3.0 del repositorio de GitHub. Se usó el código vendorizado Apache-2.0 de MT3-Infer, fijado por revisión. Se verificaron los 542.707.465 bytes del checkpoint YMT3+ frente a su SHA-256 oficial, se descartaron los metadatos de entrenamiento sin ejecutar sus clases, y se cargaron los 192 tensores en CPU sin red. No se usó la deserialización sin restricciones del cargador de origen. El solapamiento con entrenamiento no está certificado.
+
+| Banco común | Altura e inicio (TP/FP/FN) | Nota completa contra MIDI o liberación aplicada | Nota completa contra final audible |
+|---|---:|---:|---:|
+| Cuatro mezclas FM, 109 notas | 72/35/37 | 49/58/60 | 7/100/102 |
+| Cinco clips de transferencia instrumental, 120 notas | 110/33/10 | 88/55/32 | 88/55/32 |
+| Seis fragmentos de mshoxxDB, 1.038 notas melódicas evaluables | 200/892/838 | 72/1020/966 | N/D |
+
+En transferencia recuperó 21/42 etiquetas amplias de bajo y 77/78 de piano; en la altura compartida acertó 3/12 ataques de bajo y 12/12 de piano. En el audio electrónico, la nota completa quedó por debajo incluso de la v2.77 (79 aciertos, 787 falsos), a pesar de encontrar más ataques. Las 1.053 salidas de percusión no se puntuaron por falta de referencia comparable. Medianas: 1,29 s por seis segundos en transferencia y 6,47 s por 30 segundos en mshoxxDB; pico máximo de RSS 934 MiB. No se reemplaza el motor. [MuScriptor small](https://huggingface.co/MuScriptor/muscriptor-small) sigue con aceptación de condiciones para acceder y no se ejecutó ni se descargó mediante copias de terceros. La v2.77 permanece intacta.
