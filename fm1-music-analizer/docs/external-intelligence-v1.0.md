@@ -277,3 +277,17 @@ no autenticación general de un timbre.
 compilación ni cambios en la v2.77. La validación global sigue abierta:
 reducir falsos positivos de transcripción y validar una mezcla de reserva
 con marcas acústicas y MIDI separadas, sin relajar la no regresión.
+
+
+### Primer control de falsos eventos tras cerrar la exportación
+
+**FAIL de descarte automático.** En el diagnóstico de seis WAV, se
+probó retirar notas de Dettato sin apoyo armónico local suficiente en la
+mezcla (sin mirar las referencias al decidir). Los falsos ataques bajaron
+de 580 a 495, pero los aciertos cayeron de 452 a 319: se perdieron **133
+ataques correctos para retirar 85 falsos**. En notas completas pasó de
+211/821/827 a 159/655/879 (TP/FP/FN). El control queda descartado como
+filtro, no se modifica ninguna salida ni se retocan umbrales sobre este
+banco diagnóstico. La siguiente vía debe combinar la confianza del motor
+con evidencia de voces, y medirse en audios de reserva sin desalineación
+de altura entre audio y MIDI.
