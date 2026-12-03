@@ -1,0 +1,11 @@
+[Unit]
+Description=FM1 LINK experimental ALSA MIDI session
+# Manual user service: do not enable at boot yet.
+[Service]
+Type=simple
+WorkingDirectory=%h/fm1-link
+ExecStart=/usr/bin/python3 %h/fm1-link/alsa_bridge.py %h/fm1-link/bindings.json %h/fm1-link/profile.json --run
+Restart=no
+TimeoutStopSec=15
+NoNewPrivileges=yes
+UMask=0077
