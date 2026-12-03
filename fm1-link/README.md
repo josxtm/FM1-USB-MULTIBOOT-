@@ -50,5 +50,5 @@ La identificación sigue la posición física, VID/PID y puerto lógico, no el i
 Fuentes: https://manpages.debian.org/testing/alsa-utils/aconnect.1.en.html (fanout ALSA); https://github.com/torvalds/linux/blob/master/Documentation/ABI/testing/sysfs-bus-usb (identificación sysfs). Las pruebas usan salidas simuladas y un árbol sysfs temporal; falta verificar el formato de aconnect, tiempos y enumeración en ARMv6.
 ### Evidencia de revisión 2
 - PR #120: fusionada, solo inventario.
-- 13 pruebas nuevas de identificación, parser, reconexión, idempotencia, conflicto y carrera; CI pendiente de consulta. No hay medición física.
+- 13 pruebas nuevas de identificación, parser, reconexión, idempotencia, conflicto y carrera; CI #5 PASS, 21/21 totales (13 nuevas + 8 previas), run 47222851385, job 144669362932, checkout 05bed0cd13468f9ca3333266e55ff023582b5276, 2026-12-03 22:58 UTC. [Logs](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47222851385). ARMv6 y pruebas físicas SKIPPED: sin acceso. No hay medición física.
 - Siguiente: validar parser ALSA real y desarrollar filtro por canal/clase y motor de reloj; mantener un único maestro.
