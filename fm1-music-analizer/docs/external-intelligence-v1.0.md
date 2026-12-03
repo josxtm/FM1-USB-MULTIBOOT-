@@ -115,3 +115,45 @@ En un caso pareado de FluidSynth que ya tenía resultado directo, Dettato pasó 
 Dettato tardó una mediana de 141,08 s en CPU por fragmento de 30 s y registró ≈1.910 MiB RSS, sin medición Android. La última ventana no completó la primera ejecución en paralelo (proceso terminado, causa no confirmada); repetirla sola validó su resultado. Ecco muestra un problema de duración útil para la siguiente etapa: **133 de 142** ataques emparejados tuvieron un final posterior al umbral permitido, con retraso mediano de **114–117 ms** por fragmento. No se aplica una compensación fija: hay que distinguir la cola audible de Note Off con evidencia del audio y una reserva fresca.
 
 **Siguiente comprobación:** evaluar la reparación acotada de finales y la ruta de Dettato con y sin separación en una reserva no usada para decidir los parámetros. Priorizar el inicio, la tasa de eventos falsos y la duración, y medir los roles sin confundirlos con el nombre de la pista. No cambiar el motor propio ni el paquete maestro.
+
+
+## Tercer corte: cola audible frente a Note Off en Ecco (2026-12-03 UTC)
+
+Se conservaron los dos WAV y sus referencias. Para explicar el sesgo se
+consultó una pista original alineada de mshoxxDB, obtenida de la publicación
+canónica, con verificación del CRC. No se usó la pista ni el MIDI de referencia
+como entrada de Dettato, ni se publican las fuentes. Se identificaron 133
+ataques emparejados cuyo fin excede la tolerancia de Note Off. De ellos,
+129 pertenecen de forma inequívoca a `mel1sup`; dos eran demasiado débiles
+para la comparación acústica. Quedaron **127 casos inspeccionables**.
+
+- **PASS: cola acústica observable.** Los 127 conservaban energía coherente
+  con los armónicos de la nota 70 ms después de soltar la tecla, antes de
+  un ataque vecino. A +105 ms, **126 de 127** seguían por encima de −12 dB
+  respecto al nivel armónico previo, con medianas −3,1 y −3,3 dB por
+  fragmento. El umbral es de diagnóstico, no audibilidad perceptiva
+  universal. La siguiente nota suele empezar unos 119 ms después de Note
+  Off, por lo que la prueba no certifica el instante exacto en que termina
+  toda cola. Sí descarta interpretar el retraso como notas ya silenciosas.
+- **FAIL: corregir automáticamente el MIDI en Ecco.** El detector de cambio
+  de pendiente, con las notas ya emparejadas para diagnóstico, propuso
+  siete finales en la pista aislada y solo dos estuvieron a ±50 ms de
+  Note Off. En la mezcla propuso doce, con cinco aciertos. No se modificó
+  ninguna nota de Ecco ni se ajustó un recorte fijo.
+- **PASS de control independiente con perfil calibrado.** En señales
+  sintéticas nuevas e independientes de Ecco, el estimador sin filtro
+  acertó los 16 finales con caída brusca, se abstuvo en los 16 de caída
+  lenta y propuso 16 finales sin justificación en las muestras one-shot:
+  se verificó que el mismo PCM resulta de enviar Note Off en dos instantes
+  distintos. Una protección experimental exige primero probar el timbre
+  con pares donde solo cambia la duración MIDI. En otra tanda, conservó
+  los 16/16 finales de caída brusca, se abstuvo en los 16 de caída lenta y
+  evitó las 16 estimaciones inventadas en one-shot. También se abstuvo ante
+  un perfil no calibrado o cuando variaba la ganancia antes de Note Off.
+
+**Decisión:** conservar el fin audible sin recortarlo. Estimar por separado
+Note Off solo si el perfil y la señal aportan evidencia; permitir «no
+verificable» para sonidos no calibrados. La separación de timestamps queda
+como prueba privada, no como cambio de v2.77 ni como ajuste validado para
+grabaciones arbitrarias. La siguiente fase debe validar la protección con
+otros motores y timbres de reserva antes de promoverla.
