@@ -1371,3 +1371,12 @@ Como comprobación de transporte, se empaquetó el ajuste por velocidad en un **
 ### PR #119: corrección numérica de límites verificada de forma independiente
 
 En el head `56b89d3` se comprobó la asignación al núcleo en muestras, sin cambiar el tiempo al exportar. El mismo oráculo de 20 configuraciones y 528 eventos del ensayo anterior obtuvo 528/528, sin omisiones ni duplicados. [El CI ligero del head también pasó](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47222709937). Este **PASS numérico no cambia el FAIL de paridad con música por bloques**: el oráculo no reinfiere audio ni comprueba continuidad. La ruta sigue experimental y no se modifica, comenta ni fusiona la PR.
+
+
+### Transferencia científica para fase 8: contratos, fichas y primera calibración diagnóstica
+
+Quedaron disponibles las [especificaciones verificadas de FMP2, VELOCITY-GAIN, FVS1 y BP-ONSET-OWNER](SCIENTIFIC-TRANSFER-CONTRACTS.md), con vectores propios y huellas, sin publicar perfiles privados. El [manifiesto de calibración](CALIBRATION-PROVENANCE-DIAGNOSTIC.json) pasó integridad con el control de Codex y **no habilita selección ni exporta confianza**. La activación cruda de Basic Pitch mostró un riesgo demasiado alto y dependiente de la pieza incluso en el tramo superior. Véanse métricas Brier/ECE y límites en el contrato.
+
+Cuatro ventanas reales adicionales, con el MIDI original intacto, sirvieron para validar la regla de propietario de máscara sin ajustar parámetros. En 1.705 notas evaluables, cinco desplazamientos en eventos ya emitidos dieron **413/1.084/1.292 → 416/1.081/1.289** TP/FP/FN de altura e inicio, y **228/1.269/1.477 → 229/1.268/1.476** en nota completa. Las identidades de los 413 aciertos de ataque previos se conservaron. Es un resultado experimental en TS de dos composiciones con productor común y entrenamiento externo desconocido; no implica que la regla deba activarse ni que recupere notas adicionales. Los tiempos de salida del final no se editaron.
+
+La variante FVS1 pasó además con otras topologías de FM y cadena de 32 kHz filtrada y convertida a 16 kHz, con calibración propia de esa cadena y el perfil objetivo v80 ya medido. No se promueve a hardware. En paralelo, una revisión independiente del candidato privado de estabilidad verificó CRC, una sola diferencia de contenido autorizada y cuatro salidas WAV→CSV exactas a la copia de QA, incluidas las tres entradas que antes fallaban. **No se alteró v2.77, no hay v2.78 aprobada ni se publicó el candidato privado.**

@@ -1,0 +1,32 @@
+{
+  "calibration_bank_sha256": "6828945fa34e7e1a595cbc9c0b13f2b4d0ff94e4a1be49d8f44f2eb29de8e0a2",
+  "calibration_fixture_hash_algorithm": "SHA-256 of UTF-8 compact sorted-key JSON of ordered fixture descriptors plus LF",
+  "calibration_public_ids": [
+    "ms_003-15-45",
+    "ms_003-60-90",
+    "ms_006-15-45",
+    "ms_006-60-90"
+  ],
+  "confidence_export": null,
+  "contract": "CAL-PROVENANCE-DIAGNOSTIC/1",
+  "data_split": "calibration",
+  "diagnostic_result_sha256": "1a73a231e81ac7916a031e410e6d06dfd394712eba14c05cedf6db81b38a8831",
+  "evaluation_public_ids": [
+    "ms_013-15-45",
+    "ms_013-60-90",
+    "ms_010-15-45",
+    "ms_010-60-90"
+  ],
+  "families": {
+    "basic-pitch": {
+      "basic-pitch-ts-tfjs-1.0.1": "b142a95737a52e1e412d5f92e73d8bb80dfe8d04941acc0702f11f4524fb377c"
+    }
+  },
+  "identity_test_gate_head": "9ff8f35b3e64806c7578463e80be779bc8ca1f67",
+  "method": "Basic Pitch TS original emitted notes; nearest-frame raw onset; fixed-width bins and Laplace counts; diagnostic only",
+  "model_score_semantics": "activation_not_probability",
+  "review_reference": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/docs/fm1-music-analizer/fm1-music-analizer/docs/SCIENTIFIC-TRANSFER-CONTRACTS.md#cal-calibración-de-confianza-inactive",
+  "selection_allowed": false,
+  "status": "BLOCKED_FOR_SELECTION",
+  "training_overlap": "unknown; same public corpus and shared render producer"
+}
