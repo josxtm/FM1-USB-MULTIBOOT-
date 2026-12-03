@@ -548,3 +548,63 @@ y falta una validación de finales con otro renderizador y con
 referencias reales verificadas. No se activa el campo ni se anuncia
 una versión. El maestro v2.77 conserva su SHA-256. Solo se
 publicaron agregados; no se publicaron WAV, MIDI, pesos, ZIP ni código.
+
+
+## Undécimo corte: el final audible no generaliza al cambiar de sintetizador
+
+Se congelaron el método y sus umbrales antes de la prueba. Para
+distinguir la fórmula FM anterior del síntoma general se preparó
+una reserva de 60 notas, tres WAV mono de 9 s, con FluidSynth y
+TimGM6mb: bajo y piano eléctrico, bajo sin trastes y caja de música,
+y bajo con púa y guitarra. Se sumaron voces renderizadas por separado;
+cada voz concuerda con su segunda captura y se comprobó su MIDI.
+Una ejecución inicial reutilizó el sintetizador y no repitió el WAV
+exactamente. Se corrigió instanciándolo por nota. Otra captura de
+6 s se descartó antes de inferir: cortaba la cola de la caja de música.
+
+| Ruta sobre los mismos 60 eventos | Ataque TP/FP/FN | Completa contra Note Off TP/FP/FN | Completa contra final audible TP/FP/FN |
+|---|---:|---:|---:|
+| v2.77 | 32/121/28 | 16/137/44 | 10/143/50 |
+| Dettato sin cambios | 60/12/0 | 48/24/12 | 24/48/36 |
+| Campo opcional, cruce directo | Sin cambios | Sin cambios | 28/10/32 |
+| Campo opcional, ajuste de decaimiento congelado | Sin cambios | Sin cambios | 6/0/54 |
+
+El ajuste de decaimiento baja de 43/80 aciertos en FM a 6/60 en
+el renderizador distinto: 10 % de sensibilidad y F1 18,18 %.
+Resuelve seis marcas dentro de ±50 ms, pero no ofrece ninguna en
+dos de los tres casos. El cruce directo sube a 28/60, con diez
+marcas incorrectas. Las colas medidas se extienden de 43 ms a
+2,209 s después del Note Off, y doce superan 960 ms, el horizonte
+de búsqueda del método desde el fin de partida. En la otra
+dirección, 32 eventos no dieron un tramo suficientemente largo
+para ajustar el decaimiento; 20 quedaron ambiguos por solapamiento
+de armónicos. El clasificador de Dettato acertó solo 12/60 ataques
+también por programa y familia GM (12/60/48 en ambos recuentos).
+Se repitieron los recuentos de final con mir_eval. CPU: 48,67 s
+de inferencia por cada 9 s de audio y RSS pico compartido de
+1.734 MiB. **FAIL de generalización: no incorporar ninguna variante.**
+
+### Control con pistas grabadas: ataque, no certificación de final
+
+Se verificó altura e inicio en 14 notas de piano de Melodikus y
+dos del bajo de Just Hot Air sobre tramos de 12 s de mshoxxDB. No
+se certificó ningún final audible: en el bajo faltó separación
+respecto al siguiente ataque y en el piano el nivel previo
+impide medir el umbral elegido. No se convirtieron estos casos
+en etiquetas supuestas ni se usaron como negativos.
+
+| Ruta | Piano solo | Piano superpuesto | Bajo superpuesto |
+|---|---:|---:|---:|
+| v2.77, entrada diagnóstica a 128 BPM | 8/14 | 9/14 | 0/2 |
+| Basic Pitch Python | 14/14 | 14/14 | 2/2 |
+| Dettato | 14/14 | 14/14 | 0/2 |
+
+La superposición se creó a partir de dos pistas distintas con
+igual nivel RMS; no es una mezcla publicada por el artista.
+Cada ruta recibe el mismo WAV dentro de cada condición. Aquí solo
+se cuenta sensibilidad en las notas verificadas: se desconocen
+otros positivos y no se calcula precisión ni F1. Basic Pitch
+aporta evidencia de los dos ataques del bajo que Dettato no
+detectó, pero eso no justifica fusionar notas sin una referencia
+completa que pueda detectar falsos. No se modifica la v2.77 ni se
+publican datos, WAV, MIDI, pesos o scripts.
