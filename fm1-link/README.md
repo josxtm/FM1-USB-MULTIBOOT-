@@ -1,5 +1,5 @@
 # FM1 LINK !!
-Unreleased — revisión 8: activación de perfiles con transporte detenido.
+Unreleased — revisión 9: recuperación USB filtrada con rearme explícito.
 
 Router MIDI autónomo para Raspberry Pi Zero W original (ARMv6, 512 MB), dos M-VAVE FM-1 y Arturia MiniLab 3. No modifica firmware, bootloader ni hardware. Audio independiente del MIDI.
 
@@ -136,3 +136,16 @@ CI #42 FAIL infraestructura de navegador, [run 47228951645](https://github.com/j
 - Los mensajes de entrada se procesan antes de las órdenes locales en cada vuelta. El registro de teclas/pedales se basa en los mensajes recibidos, no confirma estado físico ni detecta toda pérdida/overflow; no tocar instrumentos durante el cambio, detener arpegiador y secuenciadores y liberar pedales. No garantiza ausencia de carreras de entrada/USB; cambio de maestro y reconexión del modo filtrado siguen requiriendo rearme manual. Si falla el envío Panic, no se sustituye el perfil y la sesión termina; algunas órdenes Panic anteriores pueden haberse enviado. No utilizar esta operación durante actuación.
 - API autenticada apply_profile: perfil limitado y expected_revision. Comandos ordinarios conservan límite 1024 bytes; solo activación admite hasta 17408 bytes en canal local/HTTP, con perfil normalizado máximo 16 KiB.
 - CI #50: fixtures PASS 108 pruebas, 10 nuevas (guardas, teclas y pedales, revisión, fallo de envío, canales y validación HTTP). [run 47229999843](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47229999843), job 144694262578, checkout 17be91d7dfdedf15a70930b619acc4691319ac30. CI #51 añade ensayo de activación en navegador, en ejecución al documentar; no declarar PASS hasta consultar logs. ARMv6/USB físico, Wi-Fi, latencia y recuperación filtrada siguen sin certificar.
+
+## Revisión 9 — supervisor de recuperación USB experimental
+- CI #51 y #52: navegador PASS en ambas resoluciones con activación de perfil incluida; CI #51 fixtures PASS 108/108, [run 47230024249](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47230024249).
+- recovery.py es un modo alternativo, **solo maestro interno**, no sustituye al bridge existente. Mantiene el perfil activo y BPM en memoria durante la pérdida de USB, cierra las suscripciones propias, reintenta cada 2 s tras un fallo y exige las tres identidades y direcciones verificadas. No elimina rutas ajenas. Si una consulta bloquea, la reconexión puede tardar más y el control local puede agotar timeout.
+- Estados: waiting (sin salida, espera USB), disarmed (USB verificado, registra teclas/pedales pero no reenvía mensajes), ready (rearme explícito; reloj sigue detenido). El botón Rearmar MIDI exige revisión vigente, sin teclas/pedales registrados y 300 ms de inactividad. Al rearmar envía Stop y Panic de los canales del perfil, nunca Start. El operador debe detener físicamente secuenciadores y liberar teclas/pedales antes de rearmar; no hay certeza de estado físico ni de que el firmware implemente Panic. El estado de revisión se conserva en el proceso, no entre reinicios. No se ofrece rearme automático ni recuperación de fase musical.
+- Si se pierde una identidad no se envía Stop/Panic a puertos no verificados; puede ser necesario detener FM-1 manualmente. El supervisor recupera la sesión completa, no garantiza continuidad del otro FM-1. El perfil en RAM se pierde si se reinicia el proceso o la Pi; guardar borrador/exportar para conservarlo. Con maestro externo, usar el bridge previo y rearme manual.
+- Para ensayar, detener el bridge existente y comprobar que no haya rutas directas ni servicio activo. Ejecutar:
+```sh
+python3 recovery.py bindings.json profile.json --run --control-dir "$XDG_RUNTIME_DIR/fm1-link"
+```
+El gateway de revisión 9 admite arm autenticado y muestra espera/rearme en consola; el usuario debe confirmar y después pulsar Start por separado. Plantilla optativa systemd/fm1-link-recovery.service; no habilitar al arranque. No ejecutar ambos servicios ni router.py watch a la vez. Aún no verificado sobre systemd real.
+### Evidencia
+CI #60 fixtures PASS 115/115 (7 nuevas), [run 47231317015](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47231317015), job 144698850909, checkout 72ca9d28f38cdeaba707abd3b41208b5e6c6d0fc. CI #61 fixtures PASS 115/115, job 144698909614, run 47231333636. Pruebas simulan USB ausente, pérdida, espera, bloqueo previo a rearme, cambios de perfil y errores de envío. Nueva prueba Chromium de recuperación publicada; pendiente resultado del workflow actualizado. ARMv6, ALSA real, conexión física, tiempo de recuperación, jitter, AP Wi-Fi: SKIPPED. Siguiente: validar CI navegador, preparar AP aislado y empaquetado reproducible, luego ensayo real.
