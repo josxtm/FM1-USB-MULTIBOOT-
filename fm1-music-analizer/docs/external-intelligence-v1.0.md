@@ -1015,3 +1015,14 @@ Se contrastó un estimador de modulación de fase estacionaria de dos operadores
 | Relación no entera fuera del modelo | 0 | 0 |
 
 **PASS en el protocolo sintético acotado:** 35 aciertos, 49 abstenciones, ninguna estimación errónea (antes: 15 aciertos, 68 abstenciones, 1 errónea). Se repitió la ejecución y se obtuvo el mismo resultado. Sigue siendo una equivalencia de sonido en señales controladas, no una recuperación del preset o topología reales del FM-1 ni una garantía en una mezcla musical. Solo investigación offline, sin integración y sin cambios al maestro.
+
+## Transferencia de timbre entre notas en un sintetizador FM emulado
+
+Referencia independiente del generador analítico anterior: [emu2413](https://github.com/digital-sound-antiques/emu2413/tree/01e190e16480cc957ac9895100884aaba39ca2bc), implementación C con licencia MIT. La compilación local de Game Music Emu no admitía YM2413; se sustituyó solo el renderizador de prueba, sin cambiar el estimador ni la selección de sonidos. Se congelaron 15 sonidos de fábrica y ocho configuraciones controladas del chip, con una nota de ajuste y tres alturas de transferencia. No son grabaciones del FM-1.
+
+- **Parámetros FM equivalentes:** de 253 comprobaciones previstas, 123 pasaron el filtro de estabilidad y 130 no eran aptas. El estimador emitió una aproximación en 11 comprobaciones, todas del mismo sonido controlado sin realimentación; las 11 superaron el criterio espectral frente a una senoide. No emitió ninguna aproximación para los sonidos de fábrica, las configuraciones con realimentación o las relaciones solapadas. **No se generaliza** el resultado de la reserva sintética a presets.
+- **Reproducción por semejanza sin identificar parámetros FM:** a partir de una nota aislada por sonido, se compararon 92 notas emuladas nuevas a otras alturas y duraciones de pulsación. Con la misma envolvente de amplitud, el error espectral mediano (distancia coseno de magnitudes, menor es mejor) fue 0,1253 con una senoide, 0,01495 con armónicos fijos y 0,00590 con armónicos que evolucionan durante la nota. La mejora mediana no es uniforme: en dos notas el error aumentó más de 0,01 frente a armónicos fijos. El error relativo mediano de envolvente quedó aproximadamente en 0,0256 en las tres variantes. Se usaron los tiempos de tecla declarados, no tiempos inferidos del audio.
+
+Ambas evaluaciones se repitieron desde procesos nuevos con resultados idénticos.
+
+**Decisión:** conservar la reproducción por semejanza como experimento. No prueba equivalencia de fase, identificación de preset, fidelidad perceptiva, ni funcionamiento sobre mezclas o hardware real. No pasa el criterio de ausencia de regresiones ni cambia el estado de aceptación del transcriptor. v2.77 sigue intacta.
