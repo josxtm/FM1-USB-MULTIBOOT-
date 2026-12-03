@@ -35,6 +35,10 @@ def validate_command(data):
     if not isinstance(data,dict) or not isinstance(data.get("action"),str):
         raise ValueError("invalid command")
     action=data["action"]
+    if action=="arm":
+        if set(data)!={"action","expected_revision"} or type(data["expected_revision"]) is not int or data["expected_revision"]<0:
+            raise ValueError("invalid arm request")
+        return data
     if action=="apply_profile":
         if set(data)!={"action","profile","expected_revision"} or type(data["expected_revision"]) is not int or data["expected_revision"]<0:
             raise ValueError("invalid activation request")
