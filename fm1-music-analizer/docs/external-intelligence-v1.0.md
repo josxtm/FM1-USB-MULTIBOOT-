@@ -65,3 +65,44 @@ En **tres mezclas nuevas de FluidSynth**, con 87 notas y programas GM conocidos,
 **PASS para el control sintético, no para el FM‑1**. En dos operadores de topología, fase y eventos conocidos, se ajustó un solo ejemplo con ruido y se re-renderizaron cinco notas con alturas, velocidades y duraciones distintas: error RMS relativo de 0,027 a 0,030 %. Invertir el signo del índice y desplazar la fase moduladora π produjo prácticamente el mismo WAV. Adoptar la reproducción acústica como verificación, no exigir coincidencia única de parámetros. Sound2Synth y Syntheon/Dexed quedan en revisión; no se ha cargado ni publicado un preset.
 
 **Siguiente fase.** Terminar Dettato en Ecco y Uridium 2; cuantificar qué aporta reparación sin arrastrar etiquetas instrumentales dudosas. Comparar un separador concreto con el mismo corpus, un híbrido justificado y una reserva fresca con altura acústica y Note Off verificados. **SKIPPED en este corte**: ejecución de Demucs/ZFTurbo, MT3-Infer/YourMT3 y MuScriptor; no confundir auditoría inicial de fuentes con validación de modelos. El maestro v2.77 sigue intacto.
+
+
+## Segundo corte: Dettato y separación real en CPU (2026-12-03 UTC)
+
+Se fijó [Demucs HTDemucs](https://github.com/facebookresearch/demucs) 4.0.1, checkpoint oficial `955717e8` SHA-256 `8726e21a993978c7ba086d3872e7608d7d5bfca646ca4aca459ffda844faa8b4`. **PASS local, sin red**: pesos en disco y bloqueo de conexiones Python. PyTorch 2.7.1, modo solo pesos con una lista limitada para la estructura oficial; el cargador sin esa compatibilidad dio error, no se deshabilitó la protección. CPU, dos threads. No se publica el checkpoint ni audio.
+
+### Reserva nueva: diez mezclas de bajo y acordes con etiquetas exactas
+
+Las fuentes se generaron en FluidSynth con datos nuevos y programas fijados. Se congeló el WAV de mezcla antes de medir. La ruta separada transcribe de forma independiente las salidas bass y other; se aplicó una regla fija de roles y duplicados. «Pistas originales» es una referencia de diagnóstico, no información disponible al cargar una mezcla desconocida. Las cuatro mezclas con percusión añadida se evalúan solo por las notas melódicas, no por el reconocimiento de golpes.
+
+| Reserva y ruta (transcriptor Basic Pitch ONNX) | F1 inicio | F1 completo | Completas TP/FP/FN |
+|---|---:|---:|---:|
+| Seis sin percusión: mezcla directa (174 notas) | 47,46 % | 7,75 % | 16/223/158 |
+| Seis sin percusión: Demucs bass + other, transcritas por separado | 57,56 % | 6,34 % | 13/223/161 |
+| Seis sin percusión: pistas originales por separado | 70,92 % | 8,67 % | 17/201/157 |
+| Cuatro con percusión: mezcla directa (116 notas) | 28,01 % | 9,12 % | 14/177/102 |
+| Cuatro con percusión: Demucs bass + other, transcritas por separado | 53,96 % | 8,63 % | 12/150/104 |
+| Cuatro con percusión: recombinar sin la pista drums, transcribir una vez | 47,06 % | 13,24 % | 18/138/98 |
+| Cuatro con percusión: pistas originales por separado | 71,81 % | 6,18 % | 8/135/108 |
+
+La separación del primer banco mejoró la relación señal/distorsión respecto a la mezcla en mediana (SI-SDRi ≈15,8 dB bajo y ≈15,6 dB acordes) y aun así **empeoró las notas completas**. La ruta sin batería mejoró el segundo banco en conjunto, pero no todos los clips; no se adopta como ruta automática. El separador añadió una mediana de unos 7 segundos por clip de 6,5 s en estas pruebas; el proceso combinado alcanzó ≈1,4 GiB RSS.
+
+
+### Seis mezclas diagnósticas de mshoxxDB
+
+Mismo manifiesto y las 1.038 etiquetas originales. Solo cambió la entrada del transcriptor. Las rutas separadas deduplican por altura e inicio; no aplican un filtro de registro de los bancos sintéticos.
+
+| Ruta | F1 inicio | F1 completo | Completas TP/FP/FN |
+|---|---:|---:|---:|
+| Basic Pitch sobre la mezcla directa | 17,37 % | 1,73 % | 15/686/1023 |
+| Demucs bass + other, transcritas por separado | 21,79 % | 3,93 % | 46/1256/992 |
+| Demucs bass + other + vocals, transcritas por separado | 20,30 % | 3,67 % | 47/1477/991 |
+| Recombinar sin la pista drums y transcribir una vez | 20,14 % | 3,39 % | 33/875/1005 |
+
+La mejor ruta separada con Basic Pitch quedó por debajo del **8,30 %** de F1 completo de v2.77 y casi duplicó los falsos frente a Basic Pitch directo. Mediana del separador ≈22 s por fragmento de 30 s; proceso combinado ≈1,64 GiB RSS. El MIDI de algunas pistas está octavado respecto al audio; las cifras son diagnósticas contra las etiquetas originales.
+
+### Dettato: prueba de separación con el mismo WAV y el mismo MIDI
+
+En un caso pareado de FluidSynth que ya tenía resultado directo, Dettato pasó de **23/6/6 a 25/4/4** completas (TP/FP/FN, 29 referencias), conservando los 29 ataques y sin ataques falsos. El tiempo pasó de ≈58 s a ≈109 s (≈8 s de separación y ≈101 s de transcripción en las dos pistas), con ≈1,95 GiB RSS. Los roles del separador no son el programa GM predicho por Dettato; no se usan como prueba de identificación instrumental. El resultado de un solo clip no valida integración.
+
+**Decisión:** conservar v2.77 y no activar Demucs por defecto. Guardar la reducción de percusión y la ruta Dettato con separación como opciones en evaluación, sometidas a una reserva nueva, comparación por clip, coste y regresión. Ningún cambio de hardware, firmware ni artefactos publicados.
