@@ -1,5 +1,5 @@
 # FM1 LINK !!
-Unreleased — revisión 4: adaptador ALSA experimental y sesión controlada.
+Unreleased — revisión 5: supervisión asíncrona y controles de sesión locales.
 
 Router MIDI autónomo para Raspberry Pi Zero W original (ARMv6, 512 MB), dos M-VAVE FM-1 y Arturia MiniLab 3. No modifica firmware, bootloader ni hardware. Audio independiente del MIDI.
 
@@ -67,10 +67,27 @@ Fuentes: https://manpages.debian.org/testing/alsa-utils/aconnect.1.en.html (fano
 - Raspberry Pi OS Lite 32 bits oficial compatible Zero W, comprobar primero `uname -m`, `apt-cache policy python3-rtmidi` y la disponibilidad ARMv6 del paquete en sus repositorios (no instalar binarios Debian armhf genéricos sin comprobar ISA).
 - Instalar `alsa-utils python3-rtmidi` solo desde repositorios compatibles. Comprobar `python3 -c 'import rtmidi; print(rtmidi.get_compiled_api())'` y que ALSA esté incluido.
 - Detener cualquier supervisor directo y retirar exclusivamente sus rutas verificadas mediante aconnect -d. No ejecutar dos caminos simultáneos. Configurar bindings y perfil con datos reales.
-- `python3 alsa_bridge.py bindings.json profile.json` solo comprueba; no transmite. Con volumen bajo y los instrumentos preparados, `python3 alsa_bridge.py bindings.json profile.json --run` inicia sesión (con maestro interno emite Start inmediatamente). Ctrl+C solicita parada. No es un modo de escucha pasiva.
+- `python3 alsa_bridge.py bindings.json profile.json` solo comprueba; no transmite. Con volumen bajo y los instrumentos preparados, `python3 alsa_bridge.py bindings.json profile.json --run --control-dir "$XDG_RUNTIME_DIR/fm1-link"` inicia sesión detenida con maestro interno. La opción --autostart habilita explícitamente el comportamiento inmediato anterior. Ctrl+C solicita parada. No es un modo de escucha pasiva.
 - Plantilla `systemd/fm1-link.service`: para instalación manual bajo ~/fm1-link y ~/.config/systemd/user/, sin enable, sin reinicio automático. No ejecutar como root. Todavía no se ha probado systemd en la Pi.
 ### Límites
-El control de rutas es cooperativo, no exclusividad impuesta por el kernel; existe una ventana entre comprobaciones y escrituras. La consulta síncrona a aconnect puede bloquear la planificación de Clock; el poll de 1 ms y la cola RtMidi no garantizan jitter o ausencia de pérdida. No se contabiliza aún el overflow de entrada RtMidi. Debe separarse la supervisión del bucle temporal y medir después. No hay recuperación de notas sostenidas garantizada, ni cambio dinámico de maestro, ni reconexión del modo filtrado.
+El control de rutas es cooperativo, no exclusividad impuesta por el kernel; existe una ventana entre comprobaciones y escrituras. En revisión 4 la consulta síncrona a aconnect podía bloquear la planificación de Clock (separada en revisión 5); el poll de 1 ms y la cola RtMidi no garantizan jitter o ausencia de pérdida. No se contabiliza aún el overflow de entrada RtMidi. Debe separarse la supervisión del bucle temporal y medir después. No hay recuperación de notas sostenidas garantizada, ni cambio dinámico de maestro, ni reconexión del modo filtrado.
 Referencias: https://spotlightkid.github.io/python-rtmidi/rtmidi.html y https://packages.debian.org/trixie/python3-rtmidi (disponibilidad Debian no implica ARMv6).
 ### Evidencia
 CI #16 PASS 58/58 pruebas (10 nuevas); [run 47224026002](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47224026002), job 144673428422, checkout 5d1c23cea5374ffa4980822c9c7b90a27d290a82, 2026-12-03 23:05 UTC. Integración con adaptador simulado, sesión, watchdog y guardas. Sintaxis de todos los módulos validada. ARMv6, kernel ALSA, servicio systemd, USB real, jitter y latencia: SKIPPED. Plantilla systemd posterior al checkout verificado. Siguiente: ensayo ALSA real con puertos virtuales, supervisión asíncrona y controles de sesión antes de AP/GUI.
+
+## Revisión 5 — supervisión y control local
+- `control.py`: vigilancia en hilo separado, consulta cada 250 ms tras completar la anterior, latido máximo de 1 s, fallo enclavado hasta reiniciar sesión. El bucle MIDI no ejecuta aconnect durante reproducción; la verificación final al cerrar sigue siendo síncrona. No se garantiza jitter, ni exclusividad kernel, ni ausencia de carrera entre comprobaciones.
+- Socket Unix datagrama, directorio privado del usuario, permisos sin acceso de grupo/otros, rechaza symlinks y segundo listener en el mismo directorio. No se expone red ni HTTP. Requests JSON de máximo 1024 bytes, cuatro por iteración, acciones permitidas explícitamente; fallos de transporte no se ocultan como éxito. El socket no es un mecanismo de aislamiento frente a procesos del mismo UID.
+- Arranque detenido para maestro interno salvo --autostart. El modo externo sigue los mensajes de su maestro. Comandos locales:
+```sh
+python3 control.py "$XDG_RUNTIME_DIR/fm1-link" status
+python3 control.py "$XDG_RUNTIME_DIR/fm1-link" bpm 125
+python3 control.py "$XDG_RUNTIME_DIR/fm1-link" start
+python3 control.py "$XDG_RUNTIME_DIR/fm1-link" stop
+python3 control.py "$XDG_RUNTIME_DIR/fm1-link" continue
+python3 control.py "$XDG_RUNTIME_DIR/fm1-link" panic
+```
+Start/Continue requieren estar detenido; Stop detiene el reloj interno y solicita Panic; con maestro externo se rechazan comandos de transporte/BPM y el estado BPM se muestra nulo. Panic no detiene la reproducción. Continue emite FB sin SPP y depende de la posición retenida por los esclavos; no garantiza recuperación de fase. El contador de pulsos omitidos se reinicia al arrancar/continuar. Un timeout de cliente no demuestra que la acción no se ejecutó: consultar status antes de repetir. No se modifica el perfil persistente al cambiar BPM.
+- Plantilla systemd usa RuntimeDirectory=fm1-link, modo 0700, socket privado y arranque detenido. No habilitar al boot todavía. Ante fallo o desconexión de la sesión filtrada se requiere rearme manual; pendiente reconciliación segura de notas. No borrar sockets de procesos activos. Si queda socket tras caída, verificar que no exista proceso antes de retirarlo.
+- Pruebas CI #22 PASS 71/71 (13 nuevas), [run 47224619236](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47224619236), job 144675529923, checkout 142a8ab5641a0338b37496edd8a21102e1797611, 2026-12-03 23:09 UTC. Prueba real de socket Unix local en runner, resto fixtures/mocks. Cambios posteriores de unidad systemd y compileall pendientes de verificación del checkout correspondiente. Hardware ARMv6, ALSA real, systemd y latencia/jitter: SKIPPED.
+- Siguiente: validar ALSA real (o registrar impedimento), implementar backend HTTP local con autenticación y UI separada, gestionar reconexión del modo filtrado sin rearranque musical automático.
