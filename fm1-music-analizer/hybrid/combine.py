@@ -11,6 +11,7 @@ def combine(baseline, secondary, output):
         with zipfile.ZipFile(path) as z:
             if z.testzip() is not None: raise ValueError('corrupt result archive')
             files={name:z.read(name) for name in ('report.json','events.json','events.csv','events.mid')}
+            if 'midi-provenance.json' in z.namelist(): files['midi-provenance.json']=z.read('midi-provenance.json')
         archives.append(files)
     reports=[json.loads(a['report.json']) for a in archives]
     if reports[0]['wav_sha256'] != reports[1]['wav_sha256']:
@@ -28,7 +29,8 @@ def combine(baseline, secondary, output):
             with zipfile.ZipFile(f,'w',zipfile.ZIP_DEFLATED) as z:
                 for name,data in archives[0].items(): z.writestr('baseline/'+name,data)
                 for name,data in archives[1].items(): z.writestr('secondary/'+name,data)
-                for name in ('events.json','events.csv','events.mid'): z.writestr(name,archives[0][name])
+                for name in ('events.json','events.csv','events.mid','midi-provenance.json'):
+                    if name in archives[0]: z.writestr(name,archives[0][name])
                 z.writestr('consensus.json',json.dumps(result,indent=2,allow_nan=False))
                 z.writestr('report.json',json.dumps(report,indent=2,allow_nan=False))
             f.flush(); os.fsync(f.fileno())
