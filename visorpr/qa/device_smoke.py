@@ -1,4 +1,4 @@
-"""VisorPR milestone test for a fresh Android emulator. Drives only the installed sample."""
+"""VisorPR monitor milestone: historical fixture only, no account credentials."""
 import json
 import re
 import subprocess
@@ -9,7 +9,6 @@ from rotation_evidence import display_rotation, screenshot_orientation
 from ui_evidence import launcher_anr_close_bounds, matching_text
 
 APP = "com.josxtm.visorpr"
-NOTE = "VisorPR rotation test"
 OUT = Path("app/build/reports/device")
 OUT.mkdir(parents=True, exist_ok=True)
 result = {"passed": []}
@@ -67,27 +66,6 @@ def find(label=None, **options):
     return until(label or next(iter(options.values())), lambda: find_bounds(label, **options))
 
 
-def reveal_feedback(probe):
-    """Find a visible control by scrolling inside the dock body only."""
-    for direction in (1, -1):
-        for _ in range(5):
-            if found := probe():
-                return found
-            left, top, right, bottom = find(resource_id="visorpr_feedback_panel")
-            x = right - (right - left) // 8
-            upper = top + (bottom - top) // 2
-            lower = bottom - (bottom - top) // 12
-            start, end = (lower, upper) if direction == 1 else (upper, lower)
-            shell("input", "swipe", x, start, x, end, 450)
-    if found := probe():
-        return found
-    raise AssertionError("Feedback control did not appear after scrolling")
-
-
-def tap_feedback(label):
-    shell("input", "tap", *center(reveal_feedback(lambda: find_bounds(label))))
-
-
 def center(rect):
     x1, y1, x2, y2 = rect
     return (x1 + x2) // 2, (y1 + y2) // 2
@@ -111,19 +89,6 @@ def screenshot(name, expected_rotation=None):
 
 def close_enough(a, b):
     return max(abs(left - right) for left, right in zip(a, b)) <= 3
-
-
-def ime_top():
-    # API 35 reports the visible IME frame in physical display coordinates.
-    for line in shell("dumpsys", "window", "displays").splitlines():
-        if not re.search(r"\b(?:type|mType)=ime\b", line, re.I):
-            continue
-        if not re.search(r"\b(?:visible|mVisible)=true\b", line, re.I):
-            continue
-        frame = re.search(r"(?:mFrame|frame)=\[(\d+),(\d+)\]\[(\d+),(\d+)\]", line, re.I)
-        if frame and int(frame[4]) > int(frame[2]) > 0:
-            return int(frame[2])
-    return None
 
 
 def rotate(rotation):
@@ -166,119 +131,126 @@ def start_for_smoke():
     until("VisorPR startup with Relaciones visible", ready, seconds=60)
 
 
+def graph_nodes():
+    result = {}
+    for node in hierarchy():
+        label = node.get("content-desc", "")
+        if node.get("package") != APP or not label.startswith("Nodo FM1 "):
+            continue
+        match = bounds_pattern.fullmatch(node.get("bounds", ""))
+        if match:
+            rect = tuple(map(int, match.groups()))
+            if rect[2] > rect[0] and rect[3] > rect[1]:
+                result[label] = rect
+    return result
+
+
+def no_feedback():
+    nodes = hierarchy()
+    assert any(n.get("package") == APP for n in nodes), "No app hierarchy"
+    for n in nodes:
+        if n.get("package") == APP:
+            assert "Feedback" not in n.get("text", "").splitlines()
+            assert "Feedback" not in n.get("content-desc", "").splitlines()
+            assert n.get("resource-id") != "visorpr_feedback_panel"
+
+
+def historical():
+    tap("FM1 histórico")
+    find("FM1 · Topología histórica")
+    find(description="Nodo FM1 radar")
+    until("all 16 historical nodes", lambda: len(graph_nodes()) == 16)
+
+
+def fullscreen_roundtrip(rotation):
+    normal = find(resource_id="visorpr_graph_viewport")
+    normal_nodes = graph_nodes()
+    tap(description="Pantalla completa")
+    find(description="Salir de pantalla completa")
+    full = find(resource_id="visorpr_graph_viewport")
+    assert not find_bounds("Agenda"), "Navigation visible in full screen"
+    assert not find_bounds("FM1 · Topología histórica"), "Header visible in full screen"
+    assert graph_nodes().keys() == normal_nodes.keys(), "Nodes lost in full screen"
+    path = OUT / f"immersive-{rotation}.png"
+    screenshot(f"immersive-{rotation}", expected_rotation=rotation)
+    import struct
+    width, height = struct.unpack(">II", path.read_bytes()[16:24])
+    assert full[2]-full[0] >= width*.9 and full[3]-full[1] >= height*.9, (full,width,height)
+    assert (full[2]-full[0])*(full[3]-full[1]) > (normal[2]-normal[0])*(normal[3]-normal[1])
+    no_feedback()
+    if rotation == 0:
+        tap(description="Salir de pantalla completa")
+    else:
+        shell("input", "keyevent", "KEYCODE_BACK")
+    find("FM1 · Topología histórica")
+    find("Agenda")
+    until("restored viewport", lambda: close_enough(normal,find_bounds(resource_id="visorpr_graph_viewport") or (0,0,0,0)))
+    restored = graph_nodes()
+    assert restored.keys() == normal_nodes.keys()
+    assert all(close_enough(normal_nodes[k],restored[k]) for k in normal_nodes), "Positions changed after immersive exit"
+    result[f"fullscreen_{rotation}"] = {"normal": normal, "immersive": full, "display": [width,height]}
+    result["passed"].append(f"fullscreen_{rotation}_and_restore")
+
+
 def run():
+    from drag_geometry import safe_drag_delta
     if "1" not in (shell("getprop", "ro.kernel.qemu"), shell("getprop", "ro.boot.qemu")):
         raise RuntimeError("Run on a disposable Android emulator")
     result["api"] = shell("getprop", "ro.build.version.sdk")
+    result["source"] = "bundled historical FM1; not current activity"
+    result["current_authenticated_monitor"] = "not_tested"
     shell("input", "keyevent", "KEYCODE_WAKEUP")
     shell("wm", "dismiss-keyguard")
-    shell("wm", "size", "1080x2160")
-    shell("wm", "density", "420")
+    shell("wm", "size", "1200x1920")
+    shell("wm", "density", "160")
     shell("settings", "put", "system", "accelerometer_rotation", "0")
-    shell("settings", "put", "secure", "show_ime_with_hard_keyboard", "1")
     rotate(0)
     start_for_smoke()
-    # Startup recovery can restore the rotation used by the earlier instrumented
-    # test. Reapply the requested lock after the launcher recovery, not only before it.
     rotate(0)
-    tap("Relaciones")
-    origin = "Rama de origen docs/radar-documentation-standard-v1"
-    before = find(description=origin)
-    screenshot("00-before-portrait-drag", expected_rotation=0)
-    tap(description=origin)
-    x, y = center(before)
-    shell("input", "swipe", x, y, x + 120, y + 100, 550)
-    moved = find(description=origin)
-    assert not close_enough(before, moved), (before, moved)
-    result["passed"].append("portrait_drag")
-    screenshot("01-map-portrait", expected_rotation=0)
-    tap("Feedback")
-    tap("−")
-    find("Abrir")
-    tap("Abrir")
-    find(description="Cerrar Feedback")
-    result["passed"].append("feedback_collapse_and_reopen")
-    field = "android.widget.EditText"
-    tap(kind=field)
-    top = until("visible portrait IME", ime_top)
-    assert find(kind=field)[3] <= top + 2, "Editor overlaps portrait IME"
-    shell("input", "text", NOTE.replace(" ", "%s"))
-    find(NOTE, kind=field)
-    screenshot("02-editor-ime-portrait", expected_rotation=0)
-    result["passed"].append("portrait_ime_and_typing")
-
+    historical()
+    no_feedback()
+    result["passed"].append("feedback_absent")
+    fullscreen_roundtrip(0)
+    before = graph_nodes()
+    target = "Nodo FM1 radar"
+    dx,dy = safe_drag_delta(before,target)
+    x,y = center(before[target])
+    shell("input","swipe",x,y,x+dx,y+dy,650)
+    moved = graph_nodes()
+    assert moved.keys() == before.keys()
+    assert not close_enough(before[target],moved[target])
+    assert all(close_enough(before[k],moved[k]) for k in before if k != target)
+    result["passed"].append("radar_moves_alone")
+    screenshot("portrait-radar",expected_rotation=0)
     rotate(1)
-    find(NOTE, kind=field)
-    tap(kind=field)
-    top = until("visible landscape IME", ime_top)
-    rect = find(NOTE, kind=field)
-    assert rect[3] <= top + 2, "Editor overlaps landscape IME"
-    find(description="Cerrar Feedback")
-    screenshot("03-editor-ime-landscape", expected_rotation=1)
-    result["passed"].append("rotation_and_landscape_ime")
-    shell("input", "keyevent", "KEYCODE_BACK")
-    reveal_feedback(lambda: find_bounds("Guardado local"))
-    tap(description="Cerrar Feedback")
-    find(description=origin)
-    screenshot("04-map-landscape", expected_rotation=1)
-    rotate(0)
-    restored = find(description=origin)
-    screenshot("04-map-portrait-restored", expected_rotation=0)
-    result["portrait_bounds"] = {"before":before, "moved":moved, "restored":restored}
-    assert close_enough(moved, restored), f"Portrait layout lost on rotation: {moved} != {restored}"
-    result["passed"].append("portrait_layout_restored")
-
-    old_pid = shell("pidof", APP)
-    assert old_pid
-    shell("am", "force-stop", APP)
-    assert not adb("shell", "pidof", APP, check=False), "Old app process still alive"
-    shell("am", "start", "-W", "-n", APP + "/.MainActivity")
-    new_pid = shell("pidof", APP)
-    assert new_pid and new_pid != old_pid
-    rotate(0)
-    restarted = find(description=origin)
-    screenshot("04-map-portrait-restarted", expected_rotation=0)
-    result["portrait_bounds"]["restarted"] = restarted
-    assert close_enough(moved, restarted), f"Position lost after force-stop: {moved} != {restarted}"
-    find("Rama de origen · docs/radar-documentation-standard-v1")
-    tap("Feedback")
-    find(NOTE, kind=field)
-    find("Guardado local")
-    result["passed"].append("cold_start_map_selection_and_draft")
-
-    # Public feedback regression: no browser launch or network submission.
-    # A foreign issue URL is rejected locally; closing review must preserve
-    # the original note and must not create a verified receipt.
-    tap_feedback("Preparar incidencia pública")
-    find("Revisar incidencia pública")
-    find("Número o enlace de una incidencia existente")
-    tap(kind=field)
-    shell("input", "text", "https://example.com/issues/42")
-    shell("input", "keyevent", "KEYCODE_BACK")
-    tap("Verificar recepción")
-    find("Introduce un número o el enlace de Issues del repositorio FM1.")
-    screenshot("05-public-feedback-rejected-reference")
-    tap("Cerrar")
-    reveal_feedback(lambda: find_bounds(NOTE, kind=field))
-    find("Guardado local")
-    tap_feedback("Preparar incidencia pública")
-    find("Revisar incidencia pública")
-    find("Número o enlace de una incidencia existente")
-    assert not any("Recepción verificada en GitHub" in n.get("text", "").splitlines()
-                   for n in hierarchy() if n.get("package") == APP), "Unexpected receipt"
-    tap("Cerrar")
-    reveal_feedback(lambda: find_bounds(NOTE, kind=field))
-    result["passed"].append("public_feedback_invalid_reference_and_cancel")
-
-    # The historical FM1 graph is included in the APK. No GitHub login or
-    # network transfer is necessary; this test never opens the current query.
-    tap(description="Cerrar Feedback")
-    tap("FM1 histórico")
     find("FM1 · Topología histórica")
-    screenshot("05-fm1-historical")
-    result["passed"].append("historical_fm1_topology_loaded")
+    find(description=target)
+    fullscreen_roundtrip(1)
+    rotate(0)
+    find(description=target)
+    until("portrait position restored",lambda: close_enough(moved[target],find_bounds(description=target) or (0,0,0,0)))
+    result["passed"].append("portrait_layout_restored")
+    old_pid=shell("pidof",APP)
+    assert old_pid
+    shell("am","force-stop",APP)
+    assert not adb("shell","pidof",APP,check=False)
+    start_for_smoke()
+    rotate(0)
+    historical()
+    until("persisted radar position",lambda: close_enough(moved[target],find_bounds(description=target) or (0,0,0,0)))
+    result["passed"].append("position_persisted_after_restart")
+    tap("Paquetes registrados (7)")
+    tap("GOD-TEST-001:analyzer")
+    find("Recorrido observado · 1 aristas")
+    find("2026-11-30T03:36:20.438Z · RECEIVED · orders:analyzer:order")
+    screenshot("historical-packet",expected_rotation=0)
+    tap("Limpiar selección")
+    no_feedback()
+    result["passed"].append("historical_packet_selection")
+    tap(description="Modo PR")
     tap("Agenda")
     find("Agenda de PR")
+    no_feedback()
     result["passed"].append("return_to_agenda")
 
 

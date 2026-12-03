@@ -5,13 +5,10 @@ import re
 import time
 from pathlib import Path
 
-from device_smoke import APP, shell, rotate, find, tap, center, close_enough, hierarchy, screenshot, bounds_pattern, until, reveal_feedback, tap_feedback
-from ui_evidence import app_nodes, matching_text, png_rows, single_png_preview, same_bounds
+from device_smoke import APP, shell, rotate, find, tap, center, close_enough, hierarchy, screenshot, bounds_pattern, no_feedback
+from ui_evidence import same_bounds
 from drag_geometry import safe_drag_delta
 from frame_stats import summarize_frames
-from paired_feedback import compare_pair, compare_counterbalanced
-from paired_ui_geometry import graph_geometry, verify_path, reconcile_occlusion
-from scale_drag import comparable_drag
 
 OUT = Path('app/build/reports/device/performance')
 
@@ -28,207 +25,6 @@ def visible_nodes():
             if rect[2] > rect[0] and rect[3] > rect[1]:
                 result[label] = rect
     return result
-
-
-def exercise_packet_and_capture(data, node):
-    before = visible_nodes()
-    tap('Paquetes registrados (7)')
-    tap('GOD-TEST-001:analyzer')
-    find('Recorrido observado · 1 aristas')
-    find('2026-11-30T03:36:20.438Z · RECEIVED · orders:analyzer:order')
-    find('2026-11-30T03:36:44.480Z · COMPLETED · orders:analyzer:order')
-    screenshot('08-historical-packet')
-    tap('Limpiar selección')
-    find('Selecciona un nodo o paquete. Los avisos representan registros observados.')
-    tap(description=node)
-    if not same_bounds(before, visible_nodes()):
-        raise AssertionError('Packet selection changed saved graph layout')
-    data['historical_packet_selection'] = True
-
-    # Fresh historical note: the earlier smoke note has a different origin.
-    tap('Feedback')
-    tap_feedback('Nueva nota')
-    find('Relaciones · FM1 histórico / node:analyzer')
-    find('Guardado local')
-    if png_rows(hierarchy()):
-        raise AssertionError('Fresh note unexpectedly has PNG attachments')
-    tap(kind='android.widget.EditText')
-    note = 'FM1 capture regression'
-    shell('input', 'text', note.replace(' ', '%s'))
-    find(note, kind='android.widget.EditText')
-    shell('input', 'keyevent', 'KEYCODE_BACK')
-    find('Guardado local')
-    screenshot('09-feedback-before-capture')
-    tap_feedback('📷 Captura')
-    reveal_feedback(lambda: single_png_preview(hierarchy()))
-    screenshot('10-feedback-capture-preview')
-    tap(description='Cerrar Feedback')
-    # A true process restart, rather than only reopening the same UI.
-    old_pid = shell('pidof', APP)
-    shell('am', 'force-stop', APP)
-    shell('am', 'start', '-W', '-n', APP + '/.MainActivity')
-    new_pid = shell('pidof', APP)
-    if not old_pid or not new_pid or old_pid == new_pid:
-        raise AssertionError('Process restart not established')
-    find('FM1 · Topología histórica')
-    tap('Feedback')
-    find(note, kind='android.widget.EditText')
-    reveal_feedback(lambda: single_png_preview(hierarchy()))
-    screenshot('11-feedback-restored-capture')
-    tap_feedback('Quitar')
-
-    def attachment_removed():
-        nodes = app_nodes(hierarchy())
-        return (bool(matching_text(nodes, 'Nueva nota')) and not png_rows(nodes)
-                and not any('Vista previa de imagen' in n.get('content-desc','').splitlines() for n in nodes))
-
-    reveal_feedback(attachment_removed)
-    tap(description='Cerrar Feedback')
-    find(description=node)
-    if not same_bounds(before, visible_nodes()):
-        raise AssertionError('Capture/restart changed FM1 layout')
-    data['capture_preview_restart_and_removal'] = True
-    # Release is non-debuggable; UI preview does not establish exact PNG pixels.
-    data['capture_excludes_overlay_pixels'] = 'not_verified'
-
-
-
-def exercise_feedback_pair(data):
-    """Paired measurement with full closed evidence before and after the open drag.
-    Accessibility may omit fully covered nodes, never exposed nodes.
-    Existing smoke gates stay strict; incomparable measurements are reported.
-    """
-    report = {'status': 'not_comparable', 'trials': [], 'physical_fps': 'not_measured'}
-    data['feedback_pair'] = report
-    repeat = {'status': 'not_comparable', 'trials': [], 'physical_fps': 'not_measured'}
-    data['feedback_counterbalanced'] = repeat
-    is_open = False
-
-    def snapshot(mode, label):
-        nodes = hierarchy()
-        (OUT / f'pair-{label}-ui.json').write_text(json.dumps([n.attrib for n in nodes], indent=2))
-        return graph_geometry(nodes, mode, data['nodes'], allow_occluded=(mode == 'open'))
-
-    def open_feedback():
-        nonlocal is_open
-        tap('Feedback')
-        is_open = True
-        find('Guardado local')
-        find(description='Cerrar Feedback')
-
-    def close_feedback():
-        nonlocal is_open
-        tap(description='Cerrar Feedback')
-        is_open = False
-
-    def measure(mode, initial, plan, label):
-        verify_path(initial, plan.node, plan.delta)
-        if mode == 'open' and plan.node not in initial['accessible_nodes']:
-            raise ValueError('Drag target is not accessible with Feedback open')
-        x,y = center(initial['nodes'][plan.node])
-        dx,dy = plan.delta
-        shell('dumpsys','gfxinfo',APP,'reset')
-        shell('input','swipe',x,y,x+dx,y+dy,850)
-        time.sleep(.35)
-        raw = shell('dumpsys','gfxinfo',APP,'framestats')
-        (OUT / f'pair-{label}-frames.txt').write_text(raw+'\n')
-        observed = snapshot(mode, f'{label}-after')
-        if mode == 'open':
-            # Capture timings before closing. Recheck all nodes independently,
-            # including nodes unavailable to accessibility behind the panel.
-            close_feedback()
-            full_after = snapshot('closed',f'{label}-after-uncovered')
-            if full_after['nodes'].keys() != initial['nodes'].keys():
-                raise AssertionError('Topology changed after uncovering Feedback')
-            if any(not close_enough(initial['nodes'][k], full_after['nodes'][k])
-                   for k in initial['nodes'] if k != plan.node):
-                raise AssertionError('Another node moved during open paired drag')
-            after = reconcile_occlusion(full_after, observed)
-            if plan.node not in after['accessible_nodes']:
-                raise ValueError('Drag target disappeared behind Feedback')
-        else:
-            after = observed
-        trial = {'feedback':mode, 'source_commit':data['source_commit'],
-                 'run_id':data['run_id'],'build':data['build'],
-                 'viewport':initial['viewport'],'node':plan.node,
-                 'delta':plan.delta,'duration_ms':850,'path_verified':True,
-                 'before':initial['nodes'],'after':after['nodes']}
-        if mode == 'open':
-            trial['occluded_before'] = initial['occluded_nodes']
-            trial['occluded_after'] = after['occluded_nodes']
-            trial['full_after_uncovered'] = True
-        repeat['trials'].append(trial)
-        if len(repeat['trials']) <= 2:
-            report['trials'].append(trial)
-        if after['viewport'] != initial['viewport'] or after['panel'] != initial['panel']:
-            raise ValueError('Viewport or panel moved during gesture')
-        if after['nodes'].keys() != initial['nodes'].keys():
-            raise AssertionError('Topology changed during paired drag')
-        if any(not close_enough(initial['nodes'][k],after['nodes'][k]) for k in initial['nodes'] if k != plan.node):
-            raise AssertionError('Another node moved during paired drag')
-        a,b = initial['nodes'][plan.node],after['nodes'][plan.node]
-        ax,ay=center(a); bx,by=center(b)
-        if close_enough(a,b) or (bx-ax)*dx+(by-ay)*dy <= 0:
-            raise AssertionError('Paired drag did not move its intended node')
-        trial['stats']=summarize_frames(raw)
-        return trial,after
-
-    try:
-        initial = snapshot('closed','closed-initial')
-        open_feedback()
-        opened = reconcile_occlusion(initial, snapshot('open','open-initial'))
-        report['initial_occluded_nodes'] = opened['occluded_nodes']
-        plan = comparable_drag(initial['nodes'],opened['nodes'],initial['viewport'],[opened['panel']])
-        if plan is None or plan.node not in opened['accessible_nodes']:
-            raise ValueError('No common safe path to accessible node')
-        report['plan'] = {'node':plan.node,'delta':plan.delta,'swept':plan.swept,'panel':opened['panel']}
-        screenshot('12-paired-feedback-open')
-        close_feedback()
-        current = snapshot('closed','closed-before')
-        if current != initial:
-            raise ValueError('Initial layout changed after panel close')
-        # ABBA balances first/second position without changing the app build or
-        # gesture. Every trial starts at the same measured layout, not merely
-        # the previous trial's approximate endpoint.
-        for index, mode in enumerate(('closed','open','open','closed'), 1):
-            label = f'{index}-{mode}'
-            if current['viewport'] != initial['viewport'] or not same_bounds(initial['nodes'],current['nodes']):
-                raise ValueError('Trial did not start at the common layout')
-            observed = current
-            if mode == 'open':
-                open_feedback()
-                observed = reconcile_occlusion(current, snapshot('open',f'{label}-before'))
-                if observed['panel'] != opened['panel']:
-                    raise ValueError('Open trial does not match panel geometry')
-            else:
-                observed = snapshot('closed',f'{label}-before')
-                if observed != current:
-                    raise ValueError('Closed trial layout changed before gesture')
-            trial, after = measure(mode,observed,plan,label)
-            if index == 2:
-                report.update(compare_pair(*report['trials']))
-            if index < 4:
-                # measure(open) has closed the panel; reverse on the full graph.
-                full_after = snapshot('closed',f'{label}-reset-start')
-                if full_after['viewport'] != initial['viewport'] or not same_bounds(after['nodes'],full_after['nodes']):
-                    raise ValueError('Layout changed before restoration')
-                reverse = (-plan.delta[0],-plan.delta[1])
-                verify_path(full_after,plan.node,reverse)
-                x,y = center(full_after['nodes'][plan.node])
-                shell('input','swipe',x,y,x+reverse[0],y+reverse[1],850)
-                current = snapshot('closed',f'{label}-reset')
-                if current['viewport'] != initial['viewport'] or not same_bounds(initial['nodes'],current['nodes']):
-                    raise ValueError('Reverse gesture did not restore starting layout')
-        repeat.update(compare_counterbalanced(repeat['trials']))
-    except ValueError as exc:
-        if report['status'] != 'comparable':
-            report['reason'] = str(exc)
-        repeat['reason'] = str(exc)
-    finally:
-        if is_open:
-            close_feedback()
-        (OUT / 'feedback-pair.json').write_text(json.dumps(report,indent=2)+'\n')
-        (OUT / 'feedback-counterbalanced.json').write_text(json.dumps(repeat,indent=2)+'\n')
 
 
 def run():
@@ -305,8 +101,9 @@ def run():
                 close_enough(before_sources[key], after_sources[key]) for key in before_sources):
             raise AssertionError('Opening source coverage changed graph positions')
         data['source_dialog_preserved_layout'] = True
-        exercise_packet_and_capture(data, node)
-        exercise_feedback_pair(data)
+        no_feedback()
+        data['feedback_absent'] = True
+        tap(description='Modo PR')
         tap('Agenda')
         find('Agenda de PR')
         data['completed'] = True
