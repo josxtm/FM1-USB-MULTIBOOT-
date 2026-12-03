@@ -1176,3 +1176,11 @@ Ningún WAV perdió un acierto previamente identificado ni empeoró en las tres 
 Menor es mejor. En YM2413 se identificaron 18 casos fuera del criterio de confianza fijado con las muestras iniciales. Entre los 117 restantes hubo cuatro retrocesos espectrales y dos de envolvente que superaron sus márgenes. En las 24 notas sintéticas donde el final de la cola se pudo medir con todos los métodos, su error mediano bajó de 55 a 35 ms. Usar la afinación nominal A4=440 en la recreación apenas cambió la mediana espectral de YM2413 (0,0228 → 0,0230).
 
 El resultado representa una aproximación reproducible del sonido, no los operadores, sus envolventes originales ni un preset exacto del FM-1. No modifica el transcriptor ni requiere tocar el equipo físico.
+
+### Perfiles de timbre ligeros y límites al copiar efectos (2026-12-03, 18:44 CET)
+
+**PASS, formato experimental offline.** En los mismos 21 timbres, conservar la curva cada 10 ms y comprimir la amplitud llevó el perfil de 46.597 bytes sin comprimir a una mediana de 3.104 bytes (rango 1.629–6.109). Comprimir los datos de precisión completa, sin cuantizar, dio una mediana de 18.368 bytes. En las 189 notas reservadas no hubo deterioros que superaran los márgenes de espectro (+0,01) o envolvente (+0,02); los máximos fueron +0,00057 y +0,00396. Un segundo decodificador JavaScript comprobó los 21 perfiles. Es un ahorro de almacenamiento, no una medición de memoria o latencia en Android.
+
+Reducir también los instantes de la curva a solo 14 puntos dio perfiles de 1.463 bytes, pero degradó la envolvente en 26 de 135 notas de YM2413 y en 23 de 54 sintéticas con la selección adaptativa. Se descarta esa simplificación.
+
+**Límite al reconstruir desde audio con efectos.** Si las muestras de entrada llevaban eco y ecualización desconocidos, recrear un sonido seco elevó en YM2413 el error mediano de envolvente de 0,0589 a 0,0993 y el del final de la cola de 0 a 50 ms como mediana. Con el filtro y el eco de prueba suministrados de antemano, la corrección volvió a los valores del original dentro de los márgenes. Eso no es quitar eco a ciegas ni recuperar la configuración de un preset. Sin cambios en v2.77.
