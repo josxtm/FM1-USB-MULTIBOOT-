@@ -1094,3 +1094,140 @@ Se reevaluaron las mismas predicciones y referencias congeladas, emparejando cad
 En el MIDI electrónico, incluso pudiendo corregir idealmente una o dos octavas por evento, sin perder aciertos previos, v2.77 solo ganaría 99 inicios; corregir el tiempo individual dentro de 250 ms sin cambiar la altura aportaría como máximo 142. Los techos no se suman. Un solo ajuste de reloj elegido sin usar la pieza que se evalúa redujo los aciertos de 158 a 150; ni siquiera eligiendo ese ajuste conociendo cada recorte se pasa de 181. Las discrepancias entre el MIDI publicado y el audio del bajo ya verificadas se mantienen aparte: no todo emparejamiento por octava representa un error del motor.
 
 **Prioridad:** en las mezclas, recuperar ataques con altura respaldada por el audio antes de retocar duración de forma general. En grabaciones aisladas o con fuentes verificables, donde la geometría ya es buena, sigue teniendo sentido mejorar la estimación del fin audible. En FM controlado, las salidas de Dettato coincidieron con los 109 Note Off pero quedaron antes de los 109 finales acústicos: son referencias distintas. Ambas reevaluaciones se repitieron con resultados idénticos. No se modificó ni se publicó otra versión del transcriptor.
+
+### Ataques breves en una segunda mezcla electrónica (2026-12-03, 14:44 CET)
+
+- **PASS, contraste parcial.** En dos segmentos congelados de 30 s de una misma pieza de mshoxxDB se revisaron las nueve parejas de pista aislada y MIDI. La prueba para notas largas no obtuvo casos corroborables. Una regla separada, para eventos cortos, contrastó inicio de energía, espectro y periodicidad en dos ventanas de 50 ms antes de abrir las predicciones. Corroboró 5 de 147 etiquetas de aproximadamente 119 ms; las otras 142 no quedaron validadas por esta prueba, no se contaron como errores ni se cambiaron. Los cinco controles de inicio desplazado no se activaron.
+- Con la mezcla original, sin alterar WAV ni MIDI canónicos, v2.77 coincidió con 2/5 ataques corroborados, Dettato y Basic Pitch con 5/5 cada uno y YourMT3+ con 2/5; la unión dio 5/5. Las cinco alturas también coincidían con las etiquetas originales. Solo es una verificación de positivos en una pista aislada, no una estimación de precisión, de duración ni un conjunto nuevo de aceptación. No confirma que todas las omisiones frente a las etiquetas se deban al motor.
+- **FAIL, sustracción de fuentes.** En ninguno de los 60 bloques de un segundo la suma de las nueve pistas reprodujo la mezcla dentro de la tolerancia de cuantización. Ajustar ganancias en un segmento y aplicarlas al otro dejó residuos RMS del 110 % y 103 % del nivel de la mezcla. No se usó esa resta para etiquetar falsos positivos. Las comprobaciones se repitieron con resultados idénticos. Sin integración ni modificación de v2.77.
+
+### Reataques cortos sobre colas: prueba con ausencia emparejada (2026-12-03, 15:14 CET)
+
+**FAIL, no integrar el detector.** Se compararon dos formas de buscar un ataque nuevo: aumento espectral directo y cambio que sigue siendo visible tras estimar la cola previa. Se fijaron los ajustes en cinco pares con síntesis FM. La reserva fue de ocho pares con otra síntesis y otras secuencias: señal idéntica en cada par salvo cinco reataques del mismo tono a distintos niveles. Se verificaron referencias y WAV por hash. Solo se evaluó altura e inicio (±50 ms), sin inferir duración.
+
+| Método | Mezcla con reataques: aciertos / falsos / omitidos | Reataques detectados de 40 | Control sin reataques: aciertos / falsos / omitidos | Falsas detecciones en los 40 huecos de control |
+| --- | ---: | ---: | ---: | ---: |
+| v2.77 | 74 / 56 / 86 | 1 | 76 / 43 / 44 | 0 |
+| v2.77 + aumento directo | 131 / 310 / 29 | 12 | 116 / 219 / 4 | 0 |
+| v2.77 + estimación de la cola | 132 / 241 / 28 | 14 | 116 / 154 / 4 | 0 |
+| Basic Pitch TS, CPU, sin ajustar | 148 / 24 / 12 | 32 | 116 / 42 / 4 | 11 |
+
+Basic Pitch detectó 21 reataques solo donde estaban presentes. En otros 11 pares también los detectó cuando solo seguía sonando la cola; en 8 no detectó el reataque en ninguna variante. La prueba sugiere que merece la pena validar sus propuestas, no aceptarlas automáticamente. El criterio de no regresión impide integrar cualquiera de las adiciones espectrales. La batería electrónica real, los resultados de nota completa y el maestro v2.77 permanecen intactos.
+
+### Validación de propuestas de Basic Pitch con continuidad de fase (2026-12-03, 15:44 CET)
+
+**FAIL, no integrar.** Se limitaron las nuevas propuestas a notas que Basic Pitch ya detectaba y v2.77 no emitía en el mismo instante. Se comparó aumento de amplitud con cambio de fase respecto de la cola prevista. Se fijaron los ajustes en los cinco pares FM anteriores y se validaron en ocho pares nuevos generados por FM1-GM, con 32 reataques y sus 32 controles de ausencia. Los WAV y las referencias se reprodujeron byte a byte; los resultados de ataque se repitieron idénticos. No hubo prueba con un equipo físico.
+
+| Método | Presencia: aciertos / falsos / omitidos de inicio | Reataques de 32 | Ausencia: aciertos / falsos / omitidos de inicio | Falsos en los 32 puntos de control |
+| --- | ---: | ---: | ---: | ---: |
+| v2.77 | 54 / 125 / 74 | 6 | 47 / 124 / 49 | 0 |
+| v2.77 + propuestas validadas por amplitud | 69 / 135 / 59 | 8 | 59 / 133 / 37 | 0 |
+| v2.77 + propuestas validadas por fase | 65 / 131 / 63 | 10 | 53 / 131 / 43 | 1 |
+| Basic Pitch TS, CPU, sin ajustar | 78 / 62 / 50 | 18 | 54 / 68 / 42 | 3 |
+
+Basic Pitch detectó 15 reataques solo donde estaban presentes. Aunque redujo los falsos de inicio, perdió aciertos de inicio frente a v2.77 en cuatro segmentos. En nota completa contra el Note Off programado, pasó de 17 a 14 aciertos en presencia y de 14 a 11 en ausencia, también con menos falsos. No se convierte una mejora global de inicio en aprobación de nota completa. Los filtros añadieron falsos; el maestro y el banco de aceptación original siguen intactos.
+
+### Diagnóstico antes y después del decodificador de Basic Pitch (2026-12-03, 16:14 CET)
+
+**PASS, causa localizada; FAIL, no integrar cambios generales.** En 22 WAV ya congelados se capturaron las salidas por altura y tiempo de Basic Pitch TS. El decodificador instrumentado reprodujo todas las notas del motor sin cambios. En dos archivos, las matrices volvieron a salir idénticas. Los recuentos se repitieron exactamente.
+
+- **Bajo real comprobado:** Basic Pitch emitió 32 de 37 ataques. En cuatro de los cinco restantes, la red sí produjo un pico a tiempo, pero el decodificador conservó otro pico posterior de la misma altura, entre 73 y 107 ms después de la referencia. El posterior consumió la actividad que sostenía al anterior. Es un fallo concreto de selección de inicio, no de detección de altura en esos cuatro casos. No se generaliza a todo mshoxxDB.
+- **Reataques emulados:** de 32, se emitieron 18. Otros siete tenían picos por encima del umbral habitual que el decodificador no convirtió en notas: tres por duración y cuatro por actividad ya asignada. En sus 32 controles sin reataque también hubo cinco picos en puntos falsos, además de los tres eventos falsos ya emitidos. Aceptar automáticamente esos picos no es seguro.
+- **Mezclas electrónicas completas:** frente al MIDI publicado, el mejor emparejamiento posible de los picos omitidos por encima del umbral añadiría solo 39 aciertos a los 151 emitidos, sobre 1.038 etiquetas. Es un límite retrospectivo, no una predicción. Bajar el mínimo general de 11 a 5 cuadros añadió 33 aciertos de inicio y 277 falsos en los seis segmentos. Desactivar los inicios inferidos desde la energía redujo 20 falsos, pero perdió un acierto. Ninguna de las dos variantes se integra. Se mantiene la reserva y el maestro v2.77 intacto.
+
+### Corrección selectiva de un inicio desplazado (2026-12-03, 16:44 CET)
+
+**PASS acotado, sin integración.** La variante corrige el inicio que Basic Pitch asignó a un pico tardío solo cuando el pico anterior es de la misma altura, la señal apoya ese inicio y no se distingue un segundo ataque. No añade notas ni cambia su altura o el final emitido.
+
+- En el bajo real ya diagnosticado subió de **32 a 35 de 37** ataques corroborados. El resultado del banco electrónico completo contra el MIDI publicado no cambió, ni en ataques ni en notas completas.
+- En ocho mezclas nuevas con cambios de timbre, reataques genuinos, entradas tardías y eco, los ataques pasaron de **75/26/13 a 77/24/11** (aciertos/falsos/omitidos) y las notas completas de **10/91/78 a 11/90/77**. Ningún archivo perdió aciertos. La variante rechazó las tres propuestas de mover un reataque genuino; preferir siempre el pico anterior perdió tres identidades ya acertadas y empeoró la nota completa en un archivo.
+- Los ocho WAV volvieron a renderizarse idénticos y la reevaluación coincidió. El ensayo aprueba esta corrección puntual frente a Basic Pitch, no un motor completo ni su integración con v2.77. Faltan más casos reales independientes para saber cuándo es fiable. El maestro sigue intacto.
+
+### Transferencia de la corrección a mezclas de muestras grabadas (2026-12-03, 17:14 CET)
+
+**PASS acotado frente a Basic Pitch sin corrección.** Sin cambiar la regla, se verificaron nueve WAV y sus referencias congeladas de piano y contrabajo en dos bancos ya existentes. Son grabaciones ensambladas, no canciones comerciales ni grabaciones del FM-1 físico. Los cinco inicios corregidos correspondían a notas de contrabajo: tres en un fragmento de bajo solo y dos en mezclas. No se asignaron instrumentos de manera automática.
+
+| Banco | Ataques: antes → después (aciertos/falsos/omitidos) | Nota completa contra el corte programado | Nota completa contra el final audible |
+| --- | --- | --- | --- |
+| Transferencia, 120 notas | 98/71/22 → 101/68/19 | 50/119/70 → 50/119/70 | 67/102/53 → 70/99/50 |
+| Contraste, 108 notas | 91/17/17 → 93/15/15 | 68/40/40 → 69/39/39 | 75/33/33 → 77/31/31 |
+
+Ningún WAV perdió un acierto previamente identificado ni empeoró en las tres métricas. Se reprodujeron las salidas de los tres fragmentos que cambiaron. Es una corrección de inicio dentro de un motor externo experimental; no corrige por sí sola el final ni justifica sustituir v2.77.
+
+**FAIL, consenso para notas cortas.** Para evitar bajar globalmente la duración mínima, se probó aceptar una nota corta solo cuando un pico descartado de Basic Pitch coincidía con una nota corta de Dettato. No añadió notas en los dos bancos de grabaciones. En el banco electrónico emitió 22 eventos adicionales frente al mismo MIDI: un acierto más y 21 falsos más. La regla se descarta. Maestro y datos de aceptación intactos.
+
+### Estabilidad ante un cambio de encuadre del mismo WAV (2026-12-03, 17:44 CET)
+
+**PASS, diagnóstico reproducido; FAIL, no integrar el consenso.** En los mismos 22 WAV se añadió silencio inicial de 64, 128 o 11.025 muestras a 22,05 kHz. El resto de cada señal quedó idéntico. Al comparar solo se restó el retraso exacto, sin ajustar tiempos a las referencias. Dos señales completas y el cálculo de las métricas se repitieron con el mismo resultado.
+
+- En los seis fragmentos de electrónica, de 701 notas emitidas por Basic Pitch sin añadir silencio, **516** conservaron altura e inicio (±50 ms) en las tres variantes. **419** conservaron además el final (±80 ms). De los 151 aciertos frente al MIDI publicado, 134 fueron estables; también fueron estables 382 de los 550 eventos sin correspondencia. La estabilidad no sirve por sí sola para decidir qué nota es real.
+- Con el desplazamiento de medio segundo, se mantuvo el inicio de 102/138 eventos cerca de los límites nominales de ventana y de 478/563 lejos de ellos. La diferencia orienta el diagnóstico; no demuestra por sí sola que cruzar un límite cause el error.
+- Aceptar solo propuestas adicionales presentes en las tres variantes añadió 12 eventos al banco electrónico: **un acierto y once falsos más** frente al MIDI publicado. No mejoró la nota completa. Tampoco añadió reataques correctos en FM1-GM y produjo un falso más en los controles de ausencia. No se elige un desplazamiento según el resultado del banco ni se modifica v2.77.
+
+### Reconstrucción de timbre entre alturas y duraciones (2026-12-03, 18:14 CET)
+
+**PASS, mejora descriptiva reproducible; sin integración.** A partir de cuatro notas aisladas por timbre (dos alturas y dos duraciones), el prototipo estimó cómo cambian 16 armónicos durante el ataque, la nota sostenida y la cola. Recreó 189 notas reservadas con otras alturas y duraciones: 135 de 15 timbres de YM2413 emulado y 54 de seis timbres sintéticos. Se proporcionaron la altura y los tiempos de tecla; el experimento no los deduce del audio. Se rehicieron los WAV y las métricas con resultados idénticos.
+
+| Referencia | Error espectral mediano, un perfil → varios perfiles | Error de envolvente mediano |
+| --- | ---: | ---: |
+| YM2413 emulado, 135 notas | 0,0456 → 0,0228 | 0,1061 → 0,0589 |
+| Sintética, 54 notas | 0,0157 → 0,0053 | 0,1038 → 0,0591 |
+
+Menor es mejor. En YM2413 se identificaron 18 casos fuera del criterio de confianza fijado con las muestras iniciales. Entre los 117 restantes hubo cuatro retrocesos espectrales y dos de envolvente que superaron sus márgenes. En las 24 notas sintéticas donde el final de la cola se pudo medir con todos los métodos, su error mediano bajó de 55 a 35 ms. Usar la afinación nominal A4=440 en la recreación apenas cambió la mediana espectral de YM2413 (0,0228 → 0,0230).
+
+El resultado representa una aproximación reproducible del sonido, no los operadores, sus envolventes originales ni un preset exacto del FM-1. No modifica el transcriptor ni requiere tocar el equipo físico.
+
+### Perfiles de timbre ligeros y límites al copiar efectos (2026-12-03, 18:44 CET)
+
+**PASS, formato experimental offline.** En los mismos 21 timbres, conservar la curva cada 10 ms y comprimir la amplitud llevó el perfil de 46.597 bytes sin comprimir a una mediana de 3.104 bytes (rango 1.629–6.109). Comprimir los datos de precisión completa, sin cuantizar, dio una mediana de 18.368 bytes. En las 189 notas reservadas no hubo deterioros que superaran los márgenes de espectro (+0,01) o envolvente (+0,02); los máximos fueron +0,00057 y +0,00396. Un segundo decodificador JavaScript comprobó los 21 perfiles. Es un ahorro de almacenamiento, no una medición de memoria o latencia en Android.
+
+Reducir también los instantes de la curva a solo 14 puntos dio perfiles de 1.463 bytes, pero degradó la envolvente en 26 de 135 notas de YM2413 y en 23 de 54 sintéticas con la selección adaptativa. Se descarta esa simplificación.
+
+**Límite al reconstruir desde audio con efectos.** Si las muestras de entrada llevaban eco y ecualización desconocidos, recrear un sonido seco elevó en YM2413 el error mediano de envolvente de 0,0589 a 0,0993 y el del final de la cola de 0 a 50 ms como mediana. Con el filtro y el eco de prueba suministrados de antemano, la corrección volvió a los valores del original dentro de los márgenes. Eso no es quitar eco a ciegas ni recuperar la configuración de un preset. Sin cambios en v2.77.
+
+### Reproducción local de perfiles de timbre en navegador (2026-12-03, 19:14 CET)
+
+**PASS, prueba de software separada del maestro.** Un HTML autocontenido abre un perfil local FMP2, recrea la nota elegida y permite escuchar y exportar un WAV. En Chromium 143 sin conexión, los 21 perfiles a tres alturas y duraciones (63 combinaciones) generaron las mismas muestras PCM16 que el renderizador Python de referencia. Se hicieron cuatro comprobaciones adicionales en otros tamaños de pantalla y se repitió la prueba completa con salidas idénticas. Tres WAV necesitaron reducir el volumen uniformemente para evitar saturación, sin recortar picos.
+
+La prueba cubrió carga, reproducción y descarga en vistas emuladas de escritorio, tableta y móvil, sin solicitudes de red. También comprobó el rechazo de perfiles malformados y de valores fuera de rango. Crear un WAV de dos segundos tardó unos 9 ms de mediana en el equipo de prueba, sin contar carga, reproducción ni descarga. No es una medición en Android físico. No se publica el prototipo ni se modifica v2.77.
+
+### Estabilidad de la transcripción y del CSV (2026-12-03, 19:44 CET)
+
+**PASS en copia privada; no se modifica ni se sustituye el maestro.** Una mezcla grabada de bajo y piano hacía fallar la búsqueda de acordes porque intentaba medir la posición estéreo de un conjunto vacío. En el tramo que disparaba el error dominaba una frecuencia de 64,45 Hz, por debajo de la banda de esa etapa. El pico más fuerte dentro de la banda tenía solo un 0,94 % de la potencia del máximo, por debajo del umbral ya existente del 5 %. Una autocorrelación independiente confirmó 64,52 Hz. La corrección omite solo ese intento de recuperación cuando no hay picos suficientes; no cambia el umbral ni añade candidatos.
+
+- Se ejecutó el motor completo, original y corregido, en los 81 casos históricos y los ocho reservados, regenerando las entradas y verificando sus hashes. Las 89 filas coincidieron exactamente entre ambas ejecuciones y con el registro del maestro; incluyen seis controles de silencio con PCM idéntico. Son inferencias completas en esta revisión, no solo una repetición de resultados archivados.
+- También se ejecutaron 22 entradas electrónicas, de grabaciones recompuestas y de emulación, más 24 variantes de nivel derivadas de ocho de ellas. Total: **135 ejecuciones por versión, 130 entradas PCM distintas; 134 salidas idénticas y un fallo recuperado**. En seis pruebas aparte de WAV a CSV, cinco archivos fueron idénticos byte a byte; el que fallaba produjo 43 eventos. En este último, 17/30 coinciden en altura e inicio y 12/30 también en fin. La estabilidad no equivale a una mejora de precisión ni a una candidata de lanzamiento.
+- Se comprobó por separado una exportación de prueba que solo publica CSV completos: una entrada inválida o un fallo de cálculo no deja una cabecera engañosa. No sobrescribió un archivo existente y, con dos escrituras simultáneas, solo una obtuvo el nombre de salida. Los CSV correctos conservaron sus bytes. Probado en Linux con un sistema de archivos que admite enlaces duros; en otros se rechaza la operación sin publicar un CSV incompleto. Sin prueba en Android físico.
+
+### Ataques cortos de bajo en otro tema electrónico (2026-12-03, 20:14 CET)
+
+**Tres ataques corroborados; sin cambios en el banco ni en el motor.** En los dos fragmentos canónicos de Uridium de mshoxxDB hay pistas aisladas disponibles para bajo y piano, no para el resto. Aplicar sin cambios el criterio usado en Ecco no confirmó ninguna de las 467 marcas MIDI de este subconjunto. De las 35 notas de bajo cortas y lo bastante separadas para probarlo, todas tuvieron un ataque a tiempo. En una lectura diagnóstica, 16 mostraron acuerdo entre periodo de la onda y espectro por debajo del rango de alturas que comprobaba el criterio anterior.
+
+Se congeló una comprobación específica de graves. Confirmó 18 notas sintéticas y no confundió ninguno de sus 18 controles de nota sostenida con un ataque nuevo. En los fragmentos canónicos confirmó tres notas cortas del bajo aislado **dos octavas por debajo de lo que indica su MIDI**. En la mezcla, la energía en la frecuencia fundamental correspondiente aumentó entre 17 y 26 dB en esos ataques. Dettato detectó las tres con la altura acústica correcta; v2.77, Basic Pitch y YourMT3+ no las detectaron con esa altura. Son comprobaciones de tres positivos, no una medida de precisión sobre la canción.
+
+En otros dos fragmentos del mismo tema, sin usar salidas de motores, el criterio conservador no confirmó notas: un fragmento aportó 21 candidatas separadas y el otro ninguna que cumpliera el requisito. No se generaliza la corrección de octava ni se sustituye el MIDI publicado. Los registros de comprobación se reprodujeron exactamente. v2.77 permanece intacta.
+
+### Reataques densos: distinguir una nota nueva de la cola y de otra octava (2026-12-03, 20:44 CET)
+
+**FAIL como comprobación general; no se integra.** Se probó si una nueva entrada de armónicos explica el audio mejor que la continuación de una nota en la misma altura. El método recibe la altura y el tiempo a comprobar: no genera notas por sí solo. Los umbrales se fijaron con 12 frases sintéticas y sus controles de ausencia, octava y semitono, antes de transferirlos a las ocho mezclas emuladas FM1-GM ya congeladas.
+
+| Comprobación | Detectó 32 ataques reales | Falsos en 32 colas sin ataque | Confundió 32 controles de otra octava |
+| --- | ---: | ---: | ---: |
+| Variación de magnitud | 18 | 6 | 21 |
+| Continuación de fase anterior | 0 | 0 | 0 |
+| Ajuste armónico de la altura propuesta | 0 | 0 | 0 |
+| Ajuste que contrasta alturas competidoras | 0 | 1 | 0 |
+
+El ajuste armónico por sí solo ya se abstuvo en todos los positivos de desarrollo; no se cuenta como mejora. Incluso sin umbral, la continuación de fase dio más evidencia al ataque que a su cola emparejada en 25/32 casos, y el ajuste que contrasta alturas en solo 6/32. Restar digitalmente la mezcla gemela sin el ataque aisló la aportación conocida: la magnitud reconoció 32/32, frente a 18/32 en mezcla. Esa resta no está disponible en una canción real y no corrige los falsos de octava. No se reajustaron umbrales tras ver el resultado. Repetición exacta del registro; sin cambios en v2.77.
+
+### WAV largos con separaciones verificadas (2026-12-03, 21:14 CET)
+
+**PASS limitado a lotes con pausas digitales; no amplía v2.77 a canciones continuas.** Una herramienta de prueba deja intacto el análisis normal hasta 60 s. En archivos más largos solo separa por el centro de pausas de al menos dos segundos de muestras cero en ambos canales, después de convertir la frecuencia, y exige que cada tramo quede dentro de 60 s. Una pausa muy baja pero no nula no cuenta. Si no puede procesar el archivo entero, lo rechaza sin dejar un CSV parcial.
+
+En ocho clips distintos el CSV conservó exactamente los bytes del comando original. Un WAV ensamblado de 68,76 s, con esos ocho clips y dos repeticiones, produjo 272 eventos idénticos al análisis separado de los diez tramos, respetando la posición exacta de cada bloque. La segunda ejecución produjo el mismo CSV. Tardó 68–69 s y el proceso alcanzó unos 409 MiB de memoria en el equipo de prueba. Un WAV continuo de 64 s fue rechazado sin archivo de salida. En muestras de prueba a 44,1 y 48 kHz, una pausa de exactamente 2 s se quedó ligeramente por debajo tras la conversión y se rechazó; una de 2,05 s se aceptó para planificar la separación. No se probó en Android ni se modificó el maestro.
+
+### Comprobación de la PR de consenso con salidas reales archivadas (2026-12-03, 21:14 CET)
+
+La [PR #119](https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/119) sigue abierta en borrador. Pasaron sus cuatro pruebas locales; no se localizaron ejecuciones de GitHub Actions para la revisión probada. Además se reprodujeron el fallo al reimportar su propio JSON, el doble voto por nombre de una misma familia de modelo y las diferencias de tolerancia y de criterio para los finales. No se escribió ni se fusionó la rama.
+
+En los seis WAV fijos de mshoxxDB, se ejecutó el consenso sobre predicciones archivadas de esos WAV, sin volver a ejecutar motores. Basic Pitch Python y TypeScript por sí solos reprodujeron exactamente las cifras de Python (151 ataques correctos, 550 sin correspondencia y 887 omitidos frente al MIDI). Al votar con los tres nombres, 461 de 735 eventos aceptados antes de excluir los bordes solo tenían los dos votos de Basic Pitch. Contar una sola implementación de esa familia y Dettato produjo 139/128/899 en ataques y 40/227/998 en notas completas. Frente al maestro, subió el F1 de ataques de 16,60 % a 21,30 %, pero bajó el de nota completa de 8,30 % a 6,13 % y se perdieron 19 ataques correctos. Las cifras se refieren al MIDI publicado, con las limitaciones ya documentadas. **FAIL de integración:** no hay mejora sin regresión y el prototipo no ejecuta todavía los motores por sí mismo.
