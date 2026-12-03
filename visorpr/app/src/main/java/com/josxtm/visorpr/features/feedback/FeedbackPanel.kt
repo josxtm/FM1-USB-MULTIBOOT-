@@ -12,6 +12,7 @@ import androidx.compose.ui.graphics.layer.drawLayer
 import androidx.compose.ui.layout.ContentScale
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 import java.util.UUID
 import com.josxtm.visorpr.core.FeedbackDraft
 import com.josxtm.visorpr.core.FeedbackContext
@@ -98,6 +99,7 @@ fun FeedbackOverlay(
     var captureBusy by remember { mutableStateOf(false) }
     var captureMessage by remember { mutableStateOf("") }
     val backgroundLayer = rememberGraphicsLayer()
+    var pendingCapture by remember { mutableStateOf<CaptureFrameGate?>(null) }
     val scope = rememberCoroutineScope()
     val draftId = state.draft?.id
     // Do not save an open consent/review across rotation, note edits or origin changes.
@@ -121,6 +123,7 @@ fun FeedbackOverlay(
     DisposableEffect(origin) {
         gate.update(origin)
         onDispose {
+            pendingCapture?.cancel()
             gate.invalidate()
             speech.cancel()
         }
@@ -182,13 +185,26 @@ fun FeedbackOverlay(
         val currentSize by rememberUpdatedState(panelSize)
         val position = restorePosition(NormalizedPosition(nx,ny),vw,vh,panelSize.width.toFloat(),panelSize.height.toFloat())
         // The floating editor is a sibling of the recorded viewer content.
-        Box(Modifier.fillMaxSize().onSizeChanged { backgroundSize = it }
-            .drawWithContent {
-                if (allowMedia && visible && !minimized) {
+        Box(Modifier.fillMaxSize().onSizeChanged {
+            if (backgroundSize != it) pendingCapture?.cancel()
+            backgroundSize = it
+        }.drawWithContent {
+            // Reading pendingCapture here invalidates this draw on a new request.
+            // No layer recording during ordinary rendering, even with Feedback open.
+            val request = pendingCapture
+            if (allowMedia && visible && !minimized && request != null &&
+                request.claimRecording(size.width.roundToInt(), size.height.roundToInt())) {
+                try {
                     backgroundLayer.record { this@drawWithContent.drawContent() }
                     drawLayer(backgroundLayer)
-                } else drawContent()
-            }.background(MaterialTheme.colorScheme.background)) {
+                    captureTrace("frame-recorded")
+                    request.finishRecording()
+                } catch (failure: Exception) {
+                    request.failRecording(failure)
+                    drawContent()
+                }
+            } else drawContent()
+        }.background(MaterialTheme.colorScheme.background)) {
             content { visible = true; minimized = false }
         }
         if (visible) {
@@ -284,15 +300,28 @@ fun FeedbackOverlay(
                                         cancelVoice()
                                         captureBusy = true
                                         captureMessage = ""
+                                        val request = CaptureFrameGate(backgroundSize.width, backgroundSize.height)
+                                        pendingCapture = request
                                         scope.launch {
                                             try {
-                                                captureTrace("readback-start")
-                                                val bitmap = backgroundLayer.toImageBitmap().asAndroidBitmap()
+                                                val bitmap = withTimeoutOrNull(4_000L) {
+                                                    request.awaitRecording()
+                                                    // Read after the recording draw has returned.
+                                                    withFrameNanos { }
+                                                    check(request.validFor(backgroundSize.width, backgroundSize.height))
+                                                    captureTrace("readback-start")
+                                                    backgroundLayer.toImageBitmap().asAndroidBitmap()
+                                                } ?: error("Capture frame/readback timed out")
                                                 captureTrace("bitmap-ready")
-                                                if (gate.finish(ticket)) {
+                                                if (request.validFor(backgroundSize.width, backgroundSize.height) &&
+                                                    bitmap.width == request.width && bitmap.height == request.height &&
+                                                    gate.finish(ticket)) {
                                                     currentCapture(bitmap)
                                                     captureTrace("delivered")
-                                                } else captureTrace("discarded-origin")
+                                                } else {
+                                                    bitmap.recycle()
+                                                    captureTrace("discarded-origin-or-size")
+                                                }
                                             } catch (cancel: CancellationException) {
                                                 captureTrace("cancelled")
                                                 throw cancel
@@ -300,6 +329,8 @@ fun FeedbackOverlay(
                                                 captureTrace("failed:" + failure.javaClass.name)
                                                 captureMessage = "No se pudo capturar el fondo de la app."
                                             } finally {
+                                                request.cancel()
+                                                if (pendingCapture === request) pendingCapture = null
                                                 gate.cancel(ticket); captureBusy = false
                                                 captureTrace("finished")
                                             }
