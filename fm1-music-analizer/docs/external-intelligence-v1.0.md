@@ -1142,3 +1142,16 @@ Basic Pitch detectó 15 reataques solo donde estaban presentes. Aunque redujo lo
 - En el bajo real ya diagnosticado subió de **32 a 35 de 37** ataques corroborados. El resultado del banco electrónico completo contra el MIDI publicado no cambió, ni en ataques ni en notas completas.
 - En ocho mezclas nuevas con cambios de timbre, reataques genuinos, entradas tardías y eco, los ataques pasaron de **75/26/13 a 77/24/11** (aciertos/falsos/omitidos) y las notas completas de **10/91/78 a 11/90/77**. Ningún archivo perdió aciertos. La variante rechazó las tres propuestas de mover un reataque genuino; preferir siempre el pico anterior perdió tres identidades ya acertadas y empeoró la nota completa en un archivo.
 - Los ocho WAV volvieron a renderizarse idénticos y la reevaluación coincidió. El ensayo aprueba esta corrección puntual frente a Basic Pitch, no un motor completo ni su integración con v2.77. Faltan más casos reales independientes para saber cuándo es fiable. El maestro sigue intacto.
+
+### Transferencia de la corrección a mezclas de muestras grabadas (2026-12-03, 17:14 CET)
+
+**PASS acotado frente a Basic Pitch sin corrección.** Sin cambiar la regla, se verificaron nueve WAV y sus referencias congeladas de piano y contrabajo en dos bancos ya existentes. Son grabaciones ensambladas, no canciones comerciales ni grabaciones del FM-1 físico. Los cinco inicios corregidos correspondían a notas de contrabajo: tres en un fragmento de bajo solo y dos en mezclas. No se asignaron instrumentos de manera automática.
+
+| Banco | Ataques: antes → después (aciertos/falsos/omitidos) | Nota completa contra el corte programado | Nota completa contra el final audible |
+| --- | --- | --- | --- |
+| Transferencia, 120 notas | 98/71/22 → 101/68/19 | 50/119/70 → 50/119/70 | 67/102/53 → 70/99/50 |
+| Contraste, 108 notas | 91/17/17 → 93/15/15 | 68/40/40 → 69/39/39 | 75/33/33 → 77/31/31 |
+
+Ningún WAV perdió un acierto previamente identificado ni empeoró en las tres métricas. Se reprodujeron las salidas de los tres fragmentos que cambiaron. Es una corrección de inicio dentro de un motor externo experimental; no corrige por sí sola el final ni justifica sustituir v2.77.
+
+**FAIL, consenso para notas cortas.** Para evitar bajar globalmente la duración mínima, se probó aceptar una nota corta solo cuando un pico descartado de Basic Pitch coincidía con una nota corta de Dettato. No añadió notas en los dos bancos de grabaciones. En el banco electrónico publicó 22 eventos adicionales frente al mismo MIDI: un acierto más y 21 falsos más. La regla se descarta. Maestro y datos de aceptación intactos.
