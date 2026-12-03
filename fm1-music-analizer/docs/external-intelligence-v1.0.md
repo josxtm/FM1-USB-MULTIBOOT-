@@ -1047,3 +1047,18 @@ Se abrió el HTML original desde el ZIP congelado, como archivo local en Chromiu
 **Descarga repetida de MIDI:** en la misma sesión, la undécima descarga individual no llegó tanto al recorrer los ejercicios hacia delante como al hacerlo hacia atrás. El archivo que falló cambió con el orden; un ejercicio inicialmente afectado descargó bien por separado. Los 16 MIDI embebidos se verificaron con un lector independiente. En una copia privada se probó una sola descarga ZIP con los 16 ejercicios didácticos: abrió sin errores, los MIDI coincidieron byte por byte y el ZIP fue idéntico en los tres tamaños y al repetir la prueba. No se modificó el maestro ni se distribuyó la copia.
 
 **Alcance:** se probaron tamaños de pantalla emulados, no un dispositivo Android. No se verificó la carga positiva del álbum privado ni una transcripción de WAV nueva desde el HTML: esa interfaz sirve análisis precalculados y no incluye el motor experimental v2.77. Las pruebas de navegación y exportación didáctica no sustituyen la aceptación del transcriptor.
+
+## Prueba de inferencia real desde un WAV nuevo, offline en navegador
+
+Se verificó un HTML privado autónomo de 3,79 MB: archivo WAV local → transcripción con [Basic Pitch TypeScript](https://github.com/spotify/basic-pitch-ts) 1.0.1 en WebAssembly → descarga CSV. El modelo no se modificó ni se descargó durante la ejecución. Se resolvió una incompatibilidad del enmarcado de audio con el backend WASM. El prototipo no altera ni se integra en el maestro v2.77.
+
+Los seis WAV de 30 s de mshoxxDB y las referencias MIDI fueron exactamente los del banco anterior, sin ajustar umbrales. El CSV produjo el mismo conjunto de notas, alturas y tiempos que Basic Pitch TypeScript en Node; en una ventana cambió solo el orden frente a esa salida. Dos ejecuciones en navegador reprodujeron las filas y su orden. Frente a los MIDI publicados:
+
+| Ruta | Altura e inicio: aciertos / sin correspondencia / omitidas · F1 | Nota completa: aciertos / sin correspondencia / omitidas · F1 |
+|---|---:|---:|
+| v2.77 | 158 / 708 / 880 · 16,60 % | 79 / 787 / 959 · 8,30 % |
+| Prototipo Basic Pitch WASM | 151 / 550 / 887 · 17,37 % | 15 / 686 / 1.023 · 1,73 % |
+
+Generó el CSV en 3,62–4,98 s por recorte en Chromium x86, incluida la primera carga local; pico de memoria proporcional del árbol del navegador: 391 MiB. No se observaron peticiones externas. Admite PCM16 mono o estéreo de 0,25 a 30 s a 16, 22,05, 44,1 o 48 kHz. Controles de silencio y entradas inválidas correctos; un tono sintético generó una nota adicional a 48 kHz. No identifica instrumento ni interpreta el fin estimado como MIDI Note Off. No es una medición en Android físico.
+
+**Decisión:** la ruta WAV nuevo → CSV funciona sin Internet. No se integra: la mejora modesta de F1 de inicio no compensa la regresión fuerte de notas completas.
