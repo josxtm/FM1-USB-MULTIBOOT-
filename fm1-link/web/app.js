@@ -5,8 +5,9 @@ const names={internal:"Zero W",minilab:"MiniLab 3",fm1_a:"FM-1 A",fm1_b:"FM-1 B"
 const defaults={minilab:[50,15],router:[50,46],fm1_a:[23,82],fm1_b:[77,82]};
 function stored(key,fallback){try{return JSON.parse(localStorage.getItem("fm1link."+key))??fallback}catch{return fallback}}
 function save(key,value){try{localStorage.setItem("fm1link."+key,JSON.stringify(value))}catch{}}
-let positions=stored("positions",defaults);
-if(!positions||Object.keys(defaults).some(k=>!Array.isArray(positions[k])||positions[k].length!==2||positions[k].some(x=>!Number.isFinite(x)||x<0||x>100)))positions=structuredClone(defaults);
+const clone=value=>JSON.parse(JSON.stringify(value));
+let positions=stored("positions",clone(defaults));
+if(!positions||Object.keys(defaults).some(k=>!Array.isArray(positions[k])||positions[k].length!==2||positions[k].some(x=>!Number.isFinite(x)||x<0||x>100)))positions=clone(defaults);
 let colors=stored("colors",["#81d9ba","#71a7e8"]);
 if(!Array.isArray(colors)||colors.length!==2||colors.some(x=>!/^#[0-9a-f]{6}$/i.test(x)))colors=["#81d9ba","#71a7e8"];
 let token="",state=null,busy=false,generation=0,dirty=false;
@@ -16,7 +17,7 @@ all("[data-tab]").forEach(b=>b.onclick=()=>tab(b.dataset.tab));
 document.body.classList.toggle("light",stored("light",false)===true);
 $("theme").onclick=()=>save("light",document.body.classList.toggle("light"));
 $("full").onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else notice("Este navegador no permite pantalla completa; usa Añadir a inicio si está disponible.")}catch{notice("Pantalla completa no disponible.")}};
-function valid(s){return s&&typeof s.running==="boolean"&&Object.hasOwn(names,s.master)&&(s.bpm===null||Number.isFinite(s.bpm))&&Array.isArray(s.routes)&&Array.isArray(s.recent)&&["received","sent","skipped_clock_ticks"].every(k=>Number.isSafeInteger(s[k])&&s[k]>=0)}
+function valid(s){return s&&typeof s.running==="boolean"&&Object.prototype.hasOwnProperty.call(names,s.master)&&(s.bpm===null||Number.isFinite(s.bpm))&&Array.isArray(s.routes)&&Array.isArray(s.recent)&&["received","sent","skipped_clock_ticks"].every(k=>Number.isSafeInteger(s[k])&&s[k]>=0)}
 function render(){
   const live=state!==null, internal=live&&state.master==="internal", enabled=internal&&!busy;
   $("connection").textContent=live?"Sesión activa":"Sin sesión";
@@ -28,6 +29,8 @@ function render(){
   all("[data-delta], [data-preset], #apply-bpm").forEach(b=>b.disabled=!enabled);
   all("[data-action]").forEach(b=>{const a=b.dataset.action;b.disabled=busy||!live||(a!=="panic"&&(!internal||(a==="stop"?!state.running:state.running)))});
   $("export").disabled=!internal||busy;
+  $("copy-active").disabled=!live||state.bpm===null||busy;
+  $("load-draft").disabled=$("stage-draft").disabled=!token||busy||draftBusy;
   for(const [role,id] of [["minilab","keys-state"],["fm1_a","a-state"],["fm1_b","b-state"]]){
     const routes=live?state.routes.filter(r=>r.destination===role||r.source===role):[];
     $(id).textContent=live?(routes.length?routes.length+" ruta(s) activa(s)":"Sin ruta musical"):"Sin datos";
@@ -48,8 +51,9 @@ async function api(action=null){
   if(!token||busy)return;
   const g=generation;
   busy=true;render();
+  const controller=new AbortController(), timer=setTimeout(()=>controller.abort(),4000);
   try{
-    const options={headers:{"Authorization":"Bearer "+token},cache:"no-store",signal:AbortSignal.timeout(4000)};
+    const options={headers:{"Authorization":"Bearer "+token},cache:"no-store",signal:controller.signal};
     if(action){options.method="POST";options.headers["Content-Type"]="application/json";options.body=JSON.stringify(action)}
     const res=await fetch(action?"/api/command":"/api/status",options);
     const data=await res.json();
@@ -59,7 +63,7 @@ async function api(action=null){
     if(action?.action==="bpm")dirty=false;
     notice("Sesión conectada · Estado confirmado por el servicio");
   }catch(e){if(g===generation){state=null;notice("Sin confirmación del servicio. "+(action?"Consulta el estado antes de repetir. ":"")+e.message)}}
-  finally{busy=false;render()}
+  finally{clearTimeout(timer);busy=false;render()}
 }
 $("connect").onclick=()=>{generation++;token=$("token").value.trim();$("token").value="";state=null;if(!token){notice("Introduce la clave local.");render();return}if(!busy)api()};
 $("disconnect").onclick=()=>{generation++;token="";state=null;notice("Interfaz desconectada; el motor puede seguir funcionando.");render()};
@@ -85,4 +89,73 @@ for(const n of all("[data-node]")){
 }
 $("reset-nodes").onclick=()=>{positions=JSON.parse(JSON.stringify(defaults));save("positions",positions);drawGraph()};
 for(const [i,id] of ["color-a","color-b"].entries()){$(id).value=colors[i];$(id).oninput=()=>{colors[i]=$(id).value;save("colors",colors);drawGraph()}}
-render();setInterval(()=>{if(token&&!busy)api()},1000);
+
+let draftBusy=false;
+const midiKinds=[[128,"Note Off"],[144,"Note On"],[160,"Poly pressure"],[176,"CC"],[192,"Program"],[208,"Pressure"],[224,"Pitch Bend"]];
+function newRoute(destination="fm1_a"){return {source:"minilab",destination,input_channel:destination==="fm1_a"?1:2,output_channel:1,kinds:[128,144,176,224],cc_allow:[]}}
+let draft={master:"internal",bpm:125,routes:[newRoute(),newRoute("fm1_b")]};
+let library=stored("profiles",[]);
+if(!Array.isArray(library))library=[];
+library=library.filter(x=>x&&typeof x.name==="string"&&x.name.length<=64&&x.profile).slice(0,40);
+function normalize(p){
+  if(!p||Object.keys(p).sort().join()!=="bpm,master,routes"||!["internal","minilab","fm1_a","fm1_b"].includes(p.master)||typeof p.bpm!=="number"||!Number.isFinite(p.bpm)||p.bpm<40||p.bpm>240||!Array.isArray(p.routes)||p.routes.length>32)throw Error("Perfil inválido: comprueba maestro, BPM y rutas.");
+  const ins=new Set(),outs=new Set();
+  for(const r of p.routes){
+    if(!r||Object.keys(r).sort().join()!=="cc_allow,destination,input_channel,kinds,output_channel,source"||r.source!=="minilab"||!["fm1_a","fm1_b"].includes(r.destination)||![r.input_channel,r.output_channel].every(n=>Number.isInteger(n)&&n>=1&&n<=16)||!Array.isArray(r.kinds)||!Array.isArray(r.cc_allow)||r.kinds.some(k=>!midiKinds.some(m=>m[0]===k))||r.cc_allow.some(n=>!Number.isInteger(n)||n<0||n>119)||new Set(r.kinds).size!==r.kinds.length||new Set(r.cc_allow).size!==r.cc_allow.length||r.kinds.includes(128)!==r.kinds.includes(144))throw Error("Ruta inválida. Note On y Off deben ir juntos; CC 0–119.");
+    const a=r.destination+":"+r.input_channel,b=r.destination+":"+r.output_channel;
+    if(ins.has(a)||outs.has(b))throw Error("Conflicto de canales en "+names[r.destination]);
+    ins.add(a);outs.add(b);
+  }
+  if(JSON.stringify(p,null,2).length+1>16384)throw Error("Perfil demasiado grande");
+  return clone(p);
+}
+function draftNotice(t){$("draft-status").textContent=t;notice(t)}
+function getDraft(){
+  draft.master=$("draft-master").value;draft.bpm=Number($("draft-bpm").value);
+  return normalize(draft);
+}
+function controlField(label,element){const l=document.createElement("label");l.append(document.createTextNode(label),element);return l}
+function selectField(options,value,change){const el=document.createElement("select");for(const [v,t] of options){const o=document.createElement("option");o.value=v;o.textContent=t;el.append(o)}el.value=value;el.onchange=()=>change(el.value);return el}
+function redrawDraft(){
+  $("draft-master").value=draft.master;$("draft-bpm").value=draft.bpm;
+  const root=$("draft-routes");root.replaceChildren();
+  draft.routes.forEach((r,i)=>{
+    const row=document.createElement("div");row.className="route-editor";
+    const title=document.createElement("h3");title.textContent="Ruta "+(i+1)+" · MiniLab 3";row.append(title);
+    const fields=document.createElement("div");fields.className="editor-head";
+    fields.append(controlField("Destino",selectField([["fm1_a","FM-1 A"],["fm1_b","FM-1 B"]],r.destination,v=>r.destination=v)));
+    const channels=Array.from({length:16},(_,i)=>[i+1,"CH "+(i+1)]);
+    fields.append(controlField("Entrada",selectField(channels,r.input_channel,v=>r.input_channel=Number(v))),controlField("Salida",selectField(channels,r.output_channel,v=>r.output_channel=Number(v))));
+    const remove=document.createElement("button");remove.textContent="Eliminar ruta";remove.onclick=()=>{draft.routes.splice(i,1);redrawDraft()};fields.append(remove);row.append(fields);
+    const types=document.createElement("div");types.className="kind-list";
+    for(const [kind,name] of midiKinds){const cb=document.createElement("input");cb.type="checkbox";cb.checked=r.kinds.includes(kind);cb.onchange=()=>{const group=kind===128||kind===144?[128,144]:[kind];r.kinds=r.kinds.filter(k=>!group.includes(k));if(cb.checked)r.kinds.push(...group);redrawDraft()};types.append(controlField(name,cb))}
+    row.append(types);
+    const cc=document.createElement("input");cc.type="text";cc.placeholder="74, 71";cc.value=r.cc_allow.join(", ");cc.oninput=()=>{const raw=cc.value.trim();r.cc_allow=raw?raw.split(",").map(x=>/^\s*\d+\s*$/.test(x)?Number(x):NaN):[]};
+    row.append(controlField("CC permitidos (separados por coma; vacío = bloqueados)",cc));root.append(row);
+  });
+}
+$("draft-master").onchange=()=>draft.master=$("draft-master").value;
+$("draft-bpm").oninput=()=>draft.bpm=Number($("draft-bpm").value);
+$("add-route").onclick=()=>{if(draft.routes.length>=32)return draftNotice("Máximo 32 rutas.");draft.routes.push(newRoute());redrawDraft()};
+$("copy-active").onclick=()=>{if(state&&state.bpm!==null){draft=clone({master:state.master,bpm:state.bpm,routes:state.routes});redrawDraft();draftNotice("Sesión copiada al borrador; no aplicada.")}};
+function showLibrary(){
+  $("profile-list").replaceChildren();
+  for(const item of library){const o=document.createElement("option");o.value=item.name;o.textContent=item.name;$("profile-list").append(o)}
+  $("load-profile").disabled=$("delete-profile").disabled=!library.length;
+}
+function persistLibrary(next){localStorage.setItem("fm1link.profiles",JSON.stringify(next));library=next;showLibrary()}
+$("save-profile").onclick=()=>{try{const name=$("profile-name").value.trim();if(!name||name.length>64)throw Error("Introduce un nombre de hasta 64 caracteres.");const profile=getDraft();const next=library.filter(x=>x.name!==name);if(next.length>=40)throw Error("Máximo 40 perfiles.");if(library.some(x=>x.name===name)&&!confirm("¿Sustituir el perfil guardado "+name+"?"))return;next.push({name,profile});persistLibrary(next);$("profile-list").value=name;draftNotice("Perfil guardado en este navegador; no aplicado.")}catch(e){draftNotice(e.message)}};
+$("load-profile").onclick=()=>{try{const item=library.find(x=>x.name===$("profile-list").value);if(!item)return;draft=normalize(item.profile);redrawDraft();tab("matrix");draftNotice("Perfil abierto en el editor.")}catch(e){draftNotice(e.message)}};
+$("delete-profile").onclick=()=>{try{const name=$("profile-list").value;if(confirm("¿Eliminar "+name+" del navegador?"))persistLibrary(library.filter(x=>x.name!==name))}catch(e){draftNotice(e.message)}};
+$("export-draft").onclick=()=>{try{const profile=getDraft(),url=URL.createObjectURL(new Blob([JSON.stringify(profile,null,2)],{type:"application/json"})),a=document.createElement("a");a.href=url;a.download="fm1-link-draft.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}catch(e){draftNotice(e.message)}};
+$("import-profile").onchange=async e=>{try{const file=e.target.files[0];if(!file)return;if(file.size>16384)throw Error("Archivo demasiado grande.");draft=normalize(JSON.parse(await file.text()));redrawDraft();tab("matrix");draftNotice("Perfil importado; no aplicado.")}catch(err){draftNotice(err.message)}finally{e.target.value=""}};
+async function serverDraft(write){
+  if(!token||draftBusy||busy)return;
+  const g=generation;draftBusy=true;render();
+  const controller=new AbortController(), timer=setTimeout(()=>controller.abort(),4000);
+  try{const options={headers:{Authorization:"Bearer "+token},cache:"no-store",signal:controller.signal};if(write){options.method="POST";options.headers["Content-Type"]="application/json";options.body=JSON.stringify(getDraft())}const res=await fetch("/api/draft",options),data=await res.json();if(g!==generation)return;if(!res.ok||!data.ok)throw Error(data.error||"Borrador no disponible");if(!data.profile){draftNotice("No hay borrador en Zero W.");return}if(!write){draft=normalize(data.profile);redrawDraft()}draftNotice(write?"Borrador guardado en Zero W. Requiere rearme manual; no aplicado.":"Borrador recuperado. No aplicado.")}catch(e){if(g===generation)draftNotice(e.message)}finally{clearTimeout(timer);draftBusy=false;render()}
+}
+$("stage-draft").onclick=()=>serverDraft(true);
+$("load-draft").onclick=()=>serverDraft(false);
+redrawDraft();showLibrary();render();setInterval(()=>{if(token&&!busy&&!draftBusy)api()},1000);
+
