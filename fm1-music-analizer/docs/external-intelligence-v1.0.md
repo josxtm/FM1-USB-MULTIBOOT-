@@ -608,3 +608,70 @@ aporta evidencia de los dos ataques del bajo que Dettato no
 detectó, pero eso no justifica fusionar notas sin una referencia
 completa que pueda detectar falsos. No se modifica la v2.77 ni se
 publican datos, WAV, MIDI, pesos o scripts.
+
+
+## Duodécimo corte: reconstrucción espectral FM y límites de identificación
+
+Se comparó una plantilla analítica de armónicos (expansión de
+[Jacobi–Anger, NIST](https://dlmf.nist.gov/10.12)) con muestras
+generadas por un oscilador independiente, escrito en C con
+acumulador de fase. El estimador recibe una nota aislada, su
+altura MIDI y una ventana estacionaria. No recibe el índice,
+la relación de frecuencias, la fase ni la amplitud usados para
+generarla. Busca un **timbre equivalente** de dos operadores,
+con relaciones enteras 3–8; no infiere ADSR, efectos, topología
+original ni un preset del FM‑1. La configuración quedó fija
+antes de puntuar el banco privado.
+
+- Espectro limpio: recuperó relación exacta e índice dentro
+  de 0,04 rad en los 18 casos distintos compatibles, más los
+  dos miembros del control de equivalencia. Error mediano
+  de índice: 0,00082 rad; máximo: 0,00125 rad. Se abstuvo en
+  los diez controles fuera de alcance (incluidos profundidad
+  casi nula, otros generadores, desafinación y relación 2).
+- Al aplicar los parámetros a 36 notas de otras alturas, sin
+  volver a ajustar, el error medio en la magnitud normalizada
+  de los armónicos fue 0,00062 frente a 0,90119 para una onda
+  sinusoidal sola; no es una métrica de parecido perceptivo.
+- El mismo timbre se produjo con modulación calculada en vivo
+  y con una tabla de ondas: las muestras de 16 bits difieren
+  como máximo en una unidad de cuantización. El audio no
+  permite identificar de forma única cuál de esos dos métodos
+  lo generó. Por eso la salida se etiqueta como equivalente.
+- CPU local, un hilo, 0,43 s para las 30 notas de evaluación
+  (incluye preparación y lectura), 114 MiB RSS pico. No es
+  una medida de Android.
+
+### Condiciones con filtros y solapamiento: FAIL de generalización
+
+Ocho perfiles nuevos, sin reajustar el estimador. En la tabla,
+«incorrecto» significa que emitió parámetros equivalentes pero
+no coincidían con los del sintetizador antes del filtro.
+
+| Condición | Correctos | Se abstuvo | Incorrectos |
+|---|---:|---:|---:|
+| Perfil nuevo sin filtro | 8 | 0 | 0 |
+| Paso bajo | 2 | 6 | 0 |
+| Paso alto | 0 | 7 | 1 |
+| Inclinación espectral | 0 | 4 | 4 |
+| Dos notas superpuestas | 0 | 4 | 0 |
+
+Algunos filtros engañan a la compuerta de confianza. No se
+promociona la salida como preset recuperado ni se integra en
+el motor. La reproducción de un espectro equivalente no
+demuestra haber recuperado el patch original.
+
+**Syntheon, revisión fijada.** Su [API pública](https://github.com/gudgud96/syntheon/blob/8a7f5c32ee7e704b3553cc75074bb7db4921da52/syntheon/main.py)
+solo registra Vital; la prueba Dexed está comentada. La
+[ruta interna de Dexed](https://github.com/gudgud96/syntheon/blob/8a7f5c32ee7e704b3553cc75074bb7db4921da52/syntheon/inferencer/dexed/dexed_inferencer.py)
+carga un checkpoint y modifica niveles de seis operadores de
+un preset existente con una [configuración fija de frecuencias](https://github.com/gudgud96/syntheon/blob/8a7f5c32ee7e704b3553cc75074bb7db4921da52/syntheon/inferencer/dexed/models/conf/recipes/model/tcnres_f0ld_fmstr_noreverb.yaml).
+No equivale a recuperar una configuración FM arbitraria.
+Checkpoint presente en el árbol, no admitido para inferencia
+sin confirmar sus condiciones y procedencia por separado.
+**SKIPPED de ejecución**, no un fallo medido del modelo.
+Sound2Synth sigue como referencia, sin permiso ni pesos de
+inferencia verificados. No se descargaron pesos para
+ejecutarlos, no se cargaron presets en hardware y no se
+publicaron WAV, código ni paquetes privados. Maestro v2.77
+conservado íntegro.
