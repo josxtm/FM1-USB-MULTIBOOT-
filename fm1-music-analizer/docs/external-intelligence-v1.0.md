@@ -52,7 +52,7 @@ No se publican ZIP, códigos de la aplicación, pesos, WAV, MIDI, datos privados
 
 P = precisión; S = sensibilidad. **FAIL de integración**: ambos híbridos empeoran el F1 completo frente a v2.77. En TS y Python, 735 eventos de salida prefiltrado se emparejaron uno a uno con las tolerancias, sin faltantes; no son dos modelos independientes. **PASS de ejecución local**: ONNX con pesos locales; TS con grafo y pesos locales y llamadas `fetch` bloqueadas durante la inferencia. **FAIL de backend WASM** de TFJS 3.21.0: `Unknown dtype undefined`; no se ha verificado Android.
 
-Medianas iniciales en CPU AMD EPYC 9V74, sin GPU, seis fragmentos de 30 s: v2.77 ≈22–23 s y ≈404 MiB RSS; Basic Pitch ONNX ≈0,42–0,50 s y ≈344–359 MiB; TS Node CPU ≈33,85 s y ≈237 MiB. Son límites orientativos de proceso, no comparativa móvil ni garantía de rendimiento. La carga local del modelo ONNX rondó 0,14 s, la del grafo TS 0,008 s (sin tener en cuenta el arranque de Node/importación de TFJS).
+Medianas iniciales en CPU AMD EPYC 9V74, sin GPU, seis fragmentos de 30 s: en una repetición secuencial con conteos idénticos, v2.77 ≈23,67 s y ≈403 MiB RSS; Basic Pitch ONNX ≈0,51 s y ≈319 MiB. TS en Node CPU, ensayo separado ≈33,85 s y ≈237 MiB. Son límites orientativos de proceso bajo la carga del equipo, no comparativa móvil ni garantía de rendimiento. Inicializar v2.77 desde el evaluador ≈0,46 s, el motor ONNX ≈0,15 s y el grafo TS ≈0,008 s (sin contar el arranque de Node/importación de TFJS).
 
 ### Dettato: ejecución local verificada, comparación electrónica aún parcial
 
