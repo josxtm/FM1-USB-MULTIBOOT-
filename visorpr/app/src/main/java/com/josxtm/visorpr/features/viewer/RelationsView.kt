@@ -121,8 +121,8 @@ fun RelationsView(pr: SamplePr, selected: String, select: (String) -> Unit, posi
                                 ) { change, delta ->
                                     change.consume()
                                     val p = currentRect()
-                                    dragging[node.id] = normalizePosition(Point(p.left + delta.x, p.top + delta.y),
-                                        width, height, nodeWidth, nodeHeight)
+                                    dragPosition(Point(p.left,p.top),Point(delta.x,delta.y),
+                                        width,height,nodeWidth,nodeHeight)?.let { dragging[node.id]=it }
                                 }
                             }, contentAlignment = Alignment.Center) {
                             Text(node.label, style = MaterialTheme.typography.labelLarge)

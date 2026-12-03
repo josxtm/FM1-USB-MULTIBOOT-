@@ -16,8 +16,25 @@ fun restorePosition(position: NormalizedPosition, viewportWidth: Float, viewport
     clampPosition(Point(position.x * (viewportWidth - nodeWidth).coerceAtLeast(0f),
         position.y * (viewportHeight - nodeHeight).coerceAtLeast(0f)), viewportWidth, viewportHeight, nodeWidth, nodeHeight)
 
+/** Boundary for pointer deltas. Keep strict geometry invariants downstream.
+ * Invalid input and movements clamped to the current position are no-ops.
+ * Preserve floating-point coordinates; rounding belongs only to placement.
+ */
+internal fun dragPosition(
+    current: Point, delta: Point,
+    viewportWidth: Float, viewportHeight: Float, nodeWidth: Float, nodeHeight: Float
+): NormalizedPosition? {
+    if (!delta.x.isFinite() || !delta.y.isFinite() || (delta.x == 0f && delta.y == 0f)) return null
+    val x = current.x + delta.x
+    val y = current.y + delta.y
+    if (!x.isFinite() || !y.isFinite()) return null
+    val next = normalizePosition(Point(x, y), viewportWidth, viewportHeight, nodeWidth, nodeHeight)
+    val previous = normalizePosition(current, viewportWidth, viewportHeight, nodeWidth, nodeHeight)
+    return next.takeUnless { it == previous }
+}
+
 data class NodeRect(val left: Float, val top: Float, val width: Float, val height: Float) {
-    init { require(listOf(left, top, width, height).all { it.isFinite() }); require(width > 0 && height > 0) }
+    init { require(left.isFinite() && top.isFinite() && width.isFinite() && height.isFinite()); require(width > 0 && height > 0) }
     val center get() = Point(left + width / 2, top + height / 2)
 }
 fun edgeAnchor(rect: NodeRect, toward: Point): Point {

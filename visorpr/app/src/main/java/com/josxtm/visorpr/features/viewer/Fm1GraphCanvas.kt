@@ -128,7 +128,8 @@ internal fun Fm1GraphCanvas(
                             onDragCancel={dragging.cancel(n.id)}) { change,delta ->
                             change.consume()
                             val r=currentRect()
-                            dragging[n.id]=normalizePosition(Point(r.left+delta.x,r.top+delta.y),width,height,nw,nh)
+                            dragPosition(Point(r.left,r.top),Point(delta.x,delta.y),width,height,nw,nh)
+                                ?.let { dragging[n.id]=it }
                         }
                     },contentAlignment=Alignment.Center) {
                     Text(n.label,style=MaterialTheme.typography.labelMedium,maxLines=1,overflow=TextOverflow.Ellipsis)
