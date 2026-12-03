@@ -31,6 +31,7 @@ function render(){
   $("export").disabled=!internal||busy;
   $("copy-active").disabled=!live||state.bpm===null||busy;
   $("load-draft").disabled=$("stage-draft").disabled=!token||busy||draftBusy;
+  $("activate-draft").disabled=!internal||busy||draftBusy||state.running||state.held_notes!==0||state.held_pedals!==0||!Number.isInteger(state.profile_revision);
   for(const [role,id] of [["minilab","keys-state"],["fm1_a","a-state"],["fm1_b","b-state"]]){
     const routes=live?state.routes.filter(r=>r.destination===role||r.source===role):[];
     $(id).textContent=live?(routes.length?routes.length+" ruta(s) activa(s)":"Sin ruta musical"):"Sin datos";
@@ -60,9 +61,10 @@ async function api(action=null){
     if(g!==generation)return;
     if(!res.ok||!data.ok||!valid(data.state))throw Error(data.error||"Respuesta no válida");
     state=data.state;
-    if(action?.action==="bpm")dirty=false;
-    notice("Sesión conectada · Estado confirmado por el servicio");
-  }catch(e){if(g===generation){state=null;notice("Sin confirmación del servicio. "+(action?"Consulta el estado antes de repetir. ":"")+e.message)}}
+    if(action?.action==="bpm"||action?.action==="apply_profile")dirty=false;
+    if(action?.action==="apply_profile")draftNotice("Perfil aplicado a la sesión. Transporte detenido; no persistido como perfil de arranque.");
+    if(action?.action!=="apply_profile")notice("Sesión conectada · Estado confirmado por el servicio");
+  }catch(e){if(g===generation){state=null;const msg="Sin confirmación del servicio. "+(action?"Consulta el estado antes de repetir. ":"")+e.message;if(action?.action==="apply_profile")draftNotice(msg);else notice(msg)}}
   finally{clearTimeout(timer);busy=false;render()}
 }
 $("connect").onclick=()=>{generation++;token=$("token").value.trim();$("token").value="";state=null;if(!token){notice("Introduce la clave local.");render();return}if(!busy)api()};
@@ -155,6 +157,15 @@ async function serverDraft(write){
   const controller=new AbortController(), timer=setTimeout(()=>controller.abort(),4000);
   try{const options={headers:{Authorization:"Bearer "+token},cache:"no-store",signal:controller.signal};if(write){options.method="POST";options.headers["Content-Type"]="application/json";options.body=JSON.stringify(getDraft())}const res=await fetch("/api/draft",options),data=await res.json();if(g!==generation)return;if(!res.ok||!data.ok)throw Error(data.error||"Borrador no disponible");if(!data.profile){draftNotice("No hay borrador en Zero W.");return}if(!write){draft=normalize(data.profile);redrawDraft()}draftNotice(write?"Borrador guardado en Zero W. Requiere rearme manual; no aplicado.":"Borrador recuperado. No aplicado.")}catch(e){if(g===generation)draftNotice(e.message)}finally{clearTimeout(timer);draftBusy=false;render()}
 }
+$("activate-draft").onclick=()=>{
+  try{
+    if(!state||state.running||state.master!=="internal")throw Error("Detén el reloj interno.");
+    const profile=getDraft();
+    if(profile.master!==state.master)throw Error("Cambiar maestro requiere rearme manual.");
+    if(!confirm("¿Aplicar este perfil a la sesión detenida? Suelta las teclas y pedales. No inicia reproducción."))return;
+    api({action:"apply_profile",profile,expected_revision:state.profile_revision});
+  }catch(e){draftNotice(e.message)}
+};
 $("stage-draft").onclick=()=>serverDraft(true);
 $("load-draft").onclick=()=>serverDraft(false);
 redrawDraft();showLibrary();render();setInterval(()=>{if(token&&!busy&&!draftBusy)api()},1000);
