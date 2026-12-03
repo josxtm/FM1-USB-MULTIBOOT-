@@ -880,3 +880,21 @@ En la revisión retrospectiva de los cinco clips anteriores, conservó los 12/12
 Dettato acertó 46/6/2 en altura e inicio, 41/11/7 contra la liberación aplicada y 37/15/11 contra el final audible (TP/FP/FN). Etiquetó como guitarra acústica los 40 eventos que detectó en las mezclas y los seis del piano aislado. El asesor se abstuvo en los cuatro casos: solo estaba autorizado por su regla a sugerir bajo sobre notas agrupadas como piano. No corrigió ningún ataque solapado ni empeoró el registro de notas. Las seis notas de bajo aislado conservaron su rol amplio de bajo.
 
 El diagnóstico por separado mostró que Mega 53 + Basic Pitch recuperó 8/12 ataques compartidos de bajo y 9/12 de piano en las mezclas, pero la salida de bajo contenía 11 falsos ataques al pasarle solo piano grave. Por eso no se amplía la reclasificación a cualquier etiqueta. Mediana de separación: 77,28 s por clip de 6 s; RSS pico 4.936 MiB. No se integra ni se modifica la v2.77.
+
+
+## Dónde se pierden notas y finales en la v2.77
+
+**PASS de trazabilidad.** Se observaron las siete etapas de la ruta original, sin alterar sus salidas, en seis mezclas FM sintéticas con MIDI programado y ocho mezclas ya fijadas de FM1-GM emulado. Las catorce reejecuciones reprodujeron el registro de eventos o los conteos archivados y los dos evaluadores concordaron. En estos clips las seis etapas posteriores al detector inicial no cambiaron ningún evento. El detector por cuadros y el banco de candidatos del rescate inicial cubren MIDI 45–84; eso no limita de la misma forma todas las rutas de la aplicación.
+
+**FAIL de relleno automático de graves.** En las cuatro mezclas FM reservadas, la v2.77 omitió las 43 notas inferiores a MIDI 45; otro conjunto de cinco mezclas controladas GM/FM añadió 42 omisiones en ese registro. Añadir solo eventos de Dettato bajo el límite, sin quitar ni mover los del motor propio, recuperó 43/43 y 42/42 respectivamente. Pero en el diagnóstico de mshoxxDB solo recuperó nueve ataques según las referencias suministradas y añadió 255 falsos frente a esas mismas referencias. Exigir además periodicidad independiente redujo el balance a dos recuperaciones y 58 falsos. Las etiquetas MIDI de mshoxxDB no certifican la altura acústica de todos los timbres. Aun así, el resultado no alcanza el requisito de no regresión; no se integra la ruta.
+
+**Mejora de Note Off experimental, no del final audible.** En la reserva FM, 18 de los 37 ataques correctos de la v2.77 tenían el final demasiado tarde frente al Note Off y tres demasiado temprano. Una regla fija acepta solo un final al menos 50 ms anterior propuesto por Dettato, cuando el evento coincide por altura e inicio en ambos sentidos y el cambio deja al menos 50 ms de duración. Se contrastó sobre los mismos eventos y con una segunda fuente emulada, manteniendo las alturas y ataques exactamente iguales:
+
+| Banco | Nota completa contra Note Off, antes → con propuesta (TP/FP/FN) |
+|---|---:|
+| FM reservado, 109 notas | 16/84/93 → 34/66/75 |
+| FM1-GM emulado, 72 notas de reserva | 15/105/57 → 24/96/48 |
+| Cinco mezclas controladas GM/FM, 138 notas | 25/169/113 → 44/150/94 |
+| mshoxxDB conocido, referencia MIDI no acústica | 79/787/959 → 87/779/951 |
+
+En FM1-GM, nueve de los once cambios corrigieron finales, uno siguió dentro de tolerancia y otro afectó a un ataque que ya era falso. En FM, si se usara esta propuesta como final audible, los aciertos de nota completa caerían de siete a cero. La propuesta queda como diagnóstico de Note Off; no sustituye el final audible ni se promueve a la v2.77. Ningún firmware, dispositivo ni recurso privado se publicó o modificó.
