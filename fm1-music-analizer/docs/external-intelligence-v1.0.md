@@ -1184,3 +1184,9 @@ El resultado representa una aproximación reproducible del sonido, no los operad
 Reducir también los instantes de la curva a solo 14 puntos dio perfiles de 1.463 bytes, pero degradó la envolvente en 26 de 135 notas de YM2413 y en 23 de 54 sintéticas con la selección adaptativa. Se descarta esa simplificación.
 
 **Límite al reconstruir desde audio con efectos.** Si las muestras de entrada llevaban eco y ecualización desconocidos, recrear un sonido seco elevó en YM2413 el error mediano de envolvente de 0,0589 a 0,0993 y el del final de la cola de 0 a 50 ms como mediana. Con el filtro y el eco de prueba suministrados de antemano, la corrección volvió a los valores del original dentro de los márgenes. Eso no es quitar eco a ciegas ni recuperar la configuración de un preset. Sin cambios en v2.77.
+
+### Reproducción local de perfiles de timbre en navegador (2026-12-03, 19:14 CET)
+
+**PASS, prueba de software separada del maestro.** Un HTML autocontenido abre un perfil local FMP2, recrea la nota elegida y permite escuchar y exportar un WAV. En Chromium 143 sin conexión, los 21 perfiles a tres alturas y duraciones (63 combinaciones) generaron las mismas muestras PCM16 que el renderizador Python de referencia. Se hicieron cuatro comprobaciones adicionales en otros tamaños de pantalla y se repitió la prueba completa con salidas idénticas. Tres WAV necesitaron reducir el volumen uniformemente para evitar saturación, sin recortar picos.
+
+La prueba cubrió carga, reproducción y descarga en vistas emuladas de escritorio, tableta y móvil, sin solicitudes de red. También comprobó el rechazo de perfiles malformados y de valores fuera de rango. Crear un WAV de dos segundos tardó unos 9 ms de mediana en el equipo de prueba, sin contar carga, reproducción ni descarga. No es una medición en Android físico. No se publica el prototipo ni se modifica v2.77.
