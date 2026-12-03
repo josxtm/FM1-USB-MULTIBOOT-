@@ -1039,3 +1039,11 @@ Se verificó un CSV auxiliar sobre nueve mezclas preparadas con grabaciones de d
 En los mismos eventos, el criterio de pista más fuerte acertó 18 de esos 24 bajos solapados; la etiqueta del motor por sí sola, ninguno. De 164 ataques con altura e inicio emparejados, el CSV respaldó bien 161 y se abstuvo en tres. Asignó además nueve roles a eventos sin correspondencia en la referencia: no corrige los falsos de transcripción. Dos ejecuciones dieron resultados idénticos. Con pistas desplazadas 20 ms, ausentes o duplicadas se abstuvo; rechazó un registro ligado a otro WAV y no sobrescribió archivos.
 
 **Decisión:** conservar el auxiliar como prueba privada. No generaliza a canciones masterizadas, no arregla las duraciones ni acredita una interfaz offline final. No se integra ni cambia v2.77.
+
+## Verificación offline de la interfaz incluida en el maestro
+
+Se abrió el HTML original desde el ZIP congelado, como archivo local en Chromium 143 con la red bloqueada, en tres tamaños (escritorio, tableta horizontal y móvil vertical). No hubo solicitudes externas de la app ni excepciones JavaScript. En los tres tamaños pasaron las 16 pestañas, el cambio de canción y bloque, el cuaderno local tras recarga, el rechazo de un WAV no reconocido, inicio y parada del audio sintético y exportación e importación del proyecto multipatrón, incluido el rechazo de un proyecto inválido.
+
+**Descarga repetida de MIDI:** en la misma sesión, la undécima descarga individual no llegó tanto al recorrer los ejercicios hacia delante como al hacerlo hacia atrás. El archivo que falló cambió con el orden; un ejercicio inicialmente afectado descargó bien por separado. Los 16 MIDI embebidos se verificaron con un lector independiente. En una copia privada se probó una sola descarga ZIP con los 16 ejercicios didácticos: abrió sin errores, los MIDI coincidieron byte por byte y el ZIP fue idéntico en los tres tamaños y al repetir la prueba. No se modificó el maestro ni se distribuyó la copia.
+
+**Alcance:** se probaron tamaños de pantalla emulados, no un dispositivo Android. No se verificó la carga positiva del álbum privado ni una transcripción de WAV nueva desde el HTML: esa interfaz sirve análisis precalculados y no incluye el motor experimental v2.77. Las pruebas de navegación y exportación didáctica no sustituyen la aceptación del transcriptor.
