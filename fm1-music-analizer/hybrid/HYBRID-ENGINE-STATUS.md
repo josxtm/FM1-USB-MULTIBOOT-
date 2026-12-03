@@ -23,3 +23,7 @@ Dettato 2.0.1 también se ejecutó sobre el mismo WAV y el combinador real conse
 ## Fase 4 — estado
 
 El banco FluidSynth de desarrollo y el comparador se han ejecutado; el consenso no supera a las rutas originales. MIDI conserva el programa GM predicho por Dettato, velocidades suministradas y Note Off si existe, marcando por evento en `midi-provenance.json` los valores predeterminados y finales de reproducción. Esto no valida las etiquetas del modelo. Los tres planes de perfiles son experimentales: BALANCED no realiza selección automática y MAX conserva su baseline. La ejecución por bloques presentó diferencias frente a la ejecución completa y no es una ruta aceptada. El inspector privado exige hash y lista exacta; el constructor se restringe a fixture sintético, sin integración real v2.78. Ver QA-REPORT.md.
+
+## Fase 5 — 2026-12-03 UTC
+
+Corregida propiedad de eventos en límites fraccionarios según el traspaso de Dot `91a5b6d`. La prueba de bordes sintéticos pasa, pero la comparación de audio largo sigue FAIL por discrepancias dentro y lejos de bordes. `diagnose_blocks.py` ayuda a enumerarlas; no se atribuye causa sin evidencia. El proceso por bloques permanece experimental y no se activa por defecto. Baseline seleccionable manualmente conserva Dettato o Basic Pitch; selección automática y consenso con ventaja probada permanecen BLOCKED. El paquete de transferencia privada contiene solo código público e instrucciones; no incluye maestro, inventario ni parche textual no revisado.

@@ -54,3 +54,12 @@ class IdentityTests(unittest.TestCase):
         self.assertFalse(check_note_identities({'a':['note1','note2']},{'a':['note2','note3','note4']})['pass'])
         self.assertTrue(check_note_identities({'a':['note1']},{'a':['note1','note2']})['pass'])
         self.assertFalse(check_note_identities({'a':['note1']},{})['pass'])
+
+@unittest.skipIf(mir_eval is None, 'mir_eval required')
+class BlockDiagnosticsTests(unittest.TestCase):
+    def test_comparison_keeps_both_unmatched_sides(self):
+        from diagnose_blocks import compare
+        a=[{'pitch':60,'onset':0.,'end':1.},{'pitch':62,'onset':2.,'end':3.}]
+        b=[{'pitch':60,'onset':0.,'end':1.},{'pitch':64,'onset':2.1,'end':3.}]
+        r=compare(a,b,[2.])['onset']
+        self.assertEqual(r['matches'],1); self.assertEqual(r['full_only'][0]['pitch'],62); self.assertEqual(r['block_only'][0]['pitch'],64)

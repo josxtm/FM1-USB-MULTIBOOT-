@@ -145,5 +145,82 @@
       "complete_full_only": 23,
       "conclusion": "FAIL parity; experimental only"
     }
+  },
+  "phase5": {
+    "status": "experimental_not_accepted",
+    "basis": "same 70.59s repeated synthetic development audio; full inference is comparison, not truth",
+    "fixed_edge_oracle": "PASS sample-grid ownership, four rates, 7.2s core and 0.9s overlap; only sample-aligned synthetic events",
+    "block_results": [
+      {
+        "core_s": 7.2,
+        "overlap_s": 0.9,
+        "onset_match": 550,
+        "block_only": 21,
+        "full_only": 19,
+        "complete_match": 531,
+        "complete_block_only": 40,
+        "complete_full_only": 38
+      },
+      {
+        "core_s": 10,
+        "overlap_s": 3,
+        "onset_match": 550,
+        "block_only": 19,
+        "full_only": 19,
+        "complete_match": 534,
+        "complete_block_only": 35,
+        "complete_full_only": 35
+      },
+      {
+        "core_s": 20,
+        "overlap_s": 2,
+        "onset_match": 555,
+        "block_only": 7,
+        "full_only": 14,
+        "complete_match": 546,
+        "complete_block_only": 16,
+        "complete_full_only": 23
+      },
+      {
+        "core_s": 20,
+        "overlap_s": 4,
+        "onset_match": 558,
+        "block_only": 14,
+        "full_only": 11,
+        "complete_match": 546,
+        "complete_block_only": 26,
+        "complete_full_only": 23
+      }
+    ],
+    "distance_to_boundary_20_2": "onset: 11 of 14 full-only and 5 of 7 block-only >2 seconds from nearest boundary; no causal claim",
+    "duration_smoke_tests": [
+      {
+        "seconds": 65.16,
+        "elapsed": 3.829,
+        "events": 524,
+        "cumulative_rss_kib": 297848
+      },
+      {
+        "seconds": 195.481,
+        "elapsed": 6.56,
+        "events": 1567,
+        "cumulative_rss_kib": 302548
+      },
+      {
+        "seconds": 325.801,
+        "elapsed": 9.341,
+        "events": 2610,
+        "cumulative_rss_kib": 305324
+      },
+      {
+        "seconds": 651.603,
+        "elapsed": 18.167,
+        "events": 5234,
+        "cumulative_rss_kib": 306432
+      }
+    ],
+    "duration_limit": "repeated synthetic clip with tails and gaps; no accuracy or identity measurements",
+    "selection_test": "retrospective explicit Dettato baseline, no automatic decision and no improvement over Dettato",
+    "master": "BLOCKED unavailable in environment"
   }
 }

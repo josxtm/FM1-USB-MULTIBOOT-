@@ -25,7 +25,9 @@ def transcribe_blocks(path, transcribe, *, core_seconds=20, overlap_seconds=2):
             detected=list(transcribe(block)); kept=0; uncertain=0
             for e in detected:
                 t=e.onset+lo/rate
-                if start/rate <= t < end/rate:
+                # Quantize only ownership; retain the original sub-sample event time.
+                onset_frame = lo + round(e.onset * rate)
+                if start <= onset_frame < end:
                     boundary=(lo>0 and e.onset <= .05) or (hi<total and e.end >= (hi-lo)/rate-.05)
                     ev=replace(e,onset=t,end=e.end+lo/rate,note_off=e.note_off+lo/rate if e.note_off is not None else None,audible_end=e.audible_end+lo/rate if e.audible_end is not None else None,validation='block_boundary_uncertain' if boundary else e.validation)
                     events.append(ev); kept+=1; uncertain+=int(boundary)

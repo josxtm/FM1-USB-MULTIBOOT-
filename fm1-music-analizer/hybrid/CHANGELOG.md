@@ -23,3 +23,8 @@
 - Ensayo FluidSynth de desarrollo contra MIDI conocido, comparación de motores y contraste con mir_eval; resultado sintético no extrapolable.
 - Exportación MIDI multipista y procedencia de programa, velocidad y final. Inspector de ZIP privado y prueba sintética aislada.
 - Procesamiento experimental por bloques y puerta por identidad; la paridad de bloques falló y no se promueve.
+
+## Fase 5 — 2026-12-03 UTC
+
+- Corregida la pertenencia a bloques en la rejilla de muestras, con controles de bordes a cuatro tasas; la paridad musical sigue fallando.
+- Añadidos diagnósticos de diferencias por evento y paquete reproducible de herramientas públicas para transferencia privada, sin maestro ni parche aplicado.
