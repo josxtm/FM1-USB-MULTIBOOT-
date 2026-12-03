@@ -6,7 +6,7 @@ import time
 import xml.etree.ElementTree as ET
 from pathlib import Path
 from rotation_evidence import display_rotation, screenshot_orientation
-from ui_evidence import launcher_anr_close_bounds, matching_text
+from ui_evidence import launcher_anr_close_bounds, matching_text, immersive_notice_bounds
 
 APP = "com.josxtm.visorpr"
 OUT = Path("app/build/reports/device")
@@ -166,7 +166,23 @@ def fullscreen_roundtrip(rotation):
     normal = find(resource_id="visorpr_graph_viewport")
     normal_nodes = graph_nodes()
     tap(description="Pantalla completa")
-    find(description="Salir de pantalla completa")
+    acknowledged = False
+
+    def immersive_ready():
+        nonlocal acknowledged
+        nodes = hierarchy()
+        rect = immersive_notice_bounds(nodes)
+        if rect is not None:
+            if acknowledged:
+                raise AssertionError("Android immersive notice repeated")
+            screenshot(f"immersive-notice-{rotation}")
+            result["immersive_notice_acknowledged"] = True
+            acknowledged = True
+            shell("input", "tap", *center(rect))
+            return False
+        return find_bounds(description="Salir de pantalla completa")
+
+    until("Salir de pantalla completa", immersive_ready, seconds=60)
     full = find(resource_id="visorpr_graph_viewport")
     assert not find_bounds("Agenda"), "Navigation visible in full screen"
     assert not find_bounds("FM1 · Topología histórica"), "Header visible in full screen"

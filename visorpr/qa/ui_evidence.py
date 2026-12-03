@@ -56,3 +56,24 @@ def launcher_anr_close_bounds(nodes):
         return None
     x1, y1, x2, y2 = map(int, match.groups())
     return (x1, y1, x2, y2) if x2 > x1 and y2 > y1 else None
+
+
+def immersive_notice_bounds(nodes):
+    """Recognize only the Android first-use fullscreen confirmation observed in CI."""
+    titles = [n for n in nodes if n.get('package') == 'android'
+              and n.get('resource-id') == 'android:id/immersive_cling_title'
+              and n.get('text') == 'Viewing full screen']
+    descriptions = [n for n in nodes if n.get('package') == 'android'
+                    and n.get('resource-id') == 'android:id/immersive_cling_description'
+                    and n.get('text') == 'To exit, swipe down from the top of your screen']
+    buttons = [n for n in nodes if n.get('package') == 'android'
+               and n.get('resource-id') == 'android:id/ok'
+               and n.get('text') == 'Got it'
+               and n.get('clickable') == 'true' and n.get('enabled') == 'true']
+    if len(titles) != 1 or len(descriptions) != 1 or len(buttons) != 1:
+        return None
+    match = re.fullmatch(r'\[(\d+),(\d+)\]\[(\d+),(\d+)\]', buttons[0].get('bounds', ''))
+    if not match:
+        return None
+    x1, y1, x2, y2 = map(int, match.groups())
+    return (x1, y1, x2, y2) if x2 > x1 and y2 > y1 else None

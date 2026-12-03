@@ -1,6 +1,6 @@
 import unittest
 import xml.etree.ElementTree as ET
-from ui_evidence import APP, matching_text, png_rows, single_png_preview, same_bounds, launcher_anr_close_bounds
+from ui_evidence import APP, matching_text, png_rows, single_png_preview, same_bounds, launcher_anr_close_bounds, immersive_notice_bounds
 
 
 def node(text='', desc='', package=APP):
@@ -52,3 +52,21 @@ class UiEvidenceTest(unittest.TestCase):
         title.set('package', 'android')
         close.set('bounds', '[70,1044][70,1170]')
         self.assertIsNone(launcher_anr_close_bounds([title, close]))
+
+    def test_immersive_notice_is_specific(self):
+        title = ET.Element('node', {'package':'android', 'resource-id':'android:id/immersive_cling_title',
+                                    'text':'Viewing full screen'})
+        desc = ET.Element('node', {'package':'android', 'resource-id':'android:id/immersive_cling_description',
+                                   'text':'To exit, swipe down from the top of your screen'})
+        ok = ET.Element('node', {'package':'android', 'resource-id':'android:id/ok',
+                                 'text':'Got it', 'clickable':'true', 'enabled':'true',
+                                 'bounds':'[805,166][876,214]'})
+        self.assertEqual((805,166,876,214), immersive_notice_bounds([title,desc,ok]))
+        self.assertIsNone(immersive_notice_bounds([ok]))
+        self.assertIsNone(immersive_notice_bounds([title,ok]))
+        self.assertIsNone(immersive_notice_bounds([title,desc,ok,ok]))
+        ok.set('package',APP)
+        self.assertIsNone(immersive_notice_bounds([title,desc,ok]))
+        ok.set('package','android')
+        ok.set('enabled','false')
+        self.assertIsNone(immersive_notice_bounds([title,desc,ok]))
