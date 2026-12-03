@@ -1255,3 +1255,21 @@ La prueba previa para ataques aislados no confirmó ninguno en estas dos ventana
 En la pista de bajo, el criterio apoyó **50 de 65** notas aislables de los dos fragmentos y **28 de 31** en una tercera ventana de la misma composición, no puntuada por motores. Las 78 alturas medidas quedaron dos octavas por debajo de sus etiquetas, con evidencias en dos observaciones por evento. En los 50 casos de la mezcla canónica, cerca del inicio **nominal del MIDI** (no un inicio audible certificado), Dettato produjo la altura acústica en 34, Basic Pitch en 19 y v2.77 en 0. Las 34 coincidencias acústicas se repartieron entre GM 0 (15) y GM 80 (19), sin etiquetar el rol de bajo. No se reescribió el banco ni se aprobó una corrección de octava general.
 
 Como reserva exploratoria se congeló otra composición de distinto compositor original, Maldito (8-Bit), del mismo productor del dataset. Se corroboraron once ataques de una pista por separado; la comparación con el maestro está **SKIPPED** hasta fijar un tratamiento del tempo variable. Ninguna de sus etiquetas se usó para ajustar estos motores.
+
+### Separar detección y rol de bajo al añadir percusión (3 de diciembre de 2026, 21:44 CET)
+
+**Prueba causal en dos ventanas fijas de 6 s, no una nueva mezcla comercial.** Los siete stems publicados no reconstruyeron la mezcla original: su suma dejó un residuo RMS relativo del 30–36 %, y ajustar ganancias en la primera ventana todavía dejó cerca del 29 % en la segunda. Por eso se contrastaron el bajo declarado, la pista de percusión publicada y su suma digital exacta a una ganancia común, sin hacer pasar esa suma por la mezcla original. La pista de percusión contiene más que un bombo, de modo que esta prueba no aísla el efecto del bombo solo.
+
+| Motor, mismas entradas por condición | Alturas corroboradas cerca del inicio nominal, bajo solo (de 14) | En la suma (de 14) | Eventos melódicos en percusión sola |
+| --- | ---: | ---: | ---: |
+| v2.77 con corrección de estabilidad, en copia | 0 | 0 | 36 |
+| Dettato | 2 | 5 | 0 |
+| Basic Pitch Python | 5 | 7 | 0 |
+
+Son positivos de altura corroborada contra el tiempo del MIDI, no inicios acústicos certificados ni F1 de todas las notas. En Dettato, cinco aciertos aparecieron al añadir percusión en la primera ventana y se perdieron dos en la segunda: **no se conservó ninguno de sus dos aciertos aislados**. Las siete coincidencias entre ambas condiciones recibieron código de sintetizador lead, no de bajo. Basic Pitch no etiqueta instrumento; conservó sus cinco aciertos y añadió dos. No se convierte la diferencia de conteos en una mejora general ni se consideran todos los eventos melódicos de una pista de percusión como falsos positivos sin una referencia gestual completa.
+
+**STAB-277-EMPTY-MASK: repetición del fallo en un segundo tipo de entrada.** La percusión de la segunda ventana produjo la misma excepción de conjunto vacío en v2.77. La copia corregida conservó exactamente las cinco salidas que ya funcionaban y produjo un CSV de 15 eventos en el caso que fallaba. Esto amplía la evidencia de estabilidad; no valida los 15 eventos como notas reales. El maestro quedó intacto. Los recuentos se repitieron exactamente sin volver a ejecutar los modelos.
+
+### PR #119: controles nuevos verificados sin tocar la rama
+
+El [CI de la PR #119](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47197694023) pasó en el head `3a63b59`. Se repitió localmente el consenso de ese head sobre las salidas ya archivadas de seis fragmentos anteriores y dos de la nueva composición. Sin confianza calibrada y evidencia temporal comparables, **no aceptó propuestas** y conservó todos los eventos originales como entradas. Entre Basic Pitch Python y Dettato, 274 grupos en los seis fragmentos anteriores y 129 en los dos nuevos se abstuvieron por esa falta de respaldo temporal calibrado, entre otros motivos. Python y TypeScript de Basic Pitch ya no obtuvieron dos votos. Esto verifica la abstención con datos sin calibrar, no la precisión de un motor híbrido ni el comportamiento de sus adaptadores en inferencia real. No se inventaron puntuaciones ni se intercambiaron los finales detectados por Note Off.
