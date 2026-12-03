@@ -17,6 +17,10 @@ Para cada entrega o intento relevante, registrar fecha UTC, fuente de evidencia,
 
 - [Prueba de diagnóstico con 17 grabaciones de bajo eléctrico](docs/builds/banco-externo-bajo-2026-12-02.md): no valida el motor para techno.
 
+## Guion vigente: EXTERNAL INTELLIGENCE v1.0
+
+La fase de investigación, comparación e integración externa queda incorporada al guion. Ver el [protocolo común, inventario de 12 fuentes y pruebas](docs/external-intelligence-v1.0.md). Se mantiene intacto el maestro y no se sustituye el motor propio sin una reserva independiente y pruebas de no regresión.
+
 ## Prioridad de desarrollo
 
 1. Validar la transcripción con grabaciones electrónicas reales y anotaciones alineadas.
