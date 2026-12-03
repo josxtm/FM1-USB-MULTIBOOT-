@@ -166,10 +166,11 @@ fun FeedbackOverlay(
     }
     BoxWithConstraints(modifier.fillMaxSize()) {
         val compactHeight = maxHeight < 300.dp
-        val panelLimit = maxHeight * when {
-            compactHeight -> .80f
-            expanded -> .68f
-            else -> .48f
+        val panelLimit = when {
+            // Reserve room for the header and a full editing line with a landscape IME.
+            compactHeight -> maxOf(maxHeight * .80f, minOf(112.dp, maxHeight * .92f))
+            expanded -> maxHeight * .68f
+            else -> maxHeight * .48f
         }
         Column(Modifier.fillMaxSize()) {
             Box(Modifier.fillMaxWidth().weight(1f).onSizeChanged {
@@ -202,7 +203,7 @@ fun FeedbackOverlay(
                     color = Color(0xFF222D39),
                     contentColor = Color(0xFFF0F4F7)
                 ) {
-                    Column(Modifier.padding(8.dp)) {
+                    Column(Modifier.padding(horizontal = 8.dp, vertical = if (compactHeight) 0.dp else 8.dp)) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Text("Feedback", modifier = Modifier.weight(1f),
                                 style = MaterialTheme.typography.titleSmall)
@@ -214,7 +215,8 @@ fun FeedbackOverlay(
                         }
                         if (!minimized) {
                             Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState())) {
-                                Text("Prueba local · no sincronizado", style = MaterialTheme.typography.labelMedium, color = Color(0xFFB6C5D3))
+                                if (!compactHeight) Text("Prueba local · no sincronizado",
+                                    style = MaterialTheme.typography.labelMedium, color = Color(0xFFB6C5D3))
                                 val draft = state.draft
                                 if (draft != null) {
                                     val origin = when (draft.context.screen) {
@@ -222,18 +224,21 @@ fun FeedbackOverlay(
                                         FeedbackScreen.RELATIONS -> "Relaciones"
                                         FeedbackScreen.SETTINGS -> "Laboratorio"
                                     }
-                                    Text(listOfNotNull(origin, draft.context.selectedObject).joinToString(" · "),
-                                        style = MaterialTheme.typography.labelMedium)
-                                    if (draft.context != currentContext) Text(
-                                        if (allowMedia) "Para añadir una captura, vuelve al origen de esta nota. Nueva nota toma la vista actual."
-                                        else "La nota conserva su origen. Nueva nota toma la vista actual.",
-                                        style = MaterialTheme.typography.labelSmall)
+                                    @Composable fun DraftOrigin() {
+                                        Text(listOfNotNull(origin, draft.context.selectedObject).joinToString(" · "),
+                                            style = MaterialTheme.typography.labelMedium)
+                                        if (draft.context != currentContext) Text(
+                                            if (allowMedia) "Para añadir una captura, vuelve al origen de esta nota. Nueva nota toma la vista actual."
+                                            else "La nota conserva su origen. Nueva nota toma la vista actual.",
+                                            style = MaterialTheme.typography.labelSmall)
+                                    }
+                                    if (!compactHeight) DraftOrigin()
                                     OutlinedTextField(
                                         value = editor, onValueChange = { value -> editor = value; onEdit(value.text) },
-                                        modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp),
+                                        modifier = Modifier.fillMaxWidth().padding(vertical = if (compactHeight) 0.dp else 6.dp),
                                         placeholder = { Text("Escribe tu anotación…") },
                                         minLines = if (compactHeight) 1 else 3,
-                                        maxLines = if (compactHeight) 3 else if (expanded) 14 else 8,
+                                        maxLines = if (compactHeight) 1 else if (expanded) 14 else 8,
                                         colors = OutlinedTextFieldDefaults.colors(
                                             focusedTextColor = Color.White, unfocusedTextColor = Color.White,
                                             cursorColor = Color(0xFF62DFB5),
@@ -242,6 +247,7 @@ fun FeedbackOverlay(
                                             focusedPlaceholderColor = Color(0xFFB6C5D3),
                                             unfocusedPlaceholderColor = Color(0xFFB6C5D3))
                                     )
+                                    if (compactHeight) DraftOrigin()
                                 }
                                 Text(when(state.saveState) {
                                     DraftSaveState.LOADING -> "Cargando borrador…"
