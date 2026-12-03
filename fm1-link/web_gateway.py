@@ -10,6 +10,7 @@ import stat
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 from control import request
+from profile_store import DraftStore, MAX_PROFILE, normalize_profile
 
 ROOT=Path(__file__).resolve().parent/"web"
 STATIC={"/":("index.html","text/html; charset=utf-8"),
@@ -42,9 +43,10 @@ def validate_command(data):
 
 class Gateway(HTTPServer):
     allow_reuse_address=True
-    def __init__(self,address,token,call,root=ROOT):
+    def __init__(self,address,token,call,root=ROOT,drafts=None):
         super().__init__(address,Handler)
         self.token,self.call,self.root=token,call,root
+        self.drafts=drafts
         host,port=self.server_address
         self.hosts={f"{host}:{port}"}
         if host=="127.0.0.1": self.hosts.add(f"localhost:{port}")
@@ -92,6 +94,13 @@ class Handler(BaseHTTPRequestHandler):
         if not self.guard(self.path.startswith("/api/")): return
         if self.path=="/api/status":
             self.forward({"action":"status"})
+        elif self.path=="/api/draft":
+            if self.server.drafts is None:
+                self.reply(503,{"ok":False,"error":"Almacenamiento de borradores no configurado"}); return
+            try:
+                self.reply(200,{"ok":True,"profile":self.server.drafts.read()})
+            except (OSError,ValueError):
+                self.reply(503,{"ok":False,"error":"Borrador no disponible"})
         elif self.path in STATIC:
             name,mime=STATIC[self.path]
             try: body=(self.server.root/name).read_bytes()
@@ -102,22 +111,34 @@ class Handler(BaseHTTPRequestHandler):
         else: self.reply(404,{"ok":False,"error":"not found"})
     def do_POST(self):
         if not self.guard(True): return
-        if self.path!="/api/command":
+        if self.path not in ("/api/command","/api/draft"):
             self.reply(404,{"ok":False,"error":"not found"}); return
         try:
             if self.headers.get("Transfer-Encoding") or self.headers.get_content_type()!="application/json":
                 raise ValueError("JSON required")
             size=int(self.headers.get("Content-Length","0"))
-            if not 0<size<=1024: raise ValueError("invalid body length")
-            data=validate_command(json.loads(self.rfile.read(size)))
+            limit=MAX_PROFILE if self.path=="/api/draft" else 1024
+            if not 0<size<=limit: raise ValueError("invalid body length")
+            data=json.loads(self.rfile.read(size))
+            data=normalize_profile(data) if self.path=="/api/draft" else validate_command(data)
         except (ValueError,UnicodeError):
             self.reply(400,{"ok":False,"error":"invalid command"}); return
-        self.forward(data)
+        if self.path=="/api/draft":
+            if self.server.drafts is None:
+                self.reply(503,{"ok":False,"error":"Almacenamiento de borradores no configurado"}); return
+            try:
+                profile=self.server.drafts.write(data)
+                self.reply(200,{"ok":True,"profile":profile})
+            except (OSError,ValueError):
+                self.reply(503,{"ok":False,"error":"No se pudo guardar el borrador"})
+        else:
+            self.forward(data)
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("control_dir",type=Path)
     parser.add_argument("token_file",type=Path)
+    parser.add_argument("--draft-dir",type=Path,help="existing private directory for staged profile only")
     parser.add_argument("--bind",default="127.0.0.1")
     parser.add_argument("--port",type=int,default=8080)
     parser.add_argument("--allow-private-http",action="store_true")
@@ -127,7 +148,7 @@ def main():
         parser.error("non-loopback requires explicit RFC1918 address and --allow-private-http; isolated trusted network only")
     if address.is_loopback and args.bind!="127.0.0.1": parser.error("use 127.0.0.1")
     if not 1024<=args.port<=65535: parser.error("port must be 1024–65535")
-    with Gateway((args.bind,args.port),read_token(args.token_file),lambda data:request(args.control_dir,data)) as server:
+    with Gateway((args.bind,args.port),read_token(args.token_file),lambda data:request(args.control_dir,data),drafts=DraftStore(args.draft_dir) if args.draft_dir else None) as server:
         print("FM1 LINK HTTP: "+args.bind+":"+str(args.port),flush=True)
         server.serve_forever()
 
