@@ -418,3 +418,77 @@ notas falsas; Uridium pierde muchos aciertos. **No se incorpora
 MR-MT3 ni se activa la optimización en el motor de producto.**
 La v2.77 permanece intacta. Se cierra esta tanda y se espera a la
 siguiente revisión, sin arrancar otra fase en paralelo.
+
+
+## Noveno corte: confianza de Dettato y mezcla FM con dos finales distintos
+
+Se leyó la puntuación del reparador de [Dettato](https://github.com/kobimusic/dettato/tree/097b0bd3061ff367e36d4f9a1b9970aa0a62ae1a)
+por nota, diferenciando notas conservadas e insertadas. Se vinculó
+por altura e identidad temporal a la salida agrupada (si la relación
+fuera ambigua, no se filtra). No se usó la velocidad MIDI como confianza,
+ni se reestimaron tiempos o instrumentos. Inferencia CPU y carga local
+sin conexiones de red.
+
+Se congelaron seis mezclas FM originales de bajo y acordes de ocho
+segundos: dos para calibración (55 notas) y cuatro inéditas para
+reserva (109). El MIDI se leyó de vuelta y se contrastó con los tiempos
+programados. Se comprobó el pico de altura de cada nota aislada dentro
+de 12 cents. Se midió aparte el final audible como el último bloque
+de 10 ms a menos de 40 dB por debajo del RMS máximo de la nota aislada,
+sin equipararlo al mensaje Note Off. Las colas de la reserva superaban
+el Note Off en 0,160–0,611 s. Se contaron también los extremos del WAV,
+sin excluir ataques falsos cerca de los bordes. El evaluador propio
+y mir_eval 0.8.2 reprodujeron todos los recuentos en la reserva y
+la calibración.
+
+| Ruta en la reserva FM | Altura e inicio TP/FP/FN | Completa contra Note Off TP/FP/FN | Completa contra final audible TP/FP/FN |
+|---|---:|---:|---:|
+| v2.77 | 37/63/72 | 16/84/93 | 7/93/102 |
+| Dettato sin cambios | 109/0/0 | 109/0/0 | 0/109/109 |
+| Dettato con umbrales de diagnóstico (0,65 / 0,80) | 109/0/0 | 109/0/0 | 0/109/109 |
+
+F1 contra Note Off: 15,31 % v2.77 y 100 % Dettato **solo en esas cuatro
+mezclas controladas y con la tolerancia acordada**. No certifica
+reconstrucción de finales audibles, identificación instrumental, ni
+transcripción general. Dettato: mediana 44,70 s por 8 s de audio y pico
+de proceso 1.708 MiB en la tanda local (incluye el evaluador y v2.77).
+La calibración no encontró un umbral que eliminase falsos sin pérdida:
+la salida de partida ya acertaba las 55 notas de calibración. No se
+eligieron parámetros mirando la reserva.
+
+### Referencias reales: diagnóstico y calidad de etiquetas
+
+Se repitieron Beneath 15–45 y Ecco 15–45 de mshoxxDB. La salida
+agrupada sin filtro coincide nota por nota con las corridas archivadas;
+se recuperó la confianza de los 154 eventos agrupados antes de excluir
+los bordes. Estos dos fragmentos son un diagnóstico conocido, no otra
+reserva. El umbral 0,65/0,80 estaba fijado antes de esta prueba.
+
+| Ventana | Inicios sin filtro | Inicios con filtro | Completas sin filtro | Completas con filtro |
+|---|---:|---:|---:|---:|
+| Beneath 15–45 | 18/31/29 | 18/29/29 | 17/32/30 | 17/30/30 |
+| Ecco 15–45 | 46/50/4 | 44/11/6 | 4/92/46 | 4/51/46 |
+| Total (97 notas) | 64/81/33 | 62/40/35 | 21/124/76 | 21/81/76 |
+
+El filtro quita 41 falsos de ataque, pero también **dos ataques
+correctos**. El F1 de ataque sube (52,89 % → 62,31 %), sin cumplir la
+condición de no perder aciertos. **FAIL de integración:** no se cambia
+ni la transcripción ni la versión maestra. La confianza puede servir
+para señalar notas dudosas, no para borrarlas automáticamente.
+
+**Control prospectivo de otras referencias reales.** En cinco tramos
+nuevos de dos obras de mshoxxDB, se buscaron notas aislables con
+evidencia de altura y ataque medidos en los stems, sin ver la salida de
+ningún motor ni cambiar una etiqueta. Separando esas dos comprobaciones
+se verificaron ambas en 26 de 42 notas aptas para el control (entre
+218 eventos MIDI disponibles en esos tramos). El subconjunto más útil
+fue 90–102 s (16 verificaciones, de 43 eventos); no basta para una
+partitura completa ni para estimar la precisión global. Las notas no
+verificadas no se tratan como falsos del motor. El fin audible queda
+sin certificar en este material. Los siguientes ensayos separarán
+referencias plenamente anotadas y controles de sensibilidad con
+referencias parciales.
+
+No se publicaron WAV, MIDI, pesos, código de las pruebas ni paquetes
+privados. La v2.77 conserva su SHA-256 verificado; no se libera ninguna
+candidata.
