@@ -11,3 +11,8 @@
 - Consenso con abstención ante coincidencias ambiguas, doble familia, tiempos sin evidencia y discrepancias de octava; conserva entradas originales.
 - Interfaces para Basic Pitch ONNX y Dettato; seis backends declaran bloqueo explícito. Sin inferencia real ejecutada.
 - Puerta de regresión por caso, esquema de eventos, prueba comparativa con mir_eval y workflow específico.
+
+## Fase 3 — 2026-12-03 UTC
+
+- Ejecución WAV con Basic Pitch ONNX, empaquetado atómico sin sobrescritura y exportaciones originales; evaluación reproducible de dos anotadores de Vocadito con mir_eval.
+- Sincronización de documentación Dot hasta 55a8586. Inferencia real del maestro y Dettato pendientes.

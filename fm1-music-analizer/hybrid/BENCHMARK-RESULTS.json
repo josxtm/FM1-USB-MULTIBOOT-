@@ -1,1 +1,48 @@
-{"schema_version":1,"date_utc":"2026-12-03","base_commit":"f2848d8e94a857c67c2cec0289d688ad18e52c7c","results":[],"status":"SKIPPED","reason":"No audio benchmark or model executed; unit tests are not accuracy measurements."}
+{
+  "schema_version": 2,
+  "date_utc": "2026-12-03T22:25:50.233508+00:00",
+  "status": "diagnostic_not_acceptance",
+  "dataset": {
+    "name": "vocadito v3, track 10, solo voice",
+    "doi": "10.5281/zenodo.5578807",
+    "license": "CC BY 4.0",
+    "dataset_zip_sha256": "e0d6b99d3f9c594afe5ae5c4d7bdacebe569e53b809e90b89d1c771c4f9990e3",
+    "wav_sha256": "0978bde1c130ae26a9cfcd90012f12fdaf9877bbe45cf21c5237ba7ac9b8703b",
+    "independence": "not independent; track is in Basic Pitch repository test resources"
+  },
+  "engine": {
+    "name": "Basic Pitch Python ONNX 0.4.0",
+    "model_sha256": "2c3c1d144bfa61ad236e92e169c13535c880469a12a047d4e73451f2c059a0ec",
+    "events": 28
+  },
+  "method": "mir_eval 0.8.2, reference Hz, 50 cents, onset 50ms, offset max(50ms,20% reference duration)",
+  "annotator_A1": {
+    "onset": {
+      "tp": 10,
+      "fp": 18,
+      "fn": 25
+    },
+    "complete": {
+      "tp": 8,
+      "fp": 20,
+      "fn": 27
+    }
+  },
+  "annotator_A2": {
+    "onset": {
+      "tp": 9,
+      "fp": 19,
+      "fn": 18
+    },
+    "complete": {
+      "tp": 7,
+      "fp": 21,
+      "fn": 20
+    }
+  },
+  "synthetic_silence": {
+    "duration_s": 2,
+    "events": 0
+  },
+  "limits": "one recording; no electronic music, no master comparison, no independent holdout; inference only Basic Pitch"
+}

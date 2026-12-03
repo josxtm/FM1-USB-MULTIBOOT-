@@ -13,3 +13,7 @@ Se exige identidad de familia, modelo y revisión, y se abstiene ante eventos de
 Adaptadores `adapters.py`: Basic Pitch Python requiere modelo ONNX local y paquete; Dettato requiere instancia ya inicializada. Sin pesos ni dependencias locales de motores, inferencia real SKIPPED. TS/WASM, FM1, YourMT3+, MR-MT3, Demucs y ZFTurbo están BLOCKED explícitamente: no son adaptadores funcionales todavía. Los separadores deben entregar pistas de audio, no notas. Revisar licencias y versiones antes de instalar pesos. El workflow ligero solo instala mir_eval y jsonschema; no descarga modelos ni datos protegidos.
 
 `V278-INTEGRATION.md` describe requisitos de transferencia. La puerta de regresión por caso es una condición necesaria, no certificación. No se han ejecutado ensayos de audio ni validado precisión, regresión musical, perfiles de dispositivo o uso offline con motores.
+
+## Fase 3 — ejecución WAV
+
+El pipeline ejecuta Basic Pitch ONNX real sobre WAV PCM y conserva eventos originales en ZIP con CSV, JSON, MIDI, consenso y metadatos. Un solo motor implica abstención del consenso, nunca borrado de la salida. Los resultados de la voz real y silencio se detallan en QA-REPORT.md y BENCHMARK-RESULTS.json; son diagnósticos, no prueba de mejora ni aceptación. `RUN-ONNX.md` describe instalación y límites. No se ejecutó Dettato, ni hay un integrador funcional del maestro privado. No se calibra confianza ni se aplican transposiciones.
