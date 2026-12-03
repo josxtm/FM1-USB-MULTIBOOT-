@@ -1,5 +1,5 @@
 # FM1 LINK !!
-Unreleased — revisión 5: supervisión asíncrona y controles de sesión locales.
+Unreleased — revisión 6: primera GUI web y telemetría MIDI.
 
 Router MIDI autónomo para Raspberry Pi Zero W original (ARMv6, 512 MB), dos M-VAVE FM-1 y Arturia MiniLab 3. No modifica firmware, bootloader ni hardware. Audio independiente del MIDI.
 
@@ -91,3 +91,27 @@ Start/Continue requieren estar detenido; Stop detiene el reloj interno y solicit
 - Plantilla systemd usa RuntimeDirectory=fm1-link, modo 0700, socket privado y arranque detenido. No habilitar al boot todavía. Ante fallo o desconexión de la sesión filtrada se requiere rearme manual; pendiente reconciliación segura de notas. No borrar sockets de procesos activos. Si queda socket tras caída, verificar que no exista proceso antes de retirarlo.
 - Pruebas CI #22 PASS 71/71 (13 nuevas), [run 47224619236](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47224619236), job 144675529923, checkout 142a8ab5641a0338b37496edd8a21102e1797611, 2026-12-03 23:09 UTC. Prueba real de socket Unix local en runner, resto fixtures/mocks. Cambios posteriores de unidad systemd y compileall pendientes de verificación del checkout correspondiente. Hardware ARMv6, ALSA real, systemd y latencia/jitter: SKIPPED.
 - Siguiente: validar ALSA real (o registrar impedimento), implementar backend HTTP local con autenticación y UI separada, gestionar reconexión del modo filtrado sin rearranque musical automático.
+
+## Revisión 6 — GUI web aprobada
+Preferencias del propietario: diseño combinado (consola, nodos y matriz), negro/mint, responsive móvil/tablet, nodos movibles con posiciones guardadas, cables de colores, monitor MIDI, perfiles musicales, tema claro/oscuro y pantalla completa. No se incluye teclado ni secuenciador virtual en este alcance. Archivos: web/index.html, web/style.css, web/app.js y web_gateway.py.
+
+### Inicio experimental
+Con el bridge de revisión 5 activo bajo el mismo usuario y directorio de control, crear la clave fuera del repositorio:
+```sh
+umask 077
+python3 -c 'import secrets; print(secrets.token_urlsafe(32))' > "$HOME/.fm1-link-token"
+python3 web_gateway.py "$XDG_RUNTIME_DIR/fm1-link" "$HOME/.fm1-link-token"
+```
+Abrir http://127.0.0.1:8080 en el equipo local o mediante túnel SSH a loopback. Introducir la clave en Ajustes; no almacenarla en el repositorio ni en el navegador. El gateway se enlaza por defecto a loopback. Para pruebas en una red privada aislada y de confianza se admite --bind con una dirección IPv4 RFC1918 concreta y --allow-private-http explícito; no usar 0.0.0.0, ni exponer a Internet. HTTP no cifra la clave; configuración AP y transporte protegido quedan pendientes. No habilitar servicios al arrancar hasta validar operación. El navegador no se conecta directamente a USB.
+
+### Funciones y límites
+- Consola: consulta del estado confirmado, Start/Stop/Continue/Panic/BPM con maestro interno; con maestro externo controles de transporte y tempo desactivados. Panic no detiene la reproducción. Desconectar el navegador no detiene el motor. Un fallo de comunicación invalida el estado mostrado; antes de repetir comandos consultar status.
+- Conexiones: posiciones arrastrables (también flechas de teclado), colores guardados localmente por navegador; líneas representan rutas musicales de sesión, no certificación física ni actividad eléctrica del cable. No permite crear rutas nuevas todavía.
+- Matriz: lectura de rutas, canales y filtros activos. Edición y aplicación de perfiles completos requieren rearme seguro futuro.
+- Perfiles: cuatro presets de BPM orientativos, no configuraciones de timbre ni asignaciones verificadas de firmware; exportación de perfil activo JSON para maestro interno.
+- Monitor: contadores de mensajes recibidos y enviados por Session (no acuse de recepción física ni contador completo de mensajes durante cierre), pulsos omitidos y 16 eventos recientes no Clock, sin payload SysEx. Consulta aproximadamente cada segundo.
+- Ajustes: token solo en memoria de pestaña; tema, posiciones y colores guardados localmente; pantalla completa cuando la API del navegador lo permite. Wi-Fi autónomo, cambio de maestro y configuración avanzada aún pendientes.
+- Seguridad: HTTP con token aleatorio de archivo privado, comprobación Host/Origin, lista cerrada de acciones, cuerpo máximo de 1024 bytes, recursos estáticos permitidos explícitamente, CSP y sin CORS. No equivale a TLS ni aislamiento de otros procesos del mismo UID. No se ha realizado auditoría de seguridad externa.
+
+### Evidencia y seguimiento
+CI #33 PASS 86/86 (15 nuevas respecto a 71), [run 47228014948](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47228014948), job 144687343573, checkout 688f8f6316cc812a6a7449013a67c2cdf87d3ec3, 2026-12-03 23:30 UTC. HTTP real loopback contra backend simulado; autenticación, Host/Origin, errores, recursos, límites y telemetría verificados; sintaxis JS y Python PASS. Renderizado y eventos de navegador, Android/iPad, ARMv6, ALSA real y Wi-Fi: SKIPPED (sin ensayo en este ciclo). No hay release ni imagen SD. Siguiente: pruebas de navegador y ajuste táctil, reconexión filtrada, editor de perfiles con rearme controlado y preparación de AP.
