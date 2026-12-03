@@ -898,3 +898,19 @@ El diagnóstico por separado mostró que Mega 53 + Basic Pitch recuperó 8/12 at
 | mshoxxDB conocido, referencia MIDI no acústica | 79/787/959 → 87/779/951 |
 
 En FM1-GM, nueve de los once cambios corrigieron finales, uno siguió dentro de tolerancia y otro afectó a un ataque que ya era falso. En FM, si se usara esta propuesta como final audible, los aciertos de nota completa caerían de siete a cero. La propuesta queda como diagnóstico de Note Off; no sustituye el final audible ni se promueve a la v2.77. Ningún firmware, dispositivo ni recurso privado se publicó o modificó.
+
+
+### Prueba causal: cambiar solo el Note Off
+
+**PASS de reproducción; FAIL de estimación automática.** Se congelaron cuatro pares de mezclas sintéticas, con 96 notas en total. En cada pareja se retrasó 160 ms el Note Off de seis notas objetivo; se mantuvieron las alturas, los ataques, el nivel de mezcla y las notas acompañantes. En los sonidos de disparo único, los dos WAV fueron idénticos byte por byte aunque el MIDI era diferente. Manifiesto SHA-256: `a172034e0dfb665933e1cef34fda821775edb8a14ea800844ec5bdde39f25a68`.
+
+| Grupo de notas objetivo | Propuestas acertadas ±50 ms / emitidas | Parejas con ambos finales correctos |
+|---|---:|---:|
+| Caída rápida | 12 / 12 | 6 / 6 |
+| Caída lenta | 8 / 11 | 3 / 6 |
+| Mezcla con otra nota y eco | 12 / 12 | 6 / 6 |
+| Disparo único sin efecto audible del Note Off | 12 propuestas sin evidencia audible | No evaluable con el audio |
+
+La regla de adelanto no distingue por sí sola el último caso: emitió el mismo resultado ante los dos comandos distintos. Una calibración separada en seco, con alturas y duraciones ajenas a las mezclas, sí clasificó ese timbre como no observable. Los otros tres perfiles respondieron al cambio de tecla, pero eso no certifica el instante exacto: quedaron tres propuestas erróneas en la caída lenta y una abstención. La inferencia externa tardó una mediana de 35,70 s por WAV de 7 s y el proceso combinado alcanzó 1.706 MiB de RSS.
+
+**PASS del exportador conservador.** Se ejecutó la salida normal con los 105 eventos del motor propio de estos ocho WAV: conservó todas las alturas y duraciones de entrada y dejó vacíos los 105 campos de Note Off no verificado, aunque en paralelo existían sugerencias experimentales. El exportador no confunde el último punto audible con el mensaje MIDI. La v2.77 sigue intacta; no se integra la regla automática.
