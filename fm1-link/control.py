@@ -76,15 +76,17 @@ class ControlSocket:
     def poll(self,handle,limit=4):
         for _ in range(limit):
             try:
-                payload,peer=self.sock.recvfrom(1025)
+                payload,peer=self.sock.recvfrom(17409)
             except BlockingIOError:
                 break
             if not peer:
                 continue
             try:
-                if len(payload)>1024:
+                if len(payload)>17408:
                     raise ValueError("request too large")
                 command=json.loads(payload)
+                if len(payload)>1024 and (not isinstance(command,dict) or command.get('action')!='apply_profile'):
+                    raise ValueError('request too large')
                 result={"ok":True,"state":handle(command)}
             except (ValueError,TypeError,UnicodeError) as exc:
                 result={"ok":False,"error":str(exc)}
