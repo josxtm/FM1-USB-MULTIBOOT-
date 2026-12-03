@@ -34,3 +34,34 @@ Las licencias de código no se presumen aplicables a todos los pesos, datasets o
 Seis ventanas mono de 30 s de Beneath, Ecco y Uridium 2 de mshoxxDB v1.2. PCM16 canónico a 44,1 kHz; misma etiqueta de control para todos. 1.038 notas melódicas evaluables, sin equiparar el MIDI suministrado a altura acústica certificada. Sin etiquetas de percusión o instrumentos GM compatibles para estas mezclas. Se usa como diagnóstico ya visto, no como reserva final. Mantener el banco FluidSynth y el banco de FM‑1 emulado con etiquetas exactas como perfiles separados, y la regresión histórica sin cambios.
 
 No se publican ZIP, códigos de la aplicación, pesos, WAV, MIDI, datos privados ni ubicaciones privadas. Solo guion, procedencia y métricas agregadas según [FM1 DOCUMENTATION STANDARD v1.0](../../FM1-DOCUMENTATION-STANDARD.md).
+
+
+## Primer corte medido: comparación lado a lado (2026-12-03 UTC)
+
+**PASS**: mismo manifiesto, mismos WAV y referencias verificadas por hash (manifiesto SHA-256 `6b9946f207e4702ff09051b522893583cc5fab7ab67aab5b17daea63e49f09ac`). Licencia del archivo oficial de mshoxxDB comprobada. Las cinco fuentes de entrenamiento declaradas por Basic Pitch no incluyen mshoxxDB; las fichas de Dettato describen fuentes y material sintético no publicado, por lo que la ausencia de intersección no se puede certificar. No hubo entrenamiento ni ajuste de umbrales sobre las ventanas. `mir_eval` 0.8.2 reprodujo los 64 conteos verificados en este corte.
+
+### mshoxxDB: seis fragmentos de 30 s, 1.038 etiquetas melódicas MIDI originales
+
+| Ruta | Inicio P / S / F1 | Nota completa P / S / F1 | Completa TP/FP/FN |
+|---|---:|---:|---:|
+| v2.77 | 18,24 / 15,22 / **16,60 %** | 9,12 / 7,61 / **8,30 %** | 79/787/959 |
+| Basic Pitch 0.4.0 ONNX | 21,54 / 14,55 / **17,37 %** | 2,14 / 1,45 / **1,73 %** | 15/686/1023 |
+| Basic Pitch TS 1.0.1 | 21,54 / 14,55 / **17,37 %** | 2,14 / 1,45 / **1,73 %** | 15/686/1023 |
+| v2.77 + reemplazo por finales de Basic Pitch | 18,24 / 15,22 / **16,60 %** | 7,85 / 6,55 / **7,14 %** | 68/798/970 |
+| Unión v2.77 + Basic Pitch | 17,50 / 24,57 / **20,44 %** | 6,31 / 8,86 / **7,37 %** | 92/1365/946 |
+
+P = precisión; S = sensibilidad. **FAIL de integración**: ambos híbridos empeoran el F1 completo frente a v2.77. En TS y Python, 735 eventos de salida prefiltrado se emparejaron uno a uno con las tolerancias, sin faltantes; no son dos modelos independientes. **PASS de ejecución local**: ONNX con pesos locales; TS con grafo y pesos locales y llamadas `fetch` bloqueadas durante la inferencia. **FAIL de backend WASM** de TFJS 3.21.0: `Unknown dtype undefined`; no se ha verificado Android.
+
+Medianas iniciales en CPU AMD EPYC 9V74, sin GPU, seis fragmentos de 30 s: v2.77 ≈22–23 s y ≈404 MiB RSS; Basic Pitch ONNX ≈0,42–0,50 s y ≈344–359 MiB; TS Node CPU ≈33,85 s y ≈237 MiB. Son límites orientativos de proceso, no comparativa móvil ni garantía de rendimiento. La carga local del modelo ONNX rondó 0,14 s, la del grafo TS 0,008 s (sin tener en cuenta el arranque de Node/importación de TFJS).
+
+### Dettato: ejecución local verificada, comparación electrónica aún parcial
+
+Pesos de cuatro etapas fijados a revisiones verificadas con SHA-256. PyTorch 2.7.1 CPU, dos threads. En las **dos ventanas de Beneath** con 93 etiquetas, Dettato acertó 29 ataques y 23 notas completas (F1 29,00 % y 23,00 %). En esas mismas ventanas v2.77 acertó 6 y 0; la comparación de todos los temas no se da por terminada. Dettato tardó 145–151 s por ventana y registró ≈1,8–1,9 GiB RSS, sin contar almacenamiento de dependencias. En la primera ventana, la reparación elevó de 14 a 17 notas completas; el agrupado conservó esos 17 aciertos y redujo los falsos de 34 a 32. Se reprodujo esa ruta sin conexiones de red con los pesos preparados localmente.
+
+En **tres mezclas nuevas de FluidSynth**, con 87 notas y programas GM conocidos, Dettato acertó 86 ataques (F1 98,85 %) y 51 notas completas (58,62 %). En los mismos WAV v2.77 acertó 22 ataques y 10 completas; Basic Pitch, 45 y 11. Dettato acertó la familia GM en solo 9 de 87 ataques y el programa exacto en 0 de 87. Para v2.77 y Basic Pitch las métricas instrumentales son N/D porque no etiquetan instrumento. Percusión: N/D en estos bancos. No se debe trasladar el resultado sintético a un máster real ni considerar correcta la asignación de pistas.
+
+### Reconstrucción FM: control mínimo de identificabilidad
+
+**PASS para el control sintético, no para el FM‑1**. En dos operadores de topología, fase y eventos conocidos, se ajustó un solo ejemplo con ruido y se re-renderizaron cinco notas con alturas, velocidades y duraciones distintas: error RMS relativo de 0,027 a 0,030 %. Invertir el signo del índice y desplazar la fase moduladora π produjo prácticamente el mismo WAV. Adoptar la reproducción acústica como verificación, no exigir coincidencia única de parámetros. Sound2Synth y Syntheon/Dexed quedan en revisión; no se ha cargado ni publicado un preset.
+
+**Siguiente fase.** Terminar Dettato en Ecco y Uridium 2; cuantificar qué aporta reparación sin arrastrar etiquetas instrumentales dudosas. Comparar un separador concreto con el mismo corpus, un híbrido justificado y una reserva fresca con altura acústica y Note Off verificados. **SKIPPED en este corte**: ejecución de Demucs/ZFTurbo, MT3-Infer/YourMT3 y MuScriptor; no confundir auditoría inicial de fuentes con validación de modelos. El maestro v2.77 sigue intacto.
