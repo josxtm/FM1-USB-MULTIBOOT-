@@ -1206,3 +1206,16 @@ La prueba cubrió carga, reproducción y descarga en vistas emuladas de escritor
 Se congeló una comprobación específica de graves. Confirmó 18 notas sintéticas y no confundió ninguno de sus 18 controles de nota sostenida con un ataque nuevo. En los fragmentos canónicos confirmó tres notas cortas del bajo aislado **dos octavas por debajo de lo que indica su MIDI**. En la mezcla, la energía en la frecuencia fundamental correspondiente aumentó entre 17 y 26 dB en esos ataques. Dettato detectó las tres con la altura acústica correcta; v2.77, Basic Pitch y YourMT3+ no las detectaron con esa altura. Son comprobaciones de tres positivos, no una medida de precisión sobre la canción.
 
 En otros dos fragmentos del mismo tema, sin usar salidas de motores, el criterio conservador no confirmó notas: un fragmento aportó 21 candidatas separadas y el otro ninguna que cumpliera el requisito. No se generaliza la corrección de octava ni se sustituye el MIDI publicado. Los registros de comprobación se reprodujeron exactamente. v2.77 permanece intacta.
+
+### Reataques densos: distinguir una nota nueva de la cola y de otra octava (2026-12-03, 20:44 CET)
+
+**FAIL como comprobación general; no se integra.** Se probó si una nueva entrada de armónicos explica el audio mejor que la continuación de una nota en la misma altura. El método recibe la altura y el tiempo a comprobar: no genera notas por sí solo. Los umbrales se fijaron con 12 frases sintéticas y sus controles de ausencia, octava y semitono, antes de transferirlos a las ocho mezclas emuladas FM1-GM ya congeladas.
+
+| Comprobación | Detectó 32 ataques reales | Falsos en 32 colas sin ataque | Confundió 32 controles de otra octava |
+| --- | ---: | ---: | ---: |
+| Variación de magnitud | 18 | 6 | 21 |
+| Continuación de fase anterior | 0 | 0 | 0 |
+| Ajuste armónico de la altura propuesta | 0 | 0 | 0 |
+| Ajuste que contrasta alturas competidoras | 0 | 1 | 0 |
+
+El ajuste armónico por sí solo ya se abstuvo en todos los positivos de desarrollo; no se cuenta como mejora. Incluso sin umbral, la continuación de fase dio más evidencia al ataque que a su cola emparejada en 25/32 casos, y el ajuste que contrasta alturas en solo 6/32. Restar digitalmente la mezcla gemela sin el ataque aisló la aportación conocida: la magnitud reconoció 32/32, frente a 18/32 en mezcla. Esa resta no está disponible en una canción real y no corrige los falsos de octava. No se reajustaron umbrales tras ver el resultado. Repetición exacta del registro; sin cambios en v2.77.
