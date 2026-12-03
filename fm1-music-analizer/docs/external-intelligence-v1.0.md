@@ -735,3 +735,53 @@ el motor maestro. El contraste con etiquetas parciales no
 determina precisión y el de seis ventanas es diagnóstico,
 no otra reserva independiente. Solo se publicaron agregados
 y metodología; la v2.77 conserva su SHA-256.
+
+
+## Decimocuarto corte: reserva con piano y contrabajo grabados
+
+Se admitieron las [muestras instrumentales de la Universidad de Iowa](https://theremin.music.uiowa.edu/mis.html)
+tras comprobar el permiso de uso en la página del titular.
+Se partió de su [piano Steinway](https://theremin.music.uiowa.edu/mispiano.html)
+y [contrabajo pizzicato](https://theremin.music.uiowa.edu/MISdoublebass.html).
+Se verificaron ataque y altura en cada fuente aislada y se
+excluyeron antes de la inferencia los recortes cuya altura
+no superó la comprobación. En cada modalidad se usaron nueve
+notas fuente verificadas. No se presupone que los motores
+nunca hayan visto esas grabaciones: su solapamiento con
+entrenamiento no está auditado.
+
+Se construyeron cuatro mezclas mono de 6 s (108 eventos,
+36 de bajo y 72 de piano), con mezcla equilibrada, bajo
+atenuado, piano en registro más bajo y control sin contrabajo.
+Son composiciones de prueba hechas con grabaciones, no
+interpretaciones comerciales originales. Todos los motores
+usaron el mismo WAV de cada caso. Una regeneración produjo
+exactamente el mismo manifiesto y los doce WAV, MIDI y
+referencias. El MIDI registra **el disparo y la liberación
+aplicados a la muestra**, no el Note Off original del músico.
+El final audible se midió en la voz recortada y fundida; no
+se presupuso cuándo se soltó la tecla o terminó el pizzicato
+en la toma original.
+
+| Motor | Altura e inicio TP/FP/FN | Completa contra liberación aplicada TP/FP/FN | Completa contra final audible TP/FP/FN |
+|---|---:|---:|---:|
+| v2.77 | 76/32/32 | 68/40/40 | 67/41/41 |
+| Basic Pitch Python | 91/17/17 | 68/40/40 | 75/33/33 |
+| Dettato | 108/2/0 | 108/2/0 | 108/2/0 |
+
+**Dettato: 99,08 % de F1** en las tres métricas de esta reserva,
+con dos notas falsas y cero omitidas. En altura e inicio
+detectó 36/36 notas de contrabajo y 72/72 de piano. Sin embargo,
+etiquetó **todos los eventos como piano**: 72/38/36 por programa
+y familia GM. Ni Basic Pitch ni la v2.77 aportaron una etiqueta
+instrumental comparable. La ruta de Dettato supera el umbral
+de notas en este banco controlado, pero no la prueba de
+instrumentación, cero falsos ni generalización a mezclas
+electrónicas. No se incorpora al maestro.
+
+Los recuentos se contrastaron con mir_eval. CPU, mediana por
+cada 6 s: 36,76 s de Dettato, 4,30 s de v2.77 y 78 ms de Basic
+Pitch. RSS pico combinado: 1.805 MiB. La v2.77 usó 128 BPM
+como ajuste diagnóstico; no se infería el tempo a partir de
+etiquetas. No se publica audio, MIDI, código ni versión
+candidata; la v2.77 conserva su SHA-256.
