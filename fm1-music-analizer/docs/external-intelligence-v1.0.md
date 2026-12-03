@@ -1059,6 +1059,6 @@ Los seis WAV de 30 s de mshoxxDB y las referencias MIDI fueron exactamente los d
 | v2.77 | 158 / 708 / 880 · 16,60 % | 79 / 787 / 959 · 8,30 % |
 | Prototipo Basic Pitch WASM | 151 / 550 / 887 · 17,37 % | 15 / 686 / 1.023 · 1,73 % |
 
-Generó el CSV en 3,62–4,98 s por recorte en Chromium x86, incluida la primera carga local; pico de memoria proporcional del árbol del navegador: 391 MiB. No se observaron peticiones externas. Admite PCM16 mono o estéreo de 0,25 a 30 s a 16, 22,05, 44,1 o 48 kHz. Controles de silencio y entradas inválidas correctos; un tono sintético generó una nota adicional a 48 kHz. No identifica instrumento ni interpreta el fin estimado como MIDI Note Off. No es una medición en Android físico.
+Desde la lectura del WAV hasta las notas transcurrieron 3,62–4,98 s por recorte en Chromium x86, incluida la carga local en el primer recorte; la descarga del CSV se verificó aparte. Pico de memoria proporcional del árbol del navegador: 391 MiB. No se observaron peticiones externas. Admite PCM16 mono o estéreo de 0,25 a 30 s a 16, 22,05, 44,1 o 48 kHz. Controles de silencio y entradas inválidas correctos; un tono sintético generó una nota adicional a 48 kHz. No identifica instrumento ni interpreta el fin estimado como MIDI Note Off. No es una medición en Android físico.
 
 **Decisión:** la ruta WAV nuevo → CSV funciona sin Internet. No se integra: la mejora modesta de F1 de inicio no compensa la regresión fuerte de notas completas.
