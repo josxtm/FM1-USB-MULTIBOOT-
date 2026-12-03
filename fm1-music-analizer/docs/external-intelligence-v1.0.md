@@ -1074,3 +1074,9 @@ Se probó una columna opcional de fin audible que no sustituye el fin original n
 Las dos evaluaciones se repitieron con resultados idénticos.
 
 **Decisión:** conservar el auxiliar como prueba privada. La baja cobertura y el evento incorrecto impiden ofrecer una actualización fiable. El maestro v2.77 no cambia.
+
+## Comprobación de octava con armónicos impares
+
+Se probó una segunda comprobación que retira la energía explicada por la nota alta y busca, en dos ventanas, armónicos que solo encajan en la octava grave. En siete ataques aislados de bajo grabado, tanto la comprobación anterior como la nueva rechazaron los siete candidatos provocados una octava por encima. Ninguna rechazó los siete candidatos correctos de bajo ni los nueve de piano. Son consultas con ataques conocidos, no nuevas detecciones. El ensayo sintético mantuvo el mismo patrón que la comprobación anterior.
+
+La nueva comprobación tampoco resolvió el error del pasaje de bajo que motivó esta fase: la afinación estimada no fue estable entre ventanas y los armónicos graves no se distinguieron del entorno con suficiente margen. Se conservó la evidencia sin modificar la nota, rebajar los umbrales sobre el mismo ejemplo o tocar v2.77. Los resultados se reprodujeron en otra ejecución. No hay mejora comprobada que justifique integrar esta alternativa.
