@@ -19,3 +19,10 @@ Este paquete no incluye maestro, inventario privado, motor, datos musicales ni p
 - Si todas las puertas se cumplen y se autoriza el lanzamiento, generar nueva versión con nombre distinto y sin sobrescribir; registrar huella, evidencias y rollback verificable. El original intacto es el punto de rollback.
 
 El constructor de ensayo de `private_integrator.py` rechaza el maestro real y solo permite un componente sintético identificado. No crea una v2.78.
+
+## Traspaso de ingeniería de fase 6 — no incorporado al maestro
+
+- **BP-GLOBAL-ACT-EXPERIMENTAL:** `activation_inference.py` SHA-256 `63cc023d0ce64554d3e09b974ea95bc3ebcd7441d416009ad56de442822d2cc7`; depende de `hybrid.py`, Basic Pitch 0.4.0, librosa, NumPy y ONNX Runtime. Entrada: WAV local y ruta de modelo local con SHA-256 comprobado; salida: eventos y metadatos de ventanas. Datos de voz y música no incluidos. Las activaciones temporales se eliminan al terminar; el audio y el decodificador siguen usando memoria global.
+- **BP-REUSE:** `adapters.py` SHA-256 `2a04fbef888d25d32bc89498db06ae05ce8ac08f88886f80f20587c6f74162f2`. Una instancia carga el modelo una vez y devuelve el mismo contrato de eventos; no se garantiza seguridad de hilos.
+- **CALIBRATION-PROVENANCE-GATE:** `calibration_gate.py` SHA-256 `f79e12b5876592a0856b03a54d7074576ecd7ea5bbe1e155504521cf2ca314a4`. Comprueba hashes y versiones, devuelve solo integridad, no habilita selección y no verifica independencia científica.
+- Prueba pesada: establecer `FM1_BP_MODEL` y `FM1_BP_WAV` y ejecutar `python -m unittest discover -s fm1-music-analizer/hybrid/tests_heavy -v`; el modelo debe ser el ONNX 0.4.0 de SHA `2c3c1d144bfa61ad236e92e169c13535c880469a12a047d4e73451f2c059a0ec`. Ver instalación aislada en `RUN-ONNX.md`; compatibilidad real solo Linux x86/Python 3.12 en casos del QA. Rollback: no activar la ruta experimental y conservar la versión anterior del adaptador. No aplicar cambios al maestro sin evaluación y autorización de ChatGPT.

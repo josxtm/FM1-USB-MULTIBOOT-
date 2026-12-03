@@ -28,3 +28,8 @@
 
 - Corregida la pertenencia a bloques en la rejilla de muestras, con controles de bordes a cuatro tasas; la paridad musical sigue fallando.
 - Añadidos diagnósticos de diferencias por evento y paquete reproducible de herramientas públicas para transferencia privada, sin maestro ni parche aplicado.
+
+## Fase 6 — 2026-12-03 UTC
+
+- Prototipo opt-in de rejilla y activaciones Basic Pitch con una sola decodificación global; paridad exacta en dos WAV de prueba, sin promoción ni mejora de precisión afirmada.
+- Reutilización de instancia ONNX y comprobador de procedencia para futuras calibraciones; selección automática permanece deshabilitada.

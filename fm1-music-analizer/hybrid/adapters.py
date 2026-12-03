@@ -10,15 +10,18 @@ class BasicPitchONNX:
     def __init__(self, model_path, revision):
         self.model_path = Path(model_path)
         self.revision = revision
+        self._model = None
         if not revision or not self.model_path.is_file() or self.model_path.suffix.lower() != '.onnx':
             raise AdapterBlocked('local ONNX model and revision required')
     def transcribe(self, wav):
         if not Path(wav).is_file(): raise AdapterBlocked('WAV unavailable')
         try:
-            from basic_pitch.inference import predict
+            from basic_pitch.inference import Model, predict
         except ImportError as exc:
             raise AdapterBlocked('install Basic Pitch and ONNX runtime separately') from exc
-        _, _, notes = predict(str(wav), model_or_model_path=str(self.model_path))
+        if self._model is None:
+            self._model = Model(str(self.model_path))
+        _, _, notes = predict(str(wav), model_or_model_path=self._model)
         return [Event(int(p),float(start),float(end),'basic-pitch-python',raw_score=float(amplitude),model_family='basic-pitch',model_id='basic-pitch',model_revision=self.revision) for start,end,p,amplitude,_ in notes]
 
 class Dettato:

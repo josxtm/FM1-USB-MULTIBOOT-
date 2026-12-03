@@ -27,3 +27,7 @@ El banco FluidSynth de desarrollo y el comparador se han ejecutado; el consenso 
 ## Fase 5 — 2026-12-03 UTC
 
 Corregida propiedad de eventos en límites fraccionarios según el traspaso de Dot `91a5b6d`. La prueba de bordes sintéticos pasa, pero la comparación de audio largo sigue FAIL por discrepancias dentro y lejos de bordes. `diagnose_blocks.py` ayuda a enumerarlas; no se atribuye causa sin evidencia. El proceso por bloques permanece experimental y no se activa por defecto. Baseline seleccionable manualmente conserva Dettato o Basic Pitch; selección automática y consenso con ventaja probada permanecen BLOCKED. El paquete de transferencia privada contiene solo código público e instrucciones; no incluye maestro, inventario ni parche textual no revisado.
+
+## Fase 6 — activaciones alineadas
+
+Nueva ruta opt-in de Basic Pitch con ventanas de la rejilla original y decodificación global, descrita en QA-REPORT.md. En un audio sintético largo y uno vocal resampleado reprodujo exactamente la salida completa; conserva la precisión y limitaciones de Basic Pitch. No es streaming completo, no demuestra reducción de RAM ni se activa por defecto. El adaptador reutiliza la instancia del modelo por objeto. `calibration_gate.py` verifica integridad de procedencia solamente; no habilita selección ni certifica independencia o calibración de Dot.

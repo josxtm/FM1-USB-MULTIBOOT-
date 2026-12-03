@@ -222,5 +222,42 @@
     "duration_limit": "repeated synthetic clip with tails and gaps; no accuracy or identity measurements",
     "selection_test": "retrospective explicit Dettato baseline, no automatic decision and no improvement over Dettato",
     "master": "BLOCKED unavailable in environment"
+  },
+  "phase6": {
+    "status": "experimental_parity_not_accuracy_certification",
+    "method": "Basic Pitch 0.4.0 official preprocessing and globally aligned model windows, disk-backed activations and one upstream global decoder",
+    "development": {
+      "wav_sha256": "0b8ba5e640925f76c5be98f82b6859cbbde685080c02a61bdeee87ea8185da96",
+      "duration_s": 70.5902947845805,
+      "description": "13 repetitions of same synthetic development mix",
+      "model_sha256": "2c3c1d144bfa61ad236e92e169c13535c880469a12a047d4e73451f2c059a0ec",
+      "events_full": 569,
+      "events_global": 569,
+      "exact_ordered_pitch_onset_end_raw_score": true,
+      "onset_tp_fp_fn": [
+        312,
+        257,
+        39
+      ],
+      "complete_tp_fp_fn": [
+        22,
+        547,
+        329
+      ],
+      "reference": "351 programmed MIDI notes; MIREX offset against note-off",
+      "global_seconds_including_load": 3.8676,
+      "global_peak_rss_kib": 328780,
+      "full_previous_process_seconds": 3.2893,
+      "full_previous_process_peak_rss_kib": 323084,
+      "timing_caveat": "different processes and runs; not a controlled performance comparison"
+    },
+    "vocal_contrast": {
+      "wav_sha256": "0978bde1c130ae26a9cfcd90012f12fdaf9877bbe45cf21c5237ba7ac9b8703b",
+      "description": "Vocadito track 10, 44.1kHz; used before, not independent",
+      "events_full": 28,
+      "events_global": 28,
+      "exact_ordered_pitch_onset_end_raw_score": true
+    },
+    "limitations": "full WAV resampled in RAM and global decoder allocates memory; memmapped activations do not establish streaming, lower peak RAM, offline certification, independent holdout or musical gain"
   }
 }
