@@ -111,3 +111,24 @@ def request(directory,command,timeout=2):
             sock.connect(str(directory/"control.sock"))
             sock.send(json.dumps(command).encode())
             return json.loads(sock.recv(8192))
+
+def main():
+    import argparse
+    parser=argparse.ArgumentParser(description="FM1 LINK local control")
+    parser.add_argument("directory",type=Path)
+    parser.add_argument("action",choices=("status","start","stop","continue","bpm","panic"))
+    parser.add_argument("bpm",type=float,nargs="?")
+    args=parser.parse_args()
+    command={"action":args.action}
+    if args.action=="bpm":
+        if args.bpm is None:
+            parser.error("bpm value required")
+        command["bpm"]=args.bpm
+    elif args.bpm is not None:
+        parser.error("unexpected bpm value")
+    response=request(args.directory,command)
+    print(json.dumps(response,indent=2))
+    return 0 if response.get("ok") else 1
+
+if __name__=="__main__":
+    raise SystemExit(main())
