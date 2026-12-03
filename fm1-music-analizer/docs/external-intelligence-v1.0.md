@@ -196,3 +196,41 @@ mezclas ni de programas desconocidos. Siguiente prueba: aplicar el perfil
 a notas con interferencia independiente y con perfiles deliberadamente
 equivocados, sin recalibrar con la reserva. No se modifica la v2.77 ni se
 publican datos privados.
+
+
+## Quinto corte: interferencia y timbre declarado incorrectamente (2026-12-03 UTC)
+
+Prueba privada en FluidSynth y FM1-GM simulado. Se usaron seis programas
+que habían pasado calibración, con altura e inicio conocidos. El candidato
+repite el timbre declarado con un conjunto fijo de velocidades y verifica
+que su forma de onda explica la grabación, incluida la zona de la cola.
+No recibe el Note Off verdadero; lo usa solo la evaluación. Residuo máximo
+fijado en 0,18, normalizado en amplitud. Comparación acotada a sonido seco,
+origen conocido y condiciones del mismo motor; no identifica presets
+arbitrarios.
+
+| Primer banco (ambos motores) | Casos | Propuestas sin verificación de onda | Aceptadas / correctas con verificación |
+|---|---:|---:|---:|
+| Nota aislada | 36 | 36 | 36 / 36 |
+| Ruido débil | 36 | 36 | 36 / 36 |
+| Timbre declarado incorrecto | 36 | 29 | 0 / 0 |
+| Solape de otra altura | 36 | 32 | 0 / 0 |
+| Solape de octava | 36 | 33 | 0 / 0 |
+| Solape que entra tarde | 36 | 30 | 0 / 0 |
+
+El filtro bloqueó 124 propuestas en 144 casos fuera de su ámbito; 40 de esas
+propuestas además se equivocaban en el tiempo respecto a la referencia.
+Las restantes no se consideran válidas solo por coincidir en tiempo.
+
+En una **segunda reserva**, sin cambiar el límite, hubo 48 casos por condición:
+48/48 correctos en señal sola, 46/48 con solape débil (nivel relativo 0,12,
+dos abstenciones), 0/48 emitidos con solape de nivel 0,22 y 18/48 en eco
+de 56 ms (30 abstenciones). Ninguno de los 112 finales emitidos en esta
+segunda reserva se salió de ±50 ms. La validación no demuestra reconocer
+cualquier timbre equivocado, en particular si dos orígenes producen el mismo
+sonido, ni que pueda procesar mezclas comerciales.
+
+**Decisión:** conservar el control en laboratorio; no activar en archivos
+normales. Si el origen/calibración no son verificables, informar solo el fin
+audible y dejar Note Off sin estimar. La v2.77 no se modificó, no se publicaron
+WAV ni presets y no se probó hardware.
