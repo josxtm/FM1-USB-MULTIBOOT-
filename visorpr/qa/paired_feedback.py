@@ -1,5 +1,6 @@
 """Validate paired drag evidence, without extrapolating emulator timings to FPS."""
 from math import isfinite
+from statistics import median
 
 
 def same_rect(a, b, tol=3):
@@ -56,3 +57,32 @@ def compare_pair(closed, opened, *, tolerance=3, min_samples=10):
             'delta_p99_ms':round(b['p99_ms']-a['p99_ms'],3),
             'delta_over_budget_pp':round(100*(b['over_60hz_budget']/b['samples']-a['over_60hz_budget']/a['samples']),3),
             'physical_fps':'not_measured'}
+
+
+def compare_counterbalanced(trials, *, tolerance=3, min_samples=10):
+    """Two paired deltas in ABBA order, with a common layout and provenance.
+    Report descriptive variation, not significance or physical frame rate.
+    """
+    if len(trials) != 4 or [t.get('feedback') for t in trials] != ['closed','open','open','closed']:
+        raise ValueError('Expected four complete trials in ABBA order')
+    a,b,c,d=trials
+    kwargs={'tolerance':tolerance,'min_samples':min_samples}
+    forward=compare_pair(a,b,**kwargs)
+    reverse=compare_pair(d,c,**kwargs)
+    # Check all runs against the same reference rather than allowing pairwise drift.
+    for trial in trials[1:]:
+        for key in ('source_commit','run_id','build','viewport','node','delta','duration_ms'):
+            if trial[key] != a[key]:
+                raise ValueError(f'Counterbalanced trials differ in {key}')
+        for key in ('before','after'):
+            if trial[key].keys() != a[key].keys() or any(
+                    not same_rect(a[key][k],trial[key][k],tolerance) for k in a[key]):
+                raise ValueError(f'Counterbalanced trials differ in {key} layout')
+    metrics={}
+    for key in ('delta_p50_ms','delta_p95_ms','delta_p99_ms','delta_over_budget_pp'):
+        values=[forward[key],reverse[key]]
+        metrics[key]={'median':round(median(values),3),'min':min(values),'max':max(values)}
+    return {'status':'comparable','order':['closed','open','open','closed'],
+            'pairs':[{'order':'AB',**forward},{'order':'BA',**reverse}],
+            'metrics':metrics,'total_samples':sum(t['stats']['samples'] for t in trials),
+            'physical_fps':'not_measured','causal_effect':'not_established'}

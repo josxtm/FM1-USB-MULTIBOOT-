@@ -1,6 +1,6 @@
 import unittest
 from copy import deepcopy
-from paired_feedback import compare_pair
+from paired_feedback import compare_pair, compare_counterbalanced
 
 
 def trials():
@@ -63,3 +63,40 @@ class PairedFeedbackTest(unittest.TestCase):
         a,b=trials()
         for kwargs in ({'tolerance':-1},{'min_samples':0},{'min_samples':True}):
             with self.assertRaises(ValueError): compare_pair(a,b,**kwargs)
+
+
+class CounterbalancedFeedbackTest(unittest.TestCase):
+    def sequence(self):
+        a,b=trials()
+        c,d=deepcopy(b),deepcopy(a)
+        c['stats'].update(p50_ms=30)
+        return [a,b,c,d]
+
+    def test_two_orders_and_descriptive_range(self):
+        result=compare_counterbalanced(self.sequence())
+        self.assertEqual(result['metrics']['delta_p50_ms'],{'median':7.5,'min':5,'max':10})
+        self.assertEqual(result['total_samples'],80)
+        self.assertEqual([p['order'] for p in result['pairs']],['AB','BA'])
+        self.assertEqual(result['causal_effect'],'not_established')
+
+    def test_rejects_missing_or_unbalanced_trials(self):
+        seq=self.sequence()
+        for other in (seq[:3],seq+[seq[0]],[seq[0],seq[1],seq[3],seq[2]]):
+            with self.assertRaises(ValueError): compare_counterbalanced(other)
+
+    def test_rejects_second_pair_provenance_change(self):
+        seq=self.sequence()
+        for t in seq[2:]: t['run_id']='456'
+        with self.assertRaises(ValueError): compare_counterbalanced(seq)
+
+    def test_rejects_pairwise_valid_but_drifting_layout(self):
+        seq=self.sequence()
+        for t in seq[2:]:
+            t['before']['a']=(0,5,108,49)
+            t['after']['a']=(0,95,108,139)
+        with self.assertRaises(ValueError): compare_counterbalanced(seq)
+
+    def test_rejects_invalid_second_pair_samples(self):
+        seq=self.sequence()
+        seq[2]['stats']['samples']=1
+        with self.assertRaises(ValueError): compare_counterbalanced(seq)

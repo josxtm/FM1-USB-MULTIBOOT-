@@ -9,7 +9,7 @@ from device_smoke import APP, shell, rotate, find, tap, center, close_enough, hi
 from ui_evidence import app_nodes, matching_text, png_rows, single_png_preview, same_bounds
 from drag_geometry import safe_drag_delta
 from frame_stats import summarize_frames
-from paired_feedback import compare_pair
+from paired_feedback import compare_pair, compare_counterbalanced
 from paired_ui_geometry import graph_geometry, verify_path, reconcile_occlusion
 from scale_drag import comparable_drag
 
@@ -100,6 +100,8 @@ def exercise_feedback_pair(data):
     """
     report = {'status': 'not_comparable', 'trials': [], 'physical_fps': 'not_measured'}
     data['feedback_pair'] = report
+    repeat = {'status': 'not_comparable', 'trials': [], 'physical_fps': 'not_measured'}
+    data['feedback_counterbalanced'] = repeat
     is_open = False
 
     def snapshot(mode, label):
@@ -119,7 +121,7 @@ def exercise_feedback_pair(data):
         tap(description='Cerrar Feedback')
         is_open = False
 
-    def measure(mode, initial, plan):
+    def measure(mode, initial, plan, label):
         verify_path(initial, plan.node, plan.delta)
         if mode == 'open' and plan.node not in initial['accessible_nodes']:
             raise ValueError('Drag target is not accessible with Feedback open')
@@ -129,13 +131,13 @@ def exercise_feedback_pair(data):
         shell('input','swipe',x,y,x+dx,y+dy,850)
         time.sleep(.35)
         raw = shell('dumpsys','gfxinfo',APP,'framestats')
-        (OUT / f'pair-{mode}-frames.txt').write_text(raw+'\n')
-        observed = snapshot(mode, f'{mode}-after')
+        (OUT / f'pair-{label}-frames.txt').write_text(raw+'\n')
+        observed = snapshot(mode, f'{label}-after')
         if mode == 'open':
             # Capture timings before closing. Recheck all nodes independently,
             # including nodes unavailable to accessibility behind the panel.
             close_feedback()
-            full_after = snapshot('closed','open-after-uncovered')
+            full_after = snapshot('closed',f'{label}-after-uncovered')
             if full_after['nodes'].keys() != initial['nodes'].keys():
                 raise AssertionError('Topology changed after uncovering Feedback')
             if any(not close_enough(initial['nodes'][k], full_after['nodes'][k])
@@ -155,7 +157,9 @@ def exercise_feedback_pair(data):
             trial['occluded_before'] = initial['occluded_nodes']
             trial['occluded_after'] = after['occluded_nodes']
             trial['full_after_uncovered'] = True
-        report['trials'].append(trial)
+        repeat['trials'].append(trial)
+        if len(repeat['trials']) <= 2:
+            report['trials'].append(trial)
         if after['viewport'] != initial['viewport'] or after['panel'] != initial['panel']:
             raise ValueError('Viewport or panel moved during gesture')
         if after['nodes'].keys() != initial['nodes'].keys():
@@ -183,26 +187,48 @@ def exercise_feedback_pair(data):
         current = snapshot('closed','closed-before')
         if current != initial:
             raise ValueError('Initial layout changed after panel close')
-        closed,after = measure('closed',current,plan)
-        reverse = (-plan.delta[0],-plan.delta[1])
-        verify_path(after,plan.node,reverse)
-        x,y=center(after['nodes'][plan.node])
-        shell('input','swipe',x,y,x+reverse[0],y+reverse[1],850)
-        reset = snapshot('closed','closed-reset')
-        if reset['viewport'] != initial['viewport'] or not same_bounds(initial['nodes'],reset['nodes']):
-            raise ValueError('Reverse gesture did not restore starting layout')
-        open_feedback()
-        current = reconcile_occlusion(reset, snapshot('open','open-before'))
-        if current['panel'] != opened['panel']:
-            raise ValueError('Open trial does not match panel geometry')
-        opened_trial,_ = measure('open',current,plan)
-        report.update(compare_pair(closed,opened_trial))
+        # ABBA balances first/second position without changing the app build or
+        # gesture. Every trial starts at the same measured layout, not merely
+        # the previous trial's approximate endpoint.
+        for index, mode in enumerate(('closed','open','open','closed'), 1):
+            label = f'{index}-{mode}'
+            if current['viewport'] != initial['viewport'] or not same_bounds(initial['nodes'],current['nodes']):
+                raise ValueError('Trial did not start at the common layout')
+            observed = current
+            if mode == 'open':
+                open_feedback()
+                observed = reconcile_occlusion(current, snapshot('open',f'{label}-before'))
+                if observed['panel'] != opened['panel']:
+                    raise ValueError('Open trial does not match panel geometry')
+            else:
+                observed = snapshot('closed',f'{label}-before')
+                if observed != current:
+                    raise ValueError('Closed trial layout changed before gesture')
+            trial, after = measure(mode,observed,plan,label)
+            if index == 2:
+                report.update(compare_pair(*report['trials']))
+            if index < 4:
+                # measure(open) has closed the panel; reverse on the full graph.
+                full_after = snapshot('closed',f'{label}-reset-start')
+                if full_after['viewport'] != initial['viewport'] or not same_bounds(after['nodes'],full_after['nodes']):
+                    raise ValueError('Layout changed before restoration')
+                reverse = (-plan.delta[0],-plan.delta[1])
+                verify_path(full_after,plan.node,reverse)
+                x,y = center(full_after['nodes'][plan.node])
+                shell('input','swipe',x,y,x+reverse[0],y+reverse[1],850)
+                current = snapshot('closed',f'{label}-reset')
+                if current['viewport'] != initial['viewport'] or not same_bounds(initial['nodes'],current['nodes']):
+                    raise ValueError('Reverse gesture did not restore starting layout')
+        repeat.update(compare_counterbalanced(repeat['trials']))
     except ValueError as exc:
-        report['reason'] = str(exc)
+        if report['status'] != 'comparable':
+            report['reason'] = str(exc)
+        repeat['reason'] = str(exc)
     finally:
         if is_open:
             close_feedback()
         (OUT / 'feedback-pair.json').write_text(json.dumps(report,indent=2)+'\n')
+        (OUT / 'feedback-counterbalanced.json').write_text(json.dumps(repeat,indent=2)+'\n')
 
 
 def run():
