@@ -66,14 +66,14 @@ def down(command, ident):
     if table_exists(command):
         command('nft', 'delete', 'table', 'inet', TABLE)
 
-def up(command, ident):
+def up(command, ident, rules=RULES):
     verify_profile(command, ident)
     if active_uuid(command) is not None:
         raise RuntimeError('wlan0 is not free; no network changes made')
     if table_exists(command):
         raise RuntimeError('Firewall table already exists; inspect locally')
-    command('nft', '-c', '-f', RULES)
-    command('nft', '-f', RULES)
+    command('nft', '-c', '-f', rules)
+    command('nft', '-f', rules)
     try:
         command('nmcli', '--wait', '25', 'connection', 'up', 'uuid', ident, 'ifname', INTERFACE)
         verify_live(command, ident)
@@ -84,11 +84,12 @@ def up(command, ident):
             raise RuntimeError('AP startup failed; firewall retained, inspect locally') from exc
         raise
 
-def locked(action, command, ident, lock_path=LOCK):
+def locked(action, command, ident, lock_path=LOCK, rules=RULES):
     fd = os.open(lock_path, os.O_CREAT | os.O_RDWR | os.O_NOFOLLOW, 0o600)
     try:
         fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        {'up': up, 'down': down, 'check': verify_live}[action](command, ident)
+        if action == 'up': up(command, ident, rules)
+        else: {'down': down, 'check': verify_live}[action](command, ident)
     finally:
         os.close(fd)
 
