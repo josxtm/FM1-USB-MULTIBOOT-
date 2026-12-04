@@ -1563,3 +1563,21 @@ En la mezcla nativa, dos pasadas diagnósticas de Dettato reprodujeron exactamen
 De los 111 eventos con puntuación bruta del reparador ≥0,75, 100 acertaron Note Off con la tolerancia de nota completa y 11 no. Los 4 del otro grupo acertaron, sin volumen suficiente para comparación estadística. Los 115 eventos emitidos acertaron el ataque; faltaron 8 del banco. No hay negativos de ataque entre las emisiones para validar riesgo, y el valor bruto no está calibrado para finales ni para música de otros productores. Brier, ECE y probabilidades de selección no se publican de este contraste. `confidence:null`. Resumen repetido byte por byte `b8c830a7bf6fe3d955081547e09482e17b5344ef336b642ab746f9c9face4a98`. Ninguna modificación a los modelos o la selección.
 
 Consolidación reproducida de los controles y puntajes de esta fase: `466cdb4ba4d5869f94df472cf34656159255e2bcbff70050ac5ce1d74225152e`.
+
+## Auditoría 012: grabaciones de un sintetizador analógico, nivel y admisión de ataques
+
+**SE1-ANALOG-LEVEL-67 · PASS diagnóstico; evaluación de ataques y selección BLOCKED.** Nueva cadena externa a Vibez y a los bancos anteriores: [WaivOps/Patchbanks SYN-SE1 v1.0, Zenodo 13993751, CC BY 4.0](https://zenodo.org/records/13993751), grabaciones de un Studio Electronics SE1 analógico. Se comprobaron los MD5 del distribuidor para audio y referencia. Son one-shots estéreo a 44,1 kHz, no canciones, y sus etiquetas son teclas, no marcas de ataque ni Note Off. Se preseleccionaron los presets 01/06/11/16/21/26/31/36 y las teclas C2/G2/C3/G3. Quedaron 28 tomas sin sustituir las cuatro combinaciones ausentes. No se confirma independencia respecto al entrenamiento ni diversidad de productores dentro de este banco.
+
+**Referencia antes de inferir.** En 5/28 se corroboró la tecla publicada por pico espectral y periodicidad en ambos canales dentro de ±0,5 semitono; el resto se deja sin corroborar, no se reetiqueta. Las 28 ya cruzaban el umbral desde el primer cuadro de 10 ms y no acreditan el margen de silencio previo: **0 ataques puntuables**. Una toma mantuvo energía cerca del borde final; ninguna aportó prueba de continuidad tonal al borde según el test de fase periódica. Eso no convierte la duración del archivo, ni el cero añadido alrededor, en Note Off. Sin marcas originales no se puntúa final de nota.
+
+**Intervención de una variable.** A los mismos WAV se les añadieron 0,5 s de ceros a cada lado para contexto de decodificación, fuera de la evaluación acústica. Se comparó ganancia 1 con ¼ exacto (−12,04 dB); al invertirla se recuperó cada muestra. En las tomas originales sin ceros añadidos, mediana pico −4,43 dBFS, RMS −18,16 dBFS y factor de cresta 13,99 dB. La intervención cambia pico y RMS juntos, no el factor de cresta: no los separa como causas.
+
+| Basic Pitch 0.4.0 ONNX | Ganancia 1 | Ganancia ¼ |
+|---|---:|---:|
+| Salidas tonales totales | 44 | 46 |
+| Tomas con al menos una salida en la tecla declarada | 25/28 | 25/28, mismas identidades de toma |
+| Tomas con altura corroborada en que recuperó esa altura | 5/5 | 5/5 |
+| Salida idéntica (altura, inicio y fin) a la versión a nivel 1 | 28/28 | 6/28 |
+| Movimientos del proponente congelado, sin ataque que los valide | 3 | 2 |
+
+Conservar la tecla y conservar la transcripción son hechos distintos. Los cinco movimientos entre ambas pasadas se registran como propuestas experimentales, **no** correcciones constatadas; este banco exige abstenerse de puntuar o aprobar sus cambios de ataque. Sin TP/FP de ataques, Brier, ECE ni confianza de selección. Dettato y v2.77 **SKIPPED** en este corte; la temperatura, mezcla y procesado dinámico no se compararon. No deducir normalización universal. Manifiesto `03ca30c2fe1e6e67631bbb57e9082d95dd5224c2f32464374171bc07c67ab0eb`; doble inferencia idéntica `d8ed587f5fd95b17fb17d89b957e9745e8c5e9cd4b5afa2ba8d815cf2ba146b4`. Sin WAV, etiquetas ni pesos redistribuidos.
