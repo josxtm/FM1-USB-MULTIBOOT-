@@ -419,3 +419,7 @@ Controles propios a 16 kHz, 2 s: `g(p,a,b)=(0,13*sin(2*pi*f*t)+0,06*sin(4*pi*f*t
 ## RESTORE-RAW-END-SPATIAL-118: abstenerse ante ambigüedad de paneo
 
 [Vectores, parámetros, métricas y SHA](RESTORE-RAW-END-SPATIAL-118.md). Declinar el uso de la posición estéreo como identificación de una nota o respaldo suficiente de su final. Con un mismo PCM y distintas interpretaciones de fuente/automatización, el resultado contabiliza tres falsas restauraciones con la regla congelada. Reservar la evidencia espacial para diagnosticar conflictos y no modificar resultados stock en mezcla desconocida. `confidence:null/BLOCKED_FOR_SELECTION`.
+
+## LB302-CAUSAL-GATE-121: identidad del comando frente al fin operacional
+
+[Contrato de prueba](LB302-CAUSAL-GATE-121.md) y [resultados](XCALIBUR-LB302-ISOLATED-120.md). En contexto conocido, un cambio de gate deja evidencia acústica cercana al comando y una cola posterior separada; no confundir ambos. Requisito de QA para correctores: mantener tiempo/identidad de ataque, final de comando solo con procedencia verificable, final operacional de audio con criterio declarado y pruebas de no regresión por separado. Sin observabilidad de comando en mezcla desconocida, abstenerse de actualizarlo. No habilita un corrector acústico ni ranking de motor universal.
