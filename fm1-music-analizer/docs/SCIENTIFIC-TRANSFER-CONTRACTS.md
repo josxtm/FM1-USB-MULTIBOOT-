@@ -383,3 +383,19 @@ Controles propios a 16 kHz, 2 s: `g(p,a,b)=(0,13*sin(2*pi*f*t)+0,06*sin(4*pi*f*t
 ## NEON-RESAMPLE-REPLAY-107: reproducibilidad y control de evaluación
 
 [Informe](NEON-RESAMPLE-REPLAY-107.md) · [manifiesto](NEON-RESAMPLE-REPLAY-107.json). Fijar receta de conversión a mono y resampler/configuración y, cuando se pretenda paridad exacta, comparar hash del PCM que llega al modelo (aquí 682839 f32 a 22050 Hz, dos SHA distintos). No imputar una diferencia a pesos, lotes o mejor transcripción si una ablación de preprocesado reconcilia ambas ramas. Para evaluar, validar todos los eventos con muestras/fs del WAV antes de excluir percusión; cotejar recuento declarado y, para híbrido, ligarlo al baseline reproducido sin cambios. Mantener el PCM y RIFF como hashes distintos; los controles negativos del informe demuestran que un marcador y CRC no atestiguan cada fila. **PASS** referencias congeladas y repetición; **FAIL** tres controles de entrada; **BLOCKED** cambio automático de preprocesado o selección.
+
+## DETTATO-DISTINCT-HARMONIC-108: vincular filas sin inventar fusiones
+
+[Contrato y controles](DETTATO-DISTINCT-HARMONIC-108.md). A falta de traza de salida por ID, se puede contrastar la cuadrícula de inicio/razón de duración con los tiempos efectivos y las ventanas originales. Solo declarar un enlace único, de misma altura, con tolerancias acotadas. En Neon se obtienen 115 aristas para 115 conservadas. Diferenciar 7 finales editados de 4 bajas por puntuación, ninguna inserción ni veto. Conservar soporte físico (2 RAW fuera del WAV no se exportan). El contrafactual selecciona identidades usando la referencia **solo después de inferir** y no se autoriza como propuesta. **FAIL** activación del ascenso armónico y del veto de copia directo sobre efectos desconocidos; ambos son controles de QA.
+
+## CODEX-MIDI-ROUNDTRIP-109: exportación y reincorporación por identidad
+
+[Vectores y auditoría](CODEX-MIDI-ROUNDTRIP-109.md). **PASS** intervalos sub-tick: conservar evidencia original, comprobar `end_tick > start_tick` y fin ≤último tick físico; abstención con motivo y sin descartar el archivo. Revisar además solape por altura y pista/canal de reproducción: que existan dos mensajes Note Off no implica reimportación fiel de dos duraciones. **FAIL existente** en solapes del mismo grupo; no inventar instrumento ni pistas. No modifica `confidence:null/BLOCKED_FOR_SELECTION`.
+
+## CODEX-STAGE-PARITY-110: igualdad en dos lados del filtro físico
+
+[Auditoría y controles](CODEX-STAGE-PARITY-110.md). Para comparar un observador con el ZIP stock, comprobar misma revisión, WAV y manifiesto, y reproducir exactamente el filtro por muestras/frecuencia. Exigir tanto igualdad del orden y terna de los elegibles como de rechazos (índice, bruto sin alterar y motivo). El control adicional preserva 123 eventos válidos y un rechazo en el lado correcto, y denuncia el índice incorrecto: no ignorar las cuarentenas. Para validar una entrega, cotejar columnas musicales/procedencia de CSV y hacer lectura estructural de MIDI con su recuento y estados, no inferirlo del chequeo de JSON. No se resuelve por ello el solape MIDI. **PHASE** equivalente en el corpus congelado completo, no activado ni aprobado para audio electrónico general. `confidence:null/BLOCKED_FOR_SELECTION`.
+
+## CODEX-REVIEW-TECTONIC-111: procedencia del render y geometría de propuestas
+
+[Validación independiente](CODEX-REVIEW-TECTONIC-111.md). Vincular SHA del ZIP con el WAV **y** PCM/WAV esperado en manifiesto independiente para declarar reproducción exacta; checksum del proyecto y la referencia no certifican muestras. Para altas y divisiones, verificar duplicados y solape por identidad/voz además de conflictos de ID objetivo. Un split que conserva dos copias de la misma nota no recupera una voz. Ninguna aplicación ni confianza automática.

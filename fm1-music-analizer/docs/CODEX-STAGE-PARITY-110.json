@@ -1,0 +1,532 @@
+{
+  "confidence": null,
+  "cut": 110,
+  "dettato": {
+    "artificial_support_alignment": {
+      "existing_comparator_with_exact_quarantine": {
+        "exact_equal": false,
+        "note": "exact values and ordering; no rounding",
+        "observed_count": 124,
+        "status": "FAIL",
+        "stock_count": 123
+      },
+      "incorrect_quarantine_index_rejected": true,
+      "quarantine_count": 1,
+      "separate_support_and_quarantine_parity": true,
+      "stock_without_quarantine": true
+    },
+    "real_replay": {
+      "elapsed": 161.81067514300003,
+      "group_links": "reconstructed and verified against stock",
+      "grouped": 115,
+      "lineage_exact": true,
+      "n_lineages": 115,
+      "neon_onset_final_delta_ms": [
+        264.30738,
+        245.488384,
+        265.781282,
+        272.299403,
+        232.45825,
+        204.861139,
+        217.362307
+      ],
+      "outside": {
+        "grouped": 0,
+        "raw": 2,
+        "repair": 0
+      },
+      "ratio": 1.0,
+      "raw": 121,
+      "repair": 115,
+      "repair_links": "reconstructed and verified against stock",
+      "rss_MiB": 1732.07421875,
+      "scope_matches": {
+        "grouped": true,
+        "raw": true,
+        "repair": true
+      },
+      "silence": {
+        "frames": 16000,
+        "group_links": "reconstructed and verified against stock",
+        "grouped": 0,
+        "raw": 0,
+        "repair": 0,
+        "same_empty_stock": true,
+        "sample_rate": 16000,
+        "stage_trace_status": "reconstructed and verified against stock"
+      },
+      "status": "PASS",
+      "stock_comparison": {
+        "exact_equal": true,
+        "note": "exact values and ordering; no rounding",
+        "observed_count": 123,
+        "status": "PASS",
+        "stock_count": 123
+      }
+    },
+    "status": "PASS same stock on tested Neon; FAIL stock comparator when authentic postgate quarantine is present"
+  },
+  "evaluator": {
+    "controls": {
+      "changed_csv_role_engine": "accepted",
+      "empty_midi": "accepted",
+      "event_outside_support": "event outside physical audio support",
+      "hybrid_csv_mismatch": "hybrid baseline mismatch: events.csv",
+      "percussion_outside_support": "event outside physical audio support",
+      "wrong_count": "event count mismatch"
+    },
+    "independent_sidecar_check": {
+      "bp": "PASS",
+      "changed_csv_role_engine": "CSV musical/provenance column inconsistent with JSON",
+      "det_local": "PASS",
+      "empty_midi": "no decodable MIDI header/tracks",
+      "hybrid-new": "PASS"
+    },
+    "normal": {
+      "bp": {
+        "all_emissions_metrics": {
+          "complete": {
+            "f1": 0.22471910112359547,
+            "fn": 93,
+            "fp": 114,
+            "precision": 0.20833333333333334,
+            "recall": 0.24390243902439024,
+            "tp": 30
+          },
+          "onset": {
+            "f1": 0.6591760299625469,
+            "fn": 35,
+            "fp": 56,
+            "precision": 0.6111111111111112,
+            "recall": 0.7154471544715447,
+            "tp": 88
+          }
+        },
+        "dataset": "Neon Skyline synthetic demo, diagnostic; drums not assigned",
+        "engine": "basic-pitch",
+        "excluded_percussion_events": 0,
+        "inference_completion": "not independently attested by archive",
+        "metrics": {
+          "complete": {
+            "f1": 0.22471910112359547,
+            "fn": 93,
+            "fp": 114,
+            "precision": 0.20833333333333334,
+            "recall": 0.24390243902439024,
+            "tp": 30
+          },
+          "onset": {
+            "f1": 0.6591760299625469,
+            "fn": 35,
+            "fp": 56,
+            "precision": 0.6111111111111112,
+            "recall": 0.7154471544715447,
+            "tp": 88
+          }
+        },
+        "model_sha256": "2c3c1d144bfa61ad236e92e169c13535c880469a12a047d4e73451f2c059a0ec",
+        "pcm_sha256": "88f3271a590de0bd18673e361df8f9fa0dd5a8aa312fee5faf5d8fb040464e6a",
+        "reference_type": "project command gates, not audible ends",
+        "rejected_temporal_events": 0,
+        "tonal_events": 144,
+        "total_events": 144,
+        "wav_sha256": "4dfc27d04fa2556a7dec29ac2bd3fa635b3efa9b0bcaffcb1bd66cf4f3b40bf7"
+      },
+      "det_local": {
+        "all_emissions_metrics": {
+          "complete": {
+            "f1": 0.845528455284553,
+            "fn": 19,
+            "fp": 19,
+            "precision": 0.8455284552845529,
+            "recall": 0.8455284552845529,
+            "tp": 104
+          },
+          "onset": {
+            "f1": 0.9349593495934959,
+            "fn": 8,
+            "fp": 8,
+            "precision": 0.9349593495934959,
+            "recall": 0.9349593495934959,
+            "tp": 115
+          }
+        },
+        "dataset": "Neon Skyline synthetic demo, diagnostic; drums not assigned",
+        "engine": "dettato",
+        "excluded_percussion_events": 8,
+        "inference_completion": "not independently attested by archive",
+        "metrics": {
+          "complete": {
+            "f1": 0.8739495798319328,
+            "fn": 19,
+            "fp": 11,
+            "precision": 0.9043478260869565,
+            "recall": 0.8455284552845529,
+            "tp": 104
+          },
+          "onset": {
+            "f1": 0.9663865546218486,
+            "fn": 8,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 0.9349593495934959,
+            "tp": 115
+          }
+        },
+        "model_sha256": "0aaffa4a736ec77bd4085903f7fa08aad3db5b5109b84266623bcee888fd9e52",
+        "pcm_sha256": "88f3271a590de0bd18673e361df8f9fa0dd5a8aa312fee5faf5d8fb040464e6a",
+        "reference_type": "project command gates, not audible ends",
+        "rejected_temporal_events": 0,
+        "tonal_events": 115,
+        "total_events": 123,
+        "wav_sha256": "4dfc27d04fa2556a7dec29ac2bd3fa635b3efa9b0bcaffcb1bd66cf4f3b40bf7"
+      },
+      "hybrid-new": {
+        "all_emissions_metrics": {
+          "complete": {
+            "f1": 0.22471910112359547,
+            "fn": 93,
+            "fp": 114,
+            "precision": 0.20833333333333334,
+            "recall": 0.24390243902439024,
+            "tp": 30
+          },
+          "onset": {
+            "f1": 0.6591760299625469,
+            "fn": 35,
+            "fp": 56,
+            "precision": 0.6111111111111112,
+            "recall": 0.7154471544715447,
+            "tp": 88
+          }
+        },
+        "dataset": "Neon Skyline synthetic demo, diagnostic; drums not assigned",
+        "engine": "hybrid-reference-preserved",
+        "excluded_percussion_events": 0,
+        "inference_completion": "not independently attested by archive",
+        "metrics": {
+          "complete": {
+            "f1": 0.22471910112359547,
+            "fn": 93,
+            "fp": 114,
+            "precision": 0.20833333333333334,
+            "recall": 0.24390243902439024,
+            "tp": 30
+          },
+          "onset": {
+            "f1": 0.6591760299625469,
+            "fn": 35,
+            "fp": 56,
+            "precision": 0.6111111111111112,
+            "recall": 0.7154471544715447,
+            "tp": 88
+          }
+        },
+        "model_sha256": "2c3c1d144bfa61ad236e92e169c13535c880469a12a047d4e73451f2c059a0ec",
+        "pcm_sha256": "88f3271a590de0bd18673e361df8f9fa0dd5a8aa312fee5faf5d8fb040464e6a",
+        "reference_type": "project command gates, not audible ends",
+        "rejected_temporal_events": 0,
+        "tonal_events": 144,
+        "total_events": 144,
+        "wav_sha256": "4dfc27d04fa2556a7dec29ac2bd3fa635b3efa9b0bcaffcb1bd66cf4f3b40bf7"
+      }
+    }
+  },
+  "execution_hashes": {
+    "corpus/phase_live110.py": "164208934a709e272db02ac674d3df452c4c93874bc358c0d422e91125d43a4c",
+    "corpus/phi-hold79-exact110.json": "ca767da5b5036d57ddb38ff7ba0331c3f8c4071d6ca99e27f4a8e1b451b77784",
+    "det-live-summary.json": "48c9afe552457c28fd7704011a30839772c6f3499d1132310d2befb0690ecbbb",
+    "exact-tests.log": "a8a0c59ffd6de1f56003f574108310c66ac0c300e60589dec8623ab3477e845e",
+    "observe_live.py": "87b40e556bb18ea80b0dc101da216a35fff841943f9ba02120193983bed64b36",
+    "observer-test.log": "f8f19f7d99f82852f3e3e0240306c50545bdcfd8f7daa0c58d2e9832fdbd416d",
+    "phase-gain-result.json": "524c61fa0d98e03b075d7f583eb3d3daf5fd39f01406e24daf52c8e89c557d69",
+    "preprocess-result.json": "0eb4e3efe5e1743117f9d4bd3689eab0b8d2925430f36f99947917f939cfb174",
+    "qa_preprocess.py": "29c27a81c8f3027f5b780ab3acf08fb35e170da7408f9d75ebb1360de3e34cae",
+    "qa_structural.py": "58ac8b2e1df3774bc5901063c16519857ae6246f0310132216d52512185a621d",
+    "sidecar-result.json": "7233722294923e9ee79ad3e501dc387827359e3456ee98dfb5a03f15295c3414",
+    "sidecar_consistency.py": "1c477940ceb966871f50c80b6184c89ae9244129fb3887d571c93b9b9cf9ec7e",
+    "structural-result.json": "d52f9fee270bbcc3d1a4e6266b9d673cbc0d3cbbf10fd6f4446551aacc63136c",
+    "support-parity-result.json": "9e2e45b5c54ed4bbc7954109937db1586b33720b6a2bbc24cd2e038286441dc6",
+    "support_parity.py": "7c97979081818c46ff1c6973ce17defa9bade18b38cb878c93e8c43f2b19dd80"
+  },
+  "implementation_sources": {
+    "adapters": "975c967d018096a8a104f68cf10288bada00442430f8d91d83cd2926d318a9d3",
+    "dettato_observer": "7a59fe0d197f59eab6d6f2efb32f47f801719a177226ff906f80fc22755f3d01",
+    "evaluate_neon": "85cbb9650590f39c0379d4a62ce34ef44dccea7b9b25fbcddd3bab03580d3053",
+    "midi_export": "60bfdac1b7c3d89f100817670fa080bb4ce5f622493ff3eb8097706f2f1421ab",
+    "phase_coh_release": "246b0c0646f398ad9bd4fa5bf0e0edbafbb1b866b8690051529a027357ee00c8",
+    "pipeline": "6019b22f5ae50b17339d0f2aa5509508cb7b2e0e0e9c2c814d6f03bab5ea1a31",
+    "resample_audit": "af71ca0d47c467aeefa34ed83643450118fb7cc3b34380a0deafe77493007da6",
+    "run_dettato_observer": "dd2854b198de9a4870b531c68dbf4a7eeeb4bb051e5569cee5f6cce4a5691f68"
+  },
+  "phase": {
+    "baseline_and_deltas": {
+      "bp": {
+        "after": [
+          221,
+          199,
+          176
+        ],
+        "before": [
+          221,
+          199,
+          176
+        ],
+        "gained": 0,
+        "lost": 0
+      },
+      "det": {
+        "after": [
+          287,
+          100,
+          110
+        ],
+        "before": [
+          285,
+          102,
+          112
+        ],
+        "gained": 2,
+        "lost": 0
+      },
+      "v277": {
+        "after": [
+          160,
+          559,
+          237
+        ],
+        "before": [
+          159,
+          560,
+          238
+        ],
+        "gained": 1,
+        "lost": 0
+      }
+    },
+    "changed": 3,
+    "notes": 1526,
+    "rows": 12,
+    "stable_gain_cases": 11,
+    "state": "PASS exact parity within frozen scope; not active",
+    "wav_hashes": {
+      "01": "f7d5bd85dfaf4e5262599cc5b07ff40ced6516690698021f16e1ce23a80d791d",
+      "04": "a5985aea3379e4a0fbe8cb7126c96e0f88517367823e3f6eaed84a7db438af2b",
+      "07": "db1585f1b4d6c2328d86df3d846bb9cbce01f8717cfd3a8cda17ff10ee84f884",
+      "10": "d862abfa41f94a8875de82eea3fc7b65194fdc3c87e99b15975a796de2310c0f"
+    },
+    "way": "replay same emissions (no new transcription)"
+  },
+  "preprocessing": {
+    "cases": {
+      "neon48": {
+        "exact_stock_events": true,
+        "input_sha_unchanged": true,
+        "loader_restored": true,
+        "metadata": {
+          "configured_resampler": "soxr_hq",
+          "decoder": "basic-pitch Python 0.4.0",
+          "decoder_source_sha256": "85c55fb1f09b39179d388fba65c7becb9bf9f86276495405e067a566ca3dc248",
+          "dtype": "float32 little-endian",
+          "librosa_version": "0.10.2.post1",
+          "loader": "librosa.load",
+          "loader_source_sha256": "869577208c1a85ea751459084f6127f0960aa2c5e41042b005c9903b9742b269",
+          "model_pcm_samples": 682839,
+          "model_pcm_sha256": "15d89d7bd0066df82690b128ad2c6dae9a7d7afe424455504a472b3df4632cc6",
+          "model_revision": "2c3c1d144bfa61ad236e92e169c13535c880469a12a047d4e73451f2c059a0ec",
+          "model_sha256": "2c3c1d144bfa61ad236e92e169c13535c880469a12a047d4e73451f2c059a0ec",
+          "mono": "librosa arithmetic channel mean",
+          "onnxruntime_version": "1.20.1",
+          "resampler": "soxr_hq",
+          "resampling_applied": true,
+          "soundfile_version": "0.13.1",
+          "source_channels": 2,
+          "source_frames": 1486451,
+          "source_rate": 48000,
+          "soxr_version": "0.5.0.post1",
+          "target_rate": 22050
+        },
+        "model_input_hash": "15d89d7bd0066df82690b128ad2c6dae9a7d7afe424455504a472b3df4632cc6",
+        "notes": 144
+      },
+      "neon_poly_22": {
+        "exact_stock_events": true,
+        "input_sha_unchanged": true,
+        "loader_restored": true,
+        "metadata": {
+          "configured_resampler": "soxr_hq",
+          "decoder": "basic-pitch Python 0.4.0",
+          "decoder_source_sha256": "85c55fb1f09b39179d388fba65c7becb9bf9f86276495405e067a566ca3dc248",
+          "dtype": "float32 little-endian",
+          "librosa_version": "0.10.2.post1",
+          "loader": "librosa.load",
+          "loader_source_sha256": "869577208c1a85ea751459084f6127f0960aa2c5e41042b005c9903b9742b269",
+          "model_pcm_samples": 682839,
+          "model_pcm_sha256": "6d98d57ae2b8d7dd11d14c276286133abcf88f56d38156754ffbe195fa026351",
+          "model_revision": "2c3c1d144bfa61ad236e92e169c13535c880469a12a047d4e73451f2c059a0ec",
+          "model_sha256": "2c3c1d144bfa61ad236e92e169c13535c880469a12a047d4e73451f2c059a0ec",
+          "mono": "librosa arithmetic channel mean",
+          "onnxruntime_version": "1.20.1",
+          "resampler": "none (input already at target rate)",
+          "resampling_applied": false,
+          "soundfile_version": "0.13.1",
+          "source_channels": 1,
+          "source_frames": 682839,
+          "source_rate": 22050,
+          "soxr_version": "0.5.0.post1",
+          "target_rate": 22050
+        },
+        "model_input_hash": "6d98d57ae2b8d7dd11d14c276286133abcf88f56d38156754ffbe195fa026351",
+        "notes": 146
+      },
+      "thomasso_kick_mix_44": {
+        "exact_stock_events": true,
+        "input_sha_unchanged": true,
+        "loader_restored": true,
+        "metadata": {
+          "configured_resampler": "soxr_hq",
+          "decoder": "basic-pitch Python 0.4.0",
+          "decoder_source_sha256": "85c55fb1f09b39179d388fba65c7becb9bf9f86276495405e067a566ca3dc248",
+          "dtype": "float32 little-endian",
+          "librosa_version": "0.10.2.post1",
+          "loader": "librosa.load",
+          "loader_source_sha256": "869577208c1a85ea751459084f6127f0960aa2c5e41042b005c9903b9742b269",
+          "model_pcm_samples": 463523,
+          "model_pcm_sha256": "91e535c4285b6e97ec7a357e07b677d5c6a864a38b2be141538cdd54b51a4055",
+          "model_revision": "2c3c1d144bfa61ad236e92e169c13535c880469a12a047d4e73451f2c059a0ec",
+          "model_sha256": "2c3c1d144bfa61ad236e92e169c13535c880469a12a047d4e73451f2c059a0ec",
+          "mono": "librosa arithmetic channel mean",
+          "onnxruntime_version": "1.20.1",
+          "resampler": "soxr_hq",
+          "resampling_applied": true,
+          "soundfile_version": "0.13.1",
+          "source_channels": 2,
+          "source_frames": 927045,
+          "source_rate": 44100,
+          "soxr_version": "0.5.0.post1",
+          "target_rate": 22050
+        },
+        "model_input_hash": "91e535c4285b6e97ec7a357e07b677d5c6a864a38b2be141538cdd54b51a4055",
+        "notes": 66
+      },
+      "thomasso_solo_44": {
+        "exact_stock_events": true,
+        "input_sha_unchanged": true,
+        "loader_restored": true,
+        "metadata": {
+          "configured_resampler": "soxr_hq",
+          "decoder": "basic-pitch Python 0.4.0",
+          "decoder_source_sha256": "85c55fb1f09b39179d388fba65c7becb9bf9f86276495405e067a566ca3dc248",
+          "dtype": "float32 little-endian",
+          "librosa_version": "0.10.2.post1",
+          "loader": "librosa.load",
+          "loader_source_sha256": "869577208c1a85ea751459084f6127f0960aa2c5e41042b005c9903b9742b269",
+          "model_pcm_samples": 463523,
+          "model_pcm_sha256": "1873615feeaf99a4ff73fd8081d6235b6755e065d4d53856424de93e097abc87",
+          "model_revision": "2c3c1d144bfa61ad236e92e169c13535c880469a12a047d4e73451f2c059a0ec",
+          "model_sha256": "2c3c1d144bfa61ad236e92e169c13535c880469a12a047d4e73451f2c059a0ec",
+          "mono": "librosa arithmetic channel mean",
+          "onnxruntime_version": "1.20.1",
+          "resampler": "soxr_hq",
+          "resampling_applied": true,
+          "soundfile_version": "0.13.1",
+          "source_channels": 2,
+          "source_frames": 927045,
+          "source_rate": 44100,
+          "soxr_version": "0.5.0.post1",
+          "target_rate": 22050
+        },
+        "model_input_hash": "1873615feeaf99a4ff73fd8081d6235b6755e065d4d53856424de93e097abc87",
+        "notes": 66
+      }
+    },
+    "poly_recipe": {
+      "library": "scipy.signal.resample_poly",
+      "model_pcm_sha256": "6d98d57ae2b8d7dd11d14c276286133abcf88f56d38156754ffbe195fa026351",
+      "mono": "arithmetic mean float32",
+      "numpy_version": "2.2.6",
+      "output_frames": 682839,
+      "output_wav_sha256": "ee510320b8bf62637be987f54d56c87cf49d8259aeb1be755b2921cb341afccd",
+      "parameters": {
+        "cval": null,
+        "down": 320,
+        "padtype": "constant",
+        "up": 147,
+        "window": [
+          "kaiser",
+          5.0
+        ]
+      },
+      "scipy_version": "1.17.0",
+      "soundfile_version": "0.13.1",
+      "source_channels": 2,
+      "source_frames": 1486451,
+      "source_rate": 48000,
+      "source_wav_sha256": "4dfc27d04fa2556a7dec29ac2bd3fa635b3efa9b0bcaffcb1bd66cf4f3b40bf7",
+      "status": "diagnostic_not_default",
+      "target_rate": 22050
+    }
+  },
+  "project": "FM1 MUSIC ANALIZER",
+  "review": {
+    "codeload": "f311a48783abc709044ac2aec36aeb3acb6e52e4bed651d6bbfc9248f1580520",
+    "commit": "9de9b2101c30757aa8a1c43b6eb522ba2f7f53e0",
+    "local_lightweight": 77,
+    "opt_in_dettato_contract": 1,
+    "run_id": 47416449723
+  },
+  "riff": {
+    "rejected": {
+      "data_half_frame": "incomplete RIFF chunk header",
+      "data_size_mismatch": "chunk or padding exceeds RIFF container",
+      "nonfinite0": "truncated or nonfinite float WAV",
+      "nonfinite1": "truncated or nonfinite float WAV",
+      "nonfinite2": "truncated or nonfinite float WAV",
+      "truncated_riff": "truncated RIFF container"
+    },
+    "valid": {
+      "1X": {
+        "channels": 2,
+        "frames": 149754,
+        "sample_rate": 44100
+      },
+      "D1": {
+        "channels": 2,
+        "frames": 153344,
+        "sample_rate": 44100
+      },
+      "ext32": {
+        "channels": 2,
+        "frames": 41373,
+        "sample_rate": 44100
+      },
+      "ext64": {
+        "channels": 2,
+        "frames": 41373,
+        "sample_rate": 44100
+      },
+      "float32": {
+        "channels": 2,
+        "frames": 41373,
+        "sample_rate": 44100
+      },
+      "float64": {
+        "channels": 2,
+        "frames": 41373,
+        "sample_rate": 44100
+      },
+      "int16": {
+        "channels": 2,
+        "frames": 41373,
+        "sample_rate": 44100
+      },
+      "peak": {
+        "channels": 2,
+        "frames": 41373,
+        "sample_rate": 44100
+      }
+    }
+  },
+  "selection": "BLOCKED_FOR_SELECTION",
+  "stage": 13
+}
