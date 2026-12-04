@@ -656,5 +656,53 @@
     "inserted": 0,
     "group_dedup": 0,
     "selection": "BLOCKED_FOR_SELECTION"
+  },
+  "phase13_tectonic_local": {
+    "status": "CONDITIONAL_DIAGNOSTIC_PARTIAL_REFERENCE",
+    "wav_sha256": "8ea4c2b4aefef6e93f1455e6e050ebd6ae19f80fd497e9789ea0295bdb04b031",
+    "reference_sha256": "84c2c7a60ed73e096b4d1545a1f16e2b2e6a0f2834264a4a81f9acc957b76386",
+    "reference_total": 190,
+    "reference_scored": 174,
+    "scope": "three tonal command tracks, percussion not globally annotated; MIDI gates not acoustic ends",
+    "basic_pitch": {
+      "onset": {
+        "tp": 143,
+        "fp": 19,
+        "fn": 31
+      },
+      "complete": {
+        "tp": 104,
+        "fp": 58,
+        "fn": 70
+      },
+      "wall_s": 2.7264,
+      "cpu_s": 3.7592,
+      "max_rss_kib": 295928
+    },
+    "dettato": {
+      "onset": {
+        "tp": 144,
+        "fp": 17,
+        "fn": 30
+      },
+      "complete": {
+        "tp": 144,
+        "fp": 17,
+        "fn": 30
+      },
+      "rejected_temporal_events": 2,
+      "percussion_labeled_excluded": 1,
+      "wall_s": 74.6257,
+      "cpu_s": 130.0425,
+      "max_rss_kib": 1610532
+    },
+    "hybrid": {
+      "baseline": "basic-pitch",
+      "accepted": 0,
+      "abstentions": 224,
+      "output": "baseline unchanged"
+    },
+    "render_limitations": "18 expected empty sample warnings; missing Carla/lsmod warnings, project has no Carla tags; impact not independently excluded",
+    "selection": "BLOCKED_FOR_SELECTION"
   }
 }

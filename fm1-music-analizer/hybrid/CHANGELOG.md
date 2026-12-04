@@ -93,3 +93,5 @@
 - Add an isolated Dettato RAW/REPAIR/GROUPED observer with source pins, exact stock comparison and verified stage identity links; reproduce the Neon stage loss/recovery matrix.
 
 - Add a diagnostic-only review contract for separately recorded recovery, end restoration and split proposals with provenance and conflict abstention; never modify baseline automatically.
+
+- Add a scoped frozen-reference Tectonic evaluator and record local Basic Pitch, Dettato and abstaining hybrid results with rendering and partial-reference limitations.

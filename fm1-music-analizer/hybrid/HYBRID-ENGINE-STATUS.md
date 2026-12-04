@@ -121,3 +121,7 @@ PASS: opt-in, source-hash-pinned observer and exact stock comparison on Neon (12
 ### 2026-12-04 UTC — Phase 13 proposal review contract
 
 PASS synthetic: isolated proposal records with provenance linkage, physical support and conflict abstention; baseline stays unchanged and automatic application remains disabled. No recovery rule, confidence or independent accuracy gain is asserted. 79 lightweight tests PASS. Future handoffs need source verification, per-identity regression and independent reserve before any approval.
+
+### 2026-12-04 UTC — Phase 13 Tectonic conditional comparison
+
+Local frozen LMMS Tectonic render and exact 190-command reference SHA; 174 selected before inference. Scoped onset/full TP/FP/FN: BP 143/19/31 and 104/58/70; Dettato 144/17/30 and 144/17/30; hybrid retains BP (0 proposals, 224 abstentions). Two Dettato events quarantined for out-of-WAV ends. This is partial tonal reference, not global FP precision; timing targets are commands, not audible ends. Local render logs contain expected empty-sample warnings and additional missing Carla/lsmod diagnostics; no Carla tags in project XML but environmental impact is not independently excluded. SoXR differs from Dot's polyphase BP run, so no direct algorithm-regression claim. Next: verify environmental warnings and independent identity evaluation with frozen producer/corpus; retain confidence null and selection disabled.
