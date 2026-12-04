@@ -1,0 +1,35 @@
+# CODEX-WAV-SHORT-AUDIT-106: transferencia WAV y rescate de notas cortas
+
+04/12/2026, Fase 12 científica. No modifica la rama de Codex, la PR ni el maestro. `confidence:null` y `BLOCKED_FOR_SELECTION`.
+
+## 1. Auditoría independiente Codex 9f0c896
+
+**PASS para WAV flotante válido; FAIL para admisión estructural y para dos casos MIDI.** La [revisión 9f0c896](https://github.com/josxtm/FM1-USB-MULTIBOOT-/commit/9f0c896af1174a21fe07d7ad09a4dab7c98bff00) es posterior a d815b64. [CI 47405093271](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47405093271) verde. Corrí por separado la suite ligera exacta: 62 pruebas, cero fallos. El test de preparación de Neon pasa; no volví a renderizar Neon ni presento los seis hashes ya verificados por Codex como ejecución propia. La revisión aún no incorpora la traza RAW/REPAIR/GROUPED de Dettato. 
+
+- Cinco codificaciones de una misma señal sintética, PCM16, FLOAT, DOUBLE, WAVEX FLOAT y WAVEX DOUBLE, conservaron exactamente las 41.373 muestras a 44,1 kHz y los tres eventos JSON (SHA `7eded691184a4cc8d5b61ce59e916f4b3fdcd924a109c2f4cf7ffa89fa0b298d`) y tres notas al reimportar el MIDI. Muestra 1,25 sin saturación en la comprobación de entrada. Dos WAV flotantes nativos, Zyn y Vibed, completaron la ejecución (4 y 20 eventos; cero cuarentenas; 153.344 y 149.754 muestras). No es una medición de precisión nueva en esos bancos.
+- Truncar los bytes finales de RIFF o incluir NaN/+Inf/−Inf se rechazó. Pero con un WAV estéreo FLOAT válido y RIFF exterior intacto, `data.nbytes = nbytes + 16` se aceptó como 41.373 muestras; `data.nbytes = nbytes - 4` (media trama, block align 8) se aceptó como 41.372. El lector devuelve una longitud plausible aunque el contenedor declara datos inconsistentes. Se trata de QA de formato local, no de recuperar muestras que falten.
+- **Regla transferible para RIFF/WAVE ordinario, un solo bloque data:** recorrer cabeceras desde el byte 12 hasta `8 + RIFF.nbytes`; exigir fin de chunk y relleno par dentro de ese límite, un bloque fmt y un bloque data, y que `data.nbytes % block_align == 0`. Contrastar `data.nbytes / block_align` con las tramas decodificadas y conservar el verificador de muestras finitas. Prototipo de referencia en laboratorio: admite cinco codificaciones, control 1,25 y dos WAV nativos; rechaza las dos incoherencias. No certifica RF64, múltiples bloques data ni todas las variantes RIFF.
+- Se reprodujeron ambos fallos de **MIDI-TICK-COLLAPSE-84**. Un evento dentro del WAV de un solo sample válido para JSON no reaparece en MIDI a 1,0000 s. En el borde WAV de 16.020 samples a 16 kHz, último sample válido causa `MIDI resolution cannot represent event within audio support`. El caso estable sí reimporta. Proteger `0 <= start_tick < end_tick <= last_tick_inside_WAV` por evento, sin abortar los demás ni recortar el evento original para cumplir. No hay arreglo implementado en la rama documental.
+
+## 2. Acústica: BP-SHORT-HARMONIC-106
+
+**FAIL de la política probada.** Prototipo opt-in y sin tocar el decodificador: observar candidatos del recorrido de onset originalmente descartados por 4–11 frames, p45–84 y activación original ≥0,65. No resucitar un candidato con detección o cresta original anterior del mismo pitch en 440 ms, ni con solape del mismo pitch. En el PCM nativo exigir ≥10 dB frente a la ventana precedente, y en cada mitad del candidato ≥55 % de energía ajustada por cuatro armónicos y segundo armónico ajustado ≥0,12 del más fuerte (dos amplitudes mayores, no necesariamente múltiplos 1 y 2). Ajuste por mínimos cuadrados, ponderación Hann, sin referencias como entradas de corrección. Copiar las matrices antes de ejecutar el decodificador; todas las salidas stock coincidieron con traza desactivada.
+
+Desarrollo: 8 tonos sintéticos, de 72 a 99 ms. Reserva: 6 grabaciones aisladas de flauta, clarinete y trompeta de GoodSounds (CC BY-NC según la fuente), recortadas de su centro y con la misma envolvente de 6 ms, **no interpretaciones originales de notas breves ni música electrónica**. Ningún audio base cruza desarrollo/reserva. Cada nota tiene seco, golpe superpuesto al ataque, una réplica de eco a 290 ms (0,72 del original) y golpe solo. El eco no es segundo comando. 56 clips congelados antes de inferir, Basic Pitch 0.4.0, salida stock y propuesta a partir del mismo ONNX, 22.050 Hz, umbrales .50/.30 y mínimo 11 frames intacto. TP/FP/FN exhaustivos por grupo, cotejados con mir_eval; altura exacta, inicio 50 ms, fin máx. de 50 ms o el 20 %. Se preservó cada identidad stock porque la única operación era añadir.
+
+| Grupo | Condición | Clips | Ataque stock | Ataque propuesto | Completa stock | Completa propuesta |
+|---|---|---:|---|---|---|---|
+| Desarrollo | clean | 8 | 7/0/1 | 7/0/1 | 4/3/4 | 4/3/4 |
+| Desarrollo | kickmix | 8 | 6/0/2 | 6/0/2 | 3/3/5 | 3/3/5 |
+| Desarrollo | echo | 8 | 7/7/1 | 7/8/1 | 2/12/6 | 2/13/6 |
+| Desarrollo | kick | 8 | 0/3/0 | 0/3/0 | 0/3/0 | 0/3/0 |
+| Reserva acústica | clean | 6 | 5/0/1 | 5/0/1 | 5/0/1 | 5/0/1 |
+| Reserva acústica | kickmix | 6 | 3/0/3 | 3/0/3 | 3/0/3 | 3/0/3 |
+| Reserva acústica | echo | 6 | 5/5/1 | 5/5/1 | 5/5/1 | 5/5/1 |
+| Reserva acústica | kick | 6 | 0/6/0 | 0/6/0 | 0/6/0 | 0/6/0 |
+
+La única propuesta aceptada fue un eco en desarrollo, a 0,743 s para una réplica programada a 0,750 s. La cresta **0,78**, relación armónica **0,78** y contraste **136 dB** no identifican un nuevo comando; la cresta corta anterior del mismo pitch ni estaba en la lista exigida por el filtro. En reserva algunas crestas del ataque omitido sí existían (0,92 y 0,94), pero el ajuste armónico en las dos mitades solo alcanzó 0,094 y 0,019. No relajar esos parámetros sobre la misma reserva. Diferenciar 1) candidato ausente, 2) duración rechazada con evidencia acústica insuficiente, y 3) eco auténtico sin segundo comando. Próxima hipótesis comprobable: corroborar el tramo tonal activo alrededor de la cresta, sin exigir que toda la ventana propuesta corresponda al sonido, y vetar copias con evidencia acústica incluso cuando el ataque seco no fue emitido. Para recomendarla, congelar una reserva nueva con notas breves, ecos, modulación y reataques genuinos. No se validó ningún rescate de Dettato en este corte; continúa pendiente el observador de Codex y la recuperación selectiva.
+
+## Reproducción
+
+[Manifiesto y hashes](CODEX-WAV-SHORT-AUDIT-106.json), SHA `b392a050cbdc1da336828a7346942c827ae19229bde433da22782e58ed6c6014`. WAV: revisión fijada y versión bloqueada de dependencias ONNX de Codex; Python3.12 local, NumPy1.26.4, soundfile0.14.0, ORT1.32.0; Basic Pitch 0.4.0 instalado sin la dependencia TensorFlow no usada en esta ruta ONNX. Suite ligera local con pretty_midi0.2.11.post0, jsonschema4.23.0, soundfile0.13.1 (GitHub usa Python3.11). Reproducir cuantización con pretty_midi según los dos intervalos descritos. Para el ensayo acústico, ejecutar el plan congelado sobre recortes de las tomas autorizadas y repetir el decodificador con idénticas activaciones y sin reducir mínimo. Tiempo total de inferencia del ensayo breve 2.36 s, RSS pico 221 MiB. No se publica audio, MIDI, pesos ni código privado. No se ha certificado el 95 %.
