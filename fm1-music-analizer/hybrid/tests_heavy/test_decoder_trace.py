@@ -42,6 +42,7 @@ class DecoderTraceTests(unittest.TestCase):
     self.assertTrue(np.all(r['last_attack_owner']==-1))
     if len(spans)==2 and spans[1][0]==50 and spans[1][1]==40:
      self.assertFalse(r['melodia_attempts'][0]['emitted'])
+     self.assertEqual(r['melodia_attempts'][0]['discard_reason'],'duration_at_or_below_minimum')
      self.assertEqual(sum(w['attempt_id']==0 and w['bin']==51-21 and w['old_value']>0 for w in r['melodia_writes']),17)
  def test_candidate_bridge_is_fail_closed(self):
   from bp_decoder_trace import owner_candidates

@@ -88,7 +88,8 @@ def trace_decoder(frames,onsets,*,onset_thresh=.5,frame_thresh=.3,min_note_len=1
                 col=b+(1 if 'freq_idx + 1' in line else -1 if 'freq_idx - 1' in line else 0)
                 melodia_ledger.append({'attempt_id':current_attempt['id'],'frame':t,'bin':col,'old_value':float(v['remaining_energy'][t,col]),'stage':'residual'})
             elif frame.f_lineno==end_line and current_attempt is not None:
-                current_attempt.update({'start_frame':int(v['i_start']),'end_frame':int(v['i_end']),'emitted':int(v['i_end'])-int(v['i_start'])>min_note_len})
+                emitted=int(v['i_end'])-int(v['i_start'])>min_note_len
+                current_attempt.update({'start_frame':int(v['i_start']),'end_frame':int(v['i_end']),'emitted':emitted,'discard_reason':None if emitted else 'duration_at_or_below_minimum'})
         elif event=='return':
             finish()
             if current_attempt is not None: melodia_attempts.append(current_attempt);current_attempt=None
