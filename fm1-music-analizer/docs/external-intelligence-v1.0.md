@@ -1865,3 +1865,7 @@ Cotejo independiente sin tocar el maestro ni la rama de Codex. FMP2/FVS1: 448.00
 ### Corte 96 — Operaciones del reparador Dettato
 
 [Informe, ablaciones y vectores](DETTATO-REPAIR-CAUSAL-96.md). La pérdida del par de Dancer resulta de alargamiento más rechazo por score, no agrupación. Se reprodujo el final regresivo de ThreeOh y las cinco duraciones que la edición sí mejora en Tectonic. FAIL para corte por caída espectral local (falsos cortes por modulación); no cambiar decisiones ni calibración.
+
+### Corte 97 — Contrafactual de ventanas de Dettato
+
+[Informe reproducible](DETTATO-WINDOW-COUNTERFACTUAL-97.md) · [manifiesto](DETTATO-WINDOW-COUNTERFACTUAL-97.json). El contexto de vecinos cambia decisiones con audio y reloj local constantes; un desplazamiento que ayuda a una composición perjudica a otra. La invariancia completa de +8 s falló por tres entradas RAW negativas. No sustituir REPAIR, alterar el veto ni usar desacuerdo como confianza.
