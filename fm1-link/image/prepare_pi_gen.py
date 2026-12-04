@@ -39,10 +39,16 @@ with zipfile.ZipFile(root/'source.zip') as archive:
 PYTHON
 dpkg-query -W python3 python3-rtmidi alsa-utils network-manager nftables iproute2 > /usr/local/share/fm1-link/packages.tsv
 test "$(dpkg --print-architecture)" = armhf
-# No network credentials, no device bindings, no services enabled in image.
+# No network credentials, no device bindings, no operational services enabled in image.
 test ! -e /etc/fm1-link
 test ! -e /var/lib/fm1-link
+test ! -e /var/lib/fm1-link-setup
 CHROOT
+for unit in fm1-link-setup-ap.service fm1-link-setup-http.service; do
+    install -m 0644 "$ROOTFS_DIR/usr/local/share/fm1-link/fm1-link/systemd/setup/$unit" "$ROOTFS_DIR/etc/systemd/system/$unit"
+done
+install -d -m 0755 "$ROOTFS_DIR/etc/systemd/system/multi-user.target.wants"
+ln -s ../fm1-link-setup-http.service "$ROOTFS_DIR/etc/systemd/system/multi-user.target.wants/fm1-link-setup-http.service"
 """
 
 def prepare(checkout, commit, sources, command=None):
@@ -59,7 +65,7 @@ def prepare(checkout, commit, sources, command=None):
           "target":"Raspberry Pi Zero W ARMv6","distribution":"bookworm","commissioned":False,
           "physical_validation":"not_certified","source_sha256":hashlib.sha256(blob).hexdigest(),
           "package_versions":"resolved at build; see packages.tsv in image",
-          "limitations":"Requires first-boot user setup and explicit local commissioning; no pre-enrolled MIDI devices."}
+          "limitations":"Conditional setup AP only with valid user-provided seed; no pre-enrolled MIDI devices or operational router."}
     stage.mkdir()
     (stage/"files").mkdir()
     (stage/"00-packages").write_text("\n".join(PACKAGES)+"\n")
