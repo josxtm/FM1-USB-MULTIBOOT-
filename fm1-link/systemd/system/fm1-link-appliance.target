@@ -1,0 +1,7 @@
+[Unit]
+Description=FM1 LINK standalone appliance (commission manually before enabling)
+Requires=fm1-link-ap.service fm1-link-midi.service fm1-link-http.service
+After=fm1-link-ap.service fm1-link-midi.service fm1-link-http.service
+
+[Install]
+WantedBy=multi-user.target
