@@ -1861,3 +1861,7 @@ Cotejo independiente sin tocar el maestro ni la rama de Codex. FMP2/FVS1: 448.00
 ### Corte 95 — Banda grave y complemento del bombo
 
 [Informe reproducible](KICK-COMPLEMENT-120-95.md). Controles FIR complementario, RMS igual, polaridad y desplazamiento. Dos líneas de bajo y mismo bombo; el efecto por banda no se generaliza. Conservadas las referencias de comando y la abstención de selección.
+
+### Corte 96 — Operaciones del reparador Dettato
+
+[Informe, ablaciones y vectores](DETTATO-REPAIR-CAUSAL-96.md). La pérdida del par de Dancer resulta de alargamiento más rechazo por score, no agrupación. Se reprodujo el final regresivo de ThreeOh y las cinco duraciones que la edición sí mejora en Tectonic. FAIL para corte por caída espectral local (falsos cortes por modulación); no cambiar decisiones ni calibración.
