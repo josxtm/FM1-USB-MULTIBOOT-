@@ -105,3 +105,7 @@ PASS: RIFF chunk and padding boundaries, single fmt/data, block alignment and de
 ### 2026-12-04 UTC — Phase 13 evaluator integrity
 
 PASS: independently check archive event structure/provenance, all event support before role filtering, counts and quarantines, CSV consistency and hybrid baseline. New combined archives retain quarantine files; older combinations lacking them must be regenerated. Dot's negative controls reject; 73 lightweight tests. Neon Dettato all emissions 115/8/8 onset and 104/19/19 complete; tonal-only values remain separate. This does not authenticate a forged report or independently prove engine completion. Next: PHASE strict parity, Dettato stage observer and preprocessing provenance.
+
+### 2026-12-04 UTC — Phase 13 PHASE numeric alignment
+
+PASS published synthetic gain controls and sample-grid center checks with unnormalized Hann projection; 74 lightweight tests. Independent held-out guitar parity not reproduced locally and activation remains BLOCKED. Next: Dettato stages and resampling provenance; no inference model thresholds changed.

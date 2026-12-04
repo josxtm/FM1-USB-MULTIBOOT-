@@ -85,3 +85,5 @@
 - Validate ordinary RIFF chunk lengths, padding, format and frame alignment before audio decoding; reject malformed data extents and preserve native float samples.
 
 - Independently validate Neon archive events and quarantines before role filtering, preserve hybrid baseline quarantine and report all emissions alongside tonal metrics.
+
+- Restore original unnormalized PHASE pitch projection and sample-grid centers; add transferred gain controls.

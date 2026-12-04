@@ -21,7 +21,7 @@ def propose_release(audio, notes, sample_rate=16000, *, source_verified=False):
    out.append({'index':index,'proposed_end':None,'reason':'pitch window outside audio'});continue
   samples=audio[mid-half:mid+half];w=np.hanning(len(samples));coords=np.arange(len(samples))/sample_rate
   frequencies=f*2**(np.arange(-25,26,5)/1200)
-  projections=np.abs(np.exp(-2j*np.pi*frequencies[:,None]*coords)@(samples*w))*2/np.sum(w)
+  projections=np.abs(np.exp(-2j*np.pi*frequencies[:,None]*coords)@(samples*w))
   best=int(np.argmax(projections))
   if best in (0,10) or projections[best]<.006:
    out.append({'index':index,'proposed_end':None,'reason':'pitch evidence insufficient or edge maximum'});continue
@@ -29,7 +29,7 @@ def propose_release(audio, notes, sample_rate=16000, *, source_verified=False):
   if half>1000:
    out.append({'index':index,'proposed_end':None,'reason':'window too long'});continue
   startgrid=max(start+.12,end-.46);endgrid=end-.06
-  centers=np.arange(startgrid-.11,endgrid+.125+1e-8,.01);offsets=np.arange(-half,half);window=np.hanning(2*half)
+  centers=np.rint(np.arange(startgrid-.11,endgrid+.125+1e-8,.01)*sample_rate)/sample_rate;offsets=np.arange(-half,half);window=np.hanning(2*half)
   E=[];C=[];H=[];valid=[]
   for t in centers:
    mid=round(t*sample_rate);ix=mid+offsets; shifted=ix+sample_rate/f_est
