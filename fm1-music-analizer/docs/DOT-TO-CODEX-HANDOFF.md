@@ -642,3 +642,7 @@ Zen: PASS causal (8/8 pares duplicados exactos, dos comandos aislados). Al retir
 ## 65. KICK-COMPLEMENT-120-95
 
 **PASS diagnóstico / BLOCKED integración.** [Receta, identidades y controles](KICK-COMPLEMENT-120-95.md). En Momo64, al igualar RMS del componente del bombo, su parte grave deja 26 aciertos de nota completa de 46; el complemento deja 2. En la nueva mezcla de Tectonic, 7 y 6 de 28. Hay caídas en la activación original predecodificador, además de finales erróneos; no se atribuye toda la pérdida a la máscara ni al grave del bombo. No activar ecualización, inversión de polaridad, desplazamiento o corrección de finales.
+
+## 66. DETTATO-REPAIR-CAUSAL-96
+
+**PASS observación causal / FAIL corte de envolvente ensayado / BLOCKED producción.** [Informe](DETTATO-REPAIR-CAUSAL-96.md) y [vector sintético reproducido](DETTATO-REPAIR-CAUSAL-96-VECTORS.json). Captura exacta de decisiones previa a la salida: Dancer, 4 ataques descartados por score y 1 duración válida alargada por el editor; agrupación no fusionó el par de p33. ThreeOh G2 tiene edición regresiva de final, conservando ambas notas. Tectonic, 15 ataques correctos perdidos y 33 falsos evitados por filtrado; quitar los finales revisados destruye 5 identidades válidas. Abstenerse de cambios generales. Dos controles independientes con descenso temporal de nivel engañaron al candidato acústico. Conservar IDs de tokens e inserciones y los dos ejes de tiempo.
