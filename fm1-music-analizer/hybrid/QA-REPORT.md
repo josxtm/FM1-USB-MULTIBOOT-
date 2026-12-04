@@ -91,3 +91,11 @@ El workflow de GitHub Actions pasó en la PR: ejecuciones 47197422757 y 47197484
 ### 2026-12-04 UTC — FMP2-GRID-ORDER-68
 
 PASS: corrected composition on 200 × 16 ten-millisecond anchors before PCM interpolation. Eight independent published SHA-256 references match exactly, each covering 32,000 PCM16 samples (256,000 samples total), including the formerly failing complex vector and four off-grid gates. All eight FVS1 stage controls and WAV round-trip remain PASS; 53 lightweight tests PASS. This supersedes the earlier complex-vector FAIL above. These artificial vectors validate numeric reproduction, not physical-instrument fidelity, complete FVS1 transitions, or master integration.
+
+### 2026-12-04 UTC — ONNX trace runner and Neon source
+
+PASS: on the licensed Groove development excerpt WAV SHA-256 `c7cf50ee243f9521339200b6aba405c99396a3e39c20a59838baeee1ab278390`, Basic Pitch ONNX 0.4.0 model SHA-256 `2c3c1d144bfa61ad236e92e169c13535c880469a12a047d4e73451f2c059a0ec`, the opt-in trace-to-proposer runner retained all five stock events, with zero candidates and zero changes. All five originated in Melodia. This is an abstention/integration test, not a positive onset-recovery or musical accuracy test. Four heavy diagnostic tests PASS, including tied/absent owner abstention and identity/end preservation.
+
+PASS: fetched Vibez GPL-3.0-or-later revision `1d2c708ffedfbe03256e1cc9003c57be417cdfcd`; demo SHA-256 `6bfb9b3715c311f0d5ae522fe276dc6297b97f996c90dfe6cb290944b9eb7e02`. BLOCKED: native render and Basic Pitch/Dettato/hybrid comparison: this environment lacks Rust/Cargo 1.94.0 and Dot's frozen render/reference manifest and exact render driver have not been transferred. No replacement drum kit or approximation used. Dot's published diagnostics are external results, not reproduced here.
+
+Linux x86-64: ONNX inference and local FMP2 tests PASS on this host. Raspberry Pi, Android and offline browser: SKIPPED (no tested target); hardware compatibility not asserted. End diagnostics report emitted frame and original activations only; acoustic end, MIDI Note Off and estimated end remain unknown, and the stage causing prolongation is not yet isolated.

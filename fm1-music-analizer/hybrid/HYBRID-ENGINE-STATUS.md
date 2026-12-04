@@ -55,3 +55,7 @@ PASS: synthetic base renderer, WAV round trip and eight FVS1 stage controls, wit
 ### 2026-12-04 UTC — Phase 10 grid correction
 
 PASS: FMP2-GRID-ORDER-68 eight PCM hashes and 256,000 synthetic samples; previous complex byte mismatch resolved. FVS1 full-note rendering remains BLOCKED pending transitions and harmonics 13–16. Dot independently reproduced the ONNX head on four authorized mshoxxDB windows (413→416 attacks; 228→229 full notes, no lost previously correct identities); local reproduction still BLOCKED on those inputs and no default activation is approved. Next: test trace-to-proposer controls and prepare a reproducible offline runner, then reproduce Neon Skyline if the original renderer and data can be obtained legitimately.
+
+### 2026-12-04 UTC — Phase 10 onset bridge and source recovery
+
+The optional `run_onset_owner.py` runs verified ONNX trace, identity-checked proposal, and frame-level emitted-end diagnostics without altering stable outputs; local Groove WAV: 5 stock notes, 0 candidates, 0 modifications. Four heavy trace tests PASS; this does not measure musical improvement. Dot's BP-OWNER-HEAD-68 independent replay is separately documented by Dot; its source audio/references remain unavailable here. Vibez source and original demo retrieved and hash verified; native rendering BLOCKED without Rust/Cargo 1.94 and Dot's frozen manifest/render driver. Resume by obtaining those reproducible inputs, preserving the absent drum kit, then compare fixed WAV/references through individual engines and hybrid. Selection and corrections stay disabled.

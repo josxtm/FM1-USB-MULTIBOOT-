@@ -25,3 +25,7 @@ Procedimiento y entradas exactas en `PRIVATE-TRANSFER.md`; `package_private_tran
 ## Fase 8 — traspaso a ChatGPT
 
 La integración del maestro corresponde a ChatGPT. El código híbrido de diagnóstico de picos y transporte FMP2/FVS1 es experimental; no se integra automáticamente en el maestro. El proponente BP-ONSET-OWNER superó controles sintéticos parciales; requiere completar la atribución de máscara Python y validar la reserva independiente de Dot antes de cualquier integración. El transporte FMP2 ha pasado pruebas sintéticas de lectura pero no incluye reproductor ni validación de cadena. La evaluación Groove es un control de desarrollo, no una aprobación de versión.
+
+## Phase 10 — transfer status
+
+FMP2-GRID-ORDER-68 now matches eight synthetic PCM hashes on the hybrid branch. This is a numeric software-renderer result, not private-master integration or validation on physical hardware. The ONNX trace runner and Melodia/end diagnostics are optional experiments; onset correction, automatic selection and complete FVS1 rendering remain disabled. ChatGPT alone controls any private-master integration, independent regression testing and rollback.

@@ -439,5 +439,23 @@
     "samples": 256000,
     "acceptance": "all published SHA-256 exact",
     "fvs1_full_note": "BLOCKED: transition and remaining harmonics unspecified"
+  },
+  "phase10_owner_groove": {
+    "date_utc": "2026-12-04",
+    "dataset": "Groove development 8s",
+    "wav_sha256": "c7cf50ee243f9521339200b6aba405c99396a3e39c20a59838baeee1ab278390",
+    "status": "PASS_INTEGRATION_ONLY",
+    "stock_events": 5,
+    "proposals": 0,
+    "modified": 0,
+    "event_origin": "Melodia",
+    "precision": "NOT_MEASURED"
+  },
+  "phase10_neon": {
+    "source": "Vibez demo",
+    "revision": "1d2c708ffedfbe03256e1cc9003c57be417cdfcd",
+    "demo_sha256": "6bfb9b3715c311f0d5ae522fe276dc6297b97f996c90dfe6cb290944b9eb7e02",
+    "source_fetch": "PASS",
+    "render_and_benchmark": "BLOCKED: Rust/Cargo 1.94 and exact frozen driver/reference manifest unavailable"
   }
 }

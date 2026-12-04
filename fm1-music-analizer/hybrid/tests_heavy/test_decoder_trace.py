@@ -52,5 +52,17 @@ class DecoderTraceTests(unittest.TestCase):
   times=note_creation.model_frames_to_time(len(frames))
   r['original_note_events']=[(float(times[a]),float(times[b]),int(c),float(d),None) for a,b,c,d in r['decoded_notes']]
   c=owner_candidates(r);self.assertEqual(len(c),1);self.assertEqual(c[0]['owner_id'],0);self.assertEqual(c[0]['candidate_frame'],20)
+  from run_onset_owner import propose_trace,trace_endings
+  stock,proposed,candidates,decisions=propose_trace(r,np.zeros(16000))
+  self.assertEqual(len(stock),len(proposed));self.assertEqual(stock,proposed)
+  self.assertEqual(stock[0]['pitch'],60);self.assertEqual(stock[0]['end'],proposed[0]['end'])
+  ending=trace_endings(r)[0];self.assertEqual(ending['decoder_stage'],'attack')
+  self.assertIsNone(ending['note_off']);self.assertIsNone(ending['acoustic_end'])
+  self.assertEqual(ending['emitted_end_frame'],r['decoded_notes'][0][1])
+  owner_record=next(x for x in r['candidates'] if x['frame']==20)
+  owner_record['owner_ambiguous']=True
+  self.assertEqual(owner_candidates(r),[])
+  owner_record['owner_ambiguous']=False;owner_record['majority_last_owner']=None
+  self.assertEqual(owner_candidates(r),[])
   r['original_note_events'][0]=(123.,*r['original_note_events'][0][1:])
   with self.assertRaises(ValueError):owner_candidates(r)
