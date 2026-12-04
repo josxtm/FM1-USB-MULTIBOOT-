@@ -351,3 +351,7 @@ Controles propios a 16 kHz, 2 s: `g(p,a,b)=(0,13*sin(2*pi*f*t)+0,06*sin(4*pi*f*t
 ### Diagnóstico — `GREIPPI-ARP-KICK-99`
 
 [Receta y PCM esperado para el arpegio](GREIPPI-ARP-KICK-99.md) · [agregados](GREIPPI-ARP-KICK-99.json). Un cambio de 151,52 ms de longitud de comando puede ser completamente no observable con la envolvente seca de este patch. La referencia nominal nunca se reescribe: guardar separadamente el final operativo y su umbral, y mantener Note Off desconocido cuando el audio no lo informa. La atribución de cada fuente con F−N−B fue un control de render, no un algoritmo que conozca las fuentes de una mezcla desconocida. **PASS para QA**, no para cambiar la inferencia.
+
+## GREIPPI-BP-DURATION-100 — trazabilidad del descarte
+
+[informe GREIPPI-BP-DURATION-100](GREIPPI-BP-DURATION-100.md) · [manifiesto](GREIPPI-BP-DURATION-100.json). Contrato de observación: sobre Basic Pitch 0.4.0 y matrices fijas, registrar antes de cada filtro si el intervalo supera estrictamente `min_note_len`; distinguir el recorrido de ataque del recorrido Melodia. La tolerancia de energía no cambia. Contrastar el fin del recorrido de ataque con el escaneo de la matriz sin máscaras; no transferir ese diagnóstico a Melodia. Preservar secuencia y tiempos de salida con y sin observación; abstenerse del trazado por línea si el código fuente no coincide. **PASS diagnóstico, FAIL bajar el mínimo**. No requiere ni produce confianza calibrada. Los vectores del banco se reproducen con la receta del corte 99; el manifiesto declara hashes y resultados agregados.
