@@ -1837,3 +1837,7 @@ Cotejo independiente sin tocar el maestro ni la rama de Codex. FMP2/FVS1: 448.00
 ### Corte 89: ganancia aislada frente a ganancia relativa
 
 [Causal de Tectonic](LMMS-TECTONIC-BELL-89.md): cinco sumas de stems congelados y tres motores; se distingue ausencia en transcriptor de descarte en reparación. En Dettato, completar la sensibilidad al duplicar Bell en la suma introdujo ocho falsos positivos netos adicionales. No se recomienda normalizar ni subir la ganancia. El banco no establece validez en otras voces o cadenas.
+
+### Corte 90: límite de duración en BuzzerBeater
+
+[Control KICKER-GATE-CAP-90](LMMS-KICKER-GATE-CAP-90.md): 24 comandos con duraciones de referencia diferentes y audio idéntico bajo una cadena conocida. No hay un único final de comando verificable a partir del audio en este alcance, aunque el reataque de control sí produce una diferencia de PCM. Mantener originales, evaluar por separado el soporte acústico y registrar la ambigüedad. No hay cambio de motor.
