@@ -65,3 +65,49 @@ jobs:
           name: FM1-LINK-source-${{ github.sha }}
           path: dist/
           if-no-files-found: error
+
+  image:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[image-build]')
+    needs: [package]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare ARM image build host
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y qemu-user-static binfmt-support
+          df -h .
+      - name: Fetch pinned official pi-gen and add commissioning stage
+        run: |
+          git clone --no-checkout https://github.com/RPi-Distro/pi-gen.git "${RUNNER_TEMP}/pi-gen"
+          git -C "${RUNNER_TEMP}/pi-gen" checkout --detach 4be6bbd0933c900517cb309d4f4f44267d2c2cac
+          python3 fm1-link/image/prepare_pi_gen.py --pi-gen "${RUNNER_TEMP}/pi-gen" --commit "$GITHUB_SHA"
+      - name: Build uncommissioned Raspberry Pi OS Lite image
+        run: |
+          cd "${RUNNER_TEMP}/pi-gen"
+          ./build-docker.sh
+      - name: Verify and collect image and provenance
+        run: |
+          set -euo pipefail
+          mkdir image-dist
+          shopt -s nullglob
+          images=("${RUNNER_TEMP}/pi-gen/deploy/"*.img.xz)
+          test "${#images[@]}" -eq 1
+          cp "${images[0]}" "image-dist/FM1-LINK-commissioning-${GITHUB_SHA:0:12}.img.xz"
+          cp "${RUNNER_TEMP}/pi-gen/stage2/99-fm1-link/files/build-info.json" image-dist/
+          cd image-dist
+          xz -t *.img.xz
+          sha256sum *.img.xz > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FM1-LINK-commissioning-${{ github.sha }}
+          path: image-dist/
+          if-no-files-found: error
+          compression-level: 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: FM1-LINK-image-build-logs-${{ github.sha }}
+          path: ${{ runner.temp }}/pi-gen/deploy/*.log
+          if-no-files-found: warn
