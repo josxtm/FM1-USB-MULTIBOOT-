@@ -1889,3 +1889,7 @@ Cotejo independiente sin tocar el maestro ni la rama de Codex. FMP2/FVS1: 448.00
 ### Corte 102: reataque real frente a división falsa
 
 [informe MAUI-GATE-SPLIT-102](MAUI-GATE-SPLIT-102.md) · [manifiesto](MAUI-GATE-SPLIT-102.json). Un cambio de una compuerta a dos altera el audio, pero el reataque objetivo no llega a RAW; en la secuencia de control con bombo existe otro reataque en RAW que REPAIR descarta. El total de notas completas lo enmascara por reasignación. Se mantienen los emparejamientos congelados y se añade diagnóstico con identidades ancladas por inicio. Las medidas locales de RMS y armónicos se solapan entre compuerta única y partida; no hay regla aprobada.
+
+### Corte 103: reataques de Namitryus y falsos ataques por modulación
+
+[informe NAM-GAPLESS-REATTACK-103](NAM-GAPLESS-REATTACK-103.md) · [manifiesto](NAM-GAPLESS-REATTACK-103.json). Otro productor: 28/28 reataques en Dettato RAW y 27/28 después de reparación con control de soporte. Se distingue eliminación aprendida de prolongación fuera del WAV; en sostenido el motor devuelve una octava superior. Basic Pitch cubre los 28 ataques nativos, pero detecta 21 marcas sin comandos nuevos al modular amplitud. Comparación causal, sin validar una corrección ni sobreinterpretar etiquetas/puntuaciones.
