@@ -150,6 +150,29 @@ class Recovery:
     def close(self):
         self.detach()
 
+def run_supervisor(bindings,profile,control_dir):
+    bindings=validate_config(bindings)
+    profile=normalize_profile(profile)
+    if profile["master"]!="internal": raise ValueError("internal master only")
+    import rtmidi
+    supervisor=Recovery(profile,lambda engine:AlsaBridge(bindings,engine,rtmidi),
+                       lambda b:RouteMonitor(lambda:verify_routes(b.scan(),b.state,b.virtual,b.expected)))
+    stopping=False
+    def stop(*_):
+        nonlocal stopping
+        stopping=True
+    signal.signal(signal.SIGTERM,stop)
+    signal.signal(signal.SIGINT,stop)
+    control=ControlSocket(control_dir)
+    try:
+        while not stopping:
+            supervisor.step()
+            control.poll(supervisor.command)
+            time.sleep(.001 if supervisor.phase=="ready" else .01)
+    finally:
+        try: supervisor.close()
+        finally: control.close()
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("bindings",type=Path)
@@ -160,24 +183,7 @@ def main():
     bindings=validate_config(json.loads(args.bindings.read_text()))
     profile=normalize_profile(json.loads(args.profile.read_text()))
     if profile["master"]!="internal": parser.error("internal master only")
-    import rtmidi
-    supervisor=Recovery(profile,lambda engine:AlsaBridge(bindings,engine,rtmidi),
-                       lambda b:RouteMonitor(lambda:verify_routes(b.scan(),b.state,b.virtual,b.expected)))
-    stopping=False
-    def stop(*_):
-        nonlocal stopping
-        stopping=True
-    signal.signal(signal.SIGTERM,stop)
-    signal.signal(signal.SIGINT,stop)
-    control=ControlSocket(args.control_dir)
-    try:
-        while not stopping:
-            supervisor.step()
-            control.poll(supervisor.command)
-            time.sleep(.001 if supervisor.phase=="ready" else .01)
-    finally:
-        try: supervisor.close()
-        finally: control.close()
+    run_supervisor(bindings,profile,args.control_dir)
 
 if __name__=="__main__":
     main()
