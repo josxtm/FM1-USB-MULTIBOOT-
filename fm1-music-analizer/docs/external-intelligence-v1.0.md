@@ -1869,3 +1869,7 @@ Cotejo independiente sin tocar el maestro ni la rama de Codex. FMP2/FVS1: 448.00
 ### Corte 97 — Contrafactual de ventanas de Dettato
 
 [Informe reproducible](DETTATO-WINDOW-COUNTERFACTUAL-97.md) · [manifiesto](DETTATO-WINDOW-COUNTERFACTUAL-97.json). El contexto de vecinos cambia decisiones con audio y reloj local constantes; un desplazamiento que ayuda a una composición perjudica a otra. La invariancia completa de +8 s falló por tres entradas RAW negativas. No sustituir REPAIR, alterar el veto ni usar desacuerdo como confianza.
+
+### Corte 98 — Retorno de soporte tras un aparente final
+
+[Informe y alcance](DETTATO-END-LOOKAHEAD-98.md). El retorno armónico veta caídas breves, no las largas, y responde también a ecos. Cuatro vectores de fase libre demuestran un caso de comandos no identificables incluso con el PCM completo. No promover la regla ni declarar mejora de F1 musical.
