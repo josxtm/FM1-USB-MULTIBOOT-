@@ -176,7 +176,7 @@ public final class MainActivity extends Activity {
                 customView=view;customCallback=callback;
                 web.setVisibility(View.GONE);
                 root.addView(view,new FrameLayout.LayoutParams(-1,-1));
-                setImmersive(true);
+                setAgendaImmersive(true);
             }
             @Override public void onHideCustomView() { closeFullscreen(); }
         });
@@ -192,14 +192,14 @@ public final class MainActivity extends Activity {
                 checkingFallback=true;
                 web.evaluateJavascript("!!(document.body&&document.body.classList.contains('packet-map-fullscreen-open'))",value->{
                     checkingFallback=false;
-                    if(foreground && web!=null && customView==null) setImmersive("true".equals(value));
+                    if(foreground && web!=null && customView==null) setAgendaImmersive("true".equals(value));
                 });
             }
             ui.postDelayed(this,500);
         }
     };
     private void scheduleFallback() { ui.removeCallbacks(fallback); if(foreground&&web!=null)ui.post(fallback); }
-    private void setImmersive(boolean active) {
+    private void setAgendaImmersive(boolean active) {
         if(immersive==active) return;
         immersive=active;
         applyBars();
@@ -223,7 +223,7 @@ public final class MainActivity extends Activity {
         WebChromeClient.CustomViewCallback callback=customCallback;
         customView=null;customCallback=null;
         root.removeView(old);web.setVisibility(View.VISIBLE);
-        setImmersive(false);
+        setAgendaImmersive(false);
         if(callback!=null) callback.onCustomViewHidden();
     }
     @Override public void onWindowFocusChanged(boolean focused) {
@@ -239,7 +239,7 @@ public final class MainActivity extends Activity {
     @Override protected void onResume(){super.onResume();foreground=true;if(web!=null)web.onResume();scheduleFallback();}
     @Override protected void onPause(){foreground=false;ui.removeCallbacks(fallback);if(web!=null)web.onPause();super.onPause();}
     @Override protected void onDestroy(){
-        ui.removeCallbacksAndMessages(null);closeFullscreen();setImmersive(false);
+        ui.removeCallbacksAndMessages(null);closeFullscreen();setAgendaImmersive(false);
         if(web!=null){root.removeView(web);web.stopLoading();web.destroy();web=null;}
         super.onDestroy();
     }
