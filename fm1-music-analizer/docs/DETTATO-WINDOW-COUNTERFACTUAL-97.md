@@ -37,6 +37,8 @@ para cada frontera natural b con vecinos en ambos lados:
 
 ## Resultados
 
+La segunda ejecución completa de Tectonic reprodujo exactamente los candidatos, las decisiones, las salidas y las identidades de la primera, incluidos los tres casos negativos. Coincidieron también los SHA-256 de tokens y evidencias. No se repitió la captura completa de Neon.
+
 Orden TP/FP/FN; precisión, sensibilidad y F1 de nota completa en porcentaje. “Ganadas/perdidas” compara identidades completas con REPAIR de serie, no con RAW.
 
 | Composición | Reloj (s) | Altura/inicio | Nota completa | P / S / F1 | Ganadas/perdidas | Cambios de conservación, tokens comunes |
