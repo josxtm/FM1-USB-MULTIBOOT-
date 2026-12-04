@@ -75,3 +75,5 @@ PASS: optional classifier distinguishes successful empty output from error/incom
 ### 2026-12-04 UTC — Phase 11 release proposals
 
 PASS: optional PHASE-COH-RELEASE-79 proponent reproduces all five transferred synthetic controls, explicitly abstains without source corroboration and does not alter events. 59 lightweight tests. Independent guitar/electronic replay and production activation BLOCKED. EGSet12 onset-owner identity losses remain a rejected regression; SHORT-SPLIT-82 and stereo-tap reanalysis remain disabled. Resume with frozen authorized source/reference transfer and per-identity regression harness, not threshold tuning on reserve.
+
+Follow-up: legacy archives without the RAW-END support-gate marker are rejected by the combiner; rerun them before combination. Marker is provenance, not an authenticity signature. 60 lightweight tests PASS.

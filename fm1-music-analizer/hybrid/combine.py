@@ -18,6 +18,8 @@ def combine(baseline, secondary, output):
         raise ValueError('input WAV hashes do not match')
     if reports[0]['engine'] == reports[1]['engine']:
         raise ValueError('different engines required')
+    if any(r.get('audio_support_gate') != 'RAW-END-OUTSIDE-AUDIO-72/v1' for r in reports):
+        raise ValueError('input archive lacks verified audio-support gate; rerun the pipeline')
     events=[event_from_dict(e) for a in archives for e in json.loads(a['events.json'])]
     result=consensus(events)
     report={'wav_sha256':reports[0]['wav_sha256'],'baseline_engine':reports[0]['engine'],'secondary_engine':reports[1]['engine'],'policy':'baseline unchanged; consensus proposals are experimental and never promoted','accepted_proposals':len(result['accepted']),'abstentions':len(result['abstained'])}

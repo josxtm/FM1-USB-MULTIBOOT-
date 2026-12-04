@@ -22,6 +22,17 @@ class PipelineInputTests(unittest.TestCase):
             with self.assertRaises(ValueError): check_wav(p)
 
 class CombineTests(unittest.TestCase):
+    def test_refuses_legacy_archives_without_audio_support_gate(self):
+        import json, zipfile
+        from combine import combine
+        with tempfile.TemporaryDirectory() as d:
+            a,b,out=(Path(d)/x for x in ('a.zip','b.zip','out.zip'))
+            for path,engine in ((a,'a'),(b,'b')):
+                with zipfile.ZipFile(path,'w') as z:
+                    z.writestr('report.json',json.dumps({'wav_sha256':'same','engine':engine}))
+                    for n in ('events.json','events.csv','events.mid'):z.writestr(n,'[]')
+            with self.assertRaisesRegex(ValueError,'audio-support gate'):combine(a,b,out)
+            self.assertFalse(out.exists())
     def test_refuses_different_inputs_and_existing_output(self):
         import json, zipfile
         from combine import combine
