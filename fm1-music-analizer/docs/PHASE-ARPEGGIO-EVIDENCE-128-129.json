@@ -1,0 +1,246 @@
+{
+  "confidence": null,
+  "experiments": {
+    "FUMIX-ARP-GATE-BANK-129": {
+      "bp_census": {
+        "baseline_conflict": 3,
+        "fundamental": 2,
+        "outside": 32
+      },
+      "bp_event_count": 64,
+      "bp_primary_rejects": 37,
+      "bp_rss_mib": 262.6796875,
+      "bp_time_seconds": 0.3713795980000043,
+      "bp_wav_model_input_sha256": "3ab50260b384cee2820c7b9faea38c143c939afa48d4f054d053b8028f5a93fe",
+      "causal_gate_audit": {
+        "contrasts": {
+          "G25": {
+            "first_repeat_difference": 145153,
+            "full_mismatch": 9632,
+            "pcm_first": "4f8d8f9691c54dcfb2d7592859f3d15eef8baba0ade5cb7501f0f327e1d2521b",
+            "pcm_first_full": "b9797824f27cffbe804ac199d74c05cce0ff9209c92de061044d1cd8d740bbe4",
+            "pcm_second": "27a9a7e5cc2eae81b48118d86ac1610dbd38c9ed016eeb6ddd187cdde2f3eda4",
+            "pcm_second_full": "0aaadcf9851f1509e2315fe4d66bb0d008ddd05c78508dbe96d251893e813ddf",
+            "repeat_exact": false,
+            "status": "BLOCKED",
+            "wav_project_sha": "7338ee2a3c3e220da04790602b684f62056439a3501de6c68a305ab45f17e7da",
+            "window_mismatch": 925,
+            "window_peak_delta": 0.0625
+          },
+          "G49": {
+            "first_repeat_difference": 122880,
+            "full_mismatch": 7830,
+            "pcm_first": "fc3edbb7a7994c20990ce842cc0ee8d2903117117d0cf1e5a9616e7e2c88d0a1",
+            "pcm_first_full": "0c1a75dcfe36c52c03813af4ff3f84887d0e3b61d0bd58688ca15fb9f592340e",
+            "pcm_second": "402fad028eaebc038f8724bea3190e508a6b8e291fadde814c9d40a0cd436997",
+            "pcm_second_full": "127ca1fc1eee278cb201e01496b2c2fc20ec147a5e091770d5ec9c259b537c17",
+            "repeat_exact": false,
+            "status": "BLOCKED",
+            "wav_project_sha": "3691b0f593b7a16ef045044977a45e305a9376c474b5e956bdb0453126ac6ce4",
+            "window_mismatch": 2021,
+            "window_peak_delta": 0.062255859375
+          }
+        },
+        "plan_sha": "34890af721e6cb15d83b46d3c0f50454a941b1f7d3c3ab513bcb557dae178455",
+        "stock_first_min_audio_index": 440,
+        "wave_sha": "5aa94b015d215afe9e2e6dd2a12420e67e946bc08a3fd48d478da57c1e2be46f"
+      },
+      "det_rss_mib": 1561.234375,
+      "det_stage_counts": {
+        "grouped": 68,
+        "raw": 68,
+        "repair": 68
+      },
+      "det_time_seconds": 74.96148495999998,
+      "det_trace_sha256": "02855db37f7c426ff79b288a0cb92a0c23d9ef7a7e477595ca5dd521a4daa827",
+      "music_metrics": null,
+      "plan_sha256": "ccb8ca2fc9a6564cd838e21f1cd95ddf84611b96367554804c550d056c41b8d1",
+      "producer_pcm_guard": {
+        "duration": 14,
+        "plan_sha": "ccb8ca2fc9a6564cd838e21f1cd95ddf84611b96367554804c550d056c41b8d1",
+        "voices": {
+          "T1": {
+            "channels": 2,
+            "different_window_frames": 490,
+            "first_window_rms": 0.01619120840251097,
+            "frames": 617400,
+            "full_native_frames": 8563200,
+            "full_pcm_first": "d84dffd1aeac261ea633829b522fd136405d5050010118561fb89d96d5978a99",
+            "full_pcm_second": "baea4e29271922bf40f53cf1fb5bf1e733727157fe6fa8ce40746e8233a9c4a7",
+            "pcm_first": "a5c3c8b85d212f7bb0a2fed5179ad1088ea58d8f7a148274cf179dde53831e1d",
+            "pcm_second": "ca4718037c95e8f823b86b0687107b846d21906b035480cf2e307ca31eac0596",
+            "peak_window": 0.13174842298030853,
+            "rate": 44100,
+            "source_mmp_sha": "1f9cb648abfb1ca16c0dad4b4e4b59f0fc10ae4360d79722098cb43e53f1e154",
+            "start_frame": 0,
+            "status": "BLOCKED"
+          },
+          "T2": {
+            "channels": 2,
+            "different_window_frames": 0,
+            "first_window_rms": 0.03683019602475652,
+            "frames": 617400,
+            "full_native_frames": 5099520,
+            "full_pcm_first": "239eda4e2eed0d8d1a8ed5c7d8ecf7e62f8e69eb9207ab5926773a91284594a5",
+            "full_pcm_second": "239eda4e2eed0d8d1a8ed5c7d8ecf7e62f8e69eb9207ab5926773a91284594a5",
+            "pcm_first": "1787b1f667caca0319eb9ae2c502af023210c5fa867f689810129f8750bc4982",
+            "pcm_second": "1787b1f667caca0319eb9ae2c502af023210c5fa867f689810129f8750bc4982",
+            "peak_window": 0.06884765625,
+            "rate": 44100,
+            "source_mmp_sha": "9c2725dfa72cca62a6a980a154bfbdb9d27bf8410bcd4aa1cf297b7fa21e5de4",
+            "start_frame": 0,
+            "status": "PASS",
+            "wav_sha": "5aa94b015d215afe9e2e6dd2a12420e67e946bc08a3fd48d478da57c1e2be46f"
+          }
+        }
+      },
+      "public_source": "https://lmms.io/lsp/24078",
+      "scope_pass": "T2 original PCM and stock observer",
+      "status": "BLOCKED"
+    },
+    "SHORT-PHASE-SLOPE-128": {
+      "controls": {
+        "controls": {
+          "am": {
+            "preceding_stationary": 32
+          },
+          "attack": {
+            "proposal": 32
+          },
+          "chord_combination": {
+            "fundamental": 12,
+            "proposal": 20
+          },
+          "filtered_delay": {
+            "proposal": 32
+          },
+          "kick": {
+            "fundamental": 32
+          },
+          "octave": {
+            "fundamental": 32
+          },
+          "pm": {
+            "fundamental": 32
+          },
+          "reattack": {
+            "proposal": 32
+          },
+          "sustain": {
+            "preceding_stationary": 32
+          }
+        },
+        "not_producer_reserve": true,
+        "peak_rss_MiB": 89.82421875,
+        "seed": 1287,
+        "wall_s": 0.6827882340000002
+      },
+      "music_metrics": null,
+      "plan_sha256": "f5fd57dd4b78fea1a8710f2ac721d0a17fb0a2b8caf0b707d6a6cb78072a3233",
+      "preserved_stock": 31,
+      "producer_pcm_guard": {
+        "algorithm_sha": "c72c52614e385088ef5fe70e5edb2e45239a591f0d3bccc127b67c43f2dfdee5",
+        "controls_script_sha": "3f36323b1a34671dcb6166acfba205da7415ab6464bbbf62433bb30c731f3717",
+        "duration": 14,
+        "plan_sha": "f5fd57dd4b78fea1a8710f2ac721d0a17fb0a2b8caf0b707d6a6cb78072a3233",
+        "start": 38.4,
+        "voices": {
+          "T14": {
+            "channels": 2,
+            "different_window_frames": 211968,
+            "first_window_rms": 0.23414419467833963,
+            "frames": 617400,
+            "full_native_frames": 7302912,
+            "full_pcm_first": "f66131d139dca8b3773b9d909658d7daeba48463773f04a86267633356e8f36e",
+            "full_pcm_second": "ee768693ee46418cbfe94a6e6afcf756da47af2372b025555c3e2ddf6e6dd396",
+            "pcm_first": "b33a934b17ab6cde357b964db768e3aab252d2327206124cd18b73324bd2d7c2",
+            "pcm_second": "73575e9d1a91d4be19a21ee2da0450d2ac710982261375ff8ecb3d680e78aabc",
+            "peak_window": 1.238113284111023,
+            "rate": 44100,
+            "source_mmp_sha": "6319eb3a3fdc93a7f302add8ef5ac6ae8f0e7da86cee4b85a1e5dfaf7935b6b2",
+            "start_frame": 1693440,
+            "status": "BLOCKED"
+          },
+          "T8": {
+            "channels": 2,
+            "different_window_frames": 0,
+            "first_window_rms": 0.13507810884125884,
+            "frames": 617400,
+            "full_native_frames": 6879488,
+            "full_pcm_first": "8a75f5ff3d5cd4e68fd50f3df3ba830e168627624a74b9336886bffc0a479791",
+            "full_pcm_second": "8a75f5ff3d5cd4e68fd50f3df3ba830e168627624a74b9336886bffc0a479791",
+            "pcm_first": "673d166759a70d89eb89e98fa547a0f274dea41ce14b15567b6d5571be4c1a9c",
+            "pcm_second": "673d166759a70d89eb89e98fa547a0f274dea41ce14b15567b6d5571be4c1a9c",
+            "peak_window": 0.6500881314277649,
+            "rate": 44100,
+            "source_mmp_sha": "9a0ae6e775b0d637ebd6faef83141d76061ad964b75bc63c204aad9b056ab65e",
+            "start_frame": 1693440,
+            "status": "PASS",
+            "wav_sha": "f12d297f1b51909baf1a2df40d51be8dc59c661adb93381869430940dffada71"
+          }
+        }
+      },
+      "proponent_sha256": "c72c52614e385088ef5fe70e5edb2e45239a591f0d3bccc127b67c43f2dfdee5",
+      "public_source": "https://lmms.io/lsp/24731",
+      "scoped_candidate_counts": {
+        "coverage": 0.4027777777777778,
+        "fn": 0,
+        "fp": 52,
+        "tp": 64
+      },
+      "status": "FAIL",
+      "t14_repeat_control": {
+        "conditions": {
+          "C0": {
+            "differing_full": 635712,
+            "differing_window": 0,
+            "first_full_pcm": "f1958a77dc578ca209471fc52ffa9c0d7ec1d63be1ac53da2523d97429cbeeb8",
+            "first_mmp_sha": "db812195d600f846c8564f5d4145250b7f6c5550c3e546f2927788c1501591c8",
+            "first_window_pcm": "adc8d9c4e58eeff97f5119bcad4cd83d95badf95d7db43920a9c4664b9681017",
+            "first_window_peak": 0.980074942111969,
+            "second_full_pcm": "37827930df66e6e93b57126cfdf02fff2af06669e5017971e32a74a8de8df01e",
+            "second_window_pcm": "adc8d9c4e58eeff97f5119bcad4cd83d95badf95d7db43920a9c4664b9681017"
+          },
+          "C01": {
+            "differing_full": 0,
+            "differing_window": 0,
+            "first_full_pcm": "e3c5c291739a8e0e54d1c7cf3120aa227ca1b790c6c2e70d74994d26bfa40619",
+            "first_mmp_sha": "e423e2f0ea5c865d3d87a6b1eb393d6fb168809cb7e32365334a9000b7088653",
+            "first_window_pcm": "90db960242cfc22c5dd5218441f3ceb7c61b3266f9708c1594690c358910b563",
+            "first_window_peak": 0.8294047117233276,
+            "second_full_pcm": "e3c5c291739a8e0e54d1c7cf3120aa227ca1b790c6c2e70d74994d26bfa40619",
+            "second_window_pcm": "90db960242cfc22c5dd5218441f3ceb7c61b3266f9708c1594690c358910b563"
+          },
+          "C1": {
+            "differing_full": 4021824,
+            "differing_window": 211968,
+            "first_full_pcm": "a351c3c290ca1932cd6a3709fec44852a21c515fac1fe713f9ed562f686d92b9",
+            "first_mmp_sha": "e311bbd9925f55b113b02d642aba71b5b868b9c97e89acb5bc7e90a453a5460a",
+            "first_window_pcm": "dc169e1728e08fb0fef0e04e6a55f6f2ea944a1be65fe6d9d12e22a887555212",
+            "first_window_peak": 1.2183125019073486,
+            "second_full_pcm": "df13078b2f8a79460618560dd191890e5cea60e6bc49df964464de444b485045",
+            "second_window_pcm": "784ebda5bfcf649b6966b0d85c65f28276f32c6099473c0ed2865c2cb5022435"
+          },
+          "T14": {
+            "differing_full": 4022191,
+            "differing_window": 211968,
+            "first_full_pcm": "f66131d139dca8b3773b9d909658d7daeba48463773f04a86267633356e8f36e",
+            "first_mmp_sha": "6319eb3a3fdc93a7f302add8ef5ac6ae8f0e7da86cee4b85a1e5dfaf7935b6b2",
+            "first_window_pcm": "b33a934b17ab6cde357b964db768e3aab252d2327206124cd18b73324bd2d7c2",
+            "first_window_peak": 1.238113284111023,
+            "second_full_pcm": "ee768693ee46418cbfe94a6e6afcf756da47af2372b025555c3e2ddf6e6dd396",
+            "second_window_pcm": "73575e9d1a91d4be19a21ee2da0450d2ac710982261375ff8ecb3d680e78aabc"
+          }
+        },
+        "hypothesis_pass": true,
+        "plan_sha": "5ede01955126fd0344f4a34a25d850014e3aadeb4a391728d5f8b37bfe5612ac"
+      },
+      "t8_duration_rejects": 119,
+      "t8_proposals": 0
+    }
+  },
+  "phase": 14,
+  "publication": "sanitized aggregate, no audio or per-note data",
+  "schema": 1,
+  "selection": "BLOCKED_FOR_SELECTION"
+}
