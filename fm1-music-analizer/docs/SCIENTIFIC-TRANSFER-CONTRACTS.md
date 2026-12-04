@@ -391,3 +391,7 @@ Controles propios a 16 kHz, 2 s: `g(p,a,b)=(0,13*sin(2*pi*f*t)+0,06*sin(4*pi*f*t
 ## CODEX-MIDI-ROUNDTRIP-109: exportación y reincorporación por identidad
 
 [Vectores y auditoría](CODEX-MIDI-ROUNDTRIP-109.md). **PASS** intervalos sub-tick: conservar evidencia original, comprobar `end_tick > start_tick` y fin ≤último tick físico; abstención con motivo y sin descartar el archivo. Revisar además solape por altura y pista/canal de reproducción: que existan dos mensajes Note Off no implica reimportación fiel de dos duraciones. **FAIL existente** en solapes del mismo grupo; no inventar instrumento ni pistas. No modifica `confidence:null/BLOCKED_FOR_SELECTION`.
+
+## CODEX-STAGE-PARITY-110: igualdad en dos lados del filtro físico
+
+[Auditoría y controles](CODEX-STAGE-PARITY-110.md). Para comparar un observador con el ZIP stock, comprobar misma revisión, WAV y manifiesto, y reproducir exactamente el filtro por muestras/frecuencia. Exigir tanto igualdad del orden y terna de los elegibles como de rechazos (índice, bruto sin alterar y motivo). El control adicional preserva 123 eventos válidos y un rechazo en el lado correcto, y denuncia el índice incorrecto: no ignorar las cuarentenas. Para validar una entrega, cotejar columnas musicales/procedencia de CSV y hacer lectura estructural de MIDI con su recuento y estados, no inferirlo del chequeo de JSON. No se resuelve por ello el solape MIDI. **PHASE** equivalente en el corpus congelado completo, no activado ni aprobado para audio electrónico general. `confidence:null/BLOCKED_FOR_SELECTION`.
