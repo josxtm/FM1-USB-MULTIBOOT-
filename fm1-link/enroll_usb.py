@@ -52,16 +52,17 @@ def enroll(data,snap):
     return config
 
 class EnrollmentGateway(Gateway):
-    def __init__(self,address,token,scan=snapshot):
+    def __init__(self,address,token,scan=snapshot,activate=None):
         super().__init__(address,token,lambda _:None,root=ROOT)
         self.RequestHandlerClass=EnrollmentHandler
         self.scan=scan
+        self.activate=activate
 
 class EnrollmentHandler(Handler):
     def do_GET(self):
         if not self.guard(self.path.startswith("/api/")):return
         if self.path=="/api/scan":
-            try:self.reply(200,{"ok":True,**describe(self.server.scan())})
+            try:self.reply(200,{"ok":True,**describe(self.server.scan()),"can_activate":self.server.activate is not None})
             except (OSError,ValueError,RuntimeError,subprocess.SubprocessError):
                 self.reply(503,{"ok":False,"error":"USB scan unavailable"})
         elif self.path in STATIC:
@@ -70,7 +71,7 @@ class EnrollmentHandler(Handler):
         else:self.reply(404,{"ok":False,"error":"not found"})
     def do_POST(self):
         if not self.guard(True):return
-        if self.path!="/api/enroll":
+        if self.path not in ("/api/enroll","/api/activate") or (self.path=="/api/activate" and self.server.activate is None):
             self.reply(404,{"ok":False,"error":"not found"});return
         try:
             if self.headers.get("Transfer-Encoding") or self.headers.get_content_type()!="application/json":
@@ -79,11 +80,13 @@ class EnrollmentHandler(Handler):
             if not 0<size<=2048:raise ValueError("invalid body length")
             data=json.loads(self.rfile.read(size))
             config=enroll(data,self.server.scan())
+            if self.path=="/api/activate":
+                self.server.activate(config)
         except (ValueError,UnicodeError) as exc:
             self.reply(409,{"ok":False,"error":str(exc)[:160]});return
         except (OSError,RuntimeError,subprocess.SubprocessError):
             self.reply(503,{"ok":False,"error":"USB scan unavailable"});return
-        self.reply(200,{"ok":True,"bindings":config})
+        self.reply(200,{"ok":True,"bindings":config,"activated":self.path=="/api/activate"})
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
