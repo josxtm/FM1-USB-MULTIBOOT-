@@ -75,3 +75,5 @@
 - Validate finite IEEE float WAV inputs without clipping; reproduce all six frozen Neon source renders twice with the transferred offline controller.
 
 - Add provenance-checked Neon command-reference evaluation and preserve baseline provenance in hybrid-combination reports; record the local Basic Pitch diagnostic and unresolved two-event difference.
+
+- Reproduce the frozen Neon comparison locally: Dettato tonal counts match Dot; the hybrid abstains and retains Basic Pitch exactly. No global selection or acoustic-accuracy claim.

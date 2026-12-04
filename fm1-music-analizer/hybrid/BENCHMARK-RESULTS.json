@@ -520,5 +520,49 @@
     "cpu_s": 4.5473,
     "max_rss_kib": 298936,
     "dot_comparison": "Dot had 146 events; local trace and pipeline match; cause unresolved"
+  },
+  "neon_dettato_local": {
+    "status": "PASS_DIAGNOSTIC_ONLY",
+    "wav_sha256": "4dfc27d04fa2556a7dec29ac2bd3fa635b3efa9b0bcaffcb1bd66cf4f3b40bf7",
+    "model_manifest_sha256": "0aaffa4a736ec77bd4085903f7fa08aad3db5b5109b84266623bcee888fd9e52",
+    "reference": "123 tonal command gates; silent unassigned drum kit",
+    "total_events": 123,
+    "tonal_events": 115,
+    "excluded_percussion_labeled_events": 8,
+    "rejected_temporal_events": 0,
+    "onset": {
+      "tp": 115,
+      "fp": 0,
+      "fn": 8
+    },
+    "complete": {
+      "tp": 104,
+      "fp": 11,
+      "fn": 19
+    },
+    "mir_eval": "same counts",
+    "wall_s": 169.1646,
+    "cpu_s": 295.7606,
+    "max_rss_kib": 1772456,
+    "conditions": "some diagnostics concurrent; resources indicative"
+  },
+  "neon_hybrid_local": {
+    "status": "SAFE_ABSTENTION_NO_IMPROVEMENT",
+    "baseline": "basic-pitch",
+    "secondary": "dettato",
+    "events": 144,
+    "accepted_proposals": 0,
+    "abstentions": 179,
+    "onset": {
+      "tp": 88,
+      "fp": 56,
+      "fn": 35
+    },
+    "complete": {
+      "tp": 30,
+      "fp": 114,
+      "fn": 93
+    },
+    "notes": "baseline unchanged; no automatic selection"
   }
 }

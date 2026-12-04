@@ -89,3 +89,7 @@ PASS: two local offline renders of the transferred Neon runner match all six pub
 ### 2026-12-04 UTC — Neon Basic Pitch run
 
 PASS: exact frozen mix/reference integrity and independently `mir_eval`-checked local Basic Pitch run; onset 88/56/35, full command-gate 30/114/93 (TP/FP/FN). Trace/pipeline agree on 144 notes, two fewer than Dot's prior run for an unresolved reason; no unsupported exact-reproduction claim. Optional evaluator checks original project, PCM and result WAV binding before scoring; 64 lightweight tests PASS. Dettato processing and hybrid comparison still running/pending; resume from `/tmp/fm1-neon-replay-phase` if retained.
+
+### 2026-12-04 UTC — Neon engine comparison
+
+Local Dettato matches Dot's 115/0/8 onset and 104/11/19 complete tonal counts (mir_eval). Hybrid (explicit BP baseline) has 0 proposals, 179 abstentions and 144 unchanged BP events; no musical improvement demonstrated. The user-facing tonal comparison excludes eight Dettato percussion-labeled outputs, and MIDI command gates are not acoustic endings. Basic Pitch retains the unexplained two-event difference from Dot. This is one synthetic-rendered demo with a silent drum kit; independent electronic recordings and calibrated arbitration remain pending. Next: investigate reproducible Basic Pitch version/input differences and validate against other producer recordings without tuning reserved references.
