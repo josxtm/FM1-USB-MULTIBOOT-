@@ -315,3 +315,7 @@ Controles propios a 16 kHz, 2 s: `g(p,a,b)=(0,13*sin(2*pi*f*t)+0,06*sin(4*pi*f*t
 ## KICKER-GATE-CAP-90: vector de no identificabilidad
 
 [Reconstrucción, WAV hash, márgenes y negativos](LMMS-KICKER-GATE-CAP-90.md). Verificar identidad de PCM completo y ventanas de final no solapadas, con referencias por condición. Reportar PASS únicamente para la pareja y render conocidos; para un WAV externo sin datos de la cadena, no extrapolar equivalencia ni emitir MIDI Note Off confirmado. El control a seis ticks varió entre renders y no se usa como referencia exacta. Este vector no añade una regla de corrección ni modifica confianza; el final de comando y la duración acústica conservan sus propios campos.
+
+## END-STEM-ORACLE-91 / FIR-DRY-WITNESS-91
+
+[Entradas, condiciones, pseudocódigo, taps y evidencia](END-STEM-FIR-91.md). PASS como verificación de referencias donde frase–omisión coincide con voz aislada y como inversión numérica para FIR causal independiente por canal, bajo atestación externa y suma de ganancias de los taps retardados en valor absoluto <1. Abstenerse con entrada mono, coeficientes o estado inicial desconocidos, mezcla no lineal o repetición no estable. No declara final audible perceptivo ni Note Off confirmado. SKIPPED como detector y como recuperación musical automática. Confianza sigue bloqueada.
