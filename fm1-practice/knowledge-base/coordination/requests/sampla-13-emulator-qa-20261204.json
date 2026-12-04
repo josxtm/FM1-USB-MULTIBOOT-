@@ -1,0 +1,18 @@
+{
+  "request_id": "sampla-13-emulator-qa-20261204",
+  "origin_project": "knowledge",
+  "destination_project": "emulator-qa",
+  "module": "firmware.tutorials",
+  "objective": "Evaluar estudio SAMPLA offline y diseñar fixtures sintéticos para pads, patrones, ZIP, WAV, stems y límites del streaming.",
+  "priority": "high",
+  "status": "pending",
+  "created_at": "2026-12-04T00:29:32Z",
+  "dependencies": [],
+  "related_batches": [
+    "2026-12-04-sampla-usb-storage-v1.0.0.json"
+  ],
+  "related_pull_requests": [],
+  "acceptance_criteria": [
+    "Separar prueba de navegador, código y dispositivo físico; no instalar ni transferir canciones sin permiso."
+  ]
+}
