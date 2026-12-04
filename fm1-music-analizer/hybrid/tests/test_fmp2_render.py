@@ -14,6 +14,13 @@ class RendererTests(unittest.TestCase):
   import numpy as np
   pcm,meta=render_pcm16(decode_fmp2(self.get('base_complex')),60,.72);a=np.frombuffer(pcm,dtype='<i2')
   self.assertEqual(a[[1762,2011,3201]].tolist(),[-11410,-373,2534]);self.assertEqual(max(abs(a.astype(int))),32275)
+  self.assertEqual(hashlib.sha256(pcm).hexdigest(),'4d6a43ffce62319b2c60da5e256e1f14cb2672a2261ce424f92d04fe637d2d6b')
+ def test_off_grid_gate_hashes(self):
+  cases=[('base_complex',49,.197321,'8288b9540151a3c4577d4542f1fe0bd1630479af0b4cf48b2e097be6dbd23485'),('base_complex',55,.47123,'a9a271c7ddc9c35063aab1e911b10da5ebd0ccbfbfc2867ed72503a6be57022a'),('base_complex',64,.897123,'f30a4c430ae01d17555cb56db89a6e62d3462799a474c1c5417b045cb0f0bb67'),('base_normal',52,.421875,'f8ab04875cc893a7704e030b8456c0958a6442468f603fa0530676ec9737e8cd')]
+  for name,pitch,gate,expected in cases:
+   with self.subTest(name=name,pitch=pitch,gate=gate):
+    pcm,_=render_pcm16(decode_fmp2(self.get(name)),pitch,gate)
+    self.assertEqual(hashlib.sha256(pcm).hexdigest(),expected)
  def test_fvs_stage_and_fallback(self):
   raw=self.get('velocity_valid');base=self.get('base_valid');sha=lambda x:hashlib.sha256(x).hexdigest()
   supp=decode_fvs1(raw,profile_bytes=base,profile_sha256=sha(base),supplement_sha256=sha(raw)); amplitudes=[.3,.4]+[0]*10

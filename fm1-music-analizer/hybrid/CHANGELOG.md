@@ -51,3 +51,7 @@
 
 - Track ordered last-owner attack writes and independent Melodia attempts, including discarded candidates; preserve stock output.
 - Add experimental FMP2 PCM/WAV and bounded FVS1 stage controls, with fail-closed binding. Complex PCM hash mismatch and independent validation remain open; no experimental correction enabled.
+
+### 2026-12-04 UTC — Phase 10 FMP2-GRID-ORDER-68
+
+- Compose FMP2 envelope on the original 10 ms grid before sample interpolation; verify eight complete PCM hashes, including off-grid gates.

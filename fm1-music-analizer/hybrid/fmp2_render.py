@@ -7,18 +7,19 @@ def render_pcm16(matrices,pitch,gate):
  if len(matrices)!=6:raise ValueError('six decoded matrices required')
  mats=[np.asarray(m,dtype=np.float64) for m in matrices]
  if [x.shape for x in mats]!=[(200,16),(82,16),(82,16),(200,16),(82,16),(82,16)] or any(not np.isfinite(x).all() or np.any(x<0) for x in mats):raise ValueError('invalid decoded matrices')
- sr=16000;t=np.arange(32000)/sr;u=t-.1;valid=u>=0;signal=np.zeros_like(t);height=np.clip((pitch-48)/12,0,1); gate_mix=np.clip((gate-.19)/.53,0,1);frequency=440*2**((pitch-69)/12)
+ sr=16000;t=np.arange(32000)/sr;u=t-.1;anchors=np.arange(200)*.01;grid_u=anchors-.1;signal=np.zeros_like(t);height=np.clip((pitch-48)/12,0,1); gate_mix=np.clip((gate-.19)/.53,0,1);frequency=440*2**((pitch-69)/12)
  def interp(mat,seconds,col):return np.interp(np.clip(seconds*100,0,len(mat)-1),np.arange(len(mat)),mat[:,col])
  for h in range(1,17):
   if h*frequency>.43*sr:continue
   terms=[]
   for offset in (0,3):
-   sustain=interp(mats[offset],.1+np.minimum(u,.695),h-1)
+   sustain=interp(mats[offset],.1+np.minimum(grid_u,.695),h-1)
    hold=interp(mats[offset],.1+min(gate-.025,.695),h-1)
-   release=(1-gate_mix)*interp(mats[offset+1],np.maximum(0,u-gate),h-1)+gate_mix*interp(mats[offset+2],np.maximum(0,u-gate),h-1)
-   terms.append(np.where(u<=gate,sustain,hold*release))
-  amp=(1-height)*terms[0]+height*terms[1]
-  signal += np.where(valid,amp*np.sin(2*np.pi*h*frequency*u)*np.clip(u/.009,0,1),0)
+   release=(1-gate_mix)*interp(mats[offset+1],np.maximum(0,grid_u-gate),h-1)+gate_mix*interp(mats[offset+2],np.maximum(0,grid_u-gate),h-1)
+   terms.append(np.where(grid_u<0,0,np.where(grid_u<=gate,sustain,hold*release)))
+  grid_amp=(1-height)*terms[0]+height*terms[1]
+  amp=np.interp(np.minimum(199,t*100),np.arange(200),grid_amp)
+  signal += amp*np.sin(2*np.pi*h*frequency*u)*np.clip(u/.009,0,1)
  peak=float(np.max(np.abs(signal)));gain=min(1.,.985/peak) if peak else 1.
  pcm=np.floor(signal*gain*32767+.5).astype('<i2').tobytes()
  return pcm,{'peak':peak,'gain':gain,'note':'approximate acoustic synthesis; zero phase, not preset recovery'}

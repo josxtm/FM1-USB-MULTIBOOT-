@@ -51,3 +51,7 @@ PASS: Basic Pitch 0.4.0 attack last-writer map and ordered attack/Melodia diagno
 ### 2026-12-04 UTC — Phase 9 FMP2 experimental renderer
 
 PASS: synthetic base renderer, WAV round trip and eight FVS1 stage controls, with invalid binding falling back to the base. The complex reference is not byte-identical; its per-sample tolerance remains unverified without reference PCM. FVS1 is not applied across a complete note, since transitions and harmonics 13–16 are unspecified. These components remain experimental, software-only and not enabled by default. Next: obtain the independent reference PCM and authorized onset inputs through Dot's documented handoff, verify tolerances and per-note regression, then assess independent electronic references without tuning on holdout.
+
+### 2026-12-04 UTC — Phase 10 grid correction
+
+PASS: FMP2-GRID-ORDER-68 eight PCM hashes and 256,000 synthetic samples; previous complex byte mismatch resolved. FVS1 full-note rendering remains BLOCKED pending transitions and harmonics 13–16. Dot independently reproduced the ONNX head on four authorized mshoxxDB windows (413→416 attacks; 228→229 full notes, no lost previously correct identities); local reproduction still BLOCKED on those inputs and no default activation is approved. Next: test trace-to-proposer controls and prepare a reproducible offline runner, then reproduce Neon Skyline if the original renderer and data can be obtained legitimately.

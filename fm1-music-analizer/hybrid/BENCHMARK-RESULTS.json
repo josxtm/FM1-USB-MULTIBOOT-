@@ -431,5 +431,13 @@
     },
     "independent_onset_accuracy": "BLOCKED: authorized original inputs not available",
     "new_electronic_accuracy": "SKIPPED: no new independently verified annotations"
+  },
+  "phase10_fmp2_grid": {
+    "date_utc": "2026-12-04",
+    "status": "PASS_SYNTHETIC_NUMERIC_ONLY",
+    "pcm_vectors": 8,
+    "samples": 256000,
+    "acceptance": "all published SHA-256 exact",
+    "fvs1_full_note": "BLOCKED: transition and remaining harmonics unspecified"
   }
 }
