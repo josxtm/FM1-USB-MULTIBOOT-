@@ -1,0 +1,20 @@
+name: AgendaPR - source intake QA
+on:
+  push:
+    branches: [feat/agendapr-android]
+    paths:
+      - 'agendapr/tools/**'
+      - '.github/workflows/agendapr-source-intake.yml'
+permissions:
+  contents: read
+jobs:
+  source-intake:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s agendapr/tools -p 'test_*.py' -v

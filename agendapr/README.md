@@ -20,3 +20,6 @@ Contenedor Android WebView con los recursos originales versionados y verificados
 
 ## Estado
 FASE 0 — bloqueada por falta de exportación del código fuente original. No hay APK, CI de producto ni certificación visual. Ver STATUS.md.
+
+## Recepción de fuente privada
+Ver [SOURCE-RECOVERY.md](SOURCE-RECOVERY.md). Inventario local no ejecutable, con comprobación SHA-256 y de miembros del ZIP. Las pruebas sintéticas no certifican el origen ni el aspecto del Site.
