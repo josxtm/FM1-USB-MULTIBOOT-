@@ -38,6 +38,7 @@ jobs:
       - run: python tests/browser_recovery.py
       - run: python tests/browser_enrollment.py
       - run: python tests/browser_prepare_sd.py
+      - run: python tests/browser_headless.py
 
   network:
     runs-on: ubuntu-24.04
