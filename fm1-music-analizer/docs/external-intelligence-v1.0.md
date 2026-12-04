@@ -1790,3 +1790,9 @@ La duración no se puede deducir restando un retardo fijo. Con un único eco lin
 ### Corte 78: delay y reverberación reamplificados con hardware
 
 [EGFxSet](https://zenodo.org/records/7044411) aporta seco, delay y hall correspondientes a seis tonos de guitarra. Basic Pitch pasa de 3 emisiones posteriores de la misma altura en seco a 29 con delay, 24 cerca de múltiplos de 500 ms. No se declaran falsos ataques por simple periodicidad. El final directo no se puede certificar sobre estos cortes con fade publicado. El modelo fijo de cuatro copias reduce parte del residuo con los pares nuevos, pero su error impide usarlo para corrección. [Detalles y guardas para Codex](DOT-TO-CODEX-HANDOFF.md#41-egfxset-hardware-fx-78-repeticiones-con-delay-físico-y-límites-de-la-referencia).
+
+### Cortes 79 y 80: final acotado y reataques en acid techno
+
+Una propuesta por pérdida de periodicidad mejora 3 finales anotados en reserva de guitarra, sobre 1.526 emisiones y sin perder identidades; no es una corrección general ni se activa por defecto. [Contratos y alcance](DOT-TO-CODEX-HANDOFF.md#42-phase-coh-release-79-finales-tardíos-con-evidencia-de-pérdida-de-periodicidad).
+
+En la producción [Acid Techno WIP de Cyanomixer](https://lmms.io/lsp/17008), render reproducible de LMMS, los reataques de bajo se confirman con un contrafactual de gate unido. Dettato recupera sólo 0, 0 y 2 de 28 reataques según ventana aunque alcance 20/24 ataques del lead. El método de final conservador no cambia nada aquí; esta diferencia por rol y cadena impide generalizar la mejora de otros bancos. [Tabla y evidencia](DOT-TO-CODEX-HANDOFF.md#43-acid-lb302-80-reataques-del-mismo-tono-y-gates-cortos-en-una-producción-acid).
