@@ -4,6 +4,7 @@ BindsTo=fm1-link-setup-ap.service
 After=fm1-link-setup-ap.service
 ConditionPathExists=!/etc/fm1-link
 ConditionPathExists=!/opt/fm1-link
+ConditionPathExists=!/var/lib/fm1-link
 [Service]
 Type=simple
 User=fm1link
