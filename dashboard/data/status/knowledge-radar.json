@@ -4,20 +4,25 @@
   "project": "MWAVE-FM1",
   "module": "firmware.tutorials",
   "status": "in_progress",
-  "stage": "AUTO-RESOLVED: resultado SQ-80 integrado",
-  "updated_at": "2026-11-30T23:08:48Z",
-  "last_order_summary": "AR-TASK SQ-80: revisar variantes y publicar resultado para PRACTICE.",
-  "summary": "Resultado SQ-80 integrado mediante PR #84. Acuse recuperado a partir del commit y blob reales, sin repetir la investigación. Entrega pendiente de recepción por PRACTICE.",
+  "stage": "Inventario audiovisual recuperado y SHRUB integrado",
+  "updated_at": "2026-12-04T19:05:52.395Z",
+  "last_order_summary": "Recuperar inventario PR #125, verificar SHRUB #121 y actualizar estado del Radar.",
+  "summary": "SHRUB #121 fusionada. Inventario audiovisual recuperado desde PR #125 abierta: 102 IDs declarados con evidencia desigual; cobertura y CI pendientes de contraste.",
   "evidence": [
     "Merge 6ea52ef8e9bab798bb67894bf1768a8128e3fe8c",
     "CI 46329750496 y 46329750440 success",
     "CHOA run 46523409568; artefacto 15427184696",
     "Manual en 69639507670e871fb5c48e7ff49868f8ddb087eb; workflow experimental en 3d85f5d745db89c8e649a996a19809b65303588b",
     "PR 84; merge bf0c044bd244de85cfa3c56e12b5344a43bb02b6",
-    "CI 46533591968 y 46533591963; blob f6507202f60148b0b615e045328e414e30aa8aeb"
+    "CI 46533591968 y 46533591963; blob f6507202f60148b0b615e045328e414e30aa8aeb",
+    "PR #121 merge dbbc3b29825baac04bd744a19c04cb7e49094009",
+    "PR #125 inventario blob f6b93dd95b03d713ed3d12a0ab78522ae011fba8"
   ],
-  "blockers": [],
-  "next_step": "PRACTICE debe validar y acusar su propia recepción; conservar la evidencia en ciclos posteriores.",
+  "blockers": [
+    "CI de PR #125 no verificado; inventario no integrado.",
+    "Matriz vigente no contrastada."
+  ],
+  "next_step": "Verificar CI documental, contrastar IDs y recuperar matriz vigente sin duplicar lotes.",
   "links": [
     {
       "label": "PR 68",
@@ -26,6 +31,14 @@
     {
       "label": "PR 84",
       "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/84"
+    },
+    {
+      "label": "SHRUB #121",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/121"
+    },
+    {
+      "label": "Inventario #125",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/125"
     }
   ],
   "progress": {
