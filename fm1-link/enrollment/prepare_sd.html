@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>FM1 LINK · Preparar tarjeta</title><style>
+*{box-sizing:border-box}body{margin:0;background:#111b18;color:#e3f3ec;font:16px system-ui,sans-serif}main{max-width:740px;margin:auto;padding:20px;display:grid;gap:14px}header span{font-weight:800;color:#92e1bd;letter-spacing:.08em}h1{font-size:clamp(23px,5vw,36px)}p{color:#b4cdc0;line-height:1.55}section{display:grid;gap:12px;padding:18px;border:1px solid #365a49;border-radius:12px;background:#1b2b25}label{font-weight:650}input,select,button{width:100%;font:inherit;padding:12px;border:1px solid #47725e;border-radius:8px;color:#e3f3ec;background:#102019}input{font-family:monospace;font-size:14px}button{background:#92e1bd;color:#102019;font-weight:700;cursor:pointer}button:disabled{opacity:.5}footer{font-size:13px;color:#b4cdc0}small{color:#b4cdc0}
+</style></head><body><main>
+<header><span>FM1 LINK !! · PREPARACIÓN OFFLINE</span><h1>Credenciales de puesta en servicio</h1><p>Genera una clave Wi-Fi y un token independientes en tu tablet. No se conectan a ningún servidor ni se guardan en el navegador.</p></header>
+<section><label for="channel">Canal Wi-Fi · 2,4 GHz</label><select id="channel"><option value="1">1</option><option value="6" selected>6</option><option value="11">11</option></select>
+<button id="generate">Generar credenciales nuevas</button>
+<label for="psk">Contraseña de FM1-LINK</label><input id="psk" readonly autocomplete="off" spellcheck="false">
+<label for="token">Token de la interfaz web</label><input id="token" readonly autocomplete="off" spellcheck="false">
+<button id="download" disabled>Descargar FM1-LINK-SETUP.json</button><p id="status" role="status">No hay credenciales generadas.</p></section>
+<section><strong>Uso experimental R16</strong><p>Conserva una copia privada. El JSON contiene ambas claves en texto legible. No lo compartas, no lo subas a GitHub ni lo guardes en una nube compartida. La importación automática al arrancar no está habilitada todavía. No grabes este archivo en la tarjeta de producción hasta que el flujo esté validado.</p></section>
+<footer>No modifica la tarjeta, el Wi-Fi, el bootloader ni los instrumentos. Si pierdes las claves, genera unas nuevas antes de la puesta en servicio.</footer></main>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+let seed=null;
+function hex(size){
+ const bytes=new Uint8Array(size);
+ crypto.getRandomValues(bytes);
+ return Array.from(bytes,b=>b.toString(16).padStart(2,"0")).join("");
+}
+el("generate").addEventListener("click",()=>{
+ seed=null;el("psk").value="";el("token").value="";el("download").disabled=true;
+ try{
+  seed={schema:1,wifi_psk:hex(24),web_token:hex(32),channel:Number(el("channel").value)};
+  el("psk").value=seed.wifi_psk;el("token").value=seed.web_token;
+  el("download").disabled=false;
+  el("status").textContent="Credenciales generadas. Guarda el archivo en un lugar privado.";
+ }catch(e){seed=null;el("status").textContent="El navegador no permite generación criptográfica. No se ha creado ninguna clave.";}
+});
+el("channel").addEventListener("change",()=>{if(seed)seed.channel=Number(el("channel").value)});
+el("download").addEventListener("click",()=>{
+ if(!seed)return;
+ const url=URL.createObjectURL(new Blob([JSON.stringify(seed,null,2)+"\n"],{type:"application/json"}));
+ const a=document.createElement("a");a.href=url;a.download="FM1-LINK-SETUP.json";a.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+</script></body></html>
