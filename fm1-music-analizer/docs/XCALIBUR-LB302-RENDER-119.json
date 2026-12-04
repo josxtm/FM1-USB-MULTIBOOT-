@@ -1,0 +1,91 @@
+{
+  "confidence": null,
+  "freeze_passed": false,
+  "fx_off": {
+    "different_frames": 2471273,
+    "first_differing_frame": 3,
+    "identical_float_pcm": false,
+    "last_differing_frame": 3742363,
+    "max_abs_difference": 0.825534999370575,
+    "runs": {
+      "dry1-119.wav": {
+        "channels": 2,
+        "file_sha": "041d9ea748d8227abb452447a2981aa203e7efd94afb5ed6b5b29e8f70e05981",
+        "frames": 3907328,
+        "pcm_sha": "a45a41c514aafb44581cf92bb6c939630b0868ebc2254729f583540bd5fe601d",
+        "sample_rate": 44100
+      },
+      "dry2-119.wav": {
+        "channels": 2,
+        "file_sha": "aea8e8698728cbe1e5ab3d7690c44406f47e6b37482b5eff05d80c518b668817",
+        "frames": 3907328,
+        "pcm_sha": "a5440f7ad237358522a87a7ac7530e369eab0c4614b89a969276c733fe9426e7",
+        "sample_rate": 44100
+      }
+    },
+    "scope": "FX-off multi-chain causal diagnostic, not native or a reserve, no note labels read"
+  },
+  "fx_off_noise_tracks_muted": {
+    "different_frames": 179553,
+    "first_differing_frame": 259,
+    "identical_float_pcm": false,
+    "last_differing_frame": 3739319,
+    "max_abs_difference": 6.109476089477539e-07,
+    "runs": {
+      "mute1-119.wav": {
+        "channels": 2,
+        "file_sha": "80b5b03b86d699e5673f7edf84fecde7fa2785dd1f9937a5b62e1221df248962",
+        "frames": 3907328,
+        "pcm_sha": "2bbb248d3b9647705643d8356aac0298c5fc9b0d0125c2a655f331b95c68bfcf",
+        "sample_rate": 44100
+      },
+      "mute2-119.wav": {
+        "channels": 2,
+        "file_sha": "916c23e11ea3e47997e8190bdcd4e0b69dd7d09afd2aa9a91b65032f5dd9cc96",
+        "frames": 3907328,
+        "pcm_sha": "327b2bd54c3b3acd6dcb0f07f7df0cd9248483792d240428926ff513cf35a15c",
+        "sample_rate": 44100
+      }
+    },
+    "scope": "FX-off plus four WHITE_NOISE instances muted; render reproduction diagnostic, no reference read"
+  },
+  "id": "XCALIBUR-LB302-RENDER-119",
+  "inference_executed": false,
+  "native": {
+    "different_frames": 3742115,
+    "first_differing_frame": 8,
+    "identical_float_pcm": false,
+    "last_differing_frame": 3802876,
+    "max_abs_difference": 1.1809921264648438,
+    "outcome": "BLOCKED exact deterministic full replay; no reserve was frozen",
+    "plan_sha256": "5c58997530ff68044c85a73c20f73e4c0839d741ca83e0199eae1cf70ee71c67",
+    "runs": {
+      "r1-119.wav": {
+        "channels": 2,
+        "file_sha": "68a014d9289fcf0b7333293d2009f39c3a1bdf7636c52d548d22919433723aaf",
+        "frames": 3907328,
+        "pcm_sha": "cf43df90119ea553142492d4aaa5498ef842c2439209137c3d7af4e4430dc469",
+        "sample_rate": 44100
+      },
+      "r2-119.wav": {
+        "channels": 2,
+        "file_sha": "9451d929c36665738c647ee95ce6d36feddacc40726b4e52e47321b9d989402e",
+        "frames": 3907328,
+        "pcm_sha": "bd0873086a9c4e6452b1cf8f2db0c06cbb698b01289dc94b2cc8c6f68eabe92f",
+        "sample_rate": 44100
+      }
+    },
+    "source_project_sha256": "7edab641f93ca9a56ea050cce953148c13018ebecdb1605899ce2f21f51a7114"
+  },
+  "note_annotations_accessed": false,
+  "selection": "BLOCKED_FOR_SELECTION",
+  "source": {
+    "license_listed": "Creative Commons (by), LSP does not specify the version",
+    "project_sha256": "7edab641f93ca9a56ea050cce953148c13018ebecdb1605899ce2f21f51a7114",
+    "replay_policy": "Unmodified source under LMMS 1.2.2, 44100 Hz stereo float, two full independent renders; fail closed on missing plugins or PCM mismatch, do not claim acoustic equivalence to the author's render. Fixed excerpt starts at 40% of rendered audio, duration exactly 14 seconds; do not move after seeing results.",
+    "reserve_policy": "No inference or note disclosure in intake; a future candidate must freeze all rules before its predictions on this audio. Audit isolated witnesses and score separately, do not treat command duration as audible end. Unknown training overlap disallows generalization beyond external validation.",
+    "scope": "New producer project Xcalibur; no score or notes read; stock-render intake for next scientific hypothesis, not a validation of gate118",
+    "source": "https://lmms.io/lsp/18587"
+  },
+  "status": "BLOCKED"
+}
