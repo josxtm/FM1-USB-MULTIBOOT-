@@ -1,0 +1,13 @@
+[Unit]
+Description=FM1 LINK dedicated access point with firewall
+Requires=NetworkManager.service
+After=NetworkManager.service
+PartOf=fm1-link-appliance.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/python3 /opt/fm1-link/network/ap_lifecycle.py up
+ExecStop=/usr/bin/python3 /opt/fm1-link/network/ap_lifecycle.py down
+TimeoutStartSec=180
+TimeoutStopSec=150
