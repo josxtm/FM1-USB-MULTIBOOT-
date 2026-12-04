@@ -1,0 +1,18 @@
+[Unit]
+Description=FM1 LINK read-only USB commissioning interface
+BindsTo=fm1-link-setup-ap.service
+After=fm1-link-setup-ap.service
+ConditionPathExists=!/etc/fm1-link
+ConditionPathExists=!/opt/fm1-link
+[Service]
+Type=simple
+User=fm1link
+Group=fm1link
+SupplementaryGroups=audio
+UMask=0077
+NoNewPrivileges=yes
+WorkingDirectory=/usr/local/share/fm1-link/fm1-link
+ExecStart=/usr/bin/python3 /usr/local/share/fm1-link/fm1-link/enroll_usb.py /var/lib/fm1-link-setup/web-token --bind 10.42.17.1 --port 8080 --allow-private-http
+Restart=no
+[Install]
+WantedBy=multi-user.target
