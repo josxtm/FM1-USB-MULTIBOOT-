@@ -1,0 +1,15 @@
+[Unit]
+Description=FM1 LINK local web gateway (experimental manual user service)
+After=fm1-link-recovery.service
+Requires=fm1-link-recovery.service
+PartOf=fm1-link-recovery.service
+
+[Service]
+Type=simple
+WorkingDirectory=%h/fm1-link
+ExecStart=/usr/bin/python3 %h/fm1-link/web_gateway.py %t/fm1-link %h/.fm1-link-ap/web-token --bind 10.42.17.1 --port 8080 --allow-private-http
+Restart=no
+NoNewPrivileges=yes
+UMask=0077
+TimeoutStopSec=10
+# No Install section: manual validation only. Firewall/AP prerequisite checked by operator.
