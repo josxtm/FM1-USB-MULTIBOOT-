@@ -42,6 +42,9 @@ class ImagePreparationTests(unittest.TestCase):
         self.assertNotIn("FIRST_USER_PASS=",CONFIG)
         script=self.root/"stage2/99-fm1-link/01-run.sh"
         self.assertNotIn("systemctl enable",script.read_text())
+        self.assertIn("ln -s ../fm1-link-setup-http.service",script.read_text())
+        self.assertNotIn("ln -s ../fm1-link-appliance.target",script.read_text())
+        self.assertNotIn("ln -s ../fm1-link-midi.service",script.read_text())
         self.assertNotIn("nmcli connection up",script.read_text())
         subprocess.run(["bash","-n",str(script)],check=True)
     def test_missing_lite_export(self):
