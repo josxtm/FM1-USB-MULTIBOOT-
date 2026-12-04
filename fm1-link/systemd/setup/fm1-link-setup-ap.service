@@ -5,6 +5,7 @@ After=NetworkManager.service
 RequiresMountsFor=/boot/firmware
 ConditionPathExists=!/etc/fm1-link
 ConditionPathExists=!/opt/fm1-link
+ConditionPathExists=!/var/lib/fm1-link
 ConditionPathExists=|/boot/firmware/FM1-LINK-SETUP.json
 ConditionPathExists=|/var/lib/fm1-link-setup
 [Service]
