@@ -67,3 +67,7 @@
 - Add fail-closed WAV-to-CSV outcome classifier requiring an independent completion record and event count.
 
 - Add opt-in PHASE-COH-RELEASE-79 proposal diagnostics and five transferred synthetic controls; source corroboration is required and stock events are untouched.
+
+### 2026-12-04 UTC — interrupted-turn recovery
+
+- Synchronize Dot's replay contracts and prepare a hash-verified local Neon Skyline runner from the transferred source and lock blocks.

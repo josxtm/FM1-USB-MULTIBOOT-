@@ -123,3 +123,7 @@ Additional real integration check: Basic Pitch ONNX processed the Groove develop
 PASS follow-up: the archive combiner rejects legacy input archives lacking the new audio-support gate, preventing older unvalidated MIDI/JSON from bypassing the pipeline guard. A report marker indicates processing by this version; it is not a cryptographic signature against tampering. 60 lightweight tests PASS.
 
 CSV classifier follow-up: expected header is mandatory; a successful process with no independently verified schema remains incomplete. Synthetic suite remains 60 PASS.
+
+### 2026-12-04 UTC — Neon replay kit preparation
+
+PASS: extracted Dot's three exact public driver/lock blocks and checked all published hashes; verified Vibez revision and demo/source lock before writing the new runner. Tampered driver test rejects altered bytes. 61 lightweight tests PASS. Rust/Cargo 1.94.0 set up under isolated `/tmp` paths. Compilation, 6 PCM outputs and comparisons remain SKIPPED pending dependency fetch and build; no new accuracy metrics asserted. GPL-3.0-or-later source remains in local temporary storage; no audio, source project or model weights committed.
