@@ -1,0 +1,17 @@
+[Unit]
+Description=FM1 LINK local HTTP interface
+Requires=fm1-link-midi.service
+BindsTo=fm1-link-ap.service
+After=fm1-link-ap.service fm1-link-midi.service
+PartOf=fm1-link-appliance.target
+
+[Service]
+Type=simple
+User=fm1link
+Group=fm1link
+WorkingDirectory=/opt/fm1-link
+ExecStart=/usr/bin/python3 /opt/fm1-link/web_gateway.py /run/fm1-link /var/lib/fm1-link/web-token --bind 10.42.17.1 --port 8080 --allow-private-http --draft-dir /var/lib/fm1-link/drafts
+Restart=no
+NoNewPrivileges=yes
+UMask=0077
+TimeoutStopSec=10
