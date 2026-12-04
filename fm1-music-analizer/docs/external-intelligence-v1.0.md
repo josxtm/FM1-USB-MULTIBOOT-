@@ -1919,3 +1919,5 @@ Cotejo independiente sin tocar el maestro ni la rama de Codex. FMP2/FVS1: 448.00
 - **04/12/2026 · [BASELINE-OPPORTUNITY-CENSUS-117](BASELINE-OPPORTUNITY-CENSUS-117.md)**. Se criban sin anotaciones dos obras públicas de un productor nuevo. Ocho oportunidades estructurales de finales en airstream_crater y ninguna en DDA02. Se conservan ventanas, PCM, procedencia de la fuente y bloqueo de referencia (muestra faltante, render sin verificar y autores aún insuficientes). No enunciar mejora ni precisión.
 
 - **04/12/2026 · [RESTORE-RAW-END-SPATIAL-118](RESTORE-RAW-END-SPATIAL-118.md)**. Se rechaza el proponente estéreo: cero recuperaciones naturales y un contraste reproducible de cambio de fuente frente a paneo de una nota con PCM idéntico. No se toca el motor ni se habilita selección.
+
+- **04/12/2026 · [XCALIBUR-LB302-RENDER-119](XCALIBUR-LB302-RENDER-119.md)**. Verificada discrepancia PCM nativa entre renders del mismo proyecto de un productor nuevo. El control causal de cuatro voces de ruido reduce el residuo en la copia seca, pero no alcanza igualdad exacta; se deja fuera de la reserva nativa y no se modifica el banco ni se infiere sobre él.
