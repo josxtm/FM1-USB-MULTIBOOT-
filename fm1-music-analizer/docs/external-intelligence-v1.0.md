@@ -1853,3 +1853,7 @@ Cotejo independiente sin tocar el maestro ni la rama de Codex. FMP2/FVS1: 448.00
 ### Corte 93: la recalibración de plantillas no garantiza transferencia
 
 [Reserva BitInvader y control Kicker](TEMPLATE-PATCH-TRANSFER-93.md). Los 23 aciertos del corte 92 siguen siendo específicos de Zen. Otro sintetizador con suma exacta de notas aisladas no conserva necesariamente su forma temporal al cambiar la posición o la articulación. Diferenciar estimación cruda de puerta de aceptación y separar evidencia de ataque de evidencia de final. No cambia la selección ni el maestro.
+
+### Corte 94 — Momo64, duración y enmascaramiento por bombo
+
+[Informe reproducible](MOMO-DOUBLE-BASS-KICK-94.md). Dos extractos de la misma composición y stems deterministas en LMMS 1.2.2. Evidencia causal: al añadir solo K, Basic Pitch pierde las 31 identidades completas de A previamente válidas y Dettato conserva 46/46, cero FP en A+K. La ruta de Zyn se trazó hasta la nota pasada al plugin: separar esa clave de la codificación nominal y de la nota audible. Dos fallos armónicos WAV→CSV se recuperan con STAB RC1; no se contabilizan como regresiones privadas ni justifican integración o confianza calibrada.
