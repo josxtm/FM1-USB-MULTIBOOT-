@@ -1,0 +1,198 @@
+{
+  "blind": {
+    "candidate_definitions": {
+      "atomic115": "positive RAW rejected for score only, same pitch earlier stock parent overlaps child, parent raw time within previous common, gap raw parent end to child onset -12 to +48ms, raw parent >=82ms, raw child >=76ms, stock extension >45ms and <=500ms and extends >35ms beyond child onset. Unique identity and competing rows recorded; no new rule output.",
+      "common": "grouped row inside original WAV with exact group/repair/raw links, RAW physically valid, same pitch, fresh no matching labels, abs(original - grouped onset) <=25ms. No edits to baseline.",
+      "end112": "RAW age >=125ms, later grouped end plus 70 to 450ms inclusive. Separate conflict if another actual GROUPED same pitch overlaps region [raw_end -15ms,grouped_end] >15ms.",
+      "short_class": "same thresholds, RAW age [75,125)ms, exploratory census not automatic.",
+      "unchanged": "full original and grouped times onset/end agree within 2ms.",
+      "variable_thresholds": "None adjusted from corpus output; alternative 35\u201370ms extension counted only as availability, not eligible for rules. No labels inspected."
+    },
+    "code_sha": "1668e672bbbe2d686a2688772b281cb1d39798bcb1923ef84050cc1879ea892f",
+    "files": {
+      "A": {
+        "channels": 2,
+        "clip_pcm_f32le": "6989c9b699ca13750d362005721d1d9a07f72f0f26b915cb3f0e15019f3072a6",
+        "clip_wav_sha": "8d2ebf11f6749a94082f0620493c46b265130003174e40707e16b0149962327c",
+        "end_sample": 3552000,
+        "frames": 672000,
+        "full_frames": 7200001,
+        "full_wav_sha": "341570fbd1e6b92e7a34d2b80487d0dcfae85e35f29461f78af2ab5e5bac7e93",
+        "sr": 48000,
+        "start_sample": 2880000
+      },
+      "D": {
+        "channels": 2,
+        "clip_pcm_f32le": "81fd4b1005a66a404a308f7d39f50100a4c5d46c68bb3042cc999075c4d822f3",
+        "clip_wav_sha": "7cba63d6d384b0f8d0084c89bae7895d9e36ebe0722dec7a0487d05ab4caf6b8",
+        "end_sample": 2612210,
+        "frames": 672000,
+        "full_frames": 4850526,
+        "full_wav_sha": "eea5d669027b41bef8ea00d85c9e54024e41db5ca95ce6f45e4b047f1789f22f",
+        "sr": 48000,
+        "start_sample": 1940210
+      }
+    },
+    "id": "BASELINE-OPPORTUNITY-CENSUS-117",
+    "provenance": {
+      "A": "https://johnoestmannmusic.com/airstream_crater/",
+      "D": "https://johnoestmannmusic.com/dda02/"
+    },
+    "recipe": "Each piece, first sample is nearest native frame to floor(0.40 * duration * native_rate); clip exactly 14 seconds; preserve both channels and original sample level, use f32 representation lossless for source PCM24. Not reserved for final certification yet.",
+    "scope": "One composer, two chains. Released mix PCM only; no accuracy/recall. No DAW note references opened."
+  },
+  "confidence": null,
+  "counts": {
+    "A": {
+      "counts": {
+        "dropped_and_overlaps_same_pitch": 1,
+        "end112_age_ge125ms": 8,
+        "end112_age_ge125ms_no_same_pitch_conflict": 7,
+        "end_short75to125ms": 1,
+        "extension35to70ms_exploratory": 3,
+        "other_too_short": 2,
+        "other_too_short_no_same_pitch_conflict": 2,
+        "start_change_over25ms": 1,
+        "unchanged_2ms": 21
+      },
+      "out_of_support_raw": 7,
+      "outside_audio_grouped": 2,
+      "physically_valid_grouped": 121,
+      "runtime": {
+        "rss_MiB": 1563.0625,
+        "torch": "2.7.1+cpu",
+        "wall_s": 68.87031979200003
+      },
+      "stock": {
+        "grouped": 123,
+        "raw": 138,
+        "repair": 130
+      },
+      "stock_score_drops": 8,
+      "trace_sha": "e650240ce85ea6e75e9dd7d44210001ce5da19307d3a1933fefccfad8f53b1a6"
+    },
+    "D": {
+      "counts": {
+        "extension35to70ms_exploratory": 5,
+        "no_raw_link": 10,
+        "other_too_short": 1,
+        "other_too_short_no_same_pitch_conflict": 1,
+        "unchanged_2ms": 3
+      },
+      "out_of_support_raw": 1,
+      "outside_audio_grouped": 0,
+      "physically_valid_grouped": 67,
+      "runtime": {
+        "rss_MiB": 1684.078125,
+        "torch": "2.7.1+cpu",
+        "wall_s": 71.73801961800007
+      },
+      "stock": {
+        "grouped": 67,
+        "raw": 61,
+        "repair": 68
+      },
+      "stock_score_drops": 3,
+      "trace_sha": "41b98edd43243db9921a48a1b501389f99717fb1c336fa0b03de8606814b3d00"
+    }
+  },
+  "hashes": {
+    "ardour-links117.json": "9491c2c392d1f1f512cef2b29fb050d2d4a59a0074028d947a2c33a664671c9b",
+    "asset-intake-light.json": "8b91bfb0c8401d6dc29375ed16eb750800dfb1f2686d1f2e54c9d6682c4c55dc",
+    "asset-pack-result.json": "dd2f755b22118cc246ab69f1f08cb3b81aa8fd66b412ca02c15da1cf1a5c728f",
+    "assets117.py": "b055535b0f7b82aa7fbcf4c60b9ed97173a64d754e6063dc868cdffe4375ac20",
+    "blind-census.json": "f876e985a639e574ee022a714bafa9b3c2e032e4a0cf93d811e7650cef2c930c",
+    "census117.py": "0803af897492f2be0d8b0e4ccd1ad5bfeec4d07c2154e15fd614dc2aebb04981",
+    "check-ardour-links.py": "3c5c1a1484086791a6c2732bbabddab6f692d6908451f9cb7385da802180e999",
+    "freeze117.json": "d25b605cabb99d2598c1bedc8530b8e4d02f8bd89676fafc67ff4657f62144fa",
+    "freeze117.py": "1668e672bbbe2d686a2688772b281cb1d39798bcb1923ef84050cc1879ea892f",
+    "observe117.py": "0e053b1b74102020c3a08f604fa2d06d15830e236cd7c0af249ff7a25ca70524"
+  },
+  "id": "BASELINE-OPPORTUNITY-CENSUS-117",
+  "producers": 1,
+  "selection": "BLOCKED_FOR_SELECTION",
+  "source_archive": {
+    "A": "f2497d7cf50b768e27244dd1c7acf5a4618638479345c6c7398444b2787366b8",
+    "D": "e914c466c5850545f0e29fcc048f9c6d8e6060326c121e198268bde25a9575d3"
+  },
+  "source_structure": {
+    "A": {
+      "creator_version": "1.3.0-alpha.1.102+g89fc6c9",
+      "current_pack_matches": 8,
+      "external_samples_needed": 9,
+      "instrument_tracks": 11,
+      "missing": [
+        "TNL-GNRATR02.wav"
+      ]
+    },
+    "D": {
+      "plugins": [
+        {
+          "instances": 2,
+          "kind": "lv2",
+          "name": "samplv1"
+        },
+        {
+          "instances": 1,
+          "kind": "vst3",
+          "name": "Ami Sampler"
+        },
+        {
+          "instances": 1,
+          "kind": "vst3",
+          "name": "Cardinal Synth"
+        },
+        {
+          "instances": 2,
+          "kind": "vst3",
+          "name": "QDelay"
+        },
+        {
+          "instances": 3,
+          "kind": "vst3",
+          "name": "REEV-R"
+        },
+        {
+          "instances": 1,
+          "kind": "vst3",
+          "name": "Vitalium"
+        },
+        {
+          "instances": 1,
+          "kind": "vst3",
+          "name": "ZL Equalizer 2"
+        }
+      ],
+      "sources": [
+        {
+          "check": "unique_media",
+          "count": 2,
+          "type": "audio"
+        },
+        {
+          "check": "declared_empty_missing",
+          "count": 1,
+          "type": "midi"
+        },
+        {
+          "check": "unique_media",
+          "count": 14,
+          "type": "midi"
+        }
+      ],
+      "types": {
+        ".1": 14,
+        ".ardour": 1,
+        ".bak": 2,
+        ".mid": 250,
+        ".peak": 12,
+        ".qm-onset": 2,
+        ".ttl": 42,
+        ".wav": 41,
+        ".xml": 1
+      },
+      "version": "7003"
+    }
+  },
+  "status": "PASS blind opportunity census; BLOCKED for reference-linked validation"
+}
