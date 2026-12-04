@@ -43,3 +43,7 @@ Se incorporó el contrato documental de Dot `70b306c` sin modificar su rama. `bp
 2026-12-04 UTC: Dot `1a7e9ba` publicó calibración diagnóstica que permanece bloqueada para selección. Sus resultados TS no se trasladan a Python ONNX. La política de ataques aislada no tiene reserva independiente ni trazas Python certificadas.
 
 Dot `496f60a` confirmó la pérdida de calibración de Dettato al pasar de síntesis a mezclas reales: la selección basada en ese calibrador sigue bloqueada. El proponente Python de ataques permanece aislado, sin equivalencia certificada con la traza TS ni reserva propia.
+
+### 2026-12-04 UTC — Phase 9 diagnostic trace
+
+PASS: Basic Pitch 0.4.0 attack last-writer map and ordered attack/Melodia diagnostic ledgers; four transferred Melodia vectors (641 writes total) preserve stock notes. Four opt-in decoder trace tests pass. The Groove development excerpt also retained the same five stock notes. BLOCKED: independent onset-correction evaluation and the Dot ONNX 413→416 reproduction require the original authorized inputs; this diagnostic remains disabled and is not an approved musical improvement. Logs are held in memory and can be large.
