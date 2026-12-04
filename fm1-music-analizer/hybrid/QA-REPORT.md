@@ -109,3 +109,7 @@ PASS: physical WAV duration from frames/rate; events outside support, nonfinite 
 ### 2026-12-04 UTC — FMP2-FVS1-WHOLE-PCM-69
 
 PASS numerical synthetic: 14 published whole-note PCM hashes, 448,000 samples; active shape and level, disabled shape with scalar level, intermediate pitch/velocity and all ten base-only fallback controls. Published transition checkpoints PASS. Eight earlier base PCM hashes and eight FVS1 stage controls remain PASS; 56 lightweight tests PASS. Whole-note synthesis is opt-in and gated by external voice/chain attestation, v80 base, verified hashes, calibration and domain. Global normalization can change all samples; h13–16 are unchanged before that ceiling. This tests the transferred mathematical contract, not acoustic fidelity, physical hardware or private-master integration.
+
+### 2026-12-04 UTC — WAV→CSV completion classification
+
+PASS synthetic QA: classifier distinguishes process not exited/incomplete, nonzero exit including header-only CSV, explicit export failure, missing/empty/unterminated/malformed/partial files, and valid empty versus notes. Validity requires a successful exit plus an independently authoritative completion marker and event count; a header alone or a zero exit alone cannot establish success. 58 lightweight tests PASS. This is an opt-in interface, not an integration into the private master or a reproduction of Dot's RC1 results; external CLI completion evidence still must be wired and independently validated.

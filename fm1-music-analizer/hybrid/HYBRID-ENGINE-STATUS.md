@@ -67,3 +67,7 @@ PASS: RAW-END-OUTSIDE-AUDIO-72 on Dot's synthetic stub vectors, plus exact bound
 ### 2026-12-04 UTC — Phase 11 FMP2/FVS1 whole note
 
 PASS synthetic numerical transfer: all 14 whole-note hashes (448,000 samples), prior eight base hashes and FVS1 stage controls; 56 lightweight tests. The earlier full-note BLOCKED comments describe the previous state; the contract is now available experimentally, without enabling it by default. Acoustic and reserved voice/chain validation and private integration remain BLOCKED. Next: engine/CSV completeness controls and independent review of BP-onset reattack regressions.
+
+### 2026-12-04 UTC — Phase 11 CSV completion gate
+
+PASS: optional classifier distinguishes successful empty output from error/incomplete/partial output using explicit completion and event count; 58 lightweight tests. BLOCKED: automatic use with the private master until ChatGPT supplies a trustworthy completion signal and validates integration. Onset-owner default activation remains FAIL after EGSet12 lost previously correct reattacks; no threshold or Melodia change authorized. Next: review PHASE-COH-RELEASE-79 and remaining regression vectors.

@@ -63,3 +63,5 @@
 - Quarantine raw detections outside physical WAV support before musical exports and consensus, retaining diagnostic raw values and reasons; constrain MIDI boundary quantization.
 
 - Add opt-in FMP2/FVS1 whole-note synthetic rendering with authenticated-association gates and exact base fallback; verify 14 published PCM hashes.
+
+- Add fail-closed WAV-to-CSV outcome classifier requiring an independent completion record and event count.
