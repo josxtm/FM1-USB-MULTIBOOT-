@@ -1845,3 +1845,7 @@ Cotejo independiente sin tocar el maestro ni la rama de Codex. FMP2/FVS1: 448.00
 ### Corte 91: finales comprobados y colas de efecto
 
 [END-STEM-ORACLE-91](END-STEM-FIR-91.md): la contribución de nota debe validarse con tres renders verificables, no basta la diferencia de mezclas. En Zen, los taps conocidos añaden ~387–389 ms al soporte final. La inversión FIR conserva esa referencia seca únicamente en cadena certificada. No fusionar nunca los criterios de final de comando y soporte acústico en una sola cifra de precisión.
+
+### Corte 92: estimación de duración con voz y ruta seca comprobadas
+
+[Control por plantillas](ZEN-TEMPLATE-DURATION-92.md): 23/23 comandos completos en dos frases reservadas de un único instrumento seco calibrado y 0 FP, frente a 7/23 completos de Dettato, 5/23 de Basic Pitch y 2/23 del maestro. No es una métrica global. El control de eco exacto demuestra por qué un residuo pequeño no basta para decidir un reataque. Consenso y confianza general siguen bloqueados.
