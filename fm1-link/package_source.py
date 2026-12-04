@@ -13,6 +13,7 @@ FILES=(
     "README.md","router.py","usb_router.py","midi_engine.py","alsa_bridge.py",
     "control.py","recovery.py","web_gateway.py","profile_store.py","ap_config.py",
     "routes.example.json","bindings.example.json","profile.example.json",
+    "profiles/shrub-163-dual.example.json",
     "web/index.html","web/style.css","web/app.js",
     "network/fm1-link.nft","network/ap_lifecycle.py",
     "systemd/system/fm1-link-appliance.target","systemd/system/fm1-link-ap.service",
