@@ -1380,3 +1380,18 @@ Quedaron disponibles las [especificaciones verificadas de FMP2, VELOCITY-GAIN, F
 Cuatro ventanas reales adicionales, con el MIDI original intacto, sirvieron para validar la regla de propietario de máscara sin ajustar parámetros. En 1.705 notas evaluables, cinco desplazamientos en eventos ya emitidos dieron **413/1.084/1.292 → 416/1.081/1.289** TP/FP/FN de altura e inicio, y **228/1.269/1.477 → 229/1.268/1.476** en nota completa. Las identidades de los 413 aciertos de ataque previos se conservaron. Es un resultado experimental en TS de dos composiciones con productor común y entrenamiento externo desconocido; no implica que la regla deba activarse ni que recupere notas adicionales. Los tiempos de salida del final no se editaron.
 
 La variante FVS1 pasó además con otras topologías de FM y cadena de 32 kHz filtrada y convertida a 16 kHz, con calibración propia de esa cadena y el perfil objetivo v80 ya medido. No se promueve a hardware. En paralelo, una revisión independiente del candidato privado de estabilidad verificó CRC, una sola diferencia de contenido autorizada y cuatro salidas WAV→CSV exactas a la copia de QA, incluidas las tres entradas que antes fallaban. **No se alteró v2.77, no hay v2.78 aprobada ni se publicó el candidato privado.**
+
+
+### BP-ONSET-OWNER: traza ONNX contrastada con audio real
+
+**PASS para la reconstrucción local de procedencia; FAIL de equivalencia del primer propietario observado; activación SKIPPED.** Se leyó el trazador y el proponente exactos del head `2f09249` de la PR #119 sin modificarlo. En las mismas cuatro ventanas reales de Maldito y Good Times, Basic Pitch Python 0.4.0 ONNX conservó exactamente su descodificación stock al trazarla. ONNX y TS compartieron la rejilla y 1.539 eventos completos hasta resolución de 1 µs; hubo tres solo en ONNX y cuatro solo en TS. Diferencia máxima de activaciones: 1,49×10⁻⁶. No es identidad general entre versiones ni validación de una probabilidad.
+
+Se reconstruyó, solo para el diagnóstico, el **último escritor de cada celda** a partir de las escrituras efectivas del decodificador y se contó el propietario mayoritario en el soporte original del pico. El primer propietario observado por el trazador usa soporte consecutivo, una pregunta diferente: de 328 picos vetados por máscara, en 118 no encontró propietario y en 59 de los 210 con propietario éste no era el mayoritario; hubo tres empates mayoritarios. No hubo sobrescrituras sobre celdas de soporte ≥0,3 en estos WAV. En un vector sintético adicional sí coincidieron máscaras: para la altura 48 en frames 62 y 70, el primer escritor era la nota 49 y el último la 47. Los dos problemas (qué celda se escribió y cómo se agrega por ataque) se verifican por separado.
+
+| Procedencia suministrada al mismo proponente de Codex | Desplazamientos | Aciertos de altura/inicio | Aciertos de nota completa | Pérdidas de identidades previas |
+| --- | ---: | ---: | ---: | ---: |
+| Stock, sin desplazamiento | 0 | 413 | 228 | 0 |
+| Primer propietario observado usado como aproximación | 3 | 414 | 228 | 0 |
+| Último escritor por celda y mayoría, empates abstienen | 5 | 416 | 229 | 0 |
+
+La última fila coincidió con el verificador experimental de Dot sin cambiar parámetros, cantidad de notas, alturas ni finales. Ensayo ONNX offline de laboratorio, no integración de la traza en el pipeline. Mismo MIDI publicado, productor de render compartido y exposición al entrenamiento desconocida. No se repitió el control de hardware ni se aprobó consenso. Resultado idéntico al repetir las inferencias: `ad9a57f1e703b36cfc4c03559589d0b3eb674c303e746de62cbeb2380c415976`. Vector independiente de celdas: `d403e2ab33662b0d3576ba15fd11057c4aabc2c578481974eebc9ab465719fcb`. 
