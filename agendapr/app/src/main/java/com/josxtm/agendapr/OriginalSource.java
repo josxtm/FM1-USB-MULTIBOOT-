@@ -13,15 +13,15 @@ import java.util.Map;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipInputStream;
 
-/** Accept the owner-supplied v24 original only, never arbitrary HTML. */
+/** Accept only the reviewed private AgendaPR revision derived from the owner-supplied v24 original. */
 final class OriginalSource {
     static final int MAX_ARCHIVE = 1000000;
     static final int MAX_MEMBER = 1000000;
-    static final String ZIP_SHA = "c6882b01b48040e54d62c53b022fa16a6c0e3a84966e17f0d4c93bdef41a3964";
+    static final String ZIP_SHA = "81ccd03fc0f92bb19ec4fbd82e57a4850f49194724789b2a389b9680f571a0e9";
     static final Map<String,String> MEMBERS;
     static {
         Map<String,String> members = new HashMap<>();
-        members.put("index.html","47532c4a550897e05df98a0012f09949a1454c6c752e42b70dafd704167a3168");
+        members.put("index.html","2708e09fcf463f69c47df058ccc727104e38640548e7ccb9a09ea9c072ddbd41");
         members.put("coordination-events.json","086f422c864e978f56837724e4cd5afef5f3fa1f379303f54d2e3d6cbd8d36c2");
         MEMBERS = Collections.unmodifiableMap(members);
     }
