@@ -110,15 +110,17 @@ def documentary_persistence(index, form, output):
         assert "Status: ok" in opened, opened
         find("RX ONLY")
         open_documents()
-        find(f"{count} resultados.")
+        find(f"Referencias documentales · sin verificación física ni autorización TX. {count} resultados.", exact=True)
 
     open_documents()
     import_index(index, "FM1-DOC-VALID.json")
-    find(f"{count} referencias documentales cargadas")
+    find(f"{count} referencias documentales cargadas. Sin autorización TX.", exact=True)
+    tap("Cerrar aviso", exact=True)
     assert stored() == raw, "Persisted bytes differ from valid input"
     restart()
     import_index(bad, "FM1-DOC-INVALID.json")
     find("Cerrar aviso", exact=True)
+    find("Failed requirement.", exact=True)
     assert stored() == raw, "Rejected import changed persisted bytes"
     restart()
     assert stored() == raw
