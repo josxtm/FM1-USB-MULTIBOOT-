@@ -435,3 +435,7 @@ Controles propios a 16 kHz, 2 s: `g(p,a,b)=(0,13*sin(2*pi*f*t)+0,06*sin(4*pi*f*t
 ## SHORT-PHASE-SLOPE-128 / FUMIX-ARP-GATE-BANK-129
 
 [Algoritmo, vectores y negativos 128](SHORT-PHASE-SLOPE-128.md) (**FAIL**). El gate de diagnóstico exige pendiente y soporte, pero acepta ecos filtrados y la suma de parciales de dos fuentes. Conservar como negativo reproducible; no proponer cambios al stock. [Intake y censo 129](FUMIX-ARP-GATE-BANK-129.md): paridad de render y observador T2 (**PASS** en ese alcance); referencias musicales y efectos de gate no observados (**BLOCKED**). Validar nota generada/dispatch, onset acústico y final audible por separado. Sin selección automática, `confidence:null` y `BLOCKED_FOR_SELECTION`.
+
+## OPL2-ISOLATED-GATE-WITNESS-130 / OPL2-BUFFER-GATE-DISPATCH-131
+
+[Vectores y métricas 130](OPL2-ISOLATED-GATE-WITNESS-130.md) · [contraste 131](OPL2-BUFFER-GATE-DISPATCH-131.md) · [manifiesto](OPL2-GATE-EVIDENCE-130-131.json). QA reproducible, no componente de producción: conservar por separado valor del piano roll, expectativa en el sintetizador, período acústico corroborado, tiempo de comando, primera diferencia causal y soporte RMS. Veto: si las réplicas PCM no son idénticas, no asignar diferencia temporal. El período observado de un patch y el múltiplo de 256 del renderer probado no se trasladan a otros bancos sin verificar. La única nota corta omitida por duración sigue sin insertar.
