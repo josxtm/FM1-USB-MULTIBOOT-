@@ -411,3 +411,7 @@ Controles propios a 16 kHz, 2 s: `g(p,a,b)=(0,13*sin(2*pi*f*t)+0,06*sin(4*pi*f*t
 ## ATOMIC-DUAL-SIGNATURE-115 / BP-SHORT-NUCLEUS-116
 
 [Parámetros, casos negativos y resultados](ATOMIC-DUAL-SIGNATURE-115.md). **FAIL**: cierre/emergencia de firmas en ventanas no ajustadas pueden corresponder a reinicio interno de filtro/fase; ausencia de dos evidencias obliga a no cambiar ninguna fila del par. La coincidencia de altura e inicio entre motores debe conservarse separada de duración. Si el candidato de BP se pierde por duración y Dettato extiende otra cola, no asumir que alguno tiene el final correcto: tratar como evidencia de ataque sin nota completa, y no activar recuperación solo por activación alta. Los controles Saber T/H se guardan para QA, no ajustar y luego contabilizar como reserva. `confidence:null/BLOCKED_FOR_SELECTION`.
+
+## BASELINE-OPPORTUNITY-CENSUS-117: prerregistro y soporte real
+
+[Manifiesto y pasos](BASELINE-OPPORTUNITY-CENSUS-117.md). Aplicar censo por procedencia de RAW/REPAIR/GROUPED con reglas congeladas y sin abrir eventos de referencia; conservar recuentos de oportunidades y de no intervención. Después verificar reconstrucción de fuente y congelar verdad acústica separada de comando; solo entonces medir recuperación con reserva. Un cero de oportunidades no estima sensibilidad; una oportunidad no certifica que RAW sea verdadero. `confidence:null/BLOCKED_FOR_SELECTION`.
