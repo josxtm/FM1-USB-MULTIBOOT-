@@ -495,5 +495,30 @@
     "stereo_frames_per_render": 9398706,
     "original_tonal_command_references": 123,
     "transcription_scores": "NOT_YET_MEASURED"
+  },
+  "neon_basic_pitch_local": {
+    "status": "PASS_DIAGNOSTIC_ONLY",
+    "source_revision": "1d2c708ffedfbe03256e1cc9003c57be417cdfcd",
+    "wav_sha256": "4dfc27d04fa2556a7dec29ac2bd3fa635b3efa9b0bcaffcb1bd66cf4f3b40bf7",
+    "pcm_sha256": "88f3271a590de0bd18673e361df8f9fa0dd5a8aa312fee5faf5d8fb040464e6a",
+    "model_sha256": "2c3c1d144bfa61ad236e92e169c13535c880469a12a047d4e73451f2c059a0ec",
+    "reference": "123 tonal project command gates, no audible end, no drum kit",
+    "events": 144,
+    "rejected_temporal_events": 0,
+    "onset": {
+      "tp": 88,
+      "fp": 56,
+      "fn": 35
+    },
+    "complete": {
+      "tp": 30,
+      "fp": 114,
+      "fn": 93
+    },
+    "mir_eval": "same counts",
+    "wall_s": 3.4077,
+    "cpu_s": 4.5473,
+    "max_rss_kib": 298936,
+    "dot_comparison": "Dot had 146 events; local trace and pipeline match; cause unresolved"
   }
 }

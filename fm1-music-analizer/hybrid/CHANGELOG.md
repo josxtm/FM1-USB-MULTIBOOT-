@@ -73,3 +73,5 @@
 - Synchronize Dot's replay contracts and prepare a hash-verified local Neon Skyline runner from the transferred source and lock blocks.
 
 - Validate finite IEEE float WAV inputs without clipping; reproduce all six frozen Neon source renders twice with the transferred offline controller.
+
+- Add provenance-checked Neon command-reference evaluation and preserve baseline provenance in hybrid-combination reports; record the local Basic Pitch diagnostic and unresolved two-event difference.

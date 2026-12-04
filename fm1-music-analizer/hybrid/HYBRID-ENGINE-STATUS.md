@@ -85,3 +85,7 @@ Recovery: branch and remote were clean at `247cb06`, CI 47301978751/47301986620 
 ### 2026-12-04 UTC — Neon render reproduced
 
 PASS: two local offline renders of the transferred Neon runner match all six published PCM SHA-256 hashes; extracted original command references match all four published hashes. They are local artifacts, not committed. The initial benchmark blocker about missing Rust/driver is resolved. Pipeline now validates float WAV without changing its samples; 62 lightweight tests PASS. Next: run Basic Pitch and Dettato on the same frozen float WAV, compare against the 123 tonal command references and contrast with mir_eval, recording any quarantined ends and per-engine resource limits. The demo remains diagnostic, no independent product certification or drum-kit substitution.
+
+### 2026-12-04 UTC — Neon Basic Pitch run
+
+PASS: exact frozen mix/reference integrity and independently `mir_eval`-checked local Basic Pitch run; onset 88/56/35, full command-gate 30/114/93 (TP/FP/FN). Trace/pipeline agree on 144 notes, two fewer than Dot's prior run for an unresolved reason; no unsupported exact-reproduction claim. Optional evaluator checks original project, PCM and result WAV binding before scoring; 64 lightweight tests PASS. Dettato processing and hybrid comparison still running/pending; resume from `/tmp/fm1-neon-replay-phase` if retained.

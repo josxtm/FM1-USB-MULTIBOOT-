@@ -34,6 +34,18 @@ class PipelineInputTests(unittest.TestCase):
             with self.assertRaises(ValueError): check_wav(p)
 
 class CombineTests(unittest.TestCase):
+    def test_guarded_archive_retains_baseline_provenance(self):
+        import json,zipfile
+        from combine import combine
+        with tempfile.TemporaryDirectory() as d:
+            a,b,out=(Path(d)/x for x in ('a.zip','b.zip','out.zip'))
+            for path,engine in ((a,'a'),(b,'b')):
+                with zipfile.ZipFile(path,'w') as z:
+                    z.writestr('report.json',json.dumps({'wav_sha256':'same','engine':engine,'model_sha256':'model','rejected_temporal_events':0,'audio_support_gate':'RAW-END-OUTSIDE-AUDIO-72/v1'}))
+                    for n in ('events.json','events.csv','events.mid'):z.writestr(n,'[]')
+            combine(a,b,out)
+            with zipfile.ZipFile(out) as z:
+                report=json.loads(z.read('report.json'));self.assertEqual(report['engine'],'hybrid-reference-preserved');self.assertEqual(report['audio_support_gate'],'RAW-END-OUTSIDE-AUDIO-72/v1')
     def test_refuses_legacy_archives_without_audio_support_gate(self):
         import json, zipfile
         from combine import combine
