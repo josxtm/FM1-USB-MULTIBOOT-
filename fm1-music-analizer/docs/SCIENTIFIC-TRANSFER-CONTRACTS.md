@@ -399,3 +399,11 @@ Controles propios a 16 kHz, 2 s: `g(p,a,b)=(0,13*sin(2*pi*f*t)+0,06*sin(4*pi*f*t
 ## CODEX-REVIEW-TECTONIC-111: procedencia del render y geometría de propuestas
 
 [Validación independiente](CODEX-REVIEW-TECTONIC-111.md). Vincular SHA del ZIP con el WAV **y** PCM/WAV esperado en manifiesto independiente para declarar reproducción exacta; checksum del proyecto y la referencia no certifican muestras. Para altas y divisiones, verificar duplicados y solape por identidad/voz además de conflictos de ID objetivo. Un split que conserva dos copias de la misma nota no recupera una voz. Ninguna aplicación ni confianza automática.
+
+## RESTORE-RAW-END-COHERENT-112 / FILTERED-COPY-LTI-113
+
+[Parámetros, casos y métricas](RESTORE-RAW-END-COHERENT-112.md). Un decaimiento confirmado no es necesariamente Note Off. La continuidad de fase y pendiente común falla en caídas largas por ganancia; un PCM idéntico exige abstenerse sobre el comando. No recortar al siguiente inicio ni restaurar todas las prolongaciones: dos identidades correctas se pierden en Neon con rollback global de finales. Las copias filtradas pueden tener modelo causal transferible de prefijo a cola y seguir siendo indistinguibles de reataques; LTI-113 inhibe también reataques diferentes. **Solo QA**, no corrector. Conservar validación independiente y evaluar cierre/ataque por separado para ediciones atómicas.
+
+## CODEX-QUARANTINE-MIDI-114
+
+[Controles](CODEX-QUARANTINE-MIDI-114.md). **PASS** abstener en una componente de mismo pitch/canal y conflicto tras cuantización; permitir adyacencia y canales distintos. No inventar canal ni perder JSON/CSV. Cotejar elegibles y cuarentena por separado y verificar además que el número de tramas y frecuencia declarados coinciden con el WAV real consultado por el ejecutor. `confidence:null/BLOCKED_FOR_SELECTION`.
