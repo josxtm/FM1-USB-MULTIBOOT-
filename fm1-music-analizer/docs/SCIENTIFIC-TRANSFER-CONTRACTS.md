@@ -431,3 +431,7 @@ Controles propios a 16 kHz, 2 s: `g(p,a,b)=(0,13*sin(2*pi*f*t)+0,06*sin(4*pi*f*t
 ## OPL2-ATOMIC-COUNTERFACTUAL-126 / DRY-ZERO-BOUND-127
 
 [Vectores 126](OPL2-ATOMIC-COUNTERFACTUAL-126.md) · [regla/controles 127](DRY-ZERO-BOUND-127.md). A/E prueban que un reataque conservado no acredita el final del comando anterior. No elijas entre equivalentes PCM, ni certifiques un factorial a partir de un brazo no determinista. Para fuente aislada seca, una cota local basada en un tramo observado de silencio digital puede acompañar el resultado stock, sin certificar final de nota ni tocar el comando. Mantener el negativo V1 de alineación y validar V2 con nuevas cadenas antes de integrar; `confidence:null/BLOCKED_FOR_SELECTION`.
+
+## SHORT-PHASE-SLOPE-128 / FUMIX-ARP-GATE-BANK-129
+
+[Algoritmo, vectores y negativos 128](SHORT-PHASE-SLOPE-128.md) (**FAIL**). El gate de diagnóstico exige pendiente y soporte, pero acepta ecos filtrados y la suma de parciales de dos fuentes. Conservar como negativo reproducible; no proponer cambios al stock. [Intake y censo 129](FUMIX-ARP-GATE-BANK-129.md): paridad de render y observador T2 (**PASS** en ese alcance); referencias musicales y efectos de gate no observados (**BLOCKED**). Validar nota generada/dispatch, onset acústico y final audible por separado. Sin selección automática, `confidence:null` y `BLOCKED_FOR_SELECTION`.
