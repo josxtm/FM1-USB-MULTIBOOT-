@@ -335,3 +335,7 @@ Controles propios a 16 kHz, 2 s: `g(p,a,b)=(0,13*sin(2*pi*f*t)+0,06*sin(4*pi*f*t
 ### Diagnóstico — KICK-COMPLEMENT-120-95
 
 **PASS** como control causal sobre vías conocidas, [procedimiento](KICK-COMPLEMENT-120-95.md). L = FIR120(K), H = K−L; A no se modifica. **BLOCKED** para filtrado o separación en producción: no se dispone de las vías en mezcla desconocida, y una diferencia entre bandas no certifica recuperación de duraciones ni atribución instrumental.
+
+### Diagnóstico — DETTATO-REPAIR-CAUSAL-96
+
+[Contrato del observador, cautelas y protocolo](DETTATO-REPAIR-CAUSAL-96.md) · [vector exacto y resultados esperados](DETTATO-REPAIR-CAUSAL-96-VECTORS.json). Copiar candidatos antes del veto de ventana, score operativo después del veto, ordenar por la permutación exacta de tokens y conservar insertado/retenido/paso directo como clases distintas. Registrar el factor de afinación y la identidad de agrupación sin inducir cambios en exportación. **PASS** para observar; **BLOCKED** para políticas de decisión y confianza.
