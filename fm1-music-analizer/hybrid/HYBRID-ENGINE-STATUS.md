@@ -129,3 +129,7 @@ Local frozen LMMS Tectonic render and exact 190-command reference SHA; 174 selec
 ### 2026-12-04 UTC — Phase 14 MIDI overlap guard
 
 PASS synthetic overlapping same-pitch/channel cases and 1,403 earlier boundary scenarios; affected notes abstain individually, healthy notes and JSON/CSV survive, genuine separate channels/contiguous reattacks pass. Playback uses up to 15 groups; later groups abstain to avoid channel reuse. 87 lightweight tests PASS. Next: Dettato stock/quarantine comparison, independent cross-file verification and realization manifests.
+
+### 2026-12-04 UTC — Phase 14 Dettato stock partition
+
+PASS: comparator reconstructs raw track rows, validates frame/rate and checks admitted events and quarantines exactly, including original indices and reasons; Dot 124/123 synthetic case and negative/zero/nonfinite cases pass, wrong quarantine index fails. Existing 123-event Neon stock replay still passes. 88 lightweight tests PASS. Next: cross-file export integrity, realization binding and proposal conflict handling.

@@ -1,16 +1,30 @@
-import io,json,sys,tempfile,unittest,zipfile
+import json,sys,tempfile,unittest,zipfile
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from run_dettato_observer import compare_stock
+from pipeline import filter_audio_support
+from run_dettato_observer import compare_stock,json_safe
+
 class ObserverContractTests(unittest.TestCase):
+ def make_archive(self,path,notes,*,tamper=False):
+  raw=[dict(pitch=int(v[2]),onset=float(v[0]),end=float(v[1]),engine='dettato',velocity=int(v[3]),velocity_source='engine_estimated',gm_program=80,program_source='engine_predicted',instrument='Lead',role=None,track_id='0',model_family='dettato',model_id='dettato-pipeline',model_revision='model') for v in notes]
+  good,bad=filter_audio_support(raw,16000,16000)
+  if tamper and bad:bad[0]['event_index']=0
+  report={'engine':'dettato','wav_sha256':'wav','model_sha256':'model','wav':{'frames':16000,'sample_rate':16000,'channels':1},'events':len(good),'rejected_temporal_events':len(bad)}
+  with zipfile.ZipFile(path,'w') as z:z.writestr('report.json',json.dumps(report));z.writestr('events.json',json.dumps([e.export() for e in good]));z.writestr('rejected-events.json',json.dumps(bad))
  def test_stock_comparison_checks_full_precision_and_provenance(self):
   tracks=[{'is_drum':False,'program':80,'name':'Lead','notes':[[.1,.2,60.,75.]]}]
-  event={'onset':.1,'end':.2,'pitch':60,'velocity':75,'role':None,'gm_program':80,'instrument':'Lead'}
   with tempfile.TemporaryDirectory() as d:
-   p=Path(d)/'stock.zip'
-   with zipfile.ZipFile(p,'w') as z:
-    z.writestr('report.json',json.dumps({'engine':'dettato','wav_sha256':'wav','model_sha256':'model'}));z.writestr('events.json',json.dumps([event]))
+   p=Path(d)/'stock.zip';self.make_archive(p,tracks[0]['notes'])
    self.assertTrue(compare_stock(tracks,p,'wav','model')['exact_equal'])
    tracks[0]['notes'][0][1]+=.000000001
    self.assertFalse(compare_stock(tracks,p,'wav','model')['exact_equal'])
    with self.assertRaises(ValueError):compare_stock(tracks,p,'other','model')
+ def test_raw_partition_and_quarantines_exactly_match(self):
+  good=[[.1,.2,60.,75.] for _ in range(123)];bad=[[-.01,.2,61.,75.],[.9,1.1,62.,75.],[.4,.4,63.,75.],[.2,float('nan'),64.,75.]];tracks=[{'is_drum':False,'program':80,'name':'Lead','notes':good+bad}]
+  with tempfile.TemporaryDirectory() as d:
+   p=Path(d)/'stock.zip';single=[{'is_drum':False,'program':80,'name':'Lead','notes':good+[bad[1]]}];self.make_archive(p,single[0]['notes']);r=compare_stock(single,p,'wav','model')
+   self.assertEqual((r['status'],r['raw_count'],r['valid_count'],r['quarantine_count']),('PASS',124,123,1))
+   self.make_archive(p,tracks[0]['notes']);r=compare_stock(tracks,p,'wav','model')
+   self.assertEqual((r['status'],r['raw_count'],r['valid_count'],r['quarantine_count']),('PASS',127,123,4))
+   self.make_archive(p,tracks[0]['notes'],tamper=True);self.assertEqual(compare_stock(tracks,p,'wav','model')['status'],'FAIL')
+   self.assertEqual(json_safe({'x':float('nan')}),{'x':'nan'})
