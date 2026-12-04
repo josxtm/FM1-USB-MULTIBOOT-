@@ -1,0 +1,24 @@
+# Dedicated AP guard. No flush ruleset; does not modify other tables.
+# Load before bringing up the FM1-LINK AP on wlan0.
+table inet fm1_link_guard {
+    chain input {
+        type filter hook input priority -10; policy accept;
+        # Only DHCPv4 and the local web gateway from AP clients.
+        iifname "wlan0" meta nfproto ipv4 udp sport 68 udp dport 67 accept
+        iifname "wlan0" ip saddr 10.42.17.0/24 ip daddr 10.42.17.1 tcp dport 8080 accept
+        iifname "wlan0" counter drop
+        # Prevent access to the gateway through any other interface.
+        iifname != "wlan0" ip daddr 10.42.17.1 tcp dport 8080 counter drop
+    }
+    chain forward {
+        type filter hook forward priority -10; policy accept;
+        iifname "wlan0" counter drop
+        oifname "wlan0" counter drop
+    }
+    chain output {
+        type filter hook output priority -10; policy accept;
+        oifname "wlan0" meta nfproto ipv4 udp sport 67 udp dport 68 accept
+        oifname "wlan0" ip saddr 10.42.17.1 ip daddr 10.42.17.0/24 tcp sport 8080 ct state established accept
+        oifname "wlan0" counter drop
+    }
+}
