@@ -87,3 +87,5 @@
 - Independently validate Neon archive events and quarantines before role filtering, preserve hybrid baseline quarantine and report all emissions alongside tonal metrics.
 
 - Restore original unnormalized PHASE pitch projection and sample-grid centers; add transferred gain controls.
+
+- Capture the actual Basic Pitch model-input PCM and preprocessing provenance; add explicit offline polyphase diagnostic and reproduce Neon 144/146 discrepancy without changing defaults.

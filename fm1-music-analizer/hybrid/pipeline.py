@@ -123,11 +123,13 @@ def run(wav, model, expected_sha, output, reference=None, engine="basic-pitch"):
     wav,model,output=map(Path,(wav,model,output))
     if output.exists(): raise FileExistsError(output)
     metadata=check_wav(wav)
+    wav_sha=digest(wav)
     sha=digest(model)
     if sha.lower()!=expected_sha.lower(): raise ValueError('model or manifest SHA-256 mismatch')
     started=time.perf_counter()
+    preprocessing=None
     if engine == 'basic-pitch':
-        events=BasicPitchONNX(model,sha).transcribe_raw(wav)
+        adapter=BasicPitchONNX(model,sha);events=adapter.transcribe_raw(wav);preprocessing=getattr(adapter,'preprocessing',None)
     elif engine == 'dettato':
         # The manifest is trusted only after its own hash is verified above.
         expected=json.loads(model.read_text())
@@ -142,6 +144,7 @@ def run(wav, model, expected_sha, output, reference=None, engine="basic-pitch"):
     else:
         raise ValueError('unknown engine')
     elapsed=time.perf_counter()-started
+    if digest(wav)!=wav_sha:raise ValueError('WAV changed during inference')
     events,rejected=filter_audio_support(events,metadata['frames'],metadata['sample_rate'])
     proposal=consensus(events)
     rows=[e.export() for e in events]
@@ -149,7 +152,7 @@ def run(wav, model, expected_sha, output, reference=None, engine="basic-pitch"):
     columns=['pitch','onset','end','note_off','audible_end','velocity','instrument','family','role','engine','model_family','model_id','model_revision','raw_score','gm_program','program_source','velocity_source']
     writer=csv.DictWriter(csv_io,fieldnames=columns,extrasaction='ignore'); writer.writeheader(); writer.writerows(rows)
     midi_bytes, midi_provenance=export_midi(events,metadata['frames']/metadata['sample_rate'])
-    report={'wav_sha256':digest(wav),'wav':metadata,'model_sha256':sha,'engine':engine,'events':len(rows),'rejected_temporal_events':len(rejected),'audio_support_gate':'RAW-END-OUTSIDE-AUDIO-72/v1','inference_seconds':elapsed,'consensus':'experimental; only in-support output eligible','midi_note_ends':'note_off when known, otherwise detected end playback fallback; quantized within audio','midi_velocity':'100 where unknown, playback placeholder','audio_preprocessing':'native engine loader and resampling'}
+    report={'wav_sha256':wav_sha,'wav':metadata,'model_sha256':sha,'engine':engine,'events':len(rows),'rejected_temporal_events':len(rejected),'audio_support_gate':'RAW-END-OUTSIDE-AUDIO-72/v1','inference_seconds':elapsed,'consensus':'experimental; only in-support output eligible','midi_note_ends':'note_off when known, otherwise detected end playback fallback; quantized within audio','midi_velocity':'100 where unknown, playback placeholder','audio_preprocessing':preprocessing if preprocessing is not None else 'native engine loader; exact model input not captured'}
     if reference is not None:
         refs=load_json(reference)
         report['reference_sha256']=digest(reference)

@@ -109,3 +109,7 @@ PASS: independently check archive event structure/provenance, all event support 
 ### 2026-12-04 UTC — Phase 13 PHASE numeric alignment
 
 PASS published synthetic gain controls and sample-grid center checks with unnormalized Hann projection; 74 lightweight tests. Independent held-out guitar parity not reproduced locally and activation remains BLOCKED. Next: Dettato stages and resampling provenance; no inference model thresholds changed.
+
+### 2026-12-04 UTC — Phase 13 resampling provenance
+
+PASS: actual Basic Pitch model-input PCM fingerprint recorded, Neon SoXR 144 and opt-in SciPy polyphase 146 reproduced with Dot's PCM hashes; 135 exact triples overlap, identical 88 onset and 30 complete matched identities. The default remains SoXR; no retrospective selection. Temporary loader hook is process-local and not thread-safe. 76 lightweight tests plus real ONNX provenance test PASS. Continue Dettato stage links and exact stock comparison.

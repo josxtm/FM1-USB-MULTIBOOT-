@@ -5,6 +5,18 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from pipeline import filter_audio_support,run
 
 class AudioSupportTests(unittest.TestCase):
+ def test_input_changed_during_inference_refuses_output(self):
+  import hashlib
+  class Stub:
+   def __init__(self,*args):pass
+   def transcribe_raw(self,wav):
+    with open(wav,'ab') as f:f.write(b'changed')
+    return []
+  with tempfile.TemporaryDirectory() as d:
+   d=Path(d);wav=d/'a.wav';model=d/'m.onnx';out=d/'out.zip';model.write_bytes(b'model')
+   with wave.open(str(wav),'wb') as w:w.setparams((1,2,16000,100,'NONE','not compressed'));w.writeframes(bytes(200))
+   with patch('pipeline.BasicPitchONNX',Stub),self.assertRaisesRegex(ValueError,'changed during inference'):run(wav,model,hashlib.sha256(b'model').hexdigest(),out)
+   self.assertFalse(out.exists())
  def test_short_final_sample_kept_in_json_csv_but_abstained_in_midi(self):
   import hashlib,pretty_midi
   class Stub:

@@ -582,5 +582,18 @@
     "status": "PASS_SYNTHETIC_NEGATIVE_CONTROLS",
     "completion_attestation": "NOT_INDEPENDENTLY_VERIFIED",
     "tests": 73
+  },
+  "phase13_neon_resampling": {
+    "status": "PASS_DIAGNOSTIC_REPLAY",
+    "soxr_pcm_sha256": "15d89d7bd0066df82690b128ad2c6dae9a7d7afe424455504a472b3df4632cc6",
+    "poly_pcm_sha256": "6d98d57ae2b8d7dd11d14c276286133abcf88f56d38156754ffbe195fa026351",
+    "soxr_events": 144,
+    "poly_events": 146,
+    "exact_triples_common": 135,
+    "soxr_only": 9,
+    "poly_only": 11,
+    "common_correct_onset_identities": 88,
+    "common_correct_complete_identities": 30,
+    "selection": "BLOCKED_FOR_SELECTION"
   }
 }
