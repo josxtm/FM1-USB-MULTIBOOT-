@@ -595,5 +595,66 @@
     "common_correct_onset_identities": 88,
     "common_correct_complete_identities": 30,
     "selection": "BLOCKED_FOR_SELECTION"
+  },
+  "phase13_neon_dettato_stages": {
+    "status": "PASS_DIAGNOSTIC_STOCK_EXACT",
+    "stock_events": 123,
+    "tonal_raw": 121,
+    "tonal_repair": 115,
+    "tonal_grouped": 115,
+    "drum_labeled": 8,
+    "raw": {
+      "onset": {
+        "tp": 119,
+        "fp": 2,
+        "fn": 4
+      },
+      "complete": {
+        "tp": 113,
+        "fp": 8,
+        "fn": 10
+      }
+    },
+    "repair": {
+      "onset": {
+        "tp": 115,
+        "fp": 0,
+        "fn": 8
+      },
+      "complete": {
+        "tp": 104,
+        "fp": 11,
+        "fn": 19
+      }
+    },
+    "grouped": {
+      "onset": {
+        "tp": 115,
+        "fp": 0,
+        "fn": 8
+      },
+      "complete": {
+        "tp": 104,
+        "fp": 11,
+        "fn": 19
+      }
+    },
+    "raw_to_repair": {
+      "onset_gained": 0,
+      "onset_lost": 4,
+      "complete_gained": 2,
+      "complete_lost": 11
+    },
+    "repair_to_grouped": {
+      "onset_gained": 0,
+      "onset_lost": 0,
+      "complete_gained": 0,
+      "complete_lost": 0
+    },
+    "score_discards": 6,
+    "window_vetoes": 0,
+    "inserted": 0,
+    "group_dedup": 0,
+    "selection": "BLOCKED_FOR_SELECTION"
   }
 }

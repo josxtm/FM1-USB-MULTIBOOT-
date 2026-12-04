@@ -113,3 +113,7 @@ PASS published synthetic gain controls and sample-grid center checks with unnorm
 ### 2026-12-04 UTC — Phase 13 resampling provenance
 
 PASS: actual Basic Pitch model-input PCM fingerprint recorded, Neon SoXR 144 and opt-in SciPy polyphase 146 reproduced with Dot's PCM hashes; 135 exact triples overlap, identical 88 onset and 30 complete matched identities. The default remains SoXR; no retrospective selection. Temporary loader hook is process-local and not thread-safe. 76 lightweight tests plus real ONNX provenance test PASS. Continue Dettato stage links and exact stock comparison.
+
+### 2026-12-04 UTC — Phase 13 Dettato stage observer
+
+PASS: opt-in, source-hash-pinned observer and exact stock comparison on Neon (123/123 outputs including drums, exact values/order), plus Dot's synthetic veto/insertion/group controls. RAW→REPAIR loses 4 onset identities and 11 full identities, gains 2 full; REPAIR→GROUPED loses/gains none. 6 score discards, 0 window vetoes, 0 accepted insertions and 0 grouped dedups in this run; actual decisions remain unchanged. Internal stages are not independent models or calibrated confidence. 77 lightweight tests; heavy observer test PASS. Continue independent producer validation and proposal evaluation; no global RAW replacement, score/threshold changes or selection.

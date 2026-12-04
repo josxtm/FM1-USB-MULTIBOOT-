@@ -37,3 +37,7 @@ FMP2-FVS1-WHOLE-PCM-69 now reproduces 14 synthetic reference hashes; this supers
 ## Phase 11 — audio support, completion, release diagnostics
 
 The hybrid pipeline quarantines invalid raw timings; the optional WAV→CSV classifier requires an independent completion signal. PHASE-COH-RELEASE-79 is only a synthetic-tested proposal generator, not an approved automatic correction. BP-ONSET-OWNER failed the EGSet12 reattack preservation gate and stays disabled. None of these changes is integrated into the private master; ChatGPT retains responsibility for any private integration and regression.
+
+## Phase 13 — Dettato and preprocessing diagnostics
+
+The optional Dettato observer reproduced all 123 Neon stock outputs exactly and recorded stage identities; REPAIR's losses and gains on this single demo do not authorize a global RAW replacement. Basic Pitch SoXR/polyphase input hashes explain the 144/146 discrepancy; no default resampler change. MIDI tick and RIFF guards are implemented in the hybrid pipeline; integrate only after private regression in an isolated master copy. Model scores are not calibrated confidence; selection remains blocked.

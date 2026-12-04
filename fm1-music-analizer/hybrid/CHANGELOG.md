@@ -89,3 +89,5 @@
 - Restore original unnormalized PHASE pitch projection and sample-grid centers; add transferred gain controls.
 
 - Capture the actual Basic Pitch model-input PCM and preprocessing provenance; add explicit offline polyphase diagnostic and reproduce Neon 144/146 discrepancy without changing defaults.
+
+- Add an isolated Dettato RAW/REPAIR/GROUPED observer with source pins, exact stock comparison and verified stage identity links; reproduce the Neon stage loss/recovery matrix.
