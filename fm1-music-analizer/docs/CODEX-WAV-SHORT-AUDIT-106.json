@@ -1,0 +1,406 @@
+{
+  "audit": {
+    "end_to_end": {
+      "edge": {
+        "count": 20,
+        "events_sha256": "9de4d9365e2c81b7a610eabcc6f95adc48bb539796ce47012852556bc163b457",
+        "frames": 149754,
+        "midi_notes": 20,
+        "quarantine": 0
+      },
+      "ext32": {
+        "count": 3,
+        "events_sha256": "7eded691184a4cc8d5b61ce59e916f4b3fdcd924a109c2f4cf7ffa89fa0b298d",
+        "frames": 41373,
+        "midi_notes": 3,
+        "quarantine": 0
+      },
+      "ext64": {
+        "count": 3,
+        "events_sha256": "7eded691184a4cc8d5b61ce59e916f4b3fdcd924a109c2f4cf7ffa89fa0b298d",
+        "frames": 41373,
+        "midi_notes": 3,
+        "quarantine": 0
+      },
+      "float32": {
+        "count": 3,
+        "events_sha256": "7eded691184a4cc8d5b61ce59e916f4b3fdcd924a109c2f4cf7ffa89fa0b298d",
+        "frames": 41373,
+        "midi_notes": 3,
+        "quarantine": 0
+      },
+      "float64": {
+        "count": 3,
+        "events_sha256": "7eded691184a4cc8d5b61ce59e916f4b3fdcd924a109c2f4cf7ffa89fa0b298d",
+        "frames": 41373,
+        "midi_notes": 3,
+        "quarantine": 0
+      },
+      "int16": {
+        "count": 3,
+        "events_sha256": "7eded691184a4cc8d5b61ce59e916f4b3fdcd924a109c2f4cf7ffa89fa0b298d",
+        "frames": 41373,
+        "midi_notes": 3,
+        "quarantine": 0
+      },
+      "native": {
+        "count": 4,
+        "events_sha256": "3d3b93d386a0a55313040b8c20294106a0d0b92a11b8bc1151b2d07b90b5f577",
+        "frames": 153344,
+        "midi_notes": 4,
+        "quarantine": 0
+      }
+    },
+    "fixture_sha": {
+      "ext32": "619ce0e3424a3ee90e36a5abe99c6bfb9fa6e569f4f0e608449a3d5d206d2abd",
+      "ext64": "794fe884113e7389e11e04e0f721bd67d53abbaad90405c0e5f0a5cb028a1d1c",
+      "float32": "43c479abfa06d42809aa2609595ba5f9f04764e7efb65c16c1d5f4498ab28bad",
+      "float64": "9af5860921d65fc4cf28f09ef888c4c48031ec181469218231274b73116fb1d1",
+      "int16": "e1ee12fc7083229e9b07f9cc30b32ed8a835afc6cdfdf5ac4eaa466be5c757ed"
+    },
+    "midi": {
+      "end_near_tick": [
+        "ValueError",
+        "MIDI resolution cannot represent event within audio support"
+      ],
+      "single_sample": [],
+      "stable": [
+        [
+          57,
+          1.0,
+          1.0999999999999999
+        ]
+      ]
+    },
+    "native_expected": {
+      "Vibed native float prefix": {
+        "channels": 2,
+        "frames": 149754,
+        "sample_rate": 44100
+      },
+      "Zyn native float": {
+        "channels": 2,
+        "frames": 153344,
+        "sample_rate": 44100
+      }
+    },
+    "negatives": {
+      "data_half_frame": {
+        "accepted": true,
+        "metadata": {
+          "channels": 2,
+          "frames": 41372,
+          "sample_rate": 44100
+        }
+      },
+      "data_size_mismatch": {
+        "accepted": true,
+        "metadata": {
+          "channels": 2,
+          "frames": 41373,
+          "sample_rate": 44100
+        }
+      },
+      "nonfinite0": {
+        "accepted": false,
+        "exception": "ValueError",
+        "message": "truncated or nonfinite float WAV"
+      },
+      "nonfinite1": {
+        "accepted": false,
+        "exception": "ValueError",
+        "message": "truncated or nonfinite float WAV"
+      },
+      "nonfinite2": {
+        "accepted": false,
+        "exception": "ValueError",
+        "message": "truncated or nonfinite float WAV"
+      },
+      "truncated_riff": {
+        "accepted": false,
+        "exception": "ValueError",
+        "message": "truncated WAV container"
+      }
+    },
+    "pipeline_sha256": "5fff1c7c08db56ae05ca66f2b932788a05b111f911b4efeb611de077babd8e97"
+  },
+  "codex_ci": 47405093271,
+  "confidence": null,
+  "head": "9f0c896af1174a21fe07d7ad09a4dab7c98bff00",
+  "id": "CODEX-WAV-SHORT-AUDIT-106",
+  "local_suite": {
+    "failed": 0,
+    "passed": 62
+  },
+  "midi_tick_collapse": "FAIL",
+  "selection": "BLOCKED_FOR_SELECTION",
+  "sha256": {
+    "../short106/frozen.json": "d0691832c7def0a3f02a6fedae4006506797ecb20723c62c7ee28a2985df068a",
+    "../short106/gate_trial.py": "3effae0f1ee792508b2ccf81b9c6d60fd2606c988576271f662a02cebaa1398a",
+    "../short106/plan.py": "696ab792e1afdffc49a66729eec89fe084f9f5b086e1867bd3ed315c71ea45d9",
+    "../short106/short-result.json": "6b6b837e4d8cb870f18c3a2eb1c68cd88147b467fe1bd206fa527ca865406ac7",
+    "audit-result.json": "b40c49ae31601849822c3046fe497d84ba5c129789a39b7a5745bf8298363901",
+    "audit106.py": "8d66f28a34871c650a1cf4d62134e4723410765b44670a0fbdc1ca435601e299",
+    "exact-tests-rerun.log": "2d788bd0f3326eb0045d77a09ee31d3dae147e756dc255e8fb42b8804bbadda4",
+    "exact.tgz": "699b4fab54223186f970125193d8840355e3f121f5989bacb0c4838d177ee283",
+    "strict-qa-result.json": "4681ab298d02df1ea6d261ffe24d925c466b0c0d9f65437abeb2bfc2bb13beca",
+    "strict_riff_qa.py": "9e64767a4346263dad6923bc04e3ee116afc174af57cc598bf30098783fd15b6"
+  },
+  "short_aggregate": {
+    "Desarrollo": {
+      "clean": {
+        "baseline_complete": [
+          4,
+          3,
+          4
+        ],
+        "baseline_onset": [
+          7,
+          0,
+          1
+        ],
+        "candidate_counts": {
+          "acoustic": 1,
+          "bounds_or_peak": 21
+        },
+        "n": 8,
+        "proposal_complete": [
+          4,
+          3,
+          4
+        ],
+        "proposal_onset": [
+          7,
+          0,
+          1
+        ]
+      },
+      "echo": {
+        "baseline_complete": [
+          2,
+          12,
+          6
+        ],
+        "baseline_onset": [
+          7,
+          7,
+          1
+        ],
+        "candidate_counts": {
+          "accept": 1,
+          "acoustic": 1,
+          "bounds_or_peak": 38,
+          "prior_same_pitch": 1
+        },
+        "n": 8,
+        "proposal_complete": [
+          2,
+          13,
+          6
+        ],
+        "proposal_onset": [
+          7,
+          8,
+          1
+        ]
+      },
+      "kick": {
+        "baseline_complete": [
+          0,
+          3,
+          0
+        ],
+        "baseline_onset": [
+          0,
+          3,
+          0
+        ],
+        "candidate_counts": {
+          "bounds_or_peak": 27
+        },
+        "n": 8,
+        "proposal_complete": [
+          0,
+          3,
+          0
+        ],
+        "proposal_onset": [
+          0,
+          3,
+          0
+        ]
+      },
+      "kickmix": {
+        "baseline_complete": [
+          3,
+          3,
+          5
+        ],
+        "baseline_onset": [
+          6,
+          0,
+          2
+        ],
+        "candidate_counts": {
+          "bounds_or_peak": 16
+        },
+        "n": 8,
+        "proposal_complete": [
+          3,
+          3,
+          5
+        ],
+        "proposal_onset": [
+          6,
+          0,
+          2
+        ]
+      }
+    },
+    "Reserva acústica": {
+      "clean": {
+        "baseline_complete": [
+          5,
+          0,
+          1
+        ],
+        "baseline_onset": [
+          5,
+          0,
+          1
+        ],
+        "candidate_counts": {
+          "acoustic": 1,
+          "bounds_or_peak": 5,
+          "prior_same_pitch": 1
+        },
+        "n": 6,
+        "proposal_complete": [
+          5,
+          0,
+          1
+        ],
+        "proposal_onset": [
+          5,
+          0,
+          1
+        ]
+      },
+      "echo": {
+        "baseline_complete": [
+          5,
+          5,
+          1
+        ],
+        "baseline_onset": [
+          5,
+          5,
+          1
+        ],
+        "candidate_counts": {
+          "acoustic": 1,
+          "bounds_or_peak": 9,
+          "prior_same_pitch": 6
+        },
+        "n": 6,
+        "proposal_complete": [
+          5,
+          5,
+          1
+        ],
+        "proposal_onset": [
+          5,
+          5,
+          1
+        ]
+      },
+      "kick": {
+        "baseline_complete": [
+          0,
+          6,
+          0
+        ],
+        "baseline_onset": [
+          0,
+          6,
+          0
+        ],
+        "candidate_counts": {
+          "bounds_or_peak": 27
+        },
+        "n": 6,
+        "proposal_complete": [
+          0,
+          6,
+          0
+        ],
+        "proposal_onset": [
+          0,
+          6,
+          0
+        ]
+      },
+      "kickmix": {
+        "baseline_complete": [
+          3,
+          0,
+          3
+        ],
+        "baseline_onset": [
+          3,
+          0,
+          3
+        ],
+        "candidate_counts": {
+          "acoustic": 1,
+          "bounds_or_peak": 9
+        },
+        "n": 6,
+        "proposal_complete": [
+          3,
+          0,
+          3
+        ],
+        "proposal_onset": [
+          3,
+          0,
+          3
+        ]
+      }
+    }
+  },
+  "short_gate": {
+    "contrast_dB": 10.0,
+    "frames": [
+      4,
+      11
+    ],
+    "least_model_fraction": 0.55,
+    "midi": [
+      45,
+      84
+    ],
+    "min_two_harmonics": 0.12,
+    "original_peak": 0.65,
+    "same_pitch_earlier_s": 0.44
+  },
+  "short_harmonic_rescue": "FAIL",
+  "strict_structural_qa": {
+    "1X.wav": 149754,
+    "D1.wav": 153344,
+    "data_half_frame": "partial chunk header",
+    "data_size_mismatch": "chunk outside RIFF",
+    "ext32": 41373,
+    "ext64": 41373,
+    "float32": 41373,
+    "float64": 41373,
+    "int16": 41373,
+    "nonfinite0": 41373,
+    "nonfinite1": 41373,
+    "nonfinite2": 41373,
+    "peak": 41373,
+    "truncated_riff": "truncated RIFF"
+  },
+  "wav_structure": "FAIL",
+  "wav_valid": "PASS"
+}
