@@ -26,3 +26,6 @@ Leer y aplicar [FM1 DOCUMENTATION STANDARD v1.0](FM1-DOCUMENTATION-STANDARD.md) 
 Aplicar el ciclo de la sección 7 del estándar en cada ejecución autorizada: recuperar, detectar, mantener, compartir conocimiento reutilizable por CONTRACT v2, comprobar y registrar. La finalización de la implantación o de una fase no termina la obligación documental. No crear versiones/commits si no cambia nada; justificar no-op en el informe ordinario. La mejora transversal conserva esta revisión permanente, sin activar pausados ni sustituir el desarrollo de los módulos.
 
 Excepción vigente: no normalizar ni revisar periódicamente la documentación de FM1 Manager To USB; conservar sus fuentes e historial, sin reactivar su desarrollo.
+
+### Idioma documental obligatorio
+Aplicar la directiva transversal de idioma del [estándar documental](FM1-DOCUMENTATION-STANDARD.md): fuentes en cualquier idioma, documentación elaborada en castellano; inglés excepcional y provisional. Leerla al comenzar cada ejecución autorizada. Mantener intactos identificadores técnicos, permisos y programación.
