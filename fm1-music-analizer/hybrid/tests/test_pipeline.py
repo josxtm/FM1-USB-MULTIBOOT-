@@ -42,7 +42,7 @@ class CombineTests(unittest.TestCase):
             for path,engine in ((a,'a'),(b,'b')):
                 with zipfile.ZipFile(path,'w') as z:
                     z.writestr('report.json',json.dumps({'wav_sha256':'same','engine':engine,'model_sha256':'model','rejected_temporal_events':0,'audio_support_gate':'RAW-END-OUTSIDE-AUDIO-72/v1'}))
-                    for n in ('events.json','events.csv','events.mid'):z.writestr(n,'[]')
+                    for n in ('events.json','events.csv','events.mid','rejected-events.json'):z.writestr(n,'[]')
             combine(a,b,out)
             with zipfile.ZipFile(out) as z:
                 report=json.loads(z.read('report.json'));self.assertEqual(report['engine'],'hybrid-reference-preserved');self.assertEqual(report['audio_support_gate'],'RAW-END-OUTSIDE-AUDIO-72/v1')
@@ -54,7 +54,7 @@ class CombineTests(unittest.TestCase):
             for path,engine in ((a,'a'),(b,'b')):
                 with zipfile.ZipFile(path,'w') as z:
                     z.writestr('report.json',json.dumps({'wav_sha256':'same','engine':engine}))
-                    for n in ('events.json','events.csv','events.mid'):z.writestr(n,'[]')
+                    for n in ('events.json','events.csv','events.mid','rejected-events.json'):z.writestr(n,'[]')
             with self.assertRaisesRegex(ValueError,'audio-support gate'):combine(a,b,out)
             self.assertFalse(out.exists())
     def test_refuses_different_inputs_and_existing_output(self):
@@ -65,7 +65,7 @@ class CombineTests(unittest.TestCase):
             for path,sha,engine in [(a,'one','a'),(b,'two','b')]:
                 with zipfile.ZipFile(path,'w') as z:
                     z.writestr('report.json',json.dumps({'wav_sha256':sha,'engine':engine}))
-                    for n in ('events.json','events.csv','events.mid'): z.writestr(n,'[]')
+                    for n in ('events.json','events.csv','events.mid','rejected-events.json'): z.writestr(n,'[]')
             with self.assertRaises(ValueError): combine(a,b,out)
             self.assertFalse(out.exists())
             out.write_bytes(b'original')

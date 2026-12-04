@@ -153,3 +153,9 @@ PASS: each event is independently quantized and requires 0 ≤ start tick < end 
 ### 2026-12-04 UTC — CODEX-WAV-SHORT-AUDIT-106 structural guard
 
 PASS: ordinary RIFF/WAVE parser walks chunks and padding, rejects chunks extending beyond container, partial frames, duplicate data/fmt, invalid rate/alignment/format, truncation and nonfinite float samples. Declared frame count must equal decoder output. Dot's five PCM16/FLOAT/DOUBLE/WAVEX FLOAT/WAVEX DOUBLE encodings and >1 float samples pass; both declared-data overflow and half-frame controls reject. Neon frozen float WAV admits exactly 1,486,451 frames at 48 kHz. 70 lightweight tests PASS. Scope: ordinary RIFF, one data chunk; RF64 and arbitrary multi-data layouts are not certified.
+
+### 2026-12-04 UTC — Neon evaluator integrity and complete emissions
+
+PASS synthetic negative controls: invalid out-of-WAV notes (including percussion-labeled), incorrect event count, nonfinite values, invalid pitch, wrong model SHA and inconsistent quarantine count are rejected before scoring. The evaluator rechecks RIFF, PCM and WAV binding, reference hashes, ZIP CRC/duplicate names, event schema/model provenance, physical support and JSON/CSV counts/values; hybrid results must exactly match their embedded baseline files/report. Quarantines are preserved by the combiner. A report marker or ZIP CRC is not an authenticity signature, and an archive alone does not independently attest inference completion; output says so. 73 lightweight tests PASS.
+
+Re-evaluated existing frozen Neon Dettato and hybrid archives: Dettato tonal onset 115/0/8, complete 104/11/19; **all emissions** including eight percussion-labeled outputs on the silent-kit demo: onset 115/8/8 (F1 93.50%), complete 104/19/19 (F1 84.55%). Hybrid preserved Basic Pitch: onset 88/56/35, complete 30/114/93, 0 accepted/179 abstentions. Command gates, not audible ends; one synthesized project, not general music certification.

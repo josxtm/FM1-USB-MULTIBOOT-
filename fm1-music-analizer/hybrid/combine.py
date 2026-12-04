@@ -10,7 +10,7 @@ def combine(baseline, secondary, output):
     for path in (baseline,secondary):
         with zipfile.ZipFile(path) as z:
             if z.testzip() is not None: raise ValueError('corrupt result archive')
-            files={name:z.read(name) for name in ('report.json','events.json','events.csv','events.mid')}
+            files={name:z.read(name) for name in ('report.json','events.json','events.csv','events.mid','rejected-events.json')}
             if 'midi-provenance.json' in z.namelist(): files['midi-provenance.json']=z.read('midi-provenance.json')
         archives.append(files)
     reports=[json.loads(a['report.json']) for a in archives]
@@ -31,7 +31,7 @@ def combine(baseline, secondary, output):
             with zipfile.ZipFile(f,'w',zipfile.ZIP_DEFLATED) as z:
                 for name,data in archives[0].items(): z.writestr('baseline/'+name,data)
                 for name,data in archives[1].items(): z.writestr('secondary/'+name,data)
-                for name in ('events.json','events.csv','events.mid','midi-provenance.json'):
+                for name in ('events.json','events.csv','events.mid','midi-provenance.json','rejected-events.json'):
                     if name in archives[0]: z.writestr(name,archives[0][name])
                 z.writestr('consensus.json',json.dumps(result,indent=2,allow_nan=False))
                 z.writestr('report.json',json.dumps(report,indent=2,allow_nan=False))

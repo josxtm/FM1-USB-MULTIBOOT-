@@ -544,7 +544,20 @@
     "wall_s": 169.1646,
     "cpu_s": 295.7606,
     "max_rss_kib": 1772456,
-    "conditions": "some diagnostics concurrent; resources indicative"
+    "conditions": "some diagnostics concurrent; resources indicative",
+    "all_emissions": {
+      "onset": {
+        "tp": 115,
+        "fp": 8,
+        "fn": 8
+      },
+      "complete": {
+        "tp": 104,
+        "fp": 19,
+        "fn": 19
+      },
+      "scope": "all outputs, silent drum kit; command gates not acoustic ends"
+    }
   },
   "neon_hybrid_local": {
     "status": "SAFE_ABSTENTION_NO_IMPROVEMENT",
@@ -564,5 +577,10 @@
       "fn": 93
     },
     "notes": "baseline unchanged; no automatic selection"
+  },
+  "phase13_evaluator_integrity": {
+    "status": "PASS_SYNTHETIC_NEGATIVE_CONTROLS",
+    "completion_attestation": "NOT_INDEPENDENTLY_VERIFIED",
+    "tests": 73
   }
 }

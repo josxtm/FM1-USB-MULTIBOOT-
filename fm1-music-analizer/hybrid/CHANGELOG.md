@@ -83,3 +83,5 @@
 - Abstain per unrepresentable MIDI event after tick quantization, preserving original JSON/CSV and other playable notes.
 
 - Validate ordinary RIFF chunk lengths, padding, format and frame alignment before audio decoding; reject malformed data extents and preserve native float samples.
+
+- Independently validate Neon archive events and quarantines before role filtering, preserve hybrid baseline quarantine and report all emissions alongside tonal metrics.

@@ -101,3 +101,7 @@ PASS synthetic Dot MIDI-TICK-COLLAPSE-84 vectors: per-event abstention at tick c
 ### 2026-12-04 UTC — Phase 13 WAV structure
 
 PASS: RIFF chunk and padding boundaries, single fmt/data, block alignment and decoded frame count validation; Dot's two malformed data-size vectors reject and five valid encodings pass. 70 lightweight tests; MIDI fix CI runs 47412880833/47412874124 SUCCESS. Ordinary RIFF scope only; next evaluate Neon archive integrity independently, then PHASE equivalence and Dettato stage tracing.
+
+### 2026-12-04 UTC — Phase 13 evaluator integrity
+
+PASS: independently check archive event structure/provenance, all event support before role filtering, counts and quarantines, CSV consistency and hybrid baseline. New combined archives retain quarantine files; older combinations lacking them must be regenerated. Dot's negative controls reject; 73 lightweight tests. Neon Dettato all emissions 115/8/8 onset and 104/19/19 complete; tonal-only values remain separate. This does not authenticate a forged report or independently prove engine completion. Next: PHASE strict parity, Dettato stage observer and preprocessing provenance.
