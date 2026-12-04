@@ -1873,3 +1873,7 @@ Cotejo independiente sin tocar el maestro ni la rama de Codex. FMP2/FVS1: 448.00
 ### Corte 98 — Retorno de soporte tras un aparente final
 
 [Informe y alcance](DETTATO-END-LOOKAHEAD-98.md). El retorno armónico veta caídas breves, no las largas, y responde también a ecos. Cuatro vectores de fase libre demuestran un caso de comandos no identificables incluso con el PCM completo. No promover la regla ni declarar mejora de F1 musical.
+
+### Corte 99 — Arpegio breve, bombo y ambigüedad de fin de comando
+
+[Informe](GREIPPI-ARP-KICK-99.md). En un arpegio nuevo, 28 ataques de Dettato se conservan en todas las etapas, pero 20 finales discordan del comando. El PCM seco idéntico con gates diferentes refuta que todos los finales puedan recuperarse desde el audio. Continuar con bancos de fuentes separadas, sin corregir globalmente ni alterar calibración.
