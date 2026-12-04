@@ -1,0 +1,320 @@
+{
+  "audio_pipelines": {
+    "legacy_bp": {
+      "complete": [
+        30,
+        116,
+        93
+      ],
+      "onset": [
+        88,
+        58,
+        35
+      ]
+    },
+    "legacy_det": {
+      "complete": [
+        104,
+        11,
+        19
+      ],
+      "onset": [
+        115,
+        0,
+        8
+      ]
+    },
+    "legacy_v277": {
+      "complete": [
+        8,
+        125,
+        115
+      ],
+      "onset": [
+        16,
+        117,
+        107
+      ]
+    },
+    "poly1": {
+      "complete": [
+        30,
+        116,
+        93
+      ],
+      "onset": [
+        88,
+        58,
+        35
+      ]
+    },
+    "poly8": {
+      "complete": [
+        30,
+        116,
+        93
+      ],
+      "onset": [
+        88,
+        58,
+        35
+      ]
+    },
+    "soxr1": {
+      "complete": [
+        30,
+        114,
+        93
+      ],
+      "onset": [
+        88,
+        56,
+        35
+      ]
+    },
+    "soxr8": {
+      "complete": [
+        30,
+        114,
+        93
+      ],
+      "onset": [
+        88,
+        56,
+        35
+      ]
+    },
+    "stock": {
+      "complete": [
+        30,
+        114,
+        93
+      ],
+      "onset": [
+        88,
+        56,
+        35
+      ]
+    }
+  },
+  "causal_resample": {
+    "case_counts": {
+      "poly1": 146,
+      "poly8": 146,
+      "soxr1": 144,
+      "soxr8": 144
+    },
+    "historic_to_matrix_events": {
+      "poly1": [
+        146,
+        0,
+        0
+      ],
+      "poly8": [
+        146,
+        0,
+        0
+      ],
+      "soxr1": [
+        135,
+        11,
+        9
+      ],
+      "soxr8": [
+        135,
+        11,
+        9
+      ]
+    },
+    "historic_to_stock_ref_ids": {
+      "complete": [
+        30,
+        0,
+        0
+      ],
+      "onset": [
+        88,
+        0,
+        0
+      ]
+    },
+    "native_rms_diff": 0.0004678229651381039,
+    "native_samples": 682839,
+    "poly_audio_sha": "6d98d57ae2b8d7dd11d14c276286133abcf88f56d38156754ffbe195fa026351",
+    "soxr_audio_sha": "15d89d7bd0066df82690b128ad2c6dae9a7d7afe424455504a472b3df4632cc6",
+    "stock_to_matrix_events": {
+      "poly1": [
+        135,
+        9,
+        11
+      ],
+      "poly8": [
+        135,
+        9,
+        11
+      ],
+      "soxr1": [
+        144,
+        0,
+        0
+      ],
+      "soxr8": [
+        144,
+        0,
+        0
+      ]
+    }
+  },
+  "ci_id": 47405982197,
+  "confidence": null,
+  "container_identity": {
+    "different_container_equal_metrics": true,
+    "frozen_wav_sha": "4dfc27d04fa2556a7dec29ac2bd3fa635b3efa9b0bcaffcb1bd66cf4f3b40bf7",
+    "pcm_sha": "88f3271a590de0bd18673e361df8f9fa0dd5a8aa312fee5faf5d8fb040464e6a",
+    "reencoded_wav_sha": "21b01e2b655bff3c9542dba34c6e04c39ac363465e70610f1604873d110e43b7",
+    "wrong_report_rejected": true
+  },
+  "det_replay": {
+    "all_event_counts": {
+      "complete": [
+        104,
+        19,
+        19
+      ],
+      "onset": [
+        115,
+        8,
+        8
+      ]
+    },
+    "changes_of_identities": {
+      "RAW_REPAIR": {
+        "complete": {
+          "gained": 2,
+          "lost": 11,
+          "shared": 102
+        },
+        "onset": {
+          "gained": 0,
+          "lost": 4,
+          "shared": 115
+        }
+      },
+      "REPAIR_GROUPED": {
+        "complete": {
+          "gained": 0,
+          "lost": 0,
+          "shared": 104
+        },
+        "onset": {
+          "gained": 0,
+          "lost": 0,
+          "shared": 115
+        }
+      }
+    },
+    "provenance": {
+      "count": 8,
+      "expected_drum_pcm_nonzero": 0
+    },
+    "retune_ratio": 1.0,
+    "stages": {
+      "grouped": {
+        "complete": [
+          104,
+          11,
+          19
+        ],
+        "onset": [
+          115,
+          0,
+          8
+        ]
+      },
+      "raw": {
+        "complete": [
+          113,
+          8,
+          10
+        ],
+        "onset": [
+          119,
+          2,
+          4
+        ]
+      },
+      "repair": {
+        "complete": [
+          104,
+          11,
+          19
+        ],
+        "onset": [
+          115,
+          0,
+          8
+        ]
+      }
+    },
+    "torch": "2.7.1+cpu"
+  },
+  "determinant": "stock BPM/audio identical; vary resampler only; batch 1/8 orthogonal guard",
+  "frame_count": 1486451,
+  "hashes": {
+    "audit-private.json": "a95b335ae1901262848c2667dda1fd2db80d6313e82d6a9ffd64cdaff1809d33",
+    "codex/combine.py": "47743f4406d795469be402eccbba34c6ce60e9a37457fd2955db3e07c480f067",
+    "codex/evaluate_neon.py": "ff8ed98db13162d9f2b9dde3751e581a8e7912b8c39e1143dfed389f811db09a",
+    "det-local-result.json": "141f49fd4bbe75a01f2677ae9e798a7db35d2a6943569c1a3f1a74cecdb41411",
+    "det_replay.py": "06f7f7b5f6a3b760be130888870c4665325b2eddd62cb105863ca12e20f7beb2",
+    "exact-tests.log": "c8a828efe8ba79cf57155ef3c56f42e66e3acfd81a5248d33f9b77854194dc06",
+    "exact.tgz": "7e71c21ecc08c6f3bf7b01b1e5ae662d38b4e8cffdd38e5eb5bd73113e8c3136",
+    "independent_neon.py": "78a341ab0680ead3efc90441ba0d200a8ab227904e1e554b7818cc3bac61f4db",
+    "qa_archive_support.py": "49239cddcac9c3598ef2d6814e889991e52d1cdb3499a4a3abb849548578e3a6",
+    "riff-equivalence.json": "236f9b5113268e692e3a0a338b5eb9e3cd39dcbe004b7365584340a5ee063c28",
+    "riff_equivalence.py": "da1b7186a27997f88ac11720e16200a05e56f61e014f1b9bdc39af30d10c3b52",
+    "support-prototype-result.json": "86598a1662df56ae0a673adfea70c641a819266df5f7eb4adb1e424bcb72ebae"
+  },
+  "head": "fb92abcb7033cc4048e02af872a7556beb0da9e6",
+  "hybrid": {
+    "abstentions": 179,
+    "accepted": 0,
+    "baseline_export_exact": true
+  },
+  "id": "NEON-RESAMPLE-REPLAY-107",
+  "neon_gate_controls": {
+    "event_outside_support": "accepted",
+    "inconsistent_event_count": "accepted",
+    "missing_current_gate": "WAV provenance or temporal gate mismatch",
+    "percussion_outside_support": "accepted",
+    "wrong_demo": "demo SHA mismatch",
+    "wrong_pcm": "frozen mix PCM mismatch",
+    "wrong_riff_sha": "WAV provenance or temporal gate mismatch"
+  },
+  "pcm_sha": "88f3271a590de0bd18673e361df8f9fa0dd5a8aa312fee5faf5d8fb040464e6a",
+  "refs": {
+    "bass": 84,
+    "chords": 24,
+    "drums": 216,
+    "lead": 15,
+    "tonal_total": 123
+  },
+  "sample_rate_hz": 48000,
+  "selection": "BLOCKED_FOR_SELECTION",
+  "status": {
+    "audited_replay": "PASS",
+    "automatic_musical_repair": "BLOCKED",
+    "temporal_integrity_controls": "FAIL"
+  },
+  "suite_count": 64,
+  "support_prototype_checks": {
+    "bp": 144,
+    "control-event_outside_support": "event count mismatch",
+    "control-inconsistent_event_count": "event count mismatch",
+    "control-percussion_outside_support": "event count mismatch",
+    "event_outside_support_with_consistent_count": "event outside valid physical WAV support",
+    "hybrid": 144,
+    "hybrid_local": 144,
+    "percussion_outside_support_with_consistent_count": "event outside valid physical WAV support"
+  },
+  "wav_sha": "4dfc27d04fa2556a7dec29ac2bd3fa635b3efa9b0bcaffcb1bd66cf4f3b40bf7"
+}
