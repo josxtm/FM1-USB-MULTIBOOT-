@@ -27,3 +27,10 @@ La página HTML Radar conservada en este directorio es material auxiliar histór
 ## Inventario audiovisual
 
 [YouTube FM1 Radar — inventario acumulativo](YOUTUBE-INVENTORY.md): búsquedas, referencias, prioridades y estados de verificación. Recuperar antes de cada nuevo ciclo autorizado y contrastar IDs, fechas y duplicados. No equivale a conocimiento validado ni modifica la programación.
+
+### Extracción y control documental — 2026-12-04
+
+- [Lote 001 — extracción inicial](YOUTUBE-TECHNICAL-EXTRACTION-2026-12-04.md).
+- [Lote 002 — SLOOP, SHRUB y SAMPLA](YOUTUBE-TECHNICAL-EXTRACTION-002-2026-12-04.md).
+- [Lote 003 — ProClipper y cola pendiente](YOUTUBE-TECHNICAL-EXTRACTION-003-2026-12-04.md).
+- [Auditoría documental y directiva lingüística](YOUTUBE-DOCUMENTATION-AUDIT-2026-12-04.md): 102 IDs, 28 revisados (21 técnicos, 5 parciales, 2 sin subtítulos), 74 pendientes. Las correcciones de la auditoría prevalecen sobre interpretaciones de los lotes históricos; material de investigación pendiente de contraste y promoción conforme al contrato.
