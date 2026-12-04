@@ -331,3 +331,7 @@ Controles propios a 16 kHz, 2 s: `g(p,a,b)=(0,13*sin(2*pi*f*t)+0,06*sin(4*pi*f*t
 ### Diagnóstico — LMMS-ZYN-DISPATCH-94
 
 **PASS** para el banco fijado [Momo64](MOMO-DOUBLE-BASS-KICK-94.md). En esta versión y ruta, el instrumento recibe la clave de `masterKey`, sin sumar una octava por la UI. Vectores: base 57, maestro 0, XML 40 → despacho 40; XML 52 → despacho 52. Conservar la columna nominal y, por separado, las evidencias del espectro. Si plugin/preset/versión, enrutamiento, detune o afinación no son comprobables, abstenerse de certificar un F0 audible a partir del comando. El final de comando no se convierte en final acústico. **BLOCKED** para corrección de octavas, trasposición de outputs, corrección de duración o inferencia de confianza en audio arbitrario.
+
+### Diagnóstico — KICK-COMPLEMENT-120-95
+
+**PASS** como control causal sobre vías conocidas, [procedimiento](KICK-COMPLEMENT-120-95.md). L = FIR120(K), H = K−L; A no se modifica. **BLOCKED** para filtrado o separación en producción: no se dispone de las vías en mezcla desconocida, y una diferencia entre bandas no certifica recuperación de duraciones ni atribución instrumental.
