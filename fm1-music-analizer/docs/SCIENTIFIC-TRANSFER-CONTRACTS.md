@@ -347,3 +347,7 @@ Controles propios a 16 kHz, 2 s: `g(p,a,b)=(0,13*sin(2*pi*f*t)+0,06*sin(4*pi*f*t
 ### Diagnóstico — `DETTATO-END-LOOKAHEAD-98`
 
 [Condiciones y pseudocódigo](DETTATO-END-LOOKAHEAD-98.md) · [SHA y vectores exactos](DETTATO-END-LOOKAHEAD-98.json). El retorno de armónicos no acredita excitación continua, reataque ni MIDI Note Off. Preservar por separado final operativo, final de comando conocido y observaciones de retorno/eco. **PASS para prueba de ambigüedad y abstención; FAIL/disabled como corrección**. No seleccionar con estas puntuaciones ni ampliar el horizonte por los resultados de esta reserva.
+
+### Diagnóstico — `GREIPPI-ARP-KICK-99`
+
+[Receta y PCM esperado para el arpegio](GREIPPI-ARP-KICK-99.md) · [agregados](GREIPPI-ARP-KICK-99.json). Un cambio de 151,52 ms de longitud de comando puede ser completamente no observable con la envolvente seca de este patch. La referencia nominal nunca se reescribe: guardar separadamente el final operativo y su umbral, y mantener Note Off desconocido cuando el audio no lo informa. La atribución de cada fuente con F−N−B fue un control de render, no un algoritmo que conozca las fuentes de una mezcla desconocida. **PASS para QA**, no para cambiar la inferencia.
