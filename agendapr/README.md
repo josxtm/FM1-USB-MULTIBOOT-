@@ -1,0 +1,22 @@
+# AgendaPR — Android
+
+Proyecto nuevo e independiente, iniciado por orden del propietario el 04/12/2026. Visor de Agenda FM1 para Android. **No es una evolución de la GUI de VisorPR.**
+
+## Directiva de origen
+El visualizador debe utilizar directamente el código original de Agenda/Sites (HTML, CSS, JS, SVG y recursos). No dibujar una réplica ni sustituir sus paquetes por eventos históricos de otro renderer. No declarar paridad a partir de documentación o capturas.
+
+Origen documental verificado: [Agenda / Dashboard](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/d8cae0805e0c56fc4be5efe79b3f8a5d163f73e2/dashboard/DOCUMENTATION.md). La rama fm1-dashboard-status contiene datos, topología y documentación, no el código de la interfaz. Referencia histórica de Site: adc571e719b9038c0d4f2888d1967aa7dd295206 (no recuperada como commit de este repositorio). La versión desplegada exacta actual aún requiere exportación autorizada.
+
+## Requisitos
+- GUI, nodos, comportamiento de arrastre, paquetes y animaciones, cables y colores originales.
+- Pantalla completa sin elementos innecesarios. Sin Feedback.
+- Conservar preferencias, posiciones, controles y fichas de PR del original.
+- Mantener la lectura de GitHub y telemetría diferenciadas; no inventar actividad. La actualización por minuto se verificará y, si falta, se incorporará solo tras obtener paridad de base.
+- Sin cambios en Agenda original, VisorPR, productores de datos, permisos ni automatizaciones.
+- No publicar el código de un Site privado en un repositorio público sin autorización específica.
+
+## Arquitectura inicial propuesta
+Contenedor Android WebView con los recursos originales versionados y verificados, sin nuevo motor gráfico. Propuesta de paquete independiente com.josxtm.agendapr, versión inicial 0.1.0-alpha. No depende del APK de VisorPR. Revisar origen de recursos, CORS, almacenamiento local, navegación y política de autenticación antes de cerrar arquitectura. No copiar cookies, credenciales ni secretos del Site. Si el exportado solo funciona en el entorno de Sites, documentar la dependencia y resolverla antes de empaquetar.
+
+## Estado
+FASE 0 — bloqueada por falta de exportación del código fuente original. No hay APK, CI de producto ni certificación visual. Ver STATUS.md.
