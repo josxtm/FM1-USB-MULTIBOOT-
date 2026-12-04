@@ -206,3 +206,9 @@ El trazador de `2f09249` conserva la salida stock en las cuatro ventanas reales 
 - **GOOD-SOUNDS-LEVEL-68 · PASS diagnóstico; selección BLOCKED.** La atenuación de las notas anotadas ganó un ataque y una nota completa, pero añadió dos FP en cada métrica; no habilitar una normalización universal ni derivar una probabilidad.
 
 [Fuentes, condiciones, abstenciones, métricas y SHA](external-intelligence-v1.0.md#auditoría-012-referencias-acústicas-anotadas-y-verificación-de-la-nueva-traza). El maestro y la rama de Codex quedan intactos; se mantiene `confidence:null` y selección desactivada.
+
+## 26. Fase 10: coincidencias por identidad entre tres motores
+
+**ENGINE-IDENTITY-69 · PASS diagnóstico, ninguna regla de fusión aprobada.** En Neon mezcla, 71 notas completas fueron exclusivas de Dettato (60 de bajo y 64 de gate <250 ms), ninguna exclusiva de BP o v2.77 y 19 omitidas por todos. En los cuatro cortes de mshoxxDB, hubo **26 BP / 316 Dettato / 59 v2.77** completas exclusivas y **1.059 omitidas por los tres**. Además, 45 grupos de salidas fueron compartidos por los tres sin correspondencia con el MIDI para nota completa. Coincidir no garantiza acierto, y los aciertos exclusivos no son por sí solos una regla de recuperación. [Matriz completa, ambigüedad y SHA](external-intelligence-v1.0.md#fase-10-matriz-de-coincidencia-musical-y-casos-sin-detectar).
+
+**GOODSOUNDS-DETTATO-68:** seis tomas anotadas idénticas entre motores; 4/1/2 ataques en Dettato frente a 3/5/3 BP, ninguna completa en ambos. Un ataque solo Dettato fuera de la banda de BP-ONSET-OWNER; sin regla de adopción ni etiqueta instrumental confirmada por el programa. La selección por confianza permanece bloqueada.
