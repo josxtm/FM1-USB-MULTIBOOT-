@@ -52,3 +52,16 @@ jobs:
             nft list table inet fm1_link_guard
             nft delete table inet fm1_link_guard
           '
+
+  package:
+    needs: [fixtures, browser, network]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 fm1-link/package_source.py --commit "$GITHUB_SHA" --out dist
+      - run: cd dist && sha256sum -c *.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FM1-LINK-source-${{ github.sha }}
+          path: dist/
+          if-no-files-found: error
