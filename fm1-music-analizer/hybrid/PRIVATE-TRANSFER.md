@@ -96,3 +96,5 @@ Files/SHA-256: `pipeline.py` `644697598ad2bb929fbfb60b58161d6c98bc437824371e2076
 RAW-END gate follow-up: `midi_export.py` SHA-256 `09b6232dc7ab3c2c6ccd33fecae7b1449326757865630dac632793c3955cd84d` casts MIDI ticks to Python int without changing boundary behavior; supersedes its earlier hash.
 
 RAW-END archive follow-up: `pipeline.py` SHA-256 `b14ebbe73eed2b0e5a4aad7a32a623819ca32206cf2df80348472bcf99e02d62`, `combine.py` `cf8d1a288b4177dce0995a84de9d5c2a2c33fcf57ea35bf557f2296630d741e6`. Reports identify the audio-support gate; combiner refuses legacy archives without it. Rerun legacy inputs through the updated pipeline before combining; marker is not a cryptographic authenticity proof. Restore both earlier files to roll back in an isolated copy.
+
+CSV classifier follow-up: the expected header is now mandatory before reporting a valid CSV. Updated `csv_run_status.py` SHA-256 `86d2346d213eca29b2f33199d95cef0f5571b6f275174cde1316759c5c55a18b`; updated test SHA-256 `ed23f2e11b8bb5681f441ce6d33c20813064378df3fc885178007320d4e3e0bb`. Without a trusted expected schema the result is `inference_incomplete`; prior hashes describe the earlier commit only.

@@ -121,3 +121,5 @@ PASS synthetic contract: five published vectors (one 0.85000 s proposal; sustain
 Additional real integration check: Basic Pitch ONNX processed the Groove development WAV with the audio-support gate, five musical events and zero quarantined events; not a new musical accuracy benchmark.
 
 PASS follow-up: the archive combiner rejects legacy input archives lacking the new audio-support gate, preventing older unvalidated MIDI/JSON from bypassing the pipeline guard. A report marker indicates processing by this version; it is not a cryptographic signature against tampering. 60 lightweight tests PASS.
+
+CSV classifier follow-up: expected header is mandatory; a successful process with no independently verified schema remains incomplete. Synthetic suite remains 60 PASS.

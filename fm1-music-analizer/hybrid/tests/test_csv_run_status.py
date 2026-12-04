@@ -10,8 +10,9 @@ class CSVRunStatusTests(unittest.TestCase):
    self.assertEqual(classify_csv_run(1,p,inference_complete=True,expected_events=0)['status'],'engine_error')
    self.assertEqual(classify_csv_run(0,p)['status'],'inference_incomplete')
    self.assertEqual(classify_csv_run(None,p)['status'],'inference_incomplete')
-   self.assertEqual(classify_csv_run(0,p,inference_complete=True,expected_events=0)['status'],'valid_empty')
-   self.assertEqual(classify_csv_run(0,p,inference_complete=True,expected_events=1)['status'],'partial_file')
+   self.assertEqual(classify_csv_run(0,p,inference_complete=True,expected_events=0)['status'],'inference_incomplete')
+   self.assertEqual(classify_csv_run(0,p,inference_complete=True,expected_events=0,expected_header=['pitch','onset'])['status'],'valid_empty')
+   self.assertEqual(classify_csv_run(0,p,inference_complete=True,expected_events=1,expected_header=['pitch','onset'])['status'],'partial_file')
  def test_valid_notes_partial_and_export_failure(self):
   with tempfile.TemporaryDirectory() as d:
    p=Path(d)/'result.csv';kw={'inference_complete':True,'expected_events':1,'expected_header':['pitch','onset']}

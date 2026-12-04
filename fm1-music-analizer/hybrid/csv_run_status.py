@@ -20,6 +20,8 @@ def classify_csv_run(exit_code, csv_path, *, inference_complete=None, expected_e
         return {'status': 'export_error', 'reason': 'reported export failure'}
     if inference_complete is not True or not isinstance(expected_events, int) or isinstance(expected_events, bool) or expected_events < 0:
         return {'status': 'inference_incomplete', 'reason': 'completion or authoritative event count not verified'}
+    if not expected_header:
+        return {'status': 'inference_incomplete', 'reason': 'expected CSV schema not verified'}
     path = Path(csv_path)
     if not path.is_file():
         return {'status': 'export_error', 'reason': 'CSV missing'}
@@ -32,7 +34,7 @@ def classify_csv_run(exit_code, csv_path, *, inference_complete=None, expected_e
         return {'status': 'partial_file', 'reason': 'CSV unreadable or malformed'}
     if not rows or not rows[0] or any(not name for name in rows[0]) or len(set(rows[0])) != len(rows[0]):
         return {'status': 'partial_file', 'reason': 'missing or malformed header'}
-    if expected_header is not None and list(expected_header) != rows[0]:
+    if list(expected_header) != rows[0]:
         return {'status': 'export_error', 'reason': 'unexpected CSV header'}
     if any(len(row) != len(rows[0]) for row in rows[1:]):
         return {'status': 'partial_file', 'reason': 'incomplete CSV row'}
