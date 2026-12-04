@@ -97,3 +97,7 @@ Local Dettato matches Dot's 115/0/8 onset and 104/11/19 complete tonal counts (m
 ### 2026-12-04 UTC — Phase 13 MIDI tick admission
 
 PASS synthetic Dot MIDI-TICK-COLLAPSE-84 vectors: per-event abstention at tick collapse and WAV boundary; valid notes and all original JSON/CSV rows preserved. PrettyMIDI and Mido reimports and 66 lightweight tests PASS. Next: RIFF chunk structural validation, evaluator integrity and PHASE equivalence; no correction or selection enabled.
+
+### 2026-12-04 UTC — Phase 13 WAV structure
+
+PASS: RIFF chunk and padding boundaries, single fmt/data, block alignment and decoded frame count validation; Dot's two malformed data-size vectors reject and five valid encodings pass. 70 lightweight tests; MIDI fix CI runs 47412880833/47412874124 SUCCESS. Ordinary RIFF scope only; next evaluate Neon archive integrity independently, then PHASE equivalence and Dettato stage tracing.

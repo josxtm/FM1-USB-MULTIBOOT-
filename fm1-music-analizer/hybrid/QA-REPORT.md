@@ -149,3 +149,7 @@ The hybrid using Basic Pitch as explicit baseline plus Dettato emitted exactly t
 ### 2026-12-04 UTC — MIDI-TICK-COLLAPSE-84
 
 PASS: each event is independently quantized and requires 0 ≤ start tick < end tick ≤ last WAV-supported tick. Dot's one-sample interior and final-sample vectors abstain per event; a normal companion survives MIDI reimport via PrettyMIDI and Mido, and JSON/CSV retain both original events. The long boundary control is kept. MIDI provenance records emitted/abstained status, ticks and reason; no note is extended to force representation. 66 lightweight tests PASS. Playback quantization is not MIDI Note Off evidence.
+
+### 2026-12-04 UTC — CODEX-WAV-SHORT-AUDIT-106 structural guard
+
+PASS: ordinary RIFF/WAVE parser walks chunks and padding, rejects chunks extending beyond container, partial frames, duplicate data/fmt, invalid rate/alignment/format, truncation and nonfinite float samples. Declared frame count must equal decoder output. Dot's five PCM16/FLOAT/DOUBLE/WAVEX FLOAT/WAVEX DOUBLE encodings and >1 float samples pass; both declared-data overflow and half-frame controls reject. Neon frozen float WAV admits exactly 1,486,451 frames at 48 kHz. 70 lightweight tests PASS. Scope: ordinary RIFF, one data chunk; RF64 and arbitrary multi-data layouts are not certified.

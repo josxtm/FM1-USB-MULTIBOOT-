@@ -81,3 +81,5 @@
 ### 2026-12-04 UTC — Phase 13 MIDI tick admission
 
 - Abstain per unrepresentable MIDI event after tick quantization, preserving original JSON/CSV and other playable notes.
+
+- Validate ordinary RIFF chunk lengths, padding, format and frame alignment before audio decoding; reject malformed data extents and preserve native float samples.

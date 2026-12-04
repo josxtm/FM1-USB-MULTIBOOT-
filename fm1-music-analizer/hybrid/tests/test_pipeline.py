@@ -24,7 +24,7 @@ class PipelineInputTests(unittest.TestCase):
             self.assertEqual(check_wav(p)['frames'],100)
             self.assertEqual(len(digest(p)),64)
             p.write_bytes(b'not a wave')
-            with self.assertRaises((wave.Error,EOFError)): check_wav(p)
+            with self.assertRaises((wave.Error,EOFError,ValueError)): check_wav(p)
     def test_truncated_wav(self):
         with tempfile.TemporaryDirectory() as d:
             p=Path(d)/'audio.wav'
