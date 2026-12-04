@@ -323,3 +323,7 @@ Controles propios a 16 kHz, 2 s: `g(p,a,b)=(0,13*sin(2*pi*f*t)+0,06*sin(4*pi*f*t
 ## ZEN-DRY-TEMPLATE-DURATION-92: estimador de laboratorio
 
 [Parámetros, pseudocódigo, gates y vectores](ZEN-TEMPLATE-DURATION-92.md). PASS solamente para la voz y ruta seca atestadas en el ensayo, FAIL en dominio desconocido o con atestación falsa. No dar por verificada la procedencia mediante correlación y no trasladar a FMP2 ni activar automáticamente. Falta validación independiente sobre otras voces y cadena real. Salida de comando de laboratorio, no final audible ni emisión de probabilidad.
+
+## TEMPLATE-PATCH-TRANSFER-93: controles fuera del dominio
+
+[Datos, parámetros congelados y evaluación](TEMPLATE-PATCH-TRANSFER-93.md). FAIL al transferir ZEN-DRY-TEMPLATE-DURATION-92 a BitInvader con un diccionario propio y sus mismos criterios. PASS para abstenerse de MIDI Note Off en Kicker cuando dos gates físicamente indistinguibles dan el mismo residuo. No usar posición de referencia como entrada; el diagnóstico causal la utiliza solo para comprobar qué falla. Mantener el detector fuera de producción.
