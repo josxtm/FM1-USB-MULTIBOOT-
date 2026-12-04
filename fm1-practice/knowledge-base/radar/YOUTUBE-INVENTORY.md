@@ -160,13 +160,13 @@ La tabla siguiente es la lista deduplicada de 101 IDs de ProClipper. La sección
 | cFB5cxk0j7Y | 2026-11-20 | NatLife Sounds | [M-Vave FM-1 Now is Free! Serum \| Real-Time Sound Design & Tutorial \| Shrub Firmware](https://www.youtube.com/watch?v=cFB5cxk0j7Y) | 26:05 | P1 | Tutorial | PRACTICE | YT-20261204-10 |
 | VQSAbTz0Crk | 2026-11-06 | NatLife Sounds | [M-Vave FM-1 \| Sequence From Scratch on V16 for 5 minutes!](https://www.youtube.com/watch?v=VQSAbTz0Crk) | 6:16 | P1 | Tutorial | PRACTICE | — |
 | JBM_jfGipd0 | 2026-11-06 | NatLife Sounds | [M-Vave FM-1 \| Official Firmware V16 Sequencer Demo](https://www.youtube.com/watch?v=JBM_jfGipd0) | 1:10 | P2 | Demostración/comparativa | PRACTICE, MUSIC ANALIZER | — |
-| m-HIMciObfk | 2026-11-06 | NatLife Sounds | [M-Vave FM-1 \| Официальная Firmware V16 - Другие вам не нужны!](https://www.youtube.com/watch?v=m-HIMciObfk) | 34:19 | P1 | Firmware/funciones | PRACTICE | — |
+| m-HIMciObfk | 2026-11-06 | NatLife Sounds | [M-Vave FM-1 \| Firmware oficial V16: ¡no necesitas otros! (título traducido del ruso)](https://www.youtube.com/watch?v=m-HIMciObfk) | 34:19 | P1 | Firmware/funciones | PRACTICE | — |
 | g0MQwvhUXPU | 2026-11-04 | NatLife Sounds | [M-Vave FM-1 \| Do yoou really need custom Firmware anymore? \| Official V16 Firmware](https://www.youtube.com/watch?v=g0MQwvhUXPU) | 14:00 | P1 | Firmware/funciones | PRACTICE | — |
 | hA4LDD9Mg1M | 2026-11-04 | NatLife Sounds | [M-Vave FM-1 \| New Ambient & Dreams V2 Analog Vibes \| Presets Overview](https://www.youtube.com/watch?v=hA4LDD9Mg1M) | 15:16 | P1 | Presets | PRACTICE | — |
 | 0ci9TDnr-OI | 2026-11-04 | NatLife Sounds | [M-Vave FM-1 \| Ambient & Dreams V2 Analog Vibes \| soundbank for FM synthesizers](https://www.youtube.com/watch?v=0ci9TDnr-OI) | 17:52 | P1 | Presets | PRACTICE | — |
 | YG_VAYJFlB8 | 2026-11-04 | NatLife Sounds | [M-VAVE FM-1 \| Official V16 Firmware: A Multitimbral Beast! (Stereo FX & New Presets)](https://www.youtube.com/watch?v=YG_VAYJFlB8) | 12:43 | P1 | Presets | PRACTICE | — |
 | Y44AG6m4tXI | 2026-11-04 | NatLife Sounds | [M-Vave FM-1 - Groove OS 1.3 Update \| Drum Beats in 5 Minutes](https://www.youtube.com/watch?v=Y44AG6m4tXI) | 5:42 | P1 | Tutorial | PRACTICE | — |
-| Au7Ttho1GS8 | 2026-11-04 | NatLife Sounds | [M-Vave FM-1 теперь мини-DAW? \| обзор новой Groove OS](https://www.youtube.com/watch?v=Au7Ttho1GS8) | 13:49 | P1 | Firmware/funciones | PRACTICE | — |
+| Au7Ttho1GS8 | 2026-11-04 | NatLife Sounds | [M-Vave FM-1: ¿ahora una mini-DAW? \| Análisis de la nueva Groove OS (título traducido del ruso)](https://www.youtube.com/watch?v=Au7Ttho1GS8) | 13:49 | P1 | Firmware/funciones | PRACTICE | — |
 | TCQH-Cp4v-k | 2026-11-04 | NatLife Sounds | [M-Vave FM-1 \| Now is Pocket DAW \| Groove OS review](https://www.youtube.com/watch?v=TCQH-Cp4v-k) | 24:11 | P1 | Firmware/funciones | PRACTICE | — |
 
 ### Candidatos adicionales de la búsqueda inicial (sin contar en los 101)
