@@ -1,0 +1,536 @@
+{
+  "bp": {
+    "H": {
+      "candidate_adds": 0,
+      "cost_s": 0.003025039000021934,
+      "input_pcm_sha": "ede7892e605d98cb185e73fe3736938c98ad17fbefb74bc6606a7bb74770b736",
+      "metrics": {
+        "complete": {
+          "after": [
+            22,
+            3,
+            10
+          ],
+          "before": [
+            22,
+            3,
+            10
+          ],
+          "f1_after": 0.7719298245614035,
+          "f1_before": 0.7719298245614035,
+          "gained": 0,
+          "lost": 0
+        },
+        "onset": {
+          "after": [
+            24,
+            1,
+            8
+          ],
+          "before": [
+            24,
+            1,
+            8
+          ],
+          "f1_after": 0.8421052631578947,
+          "f1_before": 0.8421052631578947,
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "notes_in_stock": 25,
+      "original_peaks_eligible": 44,
+      "primary_duration_rejects": 78,
+      "reachability": {
+        "missed_reference_scope": {
+          "peer_end_disagrees": 7,
+          "peer_same_event": 1
+        },
+        "missing_baseline_attacks": 8,
+        "missing_well_aligned_primary_rejects": 8,
+        "peer_diagnostics": {
+          "no_close_peer_attack": 31,
+          "one_peer": 1,
+          "peer_end_disagrees": 12
+        },
+        "strong_rejects": 44
+      },
+      "reason_counts": {
+        "incoherent_body": 1,
+        "no_unique_peer_same_event": 43
+      }
+    },
+    "T": {
+      "candidate_adds": 0,
+      "cost_s": 0.0012259500000482149,
+      "input_pcm_sha": "88c8af217ce45a42790430640f1d7822844cbd1de03830afd448158d53d80143",
+      "metrics": {
+        "complete": {
+          "after": [
+            42,
+            10,
+            10
+          ],
+          "before": [
+            42,
+            10,
+            10
+          ],
+          "f1_after": 0.8076923076923077,
+          "f1_before": 0.8076923076923077,
+          "gained": 0,
+          "lost": 0
+        },
+        "onset": {
+          "after": [
+            43,
+            9,
+            9
+          ],
+          "before": [
+            43,
+            9,
+            9
+          ],
+          "f1_after": 0.8269230769230769,
+          "f1_before": 0.8269230769230769,
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "notes_in_stock": 52,
+      "original_peaks_eligible": 51,
+      "primary_duration_rejects": 112,
+      "reachability": {
+        "missed_reference_scope": {
+          "peer_end_disagrees": 9
+        },
+        "missing_baseline_attacks": 9,
+        "missing_well_aligned_primary_rejects": 9,
+        "peer_diagnostics": {
+          "no_close_peer_attack": 37,
+          "peer_end_disagrees": 14
+        },
+        "strong_rejects": 51
+      },
+      "reason_counts": {
+        "no_unique_peer_same_event": 51
+      }
+    }
+  },
+  "confidence": null,
+  "controlled_pair_diagnostics": {
+    "CounterH": {
+      "continuous_rival_not_excluded": 14,
+      "not_independent_signatures": 1,
+      "too_few_resolved_lines": 4,
+      "unstable_source_signature": 1
+    },
+    "CounterT": {
+      "continuous_rival_not_excluded": 9,
+      "no_independent_closure_and_emergence": 2,
+      "not_independent_signatures": 1,
+      "too_few_resolved_lines": 8
+    },
+    "admittedH": 0,
+    "admittedT": 0,
+    "relative_pcm_delta_max": 1.0064336794535333,
+    "relative_pcm_delta_min": 0.9915598265639823
+  },
+  "det_stage_identities": {
+    "H": {
+      "delta": {
+        "gained": 0,
+        "lost": 12
+      },
+      "ends_after_correct_onset_stage": {
+        "grouped": {
+          "late": 19,
+          "within": 13
+        },
+        "raw": {
+          "late": 7,
+          "within": 25
+        },
+        "repair": {
+          "late": 19,
+          "within": 13
+        }
+      },
+      "metrics_by_stage": {
+        "grouped": {
+          "complete": [
+            13,
+            19,
+            19
+          ],
+          "onset": [
+            32,
+            0,
+            0
+          ]
+        },
+        "raw": {
+          "complete": [
+            25,
+            7,
+            7
+          ],
+          "onset": [
+            32,
+            0,
+            0
+          ]
+        },
+        "repair": {
+          "complete": [
+            13,
+            19,
+            19
+          ],
+          "onset": [
+            32,
+            0,
+            0
+          ]
+        }
+      },
+      "where_lost": {
+        "already_late_in_RAW": 7,
+        "lost_after_RAW": 12
+      }
+    },
+    "T": {
+      "delta": {
+        "gained": 0,
+        "lost": 11
+      },
+      "ends_after_correct_onset_stage": {
+        "grouped": {
+          "late": 20,
+          "within": 32
+        },
+        "raw": {
+          "late": 9,
+          "within": 43
+        },
+        "repair": {
+          "late": 20,
+          "within": 32
+        }
+      },
+      "metrics_by_stage": {
+        "grouped": {
+          "complete": [
+            32,
+            20,
+            20
+          ],
+          "onset": [
+            52,
+            0,
+            0
+          ]
+        },
+        "raw": {
+          "complete": [
+            43,
+            9,
+            9
+          ],
+          "onset": [
+            52,
+            0,
+            0
+          ]
+        },
+        "repair": {
+          "complete": [
+            32,
+            20,
+            20
+          ],
+          "onset": [
+            52,
+            0,
+            0
+          ]
+        }
+      },
+      "where_lost": {
+        "already_late_in_RAW": 9,
+        "lost_after_RAW": 11
+      }
+    }
+  },
+  "frozen_and_result_hashes": {
+    "analytic-result.json": "a999d174aeeacc6aa17d385e65c6281e6c1b232b29b0a90d6d4a76fb9b2b3fc5",
+    "atom115.py": "bfbf8e0eea47e0a5dc00fde2dbc1426b8abddbbcf82e096f4ff5ec3f2fdddc55",
+    "bp-H.json": "dd644d3caf0442076764722dd1c1bfdd22e4f96926f633bcb118e0636eab0f50",
+    "bp-T.json": "50aea3c58eab40f4cd8018df459cd3ac122b47f4696b2207bf1e9a0426cad7d9",
+    "bp-plan.json": "2e6441994a63b9ce8a165d41c0b4f032ff4a1bd3da8ee8867d77cd9ecbe8298d",
+    "bp-reach-T-H.json": "b2c9f5cced9cbc1da741a728b1d7caefe5acdcaa71124410985040d1ca46e5e8",
+    "bp_reachability116.py": "b941e5083147097874f216438a771e9f9f5e8e6f111df78d4b1c7c0292899ffd",
+    "bp_short116.py": "75db9d8e839e1a922cd494c9e41b3787c3f591a48275bde786fa6ebe5d56aaa7",
+    "commands.json": "8a37b2b1a8ab0f5b0d08b247b40f9ad64751276aae9a864c9c16858c4f3e4d05",
+    "controls115.py": "d070426c56c3d1d81e4a9e933d5c39daeec6edfcef52a1b9730743d2598c2d72",
+    "evaluate115.py": "bccc552e138e0b755d2cbe18953f1dac4a11f3999e9c0b296d4e947fb1332f2f",
+    "first-stimulus-response.json": "d9c3ff72bafa8e1d6710ee9d42d433a16645e343fa5874aa41681f8164508e7d",
+    "identity-T-H.json": "5c682e28a762e9f659f8542c2c25648dc89e242005e29f42a8a1f8a4e6220138",
+    "identity_breakdown.py": "6fdbe2bd12669b619200bbd6b84e149db4155a6e930249fb49ae51cc54fddddd",
+    "observe115.py": "e01c9fe5a274d4e892ca0bdcade0857581de8bbc64c9f097fd634e8c73587e65",
+    "render-replay.json": "b59c6e76ee2f74798ccc745fe591708e7b0db58136bd430e88d99d9e8f4a674a",
+    "reserve.json": "f0fb5c8912d86999ba8c1ad5bb2044780e77a637a5ad9e8d73f2d597bbc6141a",
+    "saber-injected-result.json": "43279079794189d996bd0271960d688f00e15668cb68abf81e04cc38c5d565d4",
+    "score-H.json": "6e5af42bf8b340038772093f4f78bf0e5193f5d988eb918cc0ec5f406506931c",
+    "score-T.json": "a5bd170773f3bcbe74659f628879b3903a4b350cb9c95f2d206e8f977c26ea4f",
+    "score-neon.json": "91409629a155fba92f7fbb9df19579359e1cf0566b9678f306142f09d164877e",
+    "test-plan.json": "666848348be2d1a5a2bbe491bb84bc12c81da81adf805c98fb66b6ca5a9d2f0b"
+  },
+  "id": "ATOMIC-DUAL-SIGNATURE-115",
+  "linked_experiment": "BP-SHORT-NUCLEUS-116",
+  "natural": {
+    "H": {
+      "atomic_proposals": 0,
+      "branches": {},
+      "checked_pairs": 0,
+      "dettato_resources": {
+        "rss_MiB": 1697.37890625,
+        "torch": "2.7.1+cpu",
+        "wall_s": 84.99573875299996
+      },
+      "metrics": {
+        "complete": {
+          "after": [
+            13,
+            19,
+            19
+          ],
+          "before": [
+            13,
+            19,
+            19
+          ],
+          "f1_after": 0.40625,
+          "f1_before": 0.40625,
+          "gained": 0,
+          "lost": 0
+        },
+        "onset": {
+          "after": [
+            32,
+            0,
+            0
+          ],
+          "before": [
+            32,
+            0,
+            0
+          ],
+          "f1_after": 1.0,
+          "f1_before": 1.0,
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "retune_ratio": 1.0,
+      "runtime_s": 4.820099991320603e-05,
+      "stage_counts": {
+        "grouped": 32,
+        "raw": 32,
+        "repair": 32
+      },
+      "trace_sha": "72756afa0d05fa998c231bd4c1d1c4fc9393d5d608045c9e12b0edc62bd991b8"
+    },
+    "T": {
+      "atomic_proposals": 0,
+      "branches": {},
+      "checked_pairs": 0,
+      "dettato_resources": {
+        "rss_MiB": 1579.19140625,
+        "torch": "2.7.1+cpu",
+        "wall_s": 82.80691404699996
+      },
+      "metrics": {
+        "complete": {
+          "after": [
+            32,
+            20,
+            20
+          ],
+          "before": [
+            32,
+            20,
+            20
+          ],
+          "f1_after": 0.6153846153846154,
+          "f1_before": 0.6153846153846154,
+          "gained": 0,
+          "lost": 0
+        },
+        "onset": {
+          "after": [
+            52,
+            0,
+            0
+          ],
+          "before": [
+            52,
+            0,
+            0
+          ],
+          "f1_after": 1.0,
+          "f1_before": 1.0,
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "retune_ratio": 1.0,
+      "runtime_s": 6.263199998102209e-05,
+      "stage_counts": {
+        "grouped": 52,
+        "raw": 52,
+        "repair": 52
+      },
+      "trace_sha": "4ff056e49511da323ffdcc89cdd08c908b2ae3753f7df452f07e1bde8bd5e4d2"
+    },
+    "neon": {
+      "atomic_proposals": 0,
+      "branches": {
+        "too_few_resolved_lines": 1,
+        "too_few_unshared_lines": 1,
+        "tuning_edge": 4
+      },
+      "checked_pairs": 6,
+      "metrics": {
+        "complete": {
+          "after": [
+            104,
+            11,
+            19
+          ],
+          "before": [
+            104,
+            11,
+            19
+          ],
+          "f1_after": 0.8739495798319328,
+          "f1_before": 0.8739495798319328,
+          "gained": 0,
+          "lost": 0
+        },
+        "onset": {
+          "after": [
+            115,
+            0,
+            8
+          ],
+          "before": [
+            115,
+            0,
+            8
+          ],
+          "f1_after": 0.9663865546218487,
+          "f1_before": 0.9663865546218487,
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "runtime_s": 0.005325974000015776,
+      "trace_sha": "23b400c90ff9ff1ea0aa82795e7859876a570ed4420a5b601f4c7903e495f58b"
+    }
+  },
+  "phase": 14,
+  "reserve": {
+    "author": "Saber",
+    "first_measured_differential": {
+      "closest_difference_from_command_ms": -4.126984126983757,
+      "first_changed_command_s": 3.214285714285714,
+      "first_pcm_delta_frame": 141568,
+      "first_pcm_delta_s": 3.21015873015873,
+      "prefix_equal": true
+    },
+    "frames": {
+      "H": 679140,
+      "T": 679140
+    },
+    "license_inventory": "BSD (version not specified)",
+    "paired_serialized_change_count": 20,
+    "pcm": {
+      "H": "a7eaaf1ab8fa05c3484319e2db587d0edccded54aabc89acbefd03f2a5135f6e",
+      "T": "847419f899cc6b6825369d3c8b97f68042e2c998be3eb79e70e7becf3c22f6c6"
+    },
+    "rate": 44100,
+    "render_rerun": {
+      "H": {
+        "first": "a7eaaf1ab8fa05c3484319e2db587d0edccded54aabc89acbefd03f2a5135f6e",
+        "n_frames": 679140,
+        "nrms": 0.0,
+        "same_pcm": true,
+        "second": "a7eaaf1ab8fa05c3484319e2db587d0edccded54aabc89acbefd03f2a5135f6e"
+      },
+      "T": {
+        "first": "847419f899cc6b6825369d3c8b97f68042e2c998be3eb79e70e7becf3c22f6c6",
+        "n_frames": 679140,
+        "nrms": 0.0,
+        "same_pcm": true,
+        "second": "847419f899cc6b6825369d3c8b97f68042e2c998be3eb79e70e7becf3c22f6c6"
+      }
+    },
+    "short_scope": "isolated source track 24 TripleOscillator; bypass external and track FX in both cases; only same-pitch contiguous commands differ between original and merged; no hardware fidelity claim.",
+    "source_revision": "94363be152f526edba4e884264d891f1361cf54b",
+    "source_sha": "35bf1c2f35222826dac314ba92f9f9bd84e11d0464c43fb4f45f3d56c27986f6",
+    "wav": {
+      "H": "f4e958446bfdf01a0ceabfe259f10d3f9b4fa0c92b93bafc2fab73a300935239",
+      "T": "d2e811a9f86d91129a2f0f7b195af8ae98053003c52f1e43d670b5d7c5826499"
+    }
+  },
+  "selection": "BLOCKED_FOR_SELECTION",
+  "status": "FAIL",
+  "synthetic": {
+    "development_analytic": {
+      "keep_stock": {
+        "candidate": 0,
+        "n": 15
+      },
+      "latent_ambiguous": {
+        "candidate": 0,
+        "n": 3
+      },
+      "other_voice": {
+        "candidate": 0,
+        "n": 3
+      },
+      "true_pair": {
+        "candidate": 0,
+        "n": 3
+      },
+      "unsupported": {
+        "candidate": 0,
+        "n": 3
+      }
+    },
+    "reserve_analytic_variants": {
+      "keep_stock": {
+        "candidate": 1,
+        "n": 25
+      },
+      "latent_ambiguous": {
+        "candidate": 1,
+        "n": 5
+      },
+      "other_voice": {
+        "candidate": 0,
+        "n": 5
+      },
+      "true_pair": {
+        "candidate": 1,
+        "n": 5
+      },
+      "unsupported": {
+        "candidate": 0,
+        "n": 5
+      }
+    }
+  }
+}
