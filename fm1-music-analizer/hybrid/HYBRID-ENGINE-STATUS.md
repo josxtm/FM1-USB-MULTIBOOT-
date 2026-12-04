@@ -71,3 +71,7 @@ PASS synthetic numerical transfer: all 14 whole-note hashes (448,000 samples), p
 ### 2026-12-04 UTC — Phase 11 CSV completion gate
 
 PASS: optional classifier distinguishes successful empty output from error/incomplete/partial output using explicit completion and event count; 58 lightweight tests. BLOCKED: automatic use with the private master until ChatGPT supplies a trustworthy completion signal and validates integration. Onset-owner default activation remains FAIL after EGSet12 lost previously correct reattacks; no threshold or Melodia change authorized. Next: review PHASE-COH-RELEASE-79 and remaining regression vectors.
+
+### 2026-12-04 UTC — Phase 11 release proposals
+
+PASS: optional PHASE-COH-RELEASE-79 proponent reproduces all five transferred synthetic controls, explicitly abstains without source corroboration and does not alter events. 59 lightweight tests. Independent guitar/electronic replay and production activation BLOCKED. EGSet12 onset-owner identity losses remain a rejected regression; SHORT-SPLIT-82 and stereo-tap reanalysis remain disabled. Resume with frozen authorized source/reference transfer and per-identity regression harness, not threshold tuning on reserve.

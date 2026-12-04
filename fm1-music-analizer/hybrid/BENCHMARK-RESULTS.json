@@ -471,5 +471,19 @@
     "samples": 448000,
     "acceptance": "all published SHA-256 exact",
     "independent_acoustic_validation": "BLOCKED"
+  },
+  "phase11_release": {
+    "date_utc": "2026-12-04",
+    "status": "PASS_SYNTHETIC_PROPOSALS_ONLY",
+    "vectors": 5,
+    "positive_end_s": 0.85,
+    "independent_real_replay": "BLOCKED",
+    "automatic_activation": "BLOCKED"
+  },
+  "phase11_onset_egset": {
+    "status": "FAIL_ACTIVATION",
+    "source": "Dot independent result, not reproduced locally",
+    "recovered_attacks": 8,
+    "previously_correct_attacks_lost": 4
   }
 }

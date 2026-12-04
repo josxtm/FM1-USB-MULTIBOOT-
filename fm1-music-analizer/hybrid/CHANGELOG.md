@@ -65,3 +65,5 @@
 - Add opt-in FMP2/FVS1 whole-note synthetic rendering with authenticated-association gates and exact base fallback; verify 14 published PCM hashes.
 
 - Add fail-closed WAV-to-CSV outcome classifier requiring an independent completion record and event count.
+
+- Add opt-in PHASE-COH-RELEASE-79 proposal diagnostics and five transferred synthetic controls; source corroboration is required and stock events are untouched.

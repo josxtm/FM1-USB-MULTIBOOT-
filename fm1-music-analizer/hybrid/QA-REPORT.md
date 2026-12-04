@@ -113,3 +113,9 @@ PASS numerical synthetic: 14 published whole-note PCM hashes, 448,000 samples; a
 ### 2026-12-04 UTC — WAV→CSV completion classification
 
 PASS synthetic QA: classifier distinguishes process not exited/incomplete, nonzero exit including header-only CSV, explicit export failure, missing/empty/unterminated/malformed/partial files, and valid empty versus notes. Validity requires a successful exit plus an independently authoritative completion marker and event count; a header alone or a zero exit alone cannot establish success. 58 lightweight tests PASS. This is an opt-in interface, not an integration into the private master or a reproduction of Dot's RC1 results; external CLI completion evidence still must be wired and independently validated.
+
+### 2026-12-04 UTC — PHASE-COH-RELEASE-79
+
+PASS synthetic contract: five published vectors (one 0.85000 s proposal; sustained, shared-harmonic competing event, out-of-WAV event and gradual fade abstain), plus no corroborated source abstention. Notes remain unchanged. 59 lightweight tests PASS. BLOCKED: independently replaying Dot's held-out guitar and electronic results requires their frozen input audio/references; default integration remains disabled. Prior result of approximately 0.2% coverage is Dot's limited external finding, not measured here. No claim of Note Off, acoustic end, broad generalization or identity-preserving improvement on an independent bank.
+
+Additional real integration check: Basic Pitch ONNX processed the Groove development WAV with the audio-support gate, five musical events and zero quarantined events; not a new musical accuracy benchmark.

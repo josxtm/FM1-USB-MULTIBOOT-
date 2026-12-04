@@ -33,3 +33,7 @@ FMP2-GRID-ORDER-68 now matches eight synthetic PCM hashes on the hybrid branch. 
 ## Phase 11 — mathematical whole-note FVS1
 
 FMP2-FVS1-WHOLE-PCM-69 now reproduces 14 synthetic reference hashes; this supersedes the earlier missing-contract statement. Voice/chain validity requires independent evidence, and release extrapolation and private-master integration are not approved. Onset correction remains disabled after EGSet12 reattack losses.
+
+## Phase 11 — audio support, completion, release diagnostics
+
+The hybrid pipeline quarantines invalid raw timings; the optional WAV→CSV classifier requires an independent completion signal. PHASE-COH-RELEASE-79 is only a synthetic-tested proposal generator, not an approved automatic correction. BP-ONSET-OWNER failed the EGSet12 reattack preservation gate and stays disabled. None of these changes is integrated into the private master; ChatGPT retains responsibility for any private integration and regression.

@@ -10,7 +10,7 @@ def export_midi(events, audio_duration=None):
         if audio_duration is not None:
             if e.onset < 0 or e.onset >= audio_duration or end <= e.onset or end > audio_duration:
                 raise ValueError('MIDI event outside audio support')
-            tick=midi.time_to_tick(end)
+            tick=int(midi.time_to_tick(end))
             if midi.tick_to_time(tick)>audio_duration:
                 end=midi.tick_to_time(tick-1)
                 if end<=e.onset: raise ValueError('MIDI resolution cannot represent event within audio support')
