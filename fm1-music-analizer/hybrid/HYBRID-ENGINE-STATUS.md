@@ -117,3 +117,7 @@ PASS: actual Basic Pitch model-input PCM fingerprint recorded, Neon SoXR 144 and
 ### 2026-12-04 UTC — Phase 13 Dettato stage observer
 
 PASS: opt-in, source-hash-pinned observer and exact stock comparison on Neon (123/123 outputs including drums, exact values/order), plus Dot's synthetic veto/insertion/group controls. RAW→REPAIR loses 4 onset identities and 11 full identities, gains 2 full; REPAIR→GROUPED loses/gains none. 6 score discards, 0 window vetoes, 0 accepted insertions and 0 grouped dedups in this run; actual decisions remain unchanged. Internal stages are not independent models or calibrated confidence. 77 lightweight tests; heavy observer test PASS. Continue independent producer validation and proposal evaluation; no global RAW replacement, score/threshold changes or selection.
+
+### 2026-12-04 UTC — Phase 13 proposal review contract
+
+PASS synthetic: isolated proposal records with provenance linkage, physical support and conflict abstention; baseline stays unchanged and automatic application remains disabled. No recovery rule, confidence or independent accuracy gain is asserted. 79 lightweight tests PASS. Future handoffs need source verification, per-identity regression and independent reserve before any approval.

@@ -1,0 +1,18 @@
+import copy,sys,unittest
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from hybrid import Event
+from proposal_review import prepare_review
+class ProposalReviewTests(unittest.TestCase):
+ def setUp(self):
+  self.event=Event(60,.1,.9,'test').export();self.baseline=[{'id':'group:0','event':self.event}];self.kw={'wav_sha256':'a'*64,'trace_sha256':'b'*64,'frames':16000,'sample_rate':16000};self.evidence={'wav_sha256':'a'*64,'trace_sha256':'b'*64,'method':'independent acoustic evidence'}
+ def test_no_mutation_and_conflict_abstention(self):
+  candidate={**self.event,'end':.8,'duration':.7};p={'id':'p1','action':'restore_end','targets':['group:0'],'source_stage':'RAW','evidence':self.evidence,'candidate_events':[candidate]};original=copy.deepcopy(self.baseline)
+  result=prepare_review(self.baseline,[p,{**p,'id':'p2'}],**self.kw)
+  self.assertEqual(self.baseline,original);self.assertEqual(result['baseline'],original);self.assertEqual([x['status'] for x in result['proposals']],['abstained_conflict']*2);self.assertFalse(result['proposals'][0]['automatic_application'])
+ def test_invalid_provenance_fields_and_missing_identity(self):
+  p={'id':'p1','action':'restore_end','targets':['group:0'],'source_stage':'RAW','evidence':self.evidence,'candidate_events':[{**self.event,'onset':.2,'duration':.7}]}
+  with self.assertRaises(ValueError):prepare_review(self.baseline,[p],**self.kw)
+  with self.assertRaises(ValueError):prepare_review(self.baseline,[{**p,'evidence':{}}],**self.kw)
+  split={**p,'action':'reject_merge','candidate_events':[{**self.event,'onset':.2,'duration':.7},{**self.event,'onset':.3,'duration':.6}]}
+  with self.assertRaises(ValueError):prepare_review(self.baseline,[split],**self.kw)

@@ -91,3 +91,5 @@
 - Capture the actual Basic Pitch model-input PCM and preprocessing provenance; add explicit offline polyphase diagnostic and reproduce Neon 144/146 discrepancy without changing defaults.
 
 - Add an isolated Dettato RAW/REPAIR/GROUPED observer with source pins, exact stock comparison and verified stage identity links; reproduce the Neon stage loss/recovery matrix.
+
+- Add a diagnostic-only review contract for separately recorded recovery, end restoration and split proposals with provenance and conflict abstention; never modify baseline automatically.
