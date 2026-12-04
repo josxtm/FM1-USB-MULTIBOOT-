@@ -1,0 +1,664 @@
+{
+  "analytic_cases": {
+    "development_analytic": {
+      "abstain": {
+        "candidate": 3,
+        "n": 3
+      },
+      "joint_not_standalone": {
+        "candidate": 0,
+        "n": 3
+      },
+      "raw": {
+        "candidate": 7,
+        "n": 9
+      },
+      "repair": {
+        "candidate": 3,
+        "n": 12
+      },
+      "unobservable": {
+        "candidate": 3,
+        "n": 3
+      }
+    },
+    "reserved_analytic_fm": {
+      "abstain": {
+        "candidate": 3,
+        "n": 3
+      },
+      "joint_not_standalone": {
+        "candidate": 0,
+        "n": 3
+      },
+      "raw": {
+        "candidate": 6,
+        "n": 9
+      },
+      "repair": {
+        "candidate": 3,
+        "n": 12
+      },
+      "unobservable": {
+        "candidate": 3,
+        "n": 3
+      }
+    }
+  },
+  "analytic_causal_control_by_kind": {
+    "AM": {
+      "moves": 0,
+      "n": 6
+    },
+    "adjacent_same_pitch": {
+      "moves": 0,
+      "n": 6
+    },
+    "both_out_of_scope_pitch_collision": {
+      "moves": 6,
+      "n": 6
+    },
+    "filtered_echo_real_release": {
+      "moves": 2,
+      "n": 6
+    },
+    "gain_dip_return": {
+      "moves": 6,
+      "n": 6
+    },
+    "harmonic_filter": {
+      "moves": 0,
+      "n": 6
+    },
+    "indistinguishable_sustained_gain": {
+      "moves": 6,
+      "n": 6
+    },
+    "percussion_overlay": {
+      "moves": 5,
+      "n": 6
+    },
+    "raw_release": {
+      "moves": 6,
+      "n": 6
+    },
+    "repair_release": {
+      "moves": 0,
+      "n": 6
+    }
+  },
+  "baseline_all_early_raw_counterfactual": {
+    "C": {
+      "edited": 1,
+      "scopes": {
+        "dispatched_at_command_times": {
+          "base_complete": [
+            7,
+            1,
+            2
+          ],
+          "control_complete": [
+            7,
+            1,
+            2
+          ],
+          "gained": 0,
+          "lost": 0
+        },
+        "tuning_family_at_command_times": {
+          "base_complete": [
+            7,
+            1,
+            2
+          ],
+          "control_complete": [
+            7,
+            1,
+            2
+          ],
+          "gained": 0,
+          "lost": 0
+        }
+      }
+    },
+    "E": {
+      "edited": 20,
+      "scopes": {
+        "dispatched_at_command_times": {
+          "base_complete": [
+            0,
+            32,
+            32
+          ],
+          "control_complete": [
+            0,
+            32,
+            32
+          ],
+          "gained": 0,
+          "lost": 0
+        },
+        "tuning_family_at_command_times": {
+          "base_complete": [
+            32,
+            0,
+            0
+          ],
+          "control_complete": [
+            32,
+            0,
+            0
+          ],
+          "gained": 0,
+          "lost": 0
+        }
+      }
+    },
+    "L": {
+      "edited": 18,
+      "scopes": {
+        "dispatched_at_command_times": {
+          "base_complete": [
+            0,
+            32,
+            32
+          ],
+          "control_complete": [
+            0,
+            32,
+            32
+          ],
+          "gained": 0,
+          "lost": 0
+        },
+        "tuning_family_at_command_times": {
+          "base_complete": [
+            32,
+            0,
+            0
+          ],
+          "control_complete": [
+            32,
+            0,
+            0
+          ],
+          "gained": 0,
+          "lost": 0
+        }
+      }
+    },
+    "neon": {
+      "edited": 68,
+      "scopes": {
+        "tonal_command": {
+          "base_complete": [
+            104,
+            11,
+            19
+          ],
+          "control_complete": [
+            109,
+            6,
+            14
+          ],
+          "gained": 7,
+          "lost": 2
+        }
+      }
+    }
+  },
+  "confidence": null,
+  "echo_tests": {
+    "analytic": {
+      "bandpass_out_of_basis": 0,
+      "continuously_modulated": 6,
+      "different_earlier_pitch": 0,
+      "different_timbre_reattack": 0,
+      "different_velocity_retriggers_timbre": 4,
+      "direct": 6,
+      "filtered": 6,
+      "filtered_feedback": 6,
+      "filtered_swapped": 6,
+      "identical_reattack_ambiguous": 6
+    },
+    "analytic_per_arm": 6,
+    "id": "FILTERED-COPY-LTI-113",
+    "native_held_in_same_experiment": {
+      "E": {
+        "checked": 32,
+        "copy_like": 0,
+        "copy_like_with_command_onset": 0,
+        "copy_like_without_matching_dry_command": 0,
+        "no_positional_dry_link": 0
+      },
+      "L": {
+        "checked": 32,
+        "copy_like": 0,
+        "copy_like_with_command_onset": 0,
+        "copy_like_without_matching_dry_command": 0,
+        "no_positional_dry_link": 0
+      }
+    },
+    "status": "FAIL"
+  },
+  "frozen_and_result_hashes": {
+    "analytic-result.json": "c6d8a63668963b823e5a38a6e228bc4280b07dae588a0af842f18c5083ac257b",
+    "blanket-neon-L-C-E.json": "b3199aa82ac1c5e85fe23a28ce9a9d0572776430e2df2f08c276434c0d1b3855",
+    "blanket_control.py": "15687dfcca411476b6299be44bd5e71e7586237d94d0429aa20d95797a2fbf71",
+    "commands.json": "d2fe7b48df16d23bb70733d31558edff894d6462d5945263d220bb37f4003993",
+    "controls112.py": "c9ae92ab2e275c4e3913a997dba5d2e71b5af5a9b6c380294a1b883ec0a89233",
+    "evaluate112.py": "236ec7d378031ef310168341ef812af6ad49ad145ea94cca8d06c1ebf9476c29",
+    "gate112.py": "c23d8cce4a7647da5ad6d30e45f1d4507e4150a9d9eabae2b75701404a00d042",
+    "lti-native-result.json": "70376d81ff79eba7a9eb5527bb3104f93ac014117fe1aee5f8df586ee6bb024a",
+    "lti-plan.json": "769497e3d31f2bd3db0577fb5ccb6acfed28a9484cb3ffbf2a2eadbb4a36a220",
+    "lti-result.json": "367d033a3c53d5217d9c975f54d2a8a447f0a1259b83d3a1c55d1cfe655e068b",
+    "lti113.py": "3e0807f4b73005197cb37969a6e2c4e2f89c8a369b5240c73e2498e3538ba709",
+    "lti_controls113.py": "92a6526e890f09eba9348778852eb75a5f136ba2510db10307d41617dc2aa567",
+    "lti_native113.py": "3afa63474cbd1db21721019bad35ca59fabc1d93b6f1f20e3825b935f6162f21",
+    "observe112.py": "e01c9fe5a274d4e892ca0bdcade0857581de8bbc64c9f097fd634e8c73587e65",
+    "reserve.json": "2c99490b444d4df265ad3c80428adec3df7fab8ca640372d1eb8c064911461cf",
+    "score-C.json": "3a592b657ef3daad528d6b49c812bd6f1896a15a4deac2bc35d7fca340bba0a3",
+    "score-E.json": "7efe4b61490adeea0f9a3314174beee6ccfd50b1b991f59e79671a2071d31e04",
+    "score-L.json": "297eb945f90ec9672486d7ff9393b4a5ca2720ed424e1794a22fc16fafa8b677",
+    "score-neon.json": "63d3249cfd8762e8c7f232e239c5782163b7fdb5e87689b36b00254d167a754d",
+    "test-plan.json": "83f53a9d10048f1b6ed97bfb46de55fa4b84d79733cb4f52b1a182e85dca5d2e"
+  },
+  "id": "RESTORE-RAW-END-COHERENT-112",
+  "phase": 14,
+  "reserve": {
+    "author": "Settel",
+    "echo": {
+      "delay_s": 0.237,
+      "gain": 0.53,
+      "lp_hz": 750,
+      "order": 2,
+      "swap_channels": true
+    },
+    "frames": {
+      "C": 469891,
+      "E": 357376,
+      "L": 357376
+    },
+    "licence": "Artistic-2.0",
+    "pcm": {
+      "C": "9879ac54e765171112913198bf179c4eb982ad86218005a2e726f26b4a1a93dc",
+      "E": "302059938e2800921ca39051c49615a91492200470690aa7296ff1f28dc9494c",
+      "L": "ac3a1fb66738cc88e1a19817f022e62db1695de7e1edf135206a0face32fe527"
+    },
+    "rate": 44100,
+    "render_appimage_sha": "6cdc45a0699b8cd85295c49bcac03fcce6f3d8ffd7da23d646d0cb4258869b76",
+    "repeat": {
+      "C": {
+        "first": "9879ac54e765171112913198bf179c4eb982ad86218005a2e726f26b4a1a93dc",
+        "n_frames": 469891,
+        "nrms": 0.0,
+        "same_pcm": true,
+        "second": "9879ac54e765171112913198bf179c4eb982ad86218005a2e726f26b4a1a93dc"
+      },
+      "L": {
+        "first": "ac3a1fb66738cc88e1a19817f022e62db1695de7e1edf135206a0face32fe527",
+        "n_frames": 357376,
+        "nrms": 0.0,
+        "same_pcm": true,
+        "second": "ac3a1fb66738cc88e1a19817f022e62db1695de7e1edf135206a0face32fe527"
+      }
+    },
+    "source_revision": "94363be152f526edba4e884264d891f1361cf54b",
+    "source_sha": "625aa7019b777c62f0b74060c66934a5f789343627e67d144d0ebc11ded8539b",
+    "wav": {
+      "C": "84aa30c73451b1f863a47148e3efba30265dd3ddc2b90f279ab6dff063fec22a",
+      "E": "629442bb3d64d9478ebaa6c17065e57bbaa472ab23821bf057509ee1695073b4",
+      "L": "d9ec8b855b390b9e3c99e776eda98c1a0cc41a1493015a692641b8b6cc9c5a0b"
+    }
+  },
+  "selection": "BLOCKED_FOR_SELECTION",
+  "status": "FAIL",
+  "tests": {
+    "C": {
+      "candidates_in_class": 0,
+      "counts": {
+        "outside_candidate_class": 8
+      },
+      "dettato_resources": {
+        "rss_MiB": 1665.7265625,
+        "torch": "2.7.1+cpu",
+        "wall_s": 70.83109138300006
+      },
+      "dettato_stage_counts": {
+        "grouped": 8,
+        "raw": 8,
+        "repair": 8
+      },
+      "new_ends": 0,
+      "retune_ratio": 1.0,
+      "scope": "tuning_family_at_command_times",
+      "scores": {
+        "dispatched_at_command_times": {
+          "complete": {
+            "after": [
+              7,
+              1,
+              2
+            ],
+            "before": [
+              7,
+              1,
+              2
+            ],
+            "f1_after": 0.8235294117647058,
+            "f1_before": 0.8235294117647058,
+            "gained": 0,
+            "lost": 0,
+            "precision_before": 0.875,
+            "sensitivity_before": 0.7777777777777778
+          },
+          "onset": {
+            "after": [
+              8,
+              0,
+              1
+            ],
+            "before": [
+              8,
+              0,
+              1
+            ],
+            "f1_after": 0.9411764705882353,
+            "f1_before": 0.9411764705882353,
+            "gained": 0,
+            "lost": 0,
+            "precision_before": 1.0,
+            "sensitivity_before": 0.8888888888888888
+          }
+        },
+        "tuning_family_at_command_times": {
+          "complete": {
+            "after": [
+              7,
+              1,
+              2
+            ],
+            "before": [
+              7,
+              1,
+              2
+            ],
+            "f1_after": 0.8235294117647058,
+            "f1_before": 0.8235294117647058,
+            "gained": 0,
+            "lost": 0,
+            "precision_before": 0.875,
+            "sensitivity_before": 0.7777777777777778
+          },
+          "onset": {
+            "after": [
+              8,
+              0,
+              1
+            ],
+            "before": [
+              8,
+              0,
+              1
+            ],
+            "f1_after": 0.9411764705882353,
+            "f1_before": 0.9411764705882353,
+            "gained": 0,
+            "lost": 0,
+            "precision_before": 1.0,
+            "sensitivity_before": 0.8888888888888888
+          }
+        }
+      },
+      "seconds": 5e-05
+    },
+    "E": {
+      "candidates_in_class": 0,
+      "counts": {
+        "outside_candidate_class": 32
+      },
+      "dettato_resources": {
+        "rss_MiB": 1684.609375,
+        "torch": "2.7.1+cpu",
+        "wall_s": 57.71532028199999
+      },
+      "dettato_stage_counts": {
+        "grouped": 32,
+        "raw": 34,
+        "repair": 32
+      },
+      "new_ends": 0,
+      "retune_ratio": 1.0,
+      "scope": "tuning_family_at_command_times",
+      "scores": {
+        "dispatched_at_command_times": {
+          "complete": {
+            "after": [
+              0,
+              32,
+              32
+            ],
+            "before": [
+              0,
+              32,
+              32
+            ],
+            "f1_after": 0.0,
+            "f1_before": 0.0,
+            "gained": 0,
+            "lost": 0,
+            "precision_before": 0.0,
+            "sensitivity_before": 0.0
+          },
+          "onset": {
+            "after": [
+              0,
+              32,
+              32
+            ],
+            "before": [
+              0,
+              32,
+              32
+            ],
+            "f1_after": 0.0,
+            "f1_before": 0.0,
+            "gained": 0,
+            "lost": 0,
+            "precision_before": 0.0,
+            "sensitivity_before": 0.0
+          }
+        },
+        "tuning_family_at_command_times": {
+          "complete": {
+            "after": [
+              32,
+              0,
+              0
+            ],
+            "before": [
+              32,
+              0,
+              0
+            ],
+            "f1_after": 1.0,
+            "f1_before": 1.0,
+            "gained": 0,
+            "lost": 0,
+            "precision_before": 1.0,
+            "sensitivity_before": 1.0
+          },
+          "onset": {
+            "after": [
+              32,
+              0,
+              0
+            ],
+            "before": [
+              32,
+              0,
+              0
+            ],
+            "f1_after": 1.0,
+            "f1_before": 1.0,
+            "gained": 0,
+            "lost": 0,
+            "precision_before": 1.0,
+            "sensitivity_before": 1.0
+          }
+        }
+      },
+      "seconds": 7e-05
+    },
+    "L": {
+      "candidates_in_class": 0,
+      "counts": {
+        "outside_candidate_class": 32
+      },
+      "dettato_resources": {
+        "rss_MiB": 1500.125,
+        "torch": "2.7.1+cpu",
+        "wall_s": 59.502901719999954
+      },
+      "dettato_stage_counts": {
+        "grouped": 32,
+        "raw": 32,
+        "repair": 32
+      },
+      "new_ends": 0,
+      "retune_ratio": 1.0,
+      "scope": "tuning_family_at_command_times",
+      "scores": {
+        "dispatched_at_command_times": {
+          "complete": {
+            "after": [
+              0,
+              32,
+              32
+            ],
+            "before": [
+              0,
+              32,
+              32
+            ],
+            "f1_after": 0.0,
+            "f1_before": 0.0,
+            "gained": 0,
+            "lost": 0,
+            "precision_before": 0.0,
+            "sensitivity_before": 0.0
+          },
+          "onset": {
+            "after": [
+              0,
+              32,
+              32
+            ],
+            "before": [
+              0,
+              32,
+              32
+            ],
+            "f1_after": 0.0,
+            "f1_before": 0.0,
+            "gained": 0,
+            "lost": 0,
+            "precision_before": 0.0,
+            "sensitivity_before": 0.0
+          }
+        },
+        "tuning_family_at_command_times": {
+          "complete": {
+            "after": [
+              32,
+              0,
+              0
+            ],
+            "before": [
+              32,
+              0,
+              0
+            ],
+            "f1_after": 1.0,
+            "f1_before": 1.0,
+            "gained": 0,
+            "lost": 0,
+            "precision_before": 1.0,
+            "sensitivity_before": 1.0
+          },
+          "onset": {
+            "after": [
+              32,
+              0,
+              0
+            ],
+            "before": [
+              32,
+              0,
+              0
+            ],
+            "f1_after": 1.0,
+            "f1_before": 1.0,
+            "gained": 0,
+            "lost": 0,
+            "precision_before": 1.0,
+            "sensitivity_before": 1.0
+          }
+        }
+      },
+      "seconds": 7e-05
+    },
+    "neon": {
+      "candidates_in_class": 7,
+      "counts": {
+        "outside_candidate_class": 108,
+        "pending_same_pitch_joint_edit": 3,
+        "shared_or_insufficient_lines": 3,
+        "unresolved_tuning": 1
+      },
+      "new_ends": 0,
+      "scope": "tonal_command",
+      "scores": {
+        "tonal_command": {
+          "complete": {
+            "after": [
+              104,
+              11,
+              19
+            ],
+            "before": [
+              104,
+              11,
+              19
+            ],
+            "f1_after": 0.8739495798319328,
+            "f1_before": 0.8739495798319328,
+            "gained": 0,
+            "lost": 0,
+            "precision_before": 0.9043478260869565,
+            "sensitivity_before": 0.8455284552845529
+          },
+          "onset": {
+            "after": [
+              115,
+              0,
+              8
+            ],
+            "before": [
+              115,
+              0,
+              8
+            ],
+            "f1_after": 0.9663865546218487,
+            "f1_before": 0.9663865546218487,
+            "gained": 0,
+            "lost": 0,
+            "precision_before": 1.0,
+            "sensitivity_before": 0.9349593495934959
+          }
+        }
+      },
+      "seconds": 0.0023
+    }
+  }
+}
