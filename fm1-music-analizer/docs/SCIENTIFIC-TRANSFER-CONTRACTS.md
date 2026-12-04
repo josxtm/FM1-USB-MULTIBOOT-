@@ -327,3 +327,7 @@ Controles propios a 16 kHz, 2 s: `g(p,a,b)=(0,13*sin(2*pi*f*t)+0,06*sin(4*pi*f*t
 ## TEMPLATE-PATCH-TRANSFER-93: controles fuera del dominio
 
 [Datos, parámetros congelados y evaluación](TEMPLATE-PATCH-TRANSFER-93.md). FAIL al transferir ZEN-DRY-TEMPLATE-DURATION-92 a BitInvader con un diccionario propio y sus mismos criterios. PASS para abstenerse de MIDI Note Off en Kicker cuando dos gates físicamente indistinguibles dan el mismo residuo. No usar posición de referencia como entrada; el diagnóstico causal la utiliza solo para comprobar qué falla. Mantener el detector fuera de producción.
+
+### Diagnóstico — LMMS-ZYN-DISPATCH-94
+
+**PASS** para el banco fijado [Momo64](MOMO-DOUBLE-BASS-KICK-94.md). En esta versión y ruta, el instrumento recibe la clave de `masterKey`, sin sumar una octava por la UI. Vectores: base 57, maestro 0, XML 40 → despacho 40; XML 52 → despacho 52. Conservar la columna nominal y, por separado, las evidencias del espectro. Si plugin/preset/versión, enrutamiento, detune o afinación no son comprobables, abstenerse de certificar un F0 audible a partir del comando. El final de comando no se convierte en final acústico. **BLOCKED** para corrección de octavas, trasposición de outputs, corrección de duración o inferencia de confianza en audio arbitrario.
