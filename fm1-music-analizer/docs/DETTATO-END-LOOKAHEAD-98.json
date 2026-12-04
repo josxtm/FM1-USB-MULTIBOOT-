@@ -1,0 +1,383 @@
+{
+  "plan": "63819965c1e04608b50d949ef2c3ffd012f966dfb95682862eb85b3df2d24d06",
+  "script": "994c1c655b0e194094ba7971aa00c4fa228cd710ad093b32e29f61fc29a26293",
+  "cut96_sha": "f99299034de58102d351f59447460375bce3ef199fef285ef1a6893865a6f0a1",
+  "prefix_identity_controls": 80,
+  "summary": {
+    "dev": {
+      "old": {
+        "tp": 6,
+        "fp": 24,
+        "fn": 0,
+        "tn": 6
+      },
+      "new": {
+        "tp": 6,
+        "fp": 12,
+        "fn": 0,
+        "tn": 18
+      }
+    },
+    "held": {
+      "old": {
+        "tp": 26,
+        "fp": 104,
+        "fn": 8,
+        "tn": 66
+      },
+      "new": {
+        "tp": 26,
+        "fp": 52,
+        "fn": 8,
+        "tn": 118
+      }
+    }
+  },
+  "by_family": {
+    "FM": {
+      "old": {
+        "tp": 6,
+        "fp": 24,
+        "fn": 0,
+        "tn": 6
+      },
+      "new": {
+        "tp": 6,
+        "fp": 12,
+        "fn": 0,
+        "tn": 18
+      }
+    },
+    "electronic-render": {
+      "old": {
+        "tp": 2,
+        "fp": 8,
+        "fn": 0,
+        "tn": 2
+      },
+      "new": {
+        "tp": 2,
+        "fp": 4,
+        "fn": 0,
+        "tn": 6
+      }
+    },
+    "recorded-clarinet": {
+      "old": {
+        "tp": 8,
+        "fp": 32,
+        "fn": 4,
+        "tn": 28
+      },
+      "new": {
+        "tp": 8,
+        "fp": 16,
+        "fn": 4,
+        "tn": 44
+      }
+    },
+    "recorded-flute": {
+      "old": {
+        "tp": 6,
+        "fp": 24,
+        "fn": 4,
+        "tn": 26
+      },
+      "new": {
+        "tp": 6,
+        "fp": 12,
+        "fn": 4,
+        "tn": 38
+      }
+    },
+    "recorded-trumpet": {
+      "old": {
+        "tp": 10,
+        "fp": 40,
+        "fn": 0,
+        "tn": 10
+      },
+      "new": {
+        "tp": 10,
+        "fp": 20,
+        "fn": 0,
+        "tn": 30
+      }
+    }
+  },
+  "held_by_case": {
+    "abrupt": {
+      "old": {
+        "tp": 13,
+        "fp": 0,
+        "fn": 4,
+        "tn": 0
+      },
+      "new": {
+        "tp": 13,
+        "fp": 0,
+        "fn": 4,
+        "tn": 0
+      }
+    },
+    "dip_0.12_0.00": {
+      "old": {
+        "tp": 0,
+        "fp": 13,
+        "fn": 0,
+        "tn": 4
+      },
+      "new": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 17
+      }
+    },
+    "dip_0.12_0.02": {
+      "old": {
+        "tp": 0,
+        "fp": 13,
+        "fn": 0,
+        "tn": 4
+      },
+      "new": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 17
+      }
+    },
+    "dip_0.28_0.00": {
+      "old": {
+        "tp": 0,
+        "fp": 13,
+        "fn": 0,
+        "tn": 4
+      },
+      "new": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 17
+      }
+    },
+    "dip_0.28_0.02": {
+      "old": {
+        "tp": 0,
+        "fp": 13,
+        "fn": 0,
+        "tn": 4
+      },
+      "new": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 17
+      }
+    },
+    "dip_0.52_0.00": {
+      "old": {
+        "tp": 0,
+        "fp": 13,
+        "fn": 0,
+        "tn": 4
+      },
+      "new": {
+        "tp": 0,
+        "fp": 13,
+        "fn": 0,
+        "tn": 4
+      }
+    },
+    "dip_0.52_0.02": {
+      "old": {
+        "tp": 0,
+        "fp": 13,
+        "fn": 0,
+        "tn": 4
+      },
+      "new": {
+        "tp": 0,
+        "fp": 13,
+        "fn": 0,
+        "tn": 4
+      }
+    },
+    "dip_0.78_0.00": {
+      "old": {
+        "tp": 0,
+        "fp": 13,
+        "fn": 0,
+        "tn": 4
+      },
+      "new": {
+        "tp": 0,
+        "fp": 13,
+        "fn": 0,
+        "tn": 4
+      }
+    },
+    "dip_0.78_0.02": {
+      "old": {
+        "tp": 0,
+        "fp": 13,
+        "fn": 0,
+        "tn": 4
+      },
+      "new": {
+        "tp": 0,
+        "fp": 13,
+        "fn": 0,
+        "tn": 4
+      }
+    },
+    "echo": {
+      "old": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 17
+      },
+      "new": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 17
+      }
+    },
+    "new_other_pitch": {
+      "old": {
+        "tp": 13,
+        "fp": 0,
+        "fn": 4,
+        "tn": 0
+      },
+      "new": {
+        "tp": 13,
+        "fp": 0,
+        "fn": 4,
+        "tn": 0
+      }
+    },
+    "unmodified": {
+      "old": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 17
+      },
+      "new": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 17
+      }
+    }
+  },
+  "held_abstentions": {
+    "persistent_or_contaminated": 26,
+    "veto_harmonic_returns": 52,
+    "range": 48
+  },
+  "tap": {
+    "0.12": {
+      "cases": 17,
+      "local": 13,
+      "veto": 13,
+      "new_proposed": 0,
+      "other": 4
+    },
+    "0.28": {
+      "cases": 17,
+      "local": 13,
+      "veto": 13,
+      "new_proposed": 0,
+      "other": 4
+    },
+    "0.52": {
+      "cases": 17,
+      "local": 13,
+      "veto": 0,
+      "new_proposed": 13,
+      "other": 4
+    },
+    "0.78": {
+      "cases": 17,
+      "local": 13,
+      "veto": 0,
+      "new_proposed": 13,
+      "other": 4
+    }
+  },
+  "nonident": {
+    "rate_hz": 16000,
+    "intervals_samples": [
+      [
+        1600,
+        11520
+      ],
+      [
+        19840,
+        28000
+      ]
+    ],
+    "edge_fade_samples": 128,
+    "one_gate_and_dip_commands": 1,
+    "two_gates_commands": 2,
+    "scope": "only free-running oscillator, identical gain envelope, signed zeros canonicalized",
+    "vectors": [
+      {
+        "pitch": 33,
+        "sha256": "fdacd61cd888806fbce8cf9017094f48f3b70c17bfec53537f74bad1c19dac7d",
+        "frames": 30400,
+        "differing_samples": 0
+      },
+      {
+        "pitch": 53,
+        "sha256": "fbad9dd56ebc69a9a89b84f4e2f30659f4ca948d42763a2a630989d088c4cfa1",
+        "frames": 30400,
+        "differing_samples": 0
+      },
+      {
+        "pitch": 69,
+        "sha256": "602ce41efee7a399f5b88041117bf46502d355b711ae32359f830c04baf28376",
+        "frames": 30400,
+        "differing_samples": 0
+      },
+      {
+        "pitch": 76,
+        "sha256": "8b3688a15efccc80eeb2de93b95fef272dbdf20f8385d806f83ea3f8e1950130",
+        "frames": 30400,
+        "differing_samples": 0
+      }
+    ]
+  },
+  "id": "DETTATO-END-LOOKAHEAD-98",
+  "diagnostic_status": "PASS",
+  "correction_status": "FAIL",
+  "selection": "BLOCKED_FOR_SELECTION",
+  "confidence": null,
+  "primary_result_sha256": "c6e0a86b96a62dee50836fe35630e280fb64656bfd57b3fe55db888f698409dc",
+  "full_equivalence_vectors_sha256": "a87ca1d157a2c1b0b91dce1115a30a65dde09f41730cb4a4ae7ff1c10bb28927",
+  "live": {
+    "status": "SKIPPED_NO_ELIGIBLE_EDIT",
+    "scope": "Four actual stock runs and exact output replay, no naturally eligible extension",
+    "notesRaw": [
+      2,
+      3,
+      1,
+      2
+    ],
+    "notesRepair": [
+      2,
+      3,
+      1,
+      2
+    ],
+    "retainedTokens": 6,
+    "insertions": 2,
+    "eligible": 0,
+    "runSha256": "0c4eee0e0616a56bc49ae2d75b18ed6f260c548b19742aa727a5d161c9fcf50c"
+  }
+}
