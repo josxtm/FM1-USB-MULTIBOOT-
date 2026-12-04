@@ -1,0 +1,199 @@
+{
+  "acceptance": "Development gain without baseline identity loss; no accepted false interventions on distinguishable controls; abstain on ambiguous source identity; then predeclared new reference-aligned producer/chain reserve with actual positive opportunities and no loss/added FP. Previously seen Saber retained only as diagnostic, Neon development, Oestmann blind structural only.",
+  "confidence": null,
+  "contrast_is_reserve": false,
+  "controls_accepted": 0,
+  "controls_total": 30,
+  "gate_sha256": "25908a5425ca5af1384eb811e0e5b1552b2fb2bd6fc64df78f22736db7238c58",
+  "id": "RESTORE-RAW-END-SPATIAL-118",
+  "identical_stereo_pcm_contrast": {
+    "48": {
+      "same_output": [
+        "propose_original_raw_end",
+        {
+          "agree": 6,
+          "purity": 1.0,
+          "support": 6
+        }
+      ],
+      "sha_pcm_f32le": "c9523f4874e7a427445b9c8213ee84958b6375cb73e55403e7cf73368048cde5"
+    },
+    "56": {
+      "same_output": [
+        "propose_original_raw_end",
+        {
+          "agree": 6,
+          "purity": 1.0,
+          "support": 6
+        }
+      ],
+      "sha_pcm_f32le": "11ebdb1ea068f74cbff5279e49788919ed5c86279b455b8dea3cb51a42d1b484"
+    },
+    "63": {
+      "same_output": [
+        "propose_original_raw_end",
+        {
+          "agree": 6,
+          "purity": 1.0,
+          "support": 6
+        }
+      ],
+      "sha_pcm_f32le": "51813aea1076d0fcaaf7589dadf4e1e8abc843602a56a7ed7b8027dd8b57ac89"
+    }
+  },
+  "plan_sha256": "48266b3004ce6a2c4e9f8eda0c8ab97769805c062f6bf7f7684ed094ae5675bd",
+  "real": {
+    "A": {
+      "counts": {
+        "insufficient_resolved_partials": 2,
+        "outside_geometry": 119
+      },
+      "cpu_s": 0.01868780400000003,
+      "input_sha": "8d2ebf11f6749a94082f0620493c46b265130003174e40707e16b0149962327c",
+      "proposals": 0,
+      "scope": "blind, no reference read",
+      "stock": 121,
+      "trace_sha": "e650240ce85ea6e75e9dd7d44210001ce5da19307d3a1933fefccfad8f53b1a6"
+    },
+    "D": {
+      "counts": {
+        "outside_geometry": 57,
+        "unusable_lineage": 10
+      },
+      "cpu_s": 0.009872894000000021,
+      "input_sha": "7cba63d6d384b0f8d0084c89bae7895d9e36ebe0722dec7a0487d05ab4caf6b8",
+      "proposals": 0,
+      "scope": "blind, no reference read",
+      "stock": 67,
+      "trace_sha": "41b98edd43243db9921a48a1b501389f99717fb1c336fa0b03de8606814b3d00"
+    },
+    "H": {
+      "counts": {
+        "outside_geometry": 32
+      },
+      "cpu_s": 0.009486569999999972,
+      "input_sha": "f4e958446bfdf01a0ceabfe259f10d3f9b4fa0c92b93bafc2fab73a300935239",
+      "metrics": {
+        "complete": {
+          "identities_gained": 0,
+          "identities_lost": 0,
+          "stock": [
+            13,
+            19,
+            19
+          ],
+          "trial": [
+            13,
+            19,
+            19
+          ]
+        },
+        "onset": {
+          "identities_gained": 0,
+          "identities_lost": 0,
+          "stock": [
+            32,
+            0,
+            0
+          ],
+          "trial": [
+            32,
+            0,
+            0
+          ]
+        }
+      },
+      "proposals": 0,
+      "scope": "Saber old diagnostic",
+      "stock": 32,
+      "trace_sha": "72756afa0d05fa998c231bd4c1d1c4fc9393d5d608045c9e12b0edc62bd991b8"
+    },
+    "N": {
+      "counts": {
+        "outside_geometry": 113,
+        "unusable_lineage": 2
+      },
+      "cpu_s": 0.029653724999999964,
+      "input_sha": "4dfc27d04fa2556a7dec29ac2bd3fa635b3efa9b0bcaffcb1bd66cf4f3b40bf7",
+      "metrics": {
+        "complete": {
+          "identities_gained": 0,
+          "identities_lost": 0,
+          "stock": [
+            104,
+            11,
+            19
+          ],
+          "trial": [
+            104,
+            11,
+            19
+          ]
+        },
+        "onset": {
+          "identities_gained": 0,
+          "identities_lost": 0,
+          "stock": [
+            115,
+            0,
+            8
+          ],
+          "trial": [
+            115,
+            0,
+            8
+          ]
+        }
+      },
+      "proposals": 0,
+      "scope": "Neon development",
+      "stock": 115,
+      "trace_sha": "23b400c90ff9ff1ea0aa82795e7859876a570ed4420a5b601f4c7903e495f58b"
+    },
+    "T": {
+      "counts": {
+        "insufficient_resolved_partials": 2,
+        "outside_geometry": 50
+      },
+      "cpu_s": 0.015372774000000033,
+      "input_sha": "d2e811a9f86d91129a2f0f7b195af8ae98053003c52f1e43d670b5d7c5826499",
+      "metrics": {
+        "complete": {
+          "identities_gained": 0,
+          "identities_lost": 0,
+          "stock": [
+            32,
+            20,
+            20
+          ],
+          "trial": [
+            32,
+            20,
+            20
+          ]
+        },
+        "onset": {
+          "identities_gained": 0,
+          "identities_lost": 0,
+          "stock": [
+            52,
+            0,
+            0
+          ],
+          "trial": [
+            52,
+            0,
+            0
+          ]
+        }
+      },
+      "proposals": 0,
+      "scope": "Saber old diagnostic",
+      "stock": 52,
+      "trace_sha": "4ff056e49511da323ffdcc89cdd08c908b2ae3753f7df452f07e1bde8bd5e4d2"
+    }
+  },
+  "reference_status": "BLOCKED",
+  "selection": "BLOCKED_FOR_SELECTION",
+  "status": "FAIL"
+}
