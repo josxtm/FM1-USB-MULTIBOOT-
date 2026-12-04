@@ -427,3 +427,7 @@ Controles propios a 16 kHz, 2 s: `g(p,a,b)=(0,13*sin(2*pi*f*t)+0,06*sin(4*pi*f*t
 ## OPL2-PERIOD-ATTRIBUTION-123 / STEM-INTERVENTION-END-124
 
 [Altura](OPL2-PERIOD-ATTRIBUTION-123.md) · [Final con stem](STEM-INTERVENTION-END-124.md). Relacionar altura nominal del despachador, periodo acústico y tiempos de comando como campos distintos. El periodo 2f en 40 notas OPL2 quedó corroborado por dos ventanas y una ablación causal; no convalidar octavas globales ni inferir preset. Para diagnóstico de restauración con stem, exigir coincidencia PCM de la suma, trazabilidad unívoca, evidencia de parciales y abstención si la extensión coincide con otro evento de igual altura. La regla 124 actuó en 2/3 controles secos y 0/12 negativos, pero en 0 casos naturales; no portar al runtime ni reemplazar REPAIR.
+
+## OPL2-ATOMIC-COUNTERFACTUAL-126 / DRY-ZERO-BOUND-127
+
+[Vectores 126](OPL2-ATOMIC-COUNTERFACTUAL-126.md) · [regla/controles 127](DRY-ZERO-BOUND-127.md). A/E prueban que un reataque conservado no acredita el final del comando anterior. No elijas entre equivalentes PCM, ni certifiques un factorial a partir de un brazo no determinista. Para fuente aislada seca, una cota local basada en un tramo observado de silencio digital puede acompañar el resultado stock, sin certificar final de nota ni tocar el comando. Mantener el negativo V1 de alineación y validar V2 con nuevas cadenas antes de integrar; `confidence:null/BLOCKED_FOR_SELECTION`.
