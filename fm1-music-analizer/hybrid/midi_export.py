@@ -11,7 +11,7 @@ def export_midi(events, audio_duration=None):
     if audio_duration is not None:
         last_tick=int(midi.time_to_tick(audio_duration))
         if midi.tick_to_time(last_tick)>audio_duration:last_tick-=1
-    tracks={}; provenance=[]
+    tracks={}; provenance=[];candidates=[]
     for index,e in enumerate(events):
         end=e.note_off if e.note_off is not None and e.note_off > e.onset else e.end
         start_tick=int(midi.time_to_tick(e.onset));end_tick=int(midi.time_to_tick(end))
@@ -30,7 +30,27 @@ def export_midi(events, audio_duration=None):
         program=e.gm_program if e.gm_program is not None else 0
         key=(e.engine,e.track_id,drum,program,e.instrument)
         if key not in tracks:
+            if len(tracks)>=15:
+                item['midi_status']='abstained';item['midi_abstention_reason']='more than 15 playback groups; channel reuse ambiguous';continue
             tracks[key]=pretty_midi.Instrument(program=program,is_drum=drum,name=e.instrument or 'unknown instrument')
+        group_index=list(tracks).index(key)
+        channels=[n for n in range(16) if n!=9];channel=9 if drum else channels[group_index]
+        item['midi_channel']=channel;item['midi_group_index']=group_index
+        candidates.append((e,item,key,start_tick,end_tick,channel))
+    ambiguous=set();by_channel_pitch={}
+    for i,(e,_,_,start_tick,end_tick,channel) in enumerate(candidates):
+        by_channel_pitch.setdefault((channel,e.pitch),[]).append((start_tick,end_tick,i))
+    for entries in by_channel_pitch.values():
+        component=[];latest=-1
+        for start_tick,end_tick,i in sorted(entries):
+            if component and start_tick>=latest:
+                if len(component)>1:ambiguous.update(component)
+                component=[];latest=-1
+            component.append(i);latest=max(latest,end_tick)
+        if len(component)>1:ambiguous.update(component)
+    for i,(e,item,key,start_tick,end_tick,_) in enumerate(candidates):
+        if i in ambiguous:
+            item['midi_status']='abstained';item['midi_abstention_reason']='overlapping same-pitch notes on the same MIDI channel';continue
         velocity=e.velocity if e.velocity not in (None,0) else 100
         tracks[key].notes.append(pretty_midi.Note(velocity=velocity,pitch=e.pitch,start=midi.tick_to_time(start_tick),end=midi.tick_to_time(end_tick)))
     midi.instruments.extend(tracks.values())

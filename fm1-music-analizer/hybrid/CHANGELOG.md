@@ -95,3 +95,7 @@
 - Add a diagnostic-only review contract for separately recorded recovery, end restoration and split proposals with provenance and conflict abstention; never modify baseline automatically.
 
 - Add a scoped frozen-reference Tectonic evaluator and record local Basic Pitch, Dettato and abstaining hybrid results with rendering and partial-reference limitations.
+
+### 2026-12-04 UTC — Phase 14 MIDI overlap
+
+- Abstain per same-pitch/same-channel overlapping notes after quantization, retaining JSON/CSV and unrelated MIDI; cap playback groups before ambiguous channel reuse.

@@ -125,3 +125,7 @@ PASS synthetic: isolated proposal records with provenance linkage, physical supp
 ### 2026-12-04 UTC — Phase 13 Tectonic conditional comparison
 
 Local frozen LMMS Tectonic render and exact 190-command reference SHA; 174 selected before inference. Scoped onset/full TP/FP/FN: BP 143/19/31 and 104/58/70; Dettato 144/17/30 and 144/17/30; hybrid retains BP (0 proposals, 224 abstentions). Two Dettato events quarantined for out-of-WAV ends. This is partial tonal reference, not global FP precision; timing targets are commands, not audible ends. Local render logs contain expected empty-sample warnings and additional missing Carla/lsmod diagnostics; no Carla tags in project XML but environmental impact is not independently excluded. SoXR differs from Dot's polyphase BP run, so no direct algorithm-regression claim. Next: verify environmental warnings and independent identity evaluation with frozen producer/corpus; retain confidence null and selection disabled.
+
+### 2026-12-04 UTC — Phase 14 MIDI overlap guard
+
+PASS synthetic overlapping same-pitch/channel cases and 1,403 earlier boundary scenarios; affected notes abstain individually, healthy notes and JSON/CSV survive, genuine separate channels/contiguous reattacks pass. Playback uses up to 15 groups; later groups abstain to avoid channel reuse. 87 lightweight tests PASS. Next: Dettato stock/quarantine comparison, independent cross-file verification and realization manifests.

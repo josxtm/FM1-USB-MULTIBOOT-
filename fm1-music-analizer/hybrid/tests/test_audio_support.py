@@ -5,6 +5,19 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from pipeline import filter_audio_support,run
 
 class AudioSupportTests(unittest.TestCase):
+ def test_overlap_preserves_original_json_csv_and_other_midi(self):
+  import hashlib,pretty_midi
+  class Stub:
+   def __init__(self,*args):pass
+   def transcribe_raw(self,wav):return [{'pitch':68,'onset':.2,'end':.5,'engine':'stub'},{'pitch':68,'onset':.4,'end':.7,'engine':'stub'},{'pitch':60,'onset':.1,'end':.3,'engine':'stub'}]
+  with tempfile.TemporaryDirectory() as d:
+   d=Path(d);wav=d/'a.wav';model=d/'m.onnx';out=d/'out.zip';model.write_bytes(b'model')
+   with wave.open(str(wav),'wb') as w:w.setparams((1,2,16000,16000,'NONE','not compressed'));w.writeframes(bytes(32000))
+   with patch('pipeline.BasicPitchONNX',Stub):run(wav,model,hashlib.sha256(b'model').hexdigest(),out)
+   with zipfile.ZipFile(out) as z:
+    self.assertEqual(len(json.loads(z.read('events.json'))),3);self.assertEqual(len(list(csv.DictReader(io.StringIO(z.read('events.csv').decode())))),3)
+    self.assertEqual([x['midi_status'] for x in json.loads(z.read('midi-provenance.json'))],['abstained','abstained','exported'])
+    self.assertEqual([n.pitch for t in pretty_midi.PrettyMIDI(io.BytesIO(z.read('events.mid'))).instruments for n in t.notes],[60])
  def test_input_changed_during_inference_refuses_output(self):
   import hashlib
   class Stub:
@@ -44,7 +57,7 @@ class AudioSupportTests(unittest.TestCase):
   class Stub:
    def __init__(self,*args):pass
    def transcribe_raw(self,wav):
-    return [{'pitch':60,'onset':.5265,'end':v,'engine':'stub'} for v in (5.49,5.5,5.7392,6.005)]
+    return [{'pitch':60+i,'onset':.5265,'end':v,'engine':'stub'} for i,v in enumerate((5.49,5.5,5.7392,6.005))]
   with tempfile.TemporaryDirectory() as d:
    d=Path(d); wav=d/'a.wav';model=d/'m.onnx';out=d/'out.zip';model.write_bytes(b'model')
    with wave.open(str(wav),'wb') as w:w.setparams((1,2,16000,88000,'NONE','not compressed'));w.writeframes(bytes(176000))
