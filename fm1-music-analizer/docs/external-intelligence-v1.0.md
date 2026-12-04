@@ -1841,3 +1841,7 @@ Cotejo independiente sin tocar el maestro ni la rama de Codex. FMP2/FVS1: 448.00
 ### Corte 90: límite de duración en BuzzerBeater
 
 [Control KICKER-GATE-CAP-90](LMMS-KICKER-GATE-CAP-90.md): 24 comandos con duraciones de referencia diferentes y audio idéntico bajo una cadena conocida. No hay un único final de comando verificable a partir del audio en este alcance, aunque el reataque de control sí produce una diferencia de PCM. Mantener originales, evaluar por separado el soporte acústico y registrar la ambigüedad. No hay cambio de motor.
+
+### Corte 91: finales comprobados y colas de efecto
+
+[END-STEM-ORACLE-91](END-STEM-FIR-91.md): la contribución de nota debe validarse con tres renders verificables, no basta la diferencia de mezclas. En Zen, los taps conocidos añaden ~387–389 ms al soporte final. La inversión FIR conserva esa referencia seca únicamente en cadena certificada. No fusionar nunca los criterios de final de comando y soporte acústico en una sola cifra de precisión.
