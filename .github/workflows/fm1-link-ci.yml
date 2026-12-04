@@ -35,3 +35,20 @@ jobs:
       - run: python -m playwright install --with-deps chromium
       - run: python tests/browser_smoke.py
       - run: python tests/browser_recovery.py
+
+  network:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: fm1-link
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y nftables
+      - name: Validate and load firewall in disposable network namespace
+        run: |
+          sudo unshare --net sh -eu -c '
+            nft -c -f network/fm1-link.nft
+            nft -f network/fm1-link.nft
+            nft list table inet fm1_link_guard
+            nft delete table inet fm1_link_guard
+          '
