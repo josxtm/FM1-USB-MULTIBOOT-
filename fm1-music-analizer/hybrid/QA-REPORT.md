@@ -101,3 +101,7 @@ PASS: fetched Vibez GPL-3.0-or-later revision `1d2c708ffedfbe03256e1cc9003c57be4
 Linux x86-64: ONNX inference and local FMP2 tests PASS on this host. Raspberry Pi, Android and offline browser: SKIPPED (no tested target); hardware compatibility not asserted. End diagnostics report emitted frame and original activations only; acoustic end, MIDI Note Off and estimated end remain unknown, and the stage causing prolongation is not yet isolated.
 
 PASS: optional full-ledger output was exercised on the Groove development WAV (10 candidate diagnostics, 16 Melodia attempts, 1,525 Melodia writes; all five stock notes unchanged). This output is a diagnostic trace, not independently annotated onset or duration accuracy.
+
+### 2026-12-04 UTC — RAW-END-OUTSIDE-AUDIO-72
+
+PASS: physical WAV duration from frames/rate; events outside support, nonfinite or with nonpositive intervals abstain into `rejected-events.json`, retaining raw values and reason. Musical JSON/CSV/MIDI and consensus contain only accepted events; detected end is never silently clipped. MIDI quantization is constrained within the physical end. Dot's 5.5 s stub vectors, exact endpoint, invalid/nonfinite starts and ends, unknown Note Off and JSON/CSV/MIDI round trip PASS. 55 lightweight tests PASS. This is a technical support gate, not evidence of an acoustic end; rejected events are not corrected. Standalone callers bypassing the pipeline must supply a validated duration when using the MIDI exporter.

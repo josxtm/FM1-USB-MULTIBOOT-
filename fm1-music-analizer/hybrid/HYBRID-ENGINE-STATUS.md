@@ -59,3 +59,7 @@ PASS: FMP2-GRID-ORDER-68 eight PCM hashes and 256,000 synthetic samples; previou
 ### 2026-12-04 UTC — Phase 10 onset bridge and source recovery
 
 The optional `run_onset_owner.py` runs verified ONNX trace, identity-checked proposal, and frame-level emitted-end diagnostics without altering stable outputs; local Groove WAV: 5 stock notes, 0 candidates, 0 modifications. Four heavy trace tests PASS; this does not measure musical improvement. Dot's BP-OWNER-HEAD-68 independent replay is separately documented by Dot; its source audio/references remain unavailable here. Vibez source and original demo retrieved and hash verified; native rendering BLOCKED without Rust/Cargo 1.94 and Dot's frozen manifest/render driver. Resume by obtaining those reproducible inputs, preserving the absent drum kit, then compare fixed WAV/references through individual engines and hybrid. Selection and corrections stay disabled.
+
+### 2026-12-04 UTC — Phase 11 physical-audio gate
+
+PASS: RAW-END-OUTSIDE-AUDIO-72 on Dot's synthetic stub vectors, plus exact boundary/nonfinite cases; 55 lightweight tests. The main pipeline quarantines invalid raw engine events before consensus and musical exports; `rejected-events.json` retains their raw values and reasons. MIDI uses physical duration for boundary-safe quantization. No duration is repaired or inferred. Follow-up: verify FMP2-FVS1-WHOLE-PCM-69 and WAV-to-CSV failure contracts.

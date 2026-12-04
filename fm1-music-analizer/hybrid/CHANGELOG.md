@@ -57,3 +57,7 @@
 - Compose FMP2 envelope on the original 10 ms grid before sample interpolation; verify eight complete PCM hashes, including off-grid gates.
 
 - Add an opt-in ONNX owner trace/proposal runner and emitted-end activation diagnostics, with note-field preservation and no overwrite. Fetch the exact public Vibez revision with SHA-verified demo; native benchmark remains blocked.
+
+### 2026-12-04 UTC — Phase 11
+
+- Quarantine raw detections outside physical WAV support before musical exports and consensus, retaining diagnostic raw values and reasons; constrain MIDI boundary quantization.
