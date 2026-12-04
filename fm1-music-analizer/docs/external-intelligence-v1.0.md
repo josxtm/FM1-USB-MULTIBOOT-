@@ -1849,3 +1849,7 @@ Cotejo independiente sin tocar el maestro ni la rama de Codex. FMP2/FVS1: 448.00
 ### Corte 92: estimación de duración con voz y ruta seca comprobadas
 
 [Control por plantillas](ZEN-TEMPLATE-DURATION-92.md): 23/23 comandos completos en dos frases reservadas de un único instrumento seco calibrado y 0 FP, frente a 7/23 completos de Dettato, 5/23 de Basic Pitch y 2/23 del maestro. No es una métrica global. El control de eco exacto demuestra por qué un residuo pequeño no basta para decidir un reataque. Consenso y confianza general siguen bloqueados.
+
+### Corte 93: la recalibración de plantillas no garantiza transferencia
+
+[Reserva BitInvader y control Kicker](TEMPLATE-PATCH-TRANSFER-93.md). Los 23 aciertos del corte 92 siguen siendo específicos de Zen. Otro sintetizador con suma exacta de notas aisladas no conserva necesariamente su forma temporal al cambiar la posición o la articulación. Diferenciar estimación cruda de puerta de aceptación y separar evidencia de ataque de evidencia de final. No cambia la selección ni el maestro.
