@@ -363,3 +363,7 @@ Controles propios a 16 kHz, 2 s: `g(p,a,b)=(0,13*sin(2*pi*f*t)+0,06*sin(4*pi*f*t
 ## MAUI-GATE-SPLIT-102 — distinguir pérdida de reasignación
 
 [informe MAUI-GATE-SPLIT-102](MAUI-GATE-SPLIT-102.md) · [manifiesto](MAUI-GATE-SPLIT-102.json). Mantener emparejamiento independiente tradicional y añadir el diagnóstico `onset_anchored_full`: fijar pares por tono/inicio uno a uno y verificar su final sin reasignarlos. Comparar por identidad y por etapa antes de inferir que se recuperó un ataque. En CS cambia la asignación del mismo evento a otra referencia sólo cuando el coste incluye duración; simultáneamente se pierde un segundo evento válido en REPAIR. **PASS para QA**, **BLOCKED para corrección**. No usar posición del comando ni evidencia derivada del PCM pareado como entrada del algoritmo.
+
+## NAM-GAPLESS-REATTACK-103 — evidencia de ataque frente a validez de evento
+
+[informe NAM-GAPLESS-REATTACK-103](NAM-GAPLESS-REATTACK-103.md) · [manifiesto](NAM-GAPLESS-REATTACK-103.json). QA tonal: distinguir un token descartado por puntuación de un token retenido cuyo final reparado queda fuera del WAV. Este último puede conservar evidencia de ataque diagnóstica, pero no es un evento musical válido para exportar. Los controles A/E conservan los comandos de H aunque se observen transitorios o copias audibles; informar coincidencias sobre marcas además de FP totales. No interpretar octava dominante como altura de despacho. **PASS diagnóstico y reproducción PCM; BLOCKED recuperación automática**.
