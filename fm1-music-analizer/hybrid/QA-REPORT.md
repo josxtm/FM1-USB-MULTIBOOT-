@@ -181,3 +181,5 @@ Against 123 frozen tonal command identities, mir_eval onset/full TP/FP/FN: RAW 1
 ### 2026-12-04 UTC — Experimental recovery review contract
 
 PASS synthetic: separate proposal records for recover identity, restore end or reject a merge; candidate audio-support and event validation, WAV/trace hash linkage and preservation of original onset/pitch for split proposals. Multiple proposals for one baseline target abstain as conflicts. Baseline is copied unchanged; no proposal can be automatically promoted by this interface. The evidence hash links caller-supplied provenance but does not establish its truth or calibration. No scientific recovery rule or independent improvement is claimed. 79 lightweight tests PASS; identity-regression acceptance must be performed separately with independently frozen references.
+
+Evaluator follow-up: every quarantine row must have a unique in-range original index, matching raw end and a raw interval/schema that independently fails admission. A valid event falsely marked quarantined is rejected. 80 lightweight tests PASS; hashes/markers remain provenance, not cryptographic attestation of engine execution.

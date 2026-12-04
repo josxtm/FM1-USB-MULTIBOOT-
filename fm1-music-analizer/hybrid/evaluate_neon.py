@@ -68,6 +68,12 @@ def validate_archive(z,wav_sha,metadata):
  if not isinstance(quarantine,list) or type(source.get('rejected_temporal_events')) is not int or source['rejected_temporal_events']!=len(quarantine):raise ValueError('quarantine count mismatch')
  if report.get('rejected_temporal_events')!=len(quarantine):raise ValueError('hybrid quarantine count mismatch')
  if any(not isinstance(q,dict) or not isinstance(q.get('reason'),str) or not isinstance(q.get('raw'),dict) or q.get('status')!='abstained_out_of_support_or_invalid' for q in quarantine):raise ValueError('invalid quarantine record')
+ indices=[q.get('event_index') for q in quarantine]
+ if any(type(i) is not int or i<0 or i>=len(rows)+len(quarantine) for i in indices) or len(set(indices))!=len(indices):raise ValueError('invalid quarantine indices')
+ for q in quarantine:
+  if q.get('raw_end')!=q['raw'].get('end'):raise ValueError('quarantine raw end mismatch')
+  _,invalid=filter_audio_support([q['raw']],metadata['frames'],metadata['sample_rate'])
+  if not invalid:raise ValueError('valid event falsely marked quarantined')
  try:csv_rows=list(csv.DictReader(io.StringIO(z.read('events.csv').decode('utf-8'),newline='')))
  except (KeyError,UnicodeDecodeError,csv.Error) as exc:raise ValueError('invalid CSV member') from exc
  if len(csv_rows)!=len(rows):raise ValueError('CSV event count mismatch')
