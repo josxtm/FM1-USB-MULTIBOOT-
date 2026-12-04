@@ -29,3 +29,7 @@ La integración del maestro corresponde a ChatGPT. El código híbrido de diagn�
 ## Phase 10 — transfer status
 
 FMP2-GRID-ORDER-68 now matches eight synthetic PCM hashes on the hybrid branch. This is a numeric software-renderer result, not private-master integration or validation on physical hardware. The ONNX trace runner and Melodia/end diagnostics are optional experiments; onset correction, automatic selection and complete FVS1 rendering remain disabled. ChatGPT alone controls any private-master integration, independent regression testing and rollback.
+
+## Phase 11 — mathematical whole-note FVS1
+
+FMP2-FVS1-WHOLE-PCM-69 now reproduces 14 synthetic reference hashes; this supersedes the earlier missing-contract statement. Voice/chain validity requires independent evidence, and release extrapolation and private-master integration are not approved. Onset correction remains disabled after EGSet12 reattack losses.

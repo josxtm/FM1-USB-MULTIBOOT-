@@ -105,3 +105,7 @@ PASS: optional full-ledger output was exercised on the Groove development WAV (1
 ### 2026-12-04 UTC — RAW-END-OUTSIDE-AUDIO-72
 
 PASS: physical WAV duration from frames/rate; events outside support, nonfinite or with nonpositive intervals abstain into `rejected-events.json`, retaining raw values and reason. Musical JSON/CSV/MIDI and consensus contain only accepted events; detected end is never silently clipped. MIDI quantization is constrained within the physical end. Dot's 5.5 s stub vectors, exact endpoint, invalid/nonfinite starts and ends, unknown Note Off and JSON/CSV/MIDI round trip PASS. 55 lightweight tests PASS. This is a technical support gate, not evidence of an acoustic end; rejected events are not corrected. Standalone callers bypassing the pipeline must supply a validated duration when using the MIDI exporter.
+
+### 2026-12-04 UTC — FMP2-FVS1-WHOLE-PCM-69
+
+PASS numerical synthetic: 14 published whole-note PCM hashes, 448,000 samples; active shape and level, disabled shape with scalar level, intermediate pitch/velocity and all ten base-only fallback controls. Published transition checkpoints PASS. Eight earlier base PCM hashes and eight FVS1 stage controls remain PASS; 56 lightweight tests PASS. Whole-note synthesis is opt-in and gated by external voice/chain attestation, v80 base, verified hashes, calibration and domain. Global normalization can change all samples; h13–16 are unchanged before that ceiling. This tests the transferred mathematical contract, not acoustic fidelity, physical hardware or private-master integration.

@@ -2,7 +2,7 @@ import base64,hashlib,re,sys,unittest
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from fmp2 import decode_fmp2,decode_fvs1
-from fmp2_render import render_pcm16,fvs_stage,render_fvs_stage_pcm,apply_fvs1_safe,pcm16_wav
+from fmp2_render import render_pcm16,fvs_stage,render_fvs_stage_pcm,apply_fvs1_safe,pcm16_wav,render_fvs1_whole
 class RendererTests(unittest.TestCase):
  @classmethod
  def setUpClass(cls):
@@ -50,3 +50,16 @@ class RendererTests(unittest.TestCase):
   with wave.open(io.BytesIO(pcm16_wav(pcm)),'rb') as wav:
    self.assertEqual((wav.getnchannels(),wav.getsampwidth(),wav.getframerate()),(1,2,16000));self.assertEqual(wav.readframes(32000),pcm)
   with self.assertRaises(ValueError):pcm16_wav(pcm[:-1])
+ def test_whole_fvs1_vectors(self):
+  base=self.get('base_complex');raw=self.get('velocity_valid');disabled=raw[:4]+b'\0'+raw[5:];sha=lambda x:hashlib.sha256(x).hexdigest()
+  allow={'supplement_bytes':raw,'profile_sha256':sha(base),'supplement_sha256':sha(raw),'voice_verified':True,'chain_verified':True,'base_velocity':80,'calibration_norm':.5,'max_cosine_change':.01}
+  basehash='6e149695aa4c026fd1687b698eb9cd078169db365f90001505b4cd61ebfdf4ba'
+  cases=[(48,25,.46,{},'09219e5764839b3c1d14f31e23522b23c4776ca564dcac6ebb35c86c0e8f5471'),(48,25,.46,{'supplement_bytes':disabled,'supplement_sha256':sha(disabled)},'0f34760f4404e74774d621098add92396966eb77ae98e0145d27995ec9c4bee4'),(48,25,.46,{'supplement_bytes':None},basehash),(54,37,.50,{},'781d765ad04dda3072190c505ef676a86196c5984df6c3eb25fbf5b0a8dc98b3'),(60,124,.72,{},'92122a72a7057847e22748426675aded27df779889bddd5a63a6fde074f45ba0'),(48,25,.46,{'voice_verified':False},basehash),(48,25,.46,{'chain_verified':False},basehash),(48,25,.46,{'profile_sha256':'0'*64},basehash),(48,25,.46,{'supplement_sha256':'0'*64},basehash),(48,125,.46,{},basehash),(48,None,.46,{},basehash),(48,25,.46,{'base_velocity':100},basehash),(47,25,.46,{},'7d3b7809cb951d2a93e391cbbf718e67f51b27da340dde15ae6c025b2f640ffb'),(48,25,.19,{},'e8e5620eaa1561c76bcad8ec46e121e447e1c095f42359c4b48fcf710a61eebd')]
+  for pitch,velocity,gate,changes,expected in cases:
+   with self.subTest(pitch=pitch,velocity=velocity,gate=gate,changes=changes):
+    pcm,_=render_fvs1_whole(base,pitch,gate,velocity,**{**allow,**changes})
+    self.assertEqual(len(pcm),64000);self.assertEqual(sha(pcm),expected)
+  import numpy as np
+  for changes,expected in [({},[3551,297,6649,-143,-11176,-19673]),({'supplement_bytes':disabled,'supplement_sha256':sha(disabled)},[3551,-1537,6649,-143,-11176,-19673]),({'supplement_bytes':None},[3644,521,6824,-147,-7041,-20189])]:
+   pcm,_=render_fvs1_whole(base,48,.46,25,**{**allow,**changes})
+   self.assertEqual(np.frombuffer(pcm,dtype='<i2')[[2496,2656,3456,4352,4512,5632]].tolist(),expected)

@@ -463,5 +463,13 @@
     "status": "PASS_SYNTHETIC_GUARD",
     "cases": "Dot 5.5 s boundary and outside-end vectors plus invalid intervals",
     "musical_accuracy": "NOT_MEASURED"
+  },
+  "phase11_fvs1_whole": {
+    "date_utc": "2026-12-04",
+    "status": "PASS_SYNTHETIC_NUMERIC_ONLY",
+    "pcm_vectors": 14,
+    "samples": 448000,
+    "acceptance": "all published SHA-256 exact",
+    "independent_acoustic_validation": "BLOCKED"
   }
 }

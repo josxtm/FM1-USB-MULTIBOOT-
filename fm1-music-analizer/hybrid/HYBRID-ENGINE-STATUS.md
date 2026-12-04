@@ -63,3 +63,7 @@ The optional `run_onset_owner.py` runs verified ONNX trace, identity-checked pro
 ### 2026-12-04 UTC — Phase 11 physical-audio gate
 
 PASS: RAW-END-OUTSIDE-AUDIO-72 on Dot's synthetic stub vectors, plus exact boundary/nonfinite cases; 55 lightweight tests. The main pipeline quarantines invalid raw engine events before consensus and musical exports; `rejected-events.json` retains their raw values and reasons. MIDI uses physical duration for boundary-safe quantization. No duration is repaired or inferred. Follow-up: verify FMP2-FVS1-WHOLE-PCM-69 and WAV-to-CSV failure contracts.
+
+### 2026-12-04 UTC — Phase 11 FMP2/FVS1 whole note
+
+PASS synthetic numerical transfer: all 14 whole-note hashes (448,000 samples), prior eight base hashes and FVS1 stage controls; 56 lightweight tests. The earlier full-note BLOCKED comments describe the previous state; the contract is now available experimentally, without enabling it by default. Acoustic and reserved voice/chain validation and private integration remain BLOCKED. Next: engine/CSV completeness controls and independent review of BP-onset reattack regressions.
