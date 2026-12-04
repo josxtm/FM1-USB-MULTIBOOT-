@@ -96,7 +96,7 @@ def check_host():
         raise RuntimeError("wrong hardware")
     if not os.path.ismount(BOOT):
         raise RuntimeError("boot partition not mounted")
-    if os.path.lexists("/etc/fm1-link") or os.path.lexists("/opt/fm1-link"):
+    if any(os.path.lexists(p) for p in ("/etc/fm1-link","/opt/fm1-link","/var/lib/fm1-link")):
         raise RuntimeError("operational installation exists")
     account=pwd.getpwnam("fm1link")
     if account.pw_uid==0:raise RuntimeError("invalid service account")
