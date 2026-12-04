@@ -1,0 +1,223 @@
+{
+  "schema": 1,
+  "checked": "2026-11-28",
+  "references": [
+    {
+      "repo": "hugelton/Felucca",
+      "commit": "a099e112dafc1654127ad5c9e560257dd0d31159",
+      "branch": "main",
+      "license": "GPL-3.0",
+      "status": "repositorio verificado"
+    },
+    {
+      "repo": "illuminus5/skiff",
+      "commit": "392c1dfab4d8d2700e0d24f1ef61cc071d2529ab",
+      "branch": "main",
+      "license": "GPL-3.0",
+      "status": "repositorio verificado"
+    },
+    {
+      "repo": "LIkst4/skiff-atlatl",
+      "commit": "41a2a759abb6190f44eb116af3e0656e31d0e809",
+      "branch": "atlatl-dev",
+      "license": "GPL-3.0",
+      "status": "repositorio verificado"
+    },
+    {
+      "repo": "charlesvestal/fm1-base",
+      "commit": "faa386fd901d022e5fa3be01afd288ede59426e6",
+      "branch": "main",
+      "license": "MPL-2.0",
+      "status": "repositorio verificado"
+    },
+    {
+      "repo": "pfkellogg/fm1-mirror",
+      "commit": "89c0470688cb7b5bbcc1ded6936ff20ce0f71afc",
+      "branch": "master",
+      "license": "GPL-3.0",
+      "status": "repositorio verificado"
+    },
+    {
+      "repo": "pfkellogg/fm1-mirror-spyglass-android",
+      "commit": "a5ee5336a192d3ff1c2b71b83692e07601b935b6",
+      "branch": "main",
+      "license": "GPL-3.0",
+      "status": "repositorio verificado"
+    },
+    {
+      "repo": "Quixotic7/RemoteFM1",
+      "commit": "26338e52a28c0ceba400384bc1d160ea03570fae",
+      "branch": "main",
+      "license": "GPL-3.0",
+      "status": "repositorio verificado"
+    },
+    {
+      "repo": "Quixotic7/FM1VST",
+      "commit": "c6f8de7b233ef4ef0343e4421083a8286ce57768",
+      "branch": "main",
+      "license": "GPL-3.0",
+      "status": "repositorio verificado"
+    },
+    {
+      "repo": "FartyPants/fm1-nachtfahrt",
+      "commit": "f2de0d6f884d02ef29be58c010056224ef5dd98d",
+      "branch": "main",
+      "license": "GPL-3.0",
+      "status": "repositorio verificado"
+    },
+    {
+      "repo": "charlesvestal/fm1-ctl",
+      "commit": "e9c9c62895c48946ec21cbf3905cec1f7be62da9",
+      "branch": "main",
+      "license": "MPL-2.0",
+      "status": "repositorio verificado"
+    },
+    {
+      "repo": "m-vave/fm1_open",
+      "commit": "4c7496daac04a95ff10d1afdcc8f9ead2dbabc41",
+      "branch": "main",
+      "license": "NOASSERTION",
+      "status": "repositorio verificado"
+    },
+    {
+      "repo": "charlesvestal/fm1-reader",
+      "commit": "4858f290365545e19cbb34977018921749c824c9",
+      "branch": "main",
+      "license": "MIT",
+      "status": "repositorio verificado"
+    },
+    {
+      "repo": "joakimeriksson/fm1-emu",
+      "commit": "3e94cf0170479ca49b8d6a2228c84d41cfb4cf0f",
+      "branch": "master",
+      "license": "MIT",
+      "status": "repositorio verificado"
+    },
+    {
+      "repo": "charlesvestal/loom-8",
+      "commit": null,
+      "branch": null,
+      "license": null,
+      "status": "Not Found"
+    },
+    {
+      "repo": "marcusborjesson/AMB-1",
+      "commit": null,
+      "branch": null,
+      "license": null,
+      "status": "Not Found"
+    },
+    {
+      "repo": "konsumer/foma",
+      "commit": "885100f027356014b42a1d9c7d9902eb3ac41801",
+      "branch": "main",
+      "license": "GPL-3.0",
+      "status": "repositorio verificado"
+    },
+    {
+      "repo": "hugelton/felucca-bsp",
+      "commit": "fdd709fd0066b878b03c144776404d63811db13e",
+      "branch": "main",
+      "license": "MPL-2.0",
+      "status": "repositorio verificado"
+    },
+    {
+      "repo": "josxtm/FM1-USB-MULTIBOOT-",
+      "commit": "5d722d42c1d77adceddf9f890f0034846441c3e1",
+      "branch": "main",
+      "license": null,
+      "status": "repositorio verificado"
+    },
+    {
+      "repo": "isod89/sloop-fm1",
+      "commit": "bac9c05ea7627449405aa10e48da21d75b6c8c56",
+      "branch": "main",
+      "license": "GPL-3.0",
+      "status": "repositorio verificado"
+    },
+    {
+      "repo": "charlesvestal/fm1-x0x",
+      "commit": "6515e77d978c23414c80162558532f0b4312dd4f",
+      "branch": "main",
+      "license": "GPL-3.0",
+      "status": "repositorio verificado"
+    },
+    {
+      "repo": "keremimo/melodee",
+      "commit": "73b54d4946c945a17b28bd99462dbaa07afecca2",
+      "branch": "main",
+      "license": "GPL-3.0",
+      "status": "repositorio verificado"
+    },
+    {
+      "repo": "charlesvestal/fm1-amb",
+      "commit": "da0047dc468a7f4f299e0d54fd12bac0c0c11a96",
+      "branch": "main",
+      "license": "MPL-2.0",
+      "status": "repositorio verificado"
+    },
+    {
+      "repo": "sbegueria/fm1-dub",
+      "commit": "f3ef9ed0d7c81d0057034d628f3470508b8a2fa4",
+      "branch": "main",
+      "license": "GPL-3.0",
+      "status": "repositorio verificado"
+    },
+    {
+      "repo": "FartyPants/fm1-nachtbar",
+      "commit": "febc3117ee91b4c866dac82efd30653037a63010",
+      "branch": "main",
+      "license": "GPL-3.0",
+      "status": "repositorio verificado"
+    },
+    {
+      "repo": "FartyPants/fm1-piano",
+      "commit": "f3881bb70864a692e4f012950b465e6d721b1542",
+      "branch": "gh-pages",
+      "license": null,
+      "status": "repositorio verificado"
+    },
+    {
+      "repo": "charlesvestal/fm1-loom",
+      "commit": "c9b9712ddc815a3029e4fe1fe16d126848ff663b",
+      "branch": "main",
+      "license": "MPL-2.0",
+      "status": "repositorio verificado"
+    },
+    {
+      "repo": "pfkellogg/fm1-big-screen-builds",
+      "commit": "fd069205cd4e076b7a810458074aa4edea6c983a",
+      "branch": "main",
+      "license": null,
+      "status": "repositorio verificado"
+    },
+    {
+      "repo": "aroum/fm1-custom-fw",
+      "commit": "b4ef642f650fadfc358bb252bfc9bfd99befae40",
+      "branch": "main",
+      "license": null,
+      "status": "repositorio verificado"
+    },
+    {
+      "repo": "konsumer/mutantcloud",
+      "commit": "ba27971f4f4c7e9aae4c5d05e4dd3fe27c5ea08d",
+      "branch": "main",
+      "license": "MIT",
+      "status": "repositorio verificado"
+    },
+    {
+      "repo": "sbegueria/fm1-dev-wiki",
+      "commit": "fc9c4e65cb2b52213c1b9bcca82227a4cc20ba39",
+      "branch": "master",
+      "license": "NOASSERTION",
+      "status": "repositorio verificado"
+    },
+    {
+      "repo": "emilystgeist/fiendbox",
+      "commit": "89af3c0f8ddcc458dcf584a55b228e0810357b4d",
+      "branch": "main",
+      "license": "GPL-3.0",
+      "status": "repositorio verificado"
+    }
+  ]
+}
