@@ -71,12 +71,12 @@ public final class MainActivity extends Activity {
 
     @Override public void onCreate(Bundle saved) {
         super.onCreate(saved);
-        storage=new AtomicFile(new File(getNoBackupFilesDir(),"agendapr-v011.zip"));
+        storage=new AtomicFile(new File(getNoBackupFilesDir(),"agendapr-v012.zip"));
         try {
             source=OriginalSource.verify(storage.readFully());
             openAgenda();
         } catch(IOException e) {
-            showImport("Selecciona AgendaPR-v0.1.1-alpha-fuente-privada.zip. Se conserva la fuente v24 anterior y las preferencias del mapa.");
+            showImport("Selecciona AgendaPR-v0.1.2-alpha-fuente-privada.zip. Se conserva la fuente v24 anterior y las preferencias del mapa.");
         }
     }
     private void showImport(String message) {
@@ -90,7 +90,7 @@ public final class MainActivity extends Activity {
         TextView body=new TextView(this);
         body.setText(message);
         Button pick=new Button(this);
-        pick.setText("Importar revisión AgendaPR 0.1.1");
+        pick.setText("Importar revisión AgendaPR 0.1.2");
         pick.setOnClickListener(v -> {
             Intent intent=new Intent(Intent.ACTION_OPEN_DOCUMENT);
             intent.addCategory(Intent.CATEGORY_OPENABLE);
@@ -115,7 +115,7 @@ public final class MainActivity extends Activity {
             source=verified;
             openAgenda();
         } catch(IOException | RuntimeException e) {
-            showImport("No es el ZIP verificado de AgendaPR 0.1.1 o no se ha podido leer. Selecciona el ZIP de revisión sin modificar.");
+            showImport("No es el ZIP verificado de AgendaPR 0.1.2 o no se ha podido leer. Selecciona el ZIP de revisión sin modificar.");
         }
     }
 

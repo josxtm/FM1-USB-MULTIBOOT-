@@ -40,15 +40,15 @@ jobs:
         run: |
           apk=app/build/outputs/apk/release/app-release-unsigned.apk
           "${ANDROID_HOME}/build-tools/35.0.0/aapt" dump badging "$apk" | tee /tmp/agendapr-badging.txt
-          grep -F "package: name='com.josxtm.agendapr' versionCode='2' versionName='0.1.1-alpha'" /tmp/agendapr-badging.txt
+          grep -F "package: name='com.josxtm.agendapr' versionCode='3' versionName='0.1.2-alpha'" /tmp/agendapr-badging.txt
           ! grep -Fx 'application-debuggable' /tmp/agendapr-badging.txt
           python3 -c 'import sys,zipfile; z=zipfile.ZipFile(sys.argv[1]); assert not any(n.startswith("assets/") for n in z.namelist()); assert z.testzip() is None' "$apk"
           "${ANDROID_HOME}/build-tools/35.0.0/zipalign" -c -P 16 4 "$apk"
           mkdir -p app/build/shell-candidate
-          cp "$apk" app/build/shell-candidate/AgendaPR-v0.1.1-alpha-unsigned.apk
+          cp "$apk" app/build/shell-candidate/AgendaPR-v0.1.2-alpha-unsigned.apk
           cp /tmp/agendapr-badging.txt app/build/shell-candidate/
           printf '%s\n' "$GITHUB_SHA" > app/build/shell-candidate/source-commit.txt
-          (cd app/build/shell-candidate && sha256sum AgendaPR-v0.1.1-alpha-unsigned.apk > SHA256SUMS)
+          (cd app/build/shell-candidate && sha256sum AgendaPR-v0.1.2-alpha-unsigned.apk > SHA256SUMS)
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -59,6 +59,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: success()
         with:
-          name: AgendaPR-v0.1.1-alpha-shell-for-signing
+          name: AgendaPR-v0.1.2-alpha-shell-for-signing
           path: agendapr/app/build/shell-candidate/
           if-no-files-found: error

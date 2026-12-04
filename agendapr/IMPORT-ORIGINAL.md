@@ -8,3 +8,6 @@ The artifact is an unsigned shell candidate, not an accepted APK. Before owner i
 
 ## 0.1.1-alpha — Revision import
 The shell keeps the same package and local HTTPS origin. It now accepts only the new verified revision ZIP (provided privately to the owner), stored under `agendapr-v011.zip`; it leaves `agenda-v24.zip` untouched. First launch after updating prompts for the new ZIP once. Browser localStorage is not cleared, so the existing preference keys and saved positions are retained by design; migration must be tested on Android. No original HTML or revised HTML is in this repository. Do not select the old v24 ZIP for this version. Same permanent AgendaPR signing certificate required for an in-place update.
+
+## 0.1.2-alpha
+Same applicationId, origin and persistent certificate. Import the verified private revision 0.1.2 once; prior v24 and v011 ZIPs and localStorage remain untouched. No HTML source published here. The revised SVG interaction and data-label fixes require owner device acceptance.
