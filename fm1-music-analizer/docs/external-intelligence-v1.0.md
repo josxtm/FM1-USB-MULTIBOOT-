@@ -1881,3 +1881,7 @@ Cotejo independiente sin tocar el maestro ni la rama de Codex. FMP2/FVS1: 448.00
 ### Corte 100: causa de omisiones cortas de Basic Pitch en Greippi
 
 [informe GREIPPI-BP-DURATION-100](GREIPPI-BP-DURATION-100.md) · [manifiesto](GREIPPI-BP-DURATION-100.json). Ensayo sobre el PCM y las referencias congeladas del corte 99. Los ocho ataques cortos omitidos tenían pico y soporte local antes del filtro; el descarte de longitud se reprodujo en seco y con bombo. La reducción a 4 recuperó esas notas, pero añadió 28 FP frente a stock en el control sin música tonal. **PASS diagnóstico, FAIL corrección global.** No se modificaron motores, pesos, confianza ni selección. Falta un discriminador acústico o una evidencia de fuente que funcione en material independiente y conserve las identidades válidas.
+
+### Corte 101: colocación del bombo en Mauiwowi
+
+[informe MAUI-KICK-PLACEMENT-101](MAUI-KICK-PLACEMENT-101.md) · [manifiesto](MAUI-KICK-PLACEMENT-101.json). Segunda cadena para el contraste causal de bajo/bombo. Al mover sólo la percusión +65,01 ms, Dettato mantuvo las 13 identidades completas, pero apareció un FP de división desde RAW; el reparador sí eliminó otro FP en el control seco. Basic Pitch pasó de diez a seis ataques correctos con el desplazamiento, pese a reducirse la energía coincidente con el arranque en la ventana medida. No se extendió este resultado al producto ni a la mezcla original del proyecto. **PASS diagnóstico; sin corrector aprobado**.
