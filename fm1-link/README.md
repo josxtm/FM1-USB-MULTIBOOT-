@@ -1,5 +1,5 @@
 # FM1 LINK !!
-Unreleased — revisión 9: recuperación USB filtrada con rearme explícito.
+Unreleased — revisión 10: preparación AP Wi-Fi y perfil SHRUB 1.63.
 
 Router MIDI autónomo para Raspberry Pi Zero W original (ARMv6, 512 MB), dos M-VAVE FM-1 y Arturia MiniLab 3. No modifica firmware, bootloader ni hardware. Audio independiente del MIDI.
 
@@ -149,3 +149,21 @@ python3 recovery.py bindings.json profile.json --run --control-dir "$XDG_RUNTIME
 El gateway de revisión 9 admite arm autenticado y muestra espera/rearme en consola; el usuario debe confirmar y después pulsar Start por separado. Plantilla optativa systemd/fm1-link-recovery.service; no habilitar al arranque. No ejecutar ambos servicios ni router.py watch a la vez. Aún no verificado sobre systemd real.
 ### Evidencia
 CI #60 fixtures PASS 115/115 (7 nuevas), [run 47231317015](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47231317015), job 144698850909, checkout 72ca9d28f38cdeaba707abd3b41208b5e6c6d0fc. CI #61 fixtures PASS 115/115, job 144698909614, run 47231333636. Pruebas simulan USB ausente, pérdida, espera, bloqueo previo a rearme, cambios de perfil y errores de envío. Nueva prueba Chromium de recuperación publicada; pendiente resultado del workflow actualizado. ARMv6, ALSA real, conexión física, tiempo de recuperación, jitter, AP Wi-Fi: SKIPPED. Siguiente: validar CI navegador, preparar AP aislado y empaquetado reproducible, luego ensayo real.
+
+## Revisión 10 — SHRUB 1.63 y preparación Wi-Fi autónoma
+### Conocimiento compartido
+[PR #121](https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/121) propone integrar el lote SHRUB en la base central y solicitudes CHO para PRACTICE, ANALIZER, SCREEN y Knowledge Radar. Referencia primaria: https://shrub.audio/guide/ (V1.63, GLOBAL/PORTS, MIDI and USB y Appendix C); vídeo aportado por el usuario: https://youtu.be/WcG9iUkLq30 (captura vista, reproducción completa no disponible). Para LINK mantener ambos FM-1 en DEVICE; no conectar HOST a otro host. El manual documenta HOST para periféricos autoalimentados o hub alimentado, y BLE MIDI LEAD/SYNC/ALL; no implica que LINK implemente BLE. Comparar conexión directa con LINK en pruebas futuras. El audio se gestiona por separado.
+- `profiles/shrub-163-dual.example.json`: ejemplo importable por la GUI, reloj interno 125 BPM, CH1 -> A, CH2 -> B, notas y pitch bend, CC 16–19 macros, 64 sustain, 71 resonancia y 74 cutoff según mapa de fábrica. Revisar mapa configurado en cada unidad y canal de recepción; los valores no se detectan automáticamente. No habilita salida de firmware a firmware, SPP/NRPN/MPE, ni certifica hardware. No instalar firmware ni modificar bootloader.
+### AP experimental, solo preparación
+Raspberry Pi OS Lite de 32 bits compatible con Zero W original, con NetworkManager (Bookworm o posterior compatible). `ap_config.py` genera archivos privados en un directorio nuevo, no ejecuta comandos de sistema ni activa red. SSID FM1-LINK, IPv4 10.42.17.1/24, canal 6 por defecto (1/6/11), WPA2-PSK con clave aleatoria independiente del token web. No guardar claves en el repositorio ni publicarlas. Ejemplo:
+```sh
+python3 ap_config.py "$HOME/.fm1-link-ap"
+```
+Ensayo manual únicamente en una SD dedicada y desde consola local (no desde SSH por wlan0). Configurar país WLAN conforme a ubicación; verificar NetworkManager activo, wlan0 con soporte AP, red sin solapamiento y ausencia de uplinks. Comprobar que no hay conexión llamada FM1-LINK ni archivo destino previo; si existe, detenerse y revisar. Instalar el perfil generado como root:root modo 0600 en /etc/NetworkManager/system-connections/FM1-LINK.nmconnection, recargar únicamente con nmcli connection load de ese archivo y activar explícitamente con nmcli connection up id FM1-LINK. Verificar con nmcli device status e ip -4 addr show wlan0. Si falla, bajar la conexión y eliminar únicamente el perfil creado mediante nmcli connection delete id FM1-LINK. No habilitar autoconnect hasta pruebas físicas. No ejecutar sobre la SD del programador ZERO W.
+```sh
+python3 web_gateway.py "$XDG_RUNTIME_DIR/fm1-link" "$HOME/.fm1-link-ap/web-token" --bind 10.42.17.1 --port 8080 --allow-private-http
+```
+Conectar tablet al SSID usando la clave del archivo privado; abrir http://10.42.17.1:8080 e introducir el token web. El AP usa IPv4 shared (DHCP y capacidad de NAT/forwarding): funciona sin Internet pero **no constituye aislamiento de red si existe otro uplink**. No usar con interfaces de subida activas, ni en redes ajenas. HTTP no cifra el token; WPA2 no sustituye TLS ni protege de todos los miembros de la red. Pendiente política explícita de firewall, arranque autónomo y pruebas DHCP/reconexión. El acceso web no transporta audio ni MIDI directo.
+Fuentes: https://www.raspberrypi.com/documentation/computers/configuration.html ; https://networkmanager.dev/docs/api/latest/nm-settings-keyfile.html ; https://networkmanager.dev/docs/api/latest/settings-ipv4.html ; https://networkmanager.dev/docs/api/latest/settings-802-11-wireless.html
+### Evidencia
+CI #64 PASS 115/115 + navegador 1280x800 y 390x844 + ensayo recuperación USB (simulado), run 47231504463, jobs 144699500460 y 144699500982, checkout 7f06ef910de62a995110e0962ad83e50d58daf79. CI #67 fixtures PASS 119/119 (4 nuevas), run 47233110764, job 144705083646, checkout 548c3ef6d13d3a18e655c28607f4e1b68dcc82cc. Pruebas de generación/configuración/permisos y perfil SHRUB; no carga real de NetworkManager, ni AP, ni Zero W físico. Browser pendiente de consulta en este checkout. Siguiente: validar AP y firewall en sistema compatible, preparar paquete y pruebas físicas sin activar arranque automático prematuramente.
