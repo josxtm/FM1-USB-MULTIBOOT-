@@ -1,0 +1,19 @@
+{
+  "request_id": "shrub-163-analyzer-20261204",
+  "origin_project": "practice",
+  "destination_project": "analyzer",
+  "module": "transport.usb",
+  "objective": "Contrastar SHRUB 1.63 DEVICE/HOST, MIDI, pantalla Big Screen y compatibilidad por firmware/protocolo; emitir matriz para SCREEN y LINK.",
+  "priority": "high",
+  "status": "pending",
+  "created_at": "2026-12-03T23:57:00Z",
+  "dependencies": [],
+  "related_batches": [
+    "2026-12-04-shrub-midi-host-v1.0.0.json"
+  ],
+  "related_pull_requests": [],
+  "acceptance_criteria": [
+    "Distinguir evidencia documental, protocolo inspeccionado y ensayo físico.",
+    "Registrar puertos, reloj, CC, SysEx/SPP y compatibilidad de Big Screen; SCREEN consume el resultado."
+  ]
+}
