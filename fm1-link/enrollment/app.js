@@ -6,6 +6,8 @@ function refresh(){
   el("scan").disabled=busy;
   for(const role of roles)el(role).disabled=busy||!scan;
   el("export").disabled=busy||!scan||roles.some(role=>!el(role).value);
+  el("activate").hidden=!scan||!scan.can_activate;
+  el("activate").disabled=el("export").disabled;
 }
 async function request(path,data){
   const headers={Authorization:"Bearer "+el("token").value.trim()};
@@ -49,3 +51,13 @@ el("export").addEventListener("click",async()=>{
   finally{busy=false;refresh();}
 });
 reset();refresh();
+el("activate").addEventListener("click",async()=>{
+  if(!scan||!scan.can_activate||!window.confirm("Guardar los tres puertos físicos y abrir el router desarmado? No se iniciará la reproducción."))return;
+  busy=true;refresh();
+  try{
+    const selection=Object.fromEntries(roles.map(role=>[role,el(role).value]));
+    const body=await request("/api/activate",{fingerprint:scan.fingerprint,selection});
+    if(!body.committed)throw Error("La sesión no se ha guardado");
+    reset();el("status").textContent="Sesión guardada. El router se abrirá desarmado. Recarga esta página para acceder a la GUI.";
+  }catch(error){reset();el("status").textContent=error.message+" · Comprueba el estado antes de repetir.";}finally{busy=false;refresh();}
+});
