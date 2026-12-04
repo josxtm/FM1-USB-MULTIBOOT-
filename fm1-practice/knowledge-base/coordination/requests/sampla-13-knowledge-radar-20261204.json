@@ -1,0 +1,19 @@
+{
+  "request_id": "sampla-13-knowledge-radar-20261204",
+  "origin_project": "knowledge",
+  "destination_project": "knowledge-radar",
+  "module": "firmware.catalogue",
+  "objective": "SAMPLA 1.3: contrastar catálogo, changelog, archivo fuente y licencia; inspeccionar implementación USB MSC/FAT y formato de canciones si está disponible.",
+  "priority": "high",
+  "status": "pending",
+  "created_at": "2026-12-04T00:29:32Z",
+  "dependencies": [],
+  "related_batches": [
+    "2026-12-04-sampla-usb-storage-v1.0.0.json"
+  ],
+  "related_pull_requests": [],
+  "acceptance_criteria": [
+    "Identificar versión exacta y referencias estables sin duplicar lotes.",
+    "Distinguir documentación, inspección de código y pruebas físicas."
+  ]
+}
