@@ -21,3 +21,7 @@ La puerta `acceptance.check_regression` detecta regresiones por caso en conteos 
 ## Fase 5
 
 Procedimiento y entradas exactas en `PRIVATE-TRANSFER.md`; `package_private_transfer.py` produce un paquete reproducible solo con herramientas y contrato públicos. Sin ZIP maestro, inventario, código de la ubicación real, parche contextual revisado y banco privado de regresión, STAB-277-EMPTY-MASK permanece BLOCKED para integración efectiva y no se puede generar v2.78. La prueba sintética no sustituye los 89 casos ni valida una corrección del motor original.
+
+## Fase 8 — traspaso a ChatGPT
+
+La integración del maestro corresponde a ChatGPT. El código híbrido de diagnóstico de picos y transporte FMP2/FVS1 es experimental; no se integra automáticamente en el maestro. El proponente BP-ONSET-OWNER superó controles sintéticos parciales; requiere completar la atribución de máscara Python y validar la reserva independiente de Dot antes de cualquier integración. El transporte FMP2 ha pasado pruebas sintéticas de lectura pero no incluye reproductor ni validación de cadena. La evaluación Groove es un control de desarrollo, no una aprobación de versión.

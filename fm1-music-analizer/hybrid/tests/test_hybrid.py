@@ -32,6 +32,10 @@ class HybridTests(unittest.TestCase):
         self.assertFalse(r['accepted']); self.assertIn('reattack',r['abstained'][0]['reason'])
         r=consensus([e(t=0),e(t=.1),e(t=0,engine='b',family='b'),e(t=.1,engine='b',family='b')])
         self.assertEqual(len(r['accepted']),2)
+    def test_drum_and_melodic_pitch_never_agree(self):
+        a=e(36,engine='a',family='a'); b=e(36,engine='b',family='b',role='percussion')
+        r=consensus([a,b]); self.assertFalse(r['accepted']); self.assertEqual(len(r['abstained']),2)
+
     def test_octaves_flagged(self):
         r=consensus([e(),e(72,engine='b',family='b')])
         self.assertEqual(len(r['octave_disagreements']),1); self.assertFalse(r['accepted'])

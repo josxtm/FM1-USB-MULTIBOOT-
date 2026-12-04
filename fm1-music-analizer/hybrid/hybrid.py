@@ -85,7 +85,7 @@ def consensus(events, tolerance=0.05, minimum_engines=2):
     for i, a in enumerate(events):
         for j in range(i+1, len(events)):
             b = events[j]
-            if abs(a.pitch-b.pitch) == 12 and abs(a.onset-b.onset) <= tolerance:
+            if (a.role == 'percussion') == (b.role == 'percussion') and abs(a.pitch-b.pitch) == 12 and abs(a.onset-b.onset) <= tolerance:
                 octave_disagreements.append({'indices': [i,j], 'reason': 'octave difference; no automatic correction'})
     while remaining:
         component = {min(remaining)}
@@ -93,7 +93,7 @@ def consensus(events, tolerance=0.05, minimum_engines=2):
         frontier = list(component)
         while frontier:
             i = frontier.pop()
-            neighbors = {j for j in remaining if events[i].pitch == events[j].pitch and abs(events[i].onset-events[j].onset) <= tolerance}
+            neighbors = {j for j in remaining if (events[i].role == 'percussion') == (events[j].role == 'percussion') and events[i].pitch == events[j].pitch and abs(events[i].onset-events[j].onset) <= tolerance}
             component |= neighbors
             remaining -= neighbors
             frontier.extend(neighbors)

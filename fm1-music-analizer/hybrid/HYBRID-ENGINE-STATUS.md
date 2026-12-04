@@ -35,3 +35,11 @@ Nueva ruta opt-in de Basic Pitch con ventanas de la rejilla original y decodific
 ## Fase 7 — lectura progresiva nativa
 
 `activation_inference.transcribe_global(..., audio_mode='stream-native')` evita cargar el WAV completo cuando es mono o estéreo a 22.050 Hz. Conserva los eventos en las pruebas limitadas de QA, con menor RSS en dos mediciones de una ejecución; todavía usa activaciones y decodificación globales. Rechaza otras tasas para no introducir remuestreo por ventanas no validado. Continúa opt-in, no es memoria acotada ni demuestra mejora musical. `benchmark_activation.py` ejecuta un modo por proceso y registra hash, CPU, RSS y espacio de activaciones. La validación en música electrónica real y la calibración permanecen pendientes.
+
+## Fase 8 — diagnóstico de precisión
+
+Se incorporó el contrato documental de Dot `70b306c` sin modificar su rama. `bp_decoder_trace.py` proporciona observación opt-in del decoder Python fijado; todavía no reproduce toda la semántica de propietario exigida por Dot; existe una política sintética aislada, no conectada al pipeline ni aprobada para corregir ataques. FMP2/FVS1 tienen transporte experimental independiente y pruebas sintéticas, sin reproductor ni aprobación para aplicar suplementos. `GROOVE-DEV-MANIFEST.json` documenta un control de percusión real con MIDI y licencia CC BY 4.0; la evaluación no es una mezcla musical ni una reserva. El híbrido no ha demostrado ganancia ni alcanzado criterios de aceptación; el cotejo de percusión con eventos tonales está separado.
+
+2026-12-04 UTC: Dot `1a7e9ba` publicó calibración diagnóstica que permanece bloqueada para selección. Sus resultados TS no se trasladan a Python ONNX. La política de ataques aislada no tiene reserva independiente ni trazas Python certificadas.
+
+Dot `496f60a` confirmó la pérdida de calibración de Dettato al pasar de síntesis a mezclas reales: la selección basada en ese calibrador sigue bloqueada. El proponente Python de ataques permanece aislado, sin equivalencia certificada con la traza TS ni reserva propia.

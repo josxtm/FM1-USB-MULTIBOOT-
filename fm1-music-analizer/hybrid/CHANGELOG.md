@@ -38,3 +38,11 @@
 
 - Lectura progresiva optativa para WAV 22.050 Hz con rejilla y decodificación global; pruebas de paridad y mediciones de proceso separadas. Sin promoción para producción.
 - Herramienta reproducible para medir huella de eventos, CPU, RSS y almacenamiento de activaciones. Otras tasas y memoria acotada siguen pendientes.
+
+## Fase 8 — 2026-12-03 UTC
+
+- Añadida observación optativa de picos y máscaras del decoder Python y control de percusión Groove con referencia MIDI; sin corrección automática.
+- Separadas las categorías de percusión y eventos sin rol de percusión en el consenso.
+- Implementados transportes independientes experimentales FMP2/2 y FVS1 a partir de los nuevos vectores documentales de Dot.
+- Política experimental optativa BP-ONSET-OWNER sobre procedencia suministrada: controles sintéticos, sin conexión al transcriptor ni aceptación musical.
+- Incorporadas evidencias de calibración de Dot hasta `496f60a`; selección automática permanece bloqueada.

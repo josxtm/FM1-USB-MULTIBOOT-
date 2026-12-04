@@ -354,5 +354,61 @@
     "rate_contrast": "eight resampled variants of same 5.4s synthetic clip, 16/22.05/44.1/48 kHz mono/stereo; whole mode exact event parity, not independent",
     "fresh_vocal": "Vocadito v3 track 1 SHA b509768315efad8120183b48e01d6090f1649d5bcc691241940dc7a100274ab8; exact event parity whole mode, model training overlap unknown; not electronic",
     "stream_limits": "only native 22050 Hz WAV mono/stereo; no streaming resampling, global decoding and activation storage remain unbounded in duration; not default"
+  },
+  "phase8": {
+    "status": "development_diagnostic_not_acceptance",
+    "dataset": {
+      "name": "Groove MIDI Dataset v1.0.0",
+      "license": "CC BY 4.0",
+      "owner": "Google LLC",
+      "reference": "GROOVE-DEV-MANIFEST.json",
+      "source_audio_sha256": "a95d0c1e9d4ec05b97d57887c70b815e6fbb2963f0924a69f422eb02e953bd21",
+      "source_midi_sha256": "866559edca020bd4513bd0c1759ce9a375a80dea85040e5874f10860d4bfd208",
+      "clip_sha256": "c7cf50ee243f9521339200b6aba405c99396a3e39c20a59838baeee1ab278390",
+      "selection": "first 8 seconds; development, not independent holdout; first/last 50ms excluded"
+    },
+    "dettato": {
+      "drum_onset_exact_gm": {
+        "tp": 46,
+        "fp": 44,
+        "fn": 22,
+        "precision": 0.5111111111111111,
+        "recall": 0.6764705882352942,
+        "f1": 0.5822784810126582
+      },
+      "tonal_events_unscored": 0,
+      "model_seconds_concurrent": 49.2356
+    },
+    "basic_pitch": {
+      "drum_metrics": "SKIPPED, no drum-track output",
+      "tonal_events_unscored": 5,
+      "model_seconds_concurrent": 2.3428
+    },
+    "hybrid": {
+      "baseline": "basic-pitch",
+      "drum_metrics": "SKIPPED, baseline has no drum track",
+      "tonal_events_unscored": 5,
+      "accepted": 0,
+      "abstentions": 95
+    },
+    "trace": {
+      "decoder_source_sha256": "85c55fb1f09b39179d388fba65c7becb9bf9f86276495405e067a566ca3dc248",
+      "notes_same_as_stock": true,
+      "notes": 5,
+      "attack_candidates": 10,
+      "candidate_discarded": 10,
+      "first_mask_owner_count": 0,
+      "note": "diagnostic; Melodia masks not traced; no automatic onset correction"
+    },
+    "limitations": "one human-performed electronic drum control only; MIDI GM exact pitch is not acoustic ground truth; no bass/pads/song or independent reserve; no accuracy improvement",
+    "dot_handoff": "1a7e9bac7e6998f34d18d12765b33c337a2698ee",
+    "onset_owner": {
+      "policy": "synthetic prototype only",
+      "synthetic_tests": 5,
+      "connected_to_pipeline": false,
+      "independent_holdout": "SKIPPED",
+      "trace_python_equivalence": "BLOCKED"
+    },
+    "calibration": "Dot TS diagnostic only; selection blocked; no confidence transfer to Python"
   }
 }
