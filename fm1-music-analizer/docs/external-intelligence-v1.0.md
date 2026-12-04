@@ -1563,3 +1563,53 @@ En la mezcla nativa, dos pasadas diagnósticas de Dettato reprodujeron exactamen
 De los 111 eventos con puntuación bruta del reparador ≥0,75, 100 acertaron Note Off con la tolerancia de nota completa y 11 no. Los 4 del otro grupo acertaron, sin volumen suficiente para comparación estadística. Los 115 eventos emitidos acertaron el ataque; faltaron 8 del banco. No hay negativos de ataque entre las emisiones para validar riesgo, y el valor bruto no está calibrado para finales ni para música de otros productores. Brier, ECE y probabilidades de selección no se publican de este contraste. `confidence:null`. Resumen repetido byte por byte `b8c830a7bf6fe3d955081547e09482e17b5344ef336b642ab746f9c9face4a98`. Ninguna modificación a los modelos o la selección.
 
 Consolidación reproducida de los controles y puntajes de esta fase: `466cdb4ba4d5869f94df472cf34656159255e2bcbff70050ac5ce1d74225152e`.
+
+## Auditoría 012: grabaciones de un sintetizador analógico, nivel y admisión de ataques
+
+**SE1-ANALOG-LEVEL-67 · PASS diagnóstico; evaluación de ataques y selección BLOCKED.** Nueva cadena externa a Vibez y a los bancos anteriores: [WaivOps/Patchbanks SYN-SE1 v1.0, Zenodo 13993751, CC BY 4.0](https://zenodo.org/records/13993751), grabaciones de un Studio Electronics SE1 analógico. Se comprobaron los MD5 del distribuidor para audio y referencia. Son one-shots estéreo a 44,1 kHz, no canciones, y sus etiquetas son teclas, no marcas de ataque ni Note Off. Se preseleccionaron los presets 01/06/11/16/21/26/31/36 y las teclas C2/G2/C3/G3. Quedaron 28 tomas sin sustituir las cuatro combinaciones ausentes. No se confirma independencia respecto al entrenamiento ni diversidad de productores dentro de este banco.
+
+**Referencia antes de inferir.** En 5/28 se corroboró la tecla publicada por pico espectral y periodicidad en ambos canales dentro de ±0,5 semitono; el resto se deja sin corroborar, no se reetiqueta. Las 28 ya cruzaban el umbral desde el primer cuadro de 10 ms y no acreditan el margen de silencio previo: **0 ataques puntuables**. Una toma mantuvo energía cerca del borde final; ninguna aportó prueba de continuidad tonal al borde según el test de periodicidad y frecuencia. Eso no convierte la duración del archivo, ni el cero añadido alrededor, en Note Off. Sin marcas originales no se puntúa final de nota.
+
+**Intervención de una variable.** A los mismos WAV se les añadieron 0,5 s de ceros a cada lado para contexto de decodificación, fuera de la evaluación acústica. Se comparó ganancia 1 con ¼ exacto (−12,04 dB); al invertirla se recuperó cada muestra. En las tomas originales sin ceros añadidos, mediana pico −4,43 dBFS, RMS −18,16 dBFS y factor de cresta 13,99 dB. La intervención cambia pico y RMS juntos, no el factor de cresta: no los separa como causas.
+
+| Basic Pitch 0.4.0 ONNX | Ganancia 1 | Ganancia ¼ |
+|---|---:|---:|
+| Salidas tonales totales | 44 | 46 |
+| Tomas con al menos una salida en la tecla declarada | 25/28 | 25/28, mismas identidades de toma |
+| Tomas con altura corroborada en que recuperó esa altura | 5/5 | 5/5 |
+| Salida idéntica (altura, inicio y fin) a la versión a nivel 1 | 28/28 | 6/28 |
+| Movimientos del proponente congelado, sin ataque que los valide | 3 | 2 |
+
+Conservar la tecla y conservar la transcripción son hechos distintos. Los cinco movimientos entre ambas pasadas se registran como propuestas experimentales, **no** correcciones constatadas; este banco exige abstenerse de puntuar o aprobar sus cambios de ataque. Sin TP/FP de ataques, Brier, ECE ni confianza de selección. Dettato y v2.77 **SKIPPED** en este corte; la temperatura, mezcla y procesado dinámico no se compararon. No deducir normalización universal. Manifiesto `03ca30c2fe1e6e67631bbb57e9082d95dd5224c2f32464374171bc07c67ab0eb`; doble inferencia idéntica `d8ed587f5fd95b17fb17d89b957e9745e8c5e9cd4b5afa2ba8d815cf2ba146b4`. Sin WAV, etiquetas ni pesos redistribuidos.
+
+## Auditoría 012: referencias acústicas anotadas y verificación de la nueva traza
+
+### BP-OWNER-HEAD-68 · PASS de transferencia diagnóstica; activación BLOCKED
+
+Leí en solo lectura el head `2bda2d45966f1665b9db6a26ed23649c52e84a05` de la PR #119 y su [CI 47257386492](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47257386492), terminado con éxito. Sobre los **cuatro cortes diagnósticos ya congelados** de mshoxxDB v1.2 repetí la inferencia ONNX con la traza de ese head, no con la aproximación anterior de primer propietario. Misma entrada PCM, pesos, regla de evaluación, MIDI original y parámetros. El conversor de candidatos coincidió con la reconstrucción independiente de último escritor, mayoría, empate y altura propia: 328 descartes por máscara, 3 empates y 321 candidatos admitidos por procedencia/identidad. Las 98.841 escrituras Melodia son un registro separado, no se concedió a esa etapa propiedad de ataques.
+
+Resultado reproducido: stock → propuesta **413/1084/1292 → 416/1081/1289** en altura e inicio, **228/1269/1477 → 229/1268/1476** en nota completa MIDI (TP/FP/FN). Cinco movimientos, sin perder identidades correctas previas. Artefacto de replay `bff78743ef8db5117b7a5bb51b98c7bbe55feb5f4958441440cba73192d294c1`. Es compatibilidad con el resultado anterior en dos temas del mismo productor, **no** nueva reserva electrónica ni prueba que habilite la corrección. Audio, MIDI y matrices se mantienen privados.
+
+### GOOD-SOUNDS-ACOUSTIC-68 · PASS diagnóstico externo; activación BLOCKED
+
+[Good-sounds, MTG/UPF, Zenodo 4588740](https://zenodo.org/records/4588740): usé los registros de flauta, clarinete y trompeta de tres intérpretes con marcas manuales de inicio, comienzo de release y offset final. En la descripción se declara CC BY-NC 4.0 aunque el campo de Zenodo indica BY; se aplicó para esta investigación la condición más restrictiva y no se publica material fuente. Las entradas de bajo y violonchelo no tienen pares manuales completos de inicio y final en los metadatos: no se sustituyeron por notas supuestas. No es un banco electrónico ni independencia confirmada del entrenamiento.
+
+Se fijaron seis notas no usadas como referencia del corpus, por cuantiles de ID de cada instrumento con marcas y audio completo, antes de inferir. Se verificaron los MD5 de las tablas y CRC de los 18 WAV obtenidos por rangos. Se conservaron las marcas de muestra y el campo semitone original; el contrato de evaluación deriva la altura de nombre+octava científica (C4=MIDI60, en esta muestra equivalente a semitone+12) y la corrobora con periodicidad y picos del espectro. **16/18** admitidas (5/6/5), dos abstenciones por falta de corroboración. PCM mono 48 kHz, sin ediciones temporales. Referencia congelada `1769660c8b34419c3a6ebcff0e572a6cfda47001a5a146bdcb218bf2d025232e`.
+
+Con la traza real de Codex, la reconstrucción independiente coincidió en todos los propietarios utilizables. En las 16 tomas originales hubo 8 candidatos con procedencia en 7 tomas; 4 alturas originales fuera de 31–84. No se movió ninguna nota, ni en seco ni con el eco controlado. Las razones de rechazo se contabilizan por candidato y nota propuesta, no por grabación: en seco 8 fuera de ventana/rango, 1 propietario no correspondiente y 1 evidencia acústica insuficiente. Resultado stock y proponente iguales contra marcas acústicas del corpus: **7/15/9** altura+inicio y **3/19/13** nota completa (TP/FP/FN, ±50 ms ambos bordes); el marcador final es acústico, no MIDI Note Off. Contra el ataque de la fuente fija, el par con eco dio **8/16/8**; no se puntuó un final húmedo supuesto. Inferencia repetida byte a byte `58ed7effd2edd53dbef6205652fae673603c32a2e0c0eea76ac4ddec92a98512`. Una prueba de abstención en estas tres familias no mide eficacia en una mezcla electrónica.
+
+### GOODSOUNDS-RELEASE-KNEE-68 · FAIL como estimador de release transferible
+
+Hipótesis nueva, no es la regla de dos escalas: estimar el **comienzo manual de release** por quiebre de pendiente en la envolvente, con altura y ataque suministrados. Comparar RMS contra magnitud de cinco armónicos y contra esa magnitud con guarda de fase del fundamental, sin mirar la marca de release al ejecutar. Ventana Hann de 40 ms, paso 10 ms a 16 kHz, F0 local en 120 ms desde 160 ms postataque dentro de ±50 centésimas de la altura nominal. Ajuste lineal previo [−180,−35] ms y posterior [+25,+155] ms: pendiente previa [−28,40], posterior ≤−65 y caída de pendiente ≥70 dB/s, residual de cada ajuste ≤6 dB, energía previa ≥−32 dB de la amplitud de referencia. Se abstiene si aparecen candidatos distantes ≥80 % del mejor. La guarda exige resultante circular ≥0,90 tras detrendar fase previa. Parámetros congelados. Parejas: señal directa más una sola copia a +180 ms y amplitud 0,35, sin cambiar la excitación. En el procesado se usa la marca **seca** solo como objetivo de la excitación original, no como fin audible del eco.
+
+| Evidencia | Seco: aciertos / errores / abstenciones | Eco: aciertos / errores / abstenciones |
+|---|---:|---:|
+| Pendiente RMS | 7/8/1 | 3/6/7 |
+| Pendiente armónica | 5/10/1 | 3/9/4 |
+| Armónicos con guarda de fase | 5/10/1 | 3/9/4 |
+
+Tolerancia ±50 ms, 16 casos por condición. La guarda cambió un tiempo con eco sin mejorar la cuenta. Entre los pares en que ambas versiones devolvieron una estimación, el desplazamiento mediano fue +141 ms (RMS, 9 pares), +189 ms (armónicos, 12) y +199 ms (armónicos+fase, 12). No adoptar: dirección y cobertura varían y el eco puede dominar el quiebre. No usar ninguna de estas cifras para corregir todos los finales, ni confundir inicio de release, fin audible o MIDI Note Off. Replay `0f46bb4fd4e12b47e7e3b2490dad715b6adc6fed3b2b041e83eaf1459a5a35d8`.
+
+### GOOD-SOUNDS-LEVEL-68 · PASS contraste causal; calibración BLOCKED
+
+Mismas 16 tomas sin eco, solo ganancia 1→¼ exacta con recuperación inversa de cada muestra; mismas anotaciones del evento de origen. Se conservaron exactamente las salidas completas de **10/16** tomas y 15 eventos exactos en común. Basic Pitch pasó de **7/15/9 a 8/17/8** en inicio y de **3/19/13 a 4/21/12** completos acústicos (TP/FP/FN); el proponente no movió notas a ningún nivel. Más TP y más FP no respaldan una normalización global. Muestra pequeña, tres intérpretes y sin prueba de generalización entre grabaciones comerciales; no ajustar ni publicar confianza. Replay `b10f1dfaa73f04b9d67f716e89a95e3557c565c1eb74b78130883a18a631b288`.

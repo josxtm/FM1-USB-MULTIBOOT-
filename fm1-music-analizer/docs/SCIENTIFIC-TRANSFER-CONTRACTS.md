@@ -183,3 +183,20 @@ Resuelve la diferencia entre desactivar **forma** y desactivar el **suplemento c
 | Velocidad fuera / 48 / 125 / primero | Solo base | 960 | `bfb06b64b3e21f5ab9d87f01ccb88fdf3e246636fbc6cd7abee925e2e198c899` |
 
 8.000 muestras idénticas entre evaluación Python/NumPy vectorizada y Node por muestra, dos replays exactos; agregado `2b32c966c18c0aef8f6fc4abba8aeac92947fc1eb354cc2c1e11fbccefae651b`. Para distinguir el control de bandera 0 del fallback base en p48, las cinco muestras en offsets [0,1,7,51,959] son [−702,−1059,−2369,−3157,7318] frente a [−1909,−2878,−6440,−8583,19892]. Vectores matemáticos propios, sin código de firmware, audio, patches privados ni inferencia de presets. No define transición entre tramos, manejo de armónicos 13–16, recuperación de fase real ni reproducción combinada con envolvente FMP2. No es evidencia para habilitar un renderer físico.
+
+## FMP2-GRID-ORDER-68 · PASS numérico en copia de prueba; integración SKIPPED
+
+Cotejo independiente de `fmp2_render.py` del [head de Codex 2bda2d4](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/2bda2d45966f1665b9db6a26ed23649c52e84a05/fm1-music-analizer/hybrid/fmp2_render.py) (SHA-256 `1f3cb616558a57b98728038fd7e339e9eef3073d111072a93efb4667d31f7ee6`) contra el PCM de referencia generado por Node. El perfil `base_complex`, p60/g0,72, difiere en 319 de 32.000 muestras, índices afectados entre 12.641 y 13.120, con máximo **18.659 LSB**. El techo de amplitud coincidía; no es error de redondeo de 1 LSB ni se corrige cambiando la cuantización final.
+
+**Orden obligatorio para reproducir los vectores históricos.** Construir primero la envolvente **compuesta** de 200 × 16 en la rejilla de 10 ms. En el anclaje i: `t_i=i*0.01`, `u_i=t_i-0.1`; si `u_i<0` el coeficiente vale cero. En los demás puntos, aplicar exactamente la regla documentada de sustain/release y mezcla de alturas/puertas, evaluando el producto de agarre por factor de cola **en ese anclaje**. Conservar el límite `u≤gate` y la comparación de armónicos con `0.43*SR` en la rejilla. Solo después, en cada muestra n, interpolar linealmente los **coeficientes ya compuestos**, con `q=min(199, (n/16000)*100)`, `i=floor(q)`, `j=min(199,i+1)` y peso `q-i`. Mantener fase de seno sintética desde el ataque, rampa 9 ms, techo .985 y conversión PCM16 habituales. No recalcular la decisión sustain/release, el producto ni el tope de sustain directamente a 16 kHz. Las dos operaciones no conmutan.
+
+Con esta única intervención, una copia de auditoría sin cambios en la rama de Codex produjo **256.000/256.000 muestras exactas**, con los cuatro vectores históricos y cuatro puertas adicionales fuera de rejilla. Referencias completas para esos cuatro casos:
+
+| Perfil | Altura | Gate, s | SHA-256 PCM16 LE |
+|---|---:|---:|---|
+| base_complex | 49 | 0,197321 | `8288b9540151a3c4577d4542f1fe0bd1630479af0b4cf48b2e097be6dbd23485` |
+| base_complex | 55 | 0,47123 | `a9a271c7ddc9c35063aab1e911b10da5ebd0ccbfbfc2867ed72503a6be57022a` |
+| base_complex | 64 | 0,897123 | `f30a4c430ae01d17555cb56db89a6e62d3462799a474c1c5417b045cb0f0bb67` |
+| base_normal | 52 | 0,421875 | `f8ab04875cc893a7704e030b8456c0958a6442468f603fa0530676ec9737e8cd` |
+
+Agregado repetido `a59bb4786ad7f64180334a95a3c17e20861e0f7858431971c18b7beabb7a0b33`. Esta comprobación de NumPy/Node usa solo perfiles artificiales redistribuibles. No define transiciones FVS1, reproducción conjunta ni compatibilidad física. La corrección debe volver a pasar los vectores en la rama de ingeniería antes de promover su renderer; no se ha aplicado al maestro.

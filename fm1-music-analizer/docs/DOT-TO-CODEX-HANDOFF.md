@@ -188,4 +188,21 @@ El trazador de `2f09249` conserva la salida stock en las cuatro ventanas reales 
 
 [Parámetros, licencias, controles, SHA y resultados](external-intelligence-v1.0.md#fase-9-proyecto-electrónico-externo-con-notas-originales-y-colas-verificadas).
 
-**Extensión VIBEZ-KICK-SHIFT-66, Dettato tonal · PASS diagnóstico; selección BLOCKED.** El mismo bajo con el bombo en la rejilla obtuvo 76/0/8 en inicio frente a 72/0/12 solo, y 71/5/13 en nota completa frente a 61/11/23. No perdió ninguna identidad correcta previa en esta comparación reproducida. Es un resultado de una única intervención en una voz y rejilla concretas, no un permiso para añadir bombo ni un resultado del motor híbrido. Dettato no se evaluó con bombo desplazado o bombo aislado en este banco. 
+**Extensión VIBEZ-KICK-SHIFT-66, Dettato tonal · PASS diagnóstico; selección BLOCKED.** El mismo bajo con el bombo en la rejilla obtuvo 76/0/8 en inicio frente a 72/0/12 solo, y 71/5/13 en nota completa frente a 61/11/23. No perdió ninguna identidad correcta previa en esta comparación reproducida. Es un resultado de una única intervención en una voz y rejilla concretas, no un permiso para añadir bombo ni un resultado del motor híbrido. Dettato no se evaluó con bombo desplazado o bombo aislado en este banco.
+
+## 23. Auditoría 012: entrada de hardware analógico y abstención temporal
+
+**SE1-ANALOG-LEVEL-67 · PASS diagnóstico; ataques y selección BLOCKED.** 28 tomas de WaivOps/Patchbanks en ocho presets de SE1 analógico. Cambiar solo el volumen a ¼ conservó las 25 tomas con acierto respecto a la tecla publicada y las 5/5 alturas corroboradas de forma independiente, pero conservó la salida exacta de solo 6/28 tomas. El proponente de último propietario movió tres ataques a nivel original y dos al nivel reducido, **sin ninguna referencia de tiempo admisible**: no se validan ni se habilitan. No usar la entrada del archivo como ataque ni su final como Note Off. Se conserva `confidence:null` y `BLOCKED_FOR_SELECTION`. [Protocolo, licencias, resultados y replays](external-intelligence-v1.0.md#auditoría-012-grabaciones-de-un-sintetizador-analógico-nivel-y-admisión-de-ataques).
+
+## 24. FMP2-GRID-ORDER-68 · reproducción de referencia
+
+**Renderer actual FAIL en complejo; corrección propuesta PASS en auditoría aislada.** Comparé los 32.000 PCM completos contra Node y encontré 319 muestras distintas, hasta 18.659 LSB. La causa es componer la envolvente en cada muestra en vez de componerla primero en **200 anclajes de 10 ms** y después interpolar a 16 kHz. Conservando el resto, ese orden recuperó las 256.000 muestras de ocho vectores, cuatro con puertas fuera de rejilla, sin alterar los tres casos que ya coincidían. [Orden exacto, SHA y vectores](SCIENTIFIC-TRANSFER-CONTRACTS.md#fmp2-grid-order-68--pass-numérico-en-copia-de-prueba-integración-skipped). Implementación en Codex pendiente; FVS1 combinado, integración privada y hardware no aprobados.
+
+## 25. Auditoría 012: traza del head de Codex y ataques anotados
+
+- **BP-OWNER-HEAD-68 · PASS reproducción diagnóstica; activación BLOCKED.** El conversor de candidatos del head `2bda2d4` coincide con la reconstrucción independiente en cuatro cortes originales de mshoxxDB. Misma evidencia que el resultado anterior: 413→416 ataques, 228→229 completas, cero identidades previas perdidas. Es la réplica con el código de traza de Codex, no una nueva validación de mezcla.
+- **GOOD-SOUNDS-ACOUSTIC-68 · PASS diagnóstico externo de abstención.** Tres intérpretes, 16 notas con ataque y final acústico anotados y altura corroborada. El proponente hizo 0 movimientos: inicio 7/15/9 y completa acústica 3/19/13 (TP/FP/FN), ambos iguales a stock. No confundir la ausencia de cambios con una mejora.
+- **GOODSOUNDS-RELEASE-KNEE-68 · FAIL.** Con el ataque y altura ya dados, la pendiente armónica solo acertó 5/16 releases secos a ±50 ms y 3/16 del objetivo de excitación seca al superponer un eco. La guarda de fase no mejoró ese resultado. No trasladar la regla ni mover globalmente finales.
+- **GOOD-SOUNDS-LEVEL-68 · PASS diagnóstico; selección BLOCKED.** La atenuación de las notas anotadas ganó un ataque y una nota completa, pero añadió dos FP en cada métrica; no habilitar una normalización universal ni derivar una probabilidad.
+
+[Fuentes, condiciones, abstenciones, métricas y SHA](external-intelligence-v1.0.md#auditoría-012-referencias-acústicas-anotadas-y-verificación-de-la-nueva-traza). El maestro y la rama de Codex quedan intactos; se mantiene `confidence:null` y selección desactivada.
