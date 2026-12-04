@@ -1,0 +1,827 @@
+{
+  "acoustics": {
+    "descriptive_not_classifier": true,
+    "harmonic_cosine": {
+      "A": [
+        0.9670821583486598,
+        0.9958298879292069,
+        0.9998900152486546
+      ],
+      "E": [
+        0.8902200694087252,
+        0.9874032122542358,
+        0.9995016709637776
+      ],
+      "H": [
+        0.9670821583486598,
+        0.9958298879292069,
+        0.9998900152486546
+      ],
+      "R": [
+        0.36103256442577375,
+        0.8461479788742714,
+        0.9825705900679274
+      ]
+    },
+    "period_correlation_H": [
+      0.834292168441327,
+      0.9978559984745112,
+      0.9992983939210597
+    ],
+    "period_correlation_R": [
+      0.7089340857668397,
+      0.9865244094705252,
+      0.9954283523059901
+    ],
+    "rel_wave_difference_R_H": [
+      0.8395599966904356,
+      1.1389832723532853,
+      1.44678087142773
+    ]
+  },
+  "bp_onnx_sha256": "2c3c1d144bfa61ad236e92e169c13535c880469a12a047d4e73451f2c059a0ec",
+  "component": "NAM-GAPLESS-REATTACK-103",
+  "confidence": null,
+  "controls": {
+    "A": {
+      "pcm_sha256": "eb3b358664c9090faf5623d44de8073af93a96d5d586098e833a84f6863d33aa",
+      "references": 4,
+      "results": {
+        "bp": {
+          "elapsed_s": 0.516,
+          "process_peak_mib": 218.1,
+          "stage_delta": null,
+          "stages": {
+            "bp": {
+              "anchored_full": {
+                "reattacks": 0,
+                "tp": 0
+              },
+              "candidate_near_28_stamps": 21,
+              "full": {
+                "counts": [
+                  0,
+                  59,
+                  4
+                ],
+                "f1": 0.0,
+                "reattacks": 0
+              },
+              "on": {
+                "counts": [
+                  4,
+                  55,
+                  0
+                ],
+                "f1": 0.12698412698412698,
+                "reattacks": 0
+              },
+              "outside": 0
+            }
+          }
+        },
+        "det": {
+          "elapsed_s": 57.6,
+          "process_peak_mib": 1542.2,
+          "stage_delta": {
+            "RAW->REPAIR": {
+              "full": {
+                "gained": 0,
+                "lost": 0,
+                "reattack_gained": 0,
+                "reattack_lost": 0
+              },
+              "on": {
+                "gained": 0,
+                "lost": 0,
+                "reattack_gained": 0,
+                "reattack_lost": 0
+              }
+            },
+            "REPAIR->GROUPED": {
+              "full": {
+                "gained": 0,
+                "lost": 0,
+                "reattack_gained": 0,
+                "reattack_lost": 0
+              },
+              "on": {
+                "gained": 0,
+                "lost": 0,
+                "reattack_gained": 0,
+                "reattack_lost": 0
+              }
+            }
+          },
+          "stages": {
+            "GROUPED": {
+              "anchored_full": {
+                "reattacks": 0,
+                "tp": 0
+              },
+              "candidate_near_28_stamps": 0,
+              "full": {
+                "counts": [
+                  0,
+                  4,
+                  4
+                ],
+                "f1": 0.0,
+                "reattacks": 0
+              },
+              "on": {
+                "counts": [
+                  0,
+                  4,
+                  4
+                ],
+                "f1": 0.0,
+                "reattacks": 0
+              },
+              "outside": 0
+            },
+            "RAW": {
+              "anchored_full": {
+                "reattacks": 0,
+                "tp": 0
+              },
+              "candidate_near_28_stamps": 0,
+              "full": {
+                "counts": [
+                  0,
+                  4,
+                  4
+                ],
+                "f1": 0.0,
+                "reattacks": 0
+              },
+              "on": {
+                "counts": [
+                  0,
+                  4,
+                  4
+                ],
+                "f1": 0.0,
+                "reattacks": 0
+              },
+              "outside": 1
+            },
+            "REPAIR": {
+              "anchored_full": {
+                "reattacks": 0,
+                "tp": 0
+              },
+              "candidate_near_28_stamps": 0,
+              "full": {
+                "counts": [
+                  0,
+                  4,
+                  4
+                ],
+                "f1": 0.0,
+                "reattacks": 0
+              },
+              "on": {
+                "counts": [
+                  0,
+                  4,
+                  4
+                ],
+                "f1": 0.0,
+                "reattacks": 0
+              },
+              "outside": 0
+            }
+          }
+        },
+        "v277": {
+          "elapsed_s": 9.946,
+          "process_peak_mib": 390.3,
+          "stage_delta": null,
+          "stages": {
+            "v277": {
+              "anchored_full": {
+                "reattacks": 0,
+                "tp": 0
+              },
+              "candidate_near_28_stamps": 0,
+              "full": {
+                "counts": [
+                  0,
+                  18,
+                  4
+                ],
+                "f1": 0.0,
+                "reattacks": 0
+              },
+              "on": {
+                "counts": [
+                  1,
+                  17,
+                  3
+                ],
+                "f1": 0.09090909090909091,
+                "reattacks": 0
+              },
+              "outside": 0
+            }
+          }
+        }
+      },
+      "sample_frames": 350212,
+      "second_references": 0
+    },
+    "E": {
+      "pcm_sha256": "cdbedd0acea38a2e109c930d627e6ee45454a007bb756ccb63443758e185df9b",
+      "references": 4,
+      "results": {
+        "bp": {
+          "elapsed_s": 0.432,
+          "process_peak_mib": 208.7,
+          "stage_delta": null,
+          "stages": {
+            "bp": {
+              "anchored_full": {
+                "reattacks": 0,
+                "tp": 0
+              },
+              "candidate_near_28_stamps": 4,
+              "full": {
+                "counts": [
+                  0,
+                  20,
+                  4
+                ],
+                "f1": 0.0,
+                "reattacks": 0
+              },
+              "on": {
+                "counts": [
+                  4,
+                  16,
+                  0
+                ],
+                "f1": 0.3333333333333333,
+                "reattacks": 0
+              },
+              "outside": 0
+            }
+          }
+        },
+        "det": {
+          "elapsed_s": 58.894,
+          "process_peak_mib": 1541.8,
+          "stage_delta": {
+            "RAW->REPAIR": {
+              "full": {
+                "gained": 0,
+                "lost": 0,
+                "reattack_gained": 0,
+                "reattack_lost": 0
+              },
+              "on": {
+                "gained": 0,
+                "lost": 0,
+                "reattack_gained": 0,
+                "reattack_lost": 0
+              }
+            },
+            "REPAIR->GROUPED": {
+              "full": {
+                "gained": 0,
+                "lost": 0,
+                "reattack_gained": 0,
+                "reattack_lost": 0
+              },
+              "on": {
+                "gained": 0,
+                "lost": 0,
+                "reattack_gained": 0,
+                "reattack_lost": 0
+              }
+            }
+          },
+          "stages": {
+            "GROUPED": {
+              "anchored_full": {
+                "reattacks": 0,
+                "tp": 0
+              },
+              "candidate_near_28_stamps": 0,
+              "full": {
+                "counts": [
+                  0,
+                  4,
+                  4
+                ],
+                "f1": 0.0,
+                "reattacks": 0
+              },
+              "on": {
+                "counts": [
+                  0,
+                  4,
+                  4
+                ],
+                "f1": 0.0,
+                "reattacks": 0
+              },
+              "outside": 0
+            },
+            "RAW": {
+              "anchored_full": {
+                "reattacks": 0,
+                "tp": 0
+              },
+              "candidate_near_28_stamps": 0,
+              "full": {
+                "counts": [
+                  0,
+                  4,
+                  4
+                ],
+                "f1": 0.0,
+                "reattacks": 0
+              },
+              "on": {
+                "counts": [
+                  0,
+                  4,
+                  4
+                ],
+                "f1": 0.0,
+                "reattacks": 0
+              },
+              "outside": 1
+            },
+            "REPAIR": {
+              "anchored_full": {
+                "reattacks": 0,
+                "tp": 0
+              },
+              "candidate_near_28_stamps": 0,
+              "full": {
+                "counts": [
+                  0,
+                  4,
+                  4
+                ],
+                "f1": 0.0,
+                "reattacks": 0
+              },
+              "on": {
+                "counts": [
+                  0,
+                  4,
+                  4
+                ],
+                "f1": 0.0,
+                "reattacks": 0
+              },
+              "outside": 0
+            }
+          }
+        },
+        "v277": {
+          "elapsed_s": 9.667,
+          "process_peak_mib": 390.5,
+          "stage_delta": null,
+          "stages": {
+            "v277": {
+              "anchored_full": {
+                "reattacks": 0,
+                "tp": 1
+              },
+              "candidate_near_28_stamps": 1,
+              "full": {
+                "counts": [
+                  1,
+                  22,
+                  3
+                ],
+                "f1": 0.07407407407407407,
+                "reattacks": 0
+              },
+              "on": {
+                "counts": [
+                  1,
+                  22,
+                  3
+                ],
+                "f1": 0.07407407407407407,
+                "reattacks": 0
+              },
+              "outside": 1
+            }
+          }
+        }
+      },
+      "sample_frames": 350212,
+      "second_references": 0
+    },
+    "H": {
+      "pcm_sha256": "806b43b069497b1b7ceb1878a6129c17a188b83563e97d93b99cc74678f94141",
+      "references": 4,
+      "results": {
+        "bp": {
+          "elapsed_s": 0.39,
+          "process_peak_mib": 209.4,
+          "stage_delta": null,
+          "stages": {
+            "bp": {
+              "anchored_full": {
+                "reattacks": 0,
+                "tp": 2
+              },
+              "candidate_near_28_stamps": 0,
+              "full": {
+                "counts": [
+                  2,
+                  10,
+                  2
+                ],
+                "f1": 0.25,
+                "reattacks": 0
+              },
+              "on": {
+                "counts": [
+                  4,
+                  8,
+                  0
+                ],
+                "f1": 0.5,
+                "reattacks": 0
+              },
+              "outside": 0
+            }
+          }
+        },
+        "det": {
+          "elapsed_s": 60.675,
+          "process_peak_mib": 1543.7,
+          "stage_delta": {
+            "RAW->REPAIR": {
+              "full": {
+                "gained": 0,
+                "lost": 0,
+                "reattack_gained": 0,
+                "reattack_lost": 0
+              },
+              "on": {
+                "gained": 0,
+                "lost": 0,
+                "reattack_gained": 0,
+                "reattack_lost": 0
+              }
+            },
+            "REPAIR->GROUPED": {
+              "full": {
+                "gained": 0,
+                "lost": 0,
+                "reattack_gained": 0,
+                "reattack_lost": 0
+              },
+              "on": {
+                "gained": 0,
+                "lost": 0,
+                "reattack_gained": 0,
+                "reattack_lost": 0
+              }
+            }
+          },
+          "stages": {
+            "GROUPED": {
+              "anchored_full": {
+                "reattacks": 0,
+                "tp": 0
+              },
+              "candidate_near_28_stamps": 0,
+              "full": {
+                "counts": [
+                  0,
+                  4,
+                  4
+                ],
+                "f1": 0.0,
+                "reattacks": 0
+              },
+              "on": {
+                "counts": [
+                  0,
+                  4,
+                  4
+                ],
+                "f1": 0.0,
+                "reattacks": 0
+              },
+              "outside": 0
+            },
+            "RAW": {
+              "anchored_full": {
+                "reattacks": 0,
+                "tp": 0
+              },
+              "candidate_near_28_stamps": 0,
+              "full": {
+                "counts": [
+                  0,
+                  4,
+                  4
+                ],
+                "f1": 0.0,
+                "reattacks": 0
+              },
+              "on": {
+                "counts": [
+                  0,
+                  4,
+                  4
+                ],
+                "f1": 0.0,
+                "reattacks": 0
+              },
+              "outside": 0
+            },
+            "REPAIR": {
+              "anchored_full": {
+                "reattacks": 0,
+                "tp": 0
+              },
+              "candidate_near_28_stamps": 0,
+              "full": {
+                "counts": [
+                  0,
+                  4,
+                  4
+                ],
+                "f1": 0.0,
+                "reattacks": 0
+              },
+              "on": {
+                "counts": [
+                  0,
+                  4,
+                  4
+                ],
+                "f1": 0.0,
+                "reattacks": 0
+              },
+              "outside": 0
+            }
+          }
+        },
+        "v277": {
+          "elapsed_s": 10.712,
+          "process_peak_mib": 390.8,
+          "stage_delta": null,
+          "stages": {
+            "v277": {
+              "anchored_full": {
+                "reattacks": 0,
+                "tp": 0
+              },
+              "candidate_near_28_stamps": 0,
+              "full": {
+                "counts": [
+                  0,
+                  19,
+                  4
+                ],
+                "f1": 0.0,
+                "reattacks": 0
+              },
+              "on": {
+                "counts": [
+                  1,
+                  18,
+                  3
+                ],
+                "f1": 0.08695652173913043,
+                "reattacks": 0
+              },
+              "outside": 0
+            }
+          }
+        }
+      },
+      "sample_frames": 350212,
+      "second_references": 0
+    },
+    "R": {
+      "pcm_sha256": "7ca7bcc31cfe2bc5e121be2f66db01cb7d380ad0687037a95d692a02d535c83c",
+      "references": 32,
+      "results": {
+        "bp": {
+          "elapsed_s": 0.514,
+          "process_peak_mib": 208.4,
+          "stage_delta": null,
+          "stages": {
+            "bp": {
+              "anchored_full": {
+                "reattacks": 26,
+                "tp": 30
+              },
+              "candidate_near_28_stamps": 28,
+              "full": {
+                "counts": [
+                  30,
+                  25,
+                  2
+                ],
+                "f1": 0.6896551724137931,
+                "reattacks": 26
+              },
+              "on": {
+                "counts": [
+                  32,
+                  23,
+                  0
+                ],
+                "f1": 0.735632183908046,
+                "reattacks": 28
+              },
+              "outside": 0
+            }
+          }
+        },
+        "det": {
+          "elapsed_s": 60.312,
+          "process_peak_mib": 1544.3,
+          "stage_delta": {
+            "RAW->REPAIR": {
+              "full": {
+                "gained": 0,
+                "lost": 1,
+                "reattack_gained": 0,
+                "reattack_lost": 0
+              },
+              "on": {
+                "gained": 0,
+                "lost": 2,
+                "reattack_gained": 0,
+                "reattack_lost": 1
+              }
+            },
+            "REPAIR->GROUPED": {
+              "full": {
+                "gained": 0,
+                "lost": 0,
+                "reattack_gained": 0,
+                "reattack_lost": 0
+              },
+              "on": {
+                "gained": 0,
+                "lost": 0,
+                "reattack_gained": 0,
+                "reattack_lost": 0
+              }
+            }
+          },
+          "stages": {
+            "GROUPED": {
+              "anchored_full": {
+                "reattacks": 27,
+                "tp": 30
+              },
+              "candidate_near_28_stamps": 27,
+              "full": {
+                "counts": [
+                  30,
+                  14,
+                  2
+                ],
+                "f1": 0.7894736842105263,
+                "reattacks": 27
+              },
+              "on": {
+                "counts": [
+                  30,
+                  14,
+                  2
+                ],
+                "f1": 0.7894736842105263,
+                "reattacks": 27
+              },
+              "outside": 1
+            },
+            "RAW": {
+              "anchored_full": {
+                "reattacks": 27,
+                "tp": 31
+              },
+              "candidate_near_28_stamps": 28,
+              "full": {
+                "counts": [
+                  31,
+                  32,
+                  1
+                ],
+                "f1": 0.6526315789473685,
+                "reattacks": 27
+              },
+              "on": {
+                "counts": [
+                  32,
+                  31,
+                  0
+                ],
+                "f1": 0.6736842105263158,
+                "reattacks": 28
+              },
+              "outside": 0
+            },
+            "REPAIR": {
+              "anchored_full": {
+                "reattacks": 27,
+                "tp": 30
+              },
+              "candidate_near_28_stamps": 27,
+              "full": {
+                "counts": [
+                  30,
+                  14,
+                  2
+                ],
+                "f1": 0.7894736842105263,
+                "reattacks": 27
+              },
+              "on": {
+                "counts": [
+                  30,
+                  14,
+                  2
+                ],
+                "f1": 0.7894736842105263,
+                "reattacks": 27
+              },
+              "outside": 1
+            }
+          }
+        },
+        "v277": {
+          "elapsed_s": 10.596,
+          "process_peak_mib": 390.6,
+          "stage_delta": null,
+          "stages": {
+            "v277": {
+              "anchored_full": {
+                "reattacks": 1,
+                "tp": 1
+              },
+              "candidate_near_28_stamps": 2,
+              "full": {
+                "counts": [
+                  1,
+                  31,
+                  31
+                ],
+                "f1": 0.03125,
+                "reattacks": 1
+              },
+              "on": {
+                "counts": [
+                  2,
+                  30,
+                  30
+                ],
+                "f1": 0.0625,
+                "reattacks": 2
+              },
+              "outside": 1
+            }
+          }
+        }
+      },
+      "sample_frames": 350212,
+      "second_references": 28
+    }
+  },
+  "correction": "BLOCKED",
+  "counts_order": [
+    "TP",
+    "FP",
+    "FN"
+  ],
+  "dettato_source_sha256": {
+    "evidence/model.py": "f62b354678177de9f81f3941dd6960cd4c004fb072d1626dd74bd124f2e4ca0e",
+    "evidence/repair.py": "f408c925945447c4dbab0decc63e93767a0d3c8c72f849ab9cad94f582c32ea8",
+    "grouper/core.py": "1518e130ec00b216a3bcfca8f205397985df4eedb674fb9c2e2d2bd7370e8dca",
+    "pipeline.py": "009f0ee0cc86cb9aad66c31fec3ca242534eac24844f6629053ab74ef1f84e0f"
+  },
+  "frozen_plan_sha256": "32403625cdb44fe7c328a5d7a03002cd9202004aeced33be5a82115b59457f17",
+  "lmms_revision": "94363be152f526edba4e884264d891f1361cf54b",
+  "pcm_manifest_sha256": "af0c33b3948c315cd396d6f1b46a85412a800f452b81cb5a5eba31966c4c6e60",
+  "private_report_sha256": "781658fc834f7fbae71397de81e15f7d9e201392423965a326c9ea2f07417b32",
+  "project": "Namitryus - K-Project",
+  "scope": "causal_test_bank_and_stage_diagnosis_only",
+  "selection": "BLOCKED_FOR_SELECTION",
+  "source_license": "CC BY-NC per LMMS bundled credits; version unspecified",
+  "source_sha256": "7e0f63d2f0200b278ac9c9808189ff97d3f8e7020bb0e4efdf07a9a9355b97ba",
+  "status": "PASS",
+  "tolerances": {
+    "end_ratio": 0.2,
+    "end_s": 0.05,
+    "onset_s": 0.05,
+    "pitch": "exact"
+  }
+}

@@ -1,0 +1,704 @@
+{
+  "basis": {
+    "bpm": 102,
+    "lead_ticks": 48,
+    "rate_hz": 44100,
+    "ref_count_musical": 13,
+    "ref_count_percussion_only": 0,
+    "repeat_renders_same_PCM": true,
+    "shared_gain": 1.0,
+    "shift_samples": 2867,
+    "tick_range": [
+      0,
+      384
+    ]
+  },
+  "bp_onnx_sha256": "2c3c1d144bfa61ad236e92e169c13535c880469a12a047d4e73451f2c059a0ec",
+  "component": "MAUI-KICK-PLACEMENT-101",
+  "confidence": null,
+  "controls": {
+    "A": {
+      "pcm_sha256": "558ba6c743647fba2ef07f9199426e125b2dda4cba9760476a7f810c27d9fd42",
+      "results": {
+        "bp": {
+          "elapsed_s": 0.53,
+          "process_peak_mib": 209.9,
+          "rejected_extents": {
+            "bp": 0
+          },
+          "stages": {
+            "bp": {
+              "full": {
+                "counts": [
+                  4,
+                  13,
+                  9
+                ],
+                "f1": 0.26666666666666666
+              },
+              "on": {
+                "counts": [
+                  10,
+                  7,
+                  3
+                ],
+                "f1": 0.6666666666666666
+              }
+            }
+          }
+        },
+        "det": {
+          "elapsed_s": 57.225,
+          "process_peak_mib": 1518.3,
+          "rejected_extents": {
+            "GROUPED": 0,
+            "RAW": 0,
+            "REPAIR": 0
+          },
+          "stages": {
+            "GROUPED": {
+              "full": {
+                "counts": [
+                  13,
+                  0,
+                  0
+                ],
+                "f1": 1.0
+              },
+              "on": {
+                "counts": [
+                  13,
+                  0,
+                  0
+                ],
+                "f1": 1.0
+              }
+            },
+            "RAW": {
+              "full": {
+                "counts": [
+                  13,
+                  1,
+                  0
+                ],
+                "f1": 0.9629629629629629
+              },
+              "on": {
+                "counts": [
+                  13,
+                  1,
+                  0
+                ],
+                "f1": 0.9629629629629629
+              }
+            },
+            "REPAIR": {
+              "full": {
+                "counts": [
+                  13,
+                  0,
+                  0
+                ],
+                "f1": 1.0
+              },
+              "on": {
+                "counts": [
+                  13,
+                  0,
+                  0
+                ],
+                "f1": 1.0
+              }
+            }
+          }
+        },
+        "v277": {
+          "elapsed_s": 7.942,
+          "process_peak_mib": 472.1,
+          "rejected_extents": {
+            "v277": 0
+          },
+          "stages": {
+            "v277": {
+              "full": {
+                "counts": [
+                  1,
+                  8,
+                  12
+                ],
+                "f1": 0.09090909090909091
+              },
+              "on": {
+                "counts": [
+                  1,
+                  8,
+                  12
+                ],
+                "f1": 0.09090909090909091
+              }
+            }
+          }
+        }
+      },
+      "sample_frames": 246701,
+      "stereo_channels": 2
+    },
+    "AK": {
+      "pcm_sha256": "4572e81907657218a8af5e8a1a60cc762436bc842e1a1c88872941ae035b4711",
+      "results": {
+        "bp": {
+          "elapsed_s": 0.501,
+          "process_peak_mib": 209.6,
+          "rejected_extents": {
+            "bp": 0
+          },
+          "stages": {
+            "bp": {
+              "full": {
+                "counts": [
+                  4,
+                  12,
+                  9
+                ],
+                "f1": 0.27586206896551724
+              },
+              "on": {
+                "counts": [
+                  10,
+                  6,
+                  3
+                ],
+                "f1": 0.6896551724137931
+              }
+            }
+          }
+        },
+        "det": {
+          "elapsed_s": 56.908,
+          "process_peak_mib": 1518.1,
+          "rejected_extents": {
+            "GROUPED": 0,
+            "RAW": 0,
+            "REPAIR": 0
+          },
+          "stages": {
+            "GROUPED": {
+              "full": {
+                "counts": [
+                  13,
+                  0,
+                  0
+                ],
+                "f1": 1.0
+              },
+              "on": {
+                "counts": [
+                  13,
+                  0,
+                  0
+                ],
+                "f1": 1.0
+              }
+            },
+            "RAW": {
+              "full": {
+                "counts": [
+                  13,
+                  0,
+                  0
+                ],
+                "f1": 1.0
+              },
+              "on": {
+                "counts": [
+                  13,
+                  0,
+                  0
+                ],
+                "f1": 1.0
+              }
+            },
+            "REPAIR": {
+              "full": {
+                "counts": [
+                  13,
+                  0,
+                  0
+                ],
+                "f1": 1.0
+              },
+              "on": {
+                "counts": [
+                  13,
+                  0,
+                  0
+                ],
+                "f1": 1.0
+              }
+            }
+          }
+        },
+        "v277": {
+          "elapsed_s": 7.838,
+          "process_peak_mib": 472.1,
+          "rejected_extents": {
+            "v277": 0
+          },
+          "stages": {
+            "v277": {
+              "full": {
+                "counts": [
+                  1,
+                  7,
+                  12
+                ],
+                "f1": 0.09523809523809523
+              },
+              "on": {
+                "counts": [
+                  2,
+                  6,
+                  11
+                ],
+                "f1": 0.19047619047619047
+              }
+            }
+          }
+        }
+      },
+      "sample_frames": 246701,
+      "stereo_channels": 2
+    },
+    "AS": {
+      "pcm_sha256": "bbada9df73ec90024175d5bb3f48f412efdee8917a869c13827770f779866f70",
+      "results": {
+        "bp": {
+          "elapsed_s": 0.461,
+          "process_peak_mib": 209.3,
+          "rejected_extents": {
+            "bp": 0
+          },
+          "stages": {
+            "bp": {
+              "full": {
+                "counts": [
+                  4,
+                  12,
+                  9
+                ],
+                "f1": 0.27586206896551724
+              },
+              "on": {
+                "counts": [
+                  6,
+                  10,
+                  7
+                ],
+                "f1": 0.41379310344827586
+              }
+            }
+          }
+        },
+        "det": {
+          "elapsed_s": 56.445,
+          "process_peak_mib": 1517.8,
+          "rejected_extents": {
+            "GROUPED": 0,
+            "RAW": 0,
+            "REPAIR": 0
+          },
+          "stages": {
+            "GROUPED": {
+              "full": {
+                "counts": [
+                  13,
+                  1,
+                  0
+                ],
+                "f1": 0.9629629629629629
+              },
+              "on": {
+                "counts": [
+                  13,
+                  1,
+                  0
+                ],
+                "f1": 0.9629629629629629
+              }
+            },
+            "RAW": {
+              "full": {
+                "counts": [
+                  13,
+                  1,
+                  0
+                ],
+                "f1": 0.9629629629629629
+              },
+              "on": {
+                "counts": [
+                  13,
+                  1,
+                  0
+                ],
+                "f1": 0.9629629629629629
+              }
+            },
+            "REPAIR": {
+              "full": {
+                "counts": [
+                  13,
+                  1,
+                  0
+                ],
+                "f1": 0.9629629629629629
+              },
+              "on": {
+                "counts": [
+                  13,
+                  1,
+                  0
+                ],
+                "f1": 0.9629629629629629
+              }
+            }
+          }
+        },
+        "v277": {
+          "elapsed_s": 7.491,
+          "process_peak_mib": 485.6,
+          "rejected_extents": {
+            "v277": 0
+          },
+          "stages": {
+            "v277": {
+              "full": {
+                "counts": [
+                  1,
+                  5,
+                  12
+                ],
+                "f1": 0.10526315789473684
+              },
+              "on": {
+                "counts": [
+                  1,
+                  5,
+                  12
+                ],
+                "f1": 0.10526315789473684
+              }
+            }
+          }
+        }
+      },
+      "sample_frames": 246701,
+      "stereo_channels": 2
+    },
+    "K": {
+      "pcm_sha256": "a183aa04a5733095c04f16756350e011b96e22cdd2235a42cef603105b44f832",
+      "results": {
+        "bp": {
+          "elapsed_s": 0.408,
+          "process_peak_mib": 210.0,
+          "rejected_extents": {
+            "bp": 0
+          },
+          "stages": {
+            "bp": {
+              "full": {
+                "counts": [
+                  0,
+                  1,
+                  0
+                ],
+                "f1": 0.0
+              },
+              "on": {
+                "counts": [
+                  0,
+                  1,
+                  0
+                ],
+                "f1": 0.0
+              }
+            }
+          }
+        },
+        "det": {
+          "elapsed_s": 51.75,
+          "process_peak_mib": 1517.7,
+          "rejected_extents": {
+            "GROUPED": 0,
+            "RAW": 0,
+            "REPAIR": 0
+          },
+          "stages": {
+            "GROUPED": {
+              "full": {
+                "counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "f1": null
+              },
+              "on": {
+                "counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "f1": null
+              }
+            },
+            "RAW": {
+              "full": {
+                "counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "f1": null
+              },
+              "on": {
+                "counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "f1": null
+              }
+            },
+            "REPAIR": {
+              "full": {
+                "counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "f1": null
+              },
+              "on": {
+                "counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "f1": null
+              }
+            }
+          }
+        },
+        "v277": {
+          "elapsed_s": 5.739,
+          "process_peak_mib": 460.9,
+          "rejected_extents": {
+            "v277": 0
+          },
+          "stages": {
+            "v277": {
+              "full": {
+                "counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "f1": null
+              },
+              "on": {
+                "counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "f1": null
+              }
+            }
+          }
+        }
+      },
+      "sample_frames": 246701,
+      "stereo_channels": 2
+    },
+    "KS": {
+      "pcm_sha256": "eb075de5f50170f09954966dac5c99f0e148cdcc4b3690972df07b0fa3b2a97c",
+      "results": {
+        "bp": {
+          "elapsed_s": 0.437,
+          "process_peak_mib": 209.7,
+          "rejected_extents": {
+            "bp": 0
+          },
+          "stages": {
+            "bp": {
+              "full": {
+                "counts": [
+                  0,
+                  1,
+                  0
+                ],
+                "f1": 0.0
+              },
+              "on": {
+                "counts": [
+                  0,
+                  1,
+                  0
+                ],
+                "f1": 0.0
+              }
+            }
+          }
+        },
+        "det": {
+          "elapsed_s": 51.534,
+          "process_peak_mib": 1518.5,
+          "rejected_extents": {
+            "GROUPED": 0,
+            "RAW": 0,
+            "REPAIR": 0
+          },
+          "stages": {
+            "GROUPED": {
+              "full": {
+                "counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "f1": null
+              },
+              "on": {
+                "counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "f1": null
+              }
+            },
+            "RAW": {
+              "full": {
+                "counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "f1": null
+              },
+              "on": {
+                "counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "f1": null
+              }
+            },
+            "REPAIR": {
+              "full": {
+                "counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "f1": null
+              },
+              "on": {
+                "counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "f1": null
+              }
+            }
+          }
+        },
+        "v277": {
+          "elapsed_s": 4.962,
+          "process_peak_mib": 498.5,
+          "rejected_extents": {
+            "v277": 0
+          },
+          "stages": {
+            "v277": {
+              "full": {
+                "counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "f1": null
+              },
+              "on": {
+                "counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "f1": null
+              }
+            }
+          }
+        }
+      },
+      "sample_frames": 246701,
+      "stereo_channels": 2
+    }
+  },
+  "correction": "BLOCKED",
+  "counts_order": [
+    "TP",
+    "FP",
+    "FN"
+  ],
+  "dettato_source_sha256": {
+    "evidence/model.py": "f62b354678177de9f81f3941dd6960cd4c004fb072d1626dd74bd124f2e4ca0e",
+    "evidence/repair.py": "f408c925945447c4dbab0decc63e93767a0d3c8c72f849ab9cad94f582c32ea8",
+    "grouper/core.py": "1518e130ec00b216a3bcfca8f205397985df4eedb674fb9c2e2d2bd7370e8dca",
+    "pipeline.py": "009f0ee0cc86cb9aad66c31fec3ca242534eac24844f6629053ab74ef1f84e0f"
+  },
+  "findings": {
+    "AS_RAW_fp_remains_in_GROUPED": 1,
+    "A_RAW_to_REPAIR_fp_removed": 1,
+    "bp_attack_identity_delta_AS_vs_A": {
+      "gained": 0,
+      "lost": 4
+    },
+    "det_correct_identities_lost_with_repair": 0
+  },
+  "frozen_plan_sha256": "863121c1592fa3f12e860b2311c270f0bc6352df83596dc45cd99d91c43ec477",
+  "lmms_revision": "94363be152f526edba4e884264d891f1361cf54b",
+  "original_vs_wrapped_AS": "exact RAW, REPAIR and GROUPED pitch/onset/end sequence",
+  "private_report_sha256": "23912458c7260fe5d0ddebabff56e9edc33c15999f67071932bddb9443a0bd37",
+  "project": "Alf42red - Mauiwowi",
+  "scope": "causal_test_bank_and_stage_diagnosis_only",
+  "selection": "BLOCKED_FOR_SELECTION",
+  "source_license": "CC BY-SA (version unspecified in bundled credits)",
+  "source_sha256": "d0eeb8ac8138124a68199375f3c8f2cd3fe1ac7ea2fc388e2b71dc6bd8b99bdf",
+  "status": "PASS",
+  "tolerances": {
+    "end_ratio": 0.2,
+    "end_s": 0.05,
+    "onset_s": 0.05,
+    "pitch": "exact"
+  },
+  "unwrapped_AS_sha256": "13b0ee082ee6405276acf6037b0b1c707fde9103b72032a6e7ad630b6a8fa9c2",
+  "v277_archive_sha256": "1822767dcca512bde189b880ec78634f40265135751b583ab94462a820f74cf0",
+  "weights": {
+    "dettato": {
+      "revision": "a0d1e354d282c4ed458b83b287065587979b053e",
+      "sha256": "696d22c5341c6e3df1bdb5670cb7945b65aa36f06811dfa5dfe73dc06cd53be5"
+    },
+    "dettato-evidence": {
+      "revision": "5633f28ee330a48bc31bdd3f9f98bb1a71206141",
+      "sha256": "25f06767a6ad72a9d409701b11ae500bd54622b3d7ddde8dd51152a148a3833a"
+    },
+    "dettato-grouper": {
+      "revision": "5a94cea2329f53228d7bcf1fd6a9f8d9778cc75b",
+      "sha256": "4d46f18dc59201d4392b5ee31a3e0640ea89268cf1fa7b8b087dcd910193e07c"
+    }
+  }
+}

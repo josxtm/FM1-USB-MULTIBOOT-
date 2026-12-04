@@ -1,0 +1,1327 @@
+{
+  "S_to_W_by_identity": {
+    "bp": {
+      "command_full": {
+        "gained": 2,
+        "lost": 0,
+        "shared": 0
+      },
+      "command_on": {
+        "gained": 7,
+        "lost": 1,
+        "shared": 2
+      },
+      "physical_proxy_full": {
+        "by_layer": {
+          "lower": {
+            "gained": 0,
+            "lost": 0,
+            "shared": 0
+          },
+          "upper": {
+            "gained": 2,
+            "lost": 0,
+            "shared": 0
+          }
+        },
+        "gained": 2,
+        "lost": 0,
+        "shared": 0
+      },
+      "physical_proxy_on": {
+        "by_layer": {
+          "lower": {
+            "gained": 0,
+            "lost": 0,
+            "shared": 0
+          },
+          "upper": {
+            "gained": 7,
+            "lost": 1,
+            "shared": 2
+          }
+        },
+        "gained": 7,
+        "lost": 1,
+        "shared": 2
+      }
+    },
+    "grouped": {
+      "command_full": {
+        "gained": 0,
+        "lost": 0,
+        "shared": 16
+      },
+      "command_on": {
+        "gained": 0,
+        "lost": 0,
+        "shared": 16
+      },
+      "physical_proxy_full": {
+        "by_layer": {
+          "lower": {
+            "gained": 0,
+            "lost": 16,
+            "shared": 0
+          },
+          "upper": {
+            "gained": 0,
+            "lost": 0,
+            "shared": 16
+          }
+        },
+        "gained": 0,
+        "lost": 16,
+        "shared": 16
+      },
+      "physical_proxy_on": {
+        "by_layer": {
+          "lower": {
+            "gained": 0,
+            "lost": 16,
+            "shared": 0
+          },
+          "upper": {
+            "gained": 0,
+            "lost": 0,
+            "shared": 16
+          }
+        },
+        "gained": 0,
+        "lost": 16,
+        "shared": 16
+      }
+    },
+    "v277": {
+      "command_full": {
+        "gained": 0,
+        "lost": 1,
+        "shared": 0
+      },
+      "command_on": {
+        "gained": 0,
+        "lost": 1,
+        "shared": 0
+      },
+      "physical_proxy_full": {
+        "by_layer": {
+          "lower": {
+            "gained": 0,
+            "lost": 0,
+            "shared": 0
+          },
+          "upper": {
+            "gained": 0,
+            "lost": 0,
+            "shared": 0
+          }
+        },
+        "gained": 0,
+        "lost": 0,
+        "shared": 0
+      },
+      "physical_proxy_on": {
+        "by_layer": {
+          "lower": {
+            "gained": 0,
+            "lost": 0,
+            "shared": 0
+          },
+          "upper": {
+            "gained": 0,
+            "lost": 0,
+            "shared": 0
+          }
+        },
+        "gained": 0,
+        "lost": 0,
+        "shared": 0
+      }
+    }
+  },
+  "automatic_octave_correction": "BLOCKED",
+  "bank": {
+    "BPM": 138,
+    "counts_per_ref": {
+      "C": 16,
+      "D": 32,
+      "L": 16,
+      "S": 32,
+      "U": 16,
+      "W": 32
+    },
+    "fs_hz": 44100,
+    "input_pcm_sha": {
+      "C": "511d14ed584795adc6bd0193bb26e584bbaa81249cd2463d16f41571620dcc89",
+      "D": "99f4384a510878671184dfd7e3571718ad9ba3cca83f8da102d7c2e9c2791f21",
+      "L": "a3f5500b7b8518639ba9f30760a1a0fc22709da5c6ded27cef1c715ba8663ec8",
+      "S": "68978c712854b407bf3ba28caa7f58a7be4cf2220d1a79a8cc4b5fd18bbfbe22",
+      "U": "4e2ccc887d86d56e63f7763f816d24e8f75c72d1ffa3efc3a053217e0f4e1c4c",
+      "W": "8e2eb777fe1217ebac19709bea0578c1a3cc3cf784afc617d3b4930040392fe2"
+    },
+    "levels": {
+      "mix_S_gains": [
+        1,
+        1
+      ],
+      "mix_W_gains": [
+        0.125,
+        1
+      ]
+    },
+    "lmms_rev": "94363be152f526edba4e884264d891f1361cf54b",
+    "nrm_D1_D2": 0.7563400960726683,
+    "nrm_D1_S": 1.5388171287492682,
+    "nrm_Ulong_Lzero": 0.04191192887804529,
+    "pcm_frames": 153344,
+    "render_check": {
+      "D": {
+        "rms_delta": 0.03848385890978228,
+        "same": false
+      },
+      "L": {
+        "rms_delta": 0.0,
+        "same": true
+      },
+      "U": {
+        "rms_delta": 0.0,
+        "same": true
+      }
+    },
+    "scope": "S and W are exact source sums; D is the original dual trigger and is not waveform-equivalent to S",
+    "source": "Namitryus-K-Project.mmpz, track XML 14, pos 17472",
+    "source_license": "CC BY-NC per LMMS bundled table, version unspecified",
+    "source_sha256": "7e0f63d2f0200b278ac9c9808189ff97d3f8e7020bb0e4efdf07a9a9355b97ba"
+  },
+  "confidence": null,
+  "hashes": {
+    "base_frozen": "b168f6324d20f06304fb50d8dd8d161038b554d5bfce616b8d8a3354cd3f55be",
+    "causal_extension_frozen": "a45e8cc823497361579c4eb2c45f9becf656f5db64923f365d8fe569fc40bb96",
+    "physical": "64799286af45705a4c6cd6705fdfda229fb82de8adf0a766a4636f6b752b16ae",
+    "private_aggregates": "be98dc6d9ece7e5b2d1bd953cf205876df4d57d059fd50cbb3741e9725c159a8",
+    "scripts": {
+      "add_control.py": "e5b5b4ad5678c9b87bbc33b4474c166fc6fb484217bf4a15edbc03b9213dae82",
+      "bench-C.py": "4d62af5d6709572b4d5436d27197e0e136e58de65ac5ed63af519846242bd845",
+      "bench.py": "4e2c6df39134c5c83dc9adaf9f2e85cddc6f4f35ebbb02aaaf876caecf595d2a",
+      "freeze.py": "1aa80aaad7835b23222a836194e56d5dcf32f75c7c8b4e69bf6500984537466c",
+      "physical.py": "a61c86bba0b054ebab8ab400926c6dfe4ada0d9347bd3cea8300d32b1035f1ab",
+      "prepare.py": "64b614fe29b0d0ef064945405a69222d4890410caa04a488fbb3b8f413913d43",
+      "render.sh": "882e38dd29fa3793e9272dfddbb7373329d645425de47ff0ad819cb2d79f7ad1",
+      "summarise.py": "8277300900a78656ef11cc0e8c0adebd556ac9a112fe581d9ff76df4b8bb55ba"
+    }
+  },
+  "id": "ZYN-COARSE-OCTAVE-105",
+  "metrics": {
+    "C": {
+      "bp": {
+        "bounds": 0,
+        "change_from_prev": null,
+        "command_full": [
+          3,
+          12,
+          13
+        ],
+        "command_on": [
+          9,
+          6,
+          7
+        ],
+        "nominal_acoustic_pitch_proxy_full": [
+          3,
+          12,
+          13
+        ],
+        "nominal_acoustic_pitch_proxy_on": [
+          9,
+          6,
+          7
+        ]
+      },
+      "grouped": {
+        "bounds": 0,
+        "change_from_prev": {
+          "command_full": {
+            "gained": 0,
+            "lost": 0,
+            "shared": 16
+          },
+          "command_on": {
+            "gained": 0,
+            "lost": 0,
+            "shared": 16
+          },
+          "physical_proxy_full": {
+            "gained": 0,
+            "lost": 0,
+            "shared": 16
+          },
+          "physical_proxy_on": {
+            "gained": 0,
+            "lost": 0,
+            "shared": 16
+          }
+        },
+        "command_full": [
+          16,
+          0,
+          0
+        ],
+        "command_on": [
+          16,
+          0,
+          0
+        ],
+        "nominal_acoustic_pitch_proxy_full": [
+          16,
+          0,
+          0
+        ],
+        "nominal_acoustic_pitch_proxy_on": [
+          16,
+          0,
+          0
+        ]
+      },
+      "raw": {
+        "bounds": 0,
+        "change_from_prev": null,
+        "command_full": [
+          16,
+          0,
+          0
+        ],
+        "command_on": [
+          16,
+          0,
+          0
+        ],
+        "nominal_acoustic_pitch_proxy_full": [
+          16,
+          0,
+          0
+        ],
+        "nominal_acoustic_pitch_proxy_on": [
+          16,
+          0,
+          0
+        ]
+      },
+      "repair": {
+        "bounds": 0,
+        "change_from_prev": {
+          "command_full": {
+            "gained": 0,
+            "lost": 0,
+            "shared": 16
+          },
+          "command_on": {
+            "gained": 0,
+            "lost": 0,
+            "shared": 16
+          },
+          "physical_proxy_full": {
+            "gained": 0,
+            "lost": 0,
+            "shared": 16
+          },
+          "physical_proxy_on": {
+            "gained": 0,
+            "lost": 0,
+            "shared": 16
+          }
+        },
+        "command_full": [
+          16,
+          0,
+          0
+        ],
+        "command_on": [
+          16,
+          0,
+          0
+        ],
+        "nominal_acoustic_pitch_proxy_full": [
+          16,
+          0,
+          0
+        ],
+        "nominal_acoustic_pitch_proxy_on": [
+          16,
+          0,
+          0
+        ]
+      },
+      "v277": {
+        "bounds": 0,
+        "change_from_prev": null,
+        "command_full": [
+          2,
+          7,
+          14
+        ],
+        "command_on": [
+          2,
+          7,
+          14
+        ],
+        "nominal_acoustic_pitch_proxy_full": [
+          2,
+          7,
+          14
+        ],
+        "nominal_acoustic_pitch_proxy_on": [
+          2,
+          7,
+          14
+        ]
+      }
+    },
+    "D": {
+      "bp": {
+        "bounds": 0,
+        "change_from_prev": null,
+        "command_full": [
+          1,
+          3,
+          31
+        ],
+        "command_on": [
+          2,
+          2,
+          30
+        ],
+        "nominal_acoustic_pitch_proxy_full": [
+          1,
+          3,
+          31
+        ],
+        "nominal_acoustic_pitch_proxy_on": [
+          2,
+          2,
+          30
+        ]
+      },
+      "grouped": {
+        "bounds": 0,
+        "change_from_prev": {
+          "command_full": {
+            "gained": 0,
+            "lost": 0,
+            "shared": 16
+          },
+          "command_on": {
+            "gained": 0,
+            "lost": 0,
+            "shared": 16
+          },
+          "physical_proxy_full": {
+            "gained": 0,
+            "lost": 0,
+            "shared": 32
+          },
+          "physical_proxy_on": {
+            "gained": 0,
+            "lost": 0,
+            "shared": 32
+          }
+        },
+        "command_full": [
+          16,
+          16,
+          16
+        ],
+        "command_on": [
+          16,
+          16,
+          16
+        ],
+        "nominal_acoustic_pitch_proxy_full": [
+          32,
+          0,
+          0
+        ],
+        "nominal_acoustic_pitch_proxy_on": [
+          32,
+          0,
+          0
+        ]
+      },
+      "raw": {
+        "bounds": 0,
+        "change_from_prev": null,
+        "command_full": [
+          16,
+          18,
+          16
+        ],
+        "command_on": [
+          16,
+          18,
+          16
+        ],
+        "nominal_acoustic_pitch_proxy_full": [
+          32,
+          2,
+          0
+        ],
+        "nominal_acoustic_pitch_proxy_on": [
+          32,
+          2,
+          0
+        ]
+      },
+      "repair": {
+        "bounds": 0,
+        "change_from_prev": {
+          "command_full": {
+            "gained": 0,
+            "lost": 0,
+            "shared": 16
+          },
+          "command_on": {
+            "gained": 0,
+            "lost": 0,
+            "shared": 16
+          },
+          "physical_proxy_full": {
+            "gained": 0,
+            "lost": 0,
+            "shared": 32
+          },
+          "physical_proxy_on": {
+            "gained": 0,
+            "lost": 0,
+            "shared": 32
+          }
+        },
+        "command_full": [
+          16,
+          18,
+          16
+        ],
+        "command_on": [
+          16,
+          18,
+          16
+        ],
+        "nominal_acoustic_pitch_proxy_full": [
+          32,
+          2,
+          0
+        ],
+        "nominal_acoustic_pitch_proxy_on": [
+          32,
+          2,
+          0
+        ]
+      },
+      "v277": {
+        "bounds": 0,
+        "change_from_prev": null,
+        "command_full": [
+          1,
+          3,
+          31
+        ],
+        "command_on": [
+          1,
+          3,
+          31
+        ],
+        "nominal_acoustic_pitch_proxy_full": [
+          0,
+          4,
+          32
+        ],
+        "nominal_acoustic_pitch_proxy_on": [
+          0,
+          4,
+          32
+        ]
+      }
+    },
+    "L": {
+      "bp": {
+        "bounds": 0,
+        "change_from_prev": null,
+        "command_full": [
+          0,
+          1,
+          16
+        ],
+        "command_on": [
+          0,
+          1,
+          16
+        ],
+        "nominal_acoustic_pitch_proxy_full": [
+          0,
+          1,
+          16
+        ],
+        "nominal_acoustic_pitch_proxy_on": [
+          0,
+          1,
+          16
+        ]
+      },
+      "grouped": {
+        "bounds": 0,
+        "change_from_prev": {
+          "command_full": {
+            "gained": 0,
+            "lost": 0,
+            "shared": 0
+          },
+          "command_on": {
+            "gained": 0,
+            "lost": 0,
+            "shared": 0
+          },
+          "physical_proxy_full": {
+            "gained": 0,
+            "lost": 0,
+            "shared": 16
+          },
+          "physical_proxy_on": {
+            "gained": 0,
+            "lost": 0,
+            "shared": 16
+          }
+        },
+        "command_full": [
+          0,
+          16,
+          16
+        ],
+        "command_on": [
+          0,
+          16,
+          16
+        ],
+        "nominal_acoustic_pitch_proxy_full": [
+          16,
+          0,
+          0
+        ],
+        "nominal_acoustic_pitch_proxy_on": [
+          16,
+          0,
+          0
+        ]
+      },
+      "raw": {
+        "bounds": 0,
+        "change_from_prev": null,
+        "command_full": [
+          0,
+          16,
+          16
+        ],
+        "command_on": [
+          0,
+          16,
+          16
+        ],
+        "nominal_acoustic_pitch_proxy_full": [
+          16,
+          0,
+          0
+        ],
+        "nominal_acoustic_pitch_proxy_on": [
+          16,
+          0,
+          0
+        ]
+      },
+      "repair": {
+        "bounds": 0,
+        "change_from_prev": {
+          "command_full": {
+            "gained": 0,
+            "lost": 0,
+            "shared": 0
+          },
+          "command_on": {
+            "gained": 0,
+            "lost": 0,
+            "shared": 0
+          },
+          "physical_proxy_full": {
+            "gained": 0,
+            "lost": 0,
+            "shared": 16
+          },
+          "physical_proxy_on": {
+            "gained": 0,
+            "lost": 0,
+            "shared": 16
+          }
+        },
+        "command_full": [
+          0,
+          16,
+          16
+        ],
+        "command_on": [
+          0,
+          16,
+          16
+        ],
+        "nominal_acoustic_pitch_proxy_full": [
+          16,
+          0,
+          0
+        ],
+        "nominal_acoustic_pitch_proxy_on": [
+          16,
+          0,
+          0
+        ]
+      },
+      "v277": {
+        "bounds": 0,
+        "change_from_prev": null,
+        "command_full": [
+          0,
+          2,
+          16
+        ],
+        "command_on": [
+          0,
+          2,
+          16
+        ],
+        "nominal_acoustic_pitch_proxy_full": [
+          0,
+          2,
+          16
+        ],
+        "nominal_acoustic_pitch_proxy_on": [
+          0,
+          2,
+          16
+        ]
+      }
+    },
+    "S": {
+      "bp": {
+        "bounds": 0,
+        "change_from_prev": null,
+        "command_full": [
+          0,
+          4,
+          32
+        ],
+        "command_on": [
+          3,
+          1,
+          29
+        ],
+        "nominal_acoustic_pitch_proxy_full": [
+          0,
+          4,
+          32
+        ],
+        "nominal_acoustic_pitch_proxy_on": [
+          3,
+          1,
+          29
+        ]
+      },
+      "grouped": {
+        "bounds": 0,
+        "change_from_prev": {
+          "command_full": {
+            "gained": 0,
+            "lost": 0,
+            "shared": 16
+          },
+          "command_on": {
+            "gained": 0,
+            "lost": 0,
+            "shared": 16
+          },
+          "physical_proxy_full": {
+            "gained": 0,
+            "lost": 0,
+            "shared": 32
+          },
+          "physical_proxy_on": {
+            "gained": 0,
+            "lost": 0,
+            "shared": 32
+          }
+        },
+        "command_full": [
+          16,
+          16,
+          16
+        ],
+        "command_on": [
+          16,
+          16,
+          16
+        ],
+        "nominal_acoustic_pitch_proxy_full": [
+          32,
+          0,
+          0
+        ],
+        "nominal_acoustic_pitch_proxy_on": [
+          32,
+          0,
+          0
+        ]
+      },
+      "raw": {
+        "bounds": 0,
+        "change_from_prev": null,
+        "command_full": [
+          16,
+          19,
+          16
+        ],
+        "command_on": [
+          16,
+          19,
+          16
+        ],
+        "nominal_acoustic_pitch_proxy_full": [
+          32,
+          3,
+          0
+        ],
+        "nominal_acoustic_pitch_proxy_on": [
+          32,
+          3,
+          0
+        ]
+      },
+      "repair": {
+        "bounds": 0,
+        "change_from_prev": {
+          "command_full": {
+            "gained": 0,
+            "lost": 0,
+            "shared": 16
+          },
+          "command_on": {
+            "gained": 0,
+            "lost": 0,
+            "shared": 16
+          },
+          "physical_proxy_full": {
+            "gained": 0,
+            "lost": 0,
+            "shared": 32
+          },
+          "physical_proxy_on": {
+            "gained": 0,
+            "lost": 0,
+            "shared": 32
+          }
+        },
+        "command_full": [
+          16,
+          19,
+          16
+        ],
+        "command_on": [
+          16,
+          19,
+          16
+        ],
+        "nominal_acoustic_pitch_proxy_full": [
+          32,
+          3,
+          0
+        ],
+        "nominal_acoustic_pitch_proxy_on": [
+          32,
+          3,
+          0
+        ]
+      },
+      "v277": {
+        "bounds": 1,
+        "change_from_prev": null,
+        "command_full": [
+          1,
+          3,
+          31
+        ],
+        "command_on": [
+          1,
+          3,
+          31
+        ],
+        "nominal_acoustic_pitch_proxy_full": [
+          0,
+          4,
+          32
+        ],
+        "nominal_acoustic_pitch_proxy_on": [
+          0,
+          4,
+          32
+        ]
+      }
+    },
+    "U": {
+      "bp": {
+        "bounds": 0,
+        "change_from_prev": null,
+        "command_full": [
+          0,
+          10,
+          16
+        ],
+        "command_on": [
+          0,
+          10,
+          16
+        ],
+        "nominal_acoustic_pitch_proxy_full": [
+          1,
+          9,
+          15
+        ],
+        "nominal_acoustic_pitch_proxy_on": [
+          8,
+          2,
+          8
+        ]
+      },
+      "grouped": {
+        "bounds": 0,
+        "change_from_prev": {
+          "command_full": {
+            "gained": 0,
+            "lost": 0,
+            "shared": 0
+          },
+          "command_on": {
+            "gained": 0,
+            "lost": 0,
+            "shared": 0
+          },
+          "physical_proxy_full": {
+            "gained": 0,
+            "lost": 0,
+            "shared": 16
+          },
+          "physical_proxy_on": {
+            "gained": 0,
+            "lost": 0,
+            "shared": 16
+          }
+        },
+        "command_full": [
+          0,
+          21,
+          16
+        ],
+        "command_on": [
+          0,
+          21,
+          16
+        ],
+        "nominal_acoustic_pitch_proxy_full": [
+          16,
+          5,
+          0
+        ],
+        "nominal_acoustic_pitch_proxy_on": [
+          16,
+          5,
+          0
+        ]
+      },
+      "raw": {
+        "bounds": 0,
+        "change_from_prev": null,
+        "command_full": [
+          0,
+          46,
+          16
+        ],
+        "command_on": [
+          0,
+          46,
+          16
+        ],
+        "nominal_acoustic_pitch_proxy_full": [
+          16,
+          30,
+          0
+        ],
+        "nominal_acoustic_pitch_proxy_on": [
+          16,
+          30,
+          0
+        ]
+      },
+      "repair": {
+        "bounds": 0,
+        "change_from_prev": {
+          "command_full": {
+            "gained": 0,
+            "lost": 0,
+            "shared": 0
+          },
+          "command_on": {
+            "gained": 0,
+            "lost": 0,
+            "shared": 0
+          },
+          "physical_proxy_full": {
+            "gained": 0,
+            "lost": 0,
+            "shared": 16
+          },
+          "physical_proxy_on": {
+            "gained": 0,
+            "lost": 0,
+            "shared": 16
+          }
+        },
+        "command_full": [
+          0,
+          32,
+          16
+        ],
+        "command_on": [
+          0,
+          32,
+          16
+        ],
+        "nominal_acoustic_pitch_proxy_full": [
+          16,
+          16,
+          0
+        ],
+        "nominal_acoustic_pitch_proxy_on": [
+          16,
+          16,
+          0
+        ]
+      },
+      "v277": {
+        "bounds": 0,
+        "change_from_prev": null,
+        "command_full": [
+          0,
+          7,
+          16
+        ],
+        "command_on": [
+          0,
+          7,
+          16
+        ],
+        "nominal_acoustic_pitch_proxy_full": [
+          0,
+          7,
+          16
+        ],
+        "nominal_acoustic_pitch_proxy_on": [
+          0,
+          7,
+          16
+        ]
+      }
+    },
+    "W": {
+      "bp": {
+        "bounds": 0,
+        "change_from_prev": null,
+        "command_full": [
+          2,
+          8,
+          30
+        ],
+        "command_on": [
+          9,
+          1,
+          23
+        ],
+        "nominal_acoustic_pitch_proxy_full": [
+          2,
+          8,
+          30
+        ],
+        "nominal_acoustic_pitch_proxy_on": [
+          9,
+          1,
+          23
+        ]
+      },
+      "grouped": {
+        "bounds": 0,
+        "change_from_prev": {
+          "command_full": {
+            "gained": 0,
+            "lost": 0,
+            "shared": 16
+          },
+          "command_on": {
+            "gained": 0,
+            "lost": 0,
+            "shared": 16
+          },
+          "physical_proxy_full": {
+            "gained": 0,
+            "lost": 0,
+            "shared": 16
+          },
+          "physical_proxy_on": {
+            "gained": 0,
+            "lost": 0,
+            "shared": 16
+          }
+        },
+        "command_full": [
+          16,
+          4,
+          16
+        ],
+        "command_on": [
+          16,
+          4,
+          16
+        ],
+        "nominal_acoustic_pitch_proxy_full": [
+          16,
+          4,
+          16
+        ],
+        "nominal_acoustic_pitch_proxy_on": [
+          16,
+          4,
+          16
+        ]
+      },
+      "raw": {
+        "bounds": 0,
+        "change_from_prev": null,
+        "command_full": [
+          16,
+          34,
+          16
+        ],
+        "command_on": [
+          16,
+          34,
+          16
+        ],
+        "nominal_acoustic_pitch_proxy_full": [
+          16,
+          34,
+          16
+        ],
+        "nominal_acoustic_pitch_proxy_on": [
+          16,
+          34,
+          16
+        ]
+      },
+      "repair": {
+        "bounds": 0,
+        "change_from_prev": {
+          "command_full": {
+            "gained": 0,
+            "lost": 0,
+            "shared": 16
+          },
+          "command_on": {
+            "gained": 0,
+            "lost": 0,
+            "shared": 16
+          },
+          "physical_proxy_full": {
+            "gained": 0,
+            "lost": 0,
+            "shared": 16
+          },
+          "physical_proxy_on": {
+            "gained": 0,
+            "lost": 0,
+            "shared": 16
+          }
+        },
+        "command_full": [
+          16,
+          20,
+          16
+        ],
+        "command_on": [
+          16,
+          20,
+          16
+        ],
+        "nominal_acoustic_pitch_proxy_full": [
+          16,
+          20,
+          16
+        ],
+        "nominal_acoustic_pitch_proxy_on": [
+          16,
+          20,
+          16
+        ]
+      },
+      "v277": {
+        "bounds": 0,
+        "change_from_prev": null,
+        "command_full": [
+          0,
+          6,
+          32
+        ],
+        "command_on": [
+          0,
+          6,
+          32
+        ],
+        "nominal_acoustic_pitch_proxy_full": [
+          0,
+          6,
+          32
+        ],
+        "nominal_acoustic_pitch_proxy_on": [
+          0,
+          6,
+          32
+        ]
+      }
+    }
+  },
+  "physical_controls": {
+    "Llong": {
+      "pcm_sha": "90c8354f802492c6405a61f1f17bcf97618408f344122105a8cc4245583e2573",
+      "spectra": [
+        {
+          "dominant": 30.9539794921875,
+          "expect": 30.86770632850775,
+          "peak": 30.9539794921875,
+          "relative": 1.0,
+          "relative_sub": 0.007140013445752197,
+          "window": [
+            0.56,
+            1.09
+          ]
+        },
+        {
+          "dominant": 30.9539794921875,
+          "expect": 30.86770632850775,
+          "peak": 30.9539794921875,
+          "relative": 1.0,
+          "relative_sub": 0.007866500259585336,
+          "window": [
+            0.6,
+            1.0
+          ]
+        }
+      ],
+      "value": 15360,
+      "wav_sha": "fc0d59ef83331c41a7bf63869c98ccf7b63d8b32338ac1f563c8c50932a2b3e3"
+    },
+    "Lzero": {
+      "pcm_sha": "ec7cb92b4c5a7381b94703224e890a97ae2f771bc25622cbed788847219488c4",
+      "spectra": [
+        {
+          "dominant": 61.571502685546875,
+          "expect": 61.7354126570155,
+          "peak": 61.571502685546875,
+          "relative": 1.0,
+          "relative_sub": 0.0036108736065423508,
+          "window": [
+            0.56,
+            1.09
+          ]
+        },
+        {
+          "dominant": 61.571502685546875,
+          "expect": 61.7354126570155,
+          "peak": 61.571502685546875,
+          "relative": 1.0,
+          "relative_sub": 0.003961140557794031,
+          "window": [
+            0.6,
+            1.0
+          ]
+        }
+      ],
+      "value": 0,
+      "wav_sha": "52ff3833669b865779e39109fd2ed59a5e13f3a131a61bdecb4127249c3353f8"
+    },
+    "Ulong": {
+      "pcm_sha": "3eaebe66153af3fb67c9518d448286c6152d8459e30ac85a499aeb4c5d4ff66b",
+      "spectra": [
+        {
+          "dominant": 61.571502685546875,
+          "expect": 61.7354126570155,
+          "peak": 61.571502685546875,
+          "relative": 1.0,
+          "relative_sub": 0.0037094601652949517,
+          "window": [
+            0.56,
+            1.09
+          ]
+        },
+        {
+          "dominant": 61.571502685546875,
+          "expect": 61.7354126570155,
+          "peak": 61.571502685546875,
+          "relative": 1.0,
+          "relative_sub": 0.003982305488991803,
+          "window": [
+            0.6,
+            1.0
+          ]
+        }
+      ],
+      "value": 15360,
+      "wav_sha": "e701d51366120d7101262176ae9a2c9244bf1e4ac6f499138d6e88177b6236a3"
+    },
+    "Uzero": {
+      "pcm_sha": "b9a2f79f47cde8fd1d9174f2e336d6a9cd6f0ebf3ce58bf57f2b546020d567df",
+      "spectra": [
+        {
+          "dominant": 984.8075866699219,
+          "expect": 123.47082531403103,
+          "peak": 123.14300537109375,
+          "relative": 0.39592086708197577,
+          "relative_sub": 0.023299186673991452,
+          "window": [
+            0.56,
+            1.09
+          ]
+        },
+        {
+          "dominant": 985.14404296875,
+          "expect": 123.47082531403103,
+          "peak": 123.47946166992188,
+          "relative": 0.3623382198752753,
+          "relative_sub": 0.02725192533841493,
+          "window": [
+            0.6,
+            1.0
+          ]
+        }
+      ],
+      "value": 0,
+      "wav_sha": "e91870d419a2d897c6991c19f6703ffff3017004dd1abb36415de5fa9b83c7ef"
+    }
+  },
+  "proof": {
+    "input_domain": "attested LMMS v1.2.2 MIDI dispatch and Zyn additive patch, not arbitrary audio",
+    "patch_control_coarse": 0,
+    "patch_encoded_coarse": 15360,
+    "patch_fine": 8192,
+    "shift_cents_known_preset": -1200
+  },
+  "selection": "BLOCKED_FOR_SELECTION",
+  "status_scoped": "PASS_DIAGNOSTIC"
+}

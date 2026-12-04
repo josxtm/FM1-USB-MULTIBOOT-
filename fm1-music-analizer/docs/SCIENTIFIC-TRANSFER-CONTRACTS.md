@@ -277,3 +277,101 @@ Controles propios a 16 kHz, 2 s: `g(p,a,b)=(0,13*sin(2*pi*f*t)+0,06*sin(4*pi*f*t
 ## STAB-277-EMPTY-MASK-DRUM-82: ampliación causal de estabilidad WAV→CSV
 
 **PASS en el control declarado, sólo estabilidad.** Entrada: WAV float32 estéreo a 44,1 kHz, BPM 140, mismo archivo para original y RC1. Cuatro mezclas de reataque/sostenido × percusión alineada/desplazada dejaron sólo CSV cabecera con exit 1 en stock; RC1 exit 0 con 24/23/25/24 emisiones según la [tabla §46](DOT-TO-CODEX-HANDOFF.md#46-stab-277-empty-mask-drum-82-cuatro-mezclas-recuperadas-por-stab-rc1). La percusión sola conserva CSV válido vacío e idéntico. Dos repeticiones independientes de la CLI tienen resultados idénticos: informe `b0c5ea1ce79bf3942bb587a930e35ed873878d27b99075f292cc2d8e9b34bde2`, replay `f60f4761d24caf74ba8d4f2af6203042c7cab98ef27ce47fa96188846b263daa`. La interfaz debe distinguir fallo de inferencia de un resultado vacío válido; no inferir éxito por existencia del archivo. No añade una compilación ni certifica v2.78.
+
+## Corte 83: identidad acústica y abstención explicable
+
+- **LB302-DEAD-GATE-83: PASS para el control negativo.** Si dos secuencias de gate producen exactamente el mismo PCM, no inferir cuál orden MIDI las originó. Mantener el comando de referencia original si existe y exponer la división como indeterminable cuando sólo hay audio. Las tres equivalencias DEAD=1, negativos de modulación/eco y la reproducción están en [Handoff §48](DOT-TO-CODEX-HANDOFF.md#48-lb302-dead-gate-83-dos-comandos-pueden-producir-el-mismo-audio). Los positivos DEAD=0 no autorizan un detector por reinicio de fase.
+- **PPTRIP-RELEASE-83: PASS diagnóstico.** Gate programado y último soporte de señal a nivel declarado son variables distintas. PHASE-COH-RELEASE-79 congelado no propone en 614 emisiones de esta reserva electrónica. Relajar sólo 18→12 dB no aumenta cobertura y el cambio de pendiente por armónicos no mejora identidades completas. Mantener el contrato congelado. SHORT-SPLIT-82 añade una identidad completa sobre una pista sin release; sin cobertura en la versión con cola, no se activa. [Evidencia §49](DOT-TO-CODEX-HANDOFF.md#49-pptrip-release-83-separar-el-fin-de-comando-de-la-cola-del-sintetizador).
+- **NEON-REPLAY-KIT-83: PASS de reproducción.** [Controlador de referencia, lock y SHA](NEON-SKYLINE-RENDER-REPRODUCTION.md). El contrato aquí es reproducibilidad de PCM, no certificación musical.
+
+
+### Revisión independiente de Codex: CODEX-PARITY-AND-MIDI-84
+- **FMP2-FVS1-WHOLE-PCM-69: PASS de transferencia numérica.** 14/14 PCM idénticos (448.000 muestras) y estados de admisión esperados en `247cb06`. Seguridad de identidad basada en atestación, no fidelidad acústica.
+- **RAW-END-OUTSIDE-AUDIO-72: PASS de cuarentena**, **MIDI-TICK-COLLAPSE-84: FAIL de exportación**. Separar soporte físico en segundos de representabilidad de reproducción en ticks. Para cada evento, exigir que el par cuantizado cumpla `0 <= inicio < final <= último_tick_dentro_del_WAV`. Si no puede representarse, preservar tiempos y diagnóstico; informar abstención de reproducción por evento, no enviar un par de duración cero ni descartar notas sanas. No convertir el final de reproducción en Note Off confirmado.
+- **PHASE-COH-RELEASE-79: evidencia musical histórica replicada; FAIL de equivalencia estricta.** No cambiar la escala de la proyección Hann al trasladar 0,006 ni devolver el centro sin redondear a muestra. No habilitar por defecto. [Procedimiento, SHA, controles y límite](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/85a6937aa56739e0c0095b9c96e2596117a84366/fm1-music-analizer/docs/DOT-TO-CODEX-HANDOFF.md#51-codex-parity-and-midi-84-finales-reproducción-y-cuantización).
+
+
+- **THREEOH-ACID-GATES-85: PASS causal; BLOCKED como regla.** En otra cadena de acid, dos de tres reataques limpios no tienen pico crudo local BP; el tercero queda en 0,401. No confundir esta omisión con máscara o corta duración. Los controles sostenidos alcanzan 0,849; activaciones altas no validan ataques. MIDI 36/39/43 quedan fuera del rango congelado de SHORT-SPLIT-82; no es una validación de ese proponente ni se amplía su rango. [Manifiesto y evidencia](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/00875c89eaa9836d47ea1dc9043394c4cd0d22eb/fm1-music-analizer/docs/DOT-TO-CODEX-HANDOFF.md#52-threeoh-acid-gates-85-una-segunda-cadena-confirma-el-problema-de-los-reataques).
+
+
+- **RELEASE-TRANSLATION-86 (PASS causal, FAIL de final de comando):** medir la diferencia de estimación al desplazar un Note Off y el sesgo absoluto por separado; premisa idéntica antes del primer gate, efectos fijos por par. Cuatro de seis pares aptos reproducen alrededor de 128 ms de cambio, pero las ocho notas correspondientes terminan tarde incluso contra el umbral operativo. No aprobar un ajuste constante ni identificar final perceptual. [Criterios y evidencia](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/a01c200f4095862394858cfd6f2b238a25a563da/fm1-music-analizer/docs/DOT-TO-CODEX-HANDOFF.md#53-release-translation-86-seguir-el-cambio-de-duración-no-equivale-a-acertar-el-final).
+- **DANCER-UNISON-86 (PASS diagnóstico, BLOCKED atribución):** definir campos independientes `nominal_command_pitch`, `patch_expected_pitch`, `acoustic_group`, `instrument_id`; la coincidencia del grupo no atribuye la fuente. Conservar ambos comandos aunque la octava del patch y los aislados corroboren el mismo centro. Comparar por identidad, no solo el total. Control de amplitud por debajo de ±1 mostró pérdidas incluso a fundamental casi igual. [Prueba y hashes](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/a01c200f4095862394858cfd6f2b238a25a563da/fm1-music-analizer/docs/DOT-TO-CODEX-HANDOFF.md#54-dancer-unison-86-dos-comandos-separados-por-24-semitonos-pueden-sonar-al-unísono).
+
+
+- **THREEOH-DETTATO-STAGES-86 (PASS diagnóstico, BLOCKED selección):** registrar por separado final raw, repair y grouped, preservando la identidad. En una nota, el reparador cambia un error de −0,73 ms a +54,47 ms sin perder el ataque. No usar la coincidencia entre motores como probabilidad o regla de aceptación. [Métricas, identidad y hashes](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/63df3edcc46d1d4a764d3ec63bba29c13419a641/fm1-music-analizer/docs/DOT-TO-CODEX-HANDOFF.md#55-threeoh-dettato-stages-86-un-final-acertado-en-crudo-se-pierde-en-la-reparación).
+
+
+- **LMMS-WAV-PEAK-87: PASS de paridad.** Registrar huella del bloque RIFF `data` y formato, además de SHA del archivo. Tres contenedores reconstruidos exactos; el reloj de escritura de `PEAK` no debe alterar evaluación musical. El hash íntegro de cada WAV congelado permanece como evidencia. [Reproducción](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/f425222e19925ec13528192035b53324ed260eda/fm1-music-analizer/docs/DOT-TO-CODEX-HANDOFF.md#56-lmms-wav-peak-87-el-sello-de-tiempo-del-contenedor-no-es-audio).
+- **DANCER-DETTATO-STAGES-87 y PHASE-RESET-RAW-MERGE-87: PASS diagnóstico, FAIL en selección por salto de fase.** El segundo ataque crudo puede desaparecer antes de agrupar. En la voz sub, las 3 recuperaciones de nota completa en desarrollo no autorizan la regla: una modulación continua sin reataque también pasa su compuerta en 3/3 negativos. Conservar ambos estadios y la abstención; buscar corroboración independiente de excitación y una reserva real nueva. [Criterios, métricas e identidades](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/f425222e19925ec13528192035b53324ed260eda/fm1-music-analizer/docs/DOT-TO-CODEX-HANDOFF.md#57-dancer-dettato-stages-87-el-reparador-puede-fusionar-dos-notas-audiblemente-distintas).
+
+## LMMS-REPLAY-88 y ZEN-VCA-VCF-RELEASE-88: contratos de reproducción, no de selección
+
+[Parámetros, entradas, ejecutores, hashes y métricas](LMMS-RENDER-REPRODUCTION.md). Tectonic: exigir exactitud de comandos, no del nuevo PCM. Registrar diferencia de audio y volver a congelar antes de medir; si faltan muestras activas, abstenerse del benchmark. Zen: test factorial por voz, mantener la referencia de comando, calcular soporte desde el pico nativo con ventana de 5 ms y reportar varios umbrales; si no se controla el enrutamiento, no atribuir causalidad. PASS solo para la observación causal del render conocido; SKIPPED como detector. No hay cambio en PHASE-COH-RELEASE-79, SHORT-SPLIT-82 ni en la selección.
+
+## TECTONIC-BELL-CONTEXT-89: control causal del nivel
+
+[Receta, SHA, dependencias, métricas e identidades ganadas y perdidas](LMMS-TECTONIC-BELL-89.md). Stock y etapas de Dettato, mismos comandos; no se publica una regla de ganancia ni una selección de transcriptor crudo. La razón tonal retrospectiva usa la referencia y stems conocidos, por lo que queda fuera de las entradas admisibles del motor. Estado FAIL para automatizar, PASS para reproducir el diagnóstico sobre PCM congelado.
+
+## KICKER-GATE-CAP-90: vector de no identificabilidad
+
+[Reconstrucción, WAV hash, márgenes y negativos](LMMS-KICKER-GATE-CAP-90.md). Verificar identidad de PCM completo y ventanas de final no solapadas, con referencias por condición. Reportar PASS únicamente para la pareja y render conocidos; para un WAV externo sin datos de la cadena, no extrapolar equivalencia ni emitir MIDI Note Off confirmado. El control a seis ticks varió entre renders y no se usa como referencia exacta. Este vector no añade una regla de corrección ni modifica confianza; el final de comando y la duración acústica conservan sus propios campos.
+
+## END-STEM-ORACLE-91 / FIR-DRY-WITNESS-91
+
+[Entradas, condiciones, pseudocódigo, taps y evidencia](END-STEM-FIR-91.md). PASS como verificación de referencias donde frase–omisión coincide con voz aislada y como inversión numérica para FIR causal independiente por canal, bajo atestación externa y suma de ganancias de los taps retardados en valor absoluto <1. Abstenerse con entrada mono, coeficientes o estado inicial desconocidos, mezcla no lineal o repetición no estable. No declara final audible perceptivo ni Note Off confirmado. SKIPPED como detector y como recuperación musical automática. Confianza sigue bloqueada.
+
+## ZEN-DRY-TEMPLATE-DURATION-92: estimador de laboratorio
+
+[Parámetros, pseudocódigo, gates y vectores](ZEN-TEMPLATE-DURATION-92.md). PASS solamente para la voz y ruta seca atestadas en el ensayo, FAIL en dominio desconocido o con atestación falsa. No dar por verificada la procedencia mediante correlación y no trasladar a FMP2 ni activar automáticamente. Falta validación independiente sobre otras voces y cadena real. Salida de comando de laboratorio, no final audible ni emisión de probabilidad.
+
+## TEMPLATE-PATCH-TRANSFER-93: controles fuera del dominio
+
+[Datos, parámetros congelados y evaluación](TEMPLATE-PATCH-TRANSFER-93.md). FAIL al transferir ZEN-DRY-TEMPLATE-DURATION-92 a BitInvader con un diccionario propio y sus mismos criterios. PASS para abstenerse de MIDI Note Off en Kicker cuando dos gates físicamente indistinguibles dan el mismo residuo. No usar posición de referencia como entrada; el diagnóstico causal la utiliza solo para comprobar qué falla. Mantener el detector fuera de producción.
+
+### Diagnóstico — LMMS-ZYN-DISPATCH-94
+
+**PASS** para el banco fijado [Momo64](MOMO-DOUBLE-BASS-KICK-94.md). En esta versión y ruta, el instrumento recibe la clave de `masterKey`, sin sumar una octava por la UI. Vectores: base 57, maestro 0, XML 40 → despacho 40; XML 52 → despacho 52. Conservar la columna nominal y, por separado, las evidencias del espectro. Si plugin/preset/versión, enrutamiento, detune o afinación no son comprobables, abstenerse de certificar un F0 audible a partir del comando. El final de comando no se convierte en final acústico. **BLOCKED** para corrección de octavas, trasposición de outputs, corrección de duración o inferencia de confianza en audio arbitrario.
+
+### Diagnóstico — KICK-COMPLEMENT-120-95
+
+**PASS** como control causal sobre vías conocidas, [procedimiento](KICK-COMPLEMENT-120-95.md). L = FIR120(K), H = K−L; A no se modifica. **BLOCKED** para filtrado o separación en producción: no se dispone de las vías en mezcla desconocida, y una diferencia entre bandas no certifica recuperación de duraciones ni atribución instrumental.
+
+### Diagnóstico — DETTATO-REPAIR-CAUSAL-96
+
+[Contrato del observador, cautelas y protocolo](DETTATO-REPAIR-CAUSAL-96.md) · [vector exacto y resultados esperados](DETTATO-REPAIR-CAUSAL-96-VECTORS.json). Copiar candidatos antes del veto de ventana, score operativo después del veto, ordenar por la permutación exacta de tokens y conservar insertado/retenido/paso directo como clases distintas. Registrar el factor de afinación y la identidad de agrupación sin inducir cambios en exportación. **PASS** para observar; **BLOCKED** para políticas de decisión y confianza.
+
+### Diagnóstico — `DETTATO-WINDOW-COUNTERFACTUAL-97`
+
+[Protocolo, límites y resultados esperados](DETTATO-WINDOW-COUNTERFACTUAL-97.md). Congelar RAW y sus 769 valores por token. Verificar identidad de REPAIR a Δ=0; observar por separado pertenencia a ventana, score antes/después del veto, paso directo y salida. En la ablación de cohorte usar el mismo reloj y evidencias en ambas ramas. El control de +8 s **no** exige invariancia de tokens negativos fuera del soporte original; registrar la discrepancia, sin aceptar una modificación musical. **PASS para QA; BLOCKED para selección.**
+
+### Diagnóstico — `DETTATO-END-LOOKAHEAD-98`
+
+[Condiciones y pseudocódigo](DETTATO-END-LOOKAHEAD-98.md) · [SHA y vectores exactos](DETTATO-END-LOOKAHEAD-98.json). El retorno de armónicos no acredita excitación continua, reataque ni MIDI Note Off. Preservar por separado final operativo, final de comando conocido y observaciones de retorno/eco. **PASS para prueba de ambigüedad y abstención; FAIL/disabled como corrección**. No seleccionar con estas puntuaciones ni ampliar el horizonte por los resultados de esta reserva.
+
+### Diagnóstico — `GREIPPI-ARP-KICK-99`
+
+[Receta y PCM esperado para el arpegio](GREIPPI-ARP-KICK-99.md) · [agregados](GREIPPI-ARP-KICK-99.json). Un cambio de 151,52 ms de longitud de comando puede ser completamente no observable con la envolvente seca de este patch. La referencia nominal nunca se reescribe: guardar separadamente el final operativo y su umbral, y mantener Note Off desconocido cuando el audio no lo informa. La atribución de cada fuente con F−N−B fue un control de render, no un algoritmo que conozca las fuentes de una mezcla desconocida. **PASS para QA**, no para cambiar la inferencia.
+
+## GREIPPI-BP-DURATION-100 — trazabilidad del descarte
+
+[informe GREIPPI-BP-DURATION-100](GREIPPI-BP-DURATION-100.md) · [manifiesto](GREIPPI-BP-DURATION-100.json). Contrato de observación: sobre Basic Pitch 0.4.0 y matrices fijas, registrar antes de cada filtro si el intervalo supera estrictamente `min_note_len`; distinguir el recorrido de ataque del recorrido Melodia. La tolerancia de energía no cambia. Contrastar el fin del recorrido de ataque con el escaneo de la matriz sin máscaras; no transferir ese diagnóstico a Melodia. Preservar secuencia y tiempos de salida con y sin observación; abstenerse del trazado por línea si el código fuente no coincide. **PASS diagnóstico, FAIL bajar el mínimo**. No requiere ni produce confianza calibrada. Los vectores del banco se reproducen con la receta del corte 99; el manifiesto declara hashes y resultados agregados.
+
+## MAUI-KICK-PLACEMENT-101 — preservar la mejora legítima del reparador
+
+[informe MAUI-KICK-PLACEMENT-101](MAUI-KICK-PLACEMENT-101.md) · [manifiesto](MAUI-KICK-PLACEMENT-101.json). QA opt-in: en A→AK→AS usar un único bajo, una única capa de bombo y un desplazamiento con ceros, sin cambiar ganancia ni pesos. Exigir paridad exacta de eventos tonales AS con/sin instrumentación, verificada con Dettato 2.0.1. Distinguir falso evento retirado desde RAW en A (13/1/0→13/0/0) de doble evento del mismo tono ya presente en RAW de AS (13/1/0→13/1/0 sin rotura de identidad). No comparar sólo el total y no deducir reataques o cambios de instrumento por las puntuaciones. **PASS diagnóstico y control de procedencia; BLOCKED como corrección**.
+
+## MAUI-GATE-SPLIT-102 — distinguir pérdida de reasignación
+
+[informe MAUI-GATE-SPLIT-102](MAUI-GATE-SPLIT-102.md) · [manifiesto](MAUI-GATE-SPLIT-102.json). Mantener emparejamiento independiente tradicional y añadir el diagnóstico `onset_anchored_full`: fijar pares por tono/inicio uno a uno y verificar su final sin reasignarlos. Comparar por identidad y por etapa antes de inferir que se recuperó un ataque. En CS cambia la asignación del mismo evento a otra referencia sólo cuando el coste incluye duración; simultáneamente se pierde un segundo evento válido en REPAIR. **PASS para QA**, **BLOCKED para corrección**. No usar posición del comando ni evidencia derivada del PCM pareado como entrada del algoritmo.
+
+## NAM-GAPLESS-REATTACK-103 — evidencia de ataque frente a validez de evento
+
+[informe NAM-GAPLESS-REATTACK-103](NAM-GAPLESS-REATTACK-103.md) · [manifiesto](NAM-GAPLESS-REATTACK-103.json). QA tonal: distinguir un token descartado por puntuación de un token retenido cuyo final reparado queda fuera del WAV. Este último puede conservar evidencia de ataque diagnóstica, pero no es un evento musical válido para exportar. Los controles A/E conservan los comandos de H aunque se observen transitorios o copias audibles; informar coincidencias sobre marcas además de FP totales. No interpretar octava dominante como altura de despacho. **PASS diagnóstico y reproducción PCM; BLOCKED recuperación automática**.
+
+## VIBED-WAV-EDGE-104: controles de censura y decodificación
+
+[Informe y receta](VIBED-WAV-EDGE-104.md) · [manifiesto](VIBED-WAV-EDGE-104.json). Para QA: dos WAV con el mismo prefijo musical, el más largo añade solo ceros. En el caso Basic Pitch 0.4.0/ONNX certificado, Q admite 301 filas, R 352; las ventanas de inferencia y prefijos de activación coinciden, pero las filas adicionales alteran el resultado final. Comparar decodificación íntegra contra la misma matriz recortada, sin modificar energía, umbrales, máscaras ni referencias. No confundir horizonte de decodificación con final musical. Para exportación, usar muestras y tasa originales; el vector 149754/44100 s acepta igualdad exacta y rechaza 54333/16000 s conservando el evento bruto y su motivo. No inventar Note Off. El corte en señal activa deja el último final censurado, aun añadiendo silencio. REPAIR conserva un control positivo de reducción de FP; las ramas RAW/REPAIR/GROUPED no son votos independientes. **PASS control / BLOCKED corrector**, sin cambio en MIDI ni selección.
+
+## ZYN-COARSE-OCTAVE-105: altura de comando, despacho y altura acústica
+
+[Informe y receta](ZYN-COARSE-OCTAVE-105.md) · [manifiesto](ZYN-COARSE-OCTAVE-105.json). En QA con pista/preset atestados y control físico, mantener tecla nominal, clave despachada, altura acústica objetivo y predicción por separado. Ruta demostrada LMMS 1.2.2 → Zyn additivo: base57 y maestro0 no cambian la clave despachada; 15360/1024 → 15 → −1 octava tras signo, fine8192 y resto0; mutar solo coarse a0 confirma la respuesta. No aplicar el mapeo por marcas de pista, GM, coincidencia de motores o audición de una sola octava. Usar ambos ejes de referencia y comparar identidades por etapa. D es render nativo (no determinista al repetir); S/W mezclas controladas de las mismas capas; separar efecto de atenuación, duración de comando y apoyo físico. **PASS trazabilidad, BLOCKED inferencia inversa o cambio de octavas general**.

@@ -1804,3 +1804,96 @@ Dos proyectos LMMS congelados, FinalStep y Progress, permiten separar un reataqu
 ### Corte 82: percusión, reataques y salida del maestro
 
 Mismos comandos y pista, con desplazamiento de 53,56 ms sólo en una capa [WaivOps EDM-TECH](https://zenodo.org/records/17584890). Basic Pitch pasa de 6 a 3 aciertos de reataque de los seis contrastados; los tres tenían pico, dos se descartan por duración y uno por máscara. Dettato conserva los seis pero aparecen falsas emisiones en mezcla con percusión desplazada. Dividir selectivamente recupera dos inicios y mejora el final de dos notas anteriores en desarrollo; en reserva de otro autor no emite propuestas. No se activa ni se cambia el umbral global. El STAB RC1 existente recuperó cuatro WAV→CSV que dejaban sólo cabecera con exit 1 en stock, y conservó la salida de percusión sola. No certifica v2.78. [Handoff §46 y §47](DOT-TO-CODEX-HANDOFF.md#46-stab-277-empty-mask-drum-82-cuatro-mezclas-recuperadas-por-stab-rc1).
+
+### Fase 11: causalidad del release y límites de reataque
+
+El nuevo banco de [PpTrip](https://github.com/LMMS/lmms/blob/v1.2.2/data/projects/demos/Oglsdl-PpTrip.mmpz) compara los mismos 55 comandos con release nativo y a cero. Dettato pasa de 42 a 55 coincidencias completas al cambiar la señal; Basic Pitch y v2.77 pierden algunas identidades de inicio. No implica una corrección sobre la mezcla original. El método PHASE de final se abstiene en 614 emisiones; la traza distingue duración corta, armónicos compartidos y caída insuficiente. La única división SHORT-SPLIT adicional se observa sin release en pista aislada y no autoriza activación. [Métricas, receta y SHA](DOT-TO-CODEX-HANDOFF.md#49-pptrip-release-83-separar-el-fin-de-comando-de-la-cola-del-sintetizador).
+
+En el preset LB302, con DEAD activado, tres pares de uno/dos gates dan PCM idéntico. Con DEAD desactivado se distinguen, pero fase, amplitud y forma aisladas no separan por sí solas reataque de modulación y eco. [Controles](DOT-TO-CODEX-HANDOFF.md#48-lb302-dead-gate-83-dos-comandos-pueden-producir-el-mismo-audio). [Neon Skyline](NEON-SKYLINE-RENDER-REPRODUCTION.md) ya dispone de controlador y lock reproducidos en compilación independiente y seis hashes PCM exactos. El maestro y la PR de implementación se conservan.
+
+
+### Fase 11: transferencia de duración y reproducción, corte 84
+Cotejo independiente sin tocar el maestro ni la rama de Codex. FMP2/FVS1: 448.000 muestras idénticas a los vectores congelados, no es validación acústica. PHASE mantiene los tres aciertos históricos y ninguna pérdida en 397 referencias, pero no es equivalente a bajo nivel y difiere en dos posiciones submilisegundo. El guard temporal conserva el diagnóstico de los finales inválidos; la cuantización MIDI aún pierde eventos muy cortos o puede abortar el ZIP completo en el borde. [Resultados, vectores y criterios para Codex](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/85a6937aa56739e0c0095b9c96e2596117a84366/fm1-music-analizer/docs/DOT-TO-CODEX-HANDOFF.md#51-codex-parity-and-midi-84-finales-reproducción-y-cuantización). Sin activación por defecto ni cambio en la calibración.
+
+
+### Fase 11: reataques en ThreeOh, corte 85
+21 renders congelados, siete condiciones por altura (MIDI 36/39/43), con repeticiones idénticas. Hay cambio acústico de un reataque al mismo pitch sin reinicio del oscilador. Basic Pitch recupera el segundo gate en 1/3 sin acento, 3/3 con acento y 1/3 con bombo. Dos sin acento carecen del pico crudo local correspondiente; controles sin gate producen picos altos. [Datos y límites](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/00875c89eaa9836d47ea1dc9043394c4cd0d22eb/fm1-music-analizer/docs/DOT-TO-CODEX-HANDOFF.md#52-threeoh-acid-gates-85-una-segunda-cadena-confirma-el-problema-de-los-reataques). No hay autorización para aceptar propuestas por amplitud o activación ni para reconfigurar SHORT-SPLIT-82.
+
+
+### Fase 11: duración causal y bajo a capas (corte 86)
+[ThreeOh](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/a01c200f4095862394858cfd6f2b238a25a563da/fm1-music-analizer/docs/DOT-TO-CODEX-HANDOFF.md#53-release-translation-86-seguir-el-cambio-de-duración-no-equivale-a-acertar-el-final): 12 renders pareados con diferencia real de gate de 128 ms. El valor estimado puede seguir ese cambio y aun así acabar después de la cola operativa; no se ajustan finales ni se inventa Note Off. [Electric Dancer](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/a01c200f4095862394858cfd6f2b238a25a563da/fm1-music-analizer/docs/DOT-TO-CODEX-HANDOFF.md#54-dancer-unison-86-dos-comandos-separados-por-24-semitonos-pueden-sonar-al-unísono): nueva composición humana electrónica re-renderizada en seco, dos capas que coinciden acústicamente bajo el patch, suficientes para separar métrica nominal y de grupo. El nivel es un factor, pero no explica todas las pérdidas al combinar. Ni inferencia de confianza ni cambios en el maestro.
+
+
+**Comparación posterior en ThreeOh (mismos 21 renders):** Dettato confirma 24/0/6 ataques y 16/8/14 notas completas en estos controles, con diferencia por acento y bombo frente a Basic Pitch. La pérdida de un fin correcto se localiza en repair, no en la fuente ni en el agrupador. [Matriz por identidad y replay](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/63df3edcc46d1d4a764d3ec63bba29c13419a641/fm1-music-analizer/docs/DOT-TO-CODEX-HANDOFF.md#55-threeoh-dettato-stages-86-un-final-acertado-en-crudo-se-pierde-en-la-reparación). Se mantiene `confidence:null` y `BLOCKED_FOR_SELECTION`.
+
+
+### Fase 11: equivalencia de render y reparación de reataques (corte 87)
+[Paridad LMMS](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/f425222e19925ec13528192035b53324ed260eda/fm1-music-analizer/docs/DOT-TO-CODEX-HANDOFF.md#56-lmms-wav-peak-87-el-sello-de-tiempo-del-contenedor-no-es-audio): las tres pistas secas conservan el bloque de audio exacto; se identificó un sello de escritura RIFF que no debe invalidar el banco. [Etapas Dettato](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/f425222e19925ec13528192035b53324ed260eda/fm1-music-analizer/docs/DOT-TO-CODEX-HANDOFF.md#57-dancer-dettato-stages-87-el-reparador-puede-fusionar-dos-notas-audiblemente-distintas): onda y pareja obtuvieron 24/24 grupos completos en cuatro compases secos, no 48 comandos ni separación de fuentes. En sub aislado, el reparador pierde cuatro ataques y tres completas acertadas en crudo. El salto de fase recuperó tres notas completas en desarrollo, pero aceptó una modulación sin ataque en 3/3 controles nuevos, por lo que queda rechazado para integración. No hay porcentaje global, candidata ni cambio de calibración.
+
+### Corte 88: reproducir el banco sin confundir referencia y toma
+
+[Receta LMMS auditada](LMMS-RENDER-REPRODUCTION.md). Tectonic reproduce 190 etiquetas de comando, 174 puntuables, pero el PCM nuevo difiere incluso al silenciar Hat_o. No mezclar tres renders del mismo proyecto con tres composiciones de reserva. El control de finales en Zen separa VCA y cutoff con 16 renders repetibles; es evidencia causal acotada, no detector de Note Off. Ningún motor ni regla se activa por defecto.
+
+### Corte 89: ganancia aislada frente a ganancia relativa
+
+[Causal de Tectonic](LMMS-TECTONIC-BELL-89.md): cinco sumas de stems congelados y tres motores; se distingue ausencia en transcriptor de descarte en reparación. En Dettato, completar la sensibilidad al duplicar Bell en la suma introdujo ocho falsos positivos netos adicionales. No se recomienda normalizar ni subir la ganancia. El banco no establece validez en otras voces o cadenas.
+
+### Corte 90: límite de duración en BuzzerBeater
+
+[Control KICKER-GATE-CAP-90](LMMS-KICKER-GATE-CAP-90.md): 24 comandos con duraciones de referencia diferentes y audio idéntico bajo una cadena conocida. No hay un único final de comando verificable a partir del audio en este alcance, aunque el reataque de control sí produce una diferencia de PCM. Mantener originales, evaluar por separado el soporte acústico y registrar la ambigüedad. No hay cambio de motor.
+
+### Corte 91: finales comprobados y colas de efecto
+
+[END-STEM-ORACLE-91](END-STEM-FIR-91.md): la contribución de nota debe validarse con tres renders verificables, no basta la diferencia de mezclas. En Zen, los taps conocidos añaden ~387–389 ms al soporte final. La inversión FIR conserva esa referencia seca únicamente en cadena certificada. No fusionar nunca los criterios de final de comando y soporte acústico en una sola cifra de precisión.
+
+### Corte 92: estimación de duración con voz y ruta seca comprobadas
+
+[Control por plantillas](ZEN-TEMPLATE-DURATION-92.md): 23/23 comandos completos en dos frases reservadas de un único instrumento seco calibrado y 0 FP, frente a 7/23 completos de Dettato, 5/23 de Basic Pitch y 2/23 del maestro. No es una métrica global. El control de eco exacto demuestra por qué un residuo pequeño no basta para decidir un reataque. Consenso y confianza general siguen bloqueados.
+
+### Corte 93: la recalibración de plantillas no garantiza transferencia
+
+[Reserva BitInvader y control Kicker](TEMPLATE-PATCH-TRANSFER-93.md). Los 23 aciertos del corte 92 siguen siendo específicos de Zen. Otro sintetizador con suma exacta de notas aisladas no conserva necesariamente su forma temporal al cambiar la posición o la articulación. Diferenciar estimación cruda de puerta de aceptación y separar evidencia de ataque de evidencia de final. No cambia la selección ni el maestro.
+
+### Corte 94 — Momo64, duración y enmascaramiento por bombo
+
+[Informe reproducible](MOMO-DOUBLE-BASS-KICK-94.md). Dos extractos de la misma composición y stems deterministas en LMMS 1.2.2. Evidencia causal: al añadir solo K, Basic Pitch pierde las 31 identidades completas de A previamente válidas y Dettato conserva 46/46, cero FP en A+K. La ruta de Zyn se trazó hasta la nota pasada al plugin: separar esa clave de la codificación nominal y de la nota audible. Dos fallos armónicos WAV→CSV se recuperan con STAB RC1; no se contabilizan como regresiones privadas ni justifican integración o confianza calibrada.
+
+### Corte 95 — Banda grave y complemento del bombo
+
+[Informe reproducible](KICK-COMPLEMENT-120-95.md). Controles FIR complementario, RMS igual, polaridad y desplazamiento. Dos líneas de bajo y mismo bombo; el efecto por banda no se generaliza. Conservadas las referencias de comando y la abstención de selección.
+
+### Corte 96 — Operaciones del reparador Dettato
+
+[Informe, ablaciones y vectores](DETTATO-REPAIR-CAUSAL-96.md). La pérdida del par de Dancer resulta de alargamiento más rechazo por score, no agrupación. Se reprodujo el final regresivo de ThreeOh y las cinco duraciones que la edición sí mejora en Tectonic. FAIL para corte por caída espectral local (falsos cortes por modulación); no cambiar decisiones ni calibración.
+
+### Corte 97 — Contrafactual de ventanas de Dettato
+
+[Informe reproducible](DETTATO-WINDOW-COUNTERFACTUAL-97.md) · [manifiesto](DETTATO-WINDOW-COUNTERFACTUAL-97.json). El contexto de vecinos cambia decisiones con audio y reloj local constantes; un desplazamiento que ayuda a una composición perjudica a otra. La invariancia completa de +8 s falló por tres entradas RAW negativas. No sustituir REPAIR, alterar el veto ni usar desacuerdo como confianza.
+
+### Corte 98 — Retorno de soporte tras un aparente final
+
+[Informe y alcance](DETTATO-END-LOOKAHEAD-98.md). El retorno armónico veta caídas breves, no las largas, y responde también a ecos. Cuatro vectores de fase libre demuestran un caso de comandos no identificables incluso con el PCM completo. No promover la regla ni declarar mejora de F1 musical.
+
+### Corte 99 — Arpegio breve, bombo y ambigüedad de fin de comando
+
+[Informe](GREIPPI-ARP-KICK-99.md). En un arpegio nuevo, 28 ataques de Dettato se conservan en todas las etapas, pero 20 finales discordan del comando. El PCM seco idéntico con gates diferentes refuta que todos los finales puedan recuperarse desde el audio. Continuar con bancos de fuentes separadas, sin corregir globalmente ni alterar calibración.
+
+### Corte 100: causa de omisiones cortas de Basic Pitch en Greippi
+
+[informe GREIPPI-BP-DURATION-100](GREIPPI-BP-DURATION-100.md) · [manifiesto](GREIPPI-BP-DURATION-100.json). Ensayo sobre el PCM y las referencias congeladas del corte 99. Los ocho ataques cortos omitidos tenían pico y soporte local antes del filtro; el descarte de longitud se reprodujo en seco y con bombo. La reducción a 4 recuperó esas notas, pero añadió 28 FP frente a stock en el control sin música tonal. **PASS diagnóstico, FAIL corrección global.** No se modificaron motores, pesos, confianza ni selección. Falta un discriminador acústico o una evidencia de fuente que funcione en material independiente y conserve las identidades válidas.
+
+### Corte 101: colocación del bombo en Mauiwowi
+
+[informe MAUI-KICK-PLACEMENT-101](MAUI-KICK-PLACEMENT-101.md) · [manifiesto](MAUI-KICK-PLACEMENT-101.json). Segunda cadena para el contraste causal de bajo/bombo. Al mover sólo la percusión +65,01 ms, Dettato mantuvo las 13 identidades completas, pero apareció un FP de división desde RAW; el reparador sí eliminó otro FP en el control seco. Basic Pitch pasó de diez a seis ataques correctos con el desplazamiento, pese a reducirse la energía coincidente con el arranque en la ventana medida. No se extendió este resultado al producto ni a la mezcla original del proyecto. **PASS diagnóstico; sin corrector aprobado**.
+
+### Corte 102: reataque real frente a división falsa
+
+[informe MAUI-GATE-SPLIT-102](MAUI-GATE-SPLIT-102.md) · [manifiesto](MAUI-GATE-SPLIT-102.json). Un cambio de una compuerta a dos altera el audio, pero el reataque objetivo no llega a RAW; en la secuencia de control con bombo existe otro reataque en RAW que REPAIR descarta. El total de notas completas lo enmascara por reasignación. Se mantienen los emparejamientos congelados y se añade diagnóstico con identidades ancladas por inicio. Las medidas locales de RMS y armónicos se solapan entre compuerta única y partida; no hay regla aprobada.
+
+### Corte 103: reataques de Namitryus y falsos ataques por modulación
+
+[informe NAM-GAPLESS-REATTACK-103](NAM-GAPLESS-REATTACK-103.md) · [manifiesto](NAM-GAPLESS-REATTACK-103.json). Otro productor: 28/28 reataques en Dettato RAW y 27/28 después de reparación con control de soporte. Se distingue eliminación aprendida de prolongación fuera del WAV; en sostenido el motor devuelve una octava superior. Basic Pitch cubre los 28 ataques nativos, pero detecta 21 marcas sin comandos nuevos al modular amplitud. Comparación causal, sin validar una corrección ni sobreinterpretar etiquetas/puntuaciones.
+
+- **04/12/2026 · [VIBED-WAV-EDGE-104](VIBED-WAV-EDGE-104.md)** · [manifiesto](VIBED-WAV-EDGE-104.json). Cuerda pulsada VibedStrings de otro productor: dos realizaciones, cinco condiciones. Con el mismo prefijo ONNX, el silencio final desplaza ambos finales de Basic Pitch +162,54 ms por el horizonte de decodificación. Dettato conserva la última nota en ambas duraciones completas y el reparador elimina un FP temprano en un render sin perder las 21 identidades. El motor original expone el desborde de 30,187 µs al confundir longitudes nativa/resampleada; comprobación estricta de cuarentena PASS. Diagnóstico de censura y causalidad, no corrector: rechazar relleno como reparación y mantener la selección bloqueada.
+
+- **04/12/2026 · [ZYN-COARSE-OCTAVE-105](ZYN-COARSE-OCTAVE-105.md)** · [manifiesto](ZYN-COARSE-OCTAVE-105.json). Un −12 aparente nace en la configuración del sintetizador antes del motor. En QA, evidencias de altura y comando se miden por separado. Dettato reconoce las dos capas del control equilibrado; al bajar solo la grave −18,06 dB pierde las 16 identidades graves ya en RAW, sin que baje el recuento de TP frente a la altura despachada. REPAIR/GROUPED quitan FP sin causar esas omisiones. No corrigir octavas globalmente ni concluir fidelidad general en música electrónica.
