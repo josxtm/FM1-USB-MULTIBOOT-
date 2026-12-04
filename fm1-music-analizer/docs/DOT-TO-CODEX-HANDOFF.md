@@ -367,3 +367,15 @@ Métricas relativas exclusivamente a las notas tonales del proyecto: altura exac
 **Trazado Basic Pitch ONNX:** la política congelada de propietarios no cambia ninguna nota (0/7/13 candidatos según ventana). Entre los ataques de referencia omitidos, en 32/38 del solo, 24/32 de la primera mezcla y 43/54 de la segunda no hubo candidato combinado en la altura y ventana; otros casos incluyen descarte por duración y máscara. No rescatar por unión, no bajar el mínimo de duración global. Hay un final de Dettato fuera de cada WAV, entre +11,50 y +73,30 ms; v2.77 tiene uno de ~59 µs en la última mezcla. Conservar diagnósticos originales y abstenerse para exportación, sin cambiar el guard ya transferido.
 
 SHA-256 original `82b619add6c17a79a863be5622b4959115246ccf18ec2cd04716e2acd6f22d3f`, manifiesto `10d0ebe414ffc8c9ef9db3ed8c0c6c03ee9b774d055396968df6c7c932164404`, matriz `0a6ab98b0a8470ab1804f034e738a47100d70fb4b53fe01767cf6b0a9a4f761e`, causal `131a93dc7e1f5e0f1485acb3eb697074ca3aa00830584b12039dcd6cf3f05934`, trazado `9905188e8d5291a8cb0be56d1748e7fa73b0d8e7445f0e7237257c9284e8391d`. Sin cambio del maestro, Codex ni calibración.
+
+## 44. IDMT-GUITAR-DATASET3-79: cierre de la comparación independiente
+
+**PASS para reproducibilidad; BLOCKED para selección y calibración.** En cuatro WAV admitidos, 77 eventos y el XML original sin correcciones (ver §42), altura exacta, inicio ±50 ms y final ±máx(50 ms, 20 % del intervalo anotado). Se evalúan etiquetas publicadas, no se presume que el XML sea MIDI ni que todos los finales sean audibles. En la sensibilidad secundaria, al colapsar el único unísono con altura e intervalo exactamente duplicados, se mantiene el número de aciertos de los tres motores y hay una omisión menos, sin cambiar el análisis principal. v2.77 emplea 120 BPM fijos como valor diagnóstico en ausencia de referencia única de tempo en XML. No usar estos datos como eficacia en acid techno.
+
+| Motor | Altura e inicio: TP/FP/FN; F1 | Nota completa: TP/FP/FN; F1 |
+| --- | --- | --- |
+| Basic Pitch 0.4.0 ONNX | 65/51/12; 67,36 % | 53/63/24; 54,92 % |
+| Dettato 2.0.1 | 67/30/10; 77,01 % | 65/32/12; 74,71 % |
+| v2.77 | 48/93/29; 44,04 % | 41/100/36; 37,61 % |
+
+No hubo eventos fuera de WAV en estas cuatro pistas. El candidato de final PHASE-COH-RELEASE-79 no emite cambios sobre los eventos Dettato de este banco; el único acierto nuevo con criterio proporcional se conserva en v2.77, y Basic Pitch recupera esa identidad sólo con final estricto. SHA-256 matriz doble `529cde07db408000fc190f29824b0c8ba54d52af7ef2184e9970484a0416bff3`; prueba del candidato Dettato SHA `8602d9524b232d8aebd71b2d48fdda1a6343c0402d1bc52dbe8517cf6ff4ab81`. Sin WAV, XML ni etiquetas derivadas publicados.
