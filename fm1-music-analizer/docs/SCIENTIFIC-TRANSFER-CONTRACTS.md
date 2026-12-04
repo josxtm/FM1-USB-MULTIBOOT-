@@ -407,3 +407,7 @@ Controles propios a 16 kHz, 2 s: `g(p,a,b)=(0,13*sin(2*pi*f*t)+0,06*sin(4*pi*f*t
 ## CODEX-QUARANTINE-MIDI-114
 
 [Controles](CODEX-QUARANTINE-MIDI-114.md). **PASS** abstener en una componente de mismo pitch/canal y conflicto tras cuantización; permitir adyacencia y canales distintos. No inventar canal ni perder JSON/CSV. Cotejar elegibles y cuarentena por separado y verificar además que el número de tramas y frecuencia declarados coinciden con el WAV real consultado por el ejecutor. `confidence:null/BLOCKED_FOR_SELECTION`.
+
+## ATOMIC-DUAL-SIGNATURE-115 / BP-SHORT-NUCLEUS-116
+
+[Parámetros, casos negativos y resultados](ATOMIC-DUAL-SIGNATURE-115.md). **FAIL**: cierre/emergencia de firmas en ventanas no ajustadas pueden corresponder a reinicio interno de filtro/fase; ausencia de dos evidencias obliga a no cambiar ninguna fila del par. La coincidencia de altura e inicio entre motores debe conservarse separada de duración. Si el candidato de BP se pierde por duración y Dettato extiende otra cola, no asumir que alguno tiene el final correcto: tratar como evidencia de ataque sin nota completa, y no activar recuperación solo por activación alta. Los controles Saber T/H se guardan para QA, no ajustar y luego contabilizar como reserva. `confidence:null/BLOCKED_FOR_SELECTION`.
