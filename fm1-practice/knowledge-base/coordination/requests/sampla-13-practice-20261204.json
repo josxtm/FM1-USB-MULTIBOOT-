@@ -1,0 +1,19 @@
+{
+  "request_id": "sampla-13-practice-20261204",
+  "origin_project": "knowledge",
+  "destination_project": "practice",
+  "module": "firmware.tutorials",
+  "objective": "Preparar material SAMPLA para el maestro privado: pendrive, pads, streams, Lazy Chop, estudio y MIDI.",
+  "priority": "high",
+  "status": "pending",
+  "created_at": "2026-12-04T00:29:32Z",
+  "dependencies": [],
+  "related_batches": [
+    "2026-12-04-sampla-usb-storage-v1.0.0.json"
+  ],
+  "related_pull_requests": [],
+  "acceptance_criteria": [
+    "Documentar copia de seguridad, alimentación y conflicto USB Host/Device.",
+    "Ejercicios originales con samples autorizados y exportaciones sin publicar maestro privado."
+  ]
+}
