@@ -1833,3 +1833,7 @@ Cotejo independiente sin tocar el maestro ni la rama de Codex. FMP2/FVS1: 448.00
 ### Corte 88: reproducir el banco sin confundir referencia y toma
 
 [Receta LMMS auditada](LMMS-RENDER-REPRODUCTION.md). Tectonic reproduce 190 etiquetas de comando, 174 puntuables, pero el PCM nuevo difiere incluso al silenciar Hat_o. No mezclar tres renders del mismo proyecto con tres composiciones de reserva. El control de finales en Zen separa VCA y cutoff con 16 renders repetibles; es evidencia causal acotada, no detector de Note Off. Ningún motor ni regla se activa por defecto.
+
+### Corte 89: ganancia aislada frente a ganancia relativa
+
+[Causal de Tectonic](LMMS-TECTONIC-BELL-89.md): cinco sumas de stems congelados y tres motores; se distingue ausencia en transcriptor de descarte en reparación. En Dettato, completar la sensibilidad al duplicar Bell en la suma introdujo ocho falsos positivos netos adicionales. No se recomienda normalizar ni subir la ganancia. El banco no establece validez en otras voces o cadenas.
