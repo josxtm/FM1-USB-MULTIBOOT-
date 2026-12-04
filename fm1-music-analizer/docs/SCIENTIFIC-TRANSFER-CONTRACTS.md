@@ -307,3 +307,7 @@ Controles propios a 16 kHz, 2 s: `g(p,a,b)=(0,13*sin(2*pi*f*t)+0,06*sin(4*pi*f*t
 ## LMMS-REPLAY-88 y ZEN-VCA-VCF-RELEASE-88: contratos de reproducción, no de selección
 
 [Parámetros, entradas, ejecutores, hashes y métricas](LMMS-RENDER-REPRODUCTION.md). Tectonic: exigir exactitud de comandos, no del nuevo PCM. Registrar diferencia de audio y volver a congelar antes de medir; si faltan muestras activas, abstenerse del benchmark. Zen: test factorial por voz, mantener la referencia de comando, calcular soporte desde el pico nativo con ventana de 5 ms y reportar varios umbrales; si no se controla el enrutamiento, no atribuir causalidad. PASS solo para la observación causal del render conocido; SKIPPED como detector. No hay cambio en PHASE-COH-RELEASE-79, SHORT-SPLIT-82 ni en la selección.
+
+## TECTONIC-BELL-CONTEXT-89: control causal del nivel
+
+[Receta, SHA, dependencias, métricas e identidades ganadas y perdidas](LMMS-TECTONIC-BELL-89.md). Stock y etapas de Dettato, mismos comandos; no se publica una regla de ganancia ni una selección de transcriptor crudo. La razón tonal retrospectiva usa la referencia y stems conocidos, por lo que queda fuera de las entradas admisibles del motor. Estado FAIL para automatizar, PASS para reproducir el diagnóstico sobre PCM congelado.
