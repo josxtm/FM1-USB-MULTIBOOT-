@@ -1,0 +1,1150 @@
+{
+  "appimage": "6cdc45a0699b8cd85295c49bcac03fcce6f3d8ffd7da23d646d0cb4258869b76",
+  "artifact_hashes": {
+    "axes.json": "9aeae6e7041a5dde04838dc687f7ff553533c9bb79aedafc10b8334ce9fc2fc6",
+    "axes.py": "0da625697f2e17868f719e50dd1e87731317da4374cf1fd4624caf0d045fc4e8",
+    "bp-score.json": "b2b4e08c28de7d80b06242c99eb3e9214c03509f34f5f6748150d7f18a8cd056",
+    "bp_score.py": "1363f4288c3bc7584090eca8dd92ebc3f424f82ac913a0339a47494241894c0d",
+    "bp_short_witness.py": "11425c6d8e4ef1a2f390b95b9a92d392481174d7ef7bd42e0f463cbd7c5acc81",
+    "causes.py": "0b9c10ff2a32cbaa1f6d522b7bf855394bc495c92311fdbe1df8eb8fe6ff1f1e",
+    "controls-result.json": "d12a1c7f5839e2f888b8ff4190cad782d945baed87aa6e8963335ce339079689",
+    "controls.py": "faf5940d0a48e1d5876397ef5db48244dbadf99e9b5ed41c8486a1b4e04514dd",
+    "copy-controls-result.json": "edb862f362b008ca355f88d070ca7dcffaf30eeb20d99ee012d6f1fe58650e6e",
+    "copy-test.freeze": "3d383c64c498386752db0eec57d9cfdf485e0dad183db31f76061e89f1b90fa8",
+    "copy_controls.py": "bad325b1e2b522589f1ada56dc56e3dbc3310ba54eeb54ac5b9d3db01d9acd12",
+    "copy_veto.py": "6a28e0cd5abbaba096c09bb494f1325cbee3d9ecf83d02c805de92a8a6a79972",
+    "counterfactual-result.json": "adfdd1e606392c913b138c7815dd7e01a940e14b59933a3431df9fabbb5bb757",
+    "counterfactual.py": "2de4a197e6e540cb5d2d6590f4d79c5fa541f3ffbe597f6f7467abc4aafe478b",
+    "freeze.py": "a3b75658498cc96ca7243ccd87198b9484a1b08728ce62ba0bd715e8400f79e8",
+    "frozen.json": "c8c178022b61e0204e392bf14c1db0d86528e0320b736c3c1f9f47db99f81d23",
+    "gate.py": "aefb4135fae0d676faa5d5e85deb051b94db56a62130236855137aaf280457c9",
+    "lattice-result.json": "a7c2f466a67dd6fb9ff8b3dd9cad1f922ff93d3c0563a61930643f451bd2aa85",
+    "lattice.py": "cc46341e1485d684b42851017c912742f62d450876f0a44adf1ccd4b19baa869",
+    "live.py": "701eb73166d13c8cbd2741854b81cc81d4ef9fa86b27db70599c07d5e454aa6b",
+    "overlap-analysis.json": "8d7759472ab3f9cf160097af3b41889c729319eba60e96ba9b9f3c24a7ba187d",
+    "overlaps.py": "9a2b35e36ae14b238fbd8e6dd05df317bbfba2278664e88c35b322158f0ec605",
+    "prepare.py": "0dfa7043eb9598c9f5b82c61a8cc614eabf7adf238407bd4c4e6468a13821602",
+    "probe-result.json": "940f3f417b55c7fc7430f57c705d24f5c16a498115c45104d791e9048881106a",
+    "render-replay.json": "7e138a40bae2ecfbf0e2e265e4dc78ba6c6ed4ec69791a623037e3509e8a9a0a",
+    "render.sh": "9cee2d5109c239283c188e4ed2fccc58225d4e89c9ea5aa22e4c59af02edeaf5",
+    "score.py": "4f0aa03d8302a8eb798dde3891b590344b47c3a96a7466ea62ea140fde66a2d5",
+    "test-plan.json": "8acacfdafd642e3316caf103f21c1536bca03b5c1b1970a14cb748f8bcd4cfbe"
+  },
+  "basic_pitch": {
+    "kick": {
+      "added": 0,
+      "eligible": 0,
+      "rejected": 0,
+      "scopes": {
+        "no_tonal_source": {
+          "full": {
+            "base": [
+              0,
+              1,
+              0
+            ],
+            "gain": 0,
+            "loss": 0,
+            "proposal": [
+              0,
+              1,
+              0
+            ]
+          },
+          "onset": {
+            "base": [
+              0,
+              1,
+              0
+            ],
+            "gain": 0,
+            "loss": 0,
+            "proposal": [
+              0,
+              1,
+              0
+            ]
+          }
+        }
+      }
+    },
+    "mix": {
+      "added": 0,
+      "eligible": 21,
+      "rejected": 131,
+      "scopes": {
+        "dispatched": {
+          "full": {
+            "base": [
+              0,
+              66,
+              48
+            ],
+            "gain": 0,
+            "loss": 0,
+            "proposal": [
+              0,
+              66,
+              48
+            ]
+          },
+          "onset": {
+            "base": [
+              0,
+              66,
+              48
+            ],
+            "gain": 0,
+            "loss": 0,
+            "proposal": [
+              0,
+              66,
+              48
+            ]
+          }
+        },
+        "global_tuning_family_proxy": {
+          "full": {
+            "base": [
+              11,
+              55,
+              37
+            ],
+            "gain": 0,
+            "loss": 0,
+            "proposal": [
+              11,
+              55,
+              37
+            ]
+          },
+          "onset": {
+            "base": [
+              20,
+              46,
+              28
+            ],
+            "gain": 0,
+            "loss": 0,
+            "proposal": [
+              20,
+              46,
+              28
+            ]
+          }
+        },
+        "nominal_ui": {
+          "full": {
+            "base": [
+              0,
+              66,
+              48
+            ],
+            "gain": 0,
+            "loss": 0,
+            "proposal": [
+              0,
+              66,
+              48
+            ]
+          },
+          "onset": {
+            "base": [
+              0,
+              66,
+              48
+            ],
+            "gain": 0,
+            "loss": 0,
+            "proposal": [
+              0,
+              66,
+              48
+            ]
+          }
+        }
+      }
+    },
+    "solo": {
+      "added": 1,
+      "eligible": 35,
+      "rejected": 183,
+      "scopes": {
+        "dispatched": {
+          "full": {
+            "base": [
+              0,
+              66,
+              48
+            ],
+            "gain": 0,
+            "loss": 0,
+            "proposal": [
+              0,
+              67,
+              48
+            ]
+          },
+          "onset": {
+            "base": [
+              0,
+              66,
+              48
+            ],
+            "gain": 0,
+            "loss": 0,
+            "proposal": [
+              0,
+              67,
+              48
+            ]
+          }
+        },
+        "global_tuning_family_proxy": {
+          "full": {
+            "base": [
+              11,
+              55,
+              37
+            ],
+            "gain": 0,
+            "loss": 0,
+            "proposal": [
+              11,
+              56,
+              37
+            ]
+          },
+          "onset": {
+            "base": [
+              28,
+              38,
+              20
+            ],
+            "gain": 1,
+            "loss": 0,
+            "proposal": [
+              29,
+              38,
+              19
+            ]
+          }
+        },
+        "nominal_ui": {
+          "full": {
+            "base": [
+              0,
+              66,
+              48
+            ],
+            "gain": 0,
+            "loss": 0,
+            "proposal": [
+              0,
+              67,
+              48
+            ]
+          },
+          "onset": {
+            "base": [
+              0,
+              66,
+              48
+            ],
+            "gain": 0,
+            "loss": 0,
+            "proposal": [
+              0,
+              67,
+              48
+            ]
+          }
+        }
+      }
+    }
+  },
+  "confidence": null,
+  "controlled_global_detune_near_fixed_band_hz": {
+    "orig": {
+      "53": [
+        86.8057,
+        87.1422
+      ],
+      "55": [
+        96.563,
+        96.563
+      ],
+      "57": [
+        110.6941,
+        109.3483
+      ],
+      "60": [
+        131.8909,
+        129.5357
+      ]
+    },
+    "zero": {
+      "53": [
+        174.2844,
+        172.9385
+      ],
+      "55": [
+        196.154,
+        197.1634
+      ],
+      "57": [
+        220.7153,
+        218.3601
+      ],
+      "60": [
+        262.0995,
+        259.7443
+      ]
+    }
+  },
+  "copy_ambiguity_synthetic": {
+    "copy": [
+      4,
+      4
+    ],
+    "filtered_copy": [
+      3,
+      0
+    ],
+    "independent_color": [
+      4,
+      0
+    ],
+    "indistinguishable_repeat": [
+      4,
+      4
+    ],
+    "other_earlier_pitch": [
+      4,
+      0
+    ]
+  },
+  "dettato": {
+    "kick": {
+      "detail_sha256": "26633d87143a25c5fb7f147d107cb20cf1cd355dc42f2b544cfd78565aa3fade",
+      "drops": {},
+      "gate_seconds": 0.027,
+      "loss_categories": {
+        "no_tonal_source": {
+          "full": {},
+          "onset": {}
+        }
+      },
+      "physical_excluded": {
+        "grouped": 0,
+        "raw": 0,
+        "repair": 0
+      },
+      "repair_info": {
+        "dropped": 0,
+        "inserted": 0,
+        "kept": 0,
+        "transcribed": 0
+      },
+      "rss_MiB": 1774.7,
+      "scopes": {
+        "no_tonal_source": {
+          "candidate": {
+            "full": [
+              0,
+              0,
+              0
+            ],
+            "onset": [
+              0,
+              0,
+              0
+            ]
+          },
+          "grouped": {
+            "full": [
+              0,
+              0,
+              0
+            ],
+            "onset": [
+              0,
+              0,
+              0
+            ]
+          },
+          "identity_deltas": {
+            "full": {
+              "candidate_gained": 0,
+              "candidate_lost": 0,
+              "repair_gained": 0,
+              "repair_lost": 0
+            },
+            "onset": {
+              "candidate_gained": 0,
+              "candidate_lost": 0,
+              "repair_gained": 0,
+              "repair_lost": 0
+            }
+          },
+          "raw": {
+            "full": [
+              0,
+              0,
+              0
+            ],
+            "onset": [
+              0,
+              0,
+              0
+            ]
+          },
+          "repair": {
+            "full": [
+              0,
+              0,
+              0
+            ],
+            "onset": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "stage_seconds": 109.152
+    },
+    "mix": {
+      "detail_sha256": "e78da752c097a2eff372de78faa6596e15539c755e6697253d2d9a65f29b2b61",
+      "drops": {
+        "insufficient_distinct_harmonic_rise": 2,
+        "physical_support": 1,
+        "same_pitch_overlap": 4
+      },
+      "gate_seconds": 0.043,
+      "loss_categories": {
+        "dispatched": {
+          "full": {},
+          "onset": {
+            "score_drop": 1
+          }
+        },
+        "global_tuning_family_proxy": {
+          "full": {
+            "retained_but_identity_not_matched": 2
+          },
+          "onset": {}
+        },
+        "nominal_ui": {
+          "full": {
+            "score_drop": 1
+          },
+          "onset": {
+            "score_drop": 1
+          }
+        }
+      },
+      "physical_excluded": {
+        "grouped": 0,
+        "raw": 0,
+        "repair": 0
+      },
+      "repair_info": {
+        "dropped": 7,
+        "inserted": 0,
+        "kept": 51,
+        "transcribed": 58
+      },
+      "rss_MiB": 1774.7,
+      "scopes": {
+        "dispatched": {
+          "candidate": {
+            "full": [
+              0,
+              50,
+              48
+            ],
+            "onset": [
+              0,
+              50,
+              48
+            ]
+          },
+          "grouped": {
+            "full": [
+              0,
+              50,
+              48
+            ],
+            "onset": [
+              0,
+              50,
+              48
+            ]
+          },
+          "identity_deltas": {
+            "full": {
+              "candidate_gained": 0,
+              "candidate_lost": 0,
+              "repair_gained": 0,
+              "repair_lost": 0
+            },
+            "onset": {
+              "candidate_gained": 0,
+              "candidate_lost": 0,
+              "repair_gained": 0,
+              "repair_lost": 1
+            }
+          },
+          "raw": {
+            "full": [
+              0,
+              58,
+              48
+            ],
+            "onset": [
+              1,
+              57,
+              47
+            ]
+          },
+          "repair": {
+            "full": [
+              0,
+              51,
+              48
+            ],
+            "onset": [
+              0,
+              51,
+              48
+            ]
+          }
+        },
+        "global_tuning_family_proxy": {
+          "candidate": {
+            "full": [
+              45,
+              5,
+              3
+            ],
+            "onset": [
+              48,
+              2,
+              0
+            ]
+          },
+          "grouped": {
+            "full": [
+              45,
+              5,
+              3
+            ],
+            "onset": [
+              48,
+              2,
+              0
+            ]
+          },
+          "identity_deltas": {
+            "full": {
+              "candidate_gained": 0,
+              "candidate_lost": 0,
+              "repair_gained": 0,
+              "repair_lost": 2
+            },
+            "onset": {
+              "candidate_gained": 0,
+              "candidate_lost": 0,
+              "repair_gained": 0,
+              "repair_lost": 0
+            }
+          },
+          "raw": {
+            "full": [
+              47,
+              11,
+              1
+            ],
+            "onset": [
+              48,
+              10,
+              0
+            ]
+          },
+          "repair": {
+            "full": [
+              45,
+              6,
+              3
+            ],
+            "onset": [
+              48,
+              3,
+              0
+            ]
+          }
+        },
+        "nominal_ui": {
+          "candidate": {
+            "full": [
+              0,
+              50,
+              48
+            ],
+            "onset": [
+              0,
+              50,
+              48
+            ]
+          },
+          "grouped": {
+            "full": [
+              0,
+              50,
+              48
+            ],
+            "onset": [
+              0,
+              50,
+              48
+            ]
+          },
+          "identity_deltas": {
+            "full": {
+              "candidate_gained": 0,
+              "candidate_lost": 0,
+              "repair_gained": 0,
+              "repair_lost": 1
+            },
+            "onset": {
+              "candidate_gained": 0,
+              "candidate_lost": 0,
+              "repair_gained": 0,
+              "repair_lost": 1
+            }
+          },
+          "raw": {
+            "full": [
+              1,
+              57,
+              47
+            ],
+            "onset": [
+              1,
+              57,
+              47
+            ]
+          },
+          "repair": {
+            "full": [
+              0,
+              51,
+              48
+            ],
+            "onset": [
+              0,
+              51,
+              48
+            ]
+          }
+        }
+      },
+      "stage_seconds": 103.139
+    },
+    "neon": {
+      "detail_sha256": "d6ba0c1d1201d860b62e250d03163e4acefcce7621869fc56391c522274f2836",
+      "drops": {
+        "same_pitch_overlap": 6
+      },
+      "gate_seconds": 0.042,
+      "loss_categories": {
+        "tonal_command": {
+          "full": {
+            "retained_but_identity_not_matched": 7,
+            "score_drop": 4
+          },
+          "onset": {
+            "score_drop": 4
+          }
+        }
+      },
+      "physical_excluded": {
+        "grouped": 0,
+        "raw": 2,
+        "repair": 0
+      },
+      "repair_info": {
+        "dropped": 6,
+        "inserted": 0,
+        "kept": 115,
+        "transcribed": 121
+      },
+      "rss_MiB": 1744.5,
+      "scopes": {
+        "tonal_command": {
+          "candidate": {
+            "full": [
+              104,
+              11,
+              19
+            ],
+            "onset": [
+              115,
+              0,
+              8
+            ]
+          },
+          "grouped": {
+            "full": [
+              104,
+              11,
+              19
+            ],
+            "onset": [
+              115,
+              0,
+              8
+            ]
+          },
+          "identity_deltas": {
+            "full": {
+              "candidate_gained": 0,
+              "candidate_lost": 0,
+              "repair_gained": 4,
+              "repair_lost": 11
+            },
+            "onset": {
+              "candidate_gained": 0,
+              "candidate_lost": 0,
+              "repair_gained": 2,
+              "repair_lost": 4
+            }
+          },
+          "raw": {
+            "full": [
+              111,
+              8,
+              12
+            ],
+            "onset": [
+              117,
+              2,
+              6
+            ]
+          },
+          "repair": {
+            "full": [
+              104,
+              11,
+              19
+            ],
+            "onset": [
+              115,
+              0,
+              8
+            ]
+          }
+        }
+      },
+      "stage_seconds": 145.45
+    },
+    "solo": {
+      "detail_sha256": "6d3c1bdb9048ba504f3f5e1bc4f4b49f48f9b211bde678c0bc57ff5afbea4f5d",
+      "drops": {
+        "insufficient_distinct_harmonic_rise": 6,
+        "physical_support": 1,
+        "same_pitch_overlap": 1
+      },
+      "gate_seconds": 0.034,
+      "loss_categories": {
+        "dispatched": {
+          "full": {
+            "score_drop": 4
+          },
+          "onset": {
+            "score_drop": 4
+          }
+        },
+        "global_tuning_family_proxy": {
+          "full": {},
+          "onset": {}
+        },
+        "nominal_ui": {
+          "full": {},
+          "onset": {}
+        }
+      },
+      "physical_excluded": {
+        "grouped": 0,
+        "raw": 0,
+        "repair": 0
+      },
+      "repair_info": {
+        "dropped": 8,
+        "inserted": 0,
+        "kept": 93,
+        "transcribed": 101
+      },
+      "rss_MiB": 1744.5,
+      "scopes": {
+        "dispatched": {
+          "candidate": {
+            "full": [
+              1,
+              71,
+              47
+            ],
+            "onset": [
+              1,
+              71,
+              47
+            ]
+          },
+          "grouped": {
+            "full": [
+              1,
+              71,
+              47
+            ],
+            "onset": [
+              1,
+              71,
+              47
+            ]
+          },
+          "identity_deltas": {
+            "full": {
+              "candidate_gained": 0,
+              "candidate_lost": 0,
+              "repair_gained": 0,
+              "repair_lost": 4
+            },
+            "onset": {
+              "candidate_gained": 0,
+              "candidate_lost": 0,
+              "repair_gained": 0,
+              "repair_lost": 4
+            }
+          },
+          "raw": {
+            "full": [
+              5,
+              96,
+              43
+            ],
+            "onset": [
+              5,
+              96,
+              43
+            ]
+          },
+          "repair": {
+            "full": [
+              1,
+              92,
+              47
+            ],
+            "onset": [
+              1,
+              92,
+              47
+            ]
+          }
+        },
+        "global_tuning_family_proxy": {
+          "candidate": {
+            "full": [
+              48,
+              24,
+              0
+            ],
+            "onset": [
+              48,
+              24,
+              0
+            ]
+          },
+          "grouped": {
+            "full": [
+              48,
+              24,
+              0
+            ],
+            "onset": [
+              48,
+              24,
+              0
+            ]
+          },
+          "identity_deltas": {
+            "full": {
+              "candidate_gained": 0,
+              "candidate_lost": 0,
+              "repair_gained": 0,
+              "repair_lost": 0
+            },
+            "onset": {
+              "candidate_gained": 0,
+              "candidate_lost": 0,
+              "repair_gained": 0,
+              "repair_lost": 0
+            }
+          },
+          "raw": {
+            "full": [
+              48,
+              53,
+              0
+            ],
+            "onset": [
+              48,
+              53,
+              0
+            ]
+          },
+          "repair": {
+            "full": [
+              48,
+              45,
+              0
+            ],
+            "onset": [
+              48,
+              45,
+              0
+            ]
+          }
+        },
+        "nominal_ui": {
+          "candidate": {
+            "full": [
+              4,
+              68,
+              44
+            ],
+            "onset": [
+              4,
+              68,
+              44
+            ]
+          },
+          "grouped": {
+            "full": [
+              4,
+              68,
+              44
+            ],
+            "onset": [
+              4,
+              68,
+              44
+            ]
+          },
+          "identity_deltas": {
+            "full": {
+              "candidate_gained": 0,
+              "candidate_lost": 0,
+              "repair_gained": 2,
+              "repair_lost": 0
+            },
+            "onset": {
+              "candidate_gained": 0,
+              "candidate_lost": 0,
+              "repair_gained": 0,
+              "repair_lost": 0
+            }
+          },
+          "raw": {
+            "full": [
+              2,
+              99,
+              46
+            ],
+            "onset": [
+              4,
+              97,
+              44
+            ]
+          },
+          "repair": {
+            "full": [
+              4,
+              89,
+              44
+            ],
+            "onset": [
+              4,
+              89,
+              44
+            ]
+          }
+        }
+      },
+      "stage_seconds": 106.375
+    }
+  },
+  "digests_implementation": {
+    "bp_onnx": "2c3c1d144bfa61ad236e92e169c13535c880469a12a047d4e73451f2c059a0ec",
+    "declared_weight_license": "Apache-2.0 model cards; weights used locally only",
+    "dettato_grouper": "1518e130ec00b216a3bcfca8f205397985df4eedb674fb9c2e2d2bd7370e8dca",
+    "dettato_models": {
+      "dettato": {
+        "config.json": "d56621d0485d9372c96a5a49279217bed7848b3a6c0290af44caf9f63facb0ff",
+        "model.safetensors": "696d22c5341c6e3df1bdb5670cb7945b65aa36f06811dfa5dfe73dc06cd53be5"
+      },
+      "dettato-evidence": {
+        "config.json": "5052292c6442556ffc86a849842b227f8a78a31580caa69b63057b2462c769cd",
+        "model.safetensors": "25f06767a6ad72a9d409701b11ae500bd54622b3d7ddde8dd51152a148a3833a"
+      },
+      "dettato-grouper": {
+        "config.json": "025e37426753b3b6b648d905d004bad94d4bce49f81511d7125fc37dd468e667",
+        "model.safetensors": "4d46f18dc59201d4392b5ee31a3e0640ea89268cf1fa7b8b087dcd910193e07c"
+      }
+    },
+    "dettato_pipeline": "009f0ee0cc86cb9aad66c31fec3ca242534eac24844f6629053ab74ef1f84e0f",
+    "dettato_repair": "f408c925945447c4dbab0decc63e93767a0d3c8c72f849ab9cad94f582c32ea8"
+  },
+  "formula": "Original score rejection plus two distinct partial rises; waveform copy is a counterexample; never production selection",
+  "id": "DETTATO-DISTINCT-HARMONIC-108",
+  "lmms_revision": "94363be152f526edba4e884264d891f1361cf54b",
+  "neon_phase13_quantized_lineage": {
+    "complete_lost_by_cause": {
+      "assignment_conflict": 0,
+      "edit_unresolved": 0,
+      "end_only": 7,
+      "onset_and_end": 0,
+      "onset_only": 0,
+      "score_drop": 4,
+      "window_veto": 0
+    },
+    "counterfactual_development_only": {
+      "both_known_good": {
+        "full": [
+          115,
+          4,
+          8
+        ],
+        "onset": [
+          119,
+          0,
+          4
+        ]
+      },
+      "only_known_good_drops": {
+        "full": [
+          108,
+          11,
+          15
+        ],
+        "onset": [
+          119,
+          0,
+          4
+        ]
+      },
+      "only_known_good_raw_ends": {
+        "full": [
+          111,
+          4,
+          12
+        ],
+        "onset": [
+          115,
+          0,
+          8
+        ]
+      },
+      "stock": {
+        "full": [
+          104,
+          11,
+          19
+        ],
+        "onset": [
+          115,
+          0,
+          8
+        ]
+      }
+    },
+    "eligible_edges": 115,
+    "unique_matches": 115
+  },
+  "phase": "Fases 12 y 13 cient\u00edficas",
+  "recorded_pcm": {
+    "kick": "48e4229874dd31b08fa29a01cb4e57087c0d3a35cba5d47897bebe32eb7232ed",
+    "mix": "5e9a9ad48b1d447c251666458ffe315d2a9823ae055c5254078294cfaa01fec6",
+    "solo": "ef50fe73edce0f29967b3d07db4ee01de3501d20584771ecb04a5fc4ec7e493a"
+  },
+  "recorded_wav": {
+    "kick": "c3311730553a1acca89eb8d508d8f8090a4d559c22b1b671cce6ddacee5ccf28",
+    "mix": "22dcf2e3d0c64b3be15b8f8bb2f56ae9950cb161535f4b78c375fc7505f013e7",
+    "solo": "09239b74070062844e06adaa9b65b62c4b11e1e57f84d1cad98852c3b7cd737d"
+  },
+  "repeat_render": {
+    "K": {
+      "first": "48e4229874dd31b08fa29a01cb4e57087c0d3a35cba5d47897bebe32eb7232ed",
+      "n_frames": 927045,
+      "nrms": 0.0,
+      "same_pcm": true,
+      "second": "48e4229874dd31b08fa29a01cb4e57087c0d3a35cba5d47897bebe32eb7232ed"
+    },
+    "T": {
+      "first": "ef50fe73edce0f29967b3d07db4ee01de3501d20584771ecb04a5fc4ec7e493a",
+      "n_frames": 927045,
+      "nrms": 0.0,
+      "same_pcm": true,
+      "second": "ef50fe73edce0f29967b3d07db4ee01de3501d20584771ecb04a5fc4ec7e493a"
+    }
+  },
+  "selection": "BLOCKED_FOR_SELECTION",
+  "source_notes": {
+    "frames": 927045,
+    "licence": "Artistic-2.0 for source composition; no original or derivative audio/patch/sample redistributed",
+    "rate": 44100,
+    "scope": "command-time proxy separate from audible ends",
+    "thomasso_count": 48
+  },
+  "src": "8a886a5c0c726adb2963e1b88fa8fd27a616ca2fba0e9068d320788b11d3b748",
+  "status": "FAIL",
+  "stereo_analytic_controls": {
+    "boundary_drop": {
+      "acoustic_gate_proposed": false,
+      "construction_new_note": false
+    },
+    "continuous_fm": {
+      "acoustic_gate_proposed": false,
+      "construction_new_note": false
+    },
+    "echo_with_missing_origin": {
+      "acoustic_gate_proposed": true,
+      "construction_new_note": false
+    },
+    "equal_independent_repeat": {
+      "acoustic_gate_proposed": true,
+      "construction_new_note": true
+    },
+    "kick": {
+      "acoustic_gate_proposed": false,
+      "construction_new_note": false
+    },
+    "new_attack": {
+      "acoustic_gate_proposed": true,
+      "construction_new_note": true
+    },
+    "retained_from_repair": {
+      "acoustic_gate_proposed": false,
+      "construction_new_note": false
+    },
+    "same_note_conserved": {
+      "acoustic_gate_proposed": false,
+      "construction_new_note": false
+    },
+    "unvisited_window": {
+      "acoustic_gate_proposed": false,
+      "construction_new_note": false
+    }
+  }
+}
