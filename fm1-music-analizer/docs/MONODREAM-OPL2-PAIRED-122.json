@@ -1,0 +1,917 @@
+{
+  "causal_pitch": {
+    "A": {
+      "classified_min_periodicity": 0.9999555027733383,
+      "classified_octave_over_command_band_median": 4572.309030546672,
+      "counts": {
+        "octave_band": 40
+      },
+      "wave_sha": [
+        "7f92eb222d98830e610e246b83b4557f901d62554aafd874189466703c175047"
+      ]
+    },
+    "M": {
+      "counts": {
+        "ambiguous": 40
+      },
+      "pcm_sha": [
+        "fafac845b02fa74305fae4247a15cfb80e77d11c9ddfef8929ed22066b20bca5",
+        "fafac845b02fa74305fae4247a15cfb80e77d11c9ddfef8929ed22066b20bca5"
+      ],
+      "wave_sha": [
+        "b029394871c9e282a2556f45fbd6ca644ee114f135b943ccb52af768f7e26048",
+        "26d3b269b04c7a8f6cc2eb31ea45a75a3637f128777b3405aa239714fa1692db"
+      ]
+    },
+    "W": {
+      "counts": {
+        "ambiguous": 40
+      },
+      "pcm_sha": [
+        "9ef612dbf1f0973cee83957d84f6072bc69fb82c1bed76083ce4d7c6d6e566c6",
+        "9ef612dbf1f0973cee83957d84f6072bc69fb82c1bed76083ce4d7c6d6e566c6"
+      ],
+      "wave_sha": [
+        "73a184be6fe6c128c8aab05adeabf2d12929572ff1d63ae58611996d60da599a",
+        "73a184be6fe6c128c8aab05adeabf2d12929572ff1d63ae58611996d60da599a"
+      ]
+    },
+    "Z": {
+      "classified_min_periodicity": 0.999823687666626,
+      "classified_octave_over_command_band_median": 0.00017493877601448176,
+      "counts": {
+        "command_band": 40
+      },
+      "pcm_sha": [
+        "25ff3458a964e00ca201a786366073434122667cf2e9be7eab88514ff3711678",
+        "25ff3458a964e00ca201a786366073434122667cf2e9be7eab88514ff3711678"
+      ],
+      "wave_sha": [
+        "6ec252a98895981a3d7a595c591191613d6d0763c45520d897deaa0889171194",
+        "c29f2931a0404c806a443a2e6683a5449ce84365cb4dcc95e3c3b7b79a1c8319"
+      ]
+    }
+  },
+  "confidence": null,
+  "corrector_status": "SKIPPED",
+  "frozen": {
+    "files": {
+      "A": {
+        "channels": 2,
+        "clip_start_frame": 899640,
+        "frames": 617400,
+        "nonzero_frames": 291233,
+        "pcm_sha": "ee6f8c5be5ed3e5013584344a6c4472778bdb1ffc3532712f6507b47e38d23cb",
+        "peak": 0.0545654296875,
+        "rate": 44100,
+        "wav_sha": "7f92eb222d98830e610e246b83b4557f901d62554aafd874189466703c175047"
+      },
+      "D": {
+        "channels": 2,
+        "clip_start_frame": 899640,
+        "frames": 617400,
+        "nonzero_frames": 101937,
+        "pcm_sha": "46a1179a81a0930eacb96497fca7bf8b4c0b362e914d40983ee442cb8db23fe1",
+        "peak": 0.8733150959014893,
+        "rate": 44100,
+        "wav_sha": "9c0f33aabb948a9ac352ee38497b9abcd677147b5ada505e9f517b1cb623943c"
+      },
+      "K": {
+        "channels": 2,
+        "clip_start_frame": 899640,
+        "frames": 617400,
+        "nonzero_frames": 312632,
+        "pcm_sha": "091360b4e8d2d2c1109f708fc0bdbde5ea27d83a7bc4801c9bf9ef76e7016e2b",
+        "peak": 0.9178870916366577,
+        "rate": 44100,
+        "wav_sha": "84e381e0348248c22506e42bec0538a95c32779a3de261065cc5313a79ae065f"
+      }
+    },
+    "initial_freeze_sha": "1cd54805e943bebb075a5ac594e2b57294e288ef8680f1103443d294dd30501c",
+    "plan_sha": "57341961734300c1da24cfabd75296c07703e44e747708ecf158bff14d4dd7aa",
+    "status": "PASS_INPUTS"
+  },
+  "id": "MONODREAM-OPL2-PAIRED-122",
+  "intake": {
+    "outputs": {},
+    "plan_sha": "10244d6ebbca555890948feed47ddd15710aef6c31d198e2d550ddd92d2a435a",
+    "roles": {
+      "A": {
+        "file_sha": [
+          "ab24dc5856d9cdd982721c004d85739d09841c04c38746a6b733b17c28b7a5de",
+          "ab24dc5856d9cdd982721c004d85739d09841c04c38746a6b733b17c28b7a5de"
+        ],
+        "frames": 2316800,
+        "pcm_sha": [
+          "2e45948ef610117ef65de164b2b6cc5efb179aaf0de475a9d5a242f0e9cda17d",
+          "2e45948ef610117ef65de164b2b6cc5efb179aaf0de475a9d5a242f0e9cda17d"
+        ],
+        "peak": 0.058837890625,
+        "rate": 44100,
+        "status": "PASS"
+      },
+      "B": {
+        "file_sha": [
+          "2611d5a2e6021dd535119eabe38dcf25e722a0bb3b34c1313ff0352e39e61c66",
+          "03fa4839ae0d7ea369a0baaa540ab6efecca272752739fc28bf06a59de22c0f8"
+        ],
+        "frames": 943872,
+        "pcm_sha": [
+          "71cb73d879ff93527a32e9da3a7a8f1d785932c470a81ee1ad69794c978838c1",
+          "71cb73d879ff93527a32e9da3a7a8f1d785932c470a81ee1ad69794c978838c1"
+        ],
+        "peak": 0.03271484375,
+        "rate": 44100,
+        "status": "PASS"
+      },
+      "D": {
+        "file_sha": [
+          "176da0d05c751b21ea686decc6b7c033845eeea21c8d16af274c64f979b2c29b",
+          "176da0d05c751b21ea686decc6b7c033845eeea21c8d16af274c64f979b2c29b"
+        ],
+        "frames": 2774528,
+        "pcm_sha": [
+          "a9effaaeb10ad6b49390d8655552c3b210dac798700407d86755d1704d502d54",
+          "a9effaaeb10ad6b49390d8655552c3b210dac798700407d86755d1704d502d54"
+        ],
+        "peak": 0.8733150959014893,
+        "rate": 44100,
+        "status": "PASS"
+      }
+    },
+    "status": "BLOCKED_COMMON_SUPPORT"
+  },
+  "kick_identity_matrix": {
+    "BP": {
+      "full": {
+        "gained_with_kick": 5,
+        "lost_with_kick": 2,
+        "retained": 25
+      },
+      "onset": {
+        "gained_with_kick": 0,
+        "lost_with_kick": 1,
+        "retained": 39
+      }
+    },
+    "GROUPED": {
+      "full": {
+        "gained_with_kick": 0,
+        "lost_with_kick": 3,
+        "retained": 37
+      },
+      "onset": {
+        "gained_with_kick": 0,
+        "lost_with_kick": 1,
+        "retained": 39
+      }
+    },
+    "RAW": {
+      "full": {
+        "gained_with_kick": 0,
+        "lost_with_kick": 2,
+        "retained": 38
+      },
+      "onset": {
+        "gained_with_kick": 0,
+        "lost_with_kick": 1,
+        "retained": 39
+      }
+    },
+    "REPAIR": {
+      "full": {
+        "gained_with_kick": 0,
+        "lost_with_kick": 3,
+        "retained": 37
+      },
+      "onset": {
+        "gained_with_kick": 0,
+        "lost_with_kick": 1,
+        "retained": 39
+      }
+    }
+  },
+  "license_lsp": "Creative Commons (by), version unspecified",
+  "project_sha": "89ba9292aa73974d0860b5a64807d46ea0b20d4c9719906cec9a87cf1f369ede",
+  "quantitative": {
+    "A": {
+      "bp_mem_MiB": 262.09765625,
+      "bp_pcm": "e0212d57b4378e45a1b7012ce127e69204f48f61a0d9c0cc8882dfe78f33a152",
+      "bp_rejects": 38,
+      "bp_result_sha": "282f14f098265202576761bf2195a846950c3c11602514ba8a9cf8f717585db6",
+      "bp_wall_s": 0.5913426550000054,
+      "det": {
+        "rss_MiB": 1561.6484375,
+        "torch": "2.7.1+cpu",
+        "wall_s": 67.86613318100001
+      },
+      "det_trace_sha": "5fe02fdb7df393091f78137611c0d8360ab6d38ea8d190cd1e4a01c2a631667c",
+      "eval": {
+        "nominal": {
+          "identity_delta_raw_repair": {
+            "full": {
+              "gained": 0,
+              "lost": 0
+            },
+            "onset": {
+              "gained": 0,
+              "lost": 0
+            }
+          },
+          "results": {
+            "BP": {
+              "emitted": 40,
+              "end_or_boundary_quarantine": 0,
+              "full": {
+                "counts": [
+                  0,
+                  40,
+                  40
+                ],
+                "f1": 0.0
+              },
+              "onset": {
+                "counts": [
+                  0,
+                  40,
+                  41
+                ],
+                "f1": 0.0
+              },
+              "onset_quarantine": 0
+            },
+            "GROUPED": {
+              "emitted": 40,
+              "end_or_boundary_quarantine": 0,
+              "full": {
+                "counts": [
+                  0,
+                  40,
+                  40
+                ],
+                "f1": 0.0
+              },
+              "onset": {
+                "counts": [
+                  0,
+                  40,
+                  41
+                ],
+                "f1": 0.0
+              },
+              "onset_quarantine": 0
+            },
+            "RAW": {
+              "emitted": 41,
+              "end_or_boundary_quarantine": 1,
+              "full": {
+                "counts": [
+                  0,
+                  40,
+                  40
+                ],
+                "f1": 0.0
+              },
+              "onset": {
+                "counts": [
+                  0,
+                  41,
+                  41
+                ],
+                "f1": 0.0
+              },
+              "onset_quarantine": 0
+            },
+            "REPAIR": {
+              "emitted": 40,
+              "end_or_boundary_quarantine": 0,
+              "full": {
+                "counts": [
+                  0,
+                  40,
+                  40
+                ],
+                "f1": 0.0
+              },
+              "onset": {
+                "counts": [
+                  0,
+                  40,
+                  41
+                ],
+                "f1": 0.0
+              },
+              "onset_quarantine": 0
+            }
+          }
+        },
+        "periodic": {
+          "identity_delta_raw_repair": {
+            "full": {
+              "gained": 0,
+              "lost": 0
+            },
+            "onset": {
+              "gained": 0,
+              "lost": 0
+            }
+          },
+          "results": {
+            "BP": {
+              "emitted": 40,
+              "end_or_boundary_quarantine": 0,
+              "full": {
+                "counts": [
+                  27,
+                  13,
+                  13
+                ],
+                "f1": 0.675
+              },
+              "onset": {
+                "counts": [
+                  40,
+                  0,
+                  0
+                ],
+                "f1": 1.0
+              },
+              "onset_quarantine": 0
+            },
+            "GROUPED": {
+              "emitted": 40,
+              "end_or_boundary_quarantine": 0,
+              "full": {
+                "counts": [
+                  40,
+                  0,
+                  0
+                ],
+                "f1": 1.0
+              },
+              "onset": {
+                "counts": [
+                  40,
+                  0,
+                  0
+                ],
+                "f1": 1.0
+              },
+              "onset_quarantine": 0
+            },
+            "RAW": {
+              "emitted": 41,
+              "end_or_boundary_quarantine": 1,
+              "full": {
+                "counts": [
+                  40,
+                  0,
+                  0
+                ],
+                "f1": 1.0
+              },
+              "onset": {
+                "counts": [
+                  40,
+                  0,
+                  0
+                ],
+                "f1": 1.0
+              },
+              "onset_quarantine": 1
+            },
+            "REPAIR": {
+              "emitted": 40,
+              "end_or_boundary_quarantine": 0,
+              "full": {
+                "counts": [
+                  40,
+                  0,
+                  0
+                ],
+                "f1": 1.0
+              },
+              "onset": {
+                "counts": [
+                  40,
+                  0,
+                  0
+                ],
+                "f1": 1.0
+              },
+              "onset_quarantine": 0
+            }
+          }
+        }
+      },
+      "input_sha": "7f92eb222d98830e610e246b83b4557f901d62554aafd874189466703c175047",
+      "n_boundary": 1,
+      "n_command": 40,
+      "one_note_period_verified": 40,
+      "v277_error": "unsupported source BPM 370; accepted 40-300",
+      "v277_mem_MiB": 157.54296875,
+      "v277_pcm": "06f7d9570158c360178af88cd0f0394169706efd3c23ca997355b5d9a863ce1e",
+      "v277_result_sha": "6c9a61e647de366fa69775165f8e6a2c06daa647707898e4e4164d6e8400c81c",
+      "v277_wall_s": 0.010202314999986584
+    },
+    "D": {
+      "bp_mem_MiB": 303.97265625,
+      "bp_pcm": "958a83c07032f402a7db6eab6b448776fa081343b5ae0e5f54daa3be8e9355a5",
+      "bp_rejects": 0,
+      "bp_result_sha": "9641d5e8ef665265aaa59ae43448b5dd0651d67f8d1c299d2f17ca87b79258f2",
+      "bp_wall_s": 0.19858322799998973,
+      "det": {
+        "rss_MiB": 1683.1640625,
+        "torch": "2.7.1+cpu",
+        "wall_s": 84.32194149999998
+      },
+      "det_trace_sha": "837b777518c606eef6c1a59e52e58c2e9180ff3ed0d19ad02cd6affa8dc22a5d",
+      "eval": {
+        "nominal": {
+          "identity_delta_raw_repair": {
+            "full": {
+              "gained": 0,
+              "lost": 0
+            },
+            "onset": {
+              "gained": 0,
+              "lost": 0
+            }
+          },
+          "results": {
+            "BP": {
+              "emitted": 5,
+              "end_or_boundary_quarantine": 0,
+              "full": {
+                "counts": [
+                  0,
+                  5,
+                  0
+                ],
+                "f1": 0.0
+              },
+              "onset": {
+                "counts": [
+                  0,
+                  5,
+                  0
+                ],
+                "f1": 0.0
+              },
+              "onset_quarantine": 0
+            },
+            "GROUPED": {
+              "emitted": 0,
+              "end_or_boundary_quarantine": 0,
+              "full": {
+                "counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "f1": null
+              },
+              "onset": {
+                "counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "f1": null
+              },
+              "onset_quarantine": 0
+            },
+            "RAW": {
+              "emitted": 0,
+              "end_or_boundary_quarantine": 0,
+              "full": {
+                "counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "f1": null
+              },
+              "onset": {
+                "counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "f1": null
+              },
+              "onset_quarantine": 0
+            },
+            "REPAIR": {
+              "emitted": 0,
+              "end_or_boundary_quarantine": 0,
+              "full": {
+                "counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "f1": null
+              },
+              "onset": {
+                "counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "f1": null
+              },
+              "onset_quarantine": 0
+            }
+          }
+        },
+        "periodic": {
+          "identity_delta_raw_repair": {
+            "full": {
+              "gained": 0,
+              "lost": 0
+            },
+            "onset": {
+              "gained": 0,
+              "lost": 0
+            }
+          },
+          "results": {
+            "BP": {
+              "emitted": 5,
+              "end_or_boundary_quarantine": 0,
+              "full": {
+                "counts": [
+                  0,
+                  5,
+                  0
+                ],
+                "f1": 0.0
+              },
+              "onset": {
+                "counts": [
+                  0,
+                  5,
+                  0
+                ],
+                "f1": 0.0
+              },
+              "onset_quarantine": 0
+            },
+            "GROUPED": {
+              "emitted": 0,
+              "end_or_boundary_quarantine": 0,
+              "full": {
+                "counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "f1": null
+              },
+              "onset": {
+                "counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "f1": null
+              },
+              "onset_quarantine": 0
+            },
+            "RAW": {
+              "emitted": 0,
+              "end_or_boundary_quarantine": 0,
+              "full": {
+                "counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "f1": null
+              },
+              "onset": {
+                "counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "f1": null
+              },
+              "onset_quarantine": 0
+            },
+            "REPAIR": {
+              "emitted": 0,
+              "end_or_boundary_quarantine": 0,
+              "full": {
+                "counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "f1": null
+              },
+              "onset": {
+                "counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "f1": null
+              },
+              "onset_quarantine": 0
+            }
+          }
+        }
+      },
+      "input_sha": "9c0f33aabb948a9ac352ee38497b9abcd677147b5ada505e9f517b1cb623943c",
+      "n_boundary": 0,
+      "n_command": 0,
+      "one_note_period_verified": 0,
+      "v277_error": "unsupported source BPM 370; accepted 40-300",
+      "v277_mem_MiB": 162.30078125,
+      "v277_pcm": "9362063a44c2c2445535f93add5b99638f6b5d84f4cb99fdc4c0e3a9267d53c8",
+      "v277_result_sha": "16bfbf97016874b0001350965fdf2d55451ea27829ebc772a5a4e21d1b4b6fdd",
+      "v277_wall_s": 0.005430947000007791
+    },
+    "K": {
+      "bp_mem_MiB": 299.22265625,
+      "bp_pcm": "1ee5ead2d76cbb459b1a4f88c904e27cf485087f7cfd5b368d25a134fd26203b",
+      "bp_rejects": 11,
+      "bp_result_sha": "5a17cd953bc9713f2995cb69bcd21418f65bfe7c519b5b435d79681c4a29b978",
+      "bp_wall_s": 0.2777676480000082,
+      "det": {
+        "rss_MiB": 1683.1640625,
+        "torch": "2.7.1+cpu",
+        "wall_s": 82.74915390700002
+      },
+      "det_trace_sha": "ae63f4f7539bbc4d7b71b6430c71bb00ce11854bfadb5ec93b5b9cd554dc1b7c",
+      "eval": {
+        "nominal": {
+          "identity_delta_raw_repair": {
+            "full": {
+              "gained": 0,
+              "lost": 0
+            },
+            "onset": {
+              "gained": 0,
+              "lost": 0
+            }
+          },
+          "results": {
+            "BP": {
+              "emitted": 45,
+              "end_or_boundary_quarantine": 0,
+              "full": {
+                "counts": [
+                  0,
+                  45,
+                  40
+                ],
+                "f1": 0.0
+              },
+              "onset": {
+                "counts": [
+                  0,
+                  45,
+                  41
+                ],
+                "f1": 0.0
+              },
+              "onset_quarantine": 0
+            },
+            "GROUPED": {
+              "emitted": 39,
+              "end_or_boundary_quarantine": 0,
+              "full": {
+                "counts": [
+                  0,
+                  39,
+                  40
+                ],
+                "f1": 0.0
+              },
+              "onset": {
+                "counts": [
+                  0,
+                  39,
+                  41
+                ],
+                "f1": 0.0
+              },
+              "onset_quarantine": 0
+            },
+            "RAW": {
+              "emitted": 39,
+              "end_or_boundary_quarantine": 0,
+              "full": {
+                "counts": [
+                  0,
+                  39,
+                  40
+                ],
+                "f1": 0.0
+              },
+              "onset": {
+                "counts": [
+                  0,
+                  39,
+                  41
+                ],
+                "f1": 0.0
+              },
+              "onset_quarantine": 0
+            },
+            "REPAIR": {
+              "emitted": 39,
+              "end_or_boundary_quarantine": 0,
+              "full": {
+                "counts": [
+                  0,
+                  39,
+                  40
+                ],
+                "f1": 0.0
+              },
+              "onset": {
+                "counts": [
+                  0,
+                  39,
+                  41
+                ],
+                "f1": 0.0
+              },
+              "onset_quarantine": 0
+            }
+          }
+        },
+        "periodic": {
+          "identity_delta_raw_repair": {
+            "full": {
+              "gained": 0,
+              "lost": 1
+            },
+            "onset": {
+              "gained": 0,
+              "lost": 0
+            }
+          },
+          "results": {
+            "BP": {
+              "emitted": 45,
+              "end_or_boundary_quarantine": 0,
+              "full": {
+                "counts": [
+                  30,
+                  15,
+                  10
+                ],
+                "f1": 0.7058823529411765
+              },
+              "onset": {
+                "counts": [
+                  39,
+                  6,
+                  1
+                ],
+                "f1": 0.9176470588235294
+              },
+              "onset_quarantine": 0
+            },
+            "GROUPED": {
+              "emitted": 39,
+              "end_or_boundary_quarantine": 0,
+              "full": {
+                "counts": [
+                  37,
+                  2,
+                  3
+                ],
+                "f1": 0.9367088607594937
+              },
+              "onset": {
+                "counts": [
+                  39,
+                  0,
+                  1
+                ],
+                "f1": 0.9873417721518988
+              },
+              "onset_quarantine": 0
+            },
+            "RAW": {
+              "emitted": 39,
+              "end_or_boundary_quarantine": 0,
+              "full": {
+                "counts": [
+                  38,
+                  1,
+                  2
+                ],
+                "f1": 0.9620253164556962
+              },
+              "onset": {
+                "counts": [
+                  39,
+                  0,
+                  1
+                ],
+                "f1": 0.9873417721518988
+              },
+              "onset_quarantine": 0
+            },
+            "REPAIR": {
+              "emitted": 39,
+              "end_or_boundary_quarantine": 0,
+              "full": {
+                "counts": [
+                  37,
+                  2,
+                  3
+                ],
+                "f1": 0.9367088607594937
+              },
+              "onset": {
+                "counts": [
+                  39,
+                  0,
+                  1
+                ],
+                "f1": 0.9873417721518988
+              },
+              "onset_quarantine": 0
+            }
+          }
+        }
+      },
+      "input_sha": "84e381e0348248c22506e42bec0538a95c32779a3de261065cc5313a79ae065f",
+      "n_boundary": 1,
+      "n_command": 40,
+      "one_note_period_verified": 40,
+      "v277_error": "unsupported source BPM 370; accepted 40-300",
+      "v277_mem_MiB": 162.30078125,
+      "v277_pcm": "5dab9e13eb0b497cef66a9a41f3bb012ea28d72b140143fc27bb5b51b126fb40",
+      "v277_result_sha": "48f789bc1148ee59c87fdf5db9a60227fa11809c55f7643a30883f5196031073",
+      "v277_wall_s": 0.007495798999997305
+    }
+  },
+  "reproducibility_sha": {
+    "bp122.py": "a530dbda289e8463ad15e185dce76e71451896d9b8ab65e1a718e63383a34cd7",
+    "freeze122.json": "1cd54805e943bebb075a5ac594e2b57294e288ef8680f1103443d294dd30501c",
+    "freeze122.py": "7b51fce288ea68671a1f4a980acd37705a6f4f56e93a3dc742632561a29c3483",
+    "intake122-plan.json": "10244d6ebbca555890948feed47ddd15710aef6c31d198e2d550ddd92d2a435a",
+    "observe122.py": "2c5cd86b593bf665654317f9644102af785eb24bcc8c94203c54d188732d5955",
+    "opl123-plan.json": "cedc8d1de5bec7e0f44b5f0e098617f3dff465a0c778cf586d92d2dbd4cbf747",
+    "own122.py": "32032937624fc278920a3262509bb8db0e7b43171bf886b72264aec3db3c7ea2",
+    "patch123.py": "679dfd41231004ecc82504f829ee4fccb3e9e8f8c6d6c15821e16696297f612d",
+    "patch123.sh": "7e6568c5492c706e7fd254f5af3d6acf5d1d5c439f82b9ef8f22baa41656ea37",
+    "pitch123.json": "8dfc194b6a75b01a85501b4c36c7d97efbbf1abe59f2db3290e9e4b6cb5b8705",
+    "pitch123.py": "30d7c96cac06d981ace3aa87c93fec63a7051c70ec6ffdde082a10d10d0117b1",
+    "prep122.py": "492de850923186980767a816796c3ab498802043a594483ec8006acdbaf01179",
+    "refs122.json": "f9741683f8754a048bedf981ad2235df1507b69c1ccf69c64a603b5f9f08d751",
+    "refs122.py": "e38f40508c6ced038e28cd54fba491a41165c0f8343013458a46b3df8c83e492",
+    "render122.sh": "509a39970dddb8fbad5f9382cc36b4fe4591c738e0814dd7bde1cf52ab5777de",
+    "retry123.sh": "a43837c535b86d745eb9ca5332da5f039634b14841bb243770a500187855c99e",
+    "score122.json": "f924cbf31b350447462d74cbe4ac1e177fde059ee97af3aa4e7a32af94a48f67",
+    "score122.py": "ff2c1aebb1212be3ec8390eaebc765ad56d61bb77ef7eb0496572a82e30aba0e",
+    "split122-plan.json": "57341961734300c1da24cfabd75296c07703e44e747708ecf158bff14d4dd7aa",
+    "split122.json": "4cb8be259bd37943145cdb314ed545c4c44fd008cf3f7508de172e161205f051",
+    "split122.py": "ca9a08ca0e413aadd077046d13159b6768317a1880214ec49846753bb093c66e",
+    "upstream-opl2.cpp": "0dbc57d0d90de4bbfc33a6c658e658398c939cd7095902d31c45d660441774ba"
+  },
+  "selection": "BLOCKED_FOR_SELECTION",
+  "source": "https://lmms.io/lsp/23543",
+  "status": "PASS_QA",
+  "stem_intervention_124": {
+    "controls_sha": "051355a894290cbfd627c0f8758dea2e60241b41eb4702aa8c61cec7f29d0df8",
+    "decisions": {
+      "outside_geometry": 38,
+      "same_pitch_collision": 1
+    },
+    "exact_add_back_one_sample_mismatch_rejected": true,
+    "gate_sha": "924d93cf7fa5f6f484bacf64b5c89eeaa625f29c57c7a4815ae50606a463d9b5",
+    "plan_sha": "3dc5a6df107e94fe0f21256debe220c518c6df95492e8e6dcc9bb7d3b0f6b3d3",
+    "proposals": 0,
+    "scope": "development only, no default",
+    "status": "BLOCKED",
+    "synthetic_controls": {
+      "actual_solo_longer": {
+        "solo_end_not_concordant": 3
+      },
+      "ambiguous_source_same_pitch": {
+        "solo_end_not_concordant": 3
+      },
+      "causal_clean_stop": {
+        "experimental_proposal": 2,
+        "insufficient_partial_resolution": 1
+      },
+      "next_same_pitch_conflict": {
+        "same_pitch_collision": 3
+      },
+      "persistent_tone_misleading_solo": {
+        "insufficient_partial_resolution": 1,
+        "residual_periodic_support": 2
+      }
+    }
+  }
+}
