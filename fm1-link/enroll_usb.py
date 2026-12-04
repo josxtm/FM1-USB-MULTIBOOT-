@@ -86,7 +86,7 @@ class EnrollmentHandler(Handler):
             self.reply(409,{"ok":False,"error":str(exc)[:160]});return
         except (OSError,RuntimeError,subprocess.SubprocessError):
             self.reply(503,{"ok":False,"error":"USB scan unavailable"});return
-        self.reply(200,{"ok":True,"bindings":config,"activated":self.path=="/api/activate"})
+        self.reply(200,{"ok":True,"bindings":config,"committed":self.path=="/api/activate"})
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
