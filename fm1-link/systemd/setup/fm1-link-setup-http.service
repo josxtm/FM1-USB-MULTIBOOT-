@@ -1,5 +1,5 @@
 [Unit]
-Description=FM1 LINK read-only USB commissioning interface
+Description=FM1 LINK unprivileged enrollment and disarmed router
 BindsTo=fm1-link-setup-ap.service
 After=fm1-link-setup-ap.service
 ConditionPathExists=!/etc/fm1-link
@@ -13,7 +13,13 @@ SupplementaryGroups=audio
 UMask=0077
 NoNewPrivileges=yes
 WorkingDirectory=/usr/local/share/fm1-link/fm1-link
-ExecStart=/usr/bin/python3 /usr/local/share/fm1-link/fm1-link/enroll_usb.py /var/lib/fm1-link-setup/web-token --bind 10.42.17.1 --port 8080 --allow-private-http
+StateDirectory=fm1-link-headless
+StateDirectoryMode=0700
+RuntimeDirectory=fm1-link-headless
+RuntimeDirectoryMode=0700
+KillMode=mixed
+TimeoutStopSec=45
+ExecStart=/usr/bin/python3 /usr/local/share/fm1-link/fm1-link/headless_session.py --state-dir /var/lib/fm1-link-headless --runtime-dir /run/fm1-link-headless --token-file /var/lib/fm1-link-setup/web-token
 Restart=no
 [Install]
 WantedBy=multi-user.target
