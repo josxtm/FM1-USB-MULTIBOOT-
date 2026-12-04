@@ -36,6 +36,7 @@ jobs:
       - run: python -m playwright install --with-deps chromium
       - run: python tests/browser_smoke.py
       - run: python tests/browser_recovery.py
+      - run: python tests/browser_enrollment.py
 
   network:
     runs-on: ubuntu-24.04
