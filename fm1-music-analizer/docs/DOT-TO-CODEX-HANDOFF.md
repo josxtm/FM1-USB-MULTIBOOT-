@@ -406,7 +406,7 @@ No mover ataques existentes, no imponer alturas por transposición global, no us
 
 ## 46. STAB-277-EMPTY-MASK-DRUM-82: cuatro mezclas recuperadas por STAB RC1
 
-**PASS para estabilidad de salida WAV→CSV en estos cinco controles; no certifica v2.78 ni precisión musical.** Sobre una pista aislada de *FinalStep* del corte 81, con reataques o con esos gates unidos, se añadió la misma percusión [WaivOps EDM-TECH, 140 BPM](https://zenodo.org/records/17584890), ejemplo oficial 007923, CC BY 4.0, a −6 dB RMS relativo durante su ventana. Se repitió desplazando únicamente la percusión 2363 muestras (~53,58 ms) a 44,1 kHz. No hubo recorte ni normalización global; los comandos y la versión de referencia son los del corte 81. La muestra pública comprimida se decodificó a PCM; el JSON de etiquetas y su mapa de pads no contienen una transcripción tonal. Los WAV permanecen privados.
+**PASS para estabilidad de salida WAV→CSV en estos cinco controles; no certifica v2.78 ni precisión musical.** Sobre una pista aislada de *FinalStep* del corte 81, con reataques o con esos gates unidos, se añadió la misma percusión [WaivOps EDM-TECH, 140 BPM](https://zenodo.org/records/17584890), ejemplo oficial 007923, CC BY 4.0, a −6 dB RMS relativo durante su ventana. Se repitió desplazando únicamente la percusión 2362 muestras (~53,56 ms) a 44,1 kHz. No hubo recorte ni normalización global; los comandos y la versión de referencia son los del corte 81. La muestra pública comprimida se decodificó a PCM; el JSON de etiquetas y su mapa de pads no contienen una transcripción tonal. Los WAV permanecen privados.
 
 | Entrada | Maestro original v2.77 | STAB RC1 existente |
 | --- | --- | --- |
