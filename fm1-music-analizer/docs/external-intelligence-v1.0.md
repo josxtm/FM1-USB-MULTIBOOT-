@@ -1613,3 +1613,28 @@ Tolerancia ±50 ms, 16 casos por condición. La guarda cambió un tiempo con eco
 ### GOOD-SOUNDS-LEVEL-68 · PASS contraste causal; calibración BLOCKED
 
 Mismas 16 tomas sin eco, solo ganancia 1→¼ exacta con recuperación inversa de cada muestra; mismas anotaciones del evento de origen. Se conservaron exactamente las salidas completas de **10/16** tomas y 15 eventos exactos en común. Basic Pitch pasó de **7/15/9 a 8/17/8** en inicio y de **3/19/13 a 4/21/12** completos acústicos (TP/FP/FN); el proponente no movió notas a ningún nivel. Más TP y más FP no respaldan una normalización global. Muestra pequeña, tres intérpretes y sin prueba de generalización entre grabaciones comerciales; no ajustar ni publicar confianza. Replay `b10f1dfaa73f04b9d67f716e89a95e3557c565c1eb74b78130883a18a631b288`.
+
+### GOODSOUNDS-DETTATO-68 · PASS contraste acotado, no selección
+
+Primera y última toma admitida por cada familia, seleccionadas por orden de entrada: 6 WAV secos idénticos entre motores. Inicio y final acústico anotados, altura exacta y ±50 ms. Dettato tonal 2.0.1 obtuvo **4/1/2** en inicio y **0/5/6** completos; Basic Pitch, en esas mismas seis tomas, **3/5/3** y **0/8/6**. Tres ataques compartidos, uno exclusivo de Dettato en registro agudo fuera de la banda del proponente, y dos omitidos por ambos. Ningún motor aportó una nota completa en ese subconjunto. v2.77 **SKIPPED**: no hay tempo de proyecto para estas tomas aisladas. Los cuatro emparejamientos de Dettato emitieron programas numéricos 11, 71, 10 y 56; no son cuatro verificaciones de identidad instrumental. Repetición exacta `0dd401fd9e4f0a611cb642fbb3a732b1f8ebc9cee621e05e9def37d8fe0bb3f6`; 31–52 s por toma en primera pasada y ~1690 MiB CPU. Sin regla de recuperación aprobada.
+
+Como control de la intervención de eco, su inverso con retardo y ganancia **ya conocidos** recuperó las tomas directas con error máximo absoluto 3,45×10⁻⁸ en float: `4d82734674508457341e6f2246b1d58095b4d00b2daaa582d7581faa23ad8679`. No es cancelación de reverberación desconocida. Las marcas originales de inicio de release y fin están separadas por 177–408 ms (mediana 277 ms). En 7 ataques secos acertados de Basic Pitch, 3 fines fueron tempranos, 3 dentro de ±50 ms y 1 tardío: no extrapolar la prolongación observada en Neon Skyline a todo el audio.
+
+## Fase 10: matriz de coincidencia musical y casos sin detectar
+
+**ENGINE-IDENTITY-69 · PASS diagnóstico; fusión y selección BLOCKED.** Nueva hipótesis sobre **salidas stock ya verificadas**, sin repetir inferencia ni ajustar en reserva: los aciertos exclusivos de un motor no se distribuyen igual en dos cadenas. Se analizaron la mezcla nativa y bajo aislado de Neon Skyline, y cuatro recortes fijados de Maldito / Good Times de mshoxxDB. No se agrupa bajo aislado con la mezcla porque repite las mismas 84 notas. Por motor se emparejan notas 1:1, altura exacta, inicio ±50 ms y final MIDI ±máx(50 ms, 20 % del gate). Se conserva la exclusión original de bordes de mshoxxDB; se cotejan los TP/FP/FN de cada motor con los recuentos archivados y `mir_eval 0.8.2`. Para asociación ambigua se conserva el recuento pero no se promociona su identidad.
+
+| Banco y métrica | Solo BP | Solo Dettato | Solo v2.77 | BP+Dettato | BP+v2.77 | Dettato+v2.77 | Los 3 | Ninguno |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Neon mezcla, inicio (123) | 0 | 27 | 0 | 72 | 0 | 0 | 16 | 8 |
+| Neon mezcla, completa (123) | 0 | 71 | 0 | 25 | 0 | 3 | 5 | 19 |
+| Neon bajo, inicio (84) | 1 | 21 | 0 | 51 | 0 | 0 | 0 | 11 |
+| Neon bajo, completa (84) | 1 | 61 | 0 | 0 | 0 | 0 | 0 | 22 |
+| mshoxxDB, inicio (1.705) | 32 | 277 | 71 | 223 | 21 | 60 | 137 | 884 |
+| mshoxxDB, completa (1.705) | 26 | 316 | 59 | 120 | 7 | 43 | 75 | 1.059 |
+
+En Neon mezcla las 71 completas exclusivas de Dettato contienen 64 gates <250 ms y 60 notas de bajo por el rol de la sesión. En las mismas etiquetas acierta 73/92 gates <250 ms y 31/31 más largos. Eso localiza el aporte observado y los fallos, pero el registro, el rol, la duración y la repetición están correlacionados con ese patrón y el mismo sintetizador. No explica por sí solo un efecto causal ni certifica una nueva composición. En mshoxxDB hay 33 asignaciones de referencia potencialmente ambiguas para inicio y 2 para completa. Las completas aportadas por los otros motores donde falla Dettato no autorizan aceptar automáticamente esas salidas.
+
+**Salidas sin correspondencia con el MIDI.** Tras emparejar cada motor, se enlazan únicamente salidas de motores distintos, con misma altura e inicio a ≤50 ms y, para completa, ambos límites a ≤50 ms. Solo se cuentan como grupos los componentes mutuamente compatibles con una salida por motor; se apartan cadenas ambiguas. En las notas completas de mshoxxDB, grupos exclusivos BP/Dettato/v2.77 **932/1.016/1.083**; pares BP+Dettato/BP+v2.77/Dettato+v2.77 **214/54/140**; compartidos por los tres **45**; abstención por asociación ambigua **24 salidas por motor**. No significan errores acústicos confirmados si la referencia MIDI difiere del sonido. En Neon mezcla: 110/11/119 grupos completos exclusivos, 6 BP+v2.77 y 0 triples. Una unión heredaría muchas salidas sin referencia; la matriz no emite notas.
+
+Replay sin nueva inferencia `1559d4ba5b144ba8bbf9818882fd14d1824d1a6286cfe1276f857f3fc51c52d6`; plan `849577ecdef604f614994a5e07378bf8150fe4c6c93a729b95265ed909f0d178`. [Vibez GPL-3.0-or-later](https://github.com/alexanderwanyoike/vibez/blob/1d2c708ffedfbe03256e1cc9003c57be417cdfcd/assets/demo.vibez) y [mshoxxDB CC BY-NC-SA 4.0](https://github.com/mic-tae/mshoxxdb); no se publican las notas, archivos ni pesos.
