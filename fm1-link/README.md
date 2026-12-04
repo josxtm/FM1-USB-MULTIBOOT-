@@ -1,5 +1,5 @@
 # FM1 LINK !!
-Unreleased — revisión 12: arranque autónomo experimental.
+Unreleased — revisión 13: instalador para SD dedicada.
 
 Router MIDI autónomo para Raspberry Pi Zero W original (ARMv6, 512 MB), dos M-VAVE FM-1 y Arturia MiniLab 3. No modifica firmware, bootloader ni hardware. Audio independiente del MIDI.
 
@@ -183,3 +183,28 @@ Integrado el suplemento local R12 sobre 63ee2f1f1bc41e9f85a4c93401ca4f7142d3cffb
 
 ### Empaquetado reproducible (preparación de la SD)
 package_source.py construye un ZIP de código desde un SHA Git exacto, ejecutado desde la raíz del repositorio. Usa lista cerrada de archivos de ejecución, documentación y ejemplos públicos (incluido SHRUB previo); rechaza archivos ausentes o enlaces simbólicos. No lee el árbol de trabajo, bindings privados, tokens ni credenciales. MANIFEST.json registra SHA-256 por archivo, commit y estado no certificado; el ZIP se genera con metadatos deterministas y checksum externo. No contiene imagen de sistema operativo, no instala ni habilita servicios. El nuevo job package requiere fixtures, browser y network en verde; publica un artefacto de código, no una release ni imagen microSD. Cinco pruebas nuevas de reproducibilidad, integridad, allowlist y validación de SHA/tipo de archivo publicadas; CI pendiente. El ZIP R12 local original se reextrajo y volvió a ejecutar 10/10 PASS; SHA256 f75c85e88919eed410e94b9810f7fff6e118553ff837128ede9729997d42f0e4. La revisión de sistema y red física sigue pendiente.
+
+## Revisión 13 — instalación inicial supervisada
+
+CI #80 verificado: 138/138 pruebas (job 144736710568), browser, network y package PASS. [Ejecución](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47242553098), checkout 5201648367b9c67938957bee648d16bd17903e0c.
+
+El nuevo install_appliance.py prepara una instalación desde el ZIP generado por CI, no desde un checkout sin manifiesto. Se verifica el SHA-256 de cada archivo y la lista cerrada de fuentes, el modelo Zero W original/armv6l, ALSA/RtMidi, dependencias, cuenta sin login, perfil interno y bindings explícitos. El manifiesto comprueba integridad, no autenticidad criptográfica: descargar únicamente artefactos del repositorio de confianza y verificar checksum del ZIP antes de extraerlo en un directorio de confianza sin escritura de terceros. Nunca ejecutar código descargado no revisado como root.
+
+### Procedimiento experimental (consola local, SD nueva y dedicada)
+1. Grabar Raspberry Pi OS Lite de 32 bits compatible con Zero W; seleccionar la versión exacta y comprobar checksum desde https://www.raspberrypi.com/software/operating-systems/ . No utilizar la SD de FM1 ZERO W ni modificar sus archivos. La grabación de la imagen base no la realiza el instalador.
+2. Configurar país WLAN, instalar dependencias desde repositorios oficiales compatibles con ARMv6; comprobar disponibilidad de python3-rtmidi y su API ALSA antes de instalar. Se requieren NetworkManager, nftables, iproute2, alsa-utils y Python 3 compatible. La instalación inicial de paquetes puede requerir Internet; LINK funcionará offline una vez preparado. Crear cuenta/grupo de sistema fm1link sin login, con shell nologin, y comprobar grupo audio. No instalar paquetes genéricos armhf sin confirmar ARMv6.
+3. Extraer el paquete de código R13 verificado. Conectar MiniLab y FM-1 mediante hub alimentado, ejecutar python3 usb_router.py scan y preparar bindings.json con valores reales (no ejemplos), y profile.json con maestro internal. Detener cualquier otro router MIDI.
+4. Desde el directorio extraído fm1-link ejecutar primero:
+```sh
+python3 install_appliance.py --bindings /ruta/bindings.json --profile /ruta/profile.json
+```
+Solo tras preflight correcto y revisión de destinos, desde consola local:
+```sh
+sudo python3 install_appliance.py --bindings /ruta/bindings.json --profile /ruta/profile.json --install --dedicated-sd
+```
+Instala exclusivamente archivos previstos, nuevos, en /opt/fm1-link, /etc/fm1-link, /var/lib/fm1-link, perfil NM y cuatro unidades de sistema. Genera credenciales independientes privadas. Rechaza destinos existentes; en fallo ordinario intenta retirar solo archivos/directorios creados. No modifica cuentas, no instala paquetes, no formatea, no inicia NM ni servicios. No es actualización de instalaciones existentes ni recuperación garantizada ante corte de corriente. Ejecutar en sistema dedicado sin procesos concurrentes que manipulen los destinos.
+5. Con wlan0 libre, desde consola local, revisar el perfil y las reglas, cargar el perfil instalado con sudo nmcli connection load /etc/NetworkManager/system-connections/FM1-LINK.nmconnection (no activar manualmente antes del firewall). Revisar unidades con systemd-analyze verify; sudo systemctl daemon-reload. Iniciar manualmente sudo systemctl start fm1-link-appliance.target y comprobar los tres servicios, reglas, IP, DHCP, GUI y estado desarmado. Consultar las credenciales localmente con privilegios apropiados; no copiarlas a registros ni al repositorio. Antes de ensayar rearme, detener los secuenciadores y liberar teclas/pedales. No habilitar el target automáticamente en esta revisión.
+6. Detener con sudo systemctl stop fm1-link-appliance.target; comprobar estado real del AP, firewall y MIDI. Si falla el cierre, conservar el firewall y revisar desde consola local. No eliminar archivos ni tablas ajenos.
+
+### Evidencia y límites
+11 nuevas pruebas de instalador (fixture de árbol temporal, manifiesto, permisos, rollback, no sobrescritura, perfiles y credenciales). CI del checkout R13 pendiente de consulta. No hay imagen .img/.img.xz ni instalación física. No se garantiza disponibilidad/compatibilidad del paquete RtMidi en la imagen exacta seleccionada. No activar arranque en boot hasta pruebas sobre la SD real. SAMPLA permanece EXTRA sin cambios.
