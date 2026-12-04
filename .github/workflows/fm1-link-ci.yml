@@ -18,7 +18,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: python3 -m unittest discover -s tests -v
       - run: python3 router.py check routes.example.json
-      - run: python3 -m compileall -q router.py usb_router.py midi_engine.py alsa_bridge.py control.py web_gateway.py profile_store.py recovery.py ap_config.py network/ap_lifecycle.py package_source.py install_appliance.py enroll_usb.py commission_seed.py image/prepare_pi_gen.py tests
+      - run: python3 -m compileall -q router.py usb_router.py midi_engine.py alsa_bridge.py control.py web_gateway.py profile_store.py recovery.py ap_config.py network/ap_lifecycle.py package_source.py install_appliance.py enroll_usb.py commission_seed.py setup_boot.py image/prepare_pi_gen.py tests
       - run: node --check web/app.js
       - run: node --check enrollment/app.js
 
