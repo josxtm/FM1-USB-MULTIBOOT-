@@ -1,0 +1,302 @@
+{
+  "confidence": null,
+  "controls": {
+    "A": {
+      "min_frames": {
+        "0": {
+          "full": {
+            "counts": [
+              21,
+              29,
+              7
+            ],
+            "gained": 8,
+            "lost": 0,
+            "short_matched": 8
+          },
+          "on": {
+            "counts": [
+              28,
+              22,
+              0
+            ],
+            "gained": 8,
+            "lost": 0,
+            "short_matched": 8
+          }
+        },
+        "11": {
+          "full": {
+            "counts": [
+              13,
+              7,
+              15
+            ],
+            "gained": 0,
+            "lost": 0,
+            "short_matched": 0
+          },
+          "on": {
+            "counts": [
+              20,
+              0,
+              8
+            ],
+            "gained": 0,
+            "lost": 0,
+            "short_matched": 0
+          }
+        },
+        "4": {
+          "full": {
+            "counts": [
+              21,
+              7,
+              7
+            ],
+            "gained": 8,
+            "lost": 0,
+            "short_matched": 8
+          },
+          "on": {
+            "counts": [
+              28,
+              0,
+              0
+            ],
+            "gained": 8,
+            "lost": 0,
+            "short_matched": 8
+          }
+        },
+        "8": {
+          "full": {
+            "counts": [
+              16,
+              7,
+              12
+            ],
+            "gained": 3,
+            "lost": 0,
+            "short_matched": 3
+          },
+          "on": {
+            "counts": [
+              23,
+              0,
+              5
+            ],
+            "gained": 3,
+            "lost": 0,
+            "short_matched": 3
+          }
+        }
+      },
+      "pcm_sha256": "d5349cdff54a6503418b438a0bee88e1c865f6f4ecb577717db78ff5673b12c9",
+      "references": 28
+    },
+    "AK": {
+      "min_frames": {
+        "0": {
+          "full": {
+            "counts": [
+              23,
+              31,
+              5
+            ],
+            "gained": 8,
+            "lost": 0,
+            "short_matched": 8
+          },
+          "on": {
+            "counts": [
+              28,
+              26,
+              0
+            ],
+            "gained": 8,
+            "lost": 0,
+            "short_matched": 8
+          }
+        },
+        "11": {
+          "full": {
+            "counts": [
+              15,
+              5,
+              13
+            ],
+            "gained": 0,
+            "lost": 0,
+            "short_matched": 0
+          },
+          "on": {
+            "counts": [
+              20,
+              0,
+              8
+            ],
+            "gained": 0,
+            "lost": 0,
+            "short_matched": 0
+          }
+        },
+        "4": {
+          "full": {
+            "counts": [
+              23,
+              5,
+              5
+            ],
+            "gained": 8,
+            "lost": 0,
+            "short_matched": 8
+          },
+          "on": {
+            "counts": [
+              28,
+              0,
+              0
+            ],
+            "gained": 8,
+            "lost": 0,
+            "short_matched": 8
+          }
+        },
+        "8": {
+          "full": {
+            "counts": [
+              18,
+              5,
+              10
+            ],
+            "gained": 3,
+            "lost": 0,
+            "short_matched": 3
+          },
+          "on": {
+            "counts": [
+              23,
+              0,
+              5
+            ],
+            "gained": 3,
+            "lost": 0,
+            "short_matched": 3
+          }
+        }
+      },
+      "pcm_sha256": "6143320fffee26301c19a401d82674917f57dd2cf9ce253bee5aa627b225c856",
+      "references": 28
+    },
+    "K": {
+      "min_frames": {
+        "0": {
+          "full": {
+            "counts": [
+              0,
+              46,
+              0
+            ],
+            "gained": 0,
+            "lost": 0,
+            "short_matched": 0
+          },
+          "on": {
+            "counts": [
+              0,
+              46,
+              0
+            ],
+            "gained": 0,
+            "lost": 0,
+            "short_matched": 0
+          }
+        },
+        "11": {
+          "full": {
+            "counts": [
+              0,
+              4,
+              0
+            ],
+            "gained": 0,
+            "lost": 0,
+            "short_matched": 0
+          },
+          "on": {
+            "counts": [
+              0,
+              4,
+              0
+            ],
+            "gained": 0,
+            "lost": 0,
+            "short_matched": 0
+          }
+        },
+        "4": {
+          "full": {
+            "counts": [
+              0,
+              32,
+              0
+            ],
+            "gained": 0,
+            "lost": 0,
+            "short_matched": 0
+          },
+          "on": {
+            "counts": [
+              0,
+              32,
+              0
+            ],
+            "gained": 0,
+            "lost": 0,
+            "short_matched": 0
+          }
+        },
+        "8": {
+          "full": {
+            "counts": [
+              0,
+              8,
+              0
+            ],
+            "gained": 0,
+            "lost": 0,
+            "short_matched": 0
+          },
+          "on": {
+            "counts": [
+              0,
+              8,
+              0
+            ],
+            "gained": 0,
+            "lost": 0,
+            "short_matched": 0
+          }
+        }
+      },
+      "pcm_sha256": "eaa6985077b795b4ad63f99f6b727409fba2c74fe4194b6600ee5f7bdc6e0a84",
+      "references": 0
+    }
+  },
+  "counts_order": [
+    "TP",
+    "FP",
+    "FN"
+  ],
+  "decoder_sha256": "85c55fb1f09b39179d388fba65c7becb9bf9f86276495405e067a566ca3dc248",
+  "frozen_plan_sha256": "dd7023dbad07c6bc16bcf5e48e2fb16340177e0fd74bcbd69c20d20ac8ea53e4",
+  "global_length_reduction": "FAIL",
+  "id": "GREIPPI-BP-DURATION-100",
+  "model_sha256": "2c3c1d144bfa61ad236e92e169c13535c880469a12a047d4e73451f2c059a0ec",
+  "private_replay_sha256": "ae6da264032e4f22c329e9fc666d3c087eb797505c95fbc25f1fdf03b689be67",
+  "scope": "diagnosis_only",
+  "selection": "BLOCKED_FOR_SELECTION",
+  "selection_allowed": false,
+  "status": "PASS"
+}
