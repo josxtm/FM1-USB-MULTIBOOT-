@@ -1,0 +1,132 @@
+{
+  "schema": 1,
+  "version": "1.0.0",
+  "date": "2026-12-04",
+  "quality": "research",
+  "limitations": "Captura aportada por propietario: vídeo SAMPLA 1.2 de DanZai; no inspeccionado íntegramente. Manual y página de versión 1.3 contrastados. GPL-3.0 declarada por autor; archivo fuente y dependencias no auditados. No instalación ni prueba física. No demuestra arranque externo ni compatibilidad automática de otros firmwares.",
+  "tutorials": {
+    "SAMPLA — almacenamiento USB y streaming": {
+      "ver": "1.2–1.3 (manual de funciones 1.2/1.2.1; novedades 1.3 en página oficial)",
+      "typ": "Documentación primaria de DanZai, no ensayo físico propio",
+      "src": "https://danzaimusic.com/firmware/sampla/readme/usb-drive/",
+      "goal": "Preparar una biblioteca de samples y canciones en almacenamiento externo.",
+      "steps": [
+        "Usar FAT32 o exFAT y adaptador OTG/hub alimentado: el FM-1 no alimenta el puerto.",
+        "La pantalla de almacenamiento permite guardar/cargar canciones .SAM en /SAMPLA y cargar WAV en pads.",
+        "El modo stream reproduce hasta cuatro pads desde el almacenamiento; el autor recomienda 22 kHz para tres o cuatro streams.",
+        "La versión 1.3 añade Lazy Chop; distinguir funciones del estudio web de las verificadas en hardware."
+      ],
+      "warning": "Guardar copia de las canciones y datos antes de cambiar firmware o cargar proyectos. No asumir que todos los pendrives funcionen.",
+      "module": "firmware.tutorials",
+      "targets": [
+        "practice"
+      ],
+      "verification_status": "confirmed",
+      "evidence": [
+        {
+          "kind": "documentation",
+          "reference": "https://danzaimusic.com/firmware/sampla/"
+        },
+        {
+          "kind": "documentation",
+          "reference": "https://danzaimusic.com/firmware/sampla/readme/usb-drive/"
+        },
+        {
+          "kind": "documentation",
+          "reference": "https://danzaimusic.com/firmware/sampla/readme/streams/"
+        }
+      ],
+      "integration_status": {
+        "practice": "pending"
+      }
+    },
+    "SAMPLA — modos USB y reloj MIDI por TRS": {
+      "ver": "1.2–1.3 (manual de funciones 1.2/1.2.1; novedades 1.3 en página oficial)",
+      "typ": "Documentación primaria de DanZai, no ensayo físico propio",
+      "src": "https://danzaimusic.com/firmware/sampla/readme/midi/",
+      "goal": "Identificar restricciones de transporte y diseñar conexión mixta MIDI.",
+      "steps": [
+        "Al abrir la pantalla del disco se pierde USB MIDI/audio con el ordenador; los stream pads mantienen el puerto asignado al disco.",
+        "La documentación declara reloj, Start y Stop entrantes por USB o TRS, y notas 36–51 para los 16 pads.",
+        "Evaluar USB MIDI en modo dispositivo y TRS durante streaming por separado; no asumir funcionamiento simultáneo sin prueba."
+      ],
+      "warning": "La capacidad USB Host de la aplicación no demuestra acceso desde el bootloader. El uso de interfaz USB-MIDI OUT hacia TRS requiere validar adaptador y reloj.",
+      "module": "transport.usb",
+      "targets": [
+        "analyzer"
+      ],
+      "verification_status": "confirmed",
+      "evidence": [
+        {
+          "kind": "documentation",
+          "reference": "https://danzaimusic.com/firmware/sampla/readme/usb-drive/"
+        },
+        {
+          "kind": "documentation",
+          "reference": "https://danzaimusic.com/firmware/sampla/readme/streams/"
+        },
+        {
+          "kind": "documentation",
+          "reference": "https://danzaimusic.com/firmware/sampla/readme/midi/"
+        }
+      ],
+      "integration_status": {
+        "analyzer": "pending"
+      }
+    },
+    "SAMPLA — estudio y exportación de canciones": {
+      "ver": "1.2–1.3 (manual de funciones 1.2/1.2.1; novedades 1.3 en página oficial)",
+      "typ": "Documentación primaria de DanZai, no ensayo físico propio",
+      "src": "https://danzaimusic.com/firmware/sampla/",
+      "goal": "Preparar ejercicios con samples, patrones y exportaciones WAV.",
+      "steps": [
+        "El estudio del instalador permite editar samples, patrones y mezcla sin equipo conectado.",
+        "Puede guardar canciones ZIP y renderizar WAV y stems; evaluar formato antes de desarrollar un exportador.",
+        "El intercambio de canciones por USB reemplaza datos del sampler; preservar una copia y no realizarlo automáticamente."
+      ],
+      "warning": "No asumir que un ZIP del estudio equivale a .SAM de pendrive; comprobar formato y versión. No transferir música privada ni modificar datos del dispositivo.",
+      "module": "firmware.tutorials",
+      "targets": [
+        "practice"
+      ],
+      "verification_status": "confirmed",
+      "evidence": [
+        {
+          "kind": "documentation",
+          "reference": "https://danzaimusic.com/firmware/sampla/"
+        },
+        {
+          "kind": "documentation",
+          "reference": "https://danzaimusic.com/firmware/sampla/readme/send-to-fm1/"
+        }
+      ],
+      "integration_status": {
+        "practice": "pending"
+      }
+    }
+  },
+  "catalogue": [],
+  "extra_leads": [
+    {
+      "name": "SAMPLA 1.3 — versión y fuente del desarrollador",
+      "url": "https://danzaimusic.com/firmware/sampla/",
+      "status": "Versión 1.3 y licencia GPL-3.0 declaradas; fuente pendiente de inspección y revisión de dependencias.",
+      "module": "documentation.leads",
+      "targets": [
+        "practice",
+        "analyzer"
+      ],
+      "verification_status": "confirmed",
+      "evidence": [
+        {
+          "kind": "documentation",
+          "reference": "https://danzaimusic.com/firmware/sampla/"
+        }
+      ],
+      "integration_status": {
+        "practice": "pending",
+        "analyzer": "pending"
+      }
+    }
+  ]
+}
