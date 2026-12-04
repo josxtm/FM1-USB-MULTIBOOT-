@@ -726,3 +726,7 @@ Zen: PASS causal (8/8 pares duplicados exactos, dos comandos aislados). Al retir
 ## 86. RESTORE-RAW-END-SPATIAL-118: el paneo no acredita un final
 
 [Informe](RESTORE-RAW-END-SPATIAL-118.md) · [manifiesto](RESTORE-RAW-END-SPATIAL-118.json). **FAIL**, no portar como corrector. El eje espacial por parciales no recuperó nota alguna; Neon queda fuera de su registro y los cuatro candidatos naturales evaluables carecen de ≥3 parciales resueltos. Un paneo de una sola nota sostenida y un relevo de dos fuentes pueden generar PCM idéntico: el mismo proponente admite las tres falsas restauraciones del contraste. Conservar como control negativo y usar el indicio espacial, si acaso, solo con evidencia de fuente independiente. Sin cambiar salidas de producción.
+
+## 87. XCALIBUR-LB302-RENDER-119: reserva nativa no reproducible por PCM
+
+[Informe](XCALIBUR-LB302-RENDER-119.md) · [manifiesto](XCALIBUR-LB302-RENDER-119.json). **BLOCKED** para evaluación. Nuevo productor; dos renders nativos de 3.907.328 tramas difieren en 3.742.115 tramas PCM. Bypassear FX no resuelve; en la copia seca, mutear las cuatro instancias LB302 WHITE_NOISE reduce el máximo absoluto de 0,825535 a 6,11e−7, todavía sin igualdad exacta. La copia modificada no representa la mezcla publicada; sin referencias leídas, sin inferencias ni candidatura. Conservar como control de identidad PCM y separar futuras ventanas de pistas tonales aisladas.
