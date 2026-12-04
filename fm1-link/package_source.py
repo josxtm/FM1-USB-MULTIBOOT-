@@ -13,6 +13,7 @@ FILES=(
     "README.md","router.py","usb_router.py","midi_engine.py","alsa_bridge.py",
     "control.py","recovery.py","web_gateway.py","profile_store.py","ap_config.py","install_appliance.py","enroll_usb.py",
     "enrollment/index.html","enrollment/app.js","enrollment/style.css",
+    "commission_seed.py","enrollment/prepare_sd.html",
     "routes.example.json","bindings.example.json","profile.example.json",
     "profiles/shrub-163-dual.example.json",
     "web/index.html","web/style.css","web/app.js",
