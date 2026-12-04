@@ -1,0 +1,19 @@
+{
+  "request_id": "shrub-163-practice-20261204",
+  "origin_project": "knowledge",
+  "destination_project": "practice",
+  "module": "firmware.tutorials",
+  "objective": "Incorporar guía de conexión SHRUB en la siguiente revisión autorizada del maestro privado PRACTICE.",
+  "priority": "high",
+  "status": "pending",
+  "created_at": "2026-12-03T23:57:00Z",
+  "dependencies": [],
+  "related_batches": [
+    "2026-12-04-shrub-midi-host-v1.0.0.json"
+  ],
+  "related_pull_requests": [],
+  "acceptance_criteria": [
+    "Incluir conexión directa USB/BLE, modo DEVICE para LINK y audio separado.",
+    "No publicar ZIP privado; registrar referencia de integración real."
+  ]
+}
