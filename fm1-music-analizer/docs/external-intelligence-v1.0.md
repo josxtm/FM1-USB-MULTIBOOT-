@@ -1857,3 +1857,7 @@ Cotejo independiente sin tocar el maestro ni la rama de Codex. FMP2/FVS1: 448.00
 ### Corte 94 — Momo64, duración y enmascaramiento por bombo
 
 [Informe reproducible](MOMO-DOUBLE-BASS-KICK-94.md). Dos extractos de la misma composición y stems deterministas en LMMS 1.2.2. Evidencia causal: al añadir solo K, Basic Pitch pierde las 31 identidades completas de A previamente válidas y Dettato conserva 46/46, cero FP en A+K. La ruta de Zyn se trazó hasta la nota pasada al plugin: separar esa clave de la codificación nominal y de la nota audible. Dos fallos armónicos WAV→CSV se recuperan con STAB RC1; no se contabilizan como regresiones privadas ni justifican integración o confianza calibrada.
+
+### Corte 95 — Banda grave y complemento del bombo
+
+[Informe reproducible](KICK-COMPLEMENT-120-95.md). Controles FIR complementario, RMS igual, polaridad y desplazamiento. Dos líneas de bajo y mismo bombo; el efecto por banda no se generaliza. Conservadas las referencias de comando y la abstención de selección.
