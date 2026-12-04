@@ -343,3 +343,7 @@ Controles propios a 16 kHz, 2 s: `g(p,a,b)=(0,13*sin(2*pi*f*t)+0,06*sin(4*pi*f*t
 ### Diagnóstico — `DETTATO-WINDOW-COUNTERFACTUAL-97`
 
 [Protocolo, límites y resultados esperados](DETTATO-WINDOW-COUNTERFACTUAL-97.md). Congelar RAW y sus 769 valores por token. Verificar identidad de REPAIR a Δ=0; observar por separado pertenencia a ventana, score antes/después del veto, paso directo y salida. En la ablación de cohorte usar el mismo reloj y evidencias en ambas ramas. El control de +8 s **no** exige invariancia de tokens negativos fuera del soporte original; registrar la discrepancia, sin aceptar una modificación musical. **PASS para QA; BLOCKED para selección.**
+
+### Diagnóstico — `DETTATO-END-LOOKAHEAD-98`
+
+[Condiciones y pseudocódigo](DETTATO-END-LOOKAHEAD-98.md) · [SHA y vectores exactos](DETTATO-END-LOOKAHEAD-98.json). El retorno de armónicos no acredita excitación continua, reataque ni MIDI Note Off. Preservar por separado final operativo, final de comando conocido y observaciones de retorno/eco. **PASS para prueba de ambigüedad y abstención; FAIL/disabled como corrección**. No seleccionar con estas puntuaciones ni ampliar el horizonte por los resultados de esta reserva.
