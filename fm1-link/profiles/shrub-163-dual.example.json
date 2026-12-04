@@ -1,0 +1,48 @@
+{
+  "master": "internal",
+  "bpm": 125,
+  "routes": [
+    {
+      "source": "minilab",
+      "destination": "fm1_a",
+      "input_channel": 1,
+      "output_channel": 1,
+      "kinds": [
+        128,
+        144,
+        176,
+        224
+      ],
+      "cc_allow": [
+        16,
+        17,
+        18,
+        19,
+        64,
+        71,
+        74
+      ]
+    },
+    {
+      "source": "minilab",
+      "destination": "fm1_b",
+      "input_channel": 2,
+      "output_channel": 2,
+      "kinds": [
+        128,
+        144,
+        176,
+        224
+      ],
+      "cc_allow": [
+        16,
+        17,
+        18,
+        19,
+        64,
+        71,
+        74
+      ]
+    }
+  ]
+}
