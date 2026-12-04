@@ -77,3 +77,7 @@
 - Add provenance-checked Neon command-reference evaluation and preserve baseline provenance in hybrid-combination reports; record the local Basic Pitch diagnostic and unresolved two-event difference.
 
 - Reproduce the frozen Neon comparison locally: Dettato tonal counts match Dot; the hybrid abstains and retains Basic Pitch exactly. No global selection or acoustic-accuracy claim.
+
+### 2026-12-04 UTC — Phase 13 MIDI tick admission
+
+- Abstain per unrepresentable MIDI event after tick quantization, preserving original JSON/CSV and other playable notes.

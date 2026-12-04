@@ -5,6 +5,19 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from pipeline import filter_audio_support,run
 
 class AudioSupportTests(unittest.TestCase):
+ def test_short_final_sample_kept_in_json_csv_but_abstained_in_midi(self):
+  import hashlib,pretty_midi
+  class Stub:
+   def __init__(self,*args):pass
+   def transcribe_raw(self,wav):return [{'pitch':60,'onset':.1,'end':.2,'engine':'stub'},{'pitch':61,'onset':16019/16000,'end':16020/16000,'engine':'stub'}]
+  with tempfile.TemporaryDirectory() as d:
+   d=Path(d);wav=d/'a.wav';model=d/'m.onnx';out=d/'out.zip';model.write_bytes(b'model')
+   with wave.open(str(wav),'wb') as w:w.setparams((1,2,16000,16020,'NONE','not compressed'));w.writeframes(bytes(32040))
+   with patch('pipeline.BasicPitchONNX',Stub):run(wav,model,hashlib.sha256(b'model').hexdigest(),out)
+   with zipfile.ZipFile(out) as z:
+    self.assertEqual(len(json.loads(z.read('events.json'))),2);self.assertEqual(len(list(csv.DictReader(io.StringIO(z.read('events.csv').decode())))),2)
+    self.assertEqual(json.loads(z.read('midi-provenance.json'))[1]['midi_status'],'abstained')
+    self.assertEqual(sum(len(x.notes) for x in pretty_midi.PrettyMIDI(io.BytesIO(z.read('events.mid'))).instruments),1)
  def test_exact_boundary_and_invalid_values(self):
   base={'pitch':60,'onset':.5265,'engine':'stub'}
   rows=[{**base,'end':v} for v in (5.49,5.5,5.7392,6.005,math.nan,math.inf,.5265,.1)]

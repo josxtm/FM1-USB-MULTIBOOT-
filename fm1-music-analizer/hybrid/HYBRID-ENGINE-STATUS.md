@@ -93,3 +93,7 @@ PASS: exact frozen mix/reference integrity and independently `mir_eval`-checked 
 ### 2026-12-04 UTC — Neon engine comparison
 
 Local Dettato matches Dot's 115/0/8 onset and 104/11/19 complete tonal counts (mir_eval). Hybrid (explicit BP baseline) has 0 proposals, 179 abstentions and 144 unchanged BP events; no musical improvement demonstrated. The user-facing tonal comparison excludes eight Dettato percussion-labeled outputs, and MIDI command gates are not acoustic endings. Basic Pitch retains the unexplained two-event difference from Dot. This is one synthetic-rendered demo with a silent drum kit; independent electronic recordings and calibrated arbitration remain pending. Next: investigate reproducible Basic Pitch version/input differences and validate against other producer recordings without tuning reserved references.
+
+### 2026-12-04 UTC — Phase 13 MIDI tick admission
+
+PASS synthetic Dot MIDI-TICK-COLLAPSE-84 vectors: per-event abstention at tick collapse and WAV boundary; valid notes and all original JSON/CSV rows preserved. PrettyMIDI and Mido reimports and 66 lightweight tests PASS. Next: RIFF chunk structural validation, evaluator integrity and PHASE equivalence; no correction or selection enabled.
