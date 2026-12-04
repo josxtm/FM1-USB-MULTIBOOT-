@@ -550,3 +550,23 @@ La pareja estéreo coincide con la suma de los dos aislados: residuo RMS relativ
 | Pareja, 0,5× | 18/0/6 | 7/11/17 |
 
 A fundamental casi igual, combinar pierde dos ataques y gana uno; pierde tres completas y gana una. El cambio de escala de la onda por sí solo también modifica el resultado. No hay evidencia de que una normalización global o una condición de «más energía» resuelva la mezcla. Confirmación causal de la suma, no demostración de la causa interna del decodificador. SHA informe de dos rondas `f6298f991d403ac7eb3e7d43c1c23dfb570ba41aafbc05de5eedb36043eb0851`; comprobante de suma `dc01b88981883a7f35695de26e6b672a69f0bae611dd6b92781cb04dc884b3c2`. El render nativo del sub/pair original es Float32 y puede superar ±1; por eso los controles con pico <1 se separan de los resultados anteriores.
+
+
+## 55. THREEOH-DETTATO-STAGES-86: un final acertado en crudo se pierde en la reparación
+
+**PASS de reproducción y comparación, BLOCKED para corrección o consenso.** Dettato 2.0.1 (Apache-2.0), Torch 2.7.1 CPU, ruta `pitched` en la misma batería y hashes de 21 PCM de §52 (30 comandos, mismo WAV por comparación, sin ajuste ni reetiquetado). Cuatro configuraciones y cuatro pesos coinciden con el [manifiesto de Codex](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/247cb06aaa65b27a505d17a495dfd1670e1df215/fm1-music-analizer/hybrid/DETTATO-MANIFEST.json), SHA-256 `0aaffa4a736ec77bd4085903f7fa08aad3db5b5109b84266623bcee888fd9e52`; no se publican pesos ni datos. Se pasa cada PCM f32 mono de 48 kHz a `Audio(x,48000).at(16000)`. Se conserva salida raw, repair y grouped sin sobrescribir. Dos rondas de inferencia idénticas en los 21 resultados; bloqueo de sockets Python durante inferencia, no certificación a nivel de sistema. SHA del agregado `bcfa4fc609d57253468f08e2d5ddb3bfb7ace08a15d4eb1c6b3b1dc233b9891d`.
+
+| Tres tomas por condición | Inicio (grupo) TP/FP/FN | Completa (grupo) TP/FP/FN | Segundo gate: Dettato / Basic Pitch |
+| --- | ---: | ---: | ---: |
+| Sostenida | 3/0/0 | 3/0/0 | no aplica |
+| Reataque | 4/0/2 | 1/3/5 | 1/3 · 1/3 |
+| Reataque con acento | 3/0/3 | 0/3/6 | 0/3 · 3/3 |
+| Sostenida + AM | 3/0/0 | 3/0/0 | no aplica |
+| Sostenida + eco | 3/0/0 | 2/1/1 | no aplica |
+| Sostenida + bombo | 3/0/0 | 3/0/0 | no aplica |
+| Reataque + mismo bombo | 5/0/1 | 4/1/2 | 2/3 · 1/3 |
+
+- Total Dettato agrupado: 24/0/6 inicio, 16/8/14 completa; crudo 24/0/6 y 17/7/13. Se compara nota completa respecto al **comando**, no al final audible.
+- **Identidad perdida, G2 sin acento:** final del primer comando 0,277333 s, final crudo 0,276602 s (error −0,73 ms); reparación 0,331800 s (error +54,47 ms). La misma prolongación sobrevive en el agrupador. El segundo ataque sigue siendo correcto; el primer intervalo deja de contar como completo. El crudo sí emitió los dos eventos. No demuestra que todo final crudo sea mejor ni autoriza recortar al siguiente inicio. En una reserva nueva, evaluar si un par crudo corroborado por señal y con dos ataques conservados permite **abstenerse de una reparación regresiva**; conservar la identidad, no usar las marcas del banco como entrada, comprobar falsos positivos, duración y casos con eco/sustain. Fuera de ese alcance, observar solo.
+- **Matriz por identidad, 30 comandos:** inicio compartidos 11, solo BP 4, solo Dettato 13, omitidos por ambos 2; nota completa compartidos 0, solo BP 3, solo Dettato 16, omitidos por ambos 11. En segundo gate con bombo las tres coincidencias se reparten entre motores (dos exclusivas de Dettato, una exclusiva de BP); no es garantía de precisión por unión. Basic Pitch emitió 24 falsos ataques en el banco; una observación favorable de Dettato no implica calibración. Informe de identidad `948fcc3df40bb194e9dc989fe3caeffe9b74b3df604c0bf5577bb4e4047b99c0`.
+- **Instrumentos:** el agrupador distribuye las 24 detecciones en cinco códigos GM (0/32/33/42/80) pese a ser la misma voz tonal ThreeOh; no se asigna al bombo ni al timbre otro instrumento confirmado. CPU: 2 hilos por proceso, tres procesos en paralelo, ~25–30 s pared por clip, pico ~1.418 MiB por proceso, no comparable a inferencias seriales ni a Basic Pitch. Mir_eval 0.8.2 coteja todos los recuentos con las tolerancias de §52. **No cambiar motor, no activar union ni confianza automática.**
