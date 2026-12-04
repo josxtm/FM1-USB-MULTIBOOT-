@@ -5,6 +5,7 @@ The AP and its credentials remain under the existing root-owned setup service.
 No sudo, systemctl, firmware writes, or network reconfiguration.
 """
 import argparse
+import fcntl
 import json
 import os
 import signal
@@ -110,6 +111,25 @@ def serve_operation(address,token,state,runtime,stopping):
                 server.handle_request()
     finally:stop_worker(child)
 
+def run_parent(state,runtime,token):
+    fd=os.open(runtime/"supervisor.lock",os.O_CREAT|os.O_RDWR|os.O_NOFOLLOW,0o600)
+    try:
+        fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        run_locked(state,runtime,token)
+    finally:os.close(fd)
+
+def run_locked(state,runtime,token):
+    config=read_config(state)
+    stop=False
+    def on_stop(*_):
+        nonlocal stop
+        stop=True
+    signal.signal(signal.SIGTERM,on_stop)
+    signal.signal(signal.SIGINT,on_stop)
+    address=("10.42.17.1",8080)
+    if config is None:config=serve_enrollment(address,token,state,lambda:stop)
+    if config is not None and not stop:serve_operation(address,token,state,runtime,lambda:stop)
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--state-dir",type=Path,required=True)
@@ -127,14 +147,6 @@ def main():
         return
     if args.token_file is None:parser.error("token file required")
     token=read_token(args.token_file)
-    stop=False
-    def on_stop(*_):
-        nonlocal stop
-        stop=True
-    signal.signal(signal.SIGTERM,on_stop)
-    signal.signal(signal.SIGINT,on_stop)
-    address=("10.42.17.1",8080)
-    if config is None:config=serve_enrollment(address,token,state,lambda:stop)
-    if config is not None and not stop:serve_operation(address,token,state,runtime,lambda:stop)
+    run_parent(state,runtime,token)
 
 if __name__=="__main__":main()
