@@ -1,0 +1,21 @@
+{
+  "request_id": "shrub-163-screen-20261204",
+  "origin_project": "analyzer",
+  "destination_project": "screen",
+  "module": "display.screen",
+  "objective": "Revisar el soporte Big Screen documentado por SHRUB, consumiendo la evaluación de ANALIZER.",
+  "priority": "high",
+  "status": "pending",
+  "created_at": "2026-12-03T23:57:00Z",
+  "dependencies": [
+    "shrub-163-analyzer-20261204"
+  ],
+  "related_batches": [
+    "2026-12-04-shrub-midi-host-v1.0.0.json"
+  ],
+  "related_pull_requests": [],
+  "acceptance_criteria": [
+    "No inferir transporte de pantalla por BLE MIDI.",
+    "Verificar compatibilidad en DEVICE y posibles conflictos de sesiones USB; no modificar firmware."
+  ]
+}

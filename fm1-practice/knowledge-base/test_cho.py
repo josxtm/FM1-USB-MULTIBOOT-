@@ -207,13 +207,18 @@ class ChoTests(unittest.TestCase):
             historical = [item for item in self.paths if item.name != name]
             data = build.compile_batches([*historical, path])
         result = app_index(data, "analyzer")
-        self.assertEqual(sum(len(result[key]) for key in SECTIONS), 10)
+        # Scope the pinned Wi-Fi regression to its own module. New analyzer
+        # research must not invalidate the historical count of Wi-Fi records.
+        wifi_result = {**result, **{key: [row for row in result[key]
+                       if row["module"] == "connectivity.wifi"] for key in SECTIONS}}
+        self.assertEqual(sum(len(wifi_result[key]) for key in SECTIONS), 10)
         with tempfile.TemporaryDirectory() as directory:
             importer = Path(directory) / "consumer.py"
             importer.write_bytes(subprocess.check_output([
                 "git", "show", f"{ANALYZER}:fm1-analizer/tools/import_practice_knowledge.py"]))
             imported = runpy.run_path(str(importer))["project"](json.dumps(result).encode())
-        self.assertEqual(len(imported["entries"]), 10)
+        self.assertEqual(len(imported["entries"]), sum(len(result[key]) for key in SECTIONS))
+        self.assertEqual(sum(row["module"] == "connectivity.wifi" for row in imported["entries"]), 10)
         self.assertFalse(imported["allowsTx"])
         self.assertTrue(all(not row["physicalVerified"] for row in imported["entries"]))
         for key in SECTIONS:

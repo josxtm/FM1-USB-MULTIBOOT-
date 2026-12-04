@@ -1,0 +1,19 @@
+{
+  "request_id": "shrub-163-knowledge-radar-20261204",
+  "origin_project": "analyzer",
+  "destination_project": "knowledge-radar",
+  "module": "firmware.catalogue",
+  "objective": "Completar ficha SHRUB y contrastar el vídeo aportado con notas de versión y documentación primaria; revisar los demás firmwares USB Host solo con evidencia vigente.",
+  "priority": "high",
+  "status": "pending",
+  "created_at": "2026-12-03T23:57:00Z",
+  "dependencies": [],
+  "related_batches": [
+    "2026-12-04-shrub-midi-host-v1.0.0.json"
+  ],
+  "related_pull_requests": [],
+  "acceptance_criteria": [
+    "Comprobar catálogo y lotes antes de añadir registros; no duplicar.",
+    "Separar versión de manual, versión exacta del vídeo, capacidades HOST y DEVICE y limitaciones físicas."
+  ]
+}
