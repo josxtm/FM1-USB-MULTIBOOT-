@@ -47,3 +47,7 @@ Dot `496f60a` confirmó la pérdida de calibración de Dettato al pasar de sínt
 ### 2026-12-04 UTC — Phase 9 diagnostic trace
 
 PASS: Basic Pitch 0.4.0 attack last-writer map and ordered attack/Melodia diagnostic ledgers; four transferred Melodia vectors (641 writes total) preserve stock notes. Four opt-in decoder trace tests pass. The Groove development excerpt also retained the same five stock notes. BLOCKED: independent onset-correction evaluation and the Dot ONNX 413→416 reproduction require the original authorized inputs; this diagnostic remains disabled and is not an approved musical improvement. Logs are held in memory and can be large.
+
+### 2026-12-04 UTC — Phase 9 FMP2 experimental renderer
+
+PASS: synthetic base renderer, WAV round trip and eight FVS1 stage controls, with invalid binding falling back to the base. The complex reference is not byte-identical; its per-sample tolerance remains unverified without reference PCM. FVS1 is not applied across a complete note, since transitions and harmonics 13–16 are unspecified. These components remain experimental, software-only and not enabled by default. Next: obtain the independent reference PCM and authorized onset inputs through Dot's documented handoff, verify tolerances and per-note regression, then assess independent electronic references without tuning on holdout.

@@ -1,0 +1,45 @@
+import base64,hashlib,re,sys,unittest
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from fmp2 import decode_fmp2,decode_fvs1
+from fmp2_render import render_pcm16,fvs_stage,render_fvs_stage_pcm,apply_fvs1_safe,pcm16_wav
+class RendererTests(unittest.TestCase):
+ @classmethod
+ def setUpClass(cls):
+  text=(Path(__file__).resolve().parents[2]/'docs'/'SCIENTIFIC-TRANSFER-CONTRACTS.md').read_text()
+  cls.get=staticmethod(lambda n:base64.b64decode(re.search(r'\*\*'+n+r':\*\* `([^`]+)`',text).group(1)))
+ def test_pcm_vectors_and_complex_checkpoints(self):
+  for name,p,g,expected in [('base_minimum',53,.46,'4f7988030a00d082fe445e00a2ac5dab502300ff1b80e8592dd569867b60ef74'),('base_normal',53,.46,'7c6d23047c9f4e0b694a35792170201022fb7ed954255b2d585ed752f42ddc9e'),('base_valid',48,.19,'4f7988030a00d082fe445e00a2ac5dab502300ff1b80e8592dd569867b60ef74')]:
+   pcm,_=render_pcm16(decode_fmp2(self.get(name)),p,g);self.assertEqual(hashlib.sha256(pcm).hexdigest(),expected)
+  import numpy as np
+  pcm,meta=render_pcm16(decode_fmp2(self.get('base_complex')),60,.72);a=np.frombuffer(pcm,dtype='<i2')
+  self.assertEqual(a[[1762,2011,3201]].tolist(),[-11410,-373,2534]);self.assertEqual(max(abs(a.astype(int))),32275)
+ def test_fvs_stage_and_fallback(self):
+  raw=self.get('velocity_valid');base=self.get('base_valid');sha=lambda x:hashlib.sha256(x).hexdigest()
+  supp=decode_fvs1(raw,profile_bytes=base,profile_sha256=sha(base),supplement_sha256=sha(raw)); amplitudes=[.3,.4]+[0]*10
+  out,status=fvs_stage(supp,amplitudes,48,25,0,chain_verified=True,calibration_norm=.1,max_cosine_change=.01)
+  self.assertEqual(status,'shape_and_level');self.assertEqual(sha(render_fvs_stage_pcm(out,48,0)),'28b4c12cb149b2f3fe1ccf0e252542d9f9f6e6f80234e2b295375e8f5d1d798c')
+  fallback,status=fvs_stage(supp,amplitudes,48,25,0);self.assertEqual(status,'abstained');self.assertEqual(list(fallback),amplitudes)
+  disabled=raw[:4]+b'\0'+raw[5:];supp=decode_fvs1(disabled,profile_bytes=base,profile_sha256=sha(base),supplement_sha256=sha(disabled));out,status=fvs_stage(supp,amplitudes,48,25,0,chain_verified=True,calibration_norm=.1,max_cosine_change=.01)
+  self.assertEqual(status,'scalar_only');self.assertEqual(sha(render_fvs_stage_pcm(out,48,0)),'49f619aa3d78793373affaaa9f2eace27a1fe16da67e7bc3d65417872ba0d894')
+ def test_transfer_fvs_stage_vectors(self):
+  raw=self.get('velocity_valid');base=self.get('base_valid');sha=lambda x:hashlib.sha256(x).hexdigest();amplitudes=[.3,.4]+[0]*10
+  def sup(payload):return decode_fvs1(payload,profile_bytes=base,profile_sha256=sha(base),supplement_sha256=sha(payload))
+  active=sup(raw);disabled=sup(raw[:4]+b'\0'+raw[5:]);allow={'chain_verified':True,'calibration_norm':.1,'max_cosine_change':.01}
+  cases=[(active,48,25,0,allow,'28b4c12cb149b2f3fe1ccf0e252542d9f9f6e6f80234e2b295375e8f5d1d798c'),(active,54,37,0,allow,'78031df905721ed9aa2cbd6613a8e0f73c9ae409dc302f20a39562007ea5debb'),(active,60,124,1,allow,'3ea41f4fee6bb95ded3e57460bff0968f3b9551805be9040d266e5b0cc8e5b44'),(disabled,48,25,0,allow,'49f619aa3d78793373affaaa9f2eace27a1fe16da67e7bc3d65417872ba0d894'),(active,48,25,0,{},'bfb06b64b3e21f5ab9d87f01ccb88fdf3e246636fbc6cd7abee925e2e198c899'),(active,47,25,0,allow,'3b10e8bb9311b880515b8393d9408fd78f6bf37154a01354fbe389b94a0264d2'),(active,48,125,0,allow,'bfb06b64b3e21f5ab9d87f01ccb88fdf3e246636fbc6cd7abee925e2e198c899')]
+  for supplement,pitch,velocity,stage,conditions,expected in cases:
+   with self.subTest(pitch=pitch,velocity=velocity,stage=stage):
+    out,_=fvs_stage(supplement,amplitudes,pitch,velocity,stage,**conditions)
+    self.assertEqual(sha(render_fvs_stage_pcm(out,pitch,stage)),expected)
+  with self.assertRaises(ValueError):decode_fvs1(raw,profile_bytes=base,profile_sha256='0'*64,supplement_sha256=sha(raw))
+  out,status=apply_fvs1_safe(raw,base,'0'*64,sha(raw),amplitudes,48,25,0,base_velocity=80,**allow)
+  self.assertEqual(status,'abstained');self.assertEqual(sha(render_fvs_stage_pcm(out,48,0)),'bfb06b64b3e21f5ab9d87f01ccb88fdf3e246636fbc6cd7abee925e2e198c899')
+  for payload,base_velocity in [(raw,100),(b'bad',80)]:
+   out,status=apply_fvs1_safe(payload,base,sha(base),sha(payload),amplitudes,48,25,0,base_velocity=base_velocity,**allow)
+   self.assertEqual(status,'abstained');self.assertEqual(list(out),amplitudes)
+ def test_wav_roundtrip(self):
+  import io,wave
+  pcm,_=render_pcm16(decode_fmp2(self.get('base_normal')),53,.46)
+  with wave.open(io.BytesIO(pcm16_wav(pcm)),'rb') as wav:
+   self.assertEqual((wav.getnchannels(),wav.getsampwidth(),wav.getframerate()),(1,2,16000));self.assertEqual(wav.readframes(32000),pcm)
+  with self.assertRaises(ValueError):pcm16_wav(pcm[:-1])

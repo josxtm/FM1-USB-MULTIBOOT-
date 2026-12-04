@@ -46,3 +46,8 @@
 - Implementados transportes independientes experimentales FMP2/2 y FVS1 a partir de los nuevos vectores documentales de Dot.
 - Política experimental optativa BP-ONSET-OWNER sobre procedencia suministrada: controles sintéticos, sin conexión al transcriptor ni aceptación musical.
 - Incorporadas evidencias de calibración de Dot hasta `496f60a`; selección automática permanece bloqueada.
+
+### 2026-12-04 UTC — Phase 9 experimental transfer
+
+- Track ordered last-owner attack writes and independent Melodia attempts, including discarded candidates; preserve stock output.
+- Add experimental FMP2 PCM/WAV and bounded FVS1 stage controls, with fail-closed binding. Complex PCM hash mismatch and independent validation remain open; no experimental correction enabled.

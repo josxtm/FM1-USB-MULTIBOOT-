@@ -410,5 +410,26 @@
       "trace_python_equivalence": "BLOCKED"
     },
     "calibration": "Dot TS diagnostic only; selection blocked; no confidence transfer to Python"
+  },
+  "phase9_scientific_transfer": {
+    "date_utc": "2026-12-04",
+    "status": "diagnostic_not_acceptance",
+    "melodia_vectors": {
+      "status": "PASS",
+      "vectors": 4,
+      "writes": 641,
+      "scope": "synthetic, stock decoder output retained"
+    },
+    "fmp2_base": {
+      "three_reference_hashes": "PASS",
+      "complex_byte_identity": "FAIL",
+      "complex_sample_tolerance": "SKIPPED: reference PCM not available"
+    },
+    "fvs1_stage": {
+      "eight_controls": "PASS",
+      "full_note": "BLOCKED: transition and remaining harmonics unspecified"
+    },
+    "independent_onset_accuracy": "BLOCKED: authorized original inputs not available",
+    "new_electronic_accuracy": "SKIPPED: no new independently verified annotations"
   }
 }
