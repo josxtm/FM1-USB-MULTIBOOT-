@@ -23,3 +23,7 @@ Función de descubrimiento de **FM1 Knowledge Radar**, no producto ni agente ind
 La página HTML Radar conservada en este directorio es material auxiliar histórico. No crea otro módulo. La tarea compartida Knowledge Radar tiene frecuencia de cuatro horas según configuración consultada; no cambiarla ni generar una tarea nueva. No descargar ni instalar firmware. La consulta del catálogo y la preparación de lotes son actividades distintas.
 
 [Revisión auditada](https://github.com/josxtm/FM1-USB-MULTIBOOT-/commit/e8c4839d1c6ecdc5089752c41171e9f6e894d856).
+
+## Inventario audiovisual
+
+[YouTube FM1 Radar — inventario acumulativo](YOUTUBE-INVENTORY.md): búsquedas, referencias, prioridades y estados de verificación. Recuperar antes de cada nuevo ciclo autorizado y contrastar IDs, fechas y duplicados. No equivale a conocimiento validado ni modifica la programación.
