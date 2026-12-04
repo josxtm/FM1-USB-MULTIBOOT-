@@ -1,0 +1,17 @@
+[Unit]
+Description=FM1 LINK MIDI recovery session (manual musical arm)
+PartOf=fm1-link-appliance.target
+
+[Service]
+Type=simple
+User=fm1link
+Group=fm1link
+SupplementaryGroups=audio
+WorkingDirectory=/opt/fm1-link
+RuntimeDirectory=fm1-link
+RuntimeDirectoryMode=0700
+ExecStart=/usr/bin/python3 /opt/fm1-link/recovery.py /var/lib/fm1-link/bindings.json /var/lib/fm1-link/profile.json --run --control-dir /run/fm1-link
+Restart=no
+NoNewPrivileges=yes
+UMask=0077
+TimeoutStopSec=45
