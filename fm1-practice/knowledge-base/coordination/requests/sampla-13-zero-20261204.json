@@ -1,0 +1,19 @@
+{
+  "request_id": "sampla-13-zero-20261204",
+  "origin_project": "knowledge",
+  "destination_project": "zero",
+  "module": "transport.usb",
+  "objective": "Conservar hallazgo para gestión de bibliotecas de WAV y .SAM desde Raspberry Pi Zero W.",
+  "priority": "high",
+  "status": "pending",
+  "created_at": "2026-12-04T00:29:32Z",
+  "dependencies": [],
+  "related_batches": [
+    "2026-12-04-sampla-usb-storage-v1.0.0.json"
+  ],
+  "related_pull_requests": [],
+  "acceptance_criteria": [
+    "Investigar formatos y copia verificada en almacenamiento de prueba; sin escritura de firmware.",
+    "No confundir ZIP del estudio con .SAM ni exponer datos privados."
+  ]
+}
