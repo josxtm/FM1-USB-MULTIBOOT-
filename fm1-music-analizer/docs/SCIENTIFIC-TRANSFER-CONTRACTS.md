@@ -359,3 +359,7 @@ Controles propios a 16 kHz, 2 s: `g(p,a,b)=(0,13*sin(2*pi*f*t)+0,06*sin(4*pi*f*t
 ## MAUI-KICK-PLACEMENT-101 — preservar la mejora legítima del reparador
 
 [informe MAUI-KICK-PLACEMENT-101](MAUI-KICK-PLACEMENT-101.md) · [manifiesto](MAUI-KICK-PLACEMENT-101.json). QA opt-in: en A→AK→AS usar un único bajo, una única capa de bombo y un desplazamiento con ceros, sin cambiar ganancia ni pesos. Exigir paridad exacta de eventos tonales AS con/sin instrumentación, verificada con Dettato 2.0.1. Distinguir falso evento retirado desde RAW en A (13/1/0→13/0/0) de doble evento del mismo tono ya presente en RAW de AS (13/1/0→13/1/0 sin rotura de identidad). No comparar sólo el total y no deducir reataques o cambios de instrumento por las puntuaciones. **PASS diagnóstico y control de procedencia; BLOCKED como corrección**.
+
+## MAUI-GATE-SPLIT-102 — distinguir pérdida de reasignación
+
+[informe MAUI-GATE-SPLIT-102](MAUI-GATE-SPLIT-102.md) · [manifiesto](MAUI-GATE-SPLIT-102.json). Mantener emparejamiento independiente tradicional y añadir el diagnóstico `onset_anchored_full`: fijar pares por tono/inicio uno a uno y verificar su final sin reasignarlos. Comparar por identidad y por etapa antes de inferir que se recuperó un ataque. En CS cambia la asignación del mismo evento a otra referencia sólo cuando el coste incluye duración; simultáneamente se pierde un segundo evento válido en REPAIR. **PASS para QA**, **BLOCKED para corrección**. No usar posición del comando ni evidencia derivada del PCM pareado como entrada del algoritmo.
