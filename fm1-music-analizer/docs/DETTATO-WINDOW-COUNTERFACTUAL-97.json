@@ -1,0 +1,405 @@
+{
+  "id": "DETTATO-WINDOW-COUNTERFACTUAL-97",
+  "phase": 12,
+  "diagnostic_status": "PASS",
+  "full_translation_control_status": {
+    "tectonic": "FAIL",
+    "neon": "PASS"
+  },
+  "runtime_correction_status": "BLOCKED",
+  "confidence": null,
+  "selection": "BLOCKED_FOR_SELECTION",
+  "plan_sha256": "d5b3cb58d1660281e330e4c768fc6951c0e197c50bcae4325575ff5d2913e216",
+  "private_aggregate_sha256": "07203a4cdf97152ce6a3812d1a6e912e9e160ea7f0cdf43f7744d2513d4acb19",
+  "seconds": [
+    0,
+    2,
+    4,
+    6,
+    8
+  ],
+  "models": "Dettato 2.0.1; PyTorch 2.7.1+cpu; mir_eval 0.8.2",
+  "reference_kind": "original musical commands, not acoustic offset",
+  "tectonic": {
+    "refs": 174,
+    "raw": [
+      [
+        157,
+        50,
+        17
+      ],
+      [
+        148,
+        59,
+        26
+      ]
+    ],
+    "group": [
+      [
+        144,
+        16,
+        30
+      ],
+      [
+        144,
+        16,
+        30
+      ]
+    ],
+    "score_by_clock": {
+      "0": {
+        "on": {
+          "counts": [
+            144,
+            16,
+            30
+          ],
+          "gained": 0,
+          "lost": 0
+        },
+        "full": {
+          "counts": [
+            144,
+            16,
+            30
+          ],
+          "gained": 0,
+          "lost": 0
+        },
+        "tokens": 217,
+        "extra_visited_vs_stock": 0,
+        "learned_pass_veto": 0,
+        "flags_changed": 0,
+        "kept_both_end_change_ge50ms": 0,
+        "veto_changed": 0,
+        "inserted": 0
+      },
+      "2": {
+        "on": {
+          "counts": [
+            143,
+            21,
+            31
+          ],
+          "gained": 2,
+          "lost": 3
+        },
+        "full": {
+          "counts": [
+            143,
+            21,
+            31
+          ],
+          "gained": 2,
+          "lost": 3
+        },
+        "tokens": 217,
+        "extra_visited_vs_stock": 3,
+        "learned_pass_veto": 1,
+        "flags_changed": 14,
+        "kept_both_end_change_ge50ms": 0,
+        "veto_changed": 1,
+        "inserted": 0
+      },
+      "4": {
+        "on": {
+          "counts": [
+            136,
+            25,
+            38
+          ],
+          "gained": 0,
+          "lost": 8
+        },
+        "full": {
+          "counts": [
+            136,
+            25,
+            38
+          ],
+          "gained": 0,
+          "lost": 8
+        },
+        "tokens": 217,
+        "extra_visited_vs_stock": 3,
+        "learned_pass_veto": 0,
+        "flags_changed": 23,
+        "kept_both_end_change_ge50ms": 0,
+        "veto_changed": 0,
+        "inserted": 0
+      },
+      "6": {
+        "on": {
+          "counts": [
+            141,
+            14,
+            33
+          ],
+          "gained": 2,
+          "lost": 5
+        },
+        "full": {
+          "counts": [
+            141,
+            14,
+            33
+          ],
+          "gained": 2,
+          "lost": 5
+        },
+        "tokens": 217,
+        "extra_visited_vs_stock": 3,
+        "learned_pass_veto": 0,
+        "flags_changed": 14,
+        "kept_both_end_change_ge50ms": 0,
+        "veto_changed": 0,
+        "inserted": 1
+      },
+      "8": {
+        "on": {
+          "counts": [
+            144,
+            16,
+            30
+          ],
+          "gained": 0,
+          "lost": 0
+        },
+        "full": {
+          "counts": [
+            144,
+            16,
+            30
+          ],
+          "gained": 0,
+          "lost": 0
+        },
+        "tokens": 217,
+        "extra_visited_vs_stock": 3,
+        "learned_pass_veto": 0,
+        "flags_changed": 0,
+        "kept_both_end_change_ge50ms": 0,
+        "veto_changed": 0,
+        "inserted": 0
+      }
+    },
+    "partitions": [
+      {
+        "b": 8,
+        "n": [
+          20,
+          17
+        ],
+        "score_flip": 4,
+        "on_shift": 0,
+        "end_shift": 0
+      }
+    ],
+    "period_control_s": 0.016000000000000097,
+    "period_posthoc_scope": {
+      "max_delta_s": 1.7763568394002505e-15,
+      "negative_rows": 3,
+      "additional_visited": 3,
+      "unchanged_scored_identities": true,
+      "original_full_output_status": "FAIL"
+    },
+    "acquisition_s": 73.54066799400005,
+    "peak_rss_mib": 1618.1328125,
+    "raw_sha": {
+      "audio": "63d197a8f2e6b09ffc6bcb32dcf0e927447e40ca2dbd613843db5a0d70739bd1",
+      "evidence": "ef07b3a029835930fd980feb97386aaaf9ab7f6e3965e9aa500cbdf0314ac96f",
+      "tokens": "f61859b1a96f2618f00e9e13ef516f3edcd93998100e51dc5a607561c4b76424"
+    }
+  },
+  "neon": {
+    "refs": 30,
+    "raw": [
+      [
+        29,
+        1,
+        1
+      ],
+      [
+        27,
+        3,
+        3
+      ]
+    ],
+    "group": [
+      [
+        27,
+        0,
+        3
+      ],
+      [
+        24,
+        3,
+        6
+      ]
+    ],
+    "score_by_clock": {
+      "0": {
+        "on": {
+          "counts": [
+            27,
+            0,
+            3
+          ],
+          "gained": 0,
+          "lost": 0
+        },
+        "full": {
+          "counts": [
+            24,
+            3,
+            6
+          ],
+          "gained": 0,
+          "lost": 0
+        },
+        "tokens": 35,
+        "extra_visited_vs_stock": 0,
+        "learned_pass_veto": 0,
+        "flags_changed": 0,
+        "kept_both_end_change_ge50ms": 0,
+        "veto_changed": 0,
+        "inserted": 0
+      },
+      "2": {
+        "on": {
+          "counts": [
+            28,
+            0,
+            2
+          ],
+          "gained": 1,
+          "lost": 0
+        },
+        "full": {
+          "counts": [
+            25,
+            3,
+            5
+          ],
+          "gained": 1,
+          "lost": 0
+        },
+        "tokens": 35,
+        "extra_visited_vs_stock": 0,
+        "learned_pass_veto": 0,
+        "flags_changed": 1,
+        "kept_both_end_change_ge50ms": 0,
+        "veto_changed": 0,
+        "inserted": 0
+      },
+      "4": {
+        "on": {
+          "counts": [
+            29,
+            0,
+            1
+          ],
+          "gained": 2,
+          "lost": 0
+        },
+        "full": {
+          "counts": [
+            28,
+            1,
+            2
+          ],
+          "gained": 4,
+          "lost": 0
+        },
+        "tokens": 35,
+        "extra_visited_vs_stock": 0,
+        "learned_pass_veto": 0,
+        "flags_changed": 2,
+        "kept_both_end_change_ge50ms": 2,
+        "veto_changed": 0,
+        "inserted": 0
+      },
+      "6": {
+        "on": {
+          "counts": [
+            28,
+            0,
+            2
+          ],
+          "gained": 1,
+          "lost": 0
+        },
+        "full": {
+          "counts": [
+            26,
+            2,
+            4
+          ],
+          "gained": 2,
+          "lost": 0
+        },
+        "tokens": 35,
+        "extra_visited_vs_stock": 0,
+        "learned_pass_veto": 0,
+        "flags_changed": 1,
+        "kept_both_end_change_ge50ms": 2,
+        "veto_changed": 0,
+        "inserted": 0
+      },
+      "8": {
+        "on": {
+          "counts": [
+            27,
+            0,
+            3
+          ],
+          "gained": 0,
+          "lost": 0
+        },
+        "full": {
+          "counts": [
+            24,
+            3,
+            6
+          ],
+          "gained": 0,
+          "lost": 0
+        },
+        "tokens": 35,
+        "extra_visited_vs_stock": 0,
+        "learned_pass_veto": 0,
+        "flags_changed": 0,
+        "kept_both_end_change_ge50ms": 0,
+        "veto_changed": 0,
+        "inserted": 0
+      }
+    },
+    "partitions": [
+      {
+        "b": 8,
+        "n": [
+          4,
+          3
+        ],
+        "score_flip": 0,
+        "on_shift": 0,
+        "end_shift": 0
+      }
+    ],
+    "period_control_s": 1.7763568394002505e-15,
+    "period_posthoc_scope": {
+      "max_delta_s": 1.7763568394002505e-15,
+      "negative_rows": 0,
+      "additional_visited": 0,
+      "unchanged_scored_identities": true,
+      "original_full_output_status": "PASS"
+    },
+    "acquisition_s": 77.25169591100007,
+    "peak_rss_mib": 1627.93359375,
+    "raw_sha": {
+      "audio": "0b95254353f4000d1c598d281a7b4c9ce73c440bbc8aa399cdfa845c44213ef8",
+      "evidence": "0f69f5d8ff5ba69274795175ce66a8ebcc9d5fd009f1dbf0ff5f6ff9825a1c98",
+      "tokens": "7861d042a3999c6a3095eec8bb25d97b3ef8648fd6e98e11b8943f02cdf30302"
+    }
+  }
+}
