@@ -3,7 +3,7 @@
 Usage: python pipeline.py input.wav --model model.onnx --sha256 HASH --out result.zip
 The output ZIP is published only after all stages succeed; never overwrites.
 """
-import argparse, csv, hashlib, io, json, math, os, tempfile, time, wave, zipfile
+import argparse, csv, hashlib, io, json, math, os, struct, tempfile, time, wave, zipfile
 from pathlib import Path
 from adapters import BasicPitchONNX, Dettato
 from hybrid import Event, consensus, evaluate, load_json
@@ -17,17 +17,40 @@ def digest(path):
     return h.hexdigest()
 
 def check_wav(path):
-    with wave.open(str(path),'rb') as w:
-        if w.getnchannels() not in (1,2) or w.getsampwidth() not in (1,2,3,4) or w.getframerate() <= 0 or w.getnframes() == 0:
-            raise ValueError('unsupported or empty PCM WAV')
-        remaining = w.getnframes()
-        frame_bytes = w.getnchannels()*w.getsampwidth()
-        while remaining:
-            count = min(65536, remaining)
-            if len(w.readframes(count)) != count * frame_bytes:
-                raise ValueError('truncated WAV')
-            remaining -= count
-        return {'channels':w.getnchannels(),'sample_rate':w.getframerate(),'frames':w.getnframes()}
+    try:
+        with wave.open(str(path),'rb') as w:
+            if w.getnchannels() not in (1,2) or w.getsampwidth() not in (1,2,3,4) or w.getframerate() <= 0 or w.getnframes() == 0:
+                raise ValueError('unsupported or empty PCM WAV')
+            remaining = w.getnframes()
+            frame_bytes = w.getnchannels()*w.getsampwidth()
+            while remaining:
+                count = min(65536, remaining)
+                if len(w.readframes(count)) != count * frame_bytes:
+                    raise ValueError('truncated WAV')
+                remaining -= count
+            return {'channels':w.getnchannels(),'sample_rate':w.getframerate(),'frames':w.getnframes()}
+    except wave.Error as exc:
+        # Float WAV is used by Dot's native renderer; do not normalize or clip it.
+        import soundfile as sf
+        import numpy as np
+        with open(path,'rb') as raw:
+            riff=raw.read(12)
+            if len(riff)!=12 or riff[:4]!=b'RIFF' or riff[8:]!=b'WAVE':raise exc
+            if struct.unpack('<I',riff[4:8])[0]+8>os.fstat(raw.fileno()).st_size:
+                raise ValueError('truncated WAV container')
+        try:
+            with sf.SoundFile(str(path)) as f:
+                if f.format not in ('WAV','WAVEX') or f.subtype not in ('FLOAT','DOUBLE') or f.channels not in (1,2) or f.samplerate<=0 or f.frames<=0:
+                    raise exc
+                metadata={'channels':f.channels,'sample_rate':f.samplerate,'frames':f.frames}
+                remaining=f.frames
+                while remaining:
+                    count=min(65536,remaining);block=f.read(count,dtype='float64',always_2d=True)
+                    if len(block)!=count or not np.isfinite(block).all():raise ValueError('truncated or nonfinite float WAV')
+                    remaining-=count
+                return metadata
+        except (RuntimeError, OSError):
+            raise exc
 
 def filter_audio_support(raw_events, frames, sample_rate):
     """Keep raw invalid observations for diagnosis; never repair or clip them."""

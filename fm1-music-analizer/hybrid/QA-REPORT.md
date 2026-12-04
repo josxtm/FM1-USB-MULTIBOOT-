@@ -127,3 +127,9 @@ CSV classifier follow-up: expected header is mandatory; a successful process wit
 ### 2026-12-04 UTC — Neon replay kit preparation
 
 PASS: extracted Dot's three exact public driver/lock blocks and checked all published hashes; verified Vibez revision and demo/source lock before writing the new runner. Tampered driver test rejects altered bytes. 61 lightweight tests PASS. Rust/Cargo 1.94.0 set up under isolated `/tmp` paths. Compilation, 6 PCM outputs and comparisons remain SKIPPED pending dependency fetch and build; no new accuracy metrics asserted. GPL-3.0-or-later source remains in local temporary storage; no audio, source project or model weights committed.
+
+### 2026-12-04 UTC — Neon PCM reproduction and float WAV input
+
+PASS: two independent executions of the transferred runner built offline with Rust/Cargo 1.94.0 reproduced all six documented Neon PCM SHA-256 values exactly (9,398,706 stereo frames per execution). All four project-derived reference lists also match Dot's hashes: bass 84, chords 24, lead 15, and drums 216 commands, the latter silent because no kit is assigned. No transcription score is asserted by this render check.
+
+PASS: `check_wav` admits finite IEEE float WAV without clipping or normalizing, retains frame-count/sample-rate support, and rejects truncated containers and nonfinite samples. Synthetic float test preserves >1.0 samples exactly and uses the 149754/44100 boundary from VIBED-WAV-EDGE-104. 62 lightweight tests PASS. Float WAV uses `soundfile`/NumPy; non-float PCM path is unchanged.

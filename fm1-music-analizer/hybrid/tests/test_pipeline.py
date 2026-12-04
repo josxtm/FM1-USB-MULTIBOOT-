@@ -4,6 +4,18 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from pipeline import check_wav, digest
 
 class PipelineInputTests(unittest.TestCase):
+    def test_float_wav_preserves_samples_and_physical_duration(self):
+        import numpy as np, soundfile as sf
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)/'float.wav';a=np.zeros((149754,2),dtype=np.float32);a[1]=[1.2,-1.1]
+            sf.write(str(p),a,44100,format='WAV',subtype='FLOAT')
+            before=digest(p);info=check_wav(p)
+            self.assertEqual(info,{'channels':2,'sample_rate':44100,'frames':149754})
+            self.assertEqual(digest(p),before);np.testing.assert_array_equal(sf.read(str(p),dtype='float32')[0],a)
+            p.write_bytes(p.read_bytes()[:-10])
+            with self.assertRaises(ValueError):check_wav(p)
+            a[1,0]=np.nan;sf.write(str(p),a,44100,format='WAV',subtype='FLOAT')
+            with self.assertRaises(ValueError):check_wav(p)
     def test_valid_and_invalid_wav(self):
         with tempfile.TemporaryDirectory() as d:
             p=Path(d)/'audio.wav'

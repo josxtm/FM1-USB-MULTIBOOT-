@@ -485,5 +485,15 @@
     "source": "Dot independent result, not reproduced locally",
     "recovered_attacks": 8,
     "previously_correct_attacks_lost": 4
+  },
+  "neon_replay_pcm": {
+    "date_utc": "2026-12-04",
+    "status": "PASS_SOURCE_RENDER_REPRODUCTION",
+    "source_revision": "1d2c708ffedfbe03256e1cc9003c57be417cdfcd",
+    "renders": 2,
+    "output_hashes_per_render": 6,
+    "stereo_frames_per_render": 9398706,
+    "original_tonal_command_references": 123,
+    "transcription_scores": "NOT_YET_MEASURED"
   }
 }

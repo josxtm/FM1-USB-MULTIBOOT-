@@ -71,3 +71,5 @@
 ### 2026-12-04 UTC — interrupted-turn recovery
 
 - Synchronize Dot's replay contracts and prepare a hash-verified local Neon Skyline runner from the transferred source and lock blocks.
+
+- Validate finite IEEE float WAV inputs without clipping; reproduce all six frozen Neon source renders twice with the transferred offline controller.
