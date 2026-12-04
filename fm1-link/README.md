@@ -1,5 +1,5 @@
 # FM1 LINK !!
-Unreleased — revisión 10: preparación AP Wi-Fi y perfil SHRUB 1.63.
+Unreleased — revisión 11: firewall del AP y plantilla web.
 
 Router MIDI autónomo para Raspberry Pi Zero W original (ARMv6, 512 MB), dos M-VAVE FM-1 y Arturia MiniLab 3. No modifica firmware, bootloader ni hardware. Audio independiente del MIDI.
 
@@ -167,3 +167,10 @@ Conectar tablet al SSID usando la clave del archivo privado; abrir http://10.42.
 Fuentes: https://www.raspberrypi.com/documentation/computers/configuration.html ; https://networkmanager.dev/docs/api/latest/nm-settings-keyfile.html ; https://networkmanager.dev/docs/api/latest/settings-ipv4.html ; https://networkmanager.dev/docs/api/latest/settings-802-11-wireless.html
 ### Evidencia
 CI #64 PASS 115/115 + navegador 1280x800 y 390x844 + ensayo recuperación USB (simulado), run 47231504463, jobs 144699500460 y 144699500982, checkout 7f06ef910de62a995110e0962ad83e50d58daf79. CI #67 fixtures PASS 119/119 (4 nuevas), run 47233110764, job 144705083646, checkout 548c3ef6d13d3a18e655c28607f4e1b68dcc82cc. Pruebas de generación/configuración/permisos y perfil SHRUB; no carga real de NetworkManager, ni AP, ni Zero W físico. Browser pendiente de consulta en este checkout. Siguiente: validar AP y firewall en sistema compatible, preparar paquete y pruebas físicas sin activar arranque automático prematuramente.
+
+## Revisión 11 — aislamiento del AP (plantilla experimental)
+SAMPLA queda como EXTRA aplazado por decisión del propietario: PR #123 cerrada sin fusionar, issue #122 cerrado como no planificado; PR #124 solo archivo documental. No cambia el alcance de LINK.
+- network/fm1-link.nft: tabla propia inet fm1_link_guard para wlan0 dedicado a FM1-LINK, DHCPv4 y HTTP 8080 local; bloquea otro tráfico IP entrante/saliente por wlan0 y forwarding desde/hacia wlan0, incluidos otros uplinks. No modifica tablas de terceros ni ejecuta flush ruleset. No garantiza aislamiento L2 entre clientes, no sustituye TLS ni otras políticas de seguridad. No usar wlan0 para gestión SSH mientras esté aplicada.
+- Antes de activar el AP, desde consola local de una SD dedicada: comprobar que no exista la tabla inet fm1_link_guard, revisar reglas existentes y ejecutar sudo nft -c -f network/fm1-link.nft. Solo si correcto y wlan0 reservado, sudo nft -f network/fm1-link.nft. Verificar sudo nft list table inet fm1_link_guard. Activar AP según revisión 10. Tras ensayo, desactivar primero AP y retirar solo la tabla propia con sudo nft delete table inet fm1_link_guard. No habilitar persistencia ni modificar firewall global todavía. Si otro servicio elimina reglas, detener AP; no se ha implementado vigilancia de integridad. La política DHCP/HTTP puede verse bloqueada por otras cadenas del sistema.
+- systemd/fm1-link-web.service: plantilla de usuario, requiere recovery, bind explícito a IP AP, sin Install ni restart automático. Instalar y arrancar manualmente únicamente tras verificar AP, firewall, token privado y servicio recovery. No iniciar automáticamente reproducción. No es aún arranque autónomo definitivo.
+- CI añade pruebas estructurales y job de carga nftables dentro de namespace desechable; comprobar resultados antes de considerar validada la sintaxis/instalación. Pendiente tráfico real DHCP, HTTP, bloqueo de forwarding, WLAN, systemd y ARMv6; no hay imagen SD final. Fuente: https://manpages.debian.org/testing/nftables/nft.8.en.html .
