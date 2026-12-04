@@ -1,0 +1,108 @@
+{
+  "schema": 2,
+  "version": "1.0.0",
+  "date": "2026-12-04",
+  "quality": "research",
+  "limitations": "Manual oficial V1.63 consultado. El vídeo de SHIKANANE fue aportado por el usuario como captura y enlace; reproducción completa no disponible. No se certifica conexión física, audio, latencia, ni compatibilidad de las APK. No se copia firmware o manual propietario.",
+  "tutorials": {
+    "SHRUB 1.63 — sincronización y conexiones MIDI": {
+      "ver": "1.63",
+      "typ": "Documentación primaria; sin ensayo físico propio",
+      "src": "https://shrub.audio/guide/",
+      "goal": "Comprender la elección de transporte MIDI para dos FM-1.",
+      "steps": [
+        "Revisar el modo DEVICE o HOST en GLOBAL/PORTS. HOST requiere un periférico autoalimentado o hub alimentado.",
+        "Configurar un único maestro y canales independientes de recepción y envío; verificar reloj, notas y transporte.",
+        "La conexión Bluetooth LEAD selecciona otra unidad compatible; SYNC limita el tráfico y ALL añade mensajes musicales."
+      ],
+      "warning": "No conectar dos hosts ni presumir alimentación del puerto; audio y MIDI son rutas distintas. La conexión concreta requiere ensayo.",
+      "module": "firmware.tutorials",
+      "targets": [
+        "practice"
+      ],
+      "verification_status": "confirmed",
+      "evidence": [
+        {
+          "kind": "documentation",
+          "reference": "https://shrub.audio/guide/",
+          "detail": "Guía oficial V1.63, GLOBAL/PORTS, MIDI and USB y Appendix C; consultada 2026-12-04."
+        }
+      ],
+      "integration_status": {
+        "practice": "pending"
+      }
+    },
+    "SHRUB 1.63 — capacidades USB y compatibilidad de pantalla": {
+      "ver": "1.63",
+      "typ": "Documentación primaria; sin ensayo físico propio",
+      "src": "https://shrub.audio/guide/",
+      "goal": "Evaluar modos USB y dependencia de la visualización.",
+      "steps": [
+        "DEVICE es el modo de inicio y permite editor USB; HOST está documentado para controladores MIDI class-compliant.",
+        "El manual describe MIDI bidireccional, sincronización y compatibilidad USB con FM-1 Big Screen; investigar su protocolo y coexistencia.",
+        "El mapa CC de fábrica puede personalizarse; CC 64, 120/123 y 121 se documentan para sostenido, pánico y reset."
+      ],
+      "warning": "No asumir compatibilidad de FM1 SCREEN ni coexistencia de HOST con el editor. ANALIZER debe validar cada transporte y firmware.",
+      "module": "transport.usb",
+      "targets": [
+        "analyzer"
+      ],
+      "verification_status": "confirmed",
+      "evidence": [
+        {
+          "kind": "documentation",
+          "reference": "https://shrub.audio/guide/",
+          "detail": "Guía oficial V1.63, GLOBAL/PORTS, MIDI and USB y Appendix C; consultada 2026-12-04."
+        }
+      ],
+      "integration_status": {
+        "analyzer": "pending"
+      }
+    }
+  },
+  "catalogue": [],
+  "extra_leads": [
+    {
+      "name": "SHRUB 1.63 — guía oficial y firmware",
+      "url": "https://shrub.audio/guide/",
+      "status": "Manual primario inspeccionado; licencia no abierta, firmware gratuito según autor.",
+      "module": "documentation.leads",
+      "targets": [
+        "practice"
+      ],
+      "verification_status": "confirmed",
+      "evidence": [
+        {
+          "kind": "documentation",
+          "reference": "https://shrub.audio/guide/",
+          "detail": "Guía oficial V1.63, GLOBAL/PORTS, MIDI and USB y Appendix C; consultada 2026-12-04."
+        }
+      ],
+      "integration_status": {
+        "practice": "pending"
+      }
+    },
+    {
+      "name": "SHIKANANE — demostración USB host SHRUB",
+      "url": "https://youtu.be/WcG9iUkLq30",
+      "status": "Título y captura aportados por usuario; vídeo íntegro no inspeccionado, topología y versión exacta pendientes.",
+      "module": "documentation.leads",
+      "targets": [
+        "practice",
+        "analyzer"
+      ],
+      "verification_status": "pending",
+      "evidence": [
+        {
+          "kind": "video",
+          "reference": "https://youtu.be/WcG9iUkLq30",
+          "detail": "Fuente señalada; solo captura disponible."
+        }
+      ],
+      "integration_status": {
+        "practice": "pending",
+        "analyzer": "pending"
+      }
+    }
+  ]
+}
