@@ -1885,3 +1885,7 @@ Cotejo independiente sin tocar el maestro ni la rama de Codex. FMP2/FVS1: 448.00
 ### Corte 101: colocación del bombo en Mauiwowi
 
 [informe MAUI-KICK-PLACEMENT-101](MAUI-KICK-PLACEMENT-101.md) · [manifiesto](MAUI-KICK-PLACEMENT-101.json). Segunda cadena para el contraste causal de bajo/bombo. Al mover sólo la percusión +65,01 ms, Dettato mantuvo las 13 identidades completas, pero apareció un FP de división desde RAW; el reparador sí eliminó otro FP en el control seco. Basic Pitch pasó de diez a seis ataques correctos con el desplazamiento, pese a reducirse la energía coincidente con el arranque en la ventana medida. No se extendió este resultado al producto ni a la mezcla original del proyecto. **PASS diagnóstico; sin corrector aprobado**.
+
+### Corte 102: reataque real frente a división falsa
+
+[informe MAUI-GATE-SPLIT-102](MAUI-GATE-SPLIT-102.md) · [manifiesto](MAUI-GATE-SPLIT-102.json). Un cambio de una compuerta a dos altera el audio, pero el reataque objetivo no llega a RAW; en la secuencia de control con bombo existe otro reataque en RAW que REPAIR descarta. El total de notas completas lo enmascara por reasignación. Se mantienen los emparejamientos congelados y se añade diagnóstico con identidades ancladas por inicio. Las medidas locales de RMS y armónicos se solapan entre compuerta única y partida; no hay regla aprobada.
