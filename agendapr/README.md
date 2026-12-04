@@ -19,7 +19,7 @@ Origen documental verificado: [Agenda / Dashboard](https://github.com/josxtm/FM1
 Contenedor Android WebView con los recursos originales versionados y verificados, sin nuevo motor gráfico. Propuesta de paquete independiente com.josxtm.agendapr, versión inicial 0.1.0-alpha. No depende del APK de VisorPR. Revisar origen de recursos, CORS, almacenamiento local, navegación y política de autenticación antes de cerrar arquitectura. No copiar cookies, credenciales ni secretos del Site. Si el exportado solo funciona en el entorno de Sites, documentar la dependencia y resolverla antes de empaquetar.
 
 ## Estado
-FASE 0 — bloqueada por falta de exportación del código fuente original. No hay APK, CI de producto ni certificación visual. Ver STATUS.md.
+Original v24 recibido del propietario y verificado a nivel de integridad. Prueba Chromium con fixtures superada; proyecto privado Android preparado con assets idénticos. Compilación y paridad respecto al Site vigente pendientes. No hay APK ni CI de producto. Ver STATUS.md.
 
 ## Recepción de fuente privada
 Ver [SOURCE-RECOVERY.md](SOURCE-RECOVERY.md). Inventario local no ejecutable, con comprobación SHA-256 y de miembros del ZIP. Las pruebas sintéticas no certifican el origen ni el aspecto del Site.
