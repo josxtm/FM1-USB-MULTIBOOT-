@@ -159,3 +159,10 @@ El trazador de `2f09249` conserva la salida stock en las cuatro ventanas reales 
 ## 19. Fase 9: límites de puerta MIDI en el 808
 
 **NULLSAMPLE-808-GATE-01 · PASS diagnóstico; corrección BLOCKED.** [Evaluación y métricas](external-intelligence-v1.0.md#fase-9-puerta-midi-y-final-acústico-en-un-808-externo). Cuatro cortes de síntesis externa con MIDI fuente. En bajo aislado, 0 aciertos de nota completa en 40 referencias para Basic Pitch y v2.77. En las mezclas, F1 de nota completa MIDI 6,61 % y 2,09 %, respectivamente. El sintetizador mantiene release después de la puerta, y 39/40 notas de bajo tocaban la siguiente; no se encontró ningún final acústico aislable con los huecos exigidos. Conservar puerta y final como datos distintos. **NARROWBAND-808-WITNESS-01:** 16 de 36 centros concordaron con altura nominal, 20 abstenciones; prueba sobre los mismos cortes, no es un corrector validado ni autoriza procesar mezclas. No cambiar la reserva ni parametrizar consenso a partir de este banco sintético.
+
+
+## 20. Fase 9: dos productores adicionales, sin etiqueta fantasma
+
+**HUMAN-STEMS-64 · PASS diagnóstico; calibración BLOCKED.** [Fuentes, resultados y hashes](external-intelligence-v1.0.md#fase-9-cribado-acústico-de-pistas-publicadas-por-dos-productores). En seis cortes fijos de Coco Jammin y Software-Entwicklungskit, Basic Pitch ONNX conservó 16/17 puntos de altura en bajo aislado y en las sumas bajo/percusión; el proponente no movió notas. Se corroboraron 121 puntos de silencio de la pista de bajo, 120 en cortes enteros sin bajo. No son un banco de negativos difíciles. Cero eventos delimitados para medir ataques o finales. El test de banda estrecha del 808 emitió 30 candidatos nuevos sin solaparse con las alturas corroboradas: no se validan ni se habilitan como propuesta nueva. Sin confianza calculada.
+
+**GHOSTS-MIDI-INTAKE-01 · BLOCKED.** Los MIDI de los temas 4 y 9 de *Ghosts I* aportan rejilla de tempo y pulsos uniformes de marcación, no notas de instrumento. Una extensión `.mid` y mensajes `note_on` no garantizan una referencia musical. No puntuar esos pulsos como C4 de la interpretación.
