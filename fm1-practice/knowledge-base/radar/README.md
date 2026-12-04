@@ -34,3 +34,7 @@ La página HTML Radar conservada en este directorio es material auxiliar histór
 - [Lote 002 — SLOOP, SHRUB y SAMPLA](YOUTUBE-TECHNICAL-EXTRACTION-002-2026-12-04.md).
 - [Lote 003 — ProClipper y cola pendiente](YOUTUBE-TECHNICAL-EXTRACTION-003-2026-12-04.md).
 - [Auditoría documental y directiva lingüística](YOUTUBE-DOCUMENTATION-AUDIT-2026-12-04.md): 102 IDs, 28 revisados (21 técnicos, 5 parciales, 2 sin subtítulos), 74 pendientes. Las correcciones de la auditoría prevalecen sobre interpretaciones de los lotes históricos; material de investigación pendiente de contraste y promoción conforme al contrato.
+
+### Directiva obligatoria de idioma
+
+Español para toda información documental, incluidas fichas, títulos traducidos, informes, apuntes, procedimientos y advertencias. Inglés únicamente si no es viable una traducción fiable al español, indicando el motivo. Otros idiomas solo pueden constituir fuentes originales de investigación, no contenido final distribuido a los módulos. Seleccionar explícitamente español o inglés en los transcriptores; verificar el resultado real y registrar bloqueos cuando no se pueda traducir. Aplicar también a material ya existente cuando se revise. Mantener nombres técnicos y controles originales con su significado en español. Véase la [directiva y auditoría](YOUTUBE-DOCUMENTATION-AUDIT-2026-12-04.md).
