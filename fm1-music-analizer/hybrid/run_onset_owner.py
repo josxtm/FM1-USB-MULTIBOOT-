@@ -49,6 +49,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('wav'); p.add_argument('--model', required=True)
     p.add_argument('--sha256', required=True); p.add_argument('--out', required=True)
+    p.add_argument('--include-ledgers', action='store_true', help='include all per-cell writes; potentially very large and sensitive')
     args = p.parse_args()
     import librosa
     audio, rate = librosa.load(args.wav, sr=16000, mono=True)
@@ -59,7 +60,11 @@ def main():
               'model_sha256': trace['model_sha256'], 'decoder_source_sha256': trace['source_sha256'],
               'audio_verifier': 'librosa.load(sr=16000,mono=True)', 'stock': stock,
               'proposed': proposed, 'candidates': candidates, 'decisions': decisions,
-              'end_diagnostics': trace_endings(trace)}
+              'end_diagnostics': trace_endings(trace), 'candidate_diagnostics': trace['candidates'],
+              'melodia_attempts': trace['melodia_attempts']}
+    if args.include_ledgers:
+        result['attack_writes'] = trace['attack_writes']
+        result['melodia_writes'] = trace['melodia_writes']
     target = Path(args.out)
     if target.exists(): raise FileExistsError(target)
     fd, temp = tempfile.mkstemp(prefix='.fm1-owner-', dir=target.parent)
