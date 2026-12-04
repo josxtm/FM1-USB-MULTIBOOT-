@@ -2,6 +2,10 @@
 
 Registro acumulativo de fuentes públicas candidatas para MWAVE-FM1. Cada nueva revisión debe comprobar la identidad por ID de YouTube (cuando exista), o título normalizado + canal; conservar las referencias originales y corregir metadatos cuando haya evidencia. No confundir un enlace de búsqueda, una publicación comunitaria o una fecha de release con un vídeo verificado.
 
+## Directiva permanente de incorporación — 2026-12-04
+
+Orden del usuario: todo vídeo nuevo interesante para MWAVE-FM1 se incorpora al inventario central en la misma operación de búsqueda, sin solicitar autorización adicional por cada registro. Aplica a búsquedas manuales, hallazgos aportados por el usuario, YouTube FM1 Radar y Knowledge Radar. Recuperar primero la versión más reciente (incluida PR documental abierta), deduplicar por ID de YouTube y conservar metadatos, fuente, fecha real o estimada, prioridad, firmware, módulos y estado de evidencia. Registrar también candidatos no verificables en sección separada, sin contarlos como confirmados. Actualizar el registro existente mediante PR documental, conservar histórico, verificar lectura posterior y declarar bloqueo si no se puede persistir. No dar por guardado un hallazgo sin evidencia de escritura. No modificar productos, permisos, frecuencias ni activar nodos pausados.
+
 ## 2026-12-04 — búsqueda retrospectiva 2026-11-04 a 2026-12-04
 
 Origen: resultados de la sesión de búsqueda solicitada por el usuario el 04-12-2026. Windsor.ai solo permite analítica de canales propios; TubeAlfred devolvió HTTP 402, sin créditos. La sesión informó resultados de búsqueda web, cobertura parcial. Este registro conserva esos resultados como **candidatos pendientes**, no como una validación independiente de su existencia, fechas, títulos, duración, BPM o prestaciones. No se ha reproducido ningún vídeo en esta operación de archivo. Fecha de referencia comunitaria distinta de fecha de subida.
@@ -206,3 +210,23 @@ Conservar para revisar relevancia, sin afirmar que sean sobre FM-1.
 - PASS: 101 IDs únicos en la tabla canónica; conciliación de 16 alias históricos, 1 referencia agrupada pendiente de contraste y candidatos no contabilizados por separado.
 - SKIPPED: validación exacta de fechas, contenido audiovisual, Shorts/directos, deduplicación frente a todos los lotes y pruebas de hardware.
 - Pendiente: CI de la PR, fusión y revisión por Knowledge. No se modifican lotes previos, nodos ni automatizaciones.
+
+
+## 2026-12-04 — ampliación y verificación de hallazgos
+
+Comprobación de metadatos web el 04-12-2026; no se ha visionado contenido audiovisual. Los recuentos anteriores se conservan como instantáneas históricas.
+
+| ID YouTube | Fecha publicada | Canal | Título y enlace | Duración | Prioridad | Tipo | Destino | Evidencia |
+|---|---|---|---|---|---|---|---|---|
+| lPpjyQBmuis | 2026-11-13 | Tom Buck | [This Super Cheap Synth Is Unreal](https://www.youtube.com/watch?v=lPpjyQBmuis) | 1:42 | P1 | Demostración SLOOP | PRACTICE | Metadatos de YouTube y descripción: grabador de cuatro pistas; [duración y fecha contrastadas](https://vidiq.com/youtube-stats/channel/%40tombuck/videos/). |
+
+### Pendientes de contraste (no contar como vídeos confirmados)
+
+| Referencia | Fuente | Estado | Destino propuesto |
+|---|---|---|---|
+| FM-1 Granular & Chill — Tonitor (oddsong; fecha referida 2026-11-04) | [ID zroKy-VBQGw](https://www.youtube.com/watch?v=zroKy-VBQGw) | Enlace aportado por informe anterior; no accesible en comprobación web. Título, canal, fecha y contenido pendientes. | PRACTICE, LINK |
+| FM Synthesis Deep Dive — Parte 6 | Informe anterior sin enlace directo | ID, fecha y relevancia pendientes | PRACTICE |
+| FM1-Dock 1.0 — 30 sintetizadores y 8 efectos | Informe anterior sin enlace directo | ID, fecha y prestaciones pendientes | PRACTICE |
+| FM1-Dock 0.8 — 15 sintetizadores | Informe anterior sin enlace directo | ID, fecha y prestaciones pendientes | PRACTICE |
+
+Balance incremental: un ID nuevo contrastado respecto a la tabla histórica declarada de 101 (102 registrados por ID en conjunto, con niveles de evidencia distintos), un ID candidato adicional no confirmado y tres pistas sin ID. No se acredita deduplicación completa frente a todos los lotes CONTRACT v2.
