@@ -1394,4 +1394,18 @@ Se reconstruyó, solo para el diagnóstico, el **último escritor de cada celda*
 | Primer propietario observado usado como aproximación | 3 | 414 | 228 | 0 |
 | Último escritor por celda y mayoría, empates abstienen | 5 | 416 | 229 | 0 |
 
-La última fila coincidió con el verificador experimental de Dot sin cambiar parámetros, cantidad de notas, alturas ni finales. Ensayo ONNX offline de laboratorio, no integración de la traza en el pipeline. Mismo MIDI publicado, productor de render compartido y exposición al entrenamiento desconocida. No se repitió el control de hardware ni se aprobó consenso. Resultado idéntico al repetir las inferencias: `ad9a57f1e703b36cfc4c03559589d0b3eb674c303e746de62cbeb2380c415976`. Vector independiente de celdas: `d403e2ab33662b0d3576ba15fd11057c4aabc2c578481974eebc9ab465719fcb`. 
+La última fila coincidió con el verificador experimental de Dot sin cambiar parámetros, cantidad de notas, alturas ni finales. Ensayo ONNX offline de laboratorio, no integración de la traza en el pipeline. Mismo MIDI publicado, productor de render compartido y exposición al entrenamiento desconocida. No se repitió el control de hardware ni se aprobó consenso. Resultado idéntico al repetir las inferencias: `ad9a57f1e703b36cfc4c03559589d0b3eb674c303e746de62cbeb2380c415976`. Vector independiente de celdas: `d403e2ab33662b0d3576ba15fd11057c4aabc2c578481974eebc9ab465719fcb`.
+
+
+### Fase 9: por qué aún no se corrigen finales ni se activa la confianza
+
+El [contrato transferible](SCIENTIFIC-TRANSFER-CONTRACTS.md) incorpora un vector que separa Melodia de las máscaras de ataques y cuatro vectores PCM sintéticos de FMP2. La comprobación de alturas se extendió al [bajo disco house de MINOEVE](https://huggingface.co/datasets/MINOEVE/human-mixing-decisions-disco-house-bass), fuente legítima CC BY-NC 4.0, fuera del productor habitual: 30 alturas locales corroboradas de 58 ventanas, preservadas por ONNX. No hay MIDI ni anotación de ataque/final; el cambio propuesto en un inicio no cuenta como acierto o falso. No se asignó instrumento real, probabilidad o tiempo de Note Off.
+
+**ACOUSTIC-END-TWO-SCALE: FAIL en reserva.** Se ensayó la coincidencia entre dos ventanas de análisis y varios armónicos no compartidos, sin modificar tiempos de los motores. Referencia separada: último bloque RMS de 10 ms de la voz aislada sobre el 1 % del pico, no el Note Off. Contra ese final, con altura/inicio válidos y tolerancia fija de final ±50 ms:
+
+| Banco | Directo (TP/FP/FN) | Dos escalas (TP/FP/FN) |
+| --- | ---: | ---: |
+| 80 notas sintéticas | 32/14/48 | 24/1/56 |
+| 60 notas de mezcla GM de voz separada | 23/15/37 | 11/18/49 |
+
+En síntesis la nueva regla elimina marcas incorrectas pero también ocho aciertos; en GM pierde doce aciertos y agrega tres marcas no emparejadas. No se aprueba. Registro repetido `eb3dd7339d21e61db42271cd21cc7c89413651f8592cc8d88f7852bd527c5503`. En una comprobación separada con cuatro notas FM y tres condiciones (seca, ecos temporizados, reverberación experimental), el Note Off quedó en 576 ms para las doce entradas. El final audible operativo varió de 1,39 a 1,61 s; el eco modificó el final respecto a la versión seca entre −40 y +170 ms, según la voz. Ambos observadores se abstuvieron en los doce, incluso con onset y Note Off programados disponibles. No traducir esos resultados en un ajuste global de finales. Resultado repetido `4aa5c822c9bb9a3c1dd0ec58c9b286f093788d8ae688e9962e96debddd398b08`.
