@@ -339,3 +339,7 @@ Controles propios a 16 kHz, 2 s: `g(p,a,b)=(0,13*sin(2*pi*f*t)+0,06*sin(4*pi*f*t
 ### Diagnóstico — DETTATO-REPAIR-CAUSAL-96
 
 [Contrato del observador, cautelas y protocolo](DETTATO-REPAIR-CAUSAL-96.md) · [vector exacto y resultados esperados](DETTATO-REPAIR-CAUSAL-96-VECTORS.json). Copiar candidatos antes del veto de ventana, score operativo después del veto, ordenar por la permutación exacta de tokens y conservar insertado/retenido/paso directo como clases distintas. Registrar el factor de afinación y la identidad de agrupación sin inducir cambios en exportación. **PASS** para observar; **BLOCKED** para políticas de decisión y confianza.
+
+### Diagnóstico — `DETTATO-WINDOW-COUNTERFACTUAL-97`
+
+[Protocolo, límites y resultados esperados](DETTATO-WINDOW-COUNTERFACTUAL-97.md). Congelar RAW y sus 769 valores por token. Verificar identidad de REPAIR a Δ=0; observar por separado pertenencia a ventana, score antes/después del veto, paso directo y salida. En la ablación de cohorte usar el mismo reloj y evidencias en ambas ramas. El control de +8 s **no** exige invariancia de tokens negativos fuera del soporte original; registrar la discrepancia, sin aceptar una modificación musical. **PASS para QA; BLOCKED para selección.**
