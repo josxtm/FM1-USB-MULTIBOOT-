@@ -132,3 +132,10 @@ Cuatro pares de octava candidatos quedan **sin referencia acústica doble certif
 
 
 **Cierre de este corte de calibración:** transferir desde el banco sintético una estimación Dettato de 98,25 % a mezclas reales fue **FAIL**: observado 30,51 % en Maldito y 24,21 % en Good Times dentro de esa clase; ninguna confianza publicable. También se verificó la identidad de las 228 notas completas ya acertadas de BP-ONSET-OWNER: ninguna pérdida, una nota completa adicional en el ensayo; SHA `a8a39d1e97c6564d7e972a715c8808528bb78db8f63be1d17fb5558f39782555`. Esto no sustituye la evaluación de la traza en ONNX ni justifica activar consenso.
+
+
+## 16. BP-ONSET-OWNER en ONNX: evidencia de propietario verificada, no activación
+
+El trazador de `2f09249` conserva la salida stock en las cuatro ventanas reales comprobadas; **no usar su primer propietario observado como sustituto del último escritor por celda y mayoría**. El [ensayo ONNX independiente](external-intelligence-v1.0.md#bp-onset-owner-traza-onnx-contrastada-con-audio-real) verificó el proponente existente de Codex con ambas entradas de procedencia: la primera dio +1 acierto de ataque; la segunda +3 ataques y +1 nota completa MIDI, sin perder identidades previas. La versión con la procedencia correcta fue igual a la regla congelada de Dot. Pendiente implementación en la rama de Codex y reserva de otro productor con ataques verificados; todo fuera del pipeline por defecto. No convertir la traza o la decisión de fase en una probabilidad de consenso.
+
+**Vector mínimo de escrituras, reproducible en el decodificador Python 0.4.0:** matrices 120×88 cero; energía de p48 en [33,88), p47 en [45,82), p49 en [60,92), todas 0,90; un pico 0,99 en el primer frame de cada tramo. Sin Melodia para este vector. Celdas p48 en frames 52/62/70/83: propietario primero = 47/49/49/49; propietario último = 47/47/47/49. Conservar IDs de evento, columnas y orden; la mayoría se calcula después dentro del soporte original del pico con frame≥0,3. Si no puede reconstruirse o hay empate, abstenerse. Huella del resultado `d403e2ab33662b0d3576ba15fd11057c4aabc2c578481974eebc9ab465719fcb`; no contiene audio real. 
