@@ -1,0 +1,17 @@
+[Unit]
+Description=FM1 LINK first-boot commissioning AP
+Requires=NetworkManager.service
+After=NetworkManager.service
+RequiresMountsFor=/boot/firmware
+ConditionPathExists=!/etc/fm1-link
+ConditionPathExists=!/opt/fm1-link
+ConditionPathExists=|/boot/firmware/FM1-LINK-SETUP.json
+ConditionPathExists=|/var/lib/fm1-link-setup
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+UMask=0077
+ExecStart=/usr/bin/python3 /usr/local/share/fm1-link/fm1-link/setup_boot.py up
+ExecStop=/usr/bin/python3 /usr/local/share/fm1-link/fm1-link/setup_boot.py down
+TimeoutStartSec=240
+TimeoutStopSec=150
