@@ -287,3 +287,17 @@ En mezcla, 14 identidades son exclusivas de Dettato, 1 compartida con v2.77 y 9 
 **Identidades completas:** 65 exclusivas Dettato, 26 Basic Pitch, 4 v2.77; 100 compartidas por los tres y 67 omitidas por todos. Hay 14 falsos grupos completos compartidos por los tres, 501/58/147 exclusivos de v2.77/Dettato/Basic Pitch y 3 emisiones ambiguas por motor. No es seguro votar ni unir eventos. En los 44 reataques documentados de igual cuerda/altura, altura+inicio / completa: Dettato 27/25, Basic Pitch 19/5, v2.77 1/1. En la toma 10 Dettato baja de 63 ataques a sólo 20 completas de 71 referencias. Costo Dettato: mediana 5,48× la duración de audio y pico 1.794,43 MiB. El mayor rendimiento relativo no demuestra eficacia temporal universal. Las regresiones de OWNER del corte 73 no se levantan.
 
 SHA-256 manifiesto `25efa0d32ef8afc642675e9b784627675fd6774967aff073a6c2f868ee5e552b`; matriz exacta `a2e99742a03f517de368b1cd644cad34ed9b6a7cf04e725c9560fe82ca2bd840`; agregado exacto `b94fce7b0fe5c19b3d9f7a8a0965d6598eb5882e239d968a5df184b7056b9e2a`.
+
+## 38. PROTRACKER-REATTACK-76: reataques rápidos en una tercera producción
+
+**PASS para reproducibilidad diagnóstica; FAIL para ≥95 % de cobertura de este objetivo.** [Harm Me With Harmony, Jester/Sanity](https://modarchive.org/index.php?query=44369&request=view_by_moduleid), módulo ProTracker de cuatro canales de *Roots*, edición con licencia Attribution–Noncommercial–Share Alike en la ficha. Render emulado libopenmpt 0.7.13 float32 estéreo a 48 kHz, sin afirmar que sea una captura de Amiga física. Primeros cuatro órdenes a 125 BPM; se conservó el contexto del siguiente orden. Antes de inferir se corroboraron 168 de 228 disparos de la muestra 1/canal 0 mediante test espectral en solo, con tolerancia de 35 cents y fuerza del pico ≥0,45 del máximo local; 60 quedan sin referencia inequívoca. Se comparó altura exacta e inicio ±35 ms (reataques de 50 ms), verificado por mir_eval 0.8.2, y ±50 ms como análisis secundario. Dos pasadas exactas.
+
+| Motor | Solo / mezcla a ±35 ms, de 168 | Solo / mezcla a ±50 ms, de 168 | Reataques misma altura ≤70 ms, solo / mezcla, de 22 |
+| --- | ---: | ---: | ---: |
+| Basic Pitch 0.4.0 ONNX | 33 / 35 | 34 / 38 | 4 / 5 |
+| Dettato 2.0.1 | 126 / 126 | 126 / 126 | 10 / 10 |
+| v2.77 | 9 / 11 | 9 / 12 | 0 / 0 |
+
+En mezcla 83 identidades exclusivas de Dettato, 1 sólo Basic Pitch, 1 sólo v2.77 y 40 omitidas por todos; cuatro identidades con asociación potencialmente ambigua se marcan, no se borran. De los 126 disparos verificados con `9xx` (desplazamiento dentro de la muestra en ProTracker), Dettato cubre 125, pero sólo acierta 1 de 42 sin ese efecto. El resultado depende del tipo de disparo aun sin mezcla; los dos grupos también difieren en volumen/evolución, no en un único factor. En solo/mezcla hay 1/97 emisiones de Dettato no adjudicadas (no FP globales), y un final fuera de WAV en mezcla. Coste 80–84 s por 13,26 s de audio; hasta 1.704,32 MiB RSS. El GM80 de salida no confirma instrumento. No se estimó duración ni se liga la probabilidad a volumen; no se activa selección, unión ni rebaja global de umbrales.
+
+SHA-256 módulo `8b220b2fee20012b6682fafa6b04d671e4cdd52ba938adc44975beead8e73df3`; manifiesto `d2e26ebf4aed428e9a78b31b9c46f71f0f47ed12ad91dd6bd75d009b8db335ea`; matriz repetida `66d1a0a325cc2481d51a533a28bea40f628750ceaafdbb3ed1b348e947e741ba`; Dettato bruto `1e96dcd0d1c65054520f03f4a916d074d67df2f58c2ea440920838215e303180`.
