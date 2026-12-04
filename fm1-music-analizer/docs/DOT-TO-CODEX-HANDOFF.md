@@ -403,3 +403,17 @@ Dettato en Progress: 33/33 completos y 0 FP respecto al comando; FinalStep: 16/2
 No mover ataques existentes, no imponer alturas por transposición global, no usar lateralidad como prueba de dos instrumentos y no fusionar motores sin validación. Para ensayar otra regla, exigir que recupere bordes reales y conserve las identidades previas sin abrir los bordes sostenidos ni confundir una copia de delay. Calibración seguirá `BLOCKED_FOR_SELECTION`, con `confidence:null`. No se cambió el maestro ni la rama de Codex.
 
 **Reproducción:** manifiesto congelado SHA-256 `8b54e74fa216548e699307d414839292bb6f4f5706b140382ea7ad1eb16315e2`; detecciones agregadas `b09644d043153047c3fa4750284684994a761d6cc03b3754a7eb8bc8f5ea9bcd`; traza por etapa `205c39ba6af9db063ace13dbe93f54c976bcb81a5de988b4e1984ae754c7bb75`; control de estéreo `52468812295923b67563df7f4bfdf8c4bcda690f0eaa72788111fd47450caaf8`. En poly270, 25 de 25 regiones aceptadas como pares en el control estereofónico de una sola pista (mediana de separación del criterio estéreo 0,01495). No se redistribuyen WAV, proyectos derivados, pesos, etiquetas por evento ni código del maestro.
+
+## 46. STAB-277-EMPTY-MASK-DRUM-82: cuatro mezclas recuperadas por STAB RC1
+
+**PASS para estabilidad de salida WAV→CSV en estos cinco controles; no certifica v2.78 ni precisión musical.** Sobre una pista aislada de *FinalStep* del corte 81, con reataques o con esos gates unidos, se añadió la misma percusión [WaivOps EDM-TECH, 140 BPM](https://zenodo.org/records/17584890), ejemplo oficial 007923, CC BY 4.0, a −6 dB RMS relativo durante su ventana. Se repitió desplazando únicamente la percusión 2363 muestras (~53,58 ms) a 44,1 kHz. No hubo recorte ni normalización global; los comandos y la versión de referencia son los del corte 81. La muestra pública comprimida se decodificó a PCM; el JSON de etiquetas y su mapa de pads no contienen una transcripción tonal. Los WAV permanecen privados.
+
+| Entrada | Maestro original v2.77 | STAB RC1 existente |
+| --- | --- | --- |
+| Percusión sola | salida válida, 0 eventos | salida idéntica, 0 eventos |
+| Nota sostenida, percusión alineada | error, sólo cabecera de CSV | salida válida, 24 eventos |
+| Nota sostenida, percusión desplazada | error, sólo cabecera de CSV | salida válida, 23 eventos |
+| Reataques, percusión alineada | error, sólo cabecera de CSV | salida válida, 25 eventos |
+| Reataques, percusión desplazada | error, sólo cabecera de CSV | salida válida, 24 eventos |
+
+Mismo WAV, BPM y CLI en cada par. Las cuatro fallas stock proceden de una reducción sobre una máscara sin elementos en harmonic275. Se comprobó el SHA del ZIP entregado, el CRC de sus 530 entradas y la igualdad de bytes de los archivos de metodología usados en ejecución. No hubo modificaciones al maestro ni a RC1. La presencia de un CSV no basta: comprobar código de salida; una cabecera sola acompañada de error **no equivale a silencio**. Los recuentos son emisiones, no notas correctas. Manifiesto congelado SHA-256 `312c6ddcfd8f50fc318d6263cef1cfc477f51ccc73fe3c1690858ca7771077cd`; informe CLI SHA-256 `b0c5ea1ce79bf3942bb587a930e35ed873878d27b99075f292cc2d8e9b34bde2`. Evidencia independiente de la batería privada de integración, cuyos pendientes no se dan por cerrados aquí.
