@@ -1552,8 +1552,14 @@ Cuatro aciertos de ataque adicionales con el bombo en la rejilla **no** son una 
 
 El seguimiento 1:1 de identidades evita confundir ganancia neta con conservación: Basic Pitch en rejilla recuperó 10 ataques y perdió 6 de los 52 originales; con +75 ms recuperó 2 y perdió 7. El único acierto de nota completa del bajo solo se perdió en ambas mezclas, aunque aparecieron 1 y 2 identidades completas nuevas. Replay `e0f8e6915c2e4dbdf820a75c9211b7ed55d061256cdbd161d1b9231423a12ab2`.
 
+
+**Extensión Dettato, solo el caso en la rejilla.** Mismo audio y mismas 84 notas que en el contraste con Basic Pitch, sin calibrar ni recalcular el nivel. Dettato tonal pasó de 72/0/12 a 76/0/8 en inicio, de 61/11/23 a 71/5/13 en nota completa. Retuvo las 72 identidades de inicio y 61 completas; recuperó 4 y 10 respectivamente. No se repitió Dettato con +75 ms o bombo aislado; v2.77 se probó en el banco nativo, no aquí. No se deduce que «añadir bombo» mejore música en general ni que el motor atribuya correctamente ambos instrumentos; solo se observó el efecto en una combinación predefinida. Inferencia Dettato repetida byte a byte; 164–188 s por corte de 33 s (~1808 MiB en CPU concurrente). Resultado `ecb4aea5903d401410aec17630ba13b161d03b6158386f97e890cfca0dadebd3`.
+
+
 ### VIBEZ-ROLE-SCORE-66 · PASS diagnóstico; calibración BLOCKED
 
 En la mezcla nativa, dos pasadas diagnósticas de Dettato reprodujeron exactamente las 115 identidades y tiempos de la salida tonal. Se asociaron las puntuaciones de reparación con eventos agrupados solo con altura y ambos límites únicos dentro de 50 µs, y se atribuyó cada evento al rol de su nota original solo si el emparejamiento fue único por altura e inicio ±50 ms. Los 76 ataques de bajo, 24 de acordes y 15 de lead emparejados recibieron el mismo número de programa, **80**. Esto no discrimina roles y no implica error de familia: los tres roles usan el mismo instrumento sustractivo en el proyecto. No se convierte programa en rol ni en preset identificado.
 
 De los 111 eventos con puntuación bruta del reparador ≥0,75, 100 acertaron Note Off con la tolerancia de nota completa y 11 no. Los 4 del otro grupo acertaron, sin volumen suficiente para comparación estadística. Los 115 eventos emitidos acertaron el ataque; faltaron 8 del banco. No hay negativos de ataque entre las emisiones para validar riesgo, y el valor bruto no está calibrado para finales ni para música de otros productores. Brier, ECE y probabilidades de selección no se publican de este contraste. `confidence:null`. Resumen repetido byte por byte `b8c830a7bf6fe3d955081547e09482e17b5344ef336b642ab746f9c9face4a98`. Ninguna modificación a los modelos o la selección.
+
+Consolidación reproducida de los controles y puntajes de esta fase: `466cdb4ba4d5869f94df472cf34656159255e2bcbff70050ac5ce1d74225152e`.
