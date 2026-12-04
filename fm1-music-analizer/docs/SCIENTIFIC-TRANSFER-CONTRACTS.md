@@ -415,3 +415,7 @@ Controles propios a 16 kHz, 2 s: `g(p,a,b)=(0,13*sin(2*pi*f*t)+0,06*sin(4*pi*f*t
 ## BASELINE-OPPORTUNITY-CENSUS-117: prerregistro y soporte real
 
 [Manifiesto y pasos](BASELINE-OPPORTUNITY-CENSUS-117.md). Aplicar censo por procedencia de RAW/REPAIR/GROUPED con reglas congeladas y sin abrir eventos de referencia; conservar recuentos de oportunidades y de no intervención. Después verificar reconstrucción de fuente y congelar verdad acústica separada de comando; solo entonces medir recuperación con reserva. Un cero de oportunidades no estima sensibilidad; una oportunidad no certifica que RAW sea verdadero. `confidence:null/BLOCKED_FOR_SELECTION`.
+
+## RESTORE-RAW-END-SPATIAL-118: abstenerse ante ambigüedad de paneo
+
+[Vectores, parámetros, métricas y SHA](RESTORE-RAW-END-SPATIAL-118.md). Declinar el uso de la posición estéreo como identificación de una nota o respaldo suficiente de su final. Con un mismo PCM y distintas interpretaciones de fuente/automatización, el resultado contabiliza tres falsas restauraciones con la regla congelada. Reservar la evidencia espacial para diagnosticar conflictos y no modificar resultados stock en mezcla desconocida. `confidence:null/BLOCKED_FOR_SELECTION`.
