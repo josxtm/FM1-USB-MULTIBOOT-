@@ -69,6 +69,7 @@ class Engine:
         if len(outputs) != len(set(outputs)):
             raise ValueError("overlapping output channels")
         self.running = False
+        self._by_channel = tuple(tuple(r for r in self.routes if r.input_channel == ch) for ch in range(1,17))
 
     def transport(self,source,status):
         if status not in TRANSPORT:
@@ -90,8 +91,10 @@ class Engine:
             return []
         if data[0] in TRANSPORT:
             return self.transport(source,data[0])
-        return [(r.destination,out) for r in self.routes
-                if r.source == source and (out := r.transform(data)) is not None]
+        if source != "minilab":
+            return []
+        return [(r.destination,out) for r in self._by_channel[data[0] & 15]
+                if (out := r.transform(data)) is not None]
 
     def panic(self):
         # Explicit operator action only; per-channel All Notes Off and sustain release.
@@ -101,7 +104,7 @@ class Engine:
 class Clock:
     """Absolute rational deadlines at 24 PPQN. Polling policy: skip late ticks, never burst."""
     def __init__(self,bpm=125):
-        self.period = self._period(bpm)
+        self._set_period(self._period(bpm))
         self.origin = None
         self.index = 0
         self.skipped = 0
@@ -116,6 +119,16 @@ class Clock:
             raise ValueError("tempo must be 40..240 BPM")
         return Fraction(60*NANOSECONDS,PPQN) / value
 
+    def _set_period(self,period):
+        self.period = period
+        self._num,self._den = period.numerator,period.denominator
+
+    def _offset(self,index):
+        # Exact ties-to-even rounding, equivalent to round(Fraction).
+        q,r=divmod(self._num*index,self._den)
+        twice=2*r
+        return q+int(twice>self._den or (twice==self._den and q%2==1))
+
     def start(self,now_ns):
         self.origin = now_ns
         self.index = 0
@@ -127,15 +140,15 @@ class Clock:
     def deadline(self):
         if self.origin is None:
             return None
-        return self.origin + round(self.period*self.index)
+        return self.origin + self._offset(self.index)
 
     def poll(self,now_ns):
         deadline = self.deadline()
         if deadline is None or now_ns < deadline:
             return None
         # Find last due tick using the same rounding rule as deadline().
-        last = max(self.index, int(Fraction(now_ns-self.origin)/self.period))
-        if self.origin + round(self.period*(last+1)) <= now_ns:
+        last = max(self.index, ((now_ns-self.origin)*self._den)//self._num)
+        if self.origin + self._offset(last+1) <= now_ns:
             last += 1
         self.skipped += last-self.index
         self.index = last+1
@@ -148,7 +161,7 @@ class Clock:
             next_ns = max(now_ns,self.deadline())
             self.origin = next_ns
             self.index = 0
-        self.period = period
+        self._set_period(period)
 
 def load_profile(data):
     """Validate a JSON-compatible static profile, return a fresh engine and clock."""
