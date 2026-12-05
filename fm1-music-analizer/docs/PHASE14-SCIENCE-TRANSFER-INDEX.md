@@ -64,3 +64,7 @@ Auditoría 021 · 5 de diciembre de 2026. Evidencia y prioridades científicas; 
 ## Siguientes cortes
 
 Actualizar aquí al publicar nueva evidencia. Orden actual: TWO-SIDED-CARRIER con testigo independiente y controles difíciles; restauración de finales y edición atómica; rescate de descartes y Basic Pitch por causa documentada. Referencias y PCM contrafactuales sólo para evaluar. No tocar rama de Codex ni maestro.
+
+## Continuación
+
+La [Fase 15 científica](PHASE15-SCIENCE-TRANSFER-INDEX.md) continúa desde el corte 213 conforme a Auditoría 024. Este índice conserva el cierre científico de la Fase 14 hasta 212.
