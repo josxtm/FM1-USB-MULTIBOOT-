@@ -50,6 +50,9 @@ Auditoría 021 · 5 de diciembre de 2026. Evidencia y prioridades científicas; 
 | 193–196 | A/B | Corta causal corroborada, falla antes del filtro; silencio válido pese a NaN internos. | [IMMELMANN-SHORT-193-196](IMMELMANN-SHORT-193-196.md) |
 | 197–200 | A/B | Comparar todo por procedencia; en mezcla ambos fallan. Forma de lote ONNX parte del vector. | [IMMELMANN-CROSSENGINE-197-200](IMMELMANN-CROSSENGINE-197-200.md) |
 | 201–202 | A/C/D/E | 201: pistas genuinas ayudan, no resuelven lo no observable, sin reserva. 202: 11 vectores de revisión atómica, no activación. | [TWO-SIDED-TRACK-WITNESS-201–202](TWO-SIDED-TRACK-WITNESS-201-202.md) |
+| 203 | A/B | Revisar solapes entre propuestas y métricas por identidad; no reemplaza prev/revisión ni aplica cambios. | [Cortes 203–205](RAW-END-DIFFERENTIAL-RELEASE-203-205.md) |
+| 204 | D/E | La firma diferencial de parciales no prueba el comando si una modulación produce el mismo PCM. | [Cortes 203–205](RAW-END-DIFFERENTIAL-RELEASE-203-205.md) |
+| 205 | B | El scope int16 no acredita reloj ni paridad con callback en Immelmann. No admitirlo como tap. | [Cortes 203–205](RAW-END-DIFFERENTIAL-RELEASE-203-205.md) |
 
 ## Siguientes cortes
 

@@ -554,3 +554,7 @@ QA reproducible: partir del mismo patrón y comparar submezclas nativas sin camb
 ### ATOMIC-RELATED-EDITS-QA-202 · Revisión y preservación de identidades
 
 [Contrato y resultados](TWO-SIDED-TRACK-WITNESS-201-202.md) · [vectores](ATOMIC-RELATED-EDITS-QA-202.json) · [índice](PHASE14-SCIENCE-TRANSFER-INDEX.md). Para una previsualización, congelar revisión, identidades y valores anteriores; aplicar todas las operaciones al conjunto o ninguna, y rechazar conflictos entre propuestas con el mismo destino o solape nuevo. Exacto fin/inicio no solapa en reloj de audio; MIDI conserva su propia cuarentena. PASS de vectores, no ejecutar decisiones automáticas. 201 queda FAIL/BLOCKED.
+
+### Cortes 203–205 · Contratos de límite
+
+[Informe, parámetros y vectores](RAW-END-DIFFERENTIAL-RELEASE-203-205.md). Un revisor `diagnostic_only_not_approved` puede verificar geometría y solape sin aplicar. Para un aplicador futuro no basta el hash de WAV/traza: exigir revisión, prev íntegros por operación y restricciones de campos por subtipo. Mantener el rechazo de solapes y conservar adyacencias de intervalo semiabierto; MIDI tiene controles separados. Firma diferencial de release FAIL con modulaciones internas indistinguibles; no sustituir final sin evidencia independiente. Scope int16 sin reloj verificado = abstenerse, aunque entregue el número de muestras solicitado.
