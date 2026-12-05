@@ -101,3 +101,23 @@ PR #119 en borrador, head verificado [f2d9862](https://github.com/josxtm/FM1-USB
 [Informe 263](CODEX-ARM64-NATIVE-QA-263.md): CI nativa Ubuntu ARM64 en `87c1f58`, 110 pruebas superadas y una omitida, Basic Pitch ONNX de verdad. Aparte, 8/8 pruebas del servidor y una exportación verificada con el head `79a00cd` en x86-64. No es instalador v0.2.0, marcha física en Pi 4 ni equivalencia entre versiones de ORT.
 
 **Después:** [candidata v0.2.0 experimental](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47549846158/artifacts/15944962147) publicada. Dot reconstruyó el ZIP interior exacto desde `6a3d9f9` y verificó 126 entradas del manifiesto. No incluye modelos ni wheelhouse; no instalada en Pi 4. El head `26e7fb7` tiene la CI ligera en verde y absorbe 260–261.
+
+
+### Fase 16B · Cierre 232 y diagnóstico por operador
+
+[Índice de fase 16B](PHASE16B-SCIENCE-TRANSFER-INDEX.md). DUAL-BOUNDARY-232 queda **rechazado como selector automático** y congelado con el control Settel 257. [264](CONTEXT-OPERATOR-SPLIT-264.md) verifica paridad y distingue convolución temporal y mezcla de alturas en 0–4: trasladar solo la segunda rescata los picos del bajo en laboratorio, sin reproducir la pérdida inversa y con numerosos cambios colaterales; la interacción coherente D→P reproduce el contraste bidireccional. No usar donantes ni desactivar capas. CONTEXTUAL-CANDIDATE-AUDIT queda experimental, sin selección ni cambios sobre el motor. `confidence:null/BLOCKED_FOR_SELECTION`.
+
+
+### Auditoría posterior · v0.3.0 experimental publicada
+
+[Informe independiente de v0.3.0](RPI4-V030-INDEPENDENT-QA-16B.md): [artefacto 15945643822](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47551801032/artifacts/15945643822), reconstrucción exacta desde `379de04`, SHA interior `5bd14ef1…497e`, 132 archivos verificados, 119 PASS y 1 omitida sobre la extracción x86-64. No incluye modelos ni wheelhouse y no acredita instalación en Raspberry Pi 4. En CI separado, Dettato ejecutó un sintético en Ubuntu ARM64 y Basic Pitch ONNX parcial pasó sin red en contenedor ARM64.
+
+
+### 267 · Ajuste conjunto de octava y falsación de fuente
+
+[OCTAVE-COMPETING-FIT-267](OCTAVE-COMPETING-FIT-267.md), **A · diagnóstico; C · rechazado como selector**. Censo ciego en PCM Tectonic exacto: 9 candidatas BP con RAW a +12/+24, 7 abstenciones y 0 altas; Dettato conserva 144/16/30, cero recuperaciones. Los parciales impares exclusivos reconstruyen una contribución grave, pero también **12/12 intermodulaciones y 12/12 ecos largos** sin nueva fuente. Gemelos de PCM idéntico no distinguen eco y disparo. Conservar vectores y salidas stock, no integrar ni repetir con otros umbrales. Próxima hipótesis debe aportar evidencia separada de novedad temporal o un reloj de referencia acústica admisible.
+
+
+### 268 · Dos bancos secos, referencia de duración congelada
+
+[DRY-GATE-RESERVE-PREFLIGHT-268](DRY-GATE-RESERVE-PREFLIGHT-268.md), **A · diagnóstico; PASS de admisión técnica**. Dos productores, mismo motor TripleOscillator; doble render con PCM idéntico y 26/26 testigos por supresión individual sin fuga. El soporte operativo termina medianamente +120,49 ms respecto al comando en Stanley y −123,25 ms en Xcalibur. No son correcciones: evaluar reloj de comando y apoyo acústico por separado. Sin inferencia en este corte; los contrafactuales son solo referencia. Congelar receta, SHA y controles; si se usan para ajustar no son reserva. Nada que incorporar a producción.

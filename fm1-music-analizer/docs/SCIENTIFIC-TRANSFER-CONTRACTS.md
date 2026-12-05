@@ -671,3 +671,28 @@ Entrada: PCM observado, pitch y final del baseline. Regla congelada: estimar per
 [Informe 263](CODEX-ARM64-NATIVE-QA-263.md): CI nativa Ubuntu ARM64 en `87c1f58`, 110 pruebas superadas y una omitida, Basic Pitch ONNX de verdad. Aparte, 8/8 pruebas del servidor y una exportación verificada con el head `79a00cd` en x86-64. No es instalador v0.2.0, marcha física en Pi 4 ni equivalencia entre versiones de ORT.
 
 **Después:** [candidata v0.2.0 experimental](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47549846158/artifacts/15944962147) publicada. Dot reconstruyó el ZIP interior exacto desde `6a3d9f9` y verificó 126 entradas del manifiesto. No incluye modelos ni wheelhouse; no instalada en Pi 4. El head `26e7fb7` tiene la CI ligera en verde y absorbe 260–261.
+
+
+### Fase 16B · Cierre 232 y diagnóstico por operador
+
+[Índice de fase 16B](PHASE16B-SCIENCE-TRANSFER-INDEX.md). DUAL-BOUNDARY-232 queda **rechazado como selector automático** y congelado con el control Settel 257. [264](CONTEXT-OPERATOR-SPLIT-264.md) verifica paridad y distingue convolución temporal y mezcla de alturas en 0–4: trasladar solo la segunda rescata los picos del bajo en laboratorio, sin reproducir la pérdida inversa y con numerosos cambios colaterales; la interacción coherente D→P reproduce el contraste bidireccional. No usar donantes ni desactivar capas. CONTEXTUAL-CANDIDATE-AUDIT queda experimental, sin selección ni cambios sobre el motor. `confidence:null/BLOCKED_FOR_SELECTION`.
+
+
+### 265 · Auditoría de contexto original, sin donantes
+
+[CONTEXTUAL-CANDIDATE-AUDIT-265](CONTEXTUAL-CANDIDATE-AUDIT-265.md), **A · diagnóstico; C como validador automático**. Atenuar contexto remoto preservó el PCM local y cambió mapas, pero no creó picos ligados en los 12 auditados; el tope cronológico no expuso ningún objetivo corroborado de bajo. El censo posterior mostró cinco objetivos elegibles por brazo y cero tras el tope. Eco y reproducción deliberada idénticos dieron el mismo pico en las tres vistas. Ninguna identidad recuperada ni F1 válido: conservar como QA, no preferir solo vistas favorables. Nueva prueba requiere diseño de exposición ciego y evidencia diferente.
+
+
+### 266 · Contraste por carril y bloque
+
+[PITCHMIX-LOCALITY-266](PITCHMIX-LOCALITY-266.md), **A · diagnóstico**. Los vecinos ±1/±2 de los primeros cinco bloques, trasplantados juntos, devuelven 6/6 y 8/8 picos en B→BM; los armónicos seleccionados no. No ocurre al aplicar un solo bloque en ambas ventanas ni se reproduce la pérdida en sentido inverso. La intervención cambia el mapa global y usa donantes aislados; no recuperar automáticamente, no silenciar carriles. Próxima prueba: evidencia de separación local a partir del PCM original, con fuentes próximas confundibles, exposición ciega suficiente y reserva independiente.
+
+
+### 267 · Ajuste conjunto de octava y falsación de fuente
+
+[OCTAVE-COMPETING-FIT-267](OCTAVE-COMPETING-FIT-267.md), **A · diagnóstico; C · rechazado como selector**. Censo ciego en PCM Tectonic exacto: 9 candidatas BP con RAW a +12/+24, 7 abstenciones y 0 altas; Dettato conserva 144/16/30, cero recuperaciones. Los parciales impares exclusivos reconstruyen una contribución grave, pero también **12/12 intermodulaciones y 12/12 ecos largos** sin nueva fuente. Gemelos de PCM idéntico no distinguen eco y disparo. Conservar vectores y salidas stock, no integrar ni repetir con otros umbrales. Próxima hipótesis debe aportar evidencia separada de novedad temporal o un reloj de referencia acústica admisible.
+
+
+### 268 · Dos bancos secos, referencia de duración congelada
+
+[DRY-GATE-RESERVE-PREFLIGHT-268](DRY-GATE-RESERVE-PREFLIGHT-268.md), **A · diagnóstico; PASS de admisión técnica**. Dos productores, mismo motor TripleOscillator; doble render con PCM idéntico y 26/26 testigos por supresión individual sin fuga. El soporte operativo termina medianamente +120,49 ms respecto al comando en Stanley y −123,25 ms en Xcalibur. No son correcciones: evaluar reloj de comando y apoyo acústico por separado. Sin inferencia en este corte; los contrafactuales son solo referencia. Congelar receta, SHA y controles; si se usan para ajustar no son reserva. Nada que incorporar a producción.

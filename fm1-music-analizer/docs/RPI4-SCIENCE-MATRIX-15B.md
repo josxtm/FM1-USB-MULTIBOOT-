@@ -69,3 +69,31 @@ Ensayo 262: ≈215 s y 2.254 MiB RSS x86-64 con caché de estados de laboratorio
 [Informe 263](CODEX-ARM64-NATIVE-QA-263.md): CI nativa Ubuntu ARM64 en `87c1f58`, 110 pruebas superadas y una omitida, Basic Pitch ONNX de verdad. Aparte, 8/8 pruebas del servidor y una exportación verificada con el head `79a00cd` en x86-64. No es instalador v0.2.0, marcha física en Pi 4 ni equivalencia entre versiones de ORT.
 
 **Después:** [candidata v0.2.0 experimental](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47549846158/artifacts/15944962147) publicada. Dot reconstruyó el ZIP interior exacto desde `6a3d9f9` y verificó 126 entradas del manifiesto. No incluye modelos ni wheelhouse; no instalada en Pi 4. El head `26e7fb7` tiene la CI ligera en verde y absorbe 260–261.
+
+
+### Fase 16B · Cierre 232 y diagnóstico por operador
+
+[Índice de fase 16B](PHASE16B-SCIENCE-TRANSFER-INDEX.md). DUAL-BOUNDARY-232 queda **rechazado como selector automático** y congelado con el control Settel 257. [264](CONTEXT-OPERATOR-SPLIT-264.md) verifica paridad y distingue convolución temporal y mezcla de alturas en 0–4: trasladar solo la segunda rescata los picos del bajo en laboratorio, sin reproducir la pérdida inversa y con numerosos cambios colaterales; la interacción coherente D→P reproduce el contraste bidireccional. No usar donantes ni desactivar capas. CONTEXTUAL-CANDIDATE-AUDIT queda experimental, sin selección ni cambios sobre el motor. `confidence:null/BLOCKED_FOR_SELECTION`.
+264: 279,5 s y 2.982 MiB RSS x86 al conservar donantes y ejecutar controles; supera el objetivo operativo de 2,5 GiB y es solo laboratorio. `2124696`: CI ligera 113 PASS y una omitida. No hay prueba nueva de Dettato ARM64/Pi física ni paquete v0.3.0.
+
+
+### Auditoría 030 · Dettato nativo y Basic Pitch offline parcial en ARM64 genérico
+
+- [Dettato ARM64 47551477760](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47551477760) en `bb75a75`: dependencias CPU y pesos fijados preparados **con red** en Ubuntu ARM64 nativo. `pip check` limpio tras corregir sympy 1.14.0/decorator 5.3.2. Inferencia y exportación reales: WAV sintético 2 s, una emisión, cero cuarentenas; 40,32 s y 1.506.580 KiB de RSS en el runner. Artefacto 15945123236 solo diagnóstico. No acredita Dettato instalado offline, paridad ni Pi física.
+- [Basic Pitch offline 47551529358](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47551529358) en `75bc687`: wheelhouse preparado en línea aparte y luego instalación e inferencia sin red en contenedor Debian Bookworm ARM64. 119 pruebas superadas y una omitida, seis señales sintéticas. La ruta ONNX es **parcial**: `pip check` acusa TensorFlow ausente, no una instalación completa. En cinco WAV PCM16 idénticos coincidieron eventos, orden, tiempos, alturas y cuarentenas frente a x86; tres difieren solo en `raw_score` (máx. 1,19209×10⁻⁷). El vector float de SHA diferente quedó excluido; no inferir paridad numérica, musical o general. Artefacto 15945913028 de diagnóstico, sin wheelhouse distribuido.
+- PR #119 en borrador, head verificado `379de04`, [CI ligera 47551770374](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47551770374) en verde. v0.2.0 sigue la candidata técnica publicada conocida. Las pruebas temporales de actualización/rollback declaradas para v0.3.0 no equivalen a publicar paquete ni probar systemd físico. No modificar la rama, maestro ni hardware.
+
+
+### Auditoría posterior · v0.3.0 experimental publicada
+
+[Informe independiente de v0.3.0](RPI4-V030-INDEPENDENT-QA-16B.md): [artefacto 15945643822](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47551801032/artifacts/15945643822), reconstrucción exacta desde `379de04`, SHA interior `5bd14ef1…497e`, 132 archivos verificados, 119 PASS y 1 omitida sobre la extracción x86-64. No incluye modelos ni wheelhouse y no acredita instalación en Raspberry Pi 4. En CI separado, Dettato ejecutó un sintético en Ubuntu ARM64 y Basic Pitch ONNX parcial pasó sin red en contenedor ARM64.
+
+
+### Prueba posterior al snapshot v0.3.0 · Backend por loopback ARM64
+
+[CI 47551864794](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47551864794) en `4f783dc`, posterior a `379de04`. El backend HTTP autenticado ejecutó Basic Pitch ONNX real sobre un WAV sintético de 2 s dentro del contenedor ARM64 sin red exterior; una emisión, cero cuarentenas y verificación JSON/CSV/MIDI. `RLIMIT_AS` de 2,5 GiB limita espacio virtual, no demuestra RSS agregado ni cgroup en Pi 4. Sigue la dependencia declarada de TensorFlow ausente; no se probó TLS por LAN ni Android físico. Artefacto diagnóstico `15946590375`. Head posterior `0ab0171` con [CI ligera 47552100150](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47552100150) verde: documentación, no nuevo motor ni paquete v0.3.0 distinto.
+
+
+### Corte 267 · Ajuste conjunto de octava (solo laboratorio)
+
+[OCTAVE-COMPETING-FIT-267](OCTAVE-COMPETING-FIT-267.md): ajuste NumPy/SciPy x86-64, un hilo BLAS, 0,082 s y 105,2 MiB RSS de proceso para 13,71 s de WAV, incluido remuestreo. Costes de inferencia se midieron aparte. **Rechazado como selector** por eco largo e intermodulación; el coste bajo no compensa el fallo musical. No se midió memoria del servicio ni Pi 4 física.

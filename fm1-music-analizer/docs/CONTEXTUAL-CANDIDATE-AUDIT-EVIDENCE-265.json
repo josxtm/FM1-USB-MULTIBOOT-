@@ -1,0 +1,1204 @@
+{
+  "alias_statement": "same synthetic PCM and same mapping; no semantic source evidence",
+  "arms": {
+    "BM": {
+      "bp_total": 58,
+      "by_view": {
+        "both": {
+          "candidate_peaks": 0,
+          "median_global_primary_peak_cells": 8,
+          "median_primary_local_max": 0.008268168196082115
+        },
+        "normal": {
+          "candidate_peaks": 0,
+          "median_global_primary_peak_cells": 9,
+          "median_primary_local_max": 0.0007556856726296246
+        },
+        "post": {
+          "candidate_peaks": 0,
+          "median_global_primary_peak_cells": 6,
+          "median_primary_local_max": 0.009849075227975845
+        },
+        "pre": {
+          "candidate_peaks": 0,
+          "median_global_primary_peak_cells": 11,
+          "median_primary_local_max": 0.0018196096643805504
+        }
+      },
+      "eligible": 14,
+      "input_hash": "9b543e9eee4decc5e968a44281c1aa249ed4a2f78019a0c77a34707aee0b3c1e",
+      "matched_acoustic_bass_if_present": 0,
+      "paired_candidate_fields_no_times": [
+        {
+          "observations": {
+            "both": {
+              "all_peak": {
+                "onset": 7,
+                "onset2": 0
+              },
+              "max": {
+                "frame": 0.025044480338692665,
+                "frame2": 0.00010507728438824415,
+                "offset": 0.008460618555545807,
+                "offset2": 7.572199683636427e-05,
+                "onset": 0.0060650683008134365,
+                "onset2": 5.296662129694596e-05
+              },
+              "peaks": {
+                "onset": false,
+                "onset2": false
+              }
+            },
+            "normal": {
+              "all_peak": {
+                "onset": 9,
+                "onset2": 0
+              },
+              "max": {
+                "frame": 0.005543125793337822,
+                "frame2": 1.2087079994671512e-05,
+                "offset": 0.002212656894698739,
+                "offset2": 1.3642398698721081e-05,
+                "onset": 0.0006538167945109308,
+                "onset2": 3.766061126952991e-06
+              },
+              "peaks": {
+                "onset": false,
+                "onset2": false
+              }
+            },
+            "post": {
+              "all_peak": {
+                "onset": 4,
+                "onset2": 0
+              },
+              "max": {
+                "frame": 0.05113360285758972,
+                "frame2": 0.0002035806537605822,
+                "offset": 0.008496740832924843,
+                "offset2": 8.777544280746952e-05,
+                "onset": 0.009849075227975845,
+                "onset2": 6.792151543777436e-05
+              },
+              "peaks": {
+                "onset": false,
+                "onset2": false
+              }
+            },
+            "pre": {
+              "all_peak": {
+                "onset": 16,
+                "onset2": 0
+              },
+              "max": {
+                "frame": 0.006885367911309004,
+                "frame2": 1.4301848750619683e-05,
+                "offset": 0.0030589085072278976,
+                "offset2": 1.6413885532529093e-05,
+                "onset": 0.0008625022019259632,
+                "onset2": 4.82802215628908e-06
+              },
+              "peaks": {
+                "onset": false,
+                "onset2": false
+              }
+            }
+          },
+          "original_head_peak": false,
+          "scoped_time_pitch_match": false,
+          "views_head_peak": {
+            "both": false,
+            "post": false,
+            "pre": false
+          }
+        },
+        {
+          "observations": {
+            "both": {
+              "all_peak": {
+                "onset": 8,
+                "onset2": 0
+              },
+              "max": {
+                "frame": 0.015132369473576546,
+                "frame2": 1.9524470189935528e-05,
+                "offset": 0.00022904938668943942,
+                "offset2": 8.802970228316553e-07,
+                "onset": 0.008268168196082115,
+                "onset2": 1.0325155926693697e-05
+              },
+              "peaks": {
+                "onset": false,
+                "onset2": false
+              }
+            },
+            "normal": {
+              "all_peak": {
+                "onset": 9,
+                "onset2": 0
+              },
+              "max": {
+                "frame": 0.0027355393394827843,
+                "frame2": 1.3279944823807455e-06,
+                "offset": 1.2387326023599599e-05,
+                "offset2": 8.564539655253611e-08,
+                "onset": 0.0007556856726296246,
+                "onset2": 1.0085899475598126e-06
+              },
+              "peaks": {
+                "onset": false,
+                "onset2": false
+              }
+            },
+            "post": {
+              "all_peak": {
+                "onset": 6,
+                "onset2": 0
+              },
+              "max": {
+                "frame": 0.004828163422644138,
+                "frame2": 5.109380708745448e-06,
+                "offset": 2.9233207897050306e-05,
+                "offset2": 2.3101020474314282e-07,
+                "onset": 0.0027612256817519665,
+                "onset2": 3.952820406993851e-06
+              },
+              "peaks": {
+                "onset": false,
+                "onset2": false
+              }
+            },
+            "pre": {
+              "all_peak": {
+                "onset": 11,
+                "onset2": 0
+              },
+              "max": {
+                "frame": 0.004497722256928682,
+                "frame2": 3.2722493870096514e-06,
+                "offset": 5.0145445129601285e-05,
+                "offset2": 2.7001649982594245e-07,
+                "onset": 0.0018196096643805504,
+                "onset2": 2.6387178877484985e-06
+              },
+              "peaks": {
+                "onset": false,
+                "onset2": false
+              }
+            }
+          },
+          "original_head_peak": false,
+          "scoped_time_pitch_match": false,
+          "views_head_peak": {
+            "both": false,
+            "post": false,
+            "pre": false
+          }
+        },
+        {
+          "observations": {
+            "both": {
+              "all_peak": {
+                "onset": 9,
+                "onset2": 0
+              },
+              "max": {
+                "frame": 0.15234316885471344,
+                "frame2": 0.0006595882005058229,
+                "offset": 0.005269987974315882,
+                "offset2": 2.8678437956841663e-05,
+                "onset": 0.07184905558824539,
+                "onset2": 0.00013818858133163303
+              },
+              "peaks": {
+                "onset": false,
+                "onset2": false
+              }
+            },
+            "normal": {
+              "all_peak": {
+                "onset": 9,
+                "onset2": 0
+              },
+              "max": {
+                "frame": 0.24325114488601685,
+                "frame2": 0.0001262178411707282,
+                "offset": 0.005606951657682657,
+                "offset2": 1.3904478691983968e-05,
+                "onset": 0.06398709118366241,
+                "onset2": 4.33571040048264e-05
+              },
+              "peaks": {
+                "onset": false,
+                "onset2": false
+              }
+            },
+            "post": {
+              "all_peak": {
+                "onset": 9,
+                "onset2": 0
+              },
+              "max": {
+                "frame": 0.29500219225883484,
+                "frame2": 0.0008120416314341128,
+                "offset": 0.017124833539128304,
+                "offset2": 7.68097597756423e-05,
+                "onset": 0.16330091655254364,
+                "onset2": 0.0003559867909643799
+              },
+              "peaks": {
+                "onset": false,
+                "onset2": false
+              }
+            },
+            "pre": {
+              "all_peak": {
+                "onset": 11,
+                "onset2": 0
+              },
+              "max": {
+                "frame": 0.1725272536277771,
+                "frame2": 0.00010115906479768455,
+                "offset": 0.0008781917276792228,
+                "offset2": 3.55002771357249e-06,
+                "onset": 0.03956625983119011,
+                "onset2": 2.279336695210077e-05
+              },
+              "peaks": {
+                "onset": false,
+                "onset2": false
+              }
+            }
+          },
+          "original_head_peak": false,
+          "scoped_time_pitch_match": false,
+          "views_head_peak": {
+            "both": false,
+            "post": false,
+            "pre": false
+          }
+        }
+      ],
+      "scope": "bass presence",
+      "selected": 3,
+      "selected_time_pitch_matches_partial": 0
+    },
+    "BPM": {
+      "bp_total": 53,
+      "by_view": {
+        "both": {
+          "candidate_peaks": 0,
+          "median_global_primary_peak_cells": 7,
+          "median_primary_local_max": 0.001190661103464663
+        },
+        "normal": {
+          "candidate_peaks": 0,
+          "median_global_primary_peak_cells": 21,
+          "median_primary_local_max": 9.513644909020513e-05
+        },
+        "post": {
+          "candidate_peaks": 0,
+          "median_global_primary_peak_cells": 8,
+          "median_primary_local_max": 0.0001580641110194847
+        },
+        "pre": {
+          "candidate_peaks": 0,
+          "median_global_primary_peak_cells": 20,
+          "median_primary_local_max": 0.0005535834934562445
+        }
+      },
+      "eligible": 15,
+      "input_hash": "cc5496f455a25095bd62b89b524105de6ff1f69a02560d8e57b93a74aadc2eac",
+      "matched_acoustic_bass_if_present": 0,
+      "paired_candidate_fields_no_times": [
+        {
+          "observations": {
+            "both": {
+              "all_peak": {
+                "onset": 7,
+                "onset2": 0
+              },
+              "max": {
+                "frame": 0.002761119045317173,
+                "frame2": 3.673334049381083e-06,
+                "offset": 8.534251537639648e-05,
+                "offset2": 4.0820950175657345e-07,
+                "onset": 0.0008161098812706769,
+                "onset2": 1.3741786233367748e-06
+              },
+              "peaks": {
+                "onset": false,
+                "onset2": false
+              }
+            },
+            "normal": {
+              "all_peak": {
+                "onset": 21,
+                "onset2": 0
+              },
+              "max": {
+                "frame": 0.0001507252745795995,
+                "frame2": 2.5871372599794995e-07,
+                "offset": 5.053925633546896e-06,
+                "offset2": 8.438048837433598e-08,
+                "onset": 5.490717740030959e-05,
+                "onset2": 1.6368866795346548e-07
+              },
+              "peaks": {
+                "onset": false,
+                "onset2": false
+              }
+            },
+            "post": {
+              "all_peak": {
+                "onset": 8,
+                "onset2": 0
+              },
+              "max": {
+                "frame": 0.0004921889049001038,
+                "frame2": 8.446460242339526e-07,
+                "offset": 5.90400850342121e-06,
+                "offset2": 1.291544151627022e-07,
+                "onset": 0.0001580641110194847,
+                "onset2": 3.842846183488291e-07
+              },
+              "peaks": {
+                "onset": false,
+                "onset2": false
+              }
+            },
+            "pre": {
+              "all_peak": {
+                "onset": 20,
+                "onset2": 0
+              },
+              "max": {
+                "frame": 0.0003281913523096591,
+                "frame2": 7.500983656427707e-07,
+                "offset": 1.4328249562822748e-05,
+                "offset2": 1.449367488248754e-07,
+                "onset": 0.0001566774444654584,
+                "onset2": 3.4930002357214107e-07
+              },
+              "peaks": {
+                "onset": false,
+                "onset2": false
+              }
+            }
+          },
+          "original_head_peak": false,
+          "scoped_time_pitch_match": false,
+          "views_head_peak": {
+            "both": false,
+            "post": false,
+            "pre": false
+          }
+        },
+        {
+          "observations": {
+            "both": {
+              "all_peak": {
+                "onset": 7,
+                "onset2": 0
+              },
+              "max": {
+                "frame": 0.12964117527008057,
+                "frame2": 0.0008027836447581649,
+                "offset": 0.009095934219658375,
+                "offset2": 9.447829506825656e-05,
+                "onset": 0.03395757079124451,
+                "onset2": 0.00029730808455497026
+              },
+              "peaks": {
+                "onset": false,
+                "onset2": false
+              }
+            },
+            "normal": {
+              "all_peak": {
+                "onset": 21,
+                "onset2": 0
+              },
+              "max": {
+                "frame": 0.1309462934732437,
+                "frame2": 0.0004143204423598945,
+                "offset": 0.004044699016958475,
+                "offset2": 3.361910057719797e-05,
+                "onset": 0.04842285066843033,
+                "onset2": 0.00018260917568113655
+              },
+              "peaks": {
+                "onset": false,
+                "onset2": false
+              }
+            },
+            "post": {
+              "all_peak": {
+                "onset": 8,
+                "onset2": 0
+              },
+              "max": {
+                "frame": 0.2724741995334625,
+                "frame2": 0.004391435533761978,
+                "offset": 0.015920931473374367,
+                "offset2": 0.000438598362961784,
+                "onset": 0.1194399818778038,
+                "onset2": 0.0020124258007854223
+              },
+              "peaks": {
+                "onset": false,
+                "onset2": false
+              }
+            },
+            "pre": {
+              "all_peak": {
+                "onset": 20,
+                "onset2": 0
+              },
+              "max": {
+                "frame": 0.05407484993338585,
+                "frame2": 0.00015730722225271165,
+                "offset": 0.002812421415001154,
+                "offset2": 1.5892894225544296e-05,
+                "onset": 0.021972859278321266,
+                "onset2": 7.43996279197745e-05
+              },
+              "peaks": {
+                "onset": false,
+                "onset2": false
+              }
+            }
+          },
+          "original_head_peak": false,
+          "scoped_time_pitch_match": false,
+          "views_head_peak": {
+            "both": false,
+            "post": false,
+            "pre": false
+          }
+        },
+        {
+          "observations": {
+            "both": {
+              "all_peak": {
+                "onset": 11,
+                "onset2": 0
+              },
+              "max": {
+                "frame": 0.0025565701071172953,
+                "frame2": 4.240998805471463e-06,
+                "offset": 6.0546059103216976e-05,
+                "offset2": 4.4127827436568623e-07,
+                "onset": 0.001190661103464663,
+                "onset2": 2.8239221592230024e-06
+              },
+              "peaks": {
+                "onset": false,
+                "onset2": false
+              }
+            },
+            "normal": {
+              "all_peak": {
+                "onset": 21,
+                "onset2": 0
+              },
+              "max": {
+                "frame": 0.00026633639936335385,
+                "frame2": 8.076257813627308e-07,
+                "offset": 5.129598321218509e-06,
+                "offset2": 8.194176359666017e-08,
+                "onset": 9.513644909020513e-05,
+                "onset2": 6.52963478842139e-07
+              },
+              "peaks": {
+                "onset": false,
+                "onset2": false
+              }
+            },
+            "post": {
+              "all_peak": {
+                "onset": 15,
+                "onset2": 0
+              },
+              "max": {
+                "frame": 0.0003472688258625567,
+                "frame2": 2.115469214913901e-06,
+                "offset": 8.812690794002265e-06,
+                "offset2": 2.3523760717125697e-07,
+                "onset": 0.0001550169545225799,
+                "onset2": 1.0082869721372845e-06
+              },
+              "peaks": {
+                "onset": false,
+                "onset2": false
+              }
+            },
+            "pre": {
+              "all_peak": {
+                "onset": 18,
+                "onset2": 0
+              },
+              "max": {
+                "frame": 0.0012204662198200822,
+                "frame2": 2.2728636395186186e-06,
+                "offset": 1.7360891433781944e-05,
+                "offset2": 1.5970236688644945e-07,
+                "onset": 0.0005535834934562445,
+                "onset2": 1.5338155208155513e-06
+              },
+              "peaks": {
+                "onset": false,
+                "onset2": false
+              }
+            }
+          },
+          "original_head_peak": false,
+          "scoped_time_pitch_match": false,
+          "views_head_peak": {
+            "both": false,
+            "post": false,
+            "pre": false
+          }
+        }
+      ],
+      "scope": "bass presence",
+      "selected": 3,
+      "selected_time_pitch_matches_partial": 0
+    },
+    "M": {
+      "bp_total": 24,
+      "by_view": {
+        "both": {
+          "candidate_peaks": 0,
+          "median_global_primary_peak_cells": 5,
+          "median_primary_local_max": 0.005158847197890282
+        },
+        "normal": {
+          "candidate_peaks": 0,
+          "median_global_primary_peak_cells": 8,
+          "median_primary_local_max": 5.410733137978241e-05
+        },
+        "post": {
+          "candidate_peaks": 0,
+          "median_global_primary_peak_cells": 4,
+          "median_primary_local_max": 0.0006787765887565911
+        },
+        "pre": {
+          "candidate_peaks": 0,
+          "median_global_primary_peak_cells": 7,
+          "median_primary_local_max": 0.0003269983280915767
+        }
+      },
+      "eligible": 5,
+      "input_hash": "57add7c966fb03abb88240d61c425c0170a4468f7a3909660d2ffd549e7c4edf",
+      "matched_acoustic_bass_if_present": null,
+      "paired_candidate_fields_no_times": [
+        {
+          "observations": {
+            "both": {
+              "all_peak": {
+                "onset": 4,
+                "onset2": 0
+              },
+              "max": {
+                "frame": 0.007367729675024748,
+                "frame2": 1.987799805647228e-05,
+                "offset": 0.00012457897537387908,
+                "offset2": 7.981611247487308e-07,
+                "onset": 0.004762182477861643,
+                "onset2": 1.094706567528192e-05
+              },
+              "peaks": {
+                "onset": false,
+                "onset2": false
+              }
+            },
+            "normal": {
+              "all_peak": {
+                "onset": 8,
+                "onset2": 0
+              },
+              "max": {
+                "frame": 8.516699017491192e-05,
+                "frame2": 1.9609434787071223e-07,
+                "offset": 1.1593231192819076e-06,
+                "offset2": 3.104403845100023e-08,
+                "onset": 3.695243867696263e-05,
+                "onset2": 1.987473012832197e-07
+              },
+              "peaks": {
+                "onset": false,
+                "onset2": false
+              }
+            },
+            "post": {
+              "all_peak": {
+                "onset": 3,
+                "onset2": 0
+              },
+              "max": {
+                "frame": 0.001988897332921624,
+                "frame2": 5.43200121683185e-06,
+                "offset": 2.2342430384014733e-05,
+                "offset2": 5.313468705026025e-07,
+                "onset": 0.0015251755248755217,
+                "onset2": 5.080344635643996e-06
+              },
+              "peaks": {
+                "onset": false,
+                "onset2": false
+              }
+            },
+            "pre": {
+              "all_peak": {
+                "onset": 8,
+                "onset2": 0
+              },
+              "max": {
+                "frame": 0.00023553904611617327,
+                "frame2": 7.532869972237677e-07,
+                "offset": 5.693142611562507e-06,
+                "offset2": 1.0034029429561997e-07,
+                "onset": 0.00014614936662837863,
+                "onset2": 5.433039973468112e-07
+              },
+              "peaks": {
+                "onset": false,
+                "onset2": false
+              }
+            }
+          },
+          "original_head_peak": false,
+          "scoped_time_pitch_match": false,
+          "views_head_peak": {
+            "both": false,
+            "post": false,
+            "pre": false
+          }
+        },
+        {
+          "observations": {
+            "both": {
+              "all_peak": {
+                "onset": 5,
+                "onset2": 0
+              },
+              "max": {
+                "frame": 0.006051725707948208,
+                "frame2": 2.0320932890172116e-05,
+                "offset": 0.00027487732586450875,
+                "offset2": 2.2281692508840933e-06,
+                "onset": 0.005158847197890282,
+                "onset2": 2.17504748434294e-05
+              },
+              "peaks": {
+                "onset": false,
+                "onset2": false
+              }
+            },
+            "normal": {
+              "all_peak": {
+                "onset": 8,
+                "onset2": 0
+              },
+              "max": {
+                "frame": 9.041177690960467e-05,
+                "frame2": 6.90553349613765e-07,
+                "offset": 4.255677595210727e-06,
+                "offset2": 1.0427591945472159e-07,
+                "onset": 5.410733137978241e-05,
+                "onset2": 5.538886966860446e-07
+              },
+              "peaks": {
+                "onset": false,
+                "onset2": false
+              }
+            },
+            "post": {
+              "all_peak": {
+                "onset": 4,
+                "onset2": 0
+              },
+              "max": {
+                "frame": 0.001006333390250802,
+                "frame2": 5.943196356383851e-06,
+                "offset": 3.9277656469494104e-05,
+                "offset2": 6.874577707094431e-07,
+                "onset": 0.0006787765887565911,
+                "onset2": 5.117500222695526e-06
+              },
+              "peaks": {
+                "onset": false,
+                "onset2": false
+              }
+            },
+            "pre": {
+              "all_peak": {
+                "onset": 7,
+                "onset2": 0
+              },
+              "max": {
+                "frame": 0.0005130147910676897,
+                "frame2": 3.921427378372755e-06,
+                "offset": 2.584856702014804e-05,
+                "offset2": 6.106736805122637e-07,
+                "onset": 0.0003269983280915767,
+                "onset2": 3.4351464819337707e-06
+              },
+              "peaks": {
+                "onset": false,
+                "onset2": false
+              }
+            }
+          },
+          "original_head_peak": false,
+          "scoped_time_pitch_match": false,
+          "views_head_peak": {
+            "both": false,
+            "post": false,
+            "pre": false
+          }
+        },
+        {
+          "observations": {
+            "both": {
+              "all_peak": {
+                "onset": 5,
+                "onset2": 0
+              },
+              "max": {
+                "frame": 0.010174285620450974,
+                "frame2": 4.818611341761425e-05,
+                "offset": 0.00033591536339372396,
+                "offset2": 3.4904867334262235e-06,
+                "onset": 0.005605641286820173,
+                "onset2": 4.086191256646998e-05
+              },
+              "peaks": {
+                "onset": false,
+                "onset2": false
+              }
+            },
+            "normal": {
+              "all_peak": {
+                "onset": 8,
+                "onset2": 0
+              },
+              "max": {
+                "frame": 0.00010408223897684366,
+                "frame2": 5.498792461366975e-07,
+                "offset": 2.468379307174473e-06,
+                "offset2": 4.512480700213928e-08,
+                "onset": 6.317929364740849e-05,
+                "onset2": 6.035988349140098e-07
+              },
+              "peaks": {
+                "onset": false,
+                "onset2": false
+              }
+            },
+            "post": {
+              "all_peak": {
+                "onset": 6,
+                "onset2": 0
+              },
+              "max": {
+                "frame": 0.0003585830854717642,
+                "frame2": 1.7481338545621838e-06,
+                "offset": 1.199609505420085e-05,
+                "offset2": 1.9708087961589627e-07,
+                "onset": 0.00028717395616695285,
+                "onset2": 1.944219320648699e-06
+              },
+              "peaks": {
+                "onset": false,
+                "onset2": false
+              }
+            },
+            "pre": {
+              "all_peak": {
+                "onset": 5,
+                "onset2": 0
+              },
+              "max": {
+                "frame": 0.001646415563300252,
+                "frame2": 7.748116331640631e-06,
+                "offset": 5.960720227449201e-05,
+                "offset2": 8.906753805604239e-07,
+                "onset": 0.0011462043039500713,
+                "onset2": 1.0588611985440366e-05
+              },
+              "peaks": {
+                "onset": false,
+                "onset2": false
+              }
+            }
+          },
+          "original_head_peak": false,
+          "scoped_time_pitch_match": false,
+          "views_head_peak": {
+            "both": false,
+            "post": false,
+            "pre": false
+          }
+        }
+      ],
+      "scope": "without bass; real tonal emission may exist",
+      "selected": 3,
+      "selected_time_pitch_matches_partial": 0
+    },
+    "PM": {
+      "bp_total": 30,
+      "by_view": {
+        "both": {
+          "candidate_peaks": 0,
+          "median_global_primary_peak_cells": 5,
+          "median_primary_local_max": 0.0007722015143372118
+        },
+        "normal": {
+          "candidate_peaks": 0,
+          "median_global_primary_peak_cells": 11,
+          "median_primary_local_max": 1.864461592049338e-05
+        },
+        "post": {
+          "candidate_peaks": 0,
+          "median_global_primary_peak_cells": 5,
+          "median_primary_local_max": 9.189647971652448e-05
+        },
+        "pre": {
+          "candidate_peaks": 0,
+          "median_global_primary_peak_cells": 11,
+          "median_primary_local_max": 0.00012189297558506951
+        }
+      },
+      "eligible": 8,
+      "input_hash": "64d07675c36c2c0244e30ea0c99464736fe279d13fb7f24e3219ef0016953b86",
+      "matched_acoustic_bass_if_present": null,
+      "paired_candidate_fields_no_times": [
+        {
+          "observations": {
+            "both": {
+              "all_peak": {
+                "onset": 5,
+                "onset2": 0
+              },
+              "max": {
+                "frame": 0.00776658533141017,
+                "frame2": 2.0655032130889595e-05,
+                "offset": 0.00023708601656835526,
+                "offset2": 1.7437116639484884e-06,
+                "onset": 0.0026563697028905153,
+                "onset2": 8.749716471356805e-06
+              },
+              "peaks": {
+                "onset": false,
+                "onset2": false
+              }
+            },
+            "normal": {
+              "all_peak": {
+                "onset": 11,
+                "onset2": 0
+              },
+              "max": {
+                "frame": 7.326245395233855e-05,
+                "frame2": 1.243733578348838e-07,
+                "offset": 8.298350735458371e-07,
+                "offset2": 2.345151450811045e-08,
+                "onset": 2.4433880753349513e-05,
+                "onset2": 5.928434276825101e-08
+              },
+              "peaks": {
+                "onset": false,
+                "onset2": false
+              }
+            },
+            "post": {
+              "all_peak": {
+                "onset": 3,
+                "onset2": 0
+              },
+              "max": {
+                "frame": 0.00042605327325873077,
+                "frame2": 9.519051218376262e-07,
+                "offset": 1.5058155440783594e-05,
+                "offset2": 4.492690379720443e-07,
+                "onset": 0.00018681764777284116,
+                "onset2": 3.5417255617176124e-07
+              },
+              "peaks": {
+                "onset": false,
+                "onset2": false
+              }
+            },
+            "pre": {
+              "all_peak": {
+                "onset": 12,
+                "onset2": 0
+              },
+              "max": {
+                "frame": 0.00031745489104650915,
+                "frame2": 1.1144966265419498e-06,
+                "offset": 5.400333066063467e-06,
+                "offset2": 8.658160055574626e-08,
+                "onset": 0.0001382492046104744,
+                "onset2": 3.8156468917804887e-07
+              },
+              "peaks": {
+                "onset": false,
+                "onset2": false
+              }
+            }
+          },
+          "original_head_peak": false,
+          "scoped_time_pitch_match": false,
+          "views_head_peak": {
+            "both": false,
+            "post": false,
+            "pre": false
+          }
+        },
+        {
+          "observations": {
+            "both": {
+              "all_peak": {
+                "onset": 5,
+                "onset2": 0
+              },
+              "max": {
+                "frame": 0.0008147330372594297,
+                "frame2": 2.624813078000443e-06,
+                "offset": 2.7579471861827187e-05,
+                "offset2": 2.186209826504637e-07,
+                "onset": 0.0007722015143372118,
+                "onset2": 1.4097854545980226e-06
+              },
+              "peaks": {
+                "onset": false,
+                "onset2": false
+              }
+            },
+            "normal": {
+              "all_peak": {
+                "onset": 11,
+                "onset2": 0
+              },
+              "max": {
+                "frame": 2.5656958314357325e-05,
+                "frame2": 2.4125398567775846e-07,
+                "offset": 9.469117685512174e-07,
+                "offset2": 2.2846689873290416e-08,
+                "onset": 1.749488183122594e-05,
+                "onset2": 1.2481419275900407e-07
+              },
+              "peaks": {
+                "onset": false,
+                "onset2": false
+              }
+            },
+            "post": {
+              "all_peak": {
+                "onset": 5,
+                "onset2": 0
+              },
+              "max": {
+                "frame": 0.00011543917935341597,
+                "frame2": 7.608911687384534e-07,
+                "offset": 4.401067144499393e-06,
+                "offset2": 7.730114504056473e-08,
+                "onset": 9.189647971652448e-05,
+                "onset2": 2.8747766123160545e-07
+              },
+              "peaks": {
+                "onset": false,
+                "onset2": false
+              }
+            },
+            "pre": {
+              "all_peak": {
+                "onset": 11,
+                "onset2": 0
+              },
+              "max": {
+                "frame": 0.00018173025455325842,
+                "frame2": 1.148277874563064e-06,
+                "offset": 6.8928347900509834e-06,
+                "offset2": 1.0361867452957085e-07,
+                "onset": 0.00012189297558506951,
+                "onset2": 7.199008109637361e-07
+              },
+              "peaks": {
+                "onset": false,
+                "onset2": false
+              }
+            }
+          },
+          "original_head_peak": false,
+          "scoped_time_pitch_match": false,
+          "views_head_peak": {
+            "both": false,
+            "post": false,
+            "pre": false
+          }
+        },
+        {
+          "observations": {
+            "both": {
+              "all_peak": {
+                "onset": 5,
+                "onset2": 0
+              },
+              "max": {
+                "frame": 0.030426880344748497,
+                "frame2": 0.0001318244612775743,
+                "offset": 0.00021832739003002644,
+                "offset2": 2.4753499019425362e-06,
+                "onset": 0.00018978019943460822,
+                "onset2": 2.3757945655233925e-06
+              },
+              "peaks": {
+                "onset": false,
+                "onset2": false
+              }
+            },
+            "normal": {
+              "all_peak": {
+                "onset": 11,
+                "onset2": 0
+              },
+              "max": {
+                "frame": 0.0562312938272953,
+                "frame2": 0.0002207854122389108,
+                "offset": 7.455090235453099e-05,
+                "offset2": 8.216915148295811e-07,
+                "onset": 1.864461592049338e-05,
+                "onset2": 3.610560384004202e-07
+              },
+              "peaks": {
+                "onset": false,
+                "onset2": false
+              }
+            },
+            "post": {
+              "all_peak": {
+                "onset": 5,
+                "onset2": 0
+              },
+              "max": {
+                "frame": 0.10905349999666214,
+                "frame2": 0.0013564747059717774,
+                "offset": 0.000150008374475874,
+                "offset2": 5.76268485019682e-06,
+                "onset": 3.4333519579377025e-05,
+                "onset2": 2.3768052415107377e-06
+              },
+              "peaks": {
+                "onset": false,
+                "onset2": false
+              }
+            },
+            "pre": {
+              "all_peak": {
+                "onset": 11,
+                "onset2": 0
+              },
+              "max": {
+                "frame": 0.015070907771587372,
+                "frame2": 2.4007591491681524e-05,
+                "offset": 3.533002745825797e-05,
+                "offset2": 2.449992280162405e-07,
+                "onset": 2.8283635401749052e-05,
+                "onset2": 1.964651659136507e-07
+              },
+              "peaks": {
+                "onset": false,
+                "onset2": false
+              }
+            }
+          },
+          "original_head_peak": false,
+          "scoped_time_pitch_match": false,
+          "views_head_peak": {
+            "both": false,
+            "post": false,
+            "pre": false
+          }
+        }
+      ],
+      "scope": "without bass; real tonal emission may exist",
+      "selected": 3,
+      "selected_time_pitch_matches_partial": 0
+    }
+  },
+  "confidence": null,
+  "controller_sha256": "5599a05cd6ea8d32405698590c47c674ef60cc011342a9df54918fcb8c7f4f96",
+  "echo_alias": {
+    "identical": true,
+    "pcm_sha": "2c97b9a9eafb44d5f1d54d3f4d200a62f1133d148b61f502afd2c9462521ebc4",
+    "views": {
+      "both": {
+        "all_peak": {
+          "onset": 4,
+          "onset2": 0
+        },
+        "max": {
+          "frame": 0.7129621505737305,
+          "frame2": 0.002255345694720745,
+          "offset": 0.005645397584885359,
+          "offset2": 0.00015599321341142058,
+          "onset": 0.5729655623435974,
+          "onset2": 0.0016576626803725958
+        },
+        "peaks": {
+          "onset": true,
+          "onset2": false
+        }
+      },
+      "post": {
+        "all_peak": {
+          "onset": 4,
+          "onset2": 0
+        },
+        "max": {
+          "frame": 0.830251932144165,
+          "frame2": 0.0015384502476081252,
+          "offset": 0.0032188899349421263,
+          "offset2": 6.500981544377282e-05,
+          "onset": 0.6694672703742981,
+          "onset2": 0.0011465215357020497
+        },
+        "peaks": {
+          "onset": true,
+          "onset2": false
+        }
+      },
+      "pre": {
+        "all_peak": {
+          "onset": 4,
+          "onset2": 0
+        },
+        "max": {
+          "frame": 0.7129621505737305,
+          "frame2": 0.002255345694720745,
+          "offset": 0.005645397584885359,
+          "offset2": 0.00015599321341142058,
+          "onset": 0.5729655623435974,
+          "onset2": 0.0016576626803725958
+        },
+        "peaks": {
+          "onset": true,
+          "onset2": false
+        }
+      }
+    }
+  },
+  "freeze_sha256": "d0b6f84e3b4cd846f6f021e87d26d169ef49c4831f81ad4aaeca2b402b4eecf9",
+  "ort": "1.20.1",
+  "plan_sha256": "57661e7762880bf604171d8327c3f9e1374adef591df6bad3cb38906f37132f2",
+  "private_controller_output_sha256": "0e3f65e371b20ffd4553329fa0d495698331ec318b3da82da4219bfdb680590e",
+  "rss_MiB": 1396.7734375,
+  "seconds": 814.767036359,
+  "selection": "BLOCKED_FOR_SELECTION",
+  "stock_bp_sha256": "2c3c1d144bfa61ad236e92e169c13535c880469a12a047d4e73451f2c059a0ec",
+  "torch": "2.7.1+cpu"
+}
