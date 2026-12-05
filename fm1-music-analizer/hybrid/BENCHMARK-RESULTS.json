@@ -1193,7 +1193,13 @@
       "accepted": false,
       "limitations": "Dettato concurrente; ruta experimental sin exportación ni reserva independiente"
     },
-    "dettato_full": "PENDING",
+    "dettato_full": {
+      "trilithon": "PASS técnico: 8536 eventos en JSON/CSV; 1618 abstenciones MIDI",
+      "caesium": "IN_PROGRESS",
+      "resonance": "PENDING",
+      "precision_global": "BLOCKED: referencias exhaustivas ausentes",
+      "etapas_internas": "SKIPPED en inferencia stock"
+    },
     "automatic_selection": "BLOCKED_FOR_SELECTION",
     "physical": "BLOCKED"
   }

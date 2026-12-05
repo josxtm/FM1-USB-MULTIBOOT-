@@ -37,3 +37,21 @@ Intervalos cronológicos de 30 s, **no etiquetas de estructura musical**: Trilit
 Tiempo total `1106,181 s`, usuario `1072,429 s`, sistema `784,897 s`; pico RSS muestreado del árbol `3.989.958.656 B`, PSS muestreado `3.987.552.256 B`, espacio virtual muestreado `4.452.913.152 B`, máximo RSS de hijo `3.896.216 KiB`. Se muestreó cada 0,5 s: no equivale a pico exacto agregado de cgroup. Durante la misma ejecución se realizaron otras pruebas, incluidas dos pasadas de Basic Pitch; el tiempo no es comparación aislada. El consumo observado en x86-64 supera el presupuesto orientativo de 2,5 GiB, pero no es medición Pi ni predicción exacta de su consumo. Fuente de modelo SHA `0aaffa4a736ec77bd4085903f7fa08aad3db5b5109b84266623bcee888fd9e52`.
 
 Comparación diagnóstica del mismo WAV: 603 parejas de igual altura/inicio, 980 emisiones BP sin pareja y 7.933 Dettato sin pareja; 697 pares candidatos de octava y 2.322 solapamientos. En el matching máximo, 569 parejas son forzadas y 34 no forzadas; 109 tienen finales alineados por el criterio descriptivo. Estas relaciones no son TP/FP, no acreditan corrección ni generan propuestas. No se obtuvieron por separado las etapas RAW/REPAIR/GROUPED en esta pasada stock; siguen pendientes como comparación de etapas. El test de transferencia PRACTICE local verificó el manifiesto y conservó las 8.536 emisiones con tempo desconocido; no es integración de firmware. Dettato para las otras dos obras se ha iniciado secuencialmente; no se registran resultados hasta completarlas y verificarlas.
+
+## Reproducción del procesamiento
+
+Obtener las mezclas completas desde las fuentes y licencias citadas; verificar primero los SHA de origen y conservar cada archivo. Usar FFmpeg 7.1.5 para decodificar sin remuestreo: `ffmpeg -i entrada.flac -c:a pcm_s24le trilithon.wav` para el FLAC y `ffmpeg -i entrada.m4a -c:a pcm_f32le caesium.wav` o `ffmpeg -i entrada.mp3 -c:a pcm_f32le resonance.wav` para los archivos con pérdida. No se afirma que otro decodificador o versión genere idéntico contenedor o PCM: contrastar ambos hashes y geometría antes de comparar. La aplicación requiere sus entornos y modelos locales correspondientes; no se incluyen los pesos en este informe.
+
+Desde la raíz del repositorio, con rutas locales y hashes de modelo verificados, ejecutar por ejemplo:
+
+```sh
+python fm1-music-analizer/hybrid/measure_full_run.py \
+  --python /ruta/al/entorno/bin/python --wav /ruta/a/la/cancion.wav \
+  --engine basic-pitch --model /ruta/al/modelo.onnx --sha256 HASH_MODELO \
+  --out /ruta/nueva/resultado.zip --log /ruta/nueva/ejecucion.log \
+  --report /ruta/nueva/recursos.json
+python fm1-music-analizer/hybrid/summarize_fulltrack.py \
+  /ruta/a/la/cancion.wav /ruta/nueva/resultado.zip --out /ruta/nueva/resumen.json
+```
+
+Para Dettato utilizar `--engine dettato` y el manifiesto local del modelo con su SHA correspondiente. El ejecutor impide sobrescribir sus salidas; ejecutar cada motor por separado y preservar también los errores. Para una comparación de recursos rigurosa, repetir sin otros trabajos y medir cgroup por etapa. La existencia de un ZIP no certifica inferencia ni exactitud musical; el informe verifica la integridad del contenido pero no sustituye referencias independientes.
