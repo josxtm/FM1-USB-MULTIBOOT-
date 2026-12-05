@@ -439,3 +439,7 @@ Controles propios a 16 kHz, 2 s: `g(p,a,b)=(0,13*sin(2*pi*f*t)+0,06*sin(4*pi*f*t
 ## OPL2-ISOLATED-GATE-WITNESS-130 / OPL2-BUFFER-GATE-DISPATCH-131
 
 [Vectores y métricas 130](OPL2-ISOLATED-GATE-WITNESS-130.md) · [contraste 131](OPL2-BUFFER-GATE-DISPATCH-131.md) · [manifiesto](OPL2-GATE-EVIDENCE-130-131.json). QA reproducible, no componente de producción: conservar por separado valor del piano roll, expectativa en el sintetizador, período acústico corroborado, tiempo de comando, primera diferencia causal y soporte RMS. Veto: si las réplicas PCM no son idénticas, no asignar diferencia temporal. El período observado de un patch y el múltiplo de 256 del renderer probado no se trasladan a otros bancos sin verificar. La única nota corta omitida por duración sigue sin insertar.
+
+## PAOLO-SYNCARP-SHAKER-132/133 y PHASE-SHORT-GEOMETRY-134
+
+[Corpus, métricas y casos 132–133](PAOLO-SYNCARP-SHAKER-132.md) · [controles 134](PHASE-SHORT-GEOMETRY-134.md). QA, no integración. En el control causal el shaker recorta soporte de doce ataques correctos de Basic Pitch hasta la etapa de duración; su propia pista no emite notas stock. Usar PCM congelado y roles de pista, no inferir que todos los rechazos son correctos ni usar referencias en ejecución. 134 refuta que la pérdida de periodicidad acabe un comando: abstenerse en origen ambiguo, cambio tímbrico, cola no periódica o conflictos sin otro soporte. No activar ni retocar el original.
