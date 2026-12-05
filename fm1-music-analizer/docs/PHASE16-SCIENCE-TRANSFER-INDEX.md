@@ -1,0 +1,21 @@
+# FM1 MUSIC ANALIZER · Índice de transferencia científica · Fase 16
+
+05/12/2026 · Auditoría 029. Solo ciencia y QA. Selección automática desactivada: `confidence:null` / `BLOCKED_FOR_SELECTION`. Objetivo ≥95 % de precisión **y** sensibilidad sobre dominio validado, inicio y nota completa por separado: todavía no demostrado.
+
+## Punto de partida, no repetir
+
+- [257 · DUAL-BOUNDARY-232](DUAL-BOUNDARY-ARCHIVED-257.md): **C, rechazado como selector**. Settel con eco supera todas las guardas y añade un falso positivo. Conservar Tectonic como desarrollo y el negativo como regresión; no cambiar el algoritmo congelado.
+- [258 · Retardo fuera de ajuste](HELDOUT-DELAY-WITNESS-258.md): **A/C, diagnóstico y no incorporar como veto**. Retardo exacto, 2,22 % explicado en la nota falsa de 257. Repeticiones PCM idénticas no resuelven la fuente.
+- [259 · Final prematuro Tectonic](TECTONIC-RAW-END-ADMISSION-259.md): **A, admisión bloqueada**. PCM histórico válido; recortes nuevos no deterministas. No sustituir el WAV ni inferir Note Off.
+
+## Resultados de fase 16
+
+- [261 · Ataque localizado a dos resoluciones](LOCALIZED-HARMONIC-FLUX-261.md) (**C, rechazado**): cero corroboraciones en el bajo original. Pasa 4/6 AM y 4/6 ecos; conservar como QA negativo, no como selector. Sin cambios en notas.
+
+## Codex, solo lectura
+
+[PR #119](https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/119) en borrador, head `90ed046df563d4770df49da0b8053020e7956e92`; [comparación con 07e24fb](https://github.com/josxtm/FM1-USB-MULTIBOOT-/compare/07e24fb...90ed046) de documentación solamente. [CI ligero 47548863094](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47548863094) verificado en verde, sin nuevo artefacto. [Paquete experimental v0.1.0, artefacto 15939478063](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47536999708/artifacts/15939478063) verificado por metadatos de CI, no reinstalado por Dot. Sus pruebas declaradas son x86-64, no validan Android/TLS LAN/ARM64 ni paridad musical. No consta v0.2.0 publicada en este head. Raspberry Pi 4 Model B, 4 GB ARM64, procesamiento secuencial offline y presupuesto orientativo 2,5 GiB; sin certificación física.
+
+Leyenda: **A** diagnóstico; **B** experimental; **C** rechazado para uso operativo; **D** validado independientemente; **E** transferible. Un vector transferible para QA no autoriza activar un corrector. No publicar audio, pesos ni el maestro. No editar la rama de Codex, PR, hardware, firmware ni FM1 PRACTICE.
+
+- **260 · A, diagnóstico causal acotado:** [DETTATO-NEURAL-BRANCHES-260](DETTATO-NEURAL-BRANCHES-260.md). Las seis cabezas se mantienen bit a bit con los observadores en 8/8 brazos; sustituir el contexto de la mezcla por el del bajo aislado devuelve 6/7 picos de ataque, cambiar solo el stem directo devuelve 0/7. No implica recuperar notas en inferencia real ni identifica una capa individual. Usar como QA y priorizar localización dentro del camino contextual, no desplegar donantes.
