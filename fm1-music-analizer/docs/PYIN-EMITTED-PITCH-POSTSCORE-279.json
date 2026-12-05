@@ -1,0 +1,50 @@
+{
+  "emissions_sealed_sha": "5f5c03b4bc14770d82cb6ef7f3f9d449ea78a0a6546b91d78b7659692b05ba6d",
+  "predictions_sealed_sha": "93fa5ffcfe4046c7639b823146c74949bd2b8408327cbb9b0a271636a9b966c5",
+  "realizations": {
+    "18587-12": {
+      "groups_total_and_with_periodicity": {
+        "confirmed_pair": [
+          2,
+          1
+        ],
+        "unknown_partial_scope": [
+          2,
+          1
+        ]
+      },
+      "private_label_sha": "bbde8da45e80bae65b7be78c449fb120026453b6448c412b0e24d675c29d19ae"
+    },
+    "18587-7": {
+      "groups_total_and_with_periodicity": {
+        "unknown_partial_scope": [
+          7,
+          5
+        ]
+      },
+      "private_label_sha": "623eb7d8654435fdd34d22c9cd235948310cb854b4912424ce9de468905d16eb"
+    },
+    "19046": {
+      "groups_total_and_with_periodicity": {
+        "confirmed_pair": [
+          6,
+          6
+        ],
+        "unmatched_annotated_scope_not_semantic_negative": [
+          1,
+          1
+        ]
+      },
+      "private_label_sha": "5468c9f08cc253a8a17b0a52e7d17c3cf5f9b59c2f6b03ed19acfc742546c140"
+    },
+    "24026": {
+      "groups_total_and_with_periodicity": {
+        "unknown_partial_scope": [
+          1,
+          0
+        ]
+      },
+      "private_label_sha": "12f5953aabda0d19db963582718d9786cab38aa4deaafc75bc1b407cfcd26200"
+    }
+  }
+}
