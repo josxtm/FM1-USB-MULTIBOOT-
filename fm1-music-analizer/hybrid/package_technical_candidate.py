@@ -1,0 +1,40 @@
+"""Package tracked public technical sources only; deterministic and no overwrite."""
+import argparse,hashlib,json,os,subprocess,tempfile,zipfile
+from pathlib import Path
+
+DOCS=('SCIENTIFIC-TRANSFER-CONTRACTS.md','ATOMIC-RELATED-EDITS-QA-202.json','CALIBRATION-PROVENANCE-DIAGNOSTIC.json','NEON-SKYLINE-RENDER-REPRODUCTION.md','DETTATO-REPAIR-CAUSAL-96-VECTORS.json')
+ALLOWED={'.py','.md','.json','.txt'}
+
+def build(output):
+ root=Path(__file__).resolve().parents[2];module='fm1-music-analizer/hybrid/'
+ listed=subprocess.check_output(['git','-C',str(root),'ls-files','-z','--',module]).decode().split('\0')
+ paths=[]
+ for name in filter(None,listed):
+  path=Path(name);relative=path.relative_to(module)
+  if path.suffix not in ALLOWED or len(relative.parts)>2 or (len(relative.parts)==2 and relative.parts[0] not in ('tests','tests_heavy')):continue
+  if (root/path).is_symlink() or not (root/path).is_file():raise ValueError('unsafe or missing tracked file: '+name)
+  paths.append(name)
+ for name in DOCS:
+  path=Path('fm1-music-analizer/docs')/name
+  if (root/path).is_symlink() or not (root/path).is_file():raise ValueError('missing fixture: '+str(path))
+  paths.append(str(path))
+ paths=sorted(set(paths));payload={name:(root/name).read_bytes() for name in paths}
+ manifest={'name':'FM1 MUSIC ANALIZER — HYBRID ENGINE v2.78 TECHNICAL CANDIDATE','status':'technical_review_only','master_included':False,'models_included':False,'automatic_recovery_enabled':False,'files':{name:{'sha256':hashlib.sha256(data).hexdigest(),'bytes':len(data)} for name,data in payload.items()}}
+ payload['CANDIDATE-MANIFEST.json']=(json.dumps(manifest,ensure_ascii=False,sort_keys=True,indent=2)+'\n').encode()
+ output=Path(output)
+ if output.exists():raise FileExistsError(output)
+ output.parent.mkdir(parents=True,exist_ok=True);temp=None
+ try:
+  with tempfile.NamedTemporaryFile(dir=output.parent,prefix='.fm1-candidate-',delete=False) as f:
+   temp=Path(f.name)
+   with zipfile.ZipFile(f,'w',compression=zipfile.ZIP_DEFLATED) as z:
+    for name,data in sorted(payload.items()):
+     info=zipfile.ZipInfo(name,(1980,1,1,0,0,0));info.compress_type=zipfile.ZIP_DEFLATED;info.external_attr=0o100644<<16;z.writestr(info,data)
+   f.flush();os.fsync(f.fileno())
+  os.link(temp,output)
+ finally:
+  if temp is not None:temp.unlink(missing_ok=True)
+ return hashlib.sha256(output.read_bytes()).hexdigest()
+
+if __name__=='__main__':
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('output');a=p.parse_args();print(build(a.output))
