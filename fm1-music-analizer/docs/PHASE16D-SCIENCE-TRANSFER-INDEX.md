@@ -55,3 +55,10 @@ Conservar cerrados DUAL-BOUNDARY-232, BRACKET-250, LOCALIZED-HARMONIC-FLUX-261 y
 - **286, [Nullsample](NULLSAMPLE-PAIRED-ENTRY-286.md):** 174/174 notas de comando concuerdan JSON/MIDI dentro de 3 ms y PCM repetible; solo 6/20 sondas aisladas de bajo confirman altura bajo el criterio fijado, negativo 0/20. Mantener como comando de un generador, no reserva musical. Próxima evidencia: inferir la trayectoria del render lossless con reloj de síntesis, sin retocar la regla de admisión por pico.
 
 La Fase 16D permanece abierta: no hay datos independientes suficientes para entrenar ni activar clasificación. `confidence:null` / `BLOCKED_FOR_SELECTION`.
+
+### Cortes 287–289 · Trayectoria de bajo 808 y regresión de pitch bend
+
+- **287, [testigo nativo Nullsample](NULLSAMPLE-NATIVE-TRAJECTORY-287.md):** 5.027.210 muestras exactas con observador pasivo; en 20/20 ventanas el pico concuerda con la trayectoria real y en 6/20 con el objetivo MIDI. Testigo de un stem y una cadena; conservar comandos separados, sin reabrir el criterio fallido del 286.
+- **288–289, [Basic Pitch y bend](NULLSAMPLE-PITCH-CLOCK-BP-288-289.md):** 34/60 instantes difieren en altura de comando y de trayectoria. El bend stock conserva los 621 eventos, pero gana 11 y pierde ocho apoyos de trayectoria en bajo aislado; en mezcla gana dos y pierde dos. Rechazado como corrector. No exportar una trayectoria no validada como identidad musical ni nota completa.
+
+Sin nueva reserva natural ni datos suficientes para entrenar. Fase 16D abierta, `confidence:null` / `BLOCKED_FOR_SELECTION`.
