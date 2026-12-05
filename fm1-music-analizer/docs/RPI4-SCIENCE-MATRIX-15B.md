@@ -31,3 +31,8 @@ Objetivo: **Raspberry Pi OS Lite de 64 bits, 4 GB ARM64**, tablet Android en red
 ### Fase 15D · mediciones de laboratorio
 
 Tectonic pre-RAW 251: Dettato v2.0.1/Torch 2.7.1+cpu, 2/1 hilos, ~79 s y 1.617 MiB RSS x86-64 para 13,714 s; guarda 250 ~22 ms, descartada musicalmente. Controles 252: Dettato ~99 s / 1.588 MiB con carga; Basic Pitch 0.4.0/ORT 1.20.1 ~0,35 s de inferencia / 254 MiB RSS. Etapa percusión 254 ~1,14–1,47 s por brazo / 402 MiB RSS. Mediciones de laboratorio con pesos locales, no certificación física ni de tiempos en ARM64. Dependencias, pesos y licencias previamente fijados, sin nuevos modelos. Procesamiento Pi 4 de 4 GB sigue previsto offline y secuencial, 2,5 GiB orientativos; microlotes experimentales.
+
+
+### 257 · Medición x86-64, no certificación ARM64
+
+El [control 257](DUAL-BOUNDARY-ARCHIVED-257.md) falló como selector. Basic Pitch: 0,12–0,32 s tras carga / RSS de proceso 300,2 MiB. Dettato: 30,78 s / 1.459 MiB en Bass House, 51,53 s / 1.539 MiB en Settel E. Cruce <2 ms por realización, sin modelos adicionales. No se recomienda llevar el selector a Pi 4; el paquete experimental de Codex no prueba instalación o rendimiento físico.
