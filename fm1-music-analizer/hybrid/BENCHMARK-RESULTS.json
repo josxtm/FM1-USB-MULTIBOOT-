@@ -1014,7 +1014,22 @@
       "artifact_id": 15945219318
     },
     "physical_rpi": "BLOCKED",
-    "dettato_arm64": "PENDING",
-    "automatic_selection": "BLOCKED_FOR_SELECTION"
+    "dettato_arm64": {
+      "workflow": 47551180155,
+      "input": "WAV sintético 2 s",
+      "events": 1,
+      "quarantine": 0,
+      "wall_seconds": 43.74,
+      "peak_rss_kib": 1469328,
+      "platform": "Ubuntu ARM64 genérico",
+      "pip_check": "FAIL: decorator ausente, sympy 1.13.1 incompatible con torch 2.7.1; repetición corregida pendiente"
+    },
+    "automatic_selection": "BLOCKED_FOR_SELECTION",
+    "cross_architecture": {
+      "status": "PARTIAL",
+      "same_wav_hash_and_event_count": "5 PCM16 sintéticos",
+      "float_chord": "WAV SHA diferente; comparación no válida",
+      "identities_and_timings": "pendiente"
+    }
   }
 }

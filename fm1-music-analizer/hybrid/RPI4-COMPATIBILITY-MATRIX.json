@@ -63,7 +63,8 @@
       "availability": "A",
       "installation": "F",
       "physical": "F",
-      "note": "Wheel puro publicado; dependencias/modelos y memoria ARM64 pendientes."
+      "note": "Wheel puro publicado; dependencias/modelos y memoria ARM64 pendientes.",
+      "native_arm64_ci": "PASS limitado: inferencia sintética y exportación en runner genérico 47551180155; pip check FAIL por dos incompatibilidades, repetición pendiente; no Pi física."
     },
     "YourMT3+": {
       "availability": "F",

@@ -303,3 +303,9 @@ Sincronizados posteriormente los cortes científicos 260–261 hasta `036694d`; 
 - PASS: actualización y rollback con testigos temporales, rechazo de archivo manipulado, archivo no declarado, enlace simbólico, servicio activo simulado y ruta de rollback insegura. No constituye validación de systemd ni de pérdida eléctrica en Raspberry física.
 - PASS: HTTPS local con certificado confiable y SAN `localhost`, prueba de fallo por identidad incorrecta y autenticación de la API. No equivale a una auditoría de seguridad independiente ni a Android físico.
 - BLOCKED: instalación oficial completa Basic Pitch, wheelhouse redistribuible auditado, validación de Dettato en Pi, Android, consumo en Pi, canciones privadas, pruebas físicas y precisión musical. Las salidas de QA sintética no son evaluación de precisión.
+
+Resultados adicionales de fase 16B:
+
+- PASS de inferencia real Dettato 2.0.1 en Ubuntu ARM64 genérico [47551180155](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47551180155): WAV sintético de 2 s, una emisión, cero cuarentenas, JSON/CSV/MIDI en ZIP íntegro; 43,74 s y pico RSS 1.469.328 KiB en ese runner. `pip check` detectó dos inconsistencias: `decorator` ausente y `sympy 1.13.1` inferior a lo requerido por Torch 2.7.1. La repetición con versiones corregidas está en curso y es requisito para cerrar ese aspecto; no extrapolar a Pi física.
+- PASS limitado: aplicación de actualización v0.1.0 → v0.2.0 → v0.3.0 y rollback con los ZIP reales en directorios temporales; trabajo original conservado. La comprobación de servicio inactivo se simuló y no se probó interrupción eléctrica.
+- Comparación ARM64/x86 de Basic Pitch ONNX 1.32.0: cinco WAV PCM16 sintéticos coinciden en SHA y recuento de eventos; el sexto WAV FLOAT no tiene el mismo SHA entre arquitecturas, por lo que su recuento no establece paridad. La igualdad de recuentos no demuestra igualdad de identidades o tiempos; comparación detallada pendiente.
