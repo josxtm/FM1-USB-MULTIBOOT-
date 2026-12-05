@@ -1,0 +1,308 @@
+{
+  "accepted_negatives": [
+    "crossfeed-11",
+    "filtered-11",
+    "mid_side-11",
+    "filtered-23"
+  ],
+  "ambiguous_alias": {
+    "angle_deg": 0.1641581658716437,
+    "folds": [
+      {
+        "gap": 0.36983451980314586,
+        "rank_ratio": 0.13489278652754755
+      },
+      {
+        "gap": 0.3685749915499873,
+        "rank_ratio": 0.13562192382856944
+      }
+    ],
+    "heldout": [
+      0.01070992084784484,
+      0.011624519933248482
+    ],
+    "pcm_sha256": "ddd35bf38a0315be8effb34787d1f4942475b09e9e5d2f48dc53425ba2c09ed7",
+    "reasons": [],
+    "status": "geometry_accepted_not_source_verified",
+    "truth_identifiable": false
+  },
+  "confidence": null,
+  "elapsed_s": 0.7269885500000157,
+  "id": "STEREO-LAG-HARD-NEGATIVES-222",
+  "natural": [
+    {
+      "folds": [
+        {
+          "rank_ratio": 0.0,
+          "reason": "insufficient_rank"
+        },
+        {
+          "rank_ratio": 0.0,
+          "reason": "insufficient_rank"
+        }
+      ],
+      "id": "Neon",
+      "pcm_sha256": "532e6c9a6ca237cdf0100c5e35f25c6c25bd14b4b6042c4d567a401ecac32764",
+      "reasons": [
+        "insufficient_rank"
+      ],
+      "status": "abstain"
+    },
+    {
+      "id": "Tectonic",
+      "status": "excluded_unverified_pcm"
+    }
+  ],
+  "original_algorithm_sha256": "794126435e2f61c9c562236f4b03eb9447d7af9bf70049f28b22df8fc5dd8fa8",
+  "plan_sha256": "dd70239298dfd9b15ccb967a4e74fb05baf45cab0a77ac576c40f7e1526035b2",
+  "rss_mib": 227.71875,
+  "runner_sha256": "0085780c669e1446b378d1a95066a0a590692113bf24b9f404f258f58493e13c",
+  "selection": "BLOCKED_FOR_SELECTION",
+  "status": "FAIL_SOURCE_UNIQUENESS",
+  "tests": [
+    {
+      "folds": [
+        {
+          "gap": 0.0034364415856058717,
+          "rank_ratio": 0.18331526766861642,
+          "reason": "weak_lag_contrast"
+        },
+        {
+          "gap": 0.0039863039790447655,
+          "rank_ratio": 0.18061304100480938,
+          "reason": "weak_lag_contrast"
+        }
+      ],
+      "id": "crossfeed-3",
+      "kind": "negative_single_voice",
+      "reasons": [
+        "weak_lag_contrast"
+      ],
+      "status": "abstain"
+    },
+    {
+      "folds": [
+        {
+          "gap": 0.0069466195899539574,
+          "rank_ratio": 0.40661506299463734,
+          "reason": "weak_lag_contrast"
+        },
+        {
+          "gap": 0.007827745414784046,
+          "rank_ratio": 0.4038020474298935,
+          "reason": "weak_lag_contrast"
+        }
+      ],
+      "id": "filtered-3",
+      "kind": "negative_single_voice",
+      "reasons": [
+        "weak_lag_contrast"
+      ],
+      "status": "abstain"
+    },
+    {
+      "folds": [
+        {
+          "gap": 0.003436441585606037,
+          "rank_ratio": 0.09602440909991253,
+          "reason": "weak_lag_contrast"
+        },
+        {
+          "gap": 0.003986303979044622,
+          "rank_ratio": 0.09711644820316306,
+          "reason": "weak_lag_contrast"
+        }
+      ],
+      "id": "mid_side-3",
+      "kind": "negative_single_voice",
+      "reasons": [
+        "weak_lag_contrast"
+      ],
+      "status": "abstain"
+    },
+    {
+      "angle_deg": 2.061205655518884,
+      "folds": [
+        {
+          "gap": 0.06154595234445561,
+          "rank_ratio": 0.04758538023957754
+        },
+        {
+          "gap": 0.0576035100276952,
+          "rank_ratio": 0.04797471674966544
+        }
+      ],
+      "heldout": [
+        0.017433696892251074,
+        0.02461034392207535
+      ],
+      "id": "crossfeed-11",
+      "kind": "negative_single_voice",
+      "reasons": [],
+      "status": "geometry_accepted_not_source_verified"
+    },
+    {
+      "angle_deg": 1.7518836787257441,
+      "folds": [
+        {
+          "gap": 0.05165632715245656,
+          "rank_ratio": 0.1260065686726784
+        },
+        {
+          "gap": 0.049416729521873294,
+          "rank_ratio": 0.1271467582248507
+        }
+      ],
+      "heldout": [
+        0.017206829240813046,
+        0.022492881191364937
+      ],
+      "id": "filtered-11",
+      "kind": "negative_single_voice",
+      "reasons": [],
+      "status": "geometry_accepted_not_source_verified"
+    },
+    {
+      "angle_deg": 0.7371500581799895,
+      "folds": [
+        {
+          "gap": 0.06154595234445511,
+          "rank_ratio": 0.14224736289767057
+        },
+        {
+          "gap": 0.0576035100276965,
+          "rank_ratio": 0.14371853327675282
+        }
+      ],
+      "heldout": [
+        0.017433696892252746,
+        0.02461034392207486
+      ],
+      "id": "mid_side-11",
+      "kind": "negative_single_voice",
+      "reasons": [],
+      "status": "geometry_accepted_not_source_verified"
+    },
+    {
+      "folds": [
+        {
+          "gap": 0.033008693293507044,
+          "rank_ratio": 0.1918895017209972,
+          "reason": "weak_lag_contrast"
+        },
+        {
+          "gap": 0.0364571273719269,
+          "rank_ratio": 0.19399780336493053,
+          "reason": "weak_lag_contrast"
+        }
+      ],
+      "id": "crossfeed-23",
+      "kind": "negative_single_voice",
+      "reasons": [
+        "weak_lag_contrast"
+      ],
+      "status": "abstain"
+    },
+    {
+      "angle_deg": 1.416343464134252,
+      "folds": [
+        {
+          "gap": 0.04301108556885083,
+          "rank_ratio": 0.39831767340981694
+        },
+        {
+          "gap": 0.04654464311319532,
+          "rank_ratio": 0.4046729942932085
+        }
+      ],
+      "heldout": [
+        0.027627663798181424,
+        0.022992217985140766
+      ],
+      "id": "filtered-23",
+      "kind": "negative_single_voice",
+      "reasons": [],
+      "status": "geometry_accepted_not_source_verified"
+    },
+    {
+      "folds": [
+        {
+          "gap": 0.03300869329350768,
+          "rank_ratio": 0.08517824237763436,
+          "reason": "weak_lag_contrast"
+        },
+        {
+          "gap": 0.0364571273719273,
+          "rank_ratio": 0.08633893893946062,
+          "reason": "weak_lag_contrast"
+        }
+      ],
+      "id": "mid_side-23",
+      "kind": "negative_single_voice",
+      "reasons": [
+        "weak_lag_contrast"
+      ],
+      "status": "abstain"
+    },
+    {
+      "folds": [
+        {
+          "gap": 0.00783928642648823,
+          "rank_ratio": 0.08090564114754396,
+          "reason": "weak_lag_contrast"
+        },
+        {
+          "gap": 0.009018579677221231,
+          "rank_ratio": 0.08377847054101459,
+          "reason": "weak_lag_contrast"
+        }
+      ],
+      "id": "crossfeed-41",
+      "kind": "negative_single_voice",
+      "reasons": [
+        "weak_lag_contrast"
+      ],
+      "status": "abstain"
+    },
+    {
+      "folds": [
+        {
+          "gap": 0.007871106150173682,
+          "rank_ratio": 0.20306051999723895,
+          "reason": "weak_lag_contrast"
+        },
+        {
+          "gap": 0.00945187162126787,
+          "rank_ratio": 0.20971010776744078,
+          "reason": "weak_lag_contrast"
+        }
+      ],
+      "id": "filtered-41",
+      "kind": "negative_single_voice",
+      "reasons": [
+        "weak_lag_contrast"
+      ],
+      "status": "abstain"
+    },
+    {
+      "folds": [
+        {
+          "gap": 0.007839286426488184,
+          "rank_ratio": 0.15321987310975083,
+          "reason": "weak_lag_contrast"
+        },
+        {
+          "gap": 0.009018579677221552,
+          "rank_ratio": 0.1576729786703226,
+          "reason": "weak_lag_contrast"
+        }
+      ],
+      "id": "mid_side-41",
+      "kind": "negative_single_voice",
+      "reasons": [
+        "weak_lag_contrast"
+      ],
+      "status": "abstain"
+    }
+  ]
+}

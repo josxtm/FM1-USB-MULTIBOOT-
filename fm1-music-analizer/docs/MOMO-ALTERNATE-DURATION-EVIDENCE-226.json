@@ -1,0 +1,447 @@
+{
+  "comparison_baseline_counts_match": {
+    "1-AB": true,
+    "1-ABK": true
+  },
+  "confidence": null,
+  "id": "MOMO-ALTERNATE-DURATION-226",
+  "identity_deltas": {
+    "1-AB": {
+      "attack": {
+        "det_exclusive_count": 7,
+        "shared_count": 21,
+        "ymt_exclusive": []
+      },
+      "full": {
+        "det_exclusive_count": 7,
+        "shared_count": 20,
+        "ymt_exclusive": []
+      }
+    },
+    "1-ABK": {
+      "attack": {
+        "det_exclusive_count": 19,
+        "shared_count": 9,
+        "ymt_exclusive": []
+      },
+      "full": {
+        "det_exclusive_count": 21,
+        "shared_count": 6,
+        "ymt_exclusive": []
+      }
+    }
+  },
+  "kick_intervention_ymt": {
+    "0": {
+      "attack": {
+        "gained": 4,
+        "lost": 0,
+        "preserved": 19
+      },
+      "full": {
+        "gained": 3,
+        "lost": 1,
+        "preserved": 17
+      }
+    },
+    "1": {
+      "attack": {
+        "gained": 0,
+        "lost": 7,
+        "preserved": 9
+      },
+      "full": {
+        "gained": 0,
+        "lost": 8,
+        "preserved": 8
+      }
+    }
+  },
+  "plan_sha256": "eb663ac42e249910f590a2bc250b255e110de24c7b22103f056e657bdebf718e",
+  "rated": {
+    "0-A": {
+      "ymt": {
+        "drums": 0,
+        "input_wav_sha": "b1faf8b500316de5cf652fd6aedad5378ec2d25256f576cb3e73fb655e0abc5e",
+        "metrics": {
+          "TONAL": {
+            "attack": {
+              "F1": 0.5507246376811594,
+              "FN": 11,
+              "FP": 20,
+              "TP": 19,
+              "ambiguous_candidate_count": 0,
+              "precision": 0.48717948717948717,
+              "recall": 0.6333333333333333
+            },
+            "full": {
+              "F1": 0.5217391304347826,
+              "FN": 12,
+              "FP": 21,
+              "TP": 18,
+              "ambiguous_candidate_count": 0,
+              "precision": 0.46153846153846156,
+              "recall": 0.6
+            },
+            "outside_wav_end": 0,
+            "program_counts": {
+              "2": 33,
+              "80": 6
+            }
+          }
+        },
+        "model_pcm_sha": "b5aa36ea50574e4b33d304fc1c17f1f84de55e36335e1ca65da167c3fdb0fca8",
+        "rss_mib": 810.96875,
+        "seconds": 1.9543866589999936
+      }
+    },
+    "0-AK": {
+      "ymt": {
+        "drums": 25,
+        "input_wav_sha": "d2736e142145a6cdc2ff948c21e9797230234631f44e4f63387383c5834360f8",
+        "metrics": {
+          "TONAL": {
+            "attack": {
+              "F1": 0.6865671641791045,
+              "FN": 7,
+              "FP": 14,
+              "TP": 23,
+              "ambiguous_candidate_count": 0,
+              "precision": 0.6216216216216216,
+              "recall": 0.7666666666666667
+            },
+            "full": {
+              "F1": 0.5970149253731343,
+              "FN": 10,
+              "FP": 17,
+              "TP": 20,
+              "ambiguous_candidate_count": 0,
+              "precision": 0.5405405405405406,
+              "recall": 0.6666666666666666
+            },
+            "outside_wav_end": 0,
+            "program_counts": {
+              "2": 21,
+              "80": 16
+            }
+          }
+        },
+        "model_pcm_sha": "4b5386871854922d776e7f3d10ceb198f5043501dc297ca60bb5ac18a55e9a45",
+        "rss_mib": 810.96875,
+        "seconds": 2.2334711750000054
+      }
+    },
+    "1-A": {
+      "ymt": {
+        "drums": 0,
+        "input_wav_sha": "3a0e8463ff2e6a8f26cf90f9494e84e5fad6c2a56dbbc7827c5e0bd899fbff81",
+        "metrics": {
+          "TONAL": {
+            "attack": {
+              "F1": 0.6808510638297872,
+              "FN": 0,
+              "FP": 15,
+              "TP": 16,
+              "ambiguous_candidate_count": 0,
+              "precision": 0.5161290322580645,
+              "recall": 1.0
+            },
+            "full": {
+              "F1": 0.6808510638297872,
+              "FN": 0,
+              "FP": 15,
+              "TP": 16,
+              "ambiguous_candidate_count": 0,
+              "precision": 0.5161290322580645,
+              "recall": 1.0
+            },
+            "outside_wav_end": 0,
+            "program_counts": {
+              "2": 30,
+              "33": 1
+            }
+          }
+        },
+        "model_pcm_sha": "6ad3dcec09340321887eb7f46c196f0e7861588af938b2b73630f33d2bdc84e6",
+        "rss_mib": 810.96875,
+        "seconds": 2.028820969999998
+      }
+    },
+    "1-AB": {
+      "det": {
+        "drums": 16,
+        "input_wav_sha": "1caeb08be629a583686139527b618fa371b57e5f2e4654b26bde3bacdf4b82f2",
+        "metrics": {
+          "GROUPED": {
+            "attack": {
+              "F1": 0.9824561403508771,
+              "FN": 0,
+              "FP": 1,
+              "TP": 28,
+              "ambiguous_candidate_count": 0,
+              "precision": 0.9655172413793104,
+              "recall": 1.0
+            },
+            "full": {
+              "F1": 0.9473684210526315,
+              "FN": 1,
+              "FP": 2,
+              "TP": 27,
+              "ambiguous_candidate_count": 0,
+              "precision": 0.9310344827586207,
+              "recall": 0.9642857142857143
+            },
+            "outside_wav_end": 0,
+            "program_counts": {
+              "80": 29
+            }
+          },
+          "RAW": {
+            "attack": {
+              "F1": 0.9824561403508771,
+              "FN": 0,
+              "FP": 1,
+              "TP": 28,
+              "ambiguous_candidate_count": 0,
+              "precision": 0.9655172413793104,
+              "recall": 1.0
+            },
+            "full": {
+              "F1": 0.9473684210526315,
+              "FN": 1,
+              "FP": 2,
+              "TP": 27,
+              "ambiguous_candidate_count": 0,
+              "precision": 0.9310344827586207,
+              "recall": 0.9642857142857143
+            },
+            "outside_wav_end": 0,
+            "program_counts": {}
+          },
+          "REPAIR": {
+            "attack": {
+              "F1": 0.9824561403508771,
+              "FN": 0,
+              "FP": 1,
+              "TP": 28,
+              "ambiguous_candidate_count": 0,
+              "precision": 0.9655172413793104,
+              "recall": 1.0
+            },
+            "full": {
+              "F1": 0.9473684210526315,
+              "FN": 1,
+              "FP": 2,
+              "TP": 27,
+              "ambiguous_candidate_count": 0,
+              "precision": 0.9310344827586207,
+              "recall": 0.9642857142857143
+            },
+            "outside_wav_end": 0,
+            "program_counts": {}
+          }
+        },
+        "model_pcm_sha": "974c08c9cd2bd3af2264a693c0923fb3c61a3fe647ecbc67e543cf9cd304cdf2",
+        "rss_mib": 1533.3046875,
+        "seconds": 50.34381734499999
+      },
+      "ymt": {
+        "drums": 0,
+        "input_wav_sha": "1caeb08be629a583686139527b618fa371b57e5f2e4654b26bde3bacdf4b82f2",
+        "metrics": {
+          "TONAL": {
+            "attack": {
+              "F1": 0.5121951219512195,
+              "FN": 7,
+              "FP": 33,
+              "TP": 21,
+              "ambiguous_candidate_count": 0,
+              "precision": 0.3888888888888889,
+              "recall": 0.75
+            },
+            "full": {
+              "F1": 0.4878048780487805,
+              "FN": 8,
+              "FP": 34,
+              "TP": 20,
+              "ambiguous_candidate_count": 0,
+              "precision": 0.37037037037037035,
+              "recall": 0.7142857142857143
+            },
+            "outside_wav_end": 0,
+            "program_counts": {
+              "16": 6,
+              "2": 32,
+              "33": 16
+            }
+          }
+        },
+        "model_pcm_sha": "636d0202d478ac6327f5bf2d63ec066e0390a61db39214c756fa815e2c614439",
+        "rss_mib": 810.96875,
+        "seconds": 2.474500057
+      }
+    },
+    "1-ABK": {
+      "det": {
+        "drums": 19,
+        "input_wav_sha": "fe330fd827ec1d3e7c87317fda68fc60faa2871ddc82547534dcba26ba3dac1e",
+        "metrics": {
+          "GROUPED": {
+            "attack": {
+              "F1": 0.9824561403508771,
+              "FN": 0,
+              "FP": 1,
+              "TP": 28,
+              "ambiguous_candidate_count": 0,
+              "precision": 0.9655172413793104,
+              "recall": 1.0
+            },
+            "full": {
+              "F1": 0.9473684210526315,
+              "FN": 1,
+              "FP": 2,
+              "TP": 27,
+              "ambiguous_candidate_count": 0,
+              "precision": 0.9310344827586207,
+              "recall": 0.9642857142857143
+            },
+            "outside_wav_end": 0,
+            "program_counts": {
+              "80": 29
+            }
+          },
+          "RAW": {
+            "attack": {
+              "F1": 0.9824561403508771,
+              "FN": 0,
+              "FP": 1,
+              "TP": 28,
+              "ambiguous_candidate_count": 0,
+              "precision": 0.9655172413793104,
+              "recall": 1.0
+            },
+            "full": {
+              "F1": 0.9473684210526315,
+              "FN": 1,
+              "FP": 2,
+              "TP": 27,
+              "ambiguous_candidate_count": 0,
+              "precision": 0.9310344827586207,
+              "recall": 0.9642857142857143
+            },
+            "outside_wav_end": 0,
+            "program_counts": {}
+          },
+          "REPAIR": {
+            "attack": {
+              "F1": 0.9824561403508771,
+              "FN": 0,
+              "FP": 1,
+              "TP": 28,
+              "ambiguous_candidate_count": 0,
+              "precision": 0.9655172413793104,
+              "recall": 1.0
+            },
+            "full": {
+              "F1": 0.9473684210526315,
+              "FN": 1,
+              "FP": 2,
+              "TP": 27,
+              "ambiguous_candidate_count": 0,
+              "precision": 0.9310344827586207,
+              "recall": 0.9642857142857143
+            },
+            "outside_wav_end": 0,
+            "program_counts": {}
+          }
+        },
+        "model_pcm_sha": "c6771eafbeaa217fdaa022817cbdfcbd5b836cf93264329253f1eb0a11171eed",
+        "rss_mib": 1589.06640625,
+        "seconds": 51.259593795
+      },
+      "ymt": {
+        "drums": 24,
+        "input_wav_sha": "fe330fd827ec1d3e7c87317fda68fc60faa2871ddc82547534dcba26ba3dac1e",
+        "metrics": {
+          "TONAL": {
+            "attack": {
+              "F1": 0.45,
+              "FN": 19,
+              "FP": 3,
+              "TP": 9,
+              "ambiguous_candidate_count": 0,
+              "precision": 0.75,
+              "recall": 0.32142857142857145
+            },
+            "full": {
+              "F1": 0.3,
+              "FN": 22,
+              "FP": 6,
+              "TP": 6,
+              "ambiguous_candidate_count": 0,
+              "precision": 0.5,
+              "recall": 0.21428571428571427
+            },
+            "outside_wav_end": 0,
+            "program_counts": {
+              "2": 2,
+              "33": 10
+            }
+          }
+        },
+        "model_pcm_sha": "84a0ca6180d1558d840a722d8c8ca045e4fb7d323b17c36c2fb979ac463c5a66",
+        "rss_mib": 810.96875,
+        "seconds": 1.270543293000003
+      }
+    },
+    "1-AK": {
+      "ymt": {
+        "drums": 8,
+        "input_wav_sha": "9138a1337465797069a42f570bdc2ae291f693c2c077acd7e6361d28e73d2598",
+        "metrics": {
+          "TONAL": {
+            "attack": {
+              "F1": 0.5625,
+              "FN": 7,
+              "FP": 7,
+              "TP": 9,
+              "ambiguous_candidate_count": 0,
+              "precision": 0.5625,
+              "recall": 0.5625
+            },
+            "full": {
+              "F1": 0.5,
+              "FN": 8,
+              "FP": 8,
+              "TP": 8,
+              "ambiguous_candidate_count": 0,
+              "precision": 0.5,
+              "recall": 0.5
+            },
+            "outside_wav_end": 0,
+            "program_counts": {
+              "0": 6,
+              "2": 9,
+              "33": 1
+            }
+          }
+        },
+        "model_pcm_sha": "577963e3cc6d4d3bd9bcd2b1aa79b3bf61d9ed5124947b926f728d3261cd2fad",
+        "rss_mib": 810.96875,
+        "seconds": 1.198596694999992
+      }
+    }
+  },
+  "resources": {
+    "det_load_s": 1.6859051990000182,
+    "det_torch": "2.7.1+cpu",
+    "det_version": "2.0.1",
+    "transformers": "5.13.1",
+    "ymt_load_s": 6.6611647139999945,
+    "ymt_torch": "2.7.1+cpu"
+  },
+  "runner_sha256": "229d3b1ae8e85d8cba62d5fcbd6042c106dddd8da3e8b7ee3a39443a2c4aa511",
+  "scope": "exact PCM of 224 reconstruction; curated conditional command dispatch references, not all instruments or musical canon; no calibration or reserve",
+  "scorer_sha256": "ce491cb8f0c426b7ce197d4dbcf18b5c680295c53247b955b035b3eeacfa8d46",
+  "selection": "BLOCKED_FOR_SELECTION"
+}

@@ -9,11 +9,34 @@ Auditoría 024 · 05/12/2026. Continúa [Fase 14, cortes 112–212](PHASE14-SCIE
 | [215](FOUR-GATED-ATTACKS-213-215.md) | B · Evidencia experimental | YourMT3+ detecta los cuatro ataques de prueba, pero ningún fin pasa tolerancia. No usar como transcriptor primario. |
 | [216](PITCH-PRIOR-RESIDUAL-NMF-216.md) | B · Experimental, FAIL | Separa el bombo sintético sin resonancia, pero confunde eco, resonancia y AM; altera huecos. |
 
+| [217](CODEX-ATOMIC-BINDING-217.md) | E · PASS técnico, sin autorización musical | 11 vectores 202, 7 tests nativos y 12 sondas independientes verifican vínculo atómico y baseline intacto. |
+| [218](MIXED-REATTACK-NEURAL-COMPLEMENT-218.md) | B · Experimental, FAIL | YourMT3+ no aporta ataque exclusivo y añade 2 falsos candidatos en modulación. REPAIR conserva RAW correcto y gana 6 finales de la voz competidora. |
+| [219](SCNET-BASE-LOCAL-BASS-219.md) | B · Experimental, FAIL acústico | Separación neuronal oficial reproducible en CPU; 12/12 huecos de bajo contaminados pese a mejor error durante ataques. |
+
+| [220](NATURAL-ALTERNATE-OMISSION-220.md) | B · Experimental, FAIL | YourMT3+ omite el objetivo tonal en mezcla Immelmann y no aporta el final de Jersey; el testigo directo no se traslada. |
+| [221–222](STEREO-LAG-INDEPENDENCE-221-222.md) | B · PASS lineal / FAIL para atribución | Cómodo en dos fuentes lineales; confunde 4/12 negativos estéreo de una sola voz y admite un PCM causalmente ambiguo. |
+| [223](TECTONIC-HISTORICAL-RECLIP-223.md) | E · Transferible técnico | Recorte Tectonic histórico reproducido con WAV/PCM exactos; rechaza el render nativo distinto. Sin nuevo render certificado. |
+
+| [224](MOMO-PCM-REPRODUCTION-224.md) | E · Transferible técnico | 10/10 PCM Momo64 exactos desde recursos oficiales; manifiesto por realización, verificador 10/10. |
+| [225](ARM64-WHEEL-ABI-PREFLIGHT-225.md) | A · Preselección técnica | AArch64 CP312 muestra mejor disponibilidad de wheel; instalación offline completa y Pi 5 física no probadas. |
+| [226](MOMO-ALTERNATE-DURATION-226.md) | B · Experimental, FAIL | Dettato reproduce 27/2/1 en ambas mezclas cortas. YourMT3+ no recupera ninguna identidad adicional. |
+
+| [227](MOMO-EARLY-END-CAUSAL-227.md) | A · PASS causal, sin corrección | El final de p52 ya es prematuro en RAW; un contraste de gate muestra soporte posterior sin atribuir el Note Off desde la mezcla. |
+
 ## Banco común: admisión por realización, no por nombre
 
-- **Comparación nueva ejecutada:** `short_reattacks` del [manifiesto 213–215](FOUR-GATED-ATTACKS-EVIDENCE-213-215.json). Exactos WAV, PCM y referencias analíticas. Control de una voz, 3 s, no una reserva.
+- **Comparación nueva ejecutada:** `short_reattacks` del [manifiesto 213–215](FOUR-GATED-ATTACKS-EVIDENCE-213-215.json). Exactos WAV, PCM y referencias analíticas. Control de una voz, 3 s, no una reserva. [218](MIXED-REATTACK-FROZEN-218.json): misma fuente PCM para cuatro motores en seis escenas sintéticas con voz competidora y bombo, 12 s. [219](SCNET-BASE-LOCAL-BASS-219.md) reutiliza ese WAV como desarrollo acústico, no otra reserva.
 - **Candidatos ya fijados:** [manifiestos 208](realizations/INDEX-EXTERNAL-REALIZATIONS-208.json) de Neon Skyline, Jersey XPM, Tectonic, Nifty B0 e Immelmann A. Referencias de comandos y soportes parciales/no exhaustivos según cada manifiesto; para comparar motores, comprobar exactamente el PCM de origen y declarar por separado el preprocesamiento de cada motor. Jersey P 179–181 tiene además la [reproducción 214](JERSEY-REPRODUCTION-KIT-214.md); los brazos O/H son QA contrafactual, no entradas de producción.
-- **Por incorporar con congelación común:** Momo64, Paolo, Farhad, Monodream y Acid Techno WIP. Los resultados históricos no sustituyen un manifiesto de realización/versión y referencias exactas. No mezclar versiones de renders, no contar una repetición como banco independiente.
-- **Próxima puerta:** adquirir positivos observables de reataque de una cadena productora diferente con controles difíciles; cotejar las mismas referencias en Dettato, Basic Pitch, YourMT3+ y v2.77 antes de proponer una acción. Priorizar transcripciones con separación constatada, preservar todas las identidades y abstenerse en eventos indistinguibles. Métodos, licencias, CPU/RAM, compatibilidad offline y ARM64 se evalúan por checkpoint/entorno, no por la marca del motor.
+- **Momo64 admitido:** [224](MOMO-PCM-REPRODUCTION-224.md), diez PCM históricos y referencias canónicas de despacho. [226](MOMO-ALTERNATE-DURATION-226.md) añade comparación parcial; no es una reserva nueva.
+- **Por incorporar con congelación común:** Paolo, Farhad, Monodream y Acid Techno WIP. Los resultados históricos no sustituyen un manifiesto de realización/versión y referencias exactas. No mezclar versiones de renders, no contar una repetición como banco independiente.
+- **Próxima puerta:** adquirir positivos observables de reataque de una cadena productora diferente con controles difíciles; cotejar las mismas referencias en Dettato, Basic Pitch, YourMT3+ y v2.77 antes de proponer una acción. El [223](TECTONIC-HISTORICAL-RECLIP-223.md) valida exactamente el recorte local cuando se dispone del render resuelto histórico. Priorizar transcripciones con separación constatada, preservar todas las identidades y abstenerse en eventos indistinguibles. Métodos, licencias, CPU/RAM, compatibilidad offline y ARM64 se evalúan por checkpoint/entorno, no por la marca del motor.
 
 La adaptación a PRACTICE se hará mediante contrato, no se modifica ese módulo. Ningún patrón no comprobado se atribuye a un artista comercial.
+
+### 228 · Duración: firma armónica antes y después del final
+
+[FIN-TIMBRE-CROISE-228](FIN-TIMBRE-CROISE-228.md) · **D. Rechazado; B. QA reutilizable.** El perfil fijo no conserva la identidad p52 de Momo ni distingue de forma fiable sustain, release y eco. Publicados control generativo, métricas y hashes; no se cambian eventos. No repetir ajustes de umbral sobre este banco.
+
+### 229 · Banco común de Monodream y Paolo
+
+[OPL2-SYNCARP-ALTERNATE-229](OPL2-SYNCARP-ALTERNATE-229.md) · **A/B. Igualdad de seis entradas, alternativa sin ganancia exclusiva.** Admite A/K/D de Monodream y T/W/P de Paolo para el contraste causal declarado, no canciones completas ni reserva nueva. Conserva eje nominal y período verificado por separado, cuarentena de borde y percusión sin puntuar. Farhad y Acid Techno WIP quedan pendientes en el índice común.

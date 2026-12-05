@@ -1,0 +1,135 @@
+{
+  "networkx_3_7": {
+    "json_sha256": "7f1ed131b5a2e9e53bd980cfce44f80960241c76ea494935c3ec798bed686442",
+    "requires_dist": [
+      "numpy>=2.2; extra == \"default\"",
+      "numpydoc>=1.8.0; extra == \"doc\""
+    ],
+    "requires_python": "!=3.14.1,>=3.12",
+    "source": "https://pypi.org/pypi/networkx/3.7/json",
+    "wheels": [
+      {
+        "filename": "networkx-3.7-py3-none-any.whl",
+        "sha256": "e3fd2c13a7814cee3746340d8d7f8598a67f16a58bf47fb7f8793fab6efca1b0",
+        "size": 2142205
+      }
+    ]
+  },
+  "pretty_midi_0_2_10": {
+    "json_sha256": "51f4546894e105f41c4155bb8300903f2090fb3c2ea6dbdf0dd8be55f95f476f",
+    "requires_dist": [],
+    "requires_python": null,
+    "source": "https://pypi.org/pypi/pretty_midi/0.2.10/json",
+    "wheels": []
+  },
+  "tensorflow_2_15_0": {
+    "json_sha256": "d2fe50db5c1b5c63f9af0040f6e13f40d2a8d56371116a46eaeb8d1c6330c505",
+    "requires_dist": [
+      "numpy (<2.0.0,>=1.23.5)",
+      "tensorflow-io-gcs-filesystem (>=0.23.1)",
+      "tensorflow-estimator (<2.16,>=2.15.0)"
+    ],
+    "requires_python": ">=3.9",
+    "source": "https://pypi.org/pypi/tensorflow/2.15.0/json",
+    "wheels": [
+      {
+        "filename": "tensorflow-2.15.0-cp310-cp310-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
+        "sha256": "e98aab454fc73ff1900314821e5bafbf20840ada2004c8caccf4d92e0e12a628",
+        "size": 2152
+      },
+      {
+        "filename": "tensorflow-2.15.0-cp311-cp311-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
+        "sha256": "852efeb4d18beedac0120c4f2d4f4dccf4c090bb6740c5199d395ff609e85e98",
+        "size": 2151
+      },
+      {
+        "filename": "tensorflow-2.15.0-cp39-cp39-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
+        "sha256": "e7697b005ce48fec8b2ee8cf25bcbd138f16b5e17f99f7c01a6ea3f2429f86c6",
+        "size": 2151
+      }
+    ]
+  },
+  "tensorflow_2_15_1": {
+    "json_sha256": "7b283e447aa96d6f9a7f4987b5841d80759bf6685e723e740123109386fdf250",
+    "requires_dist": [
+      "numpy (<2.0.0,>=1.23.5)",
+      "tensorflow-io-gcs-filesystem (>=0.23.1)",
+      "tensorflow-estimator (<2.16,>=2.15.0)",
+      "tensorflow-cpu-aws (==2.15.1) ; platform_system == \"Linux\" and (platform_machine == \"arm64\" or platform_machine == \"aarch64\")",
+      "tensorflow-intel (==2.15.1) ; platform_system == \"Windows\""
+    ],
+    "requires_python": ">=3.9",
+    "source": "https://pypi.org/pypi/tensorflow/2.15.1/json",
+    "wheels": [
+      {
+        "filename": "tensorflow-2.15.1-cp310-cp310-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
+        "sha256": "30c5ef9c758ec9ff7ce2aff76b71c980bc5119b879071c2cc623b1591a497a1a",
+        "size": 2121
+      },
+      {
+        "filename": "tensorflow-2.15.1-cp311-cp311-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
+        "sha256": "e73d43dbc68d8c711e70edecc4ac70472799a25ec4ec18a84d479ee18033d3c5",
+        "size": 2121
+      },
+      {
+        "filename": "tensorflow-2.15.1-cp39-cp39-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
+        "sha256": "432788ac5d1234b9e9b7c7f73603a5655271a28c293329c52c7c0b9434a1184e",
+        "size": 2120
+      }
+    ]
+  },
+  "torch_cpu": {
+    "source_bytes_sha256": "202400f5880080da96c261b5911c888a35a187d3b021a68a0951ffb83efc9e4c",
+    "source_url": "https://download.pytorch.org/whl/cpu/torch/",
+    "wheels": [
+      {
+        "filename": "torch-2.7.1+cpu-cp311-cp311-manylinux_2_28_aarch64.whl",
+        "published_hash": "sha256=5fe6045b8f426bf2d0426e4fe009f1667a954ec2aeb82f1bd0bf60c6d7a85445",
+        "tags": [
+          "cp311-cp311-manylinux_2_28_aarch64"
+        ]
+      },
+      {
+        "filename": "torch-2.7.1+cpu-cp312-cp312-manylinux_2_28_aarch64.whl",
+        "published_hash": "sha256=3bf2db5adf77b433844f080887ade049c4705ddf9fe1a32023ff84ff735aa5ad",
+        "tags": [
+          "cp312-cp312-manylinux_2_28_aarch64"
+        ]
+      },
+      {
+        "filename": "torch-2.7.1+cpu-cp313-cp313-manylinux_2_28_aarch64.whl",
+        "published_hash": "sha256=eb17646792ac4374ffc87e42369f45d21eff17c790868963b90483ef0b6db4ef",
+        "tags": [
+          "cp313-cp313-manylinux_2_28_aarch64"
+        ]
+      }
+    ]
+  },
+  "torchaudio_cpu": {
+    "source_bytes_sha256": "1c822713921f9b68e694038b9514e98a5de9a43d5eb2d981f97320c3ef30d70b",
+    "source_url": "https://download.pytorch.org/whl/cpu/torchaudio/",
+    "wheels": [
+      {
+        "filename": "torchaudio-2.7.1-cp311-cp311-manylinux_2_28_aarch64.whl",
+        "published_hash": "sha256=53bc4ba12e7468be34a7ca2ee837ee5c8bd5755b25c12f665af9339cae37e265",
+        "tags": [
+          "cp311-cp311-manylinux_2_28_aarch64"
+        ]
+      },
+      {
+        "filename": "torchaudio-2.7.1-cp312-cp312-manylinux_2_28_aarch64.whl",
+        "published_hash": "sha256=d66bd76b226fdd4135c97650e1b7eb63fb7659b4ed0e3a778898e41dbba21b61",
+        "tags": [
+          "cp312-cp312-manylinux_2_28_aarch64"
+        ]
+      },
+      {
+        "filename": "torchaudio-2.7.1-cp313-cp313-manylinux_2_28_aarch64.whl",
+        "published_hash": "sha256=271f717844e5c7f9e05c8328de817bf90f46d83281c791e94f54d4edea2f5817",
+        "tags": [
+          "cp313-cp313-manylinux_2_28_aarch64"
+        ]
+      }
+    ]
+  }
+}

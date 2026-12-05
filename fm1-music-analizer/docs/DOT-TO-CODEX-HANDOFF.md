@@ -883,3 +883,39 @@ Con H0 solo, Basic Pitch acierta 116 completas; añadiendo H1 o H2, cero, inclus
 ## 123 · Fase 15: causa de tres omisiones, Jersey y separación local
 
 [213–215](FOUR-GATED-ATTACKS-213-215.md): WAV Codex exacto. Los tres ataques omitidos pasan el umbral crudo pero tienen un cuadro de extensión sin máscara y se descartan por duración. Dettato conserva 4/4 completas; YourMT3+ 4/4 inicios y 0/4 completas. No cambiar mínimos ni usar el modelo alternativo para Note Off. [214](JERSEY-REPRODUCTION-KIT-214.md): controlador reproducido, 6/6 PCM completos/recortados, proyecto exacto; distinguir PEAK y WAV. [216](PITCH-PRIOR-RESIDUAL-NMF-216.md): mejora sobre bombo sintético sin resonancia, falla eco/AM/fuente homófona y deja energía en huecos. No activar. [Índice y banco](PHASE15-SCIENCE-TRANSFER-INDEX.md).
+
+## §124 · Fase 15: testigo ligado, reataques con interferencia y SCNet (217–219)
+
+- **[217](CODEX-ATOMIC-BINDING-217.md), PASS técnico (solo QA):** `fd27757`, CI `47518439964`; 7 pruebas nativas, 11 vectores 202 y 12 sondas independientes. Cambiar realización, baseline completo, linaje, operación o evidencia no reaprovecha autorización. Digest autoemitido no es prueba de confianza. Callback aislado, baseline intacto, `automatic_application:false`. No repetir implementación ni habilitar efectos musicales.
+- **[218](MIXED-REATTACK-NEURAL-COMPLEMENT-218.md), FAIL como testigo:** seis mezclas en un PCM común. Los 12 ataques positivos objetivo ya estaban en GROUPED, BP y YourMT3+; YourMT3+ añade 0 identidades correctas de bajo y 2 falsos candidatos en AM/FM. REPAIR gana 6 duraciones de la otra voz sin perder identidades completas de RAW. No sustituir REPAIR; generador y referencias sintéticos reutilizables para QA.
+- **[219](SCNET-BASE-LOCAL-BASS-219.md), PASS ejecución local / FAIL puerta acústica:** base oficial SHA `f8aff3bc8dd816aad392800d9d69519add719a2fbd22550af6f8cb2138d25ff5`, MIT explícito para pesos oficiales, datasets por separado. Dos procesos repiten hashes de los cuatro stems. Mejora ~4,91–5,01 dB en ataques, pero 12/12 huecos de bajo seco contaminados según el umbral congelado. No pasar al decodificador ni usar como testigo de ataque/final/familia. No hay transferencia de modelos.
+
+Rollback 217–219: mantener revisores/experimentos optativos y todas las emisiones stock; no hay ediciones que deshacer. `confidence:null/BLOCKED_FOR_SELECTION`. [Índice de fase 15](PHASE15-SCIENCE-TRANSFER-INDEX.md).
+
+## §125 · Pruebas sobre omisiones naturales y recorte histórico (220–223)
+
+- **[220](NATURAL-ALTERNATE-OMISSION-220.md), FAIL como recuperación**: YourMT3+ reconoce Immelmann p36 en el directo, pero no en mezcla A, donde también lo omiten BP y Dettato. v2.77 produce CSV válidos vacíos. YourMT3+ no ofrece p32 ni final en Jersey A/H/O; 39 emisiones de batería idénticas entre brazos. No usar testigos de pista aislada o percusión para atribuir tono de la mezcla.
+- **[221–222](STEREO-LAG-INDEPENDENCE-221-222.md), FAIL para atribución**: diagonalización de covarianzas retardadas pasa el control lineal 8/8 y rechaza 5/5 negativos iniciales, pero acepta 4/12 efectos estéreo de una sola voz en control nuevo. No convertir geometría de dos componentes en identidad de dos fuentes. Immelmann/Jersey no son admisibles por rango y Neon tampoco.
+- **[223](TECTONIC-HISTORICAL-RECLIP-223.md), PASS técnico**: se localizó el render resuelto histórico y se reconstruyó el recorte exacto de Tectonic con los mismos WAV/PCM/referencias. El nativo sin resolver no coincide y se rechaza. Si Codex ya tiene el render resuelto, recortar `[604800,1209600)` sin alterar niveles; si no, no sustituir un render nuevo. No se distribuye WAV ni se acredita render exacto desde cero. El control de identidad funciona con el verificador de `fd27757`.
+
+Sin aplicar ediciones, `confidence:null/BLOCKED_FOR_SELECTION`. No cambia la PR, el maestro ni la política de cuarentena.
+
+## §126 · Momo64, Pi 5 y complementariedad (224–226)
+
+- **[224](MOMO-PCM-REPRODUCTION-224.md), PASS técnico**: reproducidos 10/10 PCM de [94](MOMO-DOUBLE-BASS-KICK-94.md) desde recursos oficiales, las seis parejas de vías coinciden y los dos WAV A+K conservan su hash histórico. El clip empieza en tick cero, con preentrada aplicada a cada nota; trasladar el clip al tick 96 genera 76.800 tramas menos. Manifiestos compatibles con `realization.py` (10 PASS + negativo), nuevos JSON canónicos de comandos, sin reescribir los MIDI históricos ni redistribuir material.
+- **[225](ARM64-WHEEL-ABI-PREFLIGHT-225.md), preflight técnico**: metadatos de AArch64 para los locks publicados, no instalación. CPython 3.12: 40/41 ONNX+QA y 35/35 Dettato; `pretty_midi` tiene candidato universal de Codex, validar hash. Torch/Torchaudio CPU listados. TensorFlow declarado por Basic Pitch no se resuelve en este perfil con 2.15.x fijado; separar la ruta ONNX parcial de una instalación oficial completa. Pendientes ejecución física de Pi 5, cierre de dependencias, RSS y tiempos reales. No afecta HAT, firmware, Android ni Pi Zero de LINK.
+- **[226](MOMO-ALTERNATE-DURATION-226.md), FAIL como rescate**: nuevo replay Dettato en 1-AB y 1-ABK conserva el recuento 27/2/1 de nota completa en ambos. YourMT3+ aporta 0 identidades adicionales; con A→AK del tramo corto pierde 8 notas completas y no gana ninguna. No introducir unión global ni usar programas GM como confirmación de instrumento.
+
+Rollbacks: retirar copias derivadas o no habilitar el candidato; no se aplican cambios al baseline. `confidence:null/BLOCKED_FOR_SELECTION`.
+
+## §127 · Final prematuro observable en Momo (227)
+
+[227](MOMO-EARLY-END-CAUSAL-227.md), **PASS causal / BLOCKED como corrección**: la identidad 1-B-001 de 1-AB y 1-ABK falla completa por un final prematuro ya en RAW (219–222 ms frente a 434,78 ms de gate). Eliminar solo la nota o acortar a medio gate demuestra soporte tonal real hasta la ventana +390 ms; no se puede usar el contraste como entrada. No extender ni recuperar RAW automáticamente. La salida solo justifica desarrollar un testigo futuro sobre la mezcla observada y separar final acústico de Note Off. `confidence:null/BLOCKED_FOR_SELECTION`.
+
+## §128 · Testigo de timbre cruzado para finales (228)
+
+[228](FIN-TIMBRE-CROISE-228.md), **FAIL como testigo de extensión**. La plantilla de parciales aprendida antes del fin detecta 20/20 continuaciones estables, pero confunde 20/20 colas y 11/20 ecos filtrados. Abstiene ambas mezclas Momo y también el contraste aislado B−O con soporte causal. No integrar, ni ajustar el umbral sobre Momo. El reproductor y los vectores sintéticos quedan para QA; no se modificaron eventos. `confidence:null/BLOCKED_FOR_SELECTION`.
+
+## §129 · YourMT3+ en dos cadenas con percusión (229)
+
+[229](OPL2-SYNCARP-ALTERNATE-229.md), **PASS de reproducción / FAIL de complementariedad**. Seis WAV/PCM exactos de Monodream y Paolo; comparaciones por identidad bajo el eje periódico y el tiempo de comando. 0 ataques o notas completas exclusivos frente a los motores ya medidos. Kicker en Monodream: +8/−7 y GM cambia en los cinco aciertos compartidos. No activar ni confirmar GM/percusión automáticamente.

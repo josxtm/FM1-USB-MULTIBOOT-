@@ -1,0 +1,165 @@
+{
+  "aggregation_sha256": "226e17335957d0bcf952af1a0bf51cfb20d477e80489ec7cb0bab082688d1e1e",
+  "arms": {
+    "XPMA": {
+      "drum_emissions": 39,
+      "infer_s": 0.9313876749999963,
+      "local_attack_matches": 0,
+      "local_command_end_error_ms": [],
+      "local_command_end_matches": 0,
+      "local_onset_error_ms": [],
+      "local_operational_end_error_ms": null,
+      "matched_programs": [],
+      "model_pcm_sha256": "916315e8991c9bd10847676245b60af9aa9d760290db9725b673438baa9bd8e1",
+      "n": 551250,
+      "pcm_sha256": "8a381851a56fa8e646df81759ef1adca706d8e25173afa8754ca7a2a32f66268",
+      "pitched_emissions": 0,
+      "source_wav_sha256": "1f72c7aef9ef726fd17fff383bbb271a0e1015559c09bd021a2622455ea2be20"
+    },
+    "XPMH": {
+      "drum_emissions": 39,
+      "infer_s": 0.9848382410000056,
+      "local_attack_matches": 0,
+      "local_command_end_error_ms": [],
+      "local_command_end_matches": 0,
+      "local_onset_error_ms": [],
+      "local_operational_end_error_ms": null,
+      "matched_programs": [],
+      "model_pcm_sha256": "701eb0bf2a15f034d466315eb3aea0bd3be8a4e219418dca605d7a644c24877f",
+      "n": 551250,
+      "pcm_sha256": "3fe7870eb7e3f0e083fa26c112bfec5ab5ddee426add115648cd8f801018d572",
+      "pitched_emissions": 0,
+      "source_wav_sha256": "050a0dd8b14945b423a32f97210beafd689f709551722ab531d5b1468e68c65a"
+    },
+    "XPMO": {
+      "drum_emissions": 39,
+      "infer_s": 0.9976467930000013,
+      "local_attack_matches": 0,
+      "local_command_end_error_ms": [],
+      "local_command_end_matches": 0,
+      "local_onset_error_ms": [],
+      "local_operational_end_error_ms": null,
+      "matched_programs": [],
+      "model_pcm_sha256": "5759d754c5ee2d4fc103225a2498e32c3d04e7d453ad766d93fa98d00e449e9f",
+      "n": 551250,
+      "pcm_sha256": "8872f12aad14323ca660003cea5d16cab684270a41af4f90bdb4e7776d425330",
+      "pitched_emissions": 0,
+      "source_wav_sha256": "f5735784f18e074a1718194b3d4c3991dd58ebd3b646a1b522815ad620d6d444"
+    },
+    "dryB": {
+      "drum_emissions": 0,
+      "infer_s": 0.22301645299999961,
+      "local_attack_matches": 1,
+      "local_command_end_error_ms": [
+        -10.000000000000009
+      ],
+      "local_command_end_matches": 1,
+      "local_onset_error_ms": [
+        -10.131802666666662
+      ],
+      "local_operational_end_error_ms": [
+        -14.172335600907026
+      ],
+      "matched_programs": [
+        33
+      ],
+      "model_pcm_sha256": "952db4053b932d0cfb573611c8b039e29eba3d237fba5e824e60564bc336a60d",
+      "n": 43659,
+      "pcm_sha256": "52d7aeafd86a8f521b40561c8dc864e122d27f000c73235b0af1c1fa772cb70e",
+      "pitched_emissions": 1,
+      "source_wav_sha256": "95549054f0563c93cdcb413b61052b784676e8f084401b58810bd20a4f03b384",
+      "v277": {
+        "evaluated_as": "stock BPM128",
+        "local_attack_matches": 0,
+        "note_count": 0,
+        "rss_mib": 382.58984375,
+        "seconds": 3.0174189170000005,
+        "valid_csv": true
+      }
+    },
+    "dryC": {
+      "drum_emissions": 0,
+      "infer_s": 0.1411105960000043,
+      "local_attack_matches": 0,
+      "local_command_end_error_ms": [],
+      "local_command_end_matches": 0,
+      "local_onset_error_ms": [],
+      "local_operational_end_error_ms": [],
+      "matched_programs": [],
+      "model_pcm_sha256": "ae72a8a11504cd0968766ba348af8a0b951054952143ee5605f2968d59b0de5b",
+      "n": 43659,
+      "pcm_sha256": "cf70cc7a370b96276cbb68d171351ab34cc23b63dd6e789192cc8c62da93e1c0",
+      "pitched_emissions": 0,
+      "source_wav_sha256": "f7754f144be30bd62164d56724f86747f4bd8f2e570e21023e79ab9cced1f01e",
+      "v277": {
+        "evaluated_as": "stock BPM128",
+        "local_attack_matches": 0,
+        "note_count": 0,
+        "rss_mib": 383.83203125,
+        "seconds": 2.792456869999995,
+        "valid_csv": true
+      }
+    },
+    "mixA": {
+      "drum_emissions": 0,
+      "infer_s": 0.13462155900000994,
+      "local_attack_matches": 0,
+      "local_command_end_error_ms": [],
+      "local_command_end_matches": 0,
+      "local_onset_error_ms": [],
+      "local_operational_end_error_ms": [],
+      "matched_programs": [],
+      "model_pcm_sha256": "8a7f11a193b8372966e012f92e344040c9fb6100f36c653755667eb0eb417658",
+      "n": 43659,
+      "pcm_sha256": "4d43f891068a8174eb8807ef9f03caad1b52b6560e981c47f0cfa985944f6985",
+      "pitched_emissions": 0,
+      "source_wav_sha256": "2ea58a2f4879ca42086350f458cbfa7cb7878e97786b417bd76b132ea3dfc726",
+      "v277": {
+        "evaluated_as": "stock BPM128",
+        "local_attack_matches": 0,
+        "note_count": 0,
+        "rss_mib": 403.33984375,
+        "seconds": 2.929857873000003,
+        "valid_csv": true
+      }
+    },
+    "mixC": {
+      "drum_emissions": 2,
+      "infer_s": 0.2226061109999904,
+      "local_attack_matches": 0,
+      "local_command_end_error_ms": [],
+      "local_command_end_matches": 0,
+      "local_onset_error_ms": [],
+      "local_operational_end_error_ms": [],
+      "matched_programs": [],
+      "model_pcm_sha256": "8a3695d3081f60f27ec97e1905ba1058b92bea4d91e958e8b5c713159f408b51",
+      "n": 43659,
+      "pcm_sha256": "d6fdfa5e79c5f6dca46ae071cc5f91fe231eacee6d51e1f229175794dbd98721",
+      "pitched_emissions": 0,
+      "source_wav_sha256": "3d50d03b21b0e7269da40e3c1abc610b752bf4854f2c9fe66eae6e59ef3b9c1d",
+      "v277": {
+        "evaluated_as": "stock BPM128",
+        "local_attack_matches": 0,
+        "note_count": 0,
+        "rss_mib": 384.00390625,
+        "seconds": 2.9477847420000103,
+        "valid_csv": true
+      }
+    }
+  },
+  "baseline_comparison_source": "historical frozen cuts 195,197,171,179-181; no reruns of Dettato and Basic Pitch",
+  "confidence": null,
+  "id": "ALTERNATE-NATURAL-OMISSION-220",
+  "jersey_drum_outputs_identical_across_A_H_O": true,
+  "load_s": 7.240771213000002,
+  "loader_sha256": "9766c5126d647c70ce8ae2c118073fe263d714042206e657767245f6ba97ed9d",
+  "no_score_unlabeled": true,
+  "plan_sha256": "072193682d19f316922aca818c7ce7805a1c9b54ab02d255e0bd84050fd7cee1",
+  "rss_mib": 811.78515625,
+  "runner_sha256": "1d8cb6ebabb6586e34a70bee99e5ae0a42805d932bee76d350508b3d989b6fee",
+  "scope": "two historical project renders; selected acoustic target, no extrapolated precision or certainty",
+  "selection": "BLOCKED_FOR_SELECTION",
+  "status": "FAIL_NATURAL_COMPLEMENT",
+  "torch": "2.7.1+cpu",
+  "transformers": "5.13.1"
+}

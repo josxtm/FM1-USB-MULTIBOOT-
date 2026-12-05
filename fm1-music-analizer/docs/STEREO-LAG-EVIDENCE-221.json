@@ -1,0 +1,351 @@
+{
+  "baseline_untouched": true,
+  "confidence": null,
+  "id": "STEREO-LAG-INDEPENDENCE-221",
+  "natural_scope": [
+    {
+      "folds": [
+        {
+          "rank_ratio": 0.009702973589108875,
+          "reason": "insufficient_rank"
+        },
+        {
+          "rank_ratio": 0.01120159632689596,
+          "reason": "insufficient_rank"
+        }
+      ],
+      "id": "Immelmann A",
+      "pcm_sha256": "4d43f891068a8174eb8807ef9f03caad1b52b6560e981c47f0cfa985944f6985",
+      "reasons": [
+        "insufficient_rank"
+      ],
+      "status": "abstain"
+    },
+    {
+      "folds": [
+        {
+          "rank_ratio": 0.0,
+          "reason": "insufficient_rank"
+        },
+        {
+          "rank_ratio": 0.0,
+          "reason": "insufficient_rank"
+        }
+      ],
+      "id": "Jersey XPM A",
+      "pcm_sha256": "8a381851a56fa8e646df81759ef1adca706d8e25173afa8754ca7a2a32f66268",
+      "reasons": [
+        "insufficient_rank"
+      ],
+      "status": "abstain"
+    }
+  ],
+  "numpy": "2.3.5",
+  "plan_sha256": "8cbd23fbfcc7c20fcdb4d214b2320193017e4974dd5988dfd35152eba91300a7",
+  "rss_mib": 117.07421875,
+  "runner_sha256": "794126435e2f61c9c562236f4b03eb9447d7af9bf70049f28b22df8fc5dd8fa8",
+  "seconds": 0.3331972899999869,
+  "selection": "BLOCKED_FOR_SELECTION",
+  "status": "PASS_TO_NEW_RESERVE_ONLY",
+  "tests": [
+    {
+      "angle_deg": 1.0193435827057358,
+      "folds": [
+        {
+          "gap": 0.24025591433009055,
+          "rank_ratio": 0.2479717488948194
+        },
+        {
+          "gap": 0.2492377684124237,
+          "rank_ratio": 0.246057625617709
+        }
+      ],
+      "heldout": [
+        0.04805871382337941,
+        0.04970358436877825
+      ],
+      "id": "0",
+      "kind": "positive",
+      "reasons": [],
+      "source_matched_gain_db": [
+        25.939165891561203,
+        77.05749807338975
+      ],
+      "status": "geometry_accepted_not_source_verified"
+    },
+    {
+      "angle_deg": 1.2261279064734694,
+      "folds": [
+        {
+          "gap": 0.24622206645318762,
+          "rank_ratio": 0.24629446382650624
+        },
+        {
+          "gap": 0.26593969680889284,
+          "rank_ratio": 0.23184950705124574
+        }
+      ],
+      "heldout": [
+        0.02047112001550667,
+        0.010430955853031621
+      ],
+      "id": "1",
+      "kind": "positive",
+      "reasons": [],
+      "source_matched_gain_db": [
+        28.47731912441293,
+        53.9056892557496
+      ],
+      "status": "geometry_accepted_not_source_verified"
+    },
+    {
+      "angle_deg": 0.9286636748390078,
+      "folds": [
+        {
+          "gap": 0.2391480650579342,
+          "rank_ratio": 0.2492188121702213
+        },
+        {
+          "gap": 0.23805256657440893,
+          "rank_ratio": 0.23956302651141978
+        }
+      ],
+      "heldout": [
+        0.034973244624960986,
+        0.03793599094300777
+      ],
+      "id": "2",
+      "kind": "positive",
+      "reasons": [],
+      "source_matched_gain_db": [
+        26.645988682567662,
+        59.77650132518699
+      ],
+      "status": "geometry_accepted_not_source_verified"
+    },
+    {
+      "angle_deg": 0.41105268021268926,
+      "folds": [
+        {
+          "gap": 0.25181674058092246,
+          "rank_ratio": 0.23446244103321093
+        },
+        {
+          "gap": 0.2578656159822065,
+          "rank_ratio": 0.2479082256321527
+        }
+      ],
+      "heldout": [
+        0.02208391309608617,
+        0.01947557603302653
+      ],
+      "id": "3",
+      "kind": "positive",
+      "reasons": [],
+      "source_matched_gain_db": [
+        45.42851949564856,
+        61.93919273384496
+      ],
+      "status": "geometry_accepted_not_source_verified"
+    },
+    {
+      "angle_deg": 1.919796425979631,
+      "folds": [
+        {
+          "gap": 0.2471835055592109,
+          "rank_ratio": 0.22696563148136217
+        },
+        {
+          "gap": 0.24119709501822184,
+          "rank_ratio": 0.23439818579722818
+        }
+      ],
+      "heldout": [
+        0.09486595604232621,
+        0.09110545732708031
+      ],
+      "id": "4",
+      "kind": "positive",
+      "reasons": [],
+      "source_matched_gain_db": [
+        27.03602809966514,
+        70.64009557043632
+      ],
+      "status": "geometry_accepted_not_source_verified"
+    },
+    {
+      "angle_deg": 1.082013875165694,
+      "folds": [
+        {
+          "gap": 0.2554492741154413,
+          "rank_ratio": 0.21005342083526507
+        },
+        {
+          "gap": 0.24813526099897007,
+          "rank_ratio": 0.254136698640208
+        }
+      ],
+      "heldout": [
+        0.05617442247202304,
+        0.05091016876438675
+      ],
+      "id": "5",
+      "kind": "positive",
+      "reasons": [],
+      "source_matched_gain_db": [
+        29.001381641092642,
+        49.498499606381884
+      ],
+      "status": "geometry_accepted_not_source_verified"
+    },
+    {
+      "angle_deg": 0.3649791149294367,
+      "folds": [
+        {
+          "gap": 0.24471892932166295,
+          "rank_ratio": 0.25183108197542786
+        },
+        {
+          "gap": 0.2515504849866528,
+          "rank_ratio": 0.2184482456938946
+        }
+      ],
+      "heldout": [
+        0.04072889366280484,
+        0.028138356325261214
+      ],
+      "id": "6",
+      "kind": "positive",
+      "reasons": [],
+      "source_matched_gain_db": [
+        35.52190826964838,
+        53.80742927744082
+      ],
+      "status": "geometry_accepted_not_source_verified"
+    },
+    {
+      "angle_deg": 1.0023479955053163,
+      "folds": [
+        {
+          "gap": 0.25137176751692414,
+          "rank_ratio": 0.24254180670291509
+        },
+        {
+          "gap": 0.2467022427747392,
+          "rank_ratio": 0.25609560383480795
+        }
+      ],
+      "heldout": [
+        0.04813501063437762,
+        0.04758571270008846
+      ],
+      "id": "7",
+      "kind": "positive",
+      "reasons": [],
+      "source_matched_gain_db": [
+        29.461823714443632,
+        51.33759492813177
+      ],
+      "status": "geometry_accepted_not_source_verified"
+    },
+    {
+      "folds": [
+        {
+          "rank_ratio": 0.0,
+          "reason": "insufficient_rank"
+        },
+        {
+          "rank_ratio": 0.0,
+          "reason": "insufficient_rank"
+        }
+      ],
+      "id": "duplicate_mono",
+      "kind": "negative",
+      "reasons": [
+        "insufficient_rank"
+      ],
+      "status": "abstain"
+    },
+    {
+      "folds": [
+        {
+          "rank_ratio": 4.834595772484058e-06,
+          "reason": "insufficient_rank"
+        },
+        {
+          "rank_ratio": 4.926176454527585e-06,
+          "reason": "insufficient_rank"
+        }
+      ],
+      "id": "near_collinear",
+      "kind": "negative",
+      "reasons": [
+        "insufficient_rank"
+      ],
+      "status": "abstain"
+    },
+    {
+      "folds": [
+        {
+          "gap": 0.0017161803929476125,
+          "rank_ratio": 0.4119279198149973,
+          "reason": "weak_lag_contrast"
+        },
+        {
+          "gap": 0.001552876529206749,
+          "rank_ratio": 0.42502262415880754,
+          "reason": "weak_lag_contrast"
+        }
+      ],
+      "id": "swap_spatial_halves",
+      "kind": "negative",
+      "reasons": [
+        "weak_lag_contrast"
+      ],
+      "status": "abstain"
+    },
+    {
+      "angle_deg": 0.4405149296530989,
+      "folds": [
+        {
+          "gap": 0.14908716589383694,
+          "rank_ratio": 0.2326381554316824
+        },
+        {
+          "gap": 0.14969408942403456,
+          "rank_ratio": 0.2288073538323871
+        }
+      ],
+      "heldout": [
+        0.1653103720494105,
+        0.1805009411375613
+      ],
+      "id": "third_independent_source",
+      "kind": "negative",
+      "reasons": [
+        "held_out_lag_residual"
+      ],
+      "status": "abstain"
+    },
+    {
+      "folds": [
+        {
+          "gap": 0.03645047196680928,
+          "rank_ratio": 0.06658466077032049,
+          "reason": "weak_lag_contrast"
+        },
+        {
+          "gap": 0.036247451463975934,
+          "rank_ratio": 0.06735608026028035,
+          "reason": "weak_lag_contrast"
+        }
+      ],
+      "id": "single_delayed_stereo",
+      "kind": "negative",
+      "reasons": [
+        "weak_lag_contrast"
+      ],
+      "status": "abstain"
+    }
+  ]
+}

@@ -93,3 +93,7 @@ El fallo no es silencio ni «sin notas»: el proceso falla y deja una salida inc
 **PASS**: validar el despachador de notas de Zyn de esta versión al construir referencias de prueba y conservar ambos campos. Entrada: versión fijada, tipo de plugin, clave original, nota base, pitch maestro. Salida: clave de despacho, referencia nominal intacta y procedencia. Abstenerse si no consta la cadena o si el instrumento aplica una transformación interna no verificada. Son vectores observables del motor, no identificación de una nota audible.
 
 **PASS**, acotado: dos recuperaciones adicionales del guard de estabilidad conocido, dos CSV de control sin cambios. **BLOCKED**: ninguna regla de corrección de octavas o finales; no propagar ajustes ni clasificar un único resultado como prueba entre productores.
+
+### Reproducción independiente 224 y control 226
+
+La [receta 224](MOMO-PCM-REPRODUCTION-224.md) reprodujo 10/10 hashes históricos a partir de LMMS y recursos oficiales. Mantener el clip en tick cero y desplazar cada nota por 96 ticks de preentrada; el control con clip desplazado es 76.800 tramas más corto. Existe un manifiesto compatible por condición. Los recuentos de Dettato en 1-AB y 1-ABK volvieron a coincidir en [226](MOMO-ALTERNATE-DURATION-226.md); YourMT3+ no añadió identidades válidas. No reinterpretar como validación independiente sobre otro productor.

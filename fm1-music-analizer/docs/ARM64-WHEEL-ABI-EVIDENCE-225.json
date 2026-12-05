@@ -1,0 +1,2205 @@
+{
+  "dependency_notes": {
+    "basic-pitch0.4.0": [
+      "numpy>=1.18",
+      "tensorflow<2.15.1,>=2.4.1; platform_system != \"Darwin\" and python_version >= \"3.11\"",
+      "tensorflow-macos<2.15.1,>=2.4.1; platform_system == \"Darwin\" and python_version > \"3.11\"",
+      "tensorflow<2.15.1,>=2.4.1; platform_system != \"Darwin\" and extra == \"tf\"",
+      "tensorflow-macos<2.15.1,>=2.4.1; (platform_system == \"Darwin\" and python_version > \"3.7\") and extra == \"tf\""
+    ],
+    "dettato2.0.1": [
+      "torch>=2.2",
+      "numpy>=1.24"
+    ],
+    "torch2.7.1": [],
+    "torchaudio2.7.1": [
+      "torch==2.7.1"
+    ]
+  },
+  "id": "ARM64-WHEEL-ABI-PREFLIGHT-225",
+  "lock_sha256": {
+    "requirements-dettato-lock.txt": "46422485e4b52d6a532a63debfd0f730723edab093f13f005876acbdb093a388",
+    "requirements-onnx-lock.txt": "ad976bc3d8df14365c7febf7756e84377cf2bdc2700c0f4bed55fd4b5381c067",
+    "requirements-qa-lock.txt": "c019a9a717bb43a2e6112ff24d891478f8a5399d9d2c523fe1ae3b42105c0f82"
+  },
+  "profiles": {
+    "dettato": {
+      "matrix": {
+        "cp311-glibc236": {
+          "metadata_unavailable": [],
+          "no_matching_wheel": [
+            [
+              "networkx",
+              "3.7",
+              "sdist_only_candidate"
+            ]
+          ],
+          "tag_match": 34
+        },
+        "cp312-glibc236": {
+          "metadata_unavailable": [],
+          "no_matching_wheel": [],
+          "tag_match": 35
+        },
+        "cp313-glibc241": {
+          "metadata_unavailable": [],
+          "no_matching_wheel": [
+            [
+              "numpy",
+              "1.26.4",
+              "sdist_only_candidate"
+            ]
+          ],
+          "tag_match": 34
+        }
+      },
+      "package_count": 35
+    },
+    "onnx": {
+      "matrix": {
+        "cp311-glibc236": {
+          "metadata_unavailable": [],
+          "no_matching_wheel": [
+            [
+              "pretty_midi",
+              "0.2.10",
+              "sdist_only_candidate"
+            ]
+          ],
+          "tag_match": 40
+        },
+        "cp312-glibc236": {
+          "metadata_unavailable": [],
+          "no_matching_wheel": [
+            [
+              "pretty_midi",
+              "0.2.10",
+              "sdist_only_candidate"
+            ]
+          ],
+          "tag_match": 40
+        },
+        "cp313-glibc241": {
+          "metadata_unavailable": [],
+          "no_matching_wheel": [
+            [
+              "numpy",
+              "1.26.4",
+              "sdist_only_candidate"
+            ],
+            [
+              "pretty_midi",
+              "0.2.10",
+              "sdist_only_candidate"
+            ]
+          ],
+          "tag_match": 39
+        }
+      },
+      "package_count": 41
+    }
+  },
+  "published_head": "fd277576994a212f47f33a9acd083369a7db5d1a",
+  "records": {
+    "Jinja2==3.1.6": {
+      "has_non_yanked_sdist": true,
+      "json_sha256": "1bc757d7065f3e67d3a49e72ebc731d0774055575732592eede9820c136329cc",
+      "targets": {
+        "cp311-glibc236": [
+          {
+            "filename": "jinja2-3.1.6-py3-none-any.whl",
+            "requires_python": ">=3.7",
+            "sha256": "85ece4451f492d0c13c5dd7c13a64681a86afae63a5f347908daf103ce6d2f67",
+            "size": 134899
+          }
+        ],
+        "cp312-glibc236": [
+          {
+            "filename": "jinja2-3.1.6-py3-none-any.whl",
+            "requires_python": ">=3.7",
+            "sha256": "85ece4451f492d0c13c5dd7c13a64681a86afae63a5f347908daf103ce6d2f67",
+            "size": 134899
+          }
+        ],
+        "cp313-glibc241": [
+          {
+            "filename": "jinja2-3.1.6-py3-none-any.whl",
+            "requires_python": ">=3.7",
+            "sha256": "85ece4451f492d0c13c5dd7c13a64681a86afae63a5f347908daf103ce6d2f67",
+            "size": 134899
+          }
+        ]
+      },
+      "url": "https://pypi.org/pypi/Jinja2/3.1.6/json"
+    },
+    "MarkupSafe==3.0.3": {
+      "has_non_yanked_sdist": true,
+      "json_sha256": "0de4f18187d0fc2318de8504c4178f2297bc7cfa7a55adfb6d013190aff8cff4",
+      "targets": {
+        "cp311-glibc236": [
+          {
+            "filename": "markupsafe-3.0.3-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl",
+            "requires_python": ">=3.9",
+            "sha256": "6b5420a1d9450023228968e7e6a9ce57f65d148ab56d2313fcd589eee96a7a50",
+            "size": 24287
+          }
+        ],
+        "cp312-glibc236": [
+          {
+            "filename": "markupsafe-3.0.3-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl",
+            "requires_python": ">=3.9",
+            "sha256": "3a7e8ae81ae39e62a41ec302f972ba6ae23a5c5396c8e60113e9066ef893da0d",
+            "size": 24332
+          }
+        ],
+        "cp313-glibc241": [
+          {
+            "filename": "markupsafe-3.0.3-cp313-cp313-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl",
+            "requires_python": ">=3.9",
+            "sha256": "133a43e73a802c5562be9bbcd03d090aa5a1fe899db609c29e8c8d815c5f6de6",
+            "size": 24374
+          }
+        ]
+      },
+      "url": "https://pypi.org/pypi/MarkupSafe/3.0.3/json"
+    },
+    "PyYAML==6.0.4": {
+      "has_non_yanked_sdist": true,
+      "json_sha256": "45e5d23e958fbc6502a0e96777921072545f2f2fb9978d27ef1a1ce9c180f765",
+      "targets": {
+        "cp311-glibc236": [
+          {
+            "filename": "pyyaml-6.0.4-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl",
+            "requires_python": ">=3.10",
+            "sha256": "71bb5b87465d88d1dfc577115af6d435bff9b26f2512936f610c26aa55966028",
+            "size": 810905
+          }
+        ],
+        "cp312-glibc236": [
+          {
+            "filename": "pyyaml-6.0.4-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl",
+            "requires_python": ">=3.10",
+            "sha256": "45e37dd647db9d67b757444c74060c064ace5fdaa08f42bf4fda3812275d423e",
+            "size": 814700
+          }
+        ],
+        "cp313-glibc241": [
+          {
+            "filename": "pyyaml-6.0.4-cp313-cp313-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl",
+            "requires_python": ">=3.10",
+            "sha256": "41b4669c3a8fd5750e594dff59d3e62d40e321fec467b50449603710ed0a68f3",
+            "size": 804464
+          }
+        ]
+      },
+      "url": "https://pypi.org/pypi/PyYAML/6.0.4/json"
+    },
+    "anyio==4.16.0": {
+      "has_non_yanked_sdist": true,
+      "json_sha256": "0ea1314e4706d64fe828b76006f7c790b193979f9fb18c6ce416939a89fca1ff",
+      "targets": {
+        "cp311-glibc236": [
+          {
+            "filename": "anyio-4.16.0-py3-none-any.whl",
+            "requires_python": ">=3.10",
+            "sha256": "c66ae634e0b8228396b801741beb3294326d4b6102f7bba4041c0dfb58c29026",
+            "size": 134521
+          }
+        ],
+        "cp312-glibc236": [
+          {
+            "filename": "anyio-4.16.0-py3-none-any.whl",
+            "requires_python": ">=3.10",
+            "sha256": "c66ae634e0b8228396b801741beb3294326d4b6102f7bba4041c0dfb58c29026",
+            "size": 134521
+          }
+        ],
+        "cp313-glibc241": [
+          {
+            "filename": "anyio-4.16.0-py3-none-any.whl",
+            "requires_python": ">=3.10",
+            "sha256": "c66ae634e0b8228396b801741beb3294326d4b6102f7bba4041c0dfb58c29026",
+            "size": 134521
+          }
+        ]
+      },
+      "url": "https://pypi.org/pypi/anyio/4.16.0/json"
+    },
+    "attrs==26.1.0": {
+      "has_non_yanked_sdist": true,
+      "json_sha256": "a882bf941fb4a0bb748d0194df544121cc130f5fb15a710ab6b804c17d2899b7",
+      "targets": {
+        "cp311-glibc236": [
+          {
+            "filename": "attrs-26.1.0-py3-none-any.whl",
+            "requires_python": ">=3.9",
+            "sha256": "c647aa4a12dfbad9333ca4e71fe62ddc36f4e63b2d260a37a8b83d2f043ac309",
+            "size": 67548
+          }
+        ],
+        "cp312-glibc236": [
+          {
+            "filename": "attrs-26.1.0-py3-none-any.whl",
+            "requires_python": ">=3.9",
+            "sha256": "c647aa4a12dfbad9333ca4e71fe62ddc36f4e63b2d260a37a8b83d2f043ac309",
+            "size": 67548
+          }
+        ],
+        "cp313-glibc241": [
+          {
+            "filename": "attrs-26.1.0-py3-none-any.whl",
+            "requires_python": ">=3.9",
+            "sha256": "c647aa4a12dfbad9333ca4e71fe62ddc36f4e63b2d260a37a8b83d2f043ac309",
+            "size": 67548
+          }
+        ]
+      },
+      "url": "https://pypi.org/pypi/attrs/26.1.0/json"
+    },
+    "audioread==3.1.0": {
+      "has_non_yanked_sdist": true,
+      "json_sha256": "c8a81fe40b11d36695d3de9f323152d5c381b8d4bbc8a786e09ea85240316ae8",
+      "targets": {
+        "cp311-glibc236": [
+          {
+            "filename": "audioread-3.1.0-py3-none-any.whl",
+            "requires_python": ">=3.9",
+            "sha256": "b30d1df6c5d3de5dcef0fb0e256f6ea17bdcf5f979408df0297d8a408e2971b4",
+            "size": 23143
+          }
+        ],
+        "cp312-glibc236": [
+          {
+            "filename": "audioread-3.1.0-py3-none-any.whl",
+            "requires_python": ">=3.9",
+            "sha256": "b30d1df6c5d3de5dcef0fb0e256f6ea17bdcf5f979408df0297d8a408e2971b4",
+            "size": 23143
+          }
+        ],
+        "cp313-glibc241": [
+          {
+            "filename": "audioread-3.1.0-py3-none-any.whl",
+            "requires_python": ">=3.9",
+            "sha256": "b30d1df6c5d3de5dcef0fb0e256f6ea17bdcf5f979408df0297d8a408e2971b4",
+            "size": 23143
+          }
+        ]
+      },
+      "url": "https://pypi.org/pypi/audioread/3.1.0/json"
+    },
+    "basic-pitch==0.4.0": {
+      "has_non_yanked_sdist": true,
+      "json_sha256": "ff75bac05c4233c415636d4d2dd1934f3dda335abfa588235c7eec05db7a5d74",
+      "targets": {
+        "cp311-glibc236": [
+          {
+            "filename": "basic_pitch-0.4.0-py2.py3-none-any.whl",
+            "requires_python": null,
+            "sha256": "738adb503aae7fdfc7d1e1511aa0ce35052315f260a19531ef4c356708425db0",
+            "size": 758279
+          }
+        ],
+        "cp312-glibc236": [
+          {
+            "filename": "basic_pitch-0.4.0-py2.py3-none-any.whl",
+            "requires_python": null,
+            "sha256": "738adb503aae7fdfc7d1e1511aa0ce35052315f260a19531ef4c356708425db0",
+            "size": 758279
+          }
+        ],
+        "cp313-glibc241": [
+          {
+            "filename": "basic_pitch-0.4.0-py2.py3-none-any.whl",
+            "requires_python": null,
+            "sha256": "738adb503aae7fdfc7d1e1511aa0ce35052315f260a19531ef4c356708425db0",
+            "size": 758279
+          }
+        ]
+      },
+      "url": "https://pypi.org/pypi/basic-pitch/0.4.0/json"
+    },
+    "certifi==2026.11.20": {
+      "has_non_yanked_sdist": true,
+      "json_sha256": "6959a4fa5a31855d093cdd90f5724ea5403dbdcec1402b4b4f00a6825dfdd5f7",
+      "targets": {
+        "cp311-glibc236": [
+          {
+            "filename": "certifi-2026.11.20-py3-none-any.whl",
+            "requires_python": ">=3.7",
+            "sha256": "7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f",
+            "size": 127913
+          }
+        ],
+        "cp312-glibc236": [
+          {
+            "filename": "certifi-2026.11.20-py3-none-any.whl",
+            "requires_python": ">=3.7",
+            "sha256": "7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f",
+            "size": 127913
+          }
+        ],
+        "cp313-glibc241": [
+          {
+            "filename": "certifi-2026.11.20-py3-none-any.whl",
+            "requires_python": ">=3.7",
+            "sha256": "7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f",
+            "size": 127913
+          }
+        ]
+      },
+      "url": "https://pypi.org/pypi/certifi/2026.11.20/json"
+    },
+    "cffi==2.1.1": {
+      "has_non_yanked_sdist": true,
+      "json_sha256": "2255e530e3f80593a354e3d84a29966924d0e10309d1e3a6d50f845ab7d8df66",
+      "targets": {
+        "cp311-glibc236": [
+          {
+            "filename": "cffi-2.1.1-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.whl",
+            "requires_python": ">=3.10",
+            "sha256": "3311ed60d36f83378794e1009ac6258bafbf81f7888b4caa7b35a521e3f95813",
+            "size": 218716
+          }
+        ],
+        "cp312-glibc236": [
+          {
+            "filename": "cffi-2.1.1-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.whl",
+            "requires_python": ">=3.10",
+            "sha256": "68e62fe11f30d5ca8289242866f0a5291402d8529ca2178ab8afc5c9694ae890",
+            "size": 222389
+          }
+        ],
+        "cp313-glibc241": [
+          {
+            "filename": "cffi-2.1.1-cp313-cp313-manylinux2014_aarch64.manylinux_2_17_aarch64.whl",
+            "requires_python": ">=3.10",
+            "sha256": "f16c709686a78c727bbbf059f92b0bf41c6fc60deec706d2dc19f529175a6125",
+            "size": 222369
+          }
+        ]
+      },
+      "url": "https://pypi.org/pypi/cffi/2.1.1/json"
+    },
+    "charset-normalizer==3.5.3": {
+      "has_non_yanked_sdist": true,
+      "json_sha256": "d21167f429cd9fe4d65ee4cec6da2c12c46d827d6856d57e55957be0ee1a9fa8",
+      "targets": {
+        "cp311-glibc236": [
+          {
+            "filename": "charset_normalizer-3.5.3-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl",
+            "requires_python": ">=3.7",
+            "sha256": "90b1ff6cb9c7a204a3b79b1b0ed6ac8a1d8fed3b6dc69e50ae5de0f358ee81d4",
+            "size": 245172
+          },
+          {
+            "filename": "charset_normalizer-3.5.3-cp37-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl",
+            "requires_python": ">=3.7",
+            "sha256": "d4e7ecaa25f0dae672ac783c2e5aa9054a62e011749d64ff47b887af360a3e82",
+            "size": 222474
+          },
+          {
+            "filename": "charset_normalizer-3.5.3-py3-none-any.whl",
+            "requires_python": ">=3.7",
+            "sha256": "96e268b0cbda016ac519513294fcd17032264085b600abaac58b93049477e132",
+            "size": 68878
+          }
+        ],
+        "cp312-glibc236": [
+          {
+            "filename": "charset_normalizer-3.5.3-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl",
+            "requires_python": ">=3.7",
+            "sha256": "70f65dd0c2ed79ea2d9776096e9c7d25e398c2c03eb31877753598d201d91784",
+            "size": 239885
+          },
+          {
+            "filename": "charset_normalizer-3.5.3-cp37-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl",
+            "requires_python": ">=3.7",
+            "sha256": "d4e7ecaa25f0dae672ac783c2e5aa9054a62e011749d64ff47b887af360a3e82",
+            "size": 222474
+          },
+          {
+            "filename": "charset_normalizer-3.5.3-py3-none-any.whl",
+            "requires_python": ">=3.7",
+            "sha256": "96e268b0cbda016ac519513294fcd17032264085b600abaac58b93049477e132",
+            "size": 68878
+          }
+        ],
+        "cp313-glibc241": [
+          {
+            "filename": "charset_normalizer-3.5.3-cp313-cp313-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl",
+            "requires_python": ">=3.7",
+            "sha256": "fd0341b9dea133d187d7c5a2cd7e21ae6449a7b68ea8c2454f9cf77def11ec1b",
+            "size": 238899
+          },
+          {
+            "filename": "charset_normalizer-3.5.3-cp37-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl",
+            "requires_python": ">=3.7",
+            "sha256": "d4e7ecaa25f0dae672ac783c2e5aa9054a62e011749d64ff47b887af360a3e82",
+            "size": 222474
+          },
+          {
+            "filename": "charset_normalizer-3.5.3-py3-none-any.whl",
+            "requires_python": ">=3.7",
+            "sha256": "96e268b0cbda016ac519513294fcd17032264085b600abaac58b93049477e132",
+            "size": 68878
+          }
+        ]
+      },
+      "url": "https://pypi.org/pypi/charset-normalizer/3.5.3/json"
+    },
+    "click==8.5.1": {
+      "has_non_yanked_sdist": true,
+      "json_sha256": "d6ec5ff9b41fc09d046eb431973dae2eec594dba3a853d03f369c4e3b2fde9b6",
+      "targets": {
+        "cp311-glibc236": [
+          {
+            "filename": "click-8.5.1-py3-none-any.whl",
+            "requires_python": ">=3.10",
+            "sha256": "8bb5376d2006950386f8c6427613334a2acadc5f559cb80e638d00b4df957e37",
+            "size": 126163
+          }
+        ],
+        "cp312-glibc236": [
+          {
+            "filename": "click-8.5.1-py3-none-any.whl",
+            "requires_python": ">=3.10",
+            "sha256": "8bb5376d2006950386f8c6427613334a2acadc5f559cb80e638d00b4df957e37",
+            "size": 126163
+          }
+        ],
+        "cp313-glibc241": [
+          {
+            "filename": "click-8.5.1-py3-none-any.whl",
+            "requires_python": ">=3.10",
+            "sha256": "8bb5376d2006950386f8c6427613334a2acadc5f559cb80e638d00b4df957e37",
+            "size": 126163
+          }
+        ]
+      },
+      "url": "https://pypi.org/pypi/click/8.5.1/json"
+    },
+    "cloudpickle==3.1.3": {
+      "has_non_yanked_sdist": true,
+      "json_sha256": "19f4edccd3efa6a82381af9c36269319875f03c5c9c2def93146be6d8d63f131",
+      "targets": {
+        "cp311-glibc236": [
+          {
+            "filename": "cloudpickle-3.1.3-py3-none-any.whl",
+            "requires_python": ">=3.8",
+            "sha256": "1654f4f18e416447210a63c5c25a135d65a292156aa5fa519dfa4baf7726dddb",
+            "size": 22399
+          }
+        ],
+        "cp312-glibc236": [
+          {
+            "filename": "cloudpickle-3.1.3-py3-none-any.whl",
+            "requires_python": ">=3.8",
+            "sha256": "1654f4f18e416447210a63c5c25a135d65a292156aa5fa519dfa4baf7726dddb",
+            "size": 22399
+          }
+        ],
+        "cp313-glibc241": [
+          {
+            "filename": "cloudpickle-3.1.3-py3-none-any.whl",
+            "requires_python": ">=3.8",
+            "sha256": "1654f4f18e416447210a63c5c25a135d65a292156aa5fa519dfa4baf7726dddb",
+            "size": 22399
+          }
+        ]
+      },
+      "url": "https://pypi.org/pypi/cloudpickle/3.1.3/json"
+    },
+    "decorator==5.3.2": {
+      "has_non_yanked_sdist": true,
+      "json_sha256": "749e789c620d5ccbb3077cbc0470e7feae37a4f6112cf31bdaeeffd1633b8bd5",
+      "targets": {
+        "cp311-glibc236": [
+          {
+            "filename": "decorator-5.3.2-py3-none-any.whl",
+            "requires_python": ">=3.8",
+            "sha256": "d3fb2a434ac31e231d14175ecbda823d83f26b7e45270cd7cd4d0350264b79e2",
+            "size": 11830
+          }
+        ],
+        "cp312-glibc236": [
+          {
+            "filename": "decorator-5.3.2-py3-none-any.whl",
+            "requires_python": ">=3.8",
+            "sha256": "d3fb2a434ac31e231d14175ecbda823d83f26b7e45270cd7cd4d0350264b79e2",
+            "size": 11830
+          }
+        ],
+        "cp313-glibc241": [
+          {
+            "filename": "decorator-5.3.2-py3-none-any.whl",
+            "requires_python": ">=3.8",
+            "sha256": "d3fb2a434ac31e231d14175ecbda823d83f26b7e45270cd7cd4d0350264b79e2",
+            "size": 11830
+          }
+        ]
+      },
+      "url": "https://pypi.org/pypi/decorator/5.3.2/json"
+    },
+    "dettato==2.0.1": {
+      "has_non_yanked_sdist": true,
+      "json_sha256": "b0c3ad15fc40665ac406712cd05fd36e666be7a2ee41fe519cad2d245b73a701",
+      "targets": {
+        "cp311-glibc236": [
+          {
+            "filename": "dettato-2.0.1-py3-none-any.whl",
+            "requires_python": ">=3.10",
+            "sha256": "389b458f14de715bd8c3850764c80f84338062c20934529bb4e7ae89453cf6ef",
+            "size": 71547
+          }
+        ],
+        "cp312-glibc236": [
+          {
+            "filename": "dettato-2.0.1-py3-none-any.whl",
+            "requires_python": ">=3.10",
+            "sha256": "389b458f14de715bd8c3850764c80f84338062c20934529bb4e7ae89453cf6ef",
+            "size": 71547
+          }
+        ],
+        "cp313-glibc241": [
+          {
+            "filename": "dettato-2.0.1-py3-none-any.whl",
+            "requires_python": ">=3.10",
+            "sha256": "389b458f14de715bd8c3850764c80f84338062c20934529bb4e7ae89453cf6ef",
+            "size": 71547
+          }
+        ]
+      },
+      "url": "https://pypi.org/pypi/dettato/2.0.1/json"
+    },
+    "filelock==4.2.4": {
+      "has_non_yanked_sdist": true,
+      "json_sha256": "1a2645191b00429417ee820250348acafb1b61d14d4a6f644227aa0d63a90bfa",
+      "targets": {
+        "cp311-glibc236": [
+          {
+            "filename": "filelock-4.2.4-py3-none-any.whl",
+            "requires_python": ">=3.11",
+            "sha256": "301241438c57936ef93f4243a94f2559022268bfcf9b375a9a72eb0f8db8358e",
+            "size": 162475
+          }
+        ],
+        "cp312-glibc236": [
+          {
+            "filename": "filelock-4.2.4-py3-none-any.whl",
+            "requires_python": ">=3.11",
+            "sha256": "301241438c57936ef93f4243a94f2559022268bfcf9b375a9a72eb0f8db8358e",
+            "size": 162475
+          }
+        ],
+        "cp313-glibc241": [
+          {
+            "filename": "filelock-4.2.4-py3-none-any.whl",
+            "requires_python": ">=3.11",
+            "sha256": "301241438c57936ef93f4243a94f2559022268bfcf9b375a9a72eb0f8db8358e",
+            "size": 162475
+          }
+        ]
+      },
+      "url": "https://pypi.org/pypi/filelock/4.2.4/json"
+    },
+    "flatbuffers==25.12.19": {
+      "has_non_yanked_sdist": false,
+      "json_sha256": "3800bcba3177624044bb53f06f4a588061c10034f93467a0d163549b0928045a",
+      "targets": {
+        "cp311-glibc236": [
+          {
+            "filename": "flatbuffers-25.12.19-py2.py3-none-any.whl",
+            "requires_python": null,
+            "sha256": "7634f50c427838bb021c2d66a3d1168e9d199b0607e6329399f04846d42e20b4",
+            "size": 26661
+          }
+        ],
+        "cp312-glibc236": [
+          {
+            "filename": "flatbuffers-25.12.19-py2.py3-none-any.whl",
+            "requires_python": null,
+            "sha256": "7634f50c427838bb021c2d66a3d1168e9d199b0607e6329399f04846d42e20b4",
+            "size": 26661
+          }
+        ],
+        "cp313-glibc241": [
+          {
+            "filename": "flatbuffers-25.12.19-py2.py3-none-any.whl",
+            "requires_python": null,
+            "sha256": "7634f50c427838bb021c2d66a3d1168e9d199b0607e6329399f04846d42e20b4",
+            "size": 26661
+          }
+        ]
+      },
+      "url": "https://pypi.org/pypi/flatbuffers/25.12.19/json"
+    },
+    "fsspec==2026.9.0": {
+      "has_non_yanked_sdist": true,
+      "json_sha256": "4a93a853911936a59262f3ccc1a36a42cfbff106beec53d6e247d00f7a3aa1e9",
+      "targets": {
+        "cp311-glibc236": [
+          {
+            "filename": "fsspec-2026.9.0-py3-none-any.whl",
+            "requires_python": ">=3.10",
+            "sha256": "8dd6e646e99ea382bd85f97a45e6b526a442d79423a7dc673f1e2756d05fcb5f",
+            "size": 221738
+          }
+        ],
+        "cp312-glibc236": [
+          {
+            "filename": "fsspec-2026.9.0-py3-none-any.whl",
+            "requires_python": ">=3.10",
+            "sha256": "8dd6e646e99ea382bd85f97a45e6b526a442d79423a7dc673f1e2756d05fcb5f",
+            "size": 221738
+          }
+        ],
+        "cp313-glibc241": [
+          {
+            "filename": "fsspec-2026.9.0-py3-none-any.whl",
+            "requires_python": ">=3.10",
+            "sha256": "8dd6e646e99ea382bd85f97a45e6b526a442d79423a7dc673f1e2756d05fcb5f",
+            "size": 221738
+          }
+        ]
+      },
+      "url": "https://pypi.org/pypi/fsspec/2026.9.0/json"
+    },
+    "h11==0.16.0": {
+      "has_non_yanked_sdist": true,
+      "json_sha256": "97f4efb9cc00826f0408076983adc1a1e48e8f2cabf403aaf250f724e081440d",
+      "targets": {
+        "cp311-glibc236": [
+          {
+            "filename": "h11-0.16.0-py3-none-any.whl",
+            "requires_python": ">=3.8",
+            "sha256": "63cf8bbe7522de3bf65932fda1d9c2772064ffb3dae62d55932da54b31cb6c86",
+            "size": 37515
+          }
+        ],
+        "cp312-glibc236": [
+          {
+            "filename": "h11-0.16.0-py3-none-any.whl",
+            "requires_python": ">=3.8",
+            "sha256": "63cf8bbe7522de3bf65932fda1d9c2772064ffb3dae62d55932da54b31cb6c86",
+            "size": 37515
+          }
+        ],
+        "cp313-glibc241": [
+          {
+            "filename": "h11-0.16.0-py3-none-any.whl",
+            "requires_python": ">=3.8",
+            "sha256": "63cf8bbe7522de3bf65932fda1d9c2772064ffb3dae62d55932da54b31cb6c86",
+            "size": 37515
+          }
+        ]
+      },
+      "url": "https://pypi.org/pypi/h11/0.16.0/json"
+    },
+    "hf-xet==1.8.0": {
+      "has_non_yanked_sdist": true,
+      "json_sha256": "80b2cd269ee7e7907b0565cb2c89733eab049f5263dfaffca608bf6965f0d075",
+      "targets": {
+        "cp311-glibc236": [
+          {
+            "filename": "hf_xet-1.8.0-cp38-abi3-manylinux_2_28_aarch64.whl",
+            "requires_python": ">=3.8",
+            "sha256": "8800e3444770f2c630b361bc6d5c6ebb770b7830646cf632fbb79d0e5bbc9e7f",
+            "size": 4069340
+          }
+        ],
+        "cp312-glibc236": [
+          {
+            "filename": "hf_xet-1.8.0-cp38-abi3-manylinux_2_28_aarch64.whl",
+            "requires_python": ">=3.8",
+            "sha256": "8800e3444770f2c630b361bc6d5c6ebb770b7830646cf632fbb79d0e5bbc9e7f",
+            "size": 4069340
+          }
+        ],
+        "cp313-glibc241": [
+          {
+            "filename": "hf_xet-1.8.0-cp38-abi3-manylinux_2_28_aarch64.whl",
+            "requires_python": ">=3.8",
+            "sha256": "8800e3444770f2c630b361bc6d5c6ebb770b7830646cf632fbb79d0e5bbc9e7f",
+            "size": 4069340
+          }
+        ]
+      },
+      "url": "https://pypi.org/pypi/hf-xet/1.8.0/json"
+    },
+    "httpcore2==2.17.1": {
+      "has_non_yanked_sdist": true,
+      "json_sha256": "216a15c448c7975482bfa1f306d2982efd13f0339236f3953b995412c414058e",
+      "targets": {
+        "cp311-glibc236": [
+          {
+            "filename": "httpcore2-2.17.1-py3-none-any.whl",
+            "requires_python": ">=3.11",
+            "sha256": "b2c2d4eea12e99def2ff6df2b3c79db51a443af605ba05aff597dea495a0a5f8",
+            "size": 86783
+          }
+        ],
+        "cp312-glibc236": [
+          {
+            "filename": "httpcore2-2.17.1-py3-none-any.whl",
+            "requires_python": ">=3.11",
+            "sha256": "b2c2d4eea12e99def2ff6df2b3c79db51a443af605ba05aff597dea495a0a5f8",
+            "size": 86783
+          }
+        ],
+        "cp313-glibc241": [
+          {
+            "filename": "httpcore2-2.17.1-py3-none-any.whl",
+            "requires_python": ">=3.11",
+            "sha256": "b2c2d4eea12e99def2ff6df2b3c79db51a443af605ba05aff597dea495a0a5f8",
+            "size": 86783
+          }
+        ]
+      },
+      "url": "https://pypi.org/pypi/httpcore2/2.17.1/json"
+    },
+    "httpx2==2.17.1": {
+      "has_non_yanked_sdist": true,
+      "json_sha256": "2805ef80d0dd6a1ff5d0e04a52fec5125d7fd2ecffb4aec4d00041eea0fa6d18",
+      "targets": {
+        "cp311-glibc236": [
+          {
+            "filename": "httpx2-2.17.1-py3-none-any.whl",
+            "requires_python": ">=3.11",
+            "sha256": "8bfe9522275b4ba60161493b4cd22d2c397ad31e52e99a594c46c91a519beae6",
+            "size": 99038
+          }
+        ],
+        "cp312-glibc236": [
+          {
+            "filename": "httpx2-2.17.1-py3-none-any.whl",
+            "requires_python": ">=3.11",
+            "sha256": "8bfe9522275b4ba60161493b4cd22d2c397ad31e52e99a594c46c91a519beae6",
+            "size": 99038
+          }
+        ],
+        "cp313-glibc241": [
+          {
+            "filename": "httpx2-2.17.1-py3-none-any.whl",
+            "requires_python": ">=3.11",
+            "sha256": "8bfe9522275b4ba60161493b4cd22d2c397ad31e52e99a594c46c91a519beae6",
+            "size": 99038
+          }
+        ]
+      },
+      "url": "https://pypi.org/pypi/httpx2/2.17.1/json"
+    },
+    "huggingface_hub==2.5.0": {
+      "has_non_yanked_sdist": true,
+      "json_sha256": "b33cc1fdfab7acb09a1d90976a555b3db66a29b99483b5f6c5e604f9d4eab821",
+      "targets": {
+        "cp311-glibc236": [
+          {
+            "filename": "huggingface_hub-2.5.0-py3-none-any.whl",
+            "requires_python": ">=3.10.0",
+            "sha256": "f8565260f2031f5a62301d01d8d80bf6f889390f3c3f1b1cfe6d7e10b5a02db8",
+            "size": 863578
+          }
+        ],
+        "cp312-glibc236": [
+          {
+            "filename": "huggingface_hub-2.5.0-py3-none-any.whl",
+            "requires_python": ">=3.10.0",
+            "sha256": "f8565260f2031f5a62301d01d8d80bf6f889390f3c3f1b1cfe6d7e10b5a02db8",
+            "size": 863578
+          }
+        ],
+        "cp313-glibc241": [
+          {
+            "filename": "huggingface_hub-2.5.0-py3-none-any.whl",
+            "requires_python": ">=3.10.0",
+            "sha256": "f8565260f2031f5a62301d01d8d80bf6f889390f3c3f1b1cfe6d7e10b5a02db8",
+            "size": 863578
+          }
+        ]
+      },
+      "url": "https://pypi.org/pypi/huggingface_hub/2.5.0/json"
+    },
+    "idna==3.20": {
+      "has_non_yanked_sdist": true,
+      "json_sha256": "da6bd50b517403eb0eb53855a5e1814ed7285a4718a2b655d849cb0ebacd2c03",
+      "targets": {
+        "cp311-glibc236": [
+          {
+            "filename": "idna-3.20-py3-none-any.whl",
+            "requires_python": ">=3.9",
+            "sha256": "ab7ae7122974553370f0bdb919e1a960b2cd1bc1ef0276416d896db81c14582c",
+            "size": 69583
+          }
+        ],
+        "cp312-glibc236": [
+          {
+            "filename": "idna-3.20-py3-none-any.whl",
+            "requires_python": ">=3.9",
+            "sha256": "ab7ae7122974553370f0bdb919e1a960b2cd1bc1ef0276416d896db81c14582c",
+            "size": 69583
+          }
+        ],
+        "cp313-glibc241": [
+          {
+            "filename": "idna-3.20-py3-none-any.whl",
+            "requires_python": ">=3.9",
+            "sha256": "ab7ae7122974553370f0bdb919e1a960b2cd1bc1ef0276416d896db81c14582c",
+            "size": 69583
+          }
+        ]
+      },
+      "url": "https://pypi.org/pypi/idna/3.20/json"
+    },
+    "importlib_resources==7.1.0": {
+      "has_non_yanked_sdist": true,
+      "json_sha256": "7c6a7505c079632e9402358dc2835da60bfaef67d79d423866e70f2a85e57589",
+      "targets": {
+        "cp311-glibc236": [
+          {
+            "filename": "importlib_resources-7.1.0-py3-none-any.whl",
+            "requires_python": ">=3.10",
+            "sha256": "1bd7b48b4088eddb2cd16382150bb515af0bd2c70128194392725f82ad2c96a1",
+            "size": 37232
+          }
+        ],
+        "cp312-glibc236": [
+          {
+            "filename": "importlib_resources-7.1.0-py3-none-any.whl",
+            "requires_python": ">=3.10",
+            "sha256": "1bd7b48b4088eddb2cd16382150bb515af0bd2c70128194392725f82ad2c96a1",
+            "size": 37232
+          }
+        ],
+        "cp313-glibc241": [
+          {
+            "filename": "importlib_resources-7.1.0-py3-none-any.whl",
+            "requires_python": ">=3.10",
+            "sha256": "1bd7b48b4088eddb2cd16382150bb515af0bd2c70128194392725f82ad2c96a1",
+            "size": 37232
+          }
+        ]
+      },
+      "url": "https://pypi.org/pypi/importlib_resources/7.1.0/json"
+    },
+    "joblib==1.6.0": {
+      "has_non_yanked_sdist": true,
+      "json_sha256": "7b5f78a64b3685fd996ea5e641ae14b8990a40f3998a24a9e7adc03d84f7e7fa",
+      "targets": {
+        "cp311-glibc236": [
+          {
+            "filename": "joblib-1.6.0-py3-none-any.whl",
+            "requires_python": ">=3.10",
+            "sha256": "3dbbf9f6e4b592a2357b854608e980fe6390d131d7a82f011a377ef2ebef7aba",
+            "size": 306115
+          }
+        ],
+        "cp312-glibc236": [
+          {
+            "filename": "joblib-1.6.0-py3-none-any.whl",
+            "requires_python": ">=3.10",
+            "sha256": "3dbbf9f6e4b592a2357b854608e980fe6390d131d7a82f011a377ef2ebef7aba",
+            "size": 306115
+          }
+        ],
+        "cp313-glibc241": [
+          {
+            "filename": "joblib-1.6.0-py3-none-any.whl",
+            "requires_python": ">=3.10",
+            "sha256": "3dbbf9f6e4b592a2357b854608e980fe6390d131d7a82f011a377ef2ebef7aba",
+            "size": 306115
+          }
+        ]
+      },
+      "url": "https://pypi.org/pypi/joblib/1.6.0/json"
+    },
+    "jsonschema-specifications==2025.9.1": {
+      "has_non_yanked_sdist": true,
+      "json_sha256": "91810d8f79384375ad0c0cf631e06903e2790b030d3fad2f1ad657b20ddd839e",
+      "targets": {
+        "cp311-glibc236": [
+          {
+            "filename": "jsonschema_specifications-2025.9.1-py3-none-any.whl",
+            "requires_python": ">=3.9",
+            "sha256": "98802fee3a11ee76ecaca44429fda8a41bff98b00a0f2838151b113f210cc6fe",
+            "size": 18437
+          }
+        ],
+        "cp312-glibc236": [
+          {
+            "filename": "jsonschema_specifications-2025.9.1-py3-none-any.whl",
+            "requires_python": ">=3.9",
+            "sha256": "98802fee3a11ee76ecaca44429fda8a41bff98b00a0f2838151b113f210cc6fe",
+            "size": 18437
+          }
+        ],
+        "cp313-glibc241": [
+          {
+            "filename": "jsonschema_specifications-2025.9.1-py3-none-any.whl",
+            "requires_python": ">=3.9",
+            "sha256": "98802fee3a11ee76ecaca44429fda8a41bff98b00a0f2838151b113f210cc6fe",
+            "size": 18437
+          }
+        ]
+      },
+      "url": "https://pypi.org/pypi/jsonschema-specifications/2025.9.1/json"
+    },
+    "jsonschema==4.23.0": {
+      "has_non_yanked_sdist": true,
+      "json_sha256": "d3dbd3231e74a925ede39a13da820cd72d05d67b4d1af3f1c896c95b42794f9d",
+      "targets": {
+        "cp311-glibc236": [
+          {
+            "filename": "jsonschema-4.23.0-py3-none-any.whl",
+            "requires_python": ">=3.8",
+            "sha256": "fbadb6f8b144a8f8cf9f0b89ba94501d143e50411a1278633f56a7acf7fd5566",
+            "size": 88462
+          }
+        ],
+        "cp312-glibc236": [
+          {
+            "filename": "jsonschema-4.23.0-py3-none-any.whl",
+            "requires_python": ">=3.8",
+            "sha256": "fbadb6f8b144a8f8cf9f0b89ba94501d143e50411a1278633f56a7acf7fd5566",
+            "size": 88462
+          }
+        ],
+        "cp313-glibc241": [
+          {
+            "filename": "jsonschema-4.23.0-py3-none-any.whl",
+            "requires_python": ">=3.8",
+            "sha256": "fbadb6f8b144a8f8cf9f0b89ba94501d143e50411a1278633f56a7acf7fd5566",
+            "size": 88462
+          }
+        ]
+      },
+      "url": "https://pypi.org/pypi/jsonschema/4.23.0/json"
+    },
+    "lazy-loader==0.6": {
+      "has_non_yanked_sdist": true,
+      "json_sha256": "c8d4f94b93f81f5b188e32036620f99dcba5f1c187716317f510b3f601c76889",
+      "targets": {
+        "cp311-glibc236": [
+          {
+            "filename": "lazy_loader-0.6-py3-none-any.whl",
+            "requires_python": ">=3.9",
+            "sha256": "77253be3391b06124a0e16105bd663b6c54470af1a9ca8e1cf026f38d58ed056",
+            "size": 8791
+          }
+        ],
+        "cp312-glibc236": [
+          {
+            "filename": "lazy_loader-0.6-py3-none-any.whl",
+            "requires_python": ">=3.9",
+            "sha256": "77253be3391b06124a0e16105bd663b6c54470af1a9ca8e1cf026f38d58ed056",
+            "size": 8791
+          }
+        ],
+        "cp313-glibc241": [
+          {
+            "filename": "lazy_loader-0.6-py3-none-any.whl",
+            "requires_python": ">=3.9",
+            "sha256": "77253be3391b06124a0e16105bd663b6c54470af1a9ca8e1cf026f38d58ed056",
+            "size": 8791
+          }
+        ]
+      },
+      "url": "https://pypi.org/pypi/lazy-loader/0.6/json"
+    },
+    "librosa==0.10.2.post1": {
+      "has_non_yanked_sdist": true,
+      "json_sha256": "9116c92c1ff3434602cfbe763c6296e9abf428b0299e28e1c9ec30be3b7bb96a",
+      "targets": {
+        "cp311-glibc236": [
+          {
+            "filename": "librosa-0.10.2.post1-py3-none-any.whl",
+            "requires_python": ">=3.7",
+            "sha256": "dc882750e8b577a63039f25661b7e39ec4cfbacc99c1cffba666cd664fb0a7a0",
+            "size": 260089
+          }
+        ],
+        "cp312-glibc236": [
+          {
+            "filename": "librosa-0.10.2.post1-py3-none-any.whl",
+            "requires_python": ">=3.7",
+            "sha256": "dc882750e8b577a63039f25661b7e39ec4cfbacc99c1cffba666cd664fb0a7a0",
+            "size": 260089
+          }
+        ],
+        "cp313-glibc241": [
+          {
+            "filename": "librosa-0.10.2.post1-py3-none-any.whl",
+            "requires_python": ">=3.7",
+            "sha256": "dc882750e8b577a63039f25661b7e39ec4cfbacc99c1cffba666cd664fb0a7a0",
+            "size": 260089
+          }
+        ]
+      },
+      "url": "https://pypi.org/pypi/librosa/0.10.2.post1/json"
+    },
+    "llvmlite==0.50.0": {
+      "has_non_yanked_sdist": true,
+      "json_sha256": "73486aae1c185a4daea70d2d0f409f056d28ebefb508b2a13b74ec29e043cb1f",
+      "targets": {
+        "cp311-glibc236": [
+          {
+            "filename": "llvmlite-0.50.0-cp311-cp311-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl",
+            "requires_python": ">=3.10",
+            "sha256": "0225351ad77ea30501fc5b4c09ff6868169fde50c5a576cdfda1645091157616",
+            "size": 58344485
+          }
+        ],
+        "cp312-glibc236": [
+          {
+            "filename": "llvmlite-0.50.0-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl",
+            "requires_python": ">=3.10",
+            "sha256": "6e8df54380110ea5e9127386e739d2b0829cc6dfa4a24a9195226336c91b06d5",
+            "size": 58344485
+          }
+        ],
+        "cp313-glibc241": [
+          {
+            "filename": "llvmlite-0.50.0-cp313-cp313-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl",
+            "requires_python": ">=3.10",
+            "sha256": "7dde9836d144c446a303b57b2dd906c35308411eb07f1279c1db581d3d774048",
+            "size": 58344486
+          }
+        ]
+      },
+      "url": "https://pypi.org/pypi/llvmlite/0.50.0/json"
+    },
+    "mido==1.3.3": {
+      "has_non_yanked_sdist": true,
+      "json_sha256": "e53e9bd1d94f7551c720679c12b3d5e0aed131ef2743056b07c52ab343b0933d",
+      "targets": {
+        "cp311-glibc236": [
+          {
+            "filename": "mido-1.3.3-py3-none-any.whl",
+            "requires_python": "~=3.7",
+            "sha256": "01033c9b10b049e4436fca2762194ca839b09a4334091dd3c34e7f4ae674fd8a",
+            "size": 54614
+          }
+        ],
+        "cp312-glibc236": [
+          {
+            "filename": "mido-1.3.3-py3-none-any.whl",
+            "requires_python": "~=3.7",
+            "sha256": "01033c9b10b049e4436fca2762194ca839b09a4334091dd3c34e7f4ae674fd8a",
+            "size": 54614
+          }
+        ],
+        "cp313-glibc241": [
+          {
+            "filename": "mido-1.3.3-py3-none-any.whl",
+            "requires_python": "~=3.7",
+            "sha256": "01033c9b10b049e4436fca2762194ca839b09a4334091dd3c34e7f4ae674fd8a",
+            "size": 54614
+          }
+        ]
+      },
+      "url": "https://pypi.org/pypi/mido/1.3.3/json"
+    },
+    "mir_eval==0.8.2": {
+      "has_non_yanked_sdist": true,
+      "json_sha256": "23a8b97be26fae6d7171e6371d7b04f5dd1da11a8185a8af441dc95232e180e8",
+      "targets": {
+        "cp311-glibc236": [
+          {
+            "filename": "mir_eval-0.8.2-py3-none-any.whl",
+            "requires_python": null,
+            "sha256": "114cda33d8e17408c170598e0b36ed0d71ff4a2fee8eaf9e165b58ecf1c87170",
+            "size": 102794
+          }
+        ],
+        "cp312-glibc236": [
+          {
+            "filename": "mir_eval-0.8.2-py3-none-any.whl",
+            "requires_python": null,
+            "sha256": "114cda33d8e17408c170598e0b36ed0d71ff4a2fee8eaf9e165b58ecf1c87170",
+            "size": 102794
+          }
+        ],
+        "cp313-glibc241": [
+          {
+            "filename": "mir_eval-0.8.2-py3-none-any.whl",
+            "requires_python": null,
+            "sha256": "114cda33d8e17408c170598e0b36ed0d71ff4a2fee8eaf9e165b58ecf1c87170",
+            "size": 102794
+          }
+        ]
+      },
+      "url": "https://pypi.org/pypi/mir_eval/0.8.2/json"
+    },
+    "mpmath==1.3.0": {
+      "has_non_yanked_sdist": true,
+      "json_sha256": "cc8d63714e311b9a2f9419d8dcb63d52190b5f69a63bc85e570987a434dc7a57",
+      "targets": {
+        "cp311-glibc236": [
+          {
+            "filename": "mpmath-1.3.0-py3-none-any.whl",
+            "requires_python": null,
+            "sha256": "a0b2b9fe80bbcd81a6647ff13108738cfb482d481d826cc0e02f5b35e5c88d2c",
+            "size": 536198
+          }
+        ],
+        "cp312-glibc236": [
+          {
+            "filename": "mpmath-1.3.0-py3-none-any.whl",
+            "requires_python": null,
+            "sha256": "a0b2b9fe80bbcd81a6647ff13108738cfb482d481d826cc0e02f5b35e5c88d2c",
+            "size": 536198
+          }
+        ],
+        "cp313-glibc241": [
+          {
+            "filename": "mpmath-1.3.0-py3-none-any.whl",
+            "requires_python": null,
+            "sha256": "a0b2b9fe80bbcd81a6647ff13108738cfb482d481d826cc0e02f5b35e5c88d2c",
+            "size": 536198
+          }
+        ]
+      },
+      "url": "https://pypi.org/pypi/mpmath/1.3.0/json"
+    },
+    "msgpack==1.2.4": {
+      "has_non_yanked_sdist": true,
+      "json_sha256": "6fb5984e62a21072b8f9a5a5bd2b9d6add981390b5dbed608d840d613f46e348",
+      "targets": {
+        "cp311-glibc236": [
+          {
+            "filename": "msgpack-1.2.4-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl",
+            "requires_python": ">=3.10",
+            "sha256": "0c75cfda0d3ccb1f6abc20e0608ad6b226e11f317b5ac297721504d2509e2bd9",
+            "size": 466911
+          }
+        ],
+        "cp312-glibc236": [
+          {
+            "filename": "msgpack-1.2.4-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl",
+            "requires_python": ">=3.10",
+            "sha256": "9ca1e78106675f2aed07dc37b842ce19be70010ab22c5c5c04688f0840d48539",
+            "size": 461057
+          }
+        ],
+        "cp313-glibc241": [
+          {
+            "filename": "msgpack-1.2.4-cp313-cp313-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl",
+            "requires_python": ">=3.10",
+            "sha256": "e9c5ba0f053a7e98f013f083c9d1b2dffb26cad8c897c533d8286e44ed24c669",
+            "size": 455798
+          }
+        ]
+      },
+      "url": "https://pypi.org/pypi/msgpack/1.2.4/json"
+    },
+    "narwhals==2.30.0": {
+      "has_non_yanked_sdist": true,
+      "json_sha256": "3ca7daa55768d2420d54065ed0f38351272b496aeef7f517fb23ab3243dc2073",
+      "targets": {
+        "cp311-glibc236": [
+          {
+            "filename": "narwhals-2.30.0-py3-none-any.whl",
+            "requires_python": ">=3.10",
+            "sha256": "b46b33de7b34d75af41bfcb1e1c4cebf9f0426e2c5d1a72a88e57adae9ffefba",
+            "size": 510243
+          }
+        ],
+        "cp312-glibc236": [
+          {
+            "filename": "narwhals-2.30.0-py3-none-any.whl",
+            "requires_python": ">=3.10",
+            "sha256": "b46b33de7b34d75af41bfcb1e1c4cebf9f0426e2c5d1a72a88e57adae9ffefba",
+            "size": 510243
+          }
+        ],
+        "cp313-glibc241": [
+          {
+            "filename": "narwhals-2.30.0-py3-none-any.whl",
+            "requires_python": ">=3.10",
+            "sha256": "b46b33de7b34d75af41bfcb1e1c4cebf9f0426e2c5d1a72a88e57adae9ffefba",
+            "size": 510243
+          }
+        ]
+      },
+      "url": "https://pypi.org/pypi/narwhals/2.30.0/json"
+    },
+    "networkx==3.7": {
+      "has_non_yanked_sdist": true,
+      "json_sha256": "7f1ed131b5a2e9e53bd980cfce44f80960241c76ea494935c3ec798bed686442",
+      "targets": {
+        "cp311-glibc236": [],
+        "cp312-glibc236": [
+          {
+            "filename": "networkx-3.7-py3-none-any.whl",
+            "requires_python": "!=3.14.1,>=3.12",
+            "sha256": "e3fd2c13a7814cee3746340d8d7f8598a67f16a58bf47fb7f8793fab6efca1b0",
+            "size": 2142205
+          }
+        ],
+        "cp313-glibc241": [
+          {
+            "filename": "networkx-3.7-py3-none-any.whl",
+            "requires_python": "!=3.14.1,>=3.12",
+            "sha256": "e3fd2c13a7814cee3746340d8d7f8598a67f16a58bf47fb7f8793fab6efca1b0",
+            "size": 2142205
+          }
+        ]
+      },
+      "url": "https://pypi.org/pypi/networkx/3.7/json"
+    },
+    "numba==0.68.1": {
+      "has_non_yanked_sdist": true,
+      "json_sha256": "8856d996d1b66cffe2aa206d00866ce1a7ec85e50d5d40b3c4070faf8f7c0e8e",
+      "targets": {
+        "cp311-glibc236": [
+          {
+            "filename": "numba-0.68.1-cp311-cp311-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl",
+            "requires_python": ">=3.10",
+            "sha256": "b206741270692578112600767ef5e4935b38484a9edbc8dd925389ac67d0e828",
+            "size": 3549893
+          }
+        ],
+        "cp312-glibc236": [
+          {
+            "filename": "numba-0.68.1-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl",
+            "requires_python": ">=3.10",
+            "sha256": "fc764aa37deab88718de20151af0f53aa72d1c5cb3b54c6eb648473323f80a5c",
+            "size": 3602382
+          }
+        ],
+        "cp313-glibc241": [
+          {
+            "filename": "numba-0.68.1-cp313-cp313-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl",
+            "requires_python": ">=3.10",
+            "sha256": "a4bdbff6ac4ea52a647c758e78403489a1b01a7ee9c2977c92f931c10802c078",
+            "size": 3562884
+          }
+        ]
+      },
+      "url": "https://pypi.org/pypi/numba/0.68.1/json"
+    },
+    "numpy==1.26.4": {
+      "has_non_yanked_sdist": true,
+      "json_sha256": "50b8c439791bb4f472f2af66eb6df6a7c472649df0d69f45c44235c99087d1d5",
+      "targets": {
+        "cp311-glibc236": [
+          {
+            "filename": "numpy-1.26.4-cp311-cp311-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
+            "requires_python": ">=3.9",
+            "sha256": "7ab55401287bfec946ced39700c053796e7cc0e3acbef09993a9ad2adba6ca6e",
+            "size": 14222994
+          }
+        ],
+        "cp312-glibc236": [
+          {
+            "filename": "numpy-1.26.4-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
+            "requires_python": ">=3.9",
+            "sha256": "9fad7dcb1aac3c7f0584a5a8133e3a43eeb2fe127f47e3632d43d677c66c102b",
+            "size": 13925109
+          }
+        ],
+        "cp313-glibc241": []
+      },
+      "url": "https://pypi.org/pypi/numpy/1.26.4/json"
+    },
+    "onnxruntime==1.32.0": {
+      "has_non_yanked_sdist": false,
+      "json_sha256": "6f7c26d60b6aa8e2903adec283d5b3657c0f6b6f262ea4c6963e520927d825c1",
+      "targets": {
+        "cp311-glibc236": [
+          {
+            "filename": "onnxruntime-1.32.0-cp311-cp311-manylinux_2_28_aarch64.whl",
+            "requires_python": ">=3.11",
+            "sha256": "2303372a85299b6757b0e11e1cbf13e410ddf7e10c37f4b37e99d1c90e7daf7c",
+            "size": 23195070
+          }
+        ],
+        "cp312-glibc236": [
+          {
+            "filename": "onnxruntime-1.32.0-cp312-cp312-manylinux_2_28_aarch64.whl",
+            "requires_python": ">=3.11",
+            "sha256": "e36c187006e7a7c8b8d6d57f1a209dd63f52430dca6c282b177718ad6b841054",
+            "size": 23196724
+          }
+        ],
+        "cp313-glibc241": [
+          {
+            "filename": "onnxruntime-1.32.0-cp313-cp313-manylinux_2_28_aarch64.whl",
+            "requires_python": ">=3.11",
+            "sha256": "54d02baff2df38777b4c3cc7af326406fe8b8a48f54720f4c446d2d327920a79",
+            "size": 23195811
+          }
+        ]
+      },
+      "url": "https://pypi.org/pypi/onnxruntime/1.32.0/json"
+    },
+    "packaging==26.4": {
+      "has_non_yanked_sdist": true,
+      "json_sha256": "43555127cd40135ada16366b068cce77e01f3837e4c26113ca553b3847fad4a1",
+      "targets": {
+        "cp311-glibc236": [
+          {
+            "filename": "packaging-26.4-py3-none-any.whl",
+            "requires_python": ">=3.10",
+            "sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",
+            "size": 140049
+          }
+        ],
+        "cp312-glibc236": [
+          {
+            "filename": "packaging-26.4-py3-none-any.whl",
+            "requires_python": ">=3.10",
+            "sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",
+            "size": 140049
+          }
+        ],
+        "cp313-glibc241": [
+          {
+            "filename": "packaging-26.4-py3-none-any.whl",
+            "requires_python": ">=3.10",
+            "sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",
+            "size": 140049
+          }
+        ]
+      },
+      "url": "https://pypi.org/pypi/packaging/26.4/json"
+    },
+    "platformdirs==4.14.9": {
+      "has_non_yanked_sdist": true,
+      "json_sha256": "ae018ed0c34ec03a7fe61ed71f324b7931bf4b2fc866e8e8a32b89e14d4eb280",
+      "targets": {
+        "cp311-glibc236": [
+          {
+            "filename": "platformdirs-4.14.9-py3-none-any.whl",
+            "requires_python": ">=3.11",
+            "sha256": "d0d3a23e7ff282cfa94b77f5a22b81030dcb68ba0430f90c74f4bd8d090782ea",
+            "size": 94272
+          }
+        ],
+        "cp312-glibc236": [
+          {
+            "filename": "platformdirs-4.14.9-py3-none-any.whl",
+            "requires_python": ">=3.11",
+            "sha256": "d0d3a23e7ff282cfa94b77f5a22b81030dcb68ba0430f90c74f4bd8d090782ea",
+            "size": 94272
+          }
+        ],
+        "cp313-glibc241": [
+          {
+            "filename": "platformdirs-4.14.9-py3-none-any.whl",
+            "requires_python": ">=3.11",
+            "sha256": "d0d3a23e7ff282cfa94b77f5a22b81030dcb68ba0430f90c74f4bd8d090782ea",
+            "size": 94272
+          }
+        ]
+      },
+      "url": "https://pypi.org/pypi/platformdirs/4.14.9/json"
+    },
+    "pooch==1.9.0": {
+      "has_non_yanked_sdist": true,
+      "json_sha256": "f30e6cd1f47755ddf1fcd891b9c0c950a4f101b88e6896a6c03bc1d83e6ad9f7",
+      "targets": {
+        "cp311-glibc236": [
+          {
+            "filename": "pooch-1.9.0-py3-none-any.whl",
+            "requires_python": ">=3.9",
+            "sha256": "f265597baa9f760d25ceb29d0beb8186c243d6607b0f60b83ecf14078dbc703b",
+            "size": 67175
+          }
+        ],
+        "cp312-glibc236": [
+          {
+            "filename": "pooch-1.9.0-py3-none-any.whl",
+            "requires_python": ">=3.9",
+            "sha256": "f265597baa9f760d25ceb29d0beb8186c243d6607b0f60b83ecf14078dbc703b",
+            "size": 67175
+          }
+        ],
+        "cp313-glibc241": [
+          {
+            "filename": "pooch-1.9.0-py3-none-any.whl",
+            "requires_python": ">=3.9",
+            "sha256": "f265597baa9f760d25ceb29d0beb8186c243d6607b0f60b83ecf14078dbc703b",
+            "size": 67175
+          }
+        ]
+      },
+      "url": "https://pypi.org/pypi/pooch/1.9.0/json"
+    },
+    "pretty_midi==0.2.10": {
+      "has_non_yanked_sdist": true,
+      "json_sha256": "51f4546894e105f41c4155bb8300903f2090fb3c2ea6dbdf0dd8be55f95f476f",
+      "targets": {
+        "cp311-glibc236": [],
+        "cp312-glibc236": [],
+        "cp313-glibc241": []
+      },
+      "url": "https://pypi.org/pypi/pretty_midi/0.2.10/json"
+    },
+    "pretty_midi==0.2.11.post0": {
+      "has_non_yanked_sdist": true,
+      "json_sha256": "cd803384134f26738ac713bfa06ab14597d41a09244f36bd97dfe78355f900ab",
+      "targets": {
+        "cp311-glibc236": [
+          {
+            "filename": "pretty_midi-0.2.11.post0-py3-none-any.whl",
+            "requires_python": null,
+            "sha256": "a3e2321736245a9c92259716d85a4762f16b7bde2f591fb0dba95bdb6e793d8a",
+            "size": 5597222
+          }
+        ],
+        "cp312-glibc236": [
+          {
+            "filename": "pretty_midi-0.2.11.post0-py3-none-any.whl",
+            "requires_python": null,
+            "sha256": "a3e2321736245a9c92259716d85a4762f16b7bde2f591fb0dba95bdb6e793d8a",
+            "size": 5597222
+          }
+        ],
+        "cp313-glibc241": [
+          {
+            "filename": "pretty_midi-0.2.11.post0-py3-none-any.whl",
+            "requires_python": null,
+            "sha256": "a3e2321736245a9c92259716d85a4762f16b7bde2f591fb0dba95bdb6e793d8a",
+            "size": 5597222
+          }
+        ]
+      },
+      "url": "https://pypi.org/pypi/pretty_midi/0.2.11.post0/json"
+    },
+    "protobuf==7.36.2": {
+      "has_non_yanked_sdist": true,
+      "json_sha256": "38d5c8ef9f0bc79403979baa746281979abdebeeb72fc180194731d71e3d87a4",
+      "targets": {
+        "cp311-glibc236": [
+          {
+            "filename": "protobuf-7.36.2-cp310-abi3-manylinux2014_aarch64.whl",
+            "requires_python": ">=3.10",
+            "sha256": "e11e1f0180583a2af89db6a2ecd9e8dc40aa6d2988ca175bfd0e6d12ea72d74e",
+            "size": 344219
+          },
+          {
+            "filename": "protobuf-7.36.2-py3-none-any.whl",
+            "requires_python": ">=3.10",
+            "sha256": "bdb3a345d48db958e6ce1f18e508beb0cc981d64f24088427549c866cd039f1e",
+            "size": 179806
+          }
+        ],
+        "cp312-glibc236": [
+          {
+            "filename": "protobuf-7.36.2-cp310-abi3-manylinux2014_aarch64.whl",
+            "requires_python": ">=3.10",
+            "sha256": "e11e1f0180583a2af89db6a2ecd9e8dc40aa6d2988ca175bfd0e6d12ea72d74e",
+            "size": 344219
+          },
+          {
+            "filename": "protobuf-7.36.2-py3-none-any.whl",
+            "requires_python": ">=3.10",
+            "sha256": "bdb3a345d48db958e6ce1f18e508beb0cc981d64f24088427549c866cd039f1e",
+            "size": 179806
+          }
+        ],
+        "cp313-glibc241": [
+          {
+            "filename": "protobuf-7.36.2-cp310-abi3-manylinux2014_aarch64.whl",
+            "requires_python": ">=3.10",
+            "sha256": "e11e1f0180583a2af89db6a2ecd9e8dc40aa6d2988ca175bfd0e6d12ea72d74e",
+            "size": 344219
+          },
+          {
+            "filename": "protobuf-7.36.2-py3-none-any.whl",
+            "requires_python": ">=3.10",
+            "sha256": "bdb3a345d48db958e6ce1f18e508beb0cc981d64f24088427549c866cd039f1e",
+            "size": 179806
+          }
+        ]
+      },
+      "url": "https://pypi.org/pypi/protobuf/7.36.2/json"
+    },
+    "pycparser==3.12": {
+      "has_non_yanked_sdist": true,
+      "json_sha256": "e919b291615d54a2328a0da6128cd9d95601ad04d27cec48eeb75e0d57c3b6ad",
+      "targets": {
+        "cp311-glibc236": [
+          {
+            "filename": "pycparser-3.12-py3-none-any.whl",
+            "requires_python": ">=3.11",
+            "sha256": "a076f3f489b39b43ed13563a1dafe42447445bec2e294154ec5c57fcdda4c85e",
+            "size": 62600
+          }
+        ],
+        "cp312-glibc236": [
+          {
+            "filename": "pycparser-3.12-py3-none-any.whl",
+            "requires_python": ">=3.11",
+            "sha256": "a076f3f489b39b43ed13563a1dafe42447445bec2e294154ec5c57fcdda4c85e",
+            "size": 62600
+          }
+        ],
+        "cp313-glibc241": [
+          {
+            "filename": "pycparser-3.12-py3-none-any.whl",
+            "requires_python": ">=3.11",
+            "sha256": "a076f3f489b39b43ed13563a1dafe42447445bec2e294154ec5c57fcdda4c85e",
+            "size": 62600
+          }
+        ]
+      },
+      "url": "https://pypi.org/pypi/pycparser/3.12/json"
+    },
+    "referencing==0.37.0": {
+      "has_non_yanked_sdist": true,
+      "json_sha256": "a67968d8e03aa45e650fc2ff0d07796676db1a7841ce8e810bf2dba5af689464",
+      "targets": {
+        "cp311-glibc236": [
+          {
+            "filename": "referencing-0.37.0-py3-none-any.whl",
+            "requires_python": ">=3.10",
+            "sha256": "381329a9f99628c9069361716891d34ad94af76e461dcb0335825aecc7692231",
+            "size": 26766
+          }
+        ],
+        "cp312-glibc236": [
+          {
+            "filename": "referencing-0.37.0-py3-none-any.whl",
+            "requires_python": ">=3.10",
+            "sha256": "381329a9f99628c9069361716891d34ad94af76e461dcb0335825aecc7692231",
+            "size": 26766
+          }
+        ],
+        "cp313-glibc241": [
+          {
+            "filename": "referencing-0.37.0-py3-none-any.whl",
+            "requires_python": ">=3.10",
+            "sha256": "381329a9f99628c9069361716891d34ad94af76e461dcb0335825aecc7692231",
+            "size": 26766
+          }
+        ]
+      },
+      "url": "https://pypi.org/pypi/referencing/0.37.0/json"
+    },
+    "requests==2.34.2": {
+      "has_non_yanked_sdist": true,
+      "json_sha256": "8622e50ffd295ed759ec793f2a009172a4ed0204bbc5e948de23111bc3d2aeae",
+      "targets": {
+        "cp311-glibc236": [
+          {
+            "filename": "requests-2.34.2-py3-none-any.whl",
+            "requires_python": ">=3.10",
+            "sha256": "2a0d60c172f83ac6ab31e4554906c0f3b3588d37b5cb939b1c061f4907e278e0",
+            "size": 73075
+          }
+        ],
+        "cp312-glibc236": [
+          {
+            "filename": "requests-2.34.2-py3-none-any.whl",
+            "requires_python": ">=3.10",
+            "sha256": "2a0d60c172f83ac6ab31e4554906c0f3b3588d37b5cb939b1c061f4907e278e0",
+            "size": 73075
+          }
+        ],
+        "cp313-glibc241": [
+          {
+            "filename": "requests-2.34.2-py3-none-any.whl",
+            "requires_python": ">=3.10",
+            "sha256": "2a0d60c172f83ac6ab31e4554906c0f3b3588d37b5cb939b1c061f4907e278e0",
+            "size": 73075
+          }
+        ]
+      },
+      "url": "https://pypi.org/pypi/requests/2.34.2/json"
+    },
+    "resampy==0.4.2": {
+      "has_non_yanked_sdist": true,
+      "json_sha256": "4fb7a1a3cf917af1bfe95efe29e3ea3a7be27e28401528624436eb656702e6ec",
+      "targets": {
+        "cp311-glibc236": [
+          {
+            "filename": "resampy-0.4.2-py3-none-any.whl",
+            "requires_python": null,
+            "sha256": "4340b6c4e685a865621dfcf016e2a3dd49d865446b6025e30fe88567f22e052e",
+            "size": 3076436
+          }
+        ],
+        "cp312-glibc236": [
+          {
+            "filename": "resampy-0.4.2-py3-none-any.whl",
+            "requires_python": null,
+            "sha256": "4340b6c4e685a865621dfcf016e2a3dd49d865446b6025e30fe88567f22e052e",
+            "size": 3076436
+          }
+        ],
+        "cp313-glibc241": [
+          {
+            "filename": "resampy-0.4.2-py3-none-any.whl",
+            "requires_python": null,
+            "sha256": "4340b6c4e685a865621dfcf016e2a3dd49d865446b6025e30fe88567f22e052e",
+            "size": 3076436
+          }
+        ]
+      },
+      "url": "https://pypi.org/pypi/resampy/0.4.2/json"
+    },
+    "rpds-py==2026.9.1": {
+      "has_non_yanked_sdist": true,
+      "json_sha256": "93808b9ff27aabe26d9a4f03b28422d1d05c3fb8716d88f3826e7ddf4b0b258b",
+      "targets": {
+        "cp311-glibc236": [
+          {
+            "filename": "rpds_py-2026.9.1-cp311-cp311-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
+            "requires_python": ">=3.11",
+            "sha256": "e01b3c878c8641913e688edd1b3f08658c6783d29cf6b826bd3c0d1ae7a1ffaa",
+            "size": 377795
+          }
+        ],
+        "cp312-glibc236": [
+          {
+            "filename": "rpds_py-2026.9.1-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
+            "requires_python": ">=3.11",
+            "sha256": "2693b2728bbcc48d09a981a356954b0c47c53ff25b545856f28a889ea619f69a",
+            "size": 373053
+          }
+        ],
+        "cp313-glibc241": [
+          {
+            "filename": "rpds_py-2026.9.1-cp313-cp313-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
+            "requires_python": ">=3.11",
+            "sha256": "457866b85daf5034296666168b84a69e0b2e89dc4f1af102b46f6448a60b9063",
+            "size": 372611
+          }
+        ]
+      },
+      "url": "https://pypi.org/pypi/rpds-py/2026.9.1/json"
+    },
+    "safetensors==0.8.0": {
+      "has_non_yanked_sdist": true,
+      "json_sha256": "b8d395b433d0319498c9192ed323b86a84d82b5f40b4adf1b97b3bf8963fafad",
+      "targets": {
+        "cp311-glibc236": [
+          {
+            "filename": "safetensors-0.8.0-cp310-abi3-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
+            "requires_python": ">=3.10",
+            "sha256": "7a46e5ff292c356d6991e60942ba7f79817682d3a2cef0702136448cb9c4d235",
+            "size": 502844
+          }
+        ],
+        "cp312-glibc236": [
+          {
+            "filename": "safetensors-0.8.0-cp310-abi3-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
+            "requires_python": ">=3.10",
+            "sha256": "7a46e5ff292c356d6991e60942ba7f79817682d3a2cef0702136448cb9c4d235",
+            "size": 502844
+          }
+        ],
+        "cp313-glibc241": [
+          {
+            "filename": "safetensors-0.8.0-cp310-abi3-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
+            "requires_python": ">=3.10",
+            "sha256": "7a46e5ff292c356d6991e60942ba7f79817682d3a2cef0702136448cb9c4d235",
+            "size": 502844
+          }
+        ]
+      },
+      "url": "https://pypi.org/pypi/safetensors/0.8.0/json"
+    },
+    "scikit-learn==1.9.1": {
+      "has_non_yanked_sdist": true,
+      "json_sha256": "e80728679440b469968f0c5c953dba474891fa53ef36818b80afd9889bad5a9a",
+      "targets": {
+        "cp311-glibc236": [
+          {
+            "filename": "scikit_learn-1.9.1-cp311-cp311-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl",
+            "requires_python": ">=3.11",
+            "sha256": "4298fcc01b3d8fa9768d36894e99cce0747b3b2dd73bfd80779e393769d0afab",
+            "size": 9026402
+          }
+        ],
+        "cp312-glibc236": [
+          {
+            "filename": "scikit_learn-1.9.1-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl",
+            "requires_python": ">=3.11",
+            "sha256": "e4c20a6c017d820faa7ac8c783e3d0c6a9a2e297bf9f55332ca17cdf7fd4d04d",
+            "size": 8871592
+          }
+        ],
+        "cp313-glibc241": [
+          {
+            "filename": "scikit_learn-1.9.1-cp313-cp313-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl",
+            "requires_python": ">=3.11",
+            "sha256": "5990f9c69e431bfaddcde1a6d7c5355243e026bc9b9e560c13893b90dab53fb4",
+            "size": 8823698
+          }
+        ]
+      },
+      "url": "https://pypi.org/pypi/scikit-learn/1.9.1/json"
+    },
+    "scipy==1.16.3": {
+      "has_non_yanked_sdist": true,
+      "json_sha256": "d3689b07c887762cb4fb6c71b1e94e72ca801cbcc6fdf4e152b66408627b677d",
+      "targets": {
+        "cp311-glibc236": [
+          {
+            "filename": "scipy-1.16.3-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.whl",
+            "requires_python": ">=3.11",
+            "sha256": "532fb5ad6a87e9e9cd9c959b106b73145a03f04c7d57ea3e6f6bb60b86ab0876",
+            "size": 33593618
+          }
+        ],
+        "cp312-glibc236": [
+          {
+            "filename": "scipy-1.16.3-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.whl",
+            "requires_python": ">=3.11",
+            "sha256": "0553371015692a898e1aa858fed67a3576c34edefa6b7ebdb4e9dde49ce5c203",
+            "size": 33349476
+          }
+        ],
+        "cp313-glibc241": [
+          {
+            "filename": "scipy-1.16.3-cp313-cp313-manylinux2014_aarch64.manylinux_2_17_aarch64.whl",
+            "requires_python": ">=3.11",
+            "sha256": "0c3b4dd3d9b08dbce0f3440032c52e9e2ab9f96ade2d3943313dfe51a7056959",
+            "size": 33342103
+          }
+        ]
+      },
+      "url": "https://pypi.org/pypi/scipy/1.16.3/json"
+    },
+    "scipy==1.17.1": {
+      "has_non_yanked_sdist": true,
+      "json_sha256": "5a0dc75a7c2399082d11c0af1ec97d39212a971cc5e73efac6d935a5359ff648",
+      "targets": {
+        "cp311-glibc236": [
+          {
+            "filename": "scipy-1.17.1-cp311-cp311-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl",
+            "requires_python": ">=3.11",
+            "sha256": "744b2bf3640d907b79f3fd7874efe432d1cf171ee721243e350f55234b4cec4c",
+            "size": 33062057
+          }
+        ],
+        "cp312-glibc236": [
+          {
+            "filename": "scipy-1.17.1-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl",
+            "requires_python": ">=3.11",
+            "sha256": "e19ebea31758fac5893a2ac360fedd00116cbb7628e650842a6691ba7ca28a21",
+            "size": 32927842
+          }
+        ],
+        "cp313-glibc241": [
+          {
+            "filename": "scipy-1.17.1-cp313-cp313-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl",
+            "requires_python": ">=3.11",
+            "sha256": "2b64ca7d4aee0102a97f3ba22124052b4bd2152522355073580bf4845e2550b6",
+            "size": 32896429
+          }
+        ]
+      },
+      "url": "https://pypi.org/pypi/scipy/1.17.1/json"
+    },
+    "setuptools==78.1.0": {
+      "has_non_yanked_sdist": true,
+      "json_sha256": "e1088d34e35a2781a76d4197e5ad663fab0eae076f5fc3fbaaff5900e63521fa",
+      "targets": {
+        "cp311-glibc236": [
+          {
+            "filename": "setuptools-78.1.0-py3-none-any.whl",
+            "requires_python": ">=3.9",
+            "sha256": "3e386e96793c8702ae83d17b853fb93d3e09ef82ec62722e61da5cd22376dcd8",
+            "size": 1256108
+          }
+        ],
+        "cp312-glibc236": [
+          {
+            "filename": "setuptools-78.1.0-py3-none-any.whl",
+            "requires_python": ">=3.9",
+            "sha256": "3e386e96793c8702ae83d17b853fb93d3e09ef82ec62722e61da5cd22376dcd8",
+            "size": 1256108
+          }
+        ],
+        "cp313-glibc241": [
+          {
+            "filename": "setuptools-78.1.0-py3-none-any.whl",
+            "requires_python": ">=3.9",
+            "sha256": "3e386e96793c8702ae83d17b853fb93d3e09ef82ec62722e61da5cd22376dcd8",
+            "size": 1256108
+          }
+        ]
+      },
+      "url": "https://pypi.org/pypi/setuptools/78.1.0/json"
+    },
+    "six==1.17.0": {
+      "has_non_yanked_sdist": true,
+      "json_sha256": "d8de39dd52b73048d81a8fd78022ee2bc72f8b568bcf0d88e5d5069c302b1208",
+      "targets": {
+        "cp311-glibc236": [
+          {
+            "filename": "six-1.17.0-py2.py3-none-any.whl",
+            "requires_python": "!=3.0.*,!=3.1.*,!=3.2.*,>=2.7",
+            "sha256": "4721f391ed90541fddacab5acf947aa0d3dc7d27b2e1e8eda2be8970586c3274",
+            "size": 11050
+          }
+        ],
+        "cp312-glibc236": [
+          {
+            "filename": "six-1.17.0-py2.py3-none-any.whl",
+            "requires_python": "!=3.0.*,!=3.1.*,!=3.2.*,>=2.7",
+            "sha256": "4721f391ed90541fddacab5acf947aa0d3dc7d27b2e1e8eda2be8970586c3274",
+            "size": 11050
+          }
+        ],
+        "cp313-glibc241": [
+          {
+            "filename": "six-1.17.0-py2.py3-none-any.whl",
+            "requires_python": "!=3.0.*,!=3.1.*,!=3.2.*,>=2.7",
+            "sha256": "4721f391ed90541fddacab5acf947aa0d3dc7d27b2e1e8eda2be8970586c3274",
+            "size": 11050
+          }
+        ]
+      },
+      "url": "https://pypi.org/pypi/six/1.17.0/json"
+    },
+    "soundfile==0.14.0": {
+      "has_non_yanked_sdist": true,
+      "json_sha256": "c2376b7605f96c42cbb2b4acfe2634528e4d942c9b05fec400993f14c5f50cc5",
+      "targets": {
+        "cp311-glibc236": [
+          {
+            "filename": "soundfile-0.14.0-py2.py3-none-any.whl",
+            "requires_python": ">=3.10",
+            "sha256": "8ba81ae3a89fd5ab3bef8a8eb481fbbe794e806309675a89b4df48b8d31908a8",
+            "size": 26799
+          },
+          {
+            "filename": "soundfile-0.14.0-py2.py3-none-manylinux_2_28_aarch64.whl",
+            "requires_python": ">=3.10",
+            "sha256": "e85724a90bc99a6e8062c0b4ddf725f53b2a3b70afd4da875e9d2cfc4e92f377",
+            "size": 1238050
+          }
+        ],
+        "cp312-glibc236": [
+          {
+            "filename": "soundfile-0.14.0-py2.py3-none-any.whl",
+            "requires_python": ">=3.10",
+            "sha256": "8ba81ae3a89fd5ab3bef8a8eb481fbbe794e806309675a89b4df48b8d31908a8",
+            "size": 26799
+          },
+          {
+            "filename": "soundfile-0.14.0-py2.py3-none-manylinux_2_28_aarch64.whl",
+            "requires_python": ">=3.10",
+            "sha256": "e85724a90bc99a6e8062c0b4ddf725f53b2a3b70afd4da875e9d2cfc4e92f377",
+            "size": 1238050
+          }
+        ],
+        "cp313-glibc241": [
+          {
+            "filename": "soundfile-0.14.0-py2.py3-none-any.whl",
+            "requires_python": ">=3.10",
+            "sha256": "8ba81ae3a89fd5ab3bef8a8eb481fbbe794e806309675a89b4df48b8d31908a8",
+            "size": 26799
+          },
+          {
+            "filename": "soundfile-0.14.0-py2.py3-none-manylinux_2_28_aarch64.whl",
+            "requires_python": ">=3.10",
+            "sha256": "e85724a90bc99a6e8062c0b4ddf725f53b2a3b70afd4da875e9d2cfc4e92f377",
+            "size": 1238050
+          }
+        ]
+      },
+      "url": "https://pypi.org/pypi/soundfile/0.14.0/json"
+    },
+    "soxr==1.2.0": {
+      "has_non_yanked_sdist": true,
+      "json_sha256": "13357514e1a18f38b404b6d8cfa78943a9a7276e394a85caaabcadafb9ddf85b",
+      "targets": {
+        "cp311-glibc236": [
+          {
+            "filename": "soxr-1.2.0-cp311-cp311-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl",
+            "requires_python": ">=3.9",
+            "sha256": "6fad3da009852ee534107b592e17ab34704f8b269a6b2e7ce5daf42737d7cee9",
+            "size": 225705
+          }
+        ],
+        "cp312-glibc236": [
+          {
+            "filename": "soxr-1.2.0-cp312-abi3-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl",
+            "requires_python": ">=3.9",
+            "sha256": "299ed264506711bd5d032eb287257f8e1dbd288d6abe9da459e6dd67280eed68",
+            "size": 220889
+          }
+        ],
+        "cp313-glibc241": [
+          {
+            "filename": "soxr-1.2.0-cp312-abi3-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl",
+            "requires_python": ">=3.9",
+            "sha256": "299ed264506711bd5d032eb287257f8e1dbd288d6abe9da459e6dd67280eed68",
+            "size": 220889
+          }
+        ]
+      },
+      "url": "https://pypi.org/pypi/soxr/1.2.0/json"
+    },
+    "sympy==1.13.1": {
+      "has_non_yanked_sdist": true,
+      "json_sha256": "94c096fc66dddf07e580f9abb5447cd7501733b6d2bfd93d4918f2fd3c2d4588",
+      "targets": {
+        "cp311-glibc236": [
+          {
+            "filename": "sympy-1.13.1-py3-none-any.whl",
+            "requires_python": ">=3.8",
+            "sha256": "db36cdc64bf61b9b24578b6f7bab1ecdd2452cf008f34faa33776680c26d66f8",
+            "size": 6189177
+          }
+        ],
+        "cp312-glibc236": [
+          {
+            "filename": "sympy-1.13.1-py3-none-any.whl",
+            "requires_python": ">=3.8",
+            "sha256": "db36cdc64bf61b9b24578b6f7bab1ecdd2452cf008f34faa33776680c26d66f8",
+            "size": 6189177
+          }
+        ],
+        "cp313-glibc241": [
+          {
+            "filename": "sympy-1.13.1-py3-none-any.whl",
+            "requires_python": ">=3.8",
+            "sha256": "db36cdc64bf61b9b24578b6f7bab1ecdd2452cf008f34faa33776680c26d66f8",
+            "size": 6189177
+          }
+        ]
+      },
+      "url": "https://pypi.org/pypi/sympy/1.13.1/json"
+    },
+    "threadpoolctl==3.8.0": {
+      "has_non_yanked_sdist": true,
+      "json_sha256": "35d767152491cace87514e6a98f6047dcb993c8fffebc3207b72057575d31a11",
+      "targets": {
+        "cp311-glibc236": [
+          {
+            "filename": "threadpoolctl-3.8.0-py3-none-any.whl",
+            "requires_python": ">=3.10",
+            "sha256": "f1b49c82704d50f13ffae019c727b0fa4f6791a58f48f06a09c45face1be66da",
+            "size": 32091
+          }
+        ],
+        "cp312-glibc236": [
+          {
+            "filename": "threadpoolctl-3.8.0-py3-none-any.whl",
+            "requires_python": ">=3.10",
+            "sha256": "f1b49c82704d50f13ffae019c727b0fa4f6791a58f48f06a09c45face1be66da",
+            "size": 32091
+          }
+        ],
+        "cp313-glibc241": [
+          {
+            "filename": "threadpoolctl-3.8.0-py3-none-any.whl",
+            "requires_python": ">=3.10",
+            "sha256": "f1b49c82704d50f13ffae019c727b0fa4f6791a58f48f06a09c45face1be66da",
+            "size": 32091
+          }
+        ]
+      },
+      "url": "https://pypi.org/pypi/threadpoolctl/3.8.0/json"
+    },
+    "torch==2.7.1": {
+      "has_non_yanked_sdist": false,
+      "json_sha256": "1cb45c18383ab5930c2776e7dd9030b67796d26881b227cbdd6e692857e81412",
+      "targets": {
+        "cp311-glibc236": [
+          {
+            "filename": "torch-2.7.1-cp311-cp311-manylinux_2_28_aarch64.whl",
+            "requires_python": ">=3.9.0",
+            "sha256": "236f501f2e383f1cb861337bdf057712182f910f10aeaf509065d54d339e49b2",
+            "size": 99093039
+          }
+        ],
+        "cp312-glibc236": [
+          {
+            "filename": "torch-2.7.1-cp312-cp312-manylinux_2_28_aarch64.whl",
+            "requires_python": ">=3.9.0",
+            "sha256": "27ea1e518df4c9de73af7e8a720770f3628e7f667280bce2be7a16292697e3fa",
+            "size": 98948276
+          }
+        ],
+        "cp313-glibc241": [
+          {
+            "filename": "torch-2.7.1-cp313-cp313-manylinux_2_28_aarch64.whl",
+            "requires_python": ">=3.9.0",
+            "sha256": "03563603d931e70722dce0e11999d53aa80a375a3d78e6b39b9f6805ea0a8d28",
+            "size": 98946649
+          }
+        ]
+      },
+      "url": "https://pypi.org/pypi/torch/2.7.1/json"
+    },
+    "torchaudio==2.7.1": {
+      "has_non_yanked_sdist": false,
+      "json_sha256": "93d41fc9572d2760209767a5987f961412ee1c6caa599c828cd4bd15426fccf8",
+      "targets": {
+        "cp311-glibc236": [
+          {
+            "filename": "torchaudio-2.7.1-cp311-cp311-manylinux_2_28_aarch64.whl",
+            "requires_python": null,
+            "sha256": "53bc4ba12e7468be34a7ca2ee837ee5c8bd5755b25c12f665af9339cae37e265",
+            "size": 1686156
+          }
+        ],
+        "cp312-glibc236": [
+          {
+            "filename": "torchaudio-2.7.1-cp312-cp312-manylinux_2_28_aarch64.whl",
+            "requires_python": null,
+            "sha256": "d66bd76b226fdd4135c97650e1b7eb63fb7659b4ed0e3a778898e41dbba21b61",
+            "size": 1686680
+          }
+        ],
+        "cp313-glibc241": [
+          {
+            "filename": "torchaudio-2.7.1-cp313-cp313-manylinux_2_28_aarch64.whl",
+            "requires_python": null,
+            "sha256": "271f717844e5c7f9e05c8328de817bf90f46d83281c791e94f54d4edea2f5817",
+            "size": 1686311
+          }
+        ]
+      },
+      "url": "https://pypi.org/pypi/torchaudio/2.7.1/json"
+    },
+    "tqdm==4.70.1": {
+      "has_non_yanked_sdist": true,
+      "json_sha256": "0589819a1bc3437c8f215d95f3f64ff24d602dc6a62598eb8d2e420c8e6a0b25",
+      "targets": {
+        "cp311-glibc236": [
+          {
+            "filename": "tqdm-4.70.1-py3-none-any.whl",
+            "requires_python": ">=3.8",
+            "sha256": "c293e525e6fef9c20e8728fd4612df02a0aa31bb5fe91ecd93e123b1b7bffa73",
+            "size": 80199
+          }
+        ],
+        "cp312-glibc236": [
+          {
+            "filename": "tqdm-4.70.1-py3-none-any.whl",
+            "requires_python": ">=3.8",
+            "sha256": "c293e525e6fef9c20e8728fd4612df02a0aa31bb5fe91ecd93e123b1b7bffa73",
+            "size": 80199
+          }
+        ],
+        "cp313-glibc241": [
+          {
+            "filename": "tqdm-4.70.1-py3-none-any.whl",
+            "requires_python": ">=3.8",
+            "sha256": "c293e525e6fef9c20e8728fd4612df02a0aa31bb5fe91ecd93e123b1b7bffa73",
+            "size": 80199
+          }
+        ]
+      },
+      "url": "https://pypi.org/pypi/tqdm/4.70.1/json"
+    },
+    "truststore==0.10.5": {
+      "has_non_yanked_sdist": true,
+      "json_sha256": "3aa1222ab6468e1e01b751aeda8db44afca8117297c93cb497c8d27e8f37e17b",
+      "targets": {
+        "cp311-glibc236": [
+          {
+            "filename": "truststore-0.10.5-py3-none-any.whl",
+            "requires_python": ">=3.10",
+            "sha256": "9aaaedaefaf06d8b206278cf8b5012bc897f485a874503501e12d776df78951c",
+            "size": 19017
+          }
+        ],
+        "cp312-glibc236": [
+          {
+            "filename": "truststore-0.10.5-py3-none-any.whl",
+            "requires_python": ">=3.10",
+            "sha256": "9aaaedaefaf06d8b206278cf8b5012bc897f485a874503501e12d776df78951c",
+            "size": 19017
+          }
+        ],
+        "cp313-glibc241": [
+          {
+            "filename": "truststore-0.10.5-py3-none-any.whl",
+            "requires_python": ">=3.10",
+            "sha256": "9aaaedaefaf06d8b206278cf8b5012bc897f485a874503501e12d776df78951c",
+            "size": 19017
+          }
+        ]
+      },
+      "url": "https://pypi.org/pypi/truststore/0.10.5/json"
+    },
+    "typing_extensions==4.16.0": {
+      "has_non_yanked_sdist": true,
+      "json_sha256": "2140da00d62dde967f52d0be0ae28444f1d6a3fe603f52c83c23988c32122d5a",
+      "targets": {
+        "cp311-glibc236": [
+          {
+            "filename": "typing_extensions-4.16.0-py3-none-any.whl",
+            "requires_python": ">=3.9",
+            "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+            "size": 45571
+          }
+        ],
+        "cp312-glibc236": [
+          {
+            "filename": "typing_extensions-4.16.0-py3-none-any.whl",
+            "requires_python": ">=3.9",
+            "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+            "size": 45571
+          }
+        ],
+        "cp313-glibc241": [
+          {
+            "filename": "typing_extensions-4.16.0-py3-none-any.whl",
+            "requires_python": ">=3.9",
+            "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+            "size": 45571
+          }
+        ]
+      },
+      "url": "https://pypi.org/pypi/typing_extensions/4.16.0/json"
+    },
+    "urllib3==2.8.0": {
+      "has_non_yanked_sdist": true,
+      "json_sha256": "5315e7401db3cacccd0c2ce5daf81f752a9cc3614b18c37f2b79930b7159ce2f",
+      "targets": {
+        "cp311-glibc236": [
+          {
+            "filename": "urllib3-2.8.0-py3-none-any.whl",
+            "requires_python": ">=3.10",
+            "sha256": "0cf3cae568d36aa9576b28dfb35f11328f1cb974ca7647d9475ebb86c75ac6e3",
+            "size": 135717
+          }
+        ],
+        "cp312-glibc236": [
+          {
+            "filename": "urllib3-2.8.0-py3-none-any.whl",
+            "requires_python": ">=3.10",
+            "sha256": "0cf3cae568d36aa9576b28dfb35f11328f1cb974ca7647d9475ebb86c75ac6e3",
+            "size": 135717
+          }
+        ],
+        "cp313-glibc241": [
+          {
+            "filename": "urllib3-2.8.0-py3-none-any.whl",
+            "requires_python": ">=3.10",
+            "sha256": "0cf3cae568d36aa9576b28dfb35f11328f1cb974ca7647d9475ebb86c75ac6e3",
+            "size": 135717
+          }
+        ]
+      },
+      "url": "https://pypi.org/pypi/urllib3/2.8.0/json"
+    }
+  },
+  "runner_sha256": "10e956782bac26022710d3a0e354b7b35e3080cef8362aeaa35f71eb56abb79b",
+  "scope": "PyPI filenames and metadata only; no install, dependency resolution, ABI execution or Raspberry Pi validation. PyTorch +cpu vendor index not PyPI default distributed wheels.",
+  "seconds": 32.67954397201538,
+  "targets": {
+    "cp311-glibc236": [
+      11,
+      36
+    ],
+    "cp312-glibc236": [
+      12,
+      36
+    ],
+    "cp313-glibc241": [
+      13,
+      41
+    ]
+  }
+}

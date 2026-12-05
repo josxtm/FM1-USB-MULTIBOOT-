@@ -574,3 +574,39 @@ QA reproducible: partir del mismo patrón y comparar submezclas nativas sin camb
 ### Fase 15 · cortes 213–216
 
 [Índice](PHASE15-SCIENCE-TRANSFER-INDEX.md). Contrato QA 213: fijar PCM, reloj, los cuatro soportes físicos, modelos y tolerancias; distinguir ataque raw, soporte de nota y filtro de duración. El modelo alternativo permite comparar ataques, no valida finales. 214 proporciona receta pública de reproducción por PCM, sin material privado. 216: una máscara NMF con priors de altura no es un testigo independiente de origen ni de final; preservar el original y abstenerse del candidato. `confidence:null/BLOCKED_FOR_SELECTION`.
+
+### Contrato QA 217–219: vínculo atómico y testigos de separación
+
+**217 — PASS técnico:** el verificador recibe contexto y digest de `FM1-ATOMIC-WITNESS/1`; cotejar lista externa por realización, revisión, digest del baseline, identidad, linaje, operaciones, intervalos y evidencia. Entrada: baseline y propuesta, sin referencia. Salida: diagnóstico o abstención, nunca aplicación; recomputar digest no concede autorización. [Entrada sintética y reproducibilidad](CODEX-ATOMIC-BINDING-217.md).
+
+**218 — FAIL avance de testigo alternativo:** cuatro motores / etapas Det sobre el [mismo WAV y referencias congeladas](MIXED-REATTACK-NEURAL-COMPLEMENT-218.md). Asignación uno a uno por altura e inicio ±50 ms y fin máx(50 ms, 20 % del intervalo); eco sin final único no se puntúa completo en ningún motor. No rescatar una nota por coincidencia de motores ni inferir Note Off de estos bordes.
+
+**219 — FAIL avance acústico:** se exige ≥3 dB de mejora mediana por positivo, ≤0,003 FS de RMS en cada ventana previa de bajo seco solo para la prueba. SCNet base falla los huecos aun mejorando error de ataque. [Contrato reproducible, licencia, hashes y coste](SCNET-BASE-LOCAL-BASS-219.md). Los secos son referencias de QA, no entradas de inferencia. Abstenerse de usar un stem que no haya mostrado ganancia independiente y control de atribución. No se promovió un algoritmo, rollback: conservar salida stock.
+
+### Contrato QA 220–223: omisión en mezcla, separación por geometría y recorte fijo
+
+**[220](NATURAL-ALTERNATE-OMISSION-220.md), FAIL experimental**: Immelmann p36 con ±50 ms sobre el inicio diferencial; final de comando separado del borde RMS. Jersey p32 a 11 s, extremos de comando 11,750/11,375 s; contrafactual omitido como control exclusivamente. Salida: ausencia de evidencia tonal complementaria en mezcla en los dos casos; no extrapolar precisión, batería no es sustituto de nota.
+
+**[221–222](STEREO-LAG-INDEPENDENCE-221-222.md), FAIL para material de identidad desconocida**: blanqueo y diagonalización retardada a 44,1 kHz, dos particiones, guarda de rango/estabilidad. El positivo lineal solo valida la implementación en ese dominio; efectos estéreo y alias PCM impiden confirmar la separación por fuente. Abstenerse y conservar baseline.
+
+**[223](TECTONIC-HISTORICAL-RECLIP-223.md), PASS de archivo**: validar archivo resuelto, extraer 604.800 tramas exactas y revalidar WAV, PCM, proyecto y referencias con `realization.py`. No renombrar un render no resuelto al esperado. No modifica la semántica del manifiesto 208. Rollback: retirar únicamente el recorte derivado. `confidence:null/BLOCKED_FOR_SELECTION`.
+
+### Contrato QA 224–226: manifests Momo, ABI y veto a recuperación no demostrada
+
+**[224 PASS PCM](MOMO-PCM-REPRODUCTION-224.md):** recursos LMMS v1.2.2 oficiales fijados por SHA, dos ventanas, clip en tick cero con notas desplazadas 96 ticks, 44,1 kHz float32, suma float64 en orden A/B/K. Salida: diez WAV/PCM exactos y manifiestos `modified` de referencia canónica nueva. Cerrar ante hash distinto o pérdida de 76.800 tramas; no rellenar para forzar coincidencia. Verificador de Codex comprobado localmente; sin cambio a referencia histórica.
+
+**[225 ABI](ARM64-WHEEL-ABI-PREFLIGHT-225.md):** `cp312` AArch64 muestra la mayor disponibilidad de wheel en los locks fijados. Metadatos de archivo no son cierre de dependencias o medición de Pi; mantener ruta ONNX parcial diferenciada de instalación upstream. Prueba física offline pendiente.
+
+**[226 FAIL como testigo](MOMO-ALTERNATE-DURATION-226.md):** referencia Zyn de comando, pitch exacto, ±50 ms inicio, fin máx(50 ms, 20 % del gate). Ningún acierto exclusivo de YourMT3+ en los dos brazos comparados con Dettato; no promover ni extrapolar. Referencias/stems no entran al proponente. `confidence:null/BLOCKED_FOR_SELECTION`.
+
+### 227 · Causa del final corto en Momo: PASS de control, BLOCKED en inferencia
+
+Pista B auténtica reconstruida 224, p52 a tick 144 de 48 ticks, comparación de original, omisión y gate de 24 ticks. La captura RAW de ambos contextos terminó antes del soporte tonal corroborado por las ventanas +270/+340/+390 ms. A/O y H/O son evidencia causal de QA, no fuentes disponibles en máquina. Mantener todos los candidatos stock hasta demostrar soporte de fuente en el PCM observado con reservas independientes. [Medidas y hashes](MOMO-EARLY-END-CAUSAL-227.md).
+
+### 228 · FIN-TIMBRE-CROISE: FAIL de extensión, QA reproducible
+
+Entrada: PCM observado, pitch y final del baseline. Regla congelada: estimar perfil de ocho parciales antes del fin y predecir pares desde impares y viceversa. [Algoritmo, hashes, criterios y vectores](FIN-TIMBRE-CROISE-228.md). 20 TP, 31 FP y 0 FN de clase sintética, no de transcripción; 0/2 testigos naturales y 0/4 contrafactuales. La prueba B−O muestra falta de invariancia aun quitando la mezcla. Rechazado como testigo, sin reserva independiente ni cambio sobre stock.
+
+### 229 · OPL2-SYNCARP-ALTERNATE: PASS de banco, FAIL como corrector
+
+[229](OPL2-SYNCARP-ALTERNATE-229.md) añade seis realizaciones comparadas por WAV+PCM+referencia y huella de entrada al modelo. El adaptador CPU es reproducible en x86-64; no aporta identidades nuevas sobre el conjunto de motores históricos. GM y emisiones percusivas no constituyen referencias. Transferible como comparación, no como selector.
