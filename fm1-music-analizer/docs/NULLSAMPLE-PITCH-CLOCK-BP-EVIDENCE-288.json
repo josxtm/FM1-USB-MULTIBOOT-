@@ -1,0 +1,76 @@
+{
+  "clock_evidence_sha": "4878037c17bf6945b0405baa908dc5af2ced74adab78511d18da4288189a5d70",
+  "confidence": null,
+  "controller_sha": "6074a5740cf698782ed9ddf992f72bb26264fd4c86eac6a05170888b276b68fa",
+  "different_pitch_points": 34,
+  "id": "NULLSAMPLE-PITCH-CLOCK-BP-288",
+  "inputs": {
+    "isolated": {
+      "frames": 5027210,
+      "pcm_sha": "6b0b098e0c9267c7861194c6c4a6cb44a3d3d69efd48677e5e6f86aab0f8de8c",
+      "wav_sha": "910d465baccfa278f6837e6f81cbc165d8e998bb44820ed92ac2b440f987d33e"
+    },
+    "mix": {
+      "frames": 5027210,
+      "pcm_sha": "c514e189d5cb300e57cb1aa28e0fb60b05b2ab3cf4565100521489f10323cb76",
+      "wav_sha": "127198037cd32b01e84c852daad2a8599a45b1dcf9582376197207b3ddf0dd2a"
+    }
+  },
+  "points": 60,
+  "protocol_sha": "5896f6f4c546f88090cfc4a8d2a87404dd0646e468a43750691c967e7ec448c4",
+  "runs": {
+    "isolated": {
+      "arch": "x86_64",
+      "inference_seconds": 2.719531224999997,
+      "load_seconds": 0.27127655300000697,
+      "max_rss_kib": 933672,
+      "outside": 0,
+      "result_sha": "8547aced6732abdaa680f9a22cc20cbc5d231ec464947310a6c0124f83b1225c",
+      "run_sha": "2157c60c169ac6f44d460be5d1b2c79205ae5023eef8f8e4915af395018c2568",
+      "total": 111,
+      "versions": {
+        "bp": "0.4.0",
+        "model_sha": "2c3c1d144bfa61ad236e92e169c13535c880469a12a047d4e73451f2c059a0ec",
+        "onnxruntime": "1.20.1"
+      }
+    },
+    "mix": {
+      "arch": "x86_64",
+      "inference_seconds": 4.000917352000016,
+      "load_seconds": 0.27127655300000697,
+      "max_rss_kib": 1639708,
+      "outside": 0,
+      "result_sha": "8edaceeafa9755484caaa517f375d133c727897c025cfddb1379698ea027b56c",
+      "run_sha": "2157c60c169ac6f44d460be5d1b2c79205ae5023eef8f8e4915af395018c2568",
+      "total": 510,
+      "versions": {
+        "bp": "0.4.0",
+        "model_sha": "2c3c1d144bfa61ad236e92e169c13535c880469a12a047d4e73451f2c059a0ec",
+        "onnxruntime": "1.20.1"
+      }
+    }
+  },
+  "scopes": {
+    "isolated": {
+      "different_both": 0,
+      "different_command_only": 18,
+      "different_neither": 16,
+      "different_trajectory_only": 0,
+      "equal_not_supported": 0,
+      "equal_supported": 26,
+      "negative_plus5_supported": 0
+    },
+    "mix": {
+      "different_both": 1,
+      "different_command_only": 4,
+      "different_neither": 28,
+      "different_trajectory_only": 1,
+      "equal_not_supported": 13,
+      "equal_supported": 13,
+      "negative_plus5_supported": 0
+    }
+  },
+  "seal_sha": "82985c2fb52c007aa202c48aa67cb674f30f5f45c5935f35c5665717551303b3",
+  "selection": "BLOCKED_FOR_SELECTION",
+  "status": "DIAGNOSTIC"
+}
