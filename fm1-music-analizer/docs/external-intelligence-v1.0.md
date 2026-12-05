@@ -1955,3 +1955,6 @@ Cotejo independiente sin tocar el maestro ni la rama de Codex. FMP2/FVS1: 448.00
 
 - **05/12/2026 · [FARHAD-PROGRESSIVE-158–160](FARHAD-PROGRESSIVE-158-160.md).** Banco Progressive House de otro autor: 128 comandos, tres portadoras físicas corroboradas, resultados radicalmente distintos por eje. Puente 156 sin oportunidades válidas; 159 no supera sus controles. No cambiar la regla de altura ni el motor.
 - **05/12/2026 · [FARHAD-NATIVE-RETRIGGER-MERGE-161](FARHAD-RETRIGGER-MERGE-161.md).** Cuatro reataques genuinos en la voz congelada, retirados mediante control de duración. Los motores distinguen ambos brazos en la portadora intermedia sin perder identidades intactas. No generalizar a otras voces.
+
+- **05/12/2026 · [BP-SHORT-BOUNDED-SUPPORT-162](BP-SHORT-BOUNDED-SUPPORT-162.md).** Validación de límites breves contra sostenido y competidores; falla por modulación y eco, y Farhad no genera candidatos. Sin cambios en Basic Pitch.
+- **05/12/2026 · [FARHAD-BP-PHASE-163–165](FARHAD-BP-PHASE-163-165.md).** La desaparición de H0 persiste a RMS igual. En dos osciladores, una fase nueva permite 128 completas de H0 con regresión H1; en tres osciladores no recupera H0. No habilitar tratamiento automático.
