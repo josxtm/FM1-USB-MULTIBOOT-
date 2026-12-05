@@ -1974,3 +1974,8 @@ Cotejo independiente sin tocar el maestro ni la rama de Codex. FMP2/FVS1: 448.00
 ### Fase 14: breves dependientes del contexto posterior (176–178)
 
 [176–178](BASSHOUSE-SHORT-CAUSAL-176-178.md): entrada Bass House reproducible; Freedom bloqueado por réplica PCM. Los tres rechazos medidos de BP duran 10/4/1 tramas antes de máscara. Al retirar notas posteriores, dos pasan el mínimo, pero los finales sobrepasan el testigo corto. El trasplante acotado de celdas prueba suficiencia causal en un caso de laboratorio, no recuperación disponible. No cambiar mínimo ni activar consenso.
+
+
+### Cortes 179–181: Jersey, duración y dependencia entre eventos
+
+[Experimento causal y vector de conflicto](JERSEY-RAW-END-179-181.md): 24 renders reproducidos por pares, el gate largo sostiene altura después del recorte de REPAIR. El mismo token alimenta la nota corta y la inserción vecina. Restaurar solo crea solapamiento; el control conjunto gana una identidad en desarrollo, no valida regla. Portadora coherente insuficiente frente a relevo de igual altura, abstención en stock. PR #119 y maestro no modificados; `confidence:null` / `BLOCKED_FOR_SELECTION`.
