@@ -1,0 +1,751 @@
+{
+  "admission": {
+    "18587-12": {
+      "command_manifest_sha": "475f88ab9df674fec418cb6ccdcbb04b8b379e553af96508eb169e75aafa2228",
+      "corroborated_nominal_pitch": 2,
+      "different_frames": 0,
+      "exact": true,
+      "localized_support": 2,
+      "pcm_sha": "e2ab546506082f2a63c7df80cf7bf98e2181d6efa60f33debb5f2507978091a9",
+      "project_sha": "3c92599e982ea65e6a48bcc65921101fa97de2187c0c4020c72644f172ef4f22",
+      "repeat_sha": "e2ab546506082f2a63c7df80cf7bf98e2181d6efa60f33debb5f2507978091a9",
+      "scoped_commands": 4
+    },
+    "18587-7": {
+      "command_manifest_sha": "5b195af7a142b15e1fb868deb13d6e974037a94db0b8dea43a02b3f1a7f125a0",
+      "corroborated_nominal_pitch": 0,
+      "different_frames": 0,
+      "exact": true,
+      "localized_support": 0,
+      "pcm_sha": "58bc1a400d4aaaaf7819742f36a070f4cb271dad7e5df5ffcd86c15e2cab10b0",
+      "project_sha": "fb4322a8ed990b27f92d8bbb92691a026f97390a076c4ef1ee5d8febb10b91dc",
+      "repeat_sha": "58bc1a400d4aaaaf7819742f36a070f4cb271dad7e5df5ffcd86c15e2cab10b0",
+      "scoped_commands": 6
+    }
+  },
+  "code_sha": "0d83a857ee718c5bd87e5a620c0d13554fe23f73867db578697b5d2a523bb1da",
+  "confidence": null,
+  "emission_seal_sha": "5f5c03b4bc14770d82cb6ef7f3f9d449ea78a0a6546b91d78b7659692b05ba6d",
+  "fit_executed": false,
+  "id": "FM1-EMITTED-CANDIDATE-CENSUS-278",
+  "input_manifest_sha": "a064dc54dcb0ec0bec33abe0fc9d76deb763f6a5ecf693f904c0b6a230e75a3e",
+  "max_rss_kib": 49524,
+  "plan_sha": "f71967f4c881e1be3a1aeec67011c7765039bddaa7334459de07b4e7a90bd8c9",
+  "realizations": {
+    "18587-12": {
+      "all_cmd_refs": 4,
+      "owner_group": "Xcalibur",
+      "pcm_sha": "e2ab546506082f2a63c7df80cf7bf98e2181d6efa60f33debb5f2507978091a9",
+      "reference_sha": "18874f366ea4295f9b62f1c8a4192f065250c253991084fb12a05ac614bf2e41",
+      "scope": "partial_causal_coverage_command_scope",
+      "stages": {
+        "BP": {
+          "clocks": {
+            "complete_command": {
+              "ambiguous_matched": 0,
+              "maximum_matches": 2,
+              "never_covered_refs": 0,
+              "potentially_covered_estimations": 2,
+              "robust_pairs": 2,
+              "unmatched_refs": 0
+            },
+            "complete_support": {
+              "ambiguous_matched": 0,
+              "maximum_matches": 2,
+              "never_covered_refs": 0,
+              "potentially_covered_estimations": 2,
+              "robust_pairs": 2,
+              "unmatched_refs": 0
+            },
+            "pitch_attack": {
+              "ambiguous_matched": 0,
+              "maximum_matches": 2,
+              "never_covered_refs": 0,
+              "potentially_covered_estimations": 2,
+              "robust_pairs": 2,
+              "unmatched_refs": 0
+            }
+          },
+          "emitted": 4,
+          "label_counts": {
+            "confirmed_pair": 2,
+            "unknown_partial_scope": 2
+          }
+        },
+        "GROUPED": {
+          "clocks": {
+            "complete_command": {
+              "ambiguous_matched": 0,
+              "maximum_matches": 2,
+              "never_covered_refs": 0,
+              "potentially_covered_estimations": 2,
+              "robust_pairs": 2,
+              "unmatched_refs": 0
+            },
+            "complete_support": {
+              "ambiguous_matched": 0,
+              "maximum_matches": 2,
+              "never_covered_refs": 0,
+              "potentially_covered_estimations": 2,
+              "robust_pairs": 2,
+              "unmatched_refs": 0
+            },
+            "pitch_attack": {
+              "ambiguous_matched": 0,
+              "maximum_matches": 2,
+              "never_covered_refs": 0,
+              "potentially_covered_estimations": 2,
+              "robust_pairs": 2,
+              "unmatched_refs": 0
+            }
+          },
+          "emitted": 4,
+          "label_counts": {
+            "confirmed_pair": 2,
+            "unknown_partial_scope": 2
+          }
+        },
+        "RAW": {
+          "clocks": {
+            "complete_command": {
+              "ambiguous_matched": 0,
+              "maximum_matches": 2,
+              "never_covered_refs": 0,
+              "potentially_covered_estimations": 2,
+              "robust_pairs": 2,
+              "unmatched_refs": 0
+            },
+            "complete_support": {
+              "ambiguous_matched": 0,
+              "maximum_matches": 2,
+              "never_covered_refs": 0,
+              "potentially_covered_estimations": 2,
+              "robust_pairs": 2,
+              "unmatched_refs": 0
+            },
+            "pitch_attack": {
+              "ambiguous_matched": 0,
+              "maximum_matches": 2,
+              "never_covered_refs": 0,
+              "potentially_covered_estimations": 2,
+              "robust_pairs": 2,
+              "unmatched_refs": 0
+            }
+          },
+          "emitted": 4,
+          "label_counts": {
+            "confirmed_pair": 2,
+            "unknown_partial_scope": 2
+          }
+        },
+        "REPAIR": {
+          "clocks": {
+            "complete_command": {
+              "ambiguous_matched": 0,
+              "maximum_matches": 2,
+              "never_covered_refs": 0,
+              "potentially_covered_estimations": 2,
+              "robust_pairs": 2,
+              "unmatched_refs": 0
+            },
+            "complete_support": {
+              "ambiguous_matched": 0,
+              "maximum_matches": 2,
+              "never_covered_refs": 0,
+              "potentially_covered_estimations": 2,
+              "robust_pairs": 2,
+              "unmatched_refs": 0
+            },
+            "pitch_attack": {
+              "ambiguous_matched": 0,
+              "maximum_matches": 2,
+              "never_covered_refs": 0,
+              "potentially_covered_estimations": 2,
+              "robust_pairs": 2,
+              "unmatched_refs": 0
+            }
+          },
+          "emitted": 4,
+          "label_counts": {
+            "confirmed_pair": 2,
+            "unknown_partial_scope": 2
+          }
+        }
+      },
+      "tonal_support_refs": 2
+    },
+    "18587-7": {
+      "all_cmd_refs": 6,
+      "owner_group": "Xcalibur",
+      "pcm_sha": "58bc1a400d4aaaaf7819742f36a070f4cb271dad7e5df5ffcd86c15e2cab10b0",
+      "reference_sha": "1592e629090e72c4ebe9bbc619b6307e7b4c4baa0ff0c44495ebb22fee6edaea",
+      "scope": "partial_causal_coverage_command_scope",
+      "stages": {
+        "BP": {
+          "clocks": {
+            "complete_command": {
+              "ambiguous_matched": 0,
+              "maximum_matches": 0,
+              "never_covered_refs": 0,
+              "potentially_covered_estimations": 0,
+              "robust_pairs": 0,
+              "unmatched_refs": null
+            },
+            "complete_support": {
+              "ambiguous_matched": 0,
+              "maximum_matches": 0,
+              "never_covered_refs": 0,
+              "potentially_covered_estimations": 0,
+              "robust_pairs": 0,
+              "unmatched_refs": null
+            },
+            "pitch_attack": {
+              "ambiguous_matched": 0,
+              "maximum_matches": 0,
+              "never_covered_refs": 0,
+              "potentially_covered_estimations": 0,
+              "robust_pairs": 0,
+              "unmatched_refs": null
+            }
+          },
+          "emitted": 7,
+          "label_counts": {
+            "unknown_partial_scope": 7
+          }
+        },
+        "GROUPED": {
+          "clocks": {
+            "complete_command": {
+              "ambiguous_matched": 0,
+              "maximum_matches": 0,
+              "never_covered_refs": 0,
+              "potentially_covered_estimations": 0,
+              "robust_pairs": 0,
+              "unmatched_refs": null
+            },
+            "complete_support": {
+              "ambiguous_matched": 0,
+              "maximum_matches": 0,
+              "never_covered_refs": 0,
+              "potentially_covered_estimations": 0,
+              "robust_pairs": 0,
+              "unmatched_refs": null
+            },
+            "pitch_attack": {
+              "ambiguous_matched": 0,
+              "maximum_matches": 0,
+              "never_covered_refs": 0,
+              "potentially_covered_estimations": 0,
+              "robust_pairs": 0,
+              "unmatched_refs": null
+            }
+          },
+          "emitted": 9,
+          "label_counts": {
+            "drum_route_source_unlabelled": 1,
+            "outside_or_invalid": 1,
+            "unknown_partial_scope": 7
+          }
+        },
+        "RAW": {
+          "clocks": {
+            "complete_command": {
+              "ambiguous_matched": 0,
+              "maximum_matches": 0,
+              "never_covered_refs": 0,
+              "potentially_covered_estimations": 0,
+              "robust_pairs": 0,
+              "unmatched_refs": null
+            },
+            "complete_support": {
+              "ambiguous_matched": 0,
+              "maximum_matches": 0,
+              "never_covered_refs": 0,
+              "potentially_covered_estimations": 0,
+              "robust_pairs": 0,
+              "unmatched_refs": null
+            },
+            "pitch_attack": {
+              "ambiguous_matched": 0,
+              "maximum_matches": 0,
+              "never_covered_refs": 0,
+              "potentially_covered_estimations": 0,
+              "robust_pairs": 0,
+              "unmatched_refs": null
+            }
+          },
+          "emitted": 8,
+          "label_counts": {
+            "unknown_partial_scope": 8
+          }
+        },
+        "REPAIR": {
+          "clocks": {
+            "complete_command": {
+              "ambiguous_matched": 0,
+              "maximum_matches": 0,
+              "never_covered_refs": 0,
+              "potentially_covered_estimations": 0,
+              "robust_pairs": 0,
+              "unmatched_refs": null
+            },
+            "complete_support": {
+              "ambiguous_matched": 0,
+              "maximum_matches": 0,
+              "never_covered_refs": 0,
+              "potentially_covered_estimations": 0,
+              "robust_pairs": 0,
+              "unmatched_refs": null
+            },
+            "pitch_attack": {
+              "ambiguous_matched": 0,
+              "maximum_matches": 0,
+              "never_covered_refs": 0,
+              "potentially_covered_estimations": 0,
+              "robust_pairs": 0,
+              "unmatched_refs": null
+            }
+          },
+          "emitted": 8,
+          "label_counts": {
+            "outside_or_invalid": 1,
+            "unknown_partial_scope": 7
+          }
+        }
+      },
+      "tonal_support_refs": 0
+    },
+    "19046": {
+      "all_cmd_refs": 20,
+      "owner_group": "Stanley",
+      "pcm_sha": "c9fbf0da8083035ae2b847b66757f316ace0dd4bf4b5832da47dd7e530cef460",
+      "reference_sha": "fe174b6f8a49015f870e1f40a2a7e8f705b45a082c7ce7c589c19abb438ba803",
+      "scope": "support_pitch_and_command_clock",
+      "stages": {
+        "BP": {
+          "clocks": {
+            "complete_command": {
+              "ambiguous_matched": 0,
+              "maximum_matches": 5,
+              "never_covered_refs": 15,
+              "potentially_covered_estimations": 5,
+              "robust_pairs": 5,
+              "unmatched_refs": 15
+            },
+            "complete_support": {
+              "ambiguous_matched": 0,
+              "maximum_matches": 0,
+              "never_covered_refs": 20,
+              "potentially_covered_estimations": 0,
+              "robust_pairs": 0,
+              "unmatched_refs": 20
+            },
+            "pitch_attack": {
+              "ambiguous_matched": 0,
+              "maximum_matches": 6,
+              "never_covered_refs": 14,
+              "potentially_covered_estimations": 6,
+              "robust_pairs": 6,
+              "unmatched_refs": 14
+            }
+          },
+          "emitted": 7,
+          "label_counts": {
+            "confirmed_pair": 6,
+            "unmatched_annotated_scope_not_semantic_negative": 1
+          }
+        },
+        "GROUPED": {
+          "clocks": {
+            "complete_command": {
+              "ambiguous_matched": 0,
+              "maximum_matches": 0,
+              "never_covered_refs": 20,
+              "potentially_covered_estimations": 0,
+              "robust_pairs": 0,
+              "unmatched_refs": 20
+            },
+            "complete_support": {
+              "ambiguous_matched": 0,
+              "maximum_matches": 0,
+              "never_covered_refs": 20,
+              "potentially_covered_estimations": 0,
+              "robust_pairs": 0,
+              "unmatched_refs": 20
+            },
+            "pitch_attack": {
+              "ambiguous_matched": 0,
+              "maximum_matches": 0,
+              "never_covered_refs": 20,
+              "potentially_covered_estimations": 0,
+              "robust_pairs": 0,
+              "unmatched_refs": 20
+            }
+          },
+          "emitted": 25,
+          "label_counts": {
+            "drum_route_source_unlabelled": 20,
+            "unmatched_annotated_scope_not_semantic_negative": 5
+          }
+        },
+        "RAW": {
+          "clocks": {
+            "complete_command": {
+              "ambiguous_matched": 0,
+              "maximum_matches": 15,
+              "never_covered_refs": 5,
+              "potentially_covered_estimations": 15,
+              "robust_pairs": 15,
+              "unmatched_refs": 5
+            },
+            "complete_support": {
+              "ambiguous_matched": 0,
+              "maximum_matches": 0,
+              "never_covered_refs": 20,
+              "potentially_covered_estimations": 0,
+              "robust_pairs": 0,
+              "unmatched_refs": 20
+            },
+            "pitch_attack": {
+              "ambiguous_matched": 0,
+              "maximum_matches": 16,
+              "never_covered_refs": 4,
+              "potentially_covered_estimations": 16,
+              "robust_pairs": 16,
+              "unmatched_refs": 4
+            }
+          },
+          "emitted": 36,
+          "label_counts": {
+            "confirmed_pair": 16,
+            "unmatched_annotated_scope_not_semantic_negative": 20
+          }
+        },
+        "REPAIR": {
+          "clocks": {
+            "complete_command": {
+              "ambiguous_matched": 0,
+              "maximum_matches": 0,
+              "never_covered_refs": 20,
+              "potentially_covered_estimations": 0,
+              "robust_pairs": 0,
+              "unmatched_refs": 20
+            },
+            "complete_support": {
+              "ambiguous_matched": 0,
+              "maximum_matches": 0,
+              "never_covered_refs": 20,
+              "potentially_covered_estimations": 0,
+              "robust_pairs": 0,
+              "unmatched_refs": 20
+            },
+            "pitch_attack": {
+              "ambiguous_matched": 0,
+              "maximum_matches": 0,
+              "never_covered_refs": 20,
+              "potentially_covered_estimations": 0,
+              "robust_pairs": 0,
+              "unmatched_refs": 20
+            }
+          },
+          "emitted": 5,
+          "label_counts": {
+            "unmatched_annotated_scope_not_semantic_negative": 5
+          }
+        }
+      },
+      "tonal_support_refs": 20
+    },
+    "24026": {
+      "all_cmd_refs": 6,
+      "owner_group": "Xcalibur",
+      "pcm_sha": "19f3fba2d1e34127bb74424efb17b2096975662ee2f676c856735b46e0b1b4af",
+      "reference_sha": "dda8db9275168e0b6d22af224fdaeb858ec6f89e159125b55cea3be7e2fa435b",
+      "scope": "timing_only",
+      "stages": {
+        "BP": {
+          "clocks": {
+            "complete_command": {
+              "ambiguous_matched": 0,
+              "maximum_matches": 0,
+              "never_covered_refs": 0,
+              "potentially_covered_estimations": 0,
+              "robust_pairs": 0,
+              "unmatched_refs": null
+            },
+            "complete_support": {
+              "ambiguous_matched": 0,
+              "maximum_matches": 0,
+              "never_covered_refs": 0,
+              "potentially_covered_estimations": 0,
+              "robust_pairs": 0,
+              "unmatched_refs": null
+            },
+            "pitch_attack": {
+              "ambiguous_matched": 0,
+              "maximum_matches": 0,
+              "never_covered_refs": 0,
+              "potentially_covered_estimations": 0,
+              "robust_pairs": 0,
+              "unmatched_refs": null
+            }
+          },
+          "emitted": 1,
+          "label_counts": {
+            "unknown_partial_scope": 1
+          }
+        },
+        "GROUPED": {
+          "clocks": {
+            "complete_command": {
+              "ambiguous_matched": 0,
+              "maximum_matches": 0,
+              "never_covered_refs": 0,
+              "potentially_covered_estimations": 0,
+              "robust_pairs": 0,
+              "unmatched_refs": null
+            },
+            "complete_support": {
+              "ambiguous_matched": 0,
+              "maximum_matches": 0,
+              "never_covered_refs": 0,
+              "potentially_covered_estimations": 0,
+              "robust_pairs": 0,
+              "unmatched_refs": null
+            },
+            "pitch_attack": {
+              "ambiguous_matched": 0,
+              "maximum_matches": 0,
+              "never_covered_refs": 0,
+              "potentially_covered_estimations": 0,
+              "robust_pairs": 0,
+              "unmatched_refs": null
+            }
+          },
+          "emitted": 12,
+          "label_counts": {
+            "drum_route_source_unlabelled": 6,
+            "unknown_partial_scope": 6
+          }
+        },
+        "RAW": {
+          "clocks": {
+            "complete_command": {
+              "ambiguous_matched": 0,
+              "maximum_matches": 0,
+              "never_covered_refs": 0,
+              "potentially_covered_estimations": 0,
+              "robust_pairs": 0,
+              "unmatched_refs": null
+            },
+            "complete_support": {
+              "ambiguous_matched": 0,
+              "maximum_matches": 0,
+              "never_covered_refs": 0,
+              "potentially_covered_estimations": 0,
+              "robust_pairs": 0,
+              "unmatched_refs": null
+            },
+            "pitch_attack": {
+              "ambiguous_matched": 0,
+              "maximum_matches": 0,
+              "never_covered_refs": 0,
+              "potentially_covered_estimations": 0,
+              "robust_pairs": 0,
+              "unmatched_refs": null
+            }
+          },
+          "emitted": 6,
+          "label_counts": {
+            "unknown_partial_scope": 6
+          }
+        },
+        "REPAIR": {
+          "clocks": {
+            "complete_command": {
+              "ambiguous_matched": 0,
+              "maximum_matches": 0,
+              "never_covered_refs": 0,
+              "potentially_covered_estimations": 0,
+              "robust_pairs": 0,
+              "unmatched_refs": null
+            },
+            "complete_support": {
+              "ambiguous_matched": 0,
+              "maximum_matches": 0,
+              "never_covered_refs": 0,
+              "potentially_covered_estimations": 0,
+              "robust_pairs": 0,
+              "unmatched_refs": null
+            },
+            "pitch_attack": {
+              "ambiguous_matched": 0,
+              "maximum_matches": 0,
+              "never_covered_refs": 0,
+              "potentially_covered_estimations": 0,
+              "robust_pairs": 0,
+              "unmatched_refs": null
+            }
+          },
+          "emitted": 6,
+          "label_counts": {
+            "unknown_partial_scope": 6
+          }
+        }
+      },
+      "tonal_support_refs": 0
+    }
+  },
+  "runner_sha": "269516a0737f3767fb6d06c36c3f92c98b91df832b9122c192106fc5f98723d5",
+  "scope": "development QA only",
+  "seconds_wall": 0.041195465000043896,
+  "selection": "BLOCKED_FOR_SELECTION",
+  "stock_resources": {
+    "18587-12": {
+      "bp": {
+        "counts": {
+          "BP": 4
+        },
+        "inference_seconds": 0.16554780100000244,
+        "max_rss_kib": 284336,
+        "sha": "5a6bd37308913daa410c935aa3ae5ee4fb53f8af4fb82a4f8097b52ec414cef6",
+        "versions": {
+          "bp": "0.4.0",
+          "model_sha": "2c3c1d144bfa61ad236e92e169c13535c880469a12a047d4e73451f2c059a0ec",
+          "onnxruntime": "1.20.1"
+        }
+      },
+      "det": {
+        "counts": {
+          "GROUPED": 4,
+          "RAW": 4,
+          "REPAIR": 4
+        },
+        "inference_seconds": 46.439085664000004,
+        "max_rss_kib": 1774420,
+        "sha": "3df1564cb0b2a46e0915f259cbb9b062b11e9f8dcf7ee2f6a6b4cac5082bf6c4",
+        "versions": {
+          "dettato": "2.0.1",
+          "observer_sha": "7a59fe0d197f59eab6d6f2efb32f47f801719a177226ff906f80fc22755f3d01",
+          "torch": "2.7.1+cpu",
+          "weights_sha": {
+            "dettato-drums/model.safetensors": "fbdf6243f721dc2e445270671a9361104028d331b6b9d4641ce24102cdef9613",
+            "dettato-evidence/model.safetensors": "25f06767a6ad72a9d409701b11ae500bd54622b3d7ddde8dd51152a148a3833a",
+            "dettato-grouper/model.safetensors": "4d46f18dc59201d4392b5ee31a3e0640ea89268cf1fa7b8b087dcd910193e07c",
+            "dettato/model.safetensors": "696d22c5341c6e3df1bdb5670cb7945b65aa36f06811dfa5dfe73dc06cd53be5"
+          }
+        }
+      }
+    },
+    "18587-7": {
+      "bp": {
+        "counts": {
+          "BP": 7
+        },
+        "inference_seconds": 0.18005781499999785,
+        "max_rss_kib": 284208,
+        "sha": "aa154a1b0e1201d9bf4302dabd38345d559059021a6bf23e7977d9eb3f757f7b",
+        "versions": {
+          "bp": "0.4.0",
+          "model_sha": "2c3c1d144bfa61ad236e92e169c13535c880469a12a047d4e73451f2c059a0ec",
+          "onnxruntime": "1.20.1"
+        }
+      },
+      "det": {
+        "counts": {
+          "GROUPED": 9,
+          "RAW": 8,
+          "REPAIR": 8
+        },
+        "inference_seconds": 48.72027806400001,
+        "max_rss_kib": 1774420,
+        "sha": "53025db76269899dd5fe558a60e20e12cb3f3c3a8e912898831ff1de7585f3c6",
+        "versions": {
+          "dettato": "2.0.1",
+          "observer_sha": "7a59fe0d197f59eab6d6f2efb32f47f801719a177226ff906f80fc22755f3d01",
+          "torch": "2.7.1+cpu",
+          "weights_sha": {
+            "dettato-drums/model.safetensors": "fbdf6243f721dc2e445270671a9361104028d331b6b9d4641ce24102cdef9613",
+            "dettato-evidence/model.safetensors": "25f06767a6ad72a9d409701b11ae500bd54622b3d7ddde8dd51152a148a3833a",
+            "dettato-grouper/model.safetensors": "4d46f18dc59201d4392b5ee31a3e0640ea89268cf1fa7b8b087dcd910193e07c",
+            "dettato/model.safetensors": "696d22c5341c6e3df1bdb5670cb7945b65aa36f06811dfa5dfe73dc06cd53be5"
+          }
+        }
+      }
+    },
+    "19046": {
+      "bp": {
+        "counts": {
+          "BP": 7
+        },
+        "inference_seconds": 0.3434191030000022,
+        "max_rss_kib": 249704,
+        "sha": "a4559d5fe8edaed2f79b87c17b693b1021d85059d4f54bb867a87bc6b08dd1c1",
+        "versions": {
+          "bp": "0.4.0",
+          "model_sha": "2c3c1d144bfa61ad236e92e169c13535c880469a12a047d4e73451f2c059a0ec",
+          "onnxruntime": "1.20.1"
+        }
+      },
+      "det": {
+        "counts": {
+          "GROUPED": 25,
+          "RAW": 36,
+          "REPAIR": 5
+        },
+        "inference_seconds": 57.651858610999994,
+        "max_rss_kib": 1602664,
+        "sha": "a6f65ec479244c50fbf71be6cbab75f0427f4633d1f305b0c28d38909da847ac",
+        "versions": {
+          "dettato": "2.0.1",
+          "observer_sha": "7a59fe0d197f59eab6d6f2efb32f47f801719a177226ff906f80fc22755f3d01",
+          "torch": "2.7.1+cpu",
+          "weights_sha": {
+            "dettato-drums/model.safetensors": "fbdf6243f721dc2e445270671a9361104028d331b6b9d4641ce24102cdef9613",
+            "dettato-evidence/model.safetensors": "25f06767a6ad72a9d409701b11ae500bd54622b3d7ddde8dd51152a148a3833a",
+            "dettato-grouper/model.safetensors": "4d46f18dc59201d4392b5ee31a3e0640ea89268cf1fa7b8b087dcd910193e07c",
+            "dettato/model.safetensors": "696d22c5341c6e3df1bdb5670cb7945b65aa36f06811dfa5dfe73dc06cd53be5"
+          }
+        }
+      }
+    },
+    "24026": {
+      "bp": {
+        "counts": {
+          "BP": 1
+        },
+        "inference_seconds": 0.18010736899999813,
+        "max_rss_kib": 252848,
+        "sha": "6f8fd7b1cd376ba12708f63a674ab1a407f3834bcc8afe6c24d611e32c66c755",
+        "versions": {
+          "bp": "0.4.0",
+          "model_sha": "2c3c1d144bfa61ad236e92e169c13535c880469a12a047d4e73451f2c059a0ec",
+          "onnxruntime": "1.20.1"
+        }
+      },
+      "det": {
+        "counts": {
+          "GROUPED": 12,
+          "RAW": 6,
+          "REPAIR": 6
+        },
+        "inference_seconds": 45.72613403099999,
+        "max_rss_kib": 1721380,
+        "sha": "4baf81fc665376de2cdd441ca7f57eb658abaaa4b1b4f212512881460bb86986",
+        "versions": {
+          "dettato": "2.0.1",
+          "observer_sha": "7a59fe0d197f59eab6d6f2efb32f47f801719a177226ff906f80fc22755f3d01",
+          "torch": "2.7.1+cpu",
+          "weights_sha": {
+            "dettato-drums/model.safetensors": "fbdf6243f721dc2e445270671a9361104028d331b6b9d4641ce24102cdef9613",
+            "dettato-evidence/model.safetensors": "25f06767a6ad72a9d409701b11ae500bd54622b3d7ddde8dd51152a148a3833a",
+            "dettato-grouper/model.safetensors": "4d46f18dc59201d4392b5ee31a3e0640ea89268cf1fa7b8b087dcd910193e07c",
+            "dettato/model.safetensors": "696d22c5341c6e3df1bdb5670cb7945b65aa36f06811dfa5dfe73dc06cd53be5"
+          }
+        }
+      }
+    }
+  },
+  "training": "BLOCKED",
+  "training_groups": 0
+}
