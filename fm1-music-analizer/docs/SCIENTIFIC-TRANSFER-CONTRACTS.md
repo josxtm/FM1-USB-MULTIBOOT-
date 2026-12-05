@@ -447,3 +447,11 @@ Controles propios a 16 kHz, 2 s: `g(p,a,b)=(0,13*sin(2*pi*f*t)+0,06*sin(4*pi*f*t
 ## BP-PRIMARY-MASK-COUNTERFACTUAL-137 · PASS diagnóstico; FAIL corrección
 
 [Receta, parámetros, abstenciones y negativos](BP-PRIMARY-MASK-137.md) · [evidencia](BP-PRIMARY-MASK-EVIDENCE-135-137.json). Probar por clave exacta de rejilla y pitch; no deducir etapa por geometría. Tracear primaria/Melodia con paridad y no alterar matrices. Registrar omitido y altas/bajas de un único contrafactual en copia del decodificador; verificar stock al salir. T/W/P evaluación de desarrollo; ninguna salida operativa. Se falsaron tanto continuidad como traspaso Melodia como puertas generales de evidencia (135–136). No compilar como corrector, exigir preservación por identidad y reserva nueva tras formular una hipótesis distinta.
+
+## DETTATO-TOKEN-DURATION-LEVERAGE-138 · PASS causal, FAIL corrector
+
+[Receta y QA](DETTATO-TOKEN-DURATION-LEVERAGE-138.md) · [manifiesto](DETTATO-TOKEN-DURATION-EVIDENCE-138.json). Perturbar solo el campo de duración del token en copias con evidencia idéntica no equivale a alterar audio. Separar el factor RAW y el ajuste aprendido. Prevaleció compensación; el veto que se basaba en los bins pierde identidades completas. Transferible solo para QA y abstención, no para editar.
+
+## Banco ALPHA-139–141 · PASS seco / BLOCKED nativo
+
+[Receta y límites](ALEJANDROP-LMMS-ALPHA-139-141.md). El proyecto XML v31 requiere renderer alfa fijado; no usar la antigua bandera -x. Comparar hashes de PCM y WAV por separado. T5 seco y período verificables, sin equivalencia al original, que no cumple repetibilidad con FX ni tras bypass. Ninguna inferencia comparativa aprobada por este informe.
