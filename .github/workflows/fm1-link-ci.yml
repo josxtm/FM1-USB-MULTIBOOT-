@@ -39,6 +39,7 @@ jobs:
       - run: python tests/browser_enrollment.py
       - run: python tests/browser_prepare_sd.py
       - run: python tests/browser_headless.py
+      - run: python tests/browser_rebind.py
 
   network:
     runs-on: ubuntu-24.04
