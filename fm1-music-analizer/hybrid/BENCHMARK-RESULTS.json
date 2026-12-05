@@ -791,5 +791,24 @@
       "runtime": "onnxruntime 1.20.1 CPU, numpy 1.26.4",
       "source_block_sha_mismatch": "open; see QA-REPORT.md"
     }
+  },
+  "phase14_engineering_2026_12_05": {
+    "status": "diagnostic_not_musical_certification",
+    "synthetic_e2e": "E2E-SYNTHETIC-QA-2026-12-05.json",
+    "onnx_signal_matrix": "ONNX-SIGNAL-MATRIX-QA-2026-12-05.json",
+    "onnx_controller_sha_discrepancy": "resolved: published file has one additional trailing LF",
+    "technical_candidate_extracted_tests": {
+      "discovered": 101,
+      "passed": 100,
+      "skipped": 1
+    },
+    "external_realizations": {
+      "Neon": "PASS against external manifest; new_render",
+      "Tectonic": "BLOCKED historical WAV differs from local render",
+      "Jersey": "BLOCKED inputs unavailable",
+      "Immelmann": "BLOCKED inputs unavailable",
+      "NiftySardine": "BLOCKED inputs unavailable"
+    },
+    "jersey_atomic_replay": "BLOCKED required WAV, trace, frozen references"
   }
 }

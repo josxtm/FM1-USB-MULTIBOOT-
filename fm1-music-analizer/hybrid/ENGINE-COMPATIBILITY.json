@@ -36,5 +36,28 @@
       "status": "BLOCKED",
       "reason": "stem adapter not implemented"
     }
+  },
+  "platforms": {
+    "Linux x86_64": {
+      "status": "PASS_diagnostic_limited",
+      "cpu": "CPUExecutionProvider",
+      "gpu_required_for_test": false,
+      "onnx_model_bytes": 230444,
+      "peak_rss_kib": 295496,
+      "scope": "six three-second synthetic cases in one process, includes startup; not a device certification",
+      "offline": "BLOCKED no isolation test in this run"
+    },
+    "Raspberry Pi ARM64": {
+      "status": "SKIPPED",
+      "reason": "not tested on hardware"
+    },
+    "Android": {
+      "status": "SKIPPED",
+      "reason": "not tested on hardware"
+    },
+    "offline browser": {
+      "status": "SKIPPED",
+      "reason": "no local browser inference executed"
+    }
   }
 }
