@@ -7,7 +7,18 @@ ALLOWED={'.py','.md','.json','.txt'}
 
 def build(output):
  root=Path(__file__).resolve().parents[2];module='fm1-music-analizer/hybrid/'
- listed=subprocess.check_output(['git','-C',str(root),'ls-files','-z','--',module]).decode().split('\0')
+ manifest_path=root/'CANDIDATE-MANIFEST.json'
+ if (root/'.git').exists():
+  listed=subprocess.check_output(['git','-C',str(root),'ls-files','-z','--',module]).decode().split('\0')
+ elif manifest_path.is_file():
+  old=json.loads(manifest_path.read_text())
+  for name,meta in old['files'].items():
+   path=Path(name)
+   if path.is_absolute() or '..' in path.parts or (root/path).is_symlink() or not (root/path).is_file():raise ValueError('unsafe package manifest entry')
+   data=(root/path).read_bytes()
+   if len(data)!=meta['bytes'] or hashlib.sha256(data).hexdigest()!=meta['sha256']:raise ValueError('package manifest integrity failure')
+  listed=[name for name in old['files'] if name.startswith(module)]
+ else:raise ValueError('source checkout or verified candidate manifest required')
  paths=[]
  for name in filter(None,listed):
   path=Path(name);relative=path.relative_to(module)
