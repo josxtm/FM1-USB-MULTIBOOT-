@@ -810,5 +810,60 @@
       "NiftySardine": "BLOCKED inputs unavailable"
     },
     "jersey_atomic_replay": "BLOCKED required WAV, trace, frozen references"
+  },
+  "phase15_2026_12_05": {
+    "status": "diagnostic_not_musical_certification",
+    "long_synthetic_duration_s": 651.6027210884354,
+    "offline_global_whole": {
+      "wav_sha256": "260e271d8382a3e9d96d89cdf20a740bb7292b7f51fd23c2e9c3d84df93f3c0b",
+      "mode": "whole",
+      "events": 5191,
+      "event_fields_sha256": "72b49fca1227e9d66304318b7812de2198d8309d94c0a2a56d90c80172903ba9",
+      "elapsed_s": 25.899434318000203,
+      "cpu_s": 38.283639069,
+      "peak_rss_kib_linux": 733008,
+      "temp_activation_bytes": 98625120,
+      "details": {
+        "windows": 398,
+        "activation_frames": 56037,
+        "hop_samples": 36164,
+        "model_rate_hz": 22050,
+        "overlap_samples": 7680,
+        "decoder": "global",
+        "preprocessing": "upstream librosa whole WAV"
+      }
+    },
+    "offline_global_stream_native": {
+      "wav_sha256": "260e271d8382a3e9d96d89cdf20a740bb7292b7f51fd23c2e9c3d84df93f3c0b",
+      "mode": "stream-native",
+      "events": 5191,
+      "event_fields_sha256": "72b49fca1227e9d66304318b7812de2198d8309d94c0a2a56d90c80172903ba9",
+      "elapsed_s": 28.918558086000303,
+      "cpu_s": 42.717819284,
+      "peak_rss_kib_linux": 618428,
+      "temp_activation_bytes": 98625120,
+      "details": {
+        "windows": 398,
+        "activation_frames": 56037,
+        "hop_samples": 36164,
+        "model_rate_hz": 22050,
+        "overlap_samples": 7680,
+        "decoder": "global",
+        "preprocessing": "native-rate streaming WAV; no resampling"
+      }
+    },
+    "event_hash_equal": true,
+    "offline_pipeline": {
+      "elapsed_seconds": 30.49126764399989,
+      "cpu_seconds": 43.427837444,
+      "peak_rss_kib": 805176,
+      "events": 5191,
+      "quarantine": 0,
+      "midi_abstentions": 0,
+      "zip_sha256": "0788d78c3369600259570c280af1b85184e2e136cfccafe4b455fb16f263472c",
+      "scope": "synthetic repeated audio, Basic Pitch ONNX CPU, WAV validation and ZIP reimport; no musical accuracy assertion"
+    },
+    "offline_install": "PASS limited ONNX route; pip check FAIL because declared TensorFlow is absent",
+    "physical_devices": "SKIPPED Raspberry Pi, Android and browser"
   }
 }
