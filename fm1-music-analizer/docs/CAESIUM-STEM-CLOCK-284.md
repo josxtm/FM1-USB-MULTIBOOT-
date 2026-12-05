@@ -1,0 +1,24 @@
+# CAESIUM-STEM-CLOCK-284 · Reloj para atribución instrumental
+
+**Estado: BLOCKED** como referencia etiquetada sobre la mezcla publicada. Controles de reloj: PASS técnico. Fase 16D, 5 de diciembre de 2026 UTC. No se entrenó, no se reejecutaron transcriptores y no se añadieron notas ni correcciones.
+
+## Hipótesis y protocolo
+
+Las pistas publicadas por el autor podrían proporcionar evidencias de presencia de fuentes sobre una mezcla electrónica real si primero se demuestra que comparten su eje temporal. A diferencia del corte 283, el testigo es audio del mismo proyecto, no una rejilla de comandos. Se separó la admisión temporal de la futura valoración de altura, ataque, final o familia.
+
+[Everything Is Remixed, Software-Entwicklungskit](https://github.com/ichbinsoftware/everythingisremixed/tree/7503f389b840497702da323309540852c7639fd9), revisión `7503f389b840497702da323309540852c7639fd9`, licencia declarada [CC0 1.0](https://github.com/ichbinsoftware/everythingisremixed/blob/7503f389b840497702da323309540852c7639fd9/LICENSE). Entradas: los 17 M4A no móviles de `src/6.Caesium/` a esa revisión, maestro y 16 stems. Se comprobó longitud y Git blob SHA-1 de cada archivo. FFmpeg 7.1.5: decodificar dos veces con `ffmpeg -nostdin -v error -i archivo.m4a -map 0:a:0 -f f32le -c:a pcm_f32le -` y comprobar SHA-256; no forzar geometría ni cambiar reloj. NumPy 2.3.5 y SciPy 1.17.0, x86-64. Aproximadamente 19,9 s de pared para el ensayo completo en el entorno de laboratorio; RAM no medida, sin medición ARM64 ni hardware.
+
+Antes del ensayo: convertir a mono por media, remuestrear de 48 a 8 kHz con `resample_poly(1,6)`, sumar stems en origen sin ajuste, medir 22 ventanas de 5 s con inicios 10,20,…,220 s. En cada ventana se centró el maestro y se buscó la máxima correlación normalizada con signo entre −2 s y +2 s. Elegible si ambos RMS ≥0,001 FS y pico ≥0,8; para admitir reloj de la suma, al menos tres ventanas elegibles con todos sus desfases absolutos ≤20 ms. Los stems KICK y MINILOGUE_SYNTH se contrastaron separadamente sin usarlos como restitución. No se seleccionó retrospectivamente un alineamiento.
+
+## Resultado
+
+- Dos decodificaciones coincidentes para los 17 archivos. Maestro: 10.951.616 tramas, estéreo, 48 kHz; su PCM `9d510229dcbb016a009ee3402fbdb243b4c0df2765ab10d2e041d01ea4cb81f7` **coincide** con el declarado por [Codex](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/4604f7226339bc020f954541ec4fe933c119447e/fm1-music-analizer/hybrid/FULL-TRACK-BENCHMARK-16E.md). Los 16 stems tienen 11.342.784 tramas cada uno: 8,1493 s más de soporte que el maestro, no una demostración de desfase.
+- Suma: **0/22 ventanas elegibles**; pico máximo 0,757707 y mediana 0,322691. KICK: 0/22, pico máximo 0,796152; MINILOGUE_SYNTH: 0/22, máximo 0,458160. El máximo de la suma cambia entre posiciones cercanas a +465 ms y −1.380 ms, entre otras. Separación aproximada de un compás 4/4 a los 130 BPM documentados por el autor: una posible ambigüedad por repetición, no prueba de offset fijo. No se corrigió.
+- QA auxiliar con el mismo comparador: maestro contra sí mismo, 22/22 a 0 ms; maestro desplazado +250 ms, 22/22 a +250 ms, correctamente no admitido. Suma desplazada +250 ms: 0/22 elegibles, igual que la suma original; este último control no permite estimar especificidad.
+- En el reloj propio de los stems, entre 0–220 s y con una ventana de 50 ms y RMS ≥0,003 FS, hay 203 ventanas solo KICK, 3.266 solo MINILOGUE_SYNTH, 193 ambas y 738 ninguna sobre umbral. Son conteos de actividad de pista en el control, no etiquetas de ausencia, eventos independientes ni atribuciones verificadas sobre el máster.
+
+## Decisión y transferencia
+
+Puede usarse como diagnóstico de geometría, procedencia y rechazo de referencias, **no** como reserva de precisión sobre el máster. Identidad PCM y semántica de un nombre de pista no confirman tiempo, instrumento de una emisión ni Note Off. La suma no sustituye al máster; un ensayo futuro sobre la mezcla del mezclador del autor tendría identidad propia y requeriría su propio reloj. La exportación de candidatos de Codex no resuelve la falta de etiquetas. Mantener `confidence:null` y `BLOCKED_FOR_SELECTION`. Sin TP, FP, FN, F1 ni identidades ganadas/perdidas: no medidos. Rollback: no incorporar estos pares al banco; no se cambió ningún motor.
+
+[Evidencia reproducible de geometría y ventanas](CAESIUM-STEM-CLOCK-EVIDENCE-284.json) SHA-256 `53291758853a69dcd8300c0f16d4c736b750a7911fa5e4f324fa5121b6f420d5`; protocolo fijado `f100ec57cc03fb9c95227ba923dc550f2469884c33f6f9c5ae494d7091944943`; controlador local `360a1fc8e4f864098d15006901f1c611eb568b635db2acc2dcb1f49e443ebf33`; resumen QA auxiliar `1188ba81373c17ea71de1da9bda20af9a0c4b4ca85c0e49c83258e1ee2fcffe3`. Solo se publica evidencia sanitizada: no audio, emisiones musicales, referencias MIDI ni modelos.
