@@ -1949,3 +1949,6 @@ Cotejo independiente sin tocar el maestro ni la rama de Codex. FMP2/FVS1: 448.00
 
 - **05/12/2026 · [NIFTY-COMPRESS-LOCALITY-151](NIFTY-COMPRESS-LOCALITY-151.md) y [NIFTY-REPAIR-COHORT-153](NIFTY-REPAIR-COHORT-153.md).** Localización de la pérdida RAW y control de dependencia del extremo REPAIR con el mismo PCM: omitir una nota vecina bastó para desplazar el final +241,4 ms en un caso. No activar trasplantes ni correcciones sin reserva nueva e identidades conservadas.
 - **05/12/2026 · [NEON-DRUM-ATTRIBUTION-152](NEON-DRUM-ATTRIBUTION-152.md).** Paridad 8/8 emisiones falsas y relación con combinaciones de bajo/acordes. Un control de cuatro bombos conserva solo uno en mezcla tonal; no se fuerza ninguna rama de percusión.
+
+- **05/12/2026 · [NIFTY-PRE-RAW-ONSET-154–156](NIFTY-PRE-RAW-ONSET-154-156.md).** Un ataque subumbral y un valle de cuerpo explican la pérdida pre-RAW en un control. Con dos celdas de diagnóstico y evidencia de la propia mezcla aislada reaparece una identidad, sin donante. No se activa sin ancla, confirmación y reserva independientes.
+- **05/12/2026 · [FARHAD-PROGRESSIVE-RENDER-ADMISSION-157](FARHAD-PROGRESSIVE-RENDER-ADMISSION-157.md).** Congelado TripleOscillator de una producción Progressive House nueva con dos PCM idénticos. Excluidos original mezclado y brazo Zyn; sin transcripción ni reserva consumida.
