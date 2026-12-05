@@ -50,3 +50,8 @@ Medición de los 17 brazos x86: 0,70 s y 94,1 MiB RSS, sin modelos adicionales. 
 
 - **260 · A, diagnóstico causal acotado:** [DETTATO-NEURAL-BRANCHES-260](DETTATO-NEURAL-BRANCHES-260.md). Las seis cabezas se mantienen bit a bit con los observadores en 8/8 brazos; sustituir el contexto de la mezcla por el del bajo aislado devuelve 6/7 picos de ataque, cambiar solo el stem directo devuelve 0/7. No implica recuperar notas en inferencia real ni identifica una capa individual. Usar como QA y priorizar localización dentro del camino contextual, no desplegar donantes.
 Los observadores 260 son de laboratorio: 30–33 s por brazo (dos pases del lote) y 1.654 MiB RSS x86-64, sin afirmar rendimiento del dispositivo. Puerta 261 rechazada, 2 s / 316 MiB x86 del lote analizado, no trasladar a Pi como optimización.
+
+
+### 263 · ARM64 genérico verificado en CI, Raspberry Pi 4 pendiente
+
+[Informe de auditoría](CODEX-ARM64-NATIVE-QA-263.md). Ubuntu ARM64 nativo en `87c1f58`: 110 pruebas superadas y una omitida, seis señales sintéticas con ONNX Runtime 1.32.0. Instalación con red y `--no-deps`; falta TensorFlow declarado por Basic Pitch. En el head posterior `79a00cd`, 8/8 unitarias del servidor y una generación/validación del ZIP reproducidas por Dot en x86-64/ORT 1.20.1. No hay conclusión de paridad entre proveedores/versiones ni de instalación offline, Dettato ARM64 o Pi 4 física. El artefacto 15944079837 es diagnóstico, no instalador v0.2.0.
