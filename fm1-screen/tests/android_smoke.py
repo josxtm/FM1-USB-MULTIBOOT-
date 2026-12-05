@@ -66,36 +66,41 @@ def tap(text: str, wait=0.28):
 
 
 def reveal(label, attempts=4):
-    # Search both directions: opening a section can preserve the previous
-    # scroll offset. Never treat a missing control as a successful check.
+    # Give each scrollable region its own budget in both directions.
+    # Re-read bounds after every gesture; nested editors can move.
     for direction in (1, -1):
-        for step in range(attempts + 1):
-            tree = hierarchy()
-            item = find(tree, label)
-            if item is not None:
-                x1, y1, x2, y2 = bounds(item)
-                if x2 > x1 and y2 - y1 >= 13:
-                    return item
-            if tree is None or step == attempts:
-                continue
-            scrolls = []
-            for n in tree.iter("node"):
-                if n.get("class") == "android.widget.ScrollView" or n.get("scrollable") == "true":
-                    x1, y1, x2, y2 = bounds(n)
-                    if x2 - x1 > 40 and y2 - y1 > 100:
-                        scrolls.append((x1, y1, x2, y2))
-            if not scrolls:
-                continue
-            # Try each distinct scrollable region, including nested editors.
-            # Do not assume the drawer is on a particular side of the screen.
-            regions = sorted(set(scrolls), key=lambda b: (b[2]-b[0])*(b[3]-b[1]))
-            x1, y1, x2, y2 = regions[step % len(regions)]
-            x = (x1 + x2) // 2
-            top = y1 + (y2 - y1) // 5
-            bottom = y2 - (y2 - y1) // 5
-            a, b = (bottom, top) if direction == 1 else (top, bottom)
-            adb("shell", "input", "swipe", *map(str, (x, a, x, b, 280)))
-            time.sleep(.25)
+        region_index = 0
+        while True:
+            for step in range(attempts + 1):
+                tree = hierarchy()
+                item = find(tree, label)
+                if item is not None:
+                    x1, y1, x2, y2 = bounds(item)
+                    if x2 > x1 and y2 - y1 >= 13:
+                        return item
+                if tree is None:
+                    continue
+                regions = sorted({
+                    bounds(n) for n in tree.iter("node")
+                    if n.get("class") == "android.widget.ScrollView"
+                    or n.get("scrollable") == "true"
+                }, key=lambda b: ((b[2]-b[0])*(b[3]-b[1]), b))
+                regions = [b for b in regions
+                           if b[2]-b[0] > 40 and b[3]-b[1] > 100]
+                if region_index >= len(regions):
+                    break
+                if step == attempts:
+                    break
+                x1, y1, x2, y2 = regions[region_index]
+                x = (x1 + x2) // 2
+                top = y1 + (y2 - y1) // 5
+                bottom = y2 - (y2 - y1) // 5
+                a, b = (bottom, top) if direction == 1 else (top, bottom)
+                adb("shell", "input", "swipe", *map(str, (x, a, x, b, 280)))
+                time.sleep(.25)
+            if tree is None or region_index + 1 >= len(regions):
+                break
+            region_index += 1
     raise AssertionError(f"Could not reach {label} within the drawer after searching both directions")
 
 
