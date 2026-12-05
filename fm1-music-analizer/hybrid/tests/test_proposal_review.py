@@ -66,3 +66,13 @@ class ProposalReviewTests(unittest.TestCase):
    with self.subTest(q=q):self.assertNotEqual(prepare_review(self.baseline,[q],witness_verifier=verify,**self.kw)['proposals'][0]['status'],'diagnostic_proposed')
   self.assertNotEqual(prepare_review(self.baseline,[p],witness_verifier=verify,**{**self.kw,'realization_id':'other'})['proposals'][0]['status'],'diagnostic_proposed')
   with self.assertRaises(ValueError):prepare_review(self.baseline,[{**p,'expected_revision':'stale'}],witness_verifier=verify,**self.kw)
+ def test_binding_for_one_event_cannot_authorize_another(self):
+  other=Event(62,.1,.9,'test').export();baseline=[{'id':'one','event':self.event},{'id':'two','event':other}]
+  def proposal(target,before):
+   after={**before,'end':.8,'duration':.7000000000000001};return {'id':'bundle','action':'atomic_related_edits','targets':[target],'source_stage':'RAW','expected_revision':'toy-1','evidence':copy.deepcopy(self.evidence),'candidate_events':[after],'operations':[{'operation':'replace','target':target,'previous':before,'candidate':after,'lineage':{'RAW':target,'REPAIR':target,'GROUPED':target}}]}
+  a=proposal('one',self.event);bh=hashlib.sha256(json.dumps(baseline,sort_keys=True,separators=(',',':'),allow_nan=False).encode()).hexdigest()
+  _,digest=witness_context(a,baseline_sha256=bh,**{k:self.kw[k] for k in ('wav_sha256','trace_sha256','baseline_revision','realization_id','frames','sample_rate')});a['evidence']['binding_sha256']=digest
+  b=proposal('two',other);b['evidence']['binding_sha256']=digest
+  verifier=lambda context,h:h==digest
+  self.assertEqual(prepare_review(baseline,[a],witness_verifier=verifier,**self.kw)['proposals'][0]['status'],'diagnostic_proposed')
+  self.assertNotEqual(prepare_review(baseline,[b],witness_verifier=verifier,**self.kw)['proposals'][0]['status'],'diagnostic_proposed')
