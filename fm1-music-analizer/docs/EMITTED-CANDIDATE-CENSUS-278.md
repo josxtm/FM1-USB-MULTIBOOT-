@@ -1,0 +1,31 @@
+# EMITTED-CANDIDATE-CENSUS-278 · Primer censo de emisiones de motores stock
+
+**Fase 16D · 5 de diciembre de 2026. PASS de censo acotado; entrenamiento BLOCKED.** `confidence:null` / `BLOCKED_FOR_SELECTION`. No se entrenó modelo ni se modificaron pesos, etapas o exportaciones. No se cuenta una fila de RAW, REPAIR y GROUPED como tres notas musicales distintas.
+
+## Diseño y entradas congeladas
+
+La hipótesis del piloto es que censar lo que los motores realmente proponen y etiquetar después revela limitaciones de exposición y de verdad que un conjunto de ataques prefijados no detecta. [Plan](FM1-EMITTED-CANDIDATE-DATA-CONTRACT.md) antes de inferencia, SHA-256 `f71967f4c881e1be3a1aeec67011c7765039bddaa7334459de07b4e7a90bd8c9`. Dos PCM históricos congelados de [268](DRY-GATE-RESERVE-PREFLIGHT-268.md): Stanley 19046 y Xcalibur 24026. Se verifica de nuevo el SHA exacto de ambos, no se reetiqueta el alcance de 24026 (solo tiempos). Las cuatro realizaciones son derivadas secas, no mezclas originales. Entrada 44,1 kHz, float32 estéreo.
+
+Nueva cadena LB302 reproducible: [Xcalibur, LSP 18587](https://lmms.io/lsp/?action=show&file=18587), CC BY según ficha (versión no indicada), origen `7edab641f93ca9a56ea050cce953148c13018ebecdb1605899ce2f21f51a7114`. En LMMS 1.2.2 retener de forma separada las pistas absolutas 7 y 12 (base cero) y sus dos primeros patrones no vacíos en orden temporal; mover el primero a tick 192 y conservar la distancia al segundo, el instrumento, tempo 150 y masterpitch +1. Quitar el resto del proyecto salvo cabecera y trackcontainer, desactivar mute/solo de la pista, retirar FX por pista y llevar su ruta al master seco. Render dos veces con HOME nuevo, Qt offscreen y SDL dummy, WAV 44.100 float32 estéreo (receta CLI de [268](DRY-GATE-RESERVE-PREFLIGHT-268.md)); recortar [0,352800). **Ambas parejas PCM idénticas.** Ningún archivo de audio o MIDI se redistribuye.
+
+Para admisión acústica no se usan detectores. Suprimir un comando cada vez y comprobar diferencias ≥10⁻⁵ FS en el margen [comando−50 ms, fin+1 s], al menos 60 ms de muestras sobre umbral dentro y ninguna sobre umbral fuera; no aceptar soporte cortado por el borde. Para la altura nominal enviada con clave +12+57−base de pista+masterpitch: un pico de magnitud ≥45 % del pico máximo entre 25 y 1.500 Hz, a <25 cents de la altura nominal, en el residuo Hann, FFT 262144. Es prueba acotada al testigo causal admitido, no inferencia de perceptibilidad ni Note Off. Pista 7: **0 de 6** comandos del ámbito adquieren soporte localizado corroborado; pista 12: **2 de 4**, ambos con altura corroborada. Los restantes se conservan como desconocidos, no como negativos. No se aduce que retirar una nota preserve el estado completo del sintetizador.
+
+## Ejecución y resultado
+
+- Basic Pitch 0.4.0, ONNX Runtime 1.20.1 CPU, pesos `2c3c1d144bfa61ad236e92e169c13535c880469a12a047d4e73451f2c059a0ec`, mono promediado y SciPy polifase 1/2, stock .5/.3/mín. 11 tramas, sin pitch bend. Dettato 2.0.1, PyTorch 2.7.1+cpu, dos hilos y uno inter-op; preprocesamiento de su pipeline stock y observador pasivo con hashes fijados. Medidas de recursos, SHA y pesos (solo hashes) en evidencia. Se ejecutaron los dos motores secuencialmente. Bloqueo de conexiones mediante auditoría Python tras preparación, no certificación de un entorno aislado por sistema operativo.
+- El ejecutor leyó solo manifiesto de entrada y WAV, sin abrir referencias. Emisiones selladas `5f5c03b4bc14770d82cb6ef7f3f9d449ea78a0a6546b91d78b7659692b05ba6d` antes de abrir etiquetas. No se seleccionó retrospectivamente una etapa favorable. Cada grupo de columnas corresponde a salidas separadas, no a una unión.
+
+| Realización | Basic Pitch | Dettato RAW | REPAIR | GROUPED (incl. kit) | Referencias de altura+soporte admitidas |
+|---|---:|---:|---:|---:|---:|
+| Stanley, TripleOscillator | 7 | 36 | 5 | 25 | 20 |
+| Xcalibur, TripleOscillator | 1 | 6 | 6 | 12 | 0 (seis solo temporales) |
+| Xcalibur LB302, pista 7 | 7 | 8 | 8 | 9 | 0 (seis comandos sin corroborar) |
+| Xcalibur LB302, pista 12 | 4 | 4 | 4 | 4 | 2 (dos comandos más sin corroborar) |
+
+**146 filas**: 30 parejas invariantes de altura/ataque por etapa; 31 no emparejadas en el alcance anotado, sin etiqueta acústica negativa; 56 desconocidas en alcance parcial; 27 en ruta kit sin atribución instrumental confirmada; dos fuera del WAV (misma región de la pista 7 en REPAIR y GROUPED, final ~9,7 ms después del borde). Se registran sin recortar ni borrar. Stanley: BP 6 parejas de ataque, 0 completas de soporte y 5 de comando; RAW 16/0/15. En los dos ejemplos corroborados de LB302 pista 12, los dos motores aciertan ambos relojes dentro de tolerancia; no son el total de comandos ni una medida de precisión sobre la pista. Los demás no se puntúan como aciertos o falsos positivos confirmados. Ocho ejecuciones stock CPU tras carga: BP 0,17–0,34 s, pico de proceso 284.336 KiB; Dettato 45,73–57,65 s y hasta 1.774.420 KiB RSS. No es medición ARM64 ni de Pi física.
+
+## Admisión para aprendizaje y transferencia
+
+[QA de partición](EMITTED-CANDIDATE-PARTITION-QA-278.json), cuatro vectores redistribuibles: fuente derivada, alias PCM, conectividad transitiva productor–cadena y separación genuina. Un único componente conservador al agrupar por productor y motor de síntesis: Xcalibur conecta LB302 y TripleOscillator, y este conecta Stanley. Además, son renders ya expuestos en desarrollo en parte, no hay suficientes negativos difíciles inequívocos y no queda reserva independiente. **Entrenamiento BLOCKED**, sin valores de precisión/sensibilidad de clasificador ni experimento entrenado. Avanzar con productores ajenos y motores/cadenas diferentes, referencias exhaustivas del atributo y negativos observables; no rebajar la admisión.
+
+[Evidencia 278](EMITTED-CANDIDATE-CENSUS-EVIDENCE-278.json), SHA-256 `469ca960e64ec4a422125d2da8c9b843c6581dfebab38704fb08e858ad5caa08`. Partición SHA-256 `e5f0771c1639af04fb6b3ff5a6d453706855cfebc39bb381d651f741a19055bc`. Dependencias de laboratorio: LMMS 1.2.2 GPL-2.0-or-later, Dettato y Basic Pitch Apache-2.0, ONNX Runtime y PyTorch según sus licencias respectivas, SciPy/NumPy BSD-3-Clause; no se redistribuyen paquetes ni pesos. Censo, etiquetado y SHA privados; resultados agregados y protocolo públicos. Rollback: omitir el censo opcional, sin modificar puntuación ni ejecución stock.
