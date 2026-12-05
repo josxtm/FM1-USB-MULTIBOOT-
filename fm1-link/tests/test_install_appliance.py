@@ -52,6 +52,15 @@ class InstallerTests(unittest.TestCase):
         owner.assert_any_call(self.root/"var/lib/fm1-link/web-token",123,456)
         owner.assert_any_call(self.root/"opt/fm1-link/router.py",0,0)
         self.assertFalse((self.root/"etc/systemd/system/multi-user.target.wants").exists())
+    def test_private_directory_handover_last(self):
+        owner=Mock()
+        apply(self.root,self.dirs,self.files,owner)
+        calls=[c.args for c in owner.call_args_list]
+        token=(self.root/"var/lib/fm1-link/web-token",123,456)
+        parent=(self.root/"var/lib/fm1-link",123,456)
+        drafts=(self.root/"var/lib/fm1-link/drafts",123,456)
+        self.assertLess(calls.index(token),calls.index(drafts))
+        self.assertLess(calls.index(drafts),calls.index(parent))
     def test_no_overwrite(self):
         p=self.root/NM.lstrip("/");p.write_text("existing")
         with self.assertRaises(FileExistsError):apply(self.root,self.dirs,self.files,Mock())
