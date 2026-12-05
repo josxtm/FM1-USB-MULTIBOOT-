@@ -4,38 +4,36 @@
   "project": "MWAVE-FM1",
   "module": "FM1 PRACTICE",
   "status": "in_progress",
-  "stage": "Fase 5 · RC39-F5-pre1 · integración incremental",
-  "updated_at": "2026-12-05T23:48:26.403Z",
-  "last_order_summary": "Integrar índice central validado sobre RC39-F4 sin duplicar módulos ni perder contenido; aislar conflictos.",
-  "summary": "Índice PRACTICE v2.1.168-r1 recuperado e incorporado a la página estable. 68 tutoriales, 333 pasos, 45 registros de catálogo documental, 24 referencias, matriz de cobertura de 509 registros. 67 tutoriales previos intactos; prueba Chromium offline PASS.",
+  "stage": "Fase 5 · RC39-F5-pre2 · integración y revisión local",
+  "updated_at": "2026-12-05T23:53:43.698Z",
+  "last_order_summary": "Revisar las 66 discrepancias del índice y mantener trazabilidad de variantes sin certificar referencias pendientes.",
+  "summary": "RC39-F5-pre2: 66 decisiones locales (44 adiciones, 8 contrastes primarios, 14 pistas equivalentes no verificadas). 68 tutoriales y 333 pasos preservados, enlace de Groove OS 2.0 corregido. Prueba Chromium offline PASS.",
   "evidence": [
-    "RC39-F5-pre1 SHA-256 4ecedb00f848712c41ff88b5dfd0b4694bb5735781a0c3dd450afc480559d050",
-    "CI 47499575879 SUCCESS; commit cba4bc0bae61ef85f168d99f8c979398e63764a6; artefacto 15924028138",
-    "Índice canónico dc6ef6eb3733d35a5f9093989a6917b4d21127c0fbc8ca3307ad32315f90dbc6",
-    "73 páginas, 72 idénticas a RC39-F4; 63 archivos y 47 recursos intactos; 0 errores JS y 0 HTTP",
-    "CHOA 58 hallazgos; CHOCOR 59 tareas pendientes según artefacto; PR #33 y #49 fusionadas"
+    "RC39-F5-pre2 SHA-256 c74322b64cea15646e70d7e611928b583084b3a42e57d64c1d6cb3ff59251960",
+    "CI 47499575879 SUCCESS; índice v2.1.168-r1; commit cba4bc0bae61ef85f168d99f8c979398e63764a6",
+    "66 decisiones trazables; índice y variantes originales idénticos, 72 páginas ajenas intactas",
+    "Navegación, búsqueda, matriz y apertura de decisión en Chromium offline PASS; 0 errores JS, 0 HTTP"
   ],
   "blockers": [
-    "22 discrepancias de valores aún pendientes de contraste específico; 44 diferencias de campo ausente clasificadas, ninguna variante se certifica automáticamente.",
-    "Guía viva SHRUB V1.76; el tutorial histórico V1.63 no se recertifica para la nueva versión.",
-    "file:// no acreditado; pruebas físicas no ejecutadas."
+    "El cierre local no cierra los hallazgos de CHOA ni cambia el índice público REVIEW_REQUIRED. 14 pistas aún sin manual verificado.",
+    "Versiones históricas no recertificadas para ramas actuales; file:// y pruebas físicas no acreditados."
   ],
-  "next_step": "Resolver las discrepancias documentales restantes de fase 5 y revalidar el índice integrado antes de pasar a fase 6.",
+  "next_step": "Registrar manifiesto sanitizado por PR documental y conservar revisión de fuentes como mantenimiento independiente; no avanzar a fase 6 hasta concluir el registro de fase 5.",
   "links": [
     {
       "label": "CI sincronizador",
       "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47499575879"
     },
     {
-      "label": "Guía SHRUB",
-      "url": "https://shrub.audio/guide/"
+      "label": "Manual Groove OS 2.0",
+      "url": "https://www.groove-os.com/manual/2.0"
     }
   ],
   "progress": {
     "overall_percent": null,
     "quality": "unknown",
     "as_of": null,
-    "basis": "Fase 4 cerrada según alcance aprobado. Fase 5 en curso; no se calcula avance global sin denominador de hitos validado.",
+    "basis": "Fase 4 cerrada; integración y revisión local de fase 5 comprobadas; registro documental pendiente. Sin medición global.",
     "phases": [
       {
         "id": "4",
@@ -43,7 +41,7 @@
         "status": "complete",
         "percent": 100,
         "evidence": [
-          "RC39-F4 validado; 15 fichas preservadas"
+          "RC39-F4 preservada"
         ]
       },
       {
@@ -52,7 +50,7 @@
         "status": "in_progress",
         "percent": null,
         "evidence": [
-          "RC39-F5-pre1; índice v2.1.168-r1 recuperado; 68 tutoriales, 333 pasos; Chromium offline PASS"
+          "66/66 discrepancias con decisión local; RC39-F5-pre2 validado; registro documental pendiente"
         ]
       }
     ]
