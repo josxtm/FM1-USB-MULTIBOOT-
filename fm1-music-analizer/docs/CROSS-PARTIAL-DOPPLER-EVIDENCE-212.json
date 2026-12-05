@@ -1,0 +1,56 @@
+{
+  "id": "CROSS-PARTIAL-DOPPLER-212",
+  "plan_sha": "0519c1b5fd3397e0f95447b7744e767e0267a1369824725a7d3e777f8feede27",
+  "script_sha": "d3de9302b43120da1e7cf03e767f271481bf2c1900434ccb7cf4cef95f4011ad",
+  "classes": {
+    "coherent": {
+      "supported": 30
+    },
+    "coherent_noise": {
+      "supported": 30
+    },
+    "coherent_weak": {
+      "supported": 8,
+      "weak_partial": 20,
+      "within_group_conflict": 2
+    },
+    "opposed": {
+      "withheld_conflict": 30
+    },
+    "different_rate": {
+      "withheld_conflict": 27,
+      "supported": 3
+    },
+    "stationary_withheld": {
+      "withheld_conflict": 30
+    },
+    "shared_motion_alias": {
+      "supported": 30
+    },
+    "same_pcm_alias": {
+      "supported": 30
+    }
+  },
+  "real": {
+    "B0": {
+      "within_group_conflict": 2,
+      "detuning": 2
+    },
+    "B1": {
+      "detuning": 2,
+      "within_group_conflict": 2
+    }
+  },
+  "synthetic_decisions": {
+    "tp": 68,
+    "fp": 63,
+    "fn": 22,
+    "precision": 0.5190839694656488,
+    "sensitivity": 0.7555555555555555,
+    "f1": 0.6153846153846154,
+    "coverage": 0.5458333333333333
+  },
+  "seconds": 0.44148332099999976,
+  "rss_MiB": 103.453125,
+  "stock_events_edited": 0
+}
