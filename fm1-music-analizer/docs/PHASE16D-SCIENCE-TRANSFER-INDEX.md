@@ -62,3 +62,7 @@ La Fase 16D permanece abierta: no hay datos independientes suficientes para entr
 - **288–289, [Basic Pitch y bend](NULLSAMPLE-PITCH-CLOCK-BP-288-289.md):** 34/60 instantes difieren en altura de comando y de trayectoria. El bend stock conserva los 621 eventos, pero gana 11 y pierde ocho apoyos de trayectoria en bajo aislado; en mezcla gana dos y pierde dos. Rechazado como corrector. No exportar una trayectoria no validada como identidad musical ni nota completa.
 
 Sin nueva reserva natural ni datos suficientes para entrenar. Fase 16D abierta, `confidence:null` / `BLOCKED_FOR_SELECTION`.
+
+### Cortes 290–291 · SYN-SE1 analógico
+
+[Informe](SYN-SE1-NATIVE-ADMISSION-290-291.md). WaivOps/SE1, una cadena: 1.000 correspondencias únicas WAV/JSON y PCM exacto entre lecturas; 992 PCM16 y 8 PCM24, todos estéreo a 44,1 kHz. El testigo de altura estacionaria no alcanzó el mínimo (5/40 y 8/40; control +5 semitonos 0/40 en ambos). No incorpora detecciones, no acredita ataques o finales y no aumenta los grupos aptos del corpus. QA de geometría reproducible; entrenamiento y selección siguen bloqueados.
