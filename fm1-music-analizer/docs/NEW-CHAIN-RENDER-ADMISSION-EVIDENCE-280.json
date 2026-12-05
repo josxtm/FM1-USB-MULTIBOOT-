@@ -1,0 +1,61 @@
+{
+  "confidence": null,
+  "id": "NEW-CHAIN-RENDER-ADMISSION-280",
+  "inputs": {
+    "namitryus": {
+      "admission": "PASS_TECHNICAL_ONLY",
+      "derived_sha": "da85eb1dfb90c97ea1d6b8e22b6f837fc2dd00e69866dc0c0cfccbcd7fe7e359",
+      "descriptive_pcm_sha": [
+        "bbe4d9ebd40228fe499ab2763f0ebafa79aca5436f9f91517c430c7025ed1998",
+        "bbe4d9ebd40228fe499ab2763f0ebafa79aca5436f9f91517c430c7025ed1998"
+      ],
+      "different_count": 0,
+      "first_different_frame": null,
+      "frames_descriptive": 352800,
+      "frames_full": [
+        460032,
+        460032
+      ],
+      "instrument": "zynaddsubfx",
+      "license": "CC BY-NC per upstream",
+      "max_peak_fs": 0.6751602292060852,
+      "origin_tick": 3840,
+      "pattern_commands_before_crop": 32,
+      "planned_geometry_satisfied": true,
+      "project": "Namitryus-K-Project.mmpz",
+      "project_sha": "7e0f63d2f0200b278ac9c9808189ff97d3f8e7020bb0e4efdf07a9a9355b97ba",
+      "rms_delta": 0.0,
+      "track": 8
+    },
+    "thaledric": {
+      "admission": "BLOCKED",
+      "derived_sha": "fea2b8cf2e00135537590f5226e909ac6d5451e442a0b1aae73f2ab3e5adeb24",
+      "descriptive_pcm_sha": [
+        "6b43714aa515e3f74f7a2fe715483d4d3d7b839340a2acf66c241e179e5ff65e",
+        "bf194248c4346ac08ac17a97b78f035136fdc1dca8884c1b0c461433df40d419"
+      ],
+      "different_count": 218534,
+      "first_different_frame": 55706,
+      "frames_descriptive": 334080,
+      "frames_full": [
+        334080,
+        334080
+      ],
+      "instrument": "vibedstrings",
+      "license": "CC BY-NC-SA per upstream",
+      "max_peak_fs": 0.5643149614334106,
+      "origin_tick": 0,
+      "pattern_commands_before_crop": 32,
+      "planned_geometry_satisfied": false,
+      "project": "Thaledric-Armageddon.mmpz",
+      "project_sha": "83dddff38c46f73835d5e77f30f24e755e78df51a7865cbf44c493e6cf64ed0c",
+      "rms_delta": 0.01101495136389376,
+      "track": 12
+    }
+  },
+  "plan_sha": "19949bbbd6f7dc33730323f934d5a0a02be329dbace780469cb952d2235314b6",
+  "repro_controller_sha": "0ff42be8337421a7646dc29ccbbc23df9fad482e8e5caa0cf0ad4176549fbc20",
+  "score_sha": "9d2e9c7ab219bbee81a4c118af2e8462e04fe543919e539adf81929ac65e5aa4",
+  "selection": "BLOCKED_FOR_SELECTION",
+  "training": "BLOCKED"
+}
