@@ -63,3 +63,12 @@ Consolidación: [220](NATURAL-ALTERNATE-EVIDENCE-220.json) no resuelve omisiones
 | [236](ENDLESS-ROAD-DRUM-ATTRIBUTION-236.md) | Diagnóstico transferible / veto rechazado | La rama drum-kit confunde los 23 ataques del bajo seco con GM36. Rechazado filtrar por concurrencia. |
 
 Ningún ensayo físico en Pi 4 ni corrector habilitado. Siguiente reserva para 232 necesita ejemplos documentados de score-discard, no ampliar a ciegas solo para contar más abstenciones.
+
+### 237–238 · Contraste positivo de archivo y desacuerdo por causa
+
+| Corte | Clasificación | Resultado |
+|---|---|---|
+| [237](DETTATO-DUAL-BOUNDARY-JERSEY-237-238.md#237--mismo-algoritmo-cuatro-realizaciones-acreditadas) | FAIL de recuperación / regresión diagnóstica | 4 WAV/PCM exactos. 0 altas en 16 descartes; las tres completas RAW perdidas en XPS no tienen ataque BP cercano. |
+| [238](DETTATO-DUAL-BOUNDARY-JERSEY-237-238.md#238--puede-obtenerse-el-segundo-testigo-desde-el-decodificador) | FAIL de la hipótesis / trazabilidad reproducible | Los candidatos de ataque no superan la puerta stock en XPS; dos aparecen en XPM. No es un caso de rescatar descartes de duración ni se pueden cruzar realizaciones. |
+
+Sin nueva reserva positiva validada, sin cambio de 232, sin selector ni ARM64 físico. La siguiente vía debe aportar evidencia distinta de una nota BP decodificada en XPS y probarse en una reserva nueva; no repetir cambiando las tolerancias sobre esos tres casos.
