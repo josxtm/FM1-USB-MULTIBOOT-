@@ -1,0 +1,164 @@
+{
+  "confidence": null,
+  "config_sha256": "bc16895f69551cd8becbba384ae33e6e615a4792649b866036884f4a9a4bb4b0",
+  "id": "SCNET-BASE-LOCAL-BASS-219",
+  "infer_s": 6.41310284299999,
+  "input_pcm_sha256": "17f771988d03d5feb5f4b1fb9f34ea868ec43e05e711807ae0ba6fdaaa4c8f19",
+  "input_wav_sha256": "2695a67c451b19237347f07ceb50d96688aa0b0e689c0147c0c67921086e5ec4",
+  "load_s": 1.151098955000009,
+  "model_rate": 44100,
+  "no_note_scoring": true,
+  "official_weights_sha256": "f8aff3bc8dd816aad392800d9d69519add719a2fbd22550af6f8cb2138d25ff5",
+  "plan_sha256": "f3b8515854b372ac95edeb76768084bfb479d2d9c65a1460771ff99f99e1db02",
+  "recombined_mix_residual_rms_fs": 0.0024232332720072304,
+  "rss_mib": 988.2578125,
+  "runner_sha256": "3674f286e94bbfe9f17523e713c0c751abf78596d763f4deeb03aca92d9db798",
+  "samples": 264600,
+  "scenes": [
+    {
+      "attack_windows": [
+        {
+          "attack_improvement_db": 15.475213340085647,
+          "pre_rms_fs": 0.013009333699892633,
+          "time_s": 0.28
+        },
+        {
+          "attack_improvement_db": 4.412280894370489,
+          "pre_rms_fs": 0.07231535311138171,
+          "time_s": 0.47
+        },
+        {
+          "attack_improvement_db": 3.15314293109076,
+          "pre_rms_fs": 0.07512655619619282,
+          "time_s": 0.66
+        },
+        {
+          "attack_improvement_db": 5.438909887376865,
+          "pre_rms_fs": 0.054668753140980374,
+          "time_s": 0.85
+        }
+      ],
+      "bass_error_rms_fs": 0.038532944408413844,
+      "bass_rms_fs": 0.05772183906202277,
+      "class": "positive",
+      "dry_rms_fs": 0.04509052484859755,
+      "max_pre_rms_fs": 0.07512655619619282,
+      "median_attack_improvement_db": 4.925595390873677,
+      "mix_error_rms_fs": 0.04910198581353507,
+      "name": "gates",
+      "same_time_error_improvement_db": 2.1053372114295517
+    },
+    {
+      "attack_windows": [
+        {
+          "attack_improvement_db": 15.655288839531964,
+          "pre_rms_fs": 0.015640631381907657,
+          "time_s": 0.28
+        },
+        {
+          "attack_improvement_db": 4.314044552917549,
+          "pre_rms_fs": 0.0753144973315381,
+          "time_s": 0.47
+        },
+        {
+          "attack_improvement_db": 3.0596395807125853,
+          "pre_rms_fs": 0.07108741985232502,
+          "time_s": 0.66
+        },
+        {
+          "attack_improvement_db": 5.714158833983612,
+          "pre_rms_fs": 0.05255485541116317,
+          "time_s": 0.85
+        }
+      ],
+      "bass_error_rms_fs": 0.03849267251145236,
+      "bass_rms_fs": 0.051430166183537844,
+      "class": "positive",
+      "dry_rms_fs": 0.036102119182272324,
+      "max_pre_rms_fs": 0.0753144973315381,
+      "median_attack_improvement_db": 5.014101693450581,
+      "mix_error_rms_fs": 0.04910186420219244,
+      "name": "velocity",
+      "same_time_error_improvement_db": 2.114398321057473
+    },
+    {
+      "attack_windows": [
+        {
+          "attack_improvement_db": 17.176619080226754,
+          "pre_rms_fs": 0.010299748264559871,
+          "time_s": 0.28
+        },
+        {
+          "attack_improvement_db": 4.209879995717223,
+          "pre_rms_fs": 0.07439539523220468,
+          "time_s": 0.47
+        },
+        {
+          "attack_improvement_db": 3.2104669488932425,
+          "pre_rms_fs": 0.06944275621838145,
+          "time_s": 0.66
+        },
+        {
+          "attack_improvement_db": 5.601638027768063,
+          "pre_rms_fs": 0.051923220511684805,
+          "time_s": 0.85
+        }
+      ],
+      "bass_error_rms_fs": 0.03843416288671307,
+      "bass_rms_fs": 0.05340892223218141,
+      "class": "positive",
+      "dry_rms_fs": 0.0387803295237672,
+      "max_pre_rms_fs": 0.07439539523220468,
+      "median_attack_improvement_db": 4.905759011742643,
+      "mix_error_rms_fs": 0.04910191004461877,
+      "name": "bright",
+      "same_time_error_improvement_db": 2.1276191990582998
+    },
+    {
+      "bass_error_rms_fs": 0.0381367848412536,
+      "bass_rms_fs": 0.056798718346164435,
+      "class": "negative",
+      "dry_rms_fs": 0.042395031931063504,
+      "mix_error_rms_fs": 0.04910187593343973,
+      "name": "am",
+      "same_time_error_improvement_db": 2.195080159862617
+    },
+    {
+      "bass_error_rms_fs": 0.03836186022030253,
+      "bass_rms_fs": 0.05065679349654439,
+      "class": "negative",
+      "dry_rms_fs": 0.034866963832882264,
+      "mix_error_rms_fs": 0.04910194199756501,
+      "name": "filtered_echo",
+      "same_time_error_improvement_db": 2.143980207843459
+    },
+    {
+      "bass_error_rms_fs": 0.04266011019438406,
+      "bass_rms_fs": 0.061255290148091536,
+      "class": "negative",
+      "dry_rms_fs": 0.06279886923166926,
+      "mix_error_rms_fs": 0.049101894816501256,
+      "name": "fm_filter",
+      "same_time_error_improvement_db": 1.2215255742499822
+    }
+  ],
+  "seeds": {
+    "python_random": 219
+  },
+  "selection": "BLOCKED_FOR_SELECTION",
+  "status": "FAIL_TO_ADVANCE",
+  "stem_pcm_f32le_sha256": {
+    "bass": "e9a765c34cde04279bef710006e6bf39ad1d2ea5d7fae9a8aea3cc490a12d4fb",
+    "drums": "f4480b5bee69072795b769975acbeac25ce23a099fbda7ca6e950c6860943006",
+    "other": "4b0f08bf3eedb98bba10b2684c7988038df44840241af6267e679102804f2f1d",
+    "vocals": "e079139bc9e1c9278bf836d3c0b2d96054a867b8cc8af839744b9c7bd503ef62"
+  },
+  "torch": "2.7.1+cpu",
+  "upstream_archive_sha256": "d1bea4549db9175a2948dad38dc3e9727b0bfc64964da14c93d1deb8f5f891f3",
+  "upstream_commit": "5d95bf96b19c3eede63248d171efeca8e3abb948",
+  "versions": {
+    "numpy": "2.2.6",
+    "python": "3.12.16"
+  },
+  "wav_rate": 22050
+}
