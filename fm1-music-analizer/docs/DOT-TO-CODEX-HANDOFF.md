@@ -758,3 +758,9 @@ Zen: PASS causal (8/8 pares duplicados exactos, dos comandos aislados). Al retir
 ## 94. Basic Pitch: enmascaramiento primario de ataques, cortes 135–137
 
 [Informe reproducible](BP-PRIMARY-MASK-137.md) · [manifiesto](BP-PRIMARY-MASK-EVIDENCE-135-137.json). **135/136 FAIL** como correctores: sin propuestas en T/W/P y con falsos positivos en controles AM, octava o percusión; no bajar duración global. **137 PASS para causalidad local, FAIL como corrector.** Las 12 oportunidades W no son filas Melodia ni huecos sin emisión: sus sucesores exactos son primarios tardíos. Al saltar un único pico tardío por vez, 29/30 recuperan el inicio rechazado conservando el final. Aplicar sin evidencia las 29 sustituciones recuperaría 12 identidades y perdería 3, tanto en inicio como en nota completa. No integrar, no confundir este ensayo de desarrollo ni la subida agregada con generalización. `confidence:null` / `BLOCKED_FOR_SELECTION`.
+
+## 95. REPAIR sensible al token RAW y banco grave de otro productor, cortes 138–141
+
+[138](DETTATO-TOKEN-DURATION-LEVERAGE-138.md): PASS diagnóstico, FAIL corrector. Con evidencia fija, perturbación de una duración aislada mueve la cabeza pero esta compensa en 8/9 Neon y 3/3 AxeFromThe80s. Restaurar los finales por esa sensibilidad destruye 2 aciertos de REPAIR en Neon y 1 en Axe. No activar ni bajar umbrales. [Manifiesto 138](DETTATO-TOKEN-DURATION-EVIDENCE-138.json).
+
+[139–141](ALEJANDROP-LMMS-ALPHA-139-141.md): AppImage oficial alfa fijado, T5 seco reproduce PCM exacto y corrobora 64 alturas graves 26–33. Original no repetible; bypass FX sigue no repetible y >1 FS. Sin inferencia, no hay nota completa evaluada ni generalización. [Manifiesto 139–141](ALEJANDROP-LMMS-ALPHA-EVIDENCE-139-141.json). `confidence:null` / `BLOCKED_FOR_SELECTION`.
