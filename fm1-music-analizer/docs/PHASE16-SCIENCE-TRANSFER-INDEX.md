@@ -42,3 +42,8 @@ Leyenda: **A** diagnóstico; **B** experimental; **C** rechazado para uso operat
 ### Fase 16B · Cierre 232 y diagnóstico por operador
 
 [Índice de fase 16B](PHASE16B-SCIENCE-TRANSFER-INDEX.md). DUAL-BOUNDARY-232 queda **rechazado como selector automático** y congelado con el control Settel 257. [264](CONTEXT-OPERATOR-SPLIT-264.md) verifica paridad y distingue convolución temporal y mezcla de alturas en 0–4: trasladar solo la segunda rescata los picos del bajo en laboratorio, sin reproducir la pérdida inversa y con numerosos cambios colaterales; la interacción coherente D→P reproduce el contraste bidireccional. No usar donantes ni desactivar capas. CONTEXTUAL-CANDIDATE-AUDIT queda experimental, sin selección ni cambios sobre el motor. `confidence:null/BLOCKED_FOR_SELECTION`.
+
+
+### Seguimiento fase 16B
+
+El [índice 16B](PHASE16B-SCIENCE-TRANSFER-INDEX.md) consolida 264–267. La prueba 267 no recupera notas en Tectonic y confunde ecos largos e intermodulación con eventos; no activar.
