@@ -12,7 +12,7 @@ Auditoría 024 · 05/12/2026. **FAIL como testigo independiente de reataque o fu
 | Pulso + bombo sin resonancia compartida | Conserva 96,92 %; error RMS 0,08201 → 0,00397 FS |
 | Solo ese bombo | RMS de salida estimada 1,22×10⁻⁹ FS |
 | Bombo con resonancia a la altura candidata | Queda 0,02388 FS sin nota objetivo |
-| Solo eco filtrado en amplitud del pulso | Queda 0,02275 FS sin ataque directo objetivo |
+| Solo eco atenuado del pulso | Queda 0,02275 FS sin ataque directo objetivo |
 | Nota sostenida con AM, sin nuevo ataque | Queda 0,03426 FS |
 
 En las cuatro regiones de señal directa del control de Codex, conserva entre 97,22 % y 99,09 % de proyección, pero **introduce señal** en los huecos PCM originalmente nulos: 0,00164–0,00200 FS RMS en las ventanas tras la salida del gate. Es un artefacto de reconstrucción, no una cola acústica real. En los negativos, la separación reduce interferencia fuera de banda pero **no** discrimina la causa de la energía a la altura objetivo. No usar la pista estimada como testigo de una nueva nota ni de su final. Coste del lote ~2,91 s, RSS 135,4 MiB (Python 3.12.16; NumPy 2.2.6; SciPy 1.17.0; BLAS 1 hilo), sin inferir notas, por lo que TP/FP/FN de eventos e identidades no medidos. Rollback: descartar la copia estimada. No abrir reserva musical si no se introduce una observación que pueda separar los negativos.
