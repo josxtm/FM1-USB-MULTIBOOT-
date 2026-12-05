@@ -80,3 +80,7 @@ Sin nueva reserva positiva validada, sin cambio de 232, sin selector ni ARM64 f�
 [244 · Admisión prospectiva de tres productores](RESERVE-RENDER-ADMISSION-244.md): seis renders nativos, ninguno con PCM repetible y dentro de escala en la ventana. BLOCKED antes de inferir; no rebajar la exigencia ni tratar esos casos como errores de transcripción.
 
 [245 · Realización MilkyGoose derivada](MILKYGOOSE-ADDITIVE-RENDER-245.md): tres pistas tonales aisladas se repiten con PCM idéntico. Suma a ganancia fija con pico 0,477 FS. PASS técnico, sin sustituir el original 244. Antes de probar 232 quedan pendientes las referencias verificadas y la admisión musical. No computar como reserva positiva aprobada.
+
+### Cortes 246–248 · MilkyGoose: referencia y omisión anterior a REPAIR
+
+[246–247](MILKYGOOSE-CAUSAL-CONSENSUS-246-247.md) y [248](MILKYGOOSE-BASS-ISOLATION-248.md). El derivado tonal tiene 24/27 contribuciones reproducibles; el subconjunto de bajo consta de nueve notas, sin FP exhaustivo. En mezcla: Basic Pitch 9/9 ataques, Dettato 0/9 desde RAW. En bajo aislado con la misma ganancia, Dettato 8/9 ataques y completas, pero seis emisiones espurias de percusión; Basic Pitch 9/9. Las coincidencias de octava en mezcla no identifican una fuente. **Reproducir como diagnóstico, no incorporar**: cero descartes por puntuación, sin oportunidad para 232; no es una reserva positiva. No unir resultados ni sustituir RAW, calibrar o transponer. Próxima reserva: buscar descartes y testigo BP de ambos límites antes de puntuar etiquetas. `confidence:null/BLOCKED_FOR_SELECTION`.
