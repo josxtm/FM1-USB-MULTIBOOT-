@@ -19,3 +19,9 @@
 Leyenda: **A** diagnóstico; **B** experimental; **C** rechazado para uso operativo; **D** validado independientemente; **E** transferible. Un vector transferible para QA no autoriza activar un corrector. No publicar audio, pesos ni el maestro. No editar la rama de Codex, PR, hardware, firmware ni FM1 PRACTICE.
 
 - **260 · A, diagnóstico causal acotado:** [DETTATO-NEURAL-BRANCHES-260](DETTATO-NEURAL-BRANCHES-260.md). Las seis cabezas se mantienen bit a bit con los observadores en 8/8 brazos; sustituir el contexto de la mezcla por el del bajo aislado devuelve 6/7 picos de ataque, cambiar solo el stem directo devuelve 0/7. No implica recuperar notas en inferencia real ni identifica una capa individual. Usar como QA y priorizar localización dentro del camino contextual, no desplegar donantes.
+
+
+### Auditoría posterior de Codex · ARM64 nativo genérico
+
+- La PR #119 permanece en borrador. Head `79a00cd` incorporó los cortes Dot 249–259, incluido el rechazo 257, y cambios en backend, trabajador, validación del ZIP e interfaz. [CI ligera 47549500980](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47549500980) en verde, sin nuevo paquete.
+- [CI ARM64 47548986409](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47548986409) **PASS en el commit anterior `87c1f58`** con runner `ubuntu-24.04-arm` nativo, no Raspberry Pi ni QEMU. Ejecuta unittest e inferencia Basic Pitch ONNX en señales sintéticas; instala dependencias en línea con `--no-deps`; `pip check` no bloquea la prueba. No prueba instalación completa offline, Dettato, paridad musical, Android ni Raspberry Pi física. El [artefacto 15944079837](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47548986409/artifacts/15944079837) es diagnóstico, no instalador v0.2.0.
