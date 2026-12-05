@@ -539,3 +539,8 @@ QA reproducible: partir del mismo patrón y comparar submezclas nativas sin camb
 ### SUNVOX-CLONE-DETACH-CONTROL-190 · QA de instancias y referencias
 
 [Receta y parámetros](IMMELMANN-SUNVOX-189-192.md): conservar ubicación, pista, reloj y matriz; comprobar identidad PCM entre original y copia materializada antes de editar el campo NN. Verificar onda, reloj y tonalidad por separado. Sin equivalencia o altura corroborada, no puntuar como reataque tonal. PASS causal, BLOCKED para referencia y selección.
+
+
+### IMMELMANN-SHORT-BP-PREFLIGHT-195 · Diferenciar falta de pico y descarte por longitud
+
+[Receta y parámetros](IMMELMANN-SHORT-193-196.md). El acceso al filtro primario debe confirmarse por traza; si no ocurre, la falta de coincidencia no es un rechazo de duración. Para silencio exacto, registrar no finitos intermedios sin confundirlos con falla de ejecución; la salida aquí es válidamente vacía. PASS de QA, sin recomendar cambios de umbral.
