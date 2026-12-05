@@ -796,3 +796,11 @@ El pico de ataque sobrevive en el mismo frame, pero baja de 0,410 a 0,172 en la 
 ## 103. [FARHAD-PROGRESSIVE-RENDER-ADMISSION-157](FARHAD-PROGRESSIVE-RENDER-ADMISSION-157.md): PASS de render parcial
 
 Proyecto Progressive House de otro autor. Repetición exacta del TripleOscillator aislado, 128 comandos de 24 ticks. No se abrió la reserva por calidad de resultados. Original no repetible y preset Zyn sin procedencia limpia; no usar esos dos brazos. Sin métricas musicales todavía.
+
+## 104. [FARHAD-PROGRESSIVE-158–160](FARHAD-PROGRESSIVE-158-160.md): PASS diagnóstico, ninguna corrección activa
+
+Tres portadoras corroboradas en 128 comandos de una sola pista. Dettato recupera 127/128 completas solo en la intermedia; cero en eje nominal o grave, y una percusión separada. Basic Pitch, 126 completas en intermedia (91 FP en ese eje), 36 en grave; 312 descartes de mínimo, 22 inicios graves omitidos coinciden con un descarte, sin proponer rescate. No sumar identidades de diferentes ejes ni normalizar octava. No aparecen máximos candidatos a 156 en Farhad. El ancla armónica 159 falla por filtros, ecos y reataques de igual altura. `confidence:null` / `BLOCKED_FOR_SELECTION`.
+
+## 105. [FARHAD-NATIVE-RETRIGGER-MERGE-161](FARHAD-RETRIGGER-MERGE-161.md): PASS causal para cuatro parejas
+
+En el render de la misma voz, cuatro fusiones de comandos contiguos cambian el PCM audible y reducen 128 a 124 comandos. Los dos motores distinguen los cuatro reataques en la portadora intermedia y se abstienen en las cuatro posiciones eliminadas, sin perder identidades completas de comandos intactos. Esto no valida una regla universal ni altera las referencias originales.
