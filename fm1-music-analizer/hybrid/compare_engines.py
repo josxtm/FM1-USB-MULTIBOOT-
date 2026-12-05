@@ -45,7 +45,8 @@ def compare_archives(wav,left,right,output):
   archive=Path(archive)
   if archive.stat().st_size>256*1024*1024:raise ValueError('archivo demasiado grande')
   with zipfile.ZipFile(archive) as z:
-   if any(i.file_size>64*1024*1024 for i in z.infolist()):raise ValueError('miembro demasiado grande')
+   names=z.namelist();allowed={'events.json','events.csv','events.mid','midi-provenance.json','rejected-events.json','consensus.json','report.json'}
+   if len(names)!=len(set(names)) or set(names)!=allowed or any(i.file_size>64*1024*1024 for i in z.infolist()) or sum(i.file_size for i in z.infolist())>128*1024*1024:raise ValueError('estructura ZIP inválida o demasiado grande')
    report,rows,quarantine=validate_archive(z,sha,metadata)
   data.append((digest(archive),report,rows,quarantine))
  if data[0][1].get('engine')==data[1][1].get('engine'):raise ValueError('se requieren motores diferentes')

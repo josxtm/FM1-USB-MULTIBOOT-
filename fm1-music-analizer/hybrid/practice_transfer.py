@@ -18,8 +18,10 @@ def build_events(rows,sample_rate,archive_sha):
 
 def export(wav,archive,output):
  wav=Path(wav);archive=Path(archive);wav_sha=digest(wav);meta=check_wav(wav);archive_sha=digest(archive)
+ if archive.stat().st_size>256*1024*1024:raise ValueError('archivo demasiado grande')
  with zipfile.ZipFile(archive) as z:
-  if any(i.file_size>64*1024*1024 for i in z.infolist()):raise ValueError('archivo demasiado grande')
+  names=z.namelist();allowed={'events.json','events.csv','events.mid','midi-provenance.json','rejected-events.json','consensus.json','report.json'}
+  if len(names)!=len(set(names)) or set(names)!=allowed or any(i.file_size>64*1024*1024 for i in z.infolist()) or sum(i.file_size for i in z.infolist())>128*1024*1024:raise ValueError('estructura ZIP inválida o demasiado grande')
   report,rows,quarantined=validate_archive(z,wav_sha,meta)
  events=build_events(rows,meta['sample_rate'],archive_sha)
  payload=(json.dumps({'schema':'FM1-PRACTICE-TRANSFER/0','sample_rate':meta['sample_rate'],'events':events},ensure_ascii=False,indent=2,allow_nan=False)+'\n').encode()
