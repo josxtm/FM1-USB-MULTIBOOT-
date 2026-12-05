@@ -1161,6 +1161,16 @@
       "tests": "127 PASS, 1 SKIPPED; dependencias preexistentes x86-64",
       "models_included": false,
       "wheels_included": false
+    },
+    "candidate_revised": {
+      "workflow": 47566539117,
+      "artifact_id": 15951693648,
+      "snapshot": "74fa669b53763dcfc3cade27963d951476cf9c9e",
+      "sha256_inner": "eb485c4cacf6fa92b2a3b85d7c2ea15ed16af013732b037bc4ff532318baf259",
+      "sha256_container": "7d7eca08976caccec7f0c1c24536f45185519339fc7dc785fe4f9d6683b0b41f",
+      "tests": "128 PASS, 1 SKIPPED; dependencias preexistentes x86-64",
+      "models_included": false,
+      "wheels_included": false
     }
   }
 }
