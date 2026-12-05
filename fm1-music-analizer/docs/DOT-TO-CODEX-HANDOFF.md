@@ -1034,3 +1034,8 @@ Rollbacks: retirar copias derivadas o no habilitar el candidato; no se aplican c
 ### Cierre de esta tanda · Reserva IDMT y RC1 publicada
 
 [273](PYIN-IDMT-TRANSFER-273.md): pYIN fijo aporta 14 identidades completas exclusivas en cuatro líneas de bajo eléctrico, pero pierde 39 de BP y baja F1 de nota completa de 24,80 % a 23,93 %. No extender el resultado seco de 272 ni unir detectores. [Auditoría RC1](RPI4-V040RC1-INDEPENDENT-QA-16C.md): ya publicada; reconstrucción exacta de 350.059 bytes/139 entradas más manifiesto. En local 1/3 suites completas pasa sin cambios; dos repeticiones fallan solo por ESRCH en la prueba de salida del trabajador, reproducible en 4/10 aisladas y acotada al observador de prueba. Variante local del observador 10/10 y suite 122+1 omitida, sin modificar artefacto ni Codex. Dual offline ARM64 genérico con preparación online y ruta Basic Pitch ONNX parcial; Pi física pendiente.
+
+
+### 274 · Predicción de timbre FM por índice temporal
+
+[FM-DYNAMIC-SURROGATE-274](FM-DYNAMIC-SURROGATE-274.md), diagnóstico **FAIL para producción**. Predicción de 16 armónicos en altura/velocidades retenidas sin ancla PCM objetivo. MSFA: 0,020700 estacionario → 0,002439 dinámico en mediana, pero dos voces empeoran frente al comparador temporal en casos individuales (>0,010) y el filtro admite indebidamente el negativo de dos pares con eco. No usar el ajuste como identificación de preset, selector o sustituto FMP2/FVS1. Sin cambios de pesos, vectores, firmware o motor.
