@@ -629,3 +629,7 @@ Entrada: PCM observado, pitch y final del baseline. Regla congelada: estimar per
 ### 239–243 · Contrato de validación selectiva y negativos
 
 [Control QA](PHASE15C-CONSENSUS-QA-239-242.md) y [vectores](DUAL-BOUNDARY-STRUCTURAL-VECTORS-239.json). El cargador debe verificar el enlace de token a evento antes de la geometría 232. No usar testigo de otro WAV ni reporte alternativo de microlote sin verificar la procedencia. Abstenerse con propuesta duplicada, solape/conflicto, veto, falta de reciprocidad y mal soporte; distinguir rechazo efectivo de caso sin exposición. El 243 no añade una reserva, porque ningún input contiene la causa exigida. Mantener `confidence:null/BLOCKED_FOR_SELECTION`. Rollback: conservar todas las salidas stock.
+
+### MilkyGoose 246–247: auditoría de referencia y abstención
+
+[Informe](MILKYGOOSE-CAUSAL-CONSENSUS-246-247.md). PCM 245 exacto; 24/27 contribuciones reproducidas mediante omisiones en stems de evaluación, sin entregar esos stems al proponente. Tres deltas de bajo no reproducibles excluidos. Entre nueve notas de bajo atribuibles, Basic Pitch conserva nueve ataques y Dettato pierde los nueve antes de REPAIR. Cero descartes elegibles: SKIPPED como reserva positiva de 232, sin calibración ni métricas globales. La omisión pre-RAW no se resuelve ajustando el rescate pos-RAW.
