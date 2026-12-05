@@ -946,3 +946,5 @@ Rollbacks: retirar copias derivadas o no habilitar el candidato; no se aplican c
 ## 243 · Cribado sin referencias para no confundir falta de oportunidades con validación
 
 [Diez realizaciones archivadas](DUAL-BOUNDARY-ARCHIVE-TRIAGE-EVIDENCE-243.json), cuatro cadenas: Frost, Fumix, AlejanDrop y NiftySardine. WAV exactos verificados con trazas stock de ambos motores. **0 descartes por puntuación, 0 candidaturas elegibles, 0 altas en las diez**. Incluye series con dinámica/percusión y un control de bombo solo, no diez productores. Ninguna referencia se abrió en el cribado. **SKIPPED como reserva positiva**, no mejora, no evidencia de rechazo fuerte. SHA del agregado `615e2ad2ec1583245eb35f0d99db0caed55e138c43ca715193b3b6a32f0b0c89`.
+
+[245 · Realización MilkyGoose derivada](MILKYGOOSE-ADDITIVE-RENDER-245.md): tres pistas tonales aisladas se repiten con PCM idéntico. Suma a ganancia fija con pico 0,477 FS. PASS técnico, sin sustituir el original 244. Antes de probar 232 quedan pendientes las referencias verificadas y la admisión musical. No computar como reserva positiva aprobada.
