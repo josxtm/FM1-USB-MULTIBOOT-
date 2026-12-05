@@ -38,3 +38,7 @@ Con conexión disponible y desde ARM64, preparar un directorio nuevo con `rpi4/p
 ## Fase 16C: reconocimiento del perfil parcial
 
 Antes de la instalación offline, compare el SHA del ZIP con una fuente independiente y verifique el `SHA256SUMS` obtenido por canal fiable. El instalador devuelve 2 si únicamente falta TensorFlow en la instalación ONNX parcial; lea el aviso y no lo registre como PASS de `pip check` ni como instalación oficial completa. Si devuelve 1, corrija las incompatibilidades antes de continuar. Las pruebas realizadas en contenedor ARM64 no sustituyen los resultados físicos de la tabla anterior.
+
+## Fase 16D: pruebas aplazadas
+
+La Raspberry Pi 4 no está disponible físicamente en esta fase. No se requiere ninguna intervención del usuario hasta disponer del dispositivo. Los resultados ARM64 genéricos y el diagnóstico de caché no deben anotarse como PASS en la tabla física. Mantener el modo A como primer ensayo; modo AP sigue opcional. El TD-3-MO es únicamente una posible fuente analógica para pruebas posteriores, no una dependencia de instalación.

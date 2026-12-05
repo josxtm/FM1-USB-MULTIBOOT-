@@ -119,5 +119,6 @@
     "https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47548986409"
   ],
   "emulation": "F: no hay qemu-aarch64 disponible en este entorno",
-  "hardware": "F: sin acceso a Raspberry Pi 4 ni tablet física; runner ARM64 genérico no equivale al dispositivo."
+  "hardware": "F: sin acceso a Raspberry Pi 4 ni tablet física; runner ARM64 genérico no equivale al dispositivo.",
+  "phase16d_memory": "ARM64 genérico 47565622115: caché tras instalación Dettato 1508786176 bytes; pico cgroup acumulado 2684354560 bytes; sin OOM. No Pi física ni optimización demostrada."
 }

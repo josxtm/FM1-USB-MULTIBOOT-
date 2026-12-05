@@ -1151,6 +1151,16 @@
     },
     "td3_mo": "posible fuente futura; sin adaptador ni dependencia",
     "physical": "BLOCKED",
-    "automatic_selection": "BLOCKED_FOR_SELECTION"
+    "automatic_selection": "BLOCKED_FOR_SELECTION",
+    "candidate": {
+      "workflow": 47566135617,
+      "artifact_id": 15952660282,
+      "snapshot": "134bb50dfecb76372a4b9dfa7e510aa6773bacbd",
+      "sha256_inner": "6a4341b7b6dc284df77d37e44529da69b5ed8ecf78d587a56c162483cfc28a43",
+      "sha256_container": "5c93ba18aec51830e5f9e31b7cb8af4c23ba2d2820338a59e73c42172d1021ef",
+      "tests": "127 PASS, 1 SKIPPED; dependencias preexistentes x86-64",
+      "models_included": false,
+      "wheels_included": false
+    }
   }
 }
