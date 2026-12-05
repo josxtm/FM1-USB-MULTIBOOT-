@@ -2025,3 +2025,7 @@ Cotejo independiente sin tocar el maestro ni la rama de Codex. FMP2/FVS1: 448.00
 ### 05/12 · Corte 212
 
 [Trayectoria cruzada de parciales](CROSS-PARTIAL-DOPPLER-212.md): 3/90 atribuciones falsas entre negativos distinguibles y 60/60 en controles PCM indistinguibles; ningún apoyo en el control Nifty. No repetir ajustes de umbral para convertir el mismo mecanismo en selección. Para progresar cambiar a evidencia acústica de otro tipo o rescate de Basic Pitch por causa del decodificador. [Aclaración ONNX 206](BP-ONNX-SILENCE-THREADS-206.md) sin cambios numéricos.
+
+### 05/12 · Auditoría 024 · Fase 15
+
+[Índice científico](PHASE15-SCIENCE-TRANSFER-INDEX.md). Separar integración técnica (Codex) de optimización musical (Dot). Se arranca con reproducción exacta de cuatro ataques, variante neuronal sobre mismo WAV, receta Jersey y una separación por diccionario condicionado. El nuevo comparador no certifica el 95 %; no ceder control de finales a YourMT3+ y no tratar el residuo NMF como señal independiente. Siguiente: controles de reataque físicamente verificables y productor independiente, preselección de modelos por licencia de pesos y capacidad complementaria, base común por PCM verificado. Mantener separación de ramas y el maestro intacto.

@@ -879,3 +879,7 @@ Con H0 solo, Basic Pitch acierta 116 completas; añadiendo H1 o H2, cero, inclus
 ## 122 · Contrato ONNX canónico y seguimiento de parciales
 
 [Aclaración 206](BP-ONNX-SILENCE-THREADS-206.md): el bloque literal de 2.199 bytes y la copia histórica de 2.200 bytes difieren solo en un LF, AST idéntico. [212](CROSS-PARTIAL-DOPPLER-212.md): correlación entre trayectorias h1/h2 y h3/h4 no identifica una fuente; falló en señales con movimiento compartido y no hizo propuestas en 8 candidatos Nifty. No activar ni convertir en confianza. Sin cambios en Codex o maestro.
+
+## 123 · Fase 15: causa de tres omisiones, Jersey y separación local
+
+[213–215](FOUR-GATED-ATTACKS-213-215.md): WAV Codex exacto. Los tres ataques omitidos pasan el umbral crudo pero tienen un cuadro de extensión sin máscara y se descartan por duración. Dettato conserva 4/4 completas; YourMT3+ 4/4 inicios y 0/4 completas. No cambiar mínimos ni usar el modelo alternativo para Note Off. [214](JERSEY-REPRODUCTION-KIT-214.md): controlador reproducido, 6/6 PCM completos/recortados, proyecto exacto; distinguir PEAK y WAV. [216](PITCH-PRIOR-RESIDUAL-NMF-216.md): mejora sobre bombo sintético sin resonancia, falla eco/AM/fuente homófona y deja energía en huecos. No activar. [Índice y banco](PHASE15-SCIENCE-TRANSFER-INDEX.md).

@@ -1,0 +1,19 @@
+# Fase 15 · índice científico y banco común
+
+Auditoría 024 · 05/12/2026. Continúa [Fase 14, cortes 112–212](PHASE14-SCIENCE-TRANSFER-INDEX.md). `confidence:null` / `BLOCKED_FOR_SELECTION`. Objetivos orientativos: ataques/reataques 30 %, separación 25 %, métodos neuronales 20 %, reconocimiento/timbre 15 %, auditoría Codex 10 %. Los controles del inicio de fase son **desarrollo**; ninguna corrección musical aprobada.
+
+| Corte | Tipo | Decisión |
+|---|---|---|
+| [213](FOUR-GATED-ATTACKS-213-215.md) | A · Diagnóstico / E · QA transferible | WAV exacto de Codex: tres candidatos pasan ataque, no tienen soporte tonal suficiente y se descartan por duración. Comparación de cuatro motores. |
+| [214](JERSEY-REPRODUCTION-KIT-214.md) | E · Transferible técnico | 6/6 brazos Jersey P reproducidos en PCM, proyectos y recortes; PEAK diferente. Sin reinferencia ni oráculo transferido. |
+| [215](FOUR-GATED-ATTACKS-213-215.md) | B · Evidencia experimental | YourMT3+ detecta los cuatro ataques de prueba, pero ningún fin pasa tolerancia. No usar como transcriptor primario. |
+| [216](PITCH-PRIOR-RESIDUAL-NMF-216.md) | B · Experimental, FAIL | Separa el bombo sintético sin resonancia, pero confunde eco, resonancia y AM; altera huecos. |
+
+## Banco común: admisión por realización, no por nombre
+
+- **Comparación nueva ejecutada:** `short_reattacks` del [manifiesto 213–215](FOUR-GATED-ATTACKS-EVIDENCE-213-215.json). Exactos WAV, PCM y referencias analíticas. Control de una voz, 3 s, no una reserva.
+- **Candidatos ya fijados:** [manifiestos 208](realizations/INDEX-EXTERNAL-REALIZATIONS-208.json) de Neon Skyline, Jersey XPM, Tectonic, Nifty B0 e Immelmann A. Referencias de comandos y soportes parciales/no exhaustivos según cada manifiesto; para comparar motores, comprobar exactamente el PCM de origen y declarar por separado el preprocesamiento de cada motor. Jersey P 179–181 tiene además la [reproducción 214](JERSEY-REPRODUCTION-KIT-214.md); los brazos O/H son QA contrafactual, no entradas de producción.
+- **Por incorporar con congelación común:** Momo64, Paolo, Farhad, Monodream y Acid Techno WIP. Los resultados históricos no sustituyen un manifiesto de realización/versión y referencias exactas. No mezclar versiones de renders, no contar una repetición como banco independiente.
+- **Próxima puerta:** adquirir positivos observables de reataque de una cadena productora diferente con controles difíciles; cotejar las mismas referencias en Dettato, Basic Pitch, YourMT3+ y v2.77 antes de proponer una acción. Priorizar transcripciones con separación constatada, preservar todas las identidades y abstenerse en eventos indistinguibles. Métodos, licencias, CPU/RAM, compatibilidad offline y ARM64 se evalúan por checkpoint/entorno, no por la marca del motor.
+
+La adaptación a PRACTICE se hará mediante contrato, no se modifica ese módulo. Ningún patrón no comprobado se atribuye a un artista comercial.
