@@ -1,5 +1,5 @@
 {
   "schema": 1,
-  "requested_utc": "2026-11-30",
-  "reason": "Daily shared catalogue refresh"
+  "requested_utc": "2026-12-05",
+  "reason": "Actualización diaria compartida del catálogo; conservar última instantánea válida."
 }
