@@ -990,6 +990,15 @@
       "network": "loopback; TLS LAN no probado"
     },
     "musical_accuracy": null,
-    "automatic_selection": "BLOCKED_FOR_SELECTION"
+    "automatic_selection": "BLOCKED_FOR_SELECTION",
+    "artifact": {
+      "workflow": 47549846158,
+      "artifact_id": 15944962147,
+      "source_commit": "6a3d9f9554b7a77bd078006ba21ef0dfd997297a",
+      "sha256_inner": "c6c3df505c1c8642c4d3ec63aaeaa4cce9d10ca812b8e9fbc5d470a160d6b16e",
+      "sha256_container": "f5e49e6f9afc2e40a92eda1fdf37df969015ccfee2dec1052191f1a4b4370f7b",
+      "recovered_and_verified": true,
+      "extracted_tests": "113 PASS, 1 SKIPPED, dependencias preexistentes x86-64"
+    }
   }
 }

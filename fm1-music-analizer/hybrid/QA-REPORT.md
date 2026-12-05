@@ -292,3 +292,7 @@ Recorte XPMA de 551.250 tramas, estéreo FLOAT 44,1 kHz: PCM SHA `8a381851a56fa8
 - PASS: una nota sintética con servidor HTTP loopback x86-64, Basic Pitch real, JSON/CSV/MIDI reimportados y autenticación. TLS LAN no ensayado en esta prueba.
 - BLOCKED: instalación ARM64 offline desde cero, wheelhouse completo, Dettato ARM64, puesta en servicio física, pruebas Android y seguridad independiente. No hay certificación de precisión musical.
 - Conservación: `confidence:null`, `BLOCKED_FOR_SELECTION`; sin activación de correcciones científicas rechazadas.
+
+Artefacto experimental RPi4 v0.2.0: snapshot `6a3d9f9554b7a77bd078006ba21ef0dfd997297a`; [CI 47549846158](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47549846158), 113 PASS y 1 SKIPPED. [Artefacto 15944962147](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47549846158/artifacts/15944962147), SHA-256 del contenedor `f5e49e6f9afc2e40a92eda1fdf37df969015ccfee2dec1052191f1a4b4370f7b`, ZIP interior `c6c3df505c1c8642c4d3ec63aaeaa4cce9d10ca812b8e9fbc5d470a160d6b16e`. Recuperados, comprobados y extraídos; pruebas en extracción x86-64: 113 PASS, 1 SKIPPED con dependencias preexistentes. No demuestra instalación offline ni hardware físico.
+
+Sincronizados posteriormente los cortes científicos 260–261 hasta `036694d`; 261 rechazado como selector, no activado. El paquete es una instantánea anterior y no incluye esos documentos posteriores.

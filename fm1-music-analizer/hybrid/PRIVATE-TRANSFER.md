@@ -235,3 +235,13 @@ F: solo análisis separado, sin modificar baseline; requiere verificador de test
 ### Fase 16: backend Raspberry Pi, 2026-12-05 UTC
 
 Commit `79a00cd`: `rpi4/server.py`, `worker.py`, `run_engine.py`, `index.html` y `tests/test_rpi4_server.py`. Diagnóstico operativo experimental; no es parche del maestro privado. Requiere Python, dependencias fijadas del motor y QA, modelo autorizado y espacio de trabajo privado. Reversión: detener el servicio y volver a una copia anterior del backend, conservando configuración, modelos y trabajos. Restricciones: no hay prueba física ni auditoría de seguridad independiente; `RLIMIT_AS` limita espacio virtual y la unidad systemd debe comprobarse en el dispositivo. El commit identifica los bytes; obtener SHA-256 de cada archivo del manifiesto del paquete o con `sha256sum` antes de integrar.
+
+SHA-256 de los archivos del commit `79a00cd` (obtenidos sobre el árbol actual, sin alteraciones posteriores):
+
+- `rpi4/server.py`: `c470b55173b3e273c58e27b11a23eba4da5dbdeffc0d3a1520671513a7768b2d`.
+- `rpi4/worker.py`: `4fcdd1f2bd82f0c724e1c0a29604383f42bbc03d5aabc9122603002c89a89b36`.
+- `rpi4/run_engine.py`: `1bcfa1867ea1e99191ded41247b899bfa16876aab4e281bbc96a4671ccfcfab6`.
+- `rpi4/index.html`: `e513328a28a46097504acdac245624f8a39bfb7876159ade46a5e40cc7bfef36`.
+- `tests/test_rpi4_server.py`: `5bbaac4de05b3deff88539cbbdafde8b61ae8fbd88521ee6d0aece79a76f0454`.
+
+El paquete de transferencia del snapshot `6a3d9f9` y su manifiesto de hashes están en el [artefacto 15944962147](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47549846158/artifacts/15944962147). Su extracción pasó 113 pruebas y omitió una optativa en x86-64 con dependencias existentes. Se debe verificar cada lote frente a la arquitectura privada antes de integrar; no es una actualización directa del maestro.
