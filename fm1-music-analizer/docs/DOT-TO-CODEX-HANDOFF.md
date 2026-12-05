@@ -828,3 +828,8 @@ Con H0 solo, Basic Pitch acierta 116 completas; añadiendo H1 o H2, cero, inclus
 ## 111. BASSHOUSE-SHORT-DECODER-CAUSAL-178 | Rechazos breves antes de la máscara
 
 [176–178](BASSHOUSE-SHORT-CAUSAL-176-178.md) y [manifiesto](BASSHOUSE-SHORT-EVIDENCE-176-178.json). En tres candidatos 10/4/1 tramas sin cruce por máscara en el A original. Sin continuación musical, dos se emiten pero exceden la contribución RMS 99,15/57,52 ms. En un único caso, pegar celdas donantes solo dentro del testigo lleva 4→12 tramas y añade la fila con +11,08 ms sin modificar otras filas. No es un rescate sobre el audio original. Usar en QA para clasificar soporte neuronal corto vs consumido, no bajar el mínimo ni usar picos como probabilidades. `confidence:null` / `BLOCKED_FOR_SELECTION`.
+
+
+## 112. JERSEY-GATE-WITNESS-179 / RAW-END-CARRIER-EDGE-180 / edición atómica 181
+
+[Informe y manifiesto](JERSEY-RAW-END-179-181.md). Un token RAW produjo un evento acortado 390,217 ms y un segundo evento de igual altura en su propio slot; la omisión controlada y la reducción del gate corroboran continuación de fuente en el original. Extender solo crea 370,777 ms de solapamiento. La edición conjunta oracular recuperó una identidad y no perdió ninguna dentro de 10 referencias de desarrollo, no reserva. La regla de portadora se abstuvo en el caso y aceptó un relevo coherente falso: FAIL. Transferible como QA de enlace ventana/token y de conflictos, no como selector.
