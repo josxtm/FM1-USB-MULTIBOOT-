@@ -503,3 +503,7 @@ Discriminar apoyo acústico limitado frente a sostenido en muestras no entrenada
 ## [FARHAD-BP-PHASE-163–165](FARHAD-BP-PHASE-163-165.md) · robustez de portadora frente a fase y mezcla
 
 QA reproducible: partir del mismo patrón y comparar submezclas nativas sin cambiar niveles de voces retenidas; medir también RMS igualado como contraste, no como corrección. Validar que el render realiza la modificación pedida mediante PCM; un parámetro fuera del rango puede quedar limitado sin cambiar audio. Si se recupera una portadora, comprobar identidades perdidas en las demás antes de aceptar. No interpretar las portadoras físicas como comandos extras.
+
+## FUMIX325-OMISSION-WITNESS | Control de referencia, no corrector
+
+[166–168](FUMIX325-OMISSION-166-168.md). **PASS** para un caso de desarrollo, **FAIL** para Pulsator/linealidad; mecanismo de selección **SKIPPED**. Renders contrafactuales solo para crear una referencia: comparar integridad PCM de réplicas completas y después recortar al prefijo común sin desplazar ni añadir ceros. Medir diferencia RMS estéreo de 220 frames; exigir ≥máx(0,0001 FS, 1 % del pico diferencial), rechazar diferencia precomando >20 ms, intersecciones diferenciales y altura ambigua. Si se pretende solapar referencias, no suponer aditividad: contraste singleton vs omisión y suma vs íntegro, ambos ≤0,00001 FS pico; aquí ninguno alcanza. No inferir el final MIDI ni extender a un productor nuevo. Un final RAW in-range puede seguir siendo incorrecto. Ningún algoritmo se activa.
