@@ -45,3 +45,5 @@ El [índice de fase 15](PHASE15-SCIENCE-TRANSFER-INDEX.md) y los [manifiestos 20
 [Cribado 243](DUAL-BOUNDARY-ARCHIVE-TRIAGE-EVIDENCE-243.json), SHA `615e2ad2ec1583245eb35f0d99db0caed55e138c43ca715193b3b6a32f0b0c89`: cuatro cadenas de archivo, diez WAV exactos, cero descartes por puntuación. Etiqueta **SKIPPED** como reserva. No repetirlos buscando aprobación. La próxima admisión debe priorizar arreglos nuevos polifónicos con bajo, ataque y percusión, verificar referencia separada y congelar PCM antes de inferir. No se modifica la rama de Codex.
 
 [244 · Admisión prospectiva de tres productores](RESERVE-RENDER-ADMISSION-244.md): seis renders nativos, ninguno con PCM repetible y dentro de escala en la ventana. BLOCKED antes de inferir; no rebajar la exigencia ni tratar esos casos como errores de transcripción.
+
+[245 · Realización MilkyGoose derivada](MILKYGOOSE-ADDITIVE-RENDER-245.md): tres pistas tonales aisladas se repiten con PCM idéntico. Suma a ganancia fija con pico 0,477 FS. PASS técnico, sin sustituir el original 244. Antes de probar 232 quedan pendientes las referencias verificadas y la admisión musical. No computar como reserva positiva aprobada.
