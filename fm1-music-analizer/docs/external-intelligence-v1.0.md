@@ -2004,3 +2004,8 @@ Cotejo independiente sin tocar el maestro ni la rama de Codex. FMP2/FVS1: 448.00
 ### Cortes 197–200: comparación causal y forma del lote
 
 [Control Immelmann](IMMELMANN-CROSSENGINE-197-200.md): omisión tonal compartida en mezcla antes de reparación; detección Dettato sólo aislada. Trasladar PCM no recupera objetivo. En silencio, el tamaño del lote ONNX altera activaciones numéricas previas a concatenar. Mantener `confidence:null` / `BLOCKED_FOR_SELECTION`.
+
+
+### Auditoría 021: concentración científica e índice 112–202
+
+[Índice](PHASE14-SCIENCE-TRANSFER-INDEX.md) y [201–202](TWO-SIDED-TRACK-WITNESS-201-202.md). Priorizar recuperación Dettato (60 % orientativo), Basic Pitch por causa (20 %), atribución instrumental (10 %), auditoría Codex al publicar (10 %). Conservar reparaciones legítimas y no sustituir GROUPED por RAW. La prueba con pistas directas requiere un enrutamiento verificable y falla aún en continuidades e identidades indistinguibles. Vectores QA atómicos publicados, sin nueva integración. Maestro y rama de Codex intactos.
