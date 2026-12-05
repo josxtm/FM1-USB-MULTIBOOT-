@@ -1,0 +1,797 @@
+{
+  "model": "2c3c1d144bfa61ad236e92e169c13535c880469a12a047d4e73451f2c059a0ec",
+  "basic_pitch": "0.4.0",
+  "onnxruntime": "1.20.1",
+  "numpy": "2.2.6",
+  "cpu_provider": "CPUExecutionProvider",
+  "cpu_info": "AMD EPYC 9V74 80-Core Processor",
+  "note_creation_sha": "9c813509acf57ed9b902d2b9fcd9f8118b2c5ffe568a06df9cfa60f5c5ee2572",
+  "pcm": {
+    "shape": [
+      21830
+    ],
+    "dtype": "float32",
+    "sha256": "e20dcd7469338722bdf08fafba6aa48ab5d7f0554729232f4092d395daa865e2",
+    "nonfinite": 0
+  },
+  "sample_rate": 22050,
+  "channels": 1,
+  "hop": 36164,
+  "prefix": 3840,
+  "results": [
+    {
+      "mode": "default",
+      "batch": 1,
+      "input": {
+        "shape": [
+          1,
+          43844,
+          1
+        ],
+        "dtype": "float32",
+        "sha256": "0717c333739cfc1de3477ca0b6326e21fb11f5ed569d62345cb12d463e4d3e43",
+        "nonfinite": 0
+      },
+      "raw": {
+        "note": {
+          "shape": [
+            1,
+            172,
+            88
+          ],
+          "dtype": "float32",
+          "sha256": "42d3ccd8b784768a752f4635a44d2be25f0c5b327cc75ea9ec97b9ddb72e1392",
+          "nonfinite": 0
+        },
+        "onset": {
+          "shape": [
+            1,
+            172,
+            88
+          ],
+          "dtype": "float32",
+          "sha256": "9f096e6de73bcca4cec31765c628f88e33a5d1822d824a7a25824699841c851a",
+          "nonfinite": 0
+        },
+        "contour": {
+          "shape": [
+            1,
+            172,
+            264
+          ],
+          "dtype": "float32",
+          "sha256": "ecfdc9a05430f7ee3b2cc902034af8b73b2a6f42db4ef8a047d2a81c8a575c22",
+          "nonfinite": 0
+        }
+      },
+      "unwrap": {
+        "note": {
+          "shape": [
+            85,
+            88
+          ],
+          "dtype": "float32",
+          "sha256": "714cd330899485c945db990d920d986c3ece15d84009738be56bc10ade787be6",
+          "nonfinite": 0
+        },
+        "onset": {
+          "shape": [
+            85,
+            88
+          ],
+          "dtype": "float32",
+          "sha256": "2b172672f7b65560074368be3fb31708598e3f9c51a1a9b478ed8628570fafb1",
+          "nonfinite": 0
+        },
+        "contour": {
+          "shape": [
+            85,
+            264
+          ],
+          "dtype": "float32",
+          "sha256": "19728e718bc488fd2bce7b0fbe9ff365dedde47983bd5cb4cdfc9411c4ae8d06",
+          "nonfinite": 0
+        }
+      },
+      "note_positive_diff_max": 0.0010414719581604004,
+      "inferred": {
+        "shape": [
+          85,
+          88
+        ],
+        "dtype": "float64",
+        "sha256": "0f7b97700d7254afd05ab4b88528171a91747586aa0c13b1e76f7f9cb1f33cc7",
+        "nonfinite": 0
+      },
+      "stock_events": 0
+    },
+    {
+      "mode": "default",
+      "batch": 2,
+      "input": {
+        "shape": [
+          2,
+          43844,
+          1
+        ],
+        "dtype": "float32",
+        "sha256": "2e25d571f8e996328e5f2ec1f6885f136f81ec81bb4377a3b8a04152377b8f0a",
+        "nonfinite": 0
+      },
+      "raw": {
+        "note": {
+          "shape": [
+            2,
+            172,
+            88
+          ],
+          "dtype": "float32",
+          "sha256": "01ade4cb66a958980075e11338dd69964780d839ba93e636ffe28fc8520a68f0",
+          "nonfinite": 0
+        },
+        "onset": {
+          "shape": [
+            2,
+            172,
+            88
+          ],
+          "dtype": "float32",
+          "sha256": "3f0ead3baa09fe444999b27a83177f7cef02e6857453ffd9fce039639968d948",
+          "nonfinite": 0
+        },
+        "contour": {
+          "shape": [
+            2,
+            172,
+            264
+          ],
+          "dtype": "float32",
+          "sha256": "6b9ddb8352a131657e4312e7b7567a39283fea878d37e233abb484fcac9b4062",
+          "nonfinite": 0
+        }
+      },
+      "unwrap": {
+        "note": {
+          "shape": [
+            85,
+            88
+          ],
+          "dtype": "float32",
+          "sha256": "714cd330899485c945db990d920d986c3ece15d84009738be56bc10ade787be6",
+          "nonfinite": 0
+        },
+        "onset": {
+          "shape": [
+            85,
+            88
+          ],
+          "dtype": "float32",
+          "sha256": "2b172672f7b65560074368be3fb31708598e3f9c51a1a9b478ed8628570fafb1",
+          "nonfinite": 0
+        },
+        "contour": {
+          "shape": [
+            85,
+            264
+          ],
+          "dtype": "float32",
+          "sha256": "19728e718bc488fd2bce7b0fbe9ff365dedde47983bd5cb4cdfc9411c4ae8d06",
+          "nonfinite": 0
+        }
+      },
+      "note_positive_diff_max": 0.0010414719581604004,
+      "inferred": {
+        "shape": [
+          85,
+          88
+        ],
+        "dtype": "float64",
+        "sha256": "0f7b97700d7254afd05ab4b88528171a91747586aa0c13b1e76f7f9cb1f33cc7",
+        "nonfinite": 0
+      },
+      "stock_events": 0
+    },
+    {
+      "mode": "default",
+      "batch": 3,
+      "input": {
+        "shape": [
+          3,
+          43844,
+          1
+        ],
+        "dtype": "float32",
+        "sha256": "420b5e711bd3911fb3a21c0cc6d931b3ddfc98820d59f0e8273a78bb45da65bc",
+        "nonfinite": 0
+      },
+      "raw": {
+        "note": {
+          "shape": [
+            3,
+            172,
+            88
+          ],
+          "dtype": "float32",
+          "sha256": "268147b6be12731622b9df12ad311774c587374540b37a5e90ef174e33bd3d19",
+          "nonfinite": 0
+        },
+        "onset": {
+          "shape": [
+            3,
+            172,
+            88
+          ],
+          "dtype": "float32",
+          "sha256": "b2678605546541f7cd47e43ad2e448cbc6367aedd2be9e5ad8011555999209a1",
+          "nonfinite": 0
+        },
+        "contour": {
+          "shape": [
+            3,
+            172,
+            264
+          ],
+          "dtype": "float32",
+          "sha256": "0f67387add7641000506a1d83fde464c28720ffa3c239ea3e18df5ecb50ebe2e",
+          "nonfinite": 0
+        }
+      },
+      "unwrap": {
+        "note": {
+          "shape": [
+            85,
+            88
+          ],
+          "dtype": "float32",
+          "sha256": "0d25b7e90d613918b757c2e49d202f91f4c36718e35537567fc7a3dfd77a10c2",
+          "nonfinite": 0
+        },
+        "onset": {
+          "shape": [
+            85,
+            88
+          ],
+          "dtype": "float32",
+          "sha256": "db8273da5a460c7df884ddbb586afd7d3a6de38c5de01794adddce01665a6b95",
+          "nonfinite": 0
+        },
+        "contour": {
+          "shape": [
+            85,
+            264
+          ],
+          "dtype": "float32",
+          "sha256": "29e1458cda0cbf2fca64a4299cbe360d2eded87ec37b82f1d8a3a243507f616c",
+          "nonfinite": 0
+        }
+      },
+      "note_positive_diff_max": 0.0005325973033905029,
+      "inferred": {
+        "shape": [
+          85,
+          88
+        ],
+        "dtype": "float64",
+        "sha256": "2dc25c4789f216603c04735ab5c12eb1dd8ffe2d352397164db14fe3331b50e8",
+        "nonfinite": 0
+      },
+      "stock_events": 0
+    },
+    {
+      "mode": "threads2x1",
+      "batch": 1,
+      "input": {
+        "shape": [
+          1,
+          43844,
+          1
+        ],
+        "dtype": "float32",
+        "sha256": "0717c333739cfc1de3477ca0b6326e21fb11f5ed569d62345cb12d463e4d3e43",
+        "nonfinite": 0
+      },
+      "raw": {
+        "note": {
+          "shape": [
+            1,
+            172,
+            88
+          ],
+          "dtype": "float32",
+          "sha256": "53b3dd1bd9364cd17424c8b0d6d7b053f82a8832eec5ac66519584b3c0bc237e",
+          "nonfinite": 0
+        },
+        "onset": {
+          "shape": [
+            1,
+            172,
+            88
+          ],
+          "dtype": "float32",
+          "sha256": "8e559dc452cc3ca0533f646dc2079aed34d240a7f7b9fc903583f0ad2df6268f",
+          "nonfinite": 0
+        },
+        "contour": {
+          "shape": [
+            1,
+            172,
+            264
+          ],
+          "dtype": "float32",
+          "sha256": "2d96423928fe0b36408bcf3651540c44897024728eacf6bd571c7b9443be5ba2",
+          "nonfinite": 0
+        }
+      },
+      "unwrap": {
+        "note": {
+          "shape": [
+            85,
+            88
+          ],
+          "dtype": "float32",
+          "sha256": "f68b6f7fbe8ea4f4571f2c9b6e761156590cdcd2d3df367087b2ede46839e90e",
+          "nonfinite": 0
+        },
+        "onset": {
+          "shape": [
+            85,
+            88
+          ],
+          "dtype": "float32",
+          "sha256": "7914500fe9f7840cc85d4399ca12a9448d65f4595d16e1f4bcc25a606a8daa31",
+          "nonfinite": 0
+        },
+        "contour": {
+          "shape": [
+            85,
+            264
+          ],
+          "dtype": "float32",
+          "sha256": "0e2880ad121267b01e9f094dc699390b2aaa9e22d40ad388fde3f94562e6299a",
+          "nonfinite": 0
+        }
+      },
+      "note_positive_diff_max": 0.0,
+      "inferred": {
+        "shape": [
+          85,
+          88
+        ],
+        "dtype": "float64",
+        "sha256": "0df05126d03720e240262b1eb4558d5c0d6394dc49367b35e51f3d307e67f3f3",
+        "nonfinite": 7480
+      },
+      "stock_events": 0
+    },
+    {
+      "mode": "threads2x1",
+      "batch": 2,
+      "input": {
+        "shape": [
+          2,
+          43844,
+          1
+        ],
+        "dtype": "float32",
+        "sha256": "2e25d571f8e996328e5f2ec1f6885f136f81ec81bb4377a3b8a04152377b8f0a",
+        "nonfinite": 0
+      },
+      "raw": {
+        "note": {
+          "shape": [
+            2,
+            172,
+            88
+          ],
+          "dtype": "float32",
+          "sha256": "8e0d4d8f68dbd3aba6d76be93284bb84591dbccca8d3ebc10f7e001060ac194f",
+          "nonfinite": 0
+        },
+        "onset": {
+          "shape": [
+            2,
+            172,
+            88
+          ],
+          "dtype": "float32",
+          "sha256": "66e34737303a292566e228b75392aeab745771b822aa3237156eff9ff27b37fd",
+          "nonfinite": 0
+        },
+        "contour": {
+          "shape": [
+            2,
+            172,
+            264
+          ],
+          "dtype": "float32",
+          "sha256": "3a9bdd5840028029be6690b9724edeb88c98cbd8565b82ffdd9757466ab8c032",
+          "nonfinite": 0
+        }
+      },
+      "unwrap": {
+        "note": {
+          "shape": [
+            85,
+            88
+          ],
+          "dtype": "float32",
+          "sha256": "53f8baf709faaa3c8274c24b1d9741acfa9fa5b7909beceba05d53b895d8c27f",
+          "nonfinite": 0
+        },
+        "onset": {
+          "shape": [
+            85,
+            88
+          ],
+          "dtype": "float32",
+          "sha256": "f357d2572d9d2b829046bfff668f72af5802a4afd1be6ea303f604f7f6bad94b",
+          "nonfinite": 0
+        },
+        "contour": {
+          "shape": [
+            85,
+            264
+          ],
+          "dtype": "float32",
+          "sha256": "b05cb6232eab9bc1d9c152a60f7ae4efcd5929b70511e3eae337656ba8fd054f",
+          "nonfinite": 0
+        }
+      },
+      "note_positive_diff_max": 0.00037932395935058594,
+      "inferred": {
+        "shape": [
+          85,
+          88
+        ],
+        "dtype": "float64",
+        "sha256": "a465db51fb8dc96b0904308a814124d49c5d74212ebff19754dadf7bfff63b47",
+        "nonfinite": 0
+      },
+      "stock_events": 0
+    },
+    {
+      "mode": "threads2x1",
+      "batch": 3,
+      "input": {
+        "shape": [
+          3,
+          43844,
+          1
+        ],
+        "dtype": "float32",
+        "sha256": "420b5e711bd3911fb3a21c0cc6d931b3ddfc98820d59f0e8273a78bb45da65bc",
+        "nonfinite": 0
+      },
+      "raw": {
+        "note": {
+          "shape": [
+            3,
+            172,
+            88
+          ],
+          "dtype": "float32",
+          "sha256": "dfe375630dd584d9d0380b2a3e35178b925b9e0975885ec875ebd12dfd59bba7",
+          "nonfinite": 0
+        },
+        "onset": {
+          "shape": [
+            3,
+            172,
+            88
+          ],
+          "dtype": "float32",
+          "sha256": "2b363eab326edfddc19e4e788a59a6bbcd6ba6e2fc09dfe17bbddbb35a8dd64e",
+          "nonfinite": 0
+        },
+        "contour": {
+          "shape": [
+            3,
+            172,
+            264
+          ],
+          "dtype": "float32",
+          "sha256": "602a85c154ea0d05b14049109b1afc36f5da1583c0ea814c4d27291e5bd5a84c",
+          "nonfinite": 0
+        }
+      },
+      "unwrap": {
+        "note": {
+          "shape": [
+            85,
+            88
+          ],
+          "dtype": "float32",
+          "sha256": "b707e2ed0880e63710ef39f228defeb2ae5a9f9cbce027030b1209f9e9f263ca",
+          "nonfinite": 0
+        },
+        "onset": {
+          "shape": [
+            85,
+            88
+          ],
+          "dtype": "float32",
+          "sha256": "6f901b4d45985110cda6efd00ff6c54db0da2301fe5e90ea023dbfbd4117df81",
+          "nonfinite": 0
+        },
+        "contour": {
+          "shape": [
+            85,
+            264
+          ],
+          "dtype": "float32",
+          "sha256": "13089633a3593cf43f68863c4dea8439eea31d1bbf10206bc364fe45f98d9173",
+          "nonfinite": 0
+        }
+      },
+      "note_positive_diff_max": 0.0007337331771850586,
+      "inferred": {
+        "shape": [
+          85,
+          88
+        ],
+        "dtype": "float64",
+        "sha256": "5fbcebb06134ca564673051f2294fcbbc3f0334a30b2ae1ba20b8002571929b7",
+        "nonfinite": 0
+      },
+      "stock_events": 0
+    },
+    {
+      "mode": "threads1x1",
+      "batch": 1,
+      "input": {
+        "shape": [
+          1,
+          43844,
+          1
+        ],
+        "dtype": "float32",
+        "sha256": "0717c333739cfc1de3477ca0b6326e21fb11f5ed569d62345cb12d463e4d3e43",
+        "nonfinite": 0
+      },
+      "raw": {
+        "note": {
+          "shape": [
+            1,
+            172,
+            88
+          ],
+          "dtype": "float32",
+          "sha256": "53b3dd1bd9364cd17424c8b0d6d7b053f82a8832eec5ac66519584b3c0bc237e",
+          "nonfinite": 0
+        },
+        "onset": {
+          "shape": [
+            1,
+            172,
+            88
+          ],
+          "dtype": "float32",
+          "sha256": "8e559dc452cc3ca0533f646dc2079aed34d240a7f7b9fc903583f0ad2df6268f",
+          "nonfinite": 0
+        },
+        "contour": {
+          "shape": [
+            1,
+            172,
+            264
+          ],
+          "dtype": "float32",
+          "sha256": "2d96423928fe0b36408bcf3651540c44897024728eacf6bd571c7b9443be5ba2",
+          "nonfinite": 0
+        }
+      },
+      "unwrap": {
+        "note": {
+          "shape": [
+            85,
+            88
+          ],
+          "dtype": "float32",
+          "sha256": "f68b6f7fbe8ea4f4571f2c9b6e761156590cdcd2d3df367087b2ede46839e90e",
+          "nonfinite": 0
+        },
+        "onset": {
+          "shape": [
+            85,
+            88
+          ],
+          "dtype": "float32",
+          "sha256": "7914500fe9f7840cc85d4399ca12a9448d65f4595d16e1f4bcc25a606a8daa31",
+          "nonfinite": 0
+        },
+        "contour": {
+          "shape": [
+            85,
+            264
+          ],
+          "dtype": "float32",
+          "sha256": "0e2880ad121267b01e9f094dc699390b2aaa9e22d40ad388fde3f94562e6299a",
+          "nonfinite": 0
+        }
+      },
+      "note_positive_diff_max": 0.0,
+      "inferred": {
+        "shape": [
+          85,
+          88
+        ],
+        "dtype": "float64",
+        "sha256": "0df05126d03720e240262b1eb4558d5c0d6394dc49367b35e51f3d307e67f3f3",
+        "nonfinite": 7480
+      },
+      "stock_events": 0
+    },
+    {
+      "mode": "threads1x1",
+      "batch": 2,
+      "input": {
+        "shape": [
+          2,
+          43844,
+          1
+        ],
+        "dtype": "float32",
+        "sha256": "2e25d571f8e996328e5f2ec1f6885f136f81ec81bb4377a3b8a04152377b8f0a",
+        "nonfinite": 0
+      },
+      "raw": {
+        "note": {
+          "shape": [
+            2,
+            172,
+            88
+          ],
+          "dtype": "float32",
+          "sha256": "fb52249eb7fbb0ffbfa840f4bf569e498bb51d2ce985c4028507c3ea326e6862",
+          "nonfinite": 0
+        },
+        "onset": {
+          "shape": [
+            2,
+            172,
+            88
+          ],
+          "dtype": "float32",
+          "sha256": "70916bc2b5a3eb7384f9ec41bfee46d37a305d07d30ae99aaf391192f7301f17",
+          "nonfinite": 0
+        },
+        "contour": {
+          "shape": [
+            2,
+            172,
+            264
+          ],
+          "dtype": "float32",
+          "sha256": "a176eac8a3b6bf81bf11c5871cf2ae3e4d1ef6bfadd5a783e40e7e77ac824aa2",
+          "nonfinite": 0
+        }
+      },
+      "unwrap": {
+        "note": {
+          "shape": [
+            85,
+            88
+          ],
+          "dtype": "float32",
+          "sha256": "f68b6f7fbe8ea4f4571f2c9b6e761156590cdcd2d3df367087b2ede46839e90e",
+          "nonfinite": 0
+        },
+        "onset": {
+          "shape": [
+            85,
+            88
+          ],
+          "dtype": "float32",
+          "sha256": "7914500fe9f7840cc85d4399ca12a9448d65f4595d16e1f4bcc25a606a8daa31",
+          "nonfinite": 0
+        },
+        "contour": {
+          "shape": [
+            85,
+            264
+          ],
+          "dtype": "float32",
+          "sha256": "0e2880ad121267b01e9f094dc699390b2aaa9e22d40ad388fde3f94562e6299a",
+          "nonfinite": 0
+        }
+      },
+      "note_positive_diff_max": 0.0,
+      "inferred": {
+        "shape": [
+          85,
+          88
+        ],
+        "dtype": "float64",
+        "sha256": "0df05126d03720e240262b1eb4558d5c0d6394dc49367b35e51f3d307e67f3f3",
+        "nonfinite": 7480
+      },
+      "stock_events": 0
+    },
+    {
+      "mode": "threads1x1",
+      "batch": 3,
+      "input": {
+        "shape": [
+          3,
+          43844,
+          1
+        ],
+        "dtype": "float32",
+        "sha256": "420b5e711bd3911fb3a21c0cc6d931b3ddfc98820d59f0e8273a78bb45da65bc",
+        "nonfinite": 0
+      },
+      "raw": {
+        "note": {
+          "shape": [
+            3,
+            172,
+            88
+          ],
+          "dtype": "float32",
+          "sha256": "5bb67ed3adabbb26ff3eb003ec0f5ba7ca76121afeeddd2e6f3fb0e06183b9e0",
+          "nonfinite": 0
+        },
+        "onset": {
+          "shape": [
+            3,
+            172,
+            88
+          ],
+          "dtype": "float32",
+          "sha256": "51687e5ea22b89f83f8427b5d9bc6d84f8ec491dcc4c5796298d19676338613e",
+          "nonfinite": 0
+        },
+        "contour": {
+          "shape": [
+            3,
+            172,
+            264
+          ],
+          "dtype": "float32",
+          "sha256": "e7943f43f198ef1a1955bb96ec21bedf1eef154500b5401d7da3563ebbb43523",
+          "nonfinite": 0
+        }
+      },
+      "unwrap": {
+        "note": {
+          "shape": [
+            85,
+            88
+          ],
+          "dtype": "float32",
+          "sha256": "f68b6f7fbe8ea4f4571f2c9b6e761156590cdcd2d3df367087b2ede46839e90e",
+          "nonfinite": 0
+        },
+        "onset": {
+          "shape": [
+            85,
+            88
+          ],
+          "dtype": "float32",
+          "sha256": "7914500fe9f7840cc85d4399ca12a9448d65f4595d16e1f4bcc25a606a8daa31",
+          "nonfinite": 0
+        },
+        "contour": {
+          "shape": [
+            85,
+            264
+          ],
+          "dtype": "float32",
+          "sha256": "0e2880ad121267b01e9f094dc699390b2aaa9e22d40ad388fde3f94562e6299a",
+          "nonfinite": 0
+        }
+      },
+      "note_positive_diff_max": 0.0,
+      "inferred": {
+        "shape": [
+          85,
+          88
+        ],
+        "dtype": "float64",
+        "sha256": "0df05126d03720e240262b1eb4558d5c0d6394dc49367b35e51f3d307e67f3f3",
+        "nonfinite": 7480
+      },
+      "stock_events": 0
+    }
+  ]
+}
