@@ -51,10 +51,11 @@ def validate_command(data):
 
 class Gateway(HTTPServer):
     allow_reuse_address=True
-    def __init__(self,address,token,call,root=ROOT,drafts=None):
+    def __init__(self,address,token,call,root=ROOT,drafts=None,rebind=None):
         super().__init__(address,Handler)
         self.token,self.call,self.root=token,call,root
         self.drafts=drafts
+        self.rebind=rebind
         host,port=self.server_address
         self.hosts={f"{host}:{port}"}
         if host=="127.0.0.1": self.hosts.add(f"localhost:{port}")
@@ -102,6 +103,8 @@ class Handler(BaseHTTPRequestHandler):
         if not self.guard(self.path.startswith("/api/")): return
         if self.path=="/api/status":
             self.forward({"action":"status"})
+        elif self.path=="/api/capabilities":
+            self.reply(200,{"ok":True,"reassignment":self.server.rebind is not None})
         elif self.path=="/api/draft":
             if self.server.drafts is None:
                 self.reply(503,{"ok":False,"error":"Almacenamiento de borradores no configurado"}); return
@@ -119,6 +122,22 @@ class Handler(BaseHTTPRequestHandler):
         else: self.reply(404,{"ok":False,"error":"not found"})
     def do_POST(self):
         if not self.guard(True): return
+        if self.path=="/api/rebind" and self.server.rebind is not None:
+            try:
+                if self.headers.get("Transfer-Encoding") or self.headers.get_content_type()!="application/json":
+                    raise ValueError("JSON required")
+                size=int(self.headers.get("Content-Length","0"))
+                if not 0<size<=256:raise ValueError("invalid body length")
+                data=json.loads(self.rfile.read(size))
+                if (not isinstance(data,dict) or set(data)!={"expected_revision"} or
+                    type(data["expected_revision"]) is not int or data["expected_revision"]<0):
+                    raise ValueError("invalid revision")
+                result=self.server.rebind(data["expected_revision"])
+                if not isinstance(result,dict) or type(result.get("ok")) is not bool:
+                    raise ValueError("invalid reply")
+            except (OSError,ValueError,RuntimeError,UnicodeError):
+                self.reply(503,{"ok":False,"error":"Reasignación no confirmada; consulta el estado y no reinicies la reproducción"});return
+            self.reply(200 if result["ok"] else 409,result);return
         if self.path not in ("/api/command","/api/draft"):
             self.reply(404,{"ok":False,"error":"not found"}); return
         try:
