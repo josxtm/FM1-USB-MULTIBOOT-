@@ -45,3 +45,7 @@ print(json.dumps(dict(model=mh,basic_pitch=md.version('basic-pitch'),onnxruntime
 ```
 
 [Resultado y huellas](BP-ONNX-SILENCE-THREADS-EVIDENCE-206.json): SHA-256 `daa819bda0e9833ede61846da738ad309789e3f99fd75fecd0c4f55c61fd5d37`. Script con LF y salto final SHA-256 `c327b239afe230b984f79020e71ef169545ffbafa28d67d60eed82b6efb4fa99`.
+
+### Aclaración de extracción · 05/12/2026
+
+El bloque Markdown extraído literalmente entre los delimitadores, sin incluirlos, termina en **un** LF: **2.199 bytes**, SHA-256 `d9ef8a43252ac40cc21cef3f8e841184221cc549b79fadffec3d22375491ff55`. El controlador local histórico llevaba una línea vacía adicional: **2.200 bytes**, SHA-256 `c327b239afe230b984f79020e71ef169545ffbafa28d67d60eed82b6efb4fa99`. Se comprobó igualdad byte a byte tras añadir un único byte `0a` al bloque y también la igualdad del AST Python. Para reconstruir la huella histórica, añadir exactamente ese LF. No cambió ningún algoritmo, resultado, dependencia, matriz ni parámetro de 206. Mantener ambos SHA identificados por su representación.

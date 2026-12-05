@@ -1,0 +1,94 @@
+{
+  "ci": {
+    "conclusion": "success",
+    "run": 47513450950
+  },
+  "codex_commit": "421f4c2071e0488a91f587d25e33e2bc730ccc48",
+  "confidence": null,
+  "engineering": {
+    "atom_fixture_sha": "ef133933f671437f58c3e1b12240f518b1f95d567174c61e281c7a1b7f6d9191",
+    "automatic_recovery_enabled": false,
+    "integer_not_true": "independent_witness_unverified",
+    "models_included": false,
+    "official_atomic_subtests": 11,
+    "package_members": 103,
+    "package_sha": "c4bec08ec8536fab4988299bb2d3f43ef6a706ad786c79d0473ff26df5e749df",
+    "private_master_included": false,
+    "rebuilt_same": true,
+    "same_evidence_distinct_operations": [
+      "diagnostic_proposed",
+      "diagnostic_proposed"
+    ],
+    "stock_immutable": true,
+    "tamper_rejected": true,
+    "without_witness": "independent_witness_unverified"
+  },
+  "science": {
+    "id": "CHIRP-HELD-OUT-CARRIER-210",
+    "plan_sha256": "20a253af7450453fdb1e170f0805ac42a5d4c5b353fc2799847990f685995288",
+    "real": {
+      "XL": {
+        "proposed": 43,
+        "raw_evaluable": 56,
+        "rmse_adjusted_when_accepted": 0.08019525607878601,
+        "rmse_plain": 0.08332492379832122,
+        "with_solo_amplitude_ge_.002FS": 51
+      },
+      "XP": {
+        "proposed": 45,
+        "raw_evaluable": 63,
+        "rmse_adjusted_when_accepted": 0.13597881829787897,
+        "rmse_plain": 0.1381171286823087,
+        "with_solo_amplitude_ge_.002FS": 63
+      }
+    },
+    "rss_MiB": 137.859375,
+    "script_sha256": "b7b8927dc455a45a8ed11a9ddb30602cdd92ad4ea9119f564e355fb6260b0cb8",
+    "seconds": 2.1769332049999974,
+    "stock_events_edited": 0,
+    "synthetic": {
+      "identical_attribution": {
+        "n": 30,
+        "proposed": 30
+      },
+      "kick_alone": {
+        "n": 30,
+        "proposed": 5
+      },
+      "off_grid": {
+        "n": 30,
+        "proposed": 16
+      },
+      "pitched_resonance": {
+        "n": 30,
+        "proposed": 30
+      },
+      "same_grid": {
+        "n": 30,
+        "proposed": 30
+      },
+      "two_sweeps": {
+        "n": 30,
+        "proposed": 14
+      },
+      "weak": {
+        "n": 30,
+        "proposed": 30
+      },
+      "weak_kick_alone": {
+        "n": 30,
+        "proposed": 0
+      }
+    },
+    "synthetic_decision_counts": {
+      "coverage": 0.6458333333333334,
+      "f1": 0.6545454545454545,
+      "fn": 30,
+      "fp": 65,
+      "precision": 0.5806451612903226,
+      "sensitivity": 0.75,
+      "tp": 90
+    }
+  },
+  "selection": "BLOCKED_FOR_SELECTION"
+}
