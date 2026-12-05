@@ -97,11 +97,15 @@ def rollback(base, backup_name):
         raise ValueError('nombre de respaldo inválido')
     backup = base / backup_name
     app = base / 'hybrid'
-    if backup.is_symlink() or app.is_symlink() or not backup.is_dir() or not app.is_dir():
+    if backup.is_symlink() or app.is_symlink() or not backup.is_dir() or (app.exists() and not app.is_dir()):
         raise ValueError('instalación o respaldo inválido')
     with (base / '.release.lock').open('a') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         require_stopped()
+        # Recuperación de interrupción entre mover la aplicación y activar la copia nueva.
+        if not app.exists():
+            os.rename(backup, app)
+            return 'restaurado_sin_version_desplazada'
         displaced = base / ('hybrid-backup-' + os.urandom(8).hex())
         os.rename(app, displaced)
         try:

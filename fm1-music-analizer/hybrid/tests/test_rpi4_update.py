@@ -33,3 +33,9 @@ class ReleaseManagerTests(unittest.TestCase):
   self.assertEqual((self.base/'hybrid'/'old').read_text(),'old')
  def test_bad_rollback_path(self):
   with self.assertRaises(ValueError):manager.rollback(self.base,'../hybrid-backup-x')
+ def test_rollback_recovers_interrupted_swap(self):
+  backup=self.base/'hybrid-backup-interrupted';(self.base/'hybrid').rename(backup)
+  with patch.object(manager,'require_stopped'):
+   self.assertEqual(manager.rollback(self.base,backup.name),'restaurado_sin_version_desplazada')
+  self.assertEqual((self.base/'hybrid'/'old').read_text(),'old')
+  self.assertEqual((self.base/'jobs'/'original.wav').read_bytes(),b'protected')
