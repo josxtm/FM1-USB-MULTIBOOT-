@@ -47,6 +47,13 @@ class ImagePreparationTests(unittest.TestCase):
         self.assertNotIn("ln -s ../fm1-link-midi.service",script.read_text())
         self.assertNotIn("nmcli connection up",script.read_text())
         subprocess.run(["bash","-n",str(script)],check=True)
+    def test_manifest_and_runtime_gate(self):
+        self.prep()
+        script=(self.root/"stage2/99-fm1-link/01-run.sh").read_text()
+        self.assertIn("verify_bundle(Path.cwd())",script)
+        self.assertIn("assert commit==info['fm1_link_commit']",script)
+        self.assertIn("import headless_session, recovery, setup_boot, enroll_usb",script)
+        self.assertIn("test ! -e /var/lib/fm1-link-headless",script)
     def test_missing_lite_export(self):
         (self.root/"stage2/EXPORT_IMAGE").unlink()
         with self.assertRaises(ValueError):self.prep()
