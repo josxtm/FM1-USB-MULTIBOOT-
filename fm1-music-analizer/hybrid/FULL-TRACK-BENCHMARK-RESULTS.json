@@ -79,6 +79,47 @@
     }
   ],
   "musical_accuracy": "BLOCKED: referencias exhaustivas no disponibles",
-  "dettato_full_track": "PENDING",
-  "notes": "no publicar audio ni resultados nota a nota; mediciones de Caesium y Resonance comparten CPU con Dettato"
+  "dettato_full_track": "PASS técnico en Trilithon; otras dos obras en ejecución, sin métricas musicales globales",
+  "notes": "no publicar audio ni resultados nota a nota; mediciones de Caesium y Resonance comparten CPU con Dettato",
+  "trilithon_dettato": {
+    "wav_sha256": "f660234b771a28c9a180524ae19def2b0279054cdb4540a69af64aa07fb10e07",
+    "archive_sha256": "d2231ed1154f1df20f66a723eee584ff5d521227575c2afcf779043279e658ae",
+    "events": 8536,
+    "percussion_labeled": 4144,
+    "quarantine": 0,
+    "midi_exported": 6918,
+    "midi_abstained": 1618,
+    "midi_abstention_reason": "overlapping or cross-track touching same-pitch notes on the same MIDI channel",
+    "wall_seconds": 1106.1806009409993,
+    "cpu_user_seconds": 1072.429149,
+    "cpu_system_seconds": 784.896595,
+    "max_child_rss_kib": 3896216,
+    "max_sampled_tree_rss_bytes": 3989958656,
+    "max_sampled_tree_pss_bytes": 3987552256,
+    "max_sampled_tree_virtual_bytes": 4452913152,
+    "performance_scope": "Linux x86-64, CPU compartida con otras tareas; no Pi física",
+    "interval_counts": [
+      649,
+      1056,
+      1088,
+      1010,
+      1181,
+      1595,
+      1184,
+      773,
+      0
+    ],
+    "comparison": {
+      "matched": 603,
+      "bp_only": 980,
+      "dettato_only": 7933,
+      "octave_candidate_pairs": 697,
+      "overlap_pairs": 2322,
+      "forced": 569,
+      "not_forced": 34,
+      "end_aligned_descriptive": 109
+    },
+    "accuracy": "BLOCKED: referencias exhaustivas ausentes",
+    "raw_repair_grouped": "SKIPPED: etapas no capturadas por transcripción stock"
+  }
 }
