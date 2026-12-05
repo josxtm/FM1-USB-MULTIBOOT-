@@ -36,3 +36,7 @@ La adaptación a PRACTICE se hará mediante contrato, no se modifica ese módulo
 ### 228 · Duración: firma armónica antes y después del final
 
 [FIN-TIMBRE-CROISE-228](FIN-TIMBRE-CROISE-228.md) · **D. Rechazado; B. QA reutilizable.** El perfil fijo no conserva la identidad p52 de Momo ni distingue de forma fiable sustain, release y eco. Publicados control generativo, métricas y hashes; no se cambian eventos. No repetir ajustes de umbral sobre este banco.
+
+### 229 · Banco común de Monodream y Paolo
+
+[OPL2-SYNCARP-ALTERNATE-229](OPL2-SYNCARP-ALTERNATE-229.md) · **A/B. Igualdad de seis entradas, alternativa sin ganancia exclusiva.** Admite A/K/D de Monodream y T/W/P de Paolo para el contraste causal declarado, no canciones completas ni reserva nueva. Conserva eje nominal y período verificado por separado, cuarentena de borde y percusión sin puntuar. Farhad y Acid Techno WIP quedan pendientes en el índice común.
