@@ -1,5 +1,8 @@
 # DETTATO-DUAL-BOUNDARY-232: rescate por dos límites corroborados
 
+> **Validación posterior: FAIL como selector.** [Settel 257](DUAL-BOUNDARY-ARCHIVED-257.md) añadió un falso positivo con eco tras todas las guardas. Se conserva el resultado de desarrollo y quedan bloqueadas la selección y la activación.
+
+
 **PASS en desarrollo, BLOCKED para selección y despliegue.** En el recorte exacto de [Tectonic 230](TECTONIC-COMMON-230.md), ocho identidades completas correctas reaparecen sin falsas adiciones en el ámbito puntuado ni pérdida de aciertos previos. La prueba no cambia la salida stock ni usa referencias durante la propuesta. No equivale a certificar reconocimiento de instrumentos, final audible ni generalización.
 
 ## Hipótesis y protocolo
