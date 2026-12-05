@@ -32,3 +32,7 @@ Auditoría 024 · 05/12/2026. Continúa [Fase 14, cortes 112–212](PHASE14-SCIE
 - **Próxima puerta:** adquirir positivos observables de reataque de una cadena productora diferente con controles difíciles; cotejar las mismas referencias en Dettato, Basic Pitch, YourMT3+ y v2.77 antes de proponer una acción. El [223](TECTONIC-HISTORICAL-RECLIP-223.md) valida exactamente el recorte local cuando se dispone del render resuelto histórico. Priorizar transcripciones con separación constatada, preservar todas las identidades y abstenerse en eventos indistinguibles. Métodos, licencias, CPU/RAM, compatibilidad offline y ARM64 se evalúan por checkpoint/entorno, no por la marca del motor.
 
 La adaptación a PRACTICE se hará mediante contrato, no se modifica ese módulo. Ningún patrón no comprobado se atribuye a un artista comercial.
+
+### 228 · Duración: firma armónica antes y después del final
+
+[FIN-TIMBRE-CROISE-228](FIN-TIMBRE-CROISE-228.md) · **D. Rechazado; B. QA reutilizable.** El perfil fijo no conserva la identidad p52 de Momo ni distingue de forma fiable sustain, release y eco. Publicados control generativo, métricas y hashes; no se cambian eventos. No repetir ajustes de umbral sobre este banco.
