@@ -19,19 +19,18 @@ def translate(proposal):
   if after:
    op['candidate']=event(after);candidates.append(op['candidate'])
   operations.append(op);targets.append(target)
- return {'id':proposal['id'],'action':'atomic_related_edits','targets':targets,'source_stage':'RAW','expected_revision':proposal['expected_revision'],'evidence':{'wav_sha256':'a'*64,'trace_sha256':'b'*64,'method':'synthetic fixture only'},'candidate_events':candidates,'operations':operations}
+ return {'id':proposal['id'],'action':'atomic_related_edits','targets':targets,'source_stage':'RAW','expected_revision':proposal['expected_revision'],'evidence':{'wav_sha256':'a'*64,'trace_sha256':'b'*64,'method':'synthetic fixture only','fixture_witness':proposal['witness']},'candidate_events':candidates,'operations':operations}
 
 class AtomicScientificVectors(unittest.TestCase):
  def test_eleven_vectors_and_stock_immutability(self):
   fixture=json.loads(FIXTURE.read_text());self.assertEqual(len(fixture['vectors']),11)
   baseline=[{'id':row[0],'event':event(row)} for row in fixture['stock']]
-  kwargs={'wav_sha256':'a'*64,'trace_sha256':'b'*64,'frames':fixture['support_frames'],'sample_rate':1000,'baseline_revision':fixture['source_revision']}
+  kwargs={'wav_sha256':'a'*64,'trace_sha256':'b'*64,'frames':fixture['support_frames'],'sample_rate':1000,'baseline_revision':fixture['source_revision'],'witness_verifier':lambda e:e.get('fixture_witness')=='verified_fixture'}
   for vector in fixture['vectors']:
    with self.subTest(vector=vector['id']):
     frozen=copy.deepcopy(baseline);eligible=[]
     for raw in vector['proposals']:
-     # The fixture alone specifies whether evidence is adequate; never infer it from geometry.
-     if raw['witness']!='verified_fixture':continue
+     # Callback is a test-only oracle; it must not be used as evidence in production.
      p=translate(raw)
      try:prepare_review(baseline,[p],**kwargs)
      except ValueError:continue

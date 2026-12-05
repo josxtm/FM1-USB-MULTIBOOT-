@@ -24,9 +24,10 @@ class ProposalReviewTests(unittest.TestCase):
   single={'id':'one','action':'restore_end','targets':['parent'],'source_stage':'RAW','evidence':self.evidence,'candidate_events':[restored]}
   self.assertEqual(prepare_review(baseline,[single],**self.kw)['proposals'][0]['abstention_reason'],'overlap_or_existing_identity')
   bundle={**single,'id':'bundle','action':'atomic_related_edits','targets':['parent','child'],'expected_revision':'toy-1','operations':[{'operation':'replace','target':'parent','previous':parent,'candidate':restored},{'operation':'remove','target':'child','previous':child}]}
-  result=prepare_review(baseline,[bundle],**self.kw)
+  result=prepare_review(baseline,[bundle],witness_verifier=lambda evidence: True,**self.kw)
   self.assertEqual(result['proposals'][0]['status'],'diagnostic_proposed')
   self.assertFalse(result['proposals'][0]['automatic_application']);self.assertEqual(result['baseline'],baseline)
+  self.assertEqual(prepare_review(baseline,[bundle],**self.kw)['proposals'][0]['abstention_reason'],'independent_witness_unverified')
  def test_redundant_duplicate_and_existing_recovery_abstain(self):
   redundant={'id':'r','action':'restore_end','targets':['group:0'],'source_stage':'RAW','evidence':self.evidence,'candidate_events':[self.event]}
   self.assertEqual(prepare_review(self.baseline,[redundant],**self.kw)['proposals'][0]['abstention_reason'],'redundant_restoration')

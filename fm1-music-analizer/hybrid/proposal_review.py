@@ -5,7 +5,7 @@ from pipeline import filter_audio_support
 
 ACTIONS={'recover_identity','restore_end','reject_merge','atomic_related_edits'}
 
-def prepare_review(baseline,proposals,*,wav_sha256,frames,sample_rate,trace_sha256,baseline_revision=None):
+def prepare_review(baseline,proposals,*,wav_sha256,frames,sample_rate,trace_sha256,baseline_revision=None,witness_verifier=None):
  """Validate candidates against audio support and detect target conflicts.
 
 References never enter this function. Returned proposals are diagnostic only;
@@ -55,6 +55,7 @@ no decision here can approve, merge, or modify a transcription.
    before=originals[targets[0]]
    if not any(x.pitch==before['pitch'] and x.onset==before['onset'] for x in events):raise ValueError('split must retain the original onset and pitch')
   reason=None
+  if action=='atomic_related_edits' and (not callable(witness_verifier) or witness_verifier(copy.deepcopy(evidence)) is not True):reason='independent_witness_unverified'
   exported=[x.export() for x in events]
   identities=[(x['pitch'],x['onset'],x['end'],x.get('track_id')) for x in exported]
   if len(identities)!=len(set(identities)):reason='duplicate_candidate_identity'
