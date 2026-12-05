@@ -1,0 +1,113 @@
+{
+  "arms": {
+    "B": {
+      "max_drop_f0_db": 0.0,
+      "median_delta_f0_db": 0.0,
+      "median_octave_to_f0_db": -5.682783901469399,
+      "n_f0_not_lower_by_3db": 9,
+      "range_delta_f0_db": [
+        0.0,
+        0.0
+      ]
+    },
+    "BM": {
+      "max_drop_f0_db": 0.011170313050204328,
+      "median_delta_f0_db": 0.006334814167701097,
+      "median_octave_to_f0_db": -5.80263386392166,
+      "n_f0_not_lower_by_3db": 9,
+      "range_delta_f0_db": [
+        -0.011170313050204328,
+        0.620646118237346
+      ]
+    },
+    "BP": {
+      "max_drop_f0_db": 0.006254049946537776,
+      "median_delta_f0_db": 0.14391562948163283,
+      "median_octave_to_f0_db": -5.694461579498707,
+      "n_f0_not_lower_by_3db": 9,
+      "range_delta_f0_db": [
+        -0.006254049946537776,
+        7.448333264538544
+      ]
+    },
+    "BPM": {
+      "max_drop_f0_db": 0.06199792956933692,
+      "median_delta_f0_db": 0.11402251326367008,
+      "median_octave_to_f0_db": -5.739240162940412,
+      "n_f0_not_lower_by_3db": 9,
+      "range_delta_f0_db": [
+        -0.06199792956933692,
+        7.448233862420185
+      ]
+    },
+    "B_RMS": {
+      "max_drop_f0_db": -12.507064454339453,
+      "median_delta_f0_db": 12.507066525216917,
+      "median_octave_to_f0_db": -5.682788043224335,
+      "n_f0_not_lower_by_3db": 9,
+      "range_delta_f0_db": [
+        12.507064454339453,
+        12.507070666971853
+      ]
+    },
+    "Bpm": {
+      "max_drop_f0_db": 0.43967006562882105,
+      "median_delta_f0_db": 0.03129924201720158,
+      "median_octave_to_f0_db": -5.704615091713233,
+      "n_f0_not_lower_by_3db": 9,
+      "range_delta_f0_db": [
+        -0.43967006562882105,
+        4.305399810578642
+      ]
+    },
+    "M": {
+      "max_drop_f0_db": 41.517807740996645,
+      "median_delta_f0_db": -33.55112349239594,
+      "median_octave_to_f0_db": -12.904657396180626,
+      "n_f0_not_lower_by_3db": 2,
+      "range_delta_f0_db": [
+        -41.517807740996645,
+        -0.9380950667156291
+      ]
+    },
+    "P": {
+      "max_drop_f0_db": 32.509675073120135,
+      "median_delta_f0_db": -15.91520068919447,
+      "median_octave_to_f0_db": -15.966392780147576,
+      "n_f0_not_lower_by_3db": 2,
+      "range_delta_f0_db": [
+        -32.509675073120135,
+        3.6822479306077547
+      ]
+    },
+    "PM": {
+      "max_drop_f0_db": 31.80118647454101,
+      "median_delta_f0_db": -15.894191637304534,
+      "median_octave_to_f0_db": -20.018113466348893,
+      "n_f0_not_lower_by_3db": 3,
+      "range_delta_f0_db": [
+        -31.80118647454101,
+        3.681371949439743
+      ]
+    }
+  },
+  "calculation": "stock HCQT fundamental channel, 50\u2013150 ms from command as zero, strongest-centred exact stock window; median log power",
+  "confidence": null,
+  "controller_sha256": "16805f7a1fd9b7debc83e702ad4801c703da03332c1a917b1959fa750363359a",
+  "front_harmonics": [
+    0.5,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "front_window": 2048,
+  "id": "MILKYGOOSE-FRONTEND-255",
+  "n_fields": 9,
+  "plan_sha256": "734aa0d598108fc4339de044e728462da4b470d2714372e036d32490eae85c21",
+  "rss_highwater_mib": 371.03515625,
+  "selection": "BLOCKED_FOR_SELECTION"
+}
