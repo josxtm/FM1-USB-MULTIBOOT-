@@ -27,12 +27,13 @@ jobs:
           uname -a > "$RUNNER_TEMP/results/runner.txt"
           ldd --version >> "$RUNNER_TEMP/results/runner.txt" 2>&1
           docker pull python:3.12-slim-bookworm
-          docker image inspect python:3.12-slim-bookworm --format '{{.Id}}' > "$RUNNER_TEMP/results/container-image-id.txt"
+          printf 'FROM python:3.12-slim-bookworm\nRUN apt-get update && apt-get install -y --no-install-recommends git && rm -rf /var/lib/apt/lists/*\n' | docker build -t fm1-arm64-offline-qa -
+          docker image inspect fm1-arm64-offline-qa --format '{{.Id}}' > "$RUNNER_TEMP/results/container-image-id.txt"
       - name: Instalar e inferir sin red exterior
         shell: bash
         run: |
           set -euo pipefail
-          docker run --rm --network none --user "$(id -u):$(id -g)" -e HOME=/tmp -e PYTHONDONTWRITEBYTECODE=1 -v "$GITHUB_WORKSPACE:/source:ro" -v "$RUNNER_TEMP/wheels:/wheels:ro" -v "$RUNNER_TEMP/results:/results" python:3.12-slim-bookworm sh /source/fm1-music-analizer/hybrid/rpi4/ci-arm64-offline.sh 2>&1 | tee "$RUNNER_TEMP/results/offline-log.txt"
+          docker run --rm --network none --user "$(id -u):$(id -g)" -e HOME=/tmp -e PYTHONDONTWRITEBYTECODE=1 -v "$GITHUB_WORKSPACE:/source:ro" -v "$RUNNER_TEMP/wheels:/wheels:ro" -v "$RUNNER_TEMP/results:/results" fm1-arm64-offline-qa sh /source/fm1-music-analizer/hybrid/rpi4/ci-arm64-offline.sh 2>&1 | tee "$RUNNER_TEMP/results/offline-log.txt"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
