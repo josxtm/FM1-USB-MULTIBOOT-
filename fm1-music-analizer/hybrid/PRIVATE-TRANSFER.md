@@ -260,3 +260,5 @@ SHA-256 del lote de actualización en `3eaaeac`:
 - `rpi4/update.sh`: `5c4bcdb06c1a197569e197c324a12a1d4c197dbe116e71743b8033eeabb946fe`.
 - `rpi4/rollback.sh`: `d31146741d0a9a8e47c6d27d736c9d2bae98384334f0a927e1a2e4abd9a4e4f4`.
 - `tests/test_rpi4_update.py`: `8d88349ef8441ef38daca5f17f546ca14df04c93f3bbd89721b9a51a8aed9717`.
+
+Fase 16C: `ca636cf` añade `rpi4/verify_wheelhouse.py`, modifica `install-onnx-offline.sh` y añade `tests/test_wheelhouse_verify.py`. Dependencias: Python estándar, wheelhouse local; contrato: el conjunto de ruedas debe coincidir con `SHA256SUMS` y pasar hashes antes de instalar. Pruebas: `python -m unittest discover -s fm1-music-analizer/hybrid/tests -p test_wheelhouse_verify.py -v`, 2 PASS. `pip check` FAIL por TensorFlow se conserva como estado parcial de salida 2. Limitaciones: un manifiesto no firmado no prueba autenticidad; no hay prueba física. Reversión: restaurar ambos archivos del instalador desde el snapshot anterior. No modifica el maestro.

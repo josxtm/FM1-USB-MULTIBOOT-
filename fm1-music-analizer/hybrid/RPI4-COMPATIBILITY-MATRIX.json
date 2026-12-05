@@ -51,7 +51,8 @@
       "physical": "F",
       "note": "ONNX real ejecutado con seis WAV sintéticos en CI ARM64 genérico. Instalación parcial: pip check detecta TensorFlow ausente; no se modificaron metadatos.",
       "native_arm64_ci": "PASS: instalación e importación en Ubuntu ARM64 genérico, workflow 47548986409; no Raspberry física",
-      "offline_arm64": "PASS limitado: contenedor Debian ARM64 network none, inferencia real; pip check FAIL por TensorFlow ausente, CI 47551109622. No hardware físico."
+      "offline_arm64": "PASS limitado: contenedor Debian ARM64 network none, inferencia real; pip check FAIL por TensorFlow ausente, CI 47551109622. No hardware físico.",
+      "phase16c": "Perfil ONNX parcial de laboratorio: código 2 si falta solo TensorFlow; pip check FAIL, no instalación completa ni certificación física."
     },
     "PyTorch 2.7.1 CPU": {
       "availability": "A",

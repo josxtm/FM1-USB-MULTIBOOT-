@@ -211,3 +211,7 @@ Actualización 16B: Dettato CPU pasó `pip check` y una inferencia sintética en
 Paquete v0.3.0 experimental recuperado y verificado: [artefacto 15945643822](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47551801032/artifacts/15945643822), snapshot `379de04`, SHA ZIP interior `5bd14ef17fd9af6840f0b3e1700a18ee70d923813aa61436d65a51c96a31497e`. No contiene wheelhouse ni modelos y no acredita instalación física. Ensayo posterior del backend ARM64 en workflow separado; consultar QA. Pendientes: instalación oficial Basic Pitch con `pip check` limpio, wheelhouse redistribuible, Dettato offline, Pi 4 y Android físicos, auditoría independiente y aceptación musical.
 
 Ensayo posterior al snapshot: backend Basic Pitch ONNX real en ARM64 genérico sin red exterior [47551864794](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47551864794), PASS sobre WAV sintético con HTTP loopback, autenticación y JSON/CSV/MIDI; `pip check` sigue FAIL por TensorFlow. No acredita TLS LAN, rendimiento en Pi ni precisión musical.
+
+### Fase 16C — 2026-12-05 UTC
+
+Dot sincronizado hasta `8de389e`, corte 268; sin correctores activados. Instalador ONNX informa explícitamente estado parcial y protege el inventario completo de ruedas en `ca636cf`; TensorFlow ausente sigue siendo `pip check` FAIL. Prueba ARM64 de Dettato sin red y alternancia de motores en curso; no se ha validado hardware Pi, Android o precisión musical.

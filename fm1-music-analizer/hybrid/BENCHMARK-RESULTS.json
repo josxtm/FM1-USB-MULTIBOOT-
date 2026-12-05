@@ -1061,5 +1061,15 @@
       "pip_check": "FAIL: TensorFlow ausente",
       "physical": "BLOCKED"
     }
+  },
+  "rpi4_phase16c": {
+    "utc": "2026-12-05",
+    "dot_commit": "8de389e",
+    "wheelhouse_verifier": "2 PASS en controles sintéticos",
+    "lightweight": "121 PASS, 1 SKIPPED",
+    "onnx": "pip check FAIL conocido por TensorFlow; salida 2 como perfil parcial",
+    "dettato_offline": "PENDING",
+    "physical_rpi": "BLOCKED",
+    "automatic_selection": "BLOCKED_FOR_SELECTION"
   }
 }

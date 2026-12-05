@@ -65,3 +65,5 @@ El backend Raspberry Pi de `79a00cd` es candidato técnico independiente y no ha
 ### Fase 16B — límites de transferencia
 
 La actualización reversible `3eaaeac` solo administra la copia local `hybrid` del prototipo y no es un parche para el maestro privado. Los lotes A–F y sus regresiones se mantienen independientes; la integración en el maestro requiere revisión de interfaces y pruebas privadas. La ruta Basic Pitch ONNX sin red pasó en ARM64 genérico con TensorFlow ausente declarado por `pip check`; no se presenta como instalación oficial completa. Las hipótesis rechazadas siguen desactivadas.
+
+Fase 16C: verificación de ruedas e instalador parcial `ca636cf` son herramientas independientes de Raspberry, no parches del maestro. Mantener lotes de integración A–F separados, con pruebas y rollback del integrador privado. El rechazo científico 232 sigue vigente.

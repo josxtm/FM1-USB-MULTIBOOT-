@@ -34,3 +34,7 @@ La prueba física, instalación limpia sin red, Dettato ARM64 y compatibilidad A
 ## Actualización conservadora
 
 Con conexión disponible y desde ARM64, preparar un directorio nuevo con `rpi4/prepare-offline.sh DIRECTORIO_NUEVO`. Verificar licencias y comparar hashes por un canal confiable. No usar ruedas x86-64 en la Pi. La ruta ONNX parcial no supera necesariamente `pip check`; no se presenta como Basic Pitch oficial completo. Con el servicio detenido, verificar el ZIP de aplicación, extraerlo en un directorio nuevo y ejecutar su `rpi4/update.sh DIRECTORIO_EXTRAIDO`. Registrar el nombre del respaldo mostrado. Si falla la nueva aplicación, detener el servicio y ejecutar `rpi4/rollback.sh hybrid-backup-IDENTIFICADOR`. Ambos conservan configuración y trabajos; la pérdida eléctrica durante el intercambio requiere recuperación por consola y sigue sin probarse. Resultado físico: PENDIENTE.
+
+## Fase 16C: reconocimiento del perfil parcial
+
+Antes de la instalación offline, compare el SHA del ZIP con una fuente independiente y verifique el `SHA256SUMS` obtenido por canal fiable. El instalador devuelve 2 si únicamente falta TensorFlow en la instalación ONNX parcial; lea el aviso y no lo registre como PASS de `pip check` ni como instalación oficial completa. Si devuelve 1, corrija las incompatibilidades antes de continuar. Las pruebas realizadas en contenedor ARM64 no sustituyen los resultados físicos de la tabla anterior.
