@@ -37,3 +37,8 @@ En el control semántico, eco y repetición deliberada tienen **PCM idéntico** 
 Rollback: descartar la auditoría y conservar la salida stock. No combinar estas vistas por unión ni elegir a posteriori la que más se parezca a las referencias. No equivale al 95 % ni a una medición en Pi 4.
 
 [Evidencia agregada, SHA-256 `5c1bd6f1bb506c3675711c4c95217d86724f91fbee33f4c5138365d67d2be390`](CONTEXTUAL-CANDIDATE-AUDIT-EVIDENCE-265.json). Plan `57661e7762880bf604171d8327c3f9e1374adef591df6bad3cb38906f37132f2`, controlador `5599a05cd6ea8d32405698590c47c674ef60cc011342a9df54918fcb8c7f4f96`. Basic Pitch 0.4.0 Apache-2.0 y ONNX Runtime 1.20.1, Dettato 2.0.1 Apache-2.0 con pesos locales, Torch 2.7.1+cpu, NumPy 2.2.6. CPU x86-64: ≈815 s para todos los lotes repetidos y 1.397 MiB RSS, no ARM64 físico. Codex, maestro, hardware y PRACTICE intactos. `confidence:null/BLOCKED_FOR_SELECTION`.
+
+
+### Censo retrospectivo de exposición, sin reejecutar Dettato
+
+Se sellaron las listas stock BP completas antes de abrir las referencias. En ambos brazos con bajo: **9 → 9 → 5 → 5 → 0** coincidencias al pasar por salida BP, filtro de altura, ventana temporal, soporte/duración y tope cronológico de tres. Así, la ventana dejó cinco objetivos elegibles por brazo, pero el tope descartó los cinco. Eliminar este sesgo en un ensayo futuro requiere un censo completo o muestreo predefinido **sin etiquetas**, no escoger de forma retrospectiva los cinco aciertos. La abstención del control sin bajo no valida sensibilidad. [Evidencia del censo](CONTEXTUAL-CANDIDATE-AUDIT-EXPOSURE-265.json), SHA-256 `a97c0a2c0d4c374c28b0d8bafd4a887e2355fdd4c574418d61eeda82693b8f89`.
