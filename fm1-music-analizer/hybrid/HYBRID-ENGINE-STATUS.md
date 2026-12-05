@@ -163,3 +163,5 @@ PASS: schema, all CSV columns, report/abstention counts and MIDI messages/Pretty
 2026-12-05 UTC — Actualización de puertas: manifiesto Dot 208 de Neon PASS con datos locales y controles negativos; relación PCM exacta no declarada por la API sin segundo manifiesto histórico. Jersey y demás realizaciones siguen SKIPPED por falta de entradas locales. Once vectores y nueve controles ONNX PASS diagnósticos; huella del script ONNX 206 abierta; testigos reales, edición Jersey y reserva independiente BLOCKED. Fase 14 no certificada ni cerrada musicalmente.
 
 2026-12-05 UTC — SHA del controlador 206 resuelto: el hash publicado incluye un LF adicional al final del bloque extraído. Código equivalente; no implica que la seguridad numérica esté corregida ni validada sobre música.
+
+2026-12-05 UTC — E2E-SYNTHETIC: seis pruebas de flujo real ONNX y ZIP estructuralmente válidas, sin certificación musical; cuatro reataques sintéticos generaron solo un evento. Ver QA-REPORT y E2E-SYNTHETIC-QA-2026-12-05.json. Ninguna regla de recuperación se activó.
