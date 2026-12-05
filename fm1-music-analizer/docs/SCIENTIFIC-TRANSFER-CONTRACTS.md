@@ -574,3 +574,11 @@ QA reproducible: partir del mismo patrón y comparar submezclas nativas sin camb
 ### Fase 15 · cortes 213–216
 
 [Índice](PHASE15-SCIENCE-TRANSFER-INDEX.md). Contrato QA 213: fijar PCM, reloj, los cuatro soportes físicos, modelos y tolerancias; distinguir ataque raw, soporte de nota y filtro de duración. El modelo alternativo permite comparar ataques, no valida finales. 214 proporciona receta pública de reproducción por PCM, sin material privado. 216: una máscara NMF con priors de altura no es un testigo independiente de origen ni de final; preservar el original y abstenerse del candidato. `confidence:null/BLOCKED_FOR_SELECTION`.
+
+### Contrato QA 217–219: vínculo atómico y testigos de separación
+
+**217 — PASS técnico:** el verificador recibe contexto y digest de `FM1-ATOMIC-WITNESS/1`; cotejar lista externa por realización, revisión, digest del baseline, identidad, linaje, operaciones, intervalos y evidencia. Entrada: baseline y propuesta, sin referencia. Salida: diagnóstico o abstención, nunca aplicación; recomputar digest no concede autorización. [Entrada sintética y reproducibilidad](CODEX-ATOMIC-BINDING-217.md).
+
+**218 — FAIL avance de testigo alternativo:** cuatro motores / etapas Det sobre el [mismo WAV y referencias congeladas](MIXED-REATTACK-NEURAL-COMPLEMENT-218.md). Asignación uno a uno por altura e inicio ±50 ms y fin máx(50 ms, 20 % del intervalo); eco sin final único no se puntúa completo en ningún motor. No rescatar una nota por coincidencia de motores ni inferir Note Off de estos bordes.
+
+**219 — FAIL avance acústico:** se exige ≥3 dB de mejora mediana por positivo, ≤0,003 FS de RMS en cada ventana previa de bajo seco solo para la prueba. SCNet base falla los huecos aun mejorando error de ataque. [Contrato reproducible, licencia, hashes y coste](SCNET-BASE-LOCAL-BASS-219.md). Los secos son referencias de QA, no entradas de inferencia. Abstenerse de usar un stem que no haya mostrado ganancia independiente y control de atribución. No se promovió un algoritmo, rollback: conservar salida stock.
