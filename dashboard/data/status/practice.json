@@ -4,36 +4,37 @@
   "project": "MWAVE-FM1",
   "module": "FM1 PRACTICE",
   "status": "in_progress",
-  "stage": "Fase 5 · RC39-F5-pre2 · integración y revisión local",
-  "updated_at": "2026-12-05T23:53:43.698Z",
-  "last_order_summary": "Revisar las 66 discrepancias del índice y mantener trazabilidad de variantes sin certificar referencias pendientes.",
-  "summary": "RC39-F5-pre2: 66 decisiones locales (44 adiciones, 8 contrastes primarios, 14 pistas equivalentes no verificadas). 68 tutoriales y 333 pasos preservados, enlace de Groove OS 2.0 corregido. Prueba Chromium offline PASS.",
+  "stage": "Fase 5 cerrada localmente · RC39-F5-pre2 · fase 6 habilitada",
+  "updated_at": "2026-12-05T23:59:31.936Z",
+  "last_order_summary": "Cerrar fase 5: revalidar maestro e índice, conservar 66 decisiones, registrar manifiesto por PR y copia privada.",
+  "summary": "Integración local de fase 5 completada: RC39-F5-pre2, índice 2.1.168-r1, 68 tutoriales y 333 pasos; 66 decisiones cotejadas. Manifiesto publicado en PR #129, pendiente de fusión. Copia privada guardada.",
   "evidence": [
     "RC39-F5-pre2 SHA-256 c74322b64cea15646e70d7e611928b583084b3a42e57d64c1d6cb3ff59251960",
-    "CI 47499575879 SUCCESS; índice v2.1.168-r1; commit cba4bc0bae61ef85f168d99f8c979398e63764a6",
-    "66 decisiones trazables; índice y variantes originales idénticos, 72 páginas ajenas intactas",
-    "Navegación, búsqueda, matriz y apertura de decisión en Chromium offline PASS; 0 errores JS, 0 HTTP"
+    "Índice, cobertura y 66 variantes cotejados con artefacto 15924028138; 73 páginas, 72 ajenas intactas, 63 archivos y 47 recursos",
+    "CI de fuente 47499575879 SUCCESS; pruebas estáticas revalidadas; Chromium offline PASS en informe previo",
+    "PR #129, head 3fad3641ff665af08ed9767378a56c8c44739eb3; diff de un Markdown, 36 adiciones, 0 eliminaciones"
   ],
   "blockers": [
-    "El cierre local no cierra los hallazgos de CHOA ni cambia el índice público REVIEW_REQUIRED. 14 pistas aún sin manual verificado.",
-    "Versiones históricas no recertificadas para ramas actuales; file:// y pruebas físicas no acreditados."
+    "PR documental #129 abierta: sin ejecución de CI del head observada; sincronizador excluye la ruta por filtro; estado combinado pending. No se fuerza fusión.",
+    "Revisión central REVIEW_REQUIRED y 14 pistas no verificadas, separadas de integración local.",
+    "file://, pruebas Android/iPad y físicas no acreditadas."
   ],
-  "next_step": "Registrar manifiesto sanitizado por PR documental y conservar revisión de fuentes como mantenimiento independiente; no avanzar a fase 6 hasta concluir el registro de fase 5.",
+  "next_step": "Revalidar fase 6 sobre RC39-F5-pre2 sin duplicar registros. Comprobar PR documental cuando cambie su estado.",
   "links": [
     {
-      "label": "CI sincronizador",
-      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47499575879"
+      "label": "Manifiesto fase 5",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/129"
     },
     {
-      "label": "Manual Groove OS 2.0",
-      "url": "https://www.groove-os.com/manual/2.0"
+      "label": "CI del índice",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47499575879"
     }
   ],
   "progress": {
     "overall_percent": null,
     "quality": "unknown",
     "as_of": null,
-    "basis": "Fase 4 cerrada; integración y revisión local de fase 5 comprobadas; registro documental pendiente. Sin medición global.",
+    "basis": "Fases 4 y 5 cerradas en su alcance local; registro documental publicado por PR, fusión pendiente. No hay medición global validada.",
     "phases": [
       {
         "id": "4",
@@ -47,10 +48,19 @@
       {
         "id": "5",
         "name": "Integración de conocimiento",
-        "status": "in_progress",
+        "status": "complete",
+        "percent": 100,
+        "evidence": [
+          "Índice fijado integrado, 66 decisiones verificadas, manifiesto PR #129 y copia privada"
+        ]
+      },
+      {
+        "id": "6",
+        "name": "Revalidación y consolidación",
+        "status": "not_started",
         "percent": null,
         "evidence": [
-          "66/66 discrepancias con decisión local; RC39-F5-pre2 validado; registro documental pendiente"
+          "Habilitada tras cierre local de fase 5"
         ]
       }
     ]
