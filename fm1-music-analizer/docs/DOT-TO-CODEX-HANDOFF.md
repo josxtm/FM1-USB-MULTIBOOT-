@@ -853,3 +853,8 @@ Con H0 solo, Basic Pitch acierta 116 completas; añadiendo H1 o H2, cero, inclus
 ## 116. IMMELMANN-SHORT-PITCH-ADMISSION-194 / BP-NO-PRIMARY-196
 
 [Informe y manifiesto](IMMELMANN-SHORT-193-196.md). Una nota de 120 ms con altura corroborada en mezcla y salida directa no alcanza la puerta de inicio ni el umbral de frames; no se presenta al filtro de duración. En control separado de silencio exacto, 7.480 valores no finitos en onsets inferidos y cero emisiones válidas. QA reproducible, no corrector ni métrica de canción.
+
+
+## 117. IMMELMANN-SHORT-DETTATO-STAGES-197 / BP-SILENCE-BATCH-CAUSE-200
+
+[Informe y manifiesto](IMMELMANN-CROSSENGINE-197-200.md). Dettato detecta el objetivo aislado con una segunda altura no corroborada, pero ambos motores omiten el objetivo en mezcla; RAW de Dettato ya vacío. Paridad de observador/stock 4/4. En Basic Pitch, 28 variantes de colocación no rescatan; además, lote 1/2/3 cambia la matriz cruda con ventanas cero idénticas. Registrar forma del lote para reproducibilidad, no elegir variantes por rendimiento. Sin corrector ni unión.
