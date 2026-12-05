@@ -1970,3 +1970,7 @@ Cotejo independiente sin tocar el maestro ni la rama de Codex. FMP2/FVS1: 448.00
 ### Fase 14: recuperación RAW condicional y fallos de observabilidad (173–175)
 
 [173–175](DETTATO-TWO-SIDED-CARRIER-173-175.md): +3 completas/−0 y sin FP nuevos en Jersey XPS. Falta reserva positiva; la continuidad débil y los ecos refutan el uso automático. Una variante de fase reduce falsos rescates por continuidad, pero no distingue ecos ni todas las fuentes homófonas. Conservar regla desactivada, sin cambios de duraciones, puntuación ni stock.
+
+### Fase 14: breves dependientes del contexto posterior (176–178)
+
+[176–178](BASSHOUSE-SHORT-CAUSAL-176-178.md): entrada Bass House reproducible; Freedom bloqueado por réplica PCM. Los tres rechazos medidos de BP duran 10/4/1 tramas antes de máscara. Al retirar notas posteriores, dos pasan el mínimo, pero los finales sobrepasan el testigo corto. El trasplante acotado de celdas prueba suficiencia causal en un caso de laboratorio, no recuperación disponible. No cambiar mínimo ni activar consenso.
