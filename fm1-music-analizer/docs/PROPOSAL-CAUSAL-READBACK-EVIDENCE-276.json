@@ -1,0 +1,93 @@
+{
+  "banks": {
+    "19046": {
+      "baseline_has_reference_match": 6,
+      "candidate_cohort": {
+        "own+cross+": 4,
+        "own+cross-": 2,
+        "own-cross+": 1
+      },
+      "elapsed_total": 3.184716129999998,
+      "locked_ref_sha": "eccb5e0fa18b4cd115d2c4c621ba71315bf41cea203d2b367f5a26d79d75462f",
+      "matched_candidates_cross_affected": 4,
+      "min_max_notes": [
+        6,
+        8
+      ],
+      "outside_causal_support_affected": 5,
+      "pair_results": {
+        "absent_cross": 1,
+        "absent_own": 6,
+        "changed_cross": 5,
+        "preserved_cross": 128
+      },
+      "removals": 20,
+      "replays_sha": [
+        "ecb506e32d54392992d8ce0a19e7f41cbd489206c4953ab829938b2bb6266b95",
+        "a07440896cb2c1269d2e16e1c519b873fc83a2ae455e891417f4731d2eac6bcb",
+        "4c31193ec66f83cc971b14d97796239c32c5fa65f8b96e6035a8b0ed1cc1a3ec",
+        "0101722a62eeec252673bb793b9fad14a5bdd81cefea5fc7237be80b066b5d45",
+        "e63322f8406a8f50fa2513358c16854ba112b8bfa2b78b3782f2bff22f23b862",
+        "3f8660be5c5c3f0bd5fdf5f925ed63b45123768f42b3c3b44cce24db037aada0",
+        "3d5fe589c8261489d3b1f24257e9751721e9f56643325de172f1d5f7b98cc278",
+        "c38c2d9b768cd93bd27a73cc98f2ef123f46feacad7b25bce7fca2806779fed7",
+        "fdb482867fcb150d31973ecc0cac4b0675e50c30bf755b703c13018763a3b704",
+        "dc49e1e042c472b254e2b2f10a97189eb93c54cc8dd274523e7b8740a87799d5",
+        "1e3aa9c6f6968f34d74ab4d99e2f0b703b7df196bc9788c0c41a09cea5a60391",
+        "cddae4c0b7684886ca2b0c187e8faab7d176b566719fadaf20dc9bf9a68e7f6c",
+        "2e6764ac5764f97f39cb8eea85500cf378f7d5cb697bc5e5c885e66f8d58b176",
+        "04fd098eac3b972c8a546681b45135a2669ff2cc5d44b1dc1029b3952493df74",
+        "f80d250b224ea8f46c0bb6b258de07a39366ad4dd9371d732ddabbd375157e11",
+        "f70f1afd2e74a9fb8762d9477d32f908b5c8f0be2bb54d211677989493972ba4",
+        "34ff7e383e3da45e182b8ce634147c42f240d3a85e9fdb0f2fc8267fcdf2838a",
+        "d34d7d200004916853041fddd7c8affffd9e403c8cd8787ea86418ddfc4329f4",
+        "6d72cb7c95cf8e2083c6a96ba4dc91dea8d97850c65af8fc1033b8a01541ec9e",
+        "c82037f9900d98a06e2c9abb186b705b974fc8b891caeb0ce9a886edcdf9ab14"
+      ],
+      "rss_kib": 331268,
+      "scope": "acoustic_pitch_onset_ownership",
+      "stock_count": 7,
+      "unpaired_new": 9
+    },
+    "24026": {
+      "baseline_has_reference_match": 0,
+      "candidate_cohort": {
+        "own-cross+": 1
+      },
+      "elapsed_total": 0.6067778180000118,
+      "locked_ref_sha": "bf60d2faf053c91efaa4830bf3ca6cf33d649849cca11f0c34e0a93a2343096a",
+      "matched_candidates_cross_affected": 0,
+      "min_max_notes": [
+        0,
+        2
+      ],
+      "outside_causal_support_affected": 1,
+      "pair_results": {
+        "absent_cross": 1,
+        "preserved_cross": 5
+      },
+      "removals": 6,
+      "replays_sha": [
+        "e09032cdb021f8ff29684d1a47b5cc69c35f7bac535b5017105d579488c25e94",
+        "55ea8c76b14902b77a34a9656ff3c420d8062f085e9a6c75a68b4efe2e9bb159",
+        "94f7b9ca4b683e97d7748d71a336ef032bc6cc41a0b9849db95fb2f180c921a3",
+        "0422fcdde14d03fd6b6baf56adb27ee88d9e9589983ec9798b3de2c9a2f90616",
+        "18fe0356de9bd7f941b0d2a0afa70bdd668f80e31228d9739b4aa18472312b38",
+        "a641715df10c0f35f30ef80939721bdcd569fc85ca4255b552e77a83a9cfc414"
+      ],
+      "rss_kib": 352920,
+      "scope": "time_only_no_ownership",
+      "stock_count": 1,
+      "unpaired_new": 2
+    }
+  },
+  "bp_counterfactual_runner_sha": "0611c41eaa47913a68edc5167ec22a6782eefc11614d349eb24915edc773b2a9",
+  "confidence": null,
+  "id": "PROPOSAL-CAUSAL-READBACK-276",
+  "plan_sha": "de3a569c54cdc0677275d58e32dc4bab23d5acd46eec5b46cc0fd8473d9246b2",
+  "protocol": "Counterfactual is only a witness of dependence, not inference evidence or pseudo-label of truth.",
+  "score_sha": "479882d6e7f6955926c67b571915696d3dc7f6522e067532ffba06bfcf3c0f4b",
+  "scoring_seconds": 0.0031660200000089844,
+  "selection": "BLOCKED_FOR_SELECTION",
+  "status": "DIAGNOSTIC"
+}

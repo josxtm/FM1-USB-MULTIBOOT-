@@ -1,0 +1,290 @@
+{
+  "aggregate": {
+    "onset": {
+      "bp": {
+        "f1": 0.4451510333863275,
+        "fn": 72,
+        "fp": 277,
+        "precision": 0.33573141486810554,
+        "recall": 0.660377358490566,
+        "tp": 140
+      },
+      "lost_pyin": 76,
+      "new_pyin": 9,
+      "pyin": {
+        "f1": 0.3295711060948081,
+        "fn": 139,
+        "fp": 158,
+        "precision": 0.31601731601731603,
+        "recall": 0.3443396226415094,
+        "tp": 73
+      }
+    },
+    "published_offset": {
+      "bp": {
+        "f1": 0.2480127186009539,
+        "fn": 134,
+        "fp": 339,
+        "precision": 0.18705035971223022,
+        "recall": 0.36792452830188677,
+        "tp": 78
+      },
+      "lost_pyin": 39,
+      "new_pyin": 14,
+      "pyin": {
+        "f1": 0.23927765237020315,
+        "fn": 159,
+        "fp": 178,
+        "precision": 0.22943722943722944,
+        "recall": 0.25,
+        "tp": 53
+      }
+    }
+  },
+  "archive_md5": "c85540c664e8b13badd86880bacf11fa",
+  "archive_sha": "fdc36effc0377aa065d6cb378bebd54a817e51f4d65c3531c54a1e8848400fcb",
+  "confidence": null,
+  "id": "PYIN-IDMT-TRANSFER-273",
+  "infer_sha": "f6794c9b12c4998f82889db0bcc50290b8d62c561b3a74db31c02f3960dd2149",
+  "per_file": {
+    "001": {
+      "frames": 736279,
+      "metrics": {
+        "onset": {
+          "bp": {
+            "f1": 0.5942028985507246,
+            "fn": 3,
+            "fp": 53,
+            "precision": 0.43617021276595747,
+            "recall": 0.9318181818181818,
+            "tp": 41
+          },
+          "lost_pyin": 1,
+          "new_pyin": 1,
+          "pyin": {
+            "f1": 0.8541666666666666,
+            "fn": 3,
+            "fp": 11,
+            "precision": 0.7884615384615384,
+            "recall": 0.9318181818181818,
+            "tp": 41
+          }
+        },
+        "published_offset": {
+          "bp": {
+            "f1": 0.4782608695652174,
+            "fn": 11,
+            "fp": 61,
+            "precision": 0.35106382978723405,
+            "recall": 0.75,
+            "tp": 33
+          },
+          "lost_pyin": 3,
+          "new_pyin": 5,
+          "pyin": {
+            "f1": 0.7291666666666666,
+            "fn": 9,
+            "fp": 17,
+            "precision": 0.6730769230769231,
+            "recall": 0.7954545454545454,
+            "tp": 35
+          }
+        }
+      },
+      "n": 44,
+      "pitch_range": [
+        31,
+        46
+      ],
+      "ref_sha": "d9f2546591d373b049c7d60c59dfcd3e82ebb1805d0709d31f541bf462b18dd0",
+      "rss_kib": 350372,
+      "sample_rate": 44100,
+      "sealed_sha": "ccb0d31dea2428c9a93601f915a5283dda18f66a10a2d11ab792b18eae5f3dc3",
+      "seconds": {
+        "bp": 0.33538240300003963,
+        "pyin": 2.274671423999962
+      },
+      "wav_sha": "4185085fb9ee7b8db1ee6e401e9d575b9acc97b67a39e330a06f30f79c1324c4"
+    },
+    "007": {
+      "frames": 891285,
+      "metrics": {
+        "onset": {
+          "bp": {
+            "f1": 0.325,
+            "fn": 30,
+            "fp": 78,
+            "precision": 0.25,
+            "recall": 0.4642857142857143,
+            "tp": 26
+          },
+          "lost_pyin": 19,
+          "new_pyin": 3,
+          "pyin": {
+            "f1": 0.16666666666666666,
+            "fn": 46,
+            "fp": 54,
+            "precision": 0.15625,
+            "recall": 0.17857142857142858,
+            "tp": 10
+          }
+        },
+        "published_offset": {
+          "bp": {
+            "f1": 0.15,
+            "fn": 44,
+            "fp": 92,
+            "precision": 0.11538461538461539,
+            "recall": 0.21428571428571427,
+            "tp": 12
+          },
+          "lost_pyin": 7,
+          "new_pyin": 3,
+          "pyin": {
+            "f1": 0.13333333333333333,
+            "fn": 48,
+            "fp": 56,
+            "precision": 0.125,
+            "recall": 0.14285714285714285,
+            "tp": 8
+          }
+        }
+      },
+      "n": 56,
+      "pitch_range": [
+        29,
+        48
+      ],
+      "ref_sha": "7d6599ba64c9b35f4f59d80601debaab84cdcaa7a3f3a247ae064a64d6360540",
+      "rss_kib": 443088,
+      "sample_rate": 44100,
+      "sealed_sha": "e384be6dbd0bff50159b3244ed10f36b698efa0b7c2dc7893d46cc9c64c69836",
+      "seconds": {
+        "bp": 0.37448332399981155,
+        "pyin": 1.7219183040001553
+      },
+      "wav_sha": "9d2828b56c03ed09a930fa8ec09b5d492980be4d56b3b49379ef1d8867f0d18f"
+    },
+    "013": {
+      "frames": 762812,
+      "metrics": {
+        "onset": {
+          "bp": {
+            "f1": 0.2875816993464052,
+            "fn": 34,
+            "fp": 75,
+            "precision": 0.2268041237113402,
+            "recall": 0.39285714285714285,
+            "tp": 22
+          },
+          "lost_pyin": 17,
+          "new_pyin": 5,
+          "pyin": {
+            "f1": 0.17699115044247787,
+            "fn": 46,
+            "fp": 47,
+            "precision": 0.17543859649122806,
+            "recall": 0.17857142857142858,
+            "tp": 10
+          }
+        },
+        "published_offset": {
+          "bp": {
+            "f1": 0.1830065359477124,
+            "fn": 42,
+            "fp": 83,
+            "precision": 0.14432989690721648,
+            "recall": 0.25,
+            "tp": 14
+          },
+          "lost_pyin": 11,
+          "new_pyin": 4,
+          "pyin": {
+            "f1": 0.12389380530973451,
+            "fn": 49,
+            "fp": 50,
+            "precision": 0.12280701754385964,
+            "recall": 0.125,
+            "tp": 7
+          }
+        }
+      },
+      "n": 56,
+      "pitch_range": [
+        29,
+        45
+      ],
+      "ref_sha": "a1f82304795fcedb81f5e4e9ccf0b964de8d0f83e697a3a23e894be2acf2be56",
+      "rss_kib": 469868,
+      "sample_rate": 44100,
+      "sealed_sha": "d4b2c2102eaa18cebc077964d3ecf319aff5f372f6a866f22b5653b014b9fc6a",
+      "seconds": {
+        "bp": 0.27388436499995805,
+        "pyin": 1.4513388150000992
+      },
+      "wav_sha": "514fa2b5fa3de65b949c01364c082cda4fb6dfa219ffb44c57ea368cc9ded648"
+    },
+    "017": {
+      "frames": 1179968,
+      "metrics": {
+        "onset": {
+          "bp": {
+            "f1": 0.5730337078651685,
+            "fn": 5,
+            "fp": 71,
+            "precision": 0.4180327868852459,
+            "recall": 0.9107142857142857,
+            "tp": 51
+          },
+          "lost_pyin": 39,
+          "new_pyin": 0,
+          "pyin": {
+            "f1": 0.21052631578947367,
+            "fn": 44,
+            "fp": 46,
+            "precision": 0.20689655172413793,
+            "recall": 0.21428571428571427,
+            "tp": 12
+          }
+        },
+        "published_offset": {
+          "bp": {
+            "f1": 0.21348314606741572,
+            "fn": 37,
+            "fp": 103,
+            "precision": 0.1557377049180328,
+            "recall": 0.3392857142857143,
+            "tp": 19
+          },
+          "lost_pyin": 18,
+          "new_pyin": 2,
+          "pyin": {
+            "f1": 0.05263157894736842,
+            "fn": 53,
+            "fp": 55,
+            "precision": 0.05172413793103448,
+            "recall": 0.05357142857142857,
+            "tp": 3
+          }
+        }
+      },
+      "n": 56,
+      "pitch_range": [
+        36,
+        67
+      ],
+      "ref_sha": "64abbfe23b1ea2d0967068f7f5b2d82d2d5382d1d4fb8cc6405f1a4cdc7ef369",
+      "rss_kib": 552644,
+      "sample_rate": 44100,
+      "sealed_sha": "66c78a2334751135d02a90f3a8c902ec534f39c630bb6124c92b4c8ac7ee10ab",
+      "seconds": {
+        "bp": 0.37638358200001676,
+        "pyin": 2.1586130430000594
+      },
+      "wav_sha": "18d2f4d9153282c7a6c5aebf8ae9dcf3b147f87320a0a61c59ebdce183573114"
+    }
+  },
+  "plan_sha": "0a74690a73a12b202b90ab5b733d45a17072ffcfe29994e3fde6bb4da29e92f9",
+  "score_sha": "5e582b068eacb56ce4718d6b4ffb0530ebcd35e58bfc5e455dcb0b7dfb5ce4fb",
+  "status": "BLOCKED_FOR_SELECTION"
+}

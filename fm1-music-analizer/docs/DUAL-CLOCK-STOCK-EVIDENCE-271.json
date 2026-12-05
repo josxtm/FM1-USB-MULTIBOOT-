@@ -1,0 +1,327 @@
+{
+  "confidence": null,
+  "id": "DUAL-CLOCK-STOCK-271",
+  "manifest_268_sha": "f7490cd072d9550d4b38e2aa5cc3b030b393264fe5a7b2868c7448822c14dc1e",
+  "plan_sha": "4ff5a2ac70494ca2c2dd2681274b3dd61eaaf53908739edc4906e2facf09b959",
+  "records": {
+    "19046": {
+      "identity": "fundamental single sub-bass oscillator",
+      "per_engine": {
+        "bp": {
+          "RAW": null,
+          "grouped_or_stock": {
+            "acoustic_operational": {
+              "complete": {
+                "f1": 0.0,
+                "fn": 20,
+                "fp": 7,
+                "precision": 0.0,
+                "recall": 0.0,
+                "tp": 0
+              },
+              "correct_end_on_onset_pairs": 0,
+              "signed_end_error_ms_same_onset_pairs": [
+                -129.6630385487525,
+                -96.45170068027298,
+                133.88843537414985
+              ]
+            },
+            "all_emissions_compared": 7,
+            "command": {
+              "complete": {
+                "f1": 0.37037037037037035,
+                "fn": 15,
+                "fp": 2,
+                "precision": 0.7142857142857143,
+                "recall": 0.25,
+                "tp": 5
+              },
+              "correct_end_on_onset_pairs": 5,
+              "signed_end_error_ms_same_onset_pairs": [
+                -10.621088435374126,
+                23.328628117913475,
+                254.80680272108813
+              ]
+            },
+            "onset": {
+              "f1": 0.4444444444444444,
+              "fn": 14,
+              "fp": 1,
+              "precision": 0.8571428571428571,
+              "recall": 0.3,
+              "tp": 6
+            },
+            "onset_error_ms": [
+              24.75011337868338,
+              39.3349206349205,
+              45.067573696144336
+            ],
+            "out_of_wav": 0
+          },
+          "percussion_count": null,
+          "rss_kib": 236424,
+          "seconds_inference": 0.3998096870000154,
+          "source_SHA": "bf2a90f9bc1b7128a50bbad449c7a8da3f500cfd6a0abb86402c12c88890c4a5"
+        },
+        "dettato": {
+          "RAW": {
+            "acoustic_operational": {
+              "complete": {
+                "f1": 0.0,
+                "fn": 20,
+                "fp": 36,
+                "precision": 0.0,
+                "recall": 0.0,
+                "tp": 0
+              },
+              "correct_end_on_onset_pairs": 0,
+              "signed_end_error_ms_same_onset_pairs": [
+                -297.70910943774356,
+                -129.6133967065085,
+                -116.91881605042909
+              ]
+            },
+            "all_emissions_compared": 36,
+            "command": {
+              "complete": {
+                "f1": 0.5357142857142857,
+                "fn": 5,
+                "fp": 21,
+                "precision": 0.4166666666666667,
+                "recall": 0.75,
+                "tp": 15
+              },
+              "correct_end_on_onset_pairs": 15,
+              "signed_end_error_ms_same_onset_pairs": [
+                -176.79074209080525,
+                -9.621900107868786,
+                2.8331680765552036
+              ]
+            },
+            "onset": {
+              "f1": 0.5714285714285714,
+              "fn": 4,
+              "fp": 20,
+              "precision": 0.4444444444444444,
+              "recall": 0.8,
+              "tp": 16
+            },
+            "onset_error_ms": [
+              -7.529431540237219,
+              -1.2009114735795912,
+              2.190612870287545
+            ],
+            "out_of_wav": 0
+          },
+          "grouped_or_stock": {
+            "acoustic_operational": {
+              "complete": {
+                "f1": 0.0,
+                "fn": 20,
+                "fp": 5,
+                "precision": 0.0,
+                "recall": 0.0,
+                "tp": 0
+              },
+              "correct_end_on_onset_pairs": 0,
+              "signed_end_error_ms_same_onset_pairs": null
+            },
+            "all_emissions_compared": 5,
+            "command": {
+              "complete": {
+                "f1": 0.0,
+                "fn": 20,
+                "fp": 5,
+                "precision": 0.0,
+                "recall": 0.0,
+                "tp": 0
+              },
+              "correct_end_on_onset_pairs": 0,
+              "signed_end_error_ms_same_onset_pairs": null
+            },
+            "onset": {
+              "f1": 0.0,
+              "fn": 20,
+              "fp": 5,
+              "precision": 0.0,
+              "recall": 0.0,
+              "tp": 0
+            },
+            "onset_error_ms": null,
+            "out_of_wav": 0
+          },
+          "percussion_count": 20,
+          "rss_kib": 1613256,
+          "seconds_inference": 56.80388886000003,
+          "source_SHA": "3d5fad312d81baf3392b65a1944d1f2edd1e30ed3f7da89babee1db3cf78b975"
+        }
+      },
+      "reference_count": 20
+    },
+    "24026": {
+      "identity": "time anchor only; oscillator octaves not musical identities",
+      "per_engine": {
+        "bp": {
+          "RAW": null,
+          "grouped_or_stock": {
+            "acoustic_operational": {
+              "correct_end_on_onset_pairs": 0,
+              "signed_end_error_ms_same_onset_pairs": null,
+              "time_only_pairs": {
+                "f1": 0.0,
+                "fn": 6,
+                "fp": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "tp": 0
+              }
+            },
+            "all_emissions_compared": 1,
+            "command": {
+              "correct_end_on_onset_pairs": 0,
+              "signed_end_error_ms_same_onset_pairs": null,
+              "time_only_pairs": {
+                "f1": 0.0,
+                "fn": 6,
+                "fp": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "tp": 0
+              }
+            },
+            "onset": {
+              "f1": 0.0,
+              "fn": 6,
+              "fp": 1,
+              "fp_note_or_instrument": null,
+              "interpretation": "time-anchor matches only; surplus emissions may be physically co-timed harmonics or oscillators",
+              "precision": 0.0,
+              "recall": 0.0,
+              "tp": 0
+            },
+            "onset_error_ms": null,
+            "out_of_wav": 0
+          },
+          "percussion_count": null,
+          "rss_kib": 270856,
+          "seconds_inference": 0.15143140300006053,
+          "source_SHA": "1f80993536aa2f0c20efbd7c9ad670bdba798efe085cb4b8430c84439db5a151"
+        },
+        "dettato": {
+          "RAW": {
+            "acoustic_operational": {
+              "correct_end_on_onset_pairs": 0,
+              "signed_end_error_ms_same_onset_pairs": [
+                476.57596371882073,
+                500.82667377259986,
+                1507.233560090703
+              ],
+              "time_only_pairs": {
+                "f1": 0.0,
+                "fn": 6,
+                "fp": 6,
+                "precision": 0.0,
+                "recall": 0.0,
+                "tp": 0
+              }
+            },
+            "all_emissions_compared": 6,
+            "command": {
+              "correct_end_on_onset_pairs": 0,
+              "signed_end_error_ms_same_onset_pairs": [
+                353.5443037974684,
+                377.71134325220623,
+                1383.9240506329124
+              ],
+              "time_only_pairs": {
+                "f1": 0.0,
+                "fn": 6,
+                "fp": 6,
+                "precision": 0.0,
+                "recall": 0.0,
+                "tp": 0
+              }
+            },
+            "onset": {
+              "f1": 1.0,
+              "fn": 0,
+              "fp": 0,
+              "fp_note_or_instrument": null,
+              "interpretation": "time-anchor matches only; surplus emissions may be physically co-timed harmonics or oscillators",
+              "precision": 1.0,
+              "recall": 1.0,
+              "tp": 6
+            },
+            "onset_error_ms": [
+              -2.5569029196317317,
+              -1.179481805249516,
+              -0.2637876228952507
+            ],
+            "out_of_wav": 0
+          },
+          "grouped_or_stock": {
+            "acoustic_operational": {
+              "correct_end_on_onset_pairs": 0,
+              "signed_end_error_ms_same_onset_pairs": [
+                471.57592557184813,
+                496.5897255635854,
+                1073.8153779209333
+              ],
+              "time_only_pairs": {
+                "f1": 0.0,
+                "fn": 6,
+                "fp": 6,
+                "precision": 0.0,
+                "recall": 0.0,
+                "tp": 0
+              }
+            },
+            "all_emissions_compared": 6,
+            "command": {
+              "correct_end_on_onset_pairs": 0,
+              "signed_end_error_ms_same_onset_pairs": [
+                348.5442656504958,
+                373.341928554487,
+                950.498692597015
+              ],
+              "time_only_pairs": {
+                "f1": 0.0,
+                "fn": 6,
+                "fp": 6,
+                "precision": 0.0,
+                "recall": 0.0,
+                "tp": 0
+              }
+            },
+            "onset": {
+              "f1": 1.0,
+              "fn": 0,
+              "fp": 0,
+              "fp_note_or_instrument": null,
+              "interpretation": "time-anchor matches only; surplus emissions may be physically co-timed harmonics or oscillators",
+              "precision": 1.0,
+              "recall": 1.0,
+              "tp": 6
+            },
+            "onset_error_ms": [
+              -6.698412862764513,
+              -1.150544495269079,
+              -0.3131885485316843
+            ],
+            "out_of_wav": 0
+          },
+          "percussion_count": 6,
+          "rss_kib": 1710184,
+          "seconds_inference": 46.018855717000065,
+          "source_SHA": "b2522f922617527c6a18d7b67564ad9c6839414da9d64d23f3d8faa0e632ed28"
+        }
+      },
+      "reference_count": 6
+    }
+  },
+  "runner_sha": "4cdc12e72b857593cf2c7e3761d55d8935c468603fe4a1254df81d407b013f56",
+  "score_seconds": 0.005188256999986152,
+  "scorer_sha": "e80b9aaf83485e6bf08e330b085eea311cdc7529552816854c67a1f1e6c813bc",
+  "selection": "BLOCKED_FOR_SELECTION",
+  "status": "PASS_DIAGNOSTIC_ONLY"
+}

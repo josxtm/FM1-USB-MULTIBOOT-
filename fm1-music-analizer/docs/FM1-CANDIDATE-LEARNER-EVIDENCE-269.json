@@ -1,0 +1,641 @@
+{
+  "confidence": null,
+  "data": {
+    "development": {
+      "echo": 32,
+      "harmonic": 32,
+      "held": 32,
+      "kick": 32,
+      "new": 32
+    },
+    "reserve": {
+      "ambiguous_echo": 16,
+      "ambiguous_replay": 16,
+      "echo": 32,
+      "harmonic": 32,
+      "held": 32,
+      "kick": 32,
+      "new": 32
+    },
+    "train": {
+      "echo": 64,
+      "harmonic": 64,
+      "held": 64,
+      "kick": 64,
+      "new": 64
+    },
+    "validation": {
+      "echo": 32,
+      "harmonic": 32,
+      "held": 32,
+      "kick": 32,
+      "new": 32
+    }
+  },
+  "exact_ambiguous_pairs": 16,
+  "hashes": {
+    "audio.private.npy": "59470966998916276d38de4f5b7f6ab8cba25a403ee91639fefa156db8769706",
+    "bank.py": "851bf8e7c8bbd71cf904153e304db5748cccc7e0360869560bbaeac5fcaf5526",
+    "features-plan.txt": "c210451e19dd653cf1a2b6d621a94b2e65ae3f4b07ffaf71d1e4d89ebd755aab",
+    "features.private.npy": "f79b962b63a77912686f4dc7834ef305fa7d0a3e70edaa611492a9c6e43d5ff0",
+    "learner-plan.txt": "da9bef8a9273568a728fab0d97531e9a5f7d6da9c8369aceb99c86a1ffceb7ec",
+    "rows.private.json": "d9190a6606c2cc6b5dced693b109e95147a9548355d334c82ae0d52fa0cbce01",
+    "run269.py": "2401cb6132c531a0b346afbca47d3667cea6a2fab95064a4a8025f41a21ca20c"
+  },
+  "id": "FM1-CANDIDATE-LEARNER-269",
+  "identities_baseline_stock": "NO_STOCK_EDIT",
+  "matching_unit": "one injected candidate per mix; not engine output or song metric",
+  "models": {
+    "learner_local": {
+      "coefficients_scaler_and_bias_bytes": 200,
+      "development_f1": 0.576271186440678,
+      "model_sha": "39a4b3e787f5660e51444875ef3c52c54c17d44cb33bb15b544c2967d54e876a",
+      "options": [
+        [
+          0.576271186440678,
+          0.1
+        ],
+        [
+          0.5423728813559322,
+          1.0
+        ]
+      ],
+      "prediction_seconds": 7.728399998541136e-05,
+      "regularization_c": 0.1
+    },
+    "learner_pcm": {
+      "coefficients_scaler_and_bias_bytes": 320,
+      "development_f1": 0.5185185185185185,
+      "model_sha": "657cc56176dbb18913e1f05a801ff4c442729176ac0c663cde72a8e171c98ae4",
+      "options": [
+        [
+          0.5185185185185185,
+          0.1
+        ],
+        [
+          0.48,
+          1.0
+        ]
+      ],
+      "prediction_seconds": 7.754400007797813e-05,
+      "regularization_c": 0.1
+    }
+  },
+  "no_cross_split_pcm_duplicate": true,
+  "results": {
+    "reserve": {
+      "baseline": {
+        "abstained": 0,
+        "ambiguous_abstain": 0,
+        "ambiguous_accept": 32,
+        "ambiguous_reject": 0,
+        "explicit_tn": 11,
+        "f1": 0.35359116022099446,
+        "fn": 0,
+        "fp": 117,
+        "lost_vs_local_rule": 0,
+        "newly_false_vs_local_rule": 0,
+        "per_class": {
+          "echo": {
+            "abstain": 0,
+            "accept": 32,
+            "reject": 0
+          },
+          "harmonic": {
+            "abstain": 0,
+            "accept": 32,
+            "reject": 0
+          },
+          "held": {
+            "abstain": 0,
+            "accept": 32,
+            "reject": 0
+          },
+          "kick": {
+            "abstain": 0,
+            "accept": 21,
+            "reject": 11
+          },
+          "new": {
+            "abstain": 0,
+            "accept": 32,
+            "reject": 0
+          }
+        },
+        "precision": 0.21476510067114093,
+        "recall": 1.0,
+        "selective_coverage": 1.0,
+        "tn": 11,
+        "tp": 32,
+        "won_vs_local_rule": 0
+      },
+      "baseline_abstention": {
+        "abstained": 92,
+        "ambiguous_abstain": 30,
+        "ambiguous_accept": 2,
+        "ambiguous_reject": 0,
+        "explicit_tn": 11,
+        "f1": 0.06741573033707865,
+        "fn": 29,
+        "fp": 54,
+        "lost_vs_local_rule": 29,
+        "newly_false_vs_local_rule": 0,
+        "per_class": {
+          "echo": {
+            "abstain": 31,
+            "accept": 1,
+            "reject": 0
+          },
+          "harmonic": {
+            "abstain": 0,
+            "accept": 32,
+            "reject": 0
+          },
+          "held": {
+            "abstain": 32,
+            "accept": 0,
+            "reject": 0
+          },
+          "kick": {
+            "abstain": 0,
+            "accept": 21,
+            "reject": 11
+          },
+          "new": {
+            "abstain": 29,
+            "accept": 3,
+            "reject": 0
+          }
+        },
+        "precision": 0.05263157894736842,
+        "recall": 0.09375,
+        "selective_coverage": 0.425,
+        "tn": 74,
+        "tp": 3,
+        "won_vs_local_rule": 0
+      },
+      "learner_local": {
+        "abstained": 0,
+        "ambiguous_abstain": 0,
+        "ambiguous_accept": 8,
+        "ambiguous_reject": 24,
+        "explicit_tn": 121,
+        "f1": 0.30434782608695654,
+        "fn": 25,
+        "fp": 7,
+        "lost_vs_local_rule": 25,
+        "newly_false_vs_local_rule": 0,
+        "per_class": {
+          "echo": {
+            "abstain": 0,
+            "accept": 7,
+            "reject": 25
+          },
+          "harmonic": {
+            "abstain": 0,
+            "accept": 0,
+            "reject": 32
+          },
+          "held": {
+            "abstain": 0,
+            "accept": 0,
+            "reject": 32
+          },
+          "kick": {
+            "abstain": 0,
+            "accept": 0,
+            "reject": 32
+          },
+          "new": {
+            "abstain": 0,
+            "accept": 7,
+            "reject": 25
+          }
+        },
+        "precision": 0.5,
+        "recall": 0.21875,
+        "selective_coverage": 1.0,
+        "tn": 121,
+        "tp": 7,
+        "won_vs_local_rule": 0
+      },
+      "learner_local_abstention": {
+        "abstained": 59,
+        "ambiguous_abstain": 32,
+        "ambiguous_accept": 0,
+        "ambiguous_reject": 0,
+        "explicit_tn": 96,
+        "f1": 0.0,
+        "fn": 32,
+        "fp": 0,
+        "lost_vs_local_rule": 32,
+        "newly_false_vs_local_rule": 0,
+        "per_class": {
+          "echo": {
+            "abstain": 28,
+            "accept": 0,
+            "reject": 4
+          },
+          "harmonic": {
+            "abstain": 4,
+            "accept": 0,
+            "reject": 28
+          },
+          "held": {
+            "abstain": 0,
+            "accept": 0,
+            "reject": 32
+          },
+          "kick": {
+            "abstain": 0,
+            "accept": 0,
+            "reject": 32
+          },
+          "new": {
+            "abstain": 27,
+            "accept": 0,
+            "reject": 5
+          }
+        },
+        "precision": null,
+        "recall": 0.0,
+        "selective_coverage": 0.63125,
+        "tn": 128,
+        "tp": 0,
+        "won_vs_local_rule": 0
+      },
+      "learner_pcm": {
+        "abstained": 0,
+        "ambiguous_abstain": 0,
+        "ambiguous_accept": 6,
+        "ambiguous_reject": 26,
+        "explicit_tn": 122,
+        "f1": 0.3829787234042553,
+        "fn": 23,
+        "fp": 6,
+        "lost_vs_local_rule": 23,
+        "newly_false_vs_local_rule": 0,
+        "per_class": {
+          "echo": {
+            "abstain": 0,
+            "accept": 6,
+            "reject": 26
+          },
+          "harmonic": {
+            "abstain": 0,
+            "accept": 0,
+            "reject": 32
+          },
+          "held": {
+            "abstain": 0,
+            "accept": 0,
+            "reject": 32
+          },
+          "kick": {
+            "abstain": 0,
+            "accept": 0,
+            "reject": 32
+          },
+          "new": {
+            "abstain": 0,
+            "accept": 9,
+            "reject": 23
+          }
+        },
+        "precision": 0.6,
+        "recall": 0.28125,
+        "selective_coverage": 1.0,
+        "tn": 122,
+        "tp": 9,
+        "won_vs_local_rule": 0
+      },
+      "learner_pcm_abstention": {
+        "abstained": 53,
+        "ambiguous_abstain": 32,
+        "ambiguous_accept": 0,
+        "ambiguous_reject": 0,
+        "explicit_tn": 102,
+        "f1": 0.0,
+        "fn": 32,
+        "fp": 0,
+        "lost_vs_local_rule": 32,
+        "newly_false_vs_local_rule": 0,
+        "per_class": {
+          "echo": {
+            "abstain": 26,
+            "accept": 0,
+            "reject": 6
+          },
+          "harmonic": {
+            "abstain": 0,
+            "accept": 0,
+            "reject": 32
+          },
+          "held": {
+            "abstain": 0,
+            "accept": 0,
+            "reject": 32
+          },
+          "kick": {
+            "abstain": 0,
+            "accept": 0,
+            "reject": 32
+          },
+          "new": {
+            "abstain": 27,
+            "accept": 0,
+            "reject": 5
+          }
+        },
+        "precision": null,
+        "recall": 0.0,
+        "selective_coverage": 0.66875,
+        "tn": 128,
+        "tp": 0,
+        "won_vs_local_rule": 0
+      }
+    },
+    "validation": {
+      "baseline": {
+        "abstained": 0,
+        "ambiguous_abstain": 0,
+        "ambiguous_accept": 0,
+        "ambiguous_reject": 0,
+        "explicit_tn": 15,
+        "f1": 0.3615819209039548,
+        "fn": 0,
+        "fp": 113,
+        "lost_vs_local_rule": 0,
+        "newly_false_vs_local_rule": 0,
+        "per_class": {
+          "echo": {
+            "abstain": 0,
+            "accept": 32,
+            "reject": 0
+          },
+          "harmonic": {
+            "abstain": 0,
+            "accept": 32,
+            "reject": 0
+          },
+          "held": {
+            "abstain": 0,
+            "accept": 32,
+            "reject": 0
+          },
+          "kick": {
+            "abstain": 0,
+            "accept": 17,
+            "reject": 15
+          },
+          "new": {
+            "abstain": 0,
+            "accept": 32,
+            "reject": 0
+          }
+        },
+        "precision": 0.2206896551724138,
+        "recall": 1.0,
+        "selective_coverage": 1.0,
+        "tn": 15,
+        "tp": 32,
+        "won_vs_local_rule": 0
+      },
+      "baseline_abstention": {
+        "abstained": 96,
+        "ambiguous_abstain": 0,
+        "ambiguous_accept": 0,
+        "ambiguous_reject": 0,
+        "explicit_tn": 15,
+        "f1": 0.0,
+        "fn": 32,
+        "fp": 49,
+        "lost_vs_local_rule": 32,
+        "newly_false_vs_local_rule": 0,
+        "per_class": {
+          "echo": {
+            "abstain": 32,
+            "accept": 0,
+            "reject": 0
+          },
+          "harmonic": {
+            "abstain": 0,
+            "accept": 32,
+            "reject": 0
+          },
+          "held": {
+            "abstain": 32,
+            "accept": 0,
+            "reject": 0
+          },
+          "kick": {
+            "abstain": 0,
+            "accept": 17,
+            "reject": 15
+          },
+          "new": {
+            "abstain": 32,
+            "accept": 0,
+            "reject": 0
+          }
+        },
+        "precision": 0.0,
+        "recall": 0.0,
+        "selective_coverage": 0.4,
+        "tn": 79,
+        "tp": 0,
+        "won_vs_local_rule": 0
+      },
+      "learner_local": {
+        "abstained": 0,
+        "ambiguous_abstain": 0,
+        "ambiguous_accept": 0,
+        "ambiguous_reject": 0,
+        "explicit_tn": 125,
+        "f1": 0.5106382978723404,
+        "fn": 20,
+        "fp": 3,
+        "lost_vs_local_rule": 20,
+        "newly_false_vs_local_rule": 0,
+        "per_class": {
+          "echo": {
+            "abstain": 0,
+            "accept": 2,
+            "reject": 30
+          },
+          "harmonic": {
+            "abstain": 0,
+            "accept": 1,
+            "reject": 31
+          },
+          "held": {
+            "abstain": 0,
+            "accept": 0,
+            "reject": 32
+          },
+          "kick": {
+            "abstain": 0,
+            "accept": 0,
+            "reject": 32
+          },
+          "new": {
+            "abstain": 0,
+            "accept": 12,
+            "reject": 20
+          }
+        },
+        "precision": 0.8,
+        "recall": 0.375,
+        "selective_coverage": 1.0,
+        "tn": 125,
+        "tp": 12,
+        "won_vs_local_rule": 0
+      },
+      "learner_local_abstention": {
+        "abstained": 80,
+        "ambiguous_abstain": 0,
+        "ambiguous_accept": 0,
+        "ambiguous_reject": 0,
+        "explicit_tn": 80,
+        "f1": 0.0,
+        "fn": 32,
+        "fp": 0,
+        "lost_vs_local_rule": 32,
+        "newly_false_vs_local_rule": 0,
+        "per_class": {
+          "echo": {
+            "abstain": 29,
+            "accept": 0,
+            "reject": 3
+          },
+          "harmonic": {
+            "abstain": 19,
+            "accept": 0,
+            "reject": 13
+          },
+          "held": {
+            "abstain": 0,
+            "accept": 0,
+            "reject": 32
+          },
+          "kick": {
+            "abstain": 0,
+            "accept": 0,
+            "reject": 32
+          },
+          "new": {
+            "abstain": 32,
+            "accept": 0,
+            "reject": 0
+          }
+        },
+        "precision": null,
+        "recall": 0.0,
+        "selective_coverage": 0.5,
+        "tn": 128,
+        "tp": 0,
+        "won_vs_local_rule": 0
+      },
+      "learner_pcm": {
+        "abstained": 0,
+        "ambiguous_abstain": 0,
+        "ambiguous_accept": 0,
+        "ambiguous_reject": 0,
+        "explicit_tn": 121,
+        "f1": 0.5818181818181818,
+        "fn": 16,
+        "fp": 7,
+        "lost_vs_local_rule": 16,
+        "newly_false_vs_local_rule": 0,
+        "per_class": {
+          "echo": {
+            "abstain": 0,
+            "accept": 7,
+            "reject": 25
+          },
+          "harmonic": {
+            "abstain": 0,
+            "accept": 0,
+            "reject": 32
+          },
+          "held": {
+            "abstain": 0,
+            "accept": 0,
+            "reject": 32
+          },
+          "kick": {
+            "abstain": 0,
+            "accept": 0,
+            "reject": 32
+          },
+          "new": {
+            "abstain": 0,
+            "accept": 16,
+            "reject": 16
+          }
+        },
+        "precision": 0.6956521739130435,
+        "recall": 0.5,
+        "selective_coverage": 1.0,
+        "tn": 121,
+        "tp": 16,
+        "won_vs_local_rule": 0
+      },
+      "learner_pcm_abstention": {
+        "abstained": 60,
+        "ambiguous_abstain": 0,
+        "ambiguous_accept": 0,
+        "ambiguous_reject": 0,
+        "explicit_tn": 100,
+        "f1": 0.0,
+        "fn": 32,
+        "fp": 0,
+        "lost_vs_local_rule": 32,
+        "newly_false_vs_local_rule": 0,
+        "per_class": {
+          "echo": {
+            "abstain": 27,
+            "accept": 0,
+            "reject": 5
+          },
+          "harmonic": {
+            "abstain": 1,
+            "accept": 0,
+            "reject": 31
+          },
+          "held": {
+            "abstain": 0,
+            "accept": 0,
+            "reject": 32
+          },
+          "kick": {
+            "abstain": 0,
+            "accept": 0,
+            "reject": 32
+          },
+          "new": {
+            "abstain": 32,
+            "accept": 0,
+            "reject": 0
+          }
+        },
+        "precision": null,
+        "recall": 0.0,
+        "selective_coverage": 0.625,
+        "tn": 128,
+        "tp": 0,
+        "won_vs_local_rule": 0
+      }
+    }
+  },
+  "rss_kib": 336260,
+  "seconds_fit_and_evaluation": 0.01395159700007298,
+  "seconds_total": 4.500639253999907,
+  "selection": "BLOCKED_FOR_SELECTION",
+  "status": "EXPERIMENTAL_DIAGNOSTIC",
+  "versions": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "sklearn": "1.8.0"
+  }
+}
