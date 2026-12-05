@@ -3,6 +3,23 @@ from pathlib import Path
 from http.server import ThreadingHTTPServer
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'rpi4'))
 from server import Jobs,make_handler,require_private_address
+
+def observe_pid(pid, original_start):
+ """Una identidad se define por PID y tiempo de creación de /proc."""
+ try:
+  parts=Path('/proc',str(pid),'stat').read_text().rsplit(') ',1)[1].split()
+ except (FileNotFoundError,ProcessLookupError):
+  return 'gone'
+ if parts[19]!=original_start:return 'reused'
+ return 'zombie' if parts[0]=='Z' else 'alive'
+
+def wait_original_exit(pid,original_start,timeout):
+ import time
+ deadline=time.monotonic()+timeout
+ while time.monotonic()<deadline:
+  if observe_pid(pid,original_start) in ('gone','reused','zombie'):return True
+  time.sleep(.025)
+ return observe_pid(pid,original_start) in ('gone','reused','zombie')
 class RaspberryBackendTests(unittest.TestCase):
  def test_https_validates_local_identity_and_authentication(self):
   import shutil,ssl,subprocess
@@ -103,16 +120,23 @@ class RaspberryBackendTests(unittest.TestCase):
   import os,signal,subprocess,time
   worker=Path(__file__).resolve().parents[1]/'rpi4'/'worker.py'
   parent='import subprocess,sys,time; p=subprocess.Popen([sys.executable,sys.argv[1],str(1024**3),sys.executable,"-c","import time;time.sleep(30)"],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,start_new_session=True); print(p.pid,flush=True);time.sleep(.5)'
-  proc=subprocess.run([sys.executable,'-c',parent,str(worker)],capture_output=True,text=True,timeout=5,check=True);pid=int(proc.stdout.strip())
+  proc=subprocess.Popen([sys.executable,'-c',parent,str(worker)],stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
+  pid=int(proc.stdout.readline().strip())
+  start=Path('/proc',str(pid),'stat').read_text().rsplit(') ',1)[1].split()[19]
   try:
-   deadline=time.time()+3
-   while time.time()<deadline:
-    try:
-     state=Path('/proc',str(pid),'stat').read_text().split(') ',1)[1][0]
-     if state=='Z':break
-    except FileNotFoundError:break
-    time.sleep(.05)
-   else:self.fail('worker survived parent exit')
+   self.assertEqual(proc.wait(timeout=5),0)
+   self.assertTrue(wait_original_exit(pid,start,3),'worker survived parent exit')
   finally:
-   try:os.kill(pid,signal.SIGKILL)
-   except ProcessLookupError:pass
+   if proc.poll() is None:proc.kill();proc.wait()
+   proc.stdout.close();proc.stderr.close()
+   if observe_pid(pid,start)=='alive':
+    try:os.kill(pid,signal.SIGKILL)
+    except ProcessLookupError:pass
+ @unittest.skipUnless(sys.platform=='linux','Linux process control')
+ def test_exit_observer_rejects_live_worker(self):
+  import subprocess
+  proc=subprocess.Popen([sys.executable,'-c','import time;time.sleep(30)'])
+  try:
+   start=Path('/proc',str(proc.pid),'stat').read_text().rsplit(') ',1)[1].split()[19]
+   self.assertFalse(wait_original_exit(proc.pid,start,.15),'live worker must fail termination check')
+  finally:proc.terminate();proc.wait(timeout=5)
