@@ -686,3 +686,8 @@ Entrada: PCM observado, pitch y final del baseline. Regla congelada: estimar per
 ### 266 · Contraste por carril y bloque
 
 [PITCHMIX-LOCALITY-266](PITCHMIX-LOCALITY-266.md), **A · diagnóstico**. Los vecinos ±1/±2 de los primeros cinco bloques, trasplantados juntos, devuelven 6/6 y 8/8 picos en B→BM; los armónicos seleccionados no. No ocurre al aplicar un solo bloque en ambas ventanas ni se reproduce la pérdida en sentido inverso. La intervención cambia el mapa global y usa donantes aislados; no recuperar automáticamente, no silenciar carriles. Próxima prueba: evidencia de separación local a partir del PCM original, con fuentes próximas confundibles, exposición ciega suficiente y reserva independiente.
+
+
+### 267 · Ajuste conjunto de octava y falsación de fuente
+
+[OCTAVE-COMPETING-FIT-267](OCTAVE-COMPETING-FIT-267.md), **A · diagnóstico; C · rechazado como selector**. Censo ciego en PCM Tectonic exacto: 9 candidatas BP con RAW a +12/+24, 7 abstenciones y 0 altas; Dettato conserva 144/16/30, cero recuperaciones. Los parciales impares exclusivos reconstruyen una contribución grave, pero también **12/12 intermodulaciones y 12/12 ecos largos** sin nueva fuente. Gemelos de PCM idéntico no distinguen eco y disparo. Conservar vectores y salidas stock, no integrar ni repetir con otros umbrales. Próxima hipótesis debe aportar evidencia separada de novedad temporal o un reloj de referencia acústica admisible.
