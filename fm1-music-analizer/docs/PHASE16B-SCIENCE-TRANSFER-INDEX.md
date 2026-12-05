@@ -13,3 +13,10 @@
 - [263](CODEX-ARM64-NATIVE-QA-263.md): **A/E, QA técnico acotado**, no certificación física. [CI ligera del head Codex `2124696`](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47550927262): 113 pruebas superadas y una omitida. v0.2.0 experimental publicada y reproducible; no consta paquete v0.3.0 ni Dettato ARM64 validado en ese head. PR #119 permanece en borrador. No duplicar backend ni tocar rama, maestro, PRACTICE, firmware o hardware.
 
 **Leyenda:** A diagnóstico · B experimental · C rechazado · D validado independientemente · E transferible. Un pase de instrumentación o QA no habilita un corrector.
+
+
+### Fase 16B · Cierre 232 y diagnóstico por operador
+
+[Índice de fase 16B](PHASE16B-SCIENCE-TRANSFER-INDEX.md). DUAL-BOUNDARY-232 queda **rechazado como selector automático** y congelado con el control Settel 257. [264](CONTEXT-OPERATOR-SPLIT-264.md) verifica paridad y distingue convolución temporal y mezcla de alturas en 0–4: trasladar solo la segunda rescata los picos del bajo en laboratorio, sin reproducir la pérdida inversa y con numerosos cambios colaterales; la interacción coherente D→P reproduce el contraste bidireccional. No usar donantes ni desactivar capas. CONTEXTUAL-CANDIDATE-AUDIT queda experimental, sin selección ni cambios sobre el motor. `confidence:null/BLOCKED_FOR_SELECTION`.
+
+**Adaptación a FM1: cohorte pendiente.** La [base central](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/docs/fm1-practice/fm1-practice/knowledge-base/README.md) enumera 15 pistas documentales, no una lista canónica de 15 firmwares acordados. La [clasificación](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/docs/fm1-practice/fm1-practice/knowledge-base/knowledge/CLASSIFICATION.md) ayuda a verificar capacidades por versión. No certificar la matriz ni confundir reproducir notas/patrones con aproximar timbre o automatización hasta fijar la cohorte y fuentes. Sin cambios en PRACTICE.
