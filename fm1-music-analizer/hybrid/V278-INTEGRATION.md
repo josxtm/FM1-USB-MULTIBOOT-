@@ -57,3 +57,7 @@ The optional Dettato observer reproduced all 123 Neon stock outputs exactly and 
 2026-12-05 UTC — Fase 15: hashes específicos del instalador, wheel manifest, evaluador Groove y perfiles en PRIVATE-TRANSFER.md. El selector de modos es descriptivo; usar `pipeline.py --engine ...` para selección manual. No activa correctores ni selección automática. Las pruebas de instalación offline se limitan a Linux x86-64 y la ruta ONNX parcial; no transferir wheels o pesos sin revisar sus licencias.
 
 2026-12-05 UTC — Fase 15B añade prototipo de despliegue Pi 4 separado del maestro: artefacto 15939478063, snapshot 8029808. No se ha integrado ni probado con v2.77, en Raspberry física o Android. Mantener el servicio desactivado hasta verificar dependencias ARM64, cgroup, TLS y seguridad; instrucciones y rollback en RPI4-ARM64-DEPLOYMENT.md.
+
+### Fase 16 — transferencia aislada, 2026-12-05 UTC
+
+El backend Raspberry Pi de `79a00cd` es candidato técnico independiente y no ha sido integrado en el maestro privado. No se presupone compatibilidad de interfaces. Integrar solo tras revisión y regresiones privadas, conservando una copia de rollback; la selección automática y los correctores experimentales permanecen bloqueados. Véanse `PRIVATE-TRANSFER.md` y el protocolo de puesta en servicio.

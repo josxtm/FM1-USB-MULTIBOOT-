@@ -1,0 +1,32 @@
+# Protocolo de puesta en servicio física — Raspberry Pi 4
+
+Fecha UTC: 2026-12-05. Estado: PENDIENTE de ejecución física. Destino: Raspberry Pi 4 Model B, 4 GB, Raspberry Pi OS Lite de 64 bits; tablet Android en la misma red privada. Ningún resultado de esta tabla está observado todavía. Conserve una copia independiente de los trabajos antes de probar.
+
+Para cada paso registre **observado, PASS/FAIL, evidencia y acción correctiva**. No incluya tokens, claves, nombres de usuario, audio ni resultados musicales privados en evidencias compartidas. Si un paso falla, deténgase y diagnostique antes de continuar. `RUTA_PAQUETE` y `RUTA_VENV` representan rutas locales que debe adaptar.
+
+| Paso | Comando o acción | Resultado esperado y criterio PASS | FAIL y acción correctiva | Observado / evidencia |
+|---|---|---|---|---|
+| 1. microSD | Preparar Raspberry Pi OS Lite 64 bits con herramienta oficial | Imagen verificada y escritura completada | Escritura fallida: repetir con otra tarjeta | Pendiente |
+| 2. SO | `cat /etc/os-release` | Identifica Raspberry Pi OS de 64 bits | SO distinto: instalar versión objetivo | Pendiente |
+| 3. Arranque | Conectar alimentación adecuada y acceder por consola | Inicio y sesión sin errores | Revisar alimentación y arranque | Pendiente |
+| 4. Hardware | `uname -m; free -h; df -h` | aarch64, aproximadamente 4 GB y espacio suficiente | Diagnosticar arquitectura, RAM o almacenamiento | Pendiente |
+| 5. Instalación | `FM1_PYTHON=RUTA_VENV/bin/python RUTA_PAQUETE/fm1-music-analizer/hybrid/rpi4/install.sh` | Instalación sin root, sin modificar red | Dependencia ausente o incompatible: preparar entorno ARM64; no forzar | Pendiente |
+| 6. Modelos | Configurar rutas locales y hashes en `~/.config/fm1-analizer/config.json`; consultar `/api/engines` autenticado | Hashes coinciden y estado refleja disponibilidad real | Modelo ausente/corrupto: obtenerlo de fuente autorizada y volver a verificar | Pendiente |
+| 7. Backend | `systemctl --user daemon-reload; systemctl --user start fm1-analizer.service` | Servicio activo como usuario sin privilegios | `systemctl --user status fm1-analizer.service`; revisar diagnóstico sin publicar token | Pendiente |
+| 8. Local | `systemctl --user is-active fm1-analizer.service` | `active` | Revisar configuración y registros privados | Pendiente |
+| 9. Android | Misma red Wi-Fi; abrir HTTPS con IP/nombre incluido en SAN del certificado local confiable | Interfaz y autenticación accesibles sin aviso de identidad | Verificar IP, SAN, huella y red; no desactivar TLS | Pendiente |
+| 10. Basic Pitch | Importar WAV de ensayo autorizado y seleccionar Basic Pitch | Trabajo COMPLETADO, resultados íntegros | Conservar error sanitizado; verificar dependencias y hash | Pendiente |
+| 11. Dettato | Repetir con motor y pesos autorizados | Trabajo COMPLETADO cuando motor esté instalado | Si faltan pesos o dependencia: BLOCKED, no simular | Pendiente |
+| 12. Memoria | `systemctl --user show fm1-analizer.service -p MemoryCurrent -p MemoryPeak -p MemoryMax -p MemorySwapMax` | Límites efectivos y memoria dentro del presupuesto | Si cgroup no aplica, falta memoria u OOM: detener y revisar | Pendiente |
+| 13. Temperatura | `vcgencmd measure_temp; vcgencmd get_throttled` | Lecturas disponibles y sin sobretemperatura | Revisar refrigeración y alimentación | Pendiente |
+| 14. Offline | Tras preparar dependencias, desconectar Internet manteniendo la red local; repetir análisis | Interfaz e inferencia local siguen operativas | Identificar dependencia de red; no declarar offline | Pendiente |
+| 15. Exportación | Descargar JSON, CSV y MIDI; reimportar en herramienta MIDI | Archivos válidos y cuarentenas explícitas | Conservar originales y revisar el registro | Pendiente |
+| 16. Cancelación | Iniciar un trabajo y cancelarlo | Estado CANCELADO; sin resultado parcial como completado | Detener servicio y revisar procesos | Pendiente |
+| 17. Reinicio | Reiniciar servicio y consultar trabajos | Completados preservados; interrumpidos identificados | Conservar datos y revisar logs | Pendiente |
+| 18. Recuperación | `RUTA_PAQUETE/fm1-music-analizer/hybrid/rpi4/doctor.sh --output informe-fm1.json` | Informe sanitizado creado, sin credenciales ni audio | Revisar permisos y campos antes de compartir | Pendiente |
+
+## Identidad TLS y red
+
+Use el modo A: misma red privada, sin redirección de puertos. Cree un certificado para la IP o el nombre local exacto de la Pi, con esa identidad en Subject Alternative Name; compare su huella SHA-256 por consola o canal separado y confíe en él desde Android siguiendo el procedimiento propio del dispositivo. No publique la clave privada ni el token. Cambiar la IP sin actualizar el certificado invalida la identidad. El modo AP sigue pendiente: no configure DHCP, contraseñas ni NetworkManager automáticamente. La recuperación debe estar disponible por consola o Ethernet.
+
+La prueba física, instalación limpia sin red, Dettato ARM64 y compatibilidad Android permanecen BLOCKED hasta obtener evidencia del dispositivo. Una inferencia válida no acredita precisión musical.

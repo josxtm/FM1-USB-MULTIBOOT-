@@ -195,3 +195,7 @@ PASS: schema, all CSV columns, report/abstention counts and MIDI messages/Pretty
 2026-12-05 UTC — Reanudación 15B: Dot sincronizado hasta `388bb89` (corte 248); sin activar investigaciones experimentales. Backend x86-64 pasó prueba HTTP con inferencia ONNX real sobre audio sintético y autenticación, y cancelación real. Empaquetador RPi4 preparado, pendiente de artefacto CI y ensayos físicos. Pi 4 es objetivo principal; AP autónomo sigue BLOCKED.
 
 2026-12-05 UTC — Fase 15B: ZIP experimental `0.1.0` de snapshot 8029808 en artefacto CI 15939478063, descargado y con SHA verificado. Extracto: 110 PASS, 1 SKIPPED; Chromium de escritorio x86-64 validó vista horizontal y tema, sin prueba de tablet. Raspberry Pi 4 4 GB ARM64 es objetivo, sin instalación ni ejecución ARM64 física o emulada. AP, seguridad independiente, cgroup y validación de hardware BLOCKED. No confundir prototipo descargable con instalación certificada.
+
+### Fase 16 — punto de reanudación, 2026-12-05 UTC
+
+Sincronizados los avances de Dot hasta `63d6ca5`. CI ARM64 genérico 47548986409 PASS con Basic Pitch ONNX real sobre audio sintético; TensorFlow declarado sigue ausente y `pip check` falla. Backend endurecido en `79a00cd`: valida exportaciones antes de publicarlas, aísla trabajos y añade información de cgroup. Instalación offline en ARM64 real, Dettato ARM64, TLS con Android y Raspberry Pi 4 física siguen BLOCKED. Continuar por instalación verificable, auditoría de seguridad independiente, empaquetado v0.2.0 y puesta en servicio física. No activar selección ni correctores.

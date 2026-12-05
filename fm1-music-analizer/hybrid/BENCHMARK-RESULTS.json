@@ -969,5 +969,27 @@
     "systemd_cgroup": "SKIPPED",
     "hotspot": "BLOCKED",
     "musical_accuracy": "not measured"
+  },
+  "rpi4_phase16": {
+    "date_utc": "2026-12-05",
+    "status": "diagnostic_not_acceptance",
+    "arm64_generic_ci": {
+      "run": 47548986409,
+      "status": "PASS",
+      "engine": "Basic Pitch 0.4.0 ONNX",
+      "input": "señales sintéticas",
+      "pip_check": "FAIL: TensorFlow no instalado",
+      "physical_rpi": "BLOCKED"
+    },
+    "x86_64_server": {
+      "status": "PASS",
+      "input": "nota sintética",
+      "events_json": 1,
+      "events_csv": 1,
+      "events_midi": 1,
+      "network": "loopback; TLS LAN no probado"
+    },
+    "musical_accuracy": null,
+    "automatic_selection": "BLOCKED_FOR_SELECTION"
   }
 }
