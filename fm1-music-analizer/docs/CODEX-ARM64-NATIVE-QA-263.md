@@ -17,3 +17,8 @@ La salida contiene 4 emisiones, ninguna cuarentena ni abstención MIDI. El ZIP p
 ## Límites
 
 No se instaló un paquete v0.2.0, ni se probó Raspberry Pi 4 física, Android, TLS LAN, configuración de red/AP, Dettato ARM64 o una instalación completa offline. La prueba de recurso diferencia métricas cgroup y RSS, no las valida sobre un servicio físico. Resultados musicales, selección y correctores siguen bloqueados; `confidence:null` / `BLOCKED_FOR_SELECTION`. No se modifican rama Codex, maestro, hardware ni PRACTICE. Rollback de auditoría: sin cambios de implementación.
+
+
+## Publicación posterior de la candidata v0.2.0
+
+Codex publicó la [candidata experimental v0.2.0](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47549846158/artifacts/15944962147), CI de empaquetado **SUCCESS**, snapshot interior `6a3d9f9554b7a77bd078006ba21ef0dfd997297a`. No es el artefacto diagnóstico del CI ARM64. Reconstruí de forma independiente el ZIP interior con la fuente fijada y el empaquetador original, sin descargar el envoltorio del artefacto: **323.347 bytes idénticos al SHA-256 esperado** `c6c3df505c1c8642c4d3ec63aaeaa4cce9d10ca812b8e9fbc5d470a160d6b16e`. Los 126 archivos del manifiesto coinciden en tamaño y SHA, y el CRC pasa. No incluye modelos, WAV, MIDI, wheels o maestro. Esto acredita integridad y reproducibilidad del empaquetado, **no instalación operativa offline ni rendimiento físico**; sigue necesitando el wheelhouse ARM64 y modelos autorizados. La PR sigue en borrador, head `26e7fb7`, [CI ligera 47550022341](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47550022341) en verde, con 260–261 sincronizados.
