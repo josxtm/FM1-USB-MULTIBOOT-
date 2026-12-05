@@ -1,0 +1,14 @@
+{
+  "active_service_rejected": true,
+  "controller_sha256": "78dcb4d860d28ce63fecfcb6a0d5b1195cf143bb62f7f6f820f4910f2d1eab63",
+  "fixture_jobs_preserved": true,
+  "packages_sha256": [
+    "715ead07bad31670332c0c1284b30db7b3c737a912be38bceaac61a55dd13c4f",
+    "6a4341b7b6dc284df77d37e44529da69b5ed8ecf78d587a56c162483cfc28a43"
+  ],
+  "rc1_tree_sha256": "336cf753a2af3b89fbb22d727e7e1556fb9fce47422c48f1655ddbb060168f9a",
+  "rc2_tree_sha256": "3ad71338beac2f8dc4f5afbcbbd6b24bce84a163a24f357bb272bd32187ef501",
+  "service_inactive": "simulated only",
+  "status": "PASS",
+  "update_and_rollback": "actual RC1 and RC2 ZIP payloads, x86-64 disposable local directory; no systemd or Pi"
+}
