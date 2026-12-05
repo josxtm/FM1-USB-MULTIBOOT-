@@ -31,3 +31,12 @@ fi
 PYTHONDONTWRITEBYTECODE=1 "$P" -m unittest discover -s /source/fm1-music-analizer/hybrid/tests -q > /results/tests.txt 2>&1
 MODEL=$("$P" -c 'from pathlib import Path; import basic_pitch; print(Path(basic_pitch.__file__).parent / "saved_models/icassp_2022/nmp.onnx")' 2>/dev/null)
 "$P" /source/fm1-music-analizer/hybrid/qa_e2e_synthetic.py --model "$MODEL" --sha256 2c3c1d144bfa61ad236e92e169c13535c880469a12a047d4e73451f2c059a0ec --out-dir /tmp/fm1-synthetic > /results/e2e.json
+"$P" - <<'PY'
+import json,zipfile
+from pathlib import Path
+data={}
+for path in sorted(Path('/tmp/fm1-synthetic').glob('*.zip')):
+    with zipfile.ZipFile(path) as z:
+        data[path.stem]={'events':json.loads(z.read('events.json')),'quarantine':json.loads(z.read('rejected-events.json'))}
+Path('/results/synthetic-events.json').write_text(json.dumps(data,sort_keys=True,allow_nan=False))
+PY
