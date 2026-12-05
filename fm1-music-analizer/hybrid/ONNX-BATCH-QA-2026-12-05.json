@@ -1,0 +1,111 @@
+{
+  "ort": "1.20.1",
+  "numpy": "1.26.4",
+  "basic_pitch": "0.4.0",
+  "provider": [
+    "CPUExecutionProvider"
+  ],
+  "intra": 2,
+  "inter": 1,
+  "model_sha256": "2c3c1d144bfa61ad236e92e169c13535c880469a12a047d4e73451f2c059a0ec",
+  "rows": [
+    {
+      "batch": 1,
+      "input_shape": [
+        1,
+        43844,
+        1
+      ],
+      "input_sha256": "0717c333739cfc1de3477ca0b6326e21fb11f5ed569d62345cb12d463e4d3e43",
+      "first_window": {
+        "contour": {
+          "sha256": "0e2880ad121267b01e9f094dc699390b2aaa9e22d40ad388fde3f94562e6299a",
+          "nonfinite": 0,
+          "max_abs_difference_from_batch_1": 0.0
+        },
+        "note": {
+          "sha256": "f68b6f7fbe8ea4f4571f2c9b6e761156590cdcd2d3df367087b2ede46839e90e",
+          "nonfinite": 0,
+          "max_abs_difference_from_batch_1": 0.0
+        },
+        "onset": {
+          "sha256": "7914500fe9f7840cc85d4399ca12a9448d65f4595d16e1f4bcc25a606a8daa31",
+          "nonfinite": 0,
+          "max_abs_difference_from_batch_1": 0.0
+        }
+      },
+      "inferred_nonfinite": 7480,
+      "inferred_sha256": "0df05126d03720e240262b1eb4558d5c0d6394dc49367b35e51f3d307e67f3f3",
+      "events": 0
+    },
+    {
+      "batch": 2,
+      "input_shape": [
+        2,
+        43844,
+        1
+      ],
+      "input_sha256": "2e25d571f8e996328e5f2ec1f6885f136f81ec81bb4377a3b8a04152377b8f0a",
+      "first_window": {
+        "contour": {
+          "sha256": "b05cb6232eab9bc1d9c152a60f7ae4efcd5929b70511e3eae337656ba8fd054f",
+          "nonfinite": 0,
+          "max_abs_difference_from_batch_1": 0.042482078075408936
+        },
+        "note": {
+          "sha256": "53f8baf709faaa3c8274c24b1d9741acfa9fa5b7909beceba05d53b895d8c27f",
+          "nonfinite": 0,
+          "max_abs_difference_from_batch_1": 0.0014986097812652588
+        },
+        "onset": {
+          "sha256": "f357d2572d9d2b829046bfff668f72af5802a4afd1be6ea303f604f7f6bad94b",
+          "nonfinite": 0,
+          "max_abs_difference_from_batch_1": 0.03412735462188721
+        }
+      },
+      "inferred_nonfinite": 0,
+      "inferred_sha256": "a465db51fb8dc96b0904308a814124d49c5d74212ebff19754dadf7bfff63b47",
+      "events": 0
+    },
+    {
+      "batch": 3,
+      "input_shape": [
+        3,
+        43844,
+        1
+      ],
+      "input_sha256": "420b5e711bd3911fb3a21c0cc6d931b3ddfc98820d59f0e8273a78bb45da65bc",
+      "first_window": {
+        "contour": {
+          "sha256": "13089633a3593cf43f68863c4dea8439eea31d1bbf10206bc364fe45f98d9173",
+          "nonfinite": 0,
+          "max_abs_difference_from_batch_1": 0.019409239292144775
+        },
+        "note": {
+          "sha256": "b707e2ed0880e63710ef39f228defeb2ae5a9f9cbce027030b1209f9e9f263ca",
+          "nonfinite": 0,
+          "max_abs_difference_from_batch_1": 0.0031342506408691406
+        },
+        "onset": {
+          "sha256": "6f901b4d45985110cda6efd00ff6c54db0da2301fe5e90ea023dbfbd4117df81",
+          "nonfinite": 0,
+          "max_abs_difference_from_batch_1": 0.14010536670684814
+        }
+      },
+      "inferred_nonfinite": 0,
+      "inferred_sha256": "5fbcebb06134ca564673051f2294fcbbc3f0334a30b2ae1ba20b8002571929b7",
+      "events": 0
+    }
+  ],
+  "full_array_files_sha256": {
+    "batch1-contour.npy": "9451a3a28ad788b2517aa9b2a9f7fe09edb0ab5b0d9a571b15a27f5719d3cb16",
+    "batch1-note.npy": "e2ad139a7463b7e139ba7e0e62d5d0a90557c1d8ca333778a0741d92c02f592d",
+    "batch1-onset.npy": "1e7b2503527fd86064c7ffd6276b101302238ef4fc45b5d25a8cad9b419a2ee4",
+    "batch2-contour.npy": "de8c0b5ac096d2789e660881211a85f731326db15d1a39c78c16d15179de601e",
+    "batch2-note.npy": "a2d010c7a5b4e4e279a8a3e025b88ac44da7f551e6eb441028bbae1599f4f3e8",
+    "batch2-onset.npy": "326a390db60a93ae18146c9929c1397b35d6213787a020df948208a8bdba1f9d",
+    "batch3-contour.npy": "bbc08536e91cef20832848803c06fcc4bb4d3ef3246d4fb8c5748636fa35a13d",
+    "batch3-note.npy": "3cf350adf0294fda7b0d13a62d6c3824d1bcf25864a0c629a3c531fd80417065",
+    "batch3-onset.npy": "9d9e203b21e2422a64891da8efd4aa07bd713cfd13fbb8089b3c21d6b96c26ef"
+  }
+}

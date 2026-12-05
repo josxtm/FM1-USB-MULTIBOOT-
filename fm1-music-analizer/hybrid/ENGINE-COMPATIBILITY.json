@@ -1,0 +1,64 @@
+{
+  "schema_version": 2,
+  "date_utc": "2026-12-03",
+  "engines": {
+    "FM1": {
+      "status": "BLOCKED",
+      "reason": "private engine unavailable"
+    },
+    "Dettato": {
+      "status": "local_cpu_inference_verified_limited",
+      "requires": "dettato 2.0.1, torch CPU and four local SHA-verified models",
+      "scope": "one vocal WAV; no promotion"
+    },
+    "Basic Pitch ONNX": {
+      "status": "local_cpu_inference_verified_limited",
+      "requires": "Basic Pitch 0.4.0, ONNX Runtime and local SHA-verified model",
+      "scope": "one vocal WAV and synthetic silence; no promotion"
+    },
+    "Basic Pitch TS/WASM": {
+      "status": "BLOCKED",
+      "reason": "backend bridge not implemented"
+    },
+    "Demucs": {
+      "status": "BLOCKED",
+      "reason": "stem adapter not implemented"
+    },
+    "MR-MT3": {
+      "status": "BLOCKED",
+      "reason": "backend not implemented"
+    },
+    "YourMT3+": {
+      "status": "BLOCKED",
+      "reason": "backend not implemented"
+    },
+    "ZFTurbo": {
+      "status": "BLOCKED",
+      "reason": "stem adapter not implemented"
+    }
+  },
+  "platforms": {
+    "Linux x86_64": {
+      "status": "PASS_diagnostic_limited",
+      "cpu": "CPUExecutionProvider",
+      "gpu_required_for_test": false,
+      "onnx_model_bytes": 230444,
+      "peak_rss_kib": 295496,
+      "scope": "six three-second synthetic cases in one process, includes startup; not a device certification",
+      "offline": "PASS ONNX limitado: instalación y seis casos con red bloqueada; pip check FAIL por TensorFlow no instalado",
+      "dettato_cpu": "PASS inferencia de 3 s sintéticos con pesos locales, dos ejecuciones sin red; no mide instalación offline de Dettato"
+    },
+    "Raspberry Pi ARM64": {
+      "status": "SKIPPED",
+      "reason": "not tested on hardware"
+    },
+    "Android": {
+      "status": "SKIPPED",
+      "reason": "not tested on hardware"
+    },
+    "offline browser": {
+      "status": "SKIPPED",
+      "reason": "no local browser inference executed"
+    }
+  }
+}
