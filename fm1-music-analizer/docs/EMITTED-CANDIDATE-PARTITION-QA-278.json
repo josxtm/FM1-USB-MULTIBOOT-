@@ -1,0 +1,105 @@
+{
+  "components": [
+    [
+      "18587-12",
+      "18587-7",
+      "19046",
+      "24026"
+    ]
+  ],
+  "formal_training": "BLOCKED",
+  "gate": "group disjoint including producer and synthesis engine conservatively",
+  "independent_final_reserve": false,
+  "tests": {
+    "disjoint": {
+      "expected": [
+        [
+          "A"
+        ],
+        [
+          "B"
+        ]
+      ],
+      "rows": [
+        {
+          "id": "A",
+          "producer": "p1",
+          "synth_chain": "s1"
+        },
+        {
+          "id": "B",
+          "producer": "p2",
+          "synth_chain": "s2"
+        }
+      ]
+    },
+    "same_project_reexport": {
+      "expected": [
+        [
+          "A",
+          "B"
+        ]
+      ],
+      "rows": [
+        {
+          "id": "A",
+          "pcm": "pcmA",
+          "project": "x"
+        },
+        {
+          "id": "B",
+          "pcm": "pcmB",
+          "project": "x"
+        }
+      ]
+    },
+    "semantic_pcm_alias": {
+      "expected": [
+        [
+          "A",
+          "B"
+        ]
+      ],
+      "rows": [
+        {
+          "id": "A",
+          "label": "attack",
+          "pcm": "pcmA",
+          "producer": "p1"
+        },
+        {
+          "id": "B",
+          "label": "echo",
+          "pcm": "pcmA",
+          "producer": "p2"
+        }
+      ]
+    },
+    "transitive_artist_chain": {
+      "expected": [
+        [
+          "A",
+          "B",
+          "C"
+        ]
+      ],
+      "rows": [
+        {
+          "id": "A",
+          "producer": "p1",
+          "synth_chain": "s1"
+        },
+        {
+          "id": "B",
+          "producer": "p1",
+          "synth_chain": "s2"
+        },
+        {
+          "id": "C",
+          "producer": "p2",
+          "synth_chain": "s2"
+        }
+      ]
+    }
+  }
+}
