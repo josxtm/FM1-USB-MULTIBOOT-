@@ -1,0 +1,84 @@
+{
+  "candidates": [
+    {
+      "local_verification": {
+        "authentication": "not established by hashes",
+        "declared_kind": "new_render",
+        "manifest_sha256": "0b082874a69ccbd95cef4f21cb3b3a1d50804e5a4407bfb2e2090d695ee97bdc",
+        "pcm_sha256": "88f3271a590de0bd18673e361df8f9fa0dd5a8aa312fee5faf5d8fb040464e6a",
+        "verified_pcm_relation": "unverified"
+      },
+      "manifest": "NEON-SKYLINE-MIX-66.json",
+      "sha256": "0b082874a69ccbd95cef4f21cb3b3a1d50804e5a4407bfb2e2090d695ee97bdc"
+    },
+    {
+      "local_verification": {
+        "authentication": "not established by hashes",
+        "declared_kind": "new_render",
+        "manifest_sha256": "335d39750ca8c44367410172b6bfed679cd36dcf04d5ddc16458bc2faf6834ce",
+        "pcm_sha256": "63d197a8f2e6b09ffc6bcb32dcf0e927447e40ca2dbd613843db5a0d70739bd1",
+        "verified_pcm_relation": "unverified"
+      },
+      "manifest": "TECTONIC-FARBRO-FROZEN-70.json",
+      "sha256": "335d39750ca8c44367410172b6bfed679cd36dcf04d5ddc16458bc2faf6834ce"
+    },
+    {
+      "local_verification": {
+        "authentication": "not established by hashes",
+        "declared_kind": "modified",
+        "manifest_sha256": "2175827267d709cf6d6e8b343264a784cd11fe3a38c56bab92f29e5a0ba37cd8",
+        "pcm_sha256": "8a381851a56fa8e646df81759ef1adca706d8e25173afa8754ca7a2a32f66268",
+        "verified_pcm_relation": "unverified"
+      },
+      "manifest": "JERSEY-CLUB-XPM-171.json",
+      "sha256": "2175827267d709cf6d6e8b343264a784cd11fe3a38c56bab92f29e5a0ba37cd8"
+    },
+    {
+      "local_verification": {
+        "authentication": "not established by hashes",
+        "declared_kind": "new_render",
+        "manifest_sha256": "914a345ad7f8c4892d0c2e42422ea301bb73f431bec91159466914bffe4784f7",
+        "pcm_sha256": "277901df51dc07d82a9ca7d7620b219320b2ed9a8c73a02d41848ac925cc0258",
+        "verified_pcm_relation": "unverified"
+      },
+      "manifest": "IMMELMANN-MIX-A-194.json",
+      "sha256": "914a345ad7f8c4892d0c2e42422ea301bb73f431bec91159466914bffe4784f7"
+    },
+    {
+      "local_verification": {
+        "authentication": "not established by hashes",
+        "declared_kind": "modified",
+        "manifest_sha256": "f20616843c4f1a1a1a1302aeaa83932d9eb181d5f36939fd6c9d29e4b5a01239",
+        "pcm_sha256": "5797a8daf1a8e082fe6ef49ad65d7e5fbb61d983b753a3af41e7f77abb956f0b",
+        "verified_pcm_relation": "unverified"
+      },
+      "manifest": "NIFTYSARDINE-DARK-BASS-B0-148.json",
+      "sha256": "f20616843c4f1a1a1a1302aeaa83932d9eb181d5f36939fd6c9d29e4b5a01239"
+    }
+  ],
+  "confidence": null,
+  "selection": "BLOCKED_FOR_SELECTION",
+  "separate_scopes": [
+    {
+      "kind": "counterfactual",
+      "not_input_to_deployed_selection": true,
+      "source": "Immelmann C / dry C"
+    },
+    {
+      "kind": "counterfactual",
+      "not_input_to_deployed_selection": true,
+      "source": "NiftySardine D"
+    },
+    {
+      "admission": "BLOCKED (PCM not repeatable)",
+      "kind": "unknown",
+      "source": "NiftySardine F original"
+    },
+    {
+      "admission": "not accepted as exact_pcm",
+      "kind": "new_render",
+      "source": "Tectonic rerender without exact historical PCM"
+    }
+  ],
+  "warning": "Hashes verify identity, not provenance or musical truth; the parent commit is an external pin."
+}
