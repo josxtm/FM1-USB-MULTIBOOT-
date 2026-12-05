@@ -4,37 +4,38 @@
   "project": "MWAVE-FM1",
   "module": "FM1 PRACTICE",
   "status": "in_progress",
-  "stage": "Fase 4 cerrada · RC39-F4 · fase 5 habilitada",
-  "updated_at": "2026-12-05T23:42:52.960Z",
-  "last_order_summary": "Eliminar traducción literal íntegra como requisito; cerrar fase 4 mediante revisión técnica y pedagógica útil para PRACTICE.",
-  "summary": "RC39-F4 generado. Cierre documental según alcance aprobado: 15 fichas, 83 filas de controles, 88 de parámetros, 60 pasos y 15 comprobaciones de aprendizaje. ZIP íntegro y prueba del módulo de manuales desde el maestro en Chromium offline PASS.",
+  "stage": "Fase 5 · RC39-F5-pre1 · integración incremental",
+  "updated_at": "2026-12-05T23:48:26.403Z",
+  "last_order_summary": "Integrar índice central validado sobre RC39-F4 sin duplicar módulos ni perder contenido; aislar conflictos.",
+  "summary": "Índice PRACTICE v2.1.168-r1 recuperado e incorporado a la página estable. 68 tutoriales, 333 pasos, 45 registros de catálogo documental, 24 referencias, matriz de cobertura de 509 registros. 67 tutoriales previos intactos; prueba Chromium offline PASS.",
   "evidence": [
-    "RC39-F4 SHA-256 ca74783c29a8299e044e6eebbe0f96dbb1dfc4bc26ef2d8b30181d2f3791963e",
-    "73 páginas, 72 idénticas a pre9; 63 archivos y 47 recursos compartidos intactos",
-    "15 fichas con fuentes, controles, parámetros, prácticas y comprobaciones de aprendizaje",
-    "Chromium offline: 15 fichas abiertas, 0 errores JS, 0 peticiones HTTP"
+    "RC39-F5-pre1 SHA-256 4ecedb00f848712c41ff88b5dfd0b4694bb5735781a0c3dd450afc480559d050",
+    "CI 47499575879 SUCCESS; commit cba4bc0bae61ef85f168d99f8c979398e63764a6; artefacto 15924028138",
+    "Índice canónico dc6ef6eb3733d35a5f9093989a6917b4d21127c0fbc8ca3307ad32315f90dbc6",
+    "73 páginas, 72 idénticas a RC39-F4; 63 archivos y 47 recursos intactos; 0 errores JS y 0 HTTP",
+    "CHOA 58 hallazgos; CHOCOR 59 tareas pendientes según artefacto; PR #33 y #49 fusionadas"
   ],
   "blockers": [
-    "Manual V16 y adjuntos MIDI originales inaccesibles; notas oficiales contrastadas, no se certifica tabla CC completa.",
-    "V14 sin changelog independiente; límites de versiones y prototipos documentados.",
-    "file:// no acreditado; emulador y pruebas físicas no ejecutados. No bloquean el cierre documental."
+    "22 discrepancias de valores aún pendientes de contraste específico; 44 diferencias de campo ausente clasificadas, ninguna variante se certifica automáticamente.",
+    "Guía viva SHRUB V1.76; el tutorial histórico V1.63 no se recertifica para la nueva versión.",
+    "file:// no acreditado; pruebas físicas no ejecutadas."
   ],
-  "next_step": "Fase 5: recuperar índice de conocimiento validado, contrastar y resolver conflictos e integrar en RC39-F4 conservando el maestro privado.",
+  "next_step": "Resolver las discrepancias documentales restantes de fase 5 y revalidar el índice integrado antes de pasar a fase 6.",
   "links": [
     {
-      "label": "Fuente GHOULBOX 2.4.1",
-      "url": "https://github.com/jasonpersinger/ghoulbox-fm1-dungeon-synth/blob/ghoulbox-v2.4.1/docs/guide/guide.html"
+      "label": "CI sincronizador",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47499575879"
     },
     {
-      "label": "Notas oficiales V16",
-      "url": "https://forum.m-vave.com/topic/23"
+      "label": "Guía SHRUB",
+      "url": "https://shrub.audio/guide/"
     }
   ],
   "progress": {
     "overall_percent": null,
     "quality": "unknown",
     "as_of": null,
-    "basis": "Fase 4 cerrada según alcance aprobado; no hay medición global de las demás fases.",
+    "basis": "Fase 4 cerrada según alcance aprobado. Fase 5 en curso; no se calcula avance global sin denominador de hitos validado.",
     "phases": [
       {
         "id": "4",
@@ -42,16 +43,16 @@
         "status": "complete",
         "percent": 100,
         "evidence": [
-          "15/15 fichas prioritarias con fuentes, controles, parámetros y prácticas; RC39-F4 validado"
+          "RC39-F4 validado; 15 fichas preservadas"
         ]
       },
       {
         "id": "5",
         "name": "Integración de conocimiento",
-        "status": "not_started",
+        "status": "in_progress",
         "percent": null,
         "evidence": [
-          "Habilitada tras cierre documental; índice no integrado todavía"
+          "RC39-F5-pre1; índice v2.1.168-r1 recuperado; 68 tutoriales, 333 pasos; Chromium offline PASS"
         ]
       }
     ]
