@@ -1,0 +1,16 @@
+# Fase 16C · Recuperación operativa y aprendizaje especializado
+
+**Auditoría 031 · 5 de diciembre de 2026 UTC.** Rama documental, no correctores en producción. Objetivo de ≥95 % en precisión y sensibilidad no demostrado. `confidence:null` / `BLOCKED_FOR_SELECTION`. La PR #119 y el maestro privado se conservan.
+
+| Resultado | Clase | Decisión |
+|---|---|---|
+| [264: operadores de contexto](CONTEXT-OPERATOR-SPLIT-264.md) y [266: carriles vecinos](PITCHMIX-LOCALITY-266.md) | Diagnóstico | D opera antes de P; la interacción coherente reproduce el contraste inverso. Trasplantar P puede devolver picos y elevar el total global de 14 a 43. Sin donante en producción, no se retiran capas ni se cambian pesos. 2.982 MiB RSS del 264: laboratorio. |
+| [265: auditoría de contexto](CONTEXTUAL-CANDIDATE-AUDIT-265.md) | Rechazado como selector | El tope cronológico no expuso ningún positivo corroborado; no estimar sensibilidad. El control de PCM idéntico no permite atribuir eventos. No rehacer seleccionando las cinco identidades conocidas. |
+| [267: ajuste de octava](OCTAVE-COMPETING-FIT-267.md) | Rechazado | Ninguna recuperación en Tectonic; eco largo e intermodulación pasaron. No repetir con umbrales distintos. |
+| [268: referencia seca](DRY-GATE-RESERVE-PREFLIGHT-268.md) | Validado técnicamente | Veintiséis relojes causales, dos productores, un motor de síntesis: comando separado del soporte. Útil para QA, no es una mezcla de reserva certificada. |
+| [269–270: FM1-CANDIDATE-LEARNER](FM1-CANDIDATE-LEARNER-DATA-CONTRACT.md) | Experimental; rechazado como selector | Piloto con 832 candidatos sintéticos, split por cadena y 16 pares PCM idénticos. Control en PCM Tectonic y salidas stock: 27 propuestas auditadas, nueve completas en el techo de exposición, cero propuestas de los aprendices; la regla local aumenta FP. Conservar matrices y negativos, no reajustar. |
+| [Cohorte provisional y contrato offline](FM1-PRACTICE-COHORT-16C.md) | Transferencia documental | Quince variantes funcionales, no cohorte canónica ni ranking, sin integración ni pruebas físicas. |
+
+**Codex, revisión exacta de solo lectura:** [PR #119](https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/119) draft en `85b0745`; [CI 47556409991](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47556409991/job/145787542598) 119 aprobadas +1 omitida; [avance desde 0ab0171](https://github.com/josxtm/FM1-USB-MULTIBOOT-/compare/0ab0171...85b0745) solo documentación e incluye ciencia hasta 268. No apareció RC1 en releases/artefactos inspeccionados. Último paquete verificado [v0.3.0 experimental](RPI4-V030-INDEPENDENT-QA-16B.md), sin wheelhouse/pesos, SHA interior exacto y 132 entradas. ARM64 genérico no equivale a Pi física. Basic Pitch offline parcial; Dettato ARM64 con preparación online. No duplicar reconstrucciones.
+
+**Siguiente barrera:** construir etiquetas alineadas con **candidatos realmente emitidos**, con negativos exhaustivos por productor/cadena y alias preservados, o validar un mecanismo nuevo de duración sobre ambos relojes. No se usará la referencia acústica como entrada del decisor, ni se anunciará una mejora tras una mera abstención.
