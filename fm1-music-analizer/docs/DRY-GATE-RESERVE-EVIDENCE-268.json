@@ -1,0 +1,106 @@
+{
+  "banks": {
+    "19046": {
+      "bpm": 128.0,
+      "causal_reference_file_sha": "eccb5e0fa18b4cd115d2c4c621ba71315bf41cea203d2b367f5a26d79d75462f",
+      "derived_sha": "b98efd71a0518d8cd3d2570cda5ec2456a64011d1adfbf3c44c955d6e8897af8",
+      "frames": 440000,
+      "frozen_commands_manifest_sha": "0e74dbf653b76d884ecc48d68f7c0c0cd43d97ee5a6c80dae89634322ef22868",
+      "max_abs": 0.26621299982070923,
+      "max_leak": 0.0,
+      "mismatched_frames": 0,
+      "nonzero_differences": 20,
+      "note_clock_published": false,
+      "num_commands": 20,
+      "operational_minus_command_end_ms": [
+        119.01927437641734,
+        120.49036281179148,
+        121.2018140589568
+      ],
+      "pattern_original_tick": 3072,
+      "pcm_sha": "c9fbf0da8083035ae2b847b66757f316ace0dd4bf4b5832da47dd7e530cef460",
+      "raw_frames": [
+        495872,
+        495872
+      ],
+      "repeat_error_max_abs": 0.0,
+      "repeat_pcm_sha": "c9fbf0da8083035ae2b847b66757f316ace0dd4bf4b5832da47dd7e530cef460",
+      "source_sha": "657516441c66f1119f231f68652ff33a02bc2f551d92d9ff2383bc681f175004",
+      "start_error_ms": [
+        0.022675736961019766,
+        0.03330498866238596,
+        0.04393424036308602
+      ],
+      "status": "PASS_PREFLIGHT_DRY",
+      "sum_residual_max": 3.530431058607064e-08,
+      "track": 7,
+      "true_last_diff_relative_to_operational_end_ms": [
+        0.0,
+        0.0,
+        1.4058956916099774
+      ],
+      "wav_sha": [
+        "760a1c862a6be86c8c3ba92262f056ea9c46b34990b6d77b9dcbe125d62a7ea9",
+        "760a1c862a6be86c8c3ba92262f056ea9c46b34990b6d77b9dcbe125d62a7ea9"
+      ]
+    },
+    "24026": {
+      "bpm": 158.0,
+      "causal_reference_file_sha": "bf60d2faf053c91efaa4830bf3ca6cf33d649849cca11f0c34e0a93a2343096a",
+      "derived_sha": "a22068f43317fbd5083df21555af4ce51f07f571093f7eb8f52d195c9155e969",
+      "frames": 330000,
+      "frozen_commands_manifest_sha": "8dcb11c0bbbf0ccef4da73c60c1c48bc3c2cdb34355ebd84793795643edf83da",
+      "max_abs": 0.3774375021457672,
+      "max_leak": 0.0,
+      "mismatched_frames": 0,
+      "nonzero_differences": 6,
+      "note_clock_published": false,
+      "num_commands": 6,
+      "operational_minus_command_end_ms": [
+        -123.31668532391848,
+        -123.24779700909838,
+        -122.98774362065501
+      ],
+      "pattern_original_tick": 0,
+      "pcm_sha": "19f3fba2d1e34127bb74424efb17b2096975662ee2f676c856735b46e0b1b4af",
+      "raw_frames": [
+        334848,
+        334848
+      ],
+      "repeat_error_max_abs": 0.0,
+      "repeat_pcm_sha": "19f3fba2d1e34127bb74424efb17b2096975662ee2f676c856735b46e0b1b4af",
+      "source_sha": "1a8276ba11146c093b49b11153926feff3662e6554be3ee30c4295289ea202f3",
+      "start_error_ms": [
+        0.0034444157410717935,
+        0.012773041706215515,
+        0.02210166767202537
+      ],
+      "status": "PASS_PREFLIGHT_DRY",
+      "sum_residual_max": 0.0,
+      "track": 9,
+      "true_last_diff_relative_to_operational_end_ms": [
+        0.40816326530612246,
+        0.6689342403628118,
+        0.7256235827664399
+      ],
+      "wav_sha": [
+        "b2844b5c48e6f00a7e6dd9bc45540e4b8f56eaf4c831200212b922bcba0cae7e",
+        "b2844b5c48e6f00a7e6dd9bc45540e4b8f56eaf4c831200212b922bcba0cae7e"
+      ]
+    }
+  },
+  "build_sha": "883604e5e70f0bdb090780dcee4955b4e1e1db8aa5530b7f42975b6cc1d76309",
+  "confidence": null,
+  "geometry_correction_sha": "9a97e72c16ac14653f028d76c2e1caca9f2b9794b4a6242a58ac62ab4b180f4b",
+  "id": "DRY-GATE-RESERVE-PREFLIGHT-268",
+  "inference_performed": false,
+  "measure_plan_sha": "7040c4b4109b7113f4ddd0475581c7a12260415d6f3cfe36f548526269442937",
+  "measure_rss_kib": 145408,
+  "measure_seconds": 0.8149701230000232,
+  "measure_sha": "e7914365d5e1ea0b5a1f88cefd427c67a8f6ce4e305712b7ec8bcc418c5cc91b",
+  "numpy": "2.3.5",
+  "plan_sha": "f1641e5f6fc549bf1cd9db2db4402aa4545cc522e529048de30e4df5c6e495d2",
+  "render_sha": "f8932a974cdf553ec6f0187c0879aa3e6867478e88d248768dae78aee4441092",
+  "scope": "dry derivative; no engine performance or real independent calibration claimed",
+  "selection": "BLOCKED_FOR_SELECTION"
+}
