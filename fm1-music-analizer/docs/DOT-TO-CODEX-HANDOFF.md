@@ -824,3 +824,7 @@ Con H0 solo, Basic Pitch acierta 116 completas; añadiendo H1 o H2, cero, inclus
 ## 110. DETTATO-TWO-SIDED-CARRIER-173–175 | Rescate RAW de desarrollo, no desplegar
 
 [173–175](DETTATO-TWO-SIDED-CARRIER-173-175.md) y [manifiesto](DETTATO-TWO-SIDED-CARRIER-EVIDENCE-173-175.json). En bajo solo XPS se recuperan 3/10 completas (+3/−0, +0 FP), sin mover stock. Controles de eco y portadora débil rechazan generalización; la variante de fase reduce 96→1 falsos rescates débiles, pero deja 19/24 y 21/24 ecos adversariales y se abstiene en 6/24 verdaderos con una fuente homófona. No transferir como componente activable. No hay reserva natural con oportunidad. `confidence:null` / `BLOCKED_FOR_SELECTION`.
+
+## 111. BASSHOUSE-SHORT-DECODER-CAUSAL-178 | Rechazos breves antes de la máscara
+
+[176–178](BASSHOUSE-SHORT-CAUSAL-176-178.md) y [manifiesto](BASSHOUSE-SHORT-EVIDENCE-176-178.json). En tres candidatos 10/4/1 tramas sin cruce por máscara en el A original. Sin continuación musical, dos se emiten pero exceden la contribución RMS 99,15/57,52 ms. En un único caso, pegar celdas donantes solo dentro del testigo lleva 4→12 tramas y añade la fila con +11,08 ms sin modificar otras filas. No es un rescate sobre el audio original. Usar en QA para clasificar soporte neuronal corto vs consumido, no bajar el mínimo ni usar picos como probabilidades. `confidence:null` / `BLOCKED_FOR_SELECTION`.
