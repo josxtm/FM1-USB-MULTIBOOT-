@@ -524,3 +524,8 @@ QA reproducible: partir del mismo patrón y comparar submezclas nativas sin camb
 ### JERSEY-GATE-WITNESS-179 / QA de dependencia atómica 181
 
 [Parámetros, hashes, positivos y negativos](JERSEY-RAW-END-179-181.md). Conservar el vínculo del candidato insertado a ventana, token y slot aunque el evento exportado tenga raw_id nulo; no confundirlo con corroboración acústica. Antes de extender un final, comprobar conflictos del grupo de eventos a la misma altura; ante solapamiento, mantener stock si no se ha validado la edición conjunta. Testigo causal local PASS, selector BLOCKED. RAW-END-CARRIER-EDGE-180 FAIL en relevo coherente indistinguible. Sin cambios de contrato productivo ni activación.
+
+
+### DETTATO-TOKEN-SIBLING-AUDIT-182 / DDA02-HELD-COMMAND-CARRIER-185
+
+[Reproducción y límites](DETTATO-TOKEN-SIBLING-182-185.md). Evento candidato, región de audio, ataque acústico y Note On requieren procedencias distintas. Si una pista de audio de la sesión no se alinea al WAV publicado, no admitirla como referencia, aunque exista en el archivo. Si el pulso del WAV coincide con la repetición de una banda, no inferir por ello múltiples comandos ni cancelar la inserción. PASS de QA; BLOCKED como selector y para certificación.
