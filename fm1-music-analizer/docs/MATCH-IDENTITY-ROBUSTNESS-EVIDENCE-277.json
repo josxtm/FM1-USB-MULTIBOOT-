@@ -1,0 +1,417 @@
+{
+  "code_sha256": "3fa218551b250e7be2f1e5302b4a0339db94c361cf803d9c1e7868b703b9377e",
+  "confidence": null,
+  "cpu_seconds_wall": 0.9837308639999947,
+  "exhaustive_graphs": 689,
+  "fixture_transition_shared_to_first": {
+    "certain_gain_refs": 0,
+    "certain_loss_refs": 0,
+    "note": "Potential counts are per-reference, not jointly attainable counts.",
+    "potential_gain_refs": 1,
+    "potential_loss_refs": 1,
+    "preserved_certain_refs": 0
+  },
+  "fixtures": {
+    "partner_swap": {
+      "complete": {
+        "always_events": 2,
+        "always_refs": 2,
+        "eligible_edges": 4,
+        "events_multiple_admissible": 2,
+        "fn": 0,
+        "fp": 0,
+        "max_admissible_edges": 4,
+        "never_events": 0,
+        "never_refs": 0,
+        "refs_multiple_admissible": 2,
+        "sometimes_events": 0,
+        "sometimes_refs": 0,
+        "tp": 2
+      },
+      "estimates": [
+        [
+          40,
+          1.04,
+          1.34
+        ],
+        [
+          40,
+          1.04,
+          1.34
+        ]
+      ],
+      "onset": {
+        "always_events": 2,
+        "always_refs": 2,
+        "eligible_edges": 4,
+        "events_multiple_admissible": 2,
+        "fn": 0,
+        "fp": 0,
+        "max_admissible_edges": 4,
+        "never_events": 0,
+        "never_refs": 0,
+        "refs_multiple_admissible": 2,
+        "sometimes_events": 0,
+        "sometimes_refs": 0,
+        "tp": 2
+      },
+      "reference": [
+        [
+          40,
+          1,
+          1.3
+        ],
+        [
+          40,
+          1.08,
+          1.38
+        ]
+      ]
+    },
+    "same_cardinality_but_different_certainty": {
+      "complete": {
+        "always_events": 1,
+        "always_refs": 1,
+        "eligible_edges": 1,
+        "events_multiple_admissible": 0,
+        "fn": 1,
+        "fp": 0,
+        "max_admissible_edges": 1,
+        "never_events": 0,
+        "never_refs": 1,
+        "refs_multiple_admissible": 0,
+        "sometimes_events": 0,
+        "sometimes_refs": 0,
+        "tp": 1
+      },
+      "estimates": [
+        [
+          40,
+          1,
+          1.3
+        ]
+      ],
+      "onset": {
+        "always_events": 1,
+        "always_refs": 1,
+        "eligible_edges": 1,
+        "events_multiple_admissible": 0,
+        "fn": 1,
+        "fp": 0,
+        "max_admissible_edges": 1,
+        "never_events": 0,
+        "never_refs": 1,
+        "refs_multiple_admissible": 0,
+        "sometimes_events": 0,
+        "sometimes_refs": 0,
+        "tp": 1
+      },
+      "reference": [
+        [
+          40,
+          1,
+          1.3
+        ],
+        [
+          40,
+          1.08,
+          1.38
+        ]
+      ]
+    },
+    "single_shared": {
+      "complete": {
+        "always_events": 1,
+        "always_refs": 0,
+        "eligible_edges": 2,
+        "events_multiple_admissible": 1,
+        "fn": 1,
+        "fp": 0,
+        "max_admissible_edges": 2,
+        "never_events": 0,
+        "never_refs": 0,
+        "refs_multiple_admissible": 0,
+        "sometimes_events": 0,
+        "sometimes_refs": 2,
+        "tp": 1
+      },
+      "estimates": [
+        [
+          40,
+          1.04,
+          1.34
+        ]
+      ],
+      "onset": {
+        "always_events": 1,
+        "always_refs": 0,
+        "eligible_edges": 2,
+        "events_multiple_admissible": 1,
+        "fn": 1,
+        "fp": 0,
+        "max_admissible_edges": 2,
+        "never_events": 0,
+        "never_refs": 0,
+        "refs_multiple_admissible": 0,
+        "sometimes_events": 0,
+        "sometimes_refs": 2,
+        "tp": 1
+      },
+      "reference": [
+        [
+          40,
+          1,
+          1.3
+        ],
+        [
+          40,
+          1.08,
+          1.38
+        ]
+      ]
+    },
+    "unique_two": {
+      "complete": {
+        "always_events": 2,
+        "always_refs": 2,
+        "eligible_edges": 2,
+        "events_multiple_admissible": 0,
+        "fn": 0,
+        "fp": 0,
+        "max_admissible_edges": 2,
+        "never_events": 0,
+        "never_refs": 0,
+        "refs_multiple_admissible": 0,
+        "sometimes_events": 0,
+        "sometimes_refs": 0,
+        "tp": 2
+      },
+      "estimates": [
+        [
+          40,
+          1,
+          1.3
+        ],
+        [
+          40,
+          1.08,
+          1.38
+        ]
+      ],
+      "onset": {
+        "always_events": 2,
+        "always_refs": 2,
+        "eligible_edges": 2,
+        "events_multiple_admissible": 0,
+        "fn": 0,
+        "fp": 0,
+        "max_admissible_edges": 2,
+        "never_events": 0,
+        "never_refs": 0,
+        "refs_multiple_admissible": 0,
+        "sometimes_events": 0,
+        "sometimes_refs": 0,
+        "tp": 2
+      },
+      "reference": [
+        [
+          40,
+          1,
+          1.3
+        ],
+        [
+          40,
+          1.08,
+          1.38
+        ]
+      ]
+    }
+  },
+  "id": "MATCH-IDENTITY-ROBUSTNESS-277",
+  "max_process_rss_kib": 54408,
+  "numpy": "2.3.5",
+  "plan_sha256": "bc1a1cb32a84fc84595e5d15d16e023ac5bd84dd70d2aca91774c142bb15c3f6",
+  "scipy": "1.17.0",
+  "selection": "BLOCKED_FOR_SELECTION",
+  "stanley": {
+    "complete": {
+      "always_events": 0,
+      "always_refs": 0,
+      "eligible_edges": 0,
+      "events_multiple_admissible": 0,
+      "fn": 20,
+      "fp": 7,
+      "max_admissible_edges": 0,
+      "never_events": 7,
+      "never_refs": 20,
+      "refs_multiple_admissible": 0,
+      "sometimes_events": 0,
+      "sometimes_refs": 0,
+      "tp": 0
+    },
+    "onset": {
+      "always_events": 6,
+      "always_refs": 6,
+      "eligible_edges": 6,
+      "events_multiple_admissible": 0,
+      "fn": 14,
+      "fp": 1,
+      "max_admissible_edges": 6,
+      "never_events": 1,
+      "never_refs": 14,
+      "refs_multiple_admissible": 0,
+      "sometimes_events": 0,
+      "sometimes_refs": 0,
+      "tp": 6
+    }
+  },
+  "stanley_archived_inputs_sha256": [
+    "eccb5e0fa18b4cd115d2c4c621ba71315bf41cea203d2b367f5a26d79d75462f",
+    "b6ec44714fcf76969a28424aca38a03b3c5eceeab8a1dd02a2daf6563f4186b4",
+    "341c48b25ec08c5a0009d8381bf08a5d62a7ce8c6d467bb14bc0329a86e75780"
+  ],
+  "status": "QA",
+  "tectonic": {
+    "bp": {
+      "complete": {
+        "always_events": 104,
+        "always_refs": 104,
+        "eligible_edges": 104,
+        "events_multiple_admissible": 0,
+        "fn": 70,
+        "fp": 59,
+        "max_admissible_edges": 104,
+        "never_events": 59,
+        "never_refs": 70,
+        "refs_multiple_admissible": 0,
+        "sometimes_events": 0,
+        "sometimes_refs": 0,
+        "tp": 104
+      },
+      "onset": {
+        "always_events": 143,
+        "always_refs": 143,
+        "eligible_edges": 143,
+        "events_multiple_admissible": 0,
+        "fn": 31,
+        "fp": 20,
+        "max_admissible_edges": 143,
+        "never_events": 20,
+        "never_refs": 31,
+        "refs_multiple_admissible": 0,
+        "sometimes_events": 0,
+        "sometimes_refs": 0,
+        "tp": 143
+      }
+    },
+    "det": {
+      "complete": {
+        "always_events": 144,
+        "always_refs": 144,
+        "eligible_edges": 144,
+        "events_multiple_admissible": 0,
+        "fn": 30,
+        "fp": 16,
+        "max_admissible_edges": 144,
+        "never_events": 16,
+        "never_refs": 30,
+        "refs_multiple_admissible": 0,
+        "sometimes_events": 0,
+        "sometimes_refs": 0,
+        "tp": 144
+      },
+      "onset": {
+        "always_events": 144,
+        "always_refs": 144,
+        "eligible_edges": 144,
+        "events_multiple_admissible": 0,
+        "fn": 30,
+        "fp": 16,
+        "max_admissible_edges": 144,
+        "never_events": 16,
+        "never_refs": 30,
+        "refs_multiple_admissible": 0,
+        "sometimes_events": 0,
+        "sometimes_refs": 0,
+        "tp": 144
+      }
+    },
+    "v277": {
+      "complete": {
+        "always_events": 13,
+        "always_refs": 13,
+        "eligible_edges": 13,
+        "events_multiple_admissible": 0,
+        "fn": 161,
+        "fp": 61,
+        "max_admissible_edges": 13,
+        "never_events": 61,
+        "never_refs": 161,
+        "refs_multiple_admissible": 0,
+        "sometimes_events": 0,
+        "sometimes_refs": 0,
+        "tp": 13
+      },
+      "onset": {
+        "always_events": 40,
+        "always_refs": 41,
+        "eligible_edges": 42,
+        "events_multiple_admissible": 0,
+        "fn": 133,
+        "fp": 33,
+        "max_admissible_edges": 42,
+        "never_events": 32,
+        "never_refs": 133,
+        "refs_multiple_admissible": 1,
+        "sometimes_events": 2,
+        "sometimes_refs": 0,
+        "tp": 41
+      }
+    }
+  },
+  "tectonic_archived_score_input_sha256": {
+    "bp": "189f4900dcde70178fb81f6a68289b0783b93ccdaf8853c01353cf2067d98f4b",
+    "det": "1df4f53ed0ecad03995993fa10e37e899eaa8cc9fa9dc9ba121882aa462575fc",
+    "v277": "40cc87a3b5bca8b41017516dc190a859ad0e91f28f86f9e6f88cbc450c1233be"
+  },
+  "tectonic_counterfactual_engine_replacement_for_qa_only": {
+    "bp": {
+      "complete": {
+        "certain_gain_refs": 21,
+        "certain_loss_refs": 61,
+        "note": "Potential counts are per-reference, not jointly attainable counts.",
+        "potential_gain_refs": 21,
+        "potential_loss_refs": 61,
+        "preserved_certain_refs": 83
+      },
+      "onset": {
+        "certain_gain_refs": 29,
+        "certain_loss_refs": 30,
+        "note": "Potential counts are per-reference, not jointly attainable counts.",
+        "potential_gain_refs": 29,
+        "potential_loss_refs": 30,
+        "preserved_certain_refs": 114
+      }
+    },
+    "v277": {
+      "complete": {
+        "certain_gain_refs": 3,
+        "certain_loss_refs": 134,
+        "note": "Potential counts are per-reference, not jointly attainable counts.",
+        "potential_gain_refs": 3,
+        "potential_loss_refs": 134,
+        "preserved_certain_refs": 10
+      },
+      "onset": {
+        "certain_gain_refs": 7,
+        "certain_loss_refs": 110,
+        "note": "Potential counts are per-reference, not jointly attainable counts.",
+        "potential_gain_refs": 7,
+        "potential_loss_refs": 110,
+        "preserved_certain_refs": 34
+      }
+    }
+  },
+  "tectonic_ref_sha256": "84c2c7a60ed73e096b4d1545a1f16e2b2e6a0f2834264a4a81f9acc957b76386",
+  "tectonic_wav_sha256": "61b06a2e779b2627e8b6e6e45552e19b87af5f4603299d9dac1868cf79277bf8"
+}
