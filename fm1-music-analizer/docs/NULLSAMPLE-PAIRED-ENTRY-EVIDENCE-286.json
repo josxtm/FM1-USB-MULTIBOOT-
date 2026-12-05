@@ -1,0 +1,32 @@
+{
+  "annotation_sha": "4c4ec312c7d0db40fdf3c2be97cd01d449616d4f47b15c7c9540c19a3f1e2edf",
+  "controller_sha": "4f09cb0862f5099006c677afad143da860ef97ca47445bea15afd4c06f950fe8",
+  "engine_commit": "c912de6da8dc5c66871a8acb8c0441a2d4666193",
+  "geometry_gate": true,
+  "id": "NULLSAMPLE-PAIRED-ENTRY-286",
+  "inputs": {
+    "mix-NULL-0001.mp3": {
+      "encoded_sha": "67cd80a04b710d0ad29e923db5630195f3673c98d8f88e40e780810ebf0ba90f",
+      "format": "float32 stereo at 44100Hz",
+      "frames": 5027210,
+      "pcm_sha": "c514e189d5cb300e57cb1aa28e0fb60b05b2ab3cf4565100521489f10323cb76"
+    },
+    "stems-bass808-NULL-0001.mp3": {
+      "encoded_sha": "7594eaff53d269d4269e00bbe97813f60e5d5e5ff1988d5267001532848068fa",
+      "format": "float32 stereo at 44100Hz",
+      "frames": 5027210,
+      "pcm_sha": "6b0b098e0c9267c7861194c6c4a6cb44a3d3d69efd48677e5e6f86aab0f8de8c"
+    }
+  },
+  "json_count": 174,
+  "max_endpoint_delta_ms": 0.1745000000141772,
+  "midi_count": 174,
+  "midi_matches_within3ms": 174,
+  "midi_sha": "f76b701a641573c5e55fcaa087c1a7e35f0ddd9df1db05f76c72f7c1087d8770",
+  "pitch_support": 6,
+  "probes": 20,
+  "protocol_sha": "620b07d1548f093e8fbdcc5796cf4bf660e45824e02f0fdd150895efe93b052f",
+  "published_duration_sec": 113.9841,
+  "shift5_semitone_negative_support": 0,
+  "status": "BLOCKED"
+}
