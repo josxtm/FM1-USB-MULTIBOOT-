@@ -40,3 +40,16 @@ La adaptación a PRACTICE se hará mediante contrato, no se modifica ese módulo
 ### 229 · Banco común de Monodream y Paolo
 
 [OPL2-SYNCARP-ALTERNATE-229](OPL2-SYNCARP-ALTERNATE-229.md) · **A/B. Igualdad de seis entradas, alternativa sin ganancia exclusiva.** Admite A/K/D de Monodream y T/W/P de Paolo para el contraste causal declarado, no canciones completas ni reserva nueva. Conserva eje nominal y período verificado por separado, cuarentena de borde y percusión sin puntuar. Farhad y Acid Techno WIP quedan pendientes en el índice común.
+
+## Fase 15B · Auditoría 026, Pi 4 de 4 GB
+
+Consolidación: [220](NATURAL-ALTERNATE-EVIDENCE-220.json) no resuelve omisiones naturales; [221](STEREO-LAG-EVIDENCE-221.json) y [222](STEREO-LAG-STRESS-EVIDENCE-222.json) invalidan la separación estéreo como identificador de fuente; [223](TECTONIC-HISTORICAL-RECLIP-223.md) recupera el recorte exacto, no un render idéntico desde cero. [Jersey 214](JERSEY-REPRODUCTION-KIT-214.md) queda listo para reproducir los seis PCM autorizados. [Realizaciones 208](realizations/INDEX-EXTERNAL-REALIZATIONS-208.json): Immelmann A/Nifty B0 con etiquetas de alcance y procedencia, no fuentes contrafactuales desplegables.
+
+| Corte | Clasificación | Resultado |
+| --- | --- | --- |
+| [230](TECTONIC-COMMON-230.md) | Diagnóstico / transferible técnico | 4 motores sobre 1 exacto; 174 de 190 comandos. Oráculo solo retrospectivo; 173 ataques, 165 completas. |
+| [231](BP-ONNX-MICROBATCH-231.md) | Experimental | Ahorro RAM x86 y notas iguales en el conjunto, no equivalencia de activaciones. |
+| [232](DETTATO-DUAL-BOUNDARY-232.md) | Experimental, PASS desarrollo | +8 completas en Tectonic, 0 regresiones en ámbito; cero propuestas en otros seis brazos históricos. |
+| [233](BP-ONNX-RAW-COHORT-233.md) | Diagnóstico / QA | Cambios crudos ONNX por posición/tamaño; no corregidos. |
+
+[Matriz científica ARM64](RPI4-SCIENCE-MATRIX-15B.md). La Pi 4 física (4 GB) no se ha ensayado; se distingue de metadatos de paquetes y medidas x86. Siguiente prioridad: reserva positiva de otro productor con descartes verificables, negativos que engañen simultáneamente a ambos motores y pruebas reales de ARM64 cuando esté disponible. No declarar 95 % global.
