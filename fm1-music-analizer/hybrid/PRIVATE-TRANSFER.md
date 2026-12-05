@@ -245,3 +245,7 @@ SHA-256 de los archivos del commit `79a00cd` (obtenidos sobre el árbol actual, 
 - `tests/test_rpi4_server.py`: `5bbaac4de05b3deff88539cbbdafde8b61ae8fbd88521ee6d0aece79a76f0454`.
 
 El paquete de transferencia del snapshot `6a3d9f9` y su manifiesto de hashes están en el [artefacto 15944962147](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47549846158/artifacts/15944962147). Su extracción pasó 113 pruebas y omitió una optativa en x86-64 con dependencias existentes. Se debe verificar cada lote frente a la arquitectura privada antes de integrar; no es una actualización directa del maestro.
+
+### Fase 16B — actualización de aplicación Raspberry
+
+Commit `3eaaeac`: `rpi4/release_manager.py`, `rpi4/update.sh`, `rpi4/rollback.sh`, `tests/test_rpi4_update.py`. Contrato: fuente extraída con `CANDIDATE-MANIFEST.json`; comprueba tamaños, SHA-256, enlaces y archivos no declarados, exige servicio inactivo y guarda respaldo de `hybrid`, sin tocar trabajos ni configuración. El ZIP de origen debe cotejarse por canal independiente: el manifiesto sin firma no acredita autenticidad. Pruebas: `python -m unittest discover -s fm1-music-analizer/hybrid/tests -p test_rpi4_update.py -v`, 5 PASS. Revertir deteniendo el servicio y ejecutando `rollback.sh` con el nombre del respaldo. No probado en systemd/Pi ni ante interrupción eléctrica; no integra el maestro privado ni modifica su arquitectura.

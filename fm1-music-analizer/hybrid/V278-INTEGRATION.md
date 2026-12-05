@@ -61,3 +61,7 @@ The optional Dettato observer reproduced all 123 Neon stock outputs exactly and 
 ### Fase 16 — transferencia aislada, 2026-12-05 UTC
 
 El backend Raspberry Pi de `79a00cd` es candidato técnico independiente y no ha sido integrado en el maestro privado. No se presupone compatibilidad de interfaces. Integrar solo tras revisión y regresiones privadas, conservando una copia de rollback; la selección automática y los correctores experimentales permanecen bloqueados. Véanse `PRIVATE-TRANSFER.md` y el protocolo de puesta en servicio.
+
+### Fase 16B — límites de transferencia
+
+La actualización reversible `3eaaeac` solo administra la copia local `hybrid` del prototipo y no es un parche para el maestro privado. Los lotes A–F y sus regresiones se mantienen independientes; la integración en el maestro requiere revisión de interfaces y pruebas privadas. La ruta Basic Pitch ONNX sin red pasó en ARM64 genérico con TensorFlow ausente declarado por `pip check`; no se presenta como instalación oficial completa. Las hipótesis rechazadas siguen desactivadas.

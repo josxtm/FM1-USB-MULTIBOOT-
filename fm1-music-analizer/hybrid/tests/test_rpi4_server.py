@@ -4,6 +4,25 @@ from http.server import ThreadingHTTPServer
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'rpi4'))
 from server import Jobs,make_handler,require_private_address
 class RaspberryBackendTests(unittest.TestCase):
+ def test_https_validates_local_identity_and_authentication(self):
+  import shutil,ssl,subprocess
+  if not shutil.which('openssl'):self.skipTest('openssl no disponible')
+  with tempfile.TemporaryDirectory() as d:
+   root=Path(d);key=root/'key.pem';cert=root/'cert.pem'
+   subprocess.run(['openssl','req','-x509','-newkey','rsa:2048','-nodes','-days','1','-subj','/CN=localhost','-addext','subjectAltName=DNS:localhost','-keyout',str(key),'-out',str(cert)],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,check=True)
+   jobs=Jobs(root/'jobs',{},min_disk=0,min_available=0)
+   srv=ThreadingHTTPServer(('127.0.0.1',0),make_handler(jobs,'x'*40))
+   context=ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER);context.minimum_version=ssl.TLSVersion.TLSv1_2;context.load_cert_chain(cert,key);srv.socket=context.wrap_socket(srv.socket,server_side=True)
+   thread=threading.Thread(target=srv.serve_forever,daemon=True);thread.start()
+   try:
+    trust=ssl.create_default_context(cafile=str(cert))
+    conn=http.client.HTTPSConnection('localhost',srv.server_port,context=trust,timeout=5)
+    conn.request('GET','/api/jobs');response=conn.getresponse();self.assertEqual(response.status,401);response.read()
+    conn.request('GET','/api/jobs',headers={'Authorization':'Bearer '+'x'*40});response=conn.getresponse();self.assertEqual(response.status,200);response.read();conn.close()
+    bad=http.client.HTTPSConnection('127.0.0.1',srv.server_port,context=trust,timeout=5)
+    with self.assertRaises(ssl.SSLCertVerificationError):bad.request('GET','/')
+    bad.close()
+   finally:srv.shutdown();srv.server_close();thread.join()
  def test_binding_and_authenticated_http(self):
   self.assertEqual(require_private_address('127.0.0.1'),'127.0.0.1')
   for address in ('0.0.0.0','8.8.8.8','169.254.1.1'):
@@ -14,6 +33,8 @@ class RaspberryBackendTests(unittest.TestCase):
    try:
     conn=http.client.HTTPConnection('127.0.0.1',server.server_port,timeout=5)
     conn.request('GET','/api/jobs');r=conn.getresponse();self.assertEqual(r.status,401);r.read()
+    for method,path in [('POST','/api/jobs/'+'a'*32+'/cancel'),('DELETE','/api/jobs/'+'a'*32),('GET','/api/jobs/'+'a'*32+'/result/events.json')]:
+     conn.request(method,path);r=conn.getresponse();self.assertEqual(r.status,401);r.read()
     conn.request('GET','/api/jobs',headers={'Authorization':'Bearer '+'x'*40});r=conn.getresponse();self.assertEqual(r.status,200);self.assertEqual(json.loads(r.read()),{'jobs':[]})
     conn.request('POST','/api/jobs',body=b'bad',headers={'Authorization':'Bearer '+'x'*40,'X-Engine':'unknown'});r=conn.getresponse();self.assertEqual(r.status,400);r.read()
     conn.request('GET','/api/jobs/../../result/events.json',headers={'Authorization':'Bearer '+'x'*40});r=conn.getresponse();self.assertEqual(r.status,404);r.read();conn.close()

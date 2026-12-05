@@ -32,7 +32,7 @@ def build(output):
   paths.append(str(path))
  payload={name:(root/name).read_bytes() for name in sorted(set(paths))}
  if module+'rpi4/server.py' not in payload or module+'rpi4/index.html' not in payload:raise ValueError('RPi4 sources must be tracked')
- manifest={'name':'FM1-MUSIC-ANALIZER-RPI4-ARM64','version':'0.2.0','source_commit':commit,'status':'experimental_arm64_generic_only_no_physical_pi','private_master_included':False,'models_included':False,'automatic_recovery_enabled':False,'files':{name:{'sha256':hashlib.sha256(data).hexdigest(),'bytes':len(data)} for name,data in payload.items()}}
+ manifest={'name':'FM1-MUSIC-ANALIZER-RPI4-ARM64','version':'0.3.0','source_commit':commit,'status':'experimental_arm64_generic_only_no_physical_pi','private_master_included':False,'models_included':False,'automatic_recovery_enabled':False,'files':{name:{'sha256':hashlib.sha256(data).hexdigest(),'bytes':len(data)} for name,data in payload.items()}}
  payload['CANDIDATE-MANIFEST.json']=(json.dumps(manifest,ensure_ascii=False,sort_keys=True,indent=2)+'\n').encode()
  output=Path(output)
  if output.exists():raise FileExistsError(output)

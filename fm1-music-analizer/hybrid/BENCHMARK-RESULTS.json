@@ -1000,5 +1000,21 @@
       "recovered_and_verified": true,
       "extracted_tests": "113 PASS, 1 SKIPPED, dependencias preexistentes x86-64"
     }
+  },
+  "rpi4_phase16b": {
+    "utc": "2026-12-05",
+    "arm64_offline": {
+      "workflow": 47551109622,
+      "environment": "contenedor Debian Bookworm en runner ARM64 genérico; network none",
+      "test_status": "118 PASS, 1 SKIPPED",
+      "six_synthetic_wav": "PASS de integridad; no es precisión musical",
+      "model_sha256": "2c3c1d144bfa61ad236e92e169c13535c880469a12a047d4e73451f2c059a0ec",
+      "peak_rss_kib": 414944,
+      "pip_check": "FAIL: TensorFlow ausente",
+      "artifact_id": 15945219318
+    },
+    "physical_rpi": "BLOCKED",
+    "dettato_arm64": "PENDING",
+    "automatic_selection": "BLOCKED_FOR_SELECTION"
   }
 }
