@@ -2106,3 +2106,8 @@ Prioridad: recuperación pre-RAW (35 %), DUAL-BOUNDARY-232 congelado (25 %), dur
 ### Fase 16B · Cierre 232 y diagnóstico por operador
 
 [Índice de fase 16B](PHASE16B-SCIENCE-TRANSFER-INDEX.md). DUAL-BOUNDARY-232 queda **rechazado como selector automático** y congelado con el control Settel 257. [264](CONTEXT-OPERATOR-SPLIT-264.md) verifica paridad y distingue convolución temporal y mezcla de alturas en 0–4: trasladar solo la segunda rescata los picos del bajo en laboratorio, sin reproducir la pérdida inversa y con numerosos cambios colaterales; la interacción coherente D→P reproduce el contraste bidireccional. No usar donantes ni desactivar capas. CONTEXTUAL-CANDIDATE-AUDIT queda experimental, sin selección ni cambios sobre el motor. `confidence:null/BLOCKED_FOR_SELECTION`.
+
+
+### 16B · Evidencia acústica disponible en mezcla
+
+Ver [267](OCTAVE-COMPETING-FIT-267.md). El ajuste por parciales exclusivos distingue portadoras graves en el PCM, no eventos independientes de eco o intermodulación. Sin altas en el ámbito Tectonic y sin aprobación. Conservar QA negativo, no introducirlo como rescate ni procesamiento global. El [índice científico](PHASE16B-SCIENCE-TRANSFER-INDEX.md) enlaza los parámetros y evidencias.
