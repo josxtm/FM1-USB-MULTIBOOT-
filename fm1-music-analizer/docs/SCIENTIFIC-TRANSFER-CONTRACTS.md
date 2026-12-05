@@ -471,3 +471,11 @@ Conservar SHA de `data` separado de WAV completo y procesos con configuración v
 ## [NIFTY-COMPRESS-STAGES-148 / CYCLE-ALIGN-END-150](NIFTY-COMPRESS-CYCLE-148-150.md) · control causal transferible, corrección FAIL
 
 Contrato de QA: hashes de PCM estéreo y entradas exactas, mismo patrón congelado e inserto activado/desactivado. Verificar identidad y error temporal continuo por etapa, no solo F1. La pérdida de una identidad en 148 es anterior a REPAIR; las diferencias de dos finales son posteriores a RAW. Al comparar ventanas por forma periódica hay que alinear su origen de fase; eso no resuelve el cambio de timbre, el enmascaramiento ni una nueva excitación de igual altura. [manifiesto](NIFTY-COMPRESS-CYCLE-EVIDENCE-148-150.json). No corresponde integrar 149 ni 150.
+
+## [NIFTY-COMPRESS-LOCALITY-151](NIFTY-COMPRESS-LOCALITY-151.md) + [NIFTY-REPAIR-COHORT-153](NIFTY-REPAIR-COHORT-153.md) · contrato negativo sobre procedencia y vecindad
+
+Diagnóstico reproducible: mantener exactamente el PCM, tokens no objetivo y sus filas de evidencia; variar presencia del token anterior y medir cambios de inicio/extremo e identidades dentro y fuera de la misma ventana REPAIR. Una nota omitida puede alterar el final de otra; no tratar sus cambios como evidencia independiente. El vector trasplantado es un oráculo experimental, no entrada de producto. Las métricas de comando no certifican final audible. Activación SKIPPED.
+
+## [NEON-DRUM-ATTRIBUTION-152](NEON-DRUM-ATTRIBUTION-152.md) · control de fuentes para falsos positivos de percusión
+
+Repetir factorial de stems con PCM archivado idéntico, cotejar todas las emisiones y contraste con golpes efectivos. Las salidas de rutas fijadas sobre las mismas activaciones sirven para aislar efectos; no son política musical. Ausencia de sonido de batería no equivale a ausencia de comandos. Conservar GM y rol separados y abstenerse si no hay fuente corroborada.
