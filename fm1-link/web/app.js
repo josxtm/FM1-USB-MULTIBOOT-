@@ -52,6 +52,10 @@ function render(){
   }
   for(const [id,key] of [["received","received"],["sent","sent"],["skipped","skipped_clock_ticks"]])$(id).textContent=live?state[key]:"—";
   $("events").textContent=live?state.recent.map(e=>e.seq+" "+(e.direction==="in"?"IN ":"OUT")+" "+(names[e.role]||e.role)+" · "+e.bytes.map(x=>x.toString(16).padStart(2,"0").toUpperCase()).join(" ")).join("\n")||"Sin eventos recientes":"Sin datos";
+  const t=state?.clock_timing,w=state?.worker_diagnostics,m=w?.route_monitor;
+  const ms=v=>Number.isFinite(v)?(v/1e6).toFixed(3)+" ms":"—";
+  const pct=v=>Number.isFinite(v)?v.toFixed(2)+" %":"—";
+  $("timing-diagnostics").textContent=state?[`Pulsos medidos: ${t?.samples??"—"}`,`Retraso P95: ${ms(t?.p95_lateness_upper_ns)}`,`Error de intervalo P95: ${ms(t?.p95_interval_error_upper_ns)}`,`CPU media del worker: ${pct(w?.cpu_average_percent)}`,`Pico RSS: ${Number.isFinite(w?.peak_rss_kib)?(w.peak_rss_kib/1024).toFixed(1)+" MiB":"—"}`,`Última comprobación ALSA: ${ms(m?.last_duration_ns)}`,`Comprobaciones ALSA correctas: ${m?.successful_samples??"—"}`].join("\n"):"Sin datos";
   drawGraph();
 }
 async function api(action=null){
