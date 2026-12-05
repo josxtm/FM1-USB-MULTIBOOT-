@@ -57,6 +57,8 @@ Auditoría 021 · 5 de diciembre de 2026. Evidencia y prioridades científicas; 
 | 207 | A/B | Once vectores, 10 coinciden; geometría no demuestra testigo independiente. | [Auditoría](PHASE14-MULTIEVIDENCE-206-209.md) |
 | 208 | A | Cinco manifiestos externos sanitizados, condiciones de identidad PCM explícitas. | [Índice de realizaciones](realizations/INDEX-EXTERNAL-REALIZATIONS-208.json) |
 | 209 | D | La sustracción por recurrencia degrada Jersey y elimina bajo genuino sincronizado. | [Pruebas](PHASE14-MULTIEVIDENCE-206-209.md) |
+| 210 | D/E | Ajuste chirp/portadora: mejorar un coeficiente no identifica origen; falsos por resonancia y aliases PCM. | [Cortes 210–211](CHIRP-AND-CODEX-QA-210-211.md) |
+| 211 | A/B | 11 subvectores y paquete técnico reproducible; testigo futuro ligado a la operación. | [Cortes 210–211](CHIRP-AND-CODEX-QA-210-211.md) |
 
 ## Siguientes cortes
 
