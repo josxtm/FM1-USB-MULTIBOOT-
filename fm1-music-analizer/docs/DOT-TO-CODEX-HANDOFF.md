@@ -772,3 +772,7 @@ Zen: PASS causal (8/8 pares duplicados exactos, dos comandos aislados). Al retir
 ## 97. [CROSS-EVENT-DELAY-WITNESS-146](CROSS-EVENT-DELAY-WITNESS-146.md): FAIL como veto de ecos
 
 El filtro común se ajustó con tres pares de otras alturas, no con el evento candidato. Retardo fijo: 8/16 compatibles; caso adverso de nueva impresión intencional de PCM idéntico: también 8/16. En el Settel archivado no hubo anclas suficientes ni cambios de identidades. No reutilizar como criterio de borrado ni como probabilidad; el [manifiesto](CROSS-EVENT-DELAY-WITNESS-EVIDENCE-146.json) conserva los controles. Reserva nueva SKIPPED sin consumirla. `confidence:null` / `BLOCKED_FOR_SELECTION`.
+
+## 98. [NIFTYSARDINE-RENDER-ADMISSION-147](NIFTYSARDINE-RENDER-ADMISSION-147.md): PASS de render parcial
+
+Pareja nueva de bajo ZynAddSubFX de NiftySardine: mismo patrón activo, única intervención en compresor, PCM idéntico 2/2 dentro de cada brazo. El original completo no repite PCM y está BLOCKED; no convertir notas padre del arpegiador en referencias. [manifiesto](NIFTYSARDINE-RENDER-ADMISSION-EVIDENCE-147.json). Inferencias y etiquetas acústicas aún SKIPPED. Sin cambio de confianza ni de configuración.
