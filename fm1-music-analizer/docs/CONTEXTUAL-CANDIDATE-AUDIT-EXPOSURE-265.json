@@ -1,0 +1,96 @@
+{
+  "aggregates": {
+    "BM": {
+      "all": {
+        "candidates": 58,
+        "matches_partial_bass_coordinates": 9
+      },
+      "cap3": {
+        "candidates": 3,
+        "matches_partial_bass_coordinates": 0
+      },
+      "eligible": {
+        "candidates": 14,
+        "matches_partial_bass_coordinates": 5
+      },
+      "pitch": {
+        "candidates": 26,
+        "matches_partial_bass_coordinates": 9
+      },
+      "pitch_time": {
+        "candidates": 14,
+        "matches_partial_bass_coordinates": 5
+      }
+    },
+    "BPM": {
+      "all": {
+        "candidates": 53,
+        "matches_partial_bass_coordinates": 9
+      },
+      "cap3": {
+        "candidates": 3,
+        "matches_partial_bass_coordinates": 0
+      },
+      "eligible": {
+        "candidates": 15,
+        "matches_partial_bass_coordinates": 5
+      },
+      "pitch": {
+        "candidates": 28,
+        "matches_partial_bass_coordinates": 9
+      },
+      "pitch_time": {
+        "candidates": 15,
+        "matches_partial_bass_coordinates": 5
+      }
+    },
+    "M": {
+      "all": {
+        "candidates": 24,
+        "matches_partial_bass_coordinates": 0
+      },
+      "cap3": {
+        "candidates": 3,
+        "matches_partial_bass_coordinates": 0
+      },
+      "eligible": {
+        "candidates": 5,
+        "matches_partial_bass_coordinates": 0
+      },
+      "pitch": {
+        "candidates": 9,
+        "matches_partial_bass_coordinates": 0
+      },
+      "pitch_time": {
+        "candidates": 5,
+        "matches_partial_bass_coordinates": 0
+      }
+    },
+    "PM": {
+      "all": {
+        "candidates": 30,
+        "matches_partial_bass_coordinates": 1
+      },
+      "cap3": {
+        "candidates": 3,
+        "matches_partial_bass_coordinates": 0
+      },
+      "eligible": {
+        "candidates": 8,
+        "matches_partial_bass_coordinates": 0
+      },
+      "pitch": {
+        "candidates": 15,
+        "matches_partial_bass_coordinates": 1
+      },
+      "pitch_time": {
+        "candidates": 8,
+        "matches_partial_bass_coordinates": 0
+      }
+    }
+  },
+  "baseline_265_sha256": "0e3f65e371b20ffd4553329fa0d495698331ec318b3da82da4219bfdb680590e",
+  "context": "retrospective audit of cap exposure; reference not used to admit or rescore neural inference",
+  "controller_sha256": "db973b4b2b75f50639c22a0305269215feb32fd823d6fe1e4c120f7ec2cc6f78",
+  "freeze_sha256": "d0b6f84e3b4cd846f6f021e87d26d169ef49c4831f81ad4aaeca2b402b4eecf9"
+}
