@@ -1,0 +1,344 @@
+{
+  "auto_delete": false,
+  "condition_notes": [
+    "Delay estimated only from pairs of detector attacks. Three anchors of different pitches with temporally separate events; target never fits shared filter.",
+    "The lag is optimized on all anchor windows; held-anchor residuals retest filter weights only. No claim of a fully cross-validated lag.",
+    "Two hypotheses have identical PCM; a match is not proof of an effect or permission to delete a note.",
+    "Native L and E are frozen development, not new independent reserves. Strict in-audio quarantine. No reference times as gate inputs."
+  ],
+  "confidence": null,
+  "configuration": {
+    "anchor_pitches": 3,
+    "anchor_relative_rms_max": 0.15,
+    "anchor_rms_floor": 0.00015,
+    "lag_range_s": [
+      0.11,
+      0.65
+    ],
+    "lag_search_samples": 12,
+    "lag_tolerance_s": 0.002,
+    "loo_relative_rms_max": 0.23,
+    "lowpass_hz": [
+      360,
+      750,
+      1500,
+      2400
+    ],
+    "lowpass_order": 2,
+    "min_second_pitch_power_factor": 0.035,
+    "min_target_explained_rms": 0.00015,
+    "pitch_separation_semitones": 3,
+    "rate": 8000,
+    "ref_matching_tolerance_s": 0.05,
+    "ridge_scaled": 1e-05,
+    "source_diff_rms_floor": 0.00015,
+    "source_spacing_s": 0.24,
+    "target_half_relative_rms_max": 0.2,
+    "target_relative_rms_max": 0.13,
+    "transfer_norm_max": 1.8,
+    "window_after_s": 0.095,
+    "window_before_s": 0.006
+  },
+  "dependencies": {
+    "BLAS_threads": 1,
+    "numpy": "2.3.5",
+    "python": "3.12.16",
+    "scipy": "1.17.0"
+  },
+  "development": [
+    "frozen Settel clean and known filtered contrast 112/113 for coverage; neither held nor tuned",
+    "procedural sinusoid+additive resonant controls seed 741463 with fixed and changing paths"
+  ],
+  "hashes": {
+    "gate146.py": "d10788fa6cc73310c515ce0079aa607514da046988fe92fc8d0fbc448edf6347",
+    "native146.json": "75a2f7d2c43e7eed2059a2776f854c86c26014a4d1113cef71127341bc819656",
+    "native146.py": "cee1d3f62e88fa2e99e0f5e8605b21b8cc97950a153f18e90fb9e56dd388a7d7",
+    "plan146.json": "a8db9c59d37004610c516589665820e0e5a6eaa75cc5242a8e8c9f01de3be1b0",
+    "qa146.json": "93e9cef97463dbfba3895183d7856f96194923bd86d7d679fd4fe2605e7efa51",
+    "qa146.py": "1780172450f0f56470c8f9e42cff57c6c83bbf2793bb70bcc578bd649d82e599"
+  },
+  "holdout": "No legitimate producer heldout claimed. A new fully observed stereo/voice and independent producer bank only after positives and hard negatives pass the frozen QA gate.",
+  "hypothesis": "A fixed causal filter transferable across independent pitch events could distinguish a repeated delay contribution from a new attack, where local-copy similarity cannot. The target must not fit its own filter.",
+  "id": "CROSS-EVENT-DELAY-WITNESS-146",
+  "independent_holdout_status": "SKIPPED_DEVELOPMENT_GATE_FAILED",
+  "native_archived": {
+    "E": {
+      "grouped": {
+        "events": 32,
+        "pairs": 15,
+        "pcm_sha": "302059938e2800921ca39051c49615a91492200470690aa7296ff1f28dc9494c",
+        "process_rss_MiB": 107.859375,
+        "reasons": {
+          "INSUFFICIENT_ANCHORS": 15
+        },
+        "scores": {
+          "complete": {
+            "after": [
+              32,
+              0,
+              0
+            ],
+            "before": [
+              32,
+              0,
+              0
+            ],
+            "gain": 0,
+            "loss": 0
+          },
+          "onset": {
+            "after": [
+              32,
+              0,
+              0
+            ],
+            "before": [
+              32,
+              0,
+              0
+            ],
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        "wall_s": 0.029232504999995967,
+        "wav_sha": "629442bb3d64d9478ebaa6c17065e57bbaa472ab23821bf057509ee1695073b4",
+        "witness": 0
+      },
+      "raw": {
+        "events": 33,
+        "pairs": 19,
+        "pcm_sha": "302059938e2800921ca39051c49615a91492200470690aa7296ff1f28dc9494c",
+        "process_rss_MiB": 107.859375,
+        "reasons": {
+          "INSUFFICIENT_ANCHORS": 19
+        },
+        "scores": {
+          "complete": {
+            "after": [
+              32,
+              1,
+              0
+            ],
+            "before": [
+              32,
+              1,
+              0
+            ],
+            "gain": 0,
+            "loss": 0
+          },
+          "onset": {
+            "after": [
+              32,
+              1,
+              0
+            ],
+            "before": [
+              32,
+              1,
+              0
+            ],
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        "wall_s": 0.031429570999989664,
+        "wav_sha": "629442bb3d64d9478ebaa6c17065e57bbaa472ab23821bf057509ee1695073b4",
+        "witness": 0
+      }
+    },
+    "L": {
+      "grouped": {
+        "events": 32,
+        "pairs": 15,
+        "pcm_sha": "ac3a1fb66738cc88e1a19817f022e62db1695de7e1edf135206a0face32fe527",
+        "process_rss_MiB": 107.69140625,
+        "reasons": {
+          "INSUFFICIENT_ANCHORS": 15
+        },
+        "scores": {
+          "complete": {
+            "after": [
+              32,
+              0,
+              0
+            ],
+            "before": [
+              32,
+              0,
+              0
+            ],
+            "gain": 0,
+            "loss": 0
+          },
+          "onset": {
+            "after": [
+              32,
+              0,
+              0
+            ],
+            "before": [
+              32,
+              0,
+              0
+            ],
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        "wall_s": 0.02711180000000013,
+        "wav_sha": "d9ec8b855b390b9e3c99e776eda98c1a0cc41a1493015a692641b8b6cc9c5a0b",
+        "witness": 0
+      },
+      "raw": {
+        "events": 32,
+        "pairs": 15,
+        "pcm_sha": "ac3a1fb66738cc88e1a19817f022e62db1695de7e1edf135206a0face32fe527",
+        "process_rss_MiB": 107.69140625,
+        "reasons": {
+          "INSUFFICIENT_ANCHORS": 15
+        },
+        "scores": {
+          "complete": {
+            "after": [
+              32,
+              0,
+              0
+            ],
+            "before": [
+              32,
+              0,
+              0
+            ],
+            "gain": 0,
+            "loss": 0
+          },
+          "onset": {
+            "after": [
+              32,
+              0,
+              0
+            ],
+            "before": [
+              32,
+              0,
+              0
+            ],
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        "wall_s": 0.03322930400000246,
+        "wav_sha": "d9ec8b855b390b9e3c99e776eda98c1a0cc41a1493015a692641b8b6cc9c5a0b",
+        "witness": 0
+      }
+    }
+  },
+  "notes": "Synthetic vectors are injected observed candidates, not transcriber results; model-supplied candidates in development compared without changing any engine.",
+  "qa_gate": {
+    "comparison": "GUARD vs no deletion and local similarity as diagnostic, no reference read by proposer",
+    "max_false_veto": 0,
+    "max_lost_identity": 0,
+    "min_fixed_path_recall": 0.75
+  },
+  "scope": "Two-channel fixed stereo path with enough isolated observed same-pitch pairs at a common lag; no global veto. Definitive counterexamples include indistinguishable reprints, changing delays and concurrent reattack.",
+  "selection": "BLOCKED_FOR_SELECTION",
+  "status": "FAIL",
+  "synthetic": {
+    "cost": {
+      "rss_MiB": 131.0078125,
+      "wall_s": 9.777629637000004
+    },
+    "qa": {
+      "different_filter": {
+        "COMPATIBLE_SHARED_DELAY": 63,
+        "TARGET_RESIDUAL": 17,
+        "known_pure_echo": 16,
+        "n": 16,
+        "witness": 0
+      },
+      "echo_plus_reattack": {
+        "COMPATIBLE_SHARED_DELAY": 63,
+        "TARGET_RESIDUAL": 17,
+        "known_pure_echo": 0,
+        "n": 16,
+        "witness": 0
+      },
+      "echo_plus_weak_reattack": {
+        "COMPATIBLE_SHARED_DELAY": 63,
+        "TARGET_RESIDUAL": 17,
+        "known_pure_echo": 0,
+        "n": 16,
+        "witness": 0
+      },
+      "feedback": {
+        "COMPATIBLE_SHARED_DELAY": 71,
+        "TARGET_RESIDUAL": 9,
+        "known_pure_echo": 16,
+        "n": 16,
+        "witness": 8
+      },
+      "fixed": {
+        "COMPATIBLE_SHARED_DELAY": 71,
+        "TARGET_RESIDUAL": 9,
+        "known_pure_echo": 16,
+        "n": 16,
+        "witness": 8
+      },
+      "intentional_processed_reprint_identical_PCM": {
+        "COMPATIBLE_SHARED_DELAY": 71,
+        "TARGET_RESIDUAL": 9,
+        "known_pure_echo": 0,
+        "n": 16,
+        "witness": 8
+      },
+      "modulated": {
+        "COMPATIBLE_SHARED_DELAY": 63,
+        "TARGET_RESIDUAL": 17,
+        "known_pure_echo": 0,
+        "n": 16,
+        "witness": 0
+      },
+      "rearticulated": {
+        "COMPATIBLE_SHARED_DELAY": 63,
+        "TARGET_RESIDUAL": 17,
+        "known_pure_echo": 0,
+        "n": 16,
+        "witness": 0
+      },
+      "sparse_no_other_echoes": {
+        "INSUFFICIENT_ANCHORS": 80,
+        "known_pure_echo": 16,
+        "n": 16,
+        "witness": 0
+      }
+    },
+    "sha256_first_vectors_float32le": {
+      "different_filter": "1f0092bda8c81ea327c48304830eb93957901b00e6653ce7d4c0136b30520a3a",
+      "echo_plus_reattack": "addcb4e1d1363541092b447daedb2d137703bfaa3fff2ca1b34f98d64d56b1ed",
+      "echo_plus_weak_reattack": "9220a58370b6e9b7eb74d169e2c63e9a8e0f02245572339016165e2c0bf428be",
+      "feedback": "4bcbeb08f47e528c0fb0b60861c8d388a702d9dfd5fccdbeb1007dbf36d5e6b5",
+      "fixed": "8b05c771a3da4394252fe21b422ea18c7ebf093f734b56b09ceee1abbd411ae4",
+      "intentional_processed_reprint_identical_PCM": "8b05c771a3da4394252fe21b422ea18c7ebf093f734b56b09ceee1abbd411ae4",
+      "modulated": "380d72335c4ce63d1a376f1ea718b4f4704a908468c2b4a69dbc44df09276a86",
+      "rearticulated": "3c03c8b943e7b1f3c4a06ab49c061dc4d4eedd496cbfc61b1da06d96d650b60d",
+      "sparse_no_other_echoes": "d75f7b5c86b29ad9817627c182310205932b3da7e9033ba6b05071dd7df80112"
+    }
+  },
+  "target_level_diagnostic": {
+    "negative_target_attack": {
+      "identities_lost_simulated": 8,
+      "identities_new": 0,
+      "note": "Known intentional printed events counted in negative score; the PCM-identical pair cannot adjudicate source intent."
+    },
+    "positive_pure_echo": {
+      "f1": 0.36363636363636365,
+      "fn": 48,
+      "fp": 8,
+      "precision": 0.6666666666666666,
+      "sensitivity": 0.25,
+      "tp": 16
+    }
+  }
+}

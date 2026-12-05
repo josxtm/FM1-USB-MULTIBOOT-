@@ -1,0 +1,1416 @@
+{
+  "audio_manifest": {
+    "duration": 14,
+    "plan133_sha": "4a6b58e3f4be409078b60be3a929b60059798ef8a7724e37f962ba17a769d55c",
+    "plan_sha": "417f7320d10fd341348c8f9b95d3331ac1ff73d9a9a49da8cb579269bf42198b",
+    "refs132_sha": "640557af6e237d825e95bdb0748dd802888c22a72fa67c01d251c91e69b4c6f5",
+    "voices": {
+      "D": {
+        "channels": 2,
+        "different_window_frames": 0,
+        "first_window_rms": 0.0843493874916902,
+        "frames": 617400,
+        "full_native_frames": 2054400,
+        "full_pcm_first": "5bcbe9ec069f9647d6bbecf3a4effb43f3613bd6c431950f75b222dd7afa40fe",
+        "full_pcm_second": "5bcbe9ec069f9647d6bbecf3a4effb43f3613bd6c431950f75b222dd7afa40fe",
+        "pcm_first": "c192f17f0e791118ecb87de33d9014719e84da452899446860514f36d26353c6",
+        "pcm_second": "c192f17f0e791118ecb87de33d9014719e84da452899446860514f36d26353c6",
+        "peak_window": 1.3465813398361206,
+        "rate": 44100,
+        "source_mmp_sha": "4caab2676e53f98bb5cf73cdfe37bb75a6cf1d232a51342a5a0e9e8407982aa4",
+        "start_frame": 0,
+        "status": "BLOCKED"
+      },
+      "P": {
+        "channels": 2,
+        "frames": 617400,
+        "pcm": "b577afde5a0460ffebc56ce992c921aa97efa7da0a20728536b4fa3cdd55d42b",
+        "peak_window": 0.47130346298217773,
+        "rate": 44100,
+        "status": "PASS_DERIVED",
+        "wav_sha": "cd41bd6ba3d1f5f3b49859bed4b8c6cc54bcf5b49dd5c84fb33fa460f1054624"
+      },
+      "T": {
+        "channels": 2,
+        "different_window_frames": 0,
+        "first_window_rms": 0.014627900234488837,
+        "frames": 617400,
+        "full_native_frames": 12473856,
+        "full_pcm_first": "94c1757766bab32b2977d3282ae89f62e27efec4400f68ba31025c56011dd061",
+        "full_pcm_second": "94c1757766bab32b2977d3282ae89f62e27efec4400f68ba31025c56011dd061",
+        "pcm_first": "070724ec44757219534de71840e11188bf8e434c7345da64e5539dd85b122912",
+        "pcm_second": "070724ec44757219534de71840e11188bf8e434c7345da64e5539dd85b122912",
+        "peak_window": 0.14605531096458435,
+        "rate": 44100,
+        "source_mmp_sha": "652509d378d48ac30c8e7157bb7d7b819dcaf5673d63a3bf79d9d320ce569cfe",
+        "start_frame": 2557800,
+        "status": "PASS",
+        "wav_sha": "145d8dfc196c0fd57e573594d93e2e21a32256e9c65ad9f1b437141d15ba6ce2"
+      },
+      "W": {
+        "channels": 2,
+        "frames": 617400,
+        "pcm": "68303fbd04fe2bed19176cf45e86d49cbe3872b516951671dc8e68137ef9dcb5",
+        "peak_window": 0.49054959416389465,
+        "rate": 44100,
+        "status": "PASS_DERIVED",
+        "wav_sha": "02dc3a66eaa1e3b52999823e479252dc791bc9fb5cae293043066e5410aee594"
+      }
+    }
+  },
+  "bp_rejects": {
+    "P": 73,
+    "T": 45,
+    "W": 102
+  },
+  "bp_w_short_provenance": {
+    "frames_histogram": {
+      "5": 2,
+      "6": 6,
+      "7": 3,
+      "8": 1
+    },
+    "missed_with_exact_one_reject": 12
+  },
+  "confidence": null,
+  "diagnosis": {
+    "bp_stock_exact_shared_keys": 15,
+    "exact_pcm_sum": true,
+    "exact_rejects_exclusive_W_against_T": 97,
+    "exact_rejects_shared_P_W": 1,
+    "exact_rejects_shared_T_W": 5,
+    "near_onset_analysis_window_ms": [
+      -20,
+      60
+    ],
+    "onset_local_P_over_T_db": [
+      -241.7830851469259,
+      5.960602363317986,
+      6.204840988435489,
+      6.4342916154392995,
+      10.297876070562268
+    ],
+    "overall_power_P_over_T_dB": 6.0993597450378525
+  },
+  "metric_sha256": "c4367af51dc131a92320d14314c93951f01560ae9fc1e19a0745becee1675f52",
+  "metrics": {
+    "T": {
+      "BP": {
+        "command": {
+          "full": {
+            "counts": [
+              0,
+              64,
+              64
+            ],
+            "f1": 0.0,
+            "gains_if_mix": null,
+            "loss_if_mix": null,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "onset": {
+            "counts": [
+              0,
+              64,
+              64
+            ],
+            "f1": 0.0,
+            "gains_if_mix": null,
+            "loss_if_mix": null,
+            "precision": 0.0,
+            "recall": 0.0
+          }
+        },
+        "key_dispatch": {
+          "full": {
+            "counts": [
+              0,
+              64,
+              64
+            ],
+            "f1": 0.0,
+            "gains_if_mix": null,
+            "loss_if_mix": null,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "onset": {
+            "counts": [
+              0,
+              64,
+              64
+            ],
+            "f1": 0.0,
+            "gains_if_mix": null,
+            "loss_if_mix": null,
+            "precision": 0.0,
+            "recall": 0.0
+          }
+        },
+        "period": {
+          "full": {
+            "counts": [
+              63,
+              1,
+              1
+            ],
+            "f1": 0.984375,
+            "gains_if_mix": null,
+            "loss_if_mix": null,
+            "precision": 0.984375,
+            "recall": 0.984375
+          },
+          "onset": {
+            "counts": [
+              64,
+              0,
+              0
+            ],
+            "f1": 1.0,
+            "gains_if_mix": null,
+            "loss_if_mix": null,
+            "precision": 1.0,
+            "recall": 1.0
+          }
+        }
+      },
+      "GROUPED": {
+        "command": {
+          "full": {
+            "counts": [
+              64,
+              0,
+              0
+            ],
+            "f1": 1.0,
+            "gains_if_mix": null,
+            "loss_if_mix": null,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "onset": {
+            "counts": [
+              64,
+              0,
+              0
+            ],
+            "f1": 1.0,
+            "gains_if_mix": null,
+            "loss_if_mix": null,
+            "precision": 1.0,
+            "recall": 1.0
+          }
+        },
+        "key_dispatch": {
+          "full": {
+            "counts": [
+              64,
+              0,
+              0
+            ],
+            "f1": 1.0,
+            "gains_if_mix": null,
+            "loss_if_mix": null,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "onset": {
+            "counts": [
+              64,
+              0,
+              0
+            ],
+            "f1": 1.0,
+            "gains_if_mix": null,
+            "loss_if_mix": null,
+            "precision": 1.0,
+            "recall": 1.0
+          }
+        },
+        "period": {
+          "full": {
+            "counts": [
+              0,
+              64,
+              64
+            ],
+            "f1": 0.0,
+            "gains_if_mix": null,
+            "loss_if_mix": null,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "onset": {
+            "counts": [
+              0,
+              64,
+              64
+            ],
+            "f1": 0.0,
+            "gains_if_mix": null,
+            "loss_if_mix": null,
+            "precision": 0.0,
+            "recall": 0.0
+          }
+        }
+      },
+      "RAW": {
+        "command": {
+          "full": {
+            "counts": [
+              64,
+              0,
+              0
+            ],
+            "f1": 1.0,
+            "gains_if_mix": null,
+            "loss_if_mix": null,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "onset": {
+            "counts": [
+              64,
+              0,
+              0
+            ],
+            "f1": 1.0,
+            "gains_if_mix": null,
+            "loss_if_mix": null,
+            "precision": 1.0,
+            "recall": 1.0
+          }
+        },
+        "key_dispatch": {
+          "full": {
+            "counts": [
+              64,
+              0,
+              0
+            ],
+            "f1": 1.0,
+            "gains_if_mix": null,
+            "loss_if_mix": null,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "onset": {
+            "counts": [
+              64,
+              0,
+              0
+            ],
+            "f1": 1.0,
+            "gains_if_mix": null,
+            "loss_if_mix": null,
+            "precision": 1.0,
+            "recall": 1.0
+          }
+        },
+        "period": {
+          "full": {
+            "counts": [
+              0,
+              64,
+              64
+            ],
+            "f1": 0.0,
+            "gains_if_mix": null,
+            "loss_if_mix": null,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "onset": {
+            "counts": [
+              0,
+              64,
+              64
+            ],
+            "f1": 0.0,
+            "gains_if_mix": null,
+            "loss_if_mix": null,
+            "precision": 0.0,
+            "recall": 0.0
+          }
+        }
+      },
+      "REPAIR": {
+        "command": {
+          "full": {
+            "counts": [
+              64,
+              0,
+              0
+            ],
+            "f1": 1.0,
+            "gains_if_mix": null,
+            "loss_if_mix": null,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "onset": {
+            "counts": [
+              64,
+              0,
+              0
+            ],
+            "f1": 1.0,
+            "gains_if_mix": null,
+            "loss_if_mix": null,
+            "precision": 1.0,
+            "recall": 1.0
+          }
+        },
+        "key_dispatch": {
+          "full": {
+            "counts": [
+              64,
+              0,
+              0
+            ],
+            "f1": 1.0,
+            "gains_if_mix": null,
+            "loss_if_mix": null,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "onset": {
+            "counts": [
+              64,
+              0,
+              0
+            ],
+            "f1": 1.0,
+            "gains_if_mix": null,
+            "loss_if_mix": null,
+            "precision": 1.0,
+            "recall": 1.0
+          }
+        },
+        "period": {
+          "full": {
+            "counts": [
+              0,
+              64,
+              64
+            ],
+            "f1": 0.0,
+            "gains_if_mix": null,
+            "loss_if_mix": null,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "onset": {
+            "counts": [
+              0,
+              64,
+              64
+            ],
+            "f1": 0.0,
+            "gains_if_mix": null,
+            "loss_if_mix": null,
+            "precision": 0.0,
+            "recall": 0.0
+          }
+        }
+      },
+      "v277": {
+        "command": {
+          "full": {
+            "counts": [
+              0,
+              64,
+              64
+            ],
+            "f1": 0.0,
+            "gains_if_mix": null,
+            "loss_if_mix": null,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "onset": {
+            "counts": [
+              0,
+              64,
+              64
+            ],
+            "f1": 0.0,
+            "gains_if_mix": null,
+            "loss_if_mix": null,
+            "precision": 0.0,
+            "recall": 0.0
+          }
+        },
+        "key_dispatch": {
+          "full": {
+            "counts": [
+              0,
+              64,
+              64
+            ],
+            "f1": 0.0,
+            "gains_if_mix": null,
+            "loss_if_mix": null,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "onset": {
+            "counts": [
+              0,
+              64,
+              64
+            ],
+            "f1": 0.0,
+            "gains_if_mix": null,
+            "loss_if_mix": null,
+            "precision": 0.0,
+            "recall": 0.0
+          }
+        },
+        "period": {
+          "full": {
+            "counts": [
+              64,
+              0,
+              0
+            ],
+            "f1": 1.0,
+            "gains_if_mix": null,
+            "loss_if_mix": null,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "onset": {
+            "counts": [
+              64,
+              0,
+              0
+            ],
+            "f1": 1.0,
+            "gains_if_mix": null,
+            "loss_if_mix": null,
+            "precision": 1.0,
+            "recall": 1.0
+          }
+        }
+      }
+    },
+    "W": {
+      "BP": {
+        "command": {
+          "full": {
+            "counts": [
+              0,
+              64,
+              64
+            ],
+            "f1": 0.0,
+            "gains_if_mix": 0,
+            "loss_if_mix": 0,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "onset": {
+            "counts": [
+              0,
+              64,
+              64
+            ],
+            "f1": 0.0,
+            "gains_if_mix": 0,
+            "loss_if_mix": 0,
+            "precision": 0.0,
+            "recall": 0.0
+          }
+        },
+        "key_dispatch": {
+          "full": {
+            "counts": [
+              0,
+              64,
+              64
+            ],
+            "f1": 0.0,
+            "gains_if_mix": 0,
+            "loss_if_mix": 0,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "onset": {
+            "counts": [
+              0,
+              64,
+              64
+            ],
+            "f1": 0.0,
+            "gains_if_mix": 0,
+            "loss_if_mix": 0,
+            "precision": 0.0,
+            "recall": 0.0
+          }
+        },
+        "period": {
+          "full": {
+            "counts": [
+              51,
+              13,
+              13
+            ],
+            "f1": 0.796875,
+            "gains_if_mix": 0,
+            "loss_if_mix": 12,
+            "precision": 0.796875,
+            "recall": 0.796875
+          },
+          "onset": {
+            "counts": [
+              52,
+              12,
+              12
+            ],
+            "f1": 0.8125,
+            "gains_if_mix": 0,
+            "loss_if_mix": 12,
+            "precision": 0.8125,
+            "recall": 0.8125
+          }
+        }
+      },
+      "GROUPED": {
+        "command": {
+          "full": {
+            "counts": [
+              64,
+              0,
+              0
+            ],
+            "f1": 1.0,
+            "gains_if_mix": 0,
+            "loss_if_mix": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "onset": {
+            "counts": [
+              64,
+              0,
+              0
+            ],
+            "f1": 1.0,
+            "gains_if_mix": 0,
+            "loss_if_mix": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          }
+        },
+        "key_dispatch": {
+          "full": {
+            "counts": [
+              64,
+              0,
+              0
+            ],
+            "f1": 1.0,
+            "gains_if_mix": 0,
+            "loss_if_mix": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "onset": {
+            "counts": [
+              64,
+              0,
+              0
+            ],
+            "f1": 1.0,
+            "gains_if_mix": 0,
+            "loss_if_mix": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          }
+        },
+        "period": {
+          "full": {
+            "counts": [
+              0,
+              64,
+              64
+            ],
+            "f1": 0.0,
+            "gains_if_mix": 0,
+            "loss_if_mix": 0,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "onset": {
+            "counts": [
+              0,
+              64,
+              64
+            ],
+            "f1": 0.0,
+            "gains_if_mix": 0,
+            "loss_if_mix": 0,
+            "precision": 0.0,
+            "recall": 0.0
+          }
+        }
+      },
+      "RAW": {
+        "command": {
+          "full": {
+            "counts": [
+              64,
+              0,
+              0
+            ],
+            "f1": 1.0,
+            "gains_if_mix": 0,
+            "loss_if_mix": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "onset": {
+            "counts": [
+              64,
+              0,
+              0
+            ],
+            "f1": 1.0,
+            "gains_if_mix": 0,
+            "loss_if_mix": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          }
+        },
+        "key_dispatch": {
+          "full": {
+            "counts": [
+              64,
+              0,
+              0
+            ],
+            "f1": 1.0,
+            "gains_if_mix": 0,
+            "loss_if_mix": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "onset": {
+            "counts": [
+              64,
+              0,
+              0
+            ],
+            "f1": 1.0,
+            "gains_if_mix": 0,
+            "loss_if_mix": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          }
+        },
+        "period": {
+          "full": {
+            "counts": [
+              0,
+              64,
+              64
+            ],
+            "f1": 0.0,
+            "gains_if_mix": 0,
+            "loss_if_mix": 0,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "onset": {
+            "counts": [
+              0,
+              64,
+              64
+            ],
+            "f1": 0.0,
+            "gains_if_mix": 0,
+            "loss_if_mix": 0,
+            "precision": 0.0,
+            "recall": 0.0
+          }
+        }
+      },
+      "REPAIR": {
+        "command": {
+          "full": {
+            "counts": [
+              64,
+              0,
+              0
+            ],
+            "f1": 1.0,
+            "gains_if_mix": 0,
+            "loss_if_mix": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "onset": {
+            "counts": [
+              64,
+              0,
+              0
+            ],
+            "f1": 1.0,
+            "gains_if_mix": 0,
+            "loss_if_mix": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          }
+        },
+        "key_dispatch": {
+          "full": {
+            "counts": [
+              64,
+              0,
+              0
+            ],
+            "f1": 1.0,
+            "gains_if_mix": 0,
+            "loss_if_mix": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "onset": {
+            "counts": [
+              64,
+              0,
+              0
+            ],
+            "f1": 1.0,
+            "gains_if_mix": 0,
+            "loss_if_mix": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          }
+        },
+        "period": {
+          "full": {
+            "counts": [
+              0,
+              64,
+              64
+            ],
+            "f1": 0.0,
+            "gains_if_mix": 0,
+            "loss_if_mix": 0,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "onset": {
+            "counts": [
+              0,
+              64,
+              64
+            ],
+            "f1": 0.0,
+            "gains_if_mix": 0,
+            "loss_if_mix": 0,
+            "precision": 0.0,
+            "recall": 0.0
+          }
+        }
+      },
+      "v277": {
+        "command": {
+          "full": {
+            "counts": [
+              0,
+              64,
+              64
+            ],
+            "f1": 0.0,
+            "gains_if_mix": 0,
+            "loss_if_mix": 0,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "onset": {
+            "counts": [
+              0,
+              64,
+              64
+            ],
+            "f1": 0.0,
+            "gains_if_mix": 0,
+            "loss_if_mix": 0,
+            "precision": 0.0,
+            "recall": 0.0
+          }
+        },
+        "key_dispatch": {
+          "full": {
+            "counts": [
+              0,
+              64,
+              64
+            ],
+            "f1": 0.0,
+            "gains_if_mix": 0,
+            "loss_if_mix": 0,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "onset": {
+            "counts": [
+              0,
+              64,
+              64
+            ],
+            "f1": 0.0,
+            "gains_if_mix": 0,
+            "loss_if_mix": 0,
+            "precision": 0.0,
+            "recall": 0.0
+          }
+        },
+        "period": {
+          "full": {
+            "counts": [
+              64,
+              0,
+              0
+            ],
+            "f1": 1.0,
+            "gains_if_mix": 0,
+            "loss_if_mix": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "onset": {
+            "counts": [
+              64,
+              0,
+              0
+            ],
+            "f1": 1.0,
+            "gains_if_mix": 0,
+            "loss_if_mix": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          }
+        }
+      }
+    }
+  },
+  "phase": {
+    "T": {
+      "BP": {
+        "historical": {
+          "full_after": [
+            63,
+            1,
+            1
+          ],
+          "full_before": [
+            63,
+            1,
+            1
+          ],
+          "proposed": 0,
+          "proposed_gain": 0,
+          "proposed_loss": 0,
+          "reason": {
+            "note too short": 64
+          },
+          "wall_s": 0.0004361499999845364
+        },
+        "short": {
+          "full_after": [
+            63,
+            1,
+            1
+          ],
+          "full_before": [
+            63,
+            1,
+            1
+          ],
+          "proposed": 0,
+          "proposed_gain": 0,
+          "proposed_loss": 0,
+          "reason": {
+            "insufficient evidence": 63,
+            "note too short": 1
+          },
+          "wall_s": 0.3690638310000054
+        }
+      },
+      "GROUPED": {
+        "historical": {
+          "full_after": [
+            0,
+            64,
+            64
+          ],
+          "full_before": [
+            0,
+            64,
+            64
+          ],
+          "proposed": 0,
+          "proposed_gain": 0,
+          "proposed_loss": 0,
+          "reason": {
+            "note too short": 64
+          },
+          "wall_s": 0.0003142919999845617
+        },
+        "short": {
+          "full_after": [
+            0,
+            64,
+            64
+          ],
+          "full_before": [
+            0,
+            64,
+            64
+          ],
+          "proposed": 0,
+          "proposed_gain": 0,
+          "proposed_loss": 0,
+          "reason": {
+            "insufficient evidence": 63,
+            "note too short": 1
+          },
+          "wall_s": 0.392816425000035
+        }
+      },
+      "RAW": {
+        "historical": {
+          "full_after": [
+            0,
+            64,
+            64
+          ],
+          "full_before": [
+            0,
+            64,
+            64
+          ],
+          "proposed": 0,
+          "proposed_gain": 0,
+          "proposed_loss": 0,
+          "reason": {
+            "note too short": 64
+          },
+          "wall_s": 0.00038918199999216085
+        },
+        "short": {
+          "full_after": [
+            0,
+            64,
+            64
+          ],
+          "full_before": [
+            0,
+            64,
+            64
+          ],
+          "proposed": 0,
+          "proposed_gain": 0,
+          "proposed_loss": 0,
+          "reason": {
+            "insufficient evidence": 63,
+            "note too short": 1
+          },
+          "wall_s": 0.3442087589999687
+        }
+      },
+      "REPAIR": {
+        "historical": {
+          "full_after": [
+            0,
+            64,
+            64
+          ],
+          "full_before": [
+            0,
+            64,
+            64
+          ],
+          "proposed": 0,
+          "proposed_gain": 0,
+          "proposed_loss": 0,
+          "reason": {
+            "note too short": 64
+          },
+          "wall_s": 0.0003600889999688661
+        },
+        "short": {
+          "full_after": [
+            0,
+            64,
+            64
+          ],
+          "full_before": [
+            0,
+            64,
+            64
+          ],
+          "proposed": 0,
+          "proposed_gain": 0,
+          "proposed_loss": 0,
+          "reason": {
+            "insufficient evidence": 63,
+            "note too short": 1
+          },
+          "wall_s": 0.33867870900002117
+        }
+      },
+      "v277": {
+        "historical": {
+          "full_after": [
+            64,
+            0,
+            0
+          ],
+          "full_before": [
+            64,
+            0,
+            0
+          ],
+          "proposed": 0,
+          "proposed_gain": 0,
+          "proposed_loss": 0,
+          "reason": {
+            "note too short": 64
+          },
+          "wall_s": 0.0019401409999773023
+        },
+        "short": {
+          "full_after": [
+            64,
+            0,
+            0
+          ],
+          "full_before": [
+            64,
+            0,
+            0
+          ],
+          "proposed": 0,
+          "proposed_gain": 0,
+          "proposed_loss": 0,
+          "reason": {
+            "insufficient evidence": 63,
+            "insufficient valid centers": 1
+          },
+          "wall_s": 0.34742502900002137
+        }
+      }
+    },
+    "W": {
+      "BP": {
+        "historical": {
+          "full_after": [
+            51,
+            13,
+            13
+          ],
+          "full_before": [
+            51,
+            13,
+            13
+          ],
+          "proposed": 0,
+          "proposed_gain": 0,
+          "proposed_loss": 0,
+          "reason": {
+            "source not corroborated": 64
+          },
+          "wall_s": 0.00042727800001785
+        },
+        "short": {
+          "full_after": [
+            51,
+            13,
+            13
+          ],
+          "full_before": [
+            51,
+            13,
+            13
+          ],
+          "proposed": 0,
+          "proposed_gain": 0,
+          "proposed_loss": 0,
+          "reason": {
+            "source not corroborated": 64
+          },
+          "wall_s": 0.000324806999969951
+        }
+      },
+      "GROUPED": {
+        "historical": {
+          "full_after": [
+            0,
+            64,
+            64
+          ],
+          "full_before": [
+            0,
+            64,
+            64
+          ],
+          "proposed": 0,
+          "proposed_gain": 0,
+          "proposed_loss": 0,
+          "reason": {
+            "source not corroborated": 64
+          },
+          "wall_s": 0.000235336000002917
+        },
+        "short": {
+          "full_after": [
+            0,
+            64,
+            64
+          ],
+          "full_before": [
+            0,
+            64,
+            64
+          ],
+          "proposed": 0,
+          "proposed_gain": 0,
+          "proposed_loss": 0,
+          "reason": {
+            "source not corroborated": 64
+          },
+          "wall_s": 0.0002181499999664993
+        }
+      },
+      "RAW": {
+        "historical": {
+          "full_after": [
+            0,
+            64,
+            64
+          ],
+          "full_before": [
+            0,
+            64,
+            64
+          ],
+          "proposed": 0,
+          "proposed_gain": 0,
+          "proposed_loss": 0,
+          "reason": {
+            "source not corroborated": 64
+          },
+          "wall_s": 0.0002307689999838658
+        },
+        "short": {
+          "full_after": [
+            0,
+            64,
+            64
+          ],
+          "full_before": [
+            0,
+            64,
+            64
+          ],
+          "proposed": 0,
+          "proposed_gain": 0,
+          "proposed_loss": 0,
+          "reason": {
+            "source not corroborated": 64
+          },
+          "wall_s": 0.00021819100004449865
+        }
+      },
+      "REPAIR": {
+        "historical": {
+          "full_after": [
+            0,
+            64,
+            64
+          ],
+          "full_before": [
+            0,
+            64,
+            64
+          ],
+          "proposed": 0,
+          "proposed_gain": 0,
+          "proposed_loss": 0,
+          "reason": {
+            "source not corroborated": 64
+          },
+          "wall_s": 0.00021935199998779353
+        },
+        "short": {
+          "full_after": [
+            0,
+            64,
+            64
+          ],
+          "full_before": [
+            0,
+            64,
+            64
+          ],
+          "proposed": 0,
+          "proposed_gain": 0,
+          "proposed_loss": 0,
+          "reason": {
+            "source not corroborated": 64
+          },
+          "wall_s": 0.00021116100003837346
+        }
+      },
+      "v277": {
+        "historical": {
+          "full_after": [
+            64,
+            0,
+            0
+          ],
+          "full_before": [
+            64,
+            0,
+            0
+          ],
+          "proposed": 0,
+          "proposed_gain": 0,
+          "proposed_loss": 0,
+          "reason": {
+            "source not corroborated": 64
+          },
+          "wall_s": 0.0002845479999677991
+        },
+        "short": {
+          "full_after": [
+            64,
+            0,
+            0
+          ],
+          "full_before": [
+            64,
+            0,
+            0
+          ],
+          "proposed": 0,
+          "proposed_gain": 0,
+          "proposed_loss": 0,
+          "reason": {
+            "source not corroborated": 64
+          },
+          "wall_s": 0.0002549949999774981
+        }
+      }
+    }
+  },
+  "project_sources": [
+    "https://lmms.io/lsp/24762",
+    "https://lmms.io/lsp/24767"
+  ],
+  "schema": 1,
+  "selection": "BLOCKED_FOR_SELECTION",
+  "short_geometry_controls": {
+    "cases": {
+      "audible_release_weak_after": {
+        "original": {
+          "note too short": 24
+        },
+        "proposals": 0,
+        "proposed_outside_30ms": 0,
+        "proposed_would_lose_stock_identity": 0,
+        "short": {
+          "insufficient evidence": 24
+        }
+      },
+      "early_end": {
+        "original": {
+          "note too short": 24
+        },
+        "proposals": 24,
+        "proposed_outside_30ms": 0,
+        "proposed_would_lose_stock_identity": 0,
+        "short": {
+          "periodicity loss proposal": 24
+        }
+      },
+      "same_pitch_neighbor": {
+        "original": {
+          "note too short": 24
+        },
+        "proposals": 0,
+        "proposed_outside_30ms": 0,
+        "proposed_would_lose_stock_identity": 0,
+        "short": {
+          "insufficient evidence": 17,
+          "pitch evidence insufficient or edge maximum": 7
+        }
+      },
+      "stock_valid": {
+        "original": {
+          "note too short": 24
+        },
+        "proposals": 0,
+        "proposed_outside_30ms": 0,
+        "proposed_would_lose_stock_identity": 0,
+        "short": {
+          "insufficient evidence": 24
+        }
+      },
+      "sustain_dip": {
+        "original": {
+          "note too short": 24
+        },
+        "proposals": 0,
+        "proposed_outside_30ms": 0,
+        "proposed_would_lose_stock_identity": 0,
+        "short": {
+          "insufficient evidence": 24
+        }
+      }
+    },
+    "peak_rss": 27.421875,
+    "seconds": 0.7232109660000106
+  },
+  "short_geometry_required_negative": {
+    "cases": {
+      "fast_fm_tail": {
+        "lost_gt_50ms": 24,
+        "proposes": 24,
+        "reasons": {
+          "periodicity loss proposal": 24
+        },
+        "tail_floor_RMS_FS": 0.011327003899443609
+      },
+      "new_colour": {
+        "lost_gt_50ms": 24,
+        "proposes": 24,
+        "reasons": {
+          "periodicity loss proposal": 24
+        },
+        "tail_floor_RMS_FS": 0.01195980947959824
+      },
+      "unpitched_tail": {
+        "lost_gt_50ms": 24,
+        "proposes": 24,
+        "reasons": {
+          "periodicity loss proposal": 24
+        },
+        "tail_floor_RMS_FS": 0.012999999999999998
+      }
+    },
+    "input_count": 72
+  },
+  "status_scope": {
+    "derived_P_W_contrast": "PASS_QA_ONLY",
+    "native_D": "BLOCKED",
+    "native_T": "PASS",
+    "short_geometry134": "FAIL"
+  }
+}

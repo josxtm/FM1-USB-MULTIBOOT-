@@ -1,0 +1,198 @@
+{
+  "confidence": null,
+  "results": {
+    "193": {
+      "census": {
+        "short_explicit": 160
+      },
+      "distinct_clone_content_by_module_type": {
+        "short_explicit: Analog generator": 4
+      },
+      "id": "IMMELMANN-PITCHED-MODULE-SCREEN-193",
+      "no_inference": true,
+      "plan_sha": "e7ad547bfbda87a9f2e6a1f75eb5bdb238f0f9f899248cabda011f4b259f97ad",
+      "selected_type_list": [
+        "Analog generator"
+      ]
+    },
+    "194": {
+      "arms": {
+        "dryB": {
+          "pcm_sha": "940801988501253440ca71064a3297d5db0101395774b5d9c6698b05d4071df3",
+          "peak_fs": 0.20080184936523438,
+          "repeat_exact": true
+        },
+        "dryC": {
+          "pcm_sha": "cf70cc7a370b96276cbb68d171351ab34cc23b63dd6e789192cc8c62da93e1c0",
+          "peak_fs": 0.0,
+          "repeat_exact": true
+        },
+        "mixA": {
+          "pcm_sha": "277901df51dc07d82a9ca7d7620b219320b2ed9a8c73a02d41848ac925cc0258",
+          "peak_fs": 1.1460789442062378,
+          "repeat_exact": true
+        },
+        "mixB": {
+          "pcm_sha": "277901df51dc07d82a9ca7d7620b219320b2ed9a8c73a02d41848ac925cc0258",
+          "peak_fs": 1.1460789442062378,
+          "repeat_exact": true
+        },
+        "mixC": {
+          "pcm_sha": "637fc2ec47eb4813462818992f7c7ed8a3950c2b6d47efcedd0e97c9b5e0dee9",
+          "peak_fs": 1.1460789442062378,
+          "repeat_exact": true
+        }
+      },
+      "command_pitch": 36,
+      "diff": {
+        "dry": {
+          "first_delta_ms": 0.3401360544217687,
+          "octaves": {
+            "-12": {
+              "amp_fs": 0.004281357960990617,
+              "r2": 0.0005056619891143921
+            },
+            "0": {
+              "amp_fs": 0.1884586660297829,
+              "r2": 0.9931702473942815
+            },
+            "12": {
+              "amp_fs": 0.00941604460007417,
+              "r2": 0.002446711027928372
+            },
+            "24": {
+              "amp_fs": 0.002669219140805173,
+              "r2": 0.00019876118756967376
+            }
+          },
+          "pre_minus20_peak_fs": 0.0,
+          "rms90": 0.1337352132303179
+        },
+        "mix": {
+          "first_delta_ms": 1.2925170068027212,
+          "octaves": {
+            "-12": {
+              "amp_fs": 0.013132582860812272,
+              "r2": 0.002285187554105783
+            },
+            "0": {
+              "amp_fs": 0.2718105997251517,
+              "r2": 0.9855768030014036
+            },
+            "12": {
+              "amp_fs": 0.017030043561008595,
+              "r2": 0.00389900409393662
+            },
+            "24": {
+              "amp_fs": 0.004038633180151605,
+              "r2": 0.00021994169026573474
+            }
+          },
+          "pre_minus20_peak_fs": 0.0,
+          "rms90": 0.19244033737239502
+        }
+      },
+      "gate_ms": 120.0,
+      "id": "IMMELMANN-SHORT-PITCH-ADMISSION-194",
+      "no_inference": true,
+      "plan_sha": "3b184a0d72de4dfd7c9609fe679fa8de3a1bbb3f8c967daf82df7ac66b434e30"
+    },
+    "195": {
+      "arms": {
+        "dry-omit": {
+          "end_minus_operational_support_ms": [],
+          "pcm_model_sha": "e20dcd7469338722bdf08fafba6aa48ab5d7f0554729232f4092d395daa865e2",
+          "relative_support_end_ms": 124.17233560090702,
+          "relative_support_start_ms": -0.5442176870748272,
+          "stock_emissions_all": 0,
+          "target_onset_matches_ms": [],
+          "target_primary_frames_masked": [],
+          "target_primary_frames_unmasked": []
+        },
+        "dry-original": {
+          "end_minus_operational_support_ms": [],
+          "pcm_model_sha": "620e0b20c3c6f13dab5a699fd63a1645e6f340fce584bd93687cc5ea75710e86",
+          "relative_support_end_ms": 124.17233560090702,
+          "relative_support_start_ms": -0.5442176870748272,
+          "stock_emissions_all": 0,
+          "target_onset_matches_ms": [],
+          "target_primary_frames_masked": [],
+          "target_primary_frames_unmasked": []
+        },
+        "mix-omit": {
+          "end_minus_operational_support_ms": [],
+          "pcm_model_sha": "90c3fa8a34f870ded4bbe01b12da086bc34b04f4f88a2c1056f4ec90e202a030",
+          "relative_support_end_ms": 124.17233560090702,
+          "relative_support_start_ms": -0.5442176870748272,
+          "stock_emissions_all": 0,
+          "target_onset_matches_ms": [],
+          "target_primary_frames_masked": [],
+          "target_primary_frames_unmasked": []
+        },
+        "mix-original": {
+          "end_minus_operational_support_ms": [],
+          "pcm_model_sha": "2116d5b303e0ab692bc358642d613f4cb031501873d4d3c78181d5bbf9acc10c",
+          "relative_support_end_ms": 124.17233560090702,
+          "relative_support_start_ms": -0.5442176870748272,
+          "stock_emissions_all": 0,
+          "target_onset_matches_ms": [],
+          "target_primary_frames_masked": [],
+          "target_primary_frames_unmasked": []
+        }
+      },
+      "case_scope_only": true,
+      "confidence": null,
+      "exact_stock_parity": true,
+      "id": "IMMELMANN-SHORT-BP-PREFLIGHT-195",
+      "plan_sha": "7bd3a8b2df5f425f7f0999e2531d00d543d7cba6a88620260584b517e565c174",
+      "reference_sha": "135fcdd872c754b3ae3fe727435264168390b34b9bce7bef529439fd571d7a9d",
+      "rss_MiB": 186.84765625,
+      "runtime_s": 0.2478639549999997,
+      "selection": "BLOCKED_FOR_SELECTION"
+    },
+    "196": {
+      "arms": {
+        "dry-omit": {
+          "divide_warning": true,
+          "effective_nonfinite_count": 7480,
+          "effective_target_peaks_ge_point50": 0,
+          "max_effective_onset_\u00b150ms": null,
+          "max_note_command_interval": 0.09890612959861755,
+          "max_raw_onset_\u00b150ms": 0.10804247856140137,
+          "note_frames_ge_point30_in_command_interval": 0
+        },
+        "dry-original": {
+          "divide_warning": false,
+          "effective_nonfinite_count": 0,
+          "effective_target_peaks_ge_point50": 0,
+          "max_effective_onset_\u00b150ms": 0.3540595769882202,
+          "max_note_command_interval": 0.272418737411499,
+          "max_raw_onset_\u00b150ms": 0.3540595769882202,
+          "note_frames_ge_point30_in_command_interval": 0
+        },
+        "mix-omit": {
+          "divide_warning": false,
+          "effective_nonfinite_count": 0,
+          "effective_target_peaks_ge_point50": 0,
+          "max_effective_onset_\u00b150ms": 0.22999095916748047,
+          "max_note_command_interval": 0.14740759134292603,
+          "max_raw_onset_\u00b150ms": 0.22999095916748047,
+          "note_frames_ge_point30_in_command_interval": 0
+        },
+        "mix-original": {
+          "divide_warning": false,
+          "effective_nonfinite_count": 0,
+          "effective_target_peaks_ge_point50": 0,
+          "max_effective_onset_\u00b150ms": 0.2846642732620239,
+          "max_note_command_interval": 0.18831995129585266,
+          "max_raw_onset_\u00b150ms": 0.2846642732620239,
+          "note_frames_ge_point30_in_command_interval": 0
+        }
+      },
+      "id": "IMMELMANN-BP-NO-PRIMARY-196",
+      "plan_sha": "3852aab6ed68cacef68ac2db3eb26dfe60322f17ca08f7c790124722eeffaee6"
+    }
+  },
+  "scope": "one causal test case, not certification or reference for all emissions",
+  "selection": "BLOCKED_FOR_SELECTION"
+}

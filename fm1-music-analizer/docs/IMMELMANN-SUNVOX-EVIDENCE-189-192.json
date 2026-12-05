@@ -1,0 +1,272 @@
+{
+  "confidence": null,
+  "results": {
+    "189": {
+      "census": {
+        "active_pattern": 643,
+        "cloned_candidates": 882,
+        "commands_or_effects_candidates": 437,
+        "explicit_note_offs": 411,
+        "note_ons": 4005,
+        "same_module_and_pitch": 2352,
+        "same_module_pitch_and_gap": 882,
+        "supported_generator_candidates": 11
+      },
+      "clone_slots": 35,
+      "eligible_independent": 0,
+      "estimated_duration_s": 327.12,
+      "id": "IMMELMANN-SUNVOX-INTAKE-189",
+      "library_archive_sha": "abe851de9d65a10e06673bf33257154591a2ff63ad2bb298488a5941cc5f4057",
+      "library_sha": "291b24de4461b0942ff45c364bdc9d3fdf7845038a496cfa5ca34872c952006b",
+      "module_types": {
+        "Amplifier": 1,
+        "Analog generator": 7,
+        "Compressor": 7,
+        "Distortion": 4,
+        "DrumSynth": 1,
+        "EQ": 6,
+        "Echo": 5,
+        "FM": 1,
+        "Filter": 11,
+        "Flanger": 3,
+        "Kicker": 1,
+        "LFO": 4,
+        "Loop": 1,
+        "Output": 1,
+        "Reverb": 3,
+        "Sampler": 4,
+        "SpectraVoice": 1,
+        "Vibrato": 2,
+        "Vocal filter": 1
+      },
+      "no_inference": true,
+      "plan_sha": "5a577be19dac493aa29898c5a71c19089419754bfb02f51236659ef5503fe5dc",
+      "project_sha": "749a175e61df752843a05a1d97f09dfc9e08191e4c7f2eae575f5c76c6d44585",
+      "sample_rate": 44100,
+      "track_frames": 14425992,
+      "track_lines": 2726,
+      "version_hex": "0x20104"
+    },
+    "190": {
+      "A_B_exact": true,
+      "A_B_max_fs": 0.0,
+      "arms": {
+        "A": {
+          "pcm_sha": [
+            "478564397c2798c42b9cc8327f42ae030a2f2d42cc8d2368e697fa3a3da3bcec",
+            "478564397c2798c42b9cc8327f42ae030a2f2d42cc8d2368e697fa3a3da3bcec"
+          ],
+          "peak_fs": 1.720978021621704,
+          "repeat_exact": true,
+          "repeat_max_abs_fs": 0.0
+        },
+        "B": {
+          "pcm_sha": [
+            "478564397c2798c42b9cc8327f42ae030a2f2d42cc8d2368e697fa3a3da3bcec",
+            "478564397c2798c42b9cc8327f42ae030a2f2d42cc8d2368e697fa3a3da3bcec"
+          ],
+          "peak_fs": 1.720978021621704,
+          "repeat_exact": true,
+          "repeat_max_abs_fs": 0.0
+        },
+        "C": {
+          "pcm_sha": [
+            "d083ea85c080aed7a41482a0e1084faf33ccdd2900e4e7f2239b5128ae9b49f9",
+            "d083ea85c080aed7a41482a0e1084faf33ccdd2900e4e7f2239b5128ae9b49f9"
+          ],
+          "peak_fs": 1.6360005140304565,
+          "repeat_exact": true,
+          "repeat_max_abs_fs": 0.0
+        }
+      },
+      "case": {
+        "clone_occurrences": 11,
+        "gap_ms": 120.0,
+        "target_frame": 2042712,
+        "type": "Analog generator"
+      },
+      "causal_admitted": true,
+      "diff": {
+        "first_above_1e_5_rel_ms": 2.0408163265306123,
+        "local_rms_fs": 0.10873213916213552,
+        "pre_minus20_peak_fs": 0.0
+      },
+      "eligible_cloned": 11,
+      "id": "SUNVOX-CLONE-DETACH-CONTROL-190",
+      "plan_sha": "a4c25fdcf266b12491d3251e689288aa8b9786757f64a5d572b6ea6a1aec030c",
+      "sha_project": "749a175e61df752843a05a1d97f09dfc9e08191e4c7f2eae575f5c76c6d44585",
+      "sha_runtime": "291b24de4461b0942ff45c364bdc9d3fdf7845038a496cfa5ca34872c952006b"
+    },
+    "191": {
+      "analysis_gain": 0.5,
+      "arms": {
+        "B": {
+          "analysis_pcm_sha": "0acc6e43b758254ca9ec00941a7df914d11c047ca945bec7feafce73b1e0dd4f",
+          "full_pcm_sha": "478564397c2798c42b9cc8327f42ae030a2f2d42cc8d2368e697fa3a3da3bcec",
+          "peak_fs": 0.860489010810852
+        },
+        "C": {
+          "analysis_pcm_sha": "11a5224afbc4dea54ee26e67bbaaddecf4657d88112923901400973fa80cb2bd",
+          "full_pcm_sha": "d083ea85c080aed7a41482a0e1084faf33ccdd2900e4e7f2239b5128ae9b49f9",
+          "peak_fs": 0.7920575141906738
+        },
+        "D": {
+          "analysis_pcm_sha": "889f8acdf36e6cbcb1b4d30dd4970f695f186643c16e72d8d52fb4330451a13f",
+          "full_pcm_sha": "4dac00a3b7cae997badb956b7461521b46de6cff8f2b3e6922607948f1677dec",
+          "peak_fs": 1.0021259784698486
+        },
+        "E": {
+          "analysis_pcm_sha": "2183fa1cd03d062a1a6d709e4fc6f5bf4c976821b0802cc4be5740b743420245",
+          "full_pcm_sha": "5444a478fe19f250f6b841a4fbe3860ffe4331514309af993438e7063604f2cd",
+          "peak_fs": 0.7920575141906738
+        }
+      },
+      "command_nominal_midi": 24,
+      "diff": {
+        "current_with_previous": {
+          "nominal_octave_fits": {
+            "-12": {
+              "amp_fs": 0.0003404049316961938,
+              "r2": 1.7613652297909788e-05
+            },
+            "0": {
+              "amp_fs": 0.0003540873263330839,
+              "r2": 1.9309886872709292e-05
+            },
+            "12": {
+              "amp_fs": 0.0006813499480327682,
+              "r2": 7.3114573955535e-05
+            },
+            "24": {
+              "amp_fs": 0.0016228675729615606,
+              "r2": 0.0004041119054747355
+            }
+          },
+          "pre_minus20_peak": 0.0,
+          "rms90_fs": 0.0567066700123269,
+          "target_relative_first_ms": 2.0634920634920637
+        },
+        "current_without_previous": {
+          "nominal_octave_fits": {
+            "-12": {
+              "amp_fs": 0.0003173841266528217,
+              "r2": 1.2141846036040072e-05
+            },
+            "0": {
+              "amp_fs": 0.0005109046872847633,
+              "r2": 3.187681031791012e-05
+            },
+            "12": {
+              "amp_fs": 0.000866385633174079,
+              "r2": 9.403740650471004e-05
+            },
+            "24": {
+              "amp_fs": 0.0018981158226808895,
+              "r2": 0.0004404941127619244
+            }
+          },
+          "pre_minus20_peak": 0.0,
+          "rms90_fs": 0.06355990764029426,
+          "target_relative_first_ms": 2.0634920634920637
+        },
+        "previous_with_current": {
+          "nominal_octave_fits": {
+            "-12": {
+              "amp_fs": 0.00014411851812304104,
+              "r2": 1.621254534722727e-05
+            },
+            "0": {
+              "amp_fs": 0.0002288919101907971,
+              "r2": 4.1438550296590826e-05
+            },
+            "12": {
+              "amp_fs": 0.0003994054494442689,
+              "r2": 0.00012915419929304672
+            },
+            "24": {
+              "amp_fs": 0.0007341204937989142,
+              "r2": 0.0004272534576242881
+            }
+          },
+          "pre_minus20_peak": 0.0,
+          "rms90_fs": 0.024943943709232277,
+          "target_relative_first_ms": 2.0634920634920637
+        },
+        "previous_without_current": {
+          "nominal_octave_fits": {
+            "-12": {
+              "amp_fs": 0.00014411851812304104,
+              "r2": 1.621254534722727e-05
+            },
+            "0": {
+              "amp_fs": 0.0002288919101907971,
+              "r2": 4.1438550296590826e-05
+            },
+            "12": {
+              "amp_fs": 0.0003994054494442689,
+              "r2": 0.00012915419929304672
+            },
+            "24": {
+              "amp_fs": 0.0007341204937989142,
+              "r2": 0.0004272534576242881
+            }
+          },
+          "pre_minus20_peak": 0.0,
+          "rms90_fs": 0.024943943709232277,
+          "target_relative_first_ms": 2.0634920634920637
+        }
+      },
+      "factorial_residual_peak_fs": 0.25153935328125954,
+      "factorial_residual_rms_fs": 0.008902850989687459,
+      "id": "IMMELMANN-PAIR-FACTORIAL-191",
+      "no_inference": true,
+      "over_full_scale_frames": {
+        "B": 0,
+        "C": 0,
+        "D": 1,
+        "E": 0
+      },
+      "plan_sha": "d2e15eb1d2b106c817e3e8dbf1cc9383b84f4b944884645f41782efdb9cbc4e5",
+      "same_producer_group": true,
+      "scoring_admitted": false
+    },
+    "192": {
+      "arms": {
+        "B": {
+          "pcm_sha": "9c4c10cdb62a07faf04ca33f527720cbb2ed68fd5bc7c9d5de327603d9833338",
+          "repeat_exact": true
+        },
+        "C": {
+          "pcm_sha": "22a0ab09f21cd5ee1b89dd1ddb77ac3420609866c6d920b09a5a538339c1d430",
+          "repeat_exact": true
+        }
+      },
+      "first_delta_ms": 0.0,
+      "fits_pitch_admission": false,
+      "id": "IMMELMANN-DIRECT-GENERATOR-PITCH-192",
+      "no_inference": true,
+      "octave_fits": {
+        "-12": {
+          "amp_fs": 0.0030605279963302552,
+          "r2": 0.0032923196458546355
+        },
+        "0": {
+          "amp_fs": 0.003334598806937927,
+          "r2": 0.003967759734437304
+        },
+        "12": {
+          "amp_fs": 0.004263231520257355,
+          "r2": 0.006586660546281542
+        },
+        "24": {
+          "amp_fs": 0.004981494855517774,
+          "r2": 0.008831385568562444
+        }
+      },
+      "plan_sha": "72715c59b6e2564768d93bfddb44ed1e5fe0829ee351375a0a878f224b0e8b3e",
+      "rms90": 0.03736853866159879
+    }
+  },
+  "scope": "pre-inference audition and causal QA only",
+  "selection": "BLOCKED_FOR_SELECTION"
+}

@@ -1,0 +1,130 @@
+{
+  "bounce_alignment": {
+    "admitted": false,
+    "calibration_alignment": [
+      [
+        {
+          "lag_frames": -1315,
+          "r": 0.011751530325644447
+        },
+        {
+          "lag_frames": 226,
+          "r": 0.010839085411234455
+        }
+      ],
+      [
+        {
+          "lag_frames": 1660,
+          "r": 0.008192776760309897
+        },
+        {
+          "lag_frames": -2149,
+          "r": 0.025181881564655492
+        }
+      ],
+      [
+        {
+          "lag_frames": 2290,
+          "r": 0.004219445793151291
+        },
+        {
+          "lag_frames": -336,
+          "r": 0.013062351307908225
+        }
+      ]
+    ],
+    "clip_pcm_sha": "81fd4b1005a66a404a308f7d39f50100a4c5d46c68bb3042cc999075c4d822f3",
+    "id": "DDA02-BOUNCE-SIBLING-AUDIT-183",
+    "local_alignment": [
+      {
+        "admitted": false,
+        "local_center": 1.8270208333333333,
+        "measured": [
+          {
+            "lag_frames": -347,
+            "r": 0.021783277740426904
+          },
+          {
+            "lag_frames": 1310,
+            "r": 0.017002402322925995
+          }
+        ],
+        "repetition": 4
+      },
+      {
+        "admitted": false,
+        "local_center": 2.562625,
+        "measured": [
+          {
+            "lag_frames": 650,
+            "r": 0.008669620898293798
+          },
+          {
+            "lag_frames": 2042,
+            "r": 0.013755360118293791
+          }
+        ],
+        "repetition": 4
+      }
+    ],
+    "plan_sha": "263feb53013b27f3673f8f2f4a2001318cfd38a18c133d86148772019dd9c611",
+    "source_sha": [
+      "7bddf9c83b2472f78b35bd285d099922a38e2e2c0989867e0ccc0b0de94a0191",
+      "cc879ee334a4431978ba071256ff0ac29f205e8f192c72424af2c158b2d86d15"
+    ]
+  },
+  "census": {
+    "counts": {
+      "eligible": 3,
+      "grouped": 1133,
+      "inserted_grouped": 14,
+      "inserted_same_raw_pitch": 5,
+      "qualified_trace_files": 38,
+      "unsupported_trace_files": 3
+    },
+    "eligible_by_bank": {
+      "DDA02": 2,
+      "Jersey": 1
+    },
+    "plan_sha": "f65881bf1ae5c82f625e7bd0d21bf5d8631c02de4f5bf49cb0b8cf7194541b17"
+  },
+  "confidence": null,
+  "released_carrier": {
+    "delta_from_fit_ms": -8.399528503417963,
+    "fit_correlation": 0.8017033250695261,
+    "fit_lag_s": 0.744,
+    "held_correlation": 0.9997265497677681,
+    "id": "DDA02-HELD-COMMAND-CARRIER-185",
+    "inserted_onset_delta_s": 0.735600471496582,
+    "plan_sha": "8fd4656ebff030d1663cb3fc29630639d2a077d0dea50f3a67a9c2bd9ed844ee",
+    "scope": "carrier-band modulation of release only; no reference label or correction"
+  },
+  "selection": "BLOCKED_FOR_SELECTION",
+  "session_command_check": {
+    "active_and_self_solo": true,
+    "audio_bounce_route_muted": true,
+    "candidates": [
+      {
+        "held_commands": 1,
+        "near_note_off": 0,
+        "near_note_on": 0,
+        "nearest_note_on_ms": -52353.3412806193
+      },
+      {
+        "held_commands": 1,
+        "near_note_off": 0,
+        "near_note_on": 0,
+        "nearest_note_on_ms": -53088.94175211588
+      }
+    ],
+    "count_completed_commands": 1,
+    "id": "DDA02-ACTIVE-ROUTE-COMMAND-CHECK-184",
+    "midi_sha": "c8f4bd17c20b6034dc616631a242b9ed2910cde9ce96d391d2f794f28cb5b82b",
+    "provenance": "archived session, cannot establish identity with published release from equal lengths",
+    "published_mix_frames": 4850526,
+    "range_native_frames": 4850526.318367347,
+    "tempo_bpm": 56.999999969706636,
+    "tpq": 19200,
+    "unmatched_starts": 0
+  }
+}

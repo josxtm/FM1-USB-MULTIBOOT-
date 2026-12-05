@@ -1,0 +1,155 @@
+{
+  "artifact_sha256": {
+    "cohort153.py": "943e3da25dc3d569ef82cad7dc724d96349b6f5ca13e0d0919a8ae1028601f1e",
+    "plan153.json": "bf10497e551f7879eaa8c2e25d3354fac28444dfc8036cd0c9a2129f7c40d443",
+    "private153.json": "d913c725e418ad0b804f061fd4062426c1a2bd922532e9f573e9f8249477afae"
+  },
+  "confidence": null,
+  "duration_window_s": 8,
+  "id": "NIFTY-REPAIR-COHORT-153",
+  "inference_wall_s": {
+    "B0": 84.34527624500004,
+    "D0": 98.556163631
+  },
+  "output": {
+    "B0": {
+      "delta_D0_REPAIR_end_ms": 247.60000000000036,
+      "delta_parent_end_ms": 0.0,
+      "delta_parent_on_ms": 0.0,
+      "evidence_sha": "a5c1d6acb0a3aa2157cd00a585e4f3f10fe9c57ca6a3d81c4edaae70b80d580e",
+      "info": {
+        "dropped": 0,
+        "inserted": 0,
+        "kept": 5,
+        "transcribed": 5
+      },
+      "p35_inserted_by_stock_head": 0,
+      "p35_outputs": 0,
+      "retained_pairs_sha": "a6dc260460df56828e912d3387cc84c5cc10ad0b50e7a9aaef34a9dca0eec063"
+    },
+    "B0+p35": {
+      "delta_D0_REPAIR_end_ms": 1.0999999999985448,
+      "delta_parent_end_ms": -246.50000000000182,
+      "delta_parent_on_ms": 0.0,
+      "evidence_sha": "6ab902bdbb085ad5d32f055bcd891b33904d4fce88a1f31116e29df7f817641b",
+      "info": {
+        "dropped": 0,
+        "inserted": 0,
+        "kept": 6,
+        "transcribed": 6
+      },
+      "p35_inserted_by_stock_head": 0,
+      "p35_outputs": 1,
+      "retained_pairs_sha": "23c9814368fd6c79708398096929e00f68b1270e86d6fb6b84333af8c571292e"
+    },
+    "D0": {
+      "delta_D0_REPAIR_end_ms": 0.0,
+      "delta_parent_end_ms": 0.0,
+      "delta_parent_on_ms": 0.0,
+      "evidence_sha": "6c68a50162d2e631057793df98f5972f713ce3afa992ba502b7df041c992be70",
+      "info": {
+        "dropped": 0,
+        "inserted": 0,
+        "kept": 6,
+        "transcribed": 6
+      },
+      "p35_inserted_by_stock_head": 0,
+      "p35_outputs": 1,
+      "retained_pairs_sha": "cc43350483bf5e7788b0a509a9916adf7a2d2ccdf732f446944ae853e4d77ab3"
+    },
+    "D0-p35": {
+      "delta_D0_REPAIR_end_ms": 241.39999999999782,
+      "delta_parent_end_ms": 241.39999999999782,
+      "delta_parent_on_ms": -5.0,
+      "evidence_sha": "06bbc0b18615d74416f4460484ad8cb620c97b3eef7e21c0f70db9b63902cdb7",
+      "info": {
+        "dropped": 0,
+        "inserted": 0,
+        "kept": 5,
+        "transcribed": 5
+      },
+      "p35_inserted_by_stock_head": 0,
+      "p35_outputs": 0,
+      "retained_pairs_sha": "2d078400735f29e42885356fbaab60fce355ca4d9b8083253ef30bdef889e709"
+    },
+    "D0-p40": {
+      "delta_D0_REPAIR_end_ms": 0.0,
+      "delta_parent_end_ms": 0.0,
+      "delta_parent_on_ms": 0.0,
+      "evidence_sha": "d977d36f617e735a52a739169ddf0b788643dd2557cf6a1adc5ba22faa888cd7",
+      "info": {
+        "dropped": 0,
+        "inserted": 0,
+        "kept": 5,
+        "transcribed": 5
+      },
+      "p35_inserted_by_stock_head": 0,
+      "p35_outputs": 1,
+      "retained_pairs_sha": "6c8df30a0ca68070a7c320932de6f1d53c7e9c83cc35fd48a45a3c79629c01a2"
+    }
+  },
+  "parity_stock": true,
+  "plan": {
+    "case": "Contrast 148, exact D0/B0 and deterministic frozen model. This is a known development target; not a new held-out method test.",
+    "caveat": "A transplant necessarily adds a feature row from the other render. It cannot say whether the DB coefficient comes from token metadata alone or the added evidence, nor infer a missing token in unknown audio.",
+    "confidence": null,
+    "hypothesis": "The +247.6ms neighbor end change after the known local-dynamics-induced omission may arise from the missing upstream token, not solely from the recipient note's changed acoustic evidence.",
+    "id": "NIFTY-REPAIR-COHORT-153",
+    "invariants": [
+      "Validate all stock outputs before counterfactuals",
+      "No MIDI to fit or construct intervention",
+      "Keep all remaining tokens and each evidence row byte-for-byte identical",
+      "Use unchanged repair edit/apply and thresholds, no GROUPED from the experimental path",
+      "Identify p34 nearest stock RAW onset within 50 ms, require unique and valid support",
+      "Compare +/\u2212 end shifts; 50 ms substantive criterion, causal conditional on only these inputs; no acceptance or integration"
+    ],
+    "selection": "BLOCKED_FOR_SELECTION",
+    "tests": [
+      "D0 stock repeat",
+      "D0 remove only p35 token and its aligned evidence (same REPAIR 8s window as p34)",
+      "D0 remove only p40 token and evidence (different window, pre-specified negative)",
+      "B0 stock repeat",
+      "B0 append D0 p35 raw token with exact corresponding feature row (mixed-provenance control, not a valid stock run or a proposal)"
+    ]
+  },
+  "plan_sha": "bf10497e551f7879eaa8c2e25d3354fac28444dfc8036cd0c9a2129f7c40d443",
+  "rss_MiB": 1591.37109375,
+  "scoring_scope": "Known case. No F1 for the oracle transplant; no independent reserve. D0 control deletion and B0 mixed-provenance token perturbation are REPAIR-only. Grouped outputs were not generated from the counterfactual path.",
+  "script_sha": "943e3da25dc3d569ef82cad7dc724d96349b6f5ca13e0d0919a8ae1028601f1e",
+  "selection": "BLOCKED_FOR_SELECTION",
+  "source_shapes_hashes": {
+    "B0": {
+      "frames": 705600,
+      "parent_pcm": "230d105ac5e0060821763a0bd3887c336f5e751b49bac8bd7ea704d31ac970d4",
+      "parent_wav": "fb9f9bd06c0670a23a9a2d9fd2ca05de803793e276fcfa3524eeb5b9ed35dd44",
+      "pcm": "5797a8daf1a8e082fe6ef49ad65d7e5fbb61d983b753a3af41e7f77abb956f0b",
+      "t0": 0,
+      "wav": "25375577ab71b2191121f6bb85beb2acab294612bd742d3892065ef721d6ca4c"
+    },
+    "B1": {
+      "frames": 705600,
+      "parent_pcm": "230d105ac5e0060821763a0bd3887c336f5e751b49bac8bd7ea704d31ac970d4",
+      "parent_wav": "fb9f9bd06c0670a23a9a2d9fd2ca05de803793e276fcfa3524eeb5b9ed35dd44",
+      "pcm": "ee316389d57a524f4db4d6bbe617a61b7ce478f526718fb09063e0bfc95f354a",
+      "t0": 16,
+      "wav": "8905999bf8ccf6a0ea6ccea8cf70cc0ccdd4c89880e7bd960eb0f643c0b541d3"
+    },
+    "D0": {
+      "frames": 705600,
+      "parent_pcm": "97ade61f58961294fb7abb69f1e0a0d38932d06d8e2e1968aab09c805c92e3bb",
+      "parent_wav": "9e489f73c7db6a89a32702ce011f222578841a029f3d661fbbd520be99306d3b",
+      "pcm": "2462eec5ab6bb1013cec95c6bef6538926abe0c743d742f990b7664b59c2033b",
+      "t0": 0,
+      "wav": "6c334c0f75ae8146d3ae7536108691e5f91916afecf5720a0fd7c40544be7d50"
+    },
+    "D1": {
+      "frames": 705600,
+      "parent_pcm": "97ade61f58961294fb7abb69f1e0a0d38932d06d8e2e1968aab09c805c92e3bb",
+      "parent_wav": "9e489f73c7db6a89a32702ce011f222578841a029f3d661fbbd520be99306d3b",
+      "pcm": "5bc02ee361864d47817c25bc19f33ad0d55e681d0a4c1a3d34351dc4eac80cf3",
+      "t0": 16,
+      "wav": "1048b5be7407d5e217f5101e0521e24875026089653bc12c7a8c9b082b5d99a4"
+    }
+  },
+  "status": "PASS_CAUSAL_PROBE"
+}

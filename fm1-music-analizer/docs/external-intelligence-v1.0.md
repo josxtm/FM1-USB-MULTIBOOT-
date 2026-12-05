@@ -1909,3 +1909,103 @@ Cotejo independiente sin tocar el maestro ni la rama de Codex. FMP2/FVS1: 448.00
 - **04/12/2026 · [CODEX-STAGE-PARITY-110](CODEX-STAGE-PARITY-110.md)**. Head 9de9b21, 77 pruebas locales, paridad de 123 eventos y 115 vínculos Dettato. PHASE reproduce exactamente 1.526 decisiones en cuatro pistas EGSet, con tres ganancias completas preexistentes y cero pérdidas; no hay autorización de selección. WAV y procedencia de PCM verificadas. Quedan el falso desajuste del comparador ante cuarentena y dos inconsistencias de archivos auxiliares que el evaluador no detecta. Se entregan controles separados; no se modifica Codex ni el maestro.
 
 - **04/12/2026 · [CODEX-REVIEW-TECTONIC-111](CODEX-REVIEW-TECTONIC-111.md)**. Head fda1554, 82 pruebas locales y CI verde. Comparación nueva en render Tectonic congelado distinto de Codex, BP 143/19/31 inicio y 103/59/71 completa en ámbito parcial. Evaluador y revisión permanecen diagnósticos; distinguir fidelidad del render y geometría de propuestas de corrección. La cuarentena ya se revalida.
+
+- **04/12/2026 · [RESTORE-RAW-END-COHERENT-112 y FILTERED-COPY-LTI-113](RESTORE-RAW-END-COHERENT-112.md)**. Arranque Fase 14: Settel independiente, tres realizaciones; ninguna prolongación admisible. La regla de fase y decaimiento no rescata los finales perdidos en Neon y acepta la caída larga por modulación. El rollback global de finales gana siete pero pierde dos identidades. El ajuste de copia causal reconoce ecos filtrados y también cuatro reataques con velocidad distinta; rechazo de ambos correctores.
+
+- **04/12/2026 · [CODEX-QUARANTINE-MIDI-114](CODEX-QUARANTINE-MIDI-114.md)**. Head 63d46b9, 88 pruebas locales y CI verde. Verificados el control de solape MIDI y la comparación separada de cuarentena Dettato. El metadato de duración del informe aún debe compararse con el WAV real. No se toca el maestro ni se habilita selección.
+
+- **04/12/2026 · [ATOMIC-DUAL-SIGNATURE-115 y BP-SHORT-NUCLEUS-116](ATOMIC-DUAL-SIGNATURE-115.md)**. Se rechazan dos proponentes, sin tocar motores: la firma doble confunde un reinicio de filtro y no supera los pares nativos; el criterio corto se queda sin finales concordantes. En cadena nueva Saber, REPAIR causa 11 pérdidas de nota completa en el arpegiador y 12 en su control de sostenido; los nueve ataques omitidos por BP están en rechazos primarios de duración pero discrepan de Dettato al final. No activar ni generalizar.
+
+- **04/12/2026 · [BASELINE-OPPORTUNITY-CENSUS-117](BASELINE-OPPORTUNITY-CENSUS-117.md)**. Se criban sin anotaciones dos obras públicas de un productor nuevo. Ocho oportunidades estructurales de finales en airstream_crater y ninguna en DDA02. Se conservan ventanas, PCM, procedencia de la fuente y bloqueo de referencia (muestra faltante, render sin verificar y autores aún insuficientes). No enunciar mejora ni precisión.
+
+- **04/12/2026 · [RESTORE-RAW-END-SPATIAL-118](RESTORE-RAW-END-SPATIAL-118.md)**. Se rechaza el proponente estéreo: cero recuperaciones naturales y un contraste reproducible de cambio de fuente frente a paneo de una nota con PCM idéntico. No se toca el motor ni se habilita selección.
+
+- **04/12/2026 · [XCALIBUR-LB302-RENDER-119](XCALIBUR-LB302-RENDER-119.md)**. Verificada discrepancia PCM nativa entre renders del mismo proyecto de un productor nuevo. El control causal de cuatro voces de ruido reduce el residuo en la copia seca, pero no alcanza igualdad exacta; se deja fuera de la reserva nativa y no se modifica el banco ni se infiere sobre él.
+
+- **04/12/2026 · [XCALIBUR-LB302-ISOLATED-120](XCALIBUR-LB302-ISOLATED-120.md) y [LB302-CAUSAL-GATE-121](LB302-CAUSAL-GATE-121.md)**. Dos voces aisladas pasaron igualdad PCM. Los motores se ordenan de forma distinta al medir finales de comando y de cola; cinco modificaciones causales independientes de un gate reprodujeron el borde sin cambiar el prefijo. QA positivo con alcance declarado, ningún corrector aprobado ni generalización a la mezcla.
+
+- **04/12/2026 · [MONODREAM-OPL2-PAIRED-122](MONODREAM-OPL2-PAIRED-122.md), [OPL2-PERIOD-ATTRIBUTION-123](OPL2-PERIOD-ATTRIBUTION-123.md), [STEM-INTERVENTION-END-124](STEM-INTERVENTION-END-124.md)**. Se verifica la separación entre altura de despacho y altura acústica con una intervención de patch; el bombo altera identidades y deja un caso nuevo de prolongación REPAIR en unísono con un evento vecino. La propuesta experimental se abstiene. No hay corrección activada ni métricas de la obra completa.
+
+- **04/12/2026 · [FROST-TRIPLEOSC-BANK-125](FROST-TRIPLEOSC-BANK-125.md), [OPL2-ATOMIC-COUNTERFACTUAL-126](OPL2-ATOMIC-COUNTERFACTUAL-126.md) y [DRY-ZERO-BOUND-127](DRY-ZERO-BOUND-127.md)**. Se verifica un productor distinto en pistas aisladas; Basic Pitch sobreextiende incluso la cola T13, y 126 demuestra equivalencia PCM de dos duraciones antes de un reataque. El indicador de silencio es una cota experimental de soporte con abstención, no una edición ni una identificación del comando.
+
+- **04/12/2026 · [SHORT-PHASE-SLOPE-128](SHORT-PHASE-SLOPE-128.md) y [FUMIX-ARP-GATE-BANK-129](FUMIX-ARP-GATE-BANK-129.md)**. Se descarta el gate de periodicidad por ecos filtrados y armónicos compartidos. Verificación causal de no determinismo TripleOscillator; el nuevo arpegiador OPL2 a 100% es repetible, no así sus dos variantes de gate reducido ni el SID corto nativo. Se preserva stock y no se extrapola ninguna precisión.
+
+- **04/12/2026 · [OPL2-ISOLATED-GATE-WITNESS-130](OPL2-ISOLATED-GATE-WITNESS-130.md) y [OPL2-BUFFER-GATE-DISPATCH-131](OPL2-BUFFER-GATE-DISPATCH-131.md)**. Se verifica un rechazo corto de Basic Pitch en un control OPL2 FM seco. El tiempo de diferencia causal cambia con frecuencia de muestreo y posición aunque caiga en múltiplos de 256. Sin regla de recuperación aprobada ni corrección global. [Manifiesto](OPL2-GATE-EVIDENCE-130-131.json).
+
+- **05/12/2026 · [PAOLO-SYNCARP-SHAKER-132/133](PAOLO-SYNCARP-SHAKER-132.md) y [PHASE-SHORT-GEOMETRY-134](PHASE-SHORT-GEOMETRY-134.md)**. Se verifica la procedencia de doce omisiones de Basic Pitch en un contraste con shaker; no se recuperan automáticamente. No generalizar timbre, perfil de octava ni resultados del motor propio. La variante corta falla negativos de continuidad y queda desactivada. [Manifiesto sanitizado](PAOLO-PHASE-EVIDENCE-132-134.json).
+
+- **05/12/2026 · [Basic Pitch, cortes 135–137](BP-PRIMARY-MASK-137.md).** En W los doce ataques desplazados enlazan a picos tardíos de la pasada primaria, no Melodia. Se confirma la causalidad por intervención controlada; perder tres identidades válidas invalida la sustitución automática aunque suba el F1. Sin cambios en la rama de Codex, maestro o confianza. [Evidencia sanitizada](BP-PRIMARY-MASK-EVIDENCE-135-137.json).
+
+- **05/12/2026 · [Dettato 138](DETTATO-TOKEN-DURATION-LEVERAGE-138.md)**: tras intervenir solo la duración token, cambios de la cabeza suelen compensarse en salida. La regla de restauración pierde aciertos previamente correctos pese al F1 agregado y no se habilita. [Evidencia](DETTATO-TOKEN-DURATION-EVIDENCE-138.json).
+- **05/12/2026 · [AlejanDrop 139–141](ALEJANDROP-LMMS-ALPHA-139-141.md)**: banco House legítimo, pista seca de otro productor con 64 alturas graves verificadas y receta nativa alfa. No aceptar la mezcla original ni su bypass por falta de PCM repetible. No se estimó precisión musical. [Evidencia](ALEJANDROP-LMMS-ALPHA-EVIDENCE-139-141.json).
+
+- **05/12/2026 · [Subgraves AlejanDrop 142–145](ALEJANDROP-SUBBASS-142-145.md).** Los ataques de Dettato resisten el bombo en el control declarado, pero los finales completos bajan. El registro altera la respuesta de los tres motores; no sustituir una mezcla ni autotrazar octavas. Las reglas de finales sinusoidales y ceros digitales fallan los controles/aciertos de comando y quedan desactivadas. [Manifiesto sanitizado](ALEJANDROP-SUBBASS-EVIDENCE-142-145.json).
+
+- **05/12/2026 · [CROSS-EVENT-DELAY-WITNESS-146](CROSS-EVENT-DELAY-WITNESS-146.md).** El filtro de retardo aprendido en otras alturas tuvo cobertura 8/16 en controles de retardo fijo y confundió una nueva impresión de PCM idéntico (8/16). No se activa un borrado; el contraste Settel no tuvo suficientes pares de anclaje. [manifiesto](CROSS-EVENT-DELAY-WITNESS-EVIDENCE-146.json).
+
+- **05/12/2026 · [NIFTYSARDINE-RENDER-ADMISSION-147](NIFTYSARDINE-RENDER-ADMISSION-147.md).** Dos WAV reproducibles por brazo de bajo Zyn con/sin compresor. La mezcla original no repite PCM; queda fuera del benchmark. No se estimó F1. [manifiesto](NIFTYSARDINE-RENDER-ADMISSION-EVIDENCE-147.json).
+
+- **05/12/2026 · [NIFTY-COMPRESS-STAGES-148 / CYCLE-ALIGN-END-150](NIFTY-COMPRESS-CYCLE-148-150.md).** Contraste controlado de compresión: una identidad se pierde antes de REPAIR, y dos finales se desplazan unos 247 ms después de RAW aun dentro de tolerancia. Restauración por forma de ciclos descartada incluso tras corregir su origen de fase: 33/120 falsos recortes. Se mantiene la abstención. [manifiesto](NIFTY-COMPRESS-CYCLE-EVIDENCE-148-150.json).
+
+- **05/12/2026 · [NIFTY-COMPRESS-LOCALITY-151](NIFTY-COMPRESS-LOCALITY-151.md) y [NIFTY-REPAIR-COHORT-153](NIFTY-REPAIR-COHORT-153.md).** Localización de la pérdida RAW y control de dependencia del extremo REPAIR con el mismo PCM: omitir una nota vecina bastó para desplazar el final +241,4 ms en un caso. No activar trasplantes ni correcciones sin reserva nueva e identidades conservadas.
+- **05/12/2026 · [NEON-DRUM-ATTRIBUTION-152](NEON-DRUM-ATTRIBUTION-152.md).** Paridad 8/8 emisiones falsas y relación con combinaciones de bajo/acordes. Un control de cuatro bombos conserva solo uno en mezcla tonal; no se fuerza ninguna rama de percusión.
+
+- **05/12/2026 · [NIFTY-PRE-RAW-ONSET-154–156](NIFTY-PRE-RAW-ONSET-154-156.md).** Un ataque subumbral y un valle de cuerpo explican la pérdida pre-RAW en un control. Con dos celdas de diagnóstico y evidencia de la propia mezcla aislada reaparece una identidad, sin donante. No se activa sin ancla, confirmación y reserva independientes.
+- **05/12/2026 · [FARHAD-PROGRESSIVE-RENDER-ADMISSION-157](FARHAD-PROGRESSIVE-RENDER-ADMISSION-157.md).** Congelado TripleOscillator de una producción Progressive House nueva con dos PCM idénticos. Excluidos original mezclado y brazo Zyn; sin transcripción ni reserva consumida.
+
+- **05/12/2026 · [FARHAD-PROGRESSIVE-158–160](FARHAD-PROGRESSIVE-158-160.md).** Banco Progressive House de otro autor: 128 comandos, tres portadoras físicas corroboradas, resultados radicalmente distintos por eje. Puente 156 sin oportunidades válidas; 159 no supera sus controles. No cambiar la regla de altura ni el motor.
+- **05/12/2026 · [FARHAD-NATIVE-RETRIGGER-MERGE-161](FARHAD-RETRIGGER-MERGE-161.md).** Cuatro reataques genuinos en la voz congelada, retirados mediante control de duración. Los motores distinguen ambos brazos en la portadora intermedia sin perder identidades intactas. No generalizar a otras voces.
+
+- **05/12/2026 · [BP-SHORT-BOUNDED-SUPPORT-162](BP-SHORT-BOUNDED-SUPPORT-162.md).** Validación de límites breves contra sostenido y competidores; falla por modulación y eco, y Farhad no genera candidatos. Sin cambios en Basic Pitch.
+- **05/12/2026 · [FARHAD-BP-PHASE-163–165](FARHAD-BP-PHASE-163-165.md).** La desaparición de H0 persiste a RMS igual. En dos osciladores, una fase nueva permite 128 completas de H0 con regresión H1; en tres osciladores no recupera H0. No habilitar tratamiento automático.
+
+### Fase 14: testigo de finales con omisión controlada (166–168)
+
+[166–168](FUMIX325-OMISSION-166-168.md): proyecto FUMIX 325/OPL2 FM, mismo autor de FUMIX 313, desarrollo, no reserva. PCM exacto en 7/7 pares secos; cuatro omisiones con Pulsator no repiten. Un solo final corroborado tras abstenerse en cinco por solapamiento: REPAIR lo extiende 1.011,50 ms respecto a RAW y lo lleva fuera del WAV, pero RAW tampoco cumple. No se extendieron referencias tras fallar reconstrucción aditiva. `confidence:null` / `BLOCKED_FOR_SELECTION`.
+
+### Fase 14: geometría de referencia, mezcla no aditiva y pérdida por identidad (169–172)
+
+[169–172](JERSEY-PATTERN-BUS-169-172.md): nuevo productor, Proyecto Jersey Club, no grabación comercial. La paridad PCM ocultaba un patrón de una barra: admitir solo tras acreditar 10/10 alturas previstas en la geometría reparada en copia. REPAIR pierde tres completas correctas en el bajo procesado; Basic Pitch iguala el recuento 2→2 con bombo pero pierde ambas identidades previas. En el bus original, la resta entre stems falla por 114 frames tras restaurar la geometría. Guardas de QA incorporadas; no se modifican motores ni se habilita consenso.
+
+### Fase 14: recuperación RAW condicional y fallos de observabilidad (173–175)
+
+[173–175](DETTATO-TWO-SIDED-CARRIER-173-175.md): +3 completas/−0 y sin FP nuevos en Jersey XPS. Falta reserva positiva; la continuidad débil y los ecos refutan el uso automático. Una variante de fase reduce falsos rescates por continuidad, pero no distingue ecos ni todas las fuentes homófonas. Conservar regla desactivada, sin cambios de duraciones, puntuación ni stock.
+
+### Fase 14: breves dependientes del contexto posterior (176–178)
+
+[176–178](BASSHOUSE-SHORT-CAUSAL-176-178.md): entrada Bass House reproducible; Freedom bloqueado por réplica PCM. Los tres rechazos medidos de BP duran 10/4/1 tramas antes de máscara. Al retirar notas posteriores, dos pasan el mínimo, pero los finales sobrepasan el testigo corto. El trasplante acotado de celdas prueba suficiencia causal en un caso de laboratorio, no recuperación disponible. No cambiar mínimo ni activar consenso.
+
+
+### Cortes 179–181: Jersey, duración y dependencia entre eventos
+
+[Experimento causal y vector de conflicto](JERSEY-RAW-END-179-181.md): 24 renders reproducidos por pares, el gate largo sostiene altura después del recorte de REPAIR. El mismo token alimenta la nota corta y la inserción vecina. Restaurar solo crea solapamiento; el control conjunto gana una identidad en desarrollo, no valida regla. Portadora coherente insuficiente frente a relevo de igual altura, abstención en stock. PR #119 y maestro no modificados; `confidence:null` / `BLOCKED_FOR_SELECTION`.
+
+
+### Cortes 182–185: vínculo del slot y repetición acústica
+
+[QA DDA02](DETTATO-TOKEN-SIBLING-182-185.md): dos inserciones, cada una ligada a su propio token RAW, siguen aproximadamente el período de la banda del WAV. La sesión archivada tiene un único comando sostenido en la ruta solista, pero no se verificó equivalencia de render. El bounce está silenciado y no alinea; no certificar reataques de comando ni modificar decisiones. Reserva independiente aún pendiente.
+
+
+### Cortes 186–188: notas cortas Basic Pitch y contexto PCM
+
+[Contrastes causales](BP-CONTEXT-PCM-186-188.md): 72 rampas externas al soporte no recuperan objetivos; la diferencia contrafactual dentro de la cola induce una emisión en un caso (+3/−2 tuplas y exceso de cola). Mínimo y stock intactos. `confidence:null` / `BLOCKED_FOR_SELECTION`.
+
+
+### Cortes 189–192: nuevo productor y cadena SunVox
+
+[Admisión de Immelmann](IMMELMANN-SUNVOX-189-192.md). Un par de comandos iguales resulta observable mediante una edición que conserva las otras instancias. La prueba de altura en ruta directa no lo admite aún como reataque tonal; un contraste supera escala. No se ejecutó inferencia, no normalizar y no seleccionar.
+
+
+### Cortes 193–196: caso corto admitido en SunVox
+
+[Control de una nota de 120 ms](IMMELMANN-SHORT-193-196.md): omisión causal y pitch corroborado en direct/mix, pero Basic Pitch no alcanza umbrales de onset/frame; no interviene mínimo de duración. Aviso de silencio documentado por separado. Sin selección automática ni generalización.
+
+
+### Cortes 197–200: comparación causal y forma del lote
+
+[Control Immelmann](IMMELMANN-CROSSENGINE-197-200.md): omisión tonal compartida en mezcla antes de reparación; detección Dettato sólo aislada. Trasladar PCM no recupera objetivo. En silencio, el tamaño del lote ONNX altera activaciones numéricas previas a concatenar. Mantener `confidence:null` / `BLOCKED_FOR_SELECTION`.
+
+
+### Auditoría 021: concentración científica e índice 112–202
+
+[Índice](PHASE14-SCIENCE-TRANSFER-INDEX.md) y [201–202](TWO-SIDED-TRACK-WITNESS-201-202.md). Priorizar recuperación Dettato (60 % orientativo), Basic Pitch por causa (20 %), atribución instrumental (10 %), auditoría Codex al publicar (10 %). Conservar reparaciones legítimas y no sustituir GROUPED por RAW. La prueba con pistas directas requiere un enrutamiento verificable y falla aún en continuidades e identidades indistinguibles. Vectores QA atómicos publicados, sin nueva integración. Maestro y rama de Codex intactos.

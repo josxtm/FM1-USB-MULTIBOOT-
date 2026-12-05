@@ -399,3 +399,158 @@ Controles propios a 16 kHz, 2 s: `g(p,a,b)=(0,13*sin(2*pi*f*t)+0,06*sin(4*pi*f*t
 ## CODEX-REVIEW-TECTONIC-111: procedencia del render y geometría de propuestas
 
 [Validación independiente](CODEX-REVIEW-TECTONIC-111.md). Vincular SHA del ZIP con el WAV **y** PCM/WAV esperado en manifiesto independiente para declarar reproducción exacta; checksum del proyecto y la referencia no certifican muestras. Para altas y divisiones, verificar duplicados y solape por identidad/voz además de conflictos de ID objetivo. Un split que conserva dos copias de la misma nota no recupera una voz. Ninguna aplicación ni confianza automática.
+
+## RESTORE-RAW-END-COHERENT-112 / FILTERED-COPY-LTI-113
+
+[Parámetros, casos y métricas](RESTORE-RAW-END-COHERENT-112.md). Un decaimiento confirmado no es necesariamente Note Off. La continuidad de fase y pendiente común falla en caídas largas por ganancia; un PCM idéntico exige abstenerse sobre el comando. No recortar al siguiente inicio ni restaurar todas las prolongaciones: dos identidades correctas se pierden en Neon con rollback global de finales. Las copias filtradas pueden tener modelo causal transferible de prefijo a cola y seguir siendo indistinguibles de reataques; LTI-113 inhibe también reataques diferentes. **Solo QA**, no corrector. Conservar validación independiente y evaluar cierre/ataque por separado para ediciones atómicas.
+
+## CODEX-QUARANTINE-MIDI-114
+
+[Controles](CODEX-QUARANTINE-MIDI-114.md). **PASS** abstener en una componente de mismo pitch/canal y conflicto tras cuantización; permitir adyacencia y canales distintos. No inventar canal ni perder JSON/CSV. Cotejar elegibles y cuarentena por separado y verificar además que el número de tramas y frecuencia declarados coinciden con el WAV real consultado por el ejecutor. `confidence:null/BLOCKED_FOR_SELECTION`.
+
+## ATOMIC-DUAL-SIGNATURE-115 / BP-SHORT-NUCLEUS-116
+
+[Parámetros, casos negativos y resultados](ATOMIC-DUAL-SIGNATURE-115.md). **FAIL**: cierre/emergencia de firmas en ventanas no ajustadas pueden corresponder a reinicio interno de filtro/fase; ausencia de dos evidencias obliga a no cambiar ninguna fila del par. La coincidencia de altura e inicio entre motores debe conservarse separada de duración. Si el candidato de BP se pierde por duración y Dettato extiende otra cola, no asumir que alguno tiene el final correcto: tratar como evidencia de ataque sin nota completa, y no activar recuperación solo por activación alta. Los controles Saber T/H se guardan para QA, no ajustar y luego contabilizar como reserva. `confidence:null/BLOCKED_FOR_SELECTION`.
+
+## BASELINE-OPPORTUNITY-CENSUS-117: prerregistro y soporte real
+
+[Manifiesto y pasos](BASELINE-OPPORTUNITY-CENSUS-117.md). Aplicar censo por procedencia de RAW/REPAIR/GROUPED con reglas congeladas y sin abrir eventos de referencia; conservar recuentos de oportunidades y de no intervención. Después verificar reconstrucción de fuente y congelar verdad acústica separada de comando; solo entonces medir recuperación con reserva. Un cero de oportunidades no estima sensibilidad; una oportunidad no certifica que RAW sea verdadero. `confidence:null/BLOCKED_FOR_SELECTION`.
+
+## RESTORE-RAW-END-SPATIAL-118: abstenerse ante ambigüedad de paneo
+
+[Vectores, parámetros, métricas y SHA](RESTORE-RAW-END-SPATIAL-118.md). Declinar el uso de la posición estéreo como identificación de una nota o respaldo suficiente de su final. Con un mismo PCM y distintas interpretaciones de fuente/automatización, el resultado contabiliza tres falsas restauraciones con la regla congelada. Reservar la evidencia espacial para diagnosticar conflictos y no modificar resultados stock en mezcla desconocida. `confidence:null/BLOCKED_FOR_SELECTION`.
+
+## LB302-CAUSAL-GATE-121: identidad del comando frente al fin operacional
+
+[Contrato de prueba](LB302-CAUSAL-GATE-121.md) y [resultados](XCALIBUR-LB302-ISOLATED-120.md). En contexto conocido, un cambio de gate deja evidencia acústica cercana al comando y una cola posterior separada; no confundir ambos. Requisito de QA para correctores: mantener tiempo/identidad de ataque, final de comando solo con procedencia verificable, final operacional de audio con criterio declarado y pruebas de no regresión por separado. Sin observabilidad de comando en mezcla desconocida, abstenerse de actualizarlo. No habilita un corrector acústico ni ranking de motor universal.
+
+## OPL2-PERIOD-ATTRIBUTION-123 / STEM-INTERVENTION-END-124
+
+[Altura](OPL2-PERIOD-ATTRIBUTION-123.md) · [Final con stem](STEM-INTERVENTION-END-124.md). Relacionar altura nominal del despachador, periodo acústico y tiempos de comando como campos distintos. El periodo 2f en 40 notas OPL2 quedó corroborado por dos ventanas y una ablación causal; no convalidar octavas globales ni inferir preset. Para diagnóstico de restauración con stem, exigir coincidencia PCM de la suma, trazabilidad unívoca, evidencia de parciales y abstención si la extensión coincide con otro evento de igual altura. La regla 124 actuó en 2/3 controles secos y 0/12 negativos, pero en 0 casos naturales; no portar al runtime ni reemplazar REPAIR.
+
+## OPL2-ATOMIC-COUNTERFACTUAL-126 / DRY-ZERO-BOUND-127
+
+[Vectores 126](OPL2-ATOMIC-COUNTERFACTUAL-126.md) · [regla/controles 127](DRY-ZERO-BOUND-127.md). A/E prueban que un reataque conservado no acredita el final del comando anterior. No elijas entre equivalentes PCM, ni certifiques un factorial a partir de un brazo no determinista. Para fuente aislada seca, una cota local basada en un tramo observado de silencio digital puede acompañar el resultado stock, sin certificar final de nota ni tocar el comando. Mantener el negativo V1 de alineación y validar V2 con nuevas cadenas antes de integrar; `confidence:null/BLOCKED_FOR_SELECTION`.
+
+## SHORT-PHASE-SLOPE-128 / FUMIX-ARP-GATE-BANK-129
+
+[Algoritmo, vectores y negativos 128](SHORT-PHASE-SLOPE-128.md) (**FAIL**). El gate de diagnóstico exige pendiente y soporte, pero acepta ecos filtrados y la suma de parciales de dos fuentes. Conservar como negativo reproducible; no proponer cambios al stock. [Intake y censo 129](FUMIX-ARP-GATE-BANK-129.md): paridad de render y observador T2 (**PASS** en ese alcance); referencias musicales y efectos de gate no observados (**BLOCKED**). Validar nota generada/dispatch, onset acústico y final audible por separado. Sin selección automática, `confidence:null` y `BLOCKED_FOR_SELECTION`.
+
+## OPL2-ISOLATED-GATE-WITNESS-130 / OPL2-BUFFER-GATE-DISPATCH-131
+
+[Vectores y métricas 130](OPL2-ISOLATED-GATE-WITNESS-130.md) · [contraste 131](OPL2-BUFFER-GATE-DISPATCH-131.md) · [manifiesto](OPL2-GATE-EVIDENCE-130-131.json). QA reproducible, no componente de producción: conservar por separado valor del piano roll, expectativa en el sintetizador, período acústico corroborado, tiempo de comando, primera diferencia causal y soporte RMS. Veto: si las réplicas PCM no son idénticas, no asignar diferencia temporal. El período observado de un patch y el múltiplo de 256 del renderer probado no se trasladan a otros bancos sin verificar. La única nota corta omitida por duración sigue sin insertar.
+
+## PAOLO-SYNCARP-SHAKER-132/133 y PHASE-SHORT-GEOMETRY-134
+
+[Corpus, métricas y casos 132–133](PAOLO-SYNCARP-SHAKER-132.md) · [controles 134](PHASE-SHORT-GEOMETRY-134.md). QA, no integración. Al añadir el shaker, doce ataques antes correctos en Basic Pitch quedan como candidatos rechazados por duración; la pista percusiva sola no emite notas stock. El stem tonal permanece intacto y no se presume la causa interna de la menor duración. Usar PCM congelado y roles de pista, no inferir que todos los rechazos son correctos ni usar referencias en ejecución. 134 refuta que la pérdida de periodicidad acabe un comando: abstenerse en origen ambiguo, cambio tímbrico, cola no periódica o conflictos sin otro soporte. No activar ni retocar el original.
+
+## BP-PRIMARY-MASK-COUNTERFACTUAL-137 · PASS diagnóstico; FAIL corrección
+
+[Receta, parámetros, abstenciones y negativos](BP-PRIMARY-MASK-137.md) · [evidencia](BP-PRIMARY-MASK-EVIDENCE-135-137.json). Probar por clave exacta de rejilla y pitch; no deducir etapa por geometría. Tracear primaria/Melodia con paridad y no alterar matrices. Registrar omitido y altas/bajas de un único contrafactual en copia del decodificador; verificar stock al salir. T/W/P evaluación de desarrollo; ninguna salida operativa. Se falsaron tanto continuidad como traspaso Melodia como puertas generales de evidencia (135–136). No compilar como corrector, exigir preservación por identidad y reserva nueva tras formular una hipótesis distinta.
+
+## DETTATO-TOKEN-DURATION-LEVERAGE-138 · PASS causal, FAIL corrector
+
+[Receta y QA](DETTATO-TOKEN-DURATION-LEVERAGE-138.md) · [manifiesto](DETTATO-TOKEN-DURATION-EVIDENCE-138.json). Perturbar solo el campo de duración del token en copias con evidencia idéntica no equivale a alterar audio. Separar el factor RAW y el ajuste aprendido. Prevaleció compensación; el veto que se basaba en los bins pierde identidades completas. Transferible solo para QA y abstención, no para editar.
+
+## Banco ALPHA-139–141 · PASS seco / BLOCKED nativo
+
+[Receta y límites](ALEJANDROP-LMMS-ALPHA-139-141.md). El proyecto XML v31 requiere renderer alfa fijado; no usar la antigua bandera -x. Comparar hashes de PCM y WAV por separado. T5 seco y período verificables, sin equivalencia al original, que no cumple repetibilidad con FX ni tras bypass. Ninguna inferencia comparativa aprobada por este informe.
+
+## ALEJANDROP-SUBBASS 142–145 · PASS diagnóstico; 143/145 FAIL corrección
+
+[Recetas, negativos y alcance](ALEJANDROP-SUBBASS-142-145.md) · [manifiesto](ALEJANDROP-SUBBASS-EVIDENCE-142-145.json). Mismos PCM congelados, contrastes intervencionistas de armonía/registro, referencia de comando, rol de batería separado de altura. No usar la glosa «grave» para generalizar desde una ventana íntegra de pitch 33 ni asumir un mínimo universal de BP: en la segunda ventana hay catorce emisiones Melodia <33. Prohibido interpretar segmentos cortados por ceros como nuevos Note On/Off o hacer recorte basado solo en el mejor nuevo seno. Ambos proponentes quedan rechazados y no se cambia el motor.
+
+## [CROSS-EVENT-DELAY-WITNESS-146](CROSS-EVENT-DELAY-WITNESS-146.md) · FAIL como veto; solo QA negativo
+
+El ajuste estéreo compartido de otras alturas no prueba si una nota posterior fue tocada/impresa o generada por delay. El control de PCM idéntico conserva los mismos ocho compatibles en ambas procedencias; la simulación de borrado pierde ocho identidades intencionales. No insertar en las reglas de reataque, corrección de finales ni selección. Consultar [manifiesto](CROSS-EVENT-DELAY-WITNESS-EVIDENCE-146.json) para parámetros, residuos, abstenciones y hashes. Sin nueva reserva por incumplir la puerta previa.
+
+## [NIFTYSARDINE-RENDER-ADMISSION-147](NIFTYSARDINE-RENDER-ADMISSION-147.md) · PASS captura B/D / BLOCKED mezcla F
+
+Conservar SHA de `data` separado de WAV completo y procesos con configuración vacía. B/D prueban idéntica composición programada y cambio solamente del compresor, no igualdad acústica ni un nuevo algoritmo musical. La reserva sigue sin inferencia y requiere corroboración de altura, ataque, final acústico y comando por separado.
+
+## [NIFTY-COMPRESS-STAGES-148 / CYCLE-ALIGN-END-150](NIFTY-COMPRESS-CYCLE-148-150.md) · control causal transferible, corrección FAIL
+
+Contrato de QA: hashes de PCM estéreo y entradas exactas, mismo patrón congelado e inserto activado/desactivado. Verificar identidad y error temporal continuo por etapa, no solo F1. La pérdida de una identidad en 148 es anterior a REPAIR; las diferencias de dos finales son posteriores a RAW. Al comparar ventanas por forma periódica hay que alinear su origen de fase; eso no resuelve el cambio de timbre, el enmascaramiento ni una nueva excitación de igual altura. [manifiesto](NIFTY-COMPRESS-CYCLE-EVIDENCE-148-150.json). No corresponde integrar 149 ni 150.
+
+## [NIFTY-COMPRESS-LOCALITY-151](NIFTY-COMPRESS-LOCALITY-151.md) + [NIFTY-REPAIR-COHORT-153](NIFTY-REPAIR-COHORT-153.md) · contrato negativo sobre procedencia y vecindad
+
+Diagnóstico reproducible: mantener exactamente el PCM, tokens no objetivo y sus filas de evidencia; variar presencia del token anterior y medir cambios de inicio/extremo e identidades dentro y fuera de la misma ventana REPAIR. Una nota omitida puede alterar el final de otra; no tratar sus cambios como evidencia independiente. El vector trasplantado es un oráculo experimental, no entrada de producto. Las métricas de comando no certifican final audible. Activación SKIPPED.
+
+## [NEON-DRUM-ATTRIBUTION-152](NEON-DRUM-ATTRIBUTION-152.md) · control de fuentes para falsos positivos de percusión
+
+Repetir factorial de stems con PCM archivado idéntico, cotejar todas las emisiones y contraste con golpes efectivos. Las salidas de rutas fijadas sobre las mismas activaciones sirven para aislar efectos; no son política musical. Ausencia de sonido de batería no equivale a ausencia de comandos. Conservar GM y rol separados y abstenerse si no hay fuente corroborada.
+
+## [NIFTY-PRE-RAW-ONSET-154–156](NIFTY-PRE-RAW-ONSET-154-156.md) · control de dos celdas, no regla de producto
+
+No confundir existencia de máximo original, apoyo del cuerpo y verificación de una orden musical. El control de puente altera solo dos celdas en copias para generar el candidato, conserva cada identidad RAW existente y reconstruye una sola fila de evidencia desde el propio receptor sin usar el valor artificial. El resultado depende del ancla seca de laboratorio y las placas de validación rechazan usar signo como prueba suficiente. No sustituir el GROUPED ni extender esta política a audio desconocido.
+
+## [FARHAD-PROGRESSIVE-RENDER-ADMISSION-157](FARHAD-PROGRESSIVE-RENDER-ADMISSION-157.md) · admisión aislada
+
+Repetibilidad exacta no acredita versión/timbre de un preset si hay avisos de carga. Para T, bloquear referencias audibles hasta corroborarlas; conservar el recorte original y los hashes como entrada prerregistrada para otra cadena.
+
+## [FARHAD-PROGRESSIVE-158–160](FARHAD-PROGRESSIVE-158-160.md) · contrato diagnóstico de portadoras distintas
+
+Cuando se conoce la ruta TripleOscillator, preservar tecla de comando, ajustes por oscilador/canal y tres referencias de portadoras verificadas por intervenciones independientes. No convertirlas en tres comandos. Comparar por ejes congelados con identidades propias. No usar p−12 o el eje con mejor F1 como regla para otras fuentes. El test harmónico 159 permanece FAIL como ancla de identidad aunque se prueben residuo y fase.
+
+## [FARHAD-NATIVE-RETRIGGER-MERGE-161](FARHAD-RETRIGGER-MERGE-161.md) · control positivo acústico de reataque
+
+Modificar solo dos campos semánticos: prolongar el primer comando y suprimir el segundo, a igualdad de fuente y ajustes. Exigir render repetible y conservar tanto miembros intactos como retirados y afectados. Distinguir cambio PCM de marcación del Note Off, y contar falsos reataques contra la versión de un solo comando. No corresponde integrar una corrección.
+
+## [BP-SHORT-BOUNDED-SUPPORT-162](BP-SHORT-BOUNDED-SUPPORT-162.md) · comparación temporal para QA, FAIL de identidad
+
+Discriminar apoyo acústico limitado frente a sostenido en muestras no entrenadas no autoriza emitir una nota. Una envolvente de ganancia o eco puede ofrecer el mismo contraste; los casos reales de descarte extremadamente breve quedan fuera o se abstienen. No integrar ni relajar mínimos.
+
+## [FARHAD-BP-PHASE-163–165](FARHAD-BP-PHASE-163-165.md) · robustez de portadora frente a fase y mezcla
+
+QA reproducible: partir del mismo patrón y comparar submezclas nativas sin cambiar niveles de voces retenidas; medir también RMS igualado como contraste, no como corrección. Validar que el render realiza la modificación pedida mediante PCM; un parámetro fuera del rango puede quedar limitado sin cambiar audio. Si se recupera una portadora, comprobar identidades perdidas en las demás antes de aceptar. No interpretar las portadoras físicas como comandos extras.
+
+## FUMIX325-OMISSION-WITNESS | Control de referencia, no corrector
+
+[166–168](FUMIX325-OMISSION-166-168.md). **PASS** para un caso de desarrollo, **FAIL** para Pulsator/linealidad; mecanismo de selección **SKIPPED**. Renders contrafactuales solo para crear una referencia: comparar integridad PCM de réplicas completas y después recortar al prefijo común sin desplazar ni añadir ceros. Medir diferencia RMS estéreo de 220 frames; exigir ≥máx(0,0001 FS, 1 % del pico diferencial), rechazar diferencia precomando >20 ms, intersecciones diferenciales y altura ambigua. Si se pretende solapar referencias, no suponer aditividad: contraste singleton vs omisión y suma vs íntegro, ambos ≤0,00001 FS pico; aquí ninguno alcanza. No inferir el final MIDI ni extender a un productor nuevo. Un final RAW in-range puede seguir siendo incorrecto. Ningún algoritmo se activa.
+
+## JERSEY-GEOMETRY-ADMISSION-171 y BUS-ADDITIVITY-172 | Guardas de QA
+
+[169–172](JERSEY-PATTERN-BUS-169-172.md). **PASS**, solo admisión del banco declarado. Verificar soporte y geometría (ranura, inicio nativo, período, extensión, tipos de nota), y corroborar alturas de todos los comandos evaluables antes de admitir PCM repetible. Incompatibilidad: bloquear puntuación sin cambiar referencias. Geometría original no equivale a mismo audio en otra versión. Si se usa diferencia de stems, congelar origen y presupuesto por muestra, exigir `max(abs(M-S-K)) ≤ 0,00001 FS` en la misma cadena y soporte; el bus original actualizado falla (+0,1210915 FS, 114 frames). Los bypass 1-a-1 aíslan una interacción, no autorizan sustituir el efecto ni tratar canales como fuentes independientes. Ningún corrector de eventos aprobado.
+
+## DETTATO-TWO-SIDED-CARRIER y LEAK-VETO | FAIL generalización
+
+[173–175](DETTATO-TWO-SIDED-CARRIER-173-175.md). Guardas acústicas y de grafo local: solo RAW descartado por puntuación, comparar dos tramos contra portadoras simultáneas, medir soporte en ambos flancos, no mover stock, rechazar conflictos del mismo pitch. El mejor resultado en bajo aislado es un test de desarrollo, no contrato de corrección: portadoras dominantes pueden alternar mientras ambas fuentes siguen, y un eco puede pasar sin ningún nuevo comando. El veto de fase rechaza continuidad débil pero tampoco certifica identidad. No habilitar ni usar datos de referencia en propuestas.
+
+## BASSHOUSE-SHORT-DECODER-CAUSAL | PASS de QA, no corrector
+
+[176–178](BASSHOUSE-SHORT-CAUSAL-176-178.md). Fijar modelo, tamaños, reloj y onsets efectivos. Capturar `count` del scan sobre `remaining_energy` y `unmasked_count` con los mismos límites sobre frames originales; cruces de ≥0,3 a <0,3 dentro de candidato y ventana de parada señalan consumo, no propietario. Exigir paridad stock antes de interpretar. Celdas artificialmente donadas pueden inducir consumo nuevo aunque el caso original no esté enmascarado. Distinción útil para diseñar negativos. No introducir adaptador de selección ni rescate sobre audio de procedencia desconocida.
+
+
+### JERSEY-GATE-WITNESS-179 / QA de dependencia atómica 181
+
+[Parámetros, hashes, positivos y negativos](JERSEY-RAW-END-179-181.md). Conservar el vínculo del candidato insertado a ventana, token y slot aunque el evento exportado tenga raw_id nulo; no confundirlo con corroboración acústica. Antes de extender un final, comprobar conflictos del grupo de eventos a la misma altura; ante solapamiento, mantener stock si no se ha validado la edición conjunta. Testigo causal local PASS, selector BLOCKED. RAW-END-CARRIER-EDGE-180 FAIL en relevo coherente indistinguible. Sin cambios de contrato productivo ni activación.
+
+
+### DETTATO-TOKEN-SIBLING-AUDIT-182 / DDA02-HELD-COMMAND-CARRIER-185
+
+[Reproducción y límites](DETTATO-TOKEN-SIBLING-182-185.md). Evento candidato, región de audio, ataque acústico y Note On requieren procedencias distintas. Si una pista de audio de la sesión no se alinea al WAV publicado, no admitirla como referencia, aunque exista en el archivo. Si el pulso del WAV coincide con la repetición de una banda, no inferir por ello múltiples comandos ni cancelar la inserción. PASS de QA; BLOCKED como selector y para certificación.
+
+
+### BP-NEXT-COMMAND-CONTEXT-188 · QA de soporte e inferencia
+
+[Planes, umbrales, trazas agregadas](BP-CONTEXT-PCM-186-188.md). Conservar el reloj y el contador de duración original cuando se comparan entradas de PCM de longitud idéntica. Una modificación en la cola antes del fin operativo puede cambiar una cuenta antes de máscaras. No tratar una diferencia entre renders como fuente aislada ni inferir el final real del cambio en activación. PASS QA causal; BLOCKED como corrector selectivo.
+
+
+### SUNVOX-CLONE-DETACH-CONTROL-190 · QA de instancias y referencias
+
+[Receta y parámetros](IMMELMANN-SUNVOX-189-192.md): conservar ubicación, pista, reloj y matriz; comprobar identidad PCM entre original y copia materializada antes de editar el campo NN. Verificar onda, reloj y tonalidad por separado. Sin equivalencia o altura corroborada, no puntuar como reataque tonal. PASS causal, BLOCKED para referencia y selección.
+
+
+### IMMELMANN-SHORT-BP-PREFLIGHT-195 · Diferenciar falta de pico y descarte por longitud
+
+[Receta y parámetros](IMMELMANN-SHORT-193-196.md). El acceso al filtro primario debe confirmarse por traza; si no ocurre, la falta de coincidencia no es un rechazo de duración. Para silencio exacto, registrar no finitos intermedios sin confundirlos con falla de ejecución; la salida aquí es válidamente vacía. PASS de QA, sin recomendar cambios de umbral.
+
+
+### BP-SILENCE-BATCH-CAUSE-200 · QA de procedencia numérica
+
+[Vectores y límites](IMMELMANN-CROSSENGINE-197-200.md): CPU ONNX fijo, ventanas cero iguales, lote 1 repetible pero otros tamaños alteran primeras 85 filas ya antes de concatenar. Registrar backend, hilos, tamaño de lote y PCM, y separar no finitos intermedios de salida válidamente vacía. La prueba de guard de denominador es sólo de silencio exacto; sin cambio a producción.
+
+
+### ATOMIC-RELATED-EDITS-QA-202 · Revisión y preservación de identidades
+
+[Contrato y resultados](TWO-SIDED-TRACK-WITNESS-201-202.md) · [vectores](ATOMIC-RELATED-EDITS-QA-202.json) · [índice](PHASE14-SCIENCE-TRANSFER-INDEX.md). Para una previsualización, congelar revisión, identidades y valores anteriores; aplicar todas las operaciones al conjunto o ninguna, y rechazar conflictos entre propuestas con el mismo destino o solape nuevo. Exacto fin/inicio no solapa en reloj de audio; MIDI conserva su propia cuarentena. PASS de vectores, no ejecutar decisiones automáticas. 201 queda FAIL/BLOCKED.

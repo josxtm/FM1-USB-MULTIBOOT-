@@ -1,0 +1,39 @@
+# RESTORE-RAW-END-COHERENT-112: comparar dos finales sin usar la referencia
+
+04/12/2026, Fase 14 científica. **FAIL como restauración selectiva.** La nueva regla de continuidad de fase y pendiente de decaimiento no recupera finales válidos en Neon y acepta caídas largas por modulación. El veto de copia filtrada **FILTERED-COPY-LTI-113** también queda sin desplegar. No se toca la rama de Codex ni el maestro. `confidence:null/BLOCKED_FOR_SELECTION`.
+
+## Hipótesis y protocolo
+
+Comparar dos hipótesis de final existentes de la misma identidad (RAW y GROUPED, con vínculo REPAIR verificado), en vez de buscar un corte en toda la grabación. Si tres parciales atraviesan el primer final con continuidad de fase, pasan de régimen estable a un decaimiento común y no retornan, la señal apoya un **inicio de decaimiento**. No basta para inferir MIDI Note Off: una envolvente de ganancia externa puede producir PCM idéntico. Abstenerse cuando la nota contigua de la misma altura requiere una operación conjunta; no recortar en su ataque.
+
+- PCM mono a 16 kHz, Hann 46 ms, centros de −120 a +250 ms cada 10 ms. Banco ±30 cents (paso 10); no confiar en máximos en el extremo. Parciales h1–h8 entre 150 y 3.600 Hz, excluyendo coincidencias de otras notas activas dentro de máx.(21 Hz, 1,5 %). Estabilidad de pico ≥1,32 frente a bandas laterales, magnitud mínima 0,00012 y ≥7,5 % de la más fuerte del grupo.
+- Comparar región estable de −110 a −30 ms y cola de +30 a +120 ms, sobre los dos finales. Requiere al menos tres parciales con deriva previa ≤23 dB/s, pendiente posterior entre −370 y −45 dB/s, dispersión de pendientes ≤37 dB/s, RMS de ajuste ≤1,85/2,65 dB antes/después, diferencia de interceptos ≤5 dB y fase extrapolada RMS ≤0,72 rad. Veto si hay retorno simultáneo de dos líneas (>6 dB y vuelve por encima de −17 dB de la amplitud previa). Si hay apoyo convincente en ambos límites o falta WAV, abstenerse.
+- Elegibilidad: inicios RAW/GROUPED coinciden a ±25 ms, ≥125 ms desde inicio RAW y prolongación 70–450 ms dentro del WAV. Con otro mismo pitch que solapa >15 ms la región en disputa, excluir del corrector de final individual. La única salida admisible sería reponer **la coordenada RAW exacta** como propuesta, sin tocar inicio ni otras filas. No sustituir automáticamente toda nota por RAW. La prueba exigía ganancia en nota completa en reserva sin perder identidades, y cero altas en negativos distinguibles.
+
+## Datos congelados y resultados
+
+Neon fue solo desarrollo. Nueva reserva: [Settel, InnerRecreation](https://github.com/LMMS/lmms/blob/94363be152f526edba4e884264d891f1361cf54b/data/projects/demos/Settel-InnerRecreation.mmpz), [licencia Artistic 2.0](https://github.com/LMMS/lmms/blob/94363be152f526edba4e884264d891f1361cf54b/data/projects/demos/LICENSES.TXT#L53-L55). En LMMS 1.2.2 se aislaron fragmentos de sus pistas originales de arpegiador y coro, sin bus externo, conservando su voz y comandos. Los dos renders de cada uno reprodujeron el PCM idénticamente. Se conserva además el mismo arpegiador con una copia causal estéreo cruzada, filtro 750 Hz, ganancia 0,53 y retardo 237 ms. No es canción comercial ni medición sobre FM-1 físico. Referencias de altura: eje de despacho y familia de afinación de la pista Zyn por coarse, no identidad instrumental ni fundamental corroborada para toda mezcla. Los finales son de comando, no acústicos. Las referencias intervienen solo al puntuar.
+
+| Audio | Nota completa base → con regla (TP/FP/FN) | Candidatos elegibles | Cambios | Identidades ganadas / perdidas |
+|---|---|---:|---:|---:|
+| Neon, comandos tonales | 104/11/19 → 104/11/19 | 7 | 0 | 0 / 0 |
+| Settel arpegiador seco | 32/0/0 → 32/0/0 | 0 | 0 | 0 / 0 |
+| Settel coro seco | 7/1/2 → 7/1/2 | 0 | 0 | 0 / 0 |
+| Settel arpegiador + delay | 32/0/0 → 32/0/0 | 0 | 0 | 0 / 0 |
+
+Métrica uno a uno: altura exacta, inicio ±50 ms y fin ±máx.(50 ms, 20 % del gate), cotejo de cardinalidad con mir_eval. En Neon, los siete deterioros conocidos estaban en la clase de prolongaciones: tres se abstienen por parciales compartidos/insuficientes, uno por afinación no resuelta y tres por conflicto de misma altura. La reserva seca del arpegiador tiene 32 completas correctas en el eje de afinación, no es evidencia de una mejora; las tres realizaciones Settel no presentaron prolongaciones admisibles: esta reserva solo acredita no modificación, no sensibilidad de rescate. En el arpegiador con eco Dettato produjo 34 eventos RAW y conservó 32 al reparar, con 32 comandos correctos en GROUPED y sin FP en ese eje. No reintroducir las bajas por tener puntuación baja o por ser del mismo timbre.
+
+**Control útil contra el rollback general:** en Neon, volver a todo final RAW anterior físicamente admisible actúa sobre 68 filas. Mejora el F1 agregado (104/11/19 → 109/6/14), pero son **siete identidades ganadas y dos correctas perdidas**. Ambos casos prueban que hay mejoras de REPAIR que se deben preservar. No confundir este control sin selección con el oráculo del corte 108.
+
+Pruebas analíticas con dos familias (parciales independientes y FM estacionaria): inicia el decaimiento temprano correcto en **13/18** casos positivos, pero propone recorte en **6/6** caídas de ganancia largas que se recuperan. Veta los seis reataques con solape declarado, y conserva todos los casos donde el final tardío correcto es el único decaimiento. Aun excluyendo armónicos compartidos, **6/6** controles de fuente competidora siguen admitidos y no son pruebas de atribución. Los seis pares de comando sostenido con ganancia programada vs release son exactamente el mismo PCM. No son distinguibles por inferencia acústica. FAIL, sin reajuste en esta reserva.
+
+## FILTERED-COPY-LTI-113
+
+Alternativa al veto de copia directa de 108: localizar desfases 104–720 ms, cambiar ruta estéreo si corresponde y ajustar con coeficientes no negativos un banco causal de paso directo y LP 360/740/1500 Hz. La primera parte de 36 ms estima el filtro; quedan 52 ms sin usar para ajustar, que deben explicar la forma de onda. Preénfasis por diferencia, 8 kHz, contraste de ataque ≥2,5×, residuos normalizados máx. 0,15 ajuste y 0,20 prueba; ningún modelo exige igualdad exacta de nivel. Un ajuste compatible puede justificar **abstenerse**, no eliminar o identificar un eco.
+
+En 60 controles nuevos: detecta **6/6** copias filtradas, **6/6** filtradas cruzadas y **6/6** con realimentación. Marca también los 6 reataques indistinguibles, y **4/6** reataques con otro perfil de velocidad/timbre; no marca los 6 ataques de timbre claramente distinto, y no cubre los 6 pasa-banda fuera de las bases. El éxito con ciertas copias lineales no generaliza. No aplicar el veto a una nota por el solo hecho de explicarla con esas bases.
+ En Settel seco: 0/32 detecciones admiten una copia anterior; 0 de ellas también están cerca de un inicio de comando en su eje tonal. Esto no identifica causalmente cada evento. En Settel delay: 0/32 detecciones admiten una copia anterior; 0 de ellas también están cerca de un inicio de comando en su eje tonal. Esto no identifica causalmente cada evento.
+
+## Reproducción y transferencia
+
+[Manifiesto y resultados agregados](./RESTORE-RAW-END-COHERENT-112.json), SHA `9f10a5fdd6527d5600584c7b5e43e73aa27154760085a6382755b6b9142a3fc9`. Python 3.12, NumPy 2.2.6, SciPy 1.17.0, mir_eval 0.8.2 y Dettato v2.0.1 local (Torch 2.7.1 CPU, pesos según manifiesto Apache-2.0). Trazabilidad de las etapas leída del observador YA auditado en 9de9b21, sin duplicar la implementación de Codex. Conservar PCM, gate, plan y negativos; solo se publica información sanitizada. A Codex: usar estas pruebas para descartar altas automáticas y conservar finales beneficiosos. Próxima hipótesis debe incorporar evidencia de cierre y evidencia de ataque nueva e independiente, y revisar las dos filas como una edición atómica; congelar otro productor antes de aplicar cualquier variante.

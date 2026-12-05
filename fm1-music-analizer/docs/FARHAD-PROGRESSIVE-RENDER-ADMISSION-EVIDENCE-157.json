@@ -1,0 +1,286 @@
+{
+  "case_policy": {
+    "F": "BLOCKED overrange, not PCM-reproducible, one Zyn XML load warning per render",
+    "T": "PASS bit-equal render only; blinded for no tuning, pitch/end reference not certified yet",
+    "Z": "BLOCKED two Zyn XML load warnings per run despite exact PCM; do not assume original voice"
+  },
+  "cases": {
+    "F": {
+      "admission": "BLOCKED",
+      "changed_samples": 2810878,
+      "max_abs_difference_FS": 1.3408517837524414,
+      "runs": [
+        {
+          "chunks": [
+            [
+              "fmt ",
+              16
+            ],
+            [
+              "fact",
+              4
+            ],
+            [
+              "LIST",
+              38
+            ],
+            [
+              "PEAK",
+              24
+            ],
+            [
+              "data",
+              11243520
+            ]
+          ],
+          "duration_s": 31.86938775510204,
+          "exit": 0,
+          "format": "float32le stereo",
+          "frames": 1405440,
+          "nonoptional_diagnostics_count": 1,
+          "optional_probe_lines": 2,
+          "pcm_sha256": "f3d326dee41eef8af178c7b1cd94649acc642a9c876bab0cd2bfff8b690c7d5b",
+          "peak_FS": 1.2636024951934814,
+          "rms_FS": 0.26372963317447146,
+          "wav_sha256": "bdb70a9b9b953d49a2c12f6fbfedb012be9bc8c57076566bf5c796c595f47f08"
+        },
+        {
+          "chunks": [
+            [
+              "fmt ",
+              16
+            ],
+            [
+              "fact",
+              4
+            ],
+            [
+              "LIST",
+              38
+            ],
+            [
+              "PEAK",
+              24
+            ],
+            [
+              "data",
+              11243520
+            ]
+          ],
+          "duration_s": 31.86938775510204,
+          "exit": 0,
+          "format": "float32le stereo",
+          "frames": 1405440,
+          "nonoptional_diagnostics_count": 1,
+          "optional_probe_lines": 2,
+          "pcm_sha256": "2172525866b3054079f7830dd6e73076b5fadae7036f33a3ee4535bcb30364fe",
+          "peak_FS": 1.3759992122650146,
+          "rms_FS": 0.26410172053535796,
+          "wav_sha256": "4473d93c4045a6c7f35fb3c6b2d7b2c4fb1c4dec31fb3e4628037587d7b69fd7"
+        }
+      ],
+      "same_PCM": false
+    },
+    "T": {
+      "admission": "PASS",
+      "changed_samples": 0,
+      "max_abs_difference_FS": 0.0,
+      "runs": [
+        {
+          "chunks": [
+            [
+              "fmt ",
+              16
+            ],
+            [
+              "fact",
+              4
+            ],
+            [
+              "LIST",
+              38
+            ],
+            [
+              "PEAK",
+              24
+            ],
+            [
+              "data",
+              11243520
+            ]
+          ],
+          "duration_s": 31.86938775510204,
+          "exit": 0,
+          "format": "float32le stereo",
+          "frames": 1405440,
+          "nonoptional_diagnostics_count": 0,
+          "optional_probe_lines": 2,
+          "pcm_sha256": "120635fe326890f0e4edd727c33592fc9f605fc02f72042170606d15ad95390f",
+          "peak_FS": 0.4989011585712433,
+          "rms_FS": 0.09885429855448093,
+          "wav_sha256": "93322e4da12efec53a99c4a86a60d33aca1f6c3acf14b3845802645aff549369"
+        },
+        {
+          "chunks": [
+            [
+              "fmt ",
+              16
+            ],
+            [
+              "fact",
+              4
+            ],
+            [
+              "LIST",
+              38
+            ],
+            [
+              "PEAK",
+              24
+            ],
+            [
+              "data",
+              11243520
+            ]
+          ],
+          "duration_s": 31.86938775510204,
+          "exit": 0,
+          "format": "float32le stereo",
+          "frames": 1405440,
+          "nonoptional_diagnostics_count": 0,
+          "optional_probe_lines": 2,
+          "pcm_sha256": "120635fe326890f0e4edd727c33592fc9f605fc02f72042170606d15ad95390f",
+          "peak_FS": 0.4989011585712433,
+          "rms_FS": 0.09885429855448093,
+          "wav_sha256": "cb1cae509cf347976f19499e032dffb75369d28d985e8afbb5c83e99c25fb6de"
+        }
+      ],
+      "same_PCM": true
+    },
+    "Z": {
+      "admission": "BLOCKED",
+      "changed_samples": 0,
+      "max_abs_difference_FS": 0.0,
+      "runs": [
+        {
+          "chunks": [
+            [
+              "fmt ",
+              16
+            ],
+            [
+              "fact",
+              4
+            ],
+            [
+              "LIST",
+              38
+            ],
+            [
+              "PEAK",
+              24
+            ],
+            [
+              "data",
+              11243520
+            ]
+          ],
+          "duration_s": 31.86938775510204,
+          "exit": 0,
+          "format": "float32le stereo",
+          "frames": 1405440,
+          "nonoptional_diagnostics_count": 2,
+          "optional_probe_lines": 2,
+          "pcm_sha256": "6fcdc788c4377e0d7cdd05763c4aae018ca24e05b9bc467a17615e9eb7bf2300",
+          "peak_FS": 0.5632984042167664,
+          "rms_FS": 0.10459465385418723,
+          "wav_sha256": "50723ef4d981874b5568ca2d2f5b9691c4ac2495ac446799f3422eda465f234c"
+        },
+        {
+          "chunks": [
+            [
+              "fmt ",
+              16
+            ],
+            [
+              "fact",
+              4
+            ],
+            [
+              "LIST",
+              38
+            ],
+            [
+              "PEAK",
+              24
+            ],
+            [
+              "data",
+              11243520
+            ]
+          ],
+          "duration_s": 31.86938775510204,
+          "exit": 0,
+          "format": "float32le stereo",
+          "frames": 1405440,
+          "nonoptional_diagnostics_count": 2,
+          "optional_probe_lines": 2,
+          "pcm_sha256": "6fcdc788c4377e0d7cdd05763c4aae018ca24e05b9bc467a17615e9eb7bf2300",
+          "peak_FS": 0.5632984042167664,
+          "rms_FS": 0.10459465385418723,
+          "wav_sha256": "ee75a947d502a21d0c84b7560a3726c18a8ffe649bd81430719135ece5a8435e"
+        }
+      ],
+      "same_PCM": true
+    }
+  },
+  "confidence": null,
+  "frozen_plan": {
+    "admission": "Two fresh independent runs per case, no missing dependencies for project, output shape PCM 44.1k stereo f32 bit identical, nonempty finite, peak not exceeding 1 FS. No normalization, case chasing or selection on benchmark output. Different renderer release and architecture from source, no claim of matching author's personal mix/master.",
+    "cases": {
+      "F": "exact original unchanged",
+      "T": "original active track index 0 TripleOscillator in isolation",
+      "Z": "original active track index 5 BrightLead ZynAddSubFx in isolation"
+    },
+    "id": "FARHAD-PROGRESSIVE-RENDER-ADMISSION-157",
+    "reference": "Collection metadata only. Each active isolated track has 128 consecutive 24-tick command notes, 128 bpm, arp/chord disabled. Do not equate program metadata with acoustic height or labels; no score/inference.",
+    "renderer": {
+      "appimage_sha256": "7580e832b9a10041ef632ebf2d70d588f41c31be8c6c80d1f9a96d1c0871298b",
+      "cli": "AppRun render <project> -a -s 44100 -f wav -o <out>",
+      "release_commit_abbrev": "4e677cb",
+      "version": "LMMS 1.3.0-alpha.2 official AppImage"
+    },
+    "source": {
+      "license": "Creative Commons (by), version not declared on author's listing",
+      "mmpz_sha256": "38b8f30873d9f9a8cd8d17087dbd5c08a1c94a02fb5b60f6392c2c3f090ced3a",
+      "producer": "farhad",
+      "title": "progressive house drop",
+      "url": "https://lmms.io/lsp/24637"
+    }
+  },
+  "hashes": {
+    "check157.py": "a37a9e9904a58b6e49bdd65f7f4d16341a4611cb3d07f15988e9aa207d32aaf9",
+    "prep157.py": "c9b766a268b78e37d00350831dae3e8603a042df126f4abb46292f519042d2a8",
+    "render157.sh": "16e0cb0a6fa789d8c0da0c7f3b09b287403fe39e24a97642c33e93cdd899dcad"
+  },
+  "id": "FARHAD-PROGRESSIVE-RENDER-ADMISSION-157",
+  "inference": "SKIPPED",
+  "no_musical_metrics": true,
+  "plan_sha256": "b6fee66c0f024bf4db8b1720d29787c02fc6cb7d738ec7a9c323edac8acabd9f",
+  "preparation": {
+    "T": {
+      "fx_enabled": "1",
+      "mmp_sha256": "ea5d5e56922aa572d128032899762d533cd68826bec5e646829c82677a9190bc",
+      "note_objects": 128,
+      "notes_unchanged_sha256": "95b5b88357f24b931ac0184d8944f0ae5530d27fab9821507a8f77d1e7f21951"
+    },
+    "Z": {
+      "fx_enabled": "1",
+      "mmp_sha256": "14a5e4457efa019da5164b63fcbd282a71f4df090b711d8e7d4d1f217be41420",
+      "note_objects": 128,
+      "notes_unchanged_sha256": "7b5065eb5a548ba88b5cbeb2b7217d805c06cad0b968202e3fc34b8def94d311"
+    }
+  },
+  "selection": "BLOCKED_FOR_SELECTION",
+  "source_version": "LMMS 1.3.0-alpha.1.943+c62b42a / Windows, XML v31"
+}

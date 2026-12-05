@@ -1,0 +1,126 @@
+{
+  "166": {
+    "exact_pairs": 10,
+    "status": "FAIL",
+    "total_pairs": 14,
+    "used_for_inference": false,
+    "wet_nonrepeated_changed_frames": [
+      46066,
+      60411,
+      62853,
+      140032
+    ]
+  },
+  "167": {
+    "approved_restore_or_recover": false,
+    "bp_min_rejects_near_test_identity": 0,
+    "bp_model_pcm_sha256": "b46b51bf1430dfcb00dc2e00d371e1e10ca4d9380e856ac6fe330f1cae7d51d8",
+    "bp_output_count": 7,
+    "bp_rejected_by_min_count": 15,
+    "bp_rss_MiB": 201.453125,
+    "bp_wall_s": 0.27329432499999484,
+    "detector_comparison": {
+      "bp": {
+        "end_error_ms": 365.547,
+        "onset_error_ms": -1.256,
+        "outside_audio": false
+      },
+      "grouped": {
+        "end_error_ms": 1167.35,
+        "onset_error_ms": 1.626,
+        "outside_audio": true
+      },
+      "raw": {
+        "end_error_ms": 155.85,
+        "onset_error_ms": 1.655,
+        "outside_audio": false
+      },
+      "repair": {
+        "end_error_ms": 1167.35,
+        "onset_error_ms": 1.626,
+        "outside_audio": true
+      }
+    },
+    "dettato_process": {
+      "rss_MiB": 1449.31640625,
+      "torch": "2.7.1+cpu",
+      "wall_s": 39.734246145
+    },
+    "dettato_sizes": {
+      "grouped": 6,
+      "raw": 6,
+      "repair": 6
+    },
+    "dettato_stock_parity": "reconstructed and verified against stock",
+    "dettato_stock_percussion_events_on_tonal_patch": 4,
+    "dry_pairs_pcm_exact": 7,
+    "end_frame_exclusive": 540672,
+    "full_note_tolerance_ms": 107.755,
+    "intervention_refs_abstained": 5,
+    "intervention_refs_accepted": 1,
+    "matching_ends": 0,
+    "matching_onsets_each_stage": true,
+    "operational_vs_command_end_ms": 479.989,
+    "rate_hz": 44100,
+    "raw_to_repair_extension_ms": 1011.5,
+    "scope": "one development witness, notes not exhaustively annotated",
+    "start_frame": 352800,
+    "status": "PASS",
+    "wav": {
+      "pcm_sha": "0919eebf7ee69b4215055ce8868ff54c77d76e08bc9c2b67ec4a604da844ad20",
+      "wav_sha": "7d8ded61fc3e6975d11c798a4f4b9bffe86f714e208ff215f66534e377fe1fec"
+    }
+  },
+  "168": {
+    "peak_ceiling": 1e-05,
+    "per_omission_peak_error_range": [
+      3.8084108382463455e-05,
+      3.8089376175776124e-05
+    ],
+    "scored_with_extra_references": false,
+    "singletons_exact": 6,
+    "status": "FAIL",
+    "sum_error": {
+      "peak_error": 7.90980011515785e-05,
+      "rms_error": 8.729129896233048e-06
+    }
+  },
+  "all_event_metrics": null,
+  "all_event_reason": "five note-local differential references rejected; no exhaustive note-reference score or product accuracy",
+  "checkpoint_hashes": {
+    "bp-D.json": "03ed1935edf33040c1067c680be2a511a14b607d7aab3572deee7b4f902ebffb",
+    "check168.json": "91ea481051b932311157eaab5e8870cb8b9e558f3531992e0b4073ab2ac44be9",
+    "freeze166.json": "0be87076e7dae4d747d8910fd882f3f581f051e57304baa3f31eb096a4c1dad7",
+    "freeze167.json": "32716b7ea56a33cbb5b5ca67aae2c7f7f387821304a811c10857f793f9a95d08",
+    "plan166.json": "2191272a32eccc2fa589c38bd87384fe8429fe4dd88b9d1926659237c42d7a88",
+    "plan167.json": "73f408d4c24e151cab35a79730c580b0bd02048e94bb64103dfc23155c1e7120",
+    "plan168.json": "de87a38743f9f31090a592a20f082649db2910e081d25e0e13c2d363345f2c5c",
+    "prep166.py": "befcba4a3d73995a9dd67190e71e3d9608521c4f2d3110d8aa5813cc72ea8804",
+    "reference167.json": "82664b14629c5964fd5d6c5b8b4747f26d08718dee3ebf21bef8faf3950ae131",
+    "trace-D.json": "1534101676db0c407e8944d7ab3f8e5254c3d150660cc946041a7b1c4a49dc8c"
+  },
+  "codex_read_only": {
+    "changed": false,
+    "draft": true,
+    "head": "63d46b96340cac6da9db14f4bf016b712531224d",
+    "pr": 119,
+    "retested_existing_ci": false
+  },
+  "confidence": null,
+  "cut_ids": [
+    166,
+    167,
+    168
+  ],
+  "selection": "BLOCKED_FOR_SELECTION",
+  "source": {
+    "audio_type": "project render, not commercial recording",
+    "author": "mpxvm",
+    "licence_listing": "Creative Commons (by), variant unspecified",
+    "mmpz_sha256": "2565012d32a9e7c4d5fc6817d71b670961c923db323e4f51115798e943d27bc6",
+    "renderer": "LMMS 1.2.2 GNU GPL-2.0-or-later",
+    "renderer_binary_sha256": "7a4b1f6b892025e82ec47b364330d1c59ea658239cbede02390981651c750e3e",
+    "same_author_as_129": true,
+    "uri": "https://lmms.io/lsp/24753"
+  }
+}

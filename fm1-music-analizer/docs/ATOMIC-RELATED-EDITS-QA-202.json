@@ -1,0 +1,765 @@
+{
+  "id": "ATOMIC-RELATED-EDITS-QA-202",
+  "must_not_activate_automatic_selection": true,
+  "plan_sha": "db58ba62c216070be43d7cf39e32a5baadf454654acb40a24889be9545bd5c7e",
+  "source_revision": "toy-1",
+  "stock": [
+    [
+      "parent",
+      0,
+      36,
+      100,
+      245
+    ],
+    [
+      "child",
+      0,
+      36,
+      260,
+      440
+    ],
+    [
+      "unrelated",
+      1,
+      41,
+      300,
+      460
+    ]
+  ],
+  "support_frames": 800,
+  "units": "integer audio frames, intervals [start,end), row=[id,track,pitch,start,end]",
+  "vectors": [
+    {
+      "id": "restore_only_overlap",
+      "preview_clusters": [],
+      "preview_notes": [
+        [
+          "parent",
+          0,
+          36,
+          100,
+          245
+        ],
+        [
+          "child",
+          0,
+          36,
+          260,
+          440
+        ],
+        [
+          "unrelated",
+          1,
+          41,
+          300,
+          460
+        ]
+      ],
+      "proposals": [
+        {
+          "expected_revision": "toy-1",
+          "id": "one",
+          "operations": [
+            [
+              "replace",
+              "parent",
+              [
+                "parent",
+                0,
+                36,
+                100,
+                245
+              ],
+              [
+                "parent",
+                0,
+                36,
+                100,
+                410
+              ]
+            ]
+          ],
+          "witness": "verified_fixture"
+        }
+      ],
+      "stock_notes_unchanged": true
+    },
+    {
+      "id": "bundle_fixture_preview",
+      "preview_clusters": [
+        "bundle"
+      ],
+      "preview_notes": [
+        [
+          "parent",
+          0,
+          36,
+          100,
+          410
+        ],
+        [
+          "unrelated",
+          1,
+          41,
+          300,
+          460
+        ]
+      ],
+      "proposals": [
+        {
+          "expected_revision": "toy-1",
+          "id": "bundle",
+          "operations": [
+            [
+              "replace",
+              "parent",
+              [
+                "parent",
+                0,
+                36,
+                100,
+                245
+              ],
+              [
+                "parent",
+                0,
+                36,
+                100,
+                410
+              ]
+            ],
+            [
+              "remove",
+              "child",
+              [
+                "child",
+                0,
+                36,
+                260,
+                440
+              ],
+              null
+            ]
+          ],
+          "witness": "verified_fixture"
+        }
+      ],
+      "stock_notes_unchanged": true
+    },
+    {
+      "id": "genuine_child_geometry_indistinguishable_cannot_edit",
+      "preview_clusters": [],
+      "preview_notes": [
+        [
+          "parent",
+          0,
+          36,
+          100,
+          245
+        ],
+        [
+          "child",
+          0,
+          36,
+          260,
+          440
+        ],
+        [
+          "unrelated",
+          1,
+          41,
+          300,
+          460
+        ]
+      ],
+      "proposals": [
+        {
+          "expected_revision": "toy-1",
+          "id": "bundle",
+          "operations": [
+            [
+              "replace",
+              "parent",
+              [
+                "parent",
+                0,
+                36,
+                100,
+                245
+              ],
+              [
+                "parent",
+                0,
+                36,
+                100,
+                410
+              ]
+            ],
+            [
+              "remove",
+              "child",
+              [
+                "child",
+                0,
+                36,
+                260,
+                440
+              ],
+              null
+            ]
+          ],
+          "witness": "no_independent_evidence"
+        }
+      ],
+      "stock_notes_unchanged": true
+    },
+    {
+      "id": "accept_exact_contact",
+      "preview_clusters": [
+        "one"
+      ],
+      "preview_notes": [
+        [
+          "parent",
+          0,
+          36,
+          100,
+          260
+        ],
+        [
+          "child",
+          0,
+          36,
+          260,
+          440
+        ],
+        [
+          "unrelated",
+          1,
+          41,
+          300,
+          460
+        ]
+      ],
+      "proposals": [
+        {
+          "expected_revision": "toy-1",
+          "id": "one",
+          "operations": [
+            [
+              "replace",
+              "parent",
+              [
+                "parent",
+                0,
+                36,
+                100,
+                245
+              ],
+              [
+                "parent",
+                0,
+                36,
+                100,
+                260
+              ]
+            ]
+          ],
+          "witness": "verified_fixture"
+        }
+      ],
+      "stock_notes_unchanged": true
+    },
+    {
+      "id": "wrong_endpoint_reject_companion_removal",
+      "preview_clusters": [],
+      "preview_notes": [
+        [
+          "parent",
+          0,
+          36,
+          100,
+          245
+        ],
+        [
+          "child",
+          0,
+          36,
+          260,
+          440
+        ],
+        [
+          "unrelated",
+          1,
+          41,
+          300,
+          460
+        ]
+      ],
+      "proposals": [
+        {
+          "expected_revision": "toy-1",
+          "id": "bundle",
+          "operations": [
+            [
+              "replace",
+              "parent",
+              [
+                "parent",
+                0,
+                36,
+                100,
+                245
+              ],
+              [
+                "parent",
+                0,
+                36,
+                100,
+                801
+              ]
+            ],
+            [
+              "remove",
+              "child",
+              [
+                "child",
+                0,
+                36,
+                260,
+                440
+              ],
+              null
+            ]
+          ],
+          "witness": "verified_fixture"
+        }
+      ],
+      "stock_notes_unchanged": true
+    },
+    {
+      "id": "stale_row_reject_whole",
+      "preview_clusters": [],
+      "preview_notes": [
+        [
+          "parent",
+          0,
+          36,
+          100,
+          245
+        ],
+        [
+          "child",
+          0,
+          36,
+          260,
+          440
+        ],
+        [
+          "unrelated",
+          1,
+          41,
+          300,
+          460
+        ]
+      ],
+      "proposals": [
+        {
+          "expected_revision": "toy-1",
+          "id": "bundle",
+          "operations": [
+            [
+              "replace",
+              "parent",
+              [
+                "parent",
+                0,
+                36,
+                100,
+                245
+              ],
+              [
+                "parent",
+                0,
+                36,
+                100,
+                410
+              ]
+            ],
+            [
+              "remove",
+              "child",
+              [
+                "child",
+                0,
+                36,
+                260,
+                441
+              ],
+              null
+            ]
+          ],
+          "witness": "verified_fixture"
+        }
+      ],
+      "stock_notes_unchanged": true
+    },
+    {
+      "id": "stale_revision",
+      "preview_clusters": [],
+      "preview_notes": [
+        [
+          "parent",
+          0,
+          36,
+          100,
+          245
+        ],
+        [
+          "child",
+          0,
+          36,
+          260,
+          440
+        ],
+        [
+          "unrelated",
+          1,
+          41,
+          300,
+          460
+        ]
+      ],
+      "proposals": [
+        {
+          "expected_revision": "toy-0",
+          "id": "v",
+          "operations": [
+            [
+              "replace",
+              "parent",
+              [
+                "parent",
+                0,
+                36,
+                100,
+                245
+              ],
+              [
+                "parent",
+                0,
+                36,
+                100,
+                240
+              ]
+            ]
+          ],
+          "witness": "verified_fixture"
+        }
+      ],
+      "stock_notes_unchanged": true
+    },
+    {
+      "id": "two_fresh_ids_conflicting_geometry",
+      "preview_clusters": [],
+      "preview_notes": [
+        [
+          "parent",
+          0,
+          36,
+          100,
+          245
+        ],
+        [
+          "child",
+          0,
+          36,
+          260,
+          440
+        ],
+        [
+          "unrelated",
+          1,
+          41,
+          300,
+          460
+        ]
+      ],
+      "proposals": [
+        {
+          "expected_revision": "toy-1",
+          "id": "a",
+          "operations": [
+            [
+              "insert",
+              "a",
+              null,
+              [
+                "a",
+                0,
+                36,
+                450,
+                560
+              ]
+            ]
+          ],
+          "witness": "verified_fixture"
+        },
+        {
+          "expected_revision": "toy-1",
+          "id": "b",
+          "operations": [
+            [
+              "insert",
+              "z",
+              null,
+              [
+                "z",
+                0,
+                36,
+                500,
+                630
+              ]
+            ]
+          ],
+          "witness": "verified_fixture"
+        }
+      ],
+      "stock_notes_unchanged": true
+    },
+    {
+      "id": "different_track_not_collision",
+      "preview_clusters": [
+        "a"
+      ],
+      "preview_notes": [
+        [
+          "parent",
+          0,
+          36,
+          100,
+          245
+        ],
+        [
+          "child",
+          0,
+          36,
+          260,
+          440
+        ],
+        [
+          "unrelated",
+          1,
+          41,
+          300,
+          460
+        ],
+        [
+          "a",
+          1,
+          36,
+          120,
+          420
+        ]
+      ],
+      "proposals": [
+        {
+          "expected_revision": "toy-1",
+          "id": "a",
+          "operations": [
+            [
+              "insert",
+              "a",
+              null,
+              [
+                "a",
+                1,
+                36,
+                120,
+                420
+              ]
+            ]
+          ],
+          "witness": "verified_fixture"
+        }
+      ],
+      "stock_notes_unchanged": true
+    },
+    {
+      "id": "second_proposal_has_unrelated_valid_peer",
+      "preview_clusters": [
+        "c"
+      ],
+      "preview_notes": [
+        [
+          "parent",
+          0,
+          36,
+          100,
+          245
+        ],
+        [
+          "child",
+          0,
+          36,
+          260,
+          440
+        ],
+        [
+          "unrelated",
+          1,
+          41,
+          300,
+          460
+        ],
+        [
+          "c",
+          1,
+          70,
+          100,
+          200
+        ]
+      ],
+      "proposals": [
+        {
+          "expected_revision": "toy-1",
+          "id": "a",
+          "operations": [
+            [
+              "insert",
+              "a",
+              null,
+              [
+                "a",
+                0,
+                36,
+                450,
+                560
+              ]
+            ]
+          ],
+          "witness": "verified_fixture"
+        },
+        {
+          "expected_revision": "toy-1",
+          "id": "b",
+          "operations": [
+            [
+              "insert",
+              "z",
+              null,
+              [
+                "z",
+                0,
+                36,
+                500,
+                630
+              ]
+            ]
+          ],
+          "witness": "verified_fixture"
+        },
+        {
+          "expected_revision": "toy-1",
+          "id": "c",
+          "operations": [
+            [
+              "insert",
+              "c",
+              null,
+              [
+                "c",
+                1,
+                70,
+                100,
+                200
+              ]
+            ]
+          ],
+          "witness": "verified_fixture"
+        }
+      ],
+      "stock_notes_unchanged": true
+    },
+    {
+      "id": "overlapping_identity",
+      "preview_clusters": [],
+      "preview_notes": [
+        [
+          "parent",
+          0,
+          36,
+          100,
+          245
+        ],
+        [
+          "child",
+          0,
+          36,
+          260,
+          440
+        ],
+        [
+          "unrelated",
+          1,
+          41,
+          300,
+          460
+        ]
+      ],
+      "proposals": [
+        {
+          "expected_revision": "toy-1",
+          "id": "a",
+          "operations": [
+            [
+              "replace",
+              "parent",
+              [
+                "parent",
+                0,
+                36,
+                100,
+                245
+              ],
+              [
+                "parent",
+                0,
+                36,
+                100,
+                244
+              ]
+            ]
+          ],
+          "witness": "verified_fixture"
+        },
+        {
+          "expected_revision": "toy-1",
+          "id": "b",
+          "operations": [
+            [
+              "replace",
+              "parent",
+              [
+                "parent",
+                0,
+                36,
+                100,
+                245
+              ],
+              [
+                "parent",
+                0,
+                36,
+                100,
+                243
+              ]
+            ]
+          ],
+          "witness": "verified_fixture"
+        }
+      ],
+      "stock_notes_unchanged": true
+    }
+  ]
+}

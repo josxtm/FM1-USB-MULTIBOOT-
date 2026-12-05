@@ -1,0 +1,1702 @@
+{
+  "confidence": null,
+  "results": {
+    "186": {
+      "confidence": null,
+      "frozen_plan_sha": "68f5b30a8fcf3822af67b21c5c34137cbf8f1f2361559675c730d169f9ba409a",
+      "id": "BP-FUTURE-PCM-ATTENUATION-186",
+      "model_sha": "2c3c1d144bfa61ad236e92e169c13535c880469a12a047d4e73451f2c059a0ec",
+      "results": {
+        "11-11D": {
+          "arms": [
+            {
+              "added_stock_tuples": 0,
+              "before_ramp_pcm_sha": "89d54c72f200db346570ec0fc6ac4c89853b5944ad63531c6c7e2912ca5cdc78",
+              "end_minus_witness_ms": [],
+              "model_pcm_sha": "40632db3b2f8d7049f0030751299b49b1f801af5bac5a856b9c13fc53949c26a",
+              "offset_ms": 0,
+              "pitch_prefix_max_note_change": 0.0,
+              "prefix_max_note_change": 0.0,
+              "primary_masked_counts": [],
+              "primary_original_counts": [],
+              "removed_stock_tuples": 0,
+              "scoped_emissions": 0,
+              "start_frame": 42130,
+              "suffix_gain": 0.0
+            },
+            {
+              "added_stock_tuples": 0,
+              "before_ramp_pcm_sha": "89d54c72f200db346570ec0fc6ac4c89853b5944ad63531c6c7e2912ca5cdc78",
+              "end_minus_witness_ms": [],
+              "model_pcm_sha": "40632db3b2f8d7049f0030751299b49b1f801af5bac5a856b9c13fc53949c26a",
+              "offset_ms": 0,
+              "pitch_prefix_max_note_change": 0.0,
+              "prefix_max_note_change": 0.0,
+              "primary_masked_counts": [],
+              "primary_original_counts": [],
+              "removed_stock_tuples": 0,
+              "scoped_emissions": 0,
+              "start_frame": 42130,
+              "suffix_gain": 0.25
+            },
+            {
+              "added_stock_tuples": 0,
+              "before_ramp_pcm_sha": "122b8c5d82f6de8058b43aca2e44057d9c672e93557c0f9d46ba7ca6054c3375",
+              "end_minus_witness_ms": [],
+              "model_pcm_sha": "40632db3b2f8d7049f0030751299b49b1f801af5bac5a856b9c13fc53949c26a",
+              "offset_ms": 40.0,
+              "pitch_prefix_max_note_change": 0.0,
+              "prefix_max_note_change": 0.0,
+              "primary_masked_counts": [],
+              "primary_original_counts": [],
+              "removed_stock_tuples": 0,
+              "scoped_emissions": 0,
+              "start_frame": 43012,
+              "suffix_gain": 0.0
+            },
+            {
+              "added_stock_tuples": 0,
+              "before_ramp_pcm_sha": "122b8c5d82f6de8058b43aca2e44057d9c672e93557c0f9d46ba7ca6054c3375",
+              "end_minus_witness_ms": [],
+              "model_pcm_sha": "40632db3b2f8d7049f0030751299b49b1f801af5bac5a856b9c13fc53949c26a",
+              "offset_ms": 40.0,
+              "pitch_prefix_max_note_change": 0.0,
+              "prefix_max_note_change": 0.0,
+              "primary_masked_counts": [],
+              "primary_original_counts": [],
+              "removed_stock_tuples": 0,
+              "scoped_emissions": 0,
+              "start_frame": 43012,
+              "suffix_gain": 0.25
+            }
+          ],
+          "baseline": {
+            "end_minus_witness_ms": [],
+            "primary_masked_counts": [],
+            "primary_original_counts": [],
+            "scoped_emissions": 0
+          }
+        },
+        "11-A": {
+          "arms": [
+            {
+              "added_stock_tuples": 1,
+              "before_ramp_pcm_sha": "6966db2f9753b9aa926473c936c75c8ee5650e3bb6341b411bf4e4e497bfcd0c",
+              "end_minus_witness_ms": [],
+              "model_pcm_sha": "c4a6969054f75b3de769d865ed2316e805a9055eb237a87a3d1287aef5aaba29",
+              "offset_ms": 0,
+              "pitch_prefix_max_note_change": 0.01855325698852539,
+              "prefix_max_note_change": 0.12126204371452332,
+              "primary_masked_counts": [
+                10
+              ],
+              "primary_original_counts": [
+                10
+              ],
+              "removed_stock_tuples": 11,
+              "scoped_emissions": 0,
+              "start_frame": 42130,
+              "suffix_gain": 0.0
+            },
+            {
+              "added_stock_tuples": 5,
+              "before_ramp_pcm_sha": "6966db2f9753b9aa926473c936c75c8ee5650e3bb6341b411bf4e4e497bfcd0c",
+              "end_minus_witness_ms": [],
+              "model_pcm_sha": "48eb4a6fce1c87c85978e8f4a17dcf54a414913447bd0e76fcd8a668c97b099d",
+              "offset_ms": 0,
+              "pitch_prefix_max_note_change": 0.015803009271621704,
+              "prefix_max_note_change": 0.09658652544021606,
+              "primary_masked_counts": [
+                10
+              ],
+              "primary_original_counts": [
+                10
+              ],
+              "removed_stock_tuples": 7,
+              "scoped_emissions": 0,
+              "start_frame": 42130,
+              "suffix_gain": 0.25
+            },
+            {
+              "added_stock_tuples": 1,
+              "before_ramp_pcm_sha": "27e386a7f67177a8a67b2cc0f84c42894bd8166441fe262dcdaf5246f0e8bf47",
+              "end_minus_witness_ms": [],
+              "model_pcm_sha": "bee50e0255106ecf403d82cc502f15eca9088975442ebb197dc98ad3b6d86fa1",
+              "offset_ms": 40.0,
+              "pitch_prefix_max_note_change": 0.012924760580062866,
+              "prefix_max_note_change": 0.2014891505241394,
+              "primary_masked_counts": [
+                10
+              ],
+              "primary_original_counts": [
+                10
+              ],
+              "removed_stock_tuples": 11,
+              "scoped_emissions": 0,
+              "start_frame": 43012,
+              "suffix_gain": 0.0
+            },
+            {
+              "added_stock_tuples": 5,
+              "before_ramp_pcm_sha": "27e386a7f67177a8a67b2cc0f84c42894bd8166441fe262dcdaf5246f0e8bf47",
+              "end_minus_witness_ms": [],
+              "model_pcm_sha": "4ca7ca17f9fec772d2e611076b5c2ff5ee98feb444242132ee5f88b3671a5ff8",
+              "offset_ms": 40.0,
+              "pitch_prefix_max_note_change": 0.007812976837158203,
+              "prefix_max_note_change": 0.15687841176986694,
+              "primary_masked_counts": [
+                10
+              ],
+              "primary_original_counts": [
+                10
+              ],
+              "removed_stock_tuples": 7,
+              "scoped_emissions": 0,
+              "start_frame": 43012,
+              "suffix_gain": 0.25
+            },
+            {
+              "added_stock_tuples": 2,
+              "before_ramp_pcm_sha": "dc3bfd2739368c10ed30f9b0fd13eeababf19e69176ed3a1b664c1df3585e810",
+              "end_minus_witness_ms": [],
+              "model_pcm_sha": "f545b87733be6f93f5f3ced3e8a16d82d3ee9de2a50585728a636b2e97715f9d",
+              "offset_ms": 160.0,
+              "pitch_prefix_max_note_change": 0.016601741313934326,
+              "prefix_max_note_change": 0.15272873640060425,
+              "primary_masked_counts": [
+                10
+              ],
+              "primary_original_counts": [
+                10
+              ],
+              "removed_stock_tuples": 11,
+              "scoped_emissions": 0,
+              "start_frame": 45659,
+              "suffix_gain": 0.0
+            },
+            {
+              "added_stock_tuples": 5,
+              "before_ramp_pcm_sha": "dc3bfd2739368c10ed30f9b0fd13eeababf19e69176ed3a1b664c1df3585e810",
+              "end_minus_witness_ms": [],
+              "model_pcm_sha": "840b875dfb27f1c9ea23f7a0088427cc1d164fbe36a3cd5e05f08b186bf4c559",
+              "offset_ms": 160.0,
+              "pitch_prefix_max_note_change": 0.01105809211730957,
+              "prefix_max_note_change": 0.0951252281665802,
+              "primary_masked_counts": [
+                10
+              ],
+              "primary_original_counts": [
+                10
+              ],
+              "removed_stock_tuples": 7,
+              "scoped_emissions": 0,
+              "start_frame": 45659,
+              "suffix_gain": 0.25
+            },
+            {
+              "added_stock_tuples": 1,
+              "before_ramp_pcm_sha": "05d5f883249f838077f0f9ef21af0bd0a79061f58805997a0fcce54ae4f3c913",
+              "end_minus_witness_ms": [],
+              "model_pcm_sha": "e7e50c8ffe2df26f059e4b5d385fc1a35719a566f6dc2c9a02f5e4e56bfbe50f",
+              "offset_ms": 320.0,
+              "pitch_prefix_max_note_change": 0.009039103984832764,
+              "prefix_max_note_change": 0.05291092395782471,
+              "primary_masked_counts": [
+                10
+              ],
+              "primary_original_counts": [
+                10
+              ],
+              "removed_stock_tuples": 9,
+              "scoped_emissions": 0,
+              "start_frame": 49186,
+              "suffix_gain": 0.0
+            },
+            {
+              "added_stock_tuples": 6,
+              "before_ramp_pcm_sha": "05d5f883249f838077f0f9ef21af0bd0a79061f58805997a0fcce54ae4f3c913",
+              "end_minus_witness_ms": [],
+              "model_pcm_sha": "81aff98005efd23b6120d422ba79349be2eb1c8c76f496f33d3760899d1e25ce",
+              "offset_ms": 320.0,
+              "pitch_prefix_max_note_change": 0.007135629653930664,
+              "prefix_max_note_change": 0.052550435066223145,
+              "primary_masked_counts": [
+                10
+              ],
+              "primary_original_counts": [
+                10
+              ],
+              "removed_stock_tuples": 8,
+              "scoped_emissions": 0,
+              "start_frame": 49186,
+              "suffix_gain": 0.25
+            }
+          ],
+          "baseline": {
+            "end_minus_witness_ms": [],
+            "primary_masked_counts": [
+              10
+            ],
+            "primary_original_counts": [
+              10
+            ],
+            "scoped_emissions": 0
+          }
+        },
+        "15-15D": {
+          "arms": [
+            {
+              "added_stock_tuples": 0,
+              "before_ramp_pcm_sha": "3aefcd16e1ab6e08aa28e626dd0dfdcfe489aba7f63d3caff5cc5a477110e44f",
+              "end_minus_witness_ms": [],
+              "model_pcm_sha": "c5dd0ed07149c80b534e56a9c8622a946adc707c792fba981c1305c34ec9ebc9",
+              "offset_ms": 0,
+              "pitch_prefix_max_note_change": 0.0,
+              "prefix_max_note_change": 0.0,
+              "primary_masked_counts": [],
+              "primary_original_counts": [],
+              "removed_stock_tuples": 0,
+              "scoped_emissions": 0,
+              "start_frame": 57640,
+              "suffix_gain": 0.0
+            },
+            {
+              "added_stock_tuples": 0,
+              "before_ramp_pcm_sha": "3aefcd16e1ab6e08aa28e626dd0dfdcfe489aba7f63d3caff5cc5a477110e44f",
+              "end_minus_witness_ms": [],
+              "model_pcm_sha": "c5dd0ed07149c80b534e56a9c8622a946adc707c792fba981c1305c34ec9ebc9",
+              "offset_ms": 0,
+              "pitch_prefix_max_note_change": 0.0,
+              "prefix_max_note_change": 0.0,
+              "primary_masked_counts": [],
+              "primary_original_counts": [],
+              "removed_stock_tuples": 0,
+              "scoped_emissions": 0,
+              "start_frame": 57640,
+              "suffix_gain": 0.25
+            },
+            {
+              "added_stock_tuples": 0,
+              "before_ramp_pcm_sha": "f6ebbba113fa7b664389c24ee0f13e5eb707585eb6f457b29923549e687c0067",
+              "end_minus_witness_ms": [],
+              "model_pcm_sha": "c5dd0ed07149c80b534e56a9c8622a946adc707c792fba981c1305c34ec9ebc9",
+              "offset_ms": 40.0,
+              "pitch_prefix_max_note_change": 0.0,
+              "prefix_max_note_change": 0.0,
+              "primary_masked_counts": [],
+              "primary_original_counts": [],
+              "removed_stock_tuples": 0,
+              "scoped_emissions": 0,
+              "start_frame": 58522,
+              "suffix_gain": 0.0
+            },
+            {
+              "added_stock_tuples": 0,
+              "before_ramp_pcm_sha": "f6ebbba113fa7b664389c24ee0f13e5eb707585eb6f457b29923549e687c0067",
+              "end_minus_witness_ms": [],
+              "model_pcm_sha": "c5dd0ed07149c80b534e56a9c8622a946adc707c792fba981c1305c34ec9ebc9",
+              "offset_ms": 40.0,
+              "pitch_prefix_max_note_change": 0.0,
+              "prefix_max_note_change": 0.0,
+              "primary_masked_counts": [],
+              "primary_original_counts": [],
+              "removed_stock_tuples": 0,
+              "scoped_emissions": 0,
+              "start_frame": 58522,
+              "suffix_gain": 0.25
+            }
+          ],
+          "baseline": {
+            "end_minus_witness_ms": [],
+            "primary_masked_counts": [],
+            "primary_original_counts": [],
+            "scoped_emissions": 0
+          }
+        },
+        "15-A": {
+          "arms": [
+            {
+              "added_stock_tuples": 2,
+              "before_ramp_pcm_sha": "9bd996430f3f6d03f3deca77d87da46c2c9f1efa42b2a88d8dc17cfdf8b9395f",
+              "end_minus_witness_ms": [],
+              "model_pcm_sha": "c869feb827ff2911a27d0514308e873005340747d79aca45fe05cc11d661a5ed",
+              "offset_ms": 0,
+              "pitch_prefix_max_note_change": 0.013059526681900024,
+              "prefix_max_note_change": 0.2009403109550476,
+              "primary_masked_counts": [
+                4
+              ],
+              "primary_original_counts": [
+                4
+              ],
+              "removed_stock_tuples": 7,
+              "scoped_emissions": 0,
+              "start_frame": 57640,
+              "suffix_gain": 0.0
+            },
+            {
+              "added_stock_tuples": 5,
+              "before_ramp_pcm_sha": "9bd996430f3f6d03f3deca77d87da46c2c9f1efa42b2a88d8dc17cfdf8b9395f",
+              "end_minus_witness_ms": [],
+              "model_pcm_sha": "a51351a917bd57369ac1d00a7d404fb97c2d3c73aaa06edcdbfc9e2ee38f7db6",
+              "offset_ms": 0,
+              "pitch_prefix_max_note_change": 0.00867888331413269,
+              "prefix_max_note_change": 0.17593100666999817,
+              "primary_masked_counts": [
+                4
+              ],
+              "primary_original_counts": [
+                4
+              ],
+              "removed_stock_tuples": 5,
+              "scoped_emissions": 0,
+              "start_frame": 57640,
+              "suffix_gain": 0.25
+            },
+            {
+              "added_stock_tuples": 2,
+              "before_ramp_pcm_sha": "3717f944dfe292a72b32a38f99ec8786bafb822b91bdf47bfd8efde669a8aabf",
+              "end_minus_witness_ms": [],
+              "model_pcm_sha": "bc416c018f27b51497034a9c64080fb7c3fd2c7b45f7f7d0fd9bf976e86a69e4",
+              "offset_ms": 40.0,
+              "pitch_prefix_max_note_change": 0.030257582664489746,
+              "prefix_max_note_change": 0.09252375364303589,
+              "primary_masked_counts": [
+                4
+              ],
+              "primary_original_counts": [
+                4
+              ],
+              "removed_stock_tuples": 7,
+              "scoped_emissions": 0,
+              "start_frame": 58522,
+              "suffix_gain": 0.0
+            },
+            {
+              "added_stock_tuples": 6,
+              "before_ramp_pcm_sha": "3717f944dfe292a72b32a38f99ec8786bafb822b91bdf47bfd8efde669a8aabf",
+              "end_minus_witness_ms": [],
+              "model_pcm_sha": "5902f817458c9419d06611303ceff3bf6205c47a00ba3e19de5a0db5a310f430",
+              "offset_ms": 40.0,
+              "pitch_prefix_max_note_change": 0.016573220491409302,
+              "prefix_max_note_change": 0.053332507610321045,
+              "primary_masked_counts": [
+                4
+              ],
+              "primary_original_counts": [
+                4
+              ],
+              "removed_stock_tuples": 6,
+              "scoped_emissions": 0,
+              "start_frame": 58522,
+              "suffix_gain": 0.25
+            },
+            {
+              "added_stock_tuples": 2,
+              "before_ramp_pcm_sha": "ed1746ff8bdcf32bd24fafb0e213f79cd1ea3c70d2107e6f738db962fc5e7cc1",
+              "end_minus_witness_ms": [],
+              "model_pcm_sha": "ed43a0c6808d445f2f46dcf34251d52052fdf659ba6a7631a844d3f574989a17",
+              "offset_ms": 160.0,
+              "pitch_prefix_max_note_change": 0.004309207201004028,
+              "prefix_max_note_change": 0.1922607421875,
+              "primary_masked_counts": [
+                4
+              ],
+              "primary_original_counts": [
+                4
+              ],
+              "removed_stock_tuples": 6,
+              "scoped_emissions": 0,
+              "start_frame": 61168,
+              "suffix_gain": 0.0
+            },
+            {
+              "added_stock_tuples": 6,
+              "before_ramp_pcm_sha": "ed1746ff8bdcf32bd24fafb0e213f79cd1ea3c70d2107e6f738db962fc5e7cc1",
+              "end_minus_witness_ms": [],
+              "model_pcm_sha": "76e1f640c900652ae17fef6841ac1ec681c62c604c89526843f30446d6eb08a0",
+              "offset_ms": 160.0,
+              "pitch_prefix_max_note_change": 0.0021308064460754395,
+              "prefix_max_note_change": 0.14850068092346191,
+              "primary_masked_counts": [
+                4
+              ],
+              "primary_original_counts": [
+                4
+              ],
+              "removed_stock_tuples": 5,
+              "scoped_emissions": 0,
+              "start_frame": 61168,
+              "suffix_gain": 0.25
+            },
+            {
+              "added_stock_tuples": 2,
+              "before_ramp_pcm_sha": "bbebaf97105620c1d5609b71d2005dcb462defd9bb544580bbcb3cb4f4069706",
+              "end_minus_witness_ms": [],
+              "model_pcm_sha": "9f287c583c48319a9ecb5b68590ba0524acb002e37f1cfeafa35093268caaa23",
+              "offset_ms": 320.0,
+              "pitch_prefix_max_note_change": 0.0007385611534118652,
+              "prefix_max_note_change": 0.07985544204711914,
+              "primary_masked_counts": [
+                4
+              ],
+              "primary_original_counts": [
+                4
+              ],
+              "removed_stock_tuples": 6,
+              "scoped_emissions": 0,
+              "start_frame": 64696,
+              "suffix_gain": 0.0
+            },
+            {
+              "added_stock_tuples": 5,
+              "before_ramp_pcm_sha": "bbebaf97105620c1d5609b71d2005dcb462defd9bb544580bbcb3cb4f4069706",
+              "end_minus_witness_ms": [],
+              "model_pcm_sha": "6bf297c02c161fc9e8d4f04818286a12278e8f8a1b6a9e7b1515261340f79b8a",
+              "offset_ms": 320.0,
+              "pitch_prefix_max_note_change": 0.0014989078044891357,
+              "prefix_max_note_change": 0.06644713878631592,
+              "primary_masked_counts": [
+                4
+              ],
+              "primary_original_counts": [
+                4
+              ],
+              "removed_stock_tuples": 5,
+              "scoped_emissions": 0,
+              "start_frame": 64696,
+              "suffix_gain": 0.25
+            }
+          ],
+          "baseline": {
+            "end_minus_witness_ms": [],
+            "primary_masked_counts": [
+              4
+            ],
+            "primary_original_counts": [
+              4
+            ],
+            "scoped_emissions": 0
+          }
+        },
+        "17-17D": {
+          "arms": [
+            {
+              "added_stock_tuples": 0,
+              "before_ramp_pcm_sha": "113035326c543f0b676b05adf115440b04c1490b9178d5058e372392d594cf65",
+              "end_minus_witness_ms": [],
+              "model_pcm_sha": "24c80998317dbf40e8cba25afaf7c206a0246b08c748ee0acd26033981254b82",
+              "offset_ms": 0,
+              "pitch_prefix_max_note_change": 0.0,
+              "prefix_max_note_change": 0.0,
+              "primary_masked_counts": [],
+              "primary_original_counts": [],
+              "removed_stock_tuples": 0,
+              "scoped_emissions": 0,
+              "start_frame": 62810,
+              "suffix_gain": 0.0
+            },
+            {
+              "added_stock_tuples": 0,
+              "before_ramp_pcm_sha": "113035326c543f0b676b05adf115440b04c1490b9178d5058e372392d594cf65",
+              "end_minus_witness_ms": [],
+              "model_pcm_sha": "24c80998317dbf40e8cba25afaf7c206a0246b08c748ee0acd26033981254b82",
+              "offset_ms": 0,
+              "pitch_prefix_max_note_change": 0.0,
+              "prefix_max_note_change": 0.0,
+              "primary_masked_counts": [],
+              "primary_original_counts": [],
+              "removed_stock_tuples": 0,
+              "scoped_emissions": 0,
+              "start_frame": 62810,
+              "suffix_gain": 0.25
+            },
+            {
+              "added_stock_tuples": 0,
+              "before_ramp_pcm_sha": "0016dcfdbac99e6c2b07a3ce2fdf1e9bf37b389c8e69bdc1446b1eb6dbb32353",
+              "end_minus_witness_ms": [],
+              "model_pcm_sha": "24c80998317dbf40e8cba25afaf7c206a0246b08c748ee0acd26033981254b82",
+              "offset_ms": 40.0,
+              "pitch_prefix_max_note_change": 0.0,
+              "prefix_max_note_change": 0.0,
+              "primary_masked_counts": [],
+              "primary_original_counts": [],
+              "removed_stock_tuples": 0,
+              "scoped_emissions": 0,
+              "start_frame": 63693,
+              "suffix_gain": 0.0
+            },
+            {
+              "added_stock_tuples": 0,
+              "before_ramp_pcm_sha": "0016dcfdbac99e6c2b07a3ce2fdf1e9bf37b389c8e69bdc1446b1eb6dbb32353",
+              "end_minus_witness_ms": [],
+              "model_pcm_sha": "24c80998317dbf40e8cba25afaf7c206a0246b08c748ee0acd26033981254b82",
+              "offset_ms": 40.0,
+              "pitch_prefix_max_note_change": 0.0,
+              "prefix_max_note_change": 0.0,
+              "primary_masked_counts": [],
+              "primary_original_counts": [],
+              "removed_stock_tuples": 0,
+              "scoped_emissions": 0,
+              "start_frame": 63693,
+              "suffix_gain": 0.25
+            }
+          ],
+          "baseline": {
+            "end_minus_witness_ms": [],
+            "primary_masked_counts": [],
+            "primary_original_counts": [],
+            "scoped_emissions": 0
+          }
+        },
+        "17-A": {
+          "arms": [
+            {
+              "added_stock_tuples": 1,
+              "before_ramp_pcm_sha": "9e50ead7c17ba9eedbe62caa57aeb09c4a40ee879c6725e7c2079124806fe89e",
+              "end_minus_witness_ms": [],
+              "model_pcm_sha": "95b7519355075624025c570107cc08b6a2ac98e123649736a4426d8ec1939723",
+              "offset_ms": 0,
+              "pitch_prefix_max_note_change": 0.01531141996383667,
+              "prefix_max_note_change": 0.19141066074371338,
+              "primary_masked_counts": [
+                1
+              ],
+              "primary_original_counts": [
+                1
+              ],
+              "removed_stock_tuples": 6,
+              "scoped_emissions": 0,
+              "start_frame": 62810,
+              "suffix_gain": 0.0
+            },
+            {
+              "added_stock_tuples": 4,
+              "before_ramp_pcm_sha": "9e50ead7c17ba9eedbe62caa57aeb09c4a40ee879c6725e7c2079124806fe89e",
+              "end_minus_witness_ms": [],
+              "model_pcm_sha": "6866e829df14047c378a802b86ca3e5f44e38265e5fc8988ab68ce113fd63b27",
+              "offset_ms": 0,
+              "pitch_prefix_max_note_change": 0.012623310089111328,
+              "prefix_max_note_change": 0.13157245516777039,
+              "primary_masked_counts": [
+                1
+              ],
+              "primary_original_counts": [
+                1
+              ],
+              "removed_stock_tuples": 5,
+              "scoped_emissions": 0,
+              "start_frame": 62810,
+              "suffix_gain": 0.25
+            },
+            {
+              "added_stock_tuples": 1,
+              "before_ramp_pcm_sha": "937f32b5ded9264d38cc7f661c1f7e2b3335b81a46153d00be9fbb41d449f3b4",
+              "end_minus_witness_ms": [],
+              "model_pcm_sha": "9c0e03173be6caa9b282cda88f173a2331903d4f0b3e8e55f9be0b825b1d2274",
+              "offset_ms": 40.0,
+              "pitch_prefix_max_note_change": 0.007704824209213257,
+              "prefix_max_note_change": 0.06534510850906372,
+              "primary_masked_counts": [
+                1
+              ],
+              "primary_original_counts": [
+                1
+              ],
+              "removed_stock_tuples": 6,
+              "scoped_emissions": 0,
+              "start_frame": 63693,
+              "suffix_gain": 0.0
+            },
+            {
+              "added_stock_tuples": 5,
+              "before_ramp_pcm_sha": "937f32b5ded9264d38cc7f661c1f7e2b3335b81a46153d00be9fbb41d449f3b4",
+              "end_minus_witness_ms": [],
+              "model_pcm_sha": "49b1a987e82a3bd3e4f37f2d6c60a4471aeea1b3a3f864d6781a8853a454142e",
+              "offset_ms": 40.0,
+              "pitch_prefix_max_note_change": 0.006293296813964844,
+              "prefix_max_note_change": 0.030733346939086914,
+              "primary_masked_counts": [
+                1
+              ],
+              "primary_original_counts": [
+                1
+              ],
+              "removed_stock_tuples": 5,
+              "scoped_emissions": 0,
+              "start_frame": 63693,
+              "suffix_gain": 0.25
+            },
+            {
+              "added_stock_tuples": 2,
+              "before_ramp_pcm_sha": "630877a46bde2ab7f7d34d454edfbe9c9925d41e8d605b76684a095b898c96c5",
+              "end_minus_witness_ms": [],
+              "model_pcm_sha": "3cef8083127e847da24599c1602371b348f699366f56bcbfe6c8a897c42aacff",
+              "offset_ms": 160.0,
+              "pitch_prefix_max_note_change": 0.0030728578567504883,
+              "prefix_max_note_change": 0.44293534755706787,
+              "primary_masked_counts": [
+                1
+              ],
+              "primary_original_counts": [
+                1
+              ],
+              "removed_stock_tuples": 6,
+              "scoped_emissions": 0,
+              "start_frame": 66338,
+              "suffix_gain": 0.0
+            },
+            {
+              "added_stock_tuples": 5,
+              "before_ramp_pcm_sha": "630877a46bde2ab7f7d34d454edfbe9c9925d41e8d605b76684a095b898c96c5",
+              "end_minus_witness_ms": [],
+              "model_pcm_sha": "b960df9814620e1a730598918ce4f17c6071200524d161bc4d6c42ca30cef34c",
+              "offset_ms": 160.0,
+              "pitch_prefix_max_note_change": 0.004132628440856934,
+              "prefix_max_note_change": 0.18068885803222656,
+              "primary_masked_counts": [
+                1
+              ],
+              "primary_original_counts": [
+                1
+              ],
+              "removed_stock_tuples": 5,
+              "scoped_emissions": 0,
+              "start_frame": 66338,
+              "suffix_gain": 0.25
+            },
+            {
+              "added_stock_tuples": 4,
+              "before_ramp_pcm_sha": "6af2a3d8bf66162b68dd4faa6bf4a00e056ea70e90de504d1118a308a8f61318",
+              "end_minus_witness_ms": [],
+              "model_pcm_sha": "86080f37db84c41f38dca68071334b58861a48342002d5da44342a8f6916078c",
+              "offset_ms": 320.0,
+              "pitch_prefix_max_note_change": 0.0005415678024291992,
+              "prefix_max_note_change": 0.15946784615516663,
+              "primary_masked_counts": [
+                1
+              ],
+              "primary_original_counts": [
+                1
+              ],
+              "removed_stock_tuples": 6,
+              "scoped_emissions": 0,
+              "start_frame": 69866,
+              "suffix_gain": 0.0
+            },
+            {
+              "added_stock_tuples": 6,
+              "before_ramp_pcm_sha": "6af2a3d8bf66162b68dd4faa6bf4a00e056ea70e90de504d1118a308a8f61318",
+              "end_minus_witness_ms": [],
+              "model_pcm_sha": "80cf2be0a2d9ed2c2989c6767e6cb608bd03a74c97167b2bc0f2eb6e5967ad52",
+              "offset_ms": 320.0,
+              "pitch_prefix_max_note_change": 0.0009338855743408203,
+              "prefix_max_note_change": 0.16972455382347107,
+              "primary_masked_counts": [
+                1
+              ],
+              "primary_original_counts": [
+                1
+              ],
+              "removed_stock_tuples": 6,
+              "scoped_emissions": 0,
+              "start_frame": 69866,
+              "suffix_gain": 0.25
+            }
+          ],
+          "baseline": {
+            "end_minus_witness_ms": [],
+            "primary_masked_counts": [
+              1
+            ],
+            "primary_original_counts": [
+              1
+            ],
+            "scoped_emissions": 0
+          }
+        }
+      },
+      "rss_MiB": 232.98828125,
+      "runtime_s": 2.7374396489999953,
+      "scope": "causal known development, no selector",
+      "selection": "BLOCKED_FOR_SELECTION"
+    },
+    "187": {
+      "confidence": null,
+      "frozen_plan_sha": "fcba1a311e571dd2fcd47ef7913491b83327dba23e0b64c5cabf3416f2c3c22f",
+      "id": "BP-PAST-PCM-ATTENUATION-187",
+      "model_sha": "2c3c1d144bfa61ad236e92e169c13535c880469a12a047d4e73451f2c059a0ec",
+      "results": {
+        "11-11D": {
+          "arms": [
+            {
+              "added_stock_tuples": 1,
+              "after_ramp_pcm_sha": "18b5f729d513d2ffc9cf248ab4702577b284ed8c48bb0f15f93f129f32b58256",
+              "end_minus_witness_ms": [],
+              "model_pcm_sha": "36cc55e4c9ff8e4fb5621f8347a8d071a869b6af1652f12cf49abaf6ecade016",
+              "offset_ms": 0,
+              "pitch_suffix_max_note_change": 0.0159224271774292,
+              "prefix_gain": 0.0,
+              "primary_masked_counts": [],
+              "primary_original_counts": [],
+              "ramp_end_frame": 39380,
+              "removed_stock_tuples": 12,
+              "scoped_emissions": 0,
+              "suffix_max_note_change": 0.4796881079673767
+            },
+            {
+              "added_stock_tuples": 2,
+              "after_ramp_pcm_sha": "18b5f729d513d2ffc9cf248ab4702577b284ed8c48bb0f15f93f129f32b58256",
+              "end_minus_witness_ms": [],
+              "model_pcm_sha": "8b4c514325f31d07700cb691e36b51b9a577d36979ef0bbcd67081d6af4a9f1a",
+              "offset_ms": 0,
+              "pitch_suffix_max_note_change": 0.0011969208717346191,
+              "prefix_gain": 0.25,
+              "primary_masked_counts": [],
+              "primary_original_counts": [],
+              "ramp_end_frame": 39380,
+              "removed_stock_tuples": 2,
+              "scoped_emissions": 0,
+              "suffix_max_note_change": 0.13936495780944824
+            },
+            {
+              "added_stock_tuples": 2,
+              "after_ramp_pcm_sha": "dd2d7066dceb7635f7346149b755cb0163c3d1eda937f327ced43ba15055ba19",
+              "end_minus_witness_ms": [],
+              "model_pcm_sha": "459a8e0901c3b228f5081819aacbad7fff25e45b348758f8a31f80d38f2111cc",
+              "offset_ms": 40.0,
+              "pitch_suffix_max_note_change": 0.02678537368774414,
+              "prefix_gain": 0.0,
+              "primary_masked_counts": [],
+              "primary_original_counts": [],
+              "ramp_end_frame": 38498,
+              "removed_stock_tuples": 12,
+              "scoped_emissions": 0,
+              "suffix_max_note_change": 0.35508912801742554
+            },
+            {
+              "added_stock_tuples": 4,
+              "after_ramp_pcm_sha": "dd2d7066dceb7635f7346149b755cb0163c3d1eda937f327ced43ba15055ba19",
+              "end_minus_witness_ms": [],
+              "model_pcm_sha": "832cd56c53f9b512dc9e1b89c6a50c5be7e521d15fba3ccd63a6c881cc232634",
+              "offset_ms": 40.0,
+              "pitch_suffix_max_note_change": 0.009905874729156494,
+              "prefix_gain": 0.25,
+              "primary_masked_counts": [],
+              "primary_original_counts": [],
+              "ramp_end_frame": 38498,
+              "removed_stock_tuples": 4,
+              "scoped_emissions": 0,
+              "suffix_max_note_change": 0.18320006132125854
+            }
+          ],
+          "baseline": {
+            "end_minus_witness_ms": [],
+            "primary_masked_counts": [],
+            "primary_original_counts": [],
+            "scoped_emissions": 0
+          }
+        },
+        "11-A": {
+          "arms": [
+            {
+              "added_stock_tuples": 2,
+              "after_ramp_pcm_sha": "a05791fb4ca90ce65c56404e1cce79ee932129e1521496c977b18c6f11174d3c",
+              "end_minus_witness_ms": [],
+              "model_pcm_sha": "63566f14daf90af7ef95e732398a6db78951788b71c3924d327b53915a638851",
+              "offset_ms": 0,
+              "pitch_suffix_max_note_change": 0.0639612078666687,
+              "prefix_gain": 0.0,
+              "primary_masked_counts": [
+                10
+              ],
+              "primary_original_counts": [
+                10
+              ],
+              "ramp_end_frame": 39380,
+              "removed_stock_tuples": 13,
+              "scoped_emissions": 0,
+              "suffix_max_note_change": 0.1023227870464325
+            },
+            {
+              "added_stock_tuples": 6,
+              "after_ramp_pcm_sha": "a05791fb4ca90ce65c56404e1cce79ee932129e1521496c977b18c6f11174d3c",
+              "end_minus_witness_ms": [],
+              "model_pcm_sha": "661ed6f909e56ab5d542df1bb93134962df8a4aeddb20de24554ace4b0582fc9",
+              "offset_ms": 0,
+              "pitch_suffix_max_note_change": 0.06980890035629272,
+              "prefix_gain": 0.25,
+              "primary_masked_counts": [
+                10
+              ],
+              "primary_original_counts": [
+                10
+              ],
+              "ramp_end_frame": 39380,
+              "removed_stock_tuples": 7,
+              "scoped_emissions": 0,
+              "suffix_max_note_change": 0.09146597981452942
+            },
+            {
+              "added_stock_tuples": 2,
+              "after_ramp_pcm_sha": "52e15ff0ea79b93b4f2136581e167df5822f0d94dc90d58b7e8ef82a22239862",
+              "end_minus_witness_ms": [],
+              "model_pcm_sha": "9a9ecf872c7c878c00e9359915b054c99bbce3e2cb69c03a28cba3336f1ce981",
+              "offset_ms": 40.0,
+              "pitch_suffix_max_note_change": 0.09368008375167847,
+              "prefix_gain": 0.0,
+              "primary_masked_counts": [
+                10
+              ],
+              "primary_original_counts": [
+                10
+              ],
+              "ramp_end_frame": 38498,
+              "removed_stock_tuples": 13,
+              "scoped_emissions": 0,
+              "suffix_max_note_change": 0.2550491988658905
+            },
+            {
+              "added_stock_tuples": 7,
+              "after_ramp_pcm_sha": "52e15ff0ea79b93b4f2136581e167df5822f0d94dc90d58b7e8ef82a22239862",
+              "end_minus_witness_ms": [],
+              "model_pcm_sha": "d993022740a1af074443055f851b8487c01e30028471923ff24547ead4b76c80",
+              "offset_ms": 40.0,
+              "pitch_suffix_max_note_change": 0.08357870578765869,
+              "prefix_gain": 0.25,
+              "primary_masked_counts": [
+                10
+              ],
+              "primary_original_counts": [
+                10
+              ],
+              "ramp_end_frame": 38498,
+              "removed_stock_tuples": 9,
+              "scoped_emissions": 0,
+              "suffix_max_note_change": 0.19976574182510376
+            },
+            {
+              "added_stock_tuples": 2,
+              "after_ramp_pcm_sha": "6e3d54e560e34fa35cad1810e4bb088cfa5d96981fe38e56447e8dd903369f0f",
+              "end_minus_witness_ms": [],
+              "model_pcm_sha": "3cb0d90730fe011c202bed7046a55e0abacba342e79e901a5b1cf7fd487b8b92",
+              "offset_ms": 160.0,
+              "pitch_suffix_max_note_change": 0.046428829431533813,
+              "prefix_gain": 0.0,
+              "primary_masked_counts": [
+                10
+              ],
+              "primary_original_counts": [
+                10
+              ],
+              "ramp_end_frame": 35852,
+              "removed_stock_tuples": 11,
+              "scoped_emissions": 0,
+              "suffix_max_note_change": 0.08903497457504272
+            },
+            {
+              "added_stock_tuples": 4,
+              "after_ramp_pcm_sha": "6e3d54e560e34fa35cad1810e4bb088cfa5d96981fe38e56447e8dd903369f0f",
+              "end_minus_witness_ms": [],
+              "model_pcm_sha": "389adb41f942ed7eac7f655cd7afa7a4485b63debc501eeaf7bf7b5306206f68",
+              "offset_ms": 160.0,
+              "pitch_suffix_max_note_change": 0.023268163204193115,
+              "prefix_gain": 0.25,
+              "primary_masked_counts": [
+                10
+              ],
+              "primary_original_counts": [
+                10
+              ],
+              "ramp_end_frame": 35852,
+              "removed_stock_tuples": 8,
+              "scoped_emissions": 0,
+              "suffix_max_note_change": 0.034650564193725586
+            },
+            {
+              "added_stock_tuples": 1,
+              "after_ramp_pcm_sha": "47aff44a30085e8608631888abaecdd4c04bc647c764b56d54ee989a745a571b",
+              "end_minus_witness_ms": [],
+              "model_pcm_sha": "e093e05f67505eb49dd31bbd972a354a9811e48f9656528c1cd24689a3fff82e",
+              "offset_ms": 320.0,
+              "pitch_suffix_max_note_change": 0.0046860575675964355,
+              "prefix_gain": 0.0,
+              "primary_masked_counts": [
+                10
+              ],
+              "primary_original_counts": [
+                10
+              ],
+              "ramp_end_frame": 32324,
+              "removed_stock_tuples": 9,
+              "scoped_emissions": 0,
+              "suffix_max_note_change": 0.046178460121154785
+            },
+            {
+              "added_stock_tuples": 4,
+              "after_ramp_pcm_sha": "47aff44a30085e8608631888abaecdd4c04bc647c764b56d54ee989a745a571b",
+              "end_minus_witness_ms": [],
+              "model_pcm_sha": "0762c251ca1af740d59924523bde73a2dc74a888cbfc211711b5b9620cdc69fa",
+              "offset_ms": 320.0,
+              "pitch_suffix_max_note_change": 0.0033640265464782715,
+              "prefix_gain": 0.25,
+              "primary_masked_counts": [
+                10
+              ],
+              "primary_original_counts": [
+                10
+              ],
+              "ramp_end_frame": 32324,
+              "removed_stock_tuples": 7,
+              "scoped_emissions": 0,
+              "suffix_max_note_change": 0.052656710147857666
+            }
+          ],
+          "baseline": {
+            "end_minus_witness_ms": [],
+            "primary_masked_counts": [
+              10
+            ],
+            "primary_original_counts": [
+              10
+            ],
+            "scoped_emissions": 0
+          }
+        },
+        "15-15D": {
+          "arms": [
+            {
+              "added_stock_tuples": 1,
+              "after_ramp_pcm_sha": "3f896629597cc55d85041bb1109ff8f8e11100067f99cfece69a730875ef6d0b",
+              "end_minus_witness_ms": [],
+              "model_pcm_sha": "9277d6a1ad5103499f2bbe7ddde4728ddd8ee3c2dbdb6fb211f3cf6d06a5ab58",
+              "offset_ms": 0,
+              "pitch_suffix_max_note_change": 0.0266951322555542,
+              "prefix_gain": 0.0,
+              "primary_masked_counts": [],
+              "primary_original_counts": [],
+              "ramp_end_frame": 54890,
+              "removed_stock_tuples": 16,
+              "scoped_emissions": 0,
+              "suffix_max_note_change": 0.44546088576316833
+            },
+            {
+              "added_stock_tuples": 4,
+              "after_ramp_pcm_sha": "3f896629597cc55d85041bb1109ff8f8e11100067f99cfece69a730875ef6d0b",
+              "end_minus_witness_ms": [],
+              "model_pcm_sha": "c30207988c71f0f480e36ed1b5a69f5d3fefa98da907329a52c3411412ea3e23",
+              "offset_ms": 0,
+              "pitch_suffix_max_note_change": 0.004153996706008911,
+              "prefix_gain": 0.25,
+              "primary_masked_counts": [],
+              "primary_original_counts": [],
+              "ramp_end_frame": 54890,
+              "removed_stock_tuples": 4,
+              "scoped_emissions": 0,
+              "suffix_max_note_change": 0.09387150406837463
+            },
+            {
+              "added_stock_tuples": 1,
+              "after_ramp_pcm_sha": "80bf48015252da70bb8d63ce0f71124695c7d21b2c105ef08c49d5bb7d855a35",
+              "end_minus_witness_ms": [],
+              "model_pcm_sha": "7f447dfdee86c529e7b37479acaa1888f6499bd574f5aac0a3bf137583f8e765",
+              "offset_ms": 40.0,
+              "pitch_suffix_max_note_change": 0.0035867691040039062,
+              "prefix_gain": 0.0,
+              "primary_masked_counts": [],
+              "primary_original_counts": [],
+              "ramp_end_frame": 54007,
+              "removed_stock_tuples": 16,
+              "scoped_emissions": 0,
+              "suffix_max_note_change": 0.32845956087112427
+            },
+            {
+              "added_stock_tuples": 4,
+              "after_ramp_pcm_sha": "80bf48015252da70bb8d63ce0f71124695c7d21b2c105ef08c49d5bb7d855a35",
+              "end_minus_witness_ms": [],
+              "model_pcm_sha": "4e026b2bade8e95e70180ce1812fdae4bbe65f921fac64aa6517b9daf8b37399",
+              "offset_ms": 40.0,
+              "pitch_suffix_max_note_change": 0.00884905457496643,
+              "prefix_gain": 0.25,
+              "primary_masked_counts": [],
+              "primary_original_counts": [],
+              "ramp_end_frame": 54007,
+              "removed_stock_tuples": 4,
+              "scoped_emissions": 0,
+              "suffix_max_note_change": 0.20776739716529846
+            }
+          ],
+          "baseline": {
+            "end_minus_witness_ms": [],
+            "primary_masked_counts": [],
+            "primary_original_counts": [],
+            "scoped_emissions": 0
+          }
+        },
+        "15-A": {
+          "arms": [
+            {
+              "added_stock_tuples": 3,
+              "after_ramp_pcm_sha": "7640db5790fe4c307f4334179e63a4eed7424ef220aa66379fbb1bf781753fdd",
+              "end_minus_witness_ms": [],
+              "model_pcm_sha": "4d0e1c547fd3060a1080bf4ac9542e64cd08ff8b435a0ba9d78fca08495f89c5",
+              "offset_ms": 0,
+              "pitch_suffix_max_note_change": 0.020242840051651,
+              "prefix_gain": 0.0,
+              "primary_masked_counts": [
+                4
+              ],
+              "primary_original_counts": [
+                4
+              ],
+              "ramp_end_frame": 54890,
+              "removed_stock_tuples": 18,
+              "scoped_emissions": 0,
+              "suffix_max_note_change": 0.14348959922790527
+            },
+            {
+              "added_stock_tuples": 6,
+              "after_ramp_pcm_sha": "7640db5790fe4c307f4334179e63a4eed7424ef220aa66379fbb1bf781753fdd",
+              "end_minus_witness_ms": [],
+              "model_pcm_sha": "dbd25a5822c6e2458c2ee892bbad4abfba8c4058ce189eee0d1d72bca422f96f",
+              "offset_ms": 0,
+              "pitch_suffix_max_note_change": 0.018328040838241577,
+              "prefix_gain": 0.25,
+              "primary_masked_counts": [
+                4
+              ],
+              "primary_original_counts": [
+                4
+              ],
+              "ramp_end_frame": 54890,
+              "removed_stock_tuples": 7,
+              "scoped_emissions": 0,
+              "suffix_max_note_change": 0.11503404378890991
+            },
+            {
+              "added_stock_tuples": 2,
+              "after_ramp_pcm_sha": "c5ca5015ec1a4636955eb2ed0e80c3e9f6e03968122ef0e7e65a30256e12eb2e",
+              "end_minus_witness_ms": [],
+              "model_pcm_sha": "08b3c903dfb1da837993b42b1d20946f1ade990ac0e38926de85386901e9b4a8",
+              "offset_ms": 40.0,
+              "pitch_suffix_max_note_change": 0.020839303731918335,
+              "prefix_gain": 0.0,
+              "primary_masked_counts": [
+                4
+              ],
+              "primary_original_counts": [
+                4
+              ],
+              "ramp_end_frame": 54007,
+              "removed_stock_tuples": 18,
+              "scoped_emissions": 0,
+              "suffix_max_note_change": 0.3788270056247711
+            },
+            {
+              "added_stock_tuples": 6,
+              "after_ramp_pcm_sha": "c5ca5015ec1a4636955eb2ed0e80c3e9f6e03968122ef0e7e65a30256e12eb2e",
+              "end_minus_witness_ms": [],
+              "model_pcm_sha": "287d31bba1efe13e016d862271fd97353901df838f6c64a70ce3b143c1090a4a",
+              "offset_ms": 40.0,
+              "pitch_suffix_max_note_change": 0.017016470432281494,
+              "prefix_gain": 0.25,
+              "primary_masked_counts": [
+                4
+              ],
+              "primary_original_counts": [
+                4
+              ],
+              "ramp_end_frame": 54007,
+              "removed_stock_tuples": 7,
+              "scoped_emissions": 0,
+              "suffix_max_note_change": 0.2657642960548401
+            },
+            {
+              "added_stock_tuples": 1,
+              "after_ramp_pcm_sha": "1eae426ed7278c740a5681e005abbd844ba01f6ad18fff9b5493c80140d98eaa",
+              "end_minus_witness_ms": [],
+              "model_pcm_sha": "67716b5aa1dc03bdbdea60d5411bac3ccdb38b907aee7dfe93219c62a8a5840b",
+              "offset_ms": 160.0,
+              "pitch_suffix_max_note_change": 0.022524118423461914,
+              "prefix_gain": 0.0,
+              "primary_masked_counts": [
+                4
+              ],
+              "primary_original_counts": [
+                4
+              ],
+              "ramp_end_frame": 51361,
+              "removed_stock_tuples": 15,
+              "scoped_emissions": 0,
+              "suffix_max_note_change": 0.0283777117729187
+            },
+            {
+              "added_stock_tuples": 8,
+              "after_ramp_pcm_sha": "1eae426ed7278c740a5681e005abbd844ba01f6ad18fff9b5493c80140d98eaa",
+              "end_minus_witness_ms": [],
+              "model_pcm_sha": "ac858ebcd7848c83b4de3d45bacc2a6198af6682cee21e8f48ffd1cbfe026e94",
+              "offset_ms": 160.0,
+              "pitch_suffix_max_note_change": 0.022430747747421265,
+              "prefix_gain": 0.25,
+              "primary_masked_counts": [
+                4
+              ],
+              "primary_original_counts": [
+                4
+              ],
+              "ramp_end_frame": 51361,
+              "removed_stock_tuples": 8,
+              "scoped_emissions": 0,
+              "suffix_max_note_change": 0.0283777117729187
+            },
+            {
+              "added_stock_tuples": 2,
+              "after_ramp_pcm_sha": "63b3f40b77cdd10e78c19939b4cfab32210a227a08ecfea765d22b6c2c295000",
+              "end_minus_witness_ms": [],
+              "model_pcm_sha": "1beab8fe2df1650b66c702a877cbdaa97e0f573edbf55a984edc80b217f39434",
+              "offset_ms": 320.0,
+              "pitch_suffix_max_note_change": 0.02249196171760559,
+              "prefix_gain": 0.0,
+              "primary_masked_counts": [
+                4
+              ],
+              "primary_original_counts": [
+                4
+              ],
+              "ramp_end_frame": 47834,
+              "removed_stock_tuples": 15,
+              "scoped_emissions": 0,
+              "suffix_max_note_change": 0.09910362958908081
+            },
+            {
+              "added_stock_tuples": 7,
+              "after_ramp_pcm_sha": "63b3f40b77cdd10e78c19939b4cfab32210a227a08ecfea765d22b6c2c295000",
+              "end_minus_witness_ms": [],
+              "model_pcm_sha": "8501efc782edfb5b4a7d068e72c20591ece34a8fa557bbb8de7af3509c1f1b71",
+              "offset_ms": 320.0,
+              "pitch_suffix_max_note_change": 0.022404372692108154,
+              "prefix_gain": 0.25,
+              "primary_masked_counts": [
+                4
+              ],
+              "primary_original_counts": [
+                4
+              ],
+              "ramp_end_frame": 47834,
+              "removed_stock_tuples": 7,
+              "scoped_emissions": 0,
+              "suffix_max_note_change": 0.06654089689254761
+            }
+          ],
+          "baseline": {
+            "end_minus_witness_ms": [],
+            "primary_masked_counts": [
+              4
+            ],
+            "primary_original_counts": [
+              4
+            ],
+            "scoped_emissions": 0
+          }
+        },
+        "17-17D": {
+          "arms": [
+            {
+              "added_stock_tuples": 2,
+              "after_ramp_pcm_sha": "066a9b827b6a6567b4326f9c4441b8736e6b3c885a77c50723dd76bdddd8ac94",
+              "end_minus_witness_ms": [],
+              "model_pcm_sha": "27c815b0506c226f2343f4d9dcc5fbb7595c14cc5016ca454739d0703fc8c9b1",
+              "offset_ms": 0,
+              "pitch_suffix_max_note_change": 0.08571255207061768,
+              "prefix_gain": 0.0,
+              "primary_masked_counts": [],
+              "primary_original_counts": [],
+              "ramp_end_frame": 60060,
+              "removed_stock_tuples": 19,
+              "scoped_emissions": 0,
+              "suffix_max_note_change": 0.34071728587150574
+            },
+            {
+              "added_stock_tuples": 5,
+              "after_ramp_pcm_sha": "066a9b827b6a6567b4326f9c4441b8736e6b3c885a77c50723dd76bdddd8ac94",
+              "end_minus_witness_ms": [],
+              "model_pcm_sha": "2706ddc6f632921ab1b811136c89ec679fc38eabf1a4c98c3164d761d935d8da",
+              "offset_ms": 0,
+              "pitch_suffix_max_note_change": 0.02334657311439514,
+              "prefix_gain": 0.25,
+              "primary_masked_counts": [],
+              "primary_original_counts": [],
+              "ramp_end_frame": 60060,
+              "removed_stock_tuples": 5,
+              "scoped_emissions": 0,
+              "suffix_max_note_change": 0.12962093949317932
+            },
+            {
+              "added_stock_tuples": 1,
+              "after_ramp_pcm_sha": "c84d72f4b47971fa35cad7df73759e342382d07ba86f8b26e44fba1bf6ab46a9",
+              "end_minus_witness_ms": [],
+              "model_pcm_sha": "d814017cdd6f935940a6ae3093a5595f02a0e16228ba520d287d5a633fd5ae55",
+              "offset_ms": 40.0,
+              "pitch_suffix_max_note_change": 0.022904127836227417,
+              "prefix_gain": 0.0,
+              "primary_masked_counts": [],
+              "primary_original_counts": [],
+              "ramp_end_frame": 59178,
+              "removed_stock_tuples": 19,
+              "scoped_emissions": 0,
+              "suffix_max_note_change": 0.22725129127502441
+            },
+            {
+              "added_stock_tuples": 8,
+              "after_ramp_pcm_sha": "c84d72f4b47971fa35cad7df73759e342382d07ba86f8b26e44fba1bf6ab46a9",
+              "end_minus_witness_ms": [],
+              "model_pcm_sha": "8b0fdef67e067a3e600c2a5feb903104d57a6466bd8eed5fdd0d20460dd8a0b3",
+              "offset_ms": 40.0,
+              "pitch_suffix_max_note_change": 0.011029243469238281,
+              "prefix_gain": 0.25,
+              "primary_masked_counts": [],
+              "primary_original_counts": [],
+              "ramp_end_frame": 59178,
+              "removed_stock_tuples": 8,
+              "scoped_emissions": 0,
+              "suffix_max_note_change": 0.14545461535453796
+            }
+          ],
+          "baseline": {
+            "end_minus_witness_ms": [],
+            "primary_masked_counts": [],
+            "primary_original_counts": [],
+            "scoped_emissions": 0
+          }
+        },
+        "17-A": {
+          "arms": [
+            {
+              "added_stock_tuples": 3,
+              "after_ramp_pcm_sha": "19da6c774f3f6dedb1c2332eaf3f6b15629074973e75215e6809dd8747ff792c",
+              "end_minus_witness_ms": [],
+              "model_pcm_sha": "9c72cabd148f587a6345590c841a1fab4c8ac247d0f5e3bd46aeb1fdf88f8d68",
+              "offset_ms": 0,
+              "pitch_suffix_max_note_change": 0.07326877117156982,
+              "prefix_gain": 0.0,
+              "primary_masked_counts": [
+                3
+              ],
+              "primary_original_counts": [
+                3
+              ],
+              "ramp_end_frame": 60060,
+              "removed_stock_tuples": 20,
+              "scoped_emissions": 0,
+              "suffix_max_note_change": 0.14928868412971497
+            },
+            {
+              "added_stock_tuples": 8,
+              "after_ramp_pcm_sha": "19da6c774f3f6dedb1c2332eaf3f6b15629074973e75215e6809dd8747ff792c",
+              "end_minus_witness_ms": [],
+              "model_pcm_sha": "17ca825a93d9e8684c278c46846c569d5f6deab2e38a83170bca3e789c45475e",
+              "offset_ms": 0,
+              "pitch_suffix_max_note_change": 0.061956048011779785,
+              "prefix_gain": 0.25,
+              "primary_masked_counts": [
+                3
+              ],
+              "primary_original_counts": [
+                3
+              ],
+              "ramp_end_frame": 60060,
+              "removed_stock_tuples": 10,
+              "scoped_emissions": 0,
+              "suffix_max_note_change": 0.10384395718574524
+            },
+            {
+              "added_stock_tuples": 2,
+              "after_ramp_pcm_sha": "6e1210edcbdf4dbe1cc9b720a9b87c09e3b2f49daf9c6a2c687d8b0064c88b5d",
+              "end_minus_witness_ms": [],
+              "model_pcm_sha": "452aade70cbee5057df6d26b0934e24553f2c69376a5087f0ea0bbee33efd299",
+              "offset_ms": 40.0,
+              "pitch_suffix_max_note_change": 0.044137418270111084,
+              "prefix_gain": 0.0,
+              "primary_masked_counts": [
+                1
+              ],
+              "primary_original_counts": [
+                1
+              ],
+              "ramp_end_frame": 59178,
+              "removed_stock_tuples": 19,
+              "scoped_emissions": 0,
+              "suffix_max_note_change": 0.3225151002407074
+            },
+            {
+              "added_stock_tuples": 7,
+              "after_ramp_pcm_sha": "6e1210edcbdf4dbe1cc9b720a9b87c09e3b2f49daf9c6a2c687d8b0064c88b5d",
+              "end_minus_witness_ms": [],
+              "model_pcm_sha": "69a864b8a603553c01ffa7f1292dcdf37dba1ff396fe4abd85c42c4b6f152b5d",
+              "offset_ms": 40.0,
+              "pitch_suffix_max_note_change": 0.03845709562301636,
+              "prefix_gain": 0.25,
+              "primary_masked_counts": [
+                1
+              ],
+              "primary_original_counts": [
+                1
+              ],
+              "ramp_end_frame": 59178,
+              "removed_stock_tuples": 9,
+              "scoped_emissions": 0,
+              "suffix_max_note_change": 0.25102663040161133
+            },
+            {
+              "added_stock_tuples": 3,
+              "after_ramp_pcm_sha": "021441b5aca390f4104c474f62033f23cb5f22c6e8be716078ea123d86f23527",
+              "end_minus_witness_ms": [],
+              "model_pcm_sha": "0c1888bade30fadaffb49f91d6101129c89ea58c845b2b62fb2a0298983edd01",
+              "offset_ms": 160.0,
+              "pitch_suffix_max_note_change": 0.021654993295669556,
+              "prefix_gain": 0.0,
+              "primary_masked_counts": [
+                1
+              ],
+              "primary_original_counts": [
+                1
+              ],
+              "ramp_end_frame": 56532,
+              "removed_stock_tuples": 19,
+              "scoped_emissions": 0,
+              "suffix_max_note_change": 0.17328977584838867
+            },
+            {
+              "added_stock_tuples": 6,
+              "after_ramp_pcm_sha": "021441b5aca390f4104c474f62033f23cb5f22c6e8be716078ea123d86f23527",
+              "end_minus_witness_ms": [],
+              "model_pcm_sha": "dcb95f96363c61e05d44117ba105cc364bc5fc66a2d79fbb1b4150a14c0510b7",
+              "offset_ms": 160.0,
+              "pitch_suffix_max_note_change": 0.01955440640449524,
+              "prefix_gain": 0.25,
+              "primary_masked_counts": [
+                1
+              ],
+              "primary_original_counts": [
+                1
+              ],
+              "ramp_end_frame": 56532,
+              "removed_stock_tuples": 8,
+              "scoped_emissions": 0,
+              "suffix_max_note_change": 0.10562735795974731
+            },
+            {
+              "added_stock_tuples": 2,
+              "after_ramp_pcm_sha": "0eb0dcb3ee5a25a91cd14ef1d1267b8df47bc07a76742315bfaa6a9ffb0b676c",
+              "end_minus_witness_ms": [],
+              "model_pcm_sha": "3e2f67caa7d89b78f6dc97fe5092d8967d6893f8ecc32b0e72b1b4856cc0e977",
+              "offset_ms": 320.0,
+              "pitch_suffix_max_note_change": 0.01108434796333313,
+              "prefix_gain": 0.0,
+              "primary_masked_counts": [
+                1
+              ],
+              "primary_original_counts": [
+                1
+              ],
+              "ramp_end_frame": 53004,
+              "removed_stock_tuples": 16,
+              "scoped_emissions": 0,
+              "suffix_max_note_change": 0.06197255849838257
+            },
+            {
+              "added_stock_tuples": 8,
+              "after_ramp_pcm_sha": "0eb0dcb3ee5a25a91cd14ef1d1267b8df47bc07a76742315bfaa6a9ffb0b676c",
+              "end_minus_witness_ms": [],
+              "model_pcm_sha": "f8e40fc56d7465ff99cd1f8c3117bada7d35e3bab2bcca0fc1f589bf8b92fd4c",
+              "offset_ms": 320.0,
+              "pitch_suffix_max_note_change": 0.011102527379989624,
+              "prefix_gain": 0.25,
+              "primary_masked_counts": [
+                1
+              ],
+              "primary_original_counts": [
+                1
+              ],
+              "ramp_end_frame": 53004,
+              "removed_stock_tuples": 9,
+              "scoped_emissions": 0,
+              "suffix_max_note_change": 0.06833025813102722
+            }
+          ],
+          "baseline": {
+            "end_minus_witness_ms": [],
+            "primary_masked_counts": [
+              1
+            ],
+            "primary_original_counts": [
+              1
+            ],
+            "scoped_emissions": 0
+          }
+        }
+      },
+      "rss_MiB": 233.43359375,
+      "runtime_s": 2.805302347999998,
+      "scope": "causal known development, no selector",
+      "selection": "BLOCKED_FOR_SELECTION"
+    },
+    "188": {
+      "confidence": null,
+      "frozen_plan_sha": "37795785d00eebeda345261352dafdc190ca2b983875c6f08cf8a0cc64018d25",
+      "id": "BP-NEXT-COMMAND-CONTEXT-188",
+      "model_sha": "2c3c1d144bfa61ad236e92e169c13535c880469a12a047d4e73451f2c059a0ec",
+      "results": {
+        "11": {
+          "arms": {
+            "early": {
+              "changed_exact_tuples_added": 3,
+              "changed_exact_tuples_removed": 2,
+              "metrics": {
+                "end_minus_witness_ms": [
+                  39.818594104308325
+                ],
+                "primary_masked_counts": [
+                  13
+                ],
+                "primary_original_counts": [
+                  13
+                ],
+                "scoped_emissions": 1
+              },
+              "pcm_sha": "a3720350fa6abad1703c41f186ac4c6e4840b89893c76b0f96166aa0ea4e7b96"
+            },
+            "late": {
+              "changed_exact_tuples_added": 0,
+              "changed_exact_tuples_removed": 11,
+              "metrics": {
+                "end_minus_witness_ms": [],
+                "primary_masked_counts": [
+                  9
+                ],
+                "primary_original_counts": [
+                  9
+                ],
+                "scoped_emissions": 0
+              },
+              "pcm_sha": "3f174cb3cfd89b84c167c395e67dd9c67dbd1aa07d49901a51ad7c40b6a59340"
+            },
+            "opposed_early": {
+              "changed_exact_tuples_added": 5,
+              "changed_exact_tuples_removed": 5,
+              "metrics": {
+                "end_minus_witness_ms": [],
+                "primary_masked_counts": [
+                  5
+                ],
+                "primary_original_counts": [
+                  5
+                ],
+                "scoped_emissions": 0
+              },
+              "pcm_sha": "87a2c30397448c292d825af9fe6a2dd9c26a339d04f4c1b42d81a5f43f34e0c8"
+            }
+          },
+          "first_delta_ms_from_target_on": 93.797654478458,
+          "max_delta_before_target_command_off": 0.0,
+          "stock": {
+            "A": {
+              "end_minus_witness_ms": [],
+              "primary_masked_counts": [
+                10
+              ],
+              "primary_original_counts": [
+                10
+              ],
+              "scoped_emissions": 0
+            },
+            "B": {
+              "end_minus_witness_ms": [
+                99.15238095238088
+              ],
+              "primary_masked_counts": [
+                19
+              ],
+              "primary_original_counts": [
+                19
+              ],
+              "scoped_emissions": 1
+            },
+            "D": {
+              "end_minus_witness_ms": [],
+              "primary_masked_counts": [],
+              "primary_original_counts": [],
+              "scoped_emissions": 0
+            }
+          }
+        },
+        "15": {
+          "arms": {
+            "early": {
+              "changed_exact_tuples_added": 1,
+              "changed_exact_tuples_removed": 2,
+              "metrics": {
+                "end_minus_witness_ms": [],
+                "primary_masked_counts": [
+                  7
+                ],
+                "primary_original_counts": [
+                  7
+                ],
+                "scoped_emissions": 0
+              },
+              "pcm_sha": "c1d961a916a5ece445cfbacdca69ed403ff7d99d2525a4f4ad4a3956fd77f353"
+            },
+            "late": {
+              "changed_exact_tuples_added": 3,
+              "changed_exact_tuples_removed": 9,
+              "metrics": {
+                "end_minus_witness_ms": [],
+                "primary_masked_counts": [
+                  4
+                ],
+                "primary_original_counts": [
+                  4
+                ],
+                "scoped_emissions": 0
+              },
+              "pcm_sha": "a9ab175d1bd4f11100ec17d8967b0fce3134971e73f6fafaa2c60f85358fbf19"
+            },
+            "opposed_early": {
+              "changed_exact_tuples_added": 0,
+              "changed_exact_tuples_removed": 0,
+              "metrics": {
+                "end_minus_witness_ms": [],
+                "primary_masked_counts": [
+                  2
+                ],
+                "primary_original_counts": [
+                  2
+                ],
+                "scoped_emissions": 0
+              },
+              "pcm_sha": "09696e8bec592306692b54f3d31cf0a752ac7a1493be5313efa5d2638d519f95"
+            }
+          },
+          "first_delta_ms_from_target_on": 93.07628259637201,
+          "max_delta_before_target_command_off": 0.0,
+          "stock": {
+            "A": {
+              "end_minus_witness_ms": [],
+              "primary_masked_counts": [
+                4
+              ],
+              "primary_original_counts": [
+                4
+              ],
+              "scoped_emissions": 0
+            },
+            "B": {
+              "end_minus_witness_ms": [
+                57.519727891156336
+              ],
+              "primary_masked_counts": [
+                16
+              ],
+              "primary_original_counts": [
+                16
+              ],
+              "scoped_emissions": 1
+            },
+            "D": {
+              "end_minus_witness_ms": [],
+              "primary_masked_counts": [],
+              "primary_original_counts": [],
+              "scoped_emissions": 0
+            }
+          }
+        },
+        "17": {
+          "arms": {
+            "early": {
+              "changed_exact_tuples_added": 3,
+              "changed_exact_tuples_removed": 3,
+              "metrics": {
+                "end_minus_witness_ms": [],
+                "primary_masked_counts": [
+                  1
+                ],
+                "primary_original_counts": [
+                  1
+                ],
+                "scoped_emissions": 0
+              },
+              "pcm_sha": "7e2824ba8c2eb378f2f72a6b9d8b667dc1993e7b6cb34f082c5a0cb0a068715c"
+            },
+            "late": {
+              "changed_exact_tuples_added": 1,
+              "changed_exact_tuples_removed": 6,
+              "metrics": {
+                "end_minus_witness_ms": [],
+                "primary_masked_counts": [
+                  1
+                ],
+                "primary_original_counts": [
+                  1
+                ],
+                "scoped_emissions": 0
+              },
+              "pcm_sha": "06eb5008f6dcdc8a86b3af4a8e1d4fd9e7d385761e140f3e0c41947dcecd6867"
+            },
+            "opposed_early": {
+              "changed_exact_tuples_added": 2,
+              "changed_exact_tuples_removed": 2,
+              "metrics": {
+                "end_minus_witness_ms": [],
+                "primary_masked_counts": [
+                  1
+                ],
+                "primary_original_counts": [
+                  1
+                ],
+                "scoped_emissions": 0
+              },
+              "pcm_sha": "f661ff648323deaa91274cc885dbf0e3a417240a8841b3e219514537110a0f08"
+            }
+          },
+          "first_delta_ms_from_target_on": 90.90082908163266,
+          "max_delta_before_target_command_off": 0.0,
+          "stock": {
+            "A": {
+              "end_minus_witness_ms": [],
+              "primary_masked_counts": [
+                1
+              ],
+              "primary_original_counts": [
+                1
+              ],
+              "scoped_emissions": 0
+            },
+            "B": {
+              "end_minus_witness_ms": [],
+              "primary_masked_counts": [
+                9
+              ],
+              "primary_original_counts": [
+                9
+              ],
+              "scoped_emissions": 0
+            },
+            "D": {
+              "end_minus_witness_ms": [],
+              "primary_masked_counts": [],
+              "primary_original_counts": [],
+              "scoped_emissions": 0
+            }
+          }
+        }
+      },
+      "rss_MiB": 216.60546875,
+      "runtime_s": 1.3251634110000055,
+      "scope": "causal known development, no selector",
+      "selection": "BLOCKED_FOR_SELECTION"
+    }
+  },
+  "scope": "development only, paired waveform intervention, no recommendation",
+  "selection": "BLOCKED_FOR_SELECTION"
+}

@@ -1,0 +1,432 @@
+{
+  "confidence": null,
+  "dependence": "Python 3.12.16; NumPy and SciPy, single BLAS thread for DSP, no learned model in witness. Stage outputs from Basic Pitch 0.4.0 Apache 2.0. Known native project CC BY (listing edition unspecified). No private WAV, weights, raw rows or code distributed.",
+  "hashes": {
+    "burst162.py": "4bb65dba0648d7430ad1c54586435db8b456b440303ae22d41e3c025319ec52e",
+    "native162.json": "57109aa361f720c4bee15912f0609b3c69815652f2368853b3f78275e983e289",
+    "native162.py": "bb4f1c049070e90f6599bfcb71edceb08d7bdd7702b9caa50192fb5969fb742b",
+    "plan162.json": "b34ec624b2739131937618afb9f176eb42410d0925d7053e102b4cf121fdfc1c",
+    "publish162.py": "8983046dc2f5c260a150daa153ba3a883060b820419438f47d69c4fdb7e895dc",
+    "qa162.json": "612d2ebb8cdf77abb8a5bcf9cbca000fd812e299008c8c30f39089bc3332bce1",
+    "qa162.py": "72ec0952be62c4fe9b7242b01e2a9315ef45e7902f8dc7e04850c40ed8c1e70c"
+  },
+  "id": "BP-SHORT-BOUNDED-SUPPORT-162",
+  "inputs": {
+    "M": {
+      "frames": 1405440,
+      "pcm": "8eb1271c185565eb88462ff562556c43782207160d2568960e3166da1e28b91f",
+      "wav": "c4c6742dbeff4a17abb2b93c3f26fd1eaba9d6485ea2508248e8008f341666dd"
+    },
+    "T": {
+      "frames": 1405440,
+      "pcm": "120635fe326890f0e4edd727c33592fc9f605fc02f72042170606d15ad95390f",
+      "recovered_native_wav": "f9f128bac85553efdcdfadd626a99765c57e03b26f9b2e43c5a477c2422a916d",
+      "wav": "e3ef54bb3278d5ae75da58be24364ac688ed71d59792aeb445cb56700a848b8e"
+    }
+  },
+  "known_limit": "Support of a finite pitched acoustic fragment is not independently sufficient to establish a new musical command; same waveform for echo cropped into view and new excitation. No held-out use or threshold lowering.",
+  "native": {
+    "independent_holdout": "SKIPPED, frozen gate failed procedural negative controls",
+    "metrics": {
+      "M": {
+        "dispositions": {
+          "ALREADY_EMITTED_OR_SAME_PITCH_NEIGHBOR": 8,
+          "INSUFFICIENT_CYCLES": 1,
+          "NOT_ENOUGH_GATED_EVIDENCE": 7,
+          "REGISTER_OR_DURATION": 275,
+          "SHARED_FUNDAMENTAL_OWNERSHIP": 9
+        },
+        "matched_endpoint_proposals": 0,
+        "out_of_register_before_duration_guard": 0,
+        "pcm_sha": "8eb1271c185565eb88462ff562556c43782207160d2568960e3166da1e28b91f",
+        "proposal_conflict_blocked": 0,
+        "rejected_count": 300,
+        "scores": {
+          "0": {
+            "attack": {
+              "gained": 0,
+              "lost": 0,
+              "shadow": {
+                "f1": 0.0,
+                "fn": 124,
+                "fp": 210,
+                "precision": 0.0,
+                "sensitivity": 0.0,
+                "tp": 0
+              },
+              "stock": {
+                "f1": 0.0,
+                "fn": 124,
+                "fp": 210,
+                "precision": 0.0,
+                "sensitivity": 0.0,
+                "tp": 0
+              }
+            },
+            "complete": {
+              "gained": 0,
+              "lost": 0,
+              "shadow": {
+                "f1": 0.0,
+                "fn": 124,
+                "fp": 210,
+                "precision": 0.0,
+                "sensitivity": 0.0,
+                "tp": 0
+              },
+              "stock": {
+                "f1": 0.0,
+                "fn": 124,
+                "fp": 210,
+                "precision": 0.0,
+                "sensitivity": 0.0,
+                "tp": 0
+              }
+            }
+          },
+          "1": {
+            "attack": {
+              "gained": 0,
+              "lost": 0,
+              "shadow": {
+                "f1": 0.7425149700598802,
+                "fn": 0,
+                "fp": 86,
+                "precision": 0.5904761904761905,
+                "sensitivity": 1.0,
+                "tp": 124
+              },
+              "stock": {
+                "f1": 0.7425149700598802,
+                "fn": 0,
+                "fp": 86,
+                "precision": 0.5904761904761905,
+                "sensitivity": 1.0,
+                "tp": 124
+              }
+            },
+            "complete": {
+              "gained": 0,
+              "lost": 0,
+              "shadow": {
+                "f1": 0.7305389221556886,
+                "fn": 2,
+                "fp": 88,
+                "precision": 0.580952380952381,
+                "sensitivity": 0.9838709677419355,
+                "tp": 122
+              },
+              "stock": {
+                "f1": 0.7305389221556886,
+                "fn": 2,
+                "fp": 88,
+                "precision": 0.580952380952381,
+                "sensitivity": 0.9838709677419355,
+                "tp": 122
+              }
+            }
+          },
+          "2": {
+            "attack": {
+              "gained": 0,
+              "lost": 0,
+              "shadow": {
+                "f1": 0.2634730538922156,
+                "fn": 80,
+                "fp": 166,
+                "precision": 0.20952380952380953,
+                "sensitivity": 0.3548387096774194,
+                "tp": 44
+              },
+              "stock": {
+                "f1": 0.2634730538922156,
+                "fn": 80,
+                "fp": 166,
+                "precision": 0.20952380952380953,
+                "sensitivity": 0.3548387096774194,
+                "tp": 44
+              }
+            },
+            "complete": {
+              "gained": 0,
+              "lost": 0,
+              "shadow": {
+                "f1": 0.2155688622754491,
+                "fn": 88,
+                "fp": 174,
+                "precision": 0.17142857142857143,
+                "sensitivity": 0.2903225806451613,
+                "tp": 36
+              },
+              "stock": {
+                "f1": 0.2155688622754491,
+                "fn": 88,
+                "fp": 174,
+                "precision": 0.17142857142857143,
+                "sensitivity": 0.2903225806451613,
+                "tp": 36
+              }
+            }
+          }
+        },
+        "segments_by_duration": {
+          "52to125ms": 25,
+          "over125ms": 4,
+          "under52ms": 271
+        },
+        "single_frame_count": 249,
+        "wall_s": 0.027300491000005422,
+        "wav_sha": "c4c6742dbeff4a17abb2b93c3f26fd1eaba9d6485ea2508248e8008f341666dd"
+      },
+      "T": {
+        "dispositions": {
+          "ALREADY_EMITTED_OR_SAME_PITCH_NEIGHBOR": 8,
+          "NOT_ENOUGH_GATED_EVIDENCE": 6,
+          "REGISTER_OR_DURATION": 288,
+          "SHARED_FUNDAMENTAL_OWNERSHIP": 10
+        },
+        "matched_endpoint_proposals": 0,
+        "out_of_register_before_duration_guard": 0,
+        "pcm_sha": "120635fe326890f0e4edd727c33592fc9f605fc02f72042170606d15ad95390f",
+        "proposal_conflict_blocked": 0,
+        "rejected_count": 312,
+        "scores": {
+          "0": {
+            "attack": {
+              "gained": 0,
+              "lost": 0,
+              "shadow": {
+                "f1": 0.0,
+                "fn": 128,
+                "fp": 217,
+                "precision": 0.0,
+                "sensitivity": 0.0,
+                "tp": 0
+              },
+              "stock": {
+                "f1": 0.0,
+                "fn": 128,
+                "fp": 217,
+                "precision": 0.0,
+                "sensitivity": 0.0,
+                "tp": 0
+              }
+            },
+            "complete": {
+              "gained": 0,
+              "lost": 0,
+              "shadow": {
+                "f1": 0.0,
+                "fn": 128,
+                "fp": 217,
+                "precision": 0.0,
+                "sensitivity": 0.0,
+                "tp": 0
+              },
+              "stock": {
+                "f1": 0.0,
+                "fn": 128,
+                "fp": 217,
+                "precision": 0.0,
+                "sensitivity": 0.0,
+                "tp": 0
+              }
+            }
+          },
+          "1": {
+            "attack": {
+              "gained": 0,
+              "lost": 0,
+              "shadow": {
+                "f1": 0.7420289855072464,
+                "fn": 0,
+                "fp": 89,
+                "precision": 0.5898617511520737,
+                "sensitivity": 1.0,
+                "tp": 128
+              },
+              "stock": {
+                "f1": 0.7420289855072464,
+                "fn": 0,
+                "fp": 89,
+                "precision": 0.5898617511520737,
+                "sensitivity": 1.0,
+                "tp": 128
+              }
+            },
+            "complete": {
+              "gained": 0,
+              "lost": 0,
+              "shadow": {
+                "f1": 0.7304347826086957,
+                "fn": 2,
+                "fp": 91,
+                "precision": 0.5806451612903226,
+                "sensitivity": 0.984375,
+                "tp": 126
+              },
+              "stock": {
+                "f1": 0.7304347826086957,
+                "fn": 2,
+                "fp": 91,
+                "precision": 0.5806451612903226,
+                "sensitivity": 0.984375,
+                "tp": 126
+              }
+            }
+          },
+          "2": {
+            "attack": {
+              "gained": 0,
+              "lost": 0,
+              "shadow": {
+                "f1": 0.2492753623188406,
+                "fn": 85,
+                "fp": 174,
+                "precision": 0.19815668202764977,
+                "sensitivity": 0.3359375,
+                "tp": 43
+              },
+              "stock": {
+                "f1": 0.2492753623188406,
+                "fn": 85,
+                "fp": 174,
+                "precision": 0.19815668202764977,
+                "sensitivity": 0.3359375,
+                "tp": 43
+              }
+            },
+            "complete": {
+              "gained": 0,
+              "lost": 0,
+              "shadow": {
+                "f1": 0.20869565217391303,
+                "fn": 92,
+                "fp": 181,
+                "precision": 0.16589861751152074,
+                "sensitivity": 0.28125,
+                "tp": 36
+              },
+              "stock": {
+                "f1": 0.20869565217391303,
+                "fn": 92,
+                "fp": 181,
+                "precision": 0.16589861751152074,
+                "sensitivity": 0.28125,
+                "tp": 36
+              }
+            }
+          }
+        },
+        "segments_by_duration": {
+          "52to125ms": 24,
+          "over125ms": 3,
+          "under52ms": 285
+        },
+        "single_frame_count": 260,
+        "wall_s": 0.024007354999994845,
+        "wav_sha": "e3ef54bb3278d5ae75da58be24364ac688ed71d59792aeb445cb56700a848b8e"
+      }
+    },
+    "rss_mib": 127.5
+  },
+  "phase": 14,
+  "plan": {
+    "confidence": null,
+    "hypothesis": "A short duration-rejected event may have better held-sample support from a finite harmonic burst than from a sustained tone at the same pitch or a competing existing tone. This tests both boundaries without loosening the Basic Pitch duration minimum.",
+    "id": "BP-SHORT-BOUNDED-SUPPORT-162",
+    "input": "PCM, original primary duration-rejected candidate (pitch/on/off), time-overlapping accepted stock notes, and known isolated provenance. No MIDI/reference read in proposing. 312/300 Farhad T/M rejects frozen from earlier observation; shadow all candidates individually, never modify baseline accepted output or feed upstream model.",
+    "parameters": {
+      "fade_s": 0.008,
+      "fundamental_floor_fs": 0.0012,
+      "harmonic_ownership_guard_cents": 36,
+      "inside_rms_floor": 0.0008,
+      "max_cond": 100,
+      "max_duration_s": 0.125,
+      "max_nuisance": 2,
+      "max_pitch": 81,
+      "min_cycles": 3.0,
+      "min_duration_s": 0.052,
+      "min_gain_vs_sustained": 0.1,
+      "min_gated_improvement": 0.28,
+      "min_inside_improvement": 0.45,
+      "min_inside_overlap_fraction": 0.4,
+      "min_pitch": 26,
+      "nuisance_harmonics": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "pad_each_s": 0.072,
+      "same_pitch_guard_s": 0.035,
+      "sample_rate": 8000,
+      "split_block_s": 0.005,
+      "target_harmonics": [
+        1,
+        2,
+        3
+      ],
+      "tuning_cents": [
+        -18,
+        0,
+        18
+      ]
+    },
+    "selection": "BLOCKED_FOR_SELECTION",
+    "validation": "Freeze gates before outcomes; independent real short reserve only after >=75% of each positive class and zero command false accepts in controls. Check echo, AM, hidden octave and clipped-boundary provenance. Farhad T/M known paired development; no tuning and no product activation from them."
+  },
+  "qa": {
+    "controls": {
+      "coincident_harmonic_subvoice": {
+        "SHARED_FUNDAMENTAL_OWNERSHIP": 24
+      },
+      "early_echo_outside_record": {
+        "BOUNDED_SUPPORT": 24
+      },
+      "filtered_sustained_reveal": {
+        "BOUNDED_SUPPORT": 24
+      },
+      "held": {
+        "NOT_ENOUGH_GATED_EVIDENCE": 2,
+        "SUSTAINED_OR_AMBIGUOUS": 22
+      },
+      "short_am_envelope": {
+        "BOUNDED_SUPPORT": 24
+      },
+      "short_dry": {
+        "BOUNDED_SUPPORT": 24
+      },
+      "short_truncated_by_model": {
+        "NOT_ENOUGH_GATED_EVIDENCE": 1,
+        "SUSTAINED_OR_AMBIGUOUS": 23
+      },
+      "short_with_nonharmonic_tone": {
+        "BOUNDED_SUPPORT": 24
+      }
+    },
+    "first_vector_mono_f32le_sha256": {
+      "coincident_harmonic_subvoice": "22260bc953284a6704b7bb09c5afabbdf562127100a695b4f4159064593edd17",
+      "early_echo_outside_record": "fb08db2143256c2632044536d5cc862d1b78580c2dce5f8e4b20e7ce9be8296f",
+      "filtered_sustained_reveal": "ab127510849cb52e18cd47ee3c7658ff2d366d4dd1da770ad6622fd648d20dad",
+      "held": "ff646999f3b0bf27ac8a29fdc8561824893200206d9b5d2d22afc38c85d23597",
+      "short_am_envelope": "c2397875dbca35c67f155534953d51658be50644592fe4cdb19dfa4f7509ac4a",
+      "short_dry": "fb08db2143256c2632044536d5cc862d1b78580c2dce5f8e4b20e7ce9be8296f",
+      "short_truncated_by_model": "d02f11d8107cdcea46c380758e336348f0e453d5eb8ce7337c8763fdcff3489a",
+      "short_with_nonharmonic_tone": "1dc91331e89e13c10c6153a7962d8eb169d1170e82a4e6b8a835a5742e1f5c20"
+    },
+    "positive": [
+      "short_dry",
+      "short_with_nonharmonic_tone",
+      "short_am_envelope"
+    ],
+    "rss_mib": 82.17578125,
+    "wall_s": 0.4128085690000063
+  },
+  "selection": "BLOCKED_FOR_SELECTION",
+  "status": "FAIL",
+  "thresholds": {
+    "criterion": "Per-duration candidate evidence check with no manual timing substitution.",
+    "min_duration_primary_BasicPitch": "stock 11 frames; no decoder changes"
+  }
+}

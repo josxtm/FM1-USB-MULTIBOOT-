@@ -1,0 +1,159 @@
+{
+  "confidence": null,
+  "dependency_versions": {
+    "np": "2.3.5",
+    "scipy": "1.17.0"
+  },
+  "id": "TWO-SIDED-TRACK-WITNESS-201",
+  "peak_rss_mib": 85.515625,
+  "plan_sha": "40160b4479b745418d34353bbb3cb7714086099354d9db56ba11a629136f4dab",
+  "runtime_s": 5.12124621000001,
+  "seed": 201431,
+  "selection": "BLOCKED_FOR_SELECTION",
+  "tests": {
+    "dry_only": {
+      "abstention_reasons": {},
+      "control_accum_sha": "d3ab79906abb92fe98019a474cc79f9c5b8066e52cd9b12413dff1b2f1a24ee2",
+      "count": 40,
+      "label": "positive",
+      "old_proposal": 40,
+      "proposal": 40
+    },
+    "echo_only": {
+      "abstention_reasons": {
+        "upstream_no_proposal": 40
+      },
+      "control_accum_sha": "308f430ebb95248a968712863bb2b3fc6ee791942dbd332a205e6f7f996d97ae",
+      "count": 40,
+      "label": "negative",
+      "old_proposal": 12,
+      "proposal": 0
+    },
+    "identity_collision": {
+      "abstention_reasons": {
+        "upstream_no_proposal": 40
+      },
+      "control_accum_sha": "d3ab79906abb92fe98019a474cc79f9c5b8066e52cd9b12413dff1b2f1a24ee2",
+      "count": 40,
+      "label": "negative",
+      "old_proposal": 0,
+      "proposal": 0
+    },
+    "indistinguishable_on_dry": {
+      "abstention_reasons": {},
+      "control_accum_sha": "d3ab79906abb92fe98019a474cc79f9c5b8066e52cd9b12413dff1b2f1a24ee2",
+      "count": 40,
+      "label": "negative",
+      "old_proposal": 40,
+      "proposal": 40
+    },
+    "no_provenance": {
+      "abstention_reasons": {
+        "provenance": 40
+      },
+      "control_accum_sha": "d3ab79906abb92fe98019a474cc79f9c5b8066e52cd9b12413dff1b2f1a24ee2",
+      "count": 40,
+      "label": "negative",
+      "old_proposal": 40,
+      "proposal": 0
+    },
+    "other_only_same_pitch": {
+      "abstention_reasons": {
+        "upstream_no_proposal": 40
+      },
+      "control_accum_sha": "c6cf77df24369f5d53d417a77be78b23a1b1b4583662af82f855d6d68ce385c8",
+      "count": 40,
+      "label": "negative",
+      "old_proposal": 40,
+      "proposal": 0
+    },
+    "return_only_filtered": {
+      "abstention_reasons": {
+        "upstream_no_proposal": 40
+      },
+      "control_accum_sha": "a29bc82a2846bf75347b6ff5b12a7d25eadb69915c96f21bb31be81756a9d40f",
+      "count": 40,
+      "label": "negative",
+      "old_proposal": 40,
+      "proposal": 0
+    },
+    "valid_but_same_pitch_competitor": {
+      "abstention_reasons": {
+        "competing_target_in_return_or_other": 40
+      },
+      "control_accum_sha": "1e40ba2e85eb03789f039ed34dc19e42654bdd10c964352d4d0180bde2bb9680",
+      "count": 40,
+      "label": "positive",
+      "old_proposal": 40,
+      "proposal": 0
+    },
+    "valid_other_homophone_outside": {
+      "abstention_reasons": {},
+      "control_accum_sha": "68dd0397e4f2719ade4cdc2ba705482cfcea6b4b4f3a7a426ea311de2ae46283",
+      "count": 40,
+      "label": "positive",
+      "old_proposal": 0,
+      "proposal": 40
+    },
+    "valid_with_filtered_return": {
+      "abstention_reasons": {},
+      "control_accum_sha": "16a9c2af7fe03305349a24be2731623a47dc2233700d2ed06159a4d819e0b2c9",
+      "count": 40,
+      "label": "positive",
+      "old_proposal": 40,
+      "proposal": 40
+    },
+    "weak_dry_02": {
+      "abstention_reasons": {
+        "upstream_no_proposal": 15,
+        "weak_dry_continuation": 9
+      },
+      "control_accum_sha": "fa521016a7862dedb482759980c0b5e9e16db4e12e64ec705309fd5322ca1fc4",
+      "count": 40,
+      "label": "negative",
+      "old_proposal": 25,
+      "proposal": 16
+    },
+    "weak_dry_04": {
+      "abstention_reasons": {
+        "upstream_no_proposal": 34,
+        "weak_dry_continuation": 6
+      },
+      "control_accum_sha": "5913fe5bf00a68d888e970ae9eac6b3da8cc39535251c759e18c4a61a08be920",
+      "count": 40,
+      "label": "negative",
+      "old_proposal": 6,
+      "proposal": 0
+    },
+    "weak_dry_12": {
+      "abstention_reasons": {
+        "upstream_no_proposal": 40
+      },
+      "control_accum_sha": "943a0682f13aa5792fac7009ecc39d34b01540f0b10907aa9064e13d08bffcda",
+      "count": 40,
+      "label": "negative",
+      "old_proposal": 0,
+      "proposal": 0
+    },
+    "weak_dry_18": {
+      "abstention_reasons": {
+        "upstream_no_proposal": 40
+      },
+      "control_accum_sha": "ea7b1330deedf614188cf91eaf77a642e846aa2ae99fff135ebd376cfcf9aea3",
+      "count": 40,
+      "label": "negative",
+      "old_proposal": 0,
+      "proposal": 0
+    },
+    "wrong_alignment": {
+      "abstention_reasons": {
+        "sum_identity": 40
+      },
+      "control_accum_sha": "6bd111cb6373d665c9f3fba47645d879d18ef3bbc27d85d67504acb47a08be13",
+      "count": 40,
+      "label": "negative",
+      "old_proposal": 40,
+      "proposal": 0
+    }
+  }
+}

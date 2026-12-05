@@ -1,0 +1,787 @@
+{
+  "archived_detector_parity": true,
+  "cases": {
+    "000": {
+      "baseline_attributed_count": {
+        "forced_kit": 0,
+        "forced_orch": 0,
+        "stock": 0
+      },
+      "fixed_kit": {
+        "classified_keys": {},
+        "n": 0,
+        "route": "drum-kit",
+        "supported": 0
+      },
+      "fixed_orch": {
+        "classified_keys": {},
+        "n": 0,
+        "route": "orchestral",
+        "supported": 0
+      },
+      "input_pcm44": "acd63c4200ba10ff6db73f20715e218b906ce1fbf0669a3f4cceb897d2c01bc6",
+      "pcm48": "c43c9bca3bb9d33a998b6d6c764b0a37e1085069fb1b1751717929eca5f17ea2",
+      "peak_FS": 0.0,
+      "percussion_metric": {
+        "forced_kit": {
+          "f1": null,
+          "fn": 0,
+          "fp": 0,
+          "precision": null,
+          "sensitivity": null,
+          "tp": 0
+        },
+        "forced_orch": {
+          "f1": null,
+          "fn": 0,
+          "fp": 0,
+          "precision": null,
+          "sensitivity": null,
+          "tp": 0
+        },
+        "stock": {
+          "f1": null,
+          "fn": 0,
+          "fp": 0,
+          "precision": null,
+          "sensitivity": null,
+          "tp": 0
+        }
+      },
+      "positives": null,
+      "router": 0.9485911726951599,
+      "stock": {
+        "classified_keys": {},
+        "n": 0,
+        "route": "orchestral",
+        "supported": 0
+      },
+      "wall_s": 4.509209661
+    },
+    "001": {
+      "baseline_attributed_count": {
+        "forced_kit": 0,
+        "forced_orch": 0,
+        "stock": 0
+      },
+      "fixed_kit": {
+        "classified_keys": {},
+        "n": 0,
+        "route": "drum-kit",
+        "supported": 0
+      },
+      "fixed_orch": {
+        "classified_keys": {},
+        "n": 0,
+        "route": "orchestral",
+        "supported": 0
+      },
+      "input_pcm44": "3829c541ab5a7c1ac9067ebf0c902101c0a6a3f8570817e3b660fb768413ee1f",
+      "pcm48": "821125c0d0ccac2f38310528d86106399aac42b16f4dc7943289fa4376c6a672",
+      "peak_FS": 0.6708660125732422,
+      "percussion_metric": {
+        "forced_kit": {
+          "f1": null,
+          "fn": 0,
+          "fp": 0,
+          "precision": null,
+          "sensitivity": null,
+          "tp": 0
+        },
+        "forced_orch": {
+          "f1": null,
+          "fn": 0,
+          "fp": 0,
+          "precision": null,
+          "sensitivity": null,
+          "tp": 0
+        },
+        "stock": {
+          "f1": null,
+          "fn": 0,
+          "fp": 0,
+          "precision": null,
+          "sensitivity": null,
+          "tp": 0
+        }
+      },
+      "positives": null,
+      "router": 0.9739523132642111,
+      "stock": {
+        "classified_keys": {},
+        "n": 0,
+        "route": "orchestral",
+        "supported": 0
+      },
+      "wall_s": 4.129806449
+    },
+    "010": {
+      "baseline_attributed_count": {
+        "forced_kit": 0,
+        "forced_orch": 0,
+        "stock": 0
+      },
+      "fixed_kit": {
+        "classified_keys": {},
+        "n": 0,
+        "route": "drum-kit",
+        "supported": 0
+      },
+      "fixed_orch": {
+        "classified_keys": {
+          "38": 1
+        },
+        "n": 1,
+        "route": "orchestral",
+        "supported": 1
+      },
+      "input_pcm44": "60804f79801a6438f90ff295632623a0b1e90b9949ded4ed3256e6c14c1ddbf2",
+      "pcm48": "7d44cf5628fbcc8f41e15e556667ae86c1e5515d7f566df3bdb02e7d86ac621b",
+      "peak_FS": 0.8489527702331543,
+      "percussion_metric": {
+        "forced_kit": {
+          "f1": null,
+          "fn": 0,
+          "fp": 0,
+          "precision": null,
+          "sensitivity": null,
+          "tp": 0
+        },
+        "forced_orch": {
+          "f1": 0,
+          "fn": 0,
+          "fp": 1,
+          "precision": 0,
+          "sensitivity": null,
+          "tp": 0
+        },
+        "stock": {
+          "f1": 0,
+          "fn": 0,
+          "fp": 1,
+          "precision": 0,
+          "sensitivity": null,
+          "tp": 0
+        }
+      },
+      "positives": null,
+      "router": 0.7139930923779806,
+      "stock": {
+        "classified_keys": {
+          "38": 1
+        },
+        "n": 1,
+        "route": "orchestral",
+        "supported": 1
+      },
+      "wall_s": 3.5961283430000037
+    },
+    "011": {
+      "baseline_attributed_count": {
+        "forced_kit": 0,
+        "forced_orch": 0,
+        "stock": 0
+      },
+      "fixed_kit": {
+        "classified_keys": {},
+        "n": 0,
+        "route": "drum-kit",
+        "supported": 0
+      },
+      "fixed_orch": {
+        "classified_keys": {},
+        "n": 0,
+        "route": "orchestral",
+        "supported": 0
+      },
+      "input_pcm44": "dc932a97264ed2d32085698d3777fa66a097f78c9e7be31a87d91a7179a85246",
+      "pcm48": "0d228e364efe77d7197c4db6ab272140dd742c8098363a03a9083d5d2d1f9c49",
+      "peak_FS": 0.8489527702331543,
+      "percussion_metric": {
+        "forced_kit": {
+          "f1": null,
+          "fn": 0,
+          "fp": 0,
+          "precision": null,
+          "sensitivity": null,
+          "tp": 0
+        },
+        "forced_orch": {
+          "f1": null,
+          "fn": 0,
+          "fp": 0,
+          "precision": null,
+          "sensitivity": null,
+          "tp": 0
+        },
+        "stock": {
+          "f1": null,
+          "fn": 0,
+          "fp": 0,
+          "precision": null,
+          "sensitivity": null,
+          "tp": 0
+        }
+      },
+      "positives": null,
+      "router": 0.9799524346987406,
+      "stock": {
+        "classified_keys": {},
+        "n": 0,
+        "route": "orchestral",
+        "supported": 0
+      },
+      "wall_s": 4.139535069999994
+    },
+    "100": {
+      "baseline_attributed_count": {
+        "forced_kit": 2,
+        "forced_orch": 2,
+        "stock": 2
+      },
+      "fixed_kit": {
+        "classified_keys": {
+          "36": 4,
+          "38": 15,
+          "40": 4
+        },
+        "n": 23,
+        "route": "drum-kit",
+        "supported": 23
+      },
+      "fixed_orch": {
+        "classified_keys": {
+          "36": 44,
+          "38": 29,
+          "40": 5,
+          "41": 7,
+          "49": 2
+        },
+        "n": 87,
+        "route": "orchestral",
+        "supported": 87
+      },
+      "input_pcm44": "137249b4506d6f7c81b2c9e93c5f365f42ddfd12121602abce85ee47667735be",
+      "pcm48": "b9b0176673331b58f6af94c82b438b177ff1ca7bc36d6aa9d5135c0e4d5a3cb9",
+      "peak_FS": 0.6829542517662048,
+      "percussion_metric": {
+        "forced_kit": {
+          "f1": 0,
+          "fn": 0,
+          "fp": 23,
+          "precision": 0,
+          "sensitivity": null,
+          "tp": 0
+        },
+        "forced_orch": {
+          "f1": 0,
+          "fn": 0,
+          "fp": 87,
+          "precision": 0,
+          "sensitivity": null,
+          "tp": 0
+        },
+        "stock": {
+          "f1": 0,
+          "fn": 0,
+          "fp": 23,
+          "precision": 0,
+          "sensitivity": null,
+          "tp": 0
+        }
+      },
+      "positives": null,
+      "router": 0.3481988459825516,
+      "stock": {
+        "classified_keys": {
+          "36": 4,
+          "38": 15,
+          "40": 4
+        },
+        "n": 23,
+        "route": "drum-kit",
+        "supported": 23
+      },
+      "wall_s": 3.490283897000012
+    },
+    "101": {
+      "baseline_attributed_count": {
+        "forced_kit": 2,
+        "forced_orch": 2,
+        "stock": 2
+      },
+      "fixed_kit": {
+        "classified_keys": {
+          "36": 4,
+          "38": 19,
+          "40": 3
+        },
+        "n": 26,
+        "route": "drum-kit",
+        "supported": 26
+      },
+      "fixed_orch": {
+        "classified_keys": {
+          "36": 40,
+          "38": 34,
+          "41": 4,
+          "49": 2
+        },
+        "n": 80,
+        "route": "orchestral",
+        "supported": 80
+      },
+      "input_pcm44": "f21e140e52484d8536da4ed6c2766d2dff0aa117760b93e27b99936585f067bb",
+      "pcm48": "8800fe2bac3e4aeff52d2249661f2e5ae7cdad1c549975d59b8610f999df4e2e",
+      "peak_FS": 0.9895848035812378,
+      "percussion_metric": {
+        "forced_kit": {
+          "f1": 0,
+          "fn": 0,
+          "fp": 26,
+          "precision": 0,
+          "sensitivity": null,
+          "tp": 0
+        },
+        "forced_orch": {
+          "f1": 0,
+          "fn": 0,
+          "fp": 80,
+          "precision": 0,
+          "sensitivity": null,
+          "tp": 0
+        },
+        "stock": {
+          "f1": 0,
+          "fn": 0,
+          "fp": 26,
+          "precision": 0,
+          "sensitivity": null,
+          "tp": 0
+        }
+      },
+      "positives": null,
+      "router": 0.40842272092898685,
+      "stock": {
+        "classified_keys": {
+          "36": 4,
+          "38": 19,
+          "40": 3
+        },
+        "n": 26,
+        "route": "drum-kit",
+        "supported": 26
+      },
+      "wall_s": 3.439854655000005
+    },
+    "110": {
+      "baseline_attributed_count": {
+        "forced_kit": 6,
+        "forced_orch": 7,
+        "stock": 6
+      },
+      "fixed_kit": {
+        "classified_keys": {
+          "38": 2,
+          "49": 3,
+          "57": 2
+        },
+        "n": 7,
+        "route": "drum-kit",
+        "supported": 7
+      },
+      "fixed_orch": {
+        "classified_keys": {
+          "36": 25,
+          "38": 13,
+          "40": 1,
+          "49": 9,
+          "57": 3
+        },
+        "n": 51,
+        "route": "orchestral",
+        "supported": 51
+      },
+      "input_pcm44": "b3fb80beeb1f783c14e84235cdde26d38c92f34cdd4f537668e3322928934e25",
+      "pcm48": "e2853c6ade02571385b70735577e02cb71b4120bc22a021f88b4b42ad87e9710",
+      "peak_FS": 1.0915336608886719,
+      "percussion_metric": {
+        "forced_kit": {
+          "f1": 0,
+          "fn": 0,
+          "fp": 7,
+          "precision": 0,
+          "sensitivity": null,
+          "tp": 0
+        },
+        "forced_orch": {
+          "f1": 0,
+          "fn": 0,
+          "fp": 51,
+          "precision": 0,
+          "sensitivity": null,
+          "tp": 0
+        },
+        "stock": {
+          "f1": 0,
+          "fn": 0,
+          "fp": 7,
+          "precision": 0,
+          "sensitivity": null,
+          "tp": 0
+        }
+      },
+      "positives": null,
+      "router": 0.09993713969985644,
+      "stock": {
+        "classified_keys": {
+          "38": 2,
+          "49": 3,
+          "57": 2
+        },
+        "n": 7,
+        "route": "drum-kit",
+        "supported": 7
+      },
+      "wall_s": 4.26502121599998
+    },
+    "111": {
+      "baseline_attributed_count": {
+        "forced_kit": 8,
+        "forced_orch": 5,
+        "stock": 8
+      },
+      "fixed_kit": {
+        "classified_keys": {
+          "38": 2,
+          "49": 4,
+          "57": 2
+        },
+        "n": 8,
+        "route": "drum-kit",
+        "supported": 8
+      },
+      "fixed_orch": {
+        "classified_keys": {
+          "36": 7,
+          "38": 13,
+          "49": 4,
+          "57": 1
+        },
+        "n": 25,
+        "route": "orchestral",
+        "supported": 25
+      },
+      "input_pcm44": "5b1d3bd11e9b8c05a3f6486b149b44dc7c2ac783377b77eff2612ef9333a4cd2",
+      "pcm48": "88f3271a590de0bd18673e361df8f9fa0dd5a8aa312fee5faf5d8fb040464e6a",
+      "peak_FS": 1.0915336608886719,
+      "percussion_metric": {
+        "forced_kit": {
+          "f1": 0,
+          "fn": 0,
+          "fp": 8,
+          "precision": 0,
+          "sensitivity": null,
+          "tp": 0
+        },
+        "forced_orch": {
+          "f1": 0,
+          "fn": 0,
+          "fp": 25,
+          "precision": 0,
+          "sensitivity": null,
+          "tp": 0
+        },
+        "stock": {
+          "f1": 0,
+          "fn": 0,
+          "fp": 8,
+          "precision": 0,
+          "sensitivity": null,
+          "tp": 0
+        }
+      },
+      "positives": null,
+      "router": 0.3063199669122696,
+      "stock": {
+        "classified_keys": {
+          "38": 2,
+          "49": 4,
+          "57": 2
+        },
+        "n": 8,
+        "route": "drum-kit",
+        "supported": 8
+      },
+      "wall_s": 4.118935964000002
+    },
+    "K": {
+      "baseline_attributed_count": {
+        "forced_kit": 0,
+        "forced_orch": 0,
+        "stock": 0
+      },
+      "fixed_kit": {
+        "classified_keys": {
+          "36": 4
+        },
+        "n": 4,
+        "route": "drum-kit",
+        "supported": 4
+      },
+      "fixed_orch": {
+        "classified_keys": {
+          "36": 4
+        },
+        "n": 4,
+        "route": "orchestral",
+        "supported": 4
+      },
+      "input_pcm44": "31799262f46da89ea346ba7152e88b57378818a1873c11be366886df8dc53981",
+      "pcm48": "4bc52ca828f86b5447ed41f67b70741e31b1a7d3ada3d77f5b0f99f7a4eeaf1c",
+      "peak_FS": 0.2640523612499237,
+      "percussion_metric": {
+        "forced_kit": {
+          "timestamp_GM36": {
+            "f1": 1.0,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "sensitivity": 1.0,
+            "tp": 4
+          },
+          "timestamp_any_key": {
+            "f1": 1.0,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "sensitivity": 1.0,
+            "tp": 4
+          }
+        },
+        "forced_orch": {
+          "timestamp_GM36": {
+            "f1": 1.0,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "sensitivity": 1.0,
+            "tp": 4
+          },
+          "timestamp_any_key": {
+            "f1": 1.0,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "sensitivity": 1.0,
+            "tp": 4
+          }
+        },
+        "stock": {
+          "timestamp_GM36": {
+            "f1": 1.0,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "sensitivity": 1.0,
+            "tp": 4
+          },
+          "timestamp_any_key": {
+            "f1": 1.0,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "sensitivity": 1.0,
+            "tp": 4
+          }
+        }
+      },
+      "positives": {
+        "any_role": [
+          4,
+          0,
+          0
+        ],
+        "strict_gm36": [
+          4,
+          0,
+          0
+        ]
+      },
+      "router": 0.5498670004308224,
+      "stock": {
+        "classified_keys": {
+          "36": 4
+        },
+        "n": 4,
+        "route": "orchestral",
+        "supported": 4
+      },
+      "wall_s": 4.112914622999995
+    },
+    "K+111": {
+      "baseline_attributed_count": {
+        "forced_kit": 8,
+        "forced_orch": 6,
+        "stock": 8
+      },
+      "fixed_kit": {
+        "classified_keys": {
+          "36": 1,
+          "38": 2,
+          "49": 4,
+          "57": 2
+        },
+        "n": 9,
+        "route": "drum-kit",
+        "supported": 9
+      },
+      "fixed_orch": {
+        "classified_keys": {
+          "36": 21,
+          "38": 19,
+          "49": 6,
+          "57": 1
+        },
+        "n": 47,
+        "route": "orchestral",
+        "supported": 47
+      },
+      "input_pcm44": "c4a61046c6be6738813d1f07da35bfb74e2caf39b0ebb83c5b2f52bae1a25f51",
+      "pcm48": "96af594b55aa70307f37b6c1cf401652f72691d2991f69d05f116378962ea7de",
+      "peak_FS": 1.0915336608886719,
+      "percussion_metric": {
+        "forced_kit": {
+          "timestamp_GM36": {
+            "f1": 0.15384615384615385,
+            "fn": 3,
+            "fp": 8,
+            "precision": 0.1111111111111111,
+            "sensitivity": 0.25,
+            "tp": 1
+          },
+          "timestamp_any_key": {
+            "f1": 0.15384615384615385,
+            "fn": 3,
+            "fp": 8,
+            "precision": 0.1111111111111111,
+            "sensitivity": 0.25,
+            "tp": 1
+          }
+        },
+        "forced_orch": {
+          "timestamp_GM36": {
+            "f1": 0.0392156862745098,
+            "fn": 3,
+            "fp": 46,
+            "precision": 0.02127659574468085,
+            "sensitivity": 0.25,
+            "tp": 1
+          },
+          "timestamp_any_key": {
+            "f1": 0.0392156862745098,
+            "fn": 3,
+            "fp": 46,
+            "precision": 0.02127659574468085,
+            "sensitivity": 0.25,
+            "tp": 1
+          }
+        },
+        "stock": {
+          "timestamp_GM36": {
+            "f1": 0.15384615384615385,
+            "fn": 3,
+            "fp": 8,
+            "precision": 0.1111111111111111,
+            "sensitivity": 0.25,
+            "tp": 1
+          },
+          "timestamp_any_key": {
+            "f1": 0.15384615384615385,
+            "fn": 3,
+            "fp": 8,
+            "precision": 0.1111111111111111,
+            "sensitivity": 0.25,
+            "tp": 1
+          }
+        }
+      },
+      "positives": {
+        "any_role": [
+          1,
+          8,
+          3
+        ],
+        "strict_gm36": [
+          1,
+          8,
+          3
+        ]
+      },
+      "router": 0.25263745834430057,
+      "stock": {
+        "classified_keys": {
+          "36": 1,
+          "38": 2,
+          "49": 4,
+          "57": 2
+        },
+        "n": 9,
+        "route": "drum-kit",
+        "supported": 9
+      },
+      "wall_s": 4.6232730739999965
+    }
+  },
+  "confidence": null,
+  "drums_pcm_silent": true,
+  "fps": 50,
+  "full_111_archived_PCM_exact": true,
+  "id": "NEON-DRUM-ATTRIBUTION-152",
+  "inference_input_frames": 1486451,
+  "model": {
+    "Dettato_drums": "2.0.1 stock, upstream checkpoint pinned",
+    "librosa": "0.10.2.post1",
+    "soxr": "0.5.0.post1-HQ",
+    "threads": 2,
+    "torch": "2.7.1+cpu"
+  },
+  "model_thresholds": {
+    "kit": 0.5,
+    "orchestral": 0.5,
+    "route": 0.5,
+    "timpani": 0.5
+  },
+  "no_promotion_reason": "Known controlled contrast only. Forced branch increases FP on full mix and neither recovers over one injected kick. No calibration or independent reserve.",
+  "partial_modes": "Counterfactual branch fixed on actual feature arrays; not a new stock run; no source classifier or adaptation",
+  "plan": {
+    "ablation": "F32 sum in original order bass/chords/lead without target gain. Eight factorial arms, with exact full PCM parity checked against archived WAV. Diagnostic stock decoder plus counterfactual branch-fixed replays on the same features. Fixed branch not a proposal for integration.",
+    "acceptance": "QA exact archived drum emissions in whole mix using frozen weights; any discrepancy gates causal conclusions. Confidence null, selection blocked.",
+    "corpus": "Neon Skyline archived [0,64 beats), exact native 48000 stereo mix and native tonal stems; zero percussion PCM. Bass, chords, lead are separate interventions, not independent tracks for statistical generalization. All detector hits are FP against silent drum waveform in 8 subsets; silent nominal drum commands are not acoustic hits.",
+    "hypothesis": "Trace unsupported drum outputs to common audio components under an exact set of native stem removals, then separate route choice from activation changes by replaying the decoder with fixed routing only.",
+    "id": "NEON-DRUM-ATTRIBUTION-152",
+    "matching": "One-to-one within 40ms, same key for main ablation attribution, candidates outside support reported separately. Count all emissions even other keys; actual source ownership only conditional on tested subsets.",
+    "positive_control": {
+      "chain": "analytic finite acoustic kick, stereo copied, added to vanilla sum without scaling; finite float clip above 1 allowed if existing baseline already above 1, no clipping. Compare sparse kick alone and combined with native tonal mix. The nominal program 36 is generator role, bootstrap any-role and GM36 strict metrics separately.",
+      "onsets_s": [
+        3.2,
+        9.0,
+        15.0,
+        26.0
+      ],
+      "pitch_GM": 36
+    }
+  },
+  "plan_sha": "136e530de96211912b2b5649bfad54c694e5aaffba1bea2d51211557d58b4c28",
+  "private_source_trace_hash": "94476dba58c7d91f2226b2c2f6205b190aadae78bbf696c445b3fc624f5de409",
+  "reference_trace_sha": "23b400c90ff9ff1ea0aa82795e7859876a570ed4420a5b601f4c7903e495f58b",
+  "rss_mib": 772.5,
+  "score_sha": "7472196a2a4b8b27434800fe34f6ce090643421a5e07351aeb6879ff0374b97c",
+  "script_sha": "1e4aa2de822a6af27df77e9d3dbc19f02341b59edb3d704fb00be742aa78f1c6",
+  "selection": "BLOCKED_FOR_SELECTION",
+  "source_license": "GPL-3.0-or-later workspace manifest; no published code/audio/project",
+  "source_revision": "1d2c708ffedfbe03256e1cc9003c57be417cdfcd",
+  "status": "PASS_DIAGNOSTIC",
+  "stock_event_count": 8,
+  "weights_sha": "fbdf6243f721dc2e445270671a9361104028d331b6b9d4641ce24102cdef9613"
+}
