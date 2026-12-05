@@ -1,0 +1,556 @@
+{
+  "duration": 4,
+  "schema": "synthetic diagnostic geometry, not audio or Codex loader",
+  "threshold_s": [
+    0.025,
+    0.05,
+    0.05,
+    0.02
+  ],
+  "vectors": {
+    "atomic_collision": {
+      "bp": [
+        [
+          48,
+          1.0,
+          1.4
+        ],
+        [
+          48,
+          1.04,
+          1.58
+        ]
+      ],
+      "expected_declines": {
+        "0": "proposal_collision",
+        "1": "proposal_collision"
+      },
+      "expected_ids": [],
+      "pass_": true,
+      "raw": {
+        "0": [
+          48,
+          1.0,
+          1.4
+        ],
+        "1": [
+          48,
+          1.04,
+          1.58
+        ]
+      },
+      "stock": [],
+      "token_binding": {
+        "0": [
+          [
+            48,
+            1.0,
+            1.4
+          ],
+          "score_below_threshold"
+        ],
+        "1": [
+          [
+            48,
+            1.04,
+            1.58
+          ],
+          "score_below_threshold"
+        ]
+      }
+    },
+    "bad_binding": {
+      "bp": [
+        [
+          48,
+          1.0,
+          1.4
+        ]
+      ],
+      "expected_declines": {},
+      "expected_ids": [],
+      "pass_": true,
+      "raw": {
+        "0": [
+          48,
+          1.0,
+          1.4
+        ]
+      },
+      "stock": [],
+      "token_binding": {
+        "0": [
+          [
+            48,
+            1.04,
+            1.58
+          ],
+          "score_below_threshold"
+        ]
+      }
+    },
+    "different_pitch_stock": {
+      "bp": [
+        [
+          48,
+          1.0,
+          1.4
+        ]
+      ],
+      "expected_declines": {},
+      "expected_ids": [
+        0
+      ],
+      "pass_": true,
+      "raw": {
+        "0": [
+          48,
+          1.0,
+          1.4
+        ]
+      },
+      "stock": [
+        [
+          49,
+          1.05,
+          1.5
+        ]
+      ],
+      "token_binding": {
+        "0": [
+          [
+            48,
+            1.0,
+            1.4
+          ],
+          "score_below_threshold"
+        ]
+      }
+    },
+    "duplicate_bp": {
+      "bp": [
+        [
+          48,
+          1.0,
+          1.4
+        ],
+        [
+          48,
+          1.0,
+          1.4
+        ]
+      ],
+      "expected_declines": {
+        "0": "multiple_bp"
+      },
+      "expected_ids": [],
+      "pass_": true,
+      "raw": {
+        "0": [
+          48,
+          1.0,
+          1.4
+        ]
+      },
+      "stock": [],
+      "token_binding": {
+        "0": [
+          [
+            48,
+            1.0,
+            1.4
+          ],
+          "score_below_threshold"
+        ]
+      }
+    },
+    "duplicate_raw": {
+      "bp": [
+        [
+          48,
+          1.0,
+          1.4
+        ]
+      ],
+      "expected_declines": {
+        "0": "not_reciprocal",
+        "1": "not_reciprocal"
+      },
+      "expected_ids": [],
+      "pass_": true,
+      "raw": {
+        "0": [
+          48,
+          1.0,
+          1.4
+        ],
+        "1": [
+          48,
+          1.0,
+          1.4
+        ]
+      },
+      "stock": [],
+      "token_binding": {
+        "0": [
+          [
+            48,
+            1.0,
+            1.4
+          ],
+          "score_below_threshold"
+        ],
+        "1": [
+          [
+            48,
+            1.0,
+            1.4
+          ],
+          "score_below_threshold"
+        ]
+      }
+    },
+    "eligible": {
+      "bp": [
+        [
+          48,
+          1.0,
+          1.4
+        ]
+      ],
+      "expected_declines": {},
+      "expected_ids": [
+        0
+      ],
+      "pass_": true,
+      "raw": {
+        "0": [
+          48,
+          1.0,
+          1.4
+        ]
+      },
+      "stock": [],
+      "token_binding": {
+        "0": [
+          [
+            48,
+            1.0,
+            1.4
+          ],
+          "score_below_threshold"
+        ]
+      }
+    },
+    "invalid_bp": {
+      "bp": [
+        [
+          48,
+          1.0,
+          1.0
+        ]
+      ],
+      "expected_declines": {
+        "0": "no_both_limits"
+      },
+      "expected_ids": [],
+      "pass_": true,
+      "raw": {
+        "0": [
+          48,
+          1.0,
+          1.4
+        ]
+      },
+      "stock": [],
+      "token_binding": {
+        "0": [
+          [
+            48,
+            1.0,
+            1.4
+          ],
+          "score_below_threshold"
+        ]
+      }
+    },
+    "nonreciprocal": {
+      "bp": [
+        [
+          48,
+          1.0,
+          1.4
+        ]
+      ],
+      "expected_declines": {
+        "0": "not_reciprocal",
+        "1": "not_reciprocal"
+      },
+      "expected_ids": [],
+      "pass_": true,
+      "raw": {
+        "0": [
+          48,
+          1.0,
+          1.4
+        ],
+        "1": [
+          48,
+          1.012,
+          1.415
+        ]
+      },
+      "stock": [],
+      "token_binding": {
+        "0": [
+          [
+            48,
+            1.0,
+            1.4
+          ],
+          "score_below_threshold"
+        ],
+        "1": [
+          [
+            48,
+            1.012,
+            1.415
+          ],
+          "score_below_threshold"
+        ]
+      }
+    },
+    "outside_end_delta": {
+      "bp": [
+        [
+          48,
+          1.0,
+          1.451
+        ]
+      ],
+      "expected_declines": {
+        "0": "no_both_limits"
+      },
+      "expected_ids": [],
+      "pass_": true,
+      "raw": {
+        "0": [
+          48,
+          1.0,
+          1.4
+        ]
+      },
+      "stock": [],
+      "token_binding": {
+        "0": [
+          [
+            48,
+            1.0,
+            1.4
+          ],
+          "score_below_threshold"
+        ]
+      }
+    },
+    "outside_start_delta": {
+      "bp": [
+        [
+          48,
+          1.026,
+          1.4
+        ]
+      ],
+      "expected_declines": {
+        "0": "no_both_limits"
+      },
+      "expected_ids": [],
+      "pass_": true,
+      "raw": {
+        "0": [
+          48,
+          1.0,
+          1.4
+        ]
+      },
+      "stock": [],
+      "token_binding": {
+        "0": [
+          [
+            48,
+            1.0,
+            1.4
+          ],
+          "score_below_threshold"
+        ]
+      }
+    },
+    "overlap_stock": {
+      "bp": [
+        [
+          48,
+          1.0,
+          1.4
+        ]
+      ],
+      "expected_declines": {
+        "0": "baseline_collision"
+      },
+      "expected_ids": [],
+      "pass_": true,
+      "raw": {
+        "0": [
+          48,
+          1.0,
+          1.4
+        ]
+      },
+      "stock": [
+        [
+          48,
+          1.12,
+          1.22
+        ]
+      ],
+      "token_binding": {
+        "0": [
+          [
+            48,
+            1.0,
+            1.4
+          ],
+          "score_below_threshold"
+        ]
+      }
+    },
+    "past_wav": {
+      "bp": [
+        [
+          48,
+          3.8,
+          3.97
+        ]
+      ],
+      "expected_declines": {
+        "0": "raw_unsupported"
+      },
+      "expected_ids": [],
+      "pass_": true,
+      "raw": {
+        "0": [
+          48,
+          3.8,
+          4.1
+        ]
+      },
+      "stock": [],
+      "token_binding": {
+        "0": [
+          [
+            48,
+            3.8,
+            4.1
+          ],
+          "score_below_threshold"
+        ]
+      }
+    },
+    "same_onset_stock": {
+      "bp": [
+        [
+          48,
+          1.0,
+          1.4
+        ]
+      ],
+      "expected_declines": {
+        "0": "baseline_collision"
+      },
+      "expected_ids": [],
+      "pass_": true,
+      "raw": {
+        "0": [
+          48,
+          1.0,
+          1.4
+        ]
+      },
+      "stock": [
+        [
+          48,
+          0.96,
+          1.0
+        ]
+      ],
+      "token_binding": {
+        "0": [
+          [
+            48,
+            1.0,
+            1.4
+          ],
+          "score_below_threshold"
+        ]
+      }
+    },
+    "window_veto": {
+      "bp": [
+        [
+          48,
+          1.0,
+          1.4
+        ]
+      ],
+      "expected_declines": {},
+      "expected_ids": [],
+      "pass_": true,
+      "raw": {
+        "0": [
+          48,
+          1.0,
+          1.4
+        ]
+      },
+      "stock": [],
+      "token_binding": {
+        "0": [
+          [
+            48,
+            1.0,
+            1.4
+          ],
+          "window_veto"
+        ]
+      }
+    },
+    "wrong_id": {
+      "bp": [
+        [
+          48,
+          1.0,
+          1.4
+        ]
+      ],
+      "expected_declines": {},
+      "expected_ids": [],
+      "pass_": true,
+      "raw": {
+        "0": [
+          48,
+          1.0,
+          1.4
+        ]
+      },
+      "stock": [],
+      "token_binding": {
+        "1": [
+          [
+            48,
+            1.0,
+            1.4
+          ],
+          "score_below_threshold"
+        ]
+      }
+    }
+  }
+}
