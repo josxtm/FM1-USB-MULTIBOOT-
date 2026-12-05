@@ -833,3 +833,8 @@ Con H0 solo, Basic Pitch acierta 116 completas; añadiendo H1 o H2, cero, inclus
 ## 112. JERSEY-GATE-WITNESS-179 / RAW-END-CARRIER-EDGE-180 / edición atómica 181
 
 [Informe y manifiesto](JERSEY-RAW-END-179-181.md). Un token RAW produjo un evento acortado 390,217 ms y un segundo evento de igual altura en su propio slot; la omisión controlada y la reducción del gate corroboran continuación de fuente en el original. Extender solo crea 370,777 ms de solapamiento. La edición conjunta oracular recuperó una identidad y no perdió ninguna dentro de 10 referencias de desarrollo, no reserva. La regla de portadora se abstuvo en el caso y aceptó un relevo coherente falso: FAIL. Transferible como QA de enlace ventana/token y de conflictos, no como selector.
+
+
+## 113. DETTATO-TOKEN-SIBLING-AUDIT-182 / DDA02 183–185
+
+[Informe y manifiesto](DETTATO-TOKEN-SIBLING-182-185.md). Tres oportunidades de colisión atómica en 38 trazas históricas: una de Jersey y dos DDA02 no etiquetadas. El bounce archivado no se alinea; la pista sintetizada marcada en solo tiene una nota sostenida y el WAV presenta repetición de banda. No está demostrada equivalencia de render ni reataque de comando. QA PASS; abstención de selección. No usar mismo token o periodicidad como veto.
