@@ -534,3 +534,8 @@ QA reproducible: partir del mismo patrón y comparar submezclas nativas sin camb
 ### BP-NEXT-COMMAND-CONTEXT-188 · QA de soporte e inferencia
 
 [Planes, umbrales, trazas agregadas](BP-CONTEXT-PCM-186-188.md). Conservar el reloj y el contador de duración original cuando se comparan entradas de PCM de longitud idéntica. Una modificación en la cola antes del fin operativo puede cambiar una cuenta antes de máscaras. No tratar una diferencia entre renders como fuente aislada ni inferir el final real del cambio en activación. PASS QA causal; BLOCKED como corrector selectivo.
+
+
+### SUNVOX-CLONE-DETACH-CONTROL-190 · QA de instancias y referencias
+
+[Receta y parámetros](IMMELMANN-SUNVOX-189-192.md): conservar ubicación, pista, reloj y matriz; comprobar identidad PCM entre original y copia materializada antes de editar el campo NN. Verificar onda, reloj y tonalidad por separado. Sin equivalencia o altura corroborada, no puntuar como reataque tonal. PASS causal, BLOCKED para referencia y selección.
