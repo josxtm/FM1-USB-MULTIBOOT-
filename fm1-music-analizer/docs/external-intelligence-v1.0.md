@@ -2013,3 +2013,7 @@ Cotejo independiente sin tocar el maestro ni la rama de Codex. FMP2/FVS1: 448.00
 ### 05/12 · Auditoría 021 · Cortes 203–205
 
 [Detalles](RAW-END-DIFFERENTIAL-RELEASE-203-205.md). Nueva prueba focalizada de finales RAW: firma diferencial de parciales distingue ganancia común, pero no una atenuación interna que genera el mismo PCM. No habilitar. SunVox scope no admitido como toma síncrona; buscar un método con reloj verificable o cambiar de mecanismo. Auditoría independiente del nuevo head de Codex mantiene comparación por identidades y revisión atómica en modo diagnóstico. `confidence:null` / `BLOCKED_FOR_SELECTION`.
+
+### 05/12 · Auditoría 022 · Recuperación multievidencia
+
+[206–209](PHASE14-MULTIEVIDENCE-206-209.md). Nueva distribución orientativa 35% Dettato, 30% separación localizada, 15% Basic Pitch por causa, 10% atribución y 10% auditoría independiente. No repetir el pipeline global de Demucs. La separación solo será evidencia adicional sobre regiones del audio original si preserva voces sincronizadas y no introduce artefactos; distinguir estimaciones, pistas originales y contrafactuales. Priorizadas y ejecutadas transferencia ONNX, cinco manifiestos y auditoría 202. Primera prueba local 209 falla; mantener bloqueadas recuperaciones automáticas y conservar stock.
