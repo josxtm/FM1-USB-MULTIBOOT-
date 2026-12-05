@@ -1,0 +1,275 @@
+{
+  "arms": {
+    "XLM": {
+      "bp_events": 25,
+      "bp_trace_sha256": "ad43a9dc3f154a0e1abf6fb8aece0ee9269454fb310c7a6b9f72a97bd7340f79",
+      "comparison": {
+        "complete": {
+          "added_fp": 0,
+          "gained": 0,
+          "lost": 0,
+          "proposal": {
+            "F1": 0.02631578947368421,
+            "FN": 9,
+            "FP": 65,
+            "TP": 1,
+            "precision": 0.015151515151515152,
+            "sensitivity": 0.1
+          },
+          "stock": {
+            "F1": 0.02631578947368421,
+            "FN": 9,
+            "FP": 65,
+            "TP": 1,
+            "precision": 0.015151515151515152,
+            "sensitivity": 0.1
+          }
+        },
+        "onset": {
+          "added_fp": 0,
+          "gained": 0,
+          "lost": 0,
+          "proposal": {
+            "F1": 0.23684210526315788,
+            "FN": 1,
+            "FP": 57,
+            "TP": 9,
+            "precision": 0.13636363636363635,
+            "sensitivity": 0.9
+          },
+          "stock": {
+            "F1": 0.23684210526315788,
+            "FN": 1,
+            "FP": 57,
+            "TP": 9,
+            "precision": 0.13636363636363635,
+            "sensitivity": 0.9
+          }
+        }
+      },
+      "coverage": 0.0,
+      "dettato_trace_sha256": "bf3104eb595fc3e5e68da4f51c9d2ebcb18721bba4f3aca9df5f150448165b7d",
+      "discarded_score_count": 4,
+      "known_complete_score_losses": 0,
+      "known_loss_bp_disagreement": {},
+      "pcm_sha256": "ff31ab63709fcce638d193d4854476b2a1a1e8646342e582cade78df4152812f",
+      "proposals": 0,
+      "reasons": {
+        "no_both_limits": 4
+      },
+      "stock_emissions": 69,
+      "wav_sha256": "3cbc47d06fe983a8c868741ab1a5f05cd3f973f171deed296fea4c79196ae97d"
+    },
+    "XLS": {
+      "bp_events": 11,
+      "bp_trace_sha256": "196fd95103d45aac0a1f83c1f9e0a9af5fb79c5bfc866443ffdfd108119cd5f6",
+      "comparison": {
+        "complete": {
+          "added_fp": 0,
+          "gained": 0,
+          "lost": 0,
+          "proposal": {
+            "F1": 0.1,
+            "FN": 9,
+            "FP": 9,
+            "TP": 1,
+            "precision": 0.1,
+            "sensitivity": 0.1
+          },
+          "stock": {
+            "F1": 0.1,
+            "FN": 9,
+            "FP": 9,
+            "TP": 1,
+            "precision": 0.1,
+            "sensitivity": 0.1
+          }
+        },
+        "onset": {
+          "added_fp": 0,
+          "gained": 0,
+          "lost": 0,
+          "proposal": {
+            "F1": 0.1,
+            "FN": 9,
+            "FP": 9,
+            "TP": 1,
+            "precision": 0.1,
+            "sensitivity": 0.1
+          },
+          "stock": {
+            "F1": 0.1,
+            "FN": 9,
+            "FP": 9,
+            "TP": 1,
+            "precision": 0.1,
+            "sensitivity": 0.1
+          }
+        }
+      },
+      "coverage": 0.0,
+      "dettato_trace_sha256": "115fce5b7dabfa12b7f80d8141b53a004ce056123cd3cc2321fe2c962a1c3574",
+      "discarded_score_count": 4,
+      "known_complete_score_losses": 0,
+      "known_loss_bp_disagreement": {},
+      "pcm_sha256": "3f3164b43356bba6e5043831e6153db2ddf27016362fea68f30d48d430edc2e1",
+      "proposals": 0,
+      "reasons": {
+        "no_both_limits": 2,
+        "raw_unsupported": 2
+      },
+      "stock_emissions": 10,
+      "wav_sha256": "ea9fb85bacfa5900b968e33b52897329ded03868efb48ab3d8a079d297f8f51d"
+    },
+    "XPM": {
+      "bp_events": 20,
+      "bp_trace_sha256": "3c31a68e01ddea330594adab08b4a753ccfd6183f3c88cc15d4522557387fc1d",
+      "comparison": {
+        "complete": {
+          "added_fp": 0,
+          "gained": 0,
+          "lost": 0,
+          "proposal": {
+            "F1": 0.0,
+            "FN": 10,
+            "FP": 74,
+            "TP": 0,
+            "precision": 0.0,
+            "sensitivity": 0.0
+          },
+          "stock": {
+            "F1": 0.0,
+            "FN": 10,
+            "FP": 74,
+            "TP": 0,
+            "precision": 0.0,
+            "sensitivity": 0.0
+          }
+        },
+        "onset": {
+          "added_fp": 0,
+          "gained": 0,
+          "lost": 0,
+          "proposal": {
+            "F1": 0.23809523809523808,
+            "FN": 0,
+            "FP": 64,
+            "TP": 10,
+            "precision": 0.13513513513513514,
+            "sensitivity": 1.0
+          },
+          "stock": {
+            "F1": 0.23809523809523808,
+            "FN": 0,
+            "FP": 64,
+            "TP": 10,
+            "precision": 0.13513513513513514,
+            "sensitivity": 1.0
+          }
+        }
+      },
+      "coverage": null,
+      "dettato_trace_sha256": "2b870b5a4ea4093b5d35b918b6467ebc20c6cb1cf20629dbc535078357ad4e4e",
+      "discarded_score_count": 0,
+      "known_complete_score_losses": 0,
+      "known_loss_bp_disagreement": {},
+      "pcm_sha256": "8a381851a56fa8e646df81759ef1adca706d8e25173afa8754ca7a2a32f66268",
+      "proposals": 0,
+      "reasons": {},
+      "stock_emissions": 80,
+      "wav_sha256": "197a98c275ab598f7771736d31505f1e7ed3e05579d2ea2abde92165b3b70e31"
+    },
+    "XPS": {
+      "bp_events": 10,
+      "bp_trace_sha256": "7e266865f4cdbde06285c4912f002c111fde43ddd8c29b28dd398327f2428389",
+      "comparison": {
+        "complete": {
+          "added_fp": 0,
+          "gained": 0,
+          "lost": 0,
+          "proposal": {
+            "F1": 0.0,
+            "FN": 10,
+            "FP": 8,
+            "TP": 0,
+            "precision": 0.0,
+            "sensitivity": 0.0
+          },
+          "stock": {
+            "F1": 0.0,
+            "FN": 10,
+            "FP": 8,
+            "TP": 0,
+            "precision": 0.0,
+            "sensitivity": 0.0
+          }
+        },
+        "onset": {
+          "added_fp": 0,
+          "gained": 0,
+          "lost": 0,
+          "proposal": {
+            "F1": 0.0,
+            "FN": 10,
+            "FP": 8,
+            "TP": 0,
+            "precision": 0.0,
+            "sensitivity": 0.0
+          },
+          "stock": {
+            "F1": 0.0,
+            "FN": 10,
+            "FP": 8,
+            "TP": 0,
+            "precision": 0.0,
+            "sensitivity": 0.0
+          }
+        }
+      },
+      "coverage": 0.0,
+      "dettato_trace_sha256": "89b8b7774b732cb2974b1d1fad1436de4e1ddbaa63e67fef354584e6d14d00e3",
+      "discarded_score_count": 8,
+      "known_complete_score_losses": 3,
+      "known_loss_bp_disagreement": {
+        "no_near_onset": 3
+      },
+      "pcm_sha256": "3e8e6c342455ff846b1a0048cc83bfd577ecd08ef00b16ca20684acdccaf2450",
+      "proposals": 0,
+      "reasons": {
+        "no_both_limits": 6,
+        "raw_unsupported": 2
+      },
+      "stock_emissions": 8,
+      "wav_sha256": "3102bbad6352d0708333e77c87a03e0e241ee671da6b9310e92530d2aaefe5ea"
+    }
+  },
+  "confidence": null,
+  "controller_sha256": "e815b765d368d94ab599c59e67dda8e9744126e1927a23759659fd8800568745",
+  "freeze_sha256": "0e8270f4b55bd2421e167fdd08cf8bb6847e3ab7b0a93f18a14a70b7291a1ee9",
+  "matching_agrees_with_171": true,
+  "plan": {
+    "additional": "Check WAV/PCM through retained source render A when exact. Analytic terminal-vs-identity gap classification only after proposals. Do not lift threshold, retune, or change baseline.",
+    "development": "Tectonic 230 and 232",
+    "entry": "Stock BP on same exact WAV + traced RAW score discards + GROUPED. No ref as proposal input.",
+    "evaluation": "Archived producer/chain Jersey 171; XPS prespecified positive opportunity, XPM/XLS/XLM context checks; not a new independent reserve",
+    "evaluation_tolerances": "exact pitch; onset 0.05; full offset max(0.05,0.2 duration)",
+    "failure_if": "zero recoveries in the designated opportunity despite usable paired evidence, or any regression; protocol failure if no valid inputs",
+    "hypothesis": "The unmodified 232 proposal can recover at least one of the known XPS complete score-discarded identities with no new scoped FP or previously correct identities lost.",
+    "id": "DETTATO-DUAL-BOUNDARY-JERSEY-237",
+    "maximum_lost": 0,
+    "maximum_new_FP": 0,
+    "minimum_new_positive": 1,
+    "parameters_frozen_before_evaluation": true,
+    "scope": "Historical Jersey 171 onset < 11.70 s; same 10 frozen command time references with corroborated pitch",
+    "scope_exclusions": "No full-composition or all-instrument precision. No testing tails beyond established scope.",
+    "threshold_seconds": {
+      "collision_onset": 0.05,
+      "collision_overlap": 0.02,
+      "end_BP": 0.05,
+      "onset_BP": 0.025
+    }
+  },
+  "plan_sha256": "b6e184b9ff752083c94e9ac19e1eb3a57d51945ba531e1dee7b8671d40d14727",
+  "reference_sha256": "ccadec90661b1915749ccc46affda37328b1bb2aa8716209ce3d31eae221e095",
+  "state": "BLOCKED_FOR_SELECTION"
+}
