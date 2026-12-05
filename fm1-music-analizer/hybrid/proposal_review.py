@@ -5,7 +5,7 @@ from pipeline import filter_audio_support
 
 ACTIONS={'recover_identity','restore_end','reject_merge','atomic_related_edits'}
 
-def prepare_review(baseline,proposals,*,wav_sha256,frames,sample_rate,trace_sha256):
+def prepare_review(baseline,proposals,*,wav_sha256,frames,sample_rate,trace_sha256,baseline_revision=None):
  """Validate candidates against audio support and detect target conflicts.
 
 References never enter this function. Returned proposals are diagnostic only;
@@ -26,14 +26,24 @@ no decision here can approve, merge, or modify a transcription.
   seen.add(p['id']);action=p.get('action');targets=p.get('targets');source=p.get('source_stage');evidence=p.get('evidence');candidates=p.get('candidate_events')
   if action not in ACTIONS or source not in ('RAW','REPAIR','GROUPED') or not isinstance(targets,list) or len(set(targets))!=len(targets) or not isinstance(candidates,list):raise ValueError('invalid proposal contract')
   if not isinstance(evidence,dict) or evidence.get('wav_sha256')!=wav_sha256 or evidence.get('trace_sha256')!=trace_sha256 or not isinstance(evidence.get('method'),str) or not evidence['method']:raise ValueError('evidence provenance incomplete')
-  if any(t not in originals for t in targets):raise ValueError('unknown target ID')
+  if action!='atomic_related_edits' and any(t not in originals for t in targets):raise ValueError('unknown target ID')
   if action=='atomic_related_edits':
    operations=p.get('operations')
    if not isinstance(operations,list) or not operations:raise ValueError('atomic operations required')
    op_targets=[op.get('target') for op in operations if isinstance(op,dict)]
    if len(op_targets)!=len(operations) or len(set(op_targets))!=len(op_targets) or set(op_targets)!=set(targets):raise ValueError('atomic target identities must be unique and complete')
-   if any(op.get('operation') not in ('replace','remove') for op in operations):raise ValueError('invalid atomic operation')
-   replacements=[op for op in operations if op['operation']=='replace']
+   if not isinstance(baseline_revision,str) or not baseline_revision or p.get('expected_revision')!=baseline_revision:raise ValueError('stale or absent baseline revision')
+   if any(op.get('operation') not in ('replace','remove','insert') for op in operations):raise ValueError('invalid atomic operation')
+   for op in operations:
+    target=op['target'];kind=op['operation']
+    if kind=='insert':
+     if target in originals or op.get('previous') is not None:raise ValueError('insert identity already exists')
+    else:
+     if target not in originals or op.get('previous')!=originals[target]:raise ValueError('missing or stale previous event')
+    if kind=='remove' and op.get('candidate') is not None:raise ValueError('remove cannot have candidate')
+    if op.get('subtype')=='restore_end':
+     if kind!='replace' or {k:v for k,v in op['previous'].items() if k not in ('end','duration')}!={k:v for k,v in op.get('candidate',{}).items() if k not in ('end','duration')}:raise ValueError('restore_end must preserve other fields')
+   replacements=[op for op in operations if op['operation'] in ('replace','insert')]
    if len(candidates)!=len(replacements) or any(op.get('candidate')!=candidate for op,candidate in zip(replacements,candidates)):raise ValueError('atomic replacements must match candidates')
   if (action=='recover_identity' and (targets or len(candidates)!=1)) or (action=='restore_end' and (len(targets)!=1 or len(candidates)!=1)) or (action=='reject_merge' and (len(targets)!=1 or len(candidates)<2)):raise ValueError('invalid proposal cardinality')
   events=[event_from_dict(x) for x in candidates];valid,bad=filter_audio_support(events,frames,sample_rate)
