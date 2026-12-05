@@ -17,3 +17,13 @@ Operativo: selección manual y explícita de Basic Pitch o Dettato; validación 
 Con dependencias QA de `requirements-qa-lock.txt` instaladas sobre el entorno del motor: `python -m unittest discover -s fm1-music-analizer/hybrid/tests -v`. Las pruebas pesadas bajo `tests_heavy/` requieren recursos/modelos y son optativas. `qa_e2e_synthetic.py` genera sus señales en un directorio nuevo y necesita un modelo local; no es prueba de precisión sobre canciones reales. El inventario `CANDIDATE-MANIFEST.json` contiene SHA-256 y tamaño de cada archivo del paquete; verificarlo antes de usarlo. El paquete se puede retirar por completo sin tocar la fuente ni el maestro. Para integración incremental y rollback por lote, consultar `PRIVATE-TRANSFER.md` y `V278-INTEGRATION.md`.
 
 Linux x86-64 CPU se ha probado; Raspberry Pi, Android y navegador offline no han sido certificados. La falta de precisión en reataques y la ausencia de calibraciones aceptadas impiden certificar objetivos del 95 % o 100 %.
+
+## Instalación offline Linux x86-64 / Python 3.12 (fase 15)
+
+Preparar previamente, por canales autorizados, las 42 wheels indicadas en `OFFLINE-WHEELS-LINUX-X86-64-PY312.sha256`, el modelo ONNX por separado y al menos 1 GiB libre. El archivo de hashes describe wheels de una realización concreta; una wheel recompilada puede tener otro hash. La preparación de la wheel `pretty_midi==0.2.10` exigió construir desde fuente, con herramientas y dependencias disponibles en línea. No se redistribuyen wheels ni modelo aquí. La instalación y ensayo verificados usan `unshare -Urn` para aislar la red, pero el instalador no crea por sí mismo ese aislamiento:
+
+```sh
+unshare -Urn python3.12 fm1-music-analizer/hybrid/install_offline.py --wheelhouse /ruta/wheels --manifest fm1-music-analizer/hybrid/OFFLINE-WHEELS-LINUX-X86-64-PY312.sha256 --venv /ruta/venv-nuevo --model /ruta/modelo.onnx --model-sha 2c3c1d144bfa61ad236e92e169c13535c880469a12a047d4e73451f2c059a0ec
+```
+
+La instalación usa solo wheels fijadas y no sobrescribe un entorno existente. `pip check` informa TensorFlow ausente porque el wheel de Basic Pitch lo declara: esta ruta es ONNX parcial, no instalación oficial completa. Para rollback eliminar solo el venv nuevo. Sin wheelhouse, modelo y dependencias del sistema ya autorizados, la operación offline queda bloqueada.

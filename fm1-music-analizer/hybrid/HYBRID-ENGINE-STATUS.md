@@ -179,3 +179,5 @@ PASS: schema, all CSV columns, report/abstention counts and MIDI messages/Pretty
 2026-12-05 UTC — Regresiones opt-in: 3 PASS Basic Pitch con modelo real y nota sintética; 4 PASS trazabilidad/Melodia sintéticas; 1 PASS observador Dettato simulado. No son pruebas de precisión en una reserva independiente.
 
 2026-12-05 UTC — Fase 15: `FM1-ATOMIC-WITNESS/1` vincula explícitamente el contexto y recibe operación y digest en el callback; faltas o discrepancias se abstienen. Los 11 vectores históricos pasan con oráculo sintético. Selección automática y correctores siguen desactivados.
+
+2026-12-05 UTC — Fase 15: instalación ONNX/QA desde 42 wheels fijados y modelo local, y seis inferencias sintéticas, PASS con red bloqueada en venv Linux x86-64/Python 3.12. `pip check` FAIL por TensorFlow declarado por Basic Pitch y ausente deliberadamente; no equivale a instalación oficial completa. Primera suite de candidata original detectó incompatibilidad Path/pretty_midi 0.2.10; corregida y suite del código actual PASS. Candidata 9e0df32 permanece inalterada; construir nueva instantánea para transferir corrección.

@@ -15,7 +15,7 @@ def evaluate(midi,archive,manifest):
  with zipfile.ZipFile(archive) as z: report=json.loads(z.read('report.json'));events=json.loads(z.read('events.json'))
  if report['wav_sha256']!=doc['crop']['sha256']:raise ValueError('WAV mismatch')
  cfg=doc['evaluation'];lo=cfg['boundary_start_s'];hi=cfg['boundary_end_s']
- reference=[n for t in pretty_midi.PrettyMIDI(midi).instruments if t.is_drum for n in t.notes if lo<=n.start<hi]
+ reference=[n for t in pretty_midi.PrettyMIDI(str(midi)).instruments if t.is_drum for n in t.notes if lo<=n.start<hi]
  drums=[e for e in events if e['role']=='percussion' and lo<=e['onset']<hi]
  tonal=[e for e in events if e['role']!='percussion' and lo<=e['onset']<hi]
  if not reference: raise ValueError('empty reference')

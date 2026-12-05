@@ -8,3 +8,10 @@ class ProfileTests(unittest.TestCase):
   self.assertIn('BLOCKED',profile('BALANCED')['policy'])
   self.assertEqual(profile('MAX PRECISION',baseline='dettato')['baseline'],'dettato')
   with self.assertRaises(ValueError): profile('MAX PRECISION',baseline='unknown')
+ def test_execution_modes_require_manual_engine_and_preserve_baseline(self):
+  from profiles import execution_mode
+  self.assertEqual(execution_mode('PRIVATE ORIGINAL')['status'],'BLOCKED')
+  with self.assertRaises(ValueError):execution_mode('HYBRID OPERATIONAL')
+  self.assertEqual(execution_mode('HYBRID OPERATIONAL',engine='dettato')['engines'],['dettato'])
+  self.assertFalse(execution_mode('EXPERIMENTAL LAB')['baseline_mutation'])
+  self.assertFalse(execution_mode('EXPERIMENTAL LAB')['automatic_correction'])
