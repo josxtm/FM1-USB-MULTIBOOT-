@@ -73,3 +73,9 @@ Asignación por instante de ataque, intervalos cronológicos de 30 s; cada fila 
 | 240–242,978 | 0 | 2 | 0 |
 
 Por ejemplo, 150–180 s concentra el mayor número de emisiones sin pareja Dettato en esta comparación. Sin una referencia completa no puede determinarse cuántas son aciertos ni atribuirse el desacuerdo a una causa acústica. La etiqueta de percusión es estimada y no acredita la fuente instrumental.
+
+## Resultado posterior: Dettato stock, Caesium completo
+
+**PASS técnico acotado**, no de precisión musical: WAV congelado de 228,159 s, Dettato 2.0.1 CPU, ZIP SHA `43a9e5821d168d62a6abd939d47d2b573de90539563fa190cadb50880c1687d1`, validado con JSON/CSV y reimportación MIDI. Se conservaron **2.999 emisiones**, cero cuarentenas; MIDI contiene 2.367 y registra **632 abstenciones** por conflictos de representación. Los eventos originales permanecen en JSON/CSV. Tiempo `966,461 s`; RSS máximo muestreado del árbol `3.914.309.632 B`, PSS `3.911.884.800 B`; muestreo 0,5 s, no es pico cgroup ni medición en Pi. La prueba compartió máquina con tareas de verificación breves y no constituye una comparación controlada de rendimiento.
+
+En el mismo WAV el comparador encontró 457 parejas de altura e inicio, 324 emisiones exclusivas BP y 2.542 exclusivas Dettato, 1.379 solapamientos y 391 pares candidatos de octava. No son TP/FP ni demuestran mayor precisión. Faltan referencias completas y etapas internas RAW/REPAIR/GROUPED. La tercera obra, Resonance, comenzó después de finalizar la segunda; no se presenta resultado hasta validar su salida.

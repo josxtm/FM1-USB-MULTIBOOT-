@@ -1195,8 +1195,8 @@
     },
     "dettato_full": {
       "trilithon": "PASS técnico: 8536 eventos en JSON/CSV; 1618 abstenciones MIDI",
-      "caesium": "IN_PROGRESS",
-      "resonance": "PENDING",
+      "caesium": "PASS técnico: 2999 eventos en JSON/CSV; 632 abstenciones MIDI",
+      "resonance": "IN_PROGRESS",
       "precision_global": "BLOCKED: referencias exhaustivas ausentes",
       "etapas_internas": "SKIPPED en inferencia stock"
     },
