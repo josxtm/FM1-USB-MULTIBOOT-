@@ -24,12 +24,12 @@ function render(){
   const phase=state?.recovery_state, ready=!phase||phase==="ready";
   const live=state!==null&&ready, internal=live&&state.master==="internal", enabled=internal&&!busy;
   $("recovery-panel").hidden=!phase||phase==="ready";
-  $("recovery-reason").textContent=phase==="waiting"?"Esperando USB: "+(state.recovery_reason||""):phase==="disarmed"?"USB verificado. Detén los secuenciadores, suelta teclas y pedales. Rearma antes de tocar.":"";
+  $("recovery-reason").textContent=phase==="waiting"?"Esperando USB: "+(state.recovery_reason||""):phase==="disarmed"?"USB verificado. Detén los secuenciadores, suelta teclas y pedales. Rearma antes de tocar.":phase==="maintenance"?"MIDI desconectado. Consulta Ajustes para completar la reasignación.":"";
   $("arm").disabled=busy||draftBusy||phase!=="disarmed"||state.held_notes!==0||state.held_pedals!==0;
-  $("connection").textContent=live?"Sesión activa":phase==="waiting"?"Esperando USB":phase==="disarmed"?"Rearme requerido":"Sin sesión";
+  $("connection").textContent=live?"Sesión activa":phase==="waiting"?"Esperando USB":phase==="disarmed"?"Rearme requerido":phase==="maintenance"?"Mantenimiento":"Sin sesión";
   $("master").textContent=live?names[state.master]:"—";
   $("tempo").textContent=live&&state.bpm!==null?String(Math.round(state.bpm*10)/10):"—";
-  $("transport").textContent=live?(state.running?"RUNNING":"STOPPED"):phase==="disarmed"?"REARME":phase==="waiting"?"ESPERANDO USB":"SIN DATOS";
+  $("transport").textContent=live?(state.running?"RUNNING":"STOPPED"):phase==="disarmed"?"REARME":phase==="waiting"?"ESPERANDO USB":phase==="maintenance"?"MANTENIMIENTO":"SIN DATOS";
   if(live&&state.bpm!==null&&!dirty)$("bpm").value=state.bpm;
   $("bpm").disabled=!enabled;
   all("[data-delta], [data-preset], #apply-bpm").forEach(b=>b.disabled=!enabled);
