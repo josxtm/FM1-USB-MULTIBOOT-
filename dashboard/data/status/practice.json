@@ -4,37 +4,37 @@
   "project": "MWAVE-FM1",
   "module": "FM1 PRACTICE",
   "status": "needs_work",
-  "stage": "Fase 4 · revisión documental RC39-pre8",
-  "updated_at": "2026-12-05T23:29:00Z",
-  "last_order_summary": "Completar fase 4 sin avanzar a fases posteriores; revisión de controles, parámetros y fuentes primarias.",
-  "summary": "RC39-pre8 generado y comprobado localmente: 15 fichas con controles y parámetros, 65 filas de ampliación. El maestro carga su módulo de manuales en Chromium offline sin errores ni HTTP.",
+  "stage": "Fase 4 · revisión documental RC39-pre9",
+  "updated_at": "2026-12-05T23:37:41.733Z",
+  "last_order_summary": "Completar fase 4: recuperar fuentes pendientes de GHOULBOX y M-VAVE, corregir manuales y validar maestro.",
+  "summary": "RC39-pre9 incorpora 23 filas de referencia adicionales, 88 acumuladas. Fuente HTML de GHOULBOX 2.4.1 y notas V16 del foro oficial recuperadas. ZIP, sintaxis y prueba del módulo de manuales desde el maestro offline PASS.",
   "evidence": [
-    "RC39-pre8 SHA-256 f060eee2fb5d4a12a092c201a8a9966b8d82a194c93f27093212db2b08939f6b",
-    "ZIP íntegro, HTML único, 73 páginas y 72 sin cambios",
-    "Atlatl V1.2.5 guía blob 45365342cae02b3152b7bd2a853109b70a27772f",
-    "NACHTFAHRT v1.0.2 manual blob 98333e0c7ac7fea63f5458798c5a6faae07e9880"
+    "RC39-pre9 SHA-256 25fbdd86fa96ee5ff6c6a64e28cf9e6a4828ec442db46ddafc5f44714bda0716",
+    "73 páginas, 72 idénticas a pre8; 15 fichas; Chromium offline sin errores ni HTTP",
+    "GHOULBOX fuente HTML etiqueta ghoulbox-v2.4.1 blob 8dc5307f90a00c885a665ba812bcaf87d09ce672",
+    "Notas V16 del foro oficial, fechadas 20/10/2026"
   ],
   "blockers": [
-    "Traducción íntegra y cobertura exhaustiva de parámetros no acreditadas",
-    "Adjuntos originales M-VAVE V16 y PDF GHOULBOX no recuperados",
-    "file:// bloqueado por política del navegador; pruebas físicas no ejecutadas"
+    "Traducciones íntegras y cobertura exhaustiva de parámetros no acreditadas",
+    "Manual V16 y adjuntos MIDI originales inaccesibles; V14 sin changelog propio",
+    "file:// no acreditado; emulador y pruebas físicas no ejecutados"
   ],
-  "next_step": "Cerrar lagunas documentales de fase 4 antes de integrar el índice en fase 5.",
+  "next_step": "Completar cobertura de manuales y resolver documentación específica pendiente antes de fase 5.",
   "links": [
     {
-      "label": "Guía Atlatl V1.2.5",
-      "url": "https://github.com/LIkst4/skiff-atlatl/blob/V1.2.5/docs/PERFORMANCE.es.md"
+      "label": "Fuente GHOULBOX 2.4.1",
+      "url": "https://github.com/jasonpersinger/ghoulbox-fm1-dungeon-synth/blob/ghoulbox-v2.4.1/docs/guide/guide.html"
     },
     {
-      "label": "Manual NACHTFAHRT v1.0.2",
-      "url": "https://github.com/FartyPants/fm1-nachtfahrt/blob/v1.0.2/docs/MANUAL.md"
+      "label": "Notas oficiales V16",
+      "url": "https://forum.m-vave.com/topic/23"
     }
   ],
   "progress": {
     "overall_percent": null,
     "quality": "unknown",
     "as_of": null,
-    "basis": "No se ha acreditado un denominador de parámetros ni traducciones completas; las 15 fichas no equivalen a cierre de fase.",
+    "basis": "Faltan denominadores verificados de parámetros y secciones traducidas.",
     "phases": [
       {
         "id": "4",
@@ -42,7 +42,7 @@
         "status": "in_progress",
         "percent": null,
         "evidence": [
-          "15 fichas con parámetros, 65 filas de ampliación; pruebas Chromium offline PASS"
+          "15 fichas, 88 filas de ampliación; prueba offline PASS"
         ]
       },
       {
