@@ -1,0 +1,422 @@
+{
+  "bp_omissions": {
+    "groups": {
+      "all_rejected_raw_short": 11,
+      "has_reject_mask_sensitive": 6,
+      "no_primary_peak_frame_present": 14,
+      "no_primary_peak_low_frame": 0,
+      "otherwise": 0
+    },
+    "onset_misses": 31,
+    "split_definition": "matched legacy scoring. For duration reject, raw isolated frames with same loop before decoder erasure; mask-dependent candidate does not imply a valid note.",
+    "total_duration_rejects": 119,
+    "traced_parity": true
+  },
+  "confidence": null,
+  "input_hashes": {
+    "BasicPitch_float32": "a1f63b8953a141d8d31fd54f32ca05012637a080b0158b6b132fa4c62b66790f",
+    "Dettato_16000_f32_soxr": "8ef77054bea4a05c85a7fd4a11cdb3e72cb2fdd907be2814da76e22d0e281d9e",
+    "Dettato_drums_44100_f32": "046521342b1aca18536e0862d85812f19ce30916f1299f406531e6f5bbfb1824",
+    "YourMT3_float32": "6eacec62ba00d33cb44bb04660000277ca24c6f5dd16358674ce577348f54dfc",
+    "shared_PCM_44100_stereo_f32": "63d197a8f2e6b09ffc6bcb32dcf0e927447e40ca2dbd613843db5a0d70739bd1",
+    "v277_16000_stereo_f64": "a8bcfb3ccc31e29d6ca5de43ebe1aab93f472f81bf1d0a0f0c5b7a51f1ab8e82"
+  },
+  "matrix": {
+    "full": {
+      "dettato_transition": {
+        "raw>repair": {
+          "gain": 5,
+          "loss": 9
+        },
+        "repair>grouped": {
+          "gain": 0,
+          "loss": 0
+        }
+      },
+      "omitted_by_all": 9,
+      "oracle_only_gain_vs_grouped": 21,
+      "oracle_recalled": 165,
+      "pairs": {
+        "BasicPitch|YourMT3+": {
+          "coincident_scoped_unmatched": 13,
+          "omitted_by_both": 65,
+          "only_first": 81,
+          "only_second": 5,
+          "shared": 23
+        },
+        "BasicPitch|v277": {
+          "coincident_scoped_unmatched": 6,
+          "omitted_by_both": 69,
+          "only_first": 92,
+          "only_second": 1,
+          "shared": 12
+        },
+        "grouped|BasicPitch": {
+          "coincident_scoped_unmatched": 0,
+          "omitted_by_both": 9,
+          "only_first": 61,
+          "only_second": 21,
+          "shared": 83
+        },
+        "grouped|YourMT3+": {
+          "coincident_scoped_unmatched": 15,
+          "omitted_by_both": 27,
+          "only_first": 119,
+          "only_second": 3,
+          "shared": 25
+        },
+        "grouped|v277": {
+          "coincident_scoped_unmatched": 0,
+          "omitted_by_both": 27,
+          "only_first": 134,
+          "only_second": 3,
+          "shared": 10
+        },
+        "v277|YourMT3+": {
+          "coincident_scoped_unmatched": 17,
+          "omitted_by_both": 135,
+          "only_first": 11,
+          "only_second": 26,
+          "shared": 2
+        }
+      },
+      "shared_by_all": 1,
+      "unique": {
+        "BasicPitch": 16,
+        "YourMT3+": 0,
+        "grouped": 55,
+        "v277": 0
+      }
+    },
+    "onset": {
+      "dettato_transition": {
+        "raw>repair": {
+          "gain": 0,
+          "loss": 13
+        },
+        "repair>grouped": {
+          "gain": 0,
+          "loss": 0
+        }
+      },
+      "omitted_by_all": 1,
+      "oracle_only_gain_vs_grouped": 29,
+      "oracle_recalled": 173,
+      "pairs": {
+        "BasicPitch|YourMT3+": {
+          "coincident_scoped_unmatched": 6,
+          "omitted_by_both": 25,
+          "only_first": 95,
+          "only_second": 6,
+          "shared": 48
+        },
+        "BasicPitch|v277": {
+          "coincident_scoped_unmatched": 1,
+          "omitted_by_both": 31,
+          "only_first": 102,
+          "only_second": 0,
+          "shared": 41
+        },
+        "grouped|BasicPitch": {
+          "coincident_scoped_unmatched": 0,
+          "omitted_by_both": 1,
+          "only_first": 30,
+          "only_second": 29,
+          "shared": 114
+        },
+        "grouped|YourMT3+": {
+          "coincident_scoped_unmatched": 15,
+          "omitted_by_both": 25,
+          "only_first": 95,
+          "only_second": 5,
+          "shared": 49
+        },
+        "grouped|v277": {
+          "coincident_scoped_unmatched": 0,
+          "omitted_by_both": 23,
+          "only_first": 110,
+          "only_second": 7,
+          "shared": 34
+        },
+        "v277|YourMT3+": {
+          "coincident_scoped_unmatched": 1,
+          "omitted_by_both": 102,
+          "only_first": 18,
+          "only_second": 31,
+          "shared": 23
+        }
+      },
+      "shared_by_all": 21,
+      "unique": {
+        "BasicPitch": 19,
+        "YourMT3+": 0,
+        "grouped": 24,
+        "v277": 0
+      }
+    }
+  },
+  "r": {
+    "BasicPitch": {
+      "ends_at_onset_assignment": {
+        "long": 18,
+        "short": 21,
+        "within": 104
+      },
+      "excluded": 10,
+      "full": {
+        "counts": [
+          104,
+          59,
+          70
+        ],
+        "f1": 0.6172106824925816,
+        "historical_policy_parity": true,
+        "precision": 0.6380368098159509,
+        "recall": 0.5977011494252874
+      },
+      "nonphysical": 0,
+      "onset": {
+        "counts": [
+          143,
+          20,
+          31
+        ],
+        "f1": 0.8486646884272997,
+        "historical_policy_parity": true,
+        "precision": 0.8773006134969326,
+        "recall": 0.8218390804597702
+      },
+      "scored": 163,
+      "tonal_raw": 173,
+      "unmatched_onset_geometry": {
+        "nearby_other_pitch": 31,
+        "note": "nonexclusive patterns; neither proves a mechanism",
+        "same_pitch_crossing": 19
+      }
+    },
+    "YourMT3+": {
+      "ends_at_onset_assignment": {
+        "long": 18,
+        "short": 8,
+        "within": 28
+      },
+      "excluded": 3,
+      "full": {
+        "counts": [
+          28,
+          142,
+          146
+        ],
+        "f1": 0.16279069767441862,
+        "precision": 0.16470588235294117,
+        "recall": 0.16091954022988506
+      },
+      "nonphysical": 0,
+      "onset": {
+        "counts": [
+          54,
+          116,
+          120
+        ],
+        "f1": 0.313953488372093,
+        "precision": 0.3176470588235294,
+        "recall": 0.3103448275862069
+      },
+      "scored": 170,
+      "tonal_raw": 173,
+      "unmatched_onset_geometry": {
+        "nearby_other_pitch": 120,
+        "note": "nonexclusive patterns; neither proves a mechanism",
+        "same_pitch_crossing": 19
+      }
+    },
+    "grouped": {
+      "ends_at_onset_assignment": {
+        "within": 144
+      },
+      "excluded": 8,
+      "full": {
+        "counts": [
+          144,
+          16,
+          30
+        ],
+        "f1": 0.8622754491017964,
+        "precision": 0.9,
+        "recall": 0.8275862068965517
+      },
+      "nonphysical": 2,
+      "onset": {
+        "counts": [
+          144,
+          16,
+          30
+        ],
+        "f1": 0.8622754491017964,
+        "precision": 0.9,
+        "recall": 0.8275862068965517
+      },
+      "scored": 160,
+      "tonal_raw": 170,
+      "unmatched_onset_geometry": {
+        "nearby_other_pitch": 30,
+        "note": "nonexclusive patterns; neither proves a mechanism",
+        "same_pitch_crossing": 0
+      }
+    },
+    "raw": {
+      "ends_at_onset_assignment": {
+        "short": 9,
+        "within": 148
+      },
+      "excluded": 10,
+      "full": {
+        "counts": [
+          148,
+          59,
+          26
+        ],
+        "f1": 0.7769028871391076,
+        "precision": 0.714975845410628,
+        "recall": 0.8505747126436781
+      },
+      "nonphysical": 3,
+      "onset": {
+        "counts": [
+          157,
+          50,
+          17
+        ],
+        "f1": 0.8241469816272966,
+        "precision": 0.7584541062801933,
+        "recall": 0.9022988505747126
+      },
+      "scored": 207,
+      "tonal_raw": 220,
+      "unmatched_onset_geometry": {
+        "nearby_other_pitch": 17,
+        "note": "nonexclusive patterns; neither proves a mechanism",
+        "same_pitch_crossing": 0
+      }
+    },
+    "repair": {
+      "ends_at_onset_assignment": {
+        "within": 144
+      },
+      "excluded": 8,
+      "full": {
+        "counts": [
+          144,
+          16,
+          30
+        ],
+        "f1": 0.8622754491017964,
+        "precision": 0.9,
+        "recall": 0.8275862068965517
+      },
+      "nonphysical": 5,
+      "onset": {
+        "counts": [
+          144,
+          16,
+          30
+        ],
+        "f1": 0.8622754491017964,
+        "precision": 0.9,
+        "recall": 0.8275862068965517
+      },
+      "scored": 160,
+      "tonal_raw": 173,
+      "unmatched_onset_geometry": {
+        "nearby_other_pitch": 30,
+        "note": "nonexclusive patterns; neither proves a mechanism",
+        "same_pitch_crossing": 0
+      }
+    },
+    "v277": {
+      "ends_at_onset_assignment": {
+        "long": 1,
+        "short": 27,
+        "within": 13
+      },
+      "excluded": 4,
+      "full": {
+        "counts": [
+          13,
+          61,
+          161
+        ],
+        "f1": 0.10483870967741936,
+        "historical_policy_parity": true,
+        "precision": 0.17567567567567569,
+        "recall": 0.07471264367816093
+      },
+      "nonphysical": 0,
+      "onset": {
+        "counts": [
+          41,
+          33,
+          133
+        ],
+        "f1": 0.33064516129032256,
+        "historical_policy_parity": true,
+        "precision": 0.5540540540540541,
+        "recall": 0.23563218390804597
+      },
+      "scored": 74,
+      "tonal_raw": 78,
+      "unmatched_onset_geometry": {
+        "nearby_other_pitch": 68,
+        "note": "nonexclusive patterns; neither proves a mechanism",
+        "same_pitch_crossing": 6
+      }
+    }
+  },
+  "resource": {
+    "bp": {
+      "load": null,
+      "rss": 260.99,
+      "wall": 0.439
+    },
+    "det": {
+      "load": 2.2008288019999895,
+      "rss": 1612.484375,
+      "wall": 72.21737098400001
+    },
+    "v277": {
+      "load": null,
+      "rss": 402.78,
+      "wall": 13.727
+    },
+    "ymt": {
+      "load": 7.402560729000015,
+      "rss": 841.3515625,
+      "wall": 5.766357190999997
+    }
+  },
+  "scope": {
+    "duration_s": 13.714285714285714,
+    "project_sha256": "77e2dd014b7dfa38e387fa2ae8124fe305aafc89233f14be9e6cfbeeb55d05c9",
+    "ref_scored": 174,
+    "ref_sha256": "84c2c7a60ed73e096b4d1545a1f16e2b2e6a0f2834264a4a81f9acc957b76386",
+    "ref_total": 190,
+    "wav_sha256": "61b06a2e779b2627e8b6e6e45552e19b87af5f4603299d9dac1868cf79277bf8"
+  },
+  "selection": "BLOCKED_FOR_SELECTION",
+  "trace": {
+    "det_group_link": "reconstructed and verified against stock",
+    "det_observer_sha256": "7a59fe0d197f59eab6d6f2efb32f47f801719a177226ff906f80fc22755f3d01",
+    "det_retune_ratio": 1.0,
+    "raw_identity_loss_lineage_full": {
+      "score_below_threshold": 9
+    },
+    "raw_identity_loss_lineage_onset": {
+      "score_below_threshold": 13
+    },
+    "raw_phase_invalid_links": 0
+  },
+  "unscored_drums": {
+    "Dettato": 1,
+    "YourMT3": 109
+  }
+}
