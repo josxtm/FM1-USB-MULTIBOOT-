@@ -1,0 +1,57 @@
+{
+  "eligible_acoustic_witnesses": 3,
+  "protocol_sha": "66f0bb3771efcb86533e710f2195e26093bad21d95cc37782f60a1e9db89606c",
+  "script_sha": "f062e7232228043931775d8f87b92f0c805f8768a585782a1375b0e3e4512690",
+  "status": "PASS_TECHNICAL",
+  "summary": {
+    "delay": {
+      "0": {
+        "emitted_kit_pitch36": 4,
+        "matched": 0,
+        "unmatched_witness": 3
+      },
+      "250": {
+        "emitted_kit_pitch36": 4,
+        "matched": 3,
+        "unmatched_witness": 0
+      }
+    },
+    "kick": {
+      "0": {
+        "emitted_kit_pitch36": 3,
+        "matched": 3,
+        "unmatched_witness": 0
+      },
+      "250": {
+        "emitted_kit_pitch36": 3,
+        "matched": 0,
+        "unmatched_witness": 3
+      }
+    },
+    "mix": {
+      "0": {
+        "emitted_kit_pitch36": 3,
+        "matched": 3,
+        "unmatched_witness": 0
+      },
+      "250": {
+        "emitted_kit_pitch36": 3,
+        "matched": 0,
+        "unmatched_witness": 3
+      }
+    },
+    "synth": {
+      "0": {
+        "emitted_kit_pitch36": 6,
+        "matched": 0,
+        "unmatched_witness": 3
+      },
+      "250": {
+        "emitted_kit_pitch36": 6,
+        "matched": 1,
+        "unmatched_witness": 2
+      }
+    }
+  },
+  "witness_seal_sha": "a95fd0781fab7673c15ec808b9a1652bc5f1d69f8b1db90d2103273ec2e34204"
+}
