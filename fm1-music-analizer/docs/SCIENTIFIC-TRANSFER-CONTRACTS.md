@@ -716,3 +716,8 @@ Entrada: PCM observado, pitch y final del baseline. Regla congelada: estimar per
 ### 274 · Predicción de timbre FM por índice temporal
 
 [FM-DYNAMIC-SURROGATE-274](FM-DYNAMIC-SURROGATE-274.md), diagnóstico **FAIL para producción**. Predicción de 16 armónicos en altura/velocidades retenidas sin ancla PCM objetivo. MSFA: 0,020700 estacionario → 0,002439 dinámico en mediana, pero dos voces empeoran frente al comparador temporal en casos individuales (>0,010) y el filtro admite indebidamente el negativo de dos pares con eco. No usar el ajuste como identificación de preset, selector o sustituto FMP2/FVS1. Sin cambios de pesos, vectores, firmware o motor.
+
+
+### 275–276 · Final acústico y dependencia de candidatos emitidos
+
+[275](PROFILED-RELEASE-CENSOR-275.md): cero correcciones válidas en 12 releases compactos y cero cambios en ocho candidatos de los dos bancos secos; dos cambios espurios ante eco. FAIL, no retocar la misma guarda. Los dos bancos 268 se regeneraron por SHA de PCM y referencias. [276](PROPOSAL-CAUSAL-READBACK-276.md): 26 inferencias de supresión individual. En Stanley seis ataques correctos dependen del comando propio, pero cuatro también cambian al retirar otro. La causalidad del detector no es etiqueta de instrumento: usar como QA, nunca contrafactuales como entradas ni pseudoetiquetas. No se activa selección automática.
