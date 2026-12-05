@@ -1105,6 +1105,21 @@
       "extract_tests": "122 PASS, 1 SKIPPED; dependencias preexistentes x86-64",
       "wheelhouse_included": false,
       "models_included": false
+    },
+    "installer_repeat": {
+      "workflow": 47556870247,
+      "status": "PASS acotado: instalación y tres trabajos secuenciales sin red ARM64 genérico",
+      "bp_pip_check": "FAIL TensorFlow ausente, perfil parcial código 2",
+      "dettato_pip_check": "PASS",
+      "seconds": [
+        12.534,
+        38.394,
+        2.123
+      ],
+      "cgroup_peak_bytes": 2684354560,
+      "cgroup_memory_events_max": 1392,
+      "oom_kill": 0,
+      "physical": "BLOCKED"
     }
   }
 }
