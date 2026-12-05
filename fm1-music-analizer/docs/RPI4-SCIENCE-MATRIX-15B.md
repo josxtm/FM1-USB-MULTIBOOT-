@@ -36,3 +36,9 @@ Tectonic pre-RAW 251: Dettato v2.0.1/Torch 2.7.1+cpu, 2/1 hilos, ~79 s y 1.617 M
 ### 257 · Medición x86-64, no certificación ARM64
 
 El [control 257](DUAL-BOUNDARY-ARCHIVED-257.md) falló como selector. Basic Pitch: 0,12–0,32 s tras carga / RSS de proceso 300,2 MiB. Dettato: 30,78 s / 1.459 MiB en Bass House, 51,53 s / 1.539 MiB en Settel E. Cruce <2 ms por realización, sin modelos adicionales. No se recomienda llevar el selector a Pi 4; el paquete experimental de Codex no prueba instalación o rendimiento físico.
+
+
+### 258 · Testigo de retardo fuera del ajuste
+
+[HELDOUT-DELAY-WITNESS-258](HELDOUT-DELAY-WITNESS-258.md). **No incorporar como corrector.** Un solo operador aprendido fuera del candidato reconoce 3/3 retardos sintéticos, pero es indistinguible de 3/3 reproducciones PCM idénticas. En Settel E ubica 237 ms exactos y solo explica 2,22 % en el candidato falso de 257. Conservar como QA de ambigüedad y no rebajar la exigencia local. Cero altas/bajas; GROUPED y confianza permanecen intactos.
+Medición de los 17 brazos x86: 0,70 s y 94,1 MiB RSS, sin modelos adicionales. No es rendimiento físico ARM64.
