@@ -97,3 +97,8 @@ Ensayo 262: ≈215 s y 2.254 MiB RSS x86-64 con caché de estados de laboratorio
 ### Corte 267 · Ajuste conjunto de octava (solo laboratorio)
 
 [OCTAVE-COMPETING-FIT-267](OCTAVE-COMPETING-FIT-267.md): ajuste NumPy/SciPy x86-64, un hilo BLAS, 0,082 s y 105,2 MiB RSS de proceso para 13,71 s de WAV, incluido remuestreo. Costes de inferencia se midieron aparte. **Rechazado como selector** por eco largo e intermodulación; el coste bajo no compensa el fallo musical. No se midió memoria del servicio ni Pi 4 física.
+
+
+### Fase 16C · Aprendiz de candidatos y transferencia de contexto
+
+[Índice 16C](PHASE16C-SCIENCE-TRANSFER-INDEX.md) y [contrato 269–270](FM1-CANDIDATE-LEARNER-DATA-CONTRACT.md). 264/266 se conservan como diagnóstico; 265 queda cerrado como selector. El aprendiz PCM (320 bytes de coeficientes+escala en float64) redujo FP en sintéticos, pero perdió positivos y aceptó copias no identificables. En Tectonic auditó 27 candidatos efectivos de Basic Pitch: nueve oportunidades retrospectivas completas, **cero altas con la logística**; la regla simple genera nuevos FP. Rechazado como selector, no reajustar en los mismos datos. La [cohorte funcional provisional de 15](FM1-PRACTICE-COHORT-16C.md) distingue importaciones y capacidades, sin modificar PRACTICE. Codex `85b0745` incorporó documentación hasta 268, CI 119 PASS+1 omitida; RC1 aún sin publicar en la revisión. Pi 4 física pendiente.
