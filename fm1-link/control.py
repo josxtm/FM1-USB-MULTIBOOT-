@@ -13,6 +13,9 @@ class RouteMonitor:
         self.check,self.interval,self.max_age_ns,self.now=check,interval,max_age_ns,now
         self.last_good=now()
         self.error=None
+        self.samples=0
+        self.last_duration_ns=0
+        self.max_duration_ns=0
         self.lock=threading.Lock()
         self.stop_event=threading.Event()
         self.thread=None
@@ -27,7 +30,16 @@ class RouteMonitor:
             return False
         with self.lock:
             self.last_good=started
+            self.samples+=1
+            self.last_duration_ns=max(0,self.now()-started)
+            self.max_duration_ns=max(self.max_duration_ns,self.last_duration_ns)
         return True
+
+    def diagnostics(self):
+        with self.lock:
+            return {"successful_samples":self.samples,"last_duration_ns":self.last_duration_ns if self.samples else None,
+                    "max_duration_ns":self.max_duration_ns if self.samples else None,
+                    "interval_ms":1000*self.interval,"freshness_limit_ms":self.max_age_ns/1e6}
 
     def assert_healthy(self):
         with self.lock:
