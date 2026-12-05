@@ -1,0 +1,16 @@
+# RPI4-V030-INDEPENDENT-QA-16B | Candidata reproducida, no puesta en servicio
+
+05/12/2026 · Auditoría 030. **E · Verificación técnica del paquete experimental**, no certificación física ni musical.
+
+## Artefacto y reproducción independiente
+
+[GitHub Actions 47551801032](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47551801032) **SUCCESS**, [artefacto v0.3.0 experimental 15945643822](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47551801032/artifacts/15945643822). El workflow pertenece a `51bbd5e`, pero el ZIP **interior** fija fuente `379de04cb7ef790b98e96e80c686c2910adef280`. Dot descargó el tarball de esa revisión, preparó el manifiesto de fuentes a partir del conjunto rastreado en el tarball, ejecutó el empaquetador original y reprodujo el ZIP interior: **336.879 bytes**, SHA-256 `5bd14ef17fd9af6840f0b3e1700a18ee70d923813aa61436d65a51c96a31497e`, igual al exigido por el workflow. Verificadas las **132 entradas** del manifiesto (tamaño, SHA, conjunto de archivos y CRC). Sin pesos, WAV, MIDI, wheels o maestro. No se descargó el envoltorio de Actions ni se instaló un servicio.
+
+Sobre la extracción reconstruida y entorno Linux **x86-64** con dependencias preexistentes: 15/15 pruebas RPi del subconjunto específico y **119 PASS + 1 SKIPPED** en el total (el subconjunto está incluido). Se cubren paquete, servidor local/HTTPS autenticado, actualización y reversión que conservan trabajos en fixtures temporales y con servicio simulado. No confundir esas pruebas con ejecución en ARM64, navegador Android, red LAN física ni recuperación tras pérdida eléctrica.
+
+## Evidencia ARM64 separada por commit
+
+- [Dettato 47551477760](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47551477760), snapshot `bb75a75`: entorno Ubuntu ARM64 nativo con **preparación en línea**, CPU Torch y pesos oficiales fijados. `pip check` limpio con las correcciones de dependencias. Inferencia y exportación de un WAV sintético de 2 s: una emisión, cero cuarentenas; 40,32 s / 1.506.580 KiB RSS en el runner, no en la Pi. Artefacto 15945123236 de diagnóstico.
+- [Basic Pitch offline 47551529358](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47551529358), snapshot `75bc687`: preparación del wheelhouse en línea y luego instalación/inferencia **sin red** en contenedor Debian Bookworm ARM64. 119 PASS, una omitida, seis señales sintéticas. La opción ONNX queda parcial porque falta TensorFlow; no usar `pip check` como aprobado completo. Cinco WAV PCM16 idénticos conservaron en x86/ARM eventos, orden, tiempos, alturas y cuarentenas; tres variaron solo en `raw_score` (máximo 1,19209×10⁻⁷). El vector float de distinto SHA quedó excluido. No demuestra equivalencia numérica o precisión musical general. Artefacto 15945913028 de diagnóstico, sin wheelhouse distribuido.
+
+PR #119 en borrador, head verificado `4f783dc` con [CI ligera 47551868534](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47551868534) verde. **Siguen pendientes** paquete de dependencias listo para la Raspberry, instalación/ruedas y modelos autorizados en Pi 4 física, Dettato offline, validación de memoria del servicio y Android/LAN. Sin modificaciones de Dot al backend ni al maestro. `confidence:null/BLOCKED_FOR_SELECTION`. Rollback de auditoría: sin cambios instalados.
