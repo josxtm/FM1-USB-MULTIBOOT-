@@ -582,3 +582,11 @@ QA reproducible: partir del mismo patrón y comparar submezclas nativas sin camb
 **218 — FAIL avance de testigo alternativo:** cuatro motores / etapas Det sobre el [mismo WAV y referencias congeladas](MIXED-REATTACK-NEURAL-COMPLEMENT-218.md). Asignación uno a uno por altura e inicio ±50 ms y fin máx(50 ms, 20 % del intervalo); eco sin final único no se puntúa completo en ningún motor. No rescatar una nota por coincidencia de motores ni inferir Note Off de estos bordes.
 
 **219 — FAIL avance acústico:** se exige ≥3 dB de mejora mediana por positivo, ≤0,003 FS de RMS en cada ventana previa de bajo seco solo para la prueba. SCNet base falla los huecos aun mejorando error de ataque. [Contrato reproducible, licencia, hashes y coste](SCNET-BASE-LOCAL-BASS-219.md). Los secos son referencias de QA, no entradas de inferencia. Abstenerse de usar un stem que no haya mostrado ganancia independiente y control de atribución. No se promovió un algoritmo, rollback: conservar salida stock.
+
+### Contrato QA 220–223: omisión en mezcla, separación por geometría y recorte fijo
+
+**[220](NATURAL-ALTERNATE-OMISSION-220.md), FAIL experimental**: Immelmann p36 con ±50 ms sobre el inicio diferencial; final de comando separado del borde RMS. Jersey p32 a 11 s, extremos de comando 11,750/11,375 s; contrafactual omitido como control exclusivamente. Salida: ausencia de evidencia tonal complementaria en mezcla en los dos casos; no extrapolar precisión, batería no es sustituto de nota.
+
+**[221–222](STEREO-LAG-INDEPENDENCE-221-222.md), FAIL para material de identidad desconocida**: blanqueo y diagonalización retardada a 44,1 kHz, dos particiones, guarda de rango/estabilidad. El positivo lineal solo valida la implementación en ese dominio; efectos estéreo y alias PCM impiden confirmar la separación por fuente. Abstenerse y conservar baseline.
+
+**[223](TECTONIC-HISTORICAL-RECLIP-223.md), PASS de archivo**: validar archivo resuelto, extraer 604.800 tramas exactas y revalidar WAV, PCM, proyecto y referencias con `realization.py`. No renombrar un render no resuelto al esperado. No modifica la semántica del manifiesto 208. Rollback: retirar únicamente el recorte derivado. `confidence:null/BLOCKED_FOR_SELECTION`.
