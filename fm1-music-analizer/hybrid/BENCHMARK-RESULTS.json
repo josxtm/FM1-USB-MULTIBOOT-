@@ -909,6 +909,28 @@
       ],
       "parity_exact": true
     },
-    "timing_qualification": "Mediciones individuales en procesos separados; se solaparon parcialmente y tienen carga de CPU distinta. No comparar como benchmark controlado entre motores."
+    "timing_qualification": "Mediciones individuales en procesos separados; se solaparon parcialmente y tienen carga de CPU distinta. No comparar como benchmark controlado entre motores.",
+    "jersey_214": {
+      "status": "PASS_diagnostic_PCM_and_stock_trace",
+      "project_sha256": "1ee7f2e9ca0186dc8c01e9571872ce0eb6cb6edb6137bfd73a8f5ab719187acf",
+      "renderer_sha256": "7580e832b9a10041ef632ebf2d70d588f41c31be8c6c80d1f9a96d1c0871298b",
+      "six_project_and_pcm_full_and_crop": "6/6 match Dot 214",
+      "render_wav_headers": "hash differs from Dot 214",
+      "xpma_crop_pcm_sha256": "8a381851a56fa8e646df81759ef1adca706d8e25173afa8754ca7a2a32f66268",
+      "xpma_crop_wav_sha256": "d20f5a9edd6a35b7090490fd3be833cf1c2790045f817d191ffdcfa9fa21ce53",
+      "stock_observer": {
+        "raw": 98,
+        "valid": 96,
+        "quarantined": 2,
+        "exact_equal": true
+      },
+      "token": 70,
+      "candidate": "1/70/0",
+      "isolated_overlap_ms": 370.77704225229445,
+      "pair_gap_ms": 19.439408310100603,
+      "single_restoration": "abstained_overlap",
+      "atomic_bundle": "abstained_missing_independent_witness",
+      "reference_identity_delta": "BLOCKED frozen canonical reference not transferred; no musical improvement claimed"
+    }
   }
 }
