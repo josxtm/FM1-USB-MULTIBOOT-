@@ -529,3 +529,8 @@ QA reproducible: partir del mismo patrón y comparar submezclas nativas sin camb
 ### DETTATO-TOKEN-SIBLING-AUDIT-182 / DDA02-HELD-COMMAND-CARRIER-185
 
 [Reproducción y límites](DETTATO-TOKEN-SIBLING-182-185.md). Evento candidato, región de audio, ataque acústico y Note On requieren procedencias distintas. Si una pista de audio de la sesión no se alinea al WAV publicado, no admitirla como referencia, aunque exista en el archivo. Si el pulso del WAV coincide con la repetición de una banda, no inferir por ello múltiples comandos ni cancelar la inserción. PASS de QA; BLOCKED como selector y para certificación.
+
+
+### BP-NEXT-COMMAND-CONTEXT-188 · QA de soporte e inferencia
+
+[Planes, umbrales, trazas agregadas](BP-CONTEXT-PCM-186-188.md). Conservar el reloj y el contador de duración original cuando se comparan entradas de PCM de longitud idéntica. Una modificación en la cola antes del fin operativo puede cambiar una cuenta antes de máscaras. No tratar una diferencia entre renders como fuente aislada ni inferir el final real del cambio en activación. PASS QA causal; BLOCKED como corrector selectivo.
