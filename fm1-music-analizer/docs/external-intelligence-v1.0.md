@@ -2017,3 +2017,7 @@ Cotejo independiente sin tocar el maestro ni la rama de Codex. FMP2/FVS1: 448.00
 ### 05/12 · Auditoría 022 · Recuperación multievidencia
 
 [206–209](PHASE14-MULTIEVIDENCE-206-209.md). Nueva distribución orientativa 35% Dettato, 30% separación localizada, 15% Basic Pitch por causa, 10% atribución y 10% auditoría independiente. No repetir el pipeline global de Demucs. La separación solo será evidencia adicional sobre regiones del audio original si preserva voces sincronizadas y no introduce artefactos; distinguir estimaciones, pistas originales y contrafactuales. Priorizadas y ejecutadas transferencia ONNX, cinco manifiestos y auditoría 202. Primera prueba local 209 falla; mantener bloqueadas recuperaciones automáticas y conservar stock.
+
+### 05/12 · Auditoría 022 · Cortes 210–211
+
+[Informe](CHIRP-AND-CODEX-QA-210-211.md). El contraste local de barrido descendente admite resonancias de bombo que imitan un bajo; no usar como atribución. No repetir ajustando tolerancias. Nueva revisión de Codex supera el flujo sintético y reconstrucción del paquete técnico, no activa recuperación. Buscar un observable adicional para ligar nota y fuente; preservar identidades y medir sobre reserva independiente antes de cualquier integración.
