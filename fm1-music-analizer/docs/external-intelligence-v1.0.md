@@ -1962,3 +1962,7 @@ Cotejo independiente sin tocar el maestro ni la rama de Codex. FMP2/FVS1: 448.00
 ### Fase 14: testigo de finales con omisión controlada (166–168)
 
 [166–168](FUMIX325-OMISSION-166-168.md): proyecto FUMIX 325/OPL2 FM, mismo autor de FUMIX 313, desarrollo, no reserva. PCM exacto en 7/7 pares secos; cuatro omisiones con Pulsator no repiten. Un solo final corroborado tras abstenerse en cinco por solapamiento: REPAIR lo extiende 1.011,50 ms respecto a RAW y lo lleva fuera del WAV, pero RAW tampoco cumple. No se extendieron referencias tras fallar reconstrucción aditiva. `confidence:null` / `BLOCKED_FOR_SELECTION`.
+
+### Fase 14: geometría de referencia, mezcla no aditiva y pérdida por identidad (169–172)
+
+[169–172](JERSEY-PATTERN-BUS-169-172.md): nuevo productor, Proyecto Jersey Club, no grabación comercial. La paridad PCM ocultaba un patrón de una barra: admitir solo tras acreditar 10/10 alturas previstas en la geometría reparada en copia. REPAIR pierde tres completas correctas en el bajo procesado; Basic Pitch iguala el recuento 2→2 con bombo pero pierde ambas identidades previas. En el bus original, la resta entre stems falla por 114 frames tras restaurar la geometría. Guardas de QA incorporadas; no se modifican motores ni se habilita consenso.
