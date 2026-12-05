@@ -816,3 +816,7 @@ Con H0 solo, Basic Pitch acierta 116 completas; añadiendo H1 o H2, cero, inclus
 ## 108. FUMIX325-OMISSION-166–168 | Final de una voz FM y soporte del WAV
 
 [166–168](FUMIX325-OMISSION-166-168.md) y [manifiesto](FUMIX325-OMISSION-EVIDENCE-166-168.json). **PASS de QA acotado**, no contrato de corrección: de seis comandos FM, un único final RMS corroborado por omisión pareada y sin solapamiento. RAW +155,85 ms y REPAIR +1.167,35 ms vs ese final; REPAIR/GROUPED fuera del WAV. Restaurar RAW no recupera la nota completa. Basic Pitch +365,55 ms, sin descarte por mínimo en este caso. Pulsator 4/6 omisiones no repiten; la reconstrucción aditiva falla la tolerancia congelada. No cambiar parámetros, cuarentena ni publicar métricas globales. `confidence:null` / `BLOCKED_FOR_SELECTION`.
+
+## 109. JERSEY-PATTERN-BUS-169–172 | Geometría correcta antes de puntuar
+
+[169–172](JERSEY-PATTERN-BUS-169-172.md) y [manifiesto](JERSEY-PATTERN-BUS-EVIDENCE-169-172.json). La importación alpha.2 con `len` ausente pasa paridad PCM pero repite una sola barra. Materializar el rango original de dos clips en copia, sin mover notas, corrobora 10/10 alturas frente a 3/10 en la copia intacta. Tras esta guarda, en bajo procesado Dettato pierde 3 identidades completas por descarte de REPAIR. Con bombo conserva todos los ataques pero pierde la única completa en una edición. Basic Pitch mantiene dos completas en esa mezcla, pero cambia ambas identidades. Cortes para QA, no activación de corrección ni métricas de producto. `confidence:null` / `BLOCKED_FOR_SELECTION`.
