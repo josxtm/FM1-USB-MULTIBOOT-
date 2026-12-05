@@ -37,12 +37,24 @@ with zipfile.ZipFile(root/'source.zip') as archive:
     assert archive.testzip() is None
     archive.extractall(root)
 PYTHON
+cd /usr/local/share/fm1-link/fm1-link
+python3 -B - <<'PYTHON'
+from pathlib import Path
+import json
+from install_appliance import verify_bundle
+import headless_session, recovery, setup_boot, enroll_usb
+commit,_=verify_bundle(Path.cwd())
+info=json.loads(Path('../build-info.json').read_text())
+assert commit==info['fm1_link_commit']
+PYTHON
+for cmd in nmcli nft ip aconnect systemctl; do command -v "$cmd" >/dev/null; done
 dpkg-query -W python3 python3-rtmidi alsa-utils network-manager nftables iproute2 > /usr/local/share/fm1-link/packages.tsv
 test "$(dpkg --print-architecture)" = armhf
 # No network credentials, no device bindings, no operational services enabled in image.
 test ! -e /etc/fm1-link
 test ! -e /var/lib/fm1-link
 test ! -e /var/lib/fm1-link-setup
+test ! -e /var/lib/fm1-link-headless
 CHROOT
 for unit in fm1-link-setup-ap.service fm1-link-setup-http.service; do
     install -m 0644 "$ROOTFS_DIR/usr/local/share/fm1-link/fm1-link/systemd/setup/$unit" "$ROOTFS_DIR/etc/systemd/system/$unit"
@@ -65,7 +77,7 @@ def prepare(checkout, commit, sources, command=None):
           "target":"Raspberry Pi Zero W ARMv6","distribution":"bookworm","commissioned":False,
           "physical_validation":"not_certified","source_sha256":hashlib.sha256(blob).hexdigest(),
           "package_versions":"resolved at build; see packages.tsv in image",
-          "limitations":"Conditional setup AP only with valid user-provided seed; no pre-enrolled MIDI devices or operational router."}
+          "limitations":"Conditional headless AP; requires user-provided credentials and explicit USB enrollment. MIDI worker starts disarmed. Physical boot not certified."}
     stage.mkdir()
     (stage/"files").mkdir()
     (stage/"00-packages").write_text("\n".join(PACKAGES)+"\n")
