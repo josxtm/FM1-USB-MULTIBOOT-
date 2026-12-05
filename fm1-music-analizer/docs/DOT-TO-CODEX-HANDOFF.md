@@ -915,3 +915,7 @@ Rollbacks: retirar copias derivadas o no habilitar el candidato; no se aplican c
 ## §128 · Testigo de timbre cruzado para finales (228)
 
 [228](FIN-TIMBRE-CROISE-228.md), **FAIL como testigo de extensión**. La plantilla de parciales aprendida antes del fin detecta 20/20 continuaciones estables, pero confunde 20/20 colas y 11/20 ecos filtrados. Abstiene ambas mezclas Momo y también el contraste aislado B−O con soporte causal. No integrar, ni ajustar el umbral sobre Momo. El reproductor y los vectores sintéticos quedan para QA; no se modificaron eventos. `confidence:null/BLOCKED_FOR_SELECTION`.
+
+## §129 · YourMT3+ en dos cadenas con percusión (229)
+
+[229](OPL2-SYNCARP-ALTERNATE-229.md), **PASS de reproducción / FAIL de complementariedad**. Seis WAV/PCM exactos de Monodream y Paolo; comparaciones por identidad bajo el eje periódico y el tiempo de comando. 0 ataques o notas completas exclusivos frente a los motores ya medidos. Kicker en Monodream: +8/−7 y GM cambia en los cinco aciertos compartidos. No activar ni confirmar GM/percusión automáticamente.
