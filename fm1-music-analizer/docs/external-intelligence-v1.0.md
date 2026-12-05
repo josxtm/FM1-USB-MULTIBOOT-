@@ -2067,3 +2067,8 @@ Orden vigente: Pi 4 Model B 4 GB ARM64 como backend offline; tablet Android como
 ### Fase 15D · orden científico Auditoría 028
 
 Prioridad: recuperación pre-RAW (35 %), DUAL-BOUNDARY-232 congelado (25 %), duración (20 %), atribución (10 %), timbre/ARM64 (10 %). [Tectonic 250/251/253](PHASE15D-TECTONIC-PRE-RAW-250-253.md), [negativos 232/252](DUAL-BOUNDARY-HARDNEG-252.md) y [atribución 254](TONAL-ATTACK-DRUM-ATTRIBUTION-254.md). Mantener Tectonic como desarrollo, MilkyGoose como derivado de referencia parcial y contraste con stems solo para evaluación. Nada de trasladar regiones contrafactuales al proponente. No aprobar sin reserva independiente con casos realmente elegibles y sin regresión por identidad ni falsos nuevos.
+
+
+### 257 · DUAL-BOUNDARY-232: falso positivo con eco reproducible
+
+[Informe y manifiesto 257](DUAL-BOUNDARY-ARCHIVED-257.md). **No incorporar como selector.** Cinco realizaciones históricas selladas, 14 bajas por puntuación, 13 dentro de soporte, dos propuestas tras todas las guardas. Bass House seco: +1 coincidencia completa con banda dominante (referencia parcial), ninguna identidad perdida en ese eje. Settel con eco: 32/0/0 → 32/1/0, sin pérdidas y con un falso positivo añadido; el seco no propone nada. Esto refuta la suficiencia de las guardas de 232 para despliegue. Conservar Tectonic como desarrollo y Settel L/E como QA negativo; no ajustar las tolerancias sobre él. `confidence:null` / `BLOCKED_FOR_SELECTION`. Rollback: descartar propuestas y conservar GROUPED.
