@@ -562,3 +562,7 @@ QA reproducible: partir del mismo patrón y comparar submezclas nativas sin camb
 ### Auditoría 022 · 206–209
 
 [Contratos y controles](PHASE14-MULTIEVIDENCE-206-209.md). Para 206 fijar PCM, proveedor, lote e hilos por separado y reportar matrices ONNX crudas e inferidas; sin filtro universal. Para 207 exigir testigo estructurado verificable si se desea ascender de propuesta diagnóstica a previsualización, incluso con prev/revisión correctos. Para 208 fijar externamente el SHA del manifiesto, comprobar bytes antes de extraer `data` y registrar fuente, revisión y formato; no autocertificar un rerender como exacto. Para 209 la recurrencia no separa una fuente tonal sincronizada, FAIL. `confidence:null/BLOCKED_FOR_SELECTION`.
+
+### Cortes 210–211 · atribución y testigo externo
+
+[Detalles](CHIRP-AND-CODEX-QA-210-211.md). Una portadora que sobrevive a un ajuste por chirp no prueba una voz separada, FAIL 210. Para una eventual previsualización, ligar evidencia con revisión, objetivos y operaciones completas, incluidos valores anteriores y nuevos. Abstenerse si el verificador falta o solo verifica una etiqueta. 211 PASS QA del paquete técnico, no certificación musical, de plataforma o de integración privada.
