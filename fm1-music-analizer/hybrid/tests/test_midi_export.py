@@ -28,6 +28,11 @@ class MidiExportTests(unittest.TestCase):
     def test_overlapping_drums_on_shared_channel_abstain(self):
         events=[Event(36,.2,.5,'test',track_id='one',role='percussion'),Event(36,.4,.7,'test',track_id='two',role='percussion')]
         _,meta=export_midi(events,1.);self.assertEqual([x['midi_status'] for x in meta],['abstained','abstained']);self.assertEqual([x['midi_channel'] for x in meta],[9,9])
+    def test_cross_track_touching_same_channel_cannot_guarantee_message_order(self):
+        import mido
+        events=[Event(36,.4,.6,'test',track_id='later',role='percussion'),Event(36,.2,.4,'test',track_id='earlier',role='percussion'),Event(60,.2,.4,'test')]
+        data,meta=export_midi(events,1.);self.assertEqual([x['midi_status'] for x in meta],['abstained','abstained','exported'])
+        active=[m for t in mido.MidiFile(file=io.BytesIO(data)).tracks for m in t if m.type=='note_on' and m.velocity];self.assertEqual([m.note for m in active],[60])
     def test_roundtrip_1400_sample_boundary_cases(self):
         for rate in (16000,22050,44100,48000,96000):
             for extra in (1,5,11,19,25,32,55):

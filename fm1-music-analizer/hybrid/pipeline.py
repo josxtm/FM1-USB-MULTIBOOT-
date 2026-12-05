@@ -153,6 +153,8 @@ def run(wav, model, expected_sha, output, reference=None, engine="basic-pitch"):
     writer=csv.DictWriter(csv_io,fieldnames=columns,extrasaction='ignore'); writer.writeheader(); writer.writerows(rows)
     midi_bytes, midi_provenance=export_midi(events,metadata['frames']/metadata['sample_rate'])
     report={'wav_sha256':wav_sha,'wav':metadata,'model_sha256':sha,'engine':engine,'events':len(rows),'rejected_temporal_events':len(rejected),'audio_support_gate':'RAW-END-OUTSIDE-AUDIO-72/v1','inference_seconds':elapsed,'consensus':'experimental; only in-support output eligible','midi_note_ends':'note_off when known, otherwise detected end playback fallback; quantized within audio','midi_velocity':'100 where unknown, playback placeholder','audio_preprocessing':preprocessing if preprocessing is not None else 'native engine loader; exact model input not captured'}
+    report['midi_exported']=sum(x['midi_status']=='exported' for x in midi_provenance)
+    report['midi_abstained']=sum(x['midi_status']=='abstained' for x in midi_provenance)
     if reference is not None:
         refs=load_json(reference)
         report['reference_sha256']=digest(reference)

@@ -48,9 +48,18 @@ def export_midi(events, audio_duration=None):
                 component=[];latest=-1
             component.append(i);latest=max(latest,end_tick)
         if len(component)>1:ambiguous.update(component)
+        # MIDI tracks do not define a global ordering at a shared tick. Across
+        # different tracks on the same channel, an on can precede the other off.
+        starts={};ends={}
+        for start_tick,end_tick,i in entries:
+            starts.setdefault(start_tick,[]).append(i);ends.setdefault(end_tick,[]).append(i)
+        for tick in starts.keys() & ends.keys():
+            for i in starts[tick]:
+                for j in ends[tick]:
+                    if candidates[i][2]!=candidates[j][2]:ambiguous.update((i,j))
     for i,(e,item,key,start_tick,end_tick,_) in enumerate(candidates):
         if i in ambiguous:
-            item['midi_status']='abstained';item['midi_abstention_reason']='overlapping same-pitch notes on the same MIDI channel';continue
+            item['midi_status']='abstained';item['midi_abstention_reason']='overlapping or cross-track touching same-pitch notes on the same MIDI channel';continue
         velocity=e.velocity if e.velocity not in (None,0) else 100
         tracks[key].notes.append(pretty_midi.Note(velocity=velocity,pitch=e.pitch,start=midi.tick_to_time(start_tick),end=midi.tick_to_time(end_tick)))
     midi.instruments.extend(tracks.values())

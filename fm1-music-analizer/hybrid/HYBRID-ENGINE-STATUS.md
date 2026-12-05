@@ -137,3 +137,7 @@ PASS: comparator reconstructs raw track rows, validates frame/rate and checks ad
 ### 2026-12-05 UTC — expanded Phase 14 comparator
 
 PASS: compare against independently validated physical WAV hash/frame count/rate/channels; the one-frame forged-report case rejects. Previous exact Neon trace still passes 123/123. Dot source synchronized through `80ba6f8`; remaining current tasks include cross-file integrity, external realization manifests, atomic proposal review and numerical ONNX diagnostics.
+
+### 2026-12-05 UTC — expanded Phase 14 export integrity
+
+PASS: schema, all CSV columns, report/abstention counts and MIDI messages/PrettyMIDI reimport are checked before scoring; wrong roles, engines, instruments, missing notes, malformed MIDI and duplicate identities reject. Cross-track touching same-channel notes abstain when ordering is ambiguous. 92 lightweight tests PASS. Archived Neon re-export verifies BP 144 MIDI/0 abstentions and Dettato 115 MIDI/8 tonal abstentions; originals unchanged. Previous-generation archives require a labeled re-export/rerun. Next: frozen external realization manifest and atomic proposal review.
