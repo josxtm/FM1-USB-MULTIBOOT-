@@ -16,3 +16,12 @@ class CompareEnginesTests(unittest.TestCase):
   r=compare_rows([self.note(36,.1,.2,'percussion')],[self.note(36,.1,.2)],'a','b')
   self.assertFalse(r['pairs']);self.assertEqual(len(r['left_only']),1)
   with self.assertRaises(ValueError):compare_rows([],[],'a','b',float('nan'))
+ def test_rejects_unexpected_archive_member(self):
+  import tempfile,wave,zipfile
+  from compare_engines import compare_archives
+  with tempfile.TemporaryDirectory() as d:
+   p=Path(d);wav=p/'a.wav';bad=p/'bad.zip'
+   with wave.open(str(wav),'wb') as w:w.setparams((1,2,16000,0,'NONE','not compressed'));w.writeframes(bytes(320))
+   with zipfile.ZipFile(bad,'w') as z:z.writestr('../outside','x')
+   with self.assertRaisesRegex(ValueError,'estructura ZIP'):compare_archives(wav,bad,bad,p/'out.json')
+   self.assertFalse((p/'out.json').exists())
