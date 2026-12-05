@@ -147,3 +147,5 @@ PASS: schema, all CSV columns, report/abstention counts and MIDI messages/Pretty
 2026-12-05 UTC — PROPOSAL-ATOMIC: se registran operaciones relacionadas replace/remove como una unidad de revisión; se abstiene ante conflictos, solapamientos, duplicados y restauración redundante. No se altera ni promociona el baseline. BLOCKED: criterios acústicos aprobados para RESTORE-RAW-END y RECOVER-RAW-IDENTITY y reserva independiente.
 
 2026-12-05 UTC — ONNX-NUMERIC-DIAGNOSTIC: auditoría opt-in registra SHA de WAV, PCM, modelo y tensores, tamaño de lote, proveedor, versiones, silencio exacto y NaN/Inf. Requiere WAV nativo a 22.050 Hz y guarda solo estadísticas/hashes; no crea ni modifica eventos. La salida ONNX y los ataques inferidos se inspeccionan por separado. Sin selección de lote ni alteración de la ruta estable.
+
+2026-12-05 UTC — IDENTITY-AUDIT: compara identificadores estables y asignaciones uno a uno, informa identidades conservadas, recuperadas, perdidas, reasignadas, emisiones sin pareja y cambios temporales; es diagnóstico posterior a la inferencia, no una política correctora.
