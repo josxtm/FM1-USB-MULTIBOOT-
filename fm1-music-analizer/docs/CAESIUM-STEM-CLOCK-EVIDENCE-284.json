@@ -1,0 +1,813 @@
+{
+  "controller_sha256": "360a1fc8e4f864098d15006901f1c611eb568b635db2acc2dcb1f49e443ebf33",
+  "decoded": [
+    {
+      "aac_sha256": "075bb20019df340b48c19522c84465768581c2cf191a94067b067bdc1ec45368",
+      "channels": 2,
+      "file": "6.Caesium_Master.m4a",
+      "frames": 10951616,
+      "git_blob_sha1": "1f772bff190eff5eca618100d817aa7792d8dfcc",
+      "pcm_sha256": "9d510229dcbb016a009ee3402fbdb243b4c0df2765ab10d2e041d01ea4cb81f7",
+      "sample_rate": 48000
+    },
+    {
+      "aac_sha256": "976cda541240e07b299d68977b0fa709ed6157a0af1587b99e82076fbc4cb754",
+      "channels": 2,
+      "file": "6.Caesium_Stem_ALT HATS.m4a",
+      "frames": 11342784,
+      "git_blob_sha1": "ccbc3dbf31f9b8ab7b0d753861fff7039eb9158c",
+      "pcm_sha256": "240e91e2fb956ab792f5c785044c98f6d8bb33bffbbd65043824e9aaa6ab918d",
+      "sample_rate": 48000
+    },
+    {
+      "aac_sha256": "7ac5b22a6aac367e3b3e9e0a37e425a2c6ae9921795e28f59dc5b6bf907f7962",
+      "channels": 2,
+      "file": "6.Caesium_Stem_BGVOX ALT.m4a",
+      "frames": 11342784,
+      "git_blob_sha1": "c32c62d02af3b0b1554dd4b151a65ddfe6e6d5e6",
+      "pcm_sha256": "db04131a0302bd2850459ed6267e4ccf502d798d26731a8fdc9de725d3f66a48",
+      "sample_rate": 48000
+    },
+    {
+      "aac_sha256": "b83a0cfb285b68a8acc6653ab8ec47c62b370763888062d5f4ea696602a7820c",
+      "channels": 2,
+      "file": "6.Caesium_Stem_BGVOX ECHO.m4a",
+      "frames": 11342784,
+      "git_blob_sha1": "f0a389591a77d3a74902e88d84b96924caebda38",
+      "pcm_sha256": "f8c91220fd4ee2e54d63abb71a33f11e31a8228feff15d568be3c711e6431a41",
+      "sample_rate": 48000
+    },
+    {
+      "aac_sha256": "cf397c19add9e1d3499667b8dc9f5b518bb58874a5321066d87b732a089c01e1",
+      "channels": 2,
+      "file": "6.Caesium_Stem_BGVOX HARMONY.m4a",
+      "frames": 11342784,
+      "git_blob_sha1": "c9af970501f41a433e8df43c62a7a428cf158c3c",
+      "pcm_sha256": "0b606edeb7bffcd5d17adea2a80c7e795b0a0dffe0fe4ce620c7870bab6a47a5",
+      "sample_rate": 48000
+    },
+    {
+      "aac_sha256": "9371942908ba42266a153ed9fc597262c63da08350ded01ecaae051ce492de69",
+      "channels": 2,
+      "file": "6.Caesium_Stem_BGVOX HIGH.m4a",
+      "frames": 11342784,
+      "git_blob_sha1": "55635cb446a14c424b9507a534fbfcd2666a1252",
+      "pcm_sha256": "c905669dd37b8d4567ce4ce55dd634ddfa7ddf6f2eb78a2a78c15664d49f20cb",
+      "sample_rate": 48000
+    },
+    {
+      "aac_sha256": "412b8261223c0ed33a5a6dc12a88a2f6f1e59ea8197942c217c11921891e7ae9",
+      "channels": 2,
+      "file": "6.Caesium_Stem_BGVOX MAIN.m4a",
+      "frames": 11342784,
+      "git_blob_sha1": "a2209be5febed4e36103ee93f07d5abfe2400683",
+      "pcm_sha256": "3fd644f8626eb08ad135505b1215b1853c20b0a7c8491ad73cdf3b888a73b640",
+      "sample_rate": 48000
+    },
+    {
+      "aac_sha256": "091583636d34c334e69812d456a10e23ba2903a21d02e11b410add80d5c9dd6a",
+      "channels": 2,
+      "file": "6.Caesium_Stem_BREAK.m4a",
+      "frames": 11342784,
+      "git_blob_sha1": "dadb8485adc387fdd63a8a6f4fce38c241567b1b",
+      "pcm_sha256": "c38fe14229ea5028947706700aed708cda403194ae524082d30ae10d8d308307",
+      "sample_rate": 48000
+    },
+    {
+      "aac_sha256": "5d3379efb6dfa40859292b11074d1158471ee78faeafdaca4b38e67a48cf6888",
+      "channels": 2,
+      "file": "6.Caesium_Stem_BUILD.m4a",
+      "frames": 11342784,
+      "git_blob_sha1": "37e9216c5d3a88159f522fca8d75f6c9aa9046f5",
+      "pcm_sha256": "c5ad2c74140701716eda99d308916cb2ad314965d3d926c520daed93f8128b41",
+      "sample_rate": 48000
+    },
+    {
+      "aac_sha256": "508b2ab5e25a52506fd8142474bf367cc59dd77ceff849508d8b99a84d9c70b3",
+      "channels": 2,
+      "file": "6.Caesium_Stem_FILL SCRATCH.m4a",
+      "frames": 11342784,
+      "git_blob_sha1": "e15c11d873b6c3f8ae2a0ee6fcfa3a9ef761c83a",
+      "pcm_sha256": "d29b4f271d0193afb5edf412f9bfb80d184f9904957583fa2aa8a8f730676eab",
+      "sample_rate": 48000
+    },
+    {
+      "aac_sha256": "8849f139c1b672735bc91cf006b31e13f3ed90009847a79eb82dc5e07cb2e23d",
+      "channels": 2,
+      "file": "6.Caesium_Stem_GARAGE BEAT.m4a",
+      "frames": 11342784,
+      "git_blob_sha1": "1f56c662192e773b35a6ff067036e74afc9d518a",
+      "pcm_sha256": "105b94cf4d64426b9f22dd4d5aa386fa84ac3a7b75d0afe851e6c687cc4fdcb2",
+      "sample_rate": 48000
+    },
+    {
+      "aac_sha256": "8362bc1d85d9c88a2ed70600d5e9f3770800b50a65d0c165095e2c06d51ee456",
+      "channels": 2,
+      "file": "6.Caesium_Stem_HATS.m4a",
+      "frames": 11342784,
+      "git_blob_sha1": "29c624154607ce31de892d929642a909585663e0",
+      "pcm_sha256": "480cb36a694a240503aaafc38a63be64049e81472080b8cebd0510558230dd58",
+      "sample_rate": 48000
+    },
+    {
+      "aac_sha256": "9c8453da5e4a6af20b5f438558cbe439a86f9ea6355e076010878bf0590a0903",
+      "channels": 2,
+      "file": "6.Caesium_Stem_KICK.m4a",
+      "frames": 11342784,
+      "git_blob_sha1": "70dde77e2a15a2d481b04618b04b745556d0262f",
+      "pcm_sha256": "3fd211db7594352c338e70ae1457b7f4435be4c111d2f0c9e95bfa8b6df68859",
+      "sample_rate": 48000
+    },
+    {
+      "aac_sha256": "2216450f2e065746b19dc06f62971aa32c2a13f219ccc012efc82059b44517f3",
+      "channels": 2,
+      "file": "6.Caesium_Stem_MICROCOSM_EFFECT.m4a",
+      "frames": 11342784,
+      "git_blob_sha1": "0d90673ca2b6344c05ec934ab590d5d7f6c9d56b",
+      "pcm_sha256": "d59746c74c7df10b4476c94afac1703cfe978096aaa1c72fff0689c07f98b722",
+      "sample_rate": 48000
+    },
+    {
+      "aac_sha256": "aecc2994ddb51084557d4a19a2a14ac9619c2dd15afa4775ac1c125596bb44eb",
+      "channels": 2,
+      "file": "6.Caesium_Stem_MINILOGUE_SYNTH.m4a",
+      "frames": 11342784,
+      "git_blob_sha1": "818605c073543b76cd07a380c0d91d44be3794ae",
+      "pcm_sha256": "b8f56554ad1a428e1eb779bcbdb91c589d33781cbbb5b47bfce6bd14b6fac830",
+      "sample_rate": 48000
+    },
+    {
+      "aac_sha256": "1dd6da377a4f32243292689699f5bc083c8e1662fcd9f8657db39a30d6a8d13b",
+      "channels": 2,
+      "file": "6.Caesium_Stem_SCRATCH HATS.m4a",
+      "frames": 11342784,
+      "git_blob_sha1": "ccd0df99403cbaee3191a59891d31a3d9ad4a9c9",
+      "pcm_sha256": "366822be05e579b5deb6617cd534f4beebdceb3ed796d4edc3a7c80bd6e582e6",
+      "sample_rate": 48000
+    },
+    {
+      "aac_sha256": "5b4e88e62b1451fe2d30038c10cbb0ca0b6691762244d45790e03ee6baed368d",
+      "channels": 2,
+      "file": "6.Caesium_Stem_VOX LEAD.m4a",
+      "frames": 11342784,
+      "git_blob_sha1": "9ad7465d2cbc39b9051787feed9fc2495c3d1d5c",
+      "pcm_sha256": "28db256b1f2b90c0c4145933c72144e432fc6ba0b168b04dfa60c690ebaa26d0",
+      "sample_rate": 48000
+    }
+  ],
+  "id": "CAESIUM-STEM-CLOCK-284",
+  "operational_50_ms_activity": {
+    "both": 193,
+    "kick_only": 203,
+    "neither_above_threshold": 738,
+    "synth_only": 3266
+  },
+  "protocol_sha256": "f100ec57cc03fb9c95227ba923dc550f2469884c33f6f9c5ae494d7091944943",
+  "status": "BLOCKED_FOR_TRAINING",
+  "timing": {
+    "kick": {
+      "admitted": false,
+      "eligible": 0,
+      "eligible_lag_ms": [],
+      "windows": [
+        [
+          10,
+          0.000396,
+          0.796152,
+          462.5,
+          false
+        ],
+        [
+          20,
+          -4.4e-05,
+          0.791403,
+          462.5,
+          false
+        ],
+        [
+          30,
+          0.003369,
+          0.200189,
+          1154.875,
+          false
+        ],
+        [
+          40,
+          0.001666,
+          0.019632,
+          726.375,
+          false
+        ],
+        [
+          50,
+          0.0,
+          0.0,
+          -2000.0,
+          false
+        ],
+        [
+          60,
+          0.0,
+          0.0,
+          -2000.0,
+          false
+        ],
+        [
+          70,
+          0.0,
+          0.0,
+          -2000.0,
+          false
+        ],
+        [
+          80,
+          0.0,
+          0.0,
+          -2000.0,
+          false
+        ],
+        [
+          90,
+          0.0,
+          0.0,
+          -2000.0,
+          false
+        ],
+        [
+          100,
+          0.0,
+          0.0,
+          -2000.0,
+          false
+        ],
+        [
+          110,
+          0.0,
+          0.0,
+          -2000.0,
+          false
+        ],
+        [
+          120,
+          0.0,
+          0.0,
+          -2000.0,
+          false
+        ],
+        [
+          130,
+          0.0,
+          0.0,
+          -2000.0,
+          false
+        ],
+        [
+          140,
+          0.0,
+          0.0,
+          -2000.0,
+          false
+        ],
+        [
+          150,
+          0.0,
+          0.0,
+          -2000.0,
+          false
+        ],
+        [
+          160,
+          0.0,
+          0.0,
+          -2000.0,
+          false
+        ],
+        [
+          170,
+          -0.039915,
+          0.463459,
+          462.5,
+          false
+        ],
+        [
+          180,
+          -0.035466,
+          0.459194,
+          -1383.5,
+          false
+        ],
+        [
+          190,
+          -0.041251,
+          0.284351,
+          462.625,
+          false
+        ],
+        [
+          200,
+          0.016338,
+          0.064316,
+          456.875,
+          false
+        ],
+        [
+          210,
+          -0.005774,
+          0.014582,
+          1861.375,
+          false
+        ],
+        [
+          220,
+          0.003292,
+          0.018939,
+          961.25,
+          false
+        ]
+      ]
+    },
+    "negative_plus250ms": {
+      "admitted": false,
+      "eligible": 0,
+      "eligible_lag_ms": [],
+      "windows": [
+        [
+          10,
+          0.039087,
+          0.73412,
+          712.25,
+          false
+        ],
+        [
+          20,
+          0.042202,
+          0.757707,
+          -1133.625,
+          false
+        ],
+        [
+          30,
+          0.022485,
+          0.213523,
+          -441.5,
+          false
+        ],
+        [
+          40,
+          -0.008278,
+          0.162261,
+          722.625,
+          false
+        ],
+        [
+          50,
+          -0.017423,
+          0.247841,
+          731.5,
+          false
+        ],
+        [
+          60,
+          0.016723,
+          0.335061,
+          -1115.0,
+          false
+        ],
+        [
+          70,
+          -0.006368,
+          0.27759,
+          707.25,
+          false
+        ],
+        [
+          80,
+          0.02337,
+          0.412235,
+          -1130.5,
+          false
+        ],
+        [
+          90,
+          -0.048895,
+          0.171954,
+          -1130.375,
+          false
+        ],
+        [
+          100,
+          -0.046661,
+          0.454423,
+          715.0,
+          false
+        ],
+        [
+          110,
+          -0.056459,
+          0.454944,
+          715.125,
+          false
+        ],
+        [
+          120,
+          -0.009372,
+          0.595077,
+          715.125,
+          false
+        ],
+        [
+          130,
+          -0.036004,
+          0.518017,
+          715.0,
+          false
+        ],
+        [
+          140,
+          0.016105,
+          0.273753,
+          716.125,
+          false
+        ],
+        [
+          150,
+          -0.005856,
+          0.23127,
+          -1130.375,
+          false
+        ],
+        [
+          160,
+          0.009559,
+          0.468117,
+          715.375,
+          false
+        ],
+        [
+          170,
+          0.00872,
+          0.354984,
+          715.0,
+          false
+        ],
+        [
+          180,
+          0.011312,
+          0.304125,
+          711.625,
+          false
+        ],
+        [
+          190,
+          0.009484,
+          0.310321,
+          -1130.5,
+          false
+        ],
+        [
+          200,
+          -0.008305,
+          0.188123,
+          -1145.625,
+          false
+        ],
+        [
+          210,
+          0.019176,
+          0.381271,
+          -1130.5,
+          false
+        ],
+        [
+          220,
+          0.000617,
+          0.175205,
+          -1130.0,
+          false
+        ]
+      ]
+    },
+    "sum": {
+      "admitted": false,
+      "eligible": 0,
+      "eligible_lag_ms": [],
+      "windows": [
+        [
+          10,
+          -0.029875,
+          0.73412,
+          462.25,
+          false
+        ],
+        [
+          20,
+          0.000417,
+          0.757707,
+          -1383.625,
+          false
+        ],
+        [
+          30,
+          0.004431,
+          0.213523,
+          -691.5,
+          false
+        ],
+        [
+          40,
+          -0.049568,
+          0.162261,
+          472.625,
+          false
+        ],
+        [
+          50,
+          -0.004665,
+          0.247841,
+          481.5,
+          false
+        ],
+        [
+          60,
+          0.00457,
+          0.335061,
+          -1365.0,
+          false
+        ],
+        [
+          70,
+          0.027251,
+          0.27759,
+          457.25,
+          false
+        ],
+        [
+          80,
+          0.020004,
+          0.412235,
+          -1380.5,
+          false
+        ],
+        [
+          90,
+          -0.01906,
+          0.171954,
+          -1380.375,
+          false
+        ],
+        [
+          100,
+          0.04995,
+          0.454423,
+          465.0,
+          false
+        ],
+        [
+          110,
+          -0.031434,
+          0.454944,
+          465.125,
+          false
+        ],
+        [
+          120,
+          -0.052939,
+          0.595077,
+          465.125,
+          false
+        ],
+        [
+          130,
+          0.009036,
+          0.518017,
+          465.0,
+          false
+        ],
+        [
+          140,
+          0.003176,
+          0.273753,
+          466.125,
+          false
+        ],
+        [
+          150,
+          -0.037932,
+          0.23127,
+          -1380.375,
+          false
+        ],
+        [
+          160,
+          -0.014582,
+          0.468117,
+          465.375,
+          false
+        ],
+        [
+          170,
+          -0.022908,
+          0.354984,
+          465.0,
+          false
+        ],
+        [
+          180,
+          0.018159,
+          0.304125,
+          461.625,
+          false
+        ],
+        [
+          190,
+          -0.009404,
+          0.310321,
+          -1380.5,
+          false
+        ],
+        [
+          200,
+          0.008557,
+          0.188123,
+          -1395.625,
+          false
+        ],
+        [
+          210,
+          0.002312,
+          0.381271,
+          -1380.5,
+          false
+        ],
+        [
+          220,
+          0.000313,
+          0.175205,
+          -1380.0,
+          false
+        ]
+      ]
+    },
+    "synth": {
+      "admitted": false,
+      "eligible": 0,
+      "eligible_lag_ms": [],
+      "windows": [
+        [
+          10,
+          0.0,
+          0.0,
+          -2000.0,
+          false
+        ],
+        [
+          20,
+          0.0,
+          0.0,
+          -2000.0,
+          false
+        ],
+        [
+          30,
+          0.0,
+          0.0,
+          -2000.0,
+          false
+        ],
+        [
+          40,
+          -0.08149,
+          0.240122,
+          -1380.375,
+          false
+        ],
+        [
+          50,
+          -0.004666,
+          0.247842,
+          481.5,
+          false
+        ],
+        [
+          60,
+          0.00457,
+          0.335061,
+          -1365.0,
+          false
+        ],
+        [
+          70,
+          0.016756,
+          0.286389,
+          457.25,
+          false
+        ],
+        [
+          80,
+          0.019842,
+          0.432301,
+          -1380.5,
+          false
+        ],
+        [
+          90,
+          0.003186,
+          0.204073,
+          -1380.375,
+          false
+        ],
+        [
+          100,
+          0.059471,
+          0.253615,
+          464.875,
+          false
+        ],
+        [
+          110,
+          -0.036475,
+          0.306579,
+          -1395.875,
+          false
+        ],
+        [
+          120,
+          -0.054606,
+          0.322912,
+          464.875,
+          false
+        ],
+        [
+          130,
+          0.007794,
+          0.417238,
+          465.0,
+          false
+        ],
+        [
+          140,
+          -0.009936,
+          0.292362,
+          466.125,
+          false
+        ],
+        [
+          150,
+          -0.040784,
+          0.238401,
+          466.25,
+          false
+        ],
+        [
+          160,
+          -0.020495,
+          0.45816,
+          465.375,
+          false
+        ],
+        [
+          170,
+          -0.011767,
+          0.21545,
+          465.0,
+          false
+        ],
+        [
+          180,
+          0.009156,
+          0.211077,
+          449.625,
+          false
+        ],
+        [
+          190,
+          -0.012256,
+          0.294648,
+          -1380.5,
+          false
+        ],
+        [
+          200,
+          -0.010437,
+          0.317396,
+          -1395.625,
+          false
+        ],
+        [
+          210,
+          0.009398,
+          0.456443,
+          -1380.5,
+          false
+        ],
+        [
+          220,
+          0.005813,
+          0.208945,
+          -1380.0,
+          false
+        ]
+      ]
+    }
+  }
+}
