@@ -858,3 +858,8 @@ Con H0 solo, Basic Pitch acierta 116 completas; añadiendo H1 o H2, cero, inclus
 ## 117. IMMELMANN-SHORT-DETTATO-STAGES-197 / BP-SILENCE-BATCH-CAUSE-200
 
 [Informe y manifiesto](IMMELMANN-CROSSENGINE-197-200.md). Dettato detecta el objetivo aislado con una segunda altura no corroborada, pero ambos motores omiten el objetivo en mezcla; RAW de Dettato ya vacío. Paridad de observador/stock 4/4. En Basic Pitch, 28 variantes de colocación no rescatan; además, lote 1/2/3 cambia la matriz cruda con ventanas cero idénticas. Registrar forma del lote para reproducibilidad, no elegir variantes por rendimiento. Sin corrector ni unión.
+
+
+## 118. Auditoría 021: índice 112–202 y ediciones atómicas
+
+[Índice de sincronización](PHASE14-SCIENCE-TRANSFER-INDEX.md): A implementable como QA/infraestructura; B diagnóstico; C experimental; D rechazado; E límite físico. [201–202](TWO-SIDED-TRACK-WITNESS-201-202.md): pistas independientes ayudan contra retornos pero fallan en 56 negativos y pierden 40 aciertos del proponente anterior a cambio de otros 40, sin reserva real. No activar 201. 11 vectores 202 disponibles para revisar de forma atómica sin alterar stock; no son una regla musical ni una auditoría de su implementación. `confidence:null` / `BLOCKED_FOR_SELECTION`.
