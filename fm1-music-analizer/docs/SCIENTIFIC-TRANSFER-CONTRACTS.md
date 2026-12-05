@@ -566,3 +566,7 @@ QA reproducible: partir del mismo patrón y comparar submezclas nativas sin camb
 ### Cortes 210–211 · atribución y testigo externo
 
 [Detalles](CHIRP-AND-CODEX-QA-210-211.md). Una portadora que sobrevive a un ajuste por chirp no prueba una voz separada, FAIL 210. Para una eventual previsualización, ligar evidencia con revisión, objetivos y operaciones completas, incluidos valores anteriores y nuevos. Abstenerse si el verificador falta o solo verifica una etiqueta. 211 PASS QA del paquete técnico, no certificación musical, de plataforma o de integración privada.
+
+### Corte 212 · atribución por movimiento común
+
+[Parámetros, abstención y métricas](CROSS-PARTIAL-DOPPLER-212.md). No usar equivalencia de trayectorias de frecuencia de dos bandas para autorizar una edición RAW. Las bandas disjuntas pueden compartir exactamente una modulación entre dos fuentes; no constituyen testigos de origen independientes. 206 conserva dos SHA de controlador, diferenciados por un único LF y anotados en el [contrato](BP-ONNX-SILENCE-THREADS-206.md). `confidence:null/BLOCKED_FOR_SELECTION`.
