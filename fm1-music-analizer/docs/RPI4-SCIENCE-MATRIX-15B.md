@@ -55,3 +55,17 @@ Los observadores 260 son de laboratorio: 30–33 s por brazo (dos pases del lote
 ### 263 · ARM64 genérico verificado en CI, Raspberry Pi 4 pendiente
 
 [Informe de auditoría](CODEX-ARM64-NATIVE-QA-263.md). Ubuntu ARM64 nativo en `87c1f58`: 110 pruebas superadas y una omitida, seis señales sintéticas con ONNX Runtime 1.32.0. Instalación con red y `--no-deps`; falta TensorFlow declarado por Basic Pitch. En el head posterior `79a00cd`, 8/8 unitarias del servidor y una generación/validación del ZIP reproducidas por Dot en x86-64/ORT 1.20.1. No hay conclusión de paridad entre proveedores/versiones ni de instalación offline, Dettato ARM64 o Pi 4 física. El artefacto 15944079837 es diagnóstico, no instalador v0.2.0.
+
+
+### 262 · Contraste por tramos de Dettato
+
+[CONTEXT-DELTA-262](CONTEXT-DELTA-262.md), **A: diagnóstico causal de laboratorio**. El primer tramo convolucional 0–4 ya cambia el resultado en ambos sentidos. También lo hacen por separado las dos atenciones finales; la GRU final sola no cambia los objetivos. Los trasplantes alteran picos fuera de los objetivos y requieren un donante aislado. No incorporar ni suprimir capas. Próxima prueba: localizar la pérdida dentro de 0–4 o ensayar un testigo conservador a partir solo del PCM original, con fuentes confundibles y reserva nueva.
+
+Ensayo 262: ≈215 s y 2.254 MiB RSS x86-64 con caché de estados de laboratorio; no perfil operativo ni Pi física.
+
+
+### 263 · Verificación técnica ARM64 de Codex
+
+[Informe 263](CODEX-ARM64-NATIVE-QA-263.md): CI nativa Ubuntu ARM64 en `87c1f58`, 110 pruebas superadas y una omitida, Basic Pitch ONNX de verdad. Aparte, 8/8 pruebas del servidor y una exportación verificada con el head `79a00cd` en x86-64. No es instalador v0.2.0, marcha física en Pi 4 ni equivalencia entre versiones de ORT.
+
+**Después:** [candidata v0.2.0 experimental](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47549846158/artifacts/15944962147) publicada. Dot reconstruyó el ZIP interior exacto desde `6a3d9f9` y verificó 126 entradas del manifiesto. No incluye modelos ni wheelhouse; no instalada en Pi 4. El head `26e7fb7` tiene la CI ligera en verde y absorbe 260–261.
