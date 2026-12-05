@@ -13,12 +13,18 @@ def compare_rows(left,right,left_id,right_id,onset_tolerance=.05):
  if not math.isfinite(onset_tolerance) or not 0<onset_tolerance<=.5:raise ValueError('tolerancia inválida')
  if len(left)>10000 or len(right)>10000:raise ValueError('demasiados eventos para esta comparación')
  def event_id(run,index):return f'{run}:{index}'
- edges=[];octaves=[];counts_l=[0]*len(left);counts_r=[0]*len(right)
+ edges=[];octaves=[];overlaps=[];counts_l=[0]*len(left);counts_r=[0]*len(right)
  # La indexación por altura evita materializar una matriz densa para canciones largas.
  pitches={}
  for j,e in enumerate(right):pitches.setdefault(e['pitch'],[]).append((e['onset'],j,e))
  for values in pitches.values():values.sort(key=lambda item:(item[0],item[1]))
  for i,a in enumerate(left):
+  same_pitch=pitches.get(a['pitch'],[])
+  stop=bisect.bisect_left(same_pitch,a['end'],key=lambda item:item[0])
+  for _,j,b in same_pitch[:stop]:
+   if b['end']<=a['onset'] or (a.get('role')=='percussion') != (b.get('role')=='percussion'):continue
+   overlaps.append({'left_id':event_id(left_id,i),'right_id':event_id(right_id,j),'seconds':min(a['end'],b['end'])-max(a['onset'],b['onset'])})
+   if len(overlaps)>1000000:raise ValueError('demasiados solapamientos')
   for pitch in (a['pitch']-12,a['pitch'],a['pitch']+12):
    values=pitches.get(pitch,[])
    start=bisect.bisect_left(values,a['onset']-onset_tolerance,key=lambda item:item[0]);stop=bisect.bisect_right(values,a['onset']+onset_tolerance,key=lambda item:item[0])
@@ -30,13 +36,22 @@ def compare_rows(left,right,left_id,right_id,onset_tolerance=.05):
     if len(edges)+len(octaves)>1000000:raise ValueError('demasiadas relaciones ambiguas')
  matrix=csr_matrix((np.ones(len(edges),dtype=np.int8),([i for i,j in edges],[j for i,j in edges])),shape=(len(left),len(right)))
  matching=maximum_bipartite_matching(matrix,perm_type='column') if left and right else []
+ cardinality=sum(1 for j in matching if j>=0);ambiguous_budget=128
  pairs=[];used=set()
  for i,j in enumerate(matching):
   if j<0:continue
   j=int(j);used.add(j);a=left[i];b=right[j]
-  pairs.append({'left_id':event_id(left_id,i),'right_id':event_id(right_id,j),'pitch':a['pitch'],'onset_delta_seconds':b['onset']-a['onset'],'end_delta_seconds':b['end']-a['end'],'duration_delta_seconds':(b['end']-b['onset'])-(a['end']-a['onset']),'ambiguous':counts_l[i]>1 or counts_r[j]>1})
+  local_ambiguous=counts_l[i]>1 or counts_r[j]>1
+  if not local_ambiguous:forced=True
+  elif ambiguous_budget:
+   reduced=matrix.copy();reduced[i,j]=0;reduced.eliminate_zeros()
+   forced=sum(1 for k in maximum_bipartite_matching(reduced,perm_type='column') if k>=0)<cardinality
+   ambiguous_budget-=1
+  else:forced=None
+  end_tolerance=max(.05,.2*max(a['end']-a['onset'],b['end']-b['onset']))
+  pairs.append({'left_id':event_id(left_id,i),'right_id':event_id(right_id,j),'pitch':a['pitch'],'onset_delta_seconds':b['onset']-a['onset'],'end_delta_seconds':b['end']-a['end'],'duration_delta_seconds':(b['end']-b['onset'])-(a['end']-a['onset']),'end_alignment_tolerance_seconds':end_tolerance,'end_aligned':abs(b['end']-a['end'])<=end_tolerance,'ambiguous':local_ambiguous,'forced_in_all_maximum_matchings':forced})
  paired={int(p['left_id'].rsplit(':',1)[1]) for p in pairs}
- return {'schema':'FM1-ENGINE-COMPARISON/1','classification':'diagnóstico; coincidencia no confirma corrección; ambigüedad local no prueba identidad única','onset_tolerance_seconds':onset_tolerance,'confidence':None,'automatic_selection':'BLOCKED_FOR_SELECTION','left_events':{event_id(left_id,i):e for i,e in enumerate(left)},'right_events':{event_id(right_id,j):e for j,e in enumerate(right)},'pairs':pairs,'candidate_edges':[{'left_id':event_id(left_id,i),'right_id':event_id(right_id,j)} for i,j in edges],'left_only':[event_id(left_id,i) for i in range(len(left)) if i not in paired],'right_only':[event_id(right_id,j) for j in range(len(right)) if j not in used],'octave_candidates':octaves}
+ return {'schema':'FM1-ENGINE-COMPARISON/1','classification':'diagnóstico; coincidencia no confirma corrección; final alineado no es métrica de referencia','onset_tolerance_seconds':onset_tolerance,'confidence':None,'automatic_selection':'BLOCKED_FOR_SELECTION','left_events':{event_id(left_id,i):e for i,e in enumerate(left)},'right_events':{event_id(right_id,j):e for j,e in enumerate(right)},'pairs':pairs,'candidate_edges':[{'left_id':event_id(left_id,i),'right_id':event_id(right_id,j)} for i,j in edges],'overlaps':overlaps,'left_only':[event_id(left_id,i) for i in range(len(left)) if i not in paired],'right_only':[event_id(right_id,j) for j in range(len(right)) if j not in used],'octave_candidates':octaves}
 
 
 def compare_archives(wav,left,right,output):

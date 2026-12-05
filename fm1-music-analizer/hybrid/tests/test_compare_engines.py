@@ -10,7 +10,14 @@ class CompareEnginesTests(unittest.TestCase):
   before=[dict(e) for e in a+b];r=compare_rows(a,b,'a','b')
   self.assertEqual(len(r['pairs']),2);self.assertEqual(len(r['left_only']),1);self.assertEqual(len(r['right_only']),1)
   self.assertTrue(all(x['ambiguous'] for x in r['pairs']));self.assertEqual(r['octave_candidates'][0]['semitones'],12)
+  self.assertTrue(all(x['forced_in_all_maximum_matchings'] is False for x in r['pairs']))
+  self.assertTrue(r['overlaps']);self.assertTrue(all('end_aligned' in x for x in r['pairs']))
   self.assertIsNone(r['confidence']);self.assertEqual(r['automatic_selection'],'BLOCKED_FOR_SELECTION');self.assertEqual(a+b,before)
+ def test_local_ambiguity_can_still_force_global_matching(self):
+  a=[self.note(48,.05,.4),self.note(48,.15,.4)];b=[self.note(48,0.,.4),self.note(48,.1,.4)]
+  r=compare_rows(a,b,'a','b',.06)
+  self.assertEqual(len(r['pairs']),2)
+  self.assertTrue(all(x['forced_in_all_maximum_matchings'] for x in r['pairs']))
  def test_silence_percussion_and_invalid_tolerance(self):
   self.assertEqual(compare_rows([],[],'a','b')['pairs'],[])
   r=compare_rows([self.note(36,.1,.2,'percussion')],[self.note(36,.1,.2)],'a','b')
