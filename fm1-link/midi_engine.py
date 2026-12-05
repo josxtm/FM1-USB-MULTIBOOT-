@@ -108,6 +108,7 @@ class Clock:
         self.origin = None
         self.index = 0
         self.skipped = 0
+        self.last_due_ns = None
 
     @staticmethod
     def _period(bpm):
@@ -133,9 +134,11 @@ class Clock:
         self.origin = now_ns
         self.index = 0
         self.skipped = 0
+        self.last_due_ns = None
 
     def stop(self):
         self.origin = None
+        self.last_due_ns = None
 
     def deadline(self):
         if self.origin is None:
@@ -150,6 +153,7 @@ class Clock:
         last = max(self.index, ((now_ns-self.origin)*self._den)//self._num)
         if self.origin + self._offset(last+1) <= now_ns:
             last += 1
+        self.last_due_ns = self.origin + self._offset(last)
         self.skipped += last-self.index
         self.index = last+1
         return (0xF8,)
@@ -162,6 +166,7 @@ class Clock:
             self.origin = next_ns
             self.index = 0
         self._set_period(period)
+        self.last_due_ns = None
 
 def load_profile(data):
     """Validate a JSON-compatible static profile, return a fresh engine and clock."""
