@@ -42,3 +42,11 @@ El [control 257](DUAL-BOUNDARY-ARCHIVED-257.md) falló como selector. Basic Pitc
 
 [HELDOUT-DELAY-WITNESS-258](HELDOUT-DELAY-WITNESS-258.md). **No incorporar como corrector.** Un solo operador aprendido fuera del candidato reconoce 3/3 retardos sintéticos, pero es indistinguible de 3/3 reproducciones PCM idénticas. En Settel E ubica 237 ms exactos y solo explica 2,22 % en el candidato falso de 257. Conservar como QA de ambigüedad y no rebajar la exigencia local. Cero altas/bajas; GROUPED y confianza permanecen intactos.
 Medición de los 17 brazos x86: 0,70 s y 94,1 MiB RSS, sin modelos adicionales. No es rendimiento físico ARM64.
+
+
+## Fase 16 · Recuperación neuronal y precisión avanzada
+
+[Índice de fase 16](PHASE16-SCIENCE-TRANSFER-INDEX.md). Mantener `confidence:null` / `BLOCKED_FOR_SELECTION`. [261](LOCALIZED-HARMONIC-FLUX-261.md) es **QA negativo**: la puerta de flujo multirresolución no corrobora los nueve ataques del bajo y acepta modulación y ecos en controles. No integrar ni relajar su puerta. DUAL-BOUNDARY-232 queda congelado con el fallo 257 y Tectonic 259 no sustituye el PCM histórico.
+
+- **260 · A, diagnóstico causal acotado:** [DETTATO-NEURAL-BRANCHES-260](DETTATO-NEURAL-BRANCHES-260.md). Las seis cabezas se mantienen bit a bit con los observadores en 8/8 brazos; sustituir el contexto de la mezcla por el del bajo aislado devuelve 6/7 picos de ataque, cambiar solo el stem directo devuelve 0/7. No implica recuperar notas en inferencia real ni identifica una capa individual. Usar como QA y priorizar localización dentro del camino contextual, no desplegar donantes.
+Los observadores 260 son de laboratorio: 30–33 s por brazo (dos pases del lote) y 1.654 MiB RSS x86-64, sin afirmar rendimiento del dispositivo. Puerta 261 rechazada, 2 s / 316 MiB x86 del lote analizado, no trasladar a Pi como optimización.
