@@ -899,3 +899,11 @@ Rollback 217–219: mantener revisores/experimentos optativos y todas las emisio
 - **[223](TECTONIC-HISTORICAL-RECLIP-223.md), PASS técnico**: se localizó el render resuelto histórico y se reconstruyó el recorte exacto de Tectonic con los mismos WAV/PCM/referencias. El nativo sin resolver no coincide y se rechaza. Si Codex ya tiene el render resuelto, recortar `[604800,1209600)` sin alterar niveles; si no, no sustituir un render nuevo. No se distribuye WAV ni se acredita render exacto desde cero. El control de identidad funciona con el verificador de `fd27757`.
 
 Sin aplicar ediciones, `confidence:null/BLOCKED_FOR_SELECTION`. No cambia la PR, el maestro ni la política de cuarentena.
+
+## §126 · Momo64, Pi 5 y complementariedad (224–226)
+
+- **[224](MOMO-PCM-REPRODUCTION-224.md), PASS técnico**: reproducidos 10/10 PCM de [94](MOMO-DOUBLE-BASS-KICK-94.md) desde recursos oficiales, las seis parejas de vías coinciden y los dos WAV A+K conservan su hash histórico. El clip empieza en tick cero, con preentrada aplicada a cada nota; trasladar el clip al tick 96 genera 76.800 tramas menos. Manifiestos compatibles con `realization.py` (10 PASS + negativo), nuevos JSON canónicos de comandos, sin reescribir los MIDI históricos ni redistribuir material.
+- **[225](ARM64-WHEEL-ABI-PREFLIGHT-225.md), preflight técnico**: metadatos de AArch64 para los locks publicados, no instalación. CPython 3.12: 40/41 ONNX+QA y 35/35 Dettato; `pretty_midi` tiene candidato universal de Codex, validar hash. Torch/Torchaudio CPU listados. TensorFlow declarado por Basic Pitch no se resuelve en este perfil con 2.15.x fijado; separar la ruta ONNX parcial de una instalación oficial completa. Pendientes ejecución física de Pi 5, cierre de dependencias, RSS y tiempos reales. No afecta HAT, firmware, Android ni Pi Zero de LINK.
+- **[226](MOMO-ALTERNATE-DURATION-226.md), FAIL como rescate**: nuevo replay Dettato en 1-AB y 1-ABK conserva el recuento 27/2/1 de nota completa en ambos. YourMT3+ aporta 0 identidades adicionales; con A→AK del tramo corto pierde 8 notas completas y no gana ninguna. No introducir unión global ni usar programas GM como confirmación de instrumento.
+
+Rollbacks: retirar copias derivadas o no habilitar el candidato; no se aplican cambios al baseline. `confidence:null/BLOCKED_FOR_SELECTION`.
