@@ -549,3 +549,8 @@ QA reproducible: partir del mismo patrón y comparar submezclas nativas sin camb
 ### BP-SILENCE-BATCH-CAUSE-200 · QA de procedencia numérica
 
 [Vectores y límites](IMMELMANN-CROSSENGINE-197-200.md): CPU ONNX fijo, ventanas cero iguales, lote 1 repetible pero otros tamaños alteran primeras 85 filas ya antes de concatenar. Registrar backend, hilos, tamaño de lote y PCM, y separar no finitos intermedios de salida válidamente vacía. La prueba de guard de denominador es sólo de silencio exacto; sin cambio a producción.
+
+
+### ATOMIC-RELATED-EDITS-QA-202 · Revisión y preservación de identidades
+
+[Contrato y resultados](TWO-SIDED-TRACK-WITNESS-201-202.md) · [vectores](ATOMIC-RELATED-EDITS-QA-202.json) · [índice](PHASE14-SCIENCE-TRANSFER-INDEX.md). Para una previsualización, congelar revisión, identidades y valores anteriores; aplicar todas las operaciones al conjunto o ninguna, y rechazar conflictos entre propuestas con el mismo destino o solape nuevo. Exacto fin/inicio no solapa en reloj de audio; MIDI conserva su propia cuarentena. PASS de vectores, no ejecutar decisiones automáticas. 201 queda FAIL/BLOCKED.
