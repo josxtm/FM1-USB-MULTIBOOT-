@@ -1,0 +1,219 @@
+{
+  "confidence": null,
+  "development": "Frozen 133, not reserve",
+  "gate135": {
+    "P": {
+      "baseline": [
+        0,
+        0,
+        0
+      ],
+      "counts": {
+        "range": 73
+      },
+      "rss_MiB": 104.44921875,
+      "sha": "cd41bd6ba3d1f5f3b49859bed4b8c6cc54bcf5b49dd5c84fb33fa460f1054624",
+      "sidecar_counterfactual": [
+        0,
+        0,
+        0
+      ],
+      "wall_s": 0.01126426099999378
+    },
+    "T": {
+      "baseline": [
+        64,
+        0,
+        0
+      ],
+      "counts": {
+        "range": 44,
+        "stock_conflict": 1
+      },
+      "rss_MiB": 104.4375,
+      "sha": "145d8dfc196c0fd57e573594d93e2e21a32256e9c65ad9f1b437141d15ba6ce2",
+      "sidecar_counterfactual": [
+        64,
+        0,
+        0
+      ],
+      "wall_s": 0.012785226000005423
+    },
+    "W": {
+      "baseline": [
+        52,
+        12,
+        12
+      ],
+      "counts": {
+        "range": 31,
+        "stock_conflict": 71
+      },
+      "rss_MiB": 104.44921875,
+      "sha": "02dc3a66eaa1e3b52999823e479252dc791bc9fb5cae293043066e5410aee594",
+      "sidecar_counterfactual": [
+        52,
+        12,
+        12
+      ],
+      "wall_s": 0.012803140999992024
+    }
+  },
+  "gate136": {
+    "P": {
+      "candidate_touches": {},
+      "rss_MiB": 104.46875,
+      "stages": {},
+      "wall_s": 0.011257331999999565
+    },
+    "T": {
+      "candidate_touches": {},
+      "rss_MiB": 104.42578125,
+      "stages": {
+        "melodia": 1,
+        "primary": 63
+      },
+      "wall_s": 0.012620675000007964
+    },
+    "W": {
+      "candidate_touches": {
+        "primary": 34
+      },
+      "rss_MiB": 104.46875,
+      "stages": {
+        "melodia": 1,
+        "primary": 63
+      },
+      "wall_s": 0.013077625000008197
+    }
+  },
+  "hashes_sha256": {
+    "challenge136.json": "0b058d77bd367abe1a3b880c40389fba7a75e11d42ba1b6b2a93f6876572106e",
+    "challenge136.py": "3fe84adc1ec52b7aa398ad35f24875273ba0eb99c824b0391f38d904e2b97170",
+    "gate135.py": "39a0f62f667bc4b9333e648e9956e864db415a81d0e33d9d8392be35104e5fe2",
+    "gate136.py": "29cd7dd9a05d64e08a9fc7fa60b5d2dcc351e980cf9e07b165827a4a89f76cda",
+    "mask-W.json": "9a6135194adfa2503d36294c69de0cd58af2ec74c59e0754b9667d8838c6037a",
+    "mask137.py": "aef23d8063da9c841b9b00b86a09b9e11dc56d471772a3e4e25480409e3a9933",
+    "native135.json": "a40c13c7d1b8ce5bf4261c75d541a4e00832dc634bc64ee74fd46425211da43c",
+    "native136.json": "c74734bee50bb7ad8cd635fd766ba29fc674207d125707e5c8a897f4caeeff53",
+    "own-P.json": "44d5a4b0d05e6304ebc4521e282d58b3637d367cf41234030a38976abc2485c3",
+    "plan135.json": "47385c6e82ff0aef1aae76f0f0705f63d55229d7b8bc980c9e0ca18c371dfcb2",
+    "plan136.json": "027cdf6b8ea833de519fe60179b65a53644114c27158e1bb3357c07132ed6af7",
+    "plan137.json": "87463bd3466d2ddc8fbae1d451ea368570bf831df635862bde03c51a8060e34e",
+    "score137.py": "2f6a970611e8558fa042510142bf82c3ac446b7d3711890dd4ae0168aab7107e",
+    "summary137.json": "25423dd5562e8cfc413e8da1e859698fa6855d93ca4a8e2ec31121e68f1d4f7d",
+    "trace-P.json": "adf49ec1e8e31cdde996f6314677279dc45364c6e0da3a499ba33513c1dc8cb8",
+    "trace-T.json": "715a2289f9b80564f05ec27c5a0a0c8f93968ae2650cdd7bfb0ecbdab57a4e91",
+    "trace-W.json": "3dc88000eddfd7b0f5ebe272b30d74063a98e1edda4cdc4e236476be2d7da5b6",
+    "trace136.py": "41a6e848c86fef6055b4e42ad47d019b6e44de847148d8b5e2988601eda07893"
+  },
+  "masked_interventions_by_input": {
+    "P": 0,
+    "T": 0,
+    "W": 30
+  },
+  "next_action": "Need new hypothesis + independently frozen producer/chain reserve. Do not select or change stock.",
+  "primary_137": {
+    "changed_ends_in_swap": 0,
+    "complete": {
+      "baseline": [
+        51,
+        13,
+        13
+      ],
+      "lost_count": 3,
+      "new_count": 12,
+      "union_of_local_counterfactual_swaps": [
+        60,
+        4,
+        4
+      ]
+    },
+    "decoder_sha": "85c55fb1f09b39179d388fba65c7becb9bf9f86276495405e067a566ca3dc248",
+    "exact_touches_as_variants": 29,
+    "late_offset_ms_range": [
+      50.81859410430667,
+      93.01269841270442
+    ],
+    "matches_to_previously_missed": 12,
+    "non_one_to_one": [
+      {
+        "added": 1,
+        "removed": 1
+      }
+    ],
+    "onset": {
+      "baseline": [
+        52,
+        12,
+        12
+      ],
+      "lost_count": 3,
+      "new_count": 12,
+      "union_of_local_counterfactual_swaps": [
+        61,
+        3,
+        3
+      ]
+    }
+  },
+  "selection": "BLOCKED_FOR_SELECTION",
+  "statuses": {
+    "135": "FAIL",
+    "136": "FAIL",
+    "137_diagnostic": "PASS",
+    "137_edit": "FAIL"
+  },
+  "synthetic_controls": {
+    "continuation": {
+      "135": {
+        "attack_only": 24
+      },
+      "136_edits": 24,
+      "traces": 24
+    },
+    "filtered_echo": {
+      "135": {
+        "prior_pitch_energy": 24
+      },
+      "136_edits": 0,
+      "traces": 24
+    },
+    "only_octave": {
+      "135": {
+        "period": 24
+      },
+      "136_edits": 24,
+      "traces": 24
+    },
+    "percussion": {
+      "135": {
+        "attack_only": 3,
+        "period": 21
+      },
+      "136_edits": 2,
+      "traces": 24
+    },
+    "quiet_preamble_AM": {
+      "135": {
+        "attack_only": 24
+      },
+      "136_edits": 24,
+      "traces": 24
+    },
+    "true_phase_retrigger": {
+      "135": {
+        "attack_only": 24
+      },
+      "136_edits": 0,
+      "traces": 24
+    },
+    "two_commands_same_PCM": {
+      "135": {
+        "attack_only": 24
+      },
+      "136_edits": 24,
+      "traces": 24
+    }
+  }
+}
