@@ -1989,3 +1989,8 @@ Cotejo independiente sin tocar el maestro ni la rama de Codex. FMP2/FVS1: 448.00
 ### Cortes 186–188: notas cortas Basic Pitch y contexto PCM
 
 [Contrastes causales](BP-CONTEXT-PCM-186-188.md): 72 rampas externas al soporte no recuperan objetivos; la diferencia contrafactual dentro de la cola induce una emisión en un caso (+3/−2 tuplas y exceso de cola). Mínimo y stock intactos. `confidence:null` / `BLOCKED_FOR_SELECTION`.
+
+
+### Cortes 189–192: nuevo productor y cadena SunVox
+
+[Admisión de Immelmann](IMMELMANN-SUNVOX-189-192.md). Un par de comandos iguales resulta observable mediante una edición que conserva las otras instancias. La prueba de altura en ruta directa no lo admite aún como reataque tonal; un contraste supera escala. No se ejecutó inferencia, no normalizar y no seleccionar.
