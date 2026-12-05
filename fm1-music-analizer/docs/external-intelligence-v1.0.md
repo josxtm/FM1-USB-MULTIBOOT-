@@ -2111,3 +2111,8 @@ Prioridad: recuperación pre-RAW (35 %), DUAL-BOUNDARY-232 congelado (25 %), dur
 ### 16B · Evidencia acústica disponible en mezcla
 
 Ver [267](OCTAVE-COMPETING-FIT-267.md). El ajuste por parciales exclusivos distingue portadoras graves en el PCM, no eventos independientes de eco o intermodulación. Sin altas en el ámbito Tectonic y sin aprobación. Conservar QA negativo, no introducirlo como rescate ni procesamiento global. El [índice científico](PHASE16B-SCIENCE-TRANSFER-INDEX.md) enlaza los parámetros y evidencias.
+
+
+### Fase 16C · Aprendiz de candidatos y transferencia de contexto
+
+[Índice 16C](PHASE16C-SCIENCE-TRANSFER-INDEX.md) y [contrato 269–270](FM1-CANDIDATE-LEARNER-DATA-CONTRACT.md). 264/266 se conservan como diagnóstico; 265 queda cerrado como selector. El aprendiz PCM (320 bytes de coeficientes+escala en float64) redujo FP en sintéticos, pero perdió positivos y aceptó copias no identificables. En Tectonic auditó 27 candidatos efectivos de Basic Pitch: nueve oportunidades retrospectivas completas, **cero altas con la logística**; la regla simple genera nuevos FP. Rechazado como selector, no reajustar en los mismos datos. La [cohorte funcional provisional de 15](FM1-PRACTICE-COHORT-16C.md) distingue importaciones y capacidades, sin modificar PRACTICE. Codex `85b0745` incorporó documentación hasta 268, CI 119 PASS+1 omitida; RC1 aún sin publicar en la revisión. Pi 4 física pendiente.
