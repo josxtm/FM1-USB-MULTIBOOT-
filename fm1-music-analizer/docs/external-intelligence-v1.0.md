@@ -1999,3 +1999,8 @@ Cotejo independiente sin tocar el maestro ni la rama de Codex. FMP2/FVS1: 448.00
 ### Cortes 193–196: caso corto admitido en SunVox
 
 [Control de una nota de 120 ms](IMMELMANN-SHORT-193-196.md): omisión causal y pitch corroborado en direct/mix, pero Basic Pitch no alcanza umbrales de onset/frame; no interviene mínimo de duración. Aviso de silencio documentado por separado. Sin selección automática ni generalización.
+
+
+### Cortes 197–200: comparación causal y forma del lote
+
+[Control Immelmann](IMMELMANN-CROSSENGINE-197-200.md): omisión tonal compartida en mezcla antes de reparación; detección Dettato sólo aislada. Trasladar PCM no recupera objetivo. En silencio, el tamaño del lote ONNX altera activaciones numéricas previas a concatenar. Mantener `confidence:null` / `BLOCKED_FOR_SELECTION`.
