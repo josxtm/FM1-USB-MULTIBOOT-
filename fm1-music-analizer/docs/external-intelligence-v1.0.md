@@ -1984,3 +1984,8 @@ Cotejo independiente sin tocar el maestro ni la rama de Codex. FMP2/FVS1: 448.00
 ### Cortes 182–185: vínculo del slot y repetición acústica
 
 [QA DDA02](DETTATO-TOKEN-SIBLING-182-185.md): dos inserciones, cada una ligada a su propio token RAW, siguen aproximadamente el período de la banda del WAV. La sesión archivada tiene un único comando sostenido en la ruta solista, pero no se verificó equivalencia de render. El bounce está silenciado y no alinea; no certificar reataques de comando ni modificar decisiones. Reserva independiente aún pendiente.
+
+
+### Cortes 186–188: notas cortas Basic Pitch y contexto PCM
+
+[Contrastes causales](BP-CONTEXT-PCM-186-188.md): 72 rampas externas al soporte no recuperan objetivos; la diferencia contrafactual dentro de la cola induce una emisión en un caso (+3/−2 tuplas y exceso de cola). Mínimo y stock intactos. `confidence:null` / `BLOCKED_FOR_SELECTION`.
