@@ -2063,3 +2063,7 @@ Orden vigente: Pi 4 Model B 4 GB ARM64 como backend offline; tablet Android como
 ### 246–247 · Referencia causal en un nuevo productor
 
 [MilkyGoose](MILKYGOOSE-CAUSAL-CONSENSUS-246-247.md): 24/27 deltas admisibles y replicados; dos voces con capas de octava no se aplanan a una única etiqueta. En nueve positivos de bajo: Basic Pitch 9/9 ataques, Dettato 0/9 desde RAW. Cero descartes por puntuación, sin exposición para 232; no cuenta como reserva positiva. Buscar una realización que combine descartes reales y oportunidad en ambos límites, no ajustar para esta ausencia de RAW. `confidence:null/BLOCKED_FOR_SELECTION`.
+
+### Fase 15D · orden científico Auditoría 028
+
+Prioridad: recuperación pre-RAW (35 %), DUAL-BOUNDARY-232 congelado (25 %), duración (20 %), atribución (10 %), timbre/ARM64 (10 %). [Tectonic 250/251/253](PHASE15D-TECTONIC-PRE-RAW-250-253.md), [negativos 232/252](DUAL-BOUNDARY-HARDNEG-252.md) y [atribución 254](TONAL-ATTACK-DRUM-ATTRIBUTION-254.md). Mantener Tectonic como desarrollo, MilkyGoose como derivado de referencia parcial y contraste con stems solo para evaluación. Nada de trasladar regiones contrafactuales al proponente. No aprobar sin reserva independiente con casos realmente elegibles y sin regresión por identidad ni falsos nuevos.
