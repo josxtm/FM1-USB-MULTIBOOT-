@@ -804,3 +804,11 @@ Tres portadoras corroboradas en 128 comandos de una sola pista. Dettato recupera
 ## 105. [FARHAD-NATIVE-RETRIGGER-MERGE-161](FARHAD-RETRIGGER-MERGE-161.md): PASS causal para cuatro parejas
 
 En el render de la misma voz, cuatro fusiones de comandos contiguos cambian el PCM audible y reducen 128 a 124 comandos. Los dos motores distinguen los cuatro reataques en la portadora intermedia y se abstienen en las cuatro posiciones eliminadas, sin perder identidades completas de comandos intactos. Esto no valida una regla universal ni altera las referencias originales.
+
+## 106. [BP-SHORT-BOUNDED-SUPPORT-162](BP-SHORT-BOUNDED-SUPPORT-162.md): FAIL
+
+Comparación de apoyo finito frente a sostenido y competidores sobre muestras no usadas en el ajuste. Los 72 positivos controlados pasan, pero se aceptan 48/120 negativos (eco idéntico y modulación de ganancia). No hay propuestas en Farhad T/M: de 612 descartes, 509 son de un solo frame. No bajar la duración mínima global ni usar activaciones como probabilidad.
+
+## 107. [FARHAD-BP-PHASE-163–165](FARHAD-BP-PHASE-163-165.md): PASS causal, sin corrector
+
+Con H0 solo, Basic Pitch acierta 116 completas; añadiendo H1 o H2, cero, incluso al igualar RMS. Cambiar solo fase de H1 a 90° en el brazo de dos osciladores da 128 completas de H0, también a RMS igual, pero pierde una identidad previa H1. Con las tres voces el mismo cambio vuelve a dar cero H0 a pesar de una subida de banda de 11,73 dB. No generalizar a fase, nivel o desplazamiento automático. La mezcla de osciladores sigue siendo un comando, no tres notas. `confidence:null` / `BLOCKED_FOR_SELECTION`.
