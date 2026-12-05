@@ -58,8 +58,22 @@ jobs:
             nft delete table inet fm1_link_guard
           '
 
+  performance:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python fm1-link/tests/bench_core.py --out performance/core.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FM1-LINK-performance-${{ github.sha }}
+          path: performance/core.json
+          if-no-files-found: error
+
   package:
-    needs: [fixtures, browser, network]
+    needs: [fixtures, browser, network, performance]
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
