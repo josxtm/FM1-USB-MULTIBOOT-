@@ -1121,5 +1121,36 @@
       "oom_kill": 0,
       "physical": "BLOCKED"
     }
+  },
+  "rpi4_phase16d": {
+    "utc": "2026-12-05",
+    "dot_commit": "9a651d8",
+    "test_worker_exit": {
+      "isolated_pass": 30,
+      "negative_control": "PASS: trabajador vivo detectado",
+      "suites": "3 × (123 PASS, 1 SKIPPED)",
+      "scope": "trabajador directo; descendientes no certificados"
+    },
+    "arm64_memory": {
+      "workflow": 47565622115,
+      "after_bp_install_current": 682713088,
+      "after_bp_install_file": 622960640,
+      "after_det_install_current": 1660678144,
+      "after_det_install_file": 1508786176,
+      "peak_bytes": 2684354560,
+      "events_max_after_direct": 1309,
+      "oom_kill": 0,
+      "note": "cgroup completo, memoria acumulada y caché; sin inferencia física"
+    },
+    "neon_engine_comparison": {
+      "status": "diagnóstico, no métricas de precisión",
+      "pairs": 88,
+      "basic_only": 56,
+      "dettato_only": 35,
+      "octave_candidate_pairs": 44
+    },
+    "td3_mo": "posible fuente futura; sin adaptador ni dependencia",
+    "physical": "BLOCKED",
+    "automatic_selection": "BLOCKED_FOR_SELECTION"
   }
 }
