@@ -1,0 +1,331 @@
+{
+  "bass_scope": {
+    "exposed": 12,
+    "method": "80ms center Hann; mean stereo; 25..400Hz largest; FFT65536; RMS >=0.001FS",
+    "outside_or_unsupported": 0,
+    "shift_plus5_semitones_qualifies": 0,
+    "stationary_within_50c": 12
+  },
+  "controller_sha256": "7471110419ea57e5e24e0da65608f54cd7f41a658b97f30735b6410feefc9fd3",
+  "id": "LOOPCRAFT-FIRST-LIGHT-292",
+  "peak_rss_kib": 63140,
+  "protocol_sha256": [
+    "09bae01a0a1f6c9e413456e81761ce18758c8ad2b79c71aaebd51b3372b2ad70",
+    "5ab91c0b5dd370aa092bd75e88cd834cd7064fe77a7e2df90cae30184a700083"
+  ],
+  "renders": {
+    "1": {
+      "midi": {
+        "ppq": 96,
+        "sha256": "45c042d5ff3b51f728b369c93107041260a41749569349b10eada9a96a1b72f8",
+        "tempos": [
+          [
+            0,
+            476190
+          ]
+        ],
+        "tracks": {
+          "0": {
+            "ambiguous_same_key_overlap": 0,
+            "commands": 0,
+            "name": "",
+            "open": 0,
+            "orphans": 0
+          },
+          "1": {
+            "ambiguous_same_key_overlap": 0,
+            "commands": 51,
+            "name": "Kick",
+            "open": 0,
+            "orphans": 0
+          },
+          "2": {
+            "ambiguous_same_key_overlap": 0,
+            "commands": 24,
+            "name": "Clap",
+            "open": 0,
+            "orphans": 0
+          },
+          "3": {
+            "ambiguous_same_key_overlap": 0,
+            "commands": 192,
+            "name": "Hat",
+            "open": 0,
+            "orphans": 0
+          },
+          "4": {
+            "ambiguous_same_key_overlap": 0,
+            "commands": 9,
+            "name": "Open Hat",
+            "open": 0,
+            "orphans": 0
+          },
+          "5": {
+            "ambiguous_same_key_overlap": 0,
+            "commands": 15,
+            "name": "Snare",
+            "open": 0,
+            "orphans": 0
+          },
+          "6": {
+            "ambiguous_same_key_overlap": 0,
+            "commands": 72,
+            "name": "Bass",
+            "open": 0,
+            "orphans": 0
+          },
+          "7": {
+            "ambiguous_same_key_overlap": 0,
+            "commands": 48,
+            "name": "Chords",
+            "open": 0,
+            "orphans": 0
+          },
+          "8": {
+            "ambiguous_same_key_overlap": 0,
+            "commands": 32,
+            "name": "Lead",
+            "open": 0,
+            "orphans": 0
+          },
+          "9": {
+            "ambiguous_same_key_overlap": 0,
+            "commands": 192,
+            "name": "Arp",
+            "open": 0,
+            "orphans": 0
+          }
+        }
+      },
+      "mix": {
+        "bits": 16,
+        "channels": 2,
+        "frames": 1344000,
+        "pcm_sha": "4bd2bea475c031044225f958ff4170a257fc6c7735bd84d80930b0b639c80f2e",
+        "rate": 44100,
+        "wav_sha": "c49fae35ce6dfdb80deccbed353e0c3603e1344229efb9ecc190cb183bd585a2"
+      },
+      "stems": {
+        "01 Kick.wav": {
+          "bits": 16,
+          "channels": 2,
+          "frames": 1344000,
+          "pcm_sha": "920340b675694638f1eb0355d0f4a749afd60320a8774ec21ce783582cd1932e",
+          "rate": 44100,
+          "wav_sha": "fc03fb7a47eb9ce9ebed9560f931260dd87668bf1397111e990b2a927bc02369"
+        },
+        "02 Snare_Clap.wav": {
+          "bits": 16,
+          "channels": 2,
+          "frames": 1344000,
+          "pcm_sha": "442ecfa2dec246713f93cc574a325043d64a29d6d20003584f7c288c27064826",
+          "rate": 44100,
+          "wav_sha": "cdd0d234f3e662ee5feee480283e6dcb406aa26020428dc26fbb5f7da1f74eac"
+        },
+        "03 Hats.wav": {
+          "bits": 16,
+          "channels": 2,
+          "frames": 1344000,
+          "pcm_sha": "7901fcf7924262889d0e3276ac60a6528a3653082d67390b6f969e76faa89219",
+          "rate": 44100,
+          "wav_sha": "d3579191ce0790283aa0144b21c5bb946875182cd33a61ce84a0b794d37d6569"
+        },
+        "04 Bass.wav": {
+          "bits": 16,
+          "channels": 2,
+          "frames": 1344000,
+          "pcm_sha": "56b0a676ba90506bc872862b74a853b8c0a0cb2d41c7fbf35ab0b34ca721a470",
+          "rate": 44100,
+          "wav_sha": "bfd645f3a1168b32e53b728c2adeda42a6a5353af8534cc7fc491d79b5d571d0"
+        },
+        "05 Chords.wav": {
+          "bits": 16,
+          "channels": 2,
+          "frames": 1344000,
+          "pcm_sha": "581c9383f495644722de41373c6c598ca5fdce8627c28ff46181408fa74e772b",
+          "rate": 44100,
+          "wav_sha": "30a33121feb8101b1765fd42999d2b1da4af8c6e582e970441781ac93e966124"
+        },
+        "06 Lead.wav": {
+          "bits": 16,
+          "channels": 2,
+          "frames": 1344000,
+          "pcm_sha": "8045863697bd6f68babbfedabe417008931fa24050d484dbdd3c818bda088e44",
+          "rate": 44100,
+          "wav_sha": "7c6b88ba0197527d8c29e4c9d27f26414cd125833b9b49511b67d051d7d7a0c7"
+        },
+        "07 Arp.wav": {
+          "bits": 16,
+          "channels": 2,
+          "frames": 1344000,
+          "pcm_sha": "16723c4abeb4137eb31f5b0eee6c917dfa20b2442de58cf2318ff501a29b8874",
+          "rate": 44100,
+          "wav_sha": "f95e92cb1c196c93027aa01a5acd69fb632724cc402c0299c53f7d60d1a414fd"
+        }
+      }
+    },
+    "2": {
+      "midi": {
+        "ppq": 96,
+        "sha256": "45c042d5ff3b51f728b369c93107041260a41749569349b10eada9a96a1b72f8",
+        "tempos": [
+          [
+            0,
+            476190
+          ]
+        ],
+        "tracks": {
+          "0": {
+            "ambiguous_same_key_overlap": 0,
+            "commands": 0,
+            "name": "",
+            "open": 0,
+            "orphans": 0
+          },
+          "1": {
+            "ambiguous_same_key_overlap": 0,
+            "commands": 51,
+            "name": "Kick",
+            "open": 0,
+            "orphans": 0
+          },
+          "2": {
+            "ambiguous_same_key_overlap": 0,
+            "commands": 24,
+            "name": "Clap",
+            "open": 0,
+            "orphans": 0
+          },
+          "3": {
+            "ambiguous_same_key_overlap": 0,
+            "commands": 192,
+            "name": "Hat",
+            "open": 0,
+            "orphans": 0
+          },
+          "4": {
+            "ambiguous_same_key_overlap": 0,
+            "commands": 9,
+            "name": "Open Hat",
+            "open": 0,
+            "orphans": 0
+          },
+          "5": {
+            "ambiguous_same_key_overlap": 0,
+            "commands": 15,
+            "name": "Snare",
+            "open": 0,
+            "orphans": 0
+          },
+          "6": {
+            "ambiguous_same_key_overlap": 0,
+            "commands": 72,
+            "name": "Bass",
+            "open": 0,
+            "orphans": 0
+          },
+          "7": {
+            "ambiguous_same_key_overlap": 0,
+            "commands": 48,
+            "name": "Chords",
+            "open": 0,
+            "orphans": 0
+          },
+          "8": {
+            "ambiguous_same_key_overlap": 0,
+            "commands": 32,
+            "name": "Lead",
+            "open": 0,
+            "orphans": 0
+          },
+          "9": {
+            "ambiguous_same_key_overlap": 0,
+            "commands": 192,
+            "name": "Arp",
+            "open": 0,
+            "orphans": 0
+          }
+        }
+      },
+      "mix": {
+        "bits": 16,
+        "channels": 2,
+        "frames": 1344000,
+        "pcm_sha": "4bd2bea475c031044225f958ff4170a257fc6c7735bd84d80930b0b639c80f2e",
+        "rate": 44100,
+        "wav_sha": "c49fae35ce6dfdb80deccbed353e0c3603e1344229efb9ecc190cb183bd585a2"
+      },
+      "stems": {
+        "01 Kick.wav": {
+          "bits": 16,
+          "channels": 2,
+          "frames": 1344000,
+          "pcm_sha": "920340b675694638f1eb0355d0f4a749afd60320a8774ec21ce783582cd1932e",
+          "rate": 44100,
+          "wav_sha": "fc03fb7a47eb9ce9ebed9560f931260dd87668bf1397111e990b2a927bc02369"
+        },
+        "02 Snare_Clap.wav": {
+          "bits": 16,
+          "channels": 2,
+          "frames": 1344000,
+          "pcm_sha": "442ecfa2dec246713f93cc574a325043d64a29d6d20003584f7c288c27064826",
+          "rate": 44100,
+          "wav_sha": "cdd0d234f3e662ee5feee480283e6dcb406aa26020428dc26fbb5f7da1f74eac"
+        },
+        "03 Hats.wav": {
+          "bits": 16,
+          "channels": 2,
+          "frames": 1344000,
+          "pcm_sha": "7901fcf7924262889d0e3276ac60a6528a3653082d67390b6f969e76faa89219",
+          "rate": 44100,
+          "wav_sha": "d3579191ce0790283aa0144b21c5bb946875182cd33a61ce84a0b794d37d6569"
+        },
+        "04 Bass.wav": {
+          "bits": 16,
+          "channels": 2,
+          "frames": 1344000,
+          "pcm_sha": "56b0a676ba90506bc872862b74a853b8c0a0cb2d41c7fbf35ab0b34ca721a470",
+          "rate": 44100,
+          "wav_sha": "bfd645f3a1168b32e53b728c2adeda42a6a5353af8534cc7fc491d79b5d571d0"
+        },
+        "05 Chords.wav": {
+          "bits": 16,
+          "channels": 2,
+          "frames": 1344000,
+          "pcm_sha": "581c9383f495644722de41373c6c598ca5fdce8627c28ff46181408fa74e772b",
+          "rate": 44100,
+          "wav_sha": "30a33121feb8101b1765fd42999d2b1da4af8c6e582e970441781ac93e966124"
+        },
+        "06 Lead.wav": {
+          "bits": 16,
+          "channels": 2,
+          "frames": 1344000,
+          "pcm_sha": "8045863697bd6f68babbfedabe417008931fa24050d484dbdd3c818bda088e44",
+          "rate": 44100,
+          "wav_sha": "7c6b88ba0197527d8c29e4c9d27f26414cd125833b9b49511b67d051d7d7a0c7"
+        },
+        "07 Arp.wav": {
+          "bits": 16,
+          "channels": 2,
+          "frames": 1344000,
+          "pcm_sha": "16723c4abeb4137eb31f5b0eee6c917dfa20b2442de58cf2318ff501a29b8874",
+          "rate": 44100,
+          "wav_sha": "f95e92cb1c196c93027aa01a5acd69fb632724cc402c0299c53f7d60d1a414fd"
+        }
+      }
+    }
+  },
+  "repeat_exact": true,
+  "runner_sha256": "6b1dc3d50442404eafc11c06a855d8175db4d20f20e82f6c76ca16eaa19f963d",
+  "runtime_seconds": 0.218,
+  "software": {
+    "arch": "x86_64",
+    "mido": "1.3.3",
+    "numpy": "2.3.5",
+    "python": "3.12.16"
+  },
+  "source_revision": "fee5a3c42c7bf7a46cdf9516befbe07ae5b1ac20",
+  "source_tar_sha256": "a909781033b45bdb92598216d9439bed5ac87905278fd83fb4e5d634dcdf1fb1",
+  "timing_ground_truth": "command only, not evaluated acoustically",
+  "training": "BLOCKED"
+}
