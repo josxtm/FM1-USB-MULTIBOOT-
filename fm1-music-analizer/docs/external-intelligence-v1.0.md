@@ -1958,3 +1958,7 @@ Cotejo independiente sin tocar el maestro ni la rama de Codex. FMP2/FVS1: 448.00
 
 - **05/12/2026 · [BP-SHORT-BOUNDED-SUPPORT-162](BP-SHORT-BOUNDED-SUPPORT-162.md).** Validación de límites breves contra sostenido y competidores; falla por modulación y eco, y Farhad no genera candidatos. Sin cambios en Basic Pitch.
 - **05/12/2026 · [FARHAD-BP-PHASE-163–165](FARHAD-BP-PHASE-163-165.md).** La desaparición de H0 persiste a RMS igual. En dos osciladores, una fase nueva permite 128 completas de H0 con regresión H1; en tres osciladores no recupera H0. No habilitar tratamiento automático.
+
+### Fase 14: testigo de finales con omisión controlada (166–168)
+
+[166–168](FUMIX325-OMISSION-166-168.md): proyecto FUMIX 325/OPL2 FM, mismo autor de FUMIX 313, desarrollo, no reserva. PCM exacto en 7/7 pares secos; cuatro omisiones con Pulsator no repiten. Un solo final corroborado tras abstenerse en cinco por solapamiento: REPAIR lo extiende 1.011,50 ms respecto a RAW y lo lleva fuera del WAV, pero RAW tampoco cumple. No se extendieron referencias tras fallar reconstrucción aditiva. `confidence:null` / `BLOCKED_FOR_SELECTION`.
