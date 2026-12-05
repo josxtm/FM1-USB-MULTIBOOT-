@@ -948,5 +948,26 @@
       },
       "note": "candidate snapshot predates one subsequent unit test"
     }
+  },
+  "phase15b_rpi4_2026_12_05": {
+    "status": "experimental_not_physical",
+    "target": "Raspberry Pi 4 Model B ARM64 4GB",
+    "source_commit": "8029808f631748ac79e6f79ae4ffb37c074cd46e",
+    "artifact_run": 47536999708,
+    "artifact_id": 15939478063,
+    "zip_sha256": "b9f668b7c11e366ce2195bf1fae36333b7efd4afb26006af09f93a6f141198dc",
+    "lightweight_tests": {
+      "passed": 110,
+      "skipped": 1
+    },
+    "x86_loopback_real_inference": "PASS synthetic one note; JSON CSV MIDI reimport",
+    "x86_cancellation": "PASS",
+    "x86_chromium_1280x800": "PASS viewport, theme, token login",
+    "arm64_physical": "SKIPPED",
+    "arm64_emulation": "SKIPPED",
+    "tls_lan": "SKIPPED",
+    "systemd_cgroup": "SKIPPED",
+    "hotspot": "BLOCKED",
+    "musical_accuracy": "not measured"
   }
 }
