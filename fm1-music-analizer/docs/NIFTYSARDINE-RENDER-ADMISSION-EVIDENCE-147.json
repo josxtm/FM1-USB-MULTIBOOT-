@@ -1,0 +1,289 @@
+{
+  "F_status": "BLOCKED_PCM_MISMATCH",
+  "Gates_note": "All arms from a clean per-process configuration directory. Only optional Carla-wrapper probes and no realtime priority. No inference, label scoring, or claim that all 22 commands correspond to verifiable acoustic notes.",
+  "acoustic_reference_status": "SKIPPED_PENDING_CORROBORATION",
+  "cases": {
+    "B": {
+      "admission": "PASS",
+      "changed_samples": 0,
+      "max_abs_difference_FS": 0.0,
+      "runs": [
+        {
+          "chunks": [
+            [
+              "fmt ",
+              16
+            ],
+            [
+              "fact",
+              4
+            ],
+            [
+              "LIST",
+              38
+            ],
+            [
+              "PEAK",
+              24
+            ],
+            [
+              "data",
+              28786688
+            ]
+          ],
+          "duration_s": 81.59492063492064,
+          "exit": 0,
+          "format": "float32le stereo",
+          "frames": 3598336,
+          "nonoptional_diagnostics_count": 0,
+          "optional_probe_lines": 5,
+          "pcm_sha256": "230d105ac5e0060821763a0bd3887c336f5e751b49bac8bd7ea704d31ac970d4",
+          "peak_FS": 0.5792580246925354,
+          "rms_FS": 0.17442431140380205,
+          "wav_sha256": "fb9f9bd06c0670a23a9a2d9fd2ca05de803793e276fcfa3524eeb5b9ed35dd44"
+        },
+        {
+          "chunks": [
+            [
+              "fmt ",
+              16
+            ],
+            [
+              "fact",
+              4
+            ],
+            [
+              "LIST",
+              38
+            ],
+            [
+              "PEAK",
+              24
+            ],
+            [
+              "data",
+              28786688
+            ]
+          ],
+          "duration_s": 81.59492063492064,
+          "exit": 0,
+          "format": "float32le stereo",
+          "frames": 3598336,
+          "nonoptional_diagnostics_count": 0,
+          "optional_probe_lines": 5,
+          "pcm_sha256": "230d105ac5e0060821763a0bd3887c336f5e751b49bac8bd7ea704d31ac970d4",
+          "peak_FS": 0.5792580246925354,
+          "rms_FS": 0.17442431140380205,
+          "wav_sha256": "0d7c0efde4fb277bdecfc9c74f87062b1e95f8bf79edd780006b4e477ef11131"
+        }
+      ],
+      "same_PCM": true
+    },
+    "B_vs_D": {
+      "equal_shape": true,
+      "overlap_changed_samples": 6781436,
+      "overlap_max_abs_difference_FS": 0.29765239357948303
+    },
+    "D": {
+      "admission": "PASS",
+      "changed_samples": 0,
+      "max_abs_difference_FS": 0.0,
+      "runs": [
+        {
+          "chunks": [
+            [
+              "fmt ",
+              16
+            ],
+            [
+              "fact",
+              4
+            ],
+            [
+              "LIST",
+              38
+            ],
+            [
+              "PEAK",
+              24
+            ],
+            [
+              "data",
+              28786688
+            ]
+          ],
+          "duration_s": 81.59492063492064,
+          "exit": 0,
+          "format": "float32le stereo",
+          "frames": 3598336,
+          "nonoptional_diagnostics_count": 0,
+          "optional_probe_lines": 5,
+          "pcm_sha256": "97ade61f58961294fb7abb69f1e0a0d38932d06d8e2e1968aab09c805c92e3bb",
+          "peak_FS": 0.6666625738143921,
+          "rms_FS": 0.13555749982947402,
+          "wav_sha256": "9e489f73c7db6a89a32702ce011f222578841a029f3d661fbbd520be99306d3b"
+        },
+        {
+          "chunks": [
+            [
+              "fmt ",
+              16
+            ],
+            [
+              "fact",
+              4
+            ],
+            [
+              "LIST",
+              38
+            ],
+            [
+              "PEAK",
+              24
+            ],
+            [
+              "data",
+              28786688
+            ]
+          ],
+          "duration_s": 81.59492063492064,
+          "exit": 0,
+          "format": "float32le stereo",
+          "frames": 3598336,
+          "nonoptional_diagnostics_count": 0,
+          "optional_probe_lines": 5,
+          "pcm_sha256": "97ade61f58961294fb7abb69f1e0a0d38932d06d8e2e1968aab09c805c92e3bb",
+          "peak_FS": 0.6666625738143921,
+          "rms_FS": 0.13555749982947402,
+          "wav_sha256": "fd353abe4735afa849922dbc6df6715434a398383352e6b9e4c2f3f442957d57"
+        }
+      ],
+      "same_PCM": true
+    },
+    "F": {
+      "admission": "BLOCKED",
+      "changed_samples": 7118290,
+      "max_abs_difference_FS": 0.9269251823425293,
+      "runs": [
+        {
+          "chunks": [
+            [
+              "fmt ",
+              16
+            ],
+            [
+              "fact",
+              4
+            ],
+            [
+              "LIST",
+              38
+            ],
+            [
+              "PEAK",
+              24
+            ],
+            [
+              "data",
+              52496384
+            ]
+          ],
+          "duration_s": 148.79927437641723,
+          "exit": 0,
+          "format": "float32le stereo",
+          "frames": 6562048,
+          "nonoptional_diagnostics_count": 0,
+          "optional_probe_lines": 5,
+          "pcm_sha256": "fe179013ab0c656928f37aee9785df0d90c1eac3220368c9970218a477530722",
+          "peak_FS": 0.6761457920074463,
+          "rms_FS": 0.13169509270883675,
+          "wav_sha256": "92e3e86941aa91b23b0bc59ce98fda7716d7988af583b84bb7ab7f2fd5dd9930"
+        },
+        {
+          "chunks": [
+            [
+              "fmt ",
+              16
+            ],
+            [
+              "fact",
+              4
+            ],
+            [
+              "LIST",
+              38
+            ],
+            [
+              "PEAK",
+              24
+            ],
+            [
+              "data",
+              52496384
+            ]
+          ],
+          "duration_s": 148.79927437641723,
+          "exit": 0,
+          "format": "float32le stereo",
+          "frames": 6562048,
+          "nonoptional_diagnostics_count": 0,
+          "optional_probe_lines": 5,
+          "pcm_sha256": "0a4ed5ecabd40f4f2759d018ab67a7347ae725bdb9839c99324722fbef2b4acf",
+          "peak_FS": 0.6661444306373596,
+          "rms_FS": 0.1308717908817372,
+          "wav_sha256": "448979e67967d3c41806cf3803283b7a7e6c01875c577cd726820375a1b7ccd8"
+        }
+      ],
+      "same_PCM": false
+    }
+  },
+  "confidence": null,
+  "frozen_plan": {
+    "cases": {
+      "B": "only stock active Dark Bass source; native compressor preserved; remove other tracks only",
+      "D": "same isolated source B, set only fxchain.enabled=0",
+      "F": "original exact downloaded MMPZ"
+    },
+    "gate": "Two independent render processes with same initial HOME and exact RIFF data bytes, same PCM shape nonempty, 44100 stereo float32 wholly finite, zero missing-asset/plugin indications; otherwise block. Hitting peak >1 FS disqualifies end model until provenance is clear. PEAK/RIFF metadata not musical content.",
+    "holdout_assignment": "Producer and Zyn patch unexposed to fitting in this Phase 14 lane; reserve candidate only if passed. Do not retain as reserve for any variant developed after inspecting its event labels or metrics.",
+    "id": "NIFTYSARDINE-RENDER-ADMISSION-147",
+    "renderer": {
+      "appimage_sha256": "6cdc45a0699b8cd85295c49bcac03fcce6f3d8ffd7da23d646d0cb4258869b76",
+      "cmd": "AppRun render <mmp> -a -s 44100 -x 1 -o <wav>",
+      "commit": "94363be152f526edba4e884264d891f1361cf54b",
+      "version": "LMMS v1.2.2, exact official AppImage"
+    },
+    "scope": "Admission only. Dark Bass 22 programmed note objects: not an audible reference until pitch/trigger evidence. For original song active random arp cannot infer commanded child notes from parent pattern. No inference and no selection based on output quality.",
+    "source": {
+      "licence": "Creative Commons (by), version not declared on listing",
+      "mmpz_sha256": "efb3d8c158d329400b55590eb266bb55c6da1335ad7a49b88edb518ef1ec8b83",
+      "producer": "NiftySardine",
+      "title": "Klyschiga kromatiska klockor",
+      "url": "https://lmms.io/lsp/24734"
+    }
+  },
+  "hashes": {
+    "check147.py": "7185106600258e88580472fa2d216f57ad64f7c240c50e3ef5ad9586d1444a16",
+    "prep147.py": "bd777a65aed70093dff4cfaf490d438f095e75eec3a39bfee688c3f6f5a36b03",
+    "render147.sh": "97968768fe0e0dd8c5f768d91f70f980359c6598cd1915710d2a9bb9dc119d0a"
+  },
+  "id": "NIFTYSARDINE-RENDER-ADMISSION-147",
+  "inference": "SKIPPED",
+  "plan_sha256": "30472f94dfc43903c70347ffd726e0d34b47d8891fd3b71694e6564aa291b30d",
+  "preparation": {
+    "B": {
+      "fx_enabled": "1",
+      "mmp_sha256": "3af3ea3dc6658e58626d8e7ddfa5edf678eba3cd8d03e4d2bbb22f23e56d8df4",
+      "note_objects": 22,
+      "notes_unchanged_sha256": "ed0814919d2b20c32d501281856219c520af21bee57ed1a23f9e29f3694944b8"
+    },
+    "D": {
+      "fx_enabled": "0",
+      "mmp_sha256": "a1f5775134edb21eaaeea5aa80fe37c0867f6a24a8ccb037c163df1187637b26",
+      "note_objects": 22,
+      "notes_unchanged_sha256": "ed0814919d2b20c32d501281856219c520af21bee57ed1a23f9e29f3694944b8"
+    }
+  },
+  "selection": "BLOCKED_FOR_SELECTION",
+  "status_B_and_D": "PASS_RENDER_ONLY"
+}
