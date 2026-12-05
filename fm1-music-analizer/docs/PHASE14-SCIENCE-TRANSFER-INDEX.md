@@ -53,6 +53,10 @@ Auditoría 021 · 5 de diciembre de 2026. Evidencia y prioridades científicas; 
 | 203 | A/B | Revisar solapes entre propuestas y métricas por identidad; no reemplaza prev/revisión ni aplica cambios. | [Cortes 203–205](RAW-END-DIFFERENTIAL-RELEASE-203-205.md) |
 | 204 | D/E | La firma diferencial de parciales no prueba el comando si una modulación produce el mismo PCM. | [Cortes 203–205](RAW-END-DIFFERENTIAL-RELEASE-203-205.md) |
 | 205 | B | El scope int16 no acredita reloj ni paridad con callback en Immelmann. No admitirlo como tap. | [Cortes 203–205](RAW-END-DIFFERENTIAL-RELEASE-203-205.md) |
+| 206 | A/B | Caso de silencio: los hilos cambian la derivada; no finitos solo tras inferir ataque. | [Contrato](BP-ONNX-SILENCE-THREADS-206.md) |
+| 207 | A/B | Once vectores, 10 coinciden; geometría no demuestra testigo independiente. | [Auditoría](PHASE14-MULTIEVIDENCE-206-209.md) |
+| 208 | A | Cinco manifiestos externos sanitizados, condiciones de identidad PCM explícitas. | [Índice de realizaciones](realizations/INDEX-EXTERNAL-REALIZATIONS-208.json) |
+| 209 | D | La sustracción por recurrencia degrada Jersey y elimina bajo genuino sincronizado. | [Pruebas](PHASE14-MULTIEVIDENCE-206-209.md) |
 
 ## Siguientes cortes
 
