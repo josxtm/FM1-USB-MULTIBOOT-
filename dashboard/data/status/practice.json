@@ -3,23 +3,23 @@
   "key": "practice",
   "project": "MWAVE-FM1",
   "module": "FM1 PRACTICE",
-  "status": "needs_work",
-  "stage": "Fase 4 · revisión documental RC39-pre9",
-  "updated_at": "2026-12-05T23:37:41.733Z",
-  "last_order_summary": "Completar fase 4: recuperar fuentes pendientes de GHOULBOX y M-VAVE, corregir manuales y validar maestro.",
-  "summary": "RC39-pre9 incorpora 23 filas de referencia adicionales, 88 acumuladas. Fuente HTML de GHOULBOX 2.4.1 y notas V16 del foro oficial recuperadas. ZIP, sintaxis y prueba del módulo de manuales desde el maestro offline PASS.",
+  "status": "in_progress",
+  "stage": "Fase 4 cerrada · RC39-F4 · fase 5 habilitada",
+  "updated_at": "2026-12-05T23:42:52.960Z",
+  "last_order_summary": "Eliminar traducción literal íntegra como requisito; cerrar fase 4 mediante revisión técnica y pedagógica útil para PRACTICE.",
+  "summary": "RC39-F4 generado. Cierre documental según alcance aprobado: 15 fichas, 83 filas de controles, 88 de parámetros, 60 pasos y 15 comprobaciones de aprendizaje. ZIP íntegro y prueba del módulo de manuales desde el maestro en Chromium offline PASS.",
   "evidence": [
-    "RC39-pre9 SHA-256 25fbdd86fa96ee5ff6c6a64e28cf9e6a4828ec442db46ddafc5f44714bda0716",
-    "73 páginas, 72 idénticas a pre8; 15 fichas; Chromium offline sin errores ni HTTP",
-    "GHOULBOX fuente HTML etiqueta ghoulbox-v2.4.1 blob 8dc5307f90a00c885a665ba812bcaf87d09ce672",
-    "Notas V16 del foro oficial, fechadas 20/10/2026"
+    "RC39-F4 SHA-256 ca74783c29a8299e044e6eebbe0f96dbb1dfc4bc26ef2d8b30181d2f3791963e",
+    "73 páginas, 72 idénticas a pre9; 63 archivos y 47 recursos compartidos intactos",
+    "15 fichas con fuentes, controles, parámetros, prácticas y comprobaciones de aprendizaje",
+    "Chromium offline: 15 fichas abiertas, 0 errores JS, 0 peticiones HTTP"
   ],
   "blockers": [
-    "Traducciones íntegras y cobertura exhaustiva de parámetros no acreditadas",
-    "Manual V16 y adjuntos MIDI originales inaccesibles; V14 sin changelog propio",
-    "file:// no acreditado; emulador y pruebas físicas no ejecutados"
+    "Manual V16 y adjuntos MIDI originales inaccesibles; notas oficiales contrastadas, no se certifica tabla CC completa.",
+    "V14 sin changelog independiente; límites de versiones y prototipos documentados.",
+    "file:// no acreditado; emulador y pruebas físicas no ejecutados. No bloquean el cierre documental."
   ],
-  "next_step": "Completar cobertura de manuales y resolver documentación específica pendiente antes de fase 5.",
+  "next_step": "Fase 5: recuperar índice de conocimiento validado, contrastar y resolver conflictos e integrar en RC39-F4 conservando el maestro privado.",
   "links": [
     {
       "label": "Fuente GHOULBOX 2.4.1",
@@ -34,24 +34,24 @@
     "overall_percent": null,
     "quality": "unknown",
     "as_of": null,
-    "basis": "Faltan denominadores verificados de parámetros y secciones traducidas.",
+    "basis": "Fase 4 cerrada según alcance aprobado; no hay medición global de las demás fases.",
     "phases": [
       {
         "id": "4",
-        "name": "Revisión documental",
-        "status": "in_progress",
-        "percent": null,
+        "name": "Revisión técnica y pedagógica",
+        "status": "complete",
+        "percent": 100,
         "evidence": [
-          "15 fichas, 88 filas de ampliación; prueba offline PASS"
+          "15/15 fichas prioritarias con fuentes, controles, parámetros y prácticas; RC39-F4 validado"
         ]
       },
       {
         "id": "5",
         "name": "Integración de conocimiento",
-        "status": "blocked",
+        "status": "not_started",
         "percent": null,
         "evidence": [
-          "Cierre secuencial obligatorio"
+          "Habilitada tras cierre documental; índice no integrado todavía"
         ]
       }
     ]
