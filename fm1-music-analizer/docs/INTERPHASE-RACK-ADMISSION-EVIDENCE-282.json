@@ -1,0 +1,142 @@
+{
+  "admission": "STATIC_COMMAND_METADATA_ONLY",
+  "archive_sha256": "088bae1dad595caaa7e27fec5ab0b75faf3ad5beb671aea1d52d097f4a0b1bf0",
+  "artist": "Multivibrator",
+  "author_manifest_sha256": "da5776fc3ed10272064d75786ab8c1cbfc6e1f89bee177d145ef0a9dfbf8882e",
+  "cables": 92,
+  "capture_repeatability": "NOT_TESTED",
+  "confidence": null,
+  "controller_sha256": "9311b6c423241df1e3371e31c20504d24fe0609dc1e5dd615ab08c3dc1599418",
+  "declared_plugins": {
+    "AlrightDevices": "2.1.0",
+    "AudibleInstruments": "2.0.0",
+    "Bogaudio": "2.6.47",
+    "ChowDSP": "2.0.1",
+    "Core": "2.6.6",
+    "Entrian-Free": "2.4.1",
+    "Fundamental": "2.6.4",
+    "ImpromptuModular": "2.5.0",
+    "MindMeldModular": "2.5.1",
+    "TwinSlide": "2.1.7",
+    "Valley": "2.4.5"
+  },
+  "dsp_modules": 43,
+  "id": "INTERPHASE-RACK-ADMISSION-282",
+  "license_patch_and_phrases": "CC BY 4.0",
+  "module_count_by_plugin": {
+    "AlrightDevices": 1,
+    "AudibleInstruments": 5,
+    "Bogaudio": 3,
+    "ChowDSP": 2,
+    "Core": 1,
+    "Entrian-Free": 1,
+    "Fundamental": 26,
+    "ImpromptuModular": 1,
+    "MindMeldModular": 1,
+    "TwinSlide": 1,
+    "Valley": 1
+  },
+  "monoslide_inputs": [
+    [
+      "SHASR",
+      3,
+      "MonoSlide",
+      7
+    ],
+    [
+      "Player-Timeline",
+      13,
+      "MonoSlide",
+      8
+    ]
+  ],
+  "monoslide_outputs": [
+    [
+      "MonoSlide",
+      0,
+      "VCF",
+      3
+    ],
+    [
+      "MonoSlide",
+      0,
+      "VCMixer",
+      3
+    ]
+  ],
+  "no_master_or_video_licensed": true,
+  "patch_json_sha256": "906256afb7aa59358463ff7b712f507797903bc4cf88c7ea25ca9381c892dfe9",
+  "patch_sha256": "4652b67035d6aa5701d59daeff92a3375c94991c0b9bd62c7f63c827153650e4",
+  "phrase": {
+    "active_tracks": {
+      "bass": {
+        "adjacent_pairs": 191,
+        "note_commands": 192,
+        "overlapping_adjacent": 0,
+        "same_pitch_adjacent": 183,
+        "touching_adjacent": 0
+      },
+      "hats": {
+        "adjacent_pairs": 155,
+        "note_commands": 156,
+        "overlapping_adjacent": 0,
+        "same_pitch_adjacent": 155,
+        "touching_adjacent": 0
+      },
+      "hook": {
+        "adjacent_pairs": 159,
+        "note_commands": 160,
+        "overlapping_adjacent": 0,
+        "same_pitch_adjacent": 15,
+        "touching_adjacent": 0
+      },
+      "kick": {
+        "adjacent_pairs": 127,
+        "note_commands": 128,
+        "overlapping_adjacent": 0,
+        "same_pitch_adjacent": 127,
+        "touching_adjacent": 0
+      },
+      "snare": {
+        "adjacent_pairs": 72,
+        "note_commands": 73,
+        "overlapping_adjacent": 0,
+        "same_pitch_adjacent": 72,
+        "touching_adjacent": 0
+      }
+    },
+    "bars": 32,
+    "beat_mapping": "static duration divided by beats; runtime cursor not verified",
+    "beats": 128,
+    "storage_ticks_per_beat": 96,
+    "stored_note_commands": 709
+  },
+  "rack_build_sha256": "69acf0c98d47db381291a115d609dcfbb99887bd7bd8641f0489da063fb0fc6e",
+  "runtime_smoke": {
+    "full_graph_render_verified": false,
+    "log_sha256": "39af9c190420ceee2e61cc8c78d06b87aa1169fe1667819c61b9b727c3480559",
+    "missing_modules": 15,
+    "patch_unarchived": true,
+    "plugins_loaded": {
+      "Core": "2.6.6",
+      "Fundamental": "2.6.4",
+      "TwinSlide": "2.1.7"
+    },
+    "plugins_not_loaded": [
+      "AlrightDevices",
+      "AudibleInstruments",
+      "Bogaudio",
+      "ChowDSP",
+      "Entrian-Free",
+      "ImpromptuModular",
+      "MindMeldModular",
+      "Valley"
+    ]
+  },
+  "selection": "BLOCKED_FOR_SELECTION",
+  "slide_connected": false,
+  "sound_events_verified": 0,
+  "training": "BLOCKED",
+  "twinslide_code_reference_sha256": "722c63a955b080c36313d715e57906f231449a6314ad5bb6e9531d0b890c14d1",
+  "twinslide_linux_bundle_sha256": "64fcc3a43dce488c87e7a843543cb0b22014a41f3b315a306bb53ef959357142"
+}
