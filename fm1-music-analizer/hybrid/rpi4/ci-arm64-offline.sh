@@ -40,3 +40,4 @@ for path in sorted(Path('/tmp/fm1-synthetic').glob('*.zip')):
         data[path.stem]={'events':json.loads(z.read('events.json')),'quarantine':json.loads(z.read('rejected-events.json'))}
 Path('/results/synthetic-events.json').write_text(json.dumps(data,sort_keys=True,allow_nan=False))
 PY
+"$P" /source/fm1-music-analizer/hybrid/rpi4/ci_arm64_backend.py "$MODEL" 2c3c1d144bfa61ad236e92e169c13535c880469a12a047d4e73451f2c059a0ec "$P" > /results/backend-e2e.json
