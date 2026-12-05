@@ -179,3 +179,47 @@ B. Diagnósticos optativos: `qa_onnx_batch.py`, commit `f5e8947`, SHA-256 `9107a
 C. Experimentales no activables: recuperación RAW y restauración de finales, BP-ONSET-OWNER, PHASE y selección híbrida. D. Rechazados como corrector: RAW-END-DIFFERENTIAL-RELEASE 204 y TWO-SIDED-TRACK-WITNESS 201 por sus controles negativos; no cambiar umbrales para promocionarlos. E. Bloqueados: testigos externos autenticados, manifiesto de realización íntegro de Dot, edición Jersey 181 sobre entradas reproducibles, reserva musical independiente e integración privada. Orden recomendado: verificar hashes/entorno, ejecutar QA en copia aislada, incorporar herramientas diagnósticas opcionales, comparar salidas stock e identidades, y solo después considerar cambios musicales aprobados por Dot y ChatGPT; conservar original y rollback de cada paso.
 
 2026-12-05 UTC — Actualización posterior a Dot 207: `proposal_review.py` commit `19b5063`, SHA-256 `532d229d334e56c308804b37fd17adbc5b97fc4410b58a988804fa0d6ff8e465` sustituye al hash anterior. Ediciones atómicas requieren un verificador externo y se abstienen por defecto. El callback de la prueba es un oráculo sintético, no acredita testigos musicales; todavía no hay verificador de producción aprobado. Rollback: desactivar el uso del revisor y retirar el módulo en la copia privada. Dot 208 aporta manifiestos; Neon se verificó localmente con el manifiesto original, proyecto y referencia canónica, sin certificar autenticidad. Dot 209 rechazó el separador por recurrencia de percusión; no integrar. La huella del script ONNX 206 extraído no coincide con la publicada y requiere aclaración documental.
+
+## Transferencia incremental por lotes — 2026-12-05 UTC
+Integrar solo en copia privada y después de revisar compatibilidad con el maestro real. Los archivos del híbrido no son parches automáticos sobre v2.77. Revisar la licencia aplicable del repositorio y las dependencias antes de distribuir; no se presupone licencia global. Ejecutar cada lote en orden, conservar salida original e inventario, y detenerlo ante diferencias de identidad.
+### A · Estabilidad y WAV
+- `pipeline.py` — commit `7f07b10759dad3b7eb7198d97bbecb06f6c89dac`, SHA-256 `0f32b8f9c7df9c77aa7ffff0533d1e55b866b47b4bd89e0b740ac868e65be726`.
+- `stability.py` — commit `3a63b59e4ca2678e29ececff6014cb780679c771`, SHA-256 `a5c768ce9cd61b801e31cb2c9a330d450bef9195f04c1133d18b355d924a1f32`.
+
+### B · Eventos y cuarentenas
+- `pipeline.py` — commit `7f07b10759dad3b7eb7198d97bbecb06f6c89dac`, SHA-256 `0f32b8f9c7df9c77aa7ffff0533d1e55b866b47b4bd89e0b740ac868e65be726`.
+- `midi_export.py` — commit `7f07b10759dad3b7eb7198d97bbecb06f6c89dac`, SHA-256 `499a0159f00a6d2d823b3c525faca7a6481d6643efcc8ce47b0f0344aedde4bb`.
+
+### C · JSON/CSV/MIDI
+- `hybrid.py` — commit `70e2e408c7df4aca96615b96d41806810230e039`, SHA-256 `8ebc9f6fb8c2a62abee370891d6971d4bc2e113eb90e4f4b6c7e6f0595c952cc`.
+- `midi_export.py` — commit `7f07b10759dad3b7eb7198d97bbecb06f6c89dac`, SHA-256 `499a0159f00a6d2d823b3c525faca7a6481d6643efcc8ce47b0f0344aedde4bb`.
+- `evaluate_neon.py` — commit `7f07b10759dad3b7eb7198d97bbecb06f6c89dac`, SHA-256 `de3683fc80d260d1cdd09a7e9f0188098aa03ffb068f24a2f760383ac157adad`.
+- `event.schema.json` — commit `3095372cbbb93c1dc0651940339619af7b109435`, SHA-256 `5101570b10bef43f963653501cea39f5b50cbca55b7547a4fa9ccb762f2d13de`.
+
+### D · Procedencia
+- `realization.py` — commit `cd44b3c900a81dcc5c7010856acb5efdfeef08e5`, SHA-256 `8b09a9f98e31bb103ca64f21dbb8aa77257af0f4f3bd4769cfbb77dcd2bb181d`.
+- `resample_audit.py` — commit `42368a60166f534f074418f13d591a37e96d41d6`, SHA-256 `af71ca0d47c467aeefa34ed83643450118fb7cc3b34380a0deafe77493007da6`.
+
+### E · Motores y diagnósticos
+- `adapters.py` — commit `42368a60166f534f074418f13d591a37e96d41d6`, SHA-256 `975c967d018096a8a104f68cf10288bada00442430f8d91d83cd2926d318a9d3`.
+- `requirements-onnx-lock.txt` — commit `8b6156fc0d24dc2349979f517409b1c7c47a840b`, SHA-256 `ad976bc3d8df14365c7febf7756e84377cf2bdc2700c0f4bed55fd4b5381c067`.
+- `requirements-dettato-lock.txt` — commit `fdf3473788b1e162eef654e5aea519c6dc493aaf`, SHA-256 `46422485e4b52d6a532a63debfd0f730723edab093f13f005876acbdb093a388`.
+- `onnx_diagnostic.py` — commit `66cce302b112c5a8795fa47c78bc1a4c17a689d2`, SHA-256 `65c3ffbb1cb1a35fb5128bd13d7ecfb89b5c0be39279b4f9e9085a9dfeb8383e`.
+
+### F · Recuperación experimental desactivada
+- `proposal_review.py` — commit `19b5063382082ff8078c91020d5b9d3be88f9bb4`, SHA-256 `532d229d334e56c308804b37fd17adbc5b97fc4410b58a988804fa0d6ff8e465`.
+- `identity_audit.py` — commit `f4c903f361d02b9de0517c034f6ef999dcdcbd9d`, SHA-256 `2f0caf8338eb8a85787e0ad63cb83e1bc186cf10e5ed9edb154b2d0979db9d33`.
+- `phase_coh_release.py` — commit `04c56737429b55de8edcb937e4bb9c01cf770488`, SHA-256 `246b0c0646f398ad9bd4fa5bf0e0edbafbb1b866b8690051529a027357ee00c8`.
+- `bp_onset_owner.py` — commit `70e2e408c7df4aca96615b96d41806810230e039`, SHA-256 `e7e5f16acde848d43f470eb9a127cd5c3c9fc5124f45c721b5f7a0f93eb4442c`.
+
+A: validar RIFF y formato antes de inferir; riesgo: el lector y contratos de datos del maestro pueden ser distintos. Pruebas: `test_riff_structure.py`, `test_stability.py`. Rollback: retirar adaptador y conservar lector privado.
+
+B: filtrar por duración física y conservar filas crudas en cuarentena; riesgo: cambio de comportamiento de exportación. Pruebas: `test_audio_support.py`, `test_midi_export.py`. Rollback: retirar la puerta de la copia sin alterar registros originales.
+
+C: mantener eventos crudos y abstenciones MIDI; depende de mido, pretty_midi y jsonschema. Pruebas: `test_evaluator_integrity.py` y escenarios MIDI. Riesgo: antiguos archivos carecen de procedencia requerida. Rollback: retirar validación en copia manteniendo exportaciones originales.
+
+D: fijar hashes y metadatos externos; depende de soundfile y esquema de entradas. Pruebas: `test_realization.py`, `test_resample_audit.py`. Hashes no autentican procedencia. Rollback: retirar el verificador optativo.
+
+E: instalar motores y pesos solo por canales autorizados; los locks fijan versiones pero los pesos no se incluyen. Pruebas opt-in ONNX/Dettato; riesgo de recursos, licencias y conectividad. Rollback: eliminar entorno aislado y conservar motor privado.
+
+F: solo análisis separado, sin modificar baseline; requiere verificador de testigos y ninguna regla está aprobada para producción. Pruebas: `test_proposal_review.py`, `test_atomic_vectors_202.py`, `test_phase_coh_release.py`. Riesgo: confundir diagnóstico con autorización musical. Rollback: no integrar o deshabilitar todos los puntos de llamada.

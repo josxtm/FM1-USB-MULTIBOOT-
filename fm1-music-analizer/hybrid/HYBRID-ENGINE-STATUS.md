@@ -169,3 +169,5 @@ PASS: schema, all CSV columns, report/abstention counts and MIDI messages/Pretty
 2026-12-05 UTC — ONNX: 36 combinaciones de silencio, señal parcial, nivel bajo y fragmento fijado Neon; cero eventos añadidos o perdidos en las nueve configuraciones para ese fragmento, sin prueba de precisión sobre una reserva. Protección de división por cero permanece BLOCKED para activación por falta de regresión musical independiente.
 
 2026-12-05 UTC — Preparada candidata técnica v2.78 de fuentes y pruebas sin maestro ni pesos. Diferencia perfil operativo manual de herramientas experimentales; por probar como paquete extraído y por revisar licencias en la integración privada. No es versión final ni certificación musical.
+
+2026-12-05 UTC — Candidata: paquete extraído ejecutó 100 pruebas PASS y una optativa SKIPPED; manifest por archivo verificado. Preparación técnica de transferencia, no integración privada ni certificación de precisión. Inventario A–F en PRIVATE-TRANSFER.md. Persisten BLOCKED: cuatro realizaciones externas sin entradas locales idénticas, Jersey, calibraciones y reserva independiente.
