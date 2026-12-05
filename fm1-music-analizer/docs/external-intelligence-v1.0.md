@@ -2009,3 +2009,7 @@ Cotejo independiente sin tocar el maestro ni la rama de Codex. FMP2/FVS1: 448.00
 ### Auditoría 021: concentración científica e índice 112–202
 
 [Índice](PHASE14-SCIENCE-TRANSFER-INDEX.md) y [201–202](TWO-SIDED-TRACK-WITNESS-201-202.md). Priorizar recuperación Dettato (60 % orientativo), Basic Pitch por causa (20 %), atribución instrumental (10 %), auditoría Codex al publicar (10 %). Conservar reparaciones legítimas y no sustituir GROUPED por RAW. La prueba con pistas directas requiere un enrutamiento verificable y falla aún en continuidades e identidades indistinguibles. Vectores QA atómicos publicados, sin nueva integración. Maestro y rama de Codex intactos.
+
+### 05/12 · Auditoría 021 · Cortes 203–205
+
+[Detalles](RAW-END-DIFFERENTIAL-RELEASE-203-205.md). Nueva prueba focalizada de finales RAW: firma diferencial de parciales distingue ganancia común, pero no una atenuación interna que genera el mismo PCM. No habilitar. SunVox scope no admitido como toma síncrona; buscar un método con reloj verificable o cambiar de mecanismo. Auditoría independiente del nuevo head de Codex mantiene comparación por identidades y revisión atómica en modo diagnóstico. `confidence:null` / `BLOCKED_FOR_SELECTION`.
