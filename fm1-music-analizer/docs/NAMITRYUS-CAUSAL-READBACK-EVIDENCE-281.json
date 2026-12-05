@@ -1,0 +1,13 @@
+{
+  "code_sha": "966feb78bba2fce4ce4158d92f9a8f442ef0632e6858214bf172ab5337206020",
+  "confidence": null,
+  "id": "NAMITRYUS-CAUSAL-READBACK-281",
+  "input_pcm_sha": "bbe4d9ebd40228fe499ab2763f0ebafa79aca5436f9f91517c430c7025ed1998",
+  "localized_support": 0,
+  "pitch_corroborated": 0,
+  "plan_sha": "1ffadadfb6d0775c5821a061e483ec3e787c0dfb8753cc10593803c747ef55ac",
+  "private_measurements_sha": "327ab9df0c0704249ae7f6657a5a04a3b26cd5da64523ea69c91fc0ca6e5ce57",
+  "references_sha": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "selection": "BLOCKED_FOR_SELECTION",
+  "tested_commands": 12
+}
