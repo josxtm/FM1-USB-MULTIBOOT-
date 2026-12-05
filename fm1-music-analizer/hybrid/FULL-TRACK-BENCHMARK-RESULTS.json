@@ -1,0 +1,84 @@
+{
+  "schema": "FM1-FULL-TRACK-BENCHMARK/16E",
+  "status": "diagnostic_not_acceptance",
+  "revision_dot": "9a651d8",
+  "tracks": [
+    {
+      "track": "trilithon",
+      "duration_seconds": 242.97795918367348,
+      "wav_sha256": "f660234b771a28c9a180524ae19def2b0279054cdb4540a69af64aa07fb10e07",
+      "archive_sha256": "36dac19cf2cfbd123f6fd55421c77be0f5d54c7d408c7b13afd3ea87d776690a",
+      "events": 1583,
+      "quarantine": 0,
+      "midi_exported": 1583,
+      "midi_abstained": 0,
+      "interval_seconds": 30,
+      "events_per_interval": [
+        196,
+        133,
+        192,
+        174,
+        203,
+        280,
+        216,
+        187,
+        2
+      ],
+      "wall_seconds": 9.59266227799526,
+      "max_child_rss_kib": 473784,
+      "max_sampled_tree_pss_bytes": 483136512
+    },
+    {
+      "track": "caesium",
+      "duration_seconds": 228.15866666666668,
+      "wav_sha256": "174202c05fbc50d1d9284e2e71feb1d3f76536e982650bcaa2e2951c3e523fd4",
+      "archive_sha256": "170dd51e6371c6fffb326a3be210acd5f7b6bf27942f4f52bc6ad35245852008",
+      "events": 781,
+      "quarantine": 0,
+      "midi_exported": 781,
+      "midi_abstained": 0,
+      "interval_seconds": 30,
+      "events_per_interval": [
+        10,
+        98,
+        149,
+        93,
+        126,
+        90,
+        131,
+        84
+      ],
+      "wall_seconds": 15.856124751997413,
+      "max_child_rss_kib": 450600,
+      "max_sampled_tree_pss_bytes": 457056256
+    },
+    {
+      "track": "resonance",
+      "duration_seconds": 265.9896825396825,
+      "wav_sha256": "94067c79c4f15e0e6457cdaed10e875b901e5867407077b2a24d33280e5775ad",
+      "archive_sha256": "478dfbc96ea1972e8961c3878dc71f4272709be8828b5b2aaea53106bad80e0e",
+      "events": 838,
+      "quarantine": 0,
+      "midi_exported": 838,
+      "midi_abstained": 0,
+      "interval_seconds": 30,
+      "events_per_interval": [
+        52,
+        56,
+        87,
+        107,
+        128,
+        116,
+        98,
+        161,
+        33
+      ],
+      "wall_seconds": 14.808584602003975,
+      "max_child_rss_kib": 480164,
+      "max_sampled_tree_pss_bytes": 487092224
+    }
+  ],
+  "musical_accuracy": "BLOCKED: referencias exhaustivas no disponibles",
+  "dettato_full_track": "PENDING",
+  "notes": "no publicar audio ni resultados nota a nota; mediciones de Caesium y Resonance comparten CPU con Dettato"
+}

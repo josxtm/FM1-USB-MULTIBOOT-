@@ -1172,5 +1172,29 @@
       "models_included": false,
       "wheels_included": false
     }
+  },
+  "rpi4_phase16e": {
+    "utc": "2026-12-05",
+    "reference_rc2": "74fa669b53763dcfc3cade27963d951476cf9c9e",
+    "dot_fixed": "9a651d8",
+    "full_tracks": "FULL-TRACK-BENCHMARK-RESULTS.json",
+    "cross_arch": {
+      "workflow": 47570603952,
+      "status": "PASS de ejecución; diferencias numéricas en 2 entradas, PCM interno distinto en 3",
+      "input": "4 WAV sintéticos idénticos"
+    },
+    "activation_experiment": {
+      "track": "Trilithon completo",
+      "stock_rss_median_kib": 472736,
+      "memmap_rss_median_kib": 451452,
+      "raw_event_fields_equal": true,
+      "events": 1583,
+      "repetitions_per_mode": 3,
+      "accepted": false,
+      "limitations": "Dettato concurrente; ruta experimental sin exportación ni reserva independiente"
+    },
+    "dettato_full": "PENDING",
+    "automatic_selection": "BLOCKED_FOR_SELECTION",
+    "physical": "BLOCKED"
   }
 }

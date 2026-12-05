@@ -120,5 +120,6 @@
   ],
   "emulation": "F: no hay qemu-aarch64 disponible en este entorno",
   "hardware": "F: sin acceso a Raspberry Pi 4 ni tablet física; runner ARM64 genérico no equivale al dispositivo.",
-  "phase16d_memory": "ARM64 genérico 47565622115: caché tras instalación Dettato 1508786176 bytes; pico cgroup acumulado 2684354560 bytes; sin OOM. No Pi física ni optimización demostrada."
+  "phase16d_memory": "ARM64 genérico 47565622115: caché tras instalación Dettato 1508786176 bytes; pico cgroup acumulado 2684354560 bytes; sin OOM. No Pi física ni optimización demostrada.",
+  "phase16e": "CI 47570603952: WAV sintéticos idénticos entre x86/ARM genérico, mismas notas y tiempos, diferencias numéricas y PCM remuestreado; no certifica Pi física. BP memmap experimental sin aprobación por prueba bajo carga concurrente."
 }
