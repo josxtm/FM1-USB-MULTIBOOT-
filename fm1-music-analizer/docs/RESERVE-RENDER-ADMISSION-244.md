@@ -1,0 +1,15 @@
+# Reserva de consenso · admisión prospectiva 244
+
+**BLOCKED de admisión, no FAIL del algoritmo.** Se intentaron tres productores originales distintos de Tectonic con proyectos de LMMS nuevos para esta reserva, no canciones comerciales. El [plan y las huellas](RESERVE-RENDER-ADMISSION-EVIDENCE-244.json) (SHA-256 `629762031a1a63b235607656ea5aef997fa1906d714ed3fbaf53dfc7ad7be1d6`) permiten repetir la puerta. Antes del audio se fijó LMMS 1.2.2, dos renders por proyecto con HOME independiente y seis compases candidatos elegidos por solapamiento de pistas cromáticas, sin mirar modelos. WAV estéreo F32/44,1 kHz, sin modificar MMPZ ni normalizar. Los hashes de archivo y PCM se calculan por separado; las diferencias siguientes son del PCM, no del chunk PEAK.
+
+| Fuente | Cadena y licencia de ficha | Pico absoluto del recorte, réplicas | Diferencia RMS entre recortes (FS) |
+|---|---|---:|---:|
+| [MilkyGoose 23895](https://lmms.io/lsp/23895) | TripleOscillator, bombo de sintetizador y drum assets de LMMS; Creative Commons BY, versión no indicada | 2,543410 / 2,543410 | 1,72e−8 |
+| [Ryszard Zrybnicki 8823](https://lmms.io/lsp/8823) | TripleOscillator, LADSPA y buses; Creative Commons BY, versión no indicada | 1,132982 / 1,167885 | 0,165185 |
+| [Stanley 17140](https://lmms.io/lsp/17140) | TripleOscillator, procesamiento LADSPA y automatización; Artistic License 2.0 según ficha del proyecto | 1,735180 / 1,742044 | 0,070090 |
+
+Los tres fallaron repetición exacta completa y de ventana, y exceden unidad de escala en F32. Superar ±1 en F32 no prueba que los datos estén recortados: el requisito busca evitar saturación y conversiones no comparables. Los valores pequeños de MilkyGoose no cumplen identidad bit a bit; no se descartó una réplica ni se redondeó para fabricar coincidencia. Las advertencias de Carla no fueron relevantes para estos proyectos sin Carla. No se concluye qué plugin causa la no repetición.
+
+[20130](https://lmms.io/lsp/20130) se excluyó como positivo: solo Kicker; puede valer como control de percusión si se congela por separado. [23543](https://lmms.io/lsp/23543) no entra como productor nuevo (Monodream ya evaluado). [mshoxxDB](https://github.com/mic-tae/mshoxxdb) es una cadena Reason de un único productor y tiene CC BY-NC-SA 4.0, no cuenta como tres productores. [SPDMX](https://pnlong.github.io/SPDMX/) se considera como soporte multitrack sintético (CC BY 4.0, 44,1 kHz con MIDI), no grabación comercial ni sustitución automática de una reserva electrónica.
+
+**Tres productores investigados, seis renders ejecutados, cero admitidos; cero inferencias de motores en 244.** No se congelaron referencias dudosas ni se cambiaron parámetros de 232 para admitirlos. Siguiente propuesta válida: separar causas de generación por voz/efecto con controles de render nativo y una realización derivada explícita si procede; volver a congelar PCM y corroboración de notas antes de ejecutar. No publicar audio, proyectos, comandos ni pesos. `confidence:null/BLOCKED_FOR_SELECTION`.
