@@ -731,5 +731,45 @@
     "realization_manifest": "synthetic tests pass; external dataset manifests not available",
     "recovery": "diagnostic only; no correction approved",
     "independent_musical_improvement": "BLOCKED"
+  },
+  "phase14_final_2026_12_05": {
+    "status": "diagnostic_not_acceptance",
+    "atomic_vectors": {
+      "source": "ATOMIC-RELATED-EDITS-QA-202.json",
+      "passed": 11,
+      "total": 11,
+      "qualification": "witness evidence is fixture-only; no automatic application"
+    },
+    "onnx_silence": {
+      "runtime": "1.20.1 CPU intra 2 inter 1",
+      "batch_1_inferred_nonfinite": 7480,
+      "batch_2_inferred_nonfinite": 0,
+      "batch_3_inferred_nonfinite": 0,
+      "events_per_batch": [
+        0,
+        0,
+        0
+      ],
+      "details": "ONNX-BATCH-QA-2026-12-05.json"
+    },
+    "neon_identity": {
+      "scope": "tonal, non-quarantined, project command gates",
+      "raw_quarantined": 2,
+      "raw_complete": [
+        111,
+        8,
+        12
+      ],
+      "grouped_complete": [
+        104,
+        11,
+        19
+      ],
+      "complete_reference_ids_lost": 11,
+      "complete_reference_ids_gained": 4,
+      "qualification": "retrospective; historical universe differs; not new inference"
+    },
+    "realization": "partial: external Dot WAV and PCM hashes verified, but complete external realization manifest not supplied",
+    "independent_music_recovery": "BLOCKED"
   }
 }

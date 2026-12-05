@@ -109,3 +109,5 @@
 - Independently validate JSON/CSV/MIDI/provenance consistency and report MIDI abstention counts; protect ambiguous same-channel cross-track boundary ordering.
 
 2026-12-05 UTC — Añadidos manifiestos de realización externamente fijados, revisión atómica de propuestas e inspección numérica opt-in ONNX. Sin activación automática de correcciones ni selección de motor.
+
+2026-12-05 UTC — Sincronizados cortes científicos 203–205; revisadas atómicamente las 11 pruebas 202, reproducida la discrepancia ONNX por lote y evaluadas identidades Neon fuera de cuarentena. Sin corrección musical activada.
