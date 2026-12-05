@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 03fe9b0a760672f59e07270ef34bb07bfaf5029a
+          ref: 8029808f631748ac79e6f79ae4ffb37c074cd46e
           fetch-depth: 1
       - uses: actions/setup-python@v5
         with:
@@ -31,13 +31,13 @@ jobs:
           set -euo pipefail
           cd "$RUNNER_TEMP/fm1-rpi4"
           python "$GITHUB_WORKSPACE/fm1-music-analizer/hybrid/package_rpi4.py" FM1-MUSIC-ANALIZER-RPI4-ARM64-v0.1.0.zip
-          printf '%s  %s\n' '3e7673290ae5262c5e02f9b9ec298b30b17920314653d16af7d84f7a904b779d' 'FM1-MUSIC-ANALIZER-RPI4-ARM64-v0.1.0.zip' | sha256sum --check
+          printf '%s  %s\n' 'b9f668b7c11e366ce2195bf1fae36333b7efd4afb26006af09f93a6f141198dc' 'FM1-MUSIC-ANALIZER-RPI4-ARM64-v0.1.0.zip' | sha256sum --check
           unzip -p FM1-MUSIC-ANALIZER-RPI4-ARM64-v0.1.0.zip CANDIDATE-MANIFEST.json > CANDIDATE-MANIFEST.json
           sha256sum FM1-MUSIC-ANALIZER-RPI4-ARM64-v0.1.0.zip CANDIDATE-MANIFEST.json > SHA256SUMS
-          printf 'Prototipo experimental; NO probado en Raspberry Pi ni ARM64.\nCommit: %s\nSin audio, pesos ni maestro.\nConsulte RPI4-ARM64-DEPLOYMENT.md en el ZIP.\n' '03fe9b0a760672f59e07270ef34bb07bfaf5029a' > VERSION.txt
+          printf 'Prototipo experimental; NO probado en Raspberry Pi ni ARM64.\nCommit: %s\nSin audio, pesos ni maestro.\nConsulte RPI4-ARM64-DEPLOYMENT.md en el ZIP.\n' '8029808f631748ac79e6f79ae4ffb37c074cd46e' > VERSION.txt
       - uses: actions/upload-artifact@v4
         with:
-          name: FM1-MUSIC-ANALIZER-RPI4-ARM64-v0.1.0-03fe9b0
+          name: FM1-MUSIC-ANALIZER-RPI4-ARM64-v0.1.0-8029808
           path: ${{ runner.temp }}/fm1-rpi4/
           if-no-files-found: error
           retention-days: 30
