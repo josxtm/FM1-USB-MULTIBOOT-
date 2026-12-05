@@ -487,3 +487,11 @@ No confundir existencia de máximo original, apoyo del cuerpo y verificación de
 ## [FARHAD-PROGRESSIVE-RENDER-ADMISSION-157](FARHAD-PROGRESSIVE-RENDER-ADMISSION-157.md) · admisión aislada
 
 Repetibilidad exacta no acredita versión/timbre de un preset si hay avisos de carga. Para T, bloquear referencias audibles hasta corroborarlas; conservar el recorte original y los hashes como entrada prerregistrada para otra cadena.
+
+## [FARHAD-PROGRESSIVE-158–160](FARHAD-PROGRESSIVE-158-160.md) · contrato diagnóstico de portadoras distintas
+
+Cuando se conoce la ruta TripleOscillator, preservar tecla de comando, ajustes por oscilador/canal y tres referencias de portadoras verificadas por intervenciones independientes. No convertirlas en tres comandos. Comparar por ejes congelados con identidades propias. No usar p−12 o el eje con mejor F1 como regla para otras fuentes. El test harmónico 159 permanece FAIL como ancla de identidad aunque se prueben residuo y fase.
+
+## [FARHAD-NATIVE-RETRIGGER-MERGE-161](FARHAD-RETRIGGER-MERGE-161.md) · control positivo acústico de reataque
+
+Modificar solo dos campos semánticos: prolongar el primer comando y suprimir el segundo, a igualdad de fuente y ajustes. Exigir render repetible y conservar tanto miembros intactos como retirados y afectados. Distinguir cambio PCM de marcación del Note Off, y contar falsos reataques contra la versión de un solo comando. No corresponde integrar una corrección.
