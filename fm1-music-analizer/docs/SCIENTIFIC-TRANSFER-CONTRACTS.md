@@ -598,3 +598,7 @@ QA reproducible: partir del mismo patrón y comparar submezclas nativas sin camb
 **[225 ABI](ARM64-WHEEL-ABI-PREFLIGHT-225.md):** `cp312` AArch64 muestra la mayor disponibilidad de wheel en los locks fijados. Metadatos de archivo no son cierre de dependencias o medición de Pi; mantener ruta ONNX parcial diferenciada de instalación upstream. Prueba física offline pendiente.
 
 **[226 FAIL como testigo](MOMO-ALTERNATE-DURATION-226.md):** referencia Zyn de comando, pitch exacto, ±50 ms inicio, fin máx(50 ms, 20 % del gate). Ningún acierto exclusivo de YourMT3+ en los dos brazos comparados con Dettato; no promover ni extrapolar. Referencias/stems no entran al proponente. `confidence:null/BLOCKED_FOR_SELECTION`.
+
+### 227 · Causa del final corto en Momo: PASS de control, BLOCKED en inferencia
+
+Pista B auténtica reconstruida 224, p52 a tick 144 de 48 ticks, comparación de original, omisión y gate de 24 ticks. La captura RAW de ambos contextos terminó antes del soporte tonal corroborado por las ventanas +270/+340/+390 ms. A/O y H/O son evidencia causal de QA, no fuentes disponibles en máquina. Mantener todos los candidatos stock hasta demostrar soporte de fuente en el PCM observado con reservas independientes. [Medidas y hashes](MOMO-EARLY-END-CAUSAL-227.md).
