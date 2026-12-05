@@ -843,3 +843,8 @@ Con H0 solo, Basic Pitch acierta 116 completas; añadiendo H1 o H2, cero, inclus
 ## 114. BP-FUTURE/PAST-PCM-ATTENUATION-186/187 y BP-NEXT-COMMAND-CONTEXT-188
 
 [Informe y manifiesto](BP-CONTEXT-PCM-186-188.md). En tres rechazos de desarrollo, las 72 rampas de contexto no rescatan notas. La diferencia A/B dentro de la cola del primero cambia 10→13 frames y lo hace emitir, pero usa un render contrafactual, sobrepasa el testigo 39,819 ms y altera otras filas. No es un rescate sobre el audio original. Transferible como QA de sensibilidad a contexto, no como selector.
+
+
+## 115. IMMELMANN-SUNVOX-INTAKE-189 / SUNVOX-CLONE-DETACH-CONTROL-190 / 191–192
+
+[Informe y manifiesto](IMMELMANN-SUNVOX-189-192.md). SunVox, productor nuevo: el reemplazo aislado de una instancia clonada mantiene el PCM exacto, y dos comandos iguales cambian el audio por separado. Su altura estable no quedó corroborada ni en salida directa. Conservar como QA de edición, no reserva de precisión tonal; no se ejecutó el motor.
