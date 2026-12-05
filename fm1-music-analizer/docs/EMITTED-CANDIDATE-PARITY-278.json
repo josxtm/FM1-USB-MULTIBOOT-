@@ -1,0 +1,12 @@
+{
+  "command_sha": "fb37eef1c235898ea7421600f40dbc0b5091cce2db1489f5a67654b9e3714929",
+  "events": 9,
+  "observed_trace_sha": "5151644d7521a524b1786380891805c4b6c2b5c9957035ce2284832055f77ca5",
+  "pcm_sha": "58bc1a400d4aaaaf7819742f36a070f4cb271dad7e5df5ffcd86c15e2cab10b0",
+  "realization": "18587-7",
+  "rss_kib": 1536188,
+  "seconds": 48.94338708599997,
+  "status": "PASS",
+  "tracks": 2,
+  "wav_sha": "1ff6df446e3c63ba40235062299096da1ecca70a75de06293b30dd7218489700"
+}
