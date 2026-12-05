@@ -515,3 +515,7 @@ QA reproducible: partir del mismo patrón y comparar submezclas nativas sin camb
 ## DETTATO-TWO-SIDED-CARRIER y LEAK-VETO | FAIL generalización
 
 [173–175](DETTATO-TWO-SIDED-CARRIER-173-175.md). Guardas acústicas y de grafo local: solo RAW descartado por puntuación, comparar dos tramos contra portadoras simultáneas, medir soporte en ambos flancos, no mover stock, rechazar conflictos del mismo pitch. El mejor resultado en bajo aislado es un test de desarrollo, no contrato de corrección: portadoras dominantes pueden alternar mientras ambas fuentes siguen, y un eco puede pasar sin ningún nuevo comando. El veto de fase rechaza continuidad débil pero tampoco certifica identidad. No habilitar ni usar datos de referencia en propuestas.
+
+## BASSHOUSE-SHORT-DECODER-CAUSAL | PASS de QA, no corrector
+
+[176–178](BASSHOUSE-SHORT-CAUSAL-176-178.md). Fijar modelo, tamaños, reloj y onsets efectivos. Capturar `count` del scan sobre `remaining_energy` y `unmasked_count` con los mismos límites sobre frames originales; cruces de ≥0,3 a <0,3 dentro de candidato y ventana de parada señalan consumo, no propietario. Exigir paridad stock antes de interpretar. Celdas artificialmente donadas pueden inducir consumo nuevo aunque el caso original no esté enmascarado. Distinción útil para diseñar negativos. No introducir adaptador de selección ni rescate sobre audio de procedencia desconocida.
