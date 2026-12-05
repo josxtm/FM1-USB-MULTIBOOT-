@@ -1,0 +1,387 @@
+{
+  "aggregates": {
+    "delay": {
+      "BP": {
+        "kit": 0,
+        "kit_pitch36": 0,
+        "outside_or_invalid": 0,
+        "total": 22
+      },
+      "GROUPED": {
+        "kit": 7,
+        "kit_pitch36": 4,
+        "outside_or_invalid": 1,
+        "total": 64
+      },
+      "RAW": {
+        "kit": 0,
+        "kit_pitch36": 0,
+        "outside_or_invalid": 0,
+        "total": 71
+      },
+      "REPAIR": {
+        "kit": 0,
+        "kit_pitch36": 0,
+        "outside_or_invalid": 1,
+        "total": 58
+      }
+    },
+    "kick": {
+      "BP": {
+        "kit": 0,
+        "kit_pitch36": 0,
+        "outside_or_invalid": 0,
+        "total": 0
+      },
+      "GROUPED": {
+        "kit": 6,
+        "kit_pitch36": 3,
+        "outside_or_invalid": 0,
+        "total": 6
+      },
+      "RAW": {
+        "kit": 0,
+        "kit_pitch36": 0,
+        "outside_or_invalid": 0,
+        "total": 0
+      },
+      "REPAIR": {
+        "kit": 0,
+        "kit_pitch36": 0,
+        "outside_or_invalid": 0,
+        "total": 0
+      }
+    },
+    "mix": {
+      "BP": {
+        "kit": 0,
+        "kit_pitch36": 0,
+        "outside_or_invalid": 0,
+        "total": 24
+      },
+      "GROUPED": {
+        "kit": 3,
+        "kit_pitch36": 3,
+        "outside_or_invalid": 2,
+        "total": 55
+      },
+      "RAW": {
+        "kit": 0,
+        "kit_pitch36": 0,
+        "outside_or_invalid": 0,
+        "total": 65
+      },
+      "REPAIR": {
+        "kit": 0,
+        "kit_pitch36": 0,
+        "outside_or_invalid": 2,
+        "total": 54
+      }
+    },
+    "synth": {
+      "BP": {
+        "kit": 0,
+        "kit_pitch36": 0,
+        "outside_or_invalid": 0,
+        "total": 22
+      },
+      "GROUPED": {
+        "kit": 6,
+        "kit_pitch36": 6,
+        "outside_or_invalid": 3,
+        "total": 57
+      },
+      "RAW": {
+        "kit": 0,
+        "kit_pitch36": 0,
+        "outside_or_invalid": 0,
+        "total": 65
+      },
+      "REPAIR": {
+        "kit": 0,
+        "kit_pitch36": 0,
+        "outside_or_invalid": 3,
+        "total": 53
+      }
+    }
+  },
+  "confidence": null,
+  "emissions_seal_sha": "51e1a7cb37363153167fc0364b1fa3f63b46e4825675c7d3bc606d94f134ae71",
+  "execution": {
+    "delay": {
+      "bp": {
+        "arch": "x86_64",
+        "inference_seconds": 0.13219435800002088,
+        "load_seconds": 0.19515991700001223,
+        "max_rss_kib": 234024,
+        "result_sha": "245399b4791bd60b7fb5846ee9b1cdfe18a514f2278271c814a93430128e2534",
+        "versions": {
+          "bp": "0.4.0",
+          "model_sha": "2c3c1d144bfa61ad236e92e169c13535c880469a12a047d4e73451f2c059a0ec",
+          "onnxruntime": "1.20.1"
+        }
+      },
+      "det": {
+        "arch": "x86_64",
+        "inference_seconds": 37.54366636200001,
+        "load_seconds": 1.7643427900000006,
+        "max_rss_kib": 1736488,
+        "result_sha": "8b6edf5708d51166bf24787c00edb62e12b19117d96f7c08d37a64f74e5e6939",
+        "versions": {
+          "dettato": "2.0.1",
+          "observer_sha": "7a59fe0d197f59eab6d6f2efb32f47f801719a177226ff906f80fc22755f3d01",
+          "torch": "2.7.1+cpu",
+          "weights_sha": {
+            "dettato-drums/model.safetensors": "fbdf6243f721dc2e445270671a9361104028d331b6b9d4641ce24102cdef9613",
+            "dettato-evidence/model.safetensors": "25f06767a6ad72a9d409701b11ae500bd54622b3d7ddde8dd51152a148a3833a",
+            "dettato-grouper/model.safetensors": "4d46f18dc59201d4392b5ee31a3e0640ea89268cf1fa7b8b087dcd910193e07c",
+            "dettato/model.safetensors": "696d22c5341c6e3df1bdb5670cb7945b65aa36f06811dfa5dfe73dc06cd53be5"
+          }
+        }
+      }
+    },
+    "kick": {
+      "bp": {
+        "arch": "x86_64",
+        "inference_seconds": 0.209026802000011,
+        "load_seconds": 0.19515991700001223,
+        "max_rss_kib": 205364,
+        "result_sha": "382c3bf763cd7d39c933276acb80cc3dafd1abd278000ffb4015d74bc41274e6",
+        "versions": {
+          "bp": "0.4.0",
+          "model_sha": "2c3c1d144bfa61ad236e92e169c13535c880469a12a047d4e73451f2c059a0ec",
+          "onnxruntime": "1.20.1"
+        }
+      },
+      "det": {
+        "arch": "x86_64",
+        "inference_seconds": 35.403723441,
+        "load_seconds": 1.7643427900000006,
+        "max_rss_kib": 1574012,
+        "result_sha": "41cdbe37292b894d254cc632c724b360ea6d75d3ff38580a0d9d662456e56352",
+        "versions": {
+          "dettato": "2.0.1",
+          "observer_sha": "7a59fe0d197f59eab6d6f2efb32f47f801719a177226ff906f80fc22755f3d01",
+          "torch": "2.7.1+cpu",
+          "weights_sha": {
+            "dettato-drums/model.safetensors": "fbdf6243f721dc2e445270671a9361104028d331b6b9d4641ce24102cdef9613",
+            "dettato-evidence/model.safetensors": "25f06767a6ad72a9d409701b11ae500bd54622b3d7ddde8dd51152a148a3833a",
+            "dettato-grouper/model.safetensors": "4d46f18dc59201d4392b5ee31a3e0640ea89268cf1fa7b8b087dcd910193e07c",
+            "dettato/model.safetensors": "696d22c5341c6e3df1bdb5670cb7945b65aa36f06811dfa5dfe73dc06cd53be5"
+          }
+        }
+      }
+    },
+    "mix": {
+      "bp": {
+        "arch": "x86_64",
+        "inference_seconds": 0.14388084000000845,
+        "load_seconds": 0.19515991700001223,
+        "max_rss_kib": 233896,
+        "result_sha": "3ccc06bb73f3daba72f1709210f224ae7d5e0cb6caab45cd8f2448b0d28d6bc7",
+        "versions": {
+          "bp": "0.4.0",
+          "model_sha": "2c3c1d144bfa61ad236e92e169c13535c880469a12a047d4e73451f2c059a0ec",
+          "onnxruntime": "1.20.1"
+        }
+      },
+      "det": {
+        "arch": "x86_64",
+        "inference_seconds": 35.74439954800002,
+        "load_seconds": 1.7643427900000006,
+        "max_rss_kib": 1733940,
+        "result_sha": "1d753fa42b3e823a165a33d3f2d968cab9f8e8eb2ea1380c3d0832db0661d168",
+        "versions": {
+          "dettato": "2.0.1",
+          "observer_sha": "7a59fe0d197f59eab6d6f2efb32f47f801719a177226ff906f80fc22755f3d01",
+          "torch": "2.7.1+cpu",
+          "weights_sha": {
+            "dettato-drums/model.safetensors": "fbdf6243f721dc2e445270671a9361104028d331b6b9d4641ce24102cdef9613",
+            "dettato-evidence/model.safetensors": "25f06767a6ad72a9d409701b11ae500bd54622b3d7ddde8dd51152a148a3833a",
+            "dettato-grouper/model.safetensors": "4d46f18dc59201d4392b5ee31a3e0640ea89268cf1fa7b8b087dcd910193e07c",
+            "dettato/model.safetensors": "696d22c5341c6e3df1bdb5670cb7945b65aa36f06811dfa5dfe73dc06cd53be5"
+          }
+        }
+      }
+    },
+    "synth": {
+      "bp": {
+        "arch": "x86_64",
+        "inference_seconds": 0.12787208999998256,
+        "load_seconds": 0.19515991700001223,
+        "max_rss_kib": 231208,
+        "result_sha": "bc3b1e57edd96a71b80f38056fdd168b0afed105f7cd23b7b233a6aaf8b87480",
+        "versions": {
+          "bp": "0.4.0",
+          "model_sha": "2c3c1d144bfa61ad236e92e169c13535c880469a12a047d4e73451f2c059a0ec",
+          "onnxruntime": "1.20.1"
+        }
+      },
+      "det": {
+        "arch": "x86_64",
+        "inference_seconds": 36.84770787100001,
+        "load_seconds": 1.7643427900000006,
+        "max_rss_kib": 1708552,
+        "result_sha": "1030a9ba0d5712929c6dbfade7e62724074513b9fcd8ba04450decfd65b64853",
+        "versions": {
+          "dettato": "2.0.1",
+          "observer_sha": "7a59fe0d197f59eab6d6f2efb32f47f801719a177226ff906f80fc22755f3d01",
+          "torch": "2.7.1+cpu",
+          "weights_sha": {
+            "dettato-drums/model.safetensors": "fbdf6243f721dc2e445270671a9361104028d331b6b9d4641ce24102cdef9613",
+            "dettato-evidence/model.safetensors": "25f06767a6ad72a9d409701b11ae500bd54622b3d7ddde8dd51152a148a3833a",
+            "dettato-grouper/model.safetensors": "4d46f18dc59201d4392b5ee31a3e0640ea89268cf1fa7b8b087dcd910193e07c",
+            "dettato/model.safetensors": "696d22c5341c6e3df1bdb5670cb7945b65aa36f06811dfa5dfe73dc06cd53be5"
+          }
+        }
+      }
+    }
+  },
+  "geometry": {
+    "activity_windows": {
+      "both": 18,
+      "kick_only": 0,
+      "neither": 0,
+      "synth_only": 102
+    },
+    "arms": {
+      "delay": {
+        "frames": 288000,
+        "pcm_sha": "45c36dbe111c0f7748951c182b89432974bcb95cf551f629622705ae71aab624",
+        "peak_fs": 0.17947247624397278,
+        "wav_sha": "7d73058e5ba37080174b60102157f286e683966e828716d1fad1e6ae79b82e1c"
+      },
+      "kick": {
+        "frames": 288000,
+        "pcm_sha": "9773edf21c63e638e4a1d0e0b7a148a53adeaba4d85377e6df680e0bcccca594",
+        "peak_fs": 0.1589372158050537,
+        "wav_sha": "979ab962702d4683961689f8a494168b26e238e369eca54c66881c5b5240cf0c"
+      },
+      "mix": {
+        "frames": 288000,
+        "pcm_sha": "7cd88835c3617e607943f2ce30a559607e0d49c82433821215a6019482a7dd2c",
+        "peak_fs": 0.19262169301509857,
+        "wav_sha": "b0aeb194f61cf59c597dc7383b38363659d4121e92fd456bdf5662ef694e7473"
+      },
+      "synth": {
+        "frames": 288000,
+        "pcm_sha": "1612e873e7c7caa1712c27b8d63c270429fc889107a762410a44bd3e39e8e1a5",
+        "peak_fs": 0.14986751973628998,
+        "wav_sha": "615c49df277e1ec041aa11ca4ce46da2aa31bb4a20733fe5c005bdbadaae37f1"
+      }
+    },
+    "input_sha": "b38f8eb606491aac015f7a2e2740b4bd589a0b6fbf666bb1f50c29eb4d951d73",
+    "origin_start_sec": 168,
+    "plan_sha": "9be4ad7905cde13256d10e38ee38d729d5dedd03cd0ecce9859a2faab8fce846",
+    "prep_sha": "033c8418f8cdcf3b99dbbdf46e50578ddb0129d5f2703d5249621f1c55b4cda6",
+    "source": [
+      {
+        "aac_sha256": "9c8453da5e4a6af20b5f438558cbe439a86f9ea6355e076010878bf0590a0903",
+        "channels": 2,
+        "file": "6.Caesium_Stem_KICK.m4a",
+        "frames": 11342784,
+        "git_blob_sha1": "70dde77e2a15a2d481b04618b04b745556d0262f",
+        "pcm_sha256": "3fd211db7594352c338e70ae1457b7f4435be4c111d2f0c9e95bfa8b6df68859",
+        "sample_rate": 48000
+      },
+      {
+        "aac_sha256": "aecc2994ddb51084557d4a19a2a14ac9619c2dd15afa4775ac1c125596bb44eb",
+        "channels": 2,
+        "file": "6.Caesium_Stem_MINILOGUE_SYNTH.m4a",
+        "frames": 11342784,
+        "git_blob_sha1": "818605c073543b76cd07a380c0d91d44be3794ae",
+        "pcm_sha256": "b8f56554ad1a428e1eb779bcbdb91c589d33781cbbb5b47bfce6bd14b6fac830",
+        "sample_rate": 48000
+      }
+    ]
+  },
+  "id": "CAESIUM-KICK-INTERVENTION-285",
+  "kick_route_pitch36_correspondences": {
+    "delay": {
+      "0.0": {
+        "arm": 4,
+        "baseline": 3,
+        "maximum": 0,
+        "unique_reciprocal": 0
+      },
+      "0.25": {
+        "arm": 4,
+        "baseline": 3,
+        "maximum": 3,
+        "unique_reciprocal": 3
+      }
+    },
+    "mix": {
+      "0.0": {
+        "arm": 3,
+        "baseline": 3,
+        "maximum": 3,
+        "unique_reciprocal": 3
+      },
+      "0.25": {
+        "arm": 3,
+        "baseline": 3,
+        "maximum": 0,
+        "unique_reciprocal": 0
+      }
+    }
+  },
+  "runner_sha": "e0c342a624d139b76aef3b331dae7ef8c01f03b41898993efdb1e8f39071aa5e",
+  "score_sha": "dcb5e977f727b9f4defb625f77e8768731564ef2fcedd027ed24349576698dc7",
+  "selection": "BLOCKED_FOR_SELECTION",
+  "status": "DIAGNOSTIC",
+  "synth_emission_correspondences": {
+    "delay": {
+      "BP": {
+        "arm": 22,
+        "baseline": 22,
+        "maximum": 20,
+        "unique_reciprocal": 20
+      },
+      "GROUPED": {
+        "arm": 56,
+        "baseline": 48,
+        "maximum": 48,
+        "unique_reciprocal": 47
+      },
+      "RAW": {
+        "arm": 71,
+        "baseline": 65,
+        "maximum": 61,
+        "unique_reciprocal": 47
+      },
+      "REPAIR": {
+        "arm": 57,
+        "baseline": 50,
+        "maximum": 49,
+        "unique_reciprocal": 45
+      }
+    },
+    "mix": {
+      "BP": {
+        "arm": 24,
+        "baseline": 22,
+        "maximum": 20,
+        "unique_reciprocal": 20
+      },
+      "GROUPED": {
+        "arm": 50,
+        "baseline": 48,
+        "maximum": 46,
+        "unique_reciprocal": 46
+      },
+      "RAW": {
+        "arm": 65,
+        "baseline": 65,
+        "maximum": 60,
+        "unique_reciprocal": 49
+      },
+      "REPAIR": {
+        "arm": 52,
+        "baseline": 50,
+        "maximum": 47,
+        "unique_reciprocal": 43
+      }
+    }
+  }
+}
