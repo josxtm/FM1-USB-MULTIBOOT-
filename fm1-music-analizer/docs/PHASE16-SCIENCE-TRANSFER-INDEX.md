@@ -25,3 +25,15 @@ Leyenda: **A** diagnóstico; **B** experimental; **C** rechazado para uso operat
 
 - La PR #119 permanece en borrador. Head `79a00cd` incorporó los cortes Dot 249–259, incluido el rechazo 257, y cambios en backend, trabajador, validación del ZIP e interfaz. [CI ligera 47549500980](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47549500980) en verde, sin nuevo paquete.
 - [CI ARM64 47548986409](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47548986409) **PASS en el commit anterior `87c1f58`** con runner `ubuntu-24.04-arm` nativo, no Raspberry Pi ni QEMU. Ejecuta unittest e inferencia Basic Pitch ONNX en señales sintéticas; instala dependencias en línea con `--no-deps`; `pip check` no bloquea la prueba. No prueba instalación completa offline, Dettato, paridad musical, Android ni Raspberry Pi física. El [artefacto 15944079837](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47548986409/artifacts/15944079837) es diagnóstico, no instalador v0.2.0.
+
+
+### 262 · Contraste por tramos de Dettato
+
+[CONTEXT-DELTA-262](CONTEXT-DELTA-262.md), **A: diagnóstico causal de laboratorio**. El primer tramo convolucional 0–4 ya cambia el resultado en ambos sentidos. También lo hacen por separado las dos atenciones finales; la GRU final sola no cambia los objetivos. Los trasplantes alteran picos fuera de los objetivos y requieren un donante aislado. No incorporar ni suprimir capas. Próxima prueba: localizar la pérdida dentro de 0–4 o ensayar un testigo conservador a partir solo del PCM original, con fuentes confundibles y reserva nueva.
+
+
+### 263 · Verificación técnica ARM64 de Codex
+
+[Informe 263](CODEX-ARM64-NATIVE-QA-263.md): CI nativa Ubuntu ARM64 en `87c1f58`, 110 pruebas superadas y una omitida, Basic Pitch ONNX de verdad. Aparte, 8/8 pruebas del servidor y una exportación verificada con el head `79a00cd` en x86-64. No es instalador v0.2.0, marcha física en Pi 4 ni equivalencia entre versiones de ORT.
+
+**Después:** [candidata v0.2.0 experimental](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47549846158/artifacts/15944962147) publicada. Dot reconstruyó el ZIP interior exacto desde `6a3d9f9` y verificó 126 entradas del manifiesto. No incluye modelos ni wheelhouse; no instalada en Pi 4. El head `26e7fb7` tiene la CI ligera en verde y absorbe 260–261.
