@@ -35,3 +35,8 @@
 ### Admisión de una cadena adicional
 
 **BLOCKED antes de inferencia.** Se probó un derivado seco del arpegio de [EsoXLB-CPU](https://github.com/LMMS/lmms/blob/94363be152f526edba4e884264d891f1361cf54b/data/projects/demos/EsoXLB-CPU.mmpz), [Artistic 2.0 según LMMS](https://github.com/LMMS/lmms/blob/94363be152f526edba4e884264d891f1361cf54b/data/projects/demos/LICENSES.TXT). Copia aislada ZynAddSubFX, primeros cuatro patrones por posición y un compás de prerroll. En dos renders a 44,1 kHz estéreo float32, discreparon 30.717 de los primeros 440.000 frames (pico de diferencia 0,041256 FS). Plan SHA `4e277d14810bd3f791135c808280c57c415afd1e6af4f032a8395287bfd1e85b`. No se eligió una réplica ni se admitió como reserva; sin audio, proyecto o referencias privadas publicados.
+
+
+### 266 · Contraste por carril y bloque
+
+[PITCHMIX-LOCALITY-266](PITCHMIX-LOCALITY-266.md), **A · diagnóstico**. Los vecinos ±1/±2 de los primeros cinco bloques, trasplantados juntos, devuelven 6/6 y 8/8 picos en B→BM; los armónicos seleccionados no. No ocurre al aplicar un solo bloque en ambas ventanas ni se reproduce la pérdida en sentido inverso. La intervención cambia el mapa global y usa donantes aislados; no recuperar automáticamente, no silenciar carriles. Próxima prueba: evidencia de separación local a partir del PCM original, con fuentes próximas confundibles, exposición ciega suficiente y reserva independiente.
