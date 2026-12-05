@@ -34,7 +34,7 @@ def checked_config(data):
     if profile["master"]!="internal":raise ValueError("internal master required")
     return {"bindings":bindings,"profile":profile}
 
-def read_config(directory):
+def read_record(directory):
     directory=private_directory(directory)
     path=directory/SESSION
     try:fd=os.open(path,os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK)
@@ -45,7 +45,14 @@ def read_config(directory):
             raise PermissionError("unsafe persisted session")
         raw=stream.read(LIMIT+1)
     if len(raw)>LIMIT:raise ValueError("session too large")
-    return checked_config(json.loads(raw))
+    data=json.loads(raw)
+    if isinstance(data,dict) and set(data)=={"mode","previous"} and data["mode"]=="enrollment":
+        return {"mode":"enrollment","previous":checked_config(data["previous"])}
+    return checked_config(data)
+
+def read_config(directory):
+    record=read_record(directory)
+    return None if record is None or record.get("mode")=="enrollment" else record
 
 def save_config(directory,bindings,profile):
     directory=private_directory(directory)
@@ -63,6 +70,42 @@ def save_config(directory,bindings,profile):
         try:os.fsync(fd)
         finally:os.close(fd)
     finally:os.unlink(name)
+    return data
+
+def replace_record(directory,expected,data):
+    directory=private_directory(directory)
+    if read_record(directory)!=expected:raise ValueError("configuration changed")
+    raw=(json.dumps(data,sort_keys=True,indent=2,allow_nan=False)+"\n").encode()
+    if len(raw)>LIMIT:raise ValueError("session too large")
+    fd,name=tempfile.mkstemp(prefix=".session-",dir=directory)
+    try:
+        with os.fdopen(fd,"wb") as stream:
+            os.fchmod(stream.fileno(),0o600)
+            stream.write(raw);stream.flush();os.fsync(stream.fileno())
+        os.replace(name,directory/SESSION)
+        fd=os.open(directory,os.O_RDONLY|os.O_DIRECTORY)
+        try:os.fsync(fd)
+        finally:os.close(fd)
+    finally:
+        if os.path.exists(name):os.unlink(name)
+
+def begin_rebind(directory,status):
+    record=read_record(directory)
+    if record is None or record.get("mode")=="enrollment":
+        raise ValueError("no operational session")
+    if status.get("recovery_state")!="maintenance" or status.get("running") is not False:
+        raise ValueError("MIDI must be detached first")
+    previous=checked_config({"bindings":record["bindings"],
+        "profile":{k:status[k] for k in ("master","bpm","routes")}})
+    replace_record(directory,record,{"mode":"enrollment","previous":previous})
+
+def finish_rebind(directory,bindings=None):
+    record=read_record(directory)
+    if record is None or record.get("mode")!="enrollment":
+        raise ValueError("not in reassignment mode")
+    previous=record["previous"]
+    data=previous if bindings is None else checked_config({"bindings":bindings,"profile":previous["profile"]})
+    replace_record(directory,record,data)
     return data
 
 def wait_worker(child,runtime,stopping,timeout=12):
@@ -89,27 +132,41 @@ def stop_worker(child):
 
 def serve_enrollment(address,token,state,stopping):
     config=None
+    record=read_record(state)
+    rebind=record is not None and record.get("mode")=="enrollment"
     profile=normalize_profile(json.loads((ROOT/"profile.example.json").read_text()))
     def activate(bindings):
         nonlocal config
-        config=save_config(state,bindings,profile)
-    with EnrollmentGateway(address,token,activate=activate) as server:
+        config=finish_rebind(state,bindings) if rebind else save_config(state,bindings,profile)
+    def cancel():
+        nonlocal config
+        config=finish_rebind(state)
+    with EnrollmentGateway(address,token,activate=activate,cancel=cancel if rebind else None) as server:
         server.timeout=.25
         while not stopping() and config is None:server.handle_request()
     return config
 
 def serve_operation(address,token,state,runtime,stopping):
     drafts=private_directory(state/"drafts")
+    switching=False
+    def rebind(revision):
+        nonlocal switching
+        reply=request(runtime,{"action":"prepare_rebind","expected_revision":revision})
+        if not reply.get("ok"):return reply
+        begin_rebind(state,reply["state"])
+        switching=True
+        return {"ok":True,"reassignment":True}
     child=subprocess.Popen([sys.executable,str(Path(__file__).resolve()),"--worker",
                             "--state-dir",str(state),"--runtime-dir",str(runtime)])
     try:
         if not wait_worker(child,runtime,stopping):return
-        with Gateway(address,token,lambda data:request(runtime,data),drafts=DraftStore(drafts)) as server:
+        with Gateway(address,token,lambda data:request(runtime,data),drafts=DraftStore(drafts),rebind=rebind) as server:
             server.timeout=.25
-            while not stopping():
+            while not stopping() and not switching:
                 if child.poll() is not None:raise RuntimeError("MIDI worker exited")
                 server.handle_request()
     finally:stop_worker(child)
+    return switching
 
 def run_parent(state,runtime,token):
     fd=os.open(runtime/"supervisor.lock",os.O_CREAT|os.O_RDWR|os.O_NOFOLLOW,0o600)
@@ -127,8 +184,11 @@ def run_locked(state,runtime,token):
     signal.signal(signal.SIGTERM,on_stop)
     signal.signal(signal.SIGINT,on_stop)
     address=("10.42.17.1",8080)
-    if config is None:config=serve_enrollment(address,token,state,lambda:stop)
-    if config is not None and not stop:serve_operation(address,token,state,runtime,lambda:stop)
+    while not stop:
+        config=read_config(state)
+        if config is None:config=serve_enrollment(address,token,state,lambda:stop)
+        if config is None or stop:break
+        if not serve_operation(address,token,state,runtime,lambda:stop):break
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
