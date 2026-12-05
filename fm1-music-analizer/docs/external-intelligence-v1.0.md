@@ -1966,3 +1966,7 @@ Cotejo independiente sin tocar el maestro ni la rama de Codex. FMP2/FVS1: 448.00
 ### Fase 14: geometría de referencia, mezcla no aditiva y pérdida por identidad (169–172)
 
 [169–172](JERSEY-PATTERN-BUS-169-172.md): nuevo productor, Proyecto Jersey Club, no grabación comercial. La paridad PCM ocultaba un patrón de una barra: admitir solo tras acreditar 10/10 alturas previstas en la geometría reparada en copia. REPAIR pierde tres completas correctas en el bajo procesado; Basic Pitch iguala el recuento 2→2 con bombo pero pierde ambas identidades previas. En el bus original, la resta entre stems falla por 114 frames tras restaurar la geometría. Guardas de QA incorporadas; no se modifican motores ni se habilita consenso.
+
+### Fase 14: recuperación RAW condicional y fallos de observabilidad (173–175)
+
+[173–175](DETTATO-TWO-SIDED-CARRIER-173-175.md): +3 completas/−0 y sin FP nuevos en Jersey XPS. Falta reserva positiva; la continuidad débil y los ecos refutan el uso automático. Una variante de fase reduce falsos rescates por continuidad, pero no distingue ecos ni todas las fuentes homófonas. Conservar regla desactivada, sin cambios de duraciones, puntuación ni stock.
