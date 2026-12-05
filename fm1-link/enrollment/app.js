@@ -6,6 +6,8 @@ function refresh(){
   el("scan").disabled=busy;
   for(const role of roles)el(role).disabled=busy||!scan;
   el("export").disabled=busy||!scan||roles.some(role=>!el(role).value);
+  el("cancel-rebind").hidden=!scan||!scan.can_cancel;
+  el("cancel-rebind").disabled=busy||!scan||!scan.can_cancel;
   el("activate").hidden=!scan||!scan.can_activate;
   el("activate").disabled=el("export").disabled;
 }
@@ -60,4 +62,15 @@ el("activate").addEventListener("click",async()=>{
     if(!body.committed)throw Error("La sesión no se ha guardado");
     reset();el("status").textContent="Sesión guardada. El router se abrirá desarmado. Recarga esta página para acceder a la GUI.";
   }catch(error){reset();el("status").textContent=error.message+" · Comprueba el estado antes de repetir.";}finally{busy=false;refresh();}
+});
+
+el("cancel-rebind").addEventListener("click",async()=>{
+  if(!scan||!scan.can_cancel||!confirm("¿Recuperar los puertos anteriores? El router quedará desarmado."))return;
+  busy=true;refresh();
+  try{
+    const body=await request("/api/cancel",{});
+    if(!body.cancelled)throw Error("Cancelación no confirmada");
+    reset();el("status").textContent="Asignaciones anteriores recuperadas. Recarga para acceder a la GUI.";
+  }catch(e){reset();el("status").textContent=e.message;}
+  finally{busy=false;refresh();}
 });
