@@ -1,0 +1,57 @@
+{
+  "confidence": null,
+  "final_wav_sha256": "61b06a2e779b2627e8b6e6e45552e19b87af5f4603299d9dac1868cf79277bf8",
+  "historical_manifest_sha256": "6456a602653d95a241752b0e519c090cbebf6296d6d745321f6a9ae9eab483e2",
+  "id": "TECTONIC-HISTORICAL-RECLIP-223",
+  "musical_scope": "no engine run, no musical reserve, artifact identity and geometry only",
+  "negative": {
+    "bad_crop_pcm_sha256": "00328197635119070c4cbd5a8f5f32f2e29e00bcfdd29f27ab9b93b70abd579c",
+    "raw_native_sha256": "43eb9c440ca074da5e350e2d45e14b290009ba7a4b3b4e25335981d4ef89870c",
+    "reason": "realization content hash mismatch"
+  },
+  "new_render_claim": false,
+  "new_wav_bit_exact": true,
+  "project_sha256": "77e2dd014b7dfa38e387fa2ae8124fe305aafc89233f14be9e6cfbeeb55d05c9",
+  "ref_rows": 190,
+  "refs_sha256": "84c2c7a60ed73e096b4d1545a1f16e2b2e6a0f2834264a4a81f9acc957b76386",
+  "rss_mib": 183.2734375,
+  "runner_sha256": "c149317cbd9eac2e51d831cf7d2ab3a542c27ea33acef52181d8543a14003716",
+  "seconds": 1.1867269599999872,
+  "selection": "BLOCKED_FOR_SELECTION",
+  "source_frames": [
+    604800,
+    1209600
+  ],
+  "source_wave_sha256": "4966d7cead5ded924658827f686258b2693b763757ce54df651f04ccfc1e8bea",
+  "status": "PASS_TECHNICAL_ONLY",
+  "stereo_geometry": {
+    "angle_deg": 2.453905241440774,
+    "folds": [
+      {
+        "gap": 0.04397877948629265,
+        "rank_ratio": 0.1383423218871614
+      },
+      {
+        "gap": 0.04633721787939738,
+        "rank_ratio": 0.13455257165429332
+      }
+    ],
+    "heldout": [
+      0.23369268804681875,
+      0.23519390086346006
+    ],
+    "reasons": [
+      "held_out_lag_residual"
+    ],
+    "status": "abstain"
+  },
+  "tested_head": "fd277576994a212f47f33a9acd083369a7db5d1a",
+  "verifier": {
+    "authentication": "not established by hashes",
+    "declared_kind": "new_render",
+    "manifest_sha256": "335d39750ca8c44367410172b6bfed679cd36dcf04d5ddc16458bc2faf6834ce",
+    "pcm_sha256": "63d197a8f2e6b09ffc6bcb32dcf0e927447e40ca2dbd613843db5a0d70739bd1",
+    "verified_pcm_relation": "unverified"
+  },
+  "verifier_source_sha256": "8b09a9f98e31bb103ca64f21dbb8aa77257af0f4f3bd4769cfbb77dcd2bb181d"
+}
