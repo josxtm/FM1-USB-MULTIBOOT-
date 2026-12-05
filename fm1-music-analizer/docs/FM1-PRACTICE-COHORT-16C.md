@@ -26,3 +26,8 @@
 - Eventos con identificador estable, tiempo entero en muestras con sample rate o ticks/PPQ y mapa de tempo. Mantener `command_start/end` separados de `acoustic_start/end`, pitch acústico separado de pitch de comando, velocidad y atribución con desconocidos explícitos. `confidence:null` si no existe calibración. El original y las adaptaciones no se sobrescriben.
 - Adaptación separada que declara `firmware_id`, revisión/build y hardware, capacidades A–E con testigos, cuantización, desviación temporal, límite de voces/pasos, eventos no representables e instrucciones manuales reproducibles. Verificar licencia del preset y no confundir FMP2 con preset exacto. Los cambios de timbre son aproximaciones.
 - Salida manual offline por defecto. MID, SYX, WAV y respaldo no son intercambiables, exigen adaptador específico validado y previsualización. El contrato no envía comandos, no flashea, no escribe un dispositivo ni modifica FM1 PRACTICE. Estado **PASS documental para la propuesta**, **BLOCKED** respecto a canon, adaptadores y prueba de firmware físico.
+
+
+## Si el criterio era «las 15 más instaladas»
+
+Sólo para el snapshot de **Firmware Hub**, ordenar `installs` no equivale a descargas globales. En ese catálogo: SLOOP 18.039; JIANT FM 12.376; Skiff 9.196; Felucca 6.354; AMB-1 5.489; FMini-1 5.003; OberVave 4.567; Mutable Dreams 3.951; X0X 3.773; CoralFlower 3.544; Melodee 3.410; Clipper 3.359; FRASIL 2.942; GR!MM 2.930; ChoralRoot 2.740. Esta lista es **otro criterio**, no reemplaza la cohorte pedagógica provisional ni confirma el acuerdo previo.
