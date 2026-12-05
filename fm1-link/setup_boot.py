@@ -83,11 +83,16 @@ def install_profile(path,profile,root_uid=0):
         if not hmac.compare_digest(private_read(path,root_uid),profile):
             raise ValueError("existing NetworkManager file differs")
         return
-    fd=os.open(path,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600)
-    with os.fdopen(fd,"wb") as stream:
-        os.fchmod(stream.fileno(),0o600)
-        stream.write(profile);stream.flush();os.fsync(stream.fileno())
-    syncdir(path.parent)
+    # Persist a complete file before exposing the final name. No overwrite.
+    fd,name=tempfile.mkstemp(prefix=".fm1-link-profile-",dir=path.parent)
+    try:
+        with os.fdopen(fd,"wb") as stream:
+            os.fchmod(stream.fileno(),0o600)
+            stream.write(profile);stream.flush();os.fsync(stream.fileno())
+        os.link(name,path,follow_symlinks=False)
+        syncdir(path.parent)
+    finally:
+        os.unlink(name)
 
 def check_host():
     if os.geteuid()!=0 or platform.machine()!="armv6l":
