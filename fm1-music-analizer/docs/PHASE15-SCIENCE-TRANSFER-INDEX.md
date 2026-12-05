@@ -72,3 +72,7 @@ Ningún ensayo físico en Pi 4 ni corrector habilitado. Siguiente reserva para 2
 | [238](DETTATO-DUAL-BOUNDARY-JERSEY-237-238.md#238--puede-obtenerse-el-segundo-testigo-desde-el-decodificador) | FAIL de la hipótesis / trazabilidad reproducible | Los candidatos de ataque no superan la puerta stock en XPS; dos aparecen en XPM. No es un caso de rescatar descartes de duración ni se pueden cruzar realizaciones. |
 
 Sin nueva reserva positiva validada, sin cambio de 232, sin selector ni ARM64 físico. La siguiente vía debe aportar evidencia distinta de una nota BP decodificada en XPS y probarse en una reserva nueva; no repetir cambiando las tolerancias sobre esos tres casos.
+
+## Fase 15C · Auditoría 027
+
+[Resumen para reanudar Codex](PHASE15B-15C-CODEX-RESUME.md). [239–242](PHASE15C-CONSENSUS-QA-239-242.md): 239 PASS estructural/negativos parciales; 240 clasificación de 13 restantes y 9 omisiones de nota completa; 241 igualdad de notas sin garantía de igualdad de matrices; 242 procedencia de máscara sin autorizar nuevas notas. [243](DUAL-BOUNDARY-ARCHIVE-TRIAGE-EVIDENCE-243.json): elegibilidad nula en diez realizaciones de archivo, no una reserva positiva. Se conserva 232 congelado, `confidence:null/BLOCKED_FOR_SELECTION`.
