@@ -602,3 +602,7 @@ QA reproducible: partir del mismo patrón y comparar submezclas nativas sin camb
 ### 227 · Causa del final corto en Momo: PASS de control, BLOCKED en inferencia
 
 Pista B auténtica reconstruida 224, p52 a tick 144 de 48 ticks, comparación de original, omisión y gate de 24 ticks. La captura RAW de ambos contextos terminó antes del soporte tonal corroborado por las ventanas +270/+340/+390 ms. A/O y H/O son evidencia causal de QA, no fuentes disponibles en máquina. Mantener todos los candidatos stock hasta demostrar soporte de fuente en el PCM observado con reservas independientes. [Medidas y hashes](MOMO-EARLY-END-CAUSAL-227.md).
+
+### 228 · FIN-TIMBRE-CROISE: FAIL de extensión, QA reproducible
+
+Entrada: PCM observado, pitch y final del baseline. Regla congelada: estimar perfil de ocho parciales antes del fin y predecir pares desde impares y viceversa. [Algoritmo, hashes, criterios y vectores](FIN-TIMBRE-CROISE-228.md). 20 TP, 31 FP y 0 FN de clase sintética, no de transcripción; 0/2 testigos naturales y 0/4 contrafactuales. La prueba B−O muestra falta de invariancia aun quitando la mezcla. Rechazado como testigo, sin reserva independiente ni cambio sobre stock.
