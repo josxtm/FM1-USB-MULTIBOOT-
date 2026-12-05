@@ -65,3 +65,10 @@ PR #119 en borrador, head verificado [f2d9862](https://github.com/josxtm/FM1-USB
 - **249/255 · Reproducir diagnóstico, no incorporar:** [ablación MilkyGoose](MILKYGOOSE-POLYPHONIC-PRE-RAW-249-255.md) (`afe26c4`). B 8/9 ataques RAW, B+P 3/9, B+M y mezcla 0/9, B_RMS 8/9. Antes de RAW desaparecen los picos de ataque, aunque el carril HCQT fundamental conserva energía. 250 solo recuperó una completa en un brazo contrafactual, no en las mezclas originales. No transponer, no activar ni seleccionar. Próximo: nuevo productor con oportunidades 232, patrón nuevo de evidencia pre-RAW y prueba preservando propietario de máscara.
 
 - **256 · Reproducir diagnóstico, no incorporar:** [un solo dueño de máscara](BP-MASK-ONE-OWNER-256.md) (`3cee42a`). Paridad stock 173/173. En las seis omisiones: cuatro candidatos empatados, cuatro siguen cortos y dos solapan al dueño. Cero altas admisibles. Una división del dueño requeriría su propio contrato atómico y evidencia independiente de cierre y ataque.
+
+
+### 257 · DUAL-BOUNDARY-232: falso positivo con eco reproducible
+
+[Informe y manifiesto 257](DUAL-BOUNDARY-ARCHIVED-257.md). **No incorporar como selector.** Cinco realizaciones históricas selladas, 14 bajas por puntuación, 13 dentro de soporte, dos propuestas tras todas las guardas. Bass House seco: +1 coincidencia completa con banda dominante (referencia parcial), ninguna identidad perdida en ese eje. Settel con eco: 32/0/0 → 32/1/0, sin pérdidas y con un falso positivo añadido; el seco no propone nada. Esto refuta la suficiencia de las guardas de 232 para despliegue. Conservar Tectonic como desarrollo y Settel L/E como QA negativo; no ajustar las tolerancias sobre él. `confidence:null` / `BLOCKED_FOR_SELECTION`. Rollback: descartar propuestas y conservar GROUPED.
+
+**Codex observado (solo lectura):** PR #119 borrador en `07e24fb`, QA `47537004489` verde. El paquete experimental `15939478063` figura disponible en CI `47536999708`; no es validación física de Raspberry Pi 4 ni revisión de la implementación por Dot.
