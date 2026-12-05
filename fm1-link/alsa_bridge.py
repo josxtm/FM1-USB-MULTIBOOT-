@@ -38,6 +38,52 @@ def verify_routes(snap, state, virtual, expected):
     if touching != expected:
         raise RuntimeError("ALSA subscriptions changed; stop and inspect")
 
+class ClockTiming:
+    """Bounded dispatch timing, not physical USB timing; reset on tempo/start."""
+    LIMITS=(100_000,250_000,500_000,750_000,1_000_000,1_500_000,2_000_000,3_000_000,5_000_000,10_000_000)
+    def __init__(self):
+        self.bins=[0]*(len(self.LIMITS)+1)
+        self.count=self.maximum=0
+        self.jitter_bins=[0]*(len(self.LIMITS)+1)
+        self.jitter_count=self.jitter_max=0
+        self.previous=None
+
+    def _record(self,bins,value):
+        for i,limit in enumerate(self.LIMITS):
+            if value<=limit:
+                bins[i]+=1
+                return
+        bins[-1]+=1
+
+    def observe(self,now,due,skipped):
+        late=max(0,now-due)
+        self._record(self.bins,late)
+        self.count+=1
+        self.maximum=max(self.maximum,late)
+        if self.previous is not None and skipped==self.previous[2]:
+            prev_now,prev_due,_=self.previous
+            jitter=abs((now-prev_now)-(due-prev_due))
+            self._record(self.jitter_bins,jitter)
+            self.jitter_count+=1
+            self.jitter_max=max(self.jitter_max,jitter)
+        self.previous=(now,due,skipped)
+
+    def _p95(self,bins,count,maximum):
+        if not count:return None
+        target=(95*count+99)//100
+        total=0
+        for limit,n in zip((*self.LIMITS,maximum),bins):
+            total+=n
+            if total>=target:return min(limit,maximum)
+
+    def status(self):
+        return {"scope":"software_pre_send_dispatch","samples":self.count,
+                "p95_lateness_upper_ns":self._p95(self.bins,self.count,self.maximum),
+                "max_lateness_ns":self.maximum if self.count else None,
+                "interval_samples":self.jitter_count,
+                "p95_interval_error_upper_ns":self._p95(self.jitter_bins,self.jitter_count,self.jitter_max),
+                "max_interval_error_ns":self.jitter_max if self.jitter_count else None}
+
 class Session:
     def __init__(self,engine,clock,send):
         self.engine,self.clock,self.send=engine,clock,send
@@ -52,6 +98,7 @@ class Session:
         self.pedals=set()
         self.last_musical=None
         self.profile_revision=0
+        self.timing=ClockTiming()
 
     def record(self,direction,role,message):
         if message[0] == 0xF8:
@@ -107,6 +154,7 @@ class Session:
             pulse=self.clock.poll(now)
             if pulse:
                 self.emit(self.engine.receive("internal",pulse))
+                self.timing.observe(now,self.clock.last_due_ns,self.clock.skipped)
         elif self.engine.running and self.last_external is not None and now-self.last_external>1_000_000_000:
             raise RuntimeError("external MIDI clock lost")
 
@@ -114,6 +162,7 @@ class Session:
         return {"master":self.engine.master,"running":self.engine.running,
                 "bpm":float(60*NANOSECONDS/(PPQN*self.clock.period)) if self.engine.master=="internal" else None,
                 "skipped_clock_ticks":self.clock.skipped,
+                "clock_timing":self.timing.status(),
                 "received":self.received,"sent":self.sent,
                 "held_notes":len(self.held),"held_pedals":len(self.pedals),
                 "profile_revision":self.profile_revision,
@@ -144,6 +193,7 @@ class Session:
             if type(data["bpm"]) not in (int,float):
                 raise ValueError("BPM must be numeric")
             self.clock.set_tempo(data["bpm"],now)
+            self.timing=ClockTiming()
         elif action=="stop":
             if self.engine.running:
                 self.clock.stop()
@@ -153,6 +203,7 @@ class Session:
             if self.engine.running:
                 raise ValueError("stop before start or continue")
             self.clock.start(now)
+            self.timing=ClockTiming()
             self.emit(self.engine.receive("internal",(0xFA if action=="start" else 0xFB,)))
         return self.status()
 
@@ -171,6 +222,7 @@ class Session:
         # If a send fails the outer session shuts down; no partial profile commit.
         self.emit(self.engine.panic())
         self.engine,self.clock=engine,clock
+        self.timing=ClockTiming()
         self.profile_revision+=1
         return self.status()
 
