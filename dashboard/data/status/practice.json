@@ -3,11 +3,11 @@
   "key": "practice",
   "project": "MWAVE-FM1",
   "module": "FM1 PRACTICE !!",
-  "status": "in_progress",
-  "stage": "RC39: acceso directo y navegación offline",
-  "updated_at": "2026-12-05T22:27:09.511Z",
-  "last_order_summary": "Validar RC38 y entregar RC39 con acceso directo a tutoriales existentes.",
-  "summary": "RC39 generada con acceso directo a 67 tutoriales, sin cambiar las 73 páginas embebidas. Chromium offline: búsqueda y retorno al catálogo correctos en dos tamaños.",
+  "status": "waiting",
+  "stage": "RC38: cierre técnico y entrega para validación del usuario",
+  "updated_at": "2026-12-05T22:36:50.215Z",
+  "last_order_summary": "Cerrar RC38 sin pruebas interactivas; el propietario realizará la validación funcional.",
+  "summary": "RC38 conservada sin cambios. Cierre técnico de distribución; navegación, audio, laboratorios y validación física delegados al propietario. Auditoría lingüística completa no acreditada.",
   "evidence": [
     "RC38 SHA-256 5bdcb54aac5a2279352af0b4397df28547d6bf3baf6269f1b0ffff511290c5c8",
     "Artefacto 2.1.129-r1 SHA-256 a979a44caaf52b5b6a0b8e881fca767d4c2b21c6e6f12267e5cb752967185ad5",
@@ -15,13 +15,14 @@
     "SQ-80: 1 recepción documental existente; no se añadió otra.",
     "RC39 SHA-256 04cbbe0f395d9e6c8b749759dbba0ad8a16244f35e1c9cf833b82ea1ae1b0c6b",
     "Índice de referencia canónico adb661e9f5e2ccca25ce5494152ec6a94c79355a3b80bbfa237c37cbabd6298f; sin reintegración.",
-    "Chromium offline mediante inyección HTML: búsqueda y navegación de retorno PASS en 834x1194 y 390x844; cero errores JS observados."
+    "Chromium offline mediante inyección HTML: búsqueda y navegación de retorno PASS en 834x1194 y 390x844; cero errores JS observados.",
+    "Decisión del propietario: no exigir pruebas interactivas automatizadas para cerrar RC38."
   ],
   "blockers": [
-    "Apertura file:// bloqueada por política del entorno; alternativa de inyección HTML validada.",
-    "Índice CI posterior no verificado; auditoría lingüística completa y prueba física pendientes."
+    "Validación funcional delegada al propietario por instrucción expresa.",
+    "Auditoría lingüística completa pendiente; no se certifica traducción integral."
   ],
-  "next_step": "Recuperar índice posterior validado y continuar auditoría lingüística y funcional.",
+  "next_step": "Recoger incidencias del propietario y corregir defectos reproducibles en una versión posterior sin sobrescribir RC38.",
   "links": [
     {
       "label": "CI de referencia",
