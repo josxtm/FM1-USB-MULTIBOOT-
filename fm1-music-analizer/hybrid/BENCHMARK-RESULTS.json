@@ -1044,6 +1044,22 @@
       "extract_tests": "119 PASS, 1 SKIPPED con dependencias existentes en x86-64",
       "models_included": false,
       "wheelhouse_included": false
+    },
+    "backend_arm64_offline": {
+      "workflow": 47551864794,
+      "source_commit": "4f783dc",
+      "status": "PASS",
+      "input": "WAV sintético 2 segundos",
+      "events": 1,
+      "quarantine": 0,
+      "network": "contenedor sin red exterior; HTTP loopback",
+      "outputs": [
+        "JSON",
+        "CSV",
+        "MIDI"
+      ],
+      "pip_check": "FAIL: TensorFlow ausente",
+      "physical": "BLOCKED"
     }
   }
 }
