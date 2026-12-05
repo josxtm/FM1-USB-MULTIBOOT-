@@ -691,3 +691,8 @@ Entrada: PCM observado, pitch y final del baseline. Regla congelada: estimar per
 ### 267 · Ajuste conjunto de octava y falsación de fuente
 
 [OCTAVE-COMPETING-FIT-267](OCTAVE-COMPETING-FIT-267.md), **A · diagnóstico; C · rechazado como selector**. Censo ciego en PCM Tectonic exacto: 9 candidatas BP con RAW a +12/+24, 7 abstenciones y 0 altas; Dettato conserva 144/16/30, cero recuperaciones. Los parciales impares exclusivos reconstruyen una contribución grave, pero también **12/12 intermodulaciones y 12/12 ecos largos** sin nueva fuente. Gemelos de PCM idéntico no distinguen eco y disparo. Conservar vectores y salidas stock, no integrar ni repetir con otros umbrales. Próxima hipótesis debe aportar evidencia separada de novedad temporal o un reloj de referencia acústica admisible.
+
+
+### 268 · Dos bancos secos, referencia de duración congelada
+
+[DRY-GATE-RESERVE-PREFLIGHT-268](DRY-GATE-RESERVE-PREFLIGHT-268.md), **A · diagnóstico; PASS de admisión técnica**. Dos productores, mismo motor TripleOscillator; doble render con PCM idéntico y 26/26 testigos por supresión individual sin fuga. El soporte operativo termina medianamente +120,49 ms respecto al comando en Stanley y −123,25 ms en Xcalibur. No son correcciones: evaluar reloj de comando y apoyo acústico por separado. Sin inferencia en este corte; los contrafactuales son solo referencia. Congelar receta, SHA y controles; si se usan para ajustar no son reserva. Nada que incorporar a producción.
