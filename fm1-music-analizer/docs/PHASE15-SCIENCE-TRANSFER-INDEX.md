@@ -21,6 +21,8 @@ Auditoría 024 · 05/12/2026. Continúa [Fase 14, cortes 112–212](PHASE14-SCIE
 | [225](ARM64-WHEEL-ABI-PREFLIGHT-225.md) | A · Preselección técnica | AArch64 CP312 muestra mejor disponibilidad de wheel; instalación offline completa y Pi 5 física no probadas. |
 | [226](MOMO-ALTERNATE-DURATION-226.md) | B · Experimental, FAIL | Dettato reproduce 27/2/1 en ambas mezclas cortas. YourMT3+ no recupera ninguna identidad adicional. |
 
+| [227](MOMO-EARLY-END-CAUSAL-227.md) | A · PASS causal, sin corrección | El final de p52 ya es prematuro en RAW; un contraste de gate muestra soporte posterior sin atribuir el Note Off desde la mezcla. |
+
 ## Banco común: admisión por realización, no por nombre
 
 - **Comparación nueva ejecutada:** `short_reattacks` del [manifiesto 213–215](FOUR-GATED-ATTACKS-EVIDENCE-213-215.json). Exactos WAV, PCM y referencias analíticas. Control de una voz, 3 s, no una reserva. [218](MIXED-REATTACK-FROZEN-218.json): misma fuente PCM para cuatro motores en seis escenas sintéticas con voz competidora y bombo, 12 s. [219](SCNET-BASE-LOCAL-BASS-219.md) reutiliza ese WAV como desarrollo acústico, no otra reserva.
