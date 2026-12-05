@@ -52,17 +52,18 @@ def enroll(data,snap):
     return config
 
 class EnrollmentGateway(Gateway):
-    def __init__(self,address,token,scan=snapshot,activate=None):
+    def __init__(self,address,token,scan=snapshot,activate=None,cancel=None):
         super().__init__(address,token,lambda _:None,root=ROOT)
         self.RequestHandlerClass=EnrollmentHandler
         self.scan=scan
         self.activate=activate
+        self.cancel=cancel
 
 class EnrollmentHandler(Handler):
     def do_GET(self):
         if not self.guard(self.path.startswith("/api/")):return
         if self.path=="/api/scan":
-            try:self.reply(200,{"ok":True,**describe(self.server.scan()),"can_activate":self.server.activate is not None})
+            try:self.reply(200,{"ok":True,**describe(self.server.scan()),"can_activate":self.server.activate is not None,"can_cancel":self.server.cancel is not None})
             except (OSError,ValueError,RuntimeError,subprocess.SubprocessError):
                 self.reply(503,{"ok":False,"error":"USB scan unavailable"})
         elif self.path in STATIC:
@@ -71,6 +72,14 @@ class EnrollmentHandler(Handler):
         else:self.reply(404,{"ok":False,"error":"not found"})
     def do_POST(self):
         if not self.guard(True):return
+        if self.path=="/api/cancel" and self.server.cancel is not None:
+            try:
+                if self.headers.get("Transfer-Encoding") or self.headers.get_content_type()!="application/json" or int(self.headers.get("Content-Length","0"))!=2 or self.rfile.read(2)!=b"{}":
+                    raise ValueError("invalid cancel request")
+                self.server.cancel()
+            except (OSError,ValueError,RuntimeError):
+                self.reply(503,{"ok":False,"error":"Cancelación no confirmada"});return
+            self.reply(200,{"ok":True,"cancelled":True});return
         if self.path not in ("/api/enroll","/api/activate") or (self.path=="/api/activate" and self.server.activate is None):
             self.reply(404,{"ok":False,"error":"not found"});return
         try:
