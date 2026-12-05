@@ -165,3 +165,5 @@ PASS: schema, all CSV columns, report/abstention counts and MIDI messages/Pretty
 2026-12-05 UTC — SHA del controlador 206 resuelto: el hash publicado incluye un LF adicional al final del bloque extraído. Código equivalente; no implica que la seguridad numérica esté corregida ni validada sobre música.
 
 2026-12-05 UTC — E2E-SYNTHETIC: seis pruebas de flujo real ONNX y ZIP estructuralmente válidas, sin certificación musical; cuatro reataques sintéticos generaron solo un evento. Ver QA-REPORT y E2E-SYNTHETIC-QA-2026-12-05.json. Ninguna regla de recuperación se activó.
+
+2026-12-05 UTC — ONNX: 36 combinaciones de silencio, señal parcial, nivel bajo y fragmento fijado Neon; cero eventos añadidos o perdidos en las nueve configuraciones para ese fragmento, sin prueba de precisión sobre una reserva. Protección de división por cero permanece BLOCKED para activación por falta de regresión musical independiente.
