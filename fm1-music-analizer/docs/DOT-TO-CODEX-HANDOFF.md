@@ -911,3 +911,7 @@ Rollbacks: retirar copias derivadas o no habilitar el candidato; no se aplican c
 ## §127 · Final prematuro observable en Momo (227)
 
 [227](MOMO-EARLY-END-CAUSAL-227.md), **PASS causal / BLOCKED como corrección**: la identidad 1-B-001 de 1-AB y 1-ABK falla completa por un final prematuro ya en RAW (219–222 ms frente a 434,78 ms de gate). Eliminar solo la nota o acortar a medio gate demuestra soporte tonal real hasta la ventana +390 ms; no se puede usar el contraste como entrada. No extender ni recuperar RAW automáticamente. La salida solo justifica desarrollar un testigo futuro sobre la mezcla observada y separar final acústico de Note Off. `confidence:null/BLOCKED_FOR_SELECTION`.
+
+## §128 · Testigo de timbre cruzado para finales (228)
+
+[228](FIN-TIMBRE-CROISE-228.md), **FAIL como testigo de extensión**. La plantilla de parciales aprendida antes del fin detecta 20/20 continuaciones estables, pero confunde 20/20 colas y 11/20 ecos filtrados. Abstiene ambas mezclas Momo y también el contraste aislado B−O con soporte causal. No integrar, ni ajustar el umbral sobre Momo. El reproductor y los vectores sintéticos quedan para QA; no se modificaron eventos. `confidence:null/BLOCKED_FOR_SELECTION`.
