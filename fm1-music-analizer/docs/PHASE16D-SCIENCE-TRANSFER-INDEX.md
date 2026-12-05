@@ -48,3 +48,10 @@ Conservar cerrados DUAL-BOUNDARY-232, BRACKET-250, LOCALIZED-HARMONIC-FLUX-261 y
 ### Corte 284 · Caesium: mezcla publicada frente a stems
 
 [Informe](CAESIUM-STEM-CLOCK-284.md). Maestro con PCM exacto al de Codex; 16 stems con dos decodificaciones repetibles pero con distinta duración respecto del maestro. Cero de 22 ventanas de la suma acreditan reloj compartido bajo el protocolo fijado; controles maestro/maestro y retardo controlado correctos. No transferir etiquetas temporales ni entrenar sobre estas parejas. El nuevo exportador de Codex sirve para censar emisiones, no para obtener etiquetas; no duplicar la inferencia de canciones completas.
+
+### Cortes 285–286 · Atribución causal y discrepancia de altura 808
+
+- **285, QA causal [Caesium](CAESIUM-KICK-INTERVENTION-285.md):** en un derivado de dos stems, los tres testigos acústicos de bombo siguen su reloj al moverlo 250 ms; Dettato emite seis notas 36 de kit sin stem de bombo en el brazo de sintetizador aislado. No filtrar por GM. Contrato de evaluación, no selector ni banco del máster.
+- **286, [Nullsample](NULLSAMPLE-PAIRED-ENTRY-286.md):** 174/174 notas de comando concuerdan JSON/MIDI dentro de 3 ms y PCM repetible; solo 6/20 sondas aisladas de bajo confirman altura bajo el criterio fijado, negativo 0/20. Mantener como comando de un generador, no reserva musical. Próxima evidencia: inferir la trayectoria del render lossless con reloj de síntesis, sin retocar la regla de admisión por pico.
+
+La Fase 16D permanece abierta: no hay datos independientes suficientes para entrenar ni activar clasificación. `confidence:null` / `BLOCKED_FOR_SELECTION`.
