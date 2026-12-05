@@ -107,3 +107,5 @@
 - Bind Dettato raw/valid/quarantine comparison to independently checked physical WAV metadata and hash.
 
 - Independently validate JSON/CSV/MIDI/provenance consistency and report MIDI abstention counts; protect ambiguous same-channel cross-track boundary ordering.
+
+2026-12-05 UTC — Añadidos manifiestos de realización externamente fijados, revisión atómica de propuestas e inspección numérica opt-in ONNX. Sin activación automática de correcciones ni selección de motor.

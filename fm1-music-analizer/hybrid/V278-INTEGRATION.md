@@ -41,3 +41,5 @@ The hybrid pipeline quarantines invalid raw timings; the optional WAV→CSV clas
 ## Phase 13 — Dettato and preprocessing diagnostics
 
 The optional Dettato observer reproduced all 123 Neon stock outputs exactly and recorded stage identities; REPAIR's losses and gains on this single demo do not authorize a global RAW replacement. Basic Pitch SoXR/polyphase input hashes explain the 144/146 discrepancy; no default resampler change. MIDI tick and RIFF guards are implemented in the hybrid pipeline; integrate only after private regression in an isolated master copy. Model scores are not calibrated confidence; selection remains blocked.
+
+2026-12-05 UTC — Transferencia: manifiesto PCM, revisión atómica y auditoría numérica son herramientas de diagnóstico separadas; no son parches al maestro ni reglas de corrección aprobadas. La integración privada y rollback son responsabilidad de ChatGPT; consultar PRIVATE-TRANSFER.md. No se ha accedido al maestro.
