@@ -84,3 +84,8 @@ Sin nueva reserva positiva validada, sin cambio de 232, sin selector ni ARM64 f�
 ### Cortes 246–248 · MilkyGoose: referencia y omisión anterior a REPAIR
 
 [246–247](MILKYGOOSE-CAUSAL-CONSENSUS-246-247.md) y [248](MILKYGOOSE-BASS-ISOLATION-248.md). El derivado tonal tiene 24/27 contribuciones reproducibles; el subconjunto de bajo consta de nueve notas, sin FP exhaustivo. En mezcla: Basic Pitch 9/9 ataques, Dettato 0/9 desde RAW. En bajo aislado con la misma ganancia, Dettato 8/9 ataques y completas, pero seis emisiones espurias de percusión; Basic Pitch 9/9. Las coincidencias de octava en mezcla no identifican una fuente. **Reproducir como diagnóstico, no incorporar**: cero descartes por puntuación, sin oportunidad para 232; no es una reserva positiva. No unir resultados ni sustituir RAW, calibrar o transponer. Próxima reserva: buscar descartes y testigo BP de ambos límites antes de puntuar etiquetas. `confidence:null/BLOCKED_FOR_SELECTION`.
+
+### Fase 15D · cortes 250–254
+
+- 250: hipótesis rechazada por eco indistinguible y ninguna ganancia natural. 251: diez oportunidades con pérdida antes de decodificar. 253: reconstrucción exacta de 220 extremos RAW y causa de tres finales prematuros. [Tectonic 250/251/253](PHASE15D-TECTONIC-PRE-RAW-250-253.md), [negativos 232/252](DUAL-BOUNDARY-HARDNEG-252.md) y [atribución 254](TONAL-ATTACK-DRUM-ATTRIBUTION-254.md).
+- 252: nuevos negativos de acuerdo entre modelos, sin exposición final de 232. 254: rampa breve puede aumentar falsos percusivos de bajo; no usar como veto ni preprocesado universal.
