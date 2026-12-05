@@ -1,0 +1,142 @@
+{
+  "chains": {
+    "AlejanDrop": {
+      "M": {
+        "both_before_guards": 0,
+        "bp_trace_sha": "58834255fca5610c529c132afbb9de50cc0f409e17435664ea7c3169ef4a9b3d",
+        "declines": {},
+        "det_trace_sha": "c5f2ee255ce869bbb135bd8c836ac6c532cff6e8a7e1fc2b2b7613346ea61af7",
+        "pcm_sha": "60a822be09308e4aea0163a759b7316a9bcdf6d1da8f6b192507ae5d9aa78146",
+        "proposals": 0,
+        "score_discards": 0,
+        "wav_sha": "5c0e83da02d1fe0b419cbbd8f1389303a4d7839f900421f9055baf07c9140ad0"
+      },
+      "S": {
+        "both_before_guards": 0,
+        "bp_trace_sha": "0539a51c55e625a2ba388572491d7ac38641ae40fcac9beb1e3b7d5044b00356",
+        "declines": {},
+        "det_trace_sha": "187f8c0a55a7648febd2d986c4803300b7007c3e8d80edab91aecb94551a332f",
+        "pcm_sha": "7ca0bcf32aa66f92c5742d6eb5425fe6a3aadad115da0beafba09feeb7bfeadc",
+        "proposals": 0,
+        "score_discards": 0,
+        "wav_sha": "ffdda7f3817c03488987c93f3afdc78eba81f177c5fce30c56bfd45bb9e68205"
+      },
+      "T": {
+        "both_before_guards": 0,
+        "bp_trace_sha": "2b24daff9ea9451de377263d898506a3554a7bab7976ca1714dbb3ec26641f9b",
+        "declines": {},
+        "det_trace_sha": "f90607528d9f3bee9458736d8c56001530e50886b49cade80a4ac5af15044720",
+        "pcm_sha": "3993fef12cf214170a089a0fb18313822b670f5ad142ef206888b4335d0ca2b0",
+        "proposals": 0,
+        "score_discards": 0,
+        "wav_sha": "508d7a6e0279d8cf689849853067ebd004ce2219d4ce89a94c8c9b80be6a73ba"
+      }
+    },
+    "Frost": {
+      "T13": {
+        "both_before_guards": 0,
+        "bp_trace_sha": "de2b34835f5e177eb63ca78aa6dec9abbd2502171ffcb4fa3cb8de5c8dea4485",
+        "declines": {},
+        "det_trace_sha": "c1fb1e023647fbadcd95140ec82ba017512997b4703a64b1b5c963bd682da130",
+        "pcm_sha": "1d9f6aea390bc5724db01c10b679eb0826113cf74c698ffab07e98ffb2f2dad1",
+        "proposals": 0,
+        "score_discards": 0,
+        "wav_sha": "6da3e8b99b983430d313fb9d9991780216c0a1b8453be430cea25047d776f5f8"
+      },
+      "T14": {
+        "both_before_guards": 0,
+        "bp_trace_sha": "b90cb7eb7a4a290de39d45bda36d246661d78f4df087c3e9262b3a3775e8bb94",
+        "declines": {},
+        "det_trace_sha": "1086290a02648d79a6a970e7c7971f050e0105cc33e2ef68d2d76f6f36dd3e9c",
+        "pcm_sha": "e04c10922f4c3e7b370d236c1081690f55ce8471092bc2e9ee9ab93726b74a0e",
+        "proposals": 0,
+        "score_discards": 0,
+        "wav_sha": "33287a0d53faceeeb59c877cbd6314d5297917b6a71ac7d1af6b5fd99cc8d72f"
+      }
+    },
+    "Fumix": {
+      "T2": {
+        "both_before_guards": 0,
+        "bp_trace_sha": "57ee7b669801ef73a22ef56c6ac9e1c268b8e856f03886f8940c964b044ee354",
+        "declines": {},
+        "det_trace_sha": "02855db37f7c426ff79b288a0cb92a0c23d9ef7a7e477595ca5dd521a4daa827",
+        "pcm_sha": "1787b1f667caca0319eb9ae2c502af023210c5fa867f689810129f8750bc4982",
+        "proposals": 0,
+        "score_discards": 0,
+        "wav_sha": "5aa94b015d215afe9e2e6dd2a12420e67e946bc08a3fd48d478da57c1e2be46f"
+      }
+    },
+    "NiftySardine": {
+      "B0": {
+        "both_before_guards": 0,
+        "bp_trace_sha": "284c7bee5b1f47bd485ec57ccd87447e2128f092a418d06faecd5cd939ce8982",
+        "declines": {},
+        "det_trace_sha": "6235e72a81c468a96010568bf21ca2b36bc7a5978eedc9dd16a51d05abaf76cd",
+        "pcm_sha": "5797a8daf1a8e082fe6ef49ad65d7e5fbb61d983b753a3af41e7f77abb956f0b",
+        "proposals": 0,
+        "score_discards": 0,
+        "wav_sha": "25375577ab71b2191121f6bb85beb2acab294612bd742d3892065ef721d6ca4c"
+      },
+      "B1": {
+        "both_before_guards": 0,
+        "bp_trace_sha": "787145f34ee062a21bd857160bad7d608064f51876650e46f9738d4582fb3cad",
+        "declines": {},
+        "det_trace_sha": "f4d030d4bae13cbbba48c33f18039d7520d50278a8562af89a40e3aa5375b464",
+        "pcm_sha": "ee316389d57a524f4db4d6bbe617a61b7ce478f526718fb09063e0bfc95f354a",
+        "proposals": 0,
+        "score_discards": 0,
+        "wav_sha": "8905999bf8ccf6a0ea6ccea8cf70cc0ccdd4c89880e7bd960eb0f643c0b541d3"
+      },
+      "D0": {
+        "both_before_guards": 0,
+        "bp_trace_sha": "0a836858b6d02f4a043f553bd4f8877748828fc0957871e415f0afaf344bc713",
+        "declines": {},
+        "det_trace_sha": "3a065425691716b96d801cc3e8eca7ac359b0ed23138b48d989c865f9a212f20",
+        "pcm_sha": "2462eec5ab6bb1013cec95c6bef6538926abe0c743d742f990b7664b59c2033b",
+        "proposals": 0,
+        "score_discards": 0,
+        "wav_sha": "6c334c0f75ae8146d3ae7536108691e5f91916afecf5720a0fd7c40544be7d50"
+      },
+      "D1": {
+        "both_before_guards": 0,
+        "bp_trace_sha": "07659684f5fb7b1f96f53b11e01c7015976f6a32af772a62815b33fb4dbe7a4b",
+        "declines": {},
+        "det_trace_sha": "dd262240d139cf0f0edd9e405b2827d0e1f17a1102b27589e9e993e69ac4241f",
+        "pcm_sha": "5bc02ee361864d47817c25bc19f33ad0d55e681d0a4c1a3d34351dc4eac80cf3",
+        "proposals": 0,
+        "score_discards": 0,
+        "wav_sha": "1048b5be7407d5e217f5101e0521e24875026089653bc12c7a8c9b082b5d99a4"
+      }
+    }
+  },
+  "confidence": null,
+  "controller_sha256": "44e4317041958b01a2142c909e32524e67b63dc8baf4f116457b9fe4270f703c",
+  "plan": {
+    "arms": {
+      "AlejanDrop": [
+        "sub142/T",
+        "sub142/M",
+        "sub142/S"
+      ],
+      "Frost": [
+        "atom125/T13",
+        "atom125/T14"
+      ],
+      "Fumix": [
+        "arp129/T2"
+      ],
+      "NiftySardine": [
+        "nfx148/B0",
+        "nfx148/B1",
+        "nfx148/D0",
+        "nfx148/D1"
+      ]
+    },
+    "eligibility": "Identical previously hashed WAVs in independent engine logs and correct stock provenance. Run frozen 232 gate. Zero match does not validate accuracy. If nonzero, keep candidates sealed before looking at frozen references; lack of independently corroborated references is BLOCKED, never amend old reference.",
+    "id": "DUAL-BOUNDARY-ARCHIVE-TRIAGE-243",
+    "next": "New reserve auditions must be different from development and not selected for known model success. Use native controllable command and PCM provenance, hashes, render repeat and admissible audio. Track cases with actual gate exposure separately.",
+    "selection": "Prospective label-blind diagnostic triage of exact previously rendered audio, not a new positive reserve. Distinct from Tectonic development. Include native tonal dry track and explicitly contrast controlled drums/dynamics; no score threshold chosen from outputs."
+  },
+  "plan_sha256": "0c17b4c121eb2c28da1162d48b2e46b10406a1f6f77a148e4e49f7f477573bbd",
+  "state": "BLOCKED_FOR_SELECTION"
+}
