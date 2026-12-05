@@ -1060,3 +1060,7 @@ Rollbacks: retirar copias derivadas o no habilitar el candidato; no se aplican c
 ### Cortes 280–281 · Admisión de otras cadenas
 
 [280](NEW-CHAIN-RENDER-ADMISSION-280.md): dos nuevos productores, render seco Namitryus/ZynAddSubFX con 352.800 tramas idénticas; Thaledric/VibedStrings excluido por geometría y PCM no repetible. [281](NAMITRYUS-CAUSAL-READBACK-281.md): 12 supresiones individuales de Namitryus alteraron el PCM hasta el borde; cero soportes atribuibles con la regla fijada. No se usaron transcriptores sobre entradas sin referencia admitida. Falta referencia independiente; entrenamiento sigue BLOCKED. La [RC2 revisada](RPI4-V040RC2-INDEPENDENT-QA-16D.md#revisión-posterior-de-la-rc2-snapshot-74fa669) se reconstruyó byte a byte; los cambios entre paquetes no alteran motores.
+
+### Corte 282 · Entrada nueva de VCV Rack
+
+[Interphase, Multivibrator](INTERPHASE-RACK-ADMISSION-282.md): licencia y ZIP verificados, 709 comandos serializados en cinco pistas, 43 módulos/92 cables. Rack Free 2.6.6 y TwinSlide exacto cargados en Linux; faltan ocho paquetes del grafo y no hay PCM sincronizado ni reserva admitida. MonoSlide tiene pitch y gate conectados, pero no slide. El siguiente paso es comparar repetibilidad del grafo completo y verificar comandos con instrumentos pasivos, no entrenar desde comandos no oídos.
