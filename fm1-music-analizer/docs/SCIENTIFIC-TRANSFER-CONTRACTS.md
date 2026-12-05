@@ -463,3 +463,7 @@ Controles propios a 16 kHz, 2 s: `g(p,a,b)=(0,13*sin(2*pi*f*t)+0,06*sin(4*pi*f*t
 ## [CROSS-EVENT-DELAY-WITNESS-146](CROSS-EVENT-DELAY-WITNESS-146.md) · FAIL como veto; solo QA negativo
 
 El ajuste estéreo compartido de otras alturas no prueba si una nota posterior fue tocada/impresa o generada por delay. El control de PCM idéntico conserva los mismos ocho compatibles en ambas procedencias; la simulación de borrado pierde ocho identidades intencionales. No insertar en las reglas de reataque, corrección de finales ni selección. Consultar [manifiesto](CROSS-EVENT-DELAY-WITNESS-EVIDENCE-146.json) para parámetros, residuos, abstenciones y hashes. Sin nueva reserva por incumplir la puerta previa.
+
+## [NIFTYSARDINE-RENDER-ADMISSION-147](NIFTYSARDINE-RENDER-ADMISSION-147.md) · PASS captura B/D / BLOCKED mezcla F
+
+Conservar SHA de `data` separado de WAV completo y procesos con configuración vacía. B/D prueban idéntica composición programada y cambio solamente del compresor, no igualdad acústica ni un nuevo algoritmo musical. La reserva sigue sin inferencia y requiere corroboración de altura, ataque, final acústico y comando por separado.
