@@ -2021,3 +2021,7 @@ Cotejo independiente sin tocar el maestro ni la rama de Codex. FMP2/FVS1: 448.00
 ### 05/12 · Auditoría 022 · Cortes 210–211
 
 [Informe](CHIRP-AND-CODEX-QA-210-211.md). El contraste local de barrido descendente admite resonancias de bombo que imitan un bajo; no usar como atribución. No repetir ajustando tolerancias. Nueva revisión de Codex supera el flujo sintético y reconstrucción del paquete técnico, no activa recuperación. Buscar un observable adicional para ligar nota y fuente; preservar identidades y medir sobre reserva independiente antes de cualquier integración.
+
+### 05/12 · Corte 212
+
+[Trayectoria cruzada de parciales](CROSS-PARTIAL-DOPPLER-212.md): 3/90 atribuciones falsas entre negativos distinguibles y 60/60 en controles PCM indistinguibles; ningún apoyo en el control Nifty. No repetir ajustes de umbral para convertir el mismo mecanismo en selección. Para progresar cambiar a evidencia acústica de otro tipo o rescate de Basic Pitch por causa del decodificador. [Aclaración ONNX 206](BP-ONNX-SILENCE-THREADS-206.md) sin cambios numéricos.
