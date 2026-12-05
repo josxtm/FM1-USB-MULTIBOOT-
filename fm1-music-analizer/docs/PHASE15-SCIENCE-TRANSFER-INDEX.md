@@ -40,3 +40,47 @@ La adaptación a PRACTICE se hará mediante contrato, no se modifica ese módulo
 ### 229 · Banco común de Monodream y Paolo
 
 [OPL2-SYNCARP-ALTERNATE-229](OPL2-SYNCARP-ALTERNATE-229.md) · **A/B. Igualdad de seis entradas, alternativa sin ganancia exclusiva.** Admite A/K/D de Monodream y T/W/P de Paolo para el contraste causal declarado, no canciones completas ni reserva nueva. Conserva eje nominal y período verificado por separado, cuarentena de borde y percusión sin puntuar. Farhad y Acid Techno WIP quedan pendientes en el índice común.
+
+## Fase 15B · Auditoría 026, Pi 4 de 4 GB
+
+Consolidación: [220](NATURAL-ALTERNATE-EVIDENCE-220.json) no resuelve omisiones naturales; [221](STEREO-LAG-EVIDENCE-221.json) y [222](STEREO-LAG-STRESS-EVIDENCE-222.json) invalidan la separación estéreo como identificador de fuente; [223](TECTONIC-HISTORICAL-RECLIP-223.md) recupera el recorte exacto, no un render idéntico desde cero. [Jersey 214](JERSEY-REPRODUCTION-KIT-214.md) queda listo para reproducir los seis PCM autorizados. [Realizaciones 208](realizations/INDEX-EXTERNAL-REALIZATIONS-208.json): Immelmann A/Nifty B0 con etiquetas de alcance y procedencia, no fuentes contrafactuales desplegables.
+
+| Corte | Clasificación | Resultado |
+| --- | --- | --- |
+| [230](TECTONIC-COMMON-230.md) | Diagnóstico / transferible técnico | 4 motores sobre 1 exacto; 174 de 190 comandos. Oráculo solo retrospectivo; 173 ataques, 165 completas. |
+| [231](BP-ONNX-MICROBATCH-231.md) | Experimental | Ahorro RAM x86 y notas iguales en el conjunto, no equivalencia de activaciones. |
+| [232](DETTATO-DUAL-BOUNDARY-232.md) | Experimental, PASS desarrollo | +8 completas en Tectonic, 0 regresiones en ámbito; cero propuestas en otros seis brazos históricos. |
+| [233](BP-ONNX-RAW-COHORT-233.md) | Diagnóstico / QA | Cambios crudos ONNX por posición/tamaño; no corregidos. |
+
+[Matriz científica ARM64](RPI4-SCIENCE-MATRIX-15B.md). La Pi 4 física (4 GB) no se ha ensayado; se distingue de metadatos de paquetes y medidas x86. Siguiente prioridad: reserva positiva de otro productor con descartes verificables, negativos que engañen simultáneamente a ambos motores y pruebas reales de ARM64 cuando esté disponible. No declarar 95 % global.
+
+### 234–236 · Segundo productor, bajo y percusión
+
+| Corte | Clasificación | Resultado |
+| --- | --- | --- |
+| [234](ENDLESS-ROAD-RESERVE-234.md) | PASS de admisión acotada / SKIPPED positiva 232 | Bajo de Endless Road reproducido; dos pistas excluidas. 232 se abstiene en bajo, eco, bajo+bombo y bombo solo. |
+| [235](ENDLESS-ROAD-PITCH-BRACKET-235.md) | Experimental, FAIL | Interpolación de perfiles armónicos por pitch no mejora frente a la mediana global en alturas retenidas. |
+| [236](ENDLESS-ROAD-DRUM-ATTRIBUTION-236.md) | Diagnóstico transferible / veto rechazado | La rama drum-kit confunde los 23 ataques del bajo seco con GM36. Rechazado filtrar por concurrencia. |
+
+Ningún ensayo físico en Pi 4 ni corrector habilitado. Siguiente reserva para 232 necesita ejemplos documentados de score-discard, no ampliar a ciegas solo para contar más abstenciones.
+
+### 237–238 · Contraste positivo de archivo y desacuerdo por causa
+
+| Corte | Clasificación | Resultado |
+|---|---|---|
+| [237](DETTATO-DUAL-BOUNDARY-JERSEY-237-238.md#237--mismo-algoritmo-cuatro-realizaciones-acreditadas) | FAIL de recuperación / regresión diagnóstica | 4 WAV/PCM exactos. 0 altas en 16 descartes; las tres completas RAW perdidas en XPS no tienen ataque BP cercano. |
+| [238](DETTATO-DUAL-BOUNDARY-JERSEY-237-238.md#238--puede-obtenerse-el-segundo-testigo-desde-el-decodificador) | FAIL de la hipótesis / trazabilidad reproducible | Los candidatos de ataque no superan la puerta stock en XPS; dos aparecen en XPM. No es un caso de rescatar descartes de duración ni se pueden cruzar realizaciones. |
+
+Sin nueva reserva positiva validada, sin cambio de 232, sin selector ni ARM64 físico. La siguiente vía debe aportar evidencia distinta de una nota BP decodificada en XPS y probarse en una reserva nueva; no repetir cambiando las tolerancias sobre esos tres casos.
+
+## Fase 15C · Auditoría 027
+
+[Resumen para reanudar Codex](PHASE15B-15C-CODEX-RESUME.md). [239–242](PHASE15C-CONSENSUS-QA-239-242.md): 239 PASS estructural/negativos parciales; 240 clasificación de 13 restantes y 9 omisiones de nota completa; 241 igualdad de notas sin garantía de igualdad de matrices; 242 procedencia de máscara sin autorizar nuevas notas. [243](DUAL-BOUNDARY-ARCHIVE-TRIAGE-EVIDENCE-243.json): elegibilidad nula en diez realizaciones de archivo, no una reserva positiva. Se conserva 232 congelado, `confidence:null/BLOCKED_FOR_SELECTION`.
+
+[244 · Admisión prospectiva de tres productores](RESERVE-RENDER-ADMISSION-244.md): seis renders nativos, ninguno con PCM repetible y dentro de escala en la ventana. BLOCKED antes de inferir; no rebajar la exigencia ni tratar esos casos como errores de transcripción.
+
+[245 · Realización MilkyGoose derivada](MILKYGOOSE-ADDITIVE-RENDER-245.md): tres pistas tonales aisladas se repiten con PCM idéntico. Suma a ganancia fija con pico 0,477 FS. PASS técnico, sin sustituir el original 244. Antes de probar 232 quedan pendientes las referencias verificadas y la admisión musical. No computar como reserva positiva aprobada.
+
+### Cortes 246–248 · MilkyGoose: referencia y omisión anterior a REPAIR
+
+[246–247](MILKYGOOSE-CAUSAL-CONSENSUS-246-247.md) y [248](MILKYGOOSE-BASS-ISOLATION-248.md). El derivado tonal tiene 24/27 contribuciones reproducibles; el subconjunto de bajo consta de nueve notas, sin FP exhaustivo. En mezcla: Basic Pitch 9/9 ataques, Dettato 0/9 desde RAW. En bajo aislado con la misma ganancia, Dettato 8/9 ataques y completas, pero seis emisiones espurias de percusión; Basic Pitch 9/9. Las coincidencias de octava en mezcla no identifican una fuente. **Reproducir como diagnóstico, no incorporar**: cero descartes por puntuación, sin oportunidad para 232; no es una reserva positiva. No unir resultados ni sustituir RAW, calibrar o transponer. Próxima reserva: buscar descartes y testigo BP de ambos límites antes de puntuar etiquetas. `confidence:null/BLOCKED_FOR_SELECTION`.

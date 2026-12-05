@@ -1,0 +1,88 @@
+{
+  "code_sha256": "5cc8baff1e9495aee7969e4aac0a1a727b5dfc78fba6224ffb70829c98abc12c",
+  "confidence": null,
+  "records": {
+    "bass": {
+      "activation_max": 0.9887292981147766,
+      "bass_grid_matches": 23,
+      "branch": "drum-kit",
+      "exact_stock_parity": true,
+      "gm36_emitted_support": {
+        "max": 0.9887292981147766,
+        "median": 0.9561824798583984,
+        "min": 0.7613377571105957,
+        "n": 23
+      },
+      "kick_count": 0,
+      "kick_tp": 0,
+      "kick_tp_after_hypothetical_veto": 0,
+      "kit_threshold": 0.5,
+      "near_stock_tonal": 23,
+      "pos_count": 23,
+      "router": 0.011275098038216433,
+      "router_threshold": 0.5
+    },
+    "echo": {
+      "activation_max": 0.9806122183799744,
+      "bass_grid_matches": 23,
+      "branch": "drum-kit",
+      "exact_stock_parity": true,
+      "gm36_emitted_support": {
+        "max": 0.9806122183799744,
+        "median": 0.8475459218025208,
+        "min": 0.5440828800201416,
+        "n": 23
+      },
+      "kick_count": 0,
+      "kick_tp": 0,
+      "kick_tp_after_hypothetical_veto": 0,
+      "kit_threshold": 0.5,
+      "near_stock_tonal": 32,
+      "pos_count": 32,
+      "router": 0.017367256708287943,
+      "router_threshold": 0.5
+    },
+    "kickmix": {
+      "activation_max": 0.9854397177696228,
+      "bass_grid_matches": 23,
+      "branch": "drum-kit",
+      "exact_stock_parity": true,
+      "gm36_emitted_support": {
+        "max": 0.9854397177696228,
+        "median": 0.9574837684631348,
+        "min": 0.603717029094696,
+        "n": 25
+      },
+      "kick_count": 16,
+      "kick_tp": 13,
+      "kick_tp_after_hypothetical_veto": 2,
+      "kit_threshold": 0.5,
+      "near_stock_tonal": 30,
+      "pos_count": 32,
+      "router": 0.018424389946934145,
+      "router_threshold": 0.5
+    },
+    "kickonly": {
+      "activation_max": 0.9842048287391663,
+      "bass_grid_matches": 0,
+      "branch": "drum-kit",
+      "exact_stock_parity": true,
+      "gm36_emitted_support": {
+        "max": 0.9842048287391663,
+        "median": 0.9837920367717743,
+        "min": 0.9812138080596924,
+        "n": 16
+      },
+      "kick_count": 16,
+      "kick_tp": 16,
+      "kick_tp_after_hypothetical_veto": 16,
+      "kit_threshold": 0.5,
+      "near_stock_tonal": 0,
+      "pos_count": 16,
+      "router": 0.037238114018691704,
+      "router_threshold": 0.5
+    }
+  },
+  "scope": "post-inference diagnosis, proprietary probabilities treated as network scores; no confidence calibration or deployed veto",
+  "selection": "BLOCKED_FOR_SELECTION"
+}

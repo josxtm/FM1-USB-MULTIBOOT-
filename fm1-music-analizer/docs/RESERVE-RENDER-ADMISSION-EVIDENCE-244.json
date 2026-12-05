@@ -1,0 +1,136 @@
+{
+  "admitted_positive_reserves": 0,
+  "built_in_assets_23895_sha256": {
+    "hihat_closed01.ogg": "703f80c3eff4a6a4b817b1d086c6c5eddd7edda8a4ebf50cec662750b1d59e54",
+    "hihat_opened02.ogg": "2732c950f377495904318caa2d320d16187818c641f4c121fd5c35736ec96938",
+    "kick01.ogg": "ec5500f11e2f83bb96b089312bd3a4624d1a25b7f7cdfdd2b8ddd85c4f137df3"
+  },
+  "confidence": null,
+  "controller_sha256": "9fa01eabb402fa980373d7c6a0d06637afa53191f241900322f305b9cbcde856",
+  "engine_inferences": 0,
+  "plan_sha256": "4de25ec56960f96351023d69b112cffc6ccf5f763fd6444c8fded3ab670cf8eb",
+  "renderer_sha256": "6cdc45a0699b8cd85295c49bcac03fcce6f3d8ffd7da23d646d0cb4258869b76",
+  "sources": {
+    "17140": {
+      "admitted": false,
+      "author": "Stanley",
+      "crop_repeat_max_difference_FS": 0.7527189552783966,
+      "crop_repeat_rms_difference_FS": 0.07008952174851811,
+      "first_candidate_window_frames": [
+        1323000,
+        1819125
+      ],
+      "listing_license": "Artistic License 2.0 seg\u00fan ficha",
+      "native_BPM": 128.0,
+      "project_sha256": "657516441c66f1119f231f68652ff33a02bc2f551d92d9ff2383bc681f175004",
+      "reasons": [
+        "full_pcm_repeat_mismatch",
+        "crop_pcm_repeat_mismatch",
+        "float_native_over_unity_full",
+        "float_native_over_unity_crop"
+      ],
+      "rendered": [
+        {
+          "crop_pcm_sha256": "e563672a3b3ec20afa7a3126238c4fbc0bacc13bc4a6bc7da4ed681dfc8a0fb7",
+          "crop_peak": 1.7351795434951782,
+          "frames": 8764672,
+          "full_pcm_sha256": "f3719ede61def4323a958971ec7ef7381bb2fc6439becff1488c96983897f95e",
+          "peak": 2.361553907394409,
+          "unresolved_renderer_diagnostics": 0,
+          "wav_sha256": "0ee7a14849b77b9ca2722de751b988ccc66aee57011dba4f6da28166893c95af"
+        },
+        {
+          "crop_pcm_sha256": "416cfa7b0b4b029d16623bb57269271023a1e60a81c1ca856f7ed34c3b5ac4b7",
+          "crop_peak": 1.7420439720153809,
+          "frames": 8764672,
+          "full_pcm_sha256": "d4187b107869c2d7a7177daccaf2e48a263f33b1ec623de50046e710ee258c76",
+          "peak": 2.4253907203674316,
+          "unresolved_renderer_diagnostics": 0,
+          "wav_sha256": "406ae7b71f01d9948332eb025f4bc85f48f158f30aba97ed9141719994e5127a"
+        }
+      ],
+      "source": "https://lmms.io/lsp/17140"
+    },
+    "23895": {
+      "admitted": false,
+      "author": "MilkyGoose",
+      "crop_repeat_max_difference_FS": 2.384185791015625e-07,
+      "crop_repeat_rms_difference_FS": 1.7205903603092502e-08,
+      "first_candidate_window_frames": [
+        0,
+        496125
+      ],
+      "listing_license": "Creative Commons (by), versi\u00f3n no indicada",
+      "native_BPM": 128.0,
+      "project_sha256": "ea724327e0908cb77959a01a68cbdc8b874e17e02255508841f211d23591f374",
+      "reasons": [
+        "full_pcm_repeat_mismatch",
+        "crop_pcm_repeat_mismatch",
+        "float_native_over_unity_full",
+        "float_native_over_unity_crop"
+      ],
+      "rendered": [
+        {
+          "crop_pcm_sha256": "96aff869089760d54fdac49b71d5da53d672acc6e1c6493441ce739912101883",
+          "crop_peak": 2.543410062789917,
+          "frames": 2066944,
+          "full_pcm_sha256": "90694b7f149cc462d2dfbbd5b1ce2d859ad433da2f81c24f03a0cf6082c141bb",
+          "peak": 2.6627211570739746,
+          "unresolved_renderer_diagnostics": 0,
+          "wav_sha256": "f1331b851542187ce70a5696cd5084c4aa04a7e6d023e40d71e4e1b44310bfde"
+        },
+        {
+          "crop_pcm_sha256": "d34fa83701c8d5cc713ebbd33d4d08cf02a3215e0000a32c5dd60d310fc6031c",
+          "crop_peak": 2.543410062789917,
+          "frames": 2066944,
+          "full_pcm_sha256": "171407ba41e37e9f9c3642eb8dd0e183e65299e9c3dba8b1de6a86cf88dd30fc",
+          "peak": 2.6627213954925537,
+          "unresolved_renderer_diagnostics": 0,
+          "wav_sha256": "0b2ced3a0046b04afba205becd60a19e73c02ff34b0ef3698c714526b89ee4b9"
+        }
+      ],
+      "source": "https://lmms.io/lsp/23895"
+    },
+    "8823": {
+      "admitted": false,
+      "author": "Ryszard Zrybnicki",
+      "crop_repeat_max_difference_FS": 1.4333156943321228,
+      "crop_repeat_rms_difference_FS": 0.16518487345684918,
+      "first_candidate_window_frames": [
+        347016,
+        867541
+      ],
+      "listing_license": "Creative Commons (by), versi\u00f3n no indicada",
+      "native_BPM": 122.0,
+      "project_sha256": "c490d11bcb659ceb95ae961feb8c225e6539e41b35935806b19073fd5d2fe391",
+      "reasons": [
+        "full_pcm_repeat_mismatch",
+        "crop_pcm_repeat_mismatch",
+        "float_native_over_unity_full",
+        "float_native_over_unity_crop"
+      ],
+      "rendered": [
+        {
+          "crop_pcm_sha256": "29c996e1e96ccb3d0d59c6395fb7d9d2f9ef3450259b99116d49828ab3ddd5c7",
+          "crop_peak": 1.1329816579818726,
+          "frames": 8762112,
+          "full_pcm_sha256": "660d653b37d8c51350d58ae0e4028aa9e06757d3082d6bb80a6a856fc450a959",
+          "peak": 1.9783737659454346,
+          "unresolved_renderer_diagnostics": 0,
+          "wav_sha256": "0d95e23a11e033eece4ddfeeeab4771e7ab4a8a52130da7f8b20a48ac0f63f94"
+        },
+        {
+          "crop_pcm_sha256": "5ca5b94d030607a5322d661c6e138084ad31ea1d91605ad80b96108f2b957cc1",
+          "crop_peak": 1.1678853034973145,
+          "frames": 8762112,
+          "full_pcm_sha256": "f3620c607b16aefaa6ea635f6dd848a91189f1b69b9756cccc96680e5eb5d2ee",
+          "peak": 1.8282713890075684,
+          "unresolved_renderer_diagnostics": 0,
+          "wav_sha256": "e8153d228e560ae3c70e4f4f5b88ab76b383a6291c81875f4615b38d4d4ad6d5"
+        }
+      ],
+      "source": "https://lmms.io/lsp/8823"
+    }
+  },
+  "state": "BLOCKED_FOR_SELECTION"
+}

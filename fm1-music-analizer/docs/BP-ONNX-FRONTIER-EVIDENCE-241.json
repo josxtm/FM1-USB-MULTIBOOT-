@@ -1,0 +1,265 @@
+{
+  "confidence": null,
+  "controller_sha256": "61054958d8151a6301b8dc7702cc4bb8bd61ddd8d30a890096a6d084cc932abc",
+  "numpy": "2.2.6",
+  "plan_sha256": "d9f1c9da998a93923dcae028bcc02d13f22a3ae6fd940a68220008e9a4dc9e6a",
+  "runtime": "1.20.1",
+  "state": "BLOCKED_FOR_SELECTION",
+  "variants": {
+    "A": {
+      "pcm_model_sha256": "f809f7a4f98325dbc4b21e3f46809cdbcf82cc3d19c6d3b306b7957db94ca88a",
+      "results": {
+        "1": {
+          "attack_write_owners_equal": true,
+          "combined_peak_cells_flipped": 0,
+          "events": 37,
+          "exact_emitted_records": true,
+          "geometry_sequence_equal": true,
+          "matrix": {
+            "contour": {
+              "raw_changed": 0,
+              "raw_max_delta": 0.0,
+              "raw_sha256": "8b97a7e9c1395d52f89c2f66cbaf9b2b653fd787aa73f6a6bc07c635b582fb0d",
+              "retained_changed": 0,
+              "retained_max_delta": 0.0,
+              "retained_sha256": "f0415a79a695b265dec0041b65bfc3c3571635b273e560c3b4d1d6c963d4ee8b",
+              "threshold_crossings_retained": null
+            },
+            "note": {
+              "raw_changed": 0,
+              "raw_max_delta": 0.0,
+              "raw_sha256": "b354fc7643c3fef38afeb72075351dfe732a89c4da877e8ab93727ba1bd921fc",
+              "retained_changed": 0,
+              "retained_max_delta": 0.0,
+              "retained_sha256": "c9f4bc1b966f0e28f30ffbb8034ece9cd1741dd85140f5a56f721fbe0325fbf6",
+              "threshold_crossings_retained": 0
+            },
+            "onset": {
+              "raw_changed": 0,
+              "raw_max_delta": 0.0,
+              "raw_sha256": "a2c4af516a1569c7627d0226629a8b60982df9c2125c43994d000a1e6731a570",
+              "retained_changed": 0,
+              "retained_max_delta": 0.0,
+              "retained_sha256": "3a7d2bdc0418646bf843362ec9e8bef4ebc8ce1ca7f119566839e8238fdc894f",
+              "threshold_crossings_retained": 0
+            }
+          },
+          "melodia_attempt_list_equal": true,
+          "primary_actions_flipped": 0,
+          "raw_primary_cells_flipped": 0,
+          "x86_wall_s_including_trace": 0.2857
+        },
+        "2": {
+          "attack_write_owners_equal": true,
+          "combined_peak_cells_flipped": 0,
+          "events": 37,
+          "exact_emitted_records": true,
+          "geometry_sequence_equal": true,
+          "matrix": {
+            "contour": {
+              "raw_changed": 436,
+              "raw_max_delta": 8.940696716308594e-08,
+              "raw_sha256": "763256c419176ca2d4b9b10c5c58a0f6d8adce15a159cc492bde7378a7aaba10",
+              "retained_changed": 436,
+              "retained_max_delta": 8.940696716308594e-08,
+              "retained_sha256": "c5e9dc7386b9f8356bfd4772ef4e2fa6e37c76443c9c8ae63424f8e88ddf0111",
+              "threshold_crossings_retained": null
+            },
+            "note": {
+              "raw_changed": 319,
+              "raw_max_delta": 8.940696716308594e-08,
+              "raw_sha256": "7e5bfb8744123651721a0bd6327512dd5e06ef289b9128f24cd310e6e9b96f00",
+              "retained_changed": 319,
+              "retained_max_delta": 8.940696716308594e-08,
+              "retained_sha256": "6362f0ba8f0367b798f7375c63a8076da720ce3861e89add54b409f9ddeb7b9f",
+              "threshold_crossings_retained": 0
+            },
+            "onset": {
+              "raw_changed": 235,
+              "raw_max_delta": 1.1920928955078125e-07,
+              "raw_sha256": "55aed0aac69e218ddfccc931853c86564d40357d305618583ea027f689f252be",
+              "retained_changed": 235,
+              "retained_max_delta": 1.1920928955078125e-07,
+              "retained_sha256": "510f3ca9376de45cfa37c6337798a85c8b5ec34abd237568e8f244362803192a",
+              "threshold_crossings_retained": 0
+            }
+          },
+          "melodia_attempt_list_equal": true,
+          "primary_actions_flipped": 0,
+          "raw_primary_cells_flipped": 0,
+          "x86_wall_s_including_trace": 0.2833
+        },
+        "9": {
+          "attack_write_owners_equal": true,
+          "combined_peak_cells_flipped": 0,
+          "events": 37,
+          "exact_emitted_records": true,
+          "geometry_sequence_equal": true,
+          "matrix": {
+            "contour": {
+              "raw_changed": 0,
+              "raw_max_delta": 0.0,
+              "raw_sha256": "8b97a7e9c1395d52f89c2f66cbaf9b2b653fd787aa73f6a6bc07c635b582fb0d",
+              "retained_changed": 0,
+              "retained_max_delta": 0.0,
+              "retained_sha256": "f0415a79a695b265dec0041b65bfc3c3571635b273e560c3b4d1d6c963d4ee8b",
+              "threshold_crossings_retained": null
+            },
+            "note": {
+              "raw_changed": 0,
+              "raw_max_delta": 0.0,
+              "raw_sha256": "b354fc7643c3fef38afeb72075351dfe732a89c4da877e8ab93727ba1bd921fc",
+              "retained_changed": 0,
+              "retained_max_delta": 0.0,
+              "retained_sha256": "c9f4bc1b966f0e28f30ffbb8034ece9cd1741dd85140f5a56f721fbe0325fbf6",
+              "threshold_crossings_retained": 0
+            },
+            "onset": {
+              "raw_changed": 0,
+              "raw_max_delta": 0.0,
+              "raw_sha256": "a2c4af516a1569c7627d0226629a8b60982df9c2125c43994d000a1e6731a570",
+              "retained_changed": 0,
+              "retained_max_delta": 0.0,
+              "retained_sha256": "3a7d2bdc0418646bf843362ec9e8bef4ebc8ce1ca7f119566839e8238fdc894f",
+              "threshold_crossings_retained": 0
+            }
+          },
+          "melodia_attempt_list_equal": true,
+          "primary_actions_flipped": 0,
+          "raw_primary_cells_flipped": 0,
+          "x86_wall_s_including_trace": 0.3904
+        }
+      },
+      "windows": 9,
+      "windows_sha256": "599db202e9ad08af4e1f6edb1bd9ccdb6c99070a65471548dbf88e44b137f915"
+    },
+    "B": {
+      "pcm_model_sha256": "518dff16ff0d6008b8e93602ae6e85d7c51f917362db16f1b0f0ab816d8552ce",
+      "results": {
+        "1": {
+          "attack_write_owners_equal": true,
+          "combined_peak_cells_flipped": 0,
+          "events": 24,
+          "exact_emitted_records": true,
+          "geometry_sequence_equal": true,
+          "matrix": {
+            "contour": {
+              "raw_changed": 0,
+              "raw_max_delta": 0.0,
+              "raw_sha256": "3dd55d10e770618ba72930bd02c33496ef77a6ba6875d7f987cac14164fd507a",
+              "retained_changed": 0,
+              "retained_max_delta": 0.0,
+              "retained_sha256": "a24949b861da92d90d00773f3255df6d0489bae0aa6e7b6d1e8e1fa08fcf6a9a",
+              "threshold_crossings_retained": null
+            },
+            "note": {
+              "raw_changed": 0,
+              "raw_max_delta": 0.0,
+              "raw_sha256": "0b28751906bf71f168135a85c22430eb259cfb7784faeee0e180ed25ebe9aba4",
+              "retained_changed": 0,
+              "retained_max_delta": 0.0,
+              "retained_sha256": "28e980ed859b047d41b9457c7965704c4a0c3871c42c7a2418e9ed258f1d4e49",
+              "threshold_crossings_retained": 0
+            },
+            "onset": {
+              "raw_changed": 0,
+              "raw_max_delta": 0.0,
+              "raw_sha256": "6f09b5bb62b14ff4b72e4398469908c7b8ad005d563d7a6efbc05a05f2fc7889",
+              "retained_changed": 0,
+              "retained_max_delta": 0.0,
+              "retained_sha256": "e474340e8713305f2667f21b3f0ad320ce6cc29d2bdcb6e0a453aac6fa8211ce",
+              "threshold_crossings_retained": 0
+            }
+          },
+          "melodia_attempt_list_equal": true,
+          "primary_actions_flipped": 0,
+          "raw_primary_cells_flipped": 0,
+          "x86_wall_s_including_trace": 0.2389
+        },
+        "2": {
+          "attack_write_owners_equal": true,
+          "combined_peak_cells_flipped": 0,
+          "events": 24,
+          "exact_emitted_records": true,
+          "geometry_sequence_equal": true,
+          "matrix": {
+            "contour": {
+              "raw_changed": 530,
+              "raw_max_delta": 8.940696716308594e-08,
+              "raw_sha256": "a49537ba076566d973c2457ba31b2197060fc7c59386b0e1e751fa28c79d2f4f",
+              "retained_changed": 530,
+              "retained_max_delta": 8.940696716308594e-08,
+              "retained_sha256": "9bcaa4783448cdcca380c4ee0bf285ffda93177e0a1e009f70a63f4f4bf93814",
+              "threshold_crossings_retained": null
+            },
+            "note": {
+              "raw_changed": 395,
+              "raw_max_delta": 8.940696716308594e-08,
+              "raw_sha256": "230f848f478875a667e7fef8597ee9766de517b9c64f1277a648b1fbd42185a2",
+              "retained_changed": 395,
+              "retained_max_delta": 8.940696716308594e-08,
+              "retained_sha256": "e5b73f5bd7579d5d1b3d6a0377aac480cf39f13bfe1649dee9ba0f6d847a4064",
+              "threshold_crossings_retained": 0
+            },
+            "onset": {
+              "raw_changed": 263,
+              "raw_max_delta": 1.1920928955078125e-07,
+              "raw_sha256": "dc4c49e3aec9e8c8a5d824fd13c2220caf89eae968b4010d7ed75a115e14e6d5",
+              "retained_changed": 263,
+              "retained_max_delta": 1.1920928955078125e-07,
+              "retained_sha256": "cfd99632e9f53c62707abb16016c7b8660a004f558ccdb118b8bbe9155a19d6c",
+              "threshold_crossings_retained": 0
+            }
+          },
+          "melodia_attempt_list_equal": true,
+          "primary_actions_flipped": 0,
+          "raw_primary_cells_flipped": 0,
+          "x86_wall_s_including_trace": 0.2528
+        },
+        "9": {
+          "attack_write_owners_equal": true,
+          "combined_peak_cells_flipped": 0,
+          "events": 24,
+          "exact_emitted_records": true,
+          "geometry_sequence_equal": true,
+          "matrix": {
+            "contour": {
+              "raw_changed": 0,
+              "raw_max_delta": 0.0,
+              "raw_sha256": "3dd55d10e770618ba72930bd02c33496ef77a6ba6875d7f987cac14164fd507a",
+              "retained_changed": 0,
+              "retained_max_delta": 0.0,
+              "retained_sha256": "a24949b861da92d90d00773f3255df6d0489bae0aa6e7b6d1e8e1fa08fcf6a9a",
+              "threshold_crossings_retained": null
+            },
+            "note": {
+              "raw_changed": 0,
+              "raw_max_delta": 0.0,
+              "raw_sha256": "0b28751906bf71f168135a85c22430eb259cfb7784faeee0e180ed25ebe9aba4",
+              "retained_changed": 0,
+              "retained_max_delta": 0.0,
+              "retained_sha256": "28e980ed859b047d41b9457c7965704c4a0c3871c42c7a2418e9ed258f1d4e49",
+              "threshold_crossings_retained": 0
+            },
+            "onset": {
+              "raw_changed": 0,
+              "raw_max_delta": 0.0,
+              "raw_sha256": "6f09b5bb62b14ff4b72e4398469908c7b8ad005d563d7a6efbc05a05f2fc7889",
+              "retained_changed": 0,
+              "retained_max_delta": 0.0,
+              "retained_sha256": "e474340e8713305f2667f21b3f0ad320ce6cc29d2bdcb6e0a453aac6fa8211ce",
+              "threshold_crossings_retained": 0
+            }
+          },
+          "melodia_attempt_list_equal": true,
+          "primary_actions_flipped": 0,
+          "raw_primary_cells_flipped": 0,
+          "x86_wall_s_including_trace": 0.313
+        }
+      },
+      "windows": 9,
+      "windows_sha256": "1675b258b643b03642ed0c3bb7424b8ca083900a524494788f46981135399a1d"
+    }
+  },
+  "x86_peak_rss_MiB": 391.31640625
+}

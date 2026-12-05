@@ -1,0 +1,56 @@
+{
+  "confidence": null,
+  "controller": "26951e1b1dc3b2c5ee09d9e7ae7226ee81f30f7b132fa5d389dfa01a1f9b329e",
+  "dry_pcm": "05374df0c624a3afa03c9f08e3e5c79305749a87c123d16a660c8ba9215ded39",
+  "dry_reference_sha256": "543f5799ba9ff925cb41571664e1abcb3277547d03977a875400327aec35bcc2",
+  "plan": "2b9e08f619755b6d4b688194d5f68a88bf8bd9e6f42f00531bee2a053bce556d",
+  "scope": "same TripleOscillator patch and MIDI volume only; neither true FM preset recovery nor codec implementation",
+  "selection": "BLOCKED_FOR_SELECTION",
+  "stat": {
+    "28": {
+      "bracket": {
+        "envelope_MAE_dB": 5.5718286611622405,
+        "peak_ref": 0.6500881314277649,
+        "peak_repro": 0.5657848151007518,
+        "shape_Hellinger2": 0.09257442517635162
+      },
+      "global": {
+        "envelope_MAE_dB": 5.508107858662612,
+        "peak_ref": 0.6500881314277649,
+        "peak_repro": 0.5585577997370461,
+        "shape_Hellinger2": 0.09169118881971479
+      },
+      "n": 3
+    },
+    "29": {
+      "bracket": {
+        "envelope_MAE_dB": 5.1956287871825575,
+        "peak_ref": 0.6500881314277649,
+        "peak_repro": 0.5787447077314599,
+        "shape_Hellinger2": 0.08366180967844603
+      },
+      "global": {
+        "envelope_MAE_dB": 5.037836231220236,
+        "peak_ref": 0.6500881314277649,
+        "peak_repro": 0.5843492344067703,
+        "shape_Hellinger2": 0.0824533094268908
+      },
+      "n": 2
+    },
+    "all": {
+      "bracket": {
+        "envelope_MAE_dB": 5.567390290856988,
+        "peak_ref": 0.6500881314277649,
+        "peak_repro": 0.5657848151007518,
+        "shape_Hellinger2": 0.08648089371454035
+      },
+      "global": {
+        "envelope_MAE_dB": 5.503669488357358,
+        "peak_ref": 0.6500881314277649,
+        "peak_repro": 0.5585577997370461,
+        "shape_Hellinger2": 0.0851550693001789
+      },
+      "n": 5
+    }
+  }
+}

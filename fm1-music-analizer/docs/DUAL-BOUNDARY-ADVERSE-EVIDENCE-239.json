@@ -1,0 +1,249 @@
+{
+  "arms": {
+    "A": {
+      "accepted_232_by_scene": {},
+      "all_emissions": {
+        "BP_tonal": 37,
+        "Dettato_GROUPED_tonal": 27,
+        "Dettato_RAW_tonal": 34,
+        "Dettato_drum": 0,
+        "invalid_BP": 0,
+        "invalid_GROUPED": 0
+      },
+      "both_limits_before_guards_by_scene": {
+        "am_continuous": 1,
+        "level_change": 1
+      },
+      "bp_input_sha": "f809f7a4f98325dbc4b21e3f46809cdbcf82cc3d19c6d3b306b7957db94ca88a",
+      "declines_232": {
+        "baseline_collision": 2,
+        "no_both_limits": 5
+      },
+      "metrics": {
+        "complete": {
+          "bp": {
+            "F1": 0.12,
+            "FN": 10,
+            "FP": 34,
+            "TP": 3,
+            "precision": 0.08108108108108109,
+            "sensitivity": 0.23076923076923078
+          },
+          "delta_FP": 0,
+          "gained": 0,
+          "lost": 0,
+          "new_unmatched": 0,
+          "new_unmatched_by_generator": {},
+          "proposal": {
+            "F1": 0.6,
+            "FN": 1,
+            "FP": 15,
+            "TP": 12,
+            "precision": 0.4444444444444444,
+            "sensitivity": 0.9230769230769231
+          },
+          "stock": {
+            "F1": 0.6,
+            "FN": 1,
+            "FP": 15,
+            "TP": 12,
+            "precision": 0.4444444444444444,
+            "sensitivity": 0.9230769230769231
+          }
+        },
+        "onset": {
+          "bp": {
+            "F1": 0.44,
+            "FN": 2,
+            "FP": 26,
+            "TP": 11,
+            "precision": 0.2972972972972973,
+            "sensitivity": 0.8461538461538461
+          },
+          "delta_FP": 0,
+          "gained": 0,
+          "lost": 0,
+          "new_unmatched": 0,
+          "new_unmatched_by_generator": {},
+          "proposal": {
+            "F1": 0.65,
+            "FN": 0,
+            "FP": 14,
+            "TP": 13,
+            "precision": 0.48148148148148145,
+            "sensitivity": 1.0
+          },
+          "stock": {
+            "F1": 0.65,
+            "FN": 0,
+            "FP": 14,
+            "TP": 13,
+            "precision": 0.48148148148148145,
+            "sensitivity": 1.0
+          }
+        }
+      },
+      "pcm_sha": "6b9c127f04f17f3be91341cd7ebadfa79c707044bfb434780cd8c540c6cfc0e3",
+      "proposal_coverage": 0.0,
+      "score_discards_by_scene": {
+        "am_continuous": 4,
+        "level_change": 1,
+        "synthetic_reverberation": 2
+      },
+      "wav_sha": "62ae5a05528401263cad9523914383274c0d030665c4eb5759b7e8e888c87948",
+      "x86": {
+        "bp": {
+          "rss_MiB": 259.7734375,
+          "wall_s": 0.4696551850000219
+        },
+        "dettato": {
+          "rss_MiB": 1565.75,
+          "torch": "2.7.1+cpu",
+          "wall_s": 90.417770072
+        }
+      }
+    },
+    "B": {
+      "accepted_232_by_scene": {},
+      "all_emissions": {
+        "BP_tonal": 24,
+        "Dettato_GROUPED_tonal": 14,
+        "Dettato_RAW_tonal": 18,
+        "Dettato_drum": 18,
+        "invalid_BP": 0,
+        "invalid_GROUPED": 0
+      },
+      "both_limits_before_guards_by_scene": {
+        "homophone": 1
+      },
+      "bp_input_sha": "518dff16ff0d6008b8e93602ae6e85d7c51f917362db16f1b0f0ab816d8552ce",
+      "declines_232": {
+        "baseline_collision": 1,
+        "no_both_limits": 3
+      },
+      "metrics": {
+        "complete": {
+          "bp": {
+            "F1": 0.4444444444444444,
+            "FN": 4,
+            "FP": 16,
+            "TP": 8,
+            "precision": 0.3333333333333333,
+            "sensitivity": 0.6666666666666666
+          },
+          "delta_FP": 0,
+          "gained": 0,
+          "lost": 0,
+          "new_unmatched": 0,
+          "new_unmatched_by_generator": {},
+          "proposal": {
+            "F1": 0.9230769230769231,
+            "FN": 0,
+            "FP": 2,
+            "TP": 12,
+            "precision": 0.8571428571428571,
+            "sensitivity": 1.0
+          },
+          "stock": {
+            "F1": 0.9230769230769231,
+            "FN": 0,
+            "FP": 2,
+            "TP": 12,
+            "precision": 0.8571428571428571,
+            "sensitivity": 1.0
+          }
+        },
+        "onset": {
+          "bp": {
+            "F1": 0.6111111111111112,
+            "FN": 1,
+            "FP": 13,
+            "TP": 11,
+            "precision": 0.4583333333333333,
+            "sensitivity": 0.9166666666666666
+          },
+          "delta_FP": 0,
+          "gained": 0,
+          "lost": 0,
+          "new_unmatched": 0,
+          "new_unmatched_by_generator": {},
+          "proposal": {
+            "F1": 0.9230769230769231,
+            "FN": 0,
+            "FP": 2,
+            "TP": 12,
+            "precision": 0.8571428571428571,
+            "sensitivity": 1.0
+          },
+          "stock": {
+            "F1": 0.9230769230769231,
+            "FN": 0,
+            "FP": 2,
+            "TP": 12,
+            "precision": 0.8571428571428571,
+            "sensitivity": 1.0
+          }
+        }
+      },
+      "pcm_sha": "1488b5c2417832767284575beb54c90b1bdb38ebeef5be91bed66bd590ebe824",
+      "proposal_coverage": 0.0,
+      "score_discards_by_scene": {
+        "compression_kick_sidechain": 1,
+        "homophone": 2,
+        "resonant_kick": 1
+      },
+      "wav_sha": "e8ce29fb1916839685455ff268536851812319e54a27efa661da0cba8167059b",
+      "x86": {
+        "bp": {
+          "rss_MiB": 348.52734375,
+          "wall_s": 0.23620738299996447
+        },
+        "dettato": {
+          "rss_MiB": 1657.4375,
+          "torch": "2.7.1+cpu",
+          "wall_s": 85.81643827199991
+        }
+      }
+    }
+  },
+  "confidence": null,
+  "fixtures_sha256": "947acd8e09a58e1ce5d13cfca54c03f01d360eafc036bcc4dd57418bd3bf5703",
+  "generator_sha256": "5ee2b250702f4465134bca4b84a0332fdbc8011533a478098e5e0cc427693554",
+  "plan": {
+    "A": [
+      "direct_echo",
+      "filtered_delay",
+      "synthetic_reverberation",
+      "am_continuous",
+      "fm_continuous",
+      "level_change",
+      "isolated_positive",
+      "reattack_positive"
+    ],
+    "B": [
+      "dominant_octave_harmonic",
+      "resonant_kick",
+      "homophone",
+      "unison",
+      "overdrive",
+      "compression_kick_sidechain",
+      "polyphonic_positive",
+      "bass_kick_positive"
+    ],
+    "collision_onset_s": 0.05,
+    "collision_overlap_s": 0.02,
+    "design": "Two deterministic 14.4-s synthetic montages, eight slots each. Explicit source-identity references: tonal excitation commands only, no claim of recovering acoustically indistinguishable controls. Twelve negative mechanisms and four positive controls. No parameter tuning after onset of inference.",
+    "generator_seed": 239026,
+    "id": "DUAL-BOUNDARY-ADVERSE-239",
+    "outcome": "FAIL if any added false source identity or loss of a pre-existing correctly matched identity. No proposals on negatives with no score-discard and dual agreement opportunities are abstention, not successful stress certification; measure staged coverage. Positive controls are synthetic development only. No deployment.",
+    "proposal_end_s": 0.05,
+    "proposal_onset_s": 0.025,
+    "sample_rate": 44100,
+    "scoring": "Pitch exact; 50 ms onset, offset max(50 ms, 20% reference duration); one-to-one mir_eval 0.8.2. Count homophonic simultaneous true commands as one observable group, annotate attribution unresolved. Keep percussion separate. Report FP deltas by number of unmatched rows, with all emissions inside clip also counted separately.",
+    "slot_seconds": 1.8,
+    "unchanged_gate": "Only true score-discarded bound Dettato RAW, no window veto, both valid in same WAV, reciprocal unique BP; no edit to GROUPED."
+  },
+  "plan_sha256": "8fd2c7191ba2dcb0465fab26693efdf545061445e8788d9c758fa8252c0ceca6",
+  "state": "BLOCKED_FOR_SELECTION",
+  "structural_sha256": "ea2ab33b9e45ba8c5568454cc4cee60afc5ecee9bf5272a1e9609e6737cc821e"
+}

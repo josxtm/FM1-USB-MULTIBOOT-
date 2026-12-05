@@ -1,0 +1,59 @@
+{
+  "confidence": null,
+  "controller_sha256": "13e2ee2af368a0d61ecf06d3e2e9852f87a3a022f52a5d1aa36d2365cc6dfba1",
+  "derived_realization": {
+    "channels": 2,
+    "crop": [
+      0,
+      496125
+    ],
+    "exact_pair": true,
+    "format": "IEEE float32 little-endian",
+    "frames": 496125,
+    "gain": 0.25,
+    "id": "MILKYGOOSE-TONAL-DERIVED-245",
+    "pcm_sha256": "0660a3cbace7fc15a1139036486d8c96dfa9c5dcfda32b04f0127bb97e299074",
+    "peak": 0.476877361536026,
+    "sample_rate": 44100,
+    "wav_sha256": "c36df25bd4c49ace408aed8badbf05f05534d6f43228aee2fe8c49e387e3adf8"
+  },
+  "engine_inferences": 0,
+  "original_project_sha256": "ea724327e0908cb77959a01a68cbdc8b874e17e02255508841f211d23591f374",
+  "plan_sha256": "b185c6b59bd64031a87e06d53d9a0010bb0e927147fea078386825f63aa895fd",
+  "references_status": "BLOCKED_pending independent acoustic, timing and register corroboration",
+  "renderer_sha256": "6cdc45a0699b8cd85295c49bcac03fcce6f3d8ffd7da23d646d0cb4258869b76",
+  "scope": "derived three tonal voices only, no drum and no native mix claim",
+  "state": "BLOCKED_FOR_SELECTION",
+  "stems": [
+    {
+      "crop_pcm_sha256": "3217a2c98794d59c23c9f2d9b87b4f5ead1e5a3049c8025cba65094f4895dbe9",
+      "crop_peak": 0.33000001311302185,
+      "files": [
+        "aa2fa3930d72fa39e63b7fc2249e4d198db7b276cabc80b95cb5eef025661f95",
+        "b072dfa8f50f4f81b99627472f4fc8f61299c9e3f7c62722835081c76cb1c9f3"
+      ],
+      "project_sha256": "9dd6625b8e1e4ed37a5282eeb40e410ed956c118b96779015d0e21c884a50994",
+      "track": 2
+    },
+    {
+      "crop_pcm_sha256": "23546dbc17061cd82cf60f3f0004377feb5126324577f0a5587e70d034f34c9c",
+      "crop_peak": 0.6454483270645142,
+      "files": [
+        "629cf92576f91e1dbd3089d6c3df35cc8024750f3c924b98f08b4e1f27120406",
+        "70b73153362e77e4921c28b941dc1a7ba810875e895f3fbbc9094799311979cf"
+      ],
+      "project_sha256": "622f0ca20a99372f267c043469a18a7c090eb8869f773818533390f19ebb084d",
+      "track": 3
+    },
+    {
+      "crop_pcm_sha256": "9236d3cbcfd6c3f5438c3a5c7b31bfc9bf85bda60b712087a070d411b432d2dd",
+      "crop_peak": 1.0917311906814575,
+      "files": [
+        "0d4c1fbad1dae60a513fbaf5893c9f9e66b32ed0ee950ab472241f410bf1e0db",
+        "87d6202ca830fbbbdcc77c3d7282d4ae6c88de1773e79092267fe5ab90ac2374"
+      ],
+      "project_sha256": "bf6b666585c3cd53128d980001a26b49c142b47d86d63e3a7cbe4baca82a67a3",
+      "track": 6
+    }
+  ]
+}

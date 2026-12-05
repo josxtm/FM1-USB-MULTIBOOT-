@@ -1,0 +1,1143 @@
+{
+  "admission": {
+    "cases": {
+      "5": {
+        "equal_pcm": false,
+        "frames": 634880,
+        "pcm_sha256": [
+          "bdf6f1abb8e89a1a699db1fc21f92b75db1acf11af5c72983996b796540a705e",
+          "99e03798dcbcf52b16d8bd27e5561ca96b214d845a833c410d45fcb11598bf00"
+        ],
+        "peak": 0.5374037027359009,
+        "rms_between": 0.06444949714178365,
+        "wav_sha256": [
+          "76ac2993dd2f0b653a870a0a3860339e3089b353a1b00b9afd892a219dae40b6",
+          "565ac24420401c04845f3997d2a59a385386a88c07a6f2abe67a899b518b38de"
+        ]
+      },
+      "7": {
+        "equal_pcm": false,
+        "frames": 634880,
+        "pcm_sha256": [
+          "3118d72d10902a6b36641fe7e0db038b1e6345dabb55b3e8f180e8992a4a7e89",
+          "b17664c84e02372b69ce1c6e54fdb680556808b7ad443c3ce1d54acf7c923cd6"
+        ],
+        "peak": 0.9724423885345459,
+        "rms_between": 0.00018762653234579782,
+        "wav_sha256": [
+          "a44268e721a5a3be1dbe7757e3eeaac41dca4f0739c7d6bf03f0c9a19f492201",
+          "336419c6c9bcc0fd0691018618391a8540a8d7a234e3066d355f006d491ad5f0"
+        ]
+      },
+      "8": {
+        "acoustic_support": 15,
+        "basenote": 81,
+        "command_count": 23,
+        "equal_pcm": true,
+        "frames": 634880,
+        "instrument": "tripleoscillator",
+        "pcm_sha256": [
+          "05374df0c624a3afa03c9f08e3e5c79305749a87c123d16a660c8ba9215ded39",
+          "05374df0c624a3afa03c9f08e3e5c79305749a87c123d16a660c8ba9215ded39"
+        ],
+        "peak": 0.650088906288147,
+        "project_sha256": "4ad90c4aaacf635bef68a78fe86329a34f403481ba277af3a6a107ca0cb5842b",
+        "rms_between": 0.0,
+        "wav_sha256": [
+          "3b01d93238e6e8c62b92ac9e3b05bb346433f516ea91b3d9d576c4bb1513641f",
+          "3b01d93238e6e8c62b92ac9e3b05bb346433f516ea91b3d9d576c4bb1513641f"
+        ]
+      },
+      "bass": {
+        "frames": 634880,
+        "n_ref": 23,
+        "n_ref_corroborated": 15,
+        "pcm_sha256": "05374df0c624a3afa03c9f08e3e5c79305749a87c123d16a660c8ba9215ded39",
+        "peak": 0.650088906288147,
+        "ref_sha256": "543f5799ba9ff925cb41571664e1abcb3277547d03977a875400327aec35bcc2",
+        "wav_sha256": "8835ac71737421b5803625315e8069bbfe31c3598ed666f0847400096366dd6b"
+      }
+    },
+    "plan_sha256": [
+      "964ac9c88a9137aa9a640f47777627bc648618915539ccb756b96ba3c48ea919",
+      "cb00ec98a1c4e8cb8b0813e1fba26d593ab277154c5344d802fa83fab078e290"
+    ],
+    "policy": {
+      "lag_corr_bass": 0.7,
+      "low_octave_margin": 1.25,
+      "min_amplitude": 0.003,
+      "plus_minus2_margin": 1.15
+    },
+    "source_sha256": "89662539d037f163e4d57b8fa73ba37af68e927869aab87c5e71df919f0eb35b",
+    "status": "PASS_EXACT_8_ONLY"
+  },
+  "arms": {
+    "bass": {
+      "bp_batch": 9,
+      "bp_input_sha256": "1b09edfb693dec80449262201f05ca38da465c1de834fd9a4d86573df9629d85",
+      "discard_count": 0,
+      "drums_grouped": 23,
+      "metrics": {
+        "command": {
+          "full": {
+            "bp": {
+              "f1": 0.13636363636363635,
+              "fn": 20,
+              "fp": 18,
+              "outside_pcm": 0,
+              "precision": 0.14285714285714285,
+              "quarantined_for_axis": 0,
+              "recall": 0.13043478260869565,
+              "tp": 3
+            },
+            "candidate": {
+              "f1": 1.0,
+              "fn": 0,
+              "fp": 0,
+              "outside_pcm": 0,
+              "precision": 1.0,
+              "quarantined_for_axis": 0,
+              "recall": 1.0,
+              "tp": 23
+            },
+            "grouped": {
+              "f1": 1.0,
+              "fn": 0,
+              "fp": 0,
+              "outside_pcm": 0,
+              "precision": 1.0,
+              "quarantined_for_axis": 0,
+              "recall": 1.0,
+              "tp": 23
+            },
+            "identities": {
+              "gained": 0,
+              "lost": 0
+            },
+            "raw": {
+              "f1": 1.0,
+              "fn": 0,
+              "fp": 0,
+              "outside_pcm": 0,
+              "precision": 1.0,
+              "quarantined_for_axis": 0,
+              "recall": 1.0,
+              "tp": 23
+            },
+            "repair": {
+              "f1": 1.0,
+              "fn": 0,
+              "fp": 0,
+              "outside_pcm": 0,
+              "precision": 1.0,
+              "quarantined_for_axis": 0,
+              "recall": 1.0,
+              "tp": 23
+            }
+          },
+          "onset": {
+            "bp": {
+              "f1": 0.5454545454545454,
+              "fn": 11,
+              "fp": 9,
+              "outside_pcm": 0,
+              "precision": 0.5714285714285714,
+              "quarantined_for_axis": 0,
+              "recall": 0.5217391304347826,
+              "tp": 12
+            },
+            "candidate": {
+              "f1": 1.0,
+              "fn": 0,
+              "fp": 0,
+              "outside_pcm": 0,
+              "precision": 1.0,
+              "quarantined_for_axis": 0,
+              "recall": 1.0,
+              "tp": 23
+            },
+            "grouped": {
+              "f1": 1.0,
+              "fn": 0,
+              "fp": 0,
+              "outside_pcm": 0,
+              "precision": 1.0,
+              "quarantined_for_axis": 0,
+              "recall": 1.0,
+              "tp": 23
+            },
+            "identities": {
+              "gained": 0,
+              "lost": 0
+            },
+            "raw": {
+              "f1": 1.0,
+              "fn": 0,
+              "fp": 0,
+              "outside_pcm": 0,
+              "precision": 1.0,
+              "quarantined_for_axis": 0,
+              "recall": 1.0,
+              "tp": 23
+            },
+            "repair": {
+              "f1": 1.0,
+              "fn": 0,
+              "fp": 0,
+              "outside_pcm": 0,
+              "precision": 1.0,
+              "quarantined_for_axis": 0,
+              "recall": 1.0,
+              "tp": 23
+            }
+          }
+        },
+        "pitch_attested": {
+          "full": {
+            "bp": {
+              "f1": 0.16666666666666666,
+              "fn": 12,
+              "fp": 18,
+              "outside_pcm": 0,
+              "precision": 0.14285714285714285,
+              "quarantined_for_axis": 0,
+              "recall": 0.2,
+              "tp": 3
+            },
+            "candidate": {
+              "f1": 1.0,
+              "fn": 0,
+              "fp": 0,
+              "outside_pcm": 0,
+              "precision": 1.0,
+              "quarantined_for_axis": 8,
+              "recall": 1.0,
+              "tp": 15
+            },
+            "grouped": {
+              "f1": 1.0,
+              "fn": 0,
+              "fp": 0,
+              "outside_pcm": 0,
+              "precision": 1.0,
+              "quarantined_for_axis": 8,
+              "recall": 1.0,
+              "tp": 15
+            },
+            "identities": {
+              "gained": 0,
+              "lost": 0
+            },
+            "raw": {
+              "f1": 1.0,
+              "fn": 0,
+              "fp": 0,
+              "outside_pcm": 0,
+              "precision": 1.0,
+              "quarantined_for_axis": 8,
+              "recall": 1.0,
+              "tp": 15
+            },
+            "repair": {
+              "f1": 1.0,
+              "fn": 0,
+              "fp": 0,
+              "outside_pcm": 0,
+              "precision": 1.0,
+              "quarantined_for_axis": 8,
+              "recall": 1.0,
+              "tp": 15
+            }
+          },
+          "onset": {
+            "bp": {
+              "f1": 0.6666666666666666,
+              "fn": 3,
+              "fp": 9,
+              "outside_pcm": 0,
+              "precision": 0.5714285714285714,
+              "quarantined_for_axis": 0,
+              "recall": 0.8,
+              "tp": 12
+            },
+            "candidate": {
+              "f1": 1.0,
+              "fn": 0,
+              "fp": 0,
+              "outside_pcm": 0,
+              "precision": 1.0,
+              "quarantined_for_axis": 8,
+              "recall": 1.0,
+              "tp": 15
+            },
+            "grouped": {
+              "f1": 1.0,
+              "fn": 0,
+              "fp": 0,
+              "outside_pcm": 0,
+              "precision": 1.0,
+              "quarantined_for_axis": 8,
+              "recall": 1.0,
+              "tp": 15
+            },
+            "identities": {
+              "gained": 0,
+              "lost": 0
+            },
+            "raw": {
+              "f1": 1.0,
+              "fn": 0,
+              "fp": 0,
+              "outside_pcm": 0,
+              "precision": 1.0,
+              "quarantined_for_axis": 8,
+              "recall": 1.0,
+              "tp": 15
+            },
+            "repair": {
+              "f1": 1.0,
+              "fn": 0,
+              "fp": 0,
+              "outside_pcm": 0,
+              "precision": 1.0,
+              "quarantined_for_axis": 8,
+              "recall": 1.0,
+              "tp": 15
+            }
+          }
+        }
+      },
+      "native_peak": 0.650088906288147,
+      "reasons": {
+        "no_bp": 0,
+        "nonunique": 0,
+        "out": 0,
+        "passes": 0,
+        "proposal_conflict": 0,
+        "stock_conflict": 0
+      },
+      "resources": {
+        "bp": {
+          "load": 0.39945748200000253,
+          "rss": 257.921875,
+          "wall": 0.5846215069999801
+        },
+        "det": {
+          "load": 2.92038767599999,
+          "rss": 1630.70703125,
+          "wall": 115.50811763299998
+        }
+      },
+      "wav_sha256": "8835ac71737421b5803625315e8069bbfe31c3598ed666f0847400096366dd6b"
+    },
+    "echo": {
+      "bp_batch": 9,
+      "bp_input_sha256": "efc4e8e4de83c8797a08d3271e00a4f1dff92f1240138d340e025aa76257f956",
+      "discard_count": 1,
+      "drums_grouped": 32,
+      "metrics": {
+        "command": {
+          "full": {
+            "bp": {
+              "f1": 0.045454545454545456,
+              "fn": 22,
+              "fp": 20,
+              "outside_pcm": 0,
+              "precision": 0.047619047619047616,
+              "quarantined_for_axis": 0,
+              "recall": 0.043478260869565216,
+              "tp": 1
+            },
+            "candidate": {
+              "f1": 0.4691358024691358,
+              "fn": 4,
+              "fp": 39,
+              "outside_pcm": 0,
+              "precision": 0.3275862068965517,
+              "quarantined_for_axis": 0,
+              "recall": 0.8260869565217391,
+              "tp": 19
+            },
+            "grouped": {
+              "f1": 0.4691358024691358,
+              "fn": 4,
+              "fp": 39,
+              "outside_pcm": 0,
+              "precision": 0.3275862068965517,
+              "quarantined_for_axis": 0,
+              "recall": 0.8260869565217391,
+              "tp": 19
+            },
+            "identities": {
+              "gained": 0,
+              "lost": 0
+            },
+            "raw": {
+              "f1": 0.4634146341463415,
+              "fn": 4,
+              "fp": 40,
+              "outside_pcm": 0,
+              "precision": 0.3220338983050847,
+              "quarantined_for_axis": 0,
+              "recall": 0.8260869565217391,
+              "tp": 19
+            },
+            "repair": {
+              "f1": 0.4691358024691358,
+              "fn": 4,
+              "fp": 39,
+              "outside_pcm": 0,
+              "precision": 0.3275862068965517,
+              "quarantined_for_axis": 0,
+              "recall": 0.8260869565217391,
+              "tp": 19
+            }
+          },
+          "onset": {
+            "bp": {
+              "f1": 0.6363636363636364,
+              "fn": 9,
+              "fp": 7,
+              "outside_pcm": 0,
+              "precision": 0.6666666666666666,
+              "quarantined_for_axis": 0,
+              "recall": 0.6086956521739131,
+              "tp": 14
+            },
+            "candidate": {
+              "f1": 0.5679012345679012,
+              "fn": 0,
+              "fp": 35,
+              "outside_pcm": 0,
+              "precision": 0.39655172413793105,
+              "quarantined_for_axis": 0,
+              "recall": 1.0,
+              "tp": 23
+            },
+            "grouped": {
+              "f1": 0.5679012345679012,
+              "fn": 0,
+              "fp": 35,
+              "outside_pcm": 0,
+              "precision": 0.39655172413793105,
+              "quarantined_for_axis": 0,
+              "recall": 1.0,
+              "tp": 23
+            },
+            "identities": {
+              "gained": 0,
+              "lost": 0
+            },
+            "raw": {
+              "f1": 0.5609756097560976,
+              "fn": 0,
+              "fp": 36,
+              "outside_pcm": 0,
+              "precision": 0.3898305084745763,
+              "quarantined_for_axis": 0,
+              "recall": 1.0,
+              "tp": 23
+            },
+            "repair": {
+              "f1": 0.5679012345679012,
+              "fn": 0,
+              "fp": 35,
+              "outside_pcm": 0,
+              "precision": 0.39655172413793105,
+              "quarantined_for_axis": 0,
+              "recall": 1.0,
+              "tp": 23
+            }
+          }
+        },
+        "pitch_attested": {
+          "full": {
+            "bp": {
+              "f1": 0.0,
+              "fn": 15,
+              "fp": 20,
+              "outside_pcm": 0,
+              "precision": 0.0,
+              "quarantined_for_axis": 1,
+              "recall": 0.0,
+              "tp": 0
+            },
+            "candidate": {
+              "f1": 0.3384615384615385,
+              "fn": 4,
+              "fp": 39,
+              "outside_pcm": 0,
+              "precision": 0.22,
+              "quarantined_for_axis": 8,
+              "recall": 0.7333333333333333,
+              "tp": 11
+            },
+            "grouped": {
+              "f1": 0.3384615384615385,
+              "fn": 4,
+              "fp": 39,
+              "outside_pcm": 0,
+              "precision": 0.22,
+              "quarantined_for_axis": 8,
+              "recall": 0.7333333333333333,
+              "tp": 11
+            },
+            "identities": {
+              "gained": 0,
+              "lost": 0
+            },
+            "raw": {
+              "f1": 0.3333333333333333,
+              "fn": 4,
+              "fp": 40,
+              "outside_pcm": 0,
+              "precision": 0.21568627450980393,
+              "quarantined_for_axis": 8,
+              "recall": 0.7333333333333333,
+              "tp": 11
+            },
+            "repair": {
+              "f1": 0.3384615384615385,
+              "fn": 4,
+              "fp": 39,
+              "outside_pcm": 0,
+              "precision": 0.22,
+              "quarantined_for_axis": 8,
+              "recall": 0.7333333333333333,
+              "tp": 11
+            }
+          },
+          "onset": {
+            "bp": {
+              "f1": 0.7428571428571429,
+              "fn": 2,
+              "fp": 7,
+              "outside_pcm": 0,
+              "precision": 0.65,
+              "quarantined_for_axis": 1,
+              "recall": 0.8666666666666667,
+              "tp": 13
+            },
+            "candidate": {
+              "f1": 0.46153846153846156,
+              "fn": 0,
+              "fp": 35,
+              "outside_pcm": 0,
+              "precision": 0.3,
+              "quarantined_for_axis": 8,
+              "recall": 1.0,
+              "tp": 15
+            },
+            "grouped": {
+              "f1": 0.46153846153846156,
+              "fn": 0,
+              "fp": 35,
+              "outside_pcm": 0,
+              "precision": 0.3,
+              "quarantined_for_axis": 8,
+              "recall": 1.0,
+              "tp": 15
+            },
+            "identities": {
+              "gained": 0,
+              "lost": 0
+            },
+            "raw": {
+              "f1": 0.45454545454545453,
+              "fn": 0,
+              "fp": 36,
+              "outside_pcm": 0,
+              "precision": 0.29411764705882354,
+              "quarantined_for_axis": 8,
+              "recall": 1.0,
+              "tp": 15
+            },
+            "repair": {
+              "f1": 0.46153846153846156,
+              "fn": 0,
+              "fp": 35,
+              "outside_pcm": 0,
+              "precision": 0.3,
+              "quarantined_for_axis": 8,
+              "recall": 1.0,
+              "tp": 15
+            }
+          }
+        }
+      },
+      "native_peak": 0.7574310898780823,
+      "reasons": {
+        "no_bp": 1,
+        "nonunique": 0,
+        "out": 0,
+        "passes": 0,
+        "proposal_conflict": 0,
+        "stock_conflict": 0
+      },
+      "resources": {
+        "bp": {
+          "load": 0.39945748200000253,
+          "rss": 348.421875,
+          "wall": 0.45165331100000117
+        },
+        "det": {
+          "load": 2.92038767599999,
+          "rss": 1712.62890625,
+          "wall": 118.71534960099996
+        }
+      },
+      "wav_sha256": "7378818385bfd522e52ebdf93b8f06cc8361560d11f424c563182645d353a288"
+    },
+    "kickmix": {
+      "bp_batch": 9,
+      "bp_input_sha256": "6fe93e8156723181fc789e108db09625d347b6f519a661ef42bb7cdd2fbb9149",
+      "discard_count": 0,
+      "drums_grouped": 32,
+      "metrics": {
+        "command": {
+          "full": {
+            "bp": {
+              "f1": 0.19047619047619047,
+              "fn": 19,
+              "fp": 15,
+              "outside_pcm": 0,
+              "precision": 0.21052631578947367,
+              "quarantined_for_axis": 0,
+              "recall": 0.17391304347826086,
+              "tp": 4
+            },
+            "candidate": {
+              "f1": 1.0,
+              "fn": 0,
+              "fp": 0,
+              "outside_pcm": 0,
+              "precision": 1.0,
+              "quarantined_for_axis": 0,
+              "recall": 1.0,
+              "tp": 23
+            },
+            "grouped": {
+              "f1": 1.0,
+              "fn": 0,
+              "fp": 0,
+              "outside_pcm": 0,
+              "precision": 1.0,
+              "quarantined_for_axis": 0,
+              "recall": 1.0,
+              "tp": 23
+            },
+            "identities": {
+              "gained": 0,
+              "lost": 0
+            },
+            "raw": {
+              "f1": 1.0,
+              "fn": 0,
+              "fp": 0,
+              "outside_pcm": 0,
+              "precision": 1.0,
+              "quarantined_for_axis": 0,
+              "recall": 1.0,
+              "tp": 23
+            },
+            "repair": {
+              "f1": 1.0,
+              "fn": 0,
+              "fp": 0,
+              "outside_pcm": 0,
+              "precision": 1.0,
+              "quarantined_for_axis": 0,
+              "recall": 1.0,
+              "tp": 23
+            }
+          },
+          "onset": {
+            "bp": {
+              "f1": 0.6190476190476191,
+              "fn": 10,
+              "fp": 6,
+              "outside_pcm": 0,
+              "precision": 0.6842105263157895,
+              "quarantined_for_axis": 0,
+              "recall": 0.5652173913043478,
+              "tp": 13
+            },
+            "candidate": {
+              "f1": 1.0,
+              "fn": 0,
+              "fp": 0,
+              "outside_pcm": 0,
+              "precision": 1.0,
+              "quarantined_for_axis": 0,
+              "recall": 1.0,
+              "tp": 23
+            },
+            "grouped": {
+              "f1": 1.0,
+              "fn": 0,
+              "fp": 0,
+              "outside_pcm": 0,
+              "precision": 1.0,
+              "quarantined_for_axis": 0,
+              "recall": 1.0,
+              "tp": 23
+            },
+            "identities": {
+              "gained": 0,
+              "lost": 0
+            },
+            "raw": {
+              "f1": 1.0,
+              "fn": 0,
+              "fp": 0,
+              "outside_pcm": 0,
+              "precision": 1.0,
+              "quarantined_for_axis": 0,
+              "recall": 1.0,
+              "tp": 23
+            },
+            "repair": {
+              "f1": 1.0,
+              "fn": 0,
+              "fp": 0,
+              "outside_pcm": 0,
+              "precision": 1.0,
+              "quarantined_for_axis": 0,
+              "recall": 1.0,
+              "tp": 23
+            }
+          }
+        },
+        "pitch_attested": {
+          "full": {
+            "bp": {
+              "f1": 0.23529411764705882,
+              "fn": 11,
+              "fp": 15,
+              "outside_pcm": 0,
+              "precision": 0.21052631578947367,
+              "quarantined_for_axis": 0,
+              "recall": 0.26666666666666666,
+              "tp": 4
+            },
+            "candidate": {
+              "f1": 1.0,
+              "fn": 0,
+              "fp": 0,
+              "outside_pcm": 0,
+              "precision": 1.0,
+              "quarantined_for_axis": 8,
+              "recall": 1.0,
+              "tp": 15
+            },
+            "grouped": {
+              "f1": 1.0,
+              "fn": 0,
+              "fp": 0,
+              "outside_pcm": 0,
+              "precision": 1.0,
+              "quarantined_for_axis": 8,
+              "recall": 1.0,
+              "tp": 15
+            },
+            "identities": {
+              "gained": 0,
+              "lost": 0
+            },
+            "raw": {
+              "f1": 1.0,
+              "fn": 0,
+              "fp": 0,
+              "outside_pcm": 0,
+              "precision": 1.0,
+              "quarantined_for_axis": 8,
+              "recall": 1.0,
+              "tp": 15
+            },
+            "repair": {
+              "f1": 1.0,
+              "fn": 0,
+              "fp": 0,
+              "outside_pcm": 0,
+              "precision": 1.0,
+              "quarantined_for_axis": 8,
+              "recall": 1.0,
+              "tp": 15
+            }
+          },
+          "onset": {
+            "bp": {
+              "f1": 0.7647058823529411,
+              "fn": 2,
+              "fp": 6,
+              "outside_pcm": 0,
+              "precision": 0.6842105263157895,
+              "quarantined_for_axis": 0,
+              "recall": 0.8666666666666667,
+              "tp": 13
+            },
+            "candidate": {
+              "f1": 1.0,
+              "fn": 0,
+              "fp": 0,
+              "outside_pcm": 0,
+              "precision": 1.0,
+              "quarantined_for_axis": 8,
+              "recall": 1.0,
+              "tp": 15
+            },
+            "grouped": {
+              "f1": 1.0,
+              "fn": 0,
+              "fp": 0,
+              "outside_pcm": 0,
+              "precision": 1.0,
+              "quarantined_for_axis": 8,
+              "recall": 1.0,
+              "tp": 15
+            },
+            "identities": {
+              "gained": 0,
+              "lost": 0
+            },
+            "raw": {
+              "f1": 1.0,
+              "fn": 0,
+              "fp": 0,
+              "outside_pcm": 0,
+              "precision": 1.0,
+              "quarantined_for_axis": 8,
+              "recall": 1.0,
+              "tp": 15
+            },
+            "repair": {
+              "f1": 1.0,
+              "fn": 0,
+              "fp": 0,
+              "outside_pcm": 0,
+              "precision": 1.0,
+              "quarantined_for_axis": 8,
+              "recall": 1.0,
+              "tp": 15
+            }
+          }
+        }
+      },
+      "native_peak": 0.8430456519126892,
+      "reasons": {
+        "no_bp": 0,
+        "nonunique": 0,
+        "out": 0,
+        "passes": 0,
+        "proposal_conflict": 0,
+        "stock_conflict": 0
+      },
+      "resources": {
+        "bp": {
+          "load": 0.39945748200000253,
+          "rss": 355.671875,
+          "wall": 0.3930079780000142
+        },
+        "det": {
+          "load": 2.069643735999989,
+          "rss": 1632.40625,
+          "wall": 109.507290447
+        }
+      },
+      "wav_sha256": "1855b9f305528b962d42c62cd22182c2050f215849c495693604bded67525f70"
+    },
+    "kickonly": {
+      "bp_batch": 9,
+      "bp_input_sha256": "3b27f07db33d5c40e65a07111159c4e88c9a1d73ea66cfeebb20a907e4297f87",
+      "discard_count": 0,
+      "drums_grouped": 16,
+      "metrics": {
+        "command": {
+          "full": {
+            "bp": {
+              "f1": 0.0,
+              "fn": 0,
+              "fp": 2,
+              "outside_pcm": 0,
+              "precision": 0.0,
+              "quarantined_for_axis": 0,
+              "recall": null,
+              "tp": 0
+            },
+            "candidate": {
+              "f1": null,
+              "fn": 0,
+              "fp": 0,
+              "outside_pcm": 0,
+              "precision": null,
+              "quarantined_for_axis": 0,
+              "recall": null,
+              "tp": 0
+            },
+            "grouped": {
+              "f1": null,
+              "fn": 0,
+              "fp": 0,
+              "outside_pcm": 0,
+              "precision": null,
+              "quarantined_for_axis": 0,
+              "recall": null,
+              "tp": 0
+            },
+            "identities": {
+              "gained": 0,
+              "lost": 0
+            },
+            "raw": {
+              "f1": null,
+              "fn": 0,
+              "fp": 0,
+              "outside_pcm": 0,
+              "precision": null,
+              "quarantined_for_axis": 0,
+              "recall": null,
+              "tp": 0
+            },
+            "repair": {
+              "f1": null,
+              "fn": 0,
+              "fp": 0,
+              "outside_pcm": 0,
+              "precision": null,
+              "quarantined_for_axis": 0,
+              "recall": null,
+              "tp": 0
+            }
+          },
+          "onset": {
+            "bp": {
+              "f1": 0.0,
+              "fn": 0,
+              "fp": 2,
+              "outside_pcm": 0,
+              "precision": 0.0,
+              "quarantined_for_axis": 0,
+              "recall": null,
+              "tp": 0
+            },
+            "candidate": {
+              "f1": null,
+              "fn": 0,
+              "fp": 0,
+              "outside_pcm": 0,
+              "precision": null,
+              "quarantined_for_axis": 0,
+              "recall": null,
+              "tp": 0
+            },
+            "grouped": {
+              "f1": null,
+              "fn": 0,
+              "fp": 0,
+              "outside_pcm": 0,
+              "precision": null,
+              "quarantined_for_axis": 0,
+              "recall": null,
+              "tp": 0
+            },
+            "identities": {
+              "gained": 0,
+              "lost": 0
+            },
+            "raw": {
+              "f1": null,
+              "fn": 0,
+              "fp": 0,
+              "outside_pcm": 0,
+              "precision": null,
+              "quarantined_for_axis": 0,
+              "recall": null,
+              "tp": 0
+            },
+            "repair": {
+              "f1": null,
+              "fn": 0,
+              "fp": 0,
+              "outside_pcm": 0,
+              "precision": null,
+              "quarantined_for_axis": 0,
+              "recall": null,
+              "tp": 0
+            }
+          }
+        },
+        "pitch_attested": {
+          "full": {
+            "bp": {
+              "f1": 0.0,
+              "fn": 0,
+              "fp": 2,
+              "outside_pcm": 0,
+              "precision": 0.0,
+              "quarantined_for_axis": 0,
+              "recall": null,
+              "tp": 0
+            },
+            "candidate": {
+              "f1": null,
+              "fn": 0,
+              "fp": 0,
+              "outside_pcm": 0,
+              "precision": null,
+              "quarantined_for_axis": 0,
+              "recall": null,
+              "tp": 0
+            },
+            "grouped": {
+              "f1": null,
+              "fn": 0,
+              "fp": 0,
+              "outside_pcm": 0,
+              "precision": null,
+              "quarantined_for_axis": 0,
+              "recall": null,
+              "tp": 0
+            },
+            "identities": {
+              "gained": 0,
+              "lost": 0
+            },
+            "raw": {
+              "f1": null,
+              "fn": 0,
+              "fp": 0,
+              "outside_pcm": 0,
+              "precision": null,
+              "quarantined_for_axis": 0,
+              "recall": null,
+              "tp": 0
+            },
+            "repair": {
+              "f1": null,
+              "fn": 0,
+              "fp": 0,
+              "outside_pcm": 0,
+              "precision": null,
+              "quarantined_for_axis": 0,
+              "recall": null,
+              "tp": 0
+            }
+          },
+          "onset": {
+            "bp": {
+              "f1": 0.0,
+              "fn": 0,
+              "fp": 2,
+              "outside_pcm": 0,
+              "precision": 0.0,
+              "quarantined_for_axis": 0,
+              "recall": null,
+              "tp": 0
+            },
+            "candidate": {
+              "f1": null,
+              "fn": 0,
+              "fp": 0,
+              "outside_pcm": 0,
+              "precision": null,
+              "quarantined_for_axis": 0,
+              "recall": null,
+              "tp": 0
+            },
+            "grouped": {
+              "f1": null,
+              "fn": 0,
+              "fp": 0,
+              "outside_pcm": 0,
+              "precision": null,
+              "quarantined_for_axis": 0,
+              "recall": null,
+              "tp": 0
+            },
+            "identities": {
+              "gained": 0,
+              "lost": 0
+            },
+            "raw": {
+              "f1": null,
+              "fn": 0,
+              "fp": 0,
+              "outside_pcm": 0,
+              "precision": null,
+              "quarantined_for_axis": 0,
+              "recall": null,
+              "tp": 0
+            },
+            "repair": {
+              "f1": null,
+              "fn": 0,
+              "fp": 0,
+              "outside_pcm": 0,
+              "precision": null,
+              "quarantined_for_axis": 0,
+              "recall": null,
+              "tp": 0
+            }
+          }
+        }
+      },
+      "native_peak": 0.4223144054412842,
+      "reasons": {
+        "no_bp": 0,
+        "nonunique": 0,
+        "out": 0,
+        "passes": 0,
+        "proposal_conflict": 0,
+        "stock_conflict": 0
+      },
+      "resources": {
+        "bp": {
+          "load": 0.39945748200000253,
+          "rss": 355.671875,
+          "wall": 0.36514171900000747
+        },
+        "det": {
+          "load": 2.069643735999989,
+          "rss": 1721.43359375,
+          "wall": 111.91846015099998
+        }
+      },
+      "wav_sha256": "e1f694395aa2df96847705d5e9c4388924f95e8485cbb8cc646dc97c4d2307d4"
+    }
+  },
+  "confidence": null,
+  "manifest": {
+    "cases": {
+      "bass": {
+        "frames": 634880,
+        "n_ref": 23,
+        "n_ref_corroborated": 15,
+        "pcm_sha256": "05374df0c624a3afa03c9f08e3e5c79305749a87c123d16a660c8ba9215ded39",
+        "peak": 0.650088906288147,
+        "ref_sha256": "543f5799ba9ff925cb41571664e1abcb3277547d03977a875400327aec35bcc2",
+        "wav_sha256": "8835ac71737421b5803625315e8069bbfe31c3598ed666f0847400096366dd6b"
+      },
+      "echo": {
+        "frames": 634880,
+        "pcm_sha256": "50189585b2534eb58ea6adda2ecf271a0abf908ec12204462cbceb90a60c29f2",
+        "peak": 0.7574310898780823,
+        "wav_sha256": "7378818385bfd522e52ebdf93b8f06cc8361560d11f424c563182645d353a288"
+      },
+      "kickmix": {
+        "frames": 634880,
+        "pcm_sha256": "1a0145dfe402b6a4ff372115c20e9fcbfe3a49eb0d4491a05fcd5319bfadbe4f",
+        "peak": 0.8430456519126892,
+        "wav_sha256": "1855b9f305528b962d42c62cd22182c2050f215849c495693604bded67525f70"
+      },
+      "kickonly": {
+        "frames": 634880,
+        "pcm_sha256": "d129ba9c2afd23f4f20dfbdd6092f90097fa75b96c873410c6a415a209e81c7d",
+        "peak": 0.4223144054412842,
+        "wav_sha256": "e1f694395aa2df96847705d5e9c4388924f95e8485cbb8cc646dc97c4d2307d4"
+      }
+    },
+    "frozen_bass_sha256": "85a0dc85979fa60bfcf920de098664c87bae397762abaedafcc4e1e573088974",
+    "manifest_plan_sha256": "84b20692006b6a4f85386b81ca771c036f056612f08cacaed09a1757ca5e6025"
+  },
+  "selection": "BLOCKED_FOR_SELECTION"
+}

@@ -1,0 +1,82 @@
+{
+  "confidence": null,
+  "controller_sha256": "dbee56e3080ca16754cade27777a25806dfecea1bb730a44e1bab83089fb2167",
+  "instrument_sha256": "252c4e7faa6b470086a24dc1283078cf3dfa6086281d0b4179d98ae6c6611c84",
+  "metrics": {
+    "XPM": {
+      "0.025": {
+        "accepted_primary": 2,
+        "combined_peak_ge_.5": 2,
+        "duration_primary": 0,
+        "mask_primary": 0,
+        "melodia_emitted_seed_local": 0,
+        "melodia_emitted_start_local": 0,
+        "note_frame_ge_.3": 1,
+        "raw_peak_ge_.5": 2
+      },
+      "0.05": {
+        "accepted_primary": 2,
+        "combined_peak_ge_.5": 2,
+        "duration_primary": 0,
+        "mask_primary": 0,
+        "melodia_emitted_seed_local": 0,
+        "melodia_emitted_start_local": 0,
+        "note_frame_ge_.3": 1,
+        "raw_peak_ge_.5": 2
+      }
+    },
+    "XPS": {
+      "0.025": {
+        "accepted_primary": 0,
+        "combined_peak_ge_.5": 0,
+        "duration_primary": 0,
+        "mask_primary": 0,
+        "melodia_emitted_seed_local": 0,
+        "melodia_emitted_start_local": 0,
+        "note_frame_ge_.3": 0,
+        "raw_peak_ge_.5": 0
+      },
+      "0.05": {
+        "accepted_primary": 0,
+        "combined_peak_ge_.5": 0,
+        "duration_primary": 0,
+        "mask_primary": 0,
+        "melodia_emitted_seed_local": 0,
+        "melodia_emitted_start_local": 0,
+        "note_frame_ge_.3": 0,
+        "raw_peak_ge_.5": 0
+      }
+    }
+  },
+  "model_sha256": "2c3c1d144bfa61ad236e92e169c13535c880469a12a047d4e73451f2c059a0ec",
+  "plan_sha256": "7b26625fe983fb153f1258e213757718888b6a2914774b2016f65654cc17f0f1",
+  "resources_x86": {
+    "XPM": {
+      "max_rss_MiB_hwm": 302.18359375,
+      "pcm_model_sha256": "3bead4a3405fbbece85a0e85e7ba1a629baadcae47f8873cd87aeed9e61e3879",
+      "raw_sha256": {
+        "contour": "df705db064e05c36566d6943bd5c56211e8541d9b73841d5da84da83c287b0be",
+        "note": "3e537ad1850b5ee80ea40c50f4e90a5e5c00cb17495c57785aa2dae6e66319d7",
+        "onset": "795c75e4a6d1ae206e10c660bf37e818e0520320236bf30907776f56a8e0e147"
+      },
+      "stock_notes": 20,
+      "wall_s": 0.3443,
+      "window_count": 8
+    },
+    "XPS": {
+      "max_rss_MiB_hwm": 246.05859375,
+      "pcm_model_sha256": "b3673fa7523f64892d0a194586f215522135507927d03b673d53bf3f70ffc390",
+      "raw_sha256": {
+        "contour": "4847539ab588cd01f887063b3403847f617a33036c5d66aff902175722ce6f62",
+        "note": "b6430a0abcf229276ab6607f69c0dc099b6fabe13b550d6d861ab4eea0ebb3d4",
+        "onset": "fb385c879eb1a9d7ccb17e7e6ed46137caa876a18dbf031776b0361312452c1a"
+      },
+      "stock_notes": 10,
+      "wall_s": 0.4777,
+      "window_count": 8
+    }
+  },
+  "state": "BLOCKED_FOR_SELECTION",
+  "stock_exact": true,
+  "target_count": 3
+}

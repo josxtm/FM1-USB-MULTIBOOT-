@@ -1,0 +1,262 @@
+{
+  "archived_neon": {
+    "discard_count": 6,
+    "match_count": 0,
+    "proposed": 0,
+    "result": {
+      "full": {
+        "after": [
+          104,
+          11,
+          19
+        ],
+        "before": [
+          104,
+          11,
+          19
+        ],
+        "gained": 0,
+        "lost": 0
+      },
+      "onset": {
+        "after": [
+          115,
+          0,
+          8
+        ],
+        "before": [
+          115,
+          0,
+          8
+        ],
+        "gained": 0,
+        "lost": 0
+      }
+    }
+  },
+  "archived_support_controls": {
+    "gate122:A": {
+      "discard_count": 1,
+      "proposed": 0,
+      "result": {
+        "full": {
+          "after": [
+            40,
+            0,
+            0
+          ],
+          "before": [
+            40,
+            0,
+            0
+          ],
+          "gained": 0,
+          "lost": 0
+        },
+        "onset": {
+          "after": [
+            40,
+            0,
+            0
+          ],
+          "before": [
+            40,
+            0,
+            0
+          ],
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "wav_sha256": "7f92eb222d98830e610e246b83b4557f901d62554aafd874189466703c175047"
+    },
+    "gate122:D": {
+      "discard_count": 0,
+      "proposed": 0,
+      "result": {
+        "full": {
+          "after": [
+            0,
+            0,
+            0
+          ],
+          "before": [
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "lost": 0
+        },
+        "onset": {
+          "after": [
+            0,
+            0,
+            0
+          ],
+          "before": [
+            0,
+            0,
+            0
+          ],
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "wav_sha256": "9c0f33aabb948a9ac352ee38497b9abcd677147b5ada505e9f517b1cb623943c"
+    },
+    "gate122:K": {
+      "discard_count": 0,
+      "proposed": 0,
+      "result": {
+        "full": {
+          "after": [
+            37,
+            2,
+            3
+          ],
+          "before": [
+            37,
+            2,
+            3
+          ],
+          "gained": 0,
+          "lost": 0
+        },
+        "onset": {
+          "after": [
+            39,
+            0,
+            1
+          ],
+          "before": [
+            39,
+            0,
+            1
+          ],
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "wav_sha256": "84e381e0348248c22506e42bec0538a95c32779a3de261065cc5313a79ae065f"
+    },
+    "natural132:T": {
+      "discard_count": 0,
+      "proposed": 0,
+      "result": {
+        "full": {
+          "after": [
+            0,
+            64,
+            64
+          ],
+          "before": [
+            0,
+            64,
+            64
+          ],
+          "gained": 0,
+          "lost": 0
+        },
+        "onset": {
+          "after": [
+            0,
+            64,
+            64
+          ],
+          "before": [
+            0,
+            64,
+            64
+          ],
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "wav_sha256": "145d8dfc196c0fd57e573594d93e2e21a32256e9c65ad9f1b437141d15ba6ce2"
+    },
+    "natural132:W": {
+      "discard_count": 0,
+      "proposed": 0,
+      "result": {
+        "full": {
+          "after": [
+            0,
+            64,
+            64
+          ],
+          "before": [
+            0,
+            64,
+            64
+          ],
+          "gained": 0,
+          "lost": 0
+        },
+        "onset": {
+          "after": [
+            0,
+            64,
+            64
+          ],
+          "before": [
+            0,
+            64,
+            64
+          ],
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "wav_sha256": "02dc3a66eaa1e3b52999823e479252dc791bc9fb5cae293043066e5410aee594"
+    }
+  },
+  "confidence": null,
+  "id": "DETTATO-DUAL-BOUNDARY-232",
+  "selection": "BLOCKED_FOR_SELECTION",
+  "status": "PASS_DEVELOPMENT_ONLY",
+  "tectonic_dev": {
+    "candidates_in_scope": 8,
+    "confidence": null,
+    "discard_count": 47,
+    "gates": {
+      "ambiguous_pairing": 0,
+      "candidate": 8,
+      "no_BP_support": 39,
+      "out_of_support": 0,
+      "proposal_conflict": 0,
+      "stock_conflict": 0
+    },
+    "result": {
+      "full": {
+        "after": [
+          152,
+          16,
+          22
+        ],
+        "before": [
+          144,
+          16,
+          30
+        ],
+        "gained": 8,
+        "lost": 0
+      },
+      "onset": {
+        "after": [
+          152,
+          16,
+          22
+        ],
+        "before": [
+          144,
+          16,
+          30
+        ],
+        "gained": 8,
+        "lost": 0
+      }
+    },
+    "selection": "BLOCKED_FOR_SELECTION"
+  }
+}

@@ -610,3 +610,26 @@ Entrada: PCM observado, pitch y final del baseline. Regla congelada: estimar per
 ### 229 · OPL2-SYNCARP-ALTERNATE: PASS de banco, FAIL como corrector
 
 [229](OPL2-SYNCARP-ALTERNATE-229.md) añade seis realizaciones comparadas por WAV+PCM+referencia y huella de entrada al modelo. El adaptador CPU es reproducible en x86-64; no aporta identidades nuevas sobre el conjunto de motores históricos. GM y emisiones percusivas no constituyen referencias. Transferible como comparación, no como selector.
+
+### 15B · 220–223 y 230–233: trazabilidad, música y presupuesto de cómputo
+
+- **220/221–222 · Rechazados como correctores.** [Ausencia de recuperación](NATURAL-ALTERNATE-EVIDENCE-220.json); [lineal PASS](STEREO-LAG-EVIDENCE-221.json) no pasa [control de una sola fuente con efectos](STEREO-LAG-STRESS-EVIDENCE-222.json). No retocar umbral sobre el control.
+- **223/230 · Transferible técnico.** [Reclip exacto](TECTONIC-HISTORICAL-RECLIP-223.md) y [matriz 230](TECTONIC-COMMON-230.md) ligan proyecto, referencia y WAV/PCM original, y cada preprocesamiento por separado. Fijar comparación por identidad y tolerancias; duración de comando no equivale a final acústico. Indicadores de error por geometría no son causas corroboradas.
+- **232 · PASS desarrollo, BLOCKED selección.** [Parámetros, abstención, controles y rollback](DETTATO-DUAL-BOUNDARY-232.md). Testigo BP exige ambos límites de token RAW eliminado por score y unicidad recíproca sin choque. Exige reserva independiente con propuestas; los controles históricos solo se abstuvieron.
+- **231/233 · PASS parcial / FAIL de paridad numérica.** [231](BP-ONNX-MICROBATCH-231.md) conserva notas en el conjunto con lotes más pequeños, pero [233](BP-ONNX-RAW-COHORT-233.md) rompe equivalencia de tensores antes de unir ventanas. Registrar geometría en manifiesto de ejecución y excluir los testigos si su punto de procedencia no coincide. Sin fix universal ni medición ARM64. [Matriz Raspberry Pi 4](RPI4-SCIENCE-MATRIX-15B.md).
+
+### 234–236 · QA de reserva, timbre y separación de etiquetas
+
+[234](ENDLESS-ROAD-RESERVE-234.md): conservar doble render exacto del bajo 8, rechazar mezcla con vías que cambian PCM; referencia de comando y conjunto corroborado separados. 232 produce cero propuestas; cubrir una reserva positiva con oportunidades comprobadas sigue pendiente. [235](ENDLESS-ROAD-PITCH-BRACKET-235.md): **FAIL** de reconstrucción relativa frente a una plantilla global, sin inferir preset. [236](ENDLESS-ROAD-DRUM-ATTRIBUTION-236.md): repetir rama de percusión y verificar exactamente la salida stock; el control de bajo aislado demuestra 23 emisiones GM36 sin percusión. No aplicar supresión temporal: confunde colisiones de fuentes, al menos en este banco. Publicar procedimiento y agregados, no pistas.
+
+### 237–238 · Guardar la discrepancia de evidencia entre realizaciones
+
+[Informe Jersey](DETTATO-DUAL-BOUNDARY-JERSEY-237-238.md). **FAIL de generalización en el contraste positivo archivado, sin modificación del 232.** Identidad SHA del WAV/PCM por brazo, preprocesamiento y lote ONNX exactos, misma altura y distinta causa según la realización. Cuando BP no abre candidato de ataque en el mismo PCM, un candidato visto con bombo añadido no aporta evidencia utilizable para restaurar RAW en la pista seca. Reportar ausencia dentro del criterio, no atribuirla a pérdida posterior ni a ausencia acústica. Salida única transferible: vector agregado de regresión; ningún corrector pasa a modo operativo.
+
+### 239–243 · Contrato de validación selectiva y negativos
+
+[Control QA](PHASE15C-CONSENSUS-QA-239-242.md) y [vectores](DUAL-BOUNDARY-STRUCTURAL-VECTORS-239.json). El cargador debe verificar el enlace de token a evento antes de la geometría 232. No usar testigo de otro WAV ni reporte alternativo de microlote sin verificar la procedencia. Abstenerse con propuesta duplicada, solape/conflicto, veto, falta de reciprocidad y mal soporte; distinguir rechazo efectivo de caso sin exposición. El 243 no añade una reserva, porque ningún input contiene la causa exigida. Mantener `confidence:null/BLOCKED_FOR_SELECTION`. Rollback: conservar todas las salidas stock.
+
+### MilkyGoose 246–247: auditoría de referencia y abstención
+
+[Informe](MILKYGOOSE-CAUSAL-CONSENSUS-246-247.md). PCM 245 exacto; 24/27 contribuciones reproducidas mediante omisiones en stems de evaluación, sin entregar esos stems al proponente. Tres deltas de bajo no reproducibles excluidos. Entre nueve notas de bajo atribuibles, Basic Pitch conserva nueve ataques y Dettato pierde los nueve antes de REPAIR. Cero descartes elegibles: SKIPPED como reserva positiva de 232, sin calibración ni métricas globales. La omisión pre-RAW no se resuelve ajustando el rescate pos-RAW.

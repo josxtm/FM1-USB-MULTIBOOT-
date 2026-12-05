@@ -1,0 +1,106 @@
+{
+  "bass_hits": {
+    "bp": {
+      "acoustic_operational_complete": 6,
+      "acoustic_operational_onset": 9,
+      "command_complete": 5,
+      "command_onset": 9
+    },
+    "grouped": {
+      "acoustic_operational_complete": 0,
+      "acoustic_operational_onset": 0,
+      "command_complete": 0,
+      "command_onset": 0
+    },
+    "grouped_plus_proposals": {
+      "acoustic_operational_complete": 0,
+      "acoustic_operational_onset": 0,
+      "command_complete": 0,
+      "command_onset": 0
+    },
+    "raw": {
+      "acoustic_operational_complete": 0,
+      "acoustic_operational_onset": 0,
+      "command_complete": 0,
+      "command_onset": 0
+    },
+    "repair": {
+      "acoustic_operational_complete": 0,
+      "acoustic_operational_onset": 0,
+      "command_complete": 0,
+      "command_onset": 0
+    }
+  },
+  "bp_model_input_sha256": "ebd22b5f68e3965fa5d1fd6b4912942bb14212dcd422f0e8b78c3cc01eef0303",
+  "bp_windows": [
+    7,
+    43844,
+    1
+  ],
+  "confidence": null,
+  "controllers_sha256": {
+    "geometry247.py": "f2cba58ac81a59179b0088446825ecd50e78f27a8b67e47d37b0860ca8529a06",
+    "make246.py": "19e1846c98ee35dfebc602356d964a7839b392a677937f92190e0cd91a6db934",
+    "models247.py": "025dd62ff5f2890991b24a8140f9854c87d39b3d01bfb377955c9e7ee958de84",
+    "ref246.py": "11f228e26e5a7c5c347a0fe2cdbee3c1735d2fddbc02b763f204d38097ee2787"
+  },
+  "counts": {
+    "after_stock_guard": 0,
+    "bp": 53,
+    "dual_any": 0,
+    "dual_reciprocal": 0,
+    "grouped_outside": 0,
+    "grouped_percussion": 0,
+    "grouped_tonal": 28,
+    "proposals": 0,
+    "raw": 30,
+    "repair": 30,
+    "score_discards": 0,
+    "score_discards_valid": 0,
+    "window_discards": 0
+  },
+  "dettato_link": "reconstructed and verified against stock",
+  "id": "MILKYGOOSE-CAUSAL-CONSENSUS-246-247",
+  "pcm_sha256": "0660a3cbace7fc15a1139036486d8c96dfa9c5dcfda32b04f0127bb97e299074",
+  "plan_sha256": "c36640f3c4dcd85cc06fbf18a8f84babcbfa06effca29d058bdfb12793968b55",
+  "postprocess_geometry_s": 0.001052,
+  "private_reference_sha256": "7b1d549032d27bffd93735c13b3e47b066f75dec16577f29e15881d8ed84c0ed",
+  "reference": {
+    "admitted": 24,
+    "bass_scored": 9,
+    "by_track": {
+      "2": {
+        "admitted": 9,
+        "right_censored_admitted": 0,
+        "total": 12
+      },
+      "3": {
+        "admitted": 3,
+        "right_censored_admitted": 1,
+        "total": 3
+      },
+      "6": {
+        "admitted": 12,
+        "right_censored_admitted": 1,
+        "total": 12
+      }
+    },
+    "commands": 27,
+    "rejected": 3,
+    "scores_are_positive_subset_only": true
+  },
+  "runtime": {
+    "bp": {
+      "elapsed_s": 0.4699,
+      "inference_s": 0.2652,
+      "rss_MiB": 244.4844
+    },
+    "det": {
+      "elapsed_s": 66.8951,
+      "inference_s": 65.6231,
+      "rss_MiB": 1588.6523
+    }
+  },
+  "status": "BLOCKED_FOR_SELECTION",
+  "wav_sha256": "c36df25bd4c49ace408aed8badbf05f05534d6f43228aee2fe8c49e387e3adf8"
+}
