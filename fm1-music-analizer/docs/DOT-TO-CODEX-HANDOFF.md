@@ -780,3 +780,11 @@ Pareja nueva de bajo ZynAddSubFX de NiftySardine: mismo patrón activo, única i
 ## 99. [NIFTY-COMPRESS-STAGES-148 / CYCLE-ALIGN-END-150](NIFTY-COMPRESS-CYCLE-148-150.md): PASS contraste / FAIL restauración
 
 Un compresor aislado, con equivalencia a una ganancia positiva variable al nivel de las muestras del render, hizo perder una identidad Dettato ya en RAW y desplazó otros dos finales en REPAIR unos 247 ms. Ocho comandos enteros puntuados en dos ventanas; no extrapolar. 149 tenía un desfase fijo de medio ciclo. Corregido en 150, todavía recorta 33/120 controles negativos y no recupera nuevas identidades en el audio probado. No activar ni normalizar por defecto. [manifiesto](NIFTY-COMPRESS-CYCLE-EVIDENCE-148-150.json); `confidence:null` / `BLOCKED_FOR_SELECTION`.
+
+## 100. [NIFTY-COMPRESS-LOCALITY-151](NIFTY-COMPRESS-LOCALITY-151.md) y [NIFTY-REPAIR-COHORT-153](NIFTY-REPAIR-COHORT-153.md): PASS de causalidad, no correctores
+
+La compresión localizada reproduce la pérdida RAW y el desplazamiento del extremo de la vecina; una ganancia constante con el mismo RMS no. Con el audio congelado, retirar solo el token p35 y su fila de evidencia desplaza p34 **+241,4 ms** en REPAIR; retirar p40 en otra ventana no lo mueve. En el brazo con compresor, aportar el token exacto del control reduce el extremo **−246,5 ms**, a solo +1,1 ms del seco. Es un trasplante de control, no una recuperación desplegable. No corregir automáticamente ni inferir Note Off. `confidence:null` / `BLOCKED_FOR_SELECTION`.
+
+## 101. [NEON-DRUM-ATTRIBUTION-152](NEON-DRUM-ATTRIBUTION-152.md): PASS atribución de ocho FP de percusión
+
+En el render sin batería audible, quitar el bajo elimina las ocho identidades falsas originales; la combinación bajo+acordes conserva seis y el bajo solo conserva dos, aunque emite 23 falsos en total. El kit fijo no arregla el caso y la rama orquestal fija lo empeora. Con cuatro golpes inyectados en el mismo PCM tonal, stock solo retiene uno y mantiene los ocho falsos. No ocultar la dimensión de percusión ni confundir GM, rol y fuente.
