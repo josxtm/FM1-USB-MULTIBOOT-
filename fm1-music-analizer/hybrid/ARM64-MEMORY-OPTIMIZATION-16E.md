@@ -24,3 +24,7 @@ Las seis ejecuciones produjeron **1.583 eventos** y el mismo SHA `2adc5248182c90
 ## Dettato completo en x86-64
 
 Trilithon completo (242,978 s), `measure_full_run.py`: 1.106,181 s de proceso, pico RSS de hijo 3.896.216 KiB y RSS del árbol máximo muestreado 3.989.958.656 B; PSS 3.987.552.256 B. La ejecución compartió CPU durante parte del ensayo con Basic Pitch y otras tareas. El RSS observado excede el presupuesto orientativo de 2,5 GiB, lo que motiva trabajo sobre memoria, pero no establece consumo exacto en ARM64/Pi. ZIP stock verificado, con 8.536 emisiones JSON/CSV y 1.618 abstenciones MIDI por conflictos; no convertir la reducción de notas MIDI en una optimización. No se ha modificado la precisión ni activado una ruta alternativa. Faltan atribución por etapa durante el proceso, medición cgroup sin caché de instalación, repetición aislada y paridad en audio natural para cualquier optimización.
+
+## Disponibilidad de aislamiento durante el seguimiento local
+
+En el entorno x86-64 de seguimiento, `/sys/fs/cgroup` no es escribible y no existe un gestor systemd activo. Por ello no se pudo crear aquí un cgroup nuevo por fase ni reiniciar `memory.peak` para atribuir instalación, carga, inferencia y exportación. Las mediciones por árbol son muestras de `/proc`, no sustituyen `memory.current`, `memory.stat` ni `memory.events` por etapa. Se conserva el bloqueo de la optimización hasta repetirla con aislamiento y banco independientes; no se ha vaciado la caché global de la máquina.
