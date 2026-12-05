@@ -1,0 +1,890 @@
+{
+  "additivity": {
+    "initial_wrong_geometry": {
+      "L": {
+        "admissible": true,
+        "exact_gate": true,
+        "frames_abs_error_gt_threshold": 0,
+        "relative_to_solo_bass_rms": 7.956190800096816e-08,
+        "residual_peak": 5.21540641784668e-08,
+        "residual_rms": 6.423822287573309e-09
+      },
+      "P": {
+        "admissible": true,
+        "exact_gate": true,
+        "frames_abs_error_gt_threshold": 0,
+        "relative_to_solo_bass_rms": 3.255719343235941e-07,
+        "residual_peak": 4.842877388000488e-07,
+        "residual_rms": 7.709074784469536e-08
+      }
+    },
+    "one_bypass": {
+      "A": {
+        "admissible": true,
+        "exact_gate": true,
+        "frames_abs_error_gt_threshold": 0,
+        "relative_to_solo_bass_rms": 3.140627608413645e-07,
+        "residual_peak": 5.21540641784668e-07,
+        "residual_rms": 6.617473287943197e-08
+      },
+      "B": {
+        "admissible": true,
+        "exact_gate": true,
+        "frames_abs_error_gt_threshold": 0,
+        "relative_to_solo_bass_rms": 3.3556580215715235e-07,
+        "residual_peak": 4.172325134277344e-07,
+        "residual_rms": 5.843783148284466e-08
+      },
+      "C": {
+        "admissible": true,
+        "exact_gate": false,
+        "frames_abs_error_gt_threshold": 114,
+        "relative_to_solo_bass_rms": 0.005694449465696597,
+        "residual_peak": 0.12109151482582092,
+        "residual_rms": 0.001303529275114125
+      },
+      "D": {
+        "admissible": true,
+        "exact_gate": true,
+        "frames_abs_error_gt_threshold": 0,
+        "relative_to_solo_bass_rms": 8.182990393509403e-08,
+        "residual_peak": 7.450580596923828e-08,
+        "residual_rms": 9.525517798609685e-09
+      }
+    },
+    "recovered_geometry": {
+      "XL": {
+        "admissible": true,
+        "exact_gate": true,
+        "frames_abs_error_gt_threshold": 0,
+        "relative_to_solo_bass_rms": 7.799151359989344e-08,
+        "residual_peak": 7.450580596923828e-08,
+        "residual_rms": 6.376169722226202e-09
+      },
+      "XP": {
+        "admissible": true,
+        "exact_gate": false,
+        "frames_abs_error_gt_threshold": 114,
+        "relative_to_solo_bass_rms": 0.005694449465696597,
+        "residual_peak": 0.12109151482582092,
+        "residual_rms": 0.001303529275114125
+      }
+    },
+    "sidechain_bypass_same_input_pcm": {
+      "K": true,
+      "M": true,
+      "S": true
+    }
+  },
+  "branch": "docs/fm1-music-analizer",
+  "changes_on_reference_identities": {
+    "XLM-XPM": {
+      "bp": {
+        "complete": {
+          "gain": 1,
+          "loss": 1,
+          "retained": 1
+        },
+        "onset": {
+          "gain": 0,
+          "loss": 0,
+          "retained": 5
+        }
+      },
+      "grouped": {
+        "complete": {
+          "gain": 0,
+          "loss": 1,
+          "retained": 0
+        },
+        "onset": {
+          "gain": 1,
+          "loss": 0,
+          "retained": 9
+        }
+      },
+      "raw": {
+        "complete": {
+          "gain": 1,
+          "loss": 1,
+          "retained": 0
+        },
+        "onset": {
+          "gain": 0,
+          "loss": 0,
+          "retained": 10
+        }
+      },
+      "repair": {
+        "complete": {
+          "gain": 0,
+          "loss": 1,
+          "retained": 0
+        },
+        "onset": {
+          "gain": 1,
+          "loss": 0,
+          "retained": 9
+        }
+      }
+    },
+    "XLS-XLM": {
+      "bp": {
+        "complete": {
+          "gain": 2,
+          "loss": 4,
+          "retained": 0
+        },
+        "onset": {
+          "gain": 3,
+          "loss": 2,
+          "retained": 2
+        }
+      },
+      "grouped": {
+        "complete": {
+          "gain": 0,
+          "loss": 0,
+          "retained": 1
+        },
+        "onset": {
+          "gain": 8,
+          "loss": 0,
+          "retained": 1
+        }
+      },
+      "raw": {
+        "complete": {
+          "gain": 0,
+          "loss": 0,
+          "retained": 1
+        },
+        "onset": {
+          "gain": 7,
+          "loss": 0,
+          "retained": 3
+        }
+      },
+      "repair": {
+        "complete": {
+          "gain": 0,
+          "loss": 0,
+          "retained": 1
+        },
+        "onset": {
+          "gain": 8,
+          "loss": 0,
+          "retained": 1
+        }
+      }
+    },
+    "XLS-XPS": {
+      "bp": {
+        "complete": {
+          "gain": 0,
+          "loss": 2,
+          "retained": 2
+        },
+        "onset": {
+          "gain": 0,
+          "loss": 1,
+          "retained": 3
+        }
+      },
+      "grouped": {
+        "complete": {
+          "gain": 0,
+          "loss": 1,
+          "retained": 0
+        },
+        "onset": {
+          "gain": 0,
+          "loss": 1,
+          "retained": 0
+        }
+      },
+      "raw": {
+        "complete": {
+          "gain": 2,
+          "loss": 0,
+          "retained": 1
+        },
+        "onset": {
+          "gain": 1,
+          "loss": 0,
+          "retained": 3
+        }
+      },
+      "repair": {
+        "complete": {
+          "gain": 0,
+          "loss": 1,
+          "retained": 0
+        },
+        "onset": {
+          "gain": 0,
+          "loss": 1,
+          "retained": 0
+        }
+      }
+    },
+    "XPS-XPM": {
+      "bp": {
+        "complete": {
+          "gain": 2,
+          "loss": 2,
+          "retained": 0
+        },
+        "onset": {
+          "gain": 3,
+          "loss": 1,
+          "retained": 2
+        }
+      },
+      "grouped": {
+        "complete": {
+          "gain": 0,
+          "loss": 0,
+          "retained": 0
+        },
+        "onset": {
+          "gain": 10,
+          "loss": 0,
+          "retained": 0
+        }
+      },
+      "raw": {
+        "complete": {
+          "gain": 1,
+          "loss": 3,
+          "retained": 0
+        },
+        "onset": {
+          "gain": 6,
+          "loss": 0,
+          "retained": 4
+        }
+      },
+      "repair": {
+        "complete": {
+          "gain": 0,
+          "loss": 0,
+          "retained": 0
+        },
+        "onset": {
+          "gain": 10,
+          "loss": 0,
+          "retained": 0
+        }
+      }
+    }
+  },
+  "codex_pr119": {
+    "checked_read_only": true,
+    "draft": true,
+    "head": "63d46b96340cac6da9db14f4bf016b712531224d",
+    "retested": false
+  },
+  "confidence": null,
+  "evaluation_scope": "bass source command onset/end, acoustically corroborated pitch; crop offsets from 47.5sec; count emissions at onset <11.70s (50ms guard before next unevaluated command), with all emissions separately. Kick-only is a contextual negative; matches do not establish bass there.",
+  "evidence_sha256": {
+    "MidiClip.cpp": "359302582461fdc1b4a2e2182d92e1a1e937028b3e9698bc13da77de0a601c9d",
+    "PatternStore.cpp": "af88c6e9233e7bc52b30ab5828921f9c0cead114224a707a2bedfcb83e2793c6",
+    "PatternTrack.cpp": "579808ed964642a0b9b8596c9df1c15133ace97c9f8b088571629077e41cdfe6",
+    "freeze169.json": "66ba9a9b02ba761a315c89bf60415c046827ad1416e1bcf7f4e0d1045d8db863",
+    "freeze171.json": "0e8270f4b55bd2421e167fdd08cf8bb6847e3ab7b0a93f18a14a70b7291a1ee9",
+    "freeze172.json": "8bcea5fbaa382ab70f66757e43db88b831e97c001be91f24088e5ab26349a2da",
+    "identity171.json": "4a138cc7f100c05a2cb5aa3d082021e3d577bc5e0a1bbca62b257630b8f92467",
+    "plan169.json": "0923febc49e8690d004f982e88f37468e8edd5c98ff04c367bda4f8df6eff60d",
+    "plan170.json": "64a597f8deaa0158ad18b92f8d8a557f6588392370d32ef32eae4d1285d655d1",
+    "plan171.json": "04e99f02da641d003232902c2ae8db27a5f7961bdb263710326632dc84a24f88",
+    "plan172.json": "3517958a43f57d11bda0e5d99713c413d3272d78ed1deb0ca177f6299d1d4319",
+    "preflight169.json": "3de5e3de6f46265b1725ee663716d3d4a362c13ec56bc89478e3e63622f04bf6",
+    "reference170.json": "59065466c9ae2eabcd01a53823b593e7e1aed295d438e7376720c8ae4d9732a2",
+    "reference171-geometry-negative.json": "d43882da790a91e2924968588847244df50a3e4dc8d2841bac57f64decaf9b82",
+    "reference171.json": "ccadec90661b1915749ccc46affda37328b1bb2aa8716209ce3d31eae221e095",
+    "score171.json": "828a0696a01ef54ee8c8c646fd528f4f588e4c0a2e76756bd5f08c3a62550262"
+  },
+  "geometry": {
+    "confirmed_no_length_same_meter": 3,
+    "confirmed_with_native_extent": 10,
+    "input_intervention_attributes_per_project": 2,
+    "len_ticks": 3072,
+    "notes_rewritten": 0,
+    "refs_expected": 10
+  },
+  "id": "JERSEY-PATTERN-BUS-169-172",
+  "losses_raw_to_repair": {
+    "XLM": {
+      "complete": {
+        "decisions": {},
+        "gain": 0,
+        "lost": 0,
+        "same": 1
+      },
+      "onset": {
+        "decisions": {
+          "score_below_threshold": 1
+        },
+        "gain": 0,
+        "lost": 1,
+        "same": 9
+      }
+    },
+    "XLS": {
+      "complete": {
+        "decisions": {},
+        "gain": 0,
+        "lost": 0,
+        "same": 1
+      },
+      "onset": {
+        "decisions": {
+          "score_below_threshold": 2
+        },
+        "gain": 0,
+        "lost": 2,
+        "same": 1
+      }
+    },
+    "XPM": {
+      "complete": {
+        "decisions": {
+          "kept": 1
+        },
+        "gain": 0,
+        "lost": 1,
+        "same": 0
+      },
+      "onset": {
+        "decisions": {},
+        "gain": 0,
+        "lost": 0,
+        "same": 10
+      }
+    },
+    "XPS": {
+      "complete": {
+        "decisions": {
+          "score_below_threshold": 3
+        },
+        "gain": 0,
+        "lost": 3,
+        "same": 0
+      },
+      "onset": {
+        "decisions": {
+          "score_below_threshold": 4
+        },
+        "gain": 0,
+        "lost": 4,
+        "same": 0
+      }
+    }
+  },
+  "per_cut": {
+    "169": "PASS_PCM_ONLY",
+    "170": "BLOCKED_WRONG_RENDER_GEOMETRY",
+    "171": "PASS_CONTROLLED_STRUCTURE",
+    "172": "PASS_CAUSAL_QA_NO_CORRECTOR"
+  },
+  "selection": "BLOCKED_FOR_SELECTION",
+  "source": {
+    "appimage_sha256": "7580e832b9a10041ef632ebf2d70d588f41c31be8c6c80d1f9a96d1c0871298b",
+    "crop_absolute_frames": [
+      2094750,
+      2646000
+    ],
+    "factory_kick_sha256": "a0c0abc2c0fee35cd7f2ade1798a593fe5212e221cdc298f3ff35da4a7bb32ad",
+    "format": "float32 stereo",
+    "license": "CC0 1.0; factory sample terms separate",
+    "producer": "rikimaru_tokyo_japan_hardcore",
+    "rate_Hz": 44100,
+    "renderer": "LMMS 1.3.0-alpha.2",
+    "sha256": "1ee7f2e9ca0186dc8c01e9571872ce0eb6cb6edb6137bfd73a8f5ab719187acf",
+    "uri": "https://lmms.io/lsp/23789"
+  },
+  "status": "PASS_QA_ONLY",
+  "trace": {
+    "XLK": {
+      "bp_model_input_sha": "0a733e3f9e6a52b58c8457c32de67e67bed3b86a8616bfff11d944b8d616ba47",
+      "bp_rejects": 27,
+      "bp_rss_MiB": 343.98828125,
+      "bp_wall_s": 0.1681652569999983,
+      "motors": {
+        "bp": {
+          "complete": {
+            "F1": 0.0,
+            "FN": 10,
+            "FP": 31,
+            "TP": 0,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "emissions": 33,
+          "onset": {
+            "F1": 0.0,
+            "FN": 10,
+            "FP": 31,
+            "TP": 0,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "outside_audio": 0,
+          "scoped": 31,
+          "stock_drums": 0
+        }
+      },
+      "pcm_sha": "7e0c5721d212d94b0dd469c72524d155e1a3e3ed4dfb7aaf0cff99a9402733d3",
+      "wav_sha": "4b32d42888bb6b7df8950832c331c61e29d8d0e92137e8e3b3abea2291865cb4"
+    },
+    "XLM": {
+      "bp_model_input_sha": "f712876da6cbf3fec72ef83d208aeb60a142212b67920559e7229f52428294e6",
+      "bp_rejects": 14,
+      "bp_rss_MiB": 343.98828125,
+      "bp_wall_s": 0.19798906500000157,
+      "dettato_runtime": {
+        "rss_MiB": 1686.35546875,
+        "torch": "2.7.1+cpu",
+        "wall_s": 74.37656233799999
+      },
+      "motors": {
+        "bp": {
+          "complete": {
+            "F1": 0.12121212121212122,
+            "FN": 8,
+            "FP": 21,
+            "TP": 2,
+            "precision": 0.08695652173913043,
+            "recall": 0.2
+          },
+          "emissions": 25,
+          "onset": {
+            "F1": 0.30303030303030304,
+            "FN": 5,
+            "FP": 18,
+            "TP": 5,
+            "precision": 0.21739130434782608,
+            "recall": 0.5
+          },
+          "outside_audio": 0,
+          "scoped": 23,
+          "stock_drums": 0
+        },
+        "grouped": {
+          "complete": {
+            "F1": 0.02631578947368421,
+            "FN": 9,
+            "FP": 65,
+            "TP": 1,
+            "precision": 0.015151515151515152,
+            "recall": 0.1
+          },
+          "emissions": 69,
+          "onset": {
+            "F1": 0.23684210526315788,
+            "FN": 1,
+            "FP": 57,
+            "TP": 9,
+            "precision": 0.13636363636363635,
+            "recall": 0.9
+          },
+          "outside_audio": 1,
+          "scoped": 66,
+          "stock_drums": 38
+        },
+        "raw": {
+          "complete": {
+            "F1": 0.025,
+            "FN": 9,
+            "FP": 69,
+            "TP": 1,
+            "precision": 0.014285714285714285,
+            "recall": 0.1
+          },
+          "emissions": 73,
+          "onset": {
+            "F1": 0.25,
+            "FN": 0,
+            "FP": 60,
+            "TP": 10,
+            "precision": 0.14285714285714285,
+            "recall": 1.0
+          },
+          "outside_audio": 1,
+          "scoped": 70,
+          "stock_drums": null
+        },
+        "repair": {
+          "complete": {
+            "F1": 0.02631578947368421,
+            "FN": 9,
+            "FP": 65,
+            "TP": 1,
+            "precision": 0.015151515151515152,
+            "recall": 0.1
+          },
+          "emissions": 69,
+          "onset": {
+            "F1": 0.23684210526315788,
+            "FN": 1,
+            "FP": 57,
+            "TP": 9,
+            "precision": 0.13636363636363635,
+            "recall": 0.9
+          },
+          "outside_audio": 1,
+          "scoped": 66,
+          "stock_drums": null
+        }
+      },
+      "parity": "reconstructed and verified against stock",
+      "pcm_sha": "ff31ab63709fcce638d193d4854476b2a1a1e8646342e582cade78df4152812f",
+      "wav_sha": "3cbc47d06fe983a8c868741ab1a5f05cd3f973f171deed296fea4c79196ae97d"
+    },
+    "XLS": {
+      "bp_model_input_sha": "866a291693be0d898e836c61325d96c7becbf08d39805f116f97b1e33865f004",
+      "bp_rejects": 0,
+      "bp_rss_MiB": 343.98828125,
+      "bp_wall_s": 0.1894021749999979,
+      "dettato_runtime": {
+        "rss_MiB": 1528.015625,
+        "torch": "2.7.1+cpu",
+        "wall_s": 78.152997285
+      },
+      "motors": {
+        "bp": {
+          "complete": {
+            "F1": 0.4,
+            "FN": 6,
+            "FP": 6,
+            "TP": 4,
+            "precision": 0.4,
+            "recall": 0.4
+          },
+          "emissions": 11,
+          "onset": {
+            "F1": 0.4,
+            "FN": 6,
+            "FP": 6,
+            "TP": 4,
+            "precision": 0.4,
+            "recall": 0.4
+          },
+          "outside_audio": 0,
+          "scoped": 10,
+          "stock_drums": 0
+        },
+        "grouped": {
+          "complete": {
+            "F1": 0.1,
+            "FN": 9,
+            "FP": 9,
+            "TP": 1,
+            "precision": 0.1,
+            "recall": 0.1
+          },
+          "emissions": 10,
+          "onset": {
+            "F1": 0.1,
+            "FN": 9,
+            "FP": 9,
+            "TP": 1,
+            "precision": 0.1,
+            "recall": 0.1
+          },
+          "outside_audio": 0,
+          "scoped": 10,
+          "stock_drums": 0
+        },
+        "raw": {
+          "complete": {
+            "F1": 0.09090909090909091,
+            "FN": 9,
+            "FP": 11,
+            "TP": 1,
+            "precision": 0.08333333333333333,
+            "recall": 0.1
+          },
+          "emissions": 14,
+          "onset": {
+            "F1": 0.2727272727272727,
+            "FN": 7,
+            "FP": 9,
+            "TP": 3,
+            "precision": 0.25,
+            "recall": 0.3
+          },
+          "outside_audio": 2,
+          "scoped": 12,
+          "stock_drums": null
+        },
+        "repair": {
+          "complete": {
+            "F1": 0.1,
+            "FN": 9,
+            "FP": 9,
+            "TP": 1,
+            "precision": 0.1,
+            "recall": 0.1
+          },
+          "emissions": 10,
+          "onset": {
+            "F1": 0.1,
+            "FN": 9,
+            "FP": 9,
+            "TP": 1,
+            "precision": 0.1,
+            "recall": 0.1
+          },
+          "outside_audio": 0,
+          "scoped": 10,
+          "stock_drums": null
+        }
+      },
+      "parity": "reconstructed and verified against stock",
+      "pcm_sha": "3f3164b43356bba6e5043831e6153db2ddf27016362fea68f30d48d430edc2e1",
+      "wav_sha": "ea9fb85bacfa5900b968e33b52897329ded03868efb48ab3d8a079d297f8f51d"
+    },
+    "XPK": {
+      "bp_model_input_sha": "0dce5f126f5bc0fc377f5c2a30c5681831d2edc3dd03cf1f12613763d1a26b8e",
+      "bp_rejects": 21,
+      "bp_rss_MiB": 343.98828125,
+      "bp_wall_s": 0.2015874400000257,
+      "motors": {
+        "bp": {
+          "complete": {
+            "F1": 0.0,
+            "FN": 10,
+            "FP": 32,
+            "TP": 0,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "emissions": 34,
+          "onset": {
+            "F1": 0.0,
+            "FN": 10,
+            "FP": 32,
+            "TP": 0,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "outside_audio": 0,
+          "scoped": 32,
+          "stock_drums": 0
+        }
+      },
+      "pcm_sha": "17e508c4cb6d12181865569514722321512abed3dd85da9dad7c7da507efcaad",
+      "wav_sha": "fe0878b357899996dd8e064270ccde679fafc6a25eb19aaa605a6f9b0bca285c"
+    },
+    "XPM": {
+      "bp_model_input_sha": "3bead4a3405fbbece85a0e85e7ba1a629baadcae47f8873cd87aeed9e61e3879",
+      "bp_rejects": 5,
+      "bp_rss_MiB": 339.86328125,
+      "bp_wall_s": 0.2885503740000104,
+      "dettato_runtime": {
+        "rss_MiB": 1700.9296875,
+        "torch": "2.7.1+cpu",
+        "wall_s": 74.06097946800003
+      },
+      "motors": {
+        "bp": {
+          "complete": {
+            "F1": 0.14285714285714285,
+            "FN": 8,
+            "FP": 16,
+            "TP": 2,
+            "precision": 0.1111111111111111,
+            "recall": 0.2
+          },
+          "emissions": 20,
+          "onset": {
+            "F1": 0.35714285714285715,
+            "FN": 5,
+            "FP": 13,
+            "TP": 5,
+            "precision": 0.2777777777777778,
+            "recall": 0.5
+          },
+          "outside_audio": 0,
+          "scoped": 18,
+          "stock_drums": 0
+        },
+        "grouped": {
+          "complete": {
+            "F1": 0.0,
+            "FN": 10,
+            "FP": 74,
+            "TP": 0,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "emissions": 80,
+          "onset": {
+            "F1": 0.23809523809523808,
+            "FN": 0,
+            "FP": 64,
+            "TP": 10,
+            "precision": 0.13513513513513514,
+            "recall": 1.0
+          },
+          "outside_audio": 2,
+          "scoped": 74,
+          "stock_drums": 18
+        },
+        "raw": {
+          "complete": {
+            "F1": 0.024096385542168676,
+            "FN": 9,
+            "FP": 72,
+            "TP": 1,
+            "precision": 0.0136986301369863,
+            "recall": 0.1
+          },
+          "emissions": 79,
+          "onset": {
+            "F1": 0.24096385542168675,
+            "FN": 0,
+            "FP": 63,
+            "TP": 10,
+            "precision": 0.136986301369863,
+            "recall": 1.0
+          },
+          "outside_audio": 0,
+          "scoped": 73,
+          "stock_drums": null
+        },
+        "repair": {
+          "complete": {
+            "F1": 0.0,
+            "FN": 10,
+            "FP": 74,
+            "TP": 0,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "emissions": 80,
+          "onset": {
+            "F1": 0.23809523809523808,
+            "FN": 0,
+            "FP": 64,
+            "TP": 10,
+            "precision": 0.13513513513513514,
+            "recall": 1.0
+          },
+          "outside_audio": 2,
+          "scoped": 74,
+          "stock_drums": null
+        }
+      },
+      "parity": "reconstructed and verified against stock",
+      "pcm_sha": "8a381851a56fa8e646df81759ef1adca706d8e25173afa8754ca7a2a32f66268",
+      "wav_sha": "197a98c275ab598f7771736d31505f1e7ed3e05579d2ea2abde92165b3b70e31"
+    },
+    "XPS": {
+      "bp_model_input_sha": "b3673fa7523f64892d0a194586f215522135507927d03b673d53bf3f70ffc390",
+      "bp_rejects": 1,
+      "bp_rss_MiB": 258.48828125,
+      "bp_wall_s": 0.41259430499999894,
+      "dettato_runtime": {
+        "rss_MiB": 1549.40234375,
+        "torch": "2.7.1+cpu",
+        "wall_s": 77.70090005800003
+      },
+      "motors": {
+        "bp": {
+          "complete": {
+            "F1": 0.21052631578947367,
+            "FN": 8,
+            "FP": 7,
+            "TP": 2,
+            "precision": 0.2222222222222222,
+            "recall": 0.2
+          },
+          "emissions": 10,
+          "onset": {
+            "F1": 0.3157894736842105,
+            "FN": 7,
+            "FP": 6,
+            "TP": 3,
+            "precision": 0.3333333333333333,
+            "recall": 0.3
+          },
+          "outside_audio": 0,
+          "scoped": 9,
+          "stock_drums": 0
+        },
+        "grouped": {
+          "complete": {
+            "F1": 0.0,
+            "FN": 10,
+            "FP": 8,
+            "TP": 0,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "emissions": 8,
+          "onset": {
+            "F1": 0.0,
+            "FN": 10,
+            "FP": 8,
+            "TP": 0,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "outside_audio": 0,
+          "scoped": 8,
+          "stock_drums": 0
+        },
+        "raw": {
+          "complete": {
+            "F1": 0.2608695652173913,
+            "FN": 7,
+            "FP": 10,
+            "TP": 3,
+            "precision": 0.23076923076923078,
+            "recall": 0.3
+          },
+          "emissions": 15,
+          "onset": {
+            "F1": 0.34782608695652173,
+            "FN": 6,
+            "FP": 9,
+            "TP": 4,
+            "precision": 0.3076923076923077,
+            "recall": 0.4
+          },
+          "outside_audio": 2,
+          "scoped": 13,
+          "stock_drums": null
+        },
+        "repair": {
+          "complete": {
+            "F1": 0.0,
+            "FN": 10,
+            "FP": 8,
+            "TP": 0,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "emissions": 8,
+          "onset": {
+            "F1": 0.0,
+            "FN": 10,
+            "FP": 8,
+            "TP": 0,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "outside_audio": 0,
+          "scoped": 8,
+          "stock_drums": null
+        }
+      },
+      "parity": "reconstructed and verified against stock",
+      "pcm_sha": "3e8e6c342455ff846b1a0048cc83bfd577ecd08ef00b16ca20684acdccaf2450",
+      "wav_sha": "3102bbad6352d0708333e77c87a03e0e241ee671da6b9310e92530d2aaefe5ea"
+    }
+  }
+}
