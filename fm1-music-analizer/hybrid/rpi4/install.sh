@@ -13,7 +13,7 @@ BASE="$HOME/.local/share/fm1-analizer"
 DEST="$BASE/hybrid"
 CFG="$HOME/.config/fm1-analizer"
 UNIT="$HOME/.config/systemd/user/fm1-analizer.service"
-[ ! -e "$DEST" ] && [ ! -e "$CFG" ] && [ ! -e "$UNIT" ] || { echo 'Ya existe una instalación/configuración/unidad; no se sobrescribe.' >&2; exit 1; }
+[ ! -e "$DEST" ] && [ ! -L "$DEST" ] && [ ! -e "$CFG" ] && [ ! -L "$CFG" ] && [ ! -e "$UNIT" ] && [ ! -L "$UNIT" ] || { echo 'Ya existe una instalación/configuración/unidad; no se sobrescribe.' >&2; exit 1; }
 umask 077
 mkdir -p "$BASE" "$HOME/.config/systemd/user"
 STAGE=$(mktemp -d "$BASE/.setup.XXXXXXXX")

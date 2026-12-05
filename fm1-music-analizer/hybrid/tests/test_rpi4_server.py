@@ -45,3 +45,23 @@ class RaspberryBackendTests(unittest.TestCase):
     jid=jobs.submit('basic-pitch',io.BytesIO(buf.getvalue()),len(buf.getvalue()));deadline=time.time()+5
     while jobs.items[jid]['state']=='queued' and time.time()<deadline:time.sleep(.01)
     self.assertEqual(jobs.items[jid]['state'],'analysing');start=time.monotonic();jobs.cancel(jid);self.assertLess(time.monotonic()-start,2);jobs.queue.join();self.assertEqual(jobs.items[jid]['state'],'cancelled')
+ def test_slow_upload_does_not_lock_job_control(self):
+  import time
+  with tempfile.TemporaryDirectory() as d:
+   jobs=Jobs(Path(d)/'jobs',{'basic-pitch':{'model':'/missing','sha256':'0'*64}},min_disk=0,min_available=0)
+   buf=io.BytesIO()
+   with wave.open(buf,'wb') as w:w.setparams((1,2,16000,0,'NONE','not compressed'));w.writeframes(bytes(3200))
+   ready=threading.Event();release=threading.Event()
+   class Slow(io.BytesIO):
+    def read(self,n=-1):ready.set();release.wait(3);return super().read(n)
+   stream=Slow(buf.getvalue());errors=[]
+   def upload():
+    try:jobs.submit('basic-pitch',stream,len(buf.getvalue()))
+    except Exception as exc:errors.append(exc)
+   thread=threading.Thread(target=upload);thread.start();self.assertTrue(ready.wait(2))
+   acquired=jobs.lock.acquire(timeout=.5)
+   if acquired:jobs.lock.release()
+   release.set();thread.join(5);self.assertTrue(acquired);self.assertFalse(errors);jobs.queue.join()
+ def test_rejects_malformed_engine_configuration(self):
+  with tempfile.TemporaryDirectory() as d:
+   with self.assertRaises(ValueError):Jobs(Path(d)/'jobs',{'other':{}},min_disk=0,min_available=0)

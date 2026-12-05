@@ -59,6 +59,7 @@ class Jobs:
   if self.root.is_symlink():raise ValueError('job directory cannot be a symlink')
   self.root=self.root.resolve();self.root.mkdir(mode=0o700,parents=True,exist_ok=True)
   if self.root.is_symlink() or self.root.stat().st_mode & 0o077:raise ValueError('job directory must be private (0700)')
+  if not isinstance(engines,dict) or any(name not in ('basic-pitch','dettato') or not isinstance(cfg,dict) or not isinstance(cfg.get('model'),str) or not isinstance(cfg.get('sha256'),str) or len(cfg['sha256'])!=64 or any(c not in '0123456789abcdef' for c in cfg['sha256']) for name,cfg in engines.items()):raise ValueError('invalid engine configuration')
   lock_path=self.root/'.service.lock'
   if lock_path.is_symlink():raise ValueError('unsafe lock file')
   self.lock_file=lock_path.open('a+');os.chmod(lock_path,0o600)
@@ -113,6 +114,13 @@ class Jobs:
   while True:
    jid=self.queue.get()
    try:self._execute(jid)
+   except Exception:
+    with self.lock:
+     proc=self.processes.pop(jid,None)
+     if proc is not None and proc.poll() is None:
+      try:os.killpg(proc.pid,signal.SIGKILL)
+      except ProcessLookupError:pass
+     if jid in self.items:self._set(jid,state='failed',finished=time.time(),stage=None,error='fallo interno del trabajador')
    finally:self.queue.task_done()
  def _execute(self,jid):
   with self.lock:
@@ -205,12 +213,13 @@ def make_handler(jobs,token):
     jid,name=parts[2],parts[4]
     with jobs.lock:
      if jobs.items.get(jid,{}).get('state')!='completed':return self._json(404,{'error':'resultado no disponible'})
-     with zipfile.ZipFile(jobs.root/jid/'result.zip') as z:
-      info=z.getinfo(name)
-      if info.file_size>64*1024*1024:return self._json(413,{'error':'archivo demasiado grande'})
-      self.send_response(200);self.send_header('Content-Type',ALLOWED_RESULTS[name]);self.send_header('Content-Disposition','attachment; filename="'+name+'"');self.send_header('Content-Length',str(info.file_size));self.end_headers()
-      with z.open(info) as f:shutil.copyfileobj(f,self.wfile,65536)
-     return
+     archive=zipfile.ZipFile(jobs.root/jid/'result.zip')
+    with archive as z:
+     info=z.getinfo(name)
+     if info.file_size>64*1024*1024:return self._json(413,{'error':'archivo demasiado grande'})
+     self.send_response(200);self.send_header('Content-Type',ALLOWED_RESULTS[name]);self.send_header('Content-Disposition','attachment; filename="'+name+'"');self.send_header('Content-Length',str(info.file_size));self.end_headers()
+     with z.open(info) as f:shutil.copyfileobj(f,self.wfile,65536)
+    return
    return self._json(404,{'error':'ruta desconocida'})
   def do_POST(self):
    if not self._auth():return self._json(401,{'error':'no autorizado'})
