@@ -1,0 +1,235 @@
+{
+  "bank": [
+    {
+      "case": "positive",
+      "dry_target_pcm_sha256": "ca5586abe43f3fe06db3767ec48f9b722f79b1c0575b8fe6476d5a01d03fdd3c",
+      "full_target_admitted": true,
+      "mix_pcm_sha256": "0125f7c1961e217805a1babb017f337b86a518b28c4d017bd2d0468cc4c8b3a9",
+      "name": "gates",
+      "other_pitched": [
+        [
+          50,
+          0.36,
+          0.8
+        ],
+        [
+          50,
+          0.79,
+          1.22
+        ]
+      ],
+      "region": [
+        0,
+        2
+      ],
+      "target": [
+        [
+          45,
+          0.28,
+          0.374
+        ],
+        [
+          45,
+          0.47,
+          0.5529999999999999
+        ],
+        [
+          45,
+          0.66,
+          0.733
+        ],
+        [
+          45,
+          0.85,
+          1.032
+        ]
+      ]
+    },
+    {
+      "case": "positive",
+      "dry_target_pcm_sha256": "ced782f1b36ddc4740939a1b0117a2c0a1fc2e4b69e44772acab62b65cc50958",
+      "full_target_admitted": true,
+      "mix_pcm_sha256": "dfc174dd07a8e8981cfcaf2ec551547911d35c37567623189075c244337acfb7",
+      "name": "velocity",
+      "other_pitched": [
+        [
+          50,
+          0.36,
+          0.8
+        ],
+        [
+          50,
+          0.79,
+          1.22
+        ]
+      ],
+      "region": [
+        2,
+        4
+      ],
+      "target": [
+        [
+          45,
+          0.28,
+          0.374
+        ],
+        [
+          45,
+          0.47,
+          0.5529999999999999
+        ],
+        [
+          45,
+          0.66,
+          0.733
+        ],
+        [
+          45,
+          0.85,
+          1.032
+        ]
+      ]
+    },
+    {
+      "case": "positive",
+      "dry_target_pcm_sha256": "cfa47bfe2d77b8898f2915f99dbc90cd9347e455fa606ba01d77b90ae0666bcc",
+      "full_target_admitted": true,
+      "mix_pcm_sha256": "b0120d8a9680b632a941d8bba8819bce34361aa0702f47fd9e6aa2d8111be7ec",
+      "name": "bright",
+      "other_pitched": [
+        [
+          50,
+          0.36,
+          0.8
+        ],
+        [
+          50,
+          0.79,
+          1.22
+        ]
+      ],
+      "region": [
+        4,
+        6
+      ],
+      "target": [
+        [
+          45,
+          0.28,
+          0.374
+        ],
+        [
+          45,
+          0.47,
+          0.5529999999999999
+        ],
+        [
+          45,
+          0.66,
+          0.733
+        ],
+        [
+          45,
+          0.85,
+          1.032
+        ]
+      ]
+    },
+    {
+      "case": "negative",
+      "dry_target_pcm_sha256": "8b602bf9f2f80663f5dd5a0249d7bd9ad8892242624ec5eaccf45e29d66b812c",
+      "full_target_admitted": true,
+      "mix_pcm_sha256": "c8bf1cf2d98f564a5a15ad4d217f59a46c0e15ee59b544fa6cff9b5cc697c1a2",
+      "name": "am",
+      "other_pitched": [
+        [
+          50,
+          0.36,
+          0.8
+        ],
+        [
+          50,
+          0.79,
+          1.22
+        ]
+      ],
+      "region": [
+        6,
+        8
+      ],
+      "target": [
+        [
+          45,
+          0.28,
+          1.04
+        ]
+      ]
+    },
+    {
+      "case": "negative",
+      "dry_target_pcm_sha256": "d52e07c68cec368a41d7c1b2225af1e102bb4467d39576dfcafad6d2b8e42989",
+      "full_target_admitted": false,
+      "mix_pcm_sha256": "21c6cbfb56264c47b233f10d856c4179a0b9feaf4a76f66eb3d02c4945eb5c4c",
+      "name": "filtered_echo",
+      "other_pitched": [
+        [
+          50,
+          0.36,
+          0.8
+        ],
+        [
+          50,
+          0.79,
+          1.22
+        ]
+      ],
+      "region": [
+        8,
+        10
+      ],
+      "target": [
+        [
+          45,
+          0.28,
+          0.41000000000000003
+        ]
+      ]
+    },
+    {
+      "case": "negative",
+      "dry_target_pcm_sha256": "2a3c31fb784d31705ab2db00e8125b4220b15dd191acc6a46ce02c826b6485bc",
+      "full_target_admitted": true,
+      "mix_pcm_sha256": "bdc44356b4510506f3ddb686342a46edd684c491c03e15edc92ba1a7c192936d",
+      "name": "fm_filter",
+      "other_pitched": [
+        [
+          50,
+          0.36,
+          0.8
+        ],
+        [
+          50,
+          0.79,
+          1.22
+        ]
+      ],
+      "region": [
+        10,
+        12
+      ],
+      "target": [
+        [
+          45,
+          0.28,
+          1.04
+        ]
+      ]
+    }
+  ],
+  "gen_sha256": "0c6dcbc954351109b7e9596d3d0dd16469bb1dc5f51d9cb1bacbe207b9ac4afa",
+  "length_samples": 264600,
+  "pcm_sha256": "17f771988d03d5feb5f4b1fb9f34ea868ec43e05e711807ae0ba6fdaaa4c8f19",
+  "plan_sha256": "e0737700ab1a86138cadf45604ace94bb62e338c86689b5400a9f66de80c9e2e",
+  "sample_rate": 22050,
+  "wav_sha256": "2695a67c451b19237347f07ceb50d96688aa0b0e689c0147c0c67921086e5ec4"
+}
