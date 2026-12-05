@@ -1,0 +1,29 @@
+{
+  "composition_id": "NIFTYSARDINE-DARK-BASS-B0-148",
+  "format": {
+    "channels": 2,
+    "container": "WAV",
+    "frames": 705600,
+    "sample_rate": 44100,
+    "subtype": "FLOAT"
+  },
+  "kind": "modified",
+  "license": "NiftySardine / LSP 24734 CC BY, versi\u00f3n no indicada.",
+  "pcm_sha256": "5797a8daf1a8e082fe6ef49ad65d7e5fbb61d983b753a3af41e7f77abb956f0b",
+  "project_sha256": "efb3d8c158d329400b55590eb266bb55c6da1335ad7a49b88edb518ef1ec8b83",
+  "reference_sha256": "0f219b13cc8f3b45bce8450410822fa124cc2424022cf9a65aa4ba72688fe688",
+  "render": {
+    "dependencies": [
+      "LMMS 1.2.2 Linux x86_64 AppImage SHA-256 6cdc45a0699b8cd85295c49bcac03fcce6f3d8ffd7da23d646d0cb4258869b76",
+      "offscreen Qt, SDL dummy; HOME nuevo"
+    ],
+    "recipe": "NIFTYSARDINE-RENDER-ADMISSION-147.md: aislar pista 3 y conservar el compresor B. B0 es [0,16) s del render repetido; referencia congelada de comandos con testigo de altura de D, no Note Off audible.",
+    "renderer": "LMMS 1.2.2",
+    "warnings": [
+      "No es mezcla original. El original F no admitido (render no determinista); el brazo D sin inserto se trata como contrafactual."
+    ]
+  },
+  "rendered_project_sha256": "3af3ea3dc6658e58626d8e7ddfa5edf678eba3cd8d03e4d2bbb22f23e56d8df4",
+  "revision": "94363be152f526edba4e884264d891f1361cf54b",
+  "wav_sha256": "25375577ab71b2191121f6bb85beb2acab294612bd742d3892065ef721d6ca4c"
+}
