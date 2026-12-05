@@ -1,0 +1,42 @@
+{
+  "arch": "x86_64",
+  "arms": {
+    "bass": {
+      "complete_midi_command_matches": 4,
+      "cropped_pcm_sha256": "abfead022f14a667c44109658677e13cb623b1865436f2b442bf2d4e777861f6",
+      "emissions_all": 26,
+      "full_wav_sha256": "bfd645f3a1168b32e53b728c2adeda42a6a5353af8534cc7fc491d79b5d571d0",
+      "input_model_mono_sha256": "767ef73c0b74f4e42a9ed01d60d3474b42a52d8f39a161fad318e4d749d2b053",
+      "max_rss_kib": 252244,
+      "onset_and_pitch_matches": 15,
+      "seconds": 0.174
+    },
+    "mix": {
+      "complete_midi_command_matches": 3,
+      "cropped_pcm_sha256": "6333c05737cd58827ac9fe224759a514af031a14f5e9792700ad274a219e7458",
+      "emissions_all": 59,
+      "full_wav_sha256": "c49fae35ce6dfdb80deccbed353e0c3603e1344229efb9ecc190cb183bd585a2",
+      "input_model_mono_sha256": "b26bb970e40be25f69fbcc4ef0000f9d1e2461e2fd262186d4cb88f2ee716715",
+      "max_rss_kib": 218452,
+      "onset_and_pitch_matches": 13,
+      "seconds": 0.3089
+    }
+  },
+  "basic_pitch": "0.4.0",
+  "controller_sha256": "4c2d8a4ed0c92bf4bf3fc5cd9d316407d3be977be5f87e66e528bffe34549e32",
+  "eligible_references": 24,
+  "emissions_seal_sha256": "1a531b664297e54d29fd421e0627fdc8cd9c7339459a7fb08a2f08b1ce882d6c",
+  "frame_range": [
+    336000,
+    672000
+  ],
+  "id": "LOOPCRAFT-BP-BASS-COMMAND-293",
+  "model_sha256": "2c3c1d144bfa61ad236e92e169c13535c880469a12a047d4e73451f2c059a0ec",
+  "onnxruntime": "1.20.1",
+  "protocol_sha256": "85eb2606c6c3671ce993cd84a7731d37c835b2c3cb3dc30554f810e57e619b04",
+  "reference_sha256": "b75a1ec97a1f943e852fe86c9c260a20687b53874f98dc939d2237a0309831a8",
+  "render_evidence_sha256": "5897578551ab9abfbfb4f49e815aa763266f57648f96e634b56935e8881ed810",
+  "sample_rate": 44100,
+  "scope": "Bass MIDI command only; no ground truth of acoustic boundaries or other emissions",
+  "score_controller_sha256": "11593460d56bbc1cc916df77f2ba132f5296662631554004c0a94e13a1bda2bc"
+}
