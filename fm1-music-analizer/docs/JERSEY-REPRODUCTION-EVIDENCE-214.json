@@ -1,0 +1,68 @@
+{
+  "XPMA": {
+    "crop_frames": 551250,
+    "full_riff_exact": false,
+    "pcm_crop_sha": "8a381851a56fa8e646df81759ef1adca706d8e25173afa8754ca7a2a32f66268",
+    "pcm_full_sha": "e7462ada846e35011395803db10f7e747c817b1fc4e8d84e309b0c5bd13b76c4",
+    "project_sha": "b6fa71c7457ceb0bf2b62e00e10459ba8bdd439e2b6618fee55c97a71832927e",
+    "same_historical_crop_pcm": true,
+    "same_historical_full_pcm": true,
+    "same_historical_project": true,
+    "wav_sha_observed": "f5b92cc6bcf04eb2e004450bfa736138709514e19f1a41208a0eac0dbaba0f34"
+  },
+  "XPMH": {
+    "crop_frames": 551250,
+    "full_riff_exact": false,
+    "pcm_crop_sha": "3fe7870eb7e3f0e083fa26c112bfec5ab5ddee426add115648cd8f801018d572",
+    "pcm_full_sha": "86ed85a51214b1568afbcdd0e50055a1e58b98a3e04d07495f470ca03c680bee",
+    "project_sha": "fd732ba62e24e727d44f4a5a8c017afbf3d39cc57a0ec4e66005a1cf3ba72ac1",
+    "same_historical_crop_pcm": true,
+    "same_historical_full_pcm": true,
+    "same_historical_project": true,
+    "wav_sha_observed": "a386138799be430cf210cdcf16f64e4785fc7866190d721e5b6bec1d801d41ce"
+  },
+  "XPMO": {
+    "crop_frames": 551250,
+    "full_riff_exact": false,
+    "pcm_crop_sha": "8872f12aad14323ca660003cea5d16cab684270a41af4f90bdb4e7776d425330",
+    "pcm_full_sha": "a3ae4c657f6596da887d3e521b3875e101b2e93a958601cebccb9d333f997429",
+    "project_sha": "2746db259f26d8ba626f2da7afea8475d91c5d73856111cca4d5354029f3e5a1",
+    "same_historical_crop_pcm": true,
+    "same_historical_full_pcm": true,
+    "same_historical_project": true,
+    "wav_sha_observed": "2f7ce2713fa123c945c99d8dd01749de1024f17f3ca1f6e2e8b5d30036068e2c"
+  },
+  "XPSA": {
+    "crop_frames": 551250,
+    "full_riff_exact": false,
+    "pcm_crop_sha": "3e8e6c342455ff846b1a0048cc83bfd577ecd08ef00b16ca20684acdccaf2450",
+    "pcm_full_sha": "ab2200c55df0e12f331da57872aba0852c4eaf6c82ae7c48d10cfe1b2ff886c9",
+    "project_sha": "7de00adb46d6612b5c4ed7db8d8d52643cf6b0d8c9f03c240a1ed25b5921ff1e",
+    "same_historical_crop_pcm": true,
+    "same_historical_full_pcm": true,
+    "same_historical_project": true,
+    "wav_sha_observed": "4690981a2b30bfb48ff8303f0f3c14ef2cc61f2593c27d6519457fbbc9468d6f"
+  },
+  "XPSH": {
+    "crop_frames": 551250,
+    "full_riff_exact": false,
+    "pcm_crop_sha": "bbdcc49fe3c53b26cb3a2ea3f626351ca949593851fab8e73e7311b69c563b4a",
+    "pcm_full_sha": "6ca28faf29ea71e14de91e714848bb6ae7112d39cbee0b4c912041d73ea6aa2f",
+    "project_sha": "9fe0f6e2aff91f49416abe32d19048bf65cd3a55ea80e0e8e29bed09d7aa50ef",
+    "same_historical_crop_pcm": true,
+    "same_historical_full_pcm": true,
+    "same_historical_project": true,
+    "wav_sha_observed": "60564a8652b76a9c12a40aa85a48033cbbf5f5cca16171069bc4035826484a3b"
+  },
+  "XPSO": {
+    "crop_frames": 551250,
+    "full_riff_exact": false,
+    "pcm_crop_sha": "6d2bb941d363814605839850f12c41d2701c0afd6efd7a22fe8e78d7e1ca6bf3",
+    "pcm_full_sha": "542bb095b336b7f33768d78a606c8778b720616b03042c59ecf9120cf5a8a644",
+    "project_sha": "1818a70d8ef03d90ebd8797f12e5dd9bee5d33b6bdd1898ca437ba93f8e2190f",
+    "same_historical_crop_pcm": true,
+    "same_historical_full_pcm": true,
+    "same_historical_project": true,
+    "wav_sha_observed": "10799a1128253c4ff56c5114b5c2926ab66b369687be786daad7b76a596a7a2a"
+  }
+}
