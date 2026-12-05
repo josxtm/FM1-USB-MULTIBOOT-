@@ -495,3 +495,11 @@ Cuando se conoce la ruta TripleOscillator, preservar tecla de comando, ajustes p
 ## [FARHAD-NATIVE-RETRIGGER-MERGE-161](FARHAD-RETRIGGER-MERGE-161.md) · control positivo acústico de reataque
 
 Modificar solo dos campos semánticos: prolongar el primer comando y suprimir el segundo, a igualdad de fuente y ajustes. Exigir render repetible y conservar tanto miembros intactos como retirados y afectados. Distinguir cambio PCM de marcación del Note Off, y contar falsos reataques contra la versión de un solo comando. No corresponde integrar una corrección.
+
+## [BP-SHORT-BOUNDED-SUPPORT-162](BP-SHORT-BOUNDED-SUPPORT-162.md) · comparación temporal para QA, FAIL de identidad
+
+Discriminar apoyo acústico limitado frente a sostenido en muestras no entrenadas no autoriza emitir una nota. Una envolvente de ganancia o eco puede ofrecer el mismo contraste; los casos reales de descarte extremadamente breve quedan fuera o se abstienen. No integrar ni relajar mínimos.
+
+## [FARHAD-BP-PHASE-163–165](FARHAD-BP-PHASE-163-165.md) · robustez de portadora frente a fase y mezcla
+
+QA reproducible: partir del mismo patrón y comparar submezclas nativas sin cambiar niveles de voces retenidas; medir también RMS igualado como contraste, no como corrección. Validar que el render realiza la modificación pedida mediante PCM; un parámetro fuera del rango puede quedar limitado sin cambiar audio. Si se recupera una portadora, comprobar identidades perdidas en las demás antes de aceptar. No interpretar las portadoras físicas como comandos extras.
