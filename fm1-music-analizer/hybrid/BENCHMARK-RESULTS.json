@@ -1015,21 +1015,25 @@
     },
     "physical_rpi": "BLOCKED",
     "dettato_arm64": {
-      "workflow": 47551180155,
+      "workflow": 47551477760,
       "input": "WAV sintético 2 s",
       "events": 1,
       "quarantine": 0,
-      "wall_seconds": 43.74,
-      "peak_rss_kib": 1469328,
+      "wall_seconds": 40.32,
+      "peak_rss_kib": 1506580,
       "platform": "Ubuntu ARM64 genérico",
-      "pip_check": "FAIL: decorator ausente, sympy 1.13.1 incompatible con torch 2.7.1; repetición corregida pendiente"
+      "pip_check": "PASS con sympy 1.14.0 y decorator 5.3.2",
+      "offline": "no verificado",
+      "physical": "BLOCKED"
     },
     "automatic_selection": "BLOCKED_FOR_SELECTION",
     "cross_architecture": {
       "status": "PARTIAL",
-      "same_wav_hash_and_event_count": "5 PCM16 sintéticos",
+      "same_wav_hash": "5 PCM16 sintéticos",
+      "identity_onset_end_order_quarantine": "coinciden en cinco archivos",
+      "raw_score": "tres archivos difieren, diferencia máxima 1.1920928955078125e-07",
       "float_chord": "WAV SHA diferente; comparación no válida",
-      "identities_and_timings": "pendiente"
+      "versions": "Basic Pitch 0.4.0, ONNX Runtime 1.32.0, NumPy 1.26.4"
     }
   }
 }
