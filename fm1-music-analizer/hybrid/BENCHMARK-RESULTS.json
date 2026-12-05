@@ -769,7 +769,27 @@
       "complete_reference_ids_gained": 4,
       "qualification": "retrospective; historical universe differs; not new inference"
     },
-    "realization": "partial: external Dot WAV and PCM hashes verified, but complete external realization manifest not supplied",
-    "independent_music_recovery": "BLOCKED"
+    "realization": "PASS Neon external Dot 208 manifest and negative controls; new_render, exact relation not certified; other banks not run",
+    "independent_music_recovery": "BLOCKED",
+    "onnx_thread_batch_matrix": {
+      "default": [
+        0,
+        0,
+        0
+      ],
+      "intra2_inter1": [
+        7480,
+        0,
+        0
+      ],
+      "intra1_inter1": [
+        7480,
+        7480,
+        7480
+      ],
+      "stock_events_all_zero": true,
+      "runtime": "onnxruntime 1.20.1 CPU, numpy 1.26.4",
+      "source_block_sha_mismatch": "open; see QA-REPORT.md"
+    }
   }
 }

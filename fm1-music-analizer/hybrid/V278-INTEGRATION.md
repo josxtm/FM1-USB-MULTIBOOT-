@@ -45,3 +45,5 @@ The optional Dettato observer reproduced all 123 Neon stock outputs exactly and 
 2026-12-05 UTC — Transferencia: manifiesto PCM, revisión atómica y auditoría numérica son herramientas de diagnóstico separadas; no son parches al maestro ni reglas de corrección aprobadas. La integración privada y rollback son responsabilidad de ChatGPT; consultar PRIVATE-TRANSFER.md. No se ha accedido al maestro.
 
 2026-12-05 UTC — Inventario actualizado en PRIVATE-TRANSFER.md. No se ha generado ni modificado maestro alguno. La validación atómica es QA sintética; el ensayo ONNX demuestra una condición numérica concreta y no autoriza cambiar el decodificador. Integrar incrementalmente solo tras revisar licencias y reproducir pruebas sobre copia privada. El rollback consiste en retirar cada herramienta de esa copia, conservando el original íntegro.
+
+2026-12-05 UTC — Dot 206–209: se reprodujo el control ONNX de hilos, y se validó el manifiesto externo 208 de Neon. Ninguno autoriza modificar la inferencia. Las ediciones atómicas se abstienen sin verificador externo; no existe uno aprobado para producción. NO integrar LOCAL-PERCUSSION-RECURRENCE-209: fue rechazado.
