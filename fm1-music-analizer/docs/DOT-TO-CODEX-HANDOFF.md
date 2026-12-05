@@ -776,3 +776,7 @@ El filtro común se ajustó con tres pares de otras alturas, no con el evento ca
 ## 98. [NIFTYSARDINE-RENDER-ADMISSION-147](NIFTYSARDINE-RENDER-ADMISSION-147.md): PASS de render parcial
 
 Pareja nueva de bajo ZynAddSubFX de NiftySardine: mismo patrón activo, única intervención en compresor, PCM idéntico 2/2 dentro de cada brazo. El original completo no repite PCM y está BLOCKED; no convertir notas padre del arpegiador en referencias. [manifiesto](NIFTYSARDINE-RENDER-ADMISSION-EVIDENCE-147.json). Inferencias y etiquetas acústicas aún SKIPPED. Sin cambio de confianza ni de configuración.
+
+## 99. [NIFTY-COMPRESS-STAGES-148 / CYCLE-ALIGN-END-150](NIFTY-COMPRESS-CYCLE-148-150.md): PASS contraste / FAIL restauración
+
+Un compresor aislado, con equivalencia a una ganancia positiva variable al nivel de las muestras del render, hizo perder una identidad Dettato ya en RAW y desplazó otros dos finales en REPAIR unos 247 ms. Ocho comandos enteros puntuados en dos ventanas; no extrapolar. 149 tenía un desfase fijo de medio ciclo. Corregido en 150, todavía recorta 33/120 controles negativos y no recupera nuevas identidades en el audio probado. No activar ni normalizar por defecto. [manifiesto](NIFTY-COMPRESS-CYCLE-EVIDENCE-148-150.json); `confidence:null` / `BLOCKED_FOR_SELECTION`.
