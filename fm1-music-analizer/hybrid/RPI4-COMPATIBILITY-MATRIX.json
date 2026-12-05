@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "date_utc": "2026-12-05",
+  "target": "Raspberry Pi 4 Model B, 4 GB, Cortex-A72, Raspberry Pi OS Lite 64-bit",
+  "status_legend": {"A": "wheel o paquete preseleccionado por metadatos", "B": "instalación ARM64 reproducida", "C": "ejecución emulada", "D": "ejecución física Pi 4", "E": "incompatibilidad demostrada", "F": "pendiente o no comprobado"},
+  "components": {
+    "Python": {"availability": "F", "installation": "F", "physical": "F", "note": "Verificar versión y glibc del Raspberry Pi OS real; no sustituir Python del sistema."},
+    "NumPy 1.26.4": {"availability": "A", "installation": "F", "physical": "F", "note": "PyPI publica wheel CP312 manylinux aarch64; no ejecutada."},
+    "SciPy 1.16.3": {"availability": "A", "installation": "F", "physical": "F", "note": "PyPI publica wheel CP312 manylinux aarch64; no ejecutada."},
+    "SoundFile 0.14.0": {"availability": "A", "installation": "F", "physical": "F", "note": "Wheel puro publicado; libsndfile y carga nativa deben verificarse en ARM64."},
+    "ONNX Runtime 1.32.0": {"availability": "A", "installation": "F", "physical": "F", "note": "Wheel CP312 manylinux_2_28 aarch64; glibc y CPU deben comprobarse."},
+    "Basic Pitch 0.4.0": {"availability": "A", "installation": "F", "physical": "F", "note": "Wheel puro; TensorFlow declarado no queda resuelto por instalación ONNX parcial. No alterar metadatos."},
+    "PyTorch 2.7.1 CPU": {"availability": "A", "installation": "F", "physical": "F", "note": "Índice CPU oficial lista aarch64; no se ha medido RAM ni inferencia en Pi."},
+    "Dettato 2.0.1": {"availability": "A", "installation": "F", "physical": "F", "note": "Wheel puro publicado; dependencias/modelos y memoria ARM64 pendientes."},
+    "YourMT3+": {"availability": "F", "installation": "F", "physical": "F", "note": "Backend y pesos no verificados en ARM64; opcional."},
+    "SCNet": {"availability": "F", "installation": "F", "physical": "F", "note": "Separación no aprobada como corrector y dependencias ARM64 no verificadas."},
+    "FM1 privado": {"availability": "F", "installation": "F", "physical": "F", "note": "Contrato externo; maestro no inspeccionado ni incluido."},
+    "Mido 1.3.3": {"availability": "A", "installation": "F", "physical": "F", "note": "Wheel puro publicado."},
+    "PrettyMIDI 0.2.10": {"availability": "F", "installation": "F", "physical": "F", "note": "Sin wheel oficial PyPI en preselección; construcción py3-none-any requiere verificación y licencia."},
+    "FFmpeg": {"availability": "F", "installation": "F", "physical": "F", "note": "Paquete del SO no inspeccionado en Pi; no obligatorio para el WAV de esta ruta."},
+    "Servidor web": {"availability": "A", "installation": "F", "physical": "F", "note": "Usa biblioteca estándar de Python; HTTPS en LAN, ninguna CDN. A no prueba despliegue."}
+  },
+  "evidence": ["../docs/ARM64-WHEEL-ABI-PREFLIGHT-225.md", "../docs/ARM64-WHEEL-ABI-EVIDENCE-225.json"],
+  "emulation": "F: no hay qemu-aarch64 disponible en este entorno",
+  "hardware": "F: no se ha accedido a Raspberry Pi 4 ni tablet física"
+}
