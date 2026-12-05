@@ -2126,3 +2126,8 @@ Ver [267](OCTAVE-COMPETING-FIT-267.md). El ajuste por parciales exclusivos disti
 ### Cierre de esta tanda · Reserva IDMT y RC1 publicada
 
 [273](PYIN-IDMT-TRANSFER-273.md): pYIN fijo aporta 14 identidades completas exclusivas en cuatro líneas de bajo eléctrico, pero pierde 39 de BP y baja F1 de nota completa de 24,80 % a 23,93 %. No extender el resultado seco de 272 ni unir detectores. [Auditoría RC1](RPI4-V040RC1-INDEPENDENT-QA-16C.md): ya publicada; reconstrucción exacta de 350.059 bytes/139 entradas más manifiesto. En local 1/3 suites completas pasa sin cambios; dos repeticiones fallan solo por ESRCH en la prueba de salida del trabajador, reproducible en 4/10 aisladas y acotada al observador de prueba. Variante local del observador 10/10 y suite 122+1 omitida, sin modificar artefacto ni Codex. Dual offline ARM64 genérico con preparación online y ruta Basic Pitch ONNX parcial; Pi física pendiente.
+
+
+### 275–276 · Final acústico y dependencia de candidatos emitidos
+
+[275](PROFILED-RELEASE-CENSOR-275.md): cero correcciones válidas en 12 releases compactos y cero cambios en ocho candidatos de los dos bancos secos; dos cambios espurios ante eco. FAIL, no retocar la misma guarda. Los dos bancos 268 se regeneraron por SHA de PCM y referencias. [276](PROPOSAL-CAUSAL-READBACK-276.md): 26 inferencias de supresión individual. En Stanley seis ataques correctos dependen del comando propio, pero cuatro también cambian al retirar otro. La causalidad del detector no es etiqueta de instrumento: usar como QA, nunca contrafactuales como entradas ni pseudoetiquetas. No se activa selección automática.
