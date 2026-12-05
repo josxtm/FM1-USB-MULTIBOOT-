@@ -606,3 +606,7 @@ Pista B auténtica reconstruida 224, p52 a tick 144 de 48 ticks, comparación de
 ### 228 · FIN-TIMBRE-CROISE: FAIL de extensión, QA reproducible
 
 Entrada: PCM observado, pitch y final del baseline. Regla congelada: estimar perfil de ocho parciales antes del fin y predecir pares desde impares y viceversa. [Algoritmo, hashes, criterios y vectores](FIN-TIMBRE-CROISE-228.md). 20 TP, 31 FP y 0 FN de clase sintética, no de transcripción; 0/2 testigos naturales y 0/4 contrafactuales. La prueba B−O muestra falta de invariancia aun quitando la mezcla. Rechazado como testigo, sin reserva independiente ni cambio sobre stock.
+
+### 229 · OPL2-SYNCARP-ALTERNATE: PASS de banco, FAIL como corrector
+
+[229](OPL2-SYNCARP-ALTERNATE-229.md) añade seis realizaciones comparadas por WAV+PCM+referencia y huella de entrada al modelo. El adaptador CPU es reproducible en x86-64; no aporta identidades nuevas sobre el conjunto de motores históricos. GM y emisiones percusivas no constituyen referencias. Transferible como comparación, no como selector.
