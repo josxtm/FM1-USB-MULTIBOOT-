@@ -18,7 +18,7 @@ def cpu_utilization():
  try:
   fields=Path('/proc/stat').read_text().splitlines()[0].split()
   if fields[0]!='cpu':return None
-  nums=[int(n) for n in fields[1:]];total=sum(nums);idle=nums[3]+nums[4]
+  nums=[int(n) for n in fields[1:]];total=sum(nums[:8]);idle=nums[3]+nums[4]
   with _CPU_LOCK:
    old=_CPU_PREVIOUS;_CPU_PREVIOUS=(total,idle)
   if old is None or total<=old[0]:return None
@@ -32,17 +32,36 @@ def process_rss(pid):
  except (OSError,ValueError):pass
  return None
 
+def cgroup_memory(root=None):
+ """Report cgroup v2 memory counters; unknown values remain null."""
+ try:
+  if root is None:
+   line=next(x for x in Path('/proc/self/cgroup').read_text().splitlines() if x.startswith('0::'))
+   relative=line.split('::',1)[1].lstrip('/')
+   if '..' in Path(relative).parts:return None
+   root=Path('/sys/fs/cgroup')/relative
+  root=Path(root);values={}
+  for name in ('memory.current','memory.peak','memory.max','memory.swap.current','memory.swap.max'):
+   try:
+    raw=(root/name).read_text().strip();values[name]=int(raw) if raw.isdigit() else None
+   except OSError:values[name]=None
+  try:
+   values['memory.events']={k:int(v) for k,v in (line.split() for line in (root/'memory.events').read_text().splitlines())}
+  except (OSError,ValueError):values['memory.events']=None
+  return values
+ except (OSError,StopIteration,ValueError):return None
+
 def diagnostics(root):
  values={}
  try:
-  entries={line.split(':',1)[0]:int(line.split()[1])*1024 for line in Path('/proc/meminfo').read_text().splitlines() if line.startswith(('MemTotal:','MemAvailable:'))}
-  values['ram_total_bytes']=entries['MemTotal'];values['ram_available_bytes']=entries['MemAvailable']
+  entries={line.split(':',1)[0]:int(line.split()[1])*1024 for line in Path('/proc/meminfo').read_text().splitlines() if line.startswith(('MemTotal:','MemAvailable:','SwapTotal:','SwapFree:','Cached:'))}
+  values['ram_total_bytes']=entries['MemTotal'];values['ram_available_bytes']=entries['MemAvailable'];values['swap_total_bytes']=entries.get('SwapTotal');values['swap_libre_bytes']=entries.get('SwapFree');values['cache_bytes']=entries.get('Cached')
  except (OSError,ValueError,KeyError):values.update(ram_total_bytes=None,ram_available_bytes=None)
  try:values['temperature_c']=int(Path('/sys/class/thermal/thermal_zone0/temp').read_text())/1000
  except (OSError,ValueError):values['temperature_c']=None
  try:values['load_1m']=os.getloadavg()[0]
  except OSError:values['load_1m']=None
- values['cpu_utilizacion_porcentaje']=cpu_utilization();values['disk_free_bytes']=shutil.disk_usage(root).free
+ values['cpu_utilizacion_porcentaje']=cpu_utilization();values['disk_free_bytes']=shutil.disk_usage(root).free;values['cgroup_v2']=cgroup_memory();values['rss_servidor_bytes']=process_rss(os.getpid())
  try:
   p=subprocess.run(['vcgencmd','get_throttled'],capture_output=True,text=True,timeout=2,check=True);values['throttling']=p.stdout.strip()
  except (OSError,subprocess.SubprocessError):values['throttling']=None
@@ -66,7 +85,7 @@ class Jobs:
   try:fcntl.flock(self.lock_file.fileno(),fcntl.LOCK_EX|fcntl.LOCK_NB)
   except OSError:self.lock_file.close();raise ValueError('another service already owns this job directory')
   self.engines=engines;self.max_bytes=max_bytes;self.ram_limit=ram_limit;self.min_available=min_available;self.min_disk=min_disk;self.max_temp_c=max_temp_c;self.python=python
-  self.lock=threading.RLock();self.items={};self.processes={};self.queue=queue.Queue(maxsize=10)
+  self.lock=threading.RLock();self.items={};self.processes={};self.verified_engines={};self.reserved_bytes=0;self.queue=queue.Queue(maxsize=10)
   for folder in self.root.iterdir():
    if folder.is_dir() and not folder.is_symlink() and (folder/'meta.json').is_file():
     try:
@@ -89,11 +108,13 @@ class Jobs:
   if engine not in self.engines:raise ValueError('motor no configurado')
   if not 0<size<=self.max_bytes:raise ValueError('tamaño de WAV no permitido')
   health=diagnostics(self.root)
-  if health['disk_free_bytes']<self.min_disk+size*2:raise ValueError('espacio insuficiente')
   with self.lock:
    if self.queue.full():raise ValueError('cola llena')
-  jid=uuid.uuid4().hex;folder=self.root/jid;folder.mkdir(mode=0o700)
+   if health['disk_free_bytes']<self.min_disk+self.reserved_bytes+size*2:raise ValueError('espacio insuficiente')
+   self.reserved_bytes+=size*2
+  jid=uuid.uuid4().hex;folder=self.root/jid
   try:
+   folder.mkdir(mode=0o700)
    with (folder/'input.wav').open('xb') as f:
     remaining=size
     while remaining:
@@ -108,7 +129,10 @@ class Jobs:
     self.items[jid]=data;self._save(jid,data);self.queue.put_nowait(jid)
   except Exception:
    with self.lock:self.items.pop(jid,None)
-   shutil.rmtree(folder);raise
+   if folder.is_dir() and not folder.is_symlink():shutil.rmtree(folder)
+   raise
+  finally:
+   with self.lock:self.reserved_bytes-=size*2
   return jid
  def _worker(self):
   while True:
@@ -132,7 +156,7 @@ class Jobs:
    if not model.is_file() or len(expected)!=64 or digest(model)!=expected:
     self._set(jid,state='failed',finished=time.time(),error='modelo o manifiesto ausente o hash incorrecto');return
    folder=self.root/jid;log=folder/'engine.log';out=folder/'result.zip'
-   cmd=[python,str(HERE/'worker.py'),str(self.ram_limit),python,str(HYBRID/'pipeline.py'),str(folder/'input.wav'),'--engine',engine,'--model',str(model),'--sha256',expected,'--out',str(out)]
+   cmd=[python,str(HERE/'worker.py'),str(self.ram_limit),python,str(HERE/'run_engine.py'),str(folder/'input.wav'),engine,str(model),expected,str(out)]
    try:
     with log.open('wb') as f:
      os.chmod(log,0o600);proc=subprocess.Popen(cmd,stdout=f,stderr=subprocess.STDOUT,start_new_session=True,env={**os.environ,'HOME':str(folder),'HF_HUB_OFFLINE':'1','PIP_NO_INDEX':'1','OMP_NUM_THREADS':'2','OPENBLAS_NUM_THREADS':'1'})
@@ -153,15 +177,36 @@ class Jobs:
    for tmp in folder.glob('.fm1-*.tmp'):tmp.unlink(missing_ok=True)
    with self.lock:
     self.processes.pop(jid,None)
-    if self.items[jid]['state']=='cancelling':out.unlink(missing_ok=True);self._set(jid,state='cancelled',finished=time.time(),stage=None);return
+    if self.items[jid]['state']=='cancelling':out.unlink(missing_ok=True);(folder/'summary.json').unlink(missing_ok=True);(folder/'summary.tmp').unlink(missing_ok=True);self._set(jid,state='cancelled',finished=time.time(),stage=None);return
     if resource_failure:self._set(jid,state='failed',finished=time.time(),stage=None,error=resource_failure);return
-    if rc!=0 or not out.is_file() or not zipfile.is_zipfile(out):self._set(jid,state='failed',finished=time.time(),stage=None,error='fallo del motor o exportación; consultar registro local');return
+    if rc!=0 or not (folder/'summary.json').is_file() or not out.is_file() or out.is_symlink() or not zipfile.is_zipfile(out):out.unlink(missing_ok=True);(folder/'summary.tmp').unlink(missing_ok=True);self._set(jid,state='failed',finished=time.time(),stage=None,error='fallo del motor o exportación; consultar registro local');return
     with zipfile.ZipFile(out) as z:
      names=z.namelist()
      if len(names)!=len(set(names)) or z.testzip() is not None or not set(ALLOWED_RESULTS).issubset(names):raise ValueError('ZIP incompleto')
-    self._set(jid,state='completed',finished=time.time(),stage=None)
+    summary=json.loads((folder/'summary.json').read_text())
+    if summary.get('motor')!=engine or summary.get('modelo_sha256')!=expected:raise ValueError('invalid verified summary')
+    self.verified_engines[engine]=expected
+    self._set(jid,state='completed',finished=time.time(),stage=None,resumen=summary)
   except Exception:
-   with self.lock:self.processes.pop(jid,None);self._set(jid,state='failed',finished=time.time(),stage=None,error='fallo de ejecución o validación')
+   with self.lock:self.processes.pop(jid,None);out.unlink(missing_ok=True);(folder/'summary.json').unlink(missing_ok=True);(folder/'summary.tmp').unlink(missing_ok=True);self._set(jid,state='failed',finished=time.time(),stage=None,error='fallo de ejecución o validación')
+ def engine_status(self,name):
+  cfg=self.engines.get(name)
+  if cfg is None:return {'estado':'NO INSTALADO'}
+  python=cfg.get('python',self.python)
+  if not shutil.which(python):return {'estado':'INCOMPATIBLE','motivo':'intérprete no disponible'}
+  path=Path(cfg['model'])
+  if not path.is_file():return {'estado':'MODELO AUSENTE'}
+  try:
+   if digest(path)!=cfg['sha256']:return {'estado':'MODELO CORRUPTO'}
+   if name=='dettato':
+    expected=json.loads(path.read_text());needed={f'{stage}/{file}' for stage in ('dettato','dettato-evidence','dettato-grouper','dettato-drums') for file in ('config.json','model.safetensors')}
+    if not isinstance(expected,dict) or set(expected)!=needed:return {'estado':'MODELO CORRUPTO'}
+    for file,sha in expected.items():
+     component=path.parent/file
+     if not component.is_file():return {'estado':'MODELO AUSENTE'}
+     if digest(component)!=sha:return {'estado':'MODELO CORRUPTO'}
+  except (OSError,ValueError,TypeError):return {'estado':'MODELO CORRUPTO'}
+  return {'estado':'DISPONIBLE' if self.verified_engines.get(name)==cfg['sha256'] else 'PENDIENTE DE VALIDACIÓN','modelo_sha256':cfg['sha256']}
  def cancel(self,jid):
   with self.lock:
    row=self.items[jid]
@@ -182,6 +227,8 @@ class Jobs:
 
 def make_handler(jobs,token):
  class Handler(BaseHTTPRequestHandler):
+  def setup(self):
+   super().setup();self.connection.settimeout(30)
   def log_message(self,*args):pass
   def _json(self,status,data):
    data=json.dumps(data,ensure_ascii=False).encode();self.send_response(status);self.send_header('Content-Type','application/json');self.send_header('Cache-Control','no-store');self.send_header('Content-Length',str(len(data)));self.end_headers();self.wfile.write(data)
@@ -192,7 +239,7 @@ def make_handler(jobs,token):
   def _parts(self):return self.path.split('?',1)[0].strip('/').split('/')
   def do_GET(self):
    if self.path=='/':
-    data=(HERE/'index.html').read_bytes();self.send_response(200);self.send_header('Content-Type','text/html; charset=utf-8');self.send_header('Content-Length',str(len(data)));self.send_header('Cache-Control','no-store');self.end_headers();self.wfile.write(data);return
+    data=(HERE/'index.html').read_bytes();self.send_response(200);self.send_header('Content-Security-Policy',"default-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'");self.send_header('X-Content-Type-Options','nosniff');self.send_header('Referrer-Policy','no-referrer');self.send_header('Content-Type','text/html; charset=utf-8');self.send_header('Content-Length',str(len(data)));self.send_header('Cache-Control','no-store');self.end_headers();self.wfile.write(data);return
    if not self._auth():return self._json(401,{'error':'no autorizado'})
    parts=self._parts()
    if parts==['api','health']:
@@ -201,6 +248,8 @@ def make_handler(jobs,token):
     return self._json(200,{'diagnostico':diagnostics(jobs.root),'servicio':'activo','trabajo_activo':active})
    if parts==['api','jobs']:
     with jobs.lock:return self._json(200,{'jobs':list(jobs.items.values())})
+   if parts==['api','engines']:
+    return self._json(200,{name:jobs.engine_status(name) for name in ('basic-pitch','dettato')})
    if len(parts)==4 and parts[:2]==['api','jobs'] and parts[3]=='log':
     jid=parts[2]
     with jobs.lock:
@@ -213,7 +262,9 @@ def make_handler(jobs,token):
     jid,name=parts[2],parts[4]
     with jobs.lock:
      if jobs.items.get(jid,{}).get('state')!='completed':return self._json(404,{'error':'resultado no disponible'})
-     archive=zipfile.ZipFile(jobs.root/jid/'result.zip')
+     path=jobs.root/jid/'result.zip'
+     if path.is_symlink():return self._json(400,{'error':'archivo de resultado inseguro'})
+     archive=zipfile.ZipFile(path)
     with archive as z:
      info=z.getinfo(name)
      if info.file_size>64*1024*1024:return self._json(413,{'error':'archivo demasiado grande'})
@@ -241,6 +292,19 @@ def make_handler(jobs,token):
    return self._json(404,{'error':'ruta desconocida'})
  return Handler
 
+class LimitedHTTPServer(ThreadingHTTPServer):
+ daemon_threads=True
+ request_queue_size=16
+ def __init__(self,address,handler,*,max_clients=16):
+  self._slots=threading.BoundedSemaphore(max_clients);super().__init__(address,handler)
+ def process_request(self,request,client_address):
+  if not self._slots.acquire(blocking=False):self.shutdown_request(request);return
+  try:super().process_request(request,client_address)
+  except Exception:self._slots.release();raise
+ def process_request_thread(self,request,client_address):
+  try:super().process_request_thread(request,client_address)
+  finally:self._slots.release()
+
 def main():
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('--config',required=True);a=p.parse_args();cfg=json.loads(Path(a.config).read_text());token_path=Path(cfg['token_file'])
  if token_path.stat().st_mode & 0o077:raise ValueError('token file must be private (0600)')
@@ -250,7 +314,7 @@ def main():
  bind=require_private_address(cfg.get('bind','127.0.0.1'))
  if not ipaddress.ip_address(bind).is_loopback and (not cfg.get('tls_cert') or not cfg.get('tls_key')):raise ValueError('TLS certificate and key required for LAN access')
  jobs=Jobs(cfg['data_dir'],cfg['engines'],max_bytes=cfg.get('max_upload_bytes',100*1024*1024),ram_limit=cfg.get('analysis_address_space_bytes',2560*1024*1024),min_available=cfg.get('min_available_bytes',512*1024*1024),min_disk=cfg.get('min_disk_bytes',1024*1024*1024),max_temp_c=cfg.get('max_temp_c',80))
- server=ThreadingHTTPServer((bind,cfg.get('port',8765)),make_handler(jobs,token))
+ server=LimitedHTTPServer((bind,cfg.get('port',8765)),make_handler(jobs,token))
  if not ipaddress.ip_address(bind).is_loopback:
   if not cfg.get('tls_cert') or not cfg.get('tls_key'):raise ValueError('TLS certificate and key required for LAN access')
   if Path(cfg['tls_key']).stat().st_mode & 0o077:raise ValueError('TLS private key must be private (0600)')

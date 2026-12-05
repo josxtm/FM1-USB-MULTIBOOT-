@@ -35,12 +35,12 @@ class RaspberryBackendTests(unittest.TestCase):
  def test_cancellation_releases_worker_lock(self):
   import hashlib,time
   from unittest.mock import patch
-  import server
+  import server,shutil
   with tempfile.TemporaryDirectory() as d:
-   root=Path(d);model=root/'model';model.write_bytes(b'model');(root/'pipeline.py').write_text('import time\ntime.sleep(30)\n')
+   root=Path(d);model=root/'model';model.write_bytes(b'model');(root/'run_engine.py').write_text('import time\ntime.sleep(30)\n');shutil.copy(server.HERE/'worker.py',root/'worker.py')
    buf=io.BytesIO()
    with wave.open(buf,'wb') as w:w.setparams((1,2,16000,0,'NONE','not compressed'));w.writeframes(bytes(3200))
-   with patch.object(server,'HYBRID',root):
+   with patch.object(server,'HYBRID',root),patch.object(server,'HERE',root):
     jobs=Jobs(root/'jobs',{'basic-pitch':{'model':str(model),'sha256':hashlib.sha256(b'model').hexdigest()}},min_disk=0,min_available=0,max_temp_c=100)
     jid=jobs.submit('basic-pitch',io.BytesIO(buf.getvalue()),len(buf.getvalue()));deadline=time.time()+5
     while jobs.items[jid]['state']=='queued' and time.time()<deadline:time.sleep(.01)
@@ -65,3 +65,33 @@ class RaspberryBackendTests(unittest.TestCase):
  def test_rejects_malformed_engine_configuration(self):
   with tempfile.TemporaryDirectory() as d:
    with self.assertRaises(ValueError):Jobs(Path(d)/'jobs',{'other':{}},min_disk=0,min_available=0)
+ def test_cgroup_reports_unknown_and_counters(self):
+  from server import cgroup_memory
+  with tempfile.TemporaryDirectory() as d:
+   root=Path(d);(root/'memory.current').write_text('123\n');(root/'memory.max').write_text('max\n');(root/'memory.events').write_text('oom 2\noom_kill 1\n')
+   result=cgroup_memory(root);self.assertEqual(result['memory.current'],123);self.assertIsNone(result['memory.max']);self.assertIsNone(result['memory.peak']);self.assertEqual(result['memory.events']['oom_kill'],1)
+ def test_engine_status_never_assumes_model_availability(self):
+  import hashlib
+  with tempfile.TemporaryDirectory() as d:
+   p=Path(d);model=p/'model';sha=hashlib.sha256(b'model').hexdigest();jobs=Jobs(p/'jobs',{'basic-pitch':{'model':str(model),'sha256':sha}},min_disk=0,min_available=0)
+   self.assertEqual(jobs.engine_status('dettato')['estado'],'NO INSTALADO');self.assertEqual(jobs.engine_status('basic-pitch')['estado'],'MODELO AUSENTE')
+   model.write_bytes(b'wrong');self.assertEqual(jobs.engine_status('basic-pitch')['estado'],'MODELO CORRUPTO')
+   model.write_bytes(b'model');self.assertEqual(jobs.engine_status('basic-pitch')['estado'],'PENDIENTE DE VALIDACIÓN')
+ @unittest.skipUnless(sys.platform=='linux','Linux parent-death control')
+ def test_worker_stops_when_parent_process_exits(self):
+  import os,signal,subprocess,time
+  worker=Path(__file__).resolve().parents[1]/'rpi4'/'worker.py'
+  parent='import subprocess,sys,time; p=subprocess.Popen([sys.executable,sys.argv[1],str(1024**3),sys.executable,"-c","import time;time.sleep(30)"],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,start_new_session=True); print(p.pid,flush=True);time.sleep(.5)'
+  proc=subprocess.run([sys.executable,'-c',parent,str(worker)],capture_output=True,text=True,timeout=5,check=True);pid=int(proc.stdout.strip())
+  try:
+   deadline=time.time()+3
+   while time.time()<deadline:
+    try:
+     state=Path('/proc',str(pid),'stat').read_text().split(') ',1)[1][0]
+     if state=='Z':break
+    except FileNotFoundError:break
+    time.sleep(.05)
+   else:self.fail('worker survived parent exit')
+  finally:
+   try:os.kill(pid,signal.SIGKILL)
+   except ProcessLookupError:pass
