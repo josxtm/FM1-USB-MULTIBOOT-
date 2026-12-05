@@ -704,5 +704,32 @@
     },
     "render_limitations": "18 expected empty sample warnings; missing Carla/lsmod warnings, project has no Carla tags; impact not independently excluded",
     "selection": "BLOCKED_FOR_SELECTION"
+  },
+  "phase14_expanded_2026_12_05": {
+    "status": "diagnostic_not_acceptance",
+    "lightweight_tests": {
+      "executed": 98,
+      "passed": 97,
+      "skipped": 1
+    },
+    "onnx_silence": {
+      "status": "PASS_diagnostic_only",
+      "samples": 21830,
+      "sample_rate": 22050,
+      "channels": 1,
+      "batch_size": 1,
+      "runtime": "onnxruntime 1.32.0 CPU",
+      "model_sha256": "2c3c1d144bfa61ad236e92e169c13535c880469a12a047d4e73451f2c059a0ec",
+      "global_inferred_onset_shape": [
+        85,
+        88
+      ],
+      "nonfinite_count": 0,
+      "notes_generated": false,
+      "qualification": "This run did not reproduce the nonfinite observation reported by Dot; conditions require investigation."
+    },
+    "realization_manifest": "synthetic tests pass; external dataset manifests not available",
+    "recovery": "diagnostic only; no correction approved",
+    "independent_musical_improvement": "BLOCKED"
   }
 }
