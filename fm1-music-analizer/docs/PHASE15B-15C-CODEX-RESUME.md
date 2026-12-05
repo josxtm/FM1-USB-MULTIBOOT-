@@ -51,3 +51,34 @@ El [índice de fase 15](PHASE15-SCIENCE-TRANSFER-INDEX.md) y los [manifiestos 20
 ### Cortes 246–248 · MilkyGoose: referencia y omisión anterior a REPAIR
 
 [246–247](MILKYGOOSE-CAUSAL-CONSENSUS-246-247.md) y [248](MILKYGOOSE-BASS-ISOLATION-248.md). El derivado tonal tiene 24/27 contribuciones reproducibles; el subconjunto de bajo consta de nueve notas, sin FP exhaustivo. En mezcla: Basic Pitch 9/9 ataques, Dettato 0/9 desde RAW. En bajo aislado con la misma ganancia, Dettato 8/9 ataques y completas, pero seis emisiones espurias de percusión; Basic Pitch 9/9. Las coincidencias de octava en mezcla no identifican una fuente. **Reproducir como diagnóstico, no incorporar**: cero descartes por puntuación, sin oportunidad para 232; no es una reserva positiva. No unir resultados ni sustituir RAW, calibrar o transponer. Próxima reserva: buscar descartes y testigo BP de ambos límites antes de puntuar etiquetas. `confidence:null/BLOCKED_FOR_SELECTION`.
+
+## Fase 15D · estado publicado y orden de reanudación
+
+PR #119 en borrador, head verificado [f2d9862](https://github.com/josxtm/FM1-USB-MULTIBOOT-/commit/f2d9862b1b6bd9449a36b15d0c7c30a3aec099aa), [CI 47536751921 SUCCESS](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47536751921). El comparador confirma que este head **contiene 388bb89** (0 detrás, 100 por delante); la cifra anterior de 116 commits pendientes ya no describe ese punto. No se afirma estado de cambios locales, compatibilidad física o integración privada.
+
+- **A. Implementar infraestructura:** únicamente conservar metadatos de etapa y causa de final (pico, caída de trama, nuevo ataque y mínimo), sin alterar inferencia, si aportan trazabilidad. Ver el contrato y reproducir antes de cambiar nada.
+- **B. Reproducir:** [250/251/253](PHASE15D-TECTONIC-PRE-RAW-250-253.md) (commit `3674149`), [252](DUAL-BOUNDARY-HARDNEG-252.md) (`7e332f1`) y [254](TONAL-ATTACK-DRUM-ATTRIBUTION-254.md) (`d173995`), con identificadores de PCM, SHA, parámetros, QA, recursos y límites en cada informe/JSON. Los ensayos son de solo lectura y no sustituyen el baseline.
+- **C. Investigar:** RECOVER-MISSING-RAW, con hipótesis diferente a la portadora delimitada rechazada; RECOVER-PREMATURE-RAW-END con evidencia que separe fuente, continuidad y cola. No exponer stems ni referencias al decisor. Buscar reserva de otro productor con descartes elegibles y coincidencia de ambos límites para 232.
+- **D. No incorporar:** BRACKET-250 (control de eco FAIL), rampa tonal global, veto GM o por octava; ninguna unión de motores. Rollback: conservar GROUPED stock, descartar propuestas diagnósticas.
+- **E. Bloqueado:** DUAL-BOUNDARY-232 operativo y recuperación automática; no hubo exposición final en 252, no se ha demostrado una reserva positiva. Raspberry Pi física y selección permanecen bloqueadas. `confidence:null/BLOCKED_FOR_SELECTION`.
+
+- **249/255 · Reproducir diagnóstico, no incorporar:** [ablación MilkyGoose](MILKYGOOSE-POLYPHONIC-PRE-RAW-249-255.md) (`afe26c4`). B 8/9 ataques RAW, B+P 3/9, B+M y mezcla 0/9, B_RMS 8/9. Antes de RAW desaparecen los picos de ataque, aunque el carril HCQT fundamental conserva energía. 250 solo recuperó una completa en un brazo contrafactual, no en las mezclas originales. No transponer, no activar ni seleccionar. Próximo: nuevo productor con oportunidades 232, patrón nuevo de evidencia pre-RAW y prueba preservando propietario de máscara.
+
+- **256 · Reproducir diagnóstico, no incorporar:** [un solo dueño de máscara](BP-MASK-ONE-OWNER-256.md) (`3cee42a`). Paridad stock 173/173. En las seis omisiones: cuatro candidatos empatados, cuatro siguen cortos y dos solapan al dueño. Cero altas admisibles. Una división del dueño requeriría su propio contrato atómico y evidencia independiente de cierre y ataque.
+
+
+### 257 · DUAL-BOUNDARY-232: falso positivo con eco reproducible
+
+[Informe y manifiesto 257](DUAL-BOUNDARY-ARCHIVED-257.md). **No incorporar como selector.** Cinco realizaciones históricas selladas, 14 bajas por puntuación, 13 dentro de soporte, dos propuestas tras todas las guardas. Bass House seco: +1 coincidencia completa con banda dominante (referencia parcial), ninguna identidad perdida en ese eje. Settel con eco: 32/0/0 → 32/1/0, sin pérdidas y con un falso positivo añadido; el seco no propone nada. Esto refuta la suficiencia de las guardas de 232 para despliegue. Conservar Tectonic como desarrollo y Settel L/E como QA negativo; no ajustar las tolerancias sobre él. `confidence:null` / `BLOCKED_FOR_SELECTION`. Rollback: descartar propuestas y conservar GROUPED.
+
+**Codex observado (solo lectura):** PR #119 borrador en `07e24fb`, QA `47537004489` verde. El paquete experimental `15939478063` figura disponible en CI `47536999708`; no es validación física de Raspberry Pi 4 ni revisión de la implementación por Dot.
+
+
+### 258 · Testigo de retardo fuera del ajuste
+
+[HELDOUT-DELAY-WITNESS-258](HELDOUT-DELAY-WITNESS-258.md). **No incorporar como corrector.** Un solo operador aprendido fuera del candidato reconoce 3/3 retardos sintéticos, pero es indistinguible de 3/3 reproducciones PCM idénticas. En Settel E ubica 237 ms exactos y solo explica 2,22 % en el candidato falso de 257. Conservar como QA de ambigüedad y no rebajar la exigencia local. Cero altas/bajas; GROUPED y confianza permanecen intactos.
+
+
+### 259 · Admisión de contrastes causales de fin RAW
+
+[TECTONIC-RAW-END-ADMISSION-259](TECTONIC-RAW-END-ADMISSION-259.md). **Reproducir diagnóstico; intervención bloqueada.** Dos renders íntegros recién hechos difieren en 585.574 de 604.800 frames. La pareja tonal 7–9 y la de charles también discrepan. El resultado PCM 223/230 congelado no se modifica. En las tres ventanas prematuras el contraste nulo local quedó por debajo de 0,0001 FS, pero eso no demuestra continuidad ni cumple la admisión bit a bit. No restar notas, no promover corrector. Priorizar cadena determinista o nuevo diseño con réplicas nulas antes de ampliar finales.

@@ -27,3 +27,18 @@ Rollback: mantener los perfiles stock, no sustituir la ruta de evaluación ni la
 ## Fase 15C · Política de ejecución y microlotes
 
 Objetivo: **Raspberry Pi OS Lite de 64 bits, 4 GB ARM64**, tablet Android en red local, trabajo pesado secuencial. Presupuesto inicial **2,5 GiB de procesamiento**, aparte de medir sistema, servidor y page cache; no es una medición física ni una promesa de cabida. En [241](PHASE15C-CONSENSUS-QA-239-242.md) el lote 1 fue exacto en dos montajes de nueve ventanas; lote 2 modificó activaciones (ataque máximo 1,1920929e-7) sin alterar cruces, propietarios ni eventos. No contradice el caso adverso Neon 233. Conservar lote completo y hash de entrada/modelo para testigos, además de geometría, posición, orden, hilos, runtime y proveedor. Para otro perfil exigir paridad de eventos **y** evaluar por separado activaciones y procedencia antes de usarlo en propuestas. No seleccionar retrospectivamente por F1 ni sumar RAM de ejecuciones x86 como predicción Pi 4. Medir almacenamiento temporal y caducidad de cachés en la primera instalación física sin conectividad externa.
+
+### Fase 15D · mediciones de laboratorio
+
+Tectonic pre-RAW 251: Dettato v2.0.1/Torch 2.7.1+cpu, 2/1 hilos, ~79 s y 1.617 MiB RSS x86-64 para 13,714 s; guarda 250 ~22 ms, descartada musicalmente. Controles 252: Dettato ~99 s / 1.588 MiB con carga; Basic Pitch 0.4.0/ORT 1.20.1 ~0,35 s de inferencia / 254 MiB RSS. Etapa percusión 254 ~1,14–1,47 s por brazo / 402 MiB RSS. Mediciones de laboratorio con pesos locales, no certificación física ni de tiempos en ARM64. Dependencias, pesos y licencias previamente fijados, sin nuevos modelos. Procesamiento Pi 4 de 4 GB sigue previsto offline y secuencial, 2,5 GiB orientativos; microlotes experimentales.
+
+
+### 257 · Medición x86-64, no certificación ARM64
+
+El [control 257](DUAL-BOUNDARY-ARCHIVED-257.md) falló como selector. Basic Pitch: 0,12–0,32 s tras carga / RSS de proceso 300,2 MiB. Dettato: 30,78 s / 1.459 MiB en Bass House, 51,53 s / 1.539 MiB en Settel E. Cruce <2 ms por realización, sin modelos adicionales. No se recomienda llevar el selector a Pi 4; el paquete experimental de Codex no prueba instalación o rendimiento físico.
+
+
+### 258 · Testigo de retardo fuera del ajuste
+
+[HELDOUT-DELAY-WITNESS-258](HELDOUT-DELAY-WITNESS-258.md). **No incorporar como corrector.** Un solo operador aprendido fuera del candidato reconoce 3/3 retardos sintéticos, pero es indistinguible de 3/3 reproducciones PCM idénticas. En Settel E ubica 237 ms exactos y solo explica 2,22 % en el candidato falso de 257. Conservar como QA de ambigüedad y no rebajar la exigencia local. Cero altas/bajas; GROUPED y confianza permanecen intactos.
+Medición de los 17 brazos x86: 0,70 s y 94,1 MiB RSS, sin modelos adicionales. No es rendimiento físico ARM64.

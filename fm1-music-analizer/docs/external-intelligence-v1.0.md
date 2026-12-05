@@ -2063,3 +2063,22 @@ Orden vigente: Pi 4 Model B 4 GB ARM64 como backend offline; tablet Android como
 ### 246–247 · Referencia causal en un nuevo productor
 
 [MilkyGoose](MILKYGOOSE-CAUSAL-CONSENSUS-246-247.md): 24/27 deltas admisibles y replicados; dos voces con capas de octava no se aplanan a una única etiqueta. En nueve positivos de bajo: Basic Pitch 9/9 ataques, Dettato 0/9 desde RAW. Cero descartes por puntuación, sin exposición para 232; no cuenta como reserva positiva. Buscar una realización que combine descartes reales y oportunidad en ambos límites, no ajustar para esta ausencia de RAW. `confidence:null/BLOCKED_FOR_SELECTION`.
+
+### Fase 15D · orden científico Auditoría 028
+
+Prioridad: recuperación pre-RAW (35 %), DUAL-BOUNDARY-232 congelado (25 %), duración (20 %), atribución (10 %), timbre/ARM64 (10 %). [Tectonic 250/251/253](PHASE15D-TECTONIC-PRE-RAW-250-253.md), [negativos 232/252](DUAL-BOUNDARY-HARDNEG-252.md) y [atribución 254](TONAL-ATTACK-DRUM-ATTRIBUTION-254.md). Mantener Tectonic como desarrollo, MilkyGoose como derivado de referencia parcial y contraste con stems solo para evaluación. Nada de trasladar regiones contrafactuales al proponente. No aprobar sin reserva independiente con casos realmente elegibles y sin regresión por identidad ni falsos nuevos.
+
+
+### 257 · DUAL-BOUNDARY-232: falso positivo con eco reproducible
+
+[Informe y manifiesto 257](DUAL-BOUNDARY-ARCHIVED-257.md). **No incorporar como selector.** Cinco realizaciones históricas selladas, 14 bajas por puntuación, 13 dentro de soporte, dos propuestas tras todas las guardas. Bass House seco: +1 coincidencia completa con banda dominante (referencia parcial), ninguna identidad perdida en ese eje. Settel con eco: 32/0/0 → 32/1/0, sin pérdidas y con un falso positivo añadido; el seco no propone nada. Esto refuta la suficiencia de las guardas de 232 para despliegue. Conservar Tectonic como desarrollo y Settel L/E como QA negativo; no ajustar las tolerancias sobre él. `confidence:null` / `BLOCKED_FOR_SELECTION`. Rollback: descartar propuestas y conservar GROUPED.
+
+
+### 258 · Testigo de retardo fuera del ajuste
+
+[HELDOUT-DELAY-WITNESS-258](HELDOUT-DELAY-WITNESS-258.md). **No incorporar como corrector.** Un solo operador aprendido fuera del candidato reconoce 3/3 retardos sintéticos, pero es indistinguible de 3/3 reproducciones PCM idénticas. En Settel E ubica 237 ms exactos y solo explica 2,22 % en el candidato falso de 257. Conservar como QA de ambigüedad y no rebajar la exigencia local. Cero altas/bajas; GROUPED y confianza permanecen intactos.
+
+
+### 259 · Admisión de contrastes causales de fin RAW
+
+[TECTONIC-RAW-END-ADMISSION-259](TECTONIC-RAW-END-ADMISSION-259.md). **Reproducir diagnóstico; intervención bloqueada.** Dos renders íntegros recién hechos difieren en 585.574 de 604.800 frames. La pareja tonal 7–9 y la de charles también discrepan. El resultado PCM 223/230 congelado no se modifica. En las tres ventanas prematuras el contraste nulo local quedó por debajo de 0,0001 FS, pero eso no demuestra continuidad ni cumple la admisión bit a bit. No restar notas, no promover corrector. Priorizar cadena determinista o nuevo diseño con réplicas nulas antes de ampliar finales.

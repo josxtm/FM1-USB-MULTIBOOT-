@@ -1,0 +1,107 @@
+{
+  "arms": {
+    "B": {
+      "gm": {
+        "36": 3,
+        "41": 3
+      },
+      "kit_low_peak": 0.3559570610523224,
+      "model": "orchestral",
+      "n": 6,
+      "near_bass_timing": 4,
+      "near_kick_low_gm": 1,
+      "near_kick_timing": 1,
+      "pcm_mono_sha256": "18a035163761051f7ffc0b6039a47bf6dd419307341e195c09244ad2ab60bc3b",
+      "router": 0.9979713757832845,
+      "seconds": 1.2200585759999854
+    },
+    "B25": {
+      "gm": {
+        "36": 9,
+        "38": 15
+      },
+      "kit_low_peak": 0.39712679386138916,
+      "model": "orchestral",
+      "n": 24,
+      "near_bass_timing": 11,
+      "near_kick_low_gm": 5,
+      "near_kick_timing": 6,
+      "pcm_mono_sha256": "9e76f91d51695eb347c5bb855afb7a2f786d570db35d4cf76781b46aa3d376a8",
+      "router": 0.9997846682866415,
+      "seconds": 1.2205018240000527
+    },
+    "B25K": {
+      "gm": {
+        "36": 8,
+        "38": 15
+      },
+      "kit_low_peak": 0.9510555863380432,
+      "model": "orchestral",
+      "n": 23,
+      "near_bass_timing": 12,
+      "near_kick_low_gm": 8,
+      "near_kick_timing": 8,
+      "pcm_mono_sha256": "33520d9f002ad33a4b3e90ff8d3aa2052bb6d7e2d18e138e9e96314fac113366",
+      "router": 0.9926581184069315,
+      "seconds": 1.474071987000002
+    },
+    "B5": {
+      "gm": {
+        "36": 3,
+        "41": 3
+      },
+      "kit_low_peak": 0.3559570610523224,
+      "model": "orchestral",
+      "n": 6,
+      "near_bass_timing": 4,
+      "near_kick_low_gm": 1,
+      "near_kick_timing": 1,
+      "pcm_mono_sha256": "18a035163761051f7ffc0b6039a47bf6dd419307341e195c09244ad2ab60bc3b",
+      "router": 0.9979713757832845,
+      "seconds": 1.1406643040000404
+    },
+    "BK": {
+      "gm": {
+        "36": 8,
+        "38": 6
+      },
+      "kit_low_peak": 0.8912127614021301,
+      "model": "orchestral",
+      "n": 14,
+      "near_bass_timing": 9,
+      "near_kick_low_gm": 6,
+      "near_kick_timing": 6,
+      "pcm_mono_sha256": "2fe6812e88476afff5c5f78c81d2623e3770192b5a423ebad3a555bf43ffe7a9",
+      "router": 0.975640594959259,
+      "seconds": 1.2334309350000012
+    },
+    "K": {
+      "gm": {
+        "36": 16
+      },
+      "kit_low_peak": 0.9858186841011047,
+      "model": "drum-kit",
+      "n": 16,
+      "near_bass_timing": 4,
+      "near_kick_low_gm": 16,
+      "near_kick_timing": 16,
+      "pcm_mono_sha256": "70b2d8bc50d7f1c8ad17c54a31b6455c0ca137f81877b68296cc9f5c7d360303",
+      "router": 0.00010479378518842471,
+      "seconds": 1.2643169630000557
+    }
+  },
+  "confidence": null,
+  "controller_sha256": "c50e03c18ced7bb379dc39672e373bcc1e77d77ab495e8305d49474e960ffe6c",
+  "id": "TONAL-ATTACK-DRUM-ATTRIBUTION-254",
+  "n_bass": 12,
+  "n_kick": 16,
+  "plan_sha256": "df402f42886d95b1cd53db5773171bb0b276d92b71e5abbfc50ad817c733f010",
+  "positive_kick_controls": [
+    "K",
+    "BK",
+    "B25K"
+  ],
+  "rss_highwater_mib": 401.65234375,
+  "scope": "causal contrast only, no correction",
+  "selection": "BLOCKED_FOR_SELECTION"
+}

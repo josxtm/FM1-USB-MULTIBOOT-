@@ -1,0 +1,34 @@
+{
+  "all_candidate_outcomes": {
+    "owner_collision": 10,
+    "still_short": 16,
+    "tie": 10
+  },
+  "bp_input_sha256": "83550efc15fb8af564491c9c28aea189f0b0c89af9063c9ae219eb7eaf5107b2",
+  "confidence": null,
+  "controller_sha256": "9d1acab85206b633c0b808a5b16e264a7b23306fcc01840c01f20f623072bf08",
+  "id": "BP-MASK-ONE-OWNER-256",
+  "model_sha256": "2c3c1d144bfa61ad236e92e169c13535c880469a12a047d4e73451f2c059a0ec",
+  "mutated_events": 0,
+  "plan_sha256": "007b3fd779efe672912e13eb27d7a6aa2027f7f6facada94df43eb0e80d6feb1",
+  "qualified_target_lengths": [
+    3,
+    4,
+    7,
+    10,
+    28,
+    31
+  ],
+  "raw_both_bound_opportunities": 6,
+  "rss_mib": 270.88671875,
+  "seconds": 0.29621620700004314,
+  "selection": "BLOCKED_FOR_SELECTION",
+  "stock_exact_events": 173,
+  "target_candidate_outcomes": {
+    "owner_collision": 2,
+    "still_short": 4,
+    "tie": 4
+  },
+  "target_owners_untouched": true,
+  "wav_sha256": "61b06a2e779b2627e8b6e6e45552e19b87af5f4603299d9dac1868cf79277bf8"
+}

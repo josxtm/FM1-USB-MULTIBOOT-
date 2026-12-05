@@ -1,0 +1,299 @@
+{
+  "confidence": null,
+  "controller_sha256": "1edf38e9fde7dbb76ffc83ad281f342581c48b4f422c50dad3ec31f74d064391",
+  "id": "RECOVER-MISSING-RAW-BRACKET-QA-250",
+  "selection": "BLOCKED_FOR_SELECTION",
+  "semantic_hard_negative": "FAIL: known echo and genuine second activation have identical PCM and candidates",
+  "technical_invariants": "PASS",
+  "vectors": [
+    {
+      "candidate": [
+        [
+          48,
+          0.3,
+          0.6
+        ]
+      ],
+      "decision_counts": {
+        "proposal_collision": 0
+      },
+      "frames": 88200,
+      "grouped_baseline": [],
+      "id": "isolated-positive",
+      "observed_proposals": [
+        [
+          48,
+          0.3,
+          0.6
+        ]
+      ],
+      "raw": [],
+      "sample_rate": 44100,
+      "shape": [
+        88200,
+        2
+      ],
+      "synthetic_pcm_sha256": "038cb06f10c8a04f307480c6a8550b4bab77984f9d1c861e6cdaaca98f10387f"
+    },
+    {
+      "candidate": [
+        [
+          48,
+          0.3,
+          0.6
+        ]
+      ],
+      "decision_counts": {
+        "existing_same_pitch": 1,
+        "proposal_collision": 0
+      },
+      "frames": 88200,
+      "grouped_baseline": [],
+      "id": "raw-exists",
+      "observed_proposals": [],
+      "raw": [
+        [
+          48,
+          0.3,
+          0.6
+        ]
+      ],
+      "sample_rate": 44100,
+      "shape": [
+        88200,
+        2
+      ],
+      "synthetic_pcm_sha256": "038cb06f10c8a04f307480c6a8550b4bab77984f9d1c861e6cdaaca98f10387f"
+    },
+    {
+      "candidate": [
+        [
+          48,
+          0.3,
+          0.6
+        ]
+      ],
+      "decision_counts": {
+        "existing_same_pitch": 1,
+        "proposal_collision": 0
+      },
+      "frames": 88200,
+      "grouped_baseline": [
+        [
+          48,
+          0.3,
+          0.6
+        ]
+      ],
+      "id": "grouped-exists",
+      "observed_proposals": [],
+      "raw": [],
+      "sample_rate": 44100,
+      "shape": [
+        88200,
+        2
+      ],
+      "synthetic_pcm_sha256": "038cb06f10c8a04f307480c6a8550b4bab77984f9d1c861e6cdaaca98f10387f"
+    },
+    {
+      "candidate": [
+        [
+          48,
+          0.3,
+          0.6
+        ]
+      ],
+      "decision_counts": {
+        "existing_subharmonic_conflict": 1,
+        "proposal_collision": 0
+      },
+      "frames": 88200,
+      "grouped_baseline": [],
+      "id": "lower-source-identity",
+      "observed_proposals": [],
+      "raw": [
+        [
+          36,
+          0.3,
+          0.6
+        ]
+      ],
+      "sample_rate": 44100,
+      "shape": [
+        88200,
+        2
+      ],
+      "synthetic_pcm_sha256": "038cb06f10c8a04f307480c6a8550b4bab77984f9d1c861e6cdaaca98f10387f"
+    },
+    {
+      "candidate": [
+        [
+          48,
+          0.3,
+          0.6
+        ]
+      ],
+      "decision_counts": {
+        "proposal_collision": 0,
+        "subharmonic_pcm": 1
+      },
+      "frames": 88200,
+      "grouped_baseline": [],
+      "id": "lower-carrier-in-pcm",
+      "observed_proposals": [],
+      "raw": [],
+      "sample_rate": 44100,
+      "shape": [
+        88200,
+        2
+      ],
+      "synthetic_pcm_sha256": "727cc46677bf95f3e1b313c95ad8adfa141d43177595f6358b176327434c2633"
+    },
+    {
+      "candidate": [
+        [
+          48,
+          0.3,
+          0.6
+        ]
+      ],
+      "decision_counts": {
+        "no_dual_boundary_witness": 1,
+        "proposal_collision": 0
+      },
+      "frames": 88200,
+      "grouped_baseline": [],
+      "id": "sustained-after-end",
+      "observed_proposals": [],
+      "raw": [],
+      "sample_rate": 44100,
+      "shape": [
+        88200,
+        2
+      ],
+      "synthetic_pcm_sha256": "be20d95c2cc8a190dbac44e1ccae785d2ae512fdbddc654a5aeccccab49888c6"
+    },
+    {
+      "candidate": [
+        [
+          48,
+          0.3,
+          0.6
+        ],
+        [
+          48,
+          0.3,
+          0.6
+        ]
+      ],
+      "decision_counts": {
+        "proposal_collision": 2
+      },
+      "frames": 88200,
+      "grouped_baseline": [],
+      "id": "collision-both",
+      "observed_proposals": [],
+      "raw": [],
+      "sample_rate": 44100,
+      "shape": [
+        88200,
+        2
+      ],
+      "synthetic_pcm_sha256": "038cb06f10c8a04f307480c6a8550b4bab77984f9d1c861e6cdaaca98f10387f"
+    },
+    {
+      "candidate": [
+        [
+          48,
+          0.3,
+          0.6
+        ]
+      ],
+      "decision_counts": {
+        "carrier_support": 1,
+        "proposal_collision": 0
+      },
+      "frames": 88200,
+      "grouped_baseline": [],
+      "id": "silent",
+      "observed_proposals": [],
+      "raw": [],
+      "sample_rate": 44100,
+      "shape": [
+        88200,
+        2
+      ],
+      "synthetic_pcm_sha256": "bbbf3baab8a5dc22f0ccabe9c9e753a0ec5a58713d6eab66ea37813498a1625a"
+    },
+    {
+      "candidate": [
+        [
+          48,
+          0.9,
+          1.2
+        ]
+      ],
+      "decision_counts": {
+        "proposal_collision": 0
+      },
+      "frames": 88200,
+      "grouped_baseline": [
+        [
+          48,
+          0.3,
+          0.6
+        ]
+      ],
+      "id": "genuine-second-activation",
+      "observed_proposals": [
+        [
+          48,
+          0.9,
+          1.2
+        ]
+      ],
+      "raw": [],
+      "sample_rate": 44100,
+      "shape": [
+        88200,
+        2
+      ],
+      "synthetic_pcm_sha256": "aa122660ef332e92481b07f29a8036c512e7c6b55a76a45d5e1bd8935bd61718"
+    },
+    {
+      "candidate": [
+        [
+          48,
+          0.9,
+          1.2
+        ]
+      ],
+      "decision_counts": {
+        "proposal_collision": 0
+      },
+      "frames": 88200,
+      "grouped_baseline": [
+        [
+          48,
+          0.3,
+          0.6
+        ]
+      ],
+      "id": "known-echo-same-pcm",
+      "observed_proposals": [
+        [
+          48,
+          0.9,
+          1.2
+        ]
+      ],
+      "raw": [],
+      "sample_rate": 44100,
+      "shape": [
+        88200,
+        2
+      ],
+      "synthetic_pcm_sha256": "aa122660ef332e92481b07f29a8036c512e7c6b55a76a45d5e1bd8935bd61718"
+    }
+  ]
+}

@@ -1,0 +1,374 @@
+{
+  "bp_model": "2c3c1d144bfa61ad236e92e169c13535c880469a12a047d4e73451f2c059a0ec",
+  "bp_version": "0.4.0",
+  "exclusiones_predefinidas": {
+    "DDA02": "Alineación sesión/WAV no acreditada",
+    "Freedom": "Recorte nativo no determinista",
+    "airstream_crater": "Muestras requeridas no disponibles"
+  },
+  "holdout_evaluation": {
+    "basshouse176": {
+      "complete": {
+        "after_matched": 9,
+        "baseline_matched": 8,
+        "gained": 1,
+        "global_metrics": null,
+        "lost": 0,
+        "match_delta": 1,
+        "refs": 16
+      },
+      "onset": {
+        "after_matched": 9,
+        "baseline_matched": 8,
+        "gained": 1,
+        "global_metrics": null,
+        "lost": 0,
+        "match_delta": 1,
+        "refs": 16
+      }
+    },
+    "settelC": {
+      "complete": {
+        "after": {
+          "FN": 2,
+          "FP": 1,
+          "TP": 7,
+          "f1": 0.8235294117647058,
+          "precision": 0.875,
+          "recall": 0.7777777777777778
+        },
+        "after_matched": 7,
+        "base": {
+          "FN": 2,
+          "FP": 1,
+          "TP": 7,
+          "f1": 0.8235294117647058,
+          "precision": 0.875,
+          "recall": 0.7777777777777778
+        },
+        "baseline_matched": 7,
+        "gained": 0,
+        "lost": 0,
+        "match_delta": 0,
+        "refs": 9
+      },
+      "onset": {
+        "after": {
+          "FN": 1,
+          "FP": 0,
+          "TP": 8,
+          "f1": 0.9411764705882353,
+          "precision": 1.0,
+          "recall": 0.8888888888888888
+        },
+        "after_matched": 8,
+        "base": {
+          "FN": 1,
+          "FP": 0,
+          "TP": 8,
+          "f1": 0.9411764705882353,
+          "precision": 1.0,
+          "recall": 0.8888888888888888
+        },
+        "baseline_matched": 8,
+        "gained": 0,
+        "lost": 0,
+        "match_delta": 0,
+        "refs": 9
+      }
+    },
+    "settelE": {
+      "complete": {
+        "after": {
+          "FN": 0,
+          "FP": 1,
+          "TP": 32,
+          "f1": 0.9846153846153847,
+          "precision": 0.9696969696969697,
+          "recall": 1.0
+        },
+        "after_matched": 32,
+        "base": {
+          "FN": 0,
+          "FP": 0,
+          "TP": 32,
+          "f1": 1.0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "baseline_matched": 32,
+        "gained": 0,
+        "lost": 0,
+        "match_delta": 0,
+        "refs": 32
+      },
+      "effect_ablation": {
+        "delay_frames": 10452,
+        "prior_same_pitch_echo_expected_end_abs_error_ms": 28.417374331694667,
+        "prior_same_pitch_echo_expected_start_abs_error_ms": 30.51459850601379,
+        "proposal_in_dry": 0,
+        "proposal_in_wet": 1,
+        "recreated_pcm_bit_exact": true,
+        "same_reference_sha": true
+      },
+      "onset": {
+        "after": {
+          "FN": 0,
+          "FP": 1,
+          "TP": 32,
+          "f1": 0.9846153846153847,
+          "precision": 0.9696969696969697,
+          "recall": 1.0
+        },
+        "after_matched": 32,
+        "base": {
+          "FN": 0,
+          "FP": 0,
+          "TP": 32,
+          "f1": 1.0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "baseline_matched": 32,
+        "gained": 0,
+        "lost": 0,
+        "match_delta": 0,
+        "refs": 32
+      }
+    },
+    "settelL": {
+      "complete": {
+        "after": {
+          "FN": 0,
+          "FP": 0,
+          "TP": 32,
+          "f1": 1.0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "after_matched": 32,
+        "base": {
+          "FN": 0,
+          "FP": 0,
+          "TP": 32,
+          "f1": 1.0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "baseline_matched": 32,
+        "gained": 0,
+        "lost": 0,
+        "match_delta": 0,
+        "refs": 32
+      },
+      "onset": {
+        "after": {
+          "FN": 0,
+          "FP": 0,
+          "TP": 32,
+          "f1": 1.0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "after_matched": 32,
+        "base": {
+          "FN": 0,
+          "FP": 0,
+          "TP": 32,
+          "f1": 1.0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "baseline_matched": 32,
+        "gained": 0,
+        "lost": 0,
+        "match_delta": 0,
+        "refs": 32
+      }
+    }
+  },
+  "metrics_script_sha256": "49caef3acbd0cefbf4453e56193fe99e66c080647fc4a5e2f1bc1a23d67eb02d",
+  "numpy": "2.2.6",
+  "ort": "1.20.1",
+  "plan_sha256": "ec384f28d9120e4b28c1e0ed3d9aaf6f6cadcf21b94f710c269091c6da824e13",
+  "realizaciones_congeladas": {
+    "basshouse176": {
+      "channels": 2,
+      "dettato_trace_sha256": "4ae87c327183f9c9e1768748236ce7d03258879a52f689aeee2035d80fa547ee",
+      "encoding": "IEEE F32LE",
+      "frames": 176400,
+      "pcm": "5ea83a28eaa95c08a583666bc1b61e08f617c2622742c9b52d5fcb3386753192",
+      "reference_sha256": "ca5101986e070cfe16b60dcd582c7e30d13c267a7834f294178948f21e83a0a5",
+      "sample_rate": 44100,
+      "scope": "partial dominant band; no global FP",
+      "wav": "bcb189ee79bdc385712d2a6b0be55c40bdffd25b8d1aa0b02f1845f5effa824e"
+    },
+    "settelC": {
+      "channels": 2,
+      "dettato_trace_sha256": "661c99a5882bdfbbf326dee3b82f5c0a4b035b011a1294f8ac0ea2690d6c3a10",
+      "encoding": "IEEE F32LE",
+      "frames": 469891,
+      "pcm": "9879ac54e765171112913198bf179c4eb982ad86218005a2e726f26b4a1a93dc",
+      "reference_sha256": "2c99490b444d4df265ad3c80428adec3df7fab8ca640372d1eb8c064911461cf",
+      "sample_rate": 44100,
+      "scope": "command on dispatch pitch, not audible end",
+      "wav": "84aa30c73451b1f863a47148e3efba30265dd3ddc2b90f279ab6dff063fec22a"
+    },
+    "settelE": {
+      "channels": 2,
+      "dettato_trace_sha256": "c5a79d5ffcd6cbb37de47dcbdf3b94a3da444d4490003fd852ac4838b1e27128",
+      "encoding": "IEEE F32LE",
+      "frames": 357376,
+      "pcm": "302059938e2800921ca39051c49615a91492200470690aa7296ff1f28dc9494c",
+      "reference_sha256": "2c99490b444d4df265ad3c80428adec3df7fab8ca640372d1eb8c064911461cf",
+      "sample_rate": 44100,
+      "scope": "command on dispatch pitch, not audible end",
+      "wav": "629442bb3d64d9478ebaa6c17065e57bbaa472ab23821bf057509ee1695073b4"
+    },
+    "settelL": {
+      "channels": 2,
+      "dettato_trace_sha256": "5640910c9d404ef089ca901d22744db4c529bd78c40318f03aa431e98fcc95b0",
+      "encoding": "IEEE F32LE",
+      "frames": 357376,
+      "pcm": "ac3a1fb66738cc88e1a19817f022e62db1695de7e1edf135206a0face32fe527",
+      "reference_sha256": "2c99490b444d4df265ad3c80428adec3df7fab8ca640372d1eb8c064911461cf",
+      "sample_rate": 44100,
+      "scope": "command on dispatch pitch, not audible end",
+      "wav": "d9ec8b855b390b9e3c99e776eda98c1a0cc41a1493015a692641b8b6cc9c5a0b"
+    },
+    "sub145": {
+      "channels": 2,
+      "dettato_trace_sha256": "72d03aa52efc3a2f06d23b3f8169bed1d273dc2b5b9355441c2ac85e1f515df4",
+      "encoding": "IEEE F32LE",
+      "frames": 617400,
+      "pcm": "9667aa2cae065f660b6df54f7b0694ca12ba98f92ea41e5ceb1e8eccc2165bd7",
+      "reference_sha256": "fdc5aa28f6a3774dc07854aa30ce256360be82fb38a88e4132b98454c3407d8f",
+      "sample_rate": 44100,
+      "scope": "corroborated dry pitch and command ends; censored edges",
+      "wav": "ecee665f41fc7ea1f0cc24e4bf38d25d5cb00244f4295cd40b2af8d88c3bd0f0"
+    }
+  },
+  "reference_guard": "Scorer opened only after proposals sealed. JSON does not export times, transcription tokens or stems.",
+  "reproducibilidad_dettato": {
+    "cases": {
+      "basshouse176": {
+        "rss_MiB": 1459.09765625,
+        "stage_exact": {
+          "grouped": true,
+          "raw": true,
+          "repair": true,
+          "stock_tracks": true,
+          "tokens": true
+        },
+        "wall_seconds": 30.784407291000008
+      },
+      "settelE": {
+        "rss_MiB": 1538.90625,
+        "stage_exact": {
+          "grouped": true,
+          "raw": true,
+          "repair": true,
+          "stock_tracks": true,
+          "tokens": true
+        },
+        "wall_seconds": 51.53337244699998
+      }
+    },
+    "controller_sha256": "e1d5c3b1d62f918ba5d5f1c47230ca43658eff042ed637482172a331cf905863",
+    "observer_sha256": "7a59fe0d197f59eab6d6f2efb32f47f801719a177226ff906f80fc22755f3d01",
+    "torch": "2.7.1+cpu"
+  },
+  "results": {
+    "basshouse176": {
+      "accepted": 1,
+      "baseline_valid_grouped": 20,
+      "bp_pcm_sha256": "f429ea0455185e82882bf985150edc8ab20231484b82f253464b141fb7c2baf2",
+      "bp_seconds": 0.24198140699999726,
+      "bp_valid_events": 23,
+      "bp_window_tensor_sha256": "393663be5f6722e993209b4df6bea6728870623a56d4c3c9203acda315fb778d",
+      "dual_nonempty": 1,
+      "gate_seconds": 0.001140875000004371,
+      "grouped_veto": 0,
+      "onset_only": 3,
+      "proposal_veto": 0,
+      "raw_total": 26,
+      "reciprocal": 1,
+      "same_pitch": 5,
+      "score_discards": 5,
+      "valid_score_discards": 5
+    },
+    "settelC": {
+      "accepted": 0,
+      "baseline_valid_grouped": 8,
+      "bp_pcm_sha256": "50a63b8752e67df39eaab50f636264a27969fdd168f6a05ea95a49a975a04750",
+      "bp_seconds": 0.1459767449999987,
+      "bp_valid_events": 26,
+      "bp_window_tensor_sha256": "9fe00092a95fb903178c58abff512b24ee98f328a970645822333b391314047c",
+      "dual_nonempty": 0,
+      "gate_seconds": 0.001356821999991098,
+      "grouped_veto": 0,
+      "onset_only": 0,
+      "proposal_veto": 0,
+      "raw_total": 8,
+      "reciprocal": 0,
+      "same_pitch": 0,
+      "score_discards": 0,
+      "valid_score_discards": 0
+    },
+    "settelE": {
+      "accepted": 1,
+      "baseline_valid_grouped": 32,
+      "bp_pcm_sha256": "6c036b6cf80ed56de1c73245fc58263b8144bbe0b5d6145e22840b65d86dcdbe",
+      "bp_seconds": 0.16732786599999372,
+      "bp_valid_events": 61,
+      "bp_window_tensor_sha256": "0f3bb1d95fcf67a5629e1356b5c81ab1230cbb451f56dff73924a4d9e55118c3",
+      "dual_nonempty": 1,
+      "gate_seconds": 0.0011216660000030743,
+      "grouped_veto": 0,
+      "onset_only": 1,
+      "proposal_veto": 0,
+      "raw_total": 34,
+      "reciprocal": 1,
+      "same_pitch": 1,
+      "score_discards": 2,
+      "valid_score_discards": 1
+    },
+    "settelL": {
+      "accepted": 0,
+      "baseline_valid_grouped": 32,
+      "bp_pcm_sha256": "d5609e651479816fb7e58f4ca9fd2d1fd5ce7959d3e425277c71baa4eb2d9762",
+      "bp_seconds": 0.12096724399999914,
+      "bp_valid_events": 59,
+      "bp_window_tensor_sha256": "96739e33f928eb0f6e56934b7c683db6d757fc6fb318c7f7fd65c4d81c14b3a1",
+      "dual_nonempty": 0,
+      "gate_seconds": 0.0011545849999947677,
+      "grouped_veto": 0,
+      "onset_only": 0,
+      "proposal_veto": 0,
+      "raw_total": 32,
+      "reciprocal": 0,
+      "same_pitch": 0,
+      "score_discards": 0,
+      "valid_score_discards": 0
+    },
+    "sub145": {
+      "accepted": 0,
+      "baseline_valid_grouped": 28,
+      "bp_pcm_sha256": "aaa66abfdd13337893157dfc4fb381dce0461ae72f63ff3db9010cd6d0906737",
+      "bp_seconds": 0.3141501220000009,
+      "bp_valid_events": 28,
+      "bp_window_tensor_sha256": "b5255c405c2510d4244abe8aa4c17a83914647901caefb0ff68e2cf115cc1e96",
+      "dual_nonempty": 0,
+      "gate_seconds": 0.0018882020000035027,
+      "grouped_veto": 0,
+      "onset_only": 0,
+      "proposal_veto": 0,
+      "raw_total": 34,
+      "reciprocal": 0,
+      "same_pitch": 5,
+      "score_discards": 7,
+      "valid_score_discards": 7
+    }
+  },
+  "rss_max_mib": 300.15625
+}

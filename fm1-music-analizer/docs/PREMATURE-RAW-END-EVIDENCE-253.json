@@ -1,0 +1,29 @@
+{
+  "all_raw_end_branches": {
+    "frame_floor": 11,
+    "frame_floor:clamped_to_minimum": 29,
+    "offset_peak": 180
+  },
+  "confidence": null,
+  "controller_sha256": "2347db5df0542299a0248f72c7aff42d6adaa50dd90a2a904d943fd8ce3cebe5",
+  "id": "RECOVER-PREMATURE-RAW-END-TRACE-253",
+  "input_pcm_sha256": "63d197a8f2e6b09ffc6bcb32dcf0e927447e40ca2dbd613843db5a0d70739bd1",
+  "maps_sha256": "34468c5ce4888c0cc658b384bbd3af8f1b42df38f64b7b8a0583cd7c9711a9ce",
+  "raw_endpoint_parity_exact": true,
+  "raw_reconstructed": 220,
+  "reference_sha256": "84c2c7a60ed73e096b4d1545a1f16e2b2e6a0f2834264a4a81f9acc957b76386",
+  "selection": "BLOCKED_FOR_SELECTION",
+  "status": "DIAGNOSTIC_ONLY",
+  "target_branches": {
+    "frame_floor:clamped_to_minimum": 3
+  },
+  "target_errors_ms_sorted": [
+    -202.9327,
+    -202.6397,
+    -200.5255
+  ],
+  "target_rows": 3,
+  "target_slots": {
+    "1": 3
+  }
+}
