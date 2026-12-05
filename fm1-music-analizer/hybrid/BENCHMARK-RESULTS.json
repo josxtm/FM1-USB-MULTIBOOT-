@@ -864,6 +864,51 @@
       "scope": "synthetic repeated audio, Basic Pitch ONNX CPU, WAV validation and ZIP reimport; no musical accuracy assertion"
     },
     "offline_install": "PASS limited ONNX route; pip check FAIL because declared TensorFlow is absent",
-    "physical_devices": "SKIPPED Raspberry Pi, Android and browser"
+    "physical_devices": "SKIPPED Raspberry Pi, Android and browser",
+    "basic_pitch_cold_warm": {
+      "scope": "Basic Pitch ONNX 0.4.0, single 3-second synthetic note, repeated same adapter, CPU; cold includes load, warm reuses model",
+      "model_sha256": "2c3c1d144bfa61ad236e92e169c13535c880469a12a047d4e73451f2c059a0ec",
+      "wav_sha256": "45e2f6e4676fb3c4fb7d1124c68818ce644850c74d27e6c1d2dc715a71a6cf09",
+      "peak_rss_kib": 308460,
+      "results": [
+        {
+          "elapsed_seconds": 2.8585140140003205,
+          "cpu_seconds": 2.8529995329999998,
+          "events": 1,
+          "event_sha256": "b91ba2b78c96b3f038dc60574202c9eb4e6536f38d85c2e7c0491f3b84142502"
+        },
+        {
+          "elapsed_seconds": 0.09877566399973148,
+          "cpu_seconds": 0.16360155099999973,
+          "events": 1,
+          "event_sha256": "b91ba2b78c96b3f038dc60574202c9eb4e6536f38d85c2e7c0491f3b84142502"
+        }
+      ],
+      "parity_exact": true
+    },
+    "dettato_cold_warm": {
+      "scope": "real Dettato 2.0.1 stock, 3-second synthetic note, repeated same in-memory model, CPU, no musical accuracy claim",
+      "manifest_sha256": "0aaffa4a736ec77bd4085903f7fa08aad3db5b5109b84266623bcee888fd9e52",
+      "model_bytes": 112763490,
+      "wav_sha256": "45e2f6e4676fb3c4fb7d1124c68818ce644850c74d27e6c1d2dc715a71a6cf09",
+      "model_load_seconds": 0.6021133350004675,
+      "peak_rss_kib": 1601368,
+      "results": [
+        {
+          "events": 1,
+          "event_sha256": "cf7bc56f9ea091d1d7d13c4c8adb6329c20fa3db151179c4d3a47ec82e5034ee",
+          "elapsed_seconds": 30.89156590499988,
+          "cpu_seconds": 53.745083793
+        },
+        {
+          "events": 1,
+          "event_sha256": "cf7bc56f9ea091d1d7d13c4c8adb6329c20fa3db151179c4d3a47ec82e5034ee",
+          "elapsed_seconds": 25.681499973999962,
+          "cpu_seconds": 47.759904082
+        }
+      ],
+      "parity_exact": true
+    },
+    "timing_qualification": "Mediciones individuales en procesos separados; se solaparon parcialmente y tienen carga de CPU distinta. No comparar como benchmark controlado entre motores."
   }
 }

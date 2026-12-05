@@ -45,7 +45,8 @@
       "onnx_model_bytes": 230444,
       "peak_rss_kib": 295496,
       "scope": "six three-second synthetic cases in one process, includes startup; not a device certification",
-      "offline": "BLOCKED no isolation test in this run"
+      "offline": "PASS ONNX limitado: instalación y seis casos con red bloqueada; pip check FAIL por TensorFlow no instalado",
+      "dettato_cpu": "PASS inferencia de 3 s sintéticos con pesos locales, dos ejecuciones sin red; no mide instalación offline de Dettato"
     },
     "Raspberry Pi ARM64": {
       "status": "SKIPPED",
