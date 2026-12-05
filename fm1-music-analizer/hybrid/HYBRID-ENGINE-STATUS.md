@@ -177,3 +177,5 @@ PASS: schema, all CSV columns, report/abstention counts and MIDI messages/Pretty
 2026-12-05 UTC — Candidata técnica de transferencia: ZIP de snapshot `9e0df32` generado y probado en extracción (100 PASS, 1 SKIPPED), SHA `c4a2ccdf4c41466faa881947cb5ddb6f71f60d98dc69292d9d9e7e0c3163d380`. No es integración al maestro ni certificación musical; el CI de esta documentación se consulta en la PR.
 
 2026-12-05 UTC — Regresiones opt-in: 3 PASS Basic Pitch con modelo real y nota sintética; 4 PASS trazabilidad/Melodia sintéticas; 1 PASS observador Dettato simulado. No son pruebas de precisión en una reserva independiente.
+
+2026-12-05 UTC — Fase 15: `FM1-ATOMIC-WITNESS/1` vincula explícitamente el contexto y recibe operación y digest en el callback; faltas o discrepancias se abstienen. Los 11 vectores históricos pasan con oráculo sintético. Selección automática y correctores siguen desactivados.

@@ -1,11 +1,11 @@
-import copy,sys,unittest
+import copy,hashlib,json,sys,unittest
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from hybrid import Event
-from proposal_review import prepare_review
+from proposal_review import prepare_review,witness_context
 class ProposalReviewTests(unittest.TestCase):
  def setUp(self):
-  self.event=Event(60,.1,.9,'test').export();self.baseline=[{'id':'group:0','event':self.event}];self.kw={'wav_sha256':'a'*64,'trace_sha256':'b'*64,'baseline_revision':'toy-1','frames':16000,'sample_rate':16000};self.evidence={'wav_sha256':'a'*64,'trace_sha256':'b'*64,'method':'independent acoustic evidence'}
+  self.event=Event(60,.1,.9,'test').export();self.baseline=[{'id':'group:0','event':self.event}];self.kw={'wav_sha256':'a'*64,'trace_sha256':'b'*64,'baseline_revision':'toy-1','realization_id':'test-realization','frames':16000,'sample_rate':16000};self.evidence={'wav_sha256':'a'*64,'trace_sha256':'b'*64,'method':'independent acoustic evidence'}
  def test_no_mutation_and_conflict_abstention(self):
   candidate={**self.event,'end':.8,'duration':.7};p={'id':'p1','action':'restore_end','targets':['group:0'],'source_stage':'RAW','evidence':self.evidence,'candidate_events':[candidate]};original=copy.deepcopy(self.baseline)
   result=prepare_review(self.baseline,[p,{**p,'id':'p2'}],**self.kw)
@@ -24,7 +24,12 @@ class ProposalReviewTests(unittest.TestCase):
   single={'id':'one','action':'restore_end','targets':['parent'],'source_stage':'RAW','evidence':self.evidence,'candidate_events':[restored]}
   self.assertEqual(prepare_review(baseline,[single],**self.kw)['proposals'][0]['abstention_reason'],'overlap_or_existing_identity')
   bundle={**single,'id':'bundle','action':'atomic_related_edits','targets':['parent','child'],'expected_revision':'toy-1','operations':[{'operation':'replace','target':'parent','previous':parent,'candidate':restored},{'operation':'remove','target':'child','previous':child}]}
-  result=prepare_review(baseline,[bundle],witness_verifier=lambda evidence: True,**self.kw)
+  for op in bundle['operations']:op['lineage']={'RAW':op['target'],'REPAIR':op['target'],'GROUPED':op['target']}
+  bundle['evidence']=copy.deepcopy(self.evidence)
+  bh=hashlib.sha256(json.dumps(baseline,sort_keys=True,separators=(',',':'),allow_nan=False).encode()).hexdigest()
+  _,binding=witness_context(bundle,baseline_sha256=bh,**{k:self.kw[k] for k in ('wav_sha256','trace_sha256','baseline_revision','realization_id','frames','sample_rate')})
+  bundle['evidence']['binding_sha256']=binding
+  result=prepare_review(baseline,[bundle],witness_verifier=lambda context,digest: digest==binding,**self.kw)
   self.assertEqual(result['proposals'][0]['status'],'diagnostic_proposed')
   self.assertFalse(result['proposals'][0]['automatic_application']);self.assertEqual(result['baseline'],baseline)
   self.assertEqual(prepare_review(baseline,[bundle],**self.kw)['proposals'][0]['abstention_reason'],'independent_witness_unverified')
@@ -41,3 +46,23 @@ class ProposalReviewTests(unittest.TestCase):
   op={**op,'subtype':'generic','previous':{**self.event,'pitch':62}}
   with self.assertRaises(ValueError):prepare_review(self.baseline,[{**p,'operations':[op]}],**self.kw)
   with self.assertRaises(ValueError):prepare_review(self.baseline,[{**p,'expected_revision':'old'}],**self.kw)
+ def test_binding_cannot_be_reused_for_another_operation(self):
+  old=self.event;new={**old,'end':.8,'duration':.7000000000000001}
+  op={'operation':'replace','target':'group:0','previous':old,'candidate':new,'lineage':{'RAW':'r0','REPAIR':'q0','GROUPED':'g0'}}
+  p={'id':'batch','action':'atomic_related_edits','targets':['group:0'],'source_stage':'RAW','expected_revision':'toy-1','evidence':copy.deepcopy(self.evidence),'candidate_events':[new],'operations':[op]}
+  bh=hashlib.sha256(json.dumps(self.baseline,sort_keys=True,separators=(',',':'),allow_nan=False).encode()).hexdigest()
+  _,bound=witness_context(p,baseline_sha256=bh,**{k:self.kw[k] for k in ('wav_sha256','trace_sha256','baseline_revision','realization_id','frames','sample_rate')});p['evidence']['binding_sha256']=bound
+  verify=lambda context,digest: digest==bound
+  self.assertEqual(prepare_review(self.baseline,[p],witness_verifier=verify,**self.kw)['proposals'][0]['status'],'diagnostic_proposed')
+  variants=[]
+  for field,value in [('end',.75),('pitch',61),('onset',.2)]:
+   q=copy.deepcopy(p);q['candidate_events'][0][field]=value
+   if field in ('end','onset'):q['candidate_events'][0]['duration']=q['candidate_events'][0]['end']-q['candidate_events'][0]['onset']
+   q['operations'][0]['candidate']=copy.deepcopy(q['candidate_events'][0]);variants.append(q)
+  q=copy.deepcopy(p);q['operations'][0]['lineage']['RAW']='other';variants.append(q)
+  q=copy.deepcopy(p);q['operations'][0]['operation']='remove';q['operations'][0].pop('candidate');q['candidate_events']=[];variants.append(q)
+  q=copy.deepcopy(p);q['evidence'].pop('binding_sha256');variants.append(q)
+  for q in variants:
+   with self.subTest(q=q):self.assertNotEqual(prepare_review(self.baseline,[q],witness_verifier=verify,**self.kw)['proposals'][0]['status'],'diagnostic_proposed')
+  self.assertNotEqual(prepare_review(self.baseline,[p],witness_verifier=verify,**{**self.kw,'realization_id':'other'})['proposals'][0]['status'],'diagnostic_proposed')
+  with self.assertRaises(ValueError):prepare_review(self.baseline,[{**p,'expected_revision':'stale'}],witness_verifier=verify,**self.kw)

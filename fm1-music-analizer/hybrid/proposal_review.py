@@ -5,7 +5,23 @@ from pipeline import filter_audio_support
 
 ACTIONS={'recover_identity','restore_end','reject_merge','atomic_related_edits'}
 
-def prepare_review(baseline,proposals,*,wav_sha256,frames,sample_rate,trace_sha256,baseline_revision=None,witness_verifier=None):
+def witness_context(proposal,*,wav_sha256,trace_sha256,baseline_revision,baseline_sha256,realization_id,frames,sample_rate):
+ """Canonical operation binding; digest alone does not authenticate evidence."""
+ if not isinstance(realization_id,str) or not realization_id:raise ValueError('realization identity required')
+ operations=proposal.get('operations')
+ if not isinstance(operations,list) or not operations:raise ValueError('operations required')
+ for op in operations:
+  lineage=op.get('lineage')
+  if not isinstance(lineage,dict) or set(lineage)!={'RAW','REPAIR','GROUPED'} or any(v is not None and (not isinstance(v,str) or not v) for v in lineage.values()):raise ValueError('complete stage lineage required')
+ evidence=copy.deepcopy(proposal.get('evidence',{}));evidence.pop('binding_sha256',None)
+ intervals=[]
+ for op in operations:
+  intervals.append({'target':op['target'],'before':None if op.get('previous') is None else [op['previous']['onset'],op['previous']['end']],'after':None if op.get('candidate') is None else [op['candidate']['onset'],op['candidate']['end']]})
+ context={'affected_intervals':intervals,'contract':'FM1-ATOMIC-WITNESS/1','wav_sha256':wav_sha256,'trace_sha256':trace_sha256,'realization_id':realization_id,'baseline_revision':baseline_revision,'baseline_sha256':baseline_sha256,'audio_frames':frames,'sample_rate':sample_rate,'atomic_group':proposal['id'],'action':proposal['action'],'source_stage':proposal['source_stage'],'targets':proposal['targets'],'operations':operations,'candidate_events':proposal['candidate_events'],'acoustic_evidence':evidence}
+ data=json.dumps(context,sort_keys=True,separators=(',',':'),allow_nan=False).encode()
+ return context,hashlib.sha256(data).hexdigest()
+
+def prepare_review(baseline,proposals,*,wav_sha256,frames,sample_rate,trace_sha256,baseline_revision=None,realization_id=None,witness_verifier=None):
  """Validate candidates against audio support and detect target conflicts.
 
 References never enter this function. Returned proposals are diagnostic only;
@@ -55,7 +71,11 @@ no decision here can approve, merge, or modify a transcription.
    before=originals[targets[0]]
    if not any(x.pitch==before['pitch'] and x.onset==before['onset'] for x in events):raise ValueError('split must retain the original onset and pitch')
   reason=None
-  if action=='atomic_related_edits' and (not callable(witness_verifier) or witness_verifier(copy.deepcopy(evidence)) is not True):reason='independent_witness_unverified'
+  if action=='atomic_related_edits':
+   try:
+    context,binding=witness_context(p,wav_sha256=wav_sha256,trace_sha256=trace_sha256,baseline_revision=baseline_revision,baseline_sha256=hashlib.sha256(encoded).hexdigest(),realization_id=realization_id,frames=frames,sample_rate=sample_rate)
+    if evidence.get('binding_sha256')!=binding or not callable(witness_verifier) or witness_verifier(copy.deepcopy(context),binding) is not True:reason='independent_witness_unverified'
+   except (ValueError,TypeError,KeyError):reason='incomplete_witness_binding'
   exported=[x.export() for x in events]
   identities=[(x['pitch'],x['onset'],x['end'],x.get('track_id')) for x in exported]
   if len(identities)!=len(set(identities)):reason='duplicate_candidate_identity'
