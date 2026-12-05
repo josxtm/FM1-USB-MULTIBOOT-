@@ -48,7 +48,7 @@ jobs:
         working-directory: fm1-link
     steps:
       - uses: actions/checkout@v4
-      - run: sudo apt-get update && sudo apt-get install -y nftables
+      - run: sudo apt-get update && sudo apt-get install -y nftables iproute2
       - name: Validate and load firewall in disposable network namespace
         run: |
           sudo unshare --net sh -eu -c '
@@ -57,6 +57,9 @@ jobs:
             nft list table inet fm1_link_guard
             nft delete table inet fm1_link_guard
           '
+
+      - name: Exercise actual isolated firewall traffic
+        run: sudo unshare --net python3 tests/firewall_traffic.py
 
   performance:
     runs-on: ubuntu-24.04
