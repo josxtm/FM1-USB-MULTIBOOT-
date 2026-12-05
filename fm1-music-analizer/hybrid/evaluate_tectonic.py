@@ -3,6 +3,7 @@ import argparse,json,zipfile
 from pathlib import Path
 from evaluate_neon import sha,validate_archive
 from pipeline import check_wav
+from realization import verify_realization
 
 PROJECT_SHA='77e2dd014b7dfa38e387fa2ae8124fe305aafc89233f14be9e6cfbeeb55d05c9'
 REF_SHA='84c2c7a60ed73e096b4d1545a1f16e2b2e6a0f2834264a4a81f9acc957b76386'
@@ -25,16 +26,18 @@ def scoped_score(reference,events,duration):
   metrics[name]={'tp':tp,'fp':fp,'fn':fn,'precision':precision,'recall':recall,'f1':2*precision*recall/(precision+recall) if precision+recall else 0}
  return {'reference_total':len(reference),'reference_scored':len(selected),'events_total':len(events),'tonal_events_in_guard':len(in_guard),'events_scored':len(scored),'excluded_reference_only_matches':len(in_guard)-len(scored),'percussion_labeled_events':sum(x.get('role')=='percussion' for x in events),'metrics':metrics}
 
-def evaluate(project,wav,refs,archive):
+def evaluate(project,wav,refs,archive,*,realization=None,realization_sha=None,baseline=None,baseline_sha=None):
  project=Path(project);wav=Path(wav);refs=Path(refs)
  if sha(project.read_bytes())!=PROJECT_SHA or sha(refs.read_bytes())!=REF_SHA:raise ValueError('project or frozen reference SHA mismatch')
  metadata=check_wav(wav)
  if metadata!={'channels':2,'sample_rate':44100,'frames':604800}:raise ValueError('unexpected frozen WAV format')
+ identity=verify_realization(realization,realization_sha,project,refs,wav,baseline_path=baseline,baseline_sha=baseline_sha) if realization is not None else {'declared_kind':'unknown','verified_pcm_relation':'unverified','authentication':'not established by hashes'}
+ if realization is None and (realization_sha is not None or baseline is not None or baseline_sha is not None):raise ValueError('realization manifest required')
  wav_sha=sha(wav.read_bytes());reference=json.loads(refs.read_bytes())
  with zipfile.ZipFile(archive) as z:report,events,quarantined=validate_archive(z,wav_sha,metadata)
  result=scoped_score(reference,events,metadata['frames']/metadata['sample_rate'])
- return {'dataset':'Tectonic synthesized mix; scoped tonal command tracks 7/8/9','scope':'partial reference; percussion and other unannotated emissions not evaluated globally','reference_type':'project command gates, not audible ends','wav_sha256':wav_sha,'reference_sha256':REF_SHA,'engine':report['engine'],'model_sha256':report['model_sha256'],'rejected_temporal_events':quarantined,**result}
+ return {'realization_identity':identity,'dataset':'Tectonic synthesized mix; scoped tonal command tracks 7/8/9','scope':'partial reference; percussion and other unannotated emissions not evaluated globally','reference_type':'project command gates, not audible ends','wav_sha256':wav_sha,'reference_sha256':REF_SHA,'engine':report['engine'],'model_sha256':report['model_sha256'],'rejected_temporal_events':quarantined,**result}
 
 def main():
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('project');p.add_argument('wav');p.add_argument('refs');p.add_argument('archive');a=p.parse_args();print(json.dumps(evaluate(a.project,a.wav,a.refs,a.archive),indent=2,allow_nan=False))
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('project');p.add_argument('wav');p.add_argument('refs');p.add_argument('archive');p.add_argument('--realization');p.add_argument('--realization-sha');p.add_argument('--baseline');p.add_argument('--baseline-sha');a=p.parse_args();print(json.dumps(evaluate(a.project,a.wav,a.refs,a.archive,realization=a.realization,realization_sha=a.realization_sha,baseline=a.baseline,baseline_sha=a.baseline_sha),indent=2,allow_nan=False))
 if __name__=='__main__':main()

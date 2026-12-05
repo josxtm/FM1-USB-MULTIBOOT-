@@ -141,3 +141,5 @@ PASS: compare against independently validated physical WAV hash/frame count/rate
 ### 2026-12-05 UTC — expanded Phase 14 export integrity
 
 PASS: schema, all CSV columns, report/abstention counts and MIDI messages/PrettyMIDI reimport are checked before scoring; wrong roles, engines, instruments, missing notes, malformed MIDI and duplicate identities reject. Cross-track touching same-channel notes abstain when ordering is ambiguous. 92 lightweight tests PASS. Archived Neon re-export verifies BP 144 MIDI/0 abstentions and Dettato 115 MIDI/8 tonal abstentions; originals unchanged. Previous-generation archives require a labeled re-export/rerun. Next: frozen external realization manifest and atomic proposal review.
+
+2026-12-05 UTC — REALIZATION-MANIFEST: verificación opcional de manifiesto fijado externamente, hashes de proyecto/referencias/WAV/bloque data y formato físico. La identidad PCM exacta exige un segundo manifiesto fijado; sin manifiesto, Tectonic informa realización desconocida. Los hashes no autentican procedencia. PASS: prueba sintética de fijación y alteración; BLOCKED: manifiestos externos de bancos privados o no transferidos.
