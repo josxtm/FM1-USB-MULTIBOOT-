@@ -1,0 +1,101 @@
+{
+  "archive_sha256": "4330a7e5cb02beb50de84ba574573a489e3e2809c862b7a131914723fb9700c5",
+  "binding_digest": "a06c92cb6c8ef5d45e156f5349c6664a9607d8acf0c586e47d3cee2f69d1314c",
+  "ci_run": 47518439964,
+  "code_sha256": "93d84eaa86d7f1bf798d60000e55134e83e89f8eb9ec88a8981abd96c4147cd4",
+  "commit": "fd277576994a212f47f33a9acd083369a7db5d1a",
+  "confidence": null,
+  "fixture202_sha256": "ef133933f671437f58c3e1b12240f518b1f95d567174c61e281c7a1b7f6d9191",
+  "id": "CODEX-ATOMIC-BINDING-217",
+  "independent": [
+    {
+      "automatic_application": false,
+      "id": "positive_bound",
+      "reason": null,
+      "status": "diagnostic_proposed",
+      "unchanged": true
+    },
+    {
+      "automatic_application": false,
+      "id": "restore_offset_replay",
+      "reason": "independent_witness_unverified",
+      "status": "abstained_conflict",
+      "unchanged": true
+    },
+    {
+      "automatic_application": false,
+      "id": "signed_by_self_untrusted",
+      "reason": "independent_witness_unverified",
+      "status": "abstained_conflict",
+      "unchanged": true
+    },
+    {
+      "automatic_application": false,
+      "id": "different_realization",
+      "reason": "independent_witness_unverified",
+      "status": "abstained_conflict",
+      "unchanged": true
+    },
+    {
+      "automatic_application": false,
+      "id": "different_complete_baseline",
+      "reason": "independent_witness_unverified",
+      "status": "abstained_conflict",
+      "unchanged": true
+    },
+    {
+      "automatic_application": false,
+      "id": "operation_order_changed",
+      "reason": "independent_witness_unverified",
+      "status": "abstained_conflict",
+      "unchanged": true
+    },
+    {
+      "automatic_application": false,
+      "id": "lineage_changed",
+      "reason": "independent_witness_unverified",
+      "status": "abstained_conflict",
+      "unchanged": true
+    },
+    {
+      "automatic_application": false,
+      "id": "lineage_missing",
+      "reason": "incomplete_witness_binding",
+      "status": "abstained_conflict",
+      "unchanged": true
+    },
+    {
+      "automatic_application": false,
+      "id": "evidence_changed",
+      "reason": "independent_witness_unverified",
+      "status": "abstained_conflict",
+      "unchanged": true
+    },
+    {
+      "automatic_application": false,
+      "id": "no_verifier",
+      "reason": "independent_witness_unverified",
+      "status": "abstained_conflict",
+      "unchanged": true
+    },
+    {
+      "automatic_application": false,
+      "id": "truthy_not_boolean",
+      "reason": "independent_witness_unverified",
+      "status": "abstained_conflict",
+      "unchanged": true
+    },
+    {
+      "automatic_application": false,
+      "id": "callback_mutation_isolated",
+      "reason": null,
+      "status": "diagnostic_proposed",
+      "unchanged": true
+    }
+  ],
+  "native_proposal_tests_passed": 7,
+  "script_sha256": "71b803fa87ece34b76720c9adb133e1259b8aa6341147f0545038bbff4e4b264",
+  "selection": "BLOCKED_FOR_SELECTION",
+  "status": "PASS_TECHNICAL_ONLY",
+  "vectors202_passed": 11
+}
