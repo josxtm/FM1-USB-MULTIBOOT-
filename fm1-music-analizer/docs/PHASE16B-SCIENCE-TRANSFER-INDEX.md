@@ -30,3 +30,8 @@
 ### 265 · Auditoría de contexto original, sin donantes
 
 [CONTEXTUAL-CANDIDATE-AUDIT-265](CONTEXTUAL-CANDIDATE-AUDIT-265.md), **A · diagnóstico; C como validador automático**. Atenuar contexto remoto preservó el PCM local y cambió mapas, pero no creó picos ligados en los 12 auditados; el tope cronológico no expuso ningún objetivo corroborado de bajo. El censo posterior mostró cinco objetivos elegibles por brazo y cero tras el tope. Eco y reproducción deliberada idénticos dieron el mismo pico en las tres vistas. Ninguna identidad recuperada ni F1 válido: conservar como QA, no preferir solo vistas favorables. Nueva prueba requiere diseño de exposición ciego y evidencia diferente.
+
+
+### Admisión de una cadena adicional
+
+**BLOCKED antes de inferencia.** Se probó un derivado seco del arpegio de [EsoXLB-CPU](https://github.com/LMMS/lmms/blob/94363be152f526edba4e884264d891f1361cf54b/data/projects/demos/EsoXLB-CPU.mmpz), [Artistic 2.0 según LMMS](https://github.com/LMMS/lmms/blob/94363be152f526edba4e884264d891f1361cf54b/data/projects/demos/LICENSES.TXT). Copia aislada ZynAddSubFX, primeros cuatro patrones por posición y un compás de prerroll. En dos renders a 44,1 kHz estéreo float32, discreparon 30.717 de los primeros 440.000 frames (pico de diferencia 0,041256 FS). Plan SHA `4e277d14810bd3f791135c808280c57c415afd1e6af4f032a8395287bfd1e85b`. No se eligió una réplica ni se admitió como reserva; sin audio, proyecto o referencias privadas publicados.
