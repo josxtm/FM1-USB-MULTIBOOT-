@@ -1,0 +1,58 @@
+{
+  "acoustic_pitch_score": null,
+  "arch": "x86_64",
+  "declared_stereo_16bit": true,
+  "detailed_manifest_sha256": "9b6f76259528a438f57018f168bf152e4ccacda0771de62dfb59c24dd28b2f6c",
+  "geometries": {
+    "2ch_16bit_44100Hz": {
+      "count": 992,
+      "max_frames": 72872,
+      "min_frames": 10933
+    },
+    "2ch_24bit_44100Hz": {
+      "count": 8,
+      "max_frames": 65400,
+      "min_frames": 27867
+    }
+  },
+  "geometry_tool_sha256": "ebaf84603a6afa79402fc86dc14cf5308866ff2c1d7edd90bb508aef97cd5a00",
+  "id": "SYN-SE1-ADMISSION-290",
+  "metadata_wav_bijection": 1000,
+  "non_wave_archive_entries": 0,
+  "note_on_off_reference": false,
+  "original_stereo_gate": "FAIL",
+  "panel_geometry": {
+    "stride": {
+      "2ch_16bit_44100Hz": 39,
+      "2ch_24bit_44100Hz": 1
+    },
+    "varied": {
+      "2ch_16bit_44100Hz": 40
+    }
+  },
+  "panel_test_count": 0,
+  "peak_rss_kib": 88932,
+  "presets_grouped_not_producers": 40,
+  "protocol_sha256": [
+    "dfff2e2f163ba3f47af6c49dabd1990d7807201c11cc895112a2c287fcb4dc72",
+    "11f5243338b9533d4bb1171d9d535e919c3d8d23dade4311daa0d2fb20727330"
+  ],
+  "python": "3.12.16",
+  "repeated_pcm_mismatch_or_size_error": 0,
+  "runtime_seconds": 1.018,
+  "source": {
+    "metadata.json": {
+      "md5": "7c4edb0c528cf4f1efb36ed67441795d",
+      "sha256": "6cab4ea7a6e0798dc1d6c3cd799d58479de550efd2ba1bc8c86dafeabcaf4e16",
+      "size": 125862
+    },
+    "wav.tar.gz": {
+      "md5": "147109b5ce53186b878e88c4d2adc44b",
+      "sha256": "a6879c92a15817887ca7733bf9738c75a19e047e8f732fa4b1d736700be74f89",
+      "size": 75595614
+    }
+  },
+  "stock_inferences": 0,
+  "training": "BLOCKED",
+  "unreadable": 0
+}
