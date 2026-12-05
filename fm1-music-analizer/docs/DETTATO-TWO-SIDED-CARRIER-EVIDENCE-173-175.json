@@ -1,0 +1,815 @@
+{
+  "173": {
+    "natural": {
+      "domain": {
+        "XLM": {
+          "added": 0,
+          "raw_score_discarded": 4,
+          "reasons": {
+            "untrusted_source_or_channels": 4
+          },
+          "results": {
+            "full": [
+              {
+                "FN": 9,
+                "FP": 65,
+                "TP": 1
+              },
+              {
+                "FN": 9,
+                "FP": 65,
+                "TP": 1,
+                "gained": 0,
+                "lost": 0
+              }
+            ],
+            "onset": [
+              {
+                "FN": 1,
+                "FP": 57,
+                "TP": 9
+              },
+              {
+                "FN": 1,
+                "FP": 57,
+                "TP": 9,
+                "gained": 0,
+                "lost": 0
+              }
+            ]
+          },
+          "rss_MiB": 111.1015625,
+          "time_s": 0.02390469499999881
+        },
+        "XLS": {
+          "added": 0,
+          "raw_score_discarded": 4,
+          "reasons": {
+            "insufficient_audio": 2,
+            "span_or_register": 2
+          },
+          "results": {
+            "full": [
+              {
+                "FN": 9,
+                "FP": 9,
+                "TP": 1
+              },
+              {
+                "FN": 9,
+                "FP": 9,
+                "TP": 1,
+                "gained": 0,
+                "lost": 0
+              }
+            ],
+            "onset": [
+              {
+                "FN": 9,
+                "FP": 9,
+                "TP": 1
+              },
+              {
+                "FN": 9,
+                "FP": 9,
+                "TP": 1,
+                "gained": 0,
+                "lost": 0
+              }
+            ]
+          },
+          "rss_MiB": 111.1015625,
+          "time_s": 0.025428993000019773
+        },
+        "XPM": {
+          "added": 0,
+          "raw_score_discarded": 0,
+          "reasons": {},
+          "results": {
+            "full": [
+              {
+                "FN": 10,
+                "FP": 74,
+                "TP": 0
+              },
+              {
+                "FN": 10,
+                "FP": 74,
+                "TP": 0,
+                "gained": 0,
+                "lost": 0
+              }
+            ],
+            "onset": [
+              {
+                "FN": 0,
+                "FP": 64,
+                "TP": 10
+              },
+              {
+                "FN": 0,
+                "FP": 64,
+                "TP": 10,
+                "gained": 0,
+                "lost": 0
+              }
+            ]
+          },
+          "rss_MiB": 111.1015625,
+          "time_s": 0.022339846999983592
+        },
+        "XPS": {
+          "added": 3,
+          "raw_score_discarded": 8,
+          "reasons": {
+            "accept": 3,
+            "insufficient_audio": 2,
+            "interior": 2,
+            "span_or_register": 1
+          },
+          "results": {
+            "full": [
+              {
+                "FN": 10,
+                "FP": 8,
+                "TP": 0
+              },
+              {
+                "FN": 7,
+                "FP": 8,
+                "TP": 3,
+                "gained": 3,
+                "lost": 0
+              }
+            ],
+            "onset": [
+              {
+                "FN": 10,
+                "FP": 8,
+                "TP": 0
+              },
+              {
+                "FN": 7,
+                "FP": 8,
+                "TP": 3,
+                "gained": 3,
+                "lost": 0
+              }
+            ]
+          },
+          "rss_MiB": 111.1015625,
+          "time_s": 0.04896508699999913
+        }
+      },
+      "forced_kick": {
+        "XLK": 0,
+        "XPK": 0
+      },
+      "forced_mixed": {
+        "XLM": {
+          "added": 0,
+          "raw_score_discarded": 4,
+          "reasons": {
+            "span_or_register": 4
+          },
+          "results": {
+            "full": [
+              {
+                "FN": 9,
+                "FP": 65,
+                "TP": 1
+              },
+              {
+                "FN": 9,
+                "FP": 65,
+                "TP": 1,
+                "gained": 0,
+                "lost": 0
+              }
+            ],
+            "onset": [
+              {
+                "FN": 1,
+                "FP": 57,
+                "TP": 9
+              },
+              {
+                "FN": 1,
+                "FP": 57,
+                "TP": 9,
+                "gained": 0,
+                "lost": 0
+              }
+            ]
+          },
+          "rss_MiB": 111.1015625,
+          "time_s": 0.02196280300000808
+        },
+        "XPM": {
+          "added": 0,
+          "raw_score_discarded": 0,
+          "reasons": {},
+          "results": {
+            "full": [
+              {
+                "FN": 10,
+                "FP": 74,
+                "TP": 0
+              },
+              {
+                "FN": 10,
+                "FP": 74,
+                "TP": 0,
+                "gained": 0,
+                "lost": 0
+              }
+            ],
+            "onset": [
+              {
+                "FN": 0,
+                "FP": 64,
+                "TP": 10
+              },
+              {
+                "FN": 0,
+                "FP": 64,
+                "TP": 10,
+                "gained": 0,
+                "lost": 0
+              }
+            ]
+          },
+          "rss_MiB": 111.1015625,
+          "time_s": 0.0220302820000029
+        }
+      }
+    },
+    "phase_edge_QA": {
+      "edge_abs_max_ms": {
+        "bracket": 0.0,
+        "echo_copy": 0.0,
+        "isolated": 0.0
+      },
+      "reasons": {
+        "bracket": {
+          "accept": 24
+        },
+        "collision": {
+          "stock_overlap": 24
+        },
+        "echo_copy": {
+          "accept": 24
+        },
+        "isolated": {
+          "accept": 24
+        },
+        "noise_percussion": {
+          "interior": 24
+        },
+        "one_sided": {
+          "no_distinct_flank": 24
+        },
+        "out_of_support": {
+          "span_or_register": 24
+        },
+        "phase_mod": {
+          "interior": 1,
+          "no_distinct_flank": 23
+        },
+        "release_tail": {
+          "no_distinct_flank": 24
+        },
+        "rival_two": {
+          "interior": 24
+        },
+        "same_p_am": {
+          "no_distinct_flank": 24
+        },
+        "same_p_sustain": {
+          "no_distinct_flank": 24
+        },
+        "untrusted": {
+          "untrusted_source_or_channels": 24
+        },
+        "wrong_pitch": {
+          "interior": 24
+        }
+      },
+      "rss_MiB": 85.515625,
+      "seed": 173613,
+      "stats": {
+        "bracket": [
+          24,
+          24
+        ],
+        "collision": [
+          0,
+          24
+        ],
+        "echo_copy": [
+          24,
+          24
+        ],
+        "isolated": [
+          24,
+          24
+        ],
+        "noise_percussion": [
+          0,
+          24
+        ],
+        "one_sided": [
+          0,
+          24
+        ],
+        "out_of_support": [
+          0,
+          24
+        ],
+        "phase_mod": [
+          0,
+          24
+        ],
+        "release_tail": [
+          0,
+          24
+        ],
+        "rival_two": [
+          0,
+          24
+        ],
+        "same_p_am": [
+          0,
+          24
+        ],
+        "same_p_sustain": [
+          0,
+          24
+        ],
+        "untrusted": [
+          0,
+          24
+        ],
+        "wrong_pitch": [
+          0,
+          24
+        ]
+      },
+      "wall_s": 0.6010401480000098
+    },
+    "status": "FAIL_generalization"
+  },
+  "174": {
+    "adversarial": {
+      "results": {
+        "audible_donor_echo": {
+          "cases_with_proposal": 24,
+          "reasons": {
+            "accept": 24
+          }
+        },
+        "brief_retrigger_same_pitch": {
+          "cases_with_proposal": 0,
+          "reasons": {
+            "no_distinct_flank": 24
+          }
+        },
+        "echo_with_rival_flanks": {
+          "cases_with_proposal": 24,
+          "reasons": {
+            "accept": 24
+          }
+        },
+        "true_gate": {
+          "cases_with_proposal": 24,
+          "reasons": {
+            "accept": 24
+          }
+        },
+        "two_proposal_collision": {
+          "cases_with_proposal": 0,
+          "reasons": {
+            "accept": 24,
+            "atomic_collision": 24
+          }
+        },
+        "weak04": {
+          "cases_with_proposal": 24,
+          "reasons": {
+            "accept": 24
+          }
+        },
+        "weak08": {
+          "cases_with_proposal": 24,
+          "reasons": {
+            "accept": 24
+          }
+        },
+        "weak12": {
+          "cases_with_proposal": 24,
+          "reasons": {
+            "accept": 24
+          }
+        },
+        "weak18": {
+          "cases_with_proposal": 21,
+          "reasons": {
+            "accept": 21,
+            "no_distinct_flank": 3
+          }
+        }
+      },
+      "seed": 174613,
+      "settings": {
+        "delay_s": 0.99,
+        "freq_range_p": [
+          28,
+          42
+        ],
+        "held_span_s": 0.61
+      },
+      "total_per_case": 24,
+      "wall_s": 1.4746234130000175
+    },
+    "old_external_bank": {
+      "B": {
+        "accepted": 0,
+        "admissible_source": true,
+        "candidates": 7,
+        "reasons": {
+          "span_or_register": 7
+        }
+      },
+      "M": {
+        "accepted": 0,
+        "admissible_source": false,
+        "candidates": 0,
+        "reasons": {}
+      },
+      "T": {
+        "accepted": 0,
+        "admissible_source": true,
+        "candidates": 0,
+        "reasons": {}
+      }
+    },
+    "status": "FAIL"
+  },
+  "175": {
+    "adversarial": {
+      "cases_per_class": 24,
+      "columns": [
+        "base",
+        "veto_version",
+        "vetoes"
+      ],
+      "seed": 175613,
+      "stats": {
+        "audible_donor_echo": [
+          19,
+          19,
+          0
+        ],
+        "distinct_gate": [
+          24,
+          24,
+          0
+        ],
+        "echo_with_rival_flanks": [
+          21,
+          21,
+          0
+        ],
+        "same_frequency_other_source": [
+          24,
+          18,
+          6
+        ],
+        "weak04": [
+          24,
+          1,
+          23
+        ],
+        "weak08": [
+          24,
+          0,
+          24
+        ],
+        "weak12": [
+          24,
+          0,
+          24
+        ],
+        "weak18": [
+          24,
+          0,
+          24
+        ]
+      },
+      "wall_s": 2.7057259829999794
+    },
+    "natural": {
+      "domain": {
+        "XLM": {
+          "added": 0,
+          "raw_score_discarded": 4,
+          "reasons": {
+            "untrusted_source_or_channels": 4
+          },
+          "results": {
+            "full": [
+              {
+                "FN": 9,
+                "FP": 65,
+                "TP": 1
+              },
+              {
+                "FN": 9,
+                "FP": 65,
+                "TP": 1,
+                "gained": 0,
+                "lost": 0
+              }
+            ],
+            "onset": [
+              {
+                "FN": 1,
+                "FP": 57,
+                "TP": 9
+              },
+              {
+                "FN": 1,
+                "FP": 57,
+                "TP": 9,
+                "gained": 0,
+                "lost": 0
+              }
+            ]
+          },
+          "rss_MiB": 111.078125,
+          "time_s": 0.024366296999971837
+        },
+        "XLS": {
+          "added": 0,
+          "raw_score_discarded": 4,
+          "reasons": {
+            "insufficient_audio": 2,
+            "span_or_register": 2
+          },
+          "results": {
+            "full": [
+              {
+                "FN": 9,
+                "FP": 9,
+                "TP": 1
+              },
+              {
+                "FN": 9,
+                "FP": 9,
+                "TP": 1,
+                "gained": 0,
+                "lost": 0
+              }
+            ],
+            "onset": [
+              {
+                "FN": 9,
+                "FP": 9,
+                "TP": 1
+              },
+              {
+                "FN": 9,
+                "FP": 9,
+                "TP": 1,
+                "gained": 0,
+                "lost": 0
+              }
+            ]
+          },
+          "rss_MiB": 111.078125,
+          "time_s": 0.028199674999996205
+        },
+        "XPM": {
+          "added": 0,
+          "raw_score_discarded": 0,
+          "reasons": {},
+          "results": {
+            "full": [
+              {
+                "FN": 10,
+                "FP": 74,
+                "TP": 0
+              },
+              {
+                "FN": 10,
+                "FP": 74,
+                "TP": 0,
+                "gained": 0,
+                "lost": 0
+              }
+            ],
+            "onset": [
+              {
+                "FN": 0,
+                "FP": 64,
+                "TP": 10
+              },
+              {
+                "FN": 0,
+                "FP": 64,
+                "TP": 10,
+                "gained": 0,
+                "lost": 0
+              }
+            ]
+          },
+          "rss_MiB": 111.078125,
+          "time_s": 0.025225248000026568
+        },
+        "XPS": {
+          "added": 3,
+          "raw_score_discarded": 8,
+          "reasons": {
+            "accept": 3,
+            "insufficient_audio": 2,
+            "interior": 2,
+            "span_or_register": 1
+          },
+          "results": {
+            "full": [
+              {
+                "FN": 10,
+                "FP": 8,
+                "TP": 0
+              },
+              {
+                "FN": 7,
+                "FP": 8,
+                "TP": 3,
+                "gained": 3,
+                "lost": 0
+              }
+            ],
+            "onset": [
+              {
+                "FN": 10,
+                "FP": 8,
+                "TP": 0
+              },
+              {
+                "FN": 7,
+                "FP": 8,
+                "TP": 3,
+                "gained": 3,
+                "lost": 0
+              }
+            ]
+          },
+          "rss_MiB": 111.078125,
+          "time_s": 0.05084200900000724
+        }
+      },
+      "forced_kick": {
+        "XLK": 0,
+        "XPK": 0
+      },
+      "forced_mixed": {
+        "XLM": {
+          "added": 0,
+          "raw_score_discarded": 4,
+          "reasons": {
+            "span_or_register": 4
+          },
+          "results": {
+            "full": [
+              {
+                "FN": 9,
+                "FP": 65,
+                "TP": 1
+              },
+              {
+                "FN": 9,
+                "FP": 65,
+                "TP": 1,
+                "gained": 0,
+                "lost": 0
+              }
+            ],
+            "onset": [
+              {
+                "FN": 1,
+                "FP": 57,
+                "TP": 9
+              },
+              {
+                "FN": 1,
+                "FP": 57,
+                "TP": 9,
+                "gained": 0,
+                "lost": 0
+              }
+            ]
+          },
+          "rss_MiB": 111.078125,
+          "time_s": 0.023570037000013144
+        },
+        "XPM": {
+          "added": 0,
+          "raw_score_discarded": 0,
+          "reasons": {},
+          "results": {
+            "full": [
+              {
+                "FN": 10,
+                "FP": 74,
+                "TP": 0
+              },
+              {
+                "FN": 10,
+                "FP": 74,
+                "TP": 0,
+                "gained": 0,
+                "lost": 0
+              }
+            ],
+            "onset": [
+              {
+                "FN": 0,
+                "FP": 64,
+                "TP": 10
+              },
+              {
+                "FN": 0,
+                "FP": 64,
+                "TP": 10,
+                "gained": 0,
+                "lost": 0
+              }
+            ]
+          },
+          "rss_MiB": 111.078125,
+          "time_s": 0.025819008999974358
+        }
+      }
+    },
+    "status": "FAIL_generalization"
+  },
+  "branch_guard": {
+    "codex_head": "63d46b96340cac6da9db14f4bf016b712531224d",
+    "master_untouched": true
+  },
+  "confidence": null,
+  "inputs": {
+    "XLK": {
+      "full_pair_changed_frames": 256,
+      "input_pcm": "7e0c5721d212d94b0dd469c72524d155e1a3e3ed4dfb7aaf0cff99a9402733d3",
+      "input_wav_sha": "4b32d42888bb6b7df8950832c331c61e29d8d0e92137e8e3b3abea2291865cb4"
+    },
+    "XLM": {
+      "full_pair_changed_frames": 0,
+      "input_pcm": "ff31ab63709fcce638d193d4854476b2a1a1e8646342e582cade78df4152812f",
+      "input_wav_sha": "3cbc47d06fe983a8c868741ab1a5f05cd3f973f171deed296fea4c79196ae97d"
+    },
+    "XLS": {
+      "full_pair_changed_frames": 0,
+      "input_pcm": "3f3164b43356bba6e5043831e6153db2ddf27016362fea68f30d48d430edc2e1",
+      "input_wav_sha": "ea9fb85bacfa5900b968e33b52897329ded03868efb48ab3d8a079d297f8f51d"
+    },
+    "XPK": {
+      "full_pair_changed_frames": 0,
+      "input_pcm": "17e508c4cb6d12181865569514722321512abed3dd85da9dad7c7da507efcaad",
+      "input_wav_sha": "fe0878b357899996dd8e064270ccde679fafc6a25eb19aaa605a6f9b0bca285c"
+    },
+    "XPM": {
+      "full_pair_changed_frames": 0,
+      "input_pcm": "8a381851a56fa8e646df81759ef1adca706d8e25173afa8754ca7a2a32f66268",
+      "input_wav_sha": "197a98c275ab598f7771736d31505f1e7ed3e05579d2ea2abde92165b3b70e31"
+    },
+    "XPS": {
+      "full_pair_changed_frames": 0,
+      "input_pcm": "3e8e6c342455ff846b1a0048cc83bfd577ecd08ef00b16ca20684acdccaf2450",
+      "input_wav_sha": "3102bbad6352d0708333e77c87a03e0e241ee671da6b9310e92530d2aaefe5ea"
+    }
+  },
+  "selection": "BLOCKED_FOR_SELECTION",
+  "sha256": {
+    "adverse174.json": "181d218cfddaf60d06e2f68e5f18d6c1b328fe1fa34d3680847bacadb9dccb76",
+    "adverse174.py": "6f697b63159df94619415165a47ba363e1cb40efb873f79345d914148dc93a33",
+    "freeze171.json": "0e8270f4b55bd2421e167fdd08cf8bb6847e3ab7b0a93f18a14a70b7291a1ee9",
+    "gate173.py": "510464669a71a6a015f23d10e5532625307401e5470e1665842641c4d125ca85",
+    "plan173.json": "27f9fa692547197fbb7bbe0bd9df8ecc6c13c581a2fb9a92c5d672c01918fe57",
+    "plan174.json": "bb18c5fb8ff4c6be6675be98c5cd025f42d2e49c59974ea24f100bbc965d958b",
+    "plan175.json": "68a20c887e380983386d9d4a3c194a87626535b0801a08cd51fb8ab2aadf2484",
+    "qa173.json": "0c34e7710770149c67ce0e5d0139df11e3fa9b730c67b770a7fe7859eb8cd3e2",
+    "qa173.py": "ab54110b31f76377ca9b6ae7a6d414d25a7ab33ec29ac7e3fa376b62e28c90e5",
+    "qa175.json": "55b1437544263c4441015f358fe4f7e195178679ed636cf7174aed8e9e0556dd",
+    "qa175.py": "50f0b37c7b98a00aaa40ceb22f6d4dc490461c9a47e901e8a3438a50eafb0d29",
+    "real173.json": "73175596893b4d4806718829274d9ecca36e454dd3b97ed324f07f3e99df2f10",
+    "real175.json": "178c532b236ded12a596f8880a3aad351f12fb27bd4ed2486cd6c440b148c00d",
+    "reference171.json": "ccadec90661b1915749ccc46affda37328b1bb2aa8716209ce3d31eae221e095",
+    "transfer174.json": "a645199340254d481ccee239b63bc1d0e7d4dc1cf22906d8ce9c85ed92a9ec5c",
+    "veto175.py": "0e380423bc5f01c7a8fee54310a0c06ae1b7fd7e757547251c404b95e212d991"
+  },
+  "source_scope": "Jersey Club 171 project renders in development, controlled; Alejan 142/145 previously audited corpus transfer, no new independent positive reserve; analytic challenge cases, no commercial tracks",
+  "status": "FAIL_FOR_SELECTION"
+}
