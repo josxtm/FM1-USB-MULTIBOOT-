@@ -1,0 +1,39 @@
+name: FM1 private integration handoff 16E
+on:
+  workflow_dispatch:
+  push:
+    branches: [feat/fm1-music-analizer-hybrid-engine]
+    paths: ['.github/workflows/fm1-integration-16e.yml']
+permissions:
+  contents: read
+jobs:
+  handoff:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: db1b2838fd698f051ae4f8627c84cd3d57a310a8
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Preparar pruebas
+        run: python -m pip install mir_eval==0.8.2 jsonschema==4.23.0 pretty_midi==0.2.11.post0 soundfile==0.13.1
+      - name: Pruebas y paquete de código fijado
+        shell: bash
+        env: {FM1_REQUIRE_QA_DEPS: '1'}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/transfer-16e"
+          python -m unittest discover -s fm1-music-analizer/hybrid/tests -v 2>&1 | tee "$RUNNER_TEMP/transfer-16e/TESTS.txt"
+          python fm1-music-analizer/hybrid/package_integration_16e.py --commit db1b2838fd698f051ae4f8627c84cd3d57a310a8 --out "$RUNNER_TEMP/transfer-16e/FM1-PRIVATE-INTEGRATION-16E.zip"
+          cd "$RUNNER_TEMP/transfer-16e"
+          printf '%s  %s\n' 'bbe8906446ba4568a1ee0282d3487da2e657a4e33979370d05b8ed64dc8ff49a' 'FM1-PRIVATE-INTEGRATION-16E.zip' | sha256sum --check
+          unzip -t FM1-PRIVATE-INTEGRATION-16E.zip
+          unzip -p FM1-PRIVATE-INTEGRATION-16E.zip MANIFEST.json > MANIFEST.json
+          sha256sum FM1-PRIVATE-INTEGRATION-16E.zip MANIFEST.json > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FM1-PRIVATE-INTEGRATION-16E-db1b283
+          path: ${{ runner.temp }}/transfer-16e/
+          if-no-files-found: error
+          retention-days: 30
