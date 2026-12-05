@@ -838,3 +838,8 @@ Con H0 solo, Basic Pitch acierta 116 completas; añadiendo H1 o H2, cero, inclus
 ## 113. DETTATO-TOKEN-SIBLING-AUDIT-182 / DDA02 183–185
 
 [Informe y manifiesto](DETTATO-TOKEN-SIBLING-182-185.md). Tres oportunidades de colisión atómica en 38 trazas históricas: una de Jersey y dos DDA02 no etiquetadas. El bounce archivado no se alinea; la pista sintetizada marcada en solo tiene una nota sostenida y el WAV presenta repetición de banda. No está demostrada equivalencia de render ni reataque de comando. QA PASS; abstención de selección. No usar mismo token o periodicidad como veto.
+
+
+## 114. BP-FUTURE/PAST-PCM-ATTENUATION-186/187 y BP-NEXT-COMMAND-CONTEXT-188
+
+[Informe y manifiesto](BP-CONTEXT-PCM-186-188.md). En tres rechazos de desarrollo, las 72 rampas de contexto no rescatan notas. La diferencia A/B dentro de la cola del primero cambia 10→13 frames y lo hace emitir, pero usa un render contrafactual, sobrepasa el testigo 39,819 ms y altera otras filas. No es un rescate sobre el audio original. Transferible como QA de sensibilidad a contexto, no como selector.
