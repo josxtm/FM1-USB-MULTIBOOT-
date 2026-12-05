@@ -820,3 +820,7 @@ Con H0 solo, Basic Pitch acierta 116 completas; añadiendo H1 o H2, cero, inclus
 ## 109. JERSEY-PATTERN-BUS-169–172 | Geometría correcta antes de puntuar
 
 [169–172](JERSEY-PATTERN-BUS-169-172.md) y [manifiesto](JERSEY-PATTERN-BUS-EVIDENCE-169-172.json). La importación alpha.2 con `len` ausente pasa paridad PCM pero repite una sola barra. Materializar el rango original de dos clips en copia, sin mover notas, corrobora 10/10 alturas frente a 3/10 en la copia intacta. Tras esta guarda, en bajo procesado Dettato pierde 3 identidades completas por descarte de REPAIR. Con bombo conserva todos los ataques pero pierde la única completa en una edición. Basic Pitch mantiene dos completas en esa mezcla, pero cambia ambas identidades. Cortes para QA, no activación de corrección ni métricas de producto. `confidence:null` / `BLOCKED_FOR_SELECTION`.
+
+## 110. DETTATO-TWO-SIDED-CARRIER-173–175 | Rescate RAW de desarrollo, no desplegar
+
+[173–175](DETTATO-TWO-SIDED-CARRIER-173-175.md) y [manifiesto](DETTATO-TWO-SIDED-CARRIER-EVIDENCE-173-175.json). En bajo solo XPS se recuperan 3/10 completas (+3/−0, +0 FP), sin mover stock. Controles de eco y portadora débil rechazan generalización; la variante de fase reduce 96→1 falsos rescates débiles, pero deja 19/24 y 21/24 ecos adversariales y se abstiene en 6/24 verdaderos con una fuente homófona. No transferir como componente activable. No hay reserva natural con oportunidad. `confidence:null` / `BLOCKED_FOR_SELECTION`.
