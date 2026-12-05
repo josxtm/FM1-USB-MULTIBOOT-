@@ -119,16 +119,17 @@ class RaspberryBackendTests(unittest.TestCase):
  def test_worker_stops_when_parent_process_exits(self):
   import os,signal,subprocess,time
   worker=Path(__file__).resolve().parents[1]/'rpi4'/'worker.py'
-  parent='import subprocess,sys,time; p=subprocess.Popen([sys.executable,sys.argv[1],str(1024**3),sys.executable,"-c","import time;time.sleep(30)"],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,start_new_session=True); print(p.pid,flush=True);time.sleep(.5)'
-  proc=subprocess.Popen([sys.executable,'-c',parent,str(worker)],stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
+  parent='import subprocess,sys,time; p=subprocess.Popen([sys.executable,sys.argv[1],str(1024**3),sys.executable,"-c","import time;time.sleep(30)"],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,start_new_session=True); print(p.pid,flush=True);sys.stdin.readline();time.sleep(.5)'
+  proc=subprocess.Popen([sys.executable,'-c',parent,str(worker)],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
   pid=int(proc.stdout.readline().strip())
   start=Path('/proc',str(pid),'stat').read_text().rsplit(') ',1)[1].split()[19]
   try:
+   proc.stdin.write('continue\n');proc.stdin.flush();proc.stdin.close()
    self.assertEqual(proc.wait(timeout=5),0)
    self.assertTrue(wait_original_exit(pid,start,3),'worker survived parent exit')
   finally:
    if proc.poll() is None:proc.kill();proc.wait()
-   proc.stdout.close();proc.stderr.close()
+   proc.stdin.close();proc.stdout.close();proc.stderr.close()
    if observe_pid(pid,start)=='alive':
     try:os.kill(pid,signal.SIGKILL)
     except ProcessLookupError:pass
