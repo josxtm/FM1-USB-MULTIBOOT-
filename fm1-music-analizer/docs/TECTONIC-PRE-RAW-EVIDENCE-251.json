@@ -1,0 +1,112 @@
+{
+  "confidence": null,
+  "controllers_sha256": {
+    "arms249.py": "ba4f59a1b0dd86d4fe2981728c79b63bbfd9d118e8ca1feead95629c72f01efa",
+    "eval251.py": "b27bf1d1fb971e21d2c0314747360b12cf695866289361e69e98f31a89d77ba2",
+    "infer249.py": "c9795704c0945b87c30b4bf567634b551a60fb1cfef84a4e8c3a0328a310bae9",
+    "inferT.py": "edca6677b384143b85d8ee82031edc59b8480f4a5d9440f475279a4f70d88f5e",
+    "propose250.py": "24f6542c6b867c749021a522ef2d448672e51dce369d5b1525a4cdd50fca8adf"
+  },
+  "id": "FM1-15D-CAUSAL-249-251",
+  "manifest_sha256": "69cb6df42066393c9cc07ac3eef47bcc880a5d7cebf0f3e76e8b876d04c84ff6",
+  "plan_sha256": {
+    "PLAN-249.txt": "359026969bc61d98755b9e997f0638e1793caadabc4a2dd5b5437dc90d68ff4c",
+    "PLAN-250.txt": "5fe2b48a2e248e78ee47b1c07f099acedabc4a998563d8944f36d18eeea133a7"
+  },
+  "proponent_rss_highwater_mib": 83.95703125,
+  "selection": "BLOCKED_FOR_SELECTION",
+  "tectonic": {
+    "bp_correct_grouped_missed": 21,
+    "change_fp": 0,
+    "classification": {
+      "early_onset_peaks": 3,
+      "early_raw_end_median_ms": -202.63965787632054,
+      "missing_above_onset_threshold": 0,
+      "missing_coincident_octave_not_causal": 8,
+      "missing_frame_support": 2,
+      "missing_same_pitch_onset_50_125ms": 0,
+      "raw_early_only": 3,
+      "raw_late_or_mixed": 0,
+      "raw_missing": 10,
+      "raw_present_complete": 8,
+      "target_abstention_gates": {
+        "existing_subharmonic_conflict": 6,
+        "proposal_collision": 0,
+        "subharmonic_pcm": 4
+      }
+    },
+    "complete": {
+      "bp": [
+        104,
+        59,
+        70
+      ],
+      "combined": [
+        144,
+        16,
+        30
+      ],
+      "grouped": [
+        144,
+        16,
+        30
+      ],
+      "raw": [
+        148,
+        59,
+        26
+      ]
+    },
+    "identities_gained": 0,
+    "identities_lost": 0,
+    "maps_sha": "34468c5ce4888c0cc658b384bbd3af8f1b42df38f64b7b8a0583cd7c9711a9ce",
+    "onset": {
+      "bp": [
+        143,
+        20,
+        31
+      ],
+      "combined": [
+        144,
+        16,
+        30
+      ],
+      "grouped": [
+        144,
+        16,
+        30
+      ],
+      "raw": [
+        157,
+        50,
+        17
+      ]
+    },
+    "proposals_all": 0,
+    "proposals_scoped": 0,
+    "reasons": {
+      "existing_same_pitch": 111,
+      "existing_subharmonic_conflict": 10,
+      "geometry": 45,
+      "proposal_collision": 0,
+      "subharmonic_pcm": 7
+    },
+    "rss_highwater_mib": 1617.328125,
+    "t_250": 0.021864530000016202,
+    "t_engine": 79.145754855,
+    "thresholds": {
+      "fr_low_frames": 2,
+      "fr_th": 0.4,
+      "off_th": 0.3,
+      "on_nms": 3,
+      "on_th": 0.25,
+      "v2_th": 0.3
+    },
+    "tuning": [
+      0.35097207599539176,
+      0.7427918364296416,
+      0.0,
+      1.0
+    ]
+  }
+}
