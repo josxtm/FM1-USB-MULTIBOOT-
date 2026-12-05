@@ -87,3 +87,8 @@ Ensayo 262: ≈215 s y 2.254 MiB RSS x86-64 con caché de estados de laboratorio
 ### Auditoría posterior · v0.3.0 experimental publicada
 
 [Informe independiente de v0.3.0](RPI4-V030-INDEPENDENT-QA-16B.md): [artefacto 15945643822](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47551801032/artifacts/15945643822), reconstrucción exacta desde `379de04`, SHA interior `5bd14ef1…497e`, 132 archivos verificados, 119 PASS y 1 omitida sobre la extracción x86-64. No incluye modelos ni wheelhouse y no acredita instalación en Raspberry Pi 4. En CI separado, Dettato ejecutó un sintético en Ubuntu ARM64 y Basic Pitch ONNX parcial pasó sin red en contenedor ARM64.
+
+
+### Prueba posterior al snapshot v0.3.0 · Backend por loopback ARM64
+
+[CI 47551864794](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47551864794) en `4f783dc`, posterior a `379de04`. El backend HTTP autenticado ejecutó Basic Pitch ONNX real sobre un WAV sintético de 2 s dentro del contenedor ARM64 sin red exterior; una emisión, cero cuarentenas y verificación JSON/CSV/MIDI. `RLIMIT_AS` de 2,5 GiB limita espacio virtual, no demuestra RSS agregado ni cgroup en Pi 4. Sigue la dependencia declarada de TensorFlow ausente; no se probó TLS por LAN ni Android físico. Artefacto diagnóstico `15946590375`. Head posterior `0ab0171` con [CI ligera 47552100150](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47552100150) verde: documentación, no nuevo motor ni paquete v0.3.0 distinto.
