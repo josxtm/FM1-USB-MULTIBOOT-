@@ -1994,3 +1994,8 @@ Cotejo independiente sin tocar el maestro ni la rama de Codex. FMP2/FVS1: 448.00
 ### Cortes 189–192: nuevo productor y cadena SunVox
 
 [Admisión de Immelmann](IMMELMANN-SUNVOX-189-192.md). Un par de comandos iguales resulta observable mediante una edición que conserva las otras instancias. La prueba de altura en ruta directa no lo admite aún como reataque tonal; un contraste supera escala. No se ejecutó inferencia, no normalizar y no seleccionar.
+
+
+### Cortes 193–196: caso corto admitido en SunVox
+
+[Control de una nota de 120 ms](IMMELMANN-SHORT-193-196.md): omisión causal y pitch corroborado en direct/mix, pero Basic Pitch no alcanza umbrales de onset/frame; no interviene mínimo de duración. Aviso de silencio documentado por separado. Sin selección automática ni generalización.
