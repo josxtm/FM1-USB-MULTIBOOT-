@@ -511,3 +511,7 @@ QA reproducible: partir del mismo patrón y comparar submezclas nativas sin camb
 ## JERSEY-GEOMETRY-ADMISSION-171 y BUS-ADDITIVITY-172 | Guardas de QA
 
 [169–172](JERSEY-PATTERN-BUS-169-172.md). **PASS**, solo admisión del banco declarado. Verificar soporte y geometría (ranura, inicio nativo, período, extensión, tipos de nota), y corroborar alturas de todos los comandos evaluables antes de admitir PCM repetible. Incompatibilidad: bloquear puntuación sin cambiar referencias. Geometría original no equivale a mismo audio en otra versión. Si se usa diferencia de stems, congelar origen y presupuesto por muestra, exigir `max(abs(M-S-K)) ≤ 0,00001 FS` en la misma cadena y soporte; el bus original actualizado falla (+0,1210915 FS, 114 frames). Los bypass 1-a-1 aíslan una interacción, no autorizan sustituir el efecto ni tratar canales como fuentes independientes. Ningún corrector de eventos aprobado.
+
+## DETTATO-TWO-SIDED-CARRIER y LEAK-VETO | FAIL generalización
+
+[173–175](DETTATO-TWO-SIDED-CARRIER-173-175.md). Guardas acústicas y de grafo local: solo RAW descartado por puntuación, comparar dos tramos contra portadoras simultáneas, medir soporte en ambos flancos, no mover stock, rechazar conflictos del mismo pitch. El mejor resultado en bajo aislado es un test de desarrollo, no contrato de corrección: portadoras dominantes pueden alternar mientras ambas fuentes siguen, y un eco puede pasar sin ningún nuevo comando. El veto de fase rechaza continuidad débil pero tampoco certifica identidad. No habilitar ni usar datos de referencia en propuestas.
