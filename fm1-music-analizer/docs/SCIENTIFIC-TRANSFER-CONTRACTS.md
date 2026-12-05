@@ -625,3 +625,7 @@ Entrada: PCM observado, pitch y final del baseline. Regla congelada: estimar per
 ### 237–238 · Guardar la discrepancia de evidencia entre realizaciones
 
 [Informe Jersey](DETTATO-DUAL-BOUNDARY-JERSEY-237-238.md). **FAIL de generalización en el contraste positivo archivado, sin modificación del 232.** Identidad SHA del WAV/PCM por brazo, preprocesamiento y lote ONNX exactos, misma altura y distinta causa según la realización. Cuando BP no abre candidato de ataque en el mismo PCM, un candidato visto con bombo añadido no aporta evidencia utilizable para restaurar RAW en la pista seca. Reportar ausencia dentro del criterio, no atribuirla a pérdida posterior ni a ausencia acústica. Salida única transferible: vector agregado de regresión; ningún corrector pasa a modo operativo.
+
+### 239–243 · Contrato de validación selectiva y negativos
+
+[Control QA](PHASE15C-CONSENSUS-QA-239-242.md) y [vectores](DUAL-BOUNDARY-STRUCTURAL-VECTORS-239.json). El cargador debe verificar el enlace de token a evento antes de la geometría 232. No usar testigo de otro WAV ni reporte alternativo de microlote sin verificar la procedencia. Abstenerse con propuesta duplicada, solape/conflicto, veto, falta de reciprocidad y mal soporte; distinguir rechazo efectivo de caso sin exposición. El 243 no añade una reserva, porque ningún input contiene la causa exigida. Mantener `confidence:null/BLOCKED_FOR_SELECTION`. Rollback: conservar todas las salidas stock.
