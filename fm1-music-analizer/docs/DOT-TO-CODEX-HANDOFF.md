@@ -1064,3 +1064,7 @@ Rollbacks: retirar copias derivadas o no habilitar el candidato; no se aplican c
 ### Corte 282 · Entrada nueva de VCV Rack
 
 [Interphase, Multivibrator](INTERPHASE-RACK-ADMISSION-282.md): licencia y ZIP verificados, 709 comandos serializados en cinco pistas, 43 módulos/92 cables. Rack Free 2.6.6 y TwinSlide exacto cargados en Linux; faltan ocho paquetes del grafo y no hay PCM sincronizado ni reserva admitida. MonoSlide tiene pitch y gate conectados, pero no slide. El siguiente paso es comparar repetibilidad del grafo completo y verificar comandos con instrumentos pasivos, no entrenar desde comandos no oídos.
+
+### Corte 283 · Cribado paralelo de pares NeuralAcid
+
+[NeuralAcid](NEURALACID-PAIRED-ENTRY-283.md), tres WAV fijados, piano rolls y JSONL originales: seis celdas ocupadas sin ventana dentro del audio en la rejilla nominal de 120 BPM; no se puede asumir alineación ni Note Off. Un solo sintetizador y generador sintético, no reserva de productores. Sin inferencia, ajuste de reloj retrospectivo ni entrenamiento. Interphase continúa como fuente independiente en preparación.
