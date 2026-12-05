@@ -65,7 +65,8 @@
       "installation": "F",
       "physical": "F",
       "note": "Wheel puro publicado; dependencias/modelos y memoria ARM64 pendientes.",
-      "native_arm64_ci": "PASS limitado: inferencia sintética y exportación en runner genérico 47551477760, pip check PASS tras ajustar sympy y decorator; no Pi física ni instalación offline."
+      "native_arm64_ci": "PASS limitado: inferencia sintética y exportación en runner genérico 47551477760, pip check PASS tras ajustar sympy y decorator; no Pi física ni instalación offline.",
+      "offline_arm64": "PASS limitado: instalación en venv y prueba secuencial sin red, workflow 47556576001; límite cgroup alcanzado, no Pi física."
     },
     "YourMT3+": {
       "availability": "F",

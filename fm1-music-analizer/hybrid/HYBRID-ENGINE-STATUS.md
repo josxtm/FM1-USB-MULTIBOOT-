@@ -215,3 +215,5 @@ Ensayo posterior al snapshot: backend Basic Pitch ONNX real en ARM64 genérico s
 ### Fase 16C — 2026-12-05 UTC
 
 Dot sincronizado hasta `8de389e`, corte 268; sin correctores activados. Instalador ONNX informa explícitamente estado parcial y protege el inventario completo de ruedas en `ca636cf`; TensorFlow ausente sigue siendo `pip check` FAIL. Prueba ARM64 de Dettato sin red y alternancia de motores en curso; no se ha validado hardware Pi, Android o precisión musical.
+
+Ensayo ARM64 genérico `47556576001` PASS: Dettato instalado offline con pip check limpio y secuencia Basic Pitch → Dettato → Basic Pitch sin red en contenedor; Basic Pitch conserva pip check FAIL por TensorFlow ausente. El cgroup alcanzó exactamente 2,5 GiB y registró eventos de presión, sin OOM ni swap: no asumir margen para Pi real. Medición por separado del segundo ensayo con scripts y pruebas físicas siguen pendientes.

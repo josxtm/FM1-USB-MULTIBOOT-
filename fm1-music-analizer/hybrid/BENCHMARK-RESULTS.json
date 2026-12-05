@@ -1068,7 +1068,32 @@
     "wheelhouse_verifier": "2 PASS en controles sintéticos",
     "lightweight": "121 PASS, 1 SKIPPED",
     "onnx": "pip check FAIL conocido por TensorFlow; salida 2 como perfil parcial",
-    "dettato_offline": "PENDING",
+    "dettato_offline": {
+      "workflow": 47556576001,
+      "status": "PASS acotado en contenedor ARM64 genérico",
+      "pip_check": "PASS",
+      "dettato_direct_rss_kib": 1754368,
+      "dettato_direct_wall_seconds": 39.8,
+      "backend_sequence": [
+        "basic-pitch",
+        "dettato",
+        "basic-pitch"
+      ],
+      "elapsed_seconds": [
+        13.287,
+        40.896,
+        2.072
+      ],
+      "each_events": 1,
+      "each_quarantines": 0,
+      "memory_max_bytes": 2684354560,
+      "memory_peak_bytes": 2684354560,
+      "memory_events_max_final": 1290,
+      "oom": 0,
+      "oom_kill": 0,
+      "swap": 0,
+      "caveat": "pico de contenedor acumulado, incluye instalación/caché; no es RAM física Pi"
+    },
     "physical_rpi": "BLOCKED",
     "automatic_selection": "BLOCKED_FOR_SELECTION"
   }
