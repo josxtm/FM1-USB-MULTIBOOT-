@@ -1,0 +1,46 @@
+name: FM1 RPi4 v0.4.0-RC2 experimental
+on:
+  workflow_dispatch:
+  push:
+    branches: [feat/fm1-music-analizer-hybrid-engine]
+    paths: ['.github/workflows/fm1-rpi4-v040rc2-rev2-rev2.yml']
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 74fa669b53763dcfc3cade27963d951476cf9c9e
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Instalar dependencias de QA
+        run: python -m pip install mir_eval==0.8.2 jsonschema==4.23.0 pretty_midi==0.2.11.post0 soundfile==0.13.1
+      - name: Ejecutar QA ligera
+        shell: bash
+        env:
+          FM1_REQUIRE_QA_DEPS: '1'
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/rpi4-v040rc2-rev2"
+          python -m unittest discover -s fm1-music-analizer/hybrid/tests -v 2>&1 | tee "$RUNNER_TEMP/rpi4-v040rc2-rev2/TEST-RESULTS.txt"
+      - name: Construir y verificar paquete
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/rpi4-v040rc2-rev2"
+          python "$GITHUB_WORKSPACE/fm1-music-analizer/hybrid/package_rpi4.py" FM1-MUSIC-ANALIZER-RPI4-ARM64-v0.4.0-RC2.zip
+          printf '%s  %s\n' 'eb485c4cacf6fa92b2a3b85d7c2ea15ed16af013732b037bc4ff532318baf259' 'FM1-MUSIC-ANALIZER-RPI4-ARM64-v0.4.0-RC2.zip' | sha256sum --check
+          unzip -t FM1-MUSIC-ANALIZER-RPI4-ARM64-v0.4.0-RC2.zip
+          unzip -p FM1-MUSIC-ANALIZER-RPI4-ARM64-v0.4.0-RC2.zip CANDIDATE-MANIFEST.json > CANDIDATE-MANIFEST.json
+          sha256sum FM1-MUSIC-ANALIZER-RPI4-ARM64-v0.4.0-RC2.zip CANDIDATE-MANIFEST.json > SHA256SUMS
+          printf 'Prototipo experimental; ARM64 genérico probado, instalación y ejecución física Pi pendientes.\nCommit: %s\nSin maestro, audio privado, credenciales ni modelos.\nWheelhouse ARM64 no incluido; TensorFlow declarado ausente en la instalación ONNX parcial. Sin validación Pi física ni auditoría de seguridad independiente.\n' '74fa669b53763dcfc3cade27963d951476cf9c9e' > VERSION.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FM1-MUSIC-ANALIZER-RPI4-ARM64-v0.4.0-RC2-74fa669
+          path: ${{ runner.temp }}/rpi4-v040rc2-rev2/
+          if-no-files-found: error
+          retention-days: 30
