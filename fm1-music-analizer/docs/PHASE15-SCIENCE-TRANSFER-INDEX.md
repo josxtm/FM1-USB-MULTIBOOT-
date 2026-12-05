@@ -17,11 +17,16 @@ Auditoría 024 · 05/12/2026. Continúa [Fase 14, cortes 112–212](PHASE14-SCIE
 | [221–222](STEREO-LAG-INDEPENDENCE-221-222.md) | B · PASS lineal / FAIL para atribución | Cómodo en dos fuentes lineales; confunde 4/12 negativos estéreo de una sola voz y admite un PCM causalmente ambiguo. |
 | [223](TECTONIC-HISTORICAL-RECLIP-223.md) | E · Transferible técnico | Recorte Tectonic histórico reproducido con WAV/PCM exactos; rechaza el render nativo distinto. Sin nuevo render certificado. |
 
+| [224](MOMO-PCM-REPRODUCTION-224.md) | E · Transferible técnico | 10/10 PCM Momo64 exactos desde recursos oficiales; manifiesto por realización, verificador 10/10. |
+| [225](ARM64-WHEEL-ABI-PREFLIGHT-225.md) | A · Preselección técnica | AArch64 CP312 muestra mejor disponibilidad de wheel; instalación offline completa y Pi 5 física no probadas. |
+| [226](MOMO-ALTERNATE-DURATION-226.md) | B · Experimental, FAIL | Dettato reproduce 27/2/1 en ambas mezclas cortas. YourMT3+ no recupera ninguna identidad adicional. |
+
 ## Banco común: admisión por realización, no por nombre
 
 - **Comparación nueva ejecutada:** `short_reattacks` del [manifiesto 213–215](FOUR-GATED-ATTACKS-EVIDENCE-213-215.json). Exactos WAV, PCM y referencias analíticas. Control de una voz, 3 s, no una reserva. [218](MIXED-REATTACK-FROZEN-218.json): misma fuente PCM para cuatro motores en seis escenas sintéticas con voz competidora y bombo, 12 s. [219](SCNET-BASE-LOCAL-BASS-219.md) reutiliza ese WAV como desarrollo acústico, no otra reserva.
 - **Candidatos ya fijados:** [manifiestos 208](realizations/INDEX-EXTERNAL-REALIZATIONS-208.json) de Neon Skyline, Jersey XPM, Tectonic, Nifty B0 e Immelmann A. Referencias de comandos y soportes parciales/no exhaustivos según cada manifiesto; para comparar motores, comprobar exactamente el PCM de origen y declarar por separado el preprocesamiento de cada motor. Jersey P 179–181 tiene además la [reproducción 214](JERSEY-REPRODUCTION-KIT-214.md); los brazos O/H son QA contrafactual, no entradas de producción.
-- **Por incorporar con congelación común:** Momo64, Paolo, Farhad, Monodream y Acid Techno WIP. Los resultados históricos no sustituyen un manifiesto de realización/versión y referencias exactas. No mezclar versiones de renders, no contar una repetición como banco independiente.
+- **Momo64 admitido:** [224](MOMO-PCM-REPRODUCTION-224.md), diez PCM históricos y referencias canónicas de despacho. [226](MOMO-ALTERNATE-DURATION-226.md) añade comparación parcial; no es una reserva nueva.
+- **Por incorporar con congelación común:** Paolo, Farhad, Monodream y Acid Techno WIP. Los resultados históricos no sustituyen un manifiesto de realización/versión y referencias exactas. No mezclar versiones de renders, no contar una repetición como banco independiente.
 - **Próxima puerta:** adquirir positivos observables de reataque de una cadena productora diferente con controles difíciles; cotejar las mismas referencias en Dettato, Basic Pitch, YourMT3+ y v2.77 antes de proponer una acción. El [223](TECTONIC-HISTORICAL-RECLIP-223.md) valida exactamente el recorte local cuando se dispone del render resuelto histórico. Priorizar transcripciones con separación constatada, preservar todas las identidades y abstenerse en eventos indistinguibles. Métodos, licencias, CPU/RAM, compatibilidad offline y ARM64 se evalúan por checkpoint/entorno, no por la marca del motor.
 
 La adaptación a PRACTICE se hará mediante contrato, no se modifica ese módulo. Ningún patrón no comprobado se atribuye a un artista comercial.
