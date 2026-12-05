@@ -558,3 +558,7 @@ QA reproducible: partir del mismo patrón y comparar submezclas nativas sin camb
 ### Cortes 203–205 · Contratos de límite
 
 [Informe, parámetros y vectores](RAW-END-DIFFERENTIAL-RELEASE-203-205.md). Un revisor `diagnostic_only_not_approved` puede verificar geometría y solape sin aplicar. Para un aplicador futuro no basta el hash de WAV/traza: exigir revisión, prev íntegros por operación y restricciones de campos por subtipo. Mantener el rechazo de solapes y conservar adyacencias de intervalo semiabierto; MIDI tiene controles separados. Firma diferencial de release FAIL con modulaciones internas indistinguibles; no sustituir final sin evidencia independiente. Scope int16 sin reloj verificado = abstenerse, aunque entregue el número de muestras solicitado.
+
+### Auditoría 022 · 206–209
+
+[Contratos y controles](PHASE14-MULTIEVIDENCE-206-209.md). Para 206 fijar PCM, proveedor, lote e hilos por separado y reportar matrices ONNX crudas e inferidas; sin filtro universal. Para 207 exigir testigo estructurado verificable si se desea ascender de propuesta diagnóstica a previsualización, incluso con prev/revisión correctos. Para 208 fijar externamente el SHA del manifiesto, comprobar bytes antes de extraer `data` y registrar fuente, revisión y formato; no autocertificar un rerender como exacto. Para 209 la recurrencia no separa una fuente tonal sincronizada, FAIL. `confidence:null/BLOCKED_FOR_SELECTION`.
