@@ -11,11 +11,15 @@ finally:s.close()
 PY
 (cd /wheels-bp && sha256sum --strict -c SHA256SUMS)
 (cd /wheels-det && sha256sum --strict -c SHA256SUMS)
-python -m venv /tmp/bp
-python -m venv /tmp/det
 BP=/tmp/bp/bin/python
 DET=/tmp/det/bin/python
-"$BP" -m pip install --no-index --no-deps --find-links=/wheels-bp -r /source/fm1-music-analizer/hybrid/requirements-onnx-lock.txt -r /source/fm1-music-analizer/hybrid/requirements-qa-lock.txt 'basic-pitch==0.4.0' 'setuptools==80.10.2'
+if sh /source/fm1-music-analizer/hybrid/rpi4/install-onnx-offline.sh /wheels-bp /tmp/bp --accept-partial-onnx; then
+ echo 'Instalación ONNX completa sin incompatibilidades.'
+else
+ status=$?
+ [ "$status" -eq 2 ] || exit "$status"
+ echo 'Instalación ONNX: estado parcial conocido, no PASS oficial.'
+fi
 if "$BP" -m pip check > /results/bp-pip-check.txt 2>&1; then
  cat /results/bp-pip-check.txt
 else
@@ -23,8 +27,7 @@ else
  [ "$(wc -l < /results/bp-pip-check.txt)" -eq 1 ] && grep -Fx 'basic-pitch 0.4.0 requires tensorflow, which is not installed.' /results/bp-pip-check.txt || exit 1
  echo 'pip check FAIL conocido: ruta ONNX parcial.'
 fi
-"$DET" -m pip install --no-index --no-deps --find-links=/wheels-det -r /source/fm1-music-analizer/hybrid/requirements-dettato-lock.txt -r /source/fm1-music-analizer/hybrid/requirements-qa-lock.txt 'torch==2.7.1'
-"$DET" -m pip install --no-index --no-deps --find-links=/wheels-det 'sympy==1.14.0' 'decorator==5.3.2'
+sh /source/fm1-music-analizer/hybrid/rpi4/install-dettato-offline.sh /wheels-det /tmp/det
 "$DET" -m pip check | tee /results/dettato-pip-check.txt
 "$DET" -c 'import torch,dettato,numpy,soundfile,soxr;print(torch.__version__)' > /results/dettato-import.txt
 sha256sum /models/manifest.json > /results/model-manifest-sha.txt
