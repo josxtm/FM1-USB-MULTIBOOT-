@@ -91,3 +91,5 @@ Sin nueva reserva positiva validada, sin cambio de 232, sin selector ni ARM64 f�
 - 252: nuevos negativos de acuerdo entre modelos, sin exposición final de 232. 254: rampa breve puede aumentar falsos percusivos de bajo; no usar como veto ni preprocesado universal.
 
 - **249/255 · Reproducir diagnóstico, no incorporar:** [ablación MilkyGoose](MILKYGOOSE-POLYPHONIC-PRE-RAW-249-255.md) (`afe26c4`). B 8/9 ataques RAW, B+P 3/9, B+M y mezcla 0/9, B_RMS 8/9. Antes de RAW desaparecen los picos de ataque, aunque el carril HCQT fundamental conserva energía. 250 solo recuperó una completa en un brazo contrafactual, no en las mezclas originales. No transponer, no activar ni seleccionar. Próximo: nuevo productor con oportunidades 232, patrón nuevo de evidencia pre-RAW y prueba preservando propietario de máscara.
+
+- **256 · Reproducir diagnóstico, no incorporar:** [un solo dueño de máscara](BP-MASK-ONE-OWNER-256.md) (`3cee42a`). Paridad stock 173/173. En las seis omisiones: cuatro candidatos empatados, cuatro siguen cortos y dos solapan al dueño. Cero altas admisibles. Una división del dueño requeriría su propio contrato atómico y evidencia independiente de cierre y ataque.
