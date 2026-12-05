@@ -1,0 +1,84 @@
+{
+  "bend_seal_sha": "7144ca3105728af8a65445ce6615d6243d2f81ccdec5e831ebf2a751fd919111",
+  "confidence": null,
+  "controller_sha": "a8cbf1b4f208c4c536b5ce176711d7d9920b043b870219544629a842d5a33604",
+  "exact_note_parity": true,
+  "gate": {
+    "bend": false,
+    "clip": false
+  },
+  "id": "NULLSAMPLE-BP-BEND-SIDECAR-289",
+  "original_seal_sha": "82985c2fb52c007aa202c48aa67cb674f30f5f45c5935f35c5665717551303b3",
+  "point_count": 60,
+  "protocol_sha": "8ce5888b3f11ab87cbc2233c4fe57cf27fd6e0c6026e54bab645064e9ded1c61",
+  "results": {
+    "isolated": {
+      "base": {
+        "different_clock_supported": 0,
+        "gained": 0,
+        "lost": 0,
+        "negative_plus5_supported": 0,
+        "same_clock_supported": 26,
+        "trajectory_supported": 26
+      },
+      "bend": {
+        "different_clock_supported": 11,
+        "gained": 11,
+        "lost": 8,
+        "negative_plus5_supported": 0,
+        "same_clock_supported": 18,
+        "trajectory_supported": 29
+      },
+      "clip": {
+        "different_clock_supported": 11,
+        "gained": 11,
+        "lost": 8,
+        "negative_plus5_supported": 0,
+        "same_clock_supported": 18,
+        "trajectory_supported": 29
+      }
+    },
+    "mix": {
+      "base": {
+        "different_clock_supported": 2,
+        "gained": 0,
+        "lost": 0,
+        "negative_plus5_supported": 0,
+        "same_clock_supported": 13,
+        "trajectory_supported": 15
+      },
+      "bend": {
+        "different_clock_supported": 4,
+        "gained": 2,
+        "lost": 2,
+        "negative_plus5_supported": 0,
+        "same_clock_supported": 11,
+        "trajectory_supported": 15
+      },
+      "clip": {
+        "different_clock_supported": 4,
+        "gained": 2,
+        "lost": 2,
+        "negative_plus5_supported": 0,
+        "same_clock_supported": 11,
+        "trajectory_supported": 15
+      }
+    }
+  },
+  "sealed": {
+    "isolated": {
+      "activation_sha": "e5c992984cfb2422d98fb97c4cfb9e62ad9ad19d5921d9768b11380bc1cdb4ec",
+      "count": 111,
+      "row_sha": "c94488c0c544615b94362a02e2c8731e7deab3abfb797cb0c2769149555b380c",
+      "valid": 111
+    },
+    "mix": {
+      "activation_sha": "0c3b4fa71f8650d4d617ac6b1ffde153ec442f7bbc9b78aed85660e70d31f1e1",
+      "count": 510,
+      "row_sha": "24034edc3ec3b901d18664054797cb5e2b8797a3c9f2b8ef3e9c167382de4842",
+      "valid": 510
+    }
+  },
+  "selection": "BLOCKED_FOR_SELECTION",
+  "status": "FAIL"
+}
