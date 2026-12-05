@@ -1095,6 +1095,16 @@
       "caveat": "pico de contenedor acumulado, incluye instalación/caché; no es RAM física Pi"
     },
     "physical_rpi": "BLOCKED",
-    "automatic_selection": "BLOCKED_FOR_SELECTION"
+    "automatic_selection": "BLOCKED_FOR_SELECTION",
+    "candidate": {
+      "workflow": 47557035809,
+      "artifact_id": 15948655559,
+      "source_commit": "49a0999b60e0a62cc9d5e53e821b9319bc398840",
+      "sha256_inner": "715ead07bad31670332c0c1284b30db7b3c737a912be38bceaac61a55dd13c4f",
+      "sha256_container": "666454116c97252c5968fac8e156ad8fad0a9ef0fdb4d2242e99467d5008c1c7",
+      "extract_tests": "122 PASS, 1 SKIPPED; dependencias preexistentes x86-64",
+      "wheelhouse_included": false,
+      "models_included": false
+    }
   }
 }
