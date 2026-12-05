@@ -23,3 +23,7 @@ Separar: **A.** validez científica por banco; **B.** viabilidad observada en es
 5. **Salida para PRACTICE:** futura exportación local autocontenida con secuencias/tonos/roles verificados, procedencia y abstenciones; no dependencia de conexión a la Raspberry después de exportar. No atribuir presets ni capacidades de firmware sin evidencia, ni tocar PRACTICE.
 
 Rollback: mantener los perfiles stock, no sustituir la ruta de evaluación ni la PR. No hay prueba física, medidas térmicas, cobertura WAN real ni certificación de runtime ARM64 a la fecha.
+
+## Fase 15C · Política de ejecución y microlotes
+
+Objetivo: **Raspberry Pi OS Lite de 64 bits, 4 GB ARM64**, tablet Android en red local, trabajo pesado secuencial. Presupuesto inicial **2,5 GiB de procesamiento**, aparte de medir sistema, servidor y page cache; no es una medición física ni una promesa de cabida. En [241](PHASE15C-CONSENSUS-QA-239-242.md) el lote 1 fue exacto en dos montajes de nueve ventanas; lote 2 modificó activaciones (ataque máximo 1,1920929e-7) sin alterar cruces, propietarios ni eventos. No contradice el caso adverso Neon 233. Conservar lote completo y hash de entrada/modelo para testigos, además de geometría, posición, orden, hilos, runtime y proveedor. Para otro perfil exigir paridad de eventos **y** evaluar por separado activaciones y procedencia antes de usarlo en propuestas. No seleccionar retrospectivamente por F1 ni sumar RAM de ejecuciones x86 como predicción Pi 4. Medir almacenamiento temporal y caducidad de cachés en la primera instalación física sin conectividad externa.
