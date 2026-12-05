@@ -875,3 +875,7 @@ Con H0 solo, Basic Pitch acierta 116 completas; añadiendo H1 o H2, cero, inclus
 ## 121 · Corte 210–211: verificación del testigo y límite del barrido de bombo
 
 [Informe y manifiesto](CHIRP-AND-CODEX-QA-210-211.md). `421f4c2` CI `47513450950`: 11/11 subvectores de flujo sintético; abstención por defecto. Un testigo para producción tendría que ligar revisión, IDs y valores prev/nuevo: el callback actual solo recibe evidencia y en QA la misma referencia admite dos finales incompatibles (sin aplicación). Candidata técnica local 103 entradas, reproducible desde el ZIP extraído y rechaza cambio sin manifiesto; no es v2.78 integrada. El modelo por barrido 210 reduce marginalmente error de coeficiente de Jersey, pero falla 65 negativos sintéticos; no usar para recuperar, retirar o atribuir eventos.
+
+## 122 · Contrato ONNX canónico y seguimiento de parciales
+
+[Aclaración 206](BP-ONNX-SILENCE-THREADS-206.md): el bloque literal de 2.199 bytes y la copia histórica de 2.200 bytes difieren solo en un LF, AST idéntico. [212](CROSS-PARTIAL-DOPPLER-212.md): correlación entre trayectorias h1/h2 y h3/h4 no identifica una fuente; falló en señales con movimiento compartido y no hizo propuestas en 8 candidatos Nifty. No activar ni convertir en confianza. Sin cambios en Codex o maestro.
