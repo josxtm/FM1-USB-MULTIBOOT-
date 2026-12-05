@@ -1,0 +1,24 @@
+# Fase 16D · Precisión musical y aprendizaje sobre candidatos reales
+
+**Auditoría 032 · 5 de diciembre de 2026.** Rama documental, no correctores en producción. `confidence:null` / `BLOCKED_FOR_SELECTION`. Objetivo de ≥95 % de precisión y sensibilidad para ataque y nota completa en dominio validado, todavía no demostrado.
+
+## Consolidación y decisiones
+
+| Cortes | Informe y decisión |
+|---|---|
+| 264, 266 | [PitchMix por carriles vecinos](PITCHMIX-LOCALITY-266.md): diagnóstico causal acotado. Las intervenciones con donantes devuelven picos, no prueban notas recuperadas. Sin cambios en pesos ni arquitectura. |
+| 267 | [Ajuste de octava](OCTAVE-COMPETING-FIT-267.md): rechazado. No reajustar ni corregir octavas globalmente. |
+| 268, 271 | [Dos proyectos secos](DRY-GATE-RESERVE-PREFLIGHT-268.md) reproducibles y [dos relojes](DUAL-CLOCK-STOCK-271.md). Dos productores con el mismo TripleOscillator; 26 referencias causales. Comando, soporte y release se conservan separados. |
+| 269, 270 | [Primer aprendiz](FM1-CANDIDATE-LEARNER-DATA-CONTRACT.md): F1 38,30 % sintético de reserva, cero recuperaciones entre 27 candidatos Tectonic con nueve oportunidades completas retrospectivas. Rechazado como selector. No retocar Tectonic. |
+| 272, 273 | [pYIN seco](PYIN-SUB-VOICE-272.md): 19/1/1 de ataque y 16/4/4 de nota completa de soporte, 3/17/17 por comando. [Transferencia IDMT](PYIN-IDMT-TRANSFER-273.md): 14 completas exclusivas, 39 identidades correctas de Basic Pitch perdidas; no reemplazar ni unir. Solo investigar testigo de una propiedad por separado. |
+| 274 | [FM dinámico](FM-DYNAMIC-SURROGATE-274.md): MSFA 0,020700 estacionario, 0,002439 dinámico, 0,005186 comparador temporal. Rechazado por dos regresiones individuales y un negativo con eco admitido. FMP2/FVS1 sin cambios. |
+| 275, 276, 277 | [Fin y eco](PROFILED-RELEASE-CENSOR-275.md), [dependencia causal del detector](PROPOSAL-CAUSAL-READBACK-276.md) y [QA de identidad](MATCH-IDENTITY-ROBUSTNESS-277.md). No convertir datos contrafactuales, apoyos periódicos o desempates en etiquetas fuertes. |
+
+Conservar cerrados DUAL-BOUNDARY-232, BRACKET-250, LOCALIZED-HARMONIC-FLUX-261 y validador 265. Para el aprendizaje, pasar del candidato artificial al [contrato de emisiones stock](FM1-EMITTED-CANDIDATE-DATA-CONTRACT.md). No entrenar si faltan grupos disjuntos o etiquetas cualificadas. La siguiente mejora deberá ganar identidades y conservar el baseline tras reserva independiente.
+
+## Operativa y hardware
+
+- [Cohorte PRACTICE](FM1-PRACTICE-COHORT-16C.md) provisional y ligada a versiones documentadas; `FM1-PRACTICE-TRANSFER/0` conserva intervención manual y promesas de importación por defecto ausentes. No editar PRACTICE.
+- [TD-3-MO](TD3MO-ANALOG-REFERENCE-FUTURE.md): `DEFERRED_USER_HARDWARE`, planificación únicamente. No se piden pruebas ni grabaciones.
+- Verificado [head Codex 2a13019](https://github.com/josxtm/FM1-USB-MULTIBOOT-/commit/2a13019e23b901a90edc29258a02e945811441bd), [CI 47557336277](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47557336277) correcto, [PR #119](https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/119) abierta y en borrador, sin fusión. [RC1](RPI4-V040RC1-INDEPENDENT-QA-16C.md) reconstruida previamente, carrera ESRCH no resuelta en el head verificado. RC2 pendiente de publicación y de auditoría independiente; no duplicar Codex.
+- Investigación x86-64 y ARM64 genérico. El [doble offline genérico](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47556870247) no acredita la Pi 4 física, ni ARM64 genérico es Android físico. Seguir sin depender del hardware del usuario.
