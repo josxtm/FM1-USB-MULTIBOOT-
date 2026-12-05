@@ -1,0 +1,88 @@
+{
+  "code_sha": "f6be239032ff5ff9b59930e17cc7eb61a0a8df484b9b4fc46d7699e761f36786",
+  "confidence": null,
+  "evidence": {
+    "distinct_synthetic_pcm": 20,
+    "exact_alias_pairs": 4,
+    "natural": {
+      "18587-12": {
+        "all": 4,
+        "with_witness": 2
+      },
+      "18587-7": {
+        "all": 7,
+        "with_witness": 5
+      },
+      "19046": {
+        "all": 7,
+        "with_witness": 7
+      },
+      "24026": {
+        "all": 1,
+        "with_witness": 0
+      }
+    },
+    "synthetic": {
+      "dry": {
+        "all_emissions": 8,
+        "pitch_witnesses": 4,
+        "realizations": 4,
+        "realizations_with_target": 4,
+        "target_onset_exposures": 4
+      },
+      "echo": {
+        "all_emissions": 17,
+        "pitch_witnesses": 4,
+        "realizations": 4,
+        "realizations_with_target": 4,
+        "target_onset_exposures": 4
+      },
+      "harmonic": {
+        "all_emissions": 10,
+        "pitch_witnesses": 1,
+        "realizations": 4,
+        "realizations_with_target": 2,
+        "target_onset_exposures": 2
+      },
+      "kick": {
+        "all_emissions": 5,
+        "pitch_witnesses": 0,
+        "realizations": 4,
+        "realizations_with_target": 1,
+        "target_onset_exposures": 1
+      },
+      "layer": {
+        "all_emissions": 12,
+        "pitch_witnesses": 4,
+        "realizations": 4,
+        "realizations_with_target": 4,
+        "target_onset_exposures": 4
+      },
+      "replay": {
+        "all_emissions": 17,
+        "pitch_witnesses": 4,
+        "realizations": 4,
+        "realizations_with_target": 4,
+        "target_onset_exposures": 4
+      }
+    }
+  },
+  "id": "PYIN-EMITTED-PITCH-WITNESS-279",
+  "input_natural_manifest_sha": "a064dc54dcb0ec0bec33abe0fc9d76deb763f6a5ecf693f904c0b6a230e75a3e",
+  "input_synthetic_sha": "cbc74eff623e9e7c8776470aa09ef148bb54b7209166c10f34789d28e4924127",
+  "license_controls": "original synthetic signals; redistribute procedure, not audio",
+  "plan_sha": "a999cb5f83f1c98e681a432f500827391e9f04a0037ba7107d31097922c2f1ec",
+  "predictions_sha": "93fa5ffcfe4046c7639b823146c74949bd2b8408327cbb9b0a271636a9b966c5",
+  "rss_kib": 473548,
+  "seconds": 27.978299608000015,
+  "selection": "BLOCKED_FOR_SELECTION",
+  "status": "DIAGNOSTIC",
+  "versions": {
+    "bp": "0.4.0",
+    "librosa": "0.10.2.post1",
+    "numpy": "2.2.6",
+    "onnx_sha": "2c3c1d144bfa61ad236e92e169c13535c880469a12a047d4e73451f2c059a0ec",
+    "onnxruntime": "1.20.1",
+    "scipy": "1.17.0"
+  }
+}
