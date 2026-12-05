@@ -101,3 +101,7 @@
 - Abstain per same-pitch/same-channel overlapping notes after quantization, retaining JSON/CSV and unrelated MIDI; cap playback groups before ambiguous channel reuse.
 
 - Compare Dettato stock output as an exact raw/valid/quarantined partition instead of treating filtered-out raw events as an observer failure.
+
+### 2026-12-05 UTC — expanded Phase 14
+
+- Bind Dettato raw/valid/quarantine comparison to independently checked physical WAV metadata and hash.

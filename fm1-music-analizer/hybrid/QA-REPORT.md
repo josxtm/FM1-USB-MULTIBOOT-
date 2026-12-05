@@ -205,3 +205,7 @@ PASS synthetic: after tick quantization, overlapping intervals of the same pitch
 ### 2026-12-04 UTC — Phase 14 stock/quarantine comparator
 
 PASS synthetic: reconstruct all raw Dettato rows in original track/order, partition against the archived physical frame/rate using the pipeline's unchanged admission rule, and compare valid rows and quarantine rows separately, exactly and without rounding. Dot's 124 raw / 123 valid / 1 quarantined control passes; negative start, beyond-WAV end, zero length and NaN controls pass with exact indices/reasons/raw values, while altered quarantine index fails. No discarded raw result is silently ignored. Rechecked the previously captured real Neon stock: exact 123 valid and zero quarantined PASS. Nonfinite diagnostic JSON values are represented explicitly as strings, not musical values. 88 lightweight tests PASS; this does not authenticate the engine run.
+
+### 2026-12-05 UTC — physical WAV binding for Dettato stock comparison
+
+PASS: comparator now independently reads the original WAV, validates its hash, physical channels, sample rate and frame count, and requires exact agreement with the archive report before partitioning all stock rows into valid and quarantined events. The one-frame forged-report control rejects; negative, beyond-WAV, zero-length and NaN partition controls remain covered. Existing local Neon observer trace remains exact 123/123 with zero quarantines. These checks do not authenticate the engine's inference. Pinned to the actual WAV; the observer also refuses a WAV that changes during inference.

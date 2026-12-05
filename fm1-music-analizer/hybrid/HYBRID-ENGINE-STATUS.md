@@ -133,3 +133,7 @@ PASS synthetic overlapping same-pitch/channel cases and 1,403 earlier boundary s
 ### 2026-12-04 UTC — Phase 14 Dettato stock partition
 
 PASS: comparator reconstructs raw track rows, validates frame/rate and checks admitted events and quarantines exactly, including original indices and reasons; Dot 124/123 synthetic case and negative/zero/nonfinite cases pass, wrong quarantine index fails. Existing 123-event Neon stock replay still passes. 88 lightweight tests PASS. Next: cross-file export integrity, realization binding and proposal conflict handling.
+
+### 2026-12-05 UTC — expanded Phase 14 comparator
+
+PASS: compare against independently validated physical WAV hash/frame count/rate/channels; the one-frame forged-report case rejects. Previous exact Neon trace still passes 123/123. Dot source synchronized through `80ba6f8`; remaining current tasks include cross-file integrity, external realization manifests, atomic proposal review and numerical ONNX diagnostics.
