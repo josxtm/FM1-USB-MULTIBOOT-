@@ -66,3 +66,7 @@ Sin nueva reserva natural ni datos suficientes para entrenar. Fase 16D abierta, 
 ### Cortes 290–291 · SYN-SE1 analógico
 
 [Informe](SYN-SE1-NATIVE-ADMISSION-290-291.md). WaivOps/SE1, una cadena: 1.000 correspondencias únicas WAV/JSON y PCM exacto entre lecturas; 992 PCM16 y 8 PCM24, todos estéreo a 44,1 kHz. El testigo de altura estacionaria no alcanzó el mínimo (5/40 y 8/40; control +5 semitonos 0/40 en ambos). No incorpora detecciones, no acredita ataques o finales y no aumenta los grupos aptos del corpus. QA de geometría reproducible; entrenamiento y selección siguen bloqueados.
+
+### Cortes 292–293 · First Light (LoopCraft)
+
+[Informe y receta](LOOPCRAFT-FIRST-LIGHT-292-293.md). Nueva cadena y composición electrónica autorizada, WAV/PCM, siete insertos y MIDI repetidos de forma exacta, 635 comandos, testigo limitado de altura del bajo 12/12. En 24 comandos de bajo, Basic Pitch emparejó altura/inicio 15 en el inserto y 13 en mezcla; completos de comando 4 y 3. No se atribuyen las otras emisiones ni se mide precisión global. **Reproducir** como banco de comandos. **Bloqueado** para entrenamiento (una cadena), finales acústicos y selección. Siguiente paso: verificar ataques y finales por intervención causal, sin reusar supresiones como entradas de inferencia.
