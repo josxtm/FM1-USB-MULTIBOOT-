@@ -112,3 +112,7 @@ Ensayo 262: ≈215 s y 2.254 MiB RSS x86-64 con caché de estados de laboratorio
 ### Cierre de esta tanda · Reserva IDMT y RC1 publicada
 
 [273](PYIN-IDMT-TRANSFER-273.md): pYIN fijo aporta 14 identidades completas exclusivas en cuatro líneas de bajo eléctrico, pero pierde 39 de BP y baja F1 de nota completa de 24,80 % a 23,93 %. No extender el resultado seco de 272 ni unir detectores. [Auditoría RC1](RPI4-V040RC1-INDEPENDENT-QA-16C.md): ya publicada; reconstrucción exacta de 350.059 bytes/139 entradas más manifiesto. En local 1/3 suites completas pasa sin cambios; dos repeticiones fallan solo por ESRCH en la prueba de salida del trabajador, reproducible en 4/10 aisladas y acotada al observador de prueba. Variante local del observador 10/10 y suite 122+1 omitida, sin modificar artefacto ni Codex. Dual offline ARM64 genérico con preparación online y ruta Basic Pitch ONNX parcial; Pi física pendiente.
+
+### Fase 16D · Laboratorio y verificación física
+
+[Índice 16D](PHASE16D-SCIENCE-TRANSFER-INDEX.md): CPU x86-64 y ARM64 genérico, prueba física pospuesta. No requiere intervención del usuario. [278](EMITTED-CANDIDATE-CENSUS-278.md), x86 secuencial: hasta 284.336 KiB Basic Pitch y 1.774.420 KiB Dettato; no sumar como pico operativo, ni extrapolar a memoria cgroup de Pi 4. [279](PYIN-EMITTED-PITCH-WITNESS-279.md), x86 473.548 KiB; no se despliega. [TD-3-MO](TD3MO-ANALOG-REFERENCE-FUTURE.md) `DEFERRED_USER_HARDWARE`, no dependencia. RC2 pendiente en el head auditado; sin cambios en PR #119.
