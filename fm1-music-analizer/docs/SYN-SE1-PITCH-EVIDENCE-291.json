@@ -1,0 +1,91 @@
+{
+  "archives_join": 1000,
+  "command_attack_offset_labels": false,
+  "controller_sha256": "b19d186f121edd00f3dd12c955d88092bb8a2499ee35f6cb2e1f2cefb24a5d9f",
+  "dependencies": {
+    "numpy": "2.3.5",
+    "python": "3.12.16"
+  },
+  "frame_range": [
+    25911,
+    65400
+  ],
+  "geometry_evidence_sha256": "65955d90926b42c65f3327b2346a3d82beb25d6a548a4ccc48ab0b12607a6e86",
+  "id": "SYN-SE1-PITCH-291",
+  "independent_groups": 1,
+  "panels": {
+    "stride": {
+      "n": 40,
+      "notes": {
+        "C1": 18,
+        "C2": 21,
+        "F1": 1
+      },
+      "qualified": 5,
+      "shifted_accepts": 0,
+      "short": 0,
+      "silent_window": 26
+    },
+    "varied": {
+      "n": 40,
+      "notes": {
+        "A#1": 2,
+        "A#3": 1,
+        "A1": 1,
+        "A2": 2,
+        "B1": 2,
+        "B3": 1,
+        "C#1": 1,
+        "C#2": 2,
+        "C#3": 1,
+        "C2": 4,
+        "C3": 1,
+        "D#1": 1,
+        "D#2": 2,
+        "D2": 2,
+        "D3": 1,
+        "E1": 1,
+        "E2": 2,
+        "F#1": 1,
+        "F#2": 1,
+        "F#3": 1,
+        "F2": 2,
+        "F3": 1,
+        "G#2": 3,
+        "G1": 1,
+        "G2": 2,
+        "G3": 1
+      },
+      "qualified": 8,
+      "shifted_accepts": 0,
+      "short": 0,
+      "silent_window": 16
+    }
+  },
+  "peak_rss_kib": 106912,
+  "protocol_sha256": [
+    "dfff2e2f163ba3f47af6c49dabd1990d7807201c11cc895112a2c287fcb4dc72",
+    "11f5243338b9533d4bb1171d9d535e919c3d8d23dade4311daa0d2fb20727330",
+    "5c803ea8ed566ccb128d39cc3860c8289fca20945096c1092b0f23b7d8bdf65b"
+  ],
+  "runtime_seconds": 1.765,
+  "sample_rate": [
+    44100
+  ],
+  "scope_pass": false,
+  "source": {
+    "metadata.json": {
+      "md5": "7c4edb0c528cf4f1efb36ed67441795d",
+      "sha256": "6cab4ea7a6e0798dc1d6c3cd799d58479de550efd2ba1bc8c86dafeabcaf4e16",
+      "size": 125862
+    },
+    "wav.tar.gz": {
+      "md5": "147109b5ce53186b878e88c4d2adc44b",
+      "sha256": "a6879c92a15817887ca7733bf9738c75a19e047e8f732fa4b1d736700be74f89",
+      "size": 75595614
+    }
+  },
+  "tested_distinct": 78,
+  "tested_property": "stationary acoustic pitch only",
+  "training": "BLOCKED"
+}
