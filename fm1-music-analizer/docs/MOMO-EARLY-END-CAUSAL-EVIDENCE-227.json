@@ -1,0 +1,247 @@
+{
+  "assets": {
+    "A": {
+      "pcm_sha256": "692c88efa2077ba875b223721bdfe5ecb0b8eb0b5ee37f9beddf9cb3f31160df",
+      "wav_sha256": [
+        "833bb52353c77953ae8d88aea529e2600c5c7d4cfde1280821765ea7acb3d0b4",
+        "833bb52353c77953ae8d88aea529e2600c5c7d4cfde1280821765ea7acb3d0b4"
+      ]
+    },
+    "H": {
+      "pcm_sha256": "f4b2cc829eb850974a94b106fe68f696946b23d491c9661b5ef86166bc6f9a21",
+      "wav_sha256": [
+        "e2b923f815158b83a8aa7afb94e2cd22c8da52de26318c630e92ab90d4e0c209",
+        "a50e50f331c31cc9ff4f6b5bf29d32827cff38af1e307287d3a7d2498048941d"
+      ]
+    },
+    "O": {
+      "pcm_sha256": "9d3173ce37906279fce6138f5976e2c867701441c9d99d35c48c7cf4f36ac86a",
+      "wav_sha256": [
+        "a9d79f395d5111c5dd8fa0eace7350715aff403565093ab230d660ac6719fb85",
+        "a9d79f395d5111c5dd8fa0eace7350715aff403565093ab230d660ac6719fb85"
+      ]
+    },
+    "floorA": {
+      "pcm_sha256": "bcacf6accd24ac55ea4e0149e81f9e77c99ff7f95d5370947821b53df3c39c66",
+      "wav_sha256": [
+        "b4f02b28b0104c32b2ebab9b3a6e6ad23a5f8a2ad9ddd8fcf73fd84e65e470d8",
+        "b4f02b28b0104c32b2ebab9b3a6e6ad23a5f8a2ad9ddd8fcf73fd84e65e470d8"
+      ]
+    },
+    "floorK": {
+      "pcm_sha256": "9d199124aeba7cbe43997c28b565a1633b432c00f5bd02fa53fe7049f54317a0",
+      "wav_sha256": [
+        "b1e0e03488144bd116f78e96181af07b6c88f6cad55e75fbe4e815d5b5be00c3",
+        "b1e0e03488144bd116f78e96181af07b6c88f6cad55e75fbe4e815d5b5be00c3"
+      ]
+    }
+  },
+  "command_duration": 0.43478260869565216,
+  "confidence": null,
+  "control_projects_sha256": {
+    "H": "6729fb99ebf54bcf36ddeb1e2b9e659fb22bffec8f3c3cf3a89eee6342e98815",
+    "O": "4d3711635a81909df17971083df99d3a53526ea285ebc21007ce335851304e2b"
+  },
+  "det_relative_ends": {
+    "1-AB": {
+      "GROUPED": [
+        0.21375219718269678
+      ],
+      "RAW": [
+        0.21942222670368539
+      ],
+      "REPAIR": [
+        0.21375217391304346
+      ]
+    },
+    "1-ABK": {
+      "GROUPED": [
+        0.21665220156959863
+      ],
+      "RAW": [
+        0.22240732208542213
+      ],
+      "REPAIR": [
+        0.21665217391304337
+      ]
+    }
+  },
+  "fit": {
+    "B_A_minus_H": [
+      {
+        "r2": null,
+        "rel_s": 0.09,
+        "rms_fs": 0.0,
+        "tonal_amp_fs": 0.0
+      },
+      {
+        "r2": null,
+        "rel_s": 0.18,
+        "rms_fs": 0.0,
+        "tonal_amp_fs": 0.0
+      },
+      {
+        "r2": 0.9712546723402282,
+        "rel_s": 0.27,
+        "rms_fs": 0.032516796753022,
+        "tonal_amp_fs": 0.04476658876847277
+      },
+      {
+        "r2": 0.9778421519523648,
+        "rel_s": 0.34,
+        "rms_fs": 0.03497563226262159,
+        "tonal_amp_fs": 0.04735540118252215
+      },
+      {
+        "r2": 0.9946546321519832,
+        "rel_s": 0.39,
+        "rms_fs": 0.056623561085673055,
+        "tonal_amp_fs": 0.0802259856860967
+      }
+    ],
+    "B_A_minus_O": [
+      {
+        "r2": 0.9885662489661937,
+        "rel_s": 0.09,
+        "rms_fs": 0.1206200285034263,
+        "tonal_amp_fs": 0.17140999716845176
+      },
+      {
+        "r2": 0.9963716581920138,
+        "rel_s": 0.18,
+        "rms_fs": 0.09150668145883709,
+        "tonal_amp_fs": 0.12930169092990199
+      },
+      {
+        "r2": 0.9665243761184434,
+        "rel_s": 0.27,
+        "rms_fs": 0.033739309427824264,
+        "tonal_amp_fs": 0.04544324461215541
+      },
+      {
+        "r2": 0.9778421519523648,
+        "rel_s": 0.34,
+        "rms_fs": 0.03497563226262159,
+        "tonal_amp_fs": 0.04735540118252215
+      },
+      {
+        "r2": 0.9946546321519832,
+        "rel_s": 0.39,
+        "rms_fs": 0.056623561085673055,
+        "tonal_amp_fs": 0.0802259856860967
+      }
+    ],
+    "B_H_minus_O": [
+      {
+        "r2": 0.9885662489661937,
+        "rel_s": 0.09,
+        "rms_fs": 0.1206200285034263,
+        "tonal_amp_fs": 0.17140999716845176
+      },
+      {
+        "r2": 0.9963716581920138,
+        "rel_s": 0.18,
+        "rms_fs": 0.09150668145883709,
+        "tonal_amp_fs": 0.12930169092990199
+      },
+      {
+        "r2": 0.3530043354179504,
+        "rel_s": 0.27,
+        "rms_fs": 0.001937716525582764,
+        "tonal_amp_fs": 0.0008135005745364866
+      },
+      {
+        "r2": null,
+        "rel_s": 0.34,
+        "rms_fs": 0.0,
+        "tonal_amp_fs": 0.0
+      },
+      {
+        "r2": null,
+        "rel_s": 0.39,
+        "rms_fs": 0.0,
+        "tonal_amp_fs": 0.0
+      }
+    ],
+    "mix_A_minus_O": [
+      {
+        "r2": 0.9885662487733688,
+        "rel_s": 0.09,
+        "rms_fs": 0.12062002837448126,
+        "tonal_amp_fs": 0.1714099967901276
+      },
+      {
+        "r2": 0.9963716580625595,
+        "rel_s": 0.18,
+        "rms_fs": 0.09150668156575903,
+        "tonal_amp_fs": 0.12930169106619682
+      },
+      {
+        "r2": 0.9665243758932219,
+        "rel_s": 0.27,
+        "rms_fs": 0.03373930942735134,
+        "tonal_amp_fs": 0.04544324461184126
+      },
+      {
+        "r2": 0.977842152084878,
+        "rel_s": 0.34,
+        "rms_fs": 0.034975632256140206,
+        "tonal_amp_fs": 0.04735540121329741
+      },
+      {
+        "r2": 0.9946546320570349,
+        "rel_s": 0.39,
+        "rms_fs": 0.0566235609814732,
+        "tonal_amp_fs": 0.08022598555528253
+      }
+    ],
+    "observed_mix_A": [
+      {
+        "r2": 0.21390721068392227,
+        "rel_s": 0.09,
+        "rms_fs": 0.2737188062149746,
+        "tonal_amp_fs": 0.19088992263789284
+      },
+      {
+        "r2": 0.4788608701602377,
+        "rel_s": 0.18,
+        "rms_fs": 0.1379637591297251,
+        "tonal_amp_fs": 0.1408710407007891
+      },
+      {
+        "r2": 0.5710640744187697,
+        "rel_s": 0.27,
+        "rms_fs": 0.05082230123406827,
+        "tonal_amp_fs": 0.05264201824142552
+      },
+      {
+        "r2": 0.613134247986447,
+        "rel_s": 0.34,
+        "rms_fs": 0.05388006788547173,
+        "tonal_amp_fs": 0.05922460974965743
+      },
+      {
+        "r2": 0.7391372142329892,
+        "rel_s": 0.39,
+        "rms_fs": 0.0683374550265492,
+        "tonal_amp_fs": 0.08204384728316733
+      }
+    ]
+  },
+  "hypothesis_sha256": "1706cd7481ce59363e0ae2faff2666919346a1a60ade1e39a9cb090a6ae4661a",
+  "id": "MOMO-EARLY-END-CAUSAL-227",
+  "measurable_tonal_late_windows": 3,
+  "nullguard": {
+    "A_minus_H_before_plus120ms": 0.0,
+    "A_minus_O_before_minus20ms": 0.0,
+    "H_minus_O_before_minus20ms": 0.0,
+    "max_additivity_residual_before_gate_end": 5.960464477539063e-08
+  },
+  "rss_mib": 105.59375,
+  "runner_sha256": "977ae77bbf38e08cf40c5cfbddffb9cfd8c6715a5a139b8f3755f17477458169",
+  "scope": "causal single identity, matched command p52, no recovery algorithm and no musical reserve",
+  "seconds": 0.21343520700003182,
+  "selection": "BLOCKED_FOR_SELECTION",
+  "setup_sha256": "bfac2c5acc7ceff79e73e05e627fc0affb3385bd610bdbbb65f0323874f0081d",
+  "status": "PASS_CAUSAL_WITNESS_ONLY"
+}
