@@ -10,7 +10,7 @@ let positions=stored("positions",clone(defaults));
 if(!positions||Object.keys(defaults).some(k=>!Array.isArray(positions[k])||positions[k].length!==2||positions[k].some(x=>!Number.isFinite(x)||x<0||x>100)))positions=clone(defaults);
 let colors=stored("colors",["#81d9ba","#71a7e8"]);
 if(!Array.isArray(colors)||colors.length!==2||colors.some(x=>!/^#[0-9a-f]{6}$/i.test(x)))colors=["#81d9ba","#71a7e8"];
-let token="",state=null,busy=false,generation=0,dirty=false;
+let token="",state=null,busy=false,generation=0,dirty=false,rebindCap=false;
 function notice(message){$("notice").textContent=message}
 function tab(id){all(".view").forEach(e=>e.hidden=e.id!==id);all("[data-tab]").forEach(e=>e.setAttribute("aria-selected",String(e.dataset.tab===id)));if(id==="nodes")drawGraph()}
 all("[data-tab]").forEach(b=>b.onclick=()=>tab(b.dataset.tab));
@@ -19,6 +19,8 @@ $("theme").onclick=()=>save("light",document.body.classList.toggle("light"));
 $("full").onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else notice("Este navegador no permite pantalla completa; usa Añadir a inicio si está disponible.")}catch{notice("Pantalla completa no disponible.")}};
 function valid(s){return s&&typeof s.running==="boolean"&&Object.prototype.hasOwnProperty.call(names,s.master)&&(s.bpm===null||Number.isFinite(s.bpm))&&Array.isArray(s.routes)&&Array.isArray(s.recent)&&["received","sent","skipped_clock_ticks"].every(k=>Number.isSafeInteger(s[k])&&s[k]>=0)}
 function render(){
+  $("rebind").hidden=$("rebind-help").hidden=!rebindCap;
+  $("rebind").disabled=!token||!state||busy||draftBusy||state.running||state.held_notes!==0||state.held_pedals!==0||!["ready","waiting","disarmed","maintenance"].includes(state.recovery_state);
   const phase=state?.recovery_state, ready=!phase||phase==="ready";
   const live=state!==null&&ready, internal=live&&state.master==="internal", enabled=internal&&!busy;
   $("recovery-panel").hidden=!phase||phase==="ready";
@@ -71,8 +73,8 @@ async function api(action=null){
   }catch(e){if(g===generation){state=null;const msg="Sin confirmación del servicio. "+(action?"Consulta el estado antes de repetir. ":"")+e.message;if(action?.action==="apply_profile")draftNotice(msg);else notice(msg)}}
   finally{clearTimeout(timer);busy=false;render()}
 }
-$("connect").onclick=()=>{generation++;token=$("token").value.trim();$("token").value="";state=null;if(!token){notice("Introduce la clave local.");render();return}if(!busy)api()};
-$("disconnect").onclick=()=>{generation++;token="";state=null;notice("Interfaz desconectada; el motor puede seguir funcionando.");render()};
+$("connect").onclick=()=>{rebindCap=false;generation++;token=$("token").value.trim();$("token").value="";state=null;if(!token){notice("Introduce la clave local.");render();return}if(!busy)api();loadCapabilities()};
+$("disconnect").onclick=()=>{rebindCap=false;generation++;token="";state=null;notice("Interfaz desconectada; el motor puede seguir funcionando.");render()};
 all("[data-action]").forEach(b=>b.onclick=()=>api({action:b.dataset.action}));
 $("arm").onclick=()=>{if(state?.recovery_state==="disarmed"&&confirm("¿Rearmar MIDI? Detén los secuenciadores y libera las teclas y pedales. No inicia el reloj."))api({action:"arm",expected_revision:state.profile_revision})};
 $("bpm").oninput=()=>{dirty=true};
@@ -175,3 +177,26 @@ $("stage-draft").onclick=()=>serverDraft(true);
 $("load-draft").onclick=()=>serverDraft(false);
 redrawDraft();showLibrary();render();setInterval(()=>{if(token&&!busy&&!draftBusy)api()},1000);
 
+
+async function loadCapabilities(){
+  const g=generation;
+  try{
+    const res=await fetch("/api/capabilities",{headers:{Authorization:"Bearer "+token},cache:"no-store"});
+    const data=await res.json();
+    if(g===generation){rebindCap=res.ok&&data.ok&&data.reassignment===true;render()}
+  }catch(e){if(g===generation){rebindCap=false;render()}}
+}
+$("rebind").onclick=async()=>{
+  if($("rebind").disabled||!confirm("¿Reasignar instrumentos? Detén también los secuenciadores físicos y suelta teclas y pedales. MIDI se desconectará; no habrá reproducción automática."))return;
+  const g=generation,rev=state.profile_revision;
+  busy=true;render();
+  try{
+    const res=await fetch("/api/rebind",{method:"POST",headers:{Authorization:"Bearer "+token,"Content-Type":"application/json"},body:JSON.stringify({expected_revision:rev})});
+    const data=await res.json();
+    if(g!==generation)return;
+    if(!res.ok||!data.ok||!data.reassignment)throw Error(data.error||"Reasignación no confirmada");
+    state=null;token="";generation++;rebindCap=false;
+    notice("MIDI desconectado. Recarga para asignar instrumentos o cancelar.");
+  }catch(e){if(g===generation)notice(e.message+" · Comprueba el estado antes de continuar.")}
+  finally{busy=false;render()}
+};
