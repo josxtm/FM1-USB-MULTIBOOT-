@@ -1,0 +1,45 @@
+name: FM1 ARM64 Native QA
+on:
+  workflow_dispatch:
+  push:
+    branches: [feat/fm1-music-analizer-hybrid-engine]
+    paths: ['.github/workflows/fm1-arm64-qa.yml']
+permissions:
+  contents: read
+jobs:
+  arm64:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Preparar entorno ARM64
+        run: |
+          python -m pip install --upgrade pip setuptools wheel
+          python -m pip install --no-deps -r fm1-music-analizer/hybrid/requirements-onnx-lock.txt -r fm1-music-analizer/hybrid/requirements-qa-lock.txt 'basic-pitch==0.4.0' 'setuptools==80.10.2'
+      - name: Registrar entorno e incompatibilidades
+        run: |
+          mkdir -p "$RUNNER_TEMP/arm64-qa"
+          uname -a > "$RUNNER_TEMP/arm64-qa/platform.txt"
+          ldd --version >> "$RUNNER_TEMP/arm64-qa/platform.txt" 2>&1
+          python -m pip freeze > "$RUNNER_TEMP/arm64-qa/packages.txt"
+          python -m pip check > "$RUNNER_TEMP/arm64-qa/pip-check.txt" 2>&1 || true
+          cat "$RUNNER_TEMP/arm64-qa/pip-check.txt"
+      - name: Pruebas unitarias ARM64
+        run: python -m unittest discover -s fm1-music-analizer/hybrid/tests -v
+        env:
+          FM1_REQUIRE_QA_DEPS: '1'
+      - name: Inferencia ONNX real sobre señales sintéticas
+        run: |
+          set -euo pipefail
+          MODEL=$(python -c 'from pathlib import Path; import basic_pitch; print(Path(basic_pitch.__file__).parent / "saved_models/icassp_2022/nmp.onnx")' 2>/dev/null)
+          python fm1-music-analizer/hybrid/qa_e2e_synthetic.py --model "$MODEL" --sha256 2c3c1d144bfa61ad236e92e169c13535c880469a12a047d4e73451f2c059a0ec --out-dir "$RUNNER_TEMP/arm64-audio-private" > "$RUNNER_TEMP/arm64-qa/e2e.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: FM1-arm64-diagnostic-${{ github.run_id }}
+          path: ${{ runner.temp }}/arm64-qa/
+          if-no-files-found: warn
+          retention-days: 14
