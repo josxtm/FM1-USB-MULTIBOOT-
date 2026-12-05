@@ -621,3 +621,7 @@ Entrada: PCM observado, pitch y final del baseline. Regla congelada: estimar per
 ### 234–236 · QA de reserva, timbre y separación de etiquetas
 
 [234](ENDLESS-ROAD-RESERVE-234.md): conservar doble render exacto del bajo 8, rechazar mezcla con vías que cambian PCM; referencia de comando y conjunto corroborado separados. 232 produce cero propuestas; cubrir una reserva positiva con oportunidades comprobadas sigue pendiente. [235](ENDLESS-ROAD-PITCH-BRACKET-235.md): **FAIL** de reconstrucción relativa frente a una plantilla global, sin inferir preset. [236](ENDLESS-ROAD-DRUM-ATTRIBUTION-236.md): repetir rama de percusión y verificar exactamente la salida stock; el control de bajo aislado demuestra 23 emisiones GM36 sin percusión. No aplicar supresión temporal: confunde colisiones de fuentes, al menos en este banco. Publicar procedimiento y agregados, no pistas.
+
+### 237–238 · Guardar la discrepancia de evidencia entre realizaciones
+
+[Informe Jersey](DETTATO-DUAL-BOUNDARY-JERSEY-237-238.md). **FAIL de generalización en el contraste positivo archivado, sin modificación del 232.** Identidad SHA del WAV/PCM por brazo, preprocesamiento y lote ONNX exactos, misma altura y distinta causa según la realización. Cuando BP no abre candidato de ataque en el mismo PCM, un candidato visto con bombo añadido no aporta evidencia utilizable para restaurar RAW en la pista seca. Reportar ausencia dentro del criterio, no atribuirla a pérdida posterior ni a ausencia acústica. Salida única transferible: vector agregado de regresión; ningún corrector pasa a modo operativo.
