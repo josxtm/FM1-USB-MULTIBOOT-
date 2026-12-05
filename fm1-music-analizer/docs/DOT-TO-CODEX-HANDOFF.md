@@ -788,3 +788,11 @@ La compresión localizada reproduce la pérdida RAW y el desplazamiento del extr
 ## 101. [NEON-DRUM-ATTRIBUTION-152](NEON-DRUM-ATTRIBUTION-152.md): PASS atribución de ocho FP de percusión
 
 En el render sin batería audible, quitar el bajo elimina las ocho identidades falsas originales; la combinación bajo+acordes conserva seis y el bajo solo conserva dos, aunque emite 23 falsos en total. El kit fijo no arregla el caso y la rama orquestal fija lo empeora. Con cuatro golpes inyectados en el mismo PCM tonal, stock solo retiene uno y mantiene los ocho falsos. No ocultar la dimensión de percusión ni confundir GM, rol y fuente.
+
+## 102. [NIFTY-PRE-RAW-ONSET-154–156](NIFTY-PRE-RAW-ONSET-154-156.md): PASS de caso orientado; no habilitar
+
+El pico de ataque sobrevive en el mismo frame, pero baja de 0,410 a 0,172 en la voz 1. En B0 forzar solo el pico da 20 ms y un FP completo; añadir una celda de puente produce una nota de 1,207 s y REPAIR **3/0/2→4/0/1**, +1/−0 identidades, con evidencia original del WAV receptor. En L0 basta el ataque; es la misma identidad musical en otra condición. La restauración del final vecino (−241,5 ms) también se observa sin donante. El test de signo 155 falla por ecos y cambios de octava aparente. Falta ancla y confirmación acústica independientes. `confidence:null` / `BLOCKED_FOR_SELECTION`.
+
+## 103. [FARHAD-PROGRESSIVE-RENDER-ADMISSION-157](FARHAD-PROGRESSIVE-RENDER-ADMISSION-157.md): PASS de render parcial
+
+Proyecto Progressive House de otro autor. Repetición exacta del TripleOscillator aislado, 128 comandos de 24 ticks. No se abrió la reserva por calidad de resultados. Original no repetible y preset Zyn sin procedencia limpia; no usar esos dos brazos. Sin métricas musicales todavía.
