@@ -1,0 +1,33 @@
+# FUMIX325-OMISSION-166–168 | Referencia de final por omisión de un comando FM
+
+**PASS para un testigo acústico operacional de desarrollo. FAIL para la comparación con Pulsator y para la descomposición aditiva.** Sin cambios de transcripción ni mejora aprobada. `confidence:null` / `BLOCKED_FOR_SELECTION`.
+
+## Hipótesis y protocolo
+
+En una voz FM que sigue sonando después del comando, restar un render supervisado con una única nota omitida puede acotar qué parte del PCM depende de ese comando. La diferencia no implica causalidad local si se propaga a eventos posteriores o si el sintetizador responde de modo distinto al render aislado. Se usa solo para construir QA, **nunca como entrada a un proponente que recibe la mezcla**.
+
+- Fuente: [MPXVM - FUMIX 325 (Original Mix), mpxvm](https://lmms.io/lsp/24753), ficha «Creative Commons (by)» sin variante especificada. MMPZ SHA-256 `2565012d32a9e7c4d5fc6817d71b670961c923db323e4f51115798e943d27bc6`. Otro proyecto y patch, **mismo productor** que FUMIX 313; no constituye reserva independiente. Audio renderizado desde un proyecto original, no pista comercial ni FM-1.
+- LMMS 1.2.2 GNU GPL-2.0-or-later, ejecutable SHA-256 `7a4b1f6b892025e82ec47b364330d1c59ea658239cbede02390981651c750e3e`. Descomprimir qCompress (cuatro bytes de longitud, luego zlib); conservar primera región de pista 5 base cero, voz OPL2 en FM, seis comandos nativos, tempo 137 BPM, afinación de proyecto +3 y posición original; resto de pistas y FX de máster fuera. En ambos brazos queda el eliminador de DC; única diferencia de controles entre W y D es Pulsator activado/desactivado. Dos réplicas con procesos y HOME limpios, API de render de LMMS, `QT_QPA_PLATFORM=offscreen SDL_AUDIODRIVER=dummy AppRun render <stem.mmp> -a -s 44100 -x 1 -o <stem.wav>`. No alinear por correlación ni normalizar.
+- **166:** para cada brazo, mantener todos los comandos y crear seis variantes retirando uno. Comparar PCM integral de réplicas antes de evaluar efecto. W pleno y 2 de 6 omisiones son exactos, pero 4 difieren en 46.066–140.032 frames; error máximo de réplica 0,005202 FS. D exacto 7/7. **FAIL:** no se elige una réplica ni se deduce causa del no determinismo. El archivo puede tener un tamaño distinto al omitir el último comando; eso no demuestra desalineación ni variación entre réplicas.
+- **167:** nueva pregunta, solo D. Para diferencias con soporte diferente, conservar el prefijo común sin rellenar: [352.800, 540.672) en el recorte de inferencia. Mismo origen temporal; freeze antes de inferir. Restar cada omisión a la referencia íntegra en float64; medir RMS de bloques alineados de 220 frames en ambos canales. Umbral máximo entre 0,0001 FS y 1 % del pico RMS diferencial propio. Borde inicial y final de primer/último bloque admitido. Abstenerse si hay diferencia por encima del umbral antes de comando menos 20 ms, ausencia de señal o solapamiento entre intervalos diferenciales. Para altura del único caso admisible, FFT Hann de 35 ms desde inicio de comando +10 ms y correlación al lag entero; el pico dentro de ±3 % debe alcanzar ≥0,28 del máximo de potencia [30, 8.000] Hz y correlación ≥0,70. Exigir único candidato entre altura nominal de despacho y dos octavas vecinas. No trasponer salidas. Las referencias nunca van a los motores.
+- **168:** comprobar por separado si la omisión equivale a la voz aislada pese a colas concurrentes. Renderizar los seis comandos solos, en su posición original, dos veces. Aceptación previa: réplicas exactas, ≥12 s de soporte nativo común, error pico ≤0,00001 FS en las seis diferencias y también en la suma reconstruida. Los seis solos repiten exactamente. El residual por omisión fue de 0,00003808–0,00003809 FS pico y el residual de la suma 0,00007910 FS pico / 0,00000873 FS RMS. **FAIL** con esta tolerancia; no se amplían etiquetas ni se supone que el residual sea ruido inocuo.
+
+## Resultado de transcripción en el caso admisible
+
+Cinco de seis referencias abstuvieron por solapamiento. En la única identidad con altura corroborada, el borde RMS diferencial cae **479,99 ms después del fin de comando**. No equivale al final perceptual ni a un MIDI Note Off registrado. Comparación de ese evento a ±50 ms de inicio, altura exacta y ±máx(50 ms, 20 % de duración) de final, aquí ±107,75 ms:
+
+| Emisión | Error inicio | Error fin operacional | Fuera del WAV |
+|---|---:|---:|---|
+| Dettato RAW | +1,66 ms | +155,85 ms | No |
+| Dettato REPAIR y GROUPED | +1,63 ms | +1.167,35 ms | Sí |
+| Basic Pitch 0.4.0 ONNX | −1,26 ms | +365,55 ms | No |
+
+En este testigo: **un ataque correcto por etapa, ninguna nota completa**. REPAIR alargó el final RAW en **1.011,50 ms** y lo llevó fuera del soporte del WAV de 4,260 s. Restaurar RAW evitaría salir del archivo, pero **no recuperaría la duración correcta**. Mantener el tratamiento explícito de eventos fuera de soporte; no ponerles un final recortado y contarlos como aciertos. Sin contrafactual desplegable, abstenerse de una corrección. No se repitió como nueva reserva ni se activó RESTORE-RAW-END.
+
+Censo completo de emisiones, no métrica de acierto global: Dettato 6/6/6 tonales RAW/REPAIR/GROUPED, 6 vínculos manteniendo paridad stock y 4 emisiones adicionales de percusión stock en la pista de síntesis sin batería. Basic Pitch 7 salidas, 15 rechazos primarios por duración, ninguno cerca del ataque/altura del testigo. Los cinco finales no corroborados impiden calcular TP/FP/FN, precisión, sensibilidad o F1 **globales**, o aprobar una recuperación de cortas. v2.77 no ejecutada en este diagnóstico parcial. No se acreditan identidades recuperadas.
+
+## Coste, versiones y transferencia
+
+Dettato 2.0.1, Torch 2.7.1 CPU, observador de Codex sin cambiar su rama: 39,73 s / 1.449,3 MiB. Basic Pitch Apache-2.0, runtime 1.20.1 CPU, mono 22,05 kHz polifásico, 0,273 s / 201,5 MiB. Se conserva la licencia de las revisiones auditadas y no se publican pesos, WAV, comandos por evento ni patch. El [manifiesto agregado](FUMIX325-OMISSION-EVIDENCE-166-168.json) fija planes, entradas, congelación, costes y resultados. PCM congelado `0919eebf7ee69b4215055ce8868ff54c77d76e08bc9c2b67ec4a604da844ad20`, WAV `7d8ded61fc3e6975d11c798a4f4b9bffe86f714e208ff215f66534e377fe1fec`. SHA-256 del manifiesto `e5410a94597e4e7c0997786e64d338eab7a0319a6620707c39d932134ee2810b`.
+
+**Siguiente contraste válido:** fijar otro productor y banco sin solapamiento antes de inferir, o probar de forma causal de dónde viene el residual sin mover la tolerancia de 168. No extrapolar un final único a un corrector. PR #119 permanece en borrador, head `63d46b96340cac6da9db14f4bf016b712531224d` sin novedades; no se repitió su CI. Maestro y automatización sin cambios.
