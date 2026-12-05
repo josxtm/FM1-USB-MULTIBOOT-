@@ -2059,3 +2059,7 @@ Orden vigente: Pi 4 Model B 4 GB ARM64 como backend offline; tablet Android como
 ## Fase 15C · Auditoría 027: consenso y continuidad sin interferir con Codex
 
 [Traspaso acumulado 15B/15C](PHASE15B-15C-CODEX-RESUME.md). [239–242](PHASE15C-CONSENSUS-QA-239-242.md) y [243](DUAL-BOUNDARY-ARCHIVE-TRIAGE-EVIDENCE-243.json) consolidan negativos difíciles, integridad de enlace, las 13 oportunidades de Tectonic y el origen de la máscara. El resultado de Tectonic no se presenta como generalización. La siguiente reserva se congela antes de inferir y su ausencia de candidatos no se cuenta como recuperación. Raspberry Pi OS Lite 64 bits, 4 GB, ejecución secuencial offline (presupuesto experimental 2,5 GiB, sin hardware probado). Sin restaurar la rama de Codex, sin selector, sin tocar el maestro ni PRACTICE.
+
+### 246–247 · Referencia causal en un nuevo productor
+
+[MilkyGoose](MILKYGOOSE-CAUSAL-CONSENSUS-246-247.md): 24/27 deltas admisibles y replicados; dos voces con capas de octava no se aplanan a una única etiqueta. En nueve positivos de bajo: Basic Pitch 9/9 ataques, Dettato 0/9 desde RAW. Cero descartes por puntuación, sin exposición para 232; no cuenta como reserva positiva. Buscar una realización que combine descartes reales y oportunidad en ambos límites, no ajustar para esta ausencia de RAW. `confidence:null/BLOCKED_FOR_SELECTION`.
