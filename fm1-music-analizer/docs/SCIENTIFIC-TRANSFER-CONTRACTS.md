@@ -633,3 +633,7 @@ Entrada: PCM observado, pitch y final del baseline. Regla congelada: estimar per
 ### MilkyGoose 246–247: auditoría de referencia y abstención
 
 [Informe](MILKYGOOSE-CAUSAL-CONSENSUS-246-247.md). PCM 245 exacto; 24/27 contribuciones reproducidas mediante omisiones en stems de evaluación, sin entregar esos stems al proponente. Tres deltas de bajo no reproducibles excluidos. Entre nueve notas de bajo atribuibles, Basic Pitch conserva nueve ataques y Dettato pierde los nueve antes de REPAIR. Cero descartes elegibles: SKIPPED como reserva positiva de 232, sin calibración ni métricas globales. La omisión pre-RAW no se resuelve ajustando el rescate pos-RAW.
+
+### Fase 15D · contratos de evaluación, sin correctores
+
+ [Tectonic 250/251/253](PHASE15D-TECTONIC-PRE-RAW-250-253.md), [negativos 232/252](DUAL-BOUNDARY-HARDNEG-252.md) y [atribución 254](TONAL-ATTACK-DRUM-ATTRIBUTION-254.md). Preservar el identificador de etapa: pre-RAW (pico de ataque), RAW (caída de trama y mínimo de duración), REPAIR (descarte), GROUPED. Los vectores 250 comprueban abstención estructural y el fallo semántico por PCM indistinguible. 252 separa error stock compartido de exposición a recuperación. 254 exige preservar etiquetas y declarar fuente desconocida cuando solo hay coincidencias temporales. No promover ni retocar umbrales sobre estos controles.
