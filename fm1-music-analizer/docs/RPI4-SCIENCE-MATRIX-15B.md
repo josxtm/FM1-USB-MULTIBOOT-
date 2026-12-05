@@ -92,3 +92,8 @@ Ensayo 262: ≈215 s y 2.254 MiB RSS x86-64 con caché de estados de laboratorio
 ### Prueba posterior al snapshot v0.3.0 · Backend por loopback ARM64
 
 [CI 47551864794](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47551864794) en `4f783dc`, posterior a `379de04`. El backend HTTP autenticado ejecutó Basic Pitch ONNX real sobre un WAV sintético de 2 s dentro del contenedor ARM64 sin red exterior; una emisión, cero cuarentenas y verificación JSON/CSV/MIDI. `RLIMIT_AS` de 2,5 GiB limita espacio virtual, no demuestra RSS agregado ni cgroup en Pi 4. Sigue la dependencia declarada de TensorFlow ausente; no se probó TLS por LAN ni Android físico. Artefacto diagnóstico `15946590375`. Head posterior `0ab0171` con [CI ligera 47552100150](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47552100150) verde: documentación, no nuevo motor ni paquete v0.3.0 distinto.
+
+
+### Corte 267 · Ajuste conjunto de octava (solo laboratorio)
+
+[OCTAVE-COMPETING-FIT-267](OCTAVE-COMPETING-FIT-267.md): ajuste NumPy/SciPy x86-64, un hilo BLAS, 0,082 s y 105,2 MiB RSS de proceso para 13,71 s de WAV, incluido remuestreo. Costes de inferencia se midieron aparte. **Rechazado como selector** por eco largo e intermodulación; el coste bajo no compensa el fallo musical. No se midió memoria del servicio ni Pi 4 física.
