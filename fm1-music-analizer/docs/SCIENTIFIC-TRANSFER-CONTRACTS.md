@@ -479,3 +479,11 @@ Diagnóstico reproducible: mantener exactamente el PCM, tokens no objetivo y sus
 ## [NEON-DRUM-ATTRIBUTION-152](NEON-DRUM-ATTRIBUTION-152.md) · control de fuentes para falsos positivos de percusión
 
 Repetir factorial de stems con PCM archivado idéntico, cotejar todas las emisiones y contraste con golpes efectivos. Las salidas de rutas fijadas sobre las mismas activaciones sirven para aislar efectos; no son política musical. Ausencia de sonido de batería no equivale a ausencia de comandos. Conservar GM y rol separados y abstenerse si no hay fuente corroborada.
+
+## [NIFTY-PRE-RAW-ONSET-154–156](NIFTY-PRE-RAW-ONSET-154-156.md) · control de dos celdas, no regla de producto
+
+No confundir existencia de máximo original, apoyo del cuerpo y verificación de una orden musical. El control de puente altera solo dos celdas en copias para generar el candidato, conserva cada identidad RAW existente y reconstruye una sola fila de evidencia desde el propio receptor sin usar el valor artificial. El resultado depende del ancla seca de laboratorio y las placas de validación rechazan usar signo como prueba suficiente. No sustituir el GROUPED ni extender esta política a audio desconocido.
+
+## [FARHAD-PROGRESSIVE-RENDER-ADMISSION-157](FARHAD-PROGRESSIVE-RENDER-ADMISSION-157.md) · admisión aislada
+
+Repetibilidad exacta no acredita versión/timbre de un preset si hay avisos de carga. Para T, bloquear referencias audibles hasta corroborarlas; conservar el recorte original y los hashes como entrada prerregistrada para otra cadena.
