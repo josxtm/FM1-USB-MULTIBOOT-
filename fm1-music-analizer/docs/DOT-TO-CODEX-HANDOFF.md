@@ -907,3 +907,7 @@ Sin aplicar ediciones, `confidence:null/BLOCKED_FOR_SELECTION`. No cambia la PR,
 - **[226](MOMO-ALTERNATE-DURATION-226.md), FAIL como rescate**: nuevo replay Dettato en 1-AB y 1-ABK conserva el recuento 27/2/1 de nota completa en ambos. YourMT3+ aporta 0 identidades adicionales; con A→AK del tramo corto pierde 8 notas completas y no gana ninguna. No introducir unión global ni usar programas GM como confirmación de instrumento.
 
 Rollbacks: retirar copias derivadas o no habilitar el candidato; no se aplican cambios al baseline. `confidence:null/BLOCKED_FOR_SELECTION`.
+
+## §127 · Final prematuro observable en Momo (227)
+
+[227](MOMO-EARLY-END-CAUSAL-227.md), **PASS causal / BLOCKED como corrección**: la identidad 1-B-001 de 1-AB y 1-ABK falla completa por un final prematuro ya en RAW (219–222 ms frente a 434,78 ms de gate). Eliminar solo la nota o acortar a medio gate demuestra soporte tonal real hasta la ventana +390 ms; no se puede usar el contraste como entrada. No extender ni recuperar RAW automáticamente. La salida solo justifica desarrollar un testigo futuro sobre la mezcla observada y separar final acústico de Note Off. `confidence:null/BLOCKED_FOR_SELECTION`.
