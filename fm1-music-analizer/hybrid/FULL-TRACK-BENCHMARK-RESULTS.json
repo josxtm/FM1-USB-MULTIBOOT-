@@ -26,7 +26,19 @@
       ],
       "wall_seconds": 9.59266227799526,
       "max_child_rss_kib": 473784,
-      "max_sampled_tree_pss_bytes": 483136512
+      "max_sampled_tree_pss_bytes": 483136512,
+      "input_manifest": {
+        "source": "https://sagamusix.de/en/music/#t-trilithon",
+        "license": "CC BY-NC-SA 3.0",
+        "source_sha256": "47dfe26bcdbc1d1067be10d07cbe8d7938a8cb7ad1d2850e1800a68f8f27b0c9",
+        "pcm_sha256": "7e8aea6802fbf67a671aad857dfbaceb978559ac367aca3a27cc755537c55342",
+        "pcm_encoding": "int32le interleaved",
+        "sample_rate": 44100,
+        "channels": 2,
+        "frames": 10715328,
+        "wav_subtype": "PCM_24",
+        "reference_scope": "partial bass excerpt only"
+      }
     },
     {
       "track": "caesium",
@@ -50,7 +62,19 @@
       ],
       "wall_seconds": 15.856124751997413,
       "max_child_rss_kib": 450600,
-      "max_sampled_tree_pss_bytes": 457056256
+      "max_sampled_tree_pss_bytes": 457056256,
+      "input_manifest": {
+        "source": "https://github.com/ichbinsoftware/everythingisremixed/tree/7503f389b840497702da323309540852c7639fd9",
+        "license": "CC0 1.0",
+        "source_sha256": "075bb20019df340b48c19522c84465768581c2cf191a94067b067bdc1ec45368",
+        "pcm_sha256": "9d510229dcbb016a009ee3402fbdb243b4c0df2765ab10d2e041d01ea4cb81f7",
+        "pcm_encoding": "float32le interleaved",
+        "sample_rate": 48000,
+        "channels": 2,
+        "frames": 10951616,
+        "wav_subtype": "FLOAT",
+        "reference_scope": "no exhaustive annotations available"
+      }
     },
     {
       "track": "resonance",
@@ -75,7 +99,20 @@
       ],
       "wall_seconds": 14.808584602003975,
       "max_child_rss_kib": 480164,
-      "max_sampled_tree_pss_bytes": 487092224
+      "max_sampled_tree_pss_bytes": 487092224,
+      "input_manifest": {
+        "source": "https://www.scottbuckley.com.au/library/resonance/",
+        "license": "CC BY 4.0",
+        "attribution": "Resonance by Scott Buckley — CC BY 4.0, www.scottbuckley.com.au",
+        "source_sha256": "264be9c44c32419b6de70f0ac24c92f81401419419c8fb111b8e19e62261331b",
+        "pcm_sha256": "39191bc47a4e55188186e592676e4b9b08111e6de7dc282a2e3193d75373794f",
+        "pcm_encoding": "float32le interleaved",
+        "sample_rate": 44100,
+        "channels": 2,
+        "frames": 11730145,
+        "wav_subtype": "FLOAT",
+        "reference_scope": "no exhaustive annotations available"
+      }
     }
   ],
   "musical_accuracy": "BLOCKED: referencias exhaustivas no disponibles",
