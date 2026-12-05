@@ -33,3 +33,8 @@ Plan congelado `961bb57c3bfa0a17aa8bd61749b59ffe8ff061865966d27b6d66acda4dc8b068
 - Controles duros pendientes: eco que engañe a ambos motores, continuidad modulada, percusión resonante, unísono con emisores diferentes y reataques con solapamiento real. QA estructural mínimo: colisión simétrica, candidato relinkado a otro token, inicio a ≤50 ms de otro evento de misma altura, solape >20 ms, veto de ventana, fin fuera del WAV, coincidencia no recíproca. Señal acústicamente indistinguible: abstención explícita.
 
 [Evidencia sanitizada](DETTATO-DUAL-BOUNDARY-EVIDENCE-232.json) SHA-256 `1b49f21d4a7b68052b0b1f58c2955079e32040c0d158e39464e706bfcf6ecfbf`; controles 122/133 SHA `9f2a4d0fc6e77a18173fc9495a84956d8c68a1064304bcd04bb4fa87205360aa`; Neon SHA `698d8e67754f11dd87e14bce6366f22e9d77c7a8f3ad1d0685c1cb37d6dae66c`. Dependencias/recursos de inferencia en 230. El postproceso no se midió aisladamente; no atribuirle esas latencias. Mantener `confidence:null/BLOCKED_FOR_SELECTION`. Rollback: descartar la lista diagnóstica y devolver el baseline exactamente como se recibió. No se modifica la rama de Codex, la PR ni el maestro.
+
+
+### Cierre de la fase 16B
+
+**C · Rechazado como selector automático.** La [fase 16B](PHASE16B-SCIENCE-TRANSFER-INDEX.md#cierre-formal-dual-boundary-232) conserva el algoritmo y QA congelados, su resultado parcial de desarrollo y el negativo elegible de Settel. No recalibrar o retocar umbrales sobre 257–258. Un método nuevo exige evidencia adicional que permita distinguir una fuente o un evento, y validación independiente. No cambia ninguna salida stock.
