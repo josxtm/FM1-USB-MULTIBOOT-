@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [feat/fm1-music-analizer-hybrid-engine]
-    paths: ['.github/workflows/fm1-rpi4-v040rc2-rev2-rev2.yml']
+    paths: ['.github/workflows/fm1-rpi4-v040rc2-rev2.yml']
 permissions:
   contents: read
 jobs:
