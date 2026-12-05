@@ -151,3 +151,5 @@ PASS: schema, all CSV columns, report/abstention counts and MIDI messages/Pretty
 2026-12-05 UTC — IDENTITY-AUDIT: compara identificadores estables y asignaciones uno a uno, informa identidades conservadas, recuperadas, perdidas, reasignadas, emisiones sin pareja y cambios temporales; es diagnóstico posterior a la inferencia, no una política correctora.
 
 2026-12-05 UTC — Contrato atómico: requiere revisión de baseline y valores anteriores exactos, permite inserción/reemplazo/eliminación únicamente en revisión, y valida restricciones del subtipo restore_end. Los 11 vectores 202 pasan con adaptador sintético; falta validación de testigos externos reales y permanece prohibida la aplicación automática. Cortes 203–205: RAW-END-DIFFERENTIAL-RELEASE rechazado; testigo scope SunVox no admitido.
+
+2026-12-05 UTC — ONNX lote: reproducidos 7.480 no finitos del corte 199 con ORT 1.20.1 CPU intra 2/inter 1; diferencias de activación desde ONNX entre lotes 1/2/3 y cero notas para silencio. Es una delimitación por entorno, no una corrección ni una demostración de equivalencia sobre música. Tensores completos locales, hashes en ONNX-BATCH-QA-2026-12-05.json.
