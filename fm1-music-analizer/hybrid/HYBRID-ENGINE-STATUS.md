@@ -191,3 +191,5 @@ PASS: schema, all CSV columns, report/abstention counts and MIDI messages/Pretty
 2026-12-05 UTC — Corte actual: 104 pruebas ligeras PASS y 1 optativa SKIPPED con red bloqueada; candidata 83ad7f2 y artefacto 15931656649 conservan snapshot anterior, con 103 PASS y 1 SKIPPED. Sin certificación musical ni integración privada.
 
 2026-12-05 UTC — Fase 15B: Raspberry Pi 4 4 GB ARM64 es objetivo, sin pruebas físicas ni emuladas. Prototipo web local con TLS obligatorio para LAN, token, cola secuencial por directorio, procesos aislados, cancelación y diagnóstico; 3 pruebas unitarias más inferencia/cancelación reales en x86-64. Instalador y systemd sin prueba ARM64; modo AP, seguridad independiente, memoria térmica real e integración privada BLOCKED. Stock y selección automática permanecen intactos.
+
+2026-12-05 UTC — Reanudación 15B: Dot sincronizado hasta `388bb89` (corte 248); sin activar investigaciones experimentales. Backend x86-64 pasó prueba HTTP con inferencia ONNX real sobre audio sintético y autenticación, y cancelación real. Empaquetador RPi4 preparado, pendiente de artefacto CI y ensayos físicos. Pi 4 es objetivo principal; AP autónomo sigue BLOCKED.
