@@ -73,6 +73,15 @@ class SetupBootTests(unittest.TestCase):
         self.assertEqual(p.read_bytes(),profile)
         with self.assertRaises(ValueError):install_profile(p,b"other",self.uid)
         self.assertEqual(p.read_bytes(),profile)
+    def test_profile_failed_publication_is_clean(self):
+        self.write();profile,_=self.run_import()
+        p=self.root/"profile.nmconnection"
+        with patch("setup_boot.os.link",side_effect=OSError("simulated failure")):
+            with self.assertRaises(OSError):install_profile(p,profile,self.uid)
+        self.assertFalse(p.exists())
+        self.assertFalse(list(self.root.glob(".fm1-link-profile-*")))
+        install_profile(p,profile,self.uid)
+        self.assertEqual(p.read_bytes(),profile)
     def test_profile_symlink_refused(self):
         target=self.root/"target";target.write_text("unchanged")
         link=self.root/"profile";link.symlink_to(target)
