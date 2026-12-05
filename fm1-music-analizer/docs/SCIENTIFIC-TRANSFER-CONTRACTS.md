@@ -455,3 +455,7 @@ Controles propios a 16 kHz, 2 s: `g(p,a,b)=(0,13*sin(2*pi*f*t)+0,06*sin(4*pi*f*t
 ## Banco ALPHA-139–141 · PASS seco / BLOCKED nativo
 
 [Receta y límites](ALEJANDROP-LMMS-ALPHA-139-141.md). El proyecto XML v31 requiere renderer alfa fijado; no usar la antigua bandera -x. Comparar hashes de PCM y WAV por separado. T5 seco y período verificables, sin equivalencia al original, que no cumple repetibilidad con FX ni tras bypass. Ninguna inferencia comparativa aprobada por este informe.
+
+## ALEJANDROP-SUBBASS 142–145 · PASS diagnóstico; 143/145 FAIL corrección
+
+[Recetas, negativos y alcance](ALEJANDROP-SUBBASS-142-145.md) · [manifiesto](ALEJANDROP-SUBBASS-EVIDENCE-142-145.json). Mismos PCM congelados, contrastes intervencionistas de armonía/registro, referencia de comando, rol de batería separado de altura. No usar la glosa «grave» para generalizar desde una ventana íntegra de pitch 33 ni asumir un mínimo universal de BP: en la segunda ventana hay catorce emisiones Melodia <33. Prohibido interpretar segmentos cortados por ceros como nuevos Note On/Off o hacer recorte basado solo en el mejor nuevo seno. Ambos proponentes quedan rechazados y no se cambia el motor.
