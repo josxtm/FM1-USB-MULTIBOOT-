@@ -116,3 +116,7 @@ Ensayo 262: ≈215 s y 2.254 MiB RSS x86-64 con caché de estados de laboratorio
 ### Fase 16D · Laboratorio y verificación física
 
 [Índice 16D](PHASE16D-SCIENCE-TRANSFER-INDEX.md): CPU x86-64 y ARM64 genérico, prueba física pospuesta. No requiere intervención del usuario. [278](EMITTED-CANDIDATE-CENSUS-278.md), x86 secuencial: hasta 284.336 KiB Basic Pitch y 1.774.420 KiB Dettato; no sumar como pico operativo, ni extrapolar a memoria cgroup de Pi 4. [279](PYIN-EMITTED-PITCH-WITNESS-279.md), x86 473.548 KiB; no se despliega. [TD-3-MO](TD3MO-ANALOG-REFERENCE-FUTURE.md) `DEFERRED_USER_HARDWARE`, no dependencia. RC2 pendiente en el head auditado; sin cambios en PR #119.
+
+### RC2 · Auditoría independiente posterior
+
+[RPI4-V040RC2-INDEPENDENT-QA-16D](RPI4-V040RC2-INDEPENDENT-QA-16D.md) sustituye el estado anterior «pendiente de publicación»: [artefacto 15952660282](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47566135617/artifacts/15952660282) descargado, reconstrucción byte idéntica (snapshot `134bb50`), 127 PASS y 1 omitida, 12/12 repeticiones de terminación y control de proceso vivo, mutación negativa detectada. RC1→RC2 y rollback conservaron los datos de prueba con ZIP reales y servicio simulado. Docker ARM64 genérico alcanzó 2,5 GiB y no hubo OOM, pero no se mide margen físico. Pi 4 y Android físicos, systemd, instalación plenamente offline con ruedas redistribuibles, paridad musical y precisión ≥95 % siguen pendientes. Sin selección automática.
