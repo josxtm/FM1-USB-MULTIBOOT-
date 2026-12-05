@@ -53,3 +53,13 @@ Consolidación: [220](NATURAL-ALTERNATE-EVIDENCE-220.json) no resuelve omisiones
 | [233](BP-ONNX-RAW-COHORT-233.md) | Diagnóstico / QA | Cambios crudos ONNX por posición/tamaño; no corregidos. |
 
 [Matriz científica ARM64](RPI4-SCIENCE-MATRIX-15B.md). La Pi 4 física (4 GB) no se ha ensayado; se distingue de metadatos de paquetes y medidas x86. Siguiente prioridad: reserva positiva de otro productor con descartes verificables, negativos que engañen simultáneamente a ambos motores y pruebas reales de ARM64 cuando esté disponible. No declarar 95 % global.
+
+### 234–236 · Segundo productor, bajo y percusión
+
+| Corte | Clasificación | Resultado |
+| --- | --- | --- |
+| [234](ENDLESS-ROAD-RESERVE-234.md) | PASS de admisión acotada / SKIPPED positiva 232 | Bajo de Endless Road reproducido; dos pistas excluidas. 232 se abstiene en bajo, eco, bajo+bombo y bombo solo. |
+| [235](ENDLESS-ROAD-PITCH-BRACKET-235.md) | Experimental, FAIL | Interpolación de perfiles armónicos por pitch no mejora frente a la mediana global en alturas retenidas. |
+| [236](ENDLESS-ROAD-DRUM-ATTRIBUTION-236.md) | Diagnóstico transferible / veto rechazado | La rama drum-kit confunde los 23 ataques del bajo seco con GM36. Rechazado filtrar por concurrencia. |
+
+Ningún ensayo físico en Pi 4 ni corrector habilitado. Siguiente reserva para 232 necesita ejemplos documentados de score-discard, no ampliar a ciegas solo para contar más abstenciones.
