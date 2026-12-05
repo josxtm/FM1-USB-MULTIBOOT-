@@ -1034,6 +1034,16 @@
       "raw_score": "tres archivos difieren, diferencia máxima 1.1920928955078125e-07",
       "float_chord": "WAV SHA diferente; comparación no válida",
       "versions": "Basic Pitch 0.4.0, ONNX Runtime 1.32.0, NumPy 1.26.4"
+    },
+    "candidate": {
+      "workflow": 47551801032,
+      "artifact_id": 15945643822,
+      "source_commit": "379de04cb7ef790b98e96e80c686c2910adef280",
+      "sha256_inner": "5bd14ef17fd9af6840f0b3e1700a18ee70d923813aa61436d65a51c96a31497e",
+      "sha256_container": "2e5ef99f5c5dddcf5e4c46a214727c04d8b10cf36cc766722246302b9c93c6ca",
+      "extract_tests": "119 PASS, 1 SKIPPED con dependencias existentes en x86-64",
+      "models_included": false,
+      "wheelhouse_included": false
     }
   }
 }

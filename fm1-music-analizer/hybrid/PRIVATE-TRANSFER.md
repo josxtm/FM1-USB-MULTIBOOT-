@@ -253,3 +253,10 @@ Commit `3eaaeac`: `rpi4/release_manager.py`, `rpi4/update.sh`, `rpi4/rollback.sh
 Ensayo adicional: v0.1.0 → v0.2.0 → v0.3.0 → rollback con archivos ZIP reales y trabajos simulados preservados; la comprobación de servicio detenido fue simulada. La prueba no cubre systemd, Raspberry física ni pérdida de alimentación. Para cada componente aplicar revisión y regresiones privadas antes de transferir.
 
 Dettato ARM64 genérico: prueba 47551477760, PyTorch 2.7.1 CPU, `sympy==1.14.0`, `decorator==5.3.2`; pip check PASS, inferencia sintética y exportación PASS. Son versiones del experimento, no una adaptación validada del maestro ni una receta offline de Pi 4. Basic Pitch mostró diferencias mínimas de `raw_score` entre CPU aun preservando eventos en cinco WAV sintéticos idénticos; no asumir paridad exacta. Rollback: no integrar estos cambios de dependencia hasta completar pruebas privadas.
+
+SHA-256 del lote de actualización en `3eaaeac`:
+
+- `rpi4/release_manager.py`: `733d0f7f537310e477548d1c4ce23a8b0ac14605cbc0bf2dc47485f2626354b7`.
+- `rpi4/update.sh`: `5c4bcdb06c1a197569e197c324a12a1d4c197dbe116e71743b8033eeabb946fe`.
+- `rpi4/rollback.sh`: `d31146741d0a9a8e47c6d27d736c9d2bae98384334f0a927e1a2e4abd9a4e4f4`.
+- `tests/test_rpi4_update.py`: `8d88349ef8441ef38daca5f17f546ca14df04c93f3bbd89721b9a51a8aed9717`.
