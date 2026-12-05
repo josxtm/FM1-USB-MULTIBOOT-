@@ -1,0 +1,25 @@
+# FM-DYNAMIC-SURROGATE-274 · Timbre FM por índice temporal compartido
+
+**Fase 16C / Auditoría 031 · 5 diciembre 2026 UTC. FAIL para producción.** Alternativa al ajuste estacionario y a trasladar tablas armónicas observadas en la altura objetivo: estimar una relación latente común y una curva de índice de modulación por tiempo y velocidad. El método predice **magnitudes** y una envolvente de amplitud aproximada; no recupera fase física, diagrama de operadores, preset ni Note Off. Ningún cambio al transporte FMP2/FVS1, sus vectores o la rama Codex.
+
+## Prueba congelada
+
+- Cadena analítica propia en 16 kHz: cuatro voces PM de un par con relación 2–5, dos controles fuera de ese modelo (aditivo y dos pares con copia a 1.507 muestras). Envelope de ataque 18–38 ms según voz; release y modulación variables y conocidos solo para evaluar. No se publica PCM. Segunda cadena: [Google music-synthesizer-for-android](https://github.com/google/music-synthesizer-for-android/tree/f67d41d313b7dc85f6fb99e79e515cc9d208cfff), núcleo Apache-2.0 y parches propios del banco MSFA del corte 59 (ningún preset de fábrica). Cuatro casos sensibles a modulador; 4–5 son **controles de sensibilidad a velocidad**: velocidad actúa sobre ganancia de portadora y no sobre profundidad de modulación. No significan «portadora pura» ni «sin modulador». Fixture, SHA y licencia fijados antes.
+- En ambas: entrenar por voz/cadena con alturas MIDI 48 y 60 y velocidades 25/50/80/104/124; p53 v33/63/92/115 queda retenido completamente, **sin el ancla v80 de la altura objetivo** del corte 59. p43/p65 se muestran solo como extrapolación diagnóstica, no habilitada. PCM mono, reloj de ataque declarado +96 ms, ventanas Hann de 640 muestras con centro cada 20 ms, de 20 a 680 ms después del ataque. Obtener magnitudes de los primeros 16 armónicos por proyección compleja; norma para evaluar intensidad. Tramas por encima del 1,5 % de la norma máxima en el grupo correspondiente. No se usa un audio retenido para decidir ni ajustar.
+- Plantillas: sintetizar un ciclo de 256 muestras para `sin(θ + I·sin(r·θ+φ))`, con `r=1..8`, `φ=0,π/2,π,3π/2` e `I=0..4` en incrementos de 0,025 radianes. FFT y magnitudes unitarias. Por voz elegir relación y fase mínima media de coseno en tramas de ajuste, variando el índice por trama. Abstenerse con mediana >0,018, p90 >0,080, distancia de costes entre dos relaciones <0,001, o energía no fundamental <1 %. Es un test de encaje matemático, no garantía de procedencia.
+- Comparadores: FM estacionaria (índice mediano por velocidad), FM dinámica (índice por trama), interpolación empírica por trama/velocidad, sin acceder a audio objetivo en ningún método. La última es **afín** a tabla de parciales, no FMP2 de producción. Todos reciben la misma envolvente de intensidad, interpolada por velocidad de las medias geométricas de normas a las dos alturas de ajuste. Métrica: distancia coseno de forma por trama, ponderada por energía en la referencia; RMSE de nivel logarítmico para el mismo conjunto de tramas. Antes de evaluar se exigió ≥25 % de mejora mediana sobre estático, proximidad al comparador fuerte y ninguna regresión >0,010 frente al empírico, además de cero falsas admisiones de controles fuera del modelo.
+
+## Resultado
+
+Medianas entre las medianas de las cuatro voces positivas, cuatro velocidades retenidas por voz:
+
+| Cadena | Estacionario | Índice dinámico | Empírico temporal |
+|---|---:|---:|---:|
+| Analítica de un par | 0,005094 | 0,00002008 | 0,00000424 |
+| MSFA emulado | 0,020700 | 0,002439 | 0,005186 |
+
+- **No pasa.** El índice dinámico supera al estático en ambas medianas, pero en MSFA dos casos exceden el tope de regresión contra el comparador temporal: máximo **+0,02430**. Además, la guarda del laboratorio acepta el control analítico de **dos pares con copia temporal**, cuya mediana sube de 0,00947 empírico a 0,05331 dinámico. Sí rechaza el control aditivo. Que la guarda admita esos casos tiene más peso que la media favorable.
+- Los dos controles MSFA de velocidad en portadora también muestran aparente ajuste FM dinámico a lo largo **del tiempo**. Eso no acredita dependencia espectral con **velocidad**. Separar intensidad, evolución temporal, respuesta a velocidad y mecanismo físico. Las voces emuladas no son Raspberry Pi ni FM-1 físicos.
+- Comparación reproducida en x86-64, NumPy 2.3.5/SciPy 1.17.0, BLAS un hilo: 0,51 s para ambas cadenas incluyendo tablas y lectura, 84,3 MiB de RSS de proceso, sin probar ARM64 ni reproducción interactiva. No entran pesos nuevos; retorno a tabla FMP2/FVS1 ya existente, sin cambios. No implementar un selector por residual de magnitudes ni retocar estos umbrales sobre los mismos negativos.
+
+[Evidencia 274](FM-DYNAMIC-SURROGATE-EVIDENCE-274.json), SHA-256 `995d8a1288ac1a410df80c7e6352ec94ddd816445e51fa88e63137359ad265a6`. Incluye plan, script, entradas, mediana/P90/máximo, abstenciones y métrica de ganancia. Plan SHA-256 `d424d27ab4127a968e4246768c5bb784aea2796b911b457a33fdf0bf460ef4b9`. `confidence:null/BLOCKED_FOR_SELECTION`.
