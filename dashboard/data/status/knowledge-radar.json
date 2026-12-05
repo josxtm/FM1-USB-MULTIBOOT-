@@ -4,10 +4,10 @@
   "project": "MWAVE-FM1",
   "module": "firmware.tutorials",
   "status": "in_progress",
-  "stage": "Inventario audiovisual recuperado y SHRUB integrado",
-  "updated_at": "2026-12-04T19:05:52.395Z",
-  "last_order_summary": "Recuperar inventario PR #125, verificar SHRUB #121 y actualizar estado del Radar.",
-  "summary": "SHRUB #121 fusionada. Inventario audiovisual recuperado desde PR #125 abierta: 102 IDs declarados con evidencia desigual; cobertura y CI pendientes de contraste.",
+  "stage": "Inventario integrado y matriz recuperada",
+  "updated_at": "2026-12-05T00:28:00Z",
+  "last_order_summary": "Integrar inventario #125 con CI verde, recuperar matriz y solicitar catálogo diario #127.",
+  "summary": "PR #125 fusionada y artefacto de CI inspeccionado: 509 filas de catálogo del 30/11, 58 con tutorial documental, 12 referencias y 439 pendientes. Solicitud diaria #127 abierta.",
   "evidence": [
     "Merge 6ea52ef8e9bab798bb67894bf1768a8128e3fe8c",
     "CI 46329750496 y 46329750440 success",
@@ -16,13 +16,16 @@
     "PR 84; merge bf0c044bd244de85cfa3c56e12b5344a43bb02b6",
     "CI 46533591968 y 46533591963; blob f6507202f60148b0b615e045328e414e30aa8aeb",
     "PR #121 merge dbbc3b29825baac04bd744a19c04cb7e49094009",
-    "PR #125 inventario blob f6b93dd95b03d713ed3d12a0ab78522ae011fba8"
+    "PR #125 inventario blob f6b93dd95b03d713ed3d12a0ab78522ae011fba8",
+    "PR #125 merge ac67bd1bda41880b32ab6e326080097341bd0f73",
+    "CI 47250297025 artefacto 15800670102; auditoría REVIEW_REQUIRED, 66 conflictos, 0 errores",
+    "PR #127 c8ff5332e47b52fa430cdc56678cb77a776d23f0"
   ],
   "blockers": [
-    "CI de PR #125 no verificado; inventario no integrado.",
-    "Matriz vigente no contrastada."
+    "Instantánea del 30/11 no vigente para porcentaje actual; PR #127 pendiente de CI.",
+    "Conflictos documentales pendientes de revisión; enriquecimiento musical no medido."
   ],
-  "next_step": "Verificar CI documental, contrastar IDs y recuperar matriz vigente sin duplicar lotes.",
+  "next_step": "Verificar CI #127 y nueva instantánea; seleccionar candidatos por identidad y revisar conflictos.",
   "links": [
     {
       "label": "PR 68",
@@ -39,20 +42,39 @@
     {
       "label": "Inventario #125",
       "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/125"
+    },
+    {
+      "label": "Catálogo #127",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/127"
+    },
+    {
+      "label": "CI Knowledge",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47250297025"
     }
   ],
   "progress": {
     "overall_percent": null,
     "quality": "unknown",
     "as_of": null,
-    "basis": "Matriz posterior al refresco aún no verificada.",
+    "basis": "Matriz v0.7.0 recuperada, instantánea 30/11; no mide enriquecimiento musical ni catálogo actualizado.",
     "phases": [
       {
-        "id": "coverage",
-        "name": "Cobertura documental",
-        "status": "unknown",
+        "id": "discovery",
+        "name": "Descubrimiento",
+        "status": "in_progress",
         "percent": null,
-        "evidence": []
+        "evidence": [
+          "PR #125 integrada"
+        ]
+      },
+      {
+        "id": "documentation",
+        "name": "Documentación",
+        "status": "in_progress",
+        "percent": null,
+        "evidence": [
+          "58/509 filas con tutorial en instantánea 30/11"
+        ]
       },
       {
         "id": "music",
