@@ -848,3 +848,8 @@ Con H0 solo, Basic Pitch acierta 116 completas; añadiendo H1 o H2, cero, inclus
 ## 115. IMMELMANN-SUNVOX-INTAKE-189 / SUNVOX-CLONE-DETACH-CONTROL-190 / 191–192
 
 [Informe y manifiesto](IMMELMANN-SUNVOX-189-192.md). SunVox, productor nuevo: el reemplazo aislado de una instancia clonada mantiene el PCM exacto, y dos comandos iguales cambian el audio por separado. Su altura estable no quedó corroborada ni en salida directa. Conservar como QA de edición, no reserva de precisión tonal; no se ejecutó el motor.
+
+
+## 116. IMMELMANN-SHORT-PITCH-ADMISSION-194 / BP-NO-PRIMARY-196
+
+[Informe y manifiesto](IMMELMANN-SHORT-193-196.md). Una nota de 120 ms con altura corroborada en mezcla y salida directa no alcanza la puerta de inicio ni el umbral de frames; no se presenta al filtro de duración. En control separado de silencio exacto, 7.480 valores no finitos en onsets inferidos y cero emisiones válidas. QA reproducible, no corrector ni métrica de canción.
