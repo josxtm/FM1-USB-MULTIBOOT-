@@ -938,3 +938,11 @@ Rollbacks: retirar copias derivadas o no habilitar el candidato; no se aplican c
 
 - [237–238](DETTATO-DUAL-BOUNDARY-JERSEY-237-238.md): cuatro WAV y PCM exactos de 171, de una cadena distinta a Tectonic. En XPS hay tres identidades completas correctas en RAW descartadas por puntuación, pero el rescate 232 sin cambios se abstiene en las tres (cero propuestas entre 16 descartes en cuatro brazos). El 232 conserva su PASS de desarrollo obligatoriamente aislado; **no transferir como corrector aprobado**.
 - Basic Pitch stock reproducido exactamente: ninguno de los tres casos XPS tiene pico de ataque ≥0,5 ni frame ≥0,3 en la zona de ataque a altura exacta; no es un descarte por máscara ni por la duración mínima. En la mezcla XPM reaparecen dos ataques, pero Dettato ya no presenta el descarte por puntuación que requiere 232. No usar testigos de otra realización ni bajar umbrales. Transferible solo como negativo de integración. `confidence:null/BLOCKED_FOR_SELECTION`.
+
+## §133 · Fase 15C: estado para recuperar la sesión
+
+[Punto de reanudación 15B–15C](PHASE15B-15C-CODEX-RESUME.md): primero restaurar los cambios locales, no reconstruirlos. [239–242](PHASE15C-CONSENSUS-QA-239-242.md): 15 vectores estructurales; 3 dobles coincidencias negativas vetadas por colisión; las 13 oportunidades restantes de Tectonic se dividen en 10 sin ataque RAW cercano y 3 descartes con final prematuro; y las seis omisiones sensibles a máscara presentan colisiones/empates. Microlotes: la igualdad de eventos no basta para reproducir testigo. 232 sigue experimental y ningún motor ni maestro se ha alterado.
+
+## 243 · Cribado sin referencias para no confundir falta de oportunidades con validación
+
+[Diez realizaciones archivadas](DUAL-BOUNDARY-ARCHIVE-TRIAGE-EVIDENCE-243.json), cuatro cadenas: Frost, Fumix, AlejanDrop y NiftySardine. WAV exactos verificados con trazas stock de ambos motores. **0 descartes por puntuación, 0 candidaturas elegibles, 0 altas en las diez**. Incluye series con dinámica/percusión y un control de bombo solo, no diez productores. Ninguna referencia se abrió en el cribado. **SKIPPED como reserva positiva**, no mejora, no evidencia de rechazo fuerte. SHA del agregado `615e2ad2ec1583245eb35f0d99db0caed55e138c43ca715193b3b6a32f0b0c89`.
