@@ -7,7 +7,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from enroll_usb import EnrollmentGateway
 from headless_session import save_config,read_config
 from test_enroll_usb import sample,TOKEN,SELECT
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright,expect
 
 def main():
     snap=sample()
@@ -32,7 +32,7 @@ def main():
                     assert read_config(state) is None
                     page.once("dialog",lambda d:d.accept())
                     page.locator("#activate").click()
-                    page.wait_for_function("document.querySelector('#status').textContent.includes('Sesión guardada')")
+                    expect(page.locator("#status")).to_contain_text("Sesión guardada",timeout=10000)
                     assert read_config(state)["bindings"]["fm1_b"]["slot"]=="1-1.3"
                     assert not page.locator("#activate").is_visible()
                     browser.close()
