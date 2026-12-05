@@ -59,6 +59,7 @@ Auditoría 021 · 5 de diciembre de 2026. Evidencia y prioridades científicas; 
 | 209 | D | La sustracción por recurrencia degrada Jersey y elimina bajo genuino sincronizado. | [Pruebas](PHASE14-MULTIEVIDENCE-206-209.md) |
 | 210 | D/E | Ajuste chirp/portadora: mejorar un coeficiente no identifica origen; falsos por resonancia y aliases PCM. | [Cortes 210–211](CHIRP-AND-CODEX-QA-210-211.md) |
 | 211 | A/B | 11 subvectores y paquete técnico reproducible; testigo futuro ligado a la operación. | [Cortes 210–211](CHIRP-AND-CODEX-QA-210-211.md) |
+| 212 | D/E | Movimiento común de parciales no prueba fuente común. Aclarados los dos SHA del controlador 206 sin cambio semántico. | [Corte 212](CROSS-PARTIAL-DOPPLER-212.md) · [206](BP-ONNX-SILENCE-THREADS-206.md) |
 
 ## Siguientes cortes
 
