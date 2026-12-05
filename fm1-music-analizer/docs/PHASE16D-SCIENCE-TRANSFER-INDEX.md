@@ -44,3 +44,7 @@ Conservar cerrados DUAL-BOUNDARY-232, BRACKET-250, LOCALIZED-HARMONIC-FLUX-261 y
 ### Corte 283 · Cribado paralelo de pares NeuralAcid
 
 [NeuralAcid](NEURALACID-PAIRED-ENTRY-283.md), tres WAV fijados, piano rolls y JSONL originales: seis celdas ocupadas sin ventana dentro del audio en la rejilla nominal de 120 BPM; no se puede asumir alineación ni Note Off. Un solo sintetizador y generador sintético, no reserva de productores. Sin inferencia, ajuste de reloj retrospectivo ni entrenamiento. Interphase continúa como fuente independiente en preparación.
+
+### Corte 284 · Caesium: mezcla publicada frente a stems
+
+[Informe](CAESIUM-STEM-CLOCK-284.md). Maestro con PCM exacto al de Codex; 16 stems con dos decodificaciones repetibles pero con distinta duración respecto del maestro. Cero de 22 ventanas de la suma acreditan reloj compartido bajo el protocolo fijado; controles maestro/maestro y retardo controlado correctos. No transferir etiquetas temporales ni entrenar sobre estas parejas. El nuevo exportador de Codex sirve para censar emisiones, no para obtener etiquetas; no duplicar la inferencia de canciones completas.
