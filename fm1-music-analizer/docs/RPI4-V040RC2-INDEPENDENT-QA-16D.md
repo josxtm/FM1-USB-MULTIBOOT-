@@ -1,0 +1,21 @@
+# RPI4-V040RC2-INDEPENDENT-QA-16D · RC2 publicada, reconstrucción y rollback
+
+**5 de diciembre de 2026 · PASS técnico acotado**, no instalación en Raspberry Pi 4 física, Android físico ni aptitud musical. Se mantiene `confidence:null` / `BLOCKED_FOR_SELECTION`. No se escribió en la rama Codex ni se modificó PR #119, que sigue en borrador.
+
+## Artefacto de publicación y reconstrucción independiente
+
+[GitHub Actions 47566135617, artefacto 15952660282](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47566135617/artifacts/15952660282), descargado y comprobado. ZIP exterior 359.826 bytes, SHA-256 `5c93ba18aec51830e5f9e31b7cb8af4c23ba2d2820338a59e73c42172d1021ef`; CRC y SHA256SUMS correctos. Interior 363.354 bytes, SHA-256 `6a4341b7b6dc284df77d37e44529da69b5ed8ecf78d587a56c162483cfc28a43`. Snapshot `134bb50dfecb76372a4b9dfa7e510aa6773bacbd`, tarball SHA-256 `5e01bb1bcb4eeacc624139dc7e73900f335467ea37cebb8b8b29c9e999421986`. El empaquetador stock se ejecutó sobre la copia del snapshot y lista del tarball; el resultado fue **idéntico byte a byte** al ZIP publicado. Integridad CRC, 144 archivos del manifiesto con tamaño+SHA y 145 entradas incluido el manifiesto. SHA del manifiesto `9c1443182519b1896d019312520d88efb7e4ccec30d52d63b9ad11492ed8837c`. Sin maestro, ruedas, pesos ni audio privado. La protección posterior contra archivo hostil de `181a2d0` no está incluida en este snapshot.
+
+## Terminación de trabajadores, suite y prueba negativa
+
+- El cambio respecto a RC1 está en el observador de prueba: trata `FileNotFoundError` y `ProcessLookupError` como desaparición, comprueba identidad por PID y tiempo de nacimiento, y distingue reutilización y zombie. Mantiene el plazo de tres segundos y prueba que un proceso vivo no se confunde con uno finalizado. No añade una corrección de `worker.py`, tampoco prueba los descendientes de un trabajador.
+- Ejecutado sobre el ZIP extraído exacto: **127 PASS, 1 SKIPPED** con dependencias de QA presentes en Linux x86-64/Python 3.12.16; el log de GitHub coincide en el recuento. Suite local SHA `b71812774974f3196c5601c2370f274d6f77c8c7292deea6fca052c837a01e40`. Doce repeticiones del par muerte real/control vivo: **12/12** cada caso, log `8a016ffae19c6ec2069039ad52ab1548a075b6c3fffa22fd43eeaca09f360ffe`.
+- Control negativo independiente: en una copia descartable, omití solo la señal de muerte del padre en el lanzador; **la prueba stock falló como debía** con `worker survived parent exit`. Log `e76a4bbe1975f6dc96673df538a23bad935c998e94694231041904fdf170677`. Ningún cambio al ZIP ni a Codex. Sigue siendo un resultado acotado: la lectura inicial antes de capturar el tiempo de nacimiento presupone que el proceso aún existe; no se certifica ausencia universal de carreras.
+
+## Prueba de actualización y vuelta atrás
+
+RC1 y RC2, ZIP reales reconstruidos y cotejados con sus SHA de publicación. Actualización RC1→RC2 en instalación temporal x86-64 y rollback al RC1 original; hashes completos del árbol restaurado y del desplazado, archivo de un trabajo de prueba idéntico. La comprobación de servicio activo **simulada** rechazó la actualización sin cambiar la instalación. [Evidencia](RPI4-V040RC2-ROLLBACK-EVIDENCE-16D.json), SHA `6984efd0b62ca6eed4a86f3e1944498614c410027e5e88999993e80ed8d2a8a2`. No es prueba con systemd real, cortes de energía, una instalación del usuario ni persistencia en Pi física.
+
+## Consumo y paridad
+
+[CI ARM64 47565622115](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47565622115/job/145816604374), revisión `f9523b3`, diagnóstico separado del paquete. Contenedor ARM64 genérico sin red durante instalación y ejecución, dependencias preparadas online; Dettato limpio, Basic Pitch ONNX parcial (sin TensorFlow). Cgroup alcanzó 2.684.354.560 bytes, contador max 1309, sin OOM ni swap; incluye caché de archivos y varias fases. No se verificó margen físico ni ahorro de memoria. No hay nueva paridad entre arquitecturas sobre música real: se conserva resultado histórico sobre cinco WAV sintéticos idénticos de Basic Pitch, tres con desviación de puntuación cruda ≤1,1921e-7 sin cambio de eventos; no generalizar. [CI posterior 47566296557](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47566296557) correcto en revisión documental `a0c20f6b1c29ab761af3fdfe3a2f6f9649dfd962`, distinta del snapshot empaquetado.
