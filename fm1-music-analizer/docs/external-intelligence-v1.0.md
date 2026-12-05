@@ -1983,4 +1983,4 @@ Cotejo independiente sin tocar el maestro ni la rama de Codex. FMP2/FVS1: 448.00
 
 ### Cortes 182–185: vínculo del slot y repetición acústica
 
-[QA DDA02](DETTATO-TOKEN-SIBLING-182-185.md): dos inserciones de un mismo token coinciden con la repetición de la banda del WAV. La sesión archivada tiene un único comando sostenido en la ruta solista, pero no se verificó equivalencia de render. El bounce está silenciado y no alinea; no certificar reataques de comando ni modificar decisiones. Reserva independiente aún pendiente.
+[QA DDA02](DETTATO-TOKEN-SIBLING-182-185.md): dos inserciones, cada una ligada a su propio token RAW, siguen aproximadamente el período de la banda del WAV. La sesión archivada tiene un único comando sostenido en la ruta solista, pero no se verificó equivalencia de render. El bounce está silenciado y no alinea; no certificar reataques de comando ni modificar decisiones. Reserva independiente aún pendiente.
