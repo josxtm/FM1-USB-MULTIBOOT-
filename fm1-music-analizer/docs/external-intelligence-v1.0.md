@@ -1952,3 +1952,6 @@ Cotejo independiente sin tocar el maestro ni la rama de Codex. FMP2/FVS1: 448.00
 
 - **05/12/2026 · [NIFTY-PRE-RAW-ONSET-154–156](NIFTY-PRE-RAW-ONSET-154-156.md).** Un ataque subumbral y un valle de cuerpo explican la pérdida pre-RAW en un control. Con dos celdas de diagnóstico y evidencia de la propia mezcla aislada reaparece una identidad, sin donante. No se activa sin ancla, confirmación y reserva independientes.
 - **05/12/2026 · [FARHAD-PROGRESSIVE-RENDER-ADMISSION-157](FARHAD-PROGRESSIVE-RENDER-ADMISSION-157.md).** Congelado TripleOscillator de una producción Progressive House nueva con dos PCM idénticos. Excluidos original mezclado y brazo Zyn; sin transcripción ni reserva consumida.
+
+- **05/12/2026 · [FARHAD-PROGRESSIVE-158–160](FARHAD-PROGRESSIVE-158-160.md).** Banco Progressive House de otro autor: 128 comandos, tres portadoras físicas corroboradas, resultados radicalmente distintos por eje. Puente 156 sin oportunidades válidas; 159 no supera sus controles. No cambiar la regla de altura ni el motor.
+- **05/12/2026 · [FARHAD-NATIVE-RETRIGGER-MERGE-161](FARHAD-RETRIGGER-MERGE-161.md).** Cuatro reataques genuinos en la voz congelada, retirados mediante control de duración. Los motores distinguen ambos brazos en la portadora intermedia sin perder identidades intactas. No generalizar a otras voces.
