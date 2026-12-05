@@ -55,3 +55,21 @@ python fm1-music-analizer/hybrid/summarize_fulltrack.py \
 ```
 
 Para Dettato utilizar `--engine dettato` y el manifiesto local del modelo con su SHA correspondiente. El ejecutor impide sobrescribir sus salidas; ejecutar cada motor por separado y preservar también los errores. Para una comparación de recursos rigurosa, repetir sin otros trabajos y medir cgroup por etapa. La existencia de un ZIP no certifica inferencia ni exactitud musical; el informe verifica la integridad del contenido pero no sustituye referencias independientes.
+
+## Discrepancias por intervalo: Trilithon completo
+
+Asignación por instante de ataque, intervalos cronológicos de 30 s; cada fila muestra parejas de igual altura/inicio, emisiones Basic Pitch sin pareja y emisiones Dettato sin pareja, respectivamente. En las parejas se usa el ataque de Basic Pitch. El emparejamiento es global y máximo, no se recalcula por intervalo; las cifras excluyen emparejar eventos cuyo rol estimado de percusión difiere. Es una localización de desacuerdos entre motores, **no una estimación de omisiones o falsos positivos**, ni una clasificación de secciones:
+
+| Intervalo s | Parejas | Solo Basic Pitch | Solo Dettato |
+|---|---:|---:|---:|
+| 0–30 | 62 | 134 | 587 |
+| 30–60 | 31 | 102 | 1.025 |
+| 60–90 | 85 | 107 | 1.003 |
+| 90–120 | 63 | 111 | 947 |
+| 120–150 | 100 | 103 | 1.081 |
+| 150–180 | 132 | 148 | 1.464 |
+| 180–210 | 70 | 146 | 1.113 |
+| 210–240 | 60 | 127 | 713 |
+| 240–242,978 | 0 | 2 | 0 |
+
+Por ejemplo, 150–180 s concentra el mayor número de emisiones sin pareja Dettato en esta comparación. Sin una referencia completa no puede determinarse cuántas son aciertos ni atribuirse el desacuerdo a una causa acústica. La etiqueta de percusión es estimada y no acredita la fuente instrumental.
