@@ -1,0 +1,140 @@
+{
+  "arms": {
+    "isolated": {
+      "bp_input_sha256": "1ede976012aa790f15b3a892413965b0554f526083cc37d58ad0286acc23a92a",
+      "det_percussion_emissions": 6,
+      "det_score_discards": 0,
+      "engines": {
+        "bp": {
+          "any_pitch_coincidence": 9,
+          "complete_command": 9,
+          "complete_operational": 9,
+          "emissions_in_support": 12,
+          "median_signed_end_error_ms_conditional_on_hit": 82.4176,
+          "octave_down_coincidence": 0,
+          "octave_up_coincidence": 0,
+          "onset": 9,
+          "positive_pitch_support_not_onset": 9
+        },
+        "grouped": {
+          "any_pitch_coincidence": 8,
+          "complete_command": 8,
+          "complete_operational": 8,
+          "emissions_in_support": 11,
+          "median_signed_end_error_ms_conditional_on_hit": -3.39985,
+          "octave_down_coincidence": 0,
+          "octave_up_coincidence": 0,
+          "onset": 8,
+          "positive_pitch_support_not_onset": 8
+        },
+        "raw": {
+          "any_pitch_coincidence": 8,
+          "complete_command": 8,
+          "complete_operational": 8,
+          "emissions_in_support": 11,
+          "median_signed_end_error_ms_conditional_on_hit": -3.6862000000000004,
+          "octave_down_coincidence": 0,
+          "octave_up_coincidence": 0,
+          "onset": 8,
+          "positive_pitch_support_not_onset": 8
+        },
+        "repair": {
+          "any_pitch_coincidence": 8,
+          "complete_command": 8,
+          "complete_operational": 8,
+          "emissions_in_support": 11,
+          "median_signed_end_error_ms_conditional_on_hit": -3.4000000000000004,
+          "octave_down_coincidence": 0,
+          "octave_up_coincidence": 0,
+          "onset": 8,
+          "positive_pitch_support_not_onset": 8
+        }
+      },
+      "runtime": {
+        "bp": {
+          "elapsed_s": 0.5427,
+          "inference_s": 0.3307,
+          "rss_MiB": 244.4023
+        },
+        "det": {
+          "elapsed_s": 69.7609,
+          "inference_s": 68.1874,
+          "rss_MiB": 1575.707
+        }
+      }
+    },
+    "mix": {
+      "bp_input_sha256": "ebd22b5f68e3965fa5d1fd6b4912942bb14212dcd422f0e8b78c3cc01eef0303",
+      "det_percussion_emissions": 0,
+      "det_score_discards": 0,
+      "engines": {
+        "bp": {
+          "any_pitch_coincidence": 9,
+          "complete_command": 5,
+          "complete_operational": 6,
+          "emissions_in_support": 53,
+          "median_signed_end_error_ms_conditional_on_hit": 41.4763,
+          "octave_down_coincidence": 0,
+          "octave_up_coincidence": 2,
+          "onset": 9,
+          "positive_pitch_support_not_onset": 9
+        },
+        "grouped": {
+          "any_pitch_coincidence": 8,
+          "complete_command": 0,
+          "complete_operational": 0,
+          "emissions_in_support": 28,
+          "median_signed_end_error_ms_conditional_on_hit": null,
+          "octave_down_coincidence": 0,
+          "octave_up_coincidence": 7,
+          "onset": 0,
+          "positive_pitch_support_not_onset": 0
+        },
+        "raw": {
+          "any_pitch_coincidence": 8,
+          "complete_command": 0,
+          "complete_operational": 0,
+          "emissions_in_support": 28,
+          "median_signed_end_error_ms_conditional_on_hit": null,
+          "octave_down_coincidence": 0,
+          "octave_up_coincidence": 7,
+          "onset": 0,
+          "positive_pitch_support_not_onset": 0
+        },
+        "repair": {
+          "any_pitch_coincidence": 8,
+          "complete_command": 0,
+          "complete_operational": 0,
+          "emissions_in_support": 28,
+          "median_signed_end_error_ms_conditional_on_hit": null,
+          "octave_down_coincidence": 0,
+          "octave_up_coincidence": 7,
+          "onset": 0,
+          "positive_pitch_support_not_onset": 0
+        }
+      },
+      "runtime": {
+        "bp": {
+          "elapsed_s": 0.4699,
+          "inference_s": 0.2652,
+          "rss_MiB": 244.4844
+        },
+        "det": {
+          "elapsed_s": 66.8951,
+          "inference_s": 65.6231,
+          "rss_MiB": 1588.6523
+        }
+      }
+    }
+  },
+  "confidence": null,
+  "controller_sha256": "744586d828fbb71f2f09048dff20862dd66c7422579accfd20148bbe85cdab15",
+  "id": "MILKYGOOSE-BASS-ISOLATION-248",
+  "isolation_pcm_sha256": "d4242d9e83d9a8ff624870ed4e58cc6b520642bec9ddb337f5cdbade2686f1ef",
+  "isolation_wav_sha256": "8e2776a3d5be040f5aa7b4610918c74c7e194cb326585389adfab783bd449126",
+  "plan_sha256": "9c5a0fa2ff93ec0c220c3ab5562f817b00fabc658247732396055c9a79ad6464",
+  "positive_only_bass_identities": 9,
+  "score_controller_sha256": "7375774d33022c4a038a6c401ed1fc2a7bd103a7214076476e729c8c350fcaee",
+  "selection": "BLOCKED_FOR_SELECTION",
+  "status": "DIAGNOSTIC_ONLY"
+}
