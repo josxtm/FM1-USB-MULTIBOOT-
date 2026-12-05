@@ -1,0 +1,28 @@
+{
+  "composition_id": "NEON-SKYLINE-MIX-66",
+  "format": {
+    "channels": 2,
+    "container": "WAV",
+    "frames": 1486451,
+    "sample_rate": 48000,
+    "subtype": "FLOAT"
+  },
+  "historical_pcm_relation": "same SHA as frozen cut 66 and independent replay cut 83",
+  "kind": "new_render",
+  "license": "Vibez GPL-3.0-or-later; no redistribuci\u00f3n de proyecto o PCM en esta entrega.",
+  "pcm_sha256": "88f3271a590de0bd18673e361df8f9fa0dd5a8aa312fee5faf5d8fb040464e6a",
+  "project_sha256": "6bfb9b3715c311f0d5ae522fe276dc6297b97f996c90dfe6cb290944b9eb7e02",
+  "reference_sha256": "8073541b405c2f5da4fe80e07b78fb6b6e7f334df7f9b00b4bf57b65597bf019",
+  "render": {
+    "dependencies": [
+      "Rust/Cargo 1.94.0, lock del proyecto; sin plugins externos"
+    ],
+    "recipe": "NEON-SKYLINE-RENDER-REPRODUCTION.md: mezcla 0\u201364 beats. Usar evaluate_neon.references; serializar lista tonal combinada mediante json.dumps(sort_keys=True,indent=2,allow_nan=False) y LF final. Es transporte can\u00f3nico de las mismas filas, no referencia reajustada.",
+    "renderer": "Vibez offline",
+    "warnings": [
+      "Pico >1 FS permitido en float. Kit sin muestras; referencia 123 comandos tonales, no final audible."
+    ]
+  },
+  "revision": "1d2c708ffedfbe03256e1cc9003c57be417cdfcd",
+  "wav_sha256": "4dfc27d04fa2556a7dec29ac2bd3fa635b3efa9b0bcaffcb1bd66cf4f3b40bf7"
+}

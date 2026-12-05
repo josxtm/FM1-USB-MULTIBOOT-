@@ -1,0 +1,27 @@
+{
+  "composition_id": "IMMELMANN-MIX-A-194",
+  "format": {
+    "channels": 2,
+    "container": "WAV",
+    "frames": 43659,
+    "sample_rate": 44100,
+    "subtype": "FLOAT"
+  },
+  "kind": "new_render",
+  "license": "Jimsey; autorizaci\u00f3n p\u00fablica CC descrita sin variante confirmada; no redistribuir.",
+  "pcm_sha256": "277901df51dc07d82a9ca7d7620b219320b2ed9a8c73a02d41848ac925cc0258",
+  "project_sha256": "749a175e61df752843a05a1d97f09dfc9e08191e4c7f2eae575f5c76c6d44585",
+  "reference_sha256": "135fcdd872c754b3ae3fe727435264168390b34b9bce7bef529439fd571d7a9d",
+  "render": {
+    "dependencies": [
+      "libSunVox SHA 291b24de4461b0942ff45c364bdc9d3fdf7845038a496cfa5ca34872c952006b"
+    ],
+    "recipe": "IMMELMANN-SHORT-193-196.md; A sin modificar, 512 tramas por callback, 44100 float est\u00e9reo. La referencia enlazada es el expediente de un gate, no un banco exhaustivo.",
+    "renderer": "SunVox 2.1.4d offline",
+    "warnings": [
+      "Corte local de un caso causal; no confundir scope int16 ni brazo C con toma original."
+    ]
+  },
+  "revision": "SunVox 2.1.4d / cut 194",
+  "wav_sha256": "bfd296e90b71ee5bcbb047cbcdf8fc20e1ddbca0757ee23cc1c21050ff29e4cf"
+}

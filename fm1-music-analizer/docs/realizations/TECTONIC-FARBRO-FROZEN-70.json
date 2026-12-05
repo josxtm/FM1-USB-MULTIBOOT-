@@ -1,0 +1,28 @@
+{
+  "composition_id": "TECTONIC-FARBRO-FROZEN-70",
+  "format": {
+    "channels": 2,
+    "container": "WAV",
+    "frames": 604800,
+    "sample_rate": 44100,
+    "subtype": "FLOAT"
+  },
+  "kind": "new_render",
+  "license": "Autor Farbro; CC BY seg\u00fan LICENSES.TXT, versi\u00f3n no indicada.",
+  "pcm_sha256": "63d197a8f2e6b09ffc6bcb32dcf0e927447e40ca2dbd613843db5a0d70739bd1",
+  "project_sha256": "77e2dd014b7dfa38e387fa2ae8124fe305aafc89233f14be9e6cfbeeb55d05c9",
+  "reference_sha256": "84c2c7a60ed73e096b4d1545a1f16e2b2e6a0f2834264a4a81f9acc957b76386",
+  "render": {
+    "dependencies": [
+      "LMMS 1.2.2 Linux x86_64 AppImage SHA-256 6cdc45a0699b8cd85295c49bcac03fcce6f3d8ffd7da23d646d0cb4258869b76",
+      "offscreen Qt, SDL dummy; HOME nuevo"
+    ],
+    "recipe": "LMMS-RENDER-REPRODUCTION.md, fuente revisada y descomprimida, recorte [604800,1209600). Validar el SHA de referencias antes de inferir.",
+    "renderer": "LMMS 1.2.2",
+    "warnings": [
+      "Nuevo render no garantizado exacto; se fija el artefacto hist\u00f3rico, no autocertificar un render nuevo. Pico >1 FS intacto; 18 avisos empty.wav documentados."
+    ]
+  },
+  "revision": "94363be152f526edba4e884264d891f1361cf54b",
+  "wav_sha256": "61b06a2e779b2627e8b6e6e45552e19b87af5f4603299d9dac1868cf79277bf8"
+}

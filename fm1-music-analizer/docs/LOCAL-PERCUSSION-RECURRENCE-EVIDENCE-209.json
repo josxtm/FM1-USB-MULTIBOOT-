@@ -1,0 +1,29 @@
+{
+  "id": "LOCAL-PERCUSSION-RECURRENCE-209",
+  "plan_sha256": "13aa4716a626978885c3262c533f6adfd2a6a8c21e4db392ae72b1ce5b46008f",
+  "script_sha256": "a7fa748c3d7d41580fc0f332bb2e93e20c0b40d6cb14b646c00c5e0341f0484d",
+  "results": {
+    "XL": {
+      "detections": 30,
+      "dry_proxy_rmse_before": 0.0749812690199721,
+      "dry_proxy_rmse_after": 0.08059292257383674,
+      "error_reduction_db": -0.6268823738588267,
+      "removed_rms": 0.06486906172198262
+    },
+    "XP": {
+      "detections": 30,
+      "dry_proxy_rmse_before": 0.1277222152831253,
+      "dry_proxy_rmse_after": 0.14865151946424604,
+      "error_reduction_db": -1.3180582040039877,
+      "removed_rms": 0.12265689328154956
+    },
+    "synchronous_true_bass_negative": {
+      "detections": 21,
+      "bass_recovered_fraction": 0.4985866404979513,
+      "bass_projection_lost": 0.5014133595020481
+    }
+  },
+  "runtime_s": 0.4035414660000072,
+  "rss_MiB": 143.5390625,
+  "stage": "diagnostic component, no engine events changed"
+}

@@ -1,0 +1,168 @@
+{
+  "vector_sha": "ef133933f671437f58c3e1b12240f518b1f95d567174c61e281c7a1b7f6d9191",
+  "tests": [
+    {
+      "id": "restore_only_overlap",
+      "expected": [],
+      "diagnostic": [],
+      "match": true,
+      "detail": [
+        [
+          "one",
+          "abstained_conflict",
+          "overlap_or_existing_identity"
+        ]
+      ]
+    },
+    {
+      "id": "bundle_fixture_preview",
+      "expected": [
+        "bundle"
+      ],
+      "diagnostic": [
+        "bundle"
+      ],
+      "match": true,
+      "detail": [
+        [
+          "bundle",
+          "diagnostic_proposed",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "genuine_child_geometry_indistinguishable_cannot_edit",
+      "expected": [],
+      "diagnostic": [
+        "bundle"
+      ],
+      "match": false,
+      "detail": [
+        [
+          "bundle",
+          "diagnostic_proposed",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "accept_exact_contact",
+      "expected": [
+        "one"
+      ],
+      "diagnostic": [
+        "one"
+      ],
+      "match": true,
+      "detail": [
+        [
+          "one",
+          "diagnostic_proposed",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "wrong_endpoint_reject_companion_removal",
+      "expected": [],
+      "diagnostic": [],
+      "match": true,
+      "detail": "proposed event outside audio support"
+    },
+    {
+      "id": "stale_row_reject_whole",
+      "expected": [],
+      "diagnostic": [],
+      "match": true,
+      "detail": "missing or stale previous event"
+    },
+    {
+      "id": "stale_revision",
+      "expected": [],
+      "diagnostic": [],
+      "match": true,
+      "detail": "stale or absent baseline revision"
+    },
+    {
+      "id": "two_fresh_ids_conflicting_geometry",
+      "expected": [],
+      "diagnostic": [],
+      "match": true,
+      "detail": [
+        [
+          "a",
+          "abstained_conflict",
+          "duplicate_shared_target_or_overlap"
+        ],
+        [
+          "b",
+          "abstained_conflict",
+          "duplicate_shared_target_or_overlap"
+        ]
+      ]
+    },
+    {
+      "id": "different_track_not_collision",
+      "expected": [
+        "a"
+      ],
+      "diagnostic": [
+        "a"
+      ],
+      "match": true,
+      "detail": [
+        [
+          "a",
+          "diagnostic_proposed",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "second_proposal_has_unrelated_valid_peer",
+      "expected": [
+        "c"
+      ],
+      "diagnostic": [
+        "c"
+      ],
+      "match": true,
+      "detail": [
+        [
+          "a",
+          "abstained_conflict",
+          "duplicate_shared_target_or_overlap"
+        ],
+        [
+          "b",
+          "abstained_conflict",
+          "duplicate_shared_target_or_overlap"
+        ],
+        [
+          "c",
+          "diagnostic_proposed",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "overlapping_identity",
+      "expected": [],
+      "diagnostic": [],
+      "match": true,
+      "detail": [
+        [
+          "a",
+          "abstained_conflict",
+          "duplicate_shared_target_or_overlap"
+        ],
+        [
+          "b",
+          "abstained_conflict",
+          "duplicate_shared_target_or_overlap"
+        ]
+      ]
+    }
+  ]
+}
