@@ -871,3 +871,7 @@ Con H0 solo, Basic Pitch acierta 116 completas; añadiendo H1 o H2, cero, inclus
 ## 120 · Auditoría 022: ONNX, manifiestos y prueba atómica 202
 
 [Informe 206–209](PHASE14-MULTIEVIDENCE-206-209.md) · [contrato ONNX](BP-ONNX-SILENCE-THREADS-206.md) · [cinco manifiestos externos](realizations/INDEX-EXTERNAL-REALIZATIONS-208.json). Causa reproducida: hilos ORT cambian la derivada y el posprocesador divide por cero; ningún NaN/Inf en matrices crudas, ninguna nota en los nueve ensayos de silencio. Codex `a004c1a`: 10/11 equivalentes bajo adaptación diagnóstica, el testigo ausente todavía genera propuesta no automática. No confundir revisión con aprobación. Cinco manifiestos pasan integridad local. La sustracción de percusión por recurrencia 209 queda FAIL, no usar automáticamente ni como evidencia de ausencia de una voz.
+
+## 121 · Corte 210–211: verificación del testigo y límite del barrido de bombo
+
+[Informe y manifiesto](CHIRP-AND-CODEX-QA-210-211.md). `421f4c2` CI `47513450950`: 11/11 subvectores de flujo sintético; abstención por defecto. Un testigo para producción tendría que ligar revisión, IDs y valores prev/nuevo: el callback actual solo recibe evidencia y en QA la misma referencia admite dos finales incompatibles (sin aplicación). Candidata técnica local 103 entradas, reproducible desde el ZIP extraído y rechaza cambio sin manifiesto; no es v2.78 integrada. El modelo por barrido 210 reduce marginalmente error de coeficiente de Jersey, pero falla 65 negativos sintéticos; no usar para recuperar, retirar o atribuir eventos.
