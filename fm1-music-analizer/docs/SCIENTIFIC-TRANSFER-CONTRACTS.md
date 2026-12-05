@@ -544,3 +544,8 @@ QA reproducible: partir del mismo patrón y comparar submezclas nativas sin camb
 ### IMMELMANN-SHORT-BP-PREFLIGHT-195 · Diferenciar falta de pico y descarte por longitud
 
 [Receta y parámetros](IMMELMANN-SHORT-193-196.md). El acceso al filtro primario debe confirmarse por traza; si no ocurre, la falta de coincidencia no es un rechazo de duración. Para silencio exacto, registrar no finitos intermedios sin confundirlos con falla de ejecución; la salida aquí es válidamente vacía. PASS de QA, sin recomendar cambios de umbral.
+
+
+### BP-SILENCE-BATCH-CAUSE-200 · QA de procedencia numérica
+
+[Vectores y límites](IMMELMANN-CROSSENGINE-197-200.md): CPU ONNX fijo, ventanas cero iguales, lote 1 repetible pero otros tamaños alteran primeras 85 filas ya antes de concatenar. Registrar backend, hilos, tamaño de lote y PCM, y separar no finitos intermedios de salida válidamente vacía. La prueba de guard de denominador es sólo de silencio exacto; sin cambio a producción.
