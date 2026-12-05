@@ -175,3 +175,5 @@ PASS: schema, all CSV columns, report/abstention counts and MIDI messages/Pretty
 2026-12-05 UTC — Ingeniería: candidata empaquetable y suite de extracción verificadas; instalación offline desde cero y compatibilidad con el maestro siguen BLOCKED hasta obtener dependencias autorizadas y probar una copia privada. Preparación de candidata para transferencia PASS acotado; ingeniería integral y precisión musical no certificadas. Evaluación de ONNX sobre silencio/fragmento sin modificación del decodificador documentada; pendiente reserva musical de la protección numérica.
 
 2026-12-05 UTC — Candidata técnica de transferencia: ZIP de snapshot `9e0df32` generado y probado en extracción (100 PASS, 1 SKIPPED), SHA `c4a2ccdf4c41466faa881947cb5ddb6f71f60d98dc69292d9d9e7e0c3163d380`. No es integración al maestro ni certificación musical; el CI de esta documentación se consulta en la PR.
+
+2026-12-05 UTC — Regresiones opt-in: 3 PASS Basic Pitch con modelo real y nota sintética; 4 PASS trazabilidad/Melodia sintéticas; 1 PASS observador Dettato simulado. No son pruebas de precisión en una reserva independiente.
