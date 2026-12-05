@@ -230,3 +230,20 @@ Comprobación de metadatos web el 04-12-2026; no se ha visionado contenido audio
 | FM1-Dock 0.8 — 15 sintetizadores | Informe anterior sin enlace directo | ID, fecha y prestaciones pendientes | PRACTICE |
 
 Balance incremental: un ID nuevo contrastado respecto a la tabla histórica declarada de 101 (102 registrados por ID en conjunto, con niveles de evidencia distintos), un ID candidato adicional no confirmado y tres pistas sin ID. No se acredita deduplicación completa frente a todos los lotes CONTRACT v2.
+
+## 2026-12-05 — revisión incremental
+
+Ventana de búsqueda: 03–05 diciembre (solapamiento con revisión del 04). Búsquedas web: `site:youtube.com/watch "FM-1" "M-VAVE" after:2026-12-02` y `YouTube M-VAVE FM1 firmware STEPPA diciembre 2026 December 4 5`. Cobertura parcial; no se consultaron exhaustivamente canales, Shorts ni directos. Metadatos de YouTube accesibles, sin visionado ni transcripción.
+
+| ID | Publicación | Canal | Título y enlace | Prioridad / categoría | Firmware | Evidencia y acción |
+|---|---|---|---|---|---|---|
+| sbYixzIoxnE | 2026-12-03 | Noisebud | [M-Vave FM-1 Firmware "Wild" - The Fill function](https://www.youtube.com/watch?v=sbYixzIoxnE) | P1 / tutorial | Wild, versión desconocida | Título y fecha de YouTube; función Fill anunciada, comportamiento pendiente. PRACTICE: contrastar manual y controles antes de redactar ejercicio. |
+| TXydIjrM7gw | 2026-10-21 | M-VAVE | [M-VAVE FM-1 Open-Source Firmware｜Workbench & Operation Guide](https://www.youtube.com/watch?v=TXydIjrM7gw) | P1 / instalación y herramientas | Oficial, versión no indicada en vídeo | Alta retrospectiva fuera de ventana; descripción oficial enumera Workbench, instalación, proyectos y tonos. PRACTICE: contrastar instrucciones y advertencias con documentación oficial. |
+
+### Contraste documental (no son altas de vídeos)
+
+- STEPPA 1.0: [anuncio del autor, 03-12](https://danzaimusic.com/news/steppa-1-0-released/), confirma lanzamiento y MIDI USB/TRS/Bluetooth. El vídeo E_ULwXpCsTQ ya consta en inventario; no duplicar. Interés PRACTICE y LINK, sin activar nodos.
+- BANG BANG 1.2.1: [página del autor](https://danzaimusic.com/firmware/bangbang/), fecha 04-12; actualización de navegación HOME y guía de inicio. No se localizó vídeo nuevo específico en esta búsqueda. Interés PRACTICE y SCREEN; no afirmar cambios de protocolo.
+- [Noticias DanZai](https://danzaimusic.com/): referencias del 04–05 diciembre a Tonitor y nuevos firmwares; pistas documentales pendientes de contraste con sus autores, no vídeos.
+
+Balance: dos IDs nuevos respecto al archivo leído, uno dentro de ventana y uno retrospectivo. No se acredita deduplicación frente a todos los lotes ni cobertura multilingüe exhaustiva. Checkpoint de consulta parcial: 2026-12-05; conservar solapamiento en siguiente revisión. No se modifican lotes ni productos.
