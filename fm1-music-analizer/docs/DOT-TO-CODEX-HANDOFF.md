@@ -891,3 +891,11 @@ Con H0 solo, Basic Pitch acierta 116 completas; añadiendo H1 o H2, cero, inclus
 - **[219](SCNET-BASE-LOCAL-BASS-219.md), PASS ejecución local / FAIL puerta acústica:** base oficial SHA `f8aff3bc8dd816aad392800d9d69519add719a2fbd22550af6f8cb2138d25ff5`, MIT explícito para pesos oficiales, datasets por separado. Dos procesos repiten hashes de los cuatro stems. Mejora ~4,91–5,01 dB en ataques, pero 12/12 huecos de bajo seco contaminados según el umbral congelado. No pasar al decodificador ni usar como testigo de ataque/final/familia. No hay transferencia de modelos.
 
 Rollback 217–219: mantener revisores/experimentos optativos y todas las emisiones stock; no hay ediciones que deshacer. `confidence:null/BLOCKED_FOR_SELECTION`. [Índice de fase 15](PHASE15-SCIENCE-TRANSFER-INDEX.md).
+
+## §125 · Pruebas sobre omisiones naturales y recorte histórico (220–223)
+
+- **[220](NATURAL-ALTERNATE-OMISSION-220.md), FAIL como recuperación**: YourMT3+ reconoce Immelmann p36 en el directo, pero no en mezcla A, donde también lo omiten BP y Dettato. v2.77 produce CSV válidos vacíos. YourMT3+ no ofrece p32 ni final en Jersey A/H/O; 39 emisiones de batería idénticas entre brazos. No usar testigos de pista aislada o percusión para atribuir tono de la mezcla.
+- **[221–222](STEREO-LAG-INDEPENDENCE-221-222.md), FAIL para atribución**: diagonalización de covarianzas retardadas pasa el control lineal 8/8 y rechaza 5/5 negativos iniciales, pero acepta 4/12 efectos estéreo de una sola voz en control nuevo. No convertir geometría de dos componentes en identidad de dos fuentes. Immelmann/Jersey no son admisibles por rango y Neon tampoco.
+- **[223](TECTONIC-HISTORICAL-RECLIP-223.md), PASS técnico**: se localizó el render resuelto histórico y se reconstruyó el recorte exacto de Tectonic con los mismos WAV/PCM/referencias. El nativo sin resolver no coincide y se rechaza. Si Codex ya tiene el render resuelto, recortar `[604800,1209600)` sin alterar niveles; si no, no sustituir un render nuevo. No se distribuye WAV ni se acredita render exacto desde cero. El control de identidad funciona con el verificador de `fd27757`.
+
+Sin aplicar ediciones, `confidence:null/BLOCKED_FOR_SELECTION`. No cambia la PR, el maestro ni la política de cuarentena.
