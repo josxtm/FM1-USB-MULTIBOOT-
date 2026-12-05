@@ -2135,3 +2135,7 @@ Ver [267](OCTAVE-COMPETING-FIT-267.md). El ajuste por parciales exclusivos disti
 ### Corte 277 · QA de identidades bajo emparejamientos máximos
 
 [MATCH-IDENTITY-ROBUSTNESS-277](MATCH-IDENTITY-ROBUSTNESS-277.md): separar cardinalidad, cobertura segura y ambigua, y pareja única. 689 grafos exhaustivos y cuatro vectores temporales; se conservan los TP/FP/FN en archivos de Tectonic y Stanley. Una referencia de ataque de v2.77 en Tectonic admite dos emisiones. Para Codex: incorporar solo como QA opcional de conservación, sin alterar el evaluador stock ni etiquetar automáticamente. Los posibles cambios de identidad no son pérdidas confirmadas; no se activa selección automática.
+
+### Fase 16D · Candidatos emitidos y evidencia especializada
+
+[Índice 16D](PHASE16D-SCIENCE-TRANSFER-INDEX.md) y [contrato de datos](FM1-EMITTED-CANDIDATE-DATA-CONTRACT.md). [Corte 278](EMITTED-CANDIDATE-CENSUS-278.md): 146 filas de Basic Pitch y Dettato por etapa en cuatro realizaciones derivadas reproducibles. Dos referencias nuevas de altura y soporte en LB302; no hay reserva independiente ni negativos reales inequívocos suficientes: entrenamiento **BLOCKED**. Los desconocidos no son falsos positivos confirmados. [Corte 279](PYIN-EMITTED-PITCH-WITNESS-279.md): la periodicidad confirma 7/8 parejas de ataque admitidas, pero también emisiones sin verdad fuerte. Pasan un armónico espurio y los cuatro ecos indistinguibles de reproducciones deliberadas; no distingue un evento nuevo. No usar como selector ni sustituir motores. `confidence:null` / `BLOCKED_FOR_SELECTION`.
