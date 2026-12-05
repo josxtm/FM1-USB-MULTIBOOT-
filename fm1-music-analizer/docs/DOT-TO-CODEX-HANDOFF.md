@@ -812,3 +812,7 @@ Comparación de apoyo finito frente a sostenido y competidores sobre muestras no
 ## 107. [FARHAD-BP-PHASE-163–165](FARHAD-BP-PHASE-163-165.md): PASS causal, sin corrector
 
 Con H0 solo, Basic Pitch acierta 116 completas; añadiendo H1 o H2, cero, incluso al igualar RMS. Cambiar solo fase de H1 a 90° en el brazo de dos osciladores da 128 completas de H0, también a RMS igual, pero pierde una identidad previa H1. Con las tres voces el mismo cambio vuelve a dar cero H0 a pesar de una subida de banda de 11,73 dB. No generalizar a fase, nivel o desplazamiento automático. La mezcla de osciladores sigue siendo un comando, no tres notas. `confidence:null` / `BLOCKED_FOR_SELECTION`.
+
+## 108. FUMIX325-OMISSION-166–168 | Final de una voz FM y soporte del WAV
+
+[166–168](FUMIX325-OMISSION-166-168.md) y [manifiesto](FUMIX325-OMISSION-EVIDENCE-166-168.json). **PASS de QA acotado**, no contrato de corrección: de seis comandos FM, un único final RMS corroborado por omisión pareada y sin solapamiento. RAW +155,85 ms y REPAIR +1.167,35 ms vs ese final; REPAIR/GROUPED fuera del WAV. Restaurar RAW no recupera la nota completa. Basic Pitch +365,55 ms, sin descarte por mínimo en este caso. Pulsator 4/6 omisiones no repiten; la reconstrucción aditiva falla la tolerancia congelada. No cambiar parámetros, cuarentena ni publicar métricas globales. `confidence:null` / `BLOCKED_FOR_SELECTION`.
