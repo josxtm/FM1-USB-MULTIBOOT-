@@ -12,6 +12,42 @@ Fecha de auditoría: 2026-12-01. El maestro privado no se ha descargado ni valid
 
 [README histórico fijado](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/3740c9b86ffd1795bd4677e422f336dd504c94e9/fm1-practice/README.md) · [Base central](../../knowledge-base/README.md).
 
+## Cierre local de fases 4 y 5 — 2026-12-05/06 UTC
+
+**Maestro privado vigente verificado: v1.3.0-RC39-F5-pre2.** El registro anterior de RC37/RC17 queda como histórico. No se genera otra edición idéntica por registrar este cierre.
+
+| Artefacto privado | SHA-256 verificado |
+|---|---|
+| RC39-F4 (base autorizada) | `ca74783c29a8299e044e6eebbe0f96dbb1dfc4bc26ef2d8b30181d2f3791963e` |
+| RC39-F5-pre1 (incremento intermedio) | `4ecedb00f848712c41ff88b5dfd0b4694bb5735781a0c3dd450afc480559d050` |
+| RC39-F5-pre2 (ZIP, 7728690 bytes) | `c74322b64cea15646e70d7e611928b583084b3a42e57d64c1d6cb3ff59251960` |
+| HTML único de RC39-F5-pre2 | `e2eb8a415b59d9c8367ca8a5571aa41b4ac97e04bbe29595100a37b0846f101f` |
+| Informe privado de revisión | `3129ce60771bda2ce8524630ab5ef907577564fb4a65519e212347161be4a929` |
+
+### Fuente y alcance
+
+- [Sincronizador 47499575879](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47499575879): SUCCESS, artefacto 15924028138, versión 2.1.168-r1, commit `cba4bc0bae61ef85f168d99f8c979398e63764a6`.
+- SHA-256 ZIP fuente: `fee4206781dc0e5da431cc59a75c92217f9a1bee4a121ad540d66b5544218199`.
+- SHA-256 bytes del índice PRACTICE: `3acf6d5897ef73d765038b59e95b89115691c32b51f5ebc4b46321fadfe464a1`; huella canónica `dc6ef6eb3733d35a5f9093989a6917b4d21127c0fbc8ca3307ad32315f90dbc6`. El alias knowledge-index.json es idéntico.
+- Fase 4: revisión técnica y pedagógica en castellano de 15 fichas prioritarias; no se exige traducción literal íntegra. Se conserva RC39-F4.
+- Fase 5: actualización de la página estable de conocimiento, sin duplicar módulos. 68 tutoriales, 333 pasos, 45 registros de catálogo documental, 24 pistas y 17 lotes. La matriz de cobertura contiene 509 registros (58 tutorial documental, 12 referencia localizada, 439 pendiente de investigar). Son métricas distintas, no porcentajes de finalización.
+- 66 decisiones locales: 44 adiciones de metadatos, 8 contrastes de fuentes primarias, 14 equivalencias conservadoras que siguen siendo pistas sin verificar. Se preservan las variantes originales. Enlace histórico de Groove OS 2.0 corregido.
+- No se cambia el índice público ni se cierran hallazgos de CHOA: el informe fuente sigue REVIEW_REQUIRED. PR #33 y #49 fusionadas según consulta previa.
+
+### Pruebas y evidencia
+
+| Prueba | Resultado |
+|---|---|
+| CRC ZIP, HTML único, SHA-256 | PASS, revalidado |
+| 73 páginas; 72 ajenas idénticas a RC39-F4; 63 archivos y 47 recursos compartidos | PASS, revalidado |
+| Índice y matriz embebidos idénticos al artefacto; lista de 66 variantes idéntica | PASS, revalidado |
+| 66 decisiones con correspondencia exacta de identidad, campos y lotes | PASS, revalidado |
+| IDs únicos del módulo y sintaxis JS | PASS, revalidado |
+| Chromium offline (apertura desde maestro, búsqueda, matrices, decisiones, fase 4) | PASS, informe de producción previo; 0 errores JS, 0 solicitudes HTTP |
+| Apertura directa file://, dispositivos Android/iPad, pruebas físicas FM-1 | NO ACREDITADO; política del navegador / sin ensayo específico |
+
+**Decisión:** cierre de integración local de la fase 5 sobre la revisión fijada. Las pistas documentales y la revisión central continúan como mantenimiento independiente; no se certifica una versión histórica para otra versión ni una prueba física. El registro documental no implica nuevo producto ni CI privado. El maestro y los informes detallados permanecen privados. [Estado anterior del panel](https://github.com/josxtm/FM1-USB-MULTIBOOT-/commit/1c02e71e471b5c85380a2f201eec71e45a672484).
+
 ## Validación de infraestructura pública
 
 - [PR #79](https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/79), merge eb6b0f990d3bf4069b257a9067503c664e5d8cc2, [CI 46529643076](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46529643076) y [CI 46529642964](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46529642964) satisfactorios: integración no redundante, huella y ZIP de un HTML.
