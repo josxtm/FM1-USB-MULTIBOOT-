@@ -33,3 +33,7 @@ Cuando el banco cumpla admisión: comparar baseline sin aprendizaje, logística,
 ### Cortes 280–281 · Admisión de otras cadenas
 
 [280](NEW-CHAIN-RENDER-ADMISSION-280.md): dos nuevos productores, render seco Namitryus/ZynAddSubFX con 352.800 tramas idénticas; Thaledric/VibedStrings excluido por geometría y PCM no repetible. [281](NAMITRYUS-CAUSAL-READBACK-281.md): 12 supresiones individuales de Namitryus alteraron el PCM hasta el borde; cero soportes atribuibles con la regla fijada. No se usaron transcriptores sobre entradas sin referencia admitida. Falta referencia independiente; entrenamiento sigue BLOCKED. La [RC2 revisada](RPI4-V040RC2-INDEPENDENT-QA-16D.md#revisión-posterior-de-la-rc2-snapshot-74fa669) se reconstruyó byte a byte; los cambios entre paquetes no alteran motores.
+
+### Admisión de stems publicados y censos técnicos (284)
+
+[Caesium](CAESIUM-STEM-CLOCK-284.md): identidad del maestro confirmada independientemente, pero no se acreditó su eje temporal común con los stems publicados. Registrar `reference_scope: null` para esos candidatos en el maestro; el nombre de pista y la coincidencia entre motores no son etiqueta. La [exportación de Codex](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/4604f7226339bc020f954541ec4fe933c119447e/fm1-music-analizer/hybrid/CANDIDATE-EXPORT-HANDOFF-16E.md) es un censo técnico separado: conserva cuarentenas, `stage=unknown_stock_output` donde corresponda y una identidad local al ZIP. No fusionar por ID de archivo ni usar la puntuación cruda como verdad. Sin nuevas filas de entrenamiento admitidas.
