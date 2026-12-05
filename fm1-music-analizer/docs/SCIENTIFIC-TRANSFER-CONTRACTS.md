@@ -443,3 +443,7 @@ Controles propios a 16 kHz, 2 s: `g(p,a,b)=(0,13*sin(2*pi*f*t)+0,06*sin(4*pi*f*t
 ## PAOLO-SYNCARP-SHAKER-132/133 y PHASE-SHORT-GEOMETRY-134
 
 [Corpus, métricas y casos 132–133](PAOLO-SYNCARP-SHAKER-132.md) · [controles 134](PHASE-SHORT-GEOMETRY-134.md). QA, no integración. Al añadir el shaker, doce ataques antes correctos en Basic Pitch quedan como candidatos rechazados por duración; la pista percusiva sola no emite notas stock. El stem tonal permanece intacto y no se presume la causa interna de la menor duración. Usar PCM congelado y roles de pista, no inferir que todos los rechazos son correctos ni usar referencias en ejecución. 134 refuta que la pérdida de periodicidad acabe un comando: abstenerse en origen ambiguo, cambio tímbrico, cola no periódica o conflictos sin otro soporte. No activar ni retocar el original.
+
+## BP-PRIMARY-MASK-COUNTERFACTUAL-137 · PASS diagnóstico; FAIL corrección
+
+[Receta, parámetros, abstenciones y negativos](BP-PRIMARY-MASK-137.md) · [evidencia](BP-PRIMARY-MASK-EVIDENCE-135-137.json). Probar por clave exacta de rejilla y pitch; no deducir etapa por geometría. Tracear primaria/Melodia con paridad y no alterar matrices. Registrar omitido y altas/bajas de un único contrafactual en copia del decodificador; verificar stock al salir. T/W/P evaluación de desarrollo; ninguna salida operativa. Se falsaron tanto continuidad como traspaso Melodia como puertas generales de evidencia (135–136). No compilar como corrector, exigir preservación por identidad y reserva nueva tras formular una hipótesis distinta.
