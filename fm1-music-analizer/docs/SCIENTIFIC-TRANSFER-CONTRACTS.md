@@ -610,3 +610,10 @@ Entrada: PCM observado, pitch y final del baseline. Regla congelada: estimar per
 ### 229 · OPL2-SYNCARP-ALTERNATE: PASS de banco, FAIL como corrector
 
 [229](OPL2-SYNCARP-ALTERNATE-229.md) añade seis realizaciones comparadas por WAV+PCM+referencia y huella de entrada al modelo. El adaptador CPU es reproducible en x86-64; no aporta identidades nuevas sobre el conjunto de motores históricos. GM y emisiones percusivas no constituyen referencias. Transferible como comparación, no como selector.
+
+### 15B · 220–223 y 230–233: trazabilidad, música y presupuesto de cómputo
+
+- **220/221–222 · Rechazados como correctores.** [Ausencia de recuperación](NATURAL-ALTERNATE-EVIDENCE-220.json); [lineal PASS](STEREO-LAG-EVIDENCE-221.json) no pasa [control de una sola fuente con efectos](STEREO-LAG-STRESS-EVIDENCE-222.json). No retocar umbral sobre el control.
+- **223/230 · Transferible técnico.** [Reclip exacto](TECTONIC-HISTORICAL-RECLIP-223.md) y [matriz 230](TECTONIC-COMMON-230.md) ligan proyecto, referencia y WAV/PCM original, y cada preprocesamiento por separado. Fijar comparación por identidad y tolerancias; duración de comando no equivale a final acústico. Indicadores de error por geometría no son causas corroboradas.
+- **232 · PASS desarrollo, BLOCKED selección.** [Parámetros, abstención, controles y rollback](DETTATO-DUAL-BOUNDARY-232.md). Testigo BP exige ambos límites de token RAW eliminado por score y unicidad recíproca sin choque. Exige reserva independiente con propuestas; los controles históricos solo se abstuvieron.
+- **231/233 · PASS parcial / FAIL de paridad numérica.** [231](BP-ONNX-MICROBATCH-231.md) conserva notas en el conjunto con lotes más pequeños, pero [233](BP-ONNX-RAW-COHORT-233.md) rompe equivalencia de tensores antes de unir ventanas. Registrar geometría en manifiesto de ejecución y excluir los testigos si su punto de procedencia no coincide. Sin fix universal ni medición ARM64. [Matriz Raspberry Pi 4](RPI4-SCIENCE-MATRIX-15B.md).
