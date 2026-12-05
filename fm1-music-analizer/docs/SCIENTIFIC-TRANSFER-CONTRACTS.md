@@ -590,3 +590,11 @@ QA reproducible: partir del mismo patrón y comparar submezclas nativas sin camb
 **[221–222](STEREO-LAG-INDEPENDENCE-221-222.md), FAIL para material de identidad desconocida**: blanqueo y diagonalización retardada a 44,1 kHz, dos particiones, guarda de rango/estabilidad. El positivo lineal solo valida la implementación en ese dominio; efectos estéreo y alias PCM impiden confirmar la separación por fuente. Abstenerse y conservar baseline.
 
 **[223](TECTONIC-HISTORICAL-RECLIP-223.md), PASS de archivo**: validar archivo resuelto, extraer 604.800 tramas exactas y revalidar WAV, PCM, proyecto y referencias con `realization.py`. No renombrar un render no resuelto al esperado. No modifica la semántica del manifiesto 208. Rollback: retirar únicamente el recorte derivado. `confidence:null/BLOCKED_FOR_SELECTION`.
+
+### Contrato QA 224–226: manifests Momo, ABI y veto a recuperación no demostrada
+
+**[224 PASS PCM](MOMO-PCM-REPRODUCTION-224.md):** recursos LMMS v1.2.2 oficiales fijados por SHA, dos ventanas, clip en tick cero con notas desplazadas 96 ticks, 44,1 kHz float32, suma float64 en orden A/B/K. Salida: diez WAV/PCM exactos y manifiestos `modified` de referencia canónica nueva. Cerrar ante hash distinto o pérdida de 76.800 tramas; no rellenar para forzar coincidencia. Verificador de Codex comprobado localmente; sin cambio a referencia histórica.
+
+**[225 ABI](ARM64-WHEEL-ABI-PREFLIGHT-225.md):** `cp312` AArch64 muestra la mayor disponibilidad de wheel en los locks fijados. Metadatos de archivo no son cierre de dependencias o medición de Pi; mantener ruta ONNX parcial diferenciada de instalación upstream. Prueba física offline pendiente.
+
+**[226 FAIL como testigo](MOMO-ALTERNATE-DURATION-226.md):** referencia Zyn de comando, pitch exacto, ±50 ms inicio, fin máx(50 ms, 20 % del gate). Ningún acierto exclusivo de YourMT3+ en los dos brazos comparados con Dettato; no promover ni extrapolar. Referencias/stems no entran al proponente. `confidence:null/BLOCKED_FOR_SELECTION`.
