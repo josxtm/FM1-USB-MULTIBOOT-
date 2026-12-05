@@ -1,0 +1,71 @@
+{
+  "id": "PITCH-PRIOR-RESIDUAL-NMF-216",
+  "plan_sha": "e0ccbcecb917ac148dc5397fa02331b831e07cc97e6f66a3ac51a74179faba6b",
+  "script_sha": "97560744310eb8168f56205200051cd8aca45a4f63707e22f0d83a2da117db1d",
+  "cases_each": 20,
+  "median": {
+    "pulse": {
+      "retained_target_projection": 0.9997779862314163,
+      "candidate_band_rms": 0.03611516250625306,
+      "input_candidate_rms": 0.036123350220077316,
+      "rms_error_before": 0.0,
+      "rms_error_after": 4.3132988188890505e-05
+    },
+    "kick_and_pulse": {
+      "retained_target_projection": 0.9692122268496064,
+      "candidate_band_rms": 0.03523520153688423,
+      "input_candidate_rms": 0.08961546102653355,
+      "rms_error_before": 0.08201360456374682,
+      "rms_error_after": 0.003972745428699657
+    },
+    "kick_only": {
+      "retained_target_projection": null,
+      "candidate_band_rms": 1.2213838666269573e-09,
+      "input_candidate_rms": 0.08201360456374682,
+      "rms_error_before": 0.08201360456374682,
+      "rms_error_after": 1.2213838666269573e-09
+    },
+    "shared_resonance_only": {
+      "retained_target_projection": null,
+      "candidate_band_rms": 0.023877248819014325,
+      "input_candidate_rms": 0.0878455301260305,
+      "rms_error_before": 0.0878455301260305,
+      "rms_error_after": 0.023877248819014325
+    },
+    "wet_echo_only": {
+      "retained_target_projection": null,
+      "candidate_band_rms": 0.022752551836212644,
+      "input_candidate_rms": 0.02275771063864871,
+      "rms_error_before": 0.02275771063864871,
+      "rms_error_after": 0.022752551836212644
+    },
+    "held_with_am": {
+      "retained_target_projection": null,
+      "candidate_band_rms": 0.03425991976639604,
+      "input_candidate_rms": 0.03425994836252415,
+      "rms_error_before": 0.03425994836252415,
+      "rms_error_after": 0.03425991976639604
+    }
+  },
+  "exact_synthetic_wav_baseline": [
+    {
+      "retained": 0.9722026577890555,
+      "gap_after_rms": 0.0016431247838602189
+    },
+    {
+      "retained": 0.9723349325767576,
+      "gap_after_rms": 0.0020009530484559287
+    },
+    {
+      "retained": 0.9722297582640559,
+      "gap_after_rms": 0.0017098300391106174
+    },
+    {
+      "retained": 0.9909282003930062,
+      "gap_after_rms": 0.0019489884308284357
+    }
+  ],
+  "seconds": 2.9074585779999893,
+  "rss_MiB": 135.390625,
+  "notes_modified": 0
+}
