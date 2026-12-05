@@ -1,0 +1,45 @@
+name: FM1 ARM64 dual offline diagnostic
+on:
+  workflow_dispatch:
+  push:
+    branches: [feat/fm1-music-analizer-hybrid-engine]
+    paths: ['.github/workflows/fm1-arm64-dual-offline.yml', 'fm1-music-analizer/hybrid/rpi4/ci-arm64-dettato-offline.sh', 'fm1-music-analizer/hybrid/rpi4/ci_arm64_two_engines.py']
+permissions:
+  contents: read
+jobs:
+  dual:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Preparar ruedas y pesos autorizados con conexión
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/wheels-bp" "$RUNNER_TEMP/wheels-det" "$RUNNER_TEMP/dual-report"
+          python -m pip install --upgrade pip wheel
+          python -m pip wheel --no-deps --wheel-dir "$RUNNER_TEMP/wheels-bp" -r fm1-music-analizer/hybrid/requirements-onnx-lock.txt -r fm1-music-analizer/hybrid/requirements-qa-lock.txt 'basic-pitch==0.4.0' 'setuptools==80.10.2'
+          # Preparar por separado la sustitución explícita de sympy para Torch 2.7.1.
+          python -m pip wheel --no-deps --wheel-dir "$RUNNER_TEMP/wheels-det" -r fm1-music-analizer/hybrid/requirements-dettato-lock.txt -r fm1-music-analizer/hybrid/requirements-qa-lock.txt
+          python -m pip download --no-deps --dest "$RUNNER_TEMP/wheels-det" 'sympy==1.14.0' 'decorator==5.3.2'
+          python -m pip download --no-deps --dest "$RUNNER_TEMP/wheels-det" 'torch==2.7.1' --index-url https://download.pytorch.org/whl/cpu
+          for part in bp det; do (cd "$RUNNER_TEMP/wheels-$part" && sha256sum ./*.whl | sort > SHA256SUMS); cp "$RUNNER_TEMP/wheels-$part/SHA256SUMS" "$RUNNER_TEMP/dual-report/$part-SHA256SUMS.txt"; done
+          python fm1-music-analizer/hybrid/fetch_dettato.py "$RUNNER_TEMP/models" > "$RUNNER_TEMP/dual-report/models.txt"
+          uname -a > "$RUNNER_TEMP/dual-report/platform.txt"
+          printf 'FROM python:3.12-slim-bookworm\nRUN apt-get update && apt-get install -y --no-install-recommends time && rm -rf /var/lib/apt/lists/*\n' | docker build -t fm1-arm64-dual -
+          docker image inspect fm1-arm64-dual --format '{{.Id}}' > "$RUNNER_TEMP/dual-report/image.txt"
+      - name: Instalar y analizar sin red exterior
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker run --rm --network none --memory 2684354560 --memory-swap 2684354560 --user "$(id -u):$(id -g)" -e HOME=/tmp -e HF_HUB_OFFLINE=1 -e OMP_NUM_THREADS=2 -e OPENBLAS_NUM_THREADS=1 -v "$GITHUB_WORKSPACE:/source:ro" -v "$RUNNER_TEMP/wheels-bp:/wheels-bp:ro" -v "$RUNNER_TEMP/wheels-det:/wheels-det:ro" -v "$RUNNER_TEMP/models:/models:ro" -v "$RUNNER_TEMP/dual-report:/results" fm1-arm64-dual sh /source/fm1-music-analizer/hybrid/rpi4/ci-arm64-dettato-offline.sh 2>&1 | tee "$RUNNER_TEMP/dual-report/offline-log.txt"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: FM1-arm64-dual-offline-${{ github.run_id }}
+          path: ${{ runner.temp }}/dual-report/
+          if-no-files-found: warn
+          retention-days: 14
