@@ -676,3 +676,8 @@ Entrada: PCM observado, pitch y final del baseline. Regla congelada: estimar per
 ### Fase 16B · Cierre 232 y diagnóstico por operador
 
 [Índice de fase 16B](PHASE16B-SCIENCE-TRANSFER-INDEX.md). DUAL-BOUNDARY-232 queda **rechazado como selector automático** y congelado con el control Settel 257. [264](CONTEXT-OPERATOR-SPLIT-264.md) verifica paridad y distingue convolución temporal y mezcla de alturas en 0–4: trasladar solo la segunda rescata los picos del bajo en laboratorio, sin reproducir la pérdida inversa y con numerosos cambios colaterales; la interacción coherente D→P reproduce el contraste bidireccional. No usar donantes ni desactivar capas. CONTEXTUAL-CANDIDATE-AUDIT queda experimental, sin selección ni cambios sobre el motor. `confidence:null/BLOCKED_FOR_SELECTION`.
+
+
+### 265 · Auditoría de contexto original, sin donantes
+
+[CONTEXTUAL-CANDIDATE-AUDIT-265](CONTEXTUAL-CANDIDATE-AUDIT-265.md), **A · diagnóstico; C como validador automático**. Atenuar contexto remoto preservó el PCM local y cambió mapas, pero no creó picos ligados en los 12 auditados; el tope cronológico no expuso ningún objetivo corroborado de bajo. El censo posterior mostró cinco objetivos elegibles por brazo y cero tras el tope. Eco y reproducción deliberada idénticos dieron el mismo pico en las tres vistas. Ninguna identidad recuperada ni F1 válido: conservar como QA, no preferir solo vistas favorables. Nueva prueba requiere diseño de exposición ciego y evidencia diferente.
