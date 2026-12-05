@@ -1979,3 +1979,8 @@ Cotejo independiente sin tocar el maestro ni la rama de Codex. FMP2/FVS1: 448.00
 ### Cortes 179–181: Jersey, duración y dependencia entre eventos
 
 [Experimento causal y vector de conflicto](JERSEY-RAW-END-179-181.md): 24 renders reproducidos por pares, el gate largo sostiene altura después del recorte de REPAIR. El mismo token alimenta la nota corta y la inserción vecina. Restaurar solo crea solapamiento; el control conjunto gana una identidad en desarrollo, no valida regla. Portadora coherente insuficiente frente a relevo de igual altura, abstención en stock. PR #119 y maestro no modificados; `confidence:null` / `BLOCKED_FOR_SELECTION`.
+
+
+### Cortes 182–185: vínculo del slot y repetición acústica
+
+[QA DDA02](DETTATO-TOKEN-SIBLING-182-185.md): dos inserciones de un mismo token coinciden con la repetición de la banda del WAV. La sesión archivada tiene un único comando sostenido en la ruta solista, pero no se verificó equivalencia de render. El bounce está silenciado y no alinea; no certificar reataques de comando ni modificar decisiones. Reserva independiente aún pendiente.
