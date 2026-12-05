@@ -570,3 +570,7 @@ QA reproducible: partir del mismo patrón y comparar submezclas nativas sin camb
 ### Corte 212 · atribución por movimiento común
 
 [Parámetros, abstención y métricas](CROSS-PARTIAL-DOPPLER-212.md). No usar equivalencia de trayectorias de frecuencia de dos bandas para autorizar una edición RAW. Las bandas disjuntas pueden compartir exactamente una modulación entre dos fuentes; no constituyen testigos de origen independientes. 206 conserva dos SHA de controlador, diferenciados por un único LF y anotados en el [contrato](BP-ONNX-SILENCE-THREADS-206.md). `confidence:null/BLOCKED_FOR_SELECTION`.
+
+### Fase 15 · cortes 213–216
+
+[Índice](PHASE15-SCIENCE-TRANSFER-INDEX.md). Contrato QA 213: fijar PCM, reloj, los cuatro soportes físicos, modelos y tolerancias; distinguir ataque raw, soporte de nota y filtro de duración. El modelo alternativo permite comparar ataques, no valida finales. 214 proporciona receta pública de reproducción por PCM, sin material privado. 216: una máscara NMF con priors de altura no es un testigo independiente de origen ni de final; preservar el original y abstenerse del candidato. `confidence:null/BLOCKED_FOR_SELECTION`.
