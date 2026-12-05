@@ -109,7 +109,8 @@ def apply(root,dirs,files,owner=os.chown):
             path=root/name.lstrip("/")
             path.mkdir(mode=mode)
             created_dirs.append(path)
-            path.chmod(mode);owner(path,uid,gid)
+            # Keep directories installer-owned until every file is written.
+            path.chmod(mode)
         for name,(data,mode,uid,gid) in sorted(files.items()):
             path=root/name.lstrip("/")
             fd=os.open(path,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,mode)
@@ -118,6 +119,10 @@ def apply(root,dirs,files,owner=os.chown):
                 stream.write(data);stream.flush();os.fsync(stream.fileno())
                 os.fchmod(stream.fileno(),mode)
             owner(path,uid,gid)
+        # Hand over private directories last, deepest first. The enclosing
+        # root-owned 0700 directory prevents early service-user access.
+        for name,(mode,uid,gid) in sorted(dirs.items(),key=lambda x:x[0].count('/'),reverse=True):
+            owner(root/name.lstrip('/'),uid,gid)
     except BaseException:
         # Only remove files/directories created by this invocation; never recurse.
         for path in reversed(created_files):path.unlink()
@@ -125,6 +130,8 @@ def apply(root,dirs,files,owner=os.chown):
         raise
 
 def check_host():
+    if any(os.path.lexists(p) for p in ('/var/lib/fm1-link-setup','/var/lib/fm1-link-headless','/etc/NetworkManager/system-connections/FM1-LINK-setup.nmconnection')):
+        raise RuntimeError('existing headless commissioning state; use a separate dedicated SD')
     if platform.machine()!="armv6l":raise RuntimeError("expected original Zero W armv6l")
     model=Path("/proc/device-tree/model").read_bytes().rstrip(b"\0").decode()
     if not model.startswith("Raspberry Pi Zero W"):raise RuntimeError("unexpected Pi model")
