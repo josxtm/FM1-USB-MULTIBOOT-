@@ -2,6 +2,8 @@
 """Opt-in recovery supervisor for INTERNAL clock only; no automatic musical resume."""
 import argparse
 import json
+import resource
+import sys
 import signal
 import subprocess
 import time
@@ -13,6 +15,12 @@ from profile_store import normalize_profile
 from usb_router import validate_config
 
 FAULTS=(OSError,RuntimeError,ValueError,subprocess.SubprocessError)
+
+def sleep_interval(phase,deadline,now_ns):
+    # Never busy-wait; preserve input polling cap even with a distant deadline.
+    if phase!='ready':return .01
+    if deadline is None:return .001
+    return max(0,min(1_000_000,deadline-now_ns))/1e9
 
 class Recovery:
     def __init__(self,profile,open_bridge,make_monitor,now=time.monotonic_ns):
@@ -27,6 +35,8 @@ class Recovery:
         self.retry_at=0
         self.recoveries=0
         self.shutdown_errors=[]
+        self.worker_started_ns=time.monotonic_ns()
+        self.cpu_started_ns=time.process_time_ns()
 
     def status(self):
         if self.session is None:
@@ -36,6 +46,12 @@ class Recovery:
                       profile_revision=self.revision)
         else:
             data=self.session.status()
+        elapsed=max(1,time.monotonic_ns()-self.worker_started_ns)
+        worker_cpu=100*(time.process_time_ns()-self.cpu_started_ns)/elapsed
+        monitor_metrics=self.monitor.diagnostics() if self.monitor is not None and hasattr(self.monitor,"diagnostics") else None
+        data["worker_diagnostics"]={"scope":"midi_worker_only","cpu_average_percent":worker_cpu,
+            "peak_rss_kib":resource.getrusage(resource.RUSAGE_SELF).ru_maxrss if sys.platform=="linux" else None,
+            "route_monitor":monitor_metrics}
         return dict(data,recovery_state=self.phase,recovery_reason=self.reason,
                     recovery_count=self.recoveries,shutdown_errors=list(self.shutdown_errors))
 
@@ -186,7 +202,9 @@ def run_supervisor(bindings,profile,control_dir):
         while not stopping:
             supervisor.step()
             control.poll(supervisor.command)
-            time.sleep(.001 if supervisor.phase=="ready" else .01)
+            now=time.monotonic_ns()
+            deadline=supervisor.session.clock.deadline() if supervisor.session is not None else None
+            time.sleep(sleep_interval(supervisor.phase,deadline,now))
     finally:
         try: supervisor.close()
         finally: control.close()
