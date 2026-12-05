@@ -1,0 +1,97 @@
+{
+  "centres": 20,
+  "cold_seconds": 17.68941471200003,
+  "confidence": null,
+  "correct_centres": 20,
+  "id": "PYIN-SUB-VOICE-272",
+  "negative_kick_window_event_count": 11,
+  "negative_kick_windows": 12,
+  "negative_kick_windows_with_new_onset_within_50ms": 0,
+  "negative_kick_windows_with_voiced_event": 11,
+  "negative_scope_note": "Kick contrast contains prior pitched note and competitive tonal bed; overlaps cannot be labelled new attacks from temporal proximity.",
+  "negative_silence_notes": 0,
+  "plan_sha": "bf87d668cfd2a2ddc082078f9232f0beab9c95b1a4577e503a3dcf04d83c3349",
+  "result": {
+    "acoustic_operational": {
+      "complete": {
+        "f1": 0.8,
+        "fn": 4,
+        "fp": 4,
+        "precision": 0.8,
+        "recall": 0.8,
+        "tp": 16
+      },
+      "correct_end_on_onset_pairs": 16,
+      "signed_end_error_ms_same_onset_pairs": [
+        -141.2018140589568,
+        -14.149659863945452,
+        24.08163265306129
+      ]
+    },
+    "all_emissions_compared": 20,
+    "command": {
+      "complete": {
+        "f1": 0.15,
+        "fn": 17,
+        "fp": 17,
+        "precision": 0.15,
+        "recall": 0.15,
+        "tp": 3
+      },
+      "correct_end_on_onset_pairs": 3,
+      "signed_end_error_ms_same_onset_pairs": [
+        -20.000000000000018,
+        105.62499999999986,
+        144.99999999999957
+      ]
+    },
+    "onset": {
+      "f1": 0.95,
+      "fn": 1,
+      "fp": 1,
+      "precision": 0.95,
+      "recall": 0.95,
+      "tp": 19
+    },
+    "onset_error_ms": [
+      6.8480725623585315,
+      11.836734693877027,
+      14.965986394557929
+    ],
+    "out_of_wav": 0
+  },
+  "rss_kib": 419236,
+  "runner_sha": "bdc733f1961b5432b2cdc572e9a3cb28a8353bfcf84f682f511326e8dcde5602",
+  "same_reference_identity_contrast": {
+    "Basic_Pitch": {
+      "acoustic_complete_lost": 0,
+      "acoustic_complete_new": 16,
+      "attack_lost": 0,
+      "attack_new": 13,
+      "command_complete_lost": 5,
+      "command_complete_new": 3
+    },
+    "Dettato_RAW": {
+      "acoustic_complete_lost": 0,
+      "acoustic_complete_new": 16,
+      "attack_lost": 1,
+      "attack_new": 4,
+      "command_complete_lost": 13,
+      "command_complete_new": 1
+    }
+  },
+  "scorer_sha": "4d4de9cf72f8c9d6c50d97512b0b8bd65ca1dfa22b930b18e398a0242382fe66",
+  "sealed_sha": "67b43fd6d8b4a90127ce911b7d077f6752ff083e09ba56d88bed4c86f99fa607",
+  "selection": "BLOCKED_FOR_SELECTION",
+  "silence_seconds": 0.7688967120000143,
+  "status": "DIAGNOSTIC_POSITIVE_FOR_DRY_ACOUSTIC_F0_ONLY",
+  "two_sec_negative_seconds_min_median_max": [
+    0.1939788459999363,
+    0.2028405950000547,
+    0.2235109119999379
+  ],
+  "versions": {
+    "librosa": "0.10.2.post1",
+    "numpy": "2.2.6"
+  }
+}
