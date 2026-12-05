@@ -22,7 +22,9 @@ jobs:
           mkdir -p "$RUNNER_TEMP/dettato-report"
           python -m pip install 'torch==2.7.1' --index-url https://download.pytorch.org/whl/cpu
           python -m pip install --no-deps -r fm1-music-analizer/hybrid/requirements-dettato-lock.txt -r fm1-music-analizer/hybrid/requirements-qa-lock.txt
-          python -m pip check > "$RUNNER_TEMP/dettato-report/pip-check.txt" 2>&1 || true
+          # Torch 2.7.1 exige sympy >=1.13.3; mir_eval requiere decorator.
+          python -m pip install --no-deps 'sympy==1.14.0' 'decorator==5.3.2'
+          python -m pip check > "$RUNNER_TEMP/dettato-report/pip-check.txt" 2>&1
           cat "$RUNNER_TEMP/dettato-report/pip-check.txt"
           python -m pip freeze > "$RUNNER_TEMP/dettato-report/packages.txt"
           uname -a > "$RUNNER_TEMP/dettato-report/platform.txt"
