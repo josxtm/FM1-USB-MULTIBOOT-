@@ -11,6 +11,7 @@ import time
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from midi_engine import Clock,Engine
+from recovery import sleep_interval
 from test_optimization import ReferenceClock,ReferenceEngine,full_routes
 
 def percentile(values,q):
@@ -50,7 +51,7 @@ def compare(work,reference,candidate,n,repeats):
             "candidate_median_ms":b/1e6,"speedup":a/b,"equal_result":True,
             "result":expected}
 
-def scheduler(bpm,seconds):
+def scheduler(bpm,seconds,adaptive=False):
     c=Clock(bpm)
     start=time.monotonic_ns();cpu=time.process_time_ns()
     c.start(start)
@@ -60,9 +61,9 @@ def scheduler(bpm,seconds):
         if c.poll(now):
             intended=c.origin+c._offset(c.index-1)
             lateness.append(max(0,now-intended))
-        time.sleep(.001)
+        time.sleep(sleep_interval('ready',c.deadline(),time.monotonic_ns()) if adaptive else .001)
     elapsed=time.monotonic_ns()-start
-    return {"bpm":bpm,"elapsed_ms":elapsed/1e6,"ticks":len(lateness),
+    return {"bpm":bpm,"policy":"deadline-aware" if adaptive else "fixed-1ms","elapsed_ms":elapsed/1e6,"ticks":len(lateness),
             "skipped":c.skipped,"p50_lateness_ms":percentile(lateness,.50)/1e6,
             "p95_lateness_ms":percentile(lateness,.95)/1e6,
             "max_lateness_ms":max(lateness)/1e6,
@@ -82,7 +83,7 @@ def main():
         "python":platform.python_version(),"reference":"R19 algorithms",
         "clock":compare(clock_work,ReferenceClock,Clock,args.iterations,args.repeats),
         "routes":compare(route_work,ReferenceEngine,Engine,args.iterations,args.repeats),
-        "scheduler":[scheduler(bpm,args.scheduler_seconds) for bpm in (125,240)],
+        "scheduler":[scheduler(bpm,args.scheduler_seconds,adaptive) for bpm in (125,240) for adaptive in (False,True)],
         "peak_process_rss_kib_linux":resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
         "limits":"Not device latency, USB loss, full-service CPU/RAM, or hardware certification. No performance threshold gates CI."}
     raw=json.dumps(report,indent=2,allow_nan=False)+"\n"
