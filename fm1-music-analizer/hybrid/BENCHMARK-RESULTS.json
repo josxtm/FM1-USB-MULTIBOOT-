@@ -931,6 +931,22 @@
       "single_restoration": "abstained_overlap",
       "atomic_bundle": "abstained_missing_independent_witness",
       "reference_identity_delta": "BLOCKED frozen canonical reference not transferred; no musical improvement claimed"
+    },
+    "lightweight_current": {
+      "discovered": 105,
+      "pass": 104,
+      "skipped": 1,
+      "network": "blocked via unshare -Urn"
+    },
+    "candidate_83ad7f2": {
+      "artifact_id": 15931656649,
+      "run_id": 47517372983,
+      "zip_sha256": "4b3358de0c9734d0d2d3e7b8e4fd0eb7cd39ad40ee26a2ca73481d182b97f4ce",
+      "extracted_tests": {
+        "pass": 103,
+        "skipped": 1
+      },
+      "note": "candidate snapshot predates one subsequent unit test"
     }
   }
 }
