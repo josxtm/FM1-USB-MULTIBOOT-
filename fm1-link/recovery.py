@@ -95,6 +95,7 @@ class Recovery:
             self.retry_at=self.now()+2_000_000_000
 
     def step(self):
+        if self.phase=="maintenance":return
         if self.session is None:
             if self.now()>=self.retry_at: self.connect()
             return
@@ -111,6 +112,23 @@ class Recovery:
     def command(self,data):
         if not isinstance(data,dict): raise ValueError("invalid command")
         if data=={"action":"status"}: return self.status()
+        if data.get("action")=="prepare_rebind":
+            state=self.status()
+            if (set(data)!={"action","expected_revision"} or
+                type(data["expected_revision"]) is not int or
+                data["expected_revision"]!=state["profile_revision"]):
+                raise ValueError("refresh session before changing USB assignments")
+            if self.phase=="maintenance":return state
+            if state["running"] or state["held_notes"] or state["held_pedals"]:
+                raise ValueError("stop transport and release keys and pedals")
+            if self.session is not None and self.now()-self.session.last_musical<300_000_000:
+                raise ValueError("release keys and pedals; wait 300 ms")
+            self.remember()
+            self.detach()
+            self.phase="maintenance"
+            self.reason="USB reassignment; MIDI worker disconnected"
+            self.revision+=1
+            return self.status()
         if self.session is None: raise ValueError("USB not verified")
         try:
             self.monitor.assert_healthy()
