@@ -187,3 +187,7 @@ result=dict(plan_sha256=h((P/'plan.json').read_bytes()),algorithm_sha256=h(Path(
 (P/'report.json').write_text(json.dumps(result,sort_keys=True,indent=2)+'\n')
 print(json.dumps(logs,indent=1))
 ```
+
+## Tectonic 223 · distinguir render histórico resuelto del nativo
+
+Si se dispone del render completo resuelto SHA-256 `4966d7cead5ded924658827f686258b2693b763757ce54df651f04ccfc1e8bea`, se ha reproducido exactamente su recorte histórico [604800,1209600) con SciPy 1.17.0, WAV SHA `61b06a2e779b2627e8b6e6e45552e19b87af5f4603299d9dac1868cf79277bf8` y PCM SHA `63d197a8f2e6b09ffc6bcb32dcf0e927447e40ca2dbd613843db5a0d70739bd1`. No implica que un render desde cero sea bit a bit. El nativo sin resolver se rechazó contra el manifiesto 208. [Procedimiento, hashes y alcance](TECTONIC-HISTORICAL-RECLIP-223.md).
