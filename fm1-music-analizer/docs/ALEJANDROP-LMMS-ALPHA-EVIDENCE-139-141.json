@@ -1,0 +1,203 @@
+{
+  "bypass": {
+    "bypass_head_sha": "f18c329921b2090577ff0e2f938d2066bb65e0c36fe58cb7a8258823211c2e64",
+    "diff_frames": 1334673,
+    "max_diff": 0.638725996017456,
+    "streams": [
+      {
+        "fmt": "float32",
+        "fsmax": 2.6544172763824463,
+        "pcm_sha": "581d00d7c2833d1a7ff726c90c266b1efffb57a571740ebe7c7730bba62dc1bb",
+        "shape": [
+          1405440,
+          2
+        ],
+        "wav_sha": "16bdc1b918c227dbe019102271427b70f30bb516fc9ed006d6cd1ace59e47db3"
+      },
+      {
+        "fmt": "float32",
+        "fsmax": 2.6564929485321045,
+        "pcm_sha": "6f0f007a1d22c66366e447a05cad627aa0d8d1c5482b57c4a92455c52d3ea11b",
+        "shape": [
+          1405440,
+          2
+        ],
+        "wav_sha": "2f637af550b990e645ace2419501545a396ab7c5b6f820eb4ccc76b7cafa7573"
+      }
+    ]
+  },
+  "confidence": null,
+  "hashes_sha256": {
+    "TimePos-alpha.h": "b3c8be5f49637f33a7cdd0061f8892ca4be3059f3fcb652c88b392a9dc835fe0",
+    "audit139.json": "3e32a9324c5b002b3e1ee197ac911a83bea6ec53221808e88a1f64ca8c910e65",
+    "audit139.py": "9c84bf50f9b12e49f97c22eb591ac0517d5ef80678b06b253e68ad51a850e556",
+    "audit141.json": "2a15a867e2f66ea867e42882ae5698602bb35b66fa3780172b538bd74182e5ee",
+    "bypass141.mmpz": "f18c329921b2090577ff0e2f938d2066bb65e0c36fe58cb7a8258823211c2e64",
+    "cli139-note.json": "58e306a74b02fcbfd59fb629ae3855804bc6da28855af4a7060381a4da05b016",
+    "fx141-plan.json": "305085ea33f04a35e05d3e73dd2815e3654457231774db0336e654392b833bae",
+    "intake-plan138.json": "804ff68e7e35732d450e641750ada1fee9d57b43c67a7f5478d508d210373084",
+    "intake138.json": "387bd61dae5119183eec5796b323f1f960774aa6f8b79e2bbded7638f6ecae28",
+    "lmms-main.cpp": "559d4b5d74fb1ccaa77ac7d6e51a7a5ff787b8b2b1c60a945bb4c07fedbc16b5",
+    "prep139.py": "a94f49964e3c51852a4248a8315d312493cecde4becc72ff4880b22fe33db306",
+    "refs140-plan.json": "252a90cae7841e69b1abd94da16349fea660c1170d15f8cca3525d7c3bc9964d",
+    "refs140.json": "b9a660c53a4c8b933b10560be68db0ce6b43f2682d9f606347095804d8b6489c",
+    "refs140.py": "38a5500f9f39c91f068e1607ea05eac34f2155ca0aa8a5d73a1a583cac0b0912",
+    "render139-plan.json": "ed18ae207f946de9edb06a18e67f59a92915f9adadbd450148cf02a362479547",
+    "render139.sh": "c0b15819610da691487782bad42cb206ac38ce684bae2b8c777984f19315d6f2"
+  },
+  "pitch": {
+    "code_sha": "38a5500f9f39c91f068e1607ea05eac34f2155ca0aa8a5d73a1a583cac0b0912",
+    "expected_pitch_range": [
+      26,
+      33
+    ],
+    "pcm_sha": "6eff36d7b69a838819ca243aab9993dc174715cbd811daa4137390bf7bd5d03c",
+    "plan_sha": "252a90cae7841e69b1abd94da16349fea660c1170d15f8cca3525d7c3bc9964d",
+    "states": {
+      "witness": 64
+    },
+    "temporal_scope": "arrangement commands with pitch corroboration only",
+    "total_positive_commands": 64,
+    "zero_cent_grid_peaks": 64
+  },
+  "render": {
+    "attempts": {
+      "dry": {
+        "difference": {
+          "frames": 0,
+          "maxfs": 0.0
+        },
+        "pcm_exact": true,
+        "renders": [
+          {
+            "chunk_ids": [
+              "fmt ",
+              "fact",
+              "LIST",
+              "PEAK",
+              "data"
+            ],
+            "exitcode": 0,
+            "finite": true,
+            "format": "float32",
+            "log_sha": "616b933368eb0629871c7954142a85ce1afbfe66bc6abb518948ead3a882d1f4",
+            "nonzero": 2419694,
+            "pcm_sha": "6eff36d7b69a838819ca243aab9993dc174715cbd811daa4137390bf7bd5d03c",
+            "peak": 0.3300445079803467,
+            "problem_classes": [],
+            "rate": 44100,
+            "shape": [
+              1405440,
+              2
+            ],
+            "wav_sha": "48b63cca2837a3874e4b024e00e51b361e8812c79916e55aab181aeff2596235"
+          },
+          {
+            "chunk_ids": [
+              "fmt ",
+              "fact",
+              "LIST",
+              "PEAK",
+              "data"
+            ],
+            "exitcode": 0,
+            "finite": true,
+            "format": "float32",
+            "log_sha": "410cdd7d0f0a8948706fa26c2735f26ca5de7da8811133a7f41bdf32ec328ef0",
+            "nonzero": 2419694,
+            "pcm_sha": "6eff36d7b69a838819ca243aab9993dc174715cbd811daa4137390bf7bd5d03c",
+            "peak": 0.3300445079803467,
+            "problem_classes": [],
+            "rate": 44100,
+            "shape": [
+              1405440,
+              2
+            ],
+            "wav_sha": "86701d673c32b60434bf93f9f3b70acf1897745bb207b3a684f0b70fd708ae70"
+          }
+        ],
+        "technical_valid": true
+      },
+      "native": {
+        "difference": {
+          "frames": 1404128,
+          "maxfs": 0.1581827998161316
+        },
+        "pcm_exact": false,
+        "renders": [
+          {
+            "chunk_ids": [
+              "fmt ",
+              "fact",
+              "LIST",
+              "PEAK",
+              "data"
+            ],
+            "exitcode": 0,
+            "finite": true,
+            "format": "float32",
+            "log_sha": "ec3840aad64601ead302525e652755ee7490dd210cc1efb8895d54ec6ee4c576",
+            "nonzero": 2808880,
+            "pcm_sha": "148115c0b356d51e02be7aec2cd49e07b3b97790d953ce1e53a75a232b798b7f",
+            "peak": 0.9000000357627869,
+            "problem_classes": [],
+            "rate": 44100,
+            "shape": [
+              1405440,
+              2
+            ],
+            "wav_sha": "ec0f8a854febbb3b38729a596d14f5f10de161e5c3b95ccd852d70265e112933"
+          },
+          {
+            "chunk_ids": [
+              "fmt ",
+              "fact",
+              "LIST",
+              "PEAK",
+              "data"
+            ],
+            "exitcode": 0,
+            "finite": true,
+            "format": "float32",
+            "log_sha": "40ae30f62d2ee1ed93e078a7ad57c2c2f9efe62c2951b729bc6692e4670d53d6",
+            "nonzero": 2808880,
+            "pcm_sha": "ca3af6210b32608886e048b61cfa2ac2dbf49d0a736351bf7a8857984e3a206b",
+            "peak": 0.9000000357627869,
+            "problem_classes": [],
+            "rate": 44100,
+            "shape": [
+              1405440,
+              2
+            ],
+            "wav_sha": "ef00b23e627eb665e7c8fa5b065b493ae04e82cdbeb19ff065bff192ae91dc2d"
+          }
+        ],
+        "technical_valid": false
+      }
+    },
+    "cli_note_sha": "58e306a74b02fcbfd59fb629ae3855804bc6da28855af4a7060381a4da05b016",
+    "dry_project_sha": "e715af36cefe48798540ecedd36884da6a485cc5d2a63484dc72e682fd1725e2",
+    "plan_sha": "ed18ae207f946de9edb06a18e67f59a92915f9adadbd450148cf02a362479547",
+    "renderer_sha": "7580e832b9a10041ef632ebf2d70d588f41c31be8c6c80d1f9a96d1c0871298b",
+    "source_sha": "bab26c57456aa5e588ec95e51de0a18608761a4a8fd5305db8612e2f434696da",
+    "sources_inventory": {
+      "audiofileprocessor": {
+        "absolute": 0,
+        "count": 6,
+        "explicit_collection": 6
+      },
+      "sampleclip": {
+        "absolute": 0,
+        "count": 1,
+        "explicit_collection": 1
+      }
+    }
+  },
+  "selection": "BLOCKED_FOR_SELECTION",
+  "statuses": {
+    "139_dry": "PASS",
+    "139_native": "BLOCKED",
+    "140_pitch_witness": "PASS",
+    "141_bypass": "FAIL"
+  }
+}
