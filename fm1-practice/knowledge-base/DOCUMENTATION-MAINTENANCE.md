@@ -39,3 +39,7 @@ Limitaciones y siguiente prioridad:
 No crear un historial paralelo, ni generar commits por cada no-op; conservar los informes ordinarios y persistir hallazgos relevantes en la fuente que corresponda. Si no se puede recuperar un resultado, marcar NO ACREDITADO. Una declaración de implantación no prueba el siguiente ciclo programado.
 
 [Responsabilidades](MODULE-RESPONSIBILITIES.md) · [Instrucciones locales](AGENTS.md) · [Base central](README.md).
+
+## Directiva lingüística transversal (orden del propietario, 2026-12-04)
+
+Fuentes originales en cualquier idioma; documentación elaborada y consultable en castellano. Inglés solo como excepción provisional justificada. Traducir sin alterar identificadores técnicos, evidencia ni claves del contrato. Knowledge comprueba la traducción antes de distribuir conocimiento; CHOA registra excepciones y CHOCOR comunica a responsables por los canales existentes. Todos los módulos consumidores y colaboradores deben leer esta directiva durante sus ejecuciones autorizadas. No reactivar pausados ni modificar permisos o frecuencias; no simular recepciones. Véanse [PR transversal #126](https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/126) y [auditoría Radar](radar/YOUTUBE-DOCUMENTATION-AUDIT-2026-12-04.md).
