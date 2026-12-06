@@ -1110,3 +1110,7 @@ Sin nueva reserva natural ni datos suficientes para entrenar. Fase 16D abierta, 
 ### Fase 16G cerrada (299–300)
 
 [Informe](PHASE16G-FINAL-299-300.md). Neon: ocho ataques de comando omitidos por ambos bajo eventos previos de igual altura; cuatro llegan a RAW y ninguno a REPAIR. Tectonic: una omisión común, otra octava cercana no adjudicable. La [regla experimental](phase16g/README.md) expuso los cuatro objetivos elegibles de Neon entre seis candidatos y se abstuvo en todos; no mejora precisión ni sensibilidad, y no debe incorporarse. Evaluador y 9 QA reproducibles. Mantener `confidence:null` / `BLOCKED_FOR_SELECTION`. Encargo finito cerrado, sin abrir otra fase.
+
+### Fase 16H cerrada · Transkun 2.0.1 (301–302)
+
+[Informe](PHASE16H-FINAL-301-302.md). Único modelo alternativo ejecutado, modelo semi-CRF entrenado para piano, checkpoint oficial 2.0 local. Sobre los WAV completos de Neon y Tectonic, **0** ataques exclusivos correctos frente a Basic Pitch y Dettato GROUPED, sin recuperar ninguno de los 8/1 ataques omitidos por ambos. Tampoco añade una nota completa exclusiva. No incorporar ni reajustar en estos bancos. [Código y QA](phase16h/README.md) como reproducción técnica; `confidence:null` / `BLOCKED_FOR_SELECTION`. Encargo cerrado, sin abrir otra fase.
