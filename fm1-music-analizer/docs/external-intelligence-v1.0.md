@@ -2,6 +2,10 @@
 
 Fecha: 2026-12-03 UTC. Estado: **activo, en evaluación**. Sin compilación nueva ni cambios del motor. El maestro privado v2.77 sigue congelado (SHA-256 `1822767dcca512bde189b880ec78634f40265135751b583ab94462a820f74cf0`); si aparece un sucesor verificable, se conserva íntegro y se añade como referencia versionada.
 
+**Vigente desde el 6 de diciembre de 2026 UTC: [directiva MSI Windows/CUDA](PLATAFORMA-MSI-WINDOWS-CUDA.md).** Objetivo único: Windows x86-64, 16 GB de RAM, GTX 1060 de 6 GB (Pascal `sm_61`), CPU/CUDA y operación offline. Raspberry Pi 4, ARM64 y el límite experimental de 2,5 GiB son históricos; no condicionan nuevos ensayos. Esta nota no reabre la [fase 16O](PHASE16O-FINAL-306.md).
+
+**Filtro de External Intelligence (10 % del esfuerzo Dot):** admitir una hipótesis nueva con utilidad musical medible antes de evaluar otro modelo. Para el perfil operativo, documentar código/pesos, licencias, hashes y la compatibilidad de los binarios y operadores concretos con Windows y Pascal; no incorporar un candidato incompatible. Mantener el modo CPU como línea de contraste y exigir prueba offline CPU/CUDA y regresiones por identidad antes de declarar paridad. Ver [pruebas y prioridades](PLATAFORMA-MSI-WINDOWS-CUDA.md). Todo lo que sigue conserva su fecha y su entorno originales.
+
 ## Fases y puertas de aceptación
 
 1. **Admisión.** Fijar revisión de código, origen y hash de pesos, licencia de cada componente y dataset, dependencias, límites de entrada y entorno CPU/GPU. Documentar PASS/FAIL/SKIPPED de preparación, ejecución y offline; no instalar en el maestro.
