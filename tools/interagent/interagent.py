@@ -6,8 +6,8 @@ TYPES = {'REQUEST', 'ACK', 'RESULT', 'ERROR'}
 FIELDS = {'message_id', 'correlation_id', 'sender', 'recipient', 'type', 'scope', 'payload_ref', 'timestamp_utc', 'status', 'evidence_url'}
 ID = re.compile(r'^[a-z0-9][a-z0-9_-]*$')
 
-def validate(message, seen, authorized=None):
-    """Return (decision, reason). authorized(sender, scope) must return True explicitly."""
+def validate(message, seen, authorized=None, verified_actor=None):
+    """Validate transport only. verified_actor must come from trusted GitHub API metadata, never message payload."""
     if not isinstance(message, dict) or FIELDS - message.keys():
         return 'ERROR', 'missing_required_fields'
     mid = message['message_id']
@@ -43,7 +43,11 @@ def validate(message, seen, authorized=None):
         return 'ERROR', 'invalid_field'
     if message['type'] == 'ERROR' and not message.get('error_code'):
         return 'ERROR', 'missing_error_code'
-    if authorized is None or authorized(message['sender'], message['scope']) is not True:
+    if not isinstance(verified_actor, str) or not verified_actor.strip():
+        return 'ERROR', 'github_actor_unverified'
+    if verified_actor != message['sender']:
+        return 'ERROR', 'github_actor_mismatch'
+    if authorized is None or authorized(verified_actor, message['scope']) is not True:
         return 'ERROR', 'authorization_unverified'
     if mid in seen:
         return ('DUPLICATE', 'already_seen') if seen[mid] == message else ('ERROR', 'message_id_conflict')
