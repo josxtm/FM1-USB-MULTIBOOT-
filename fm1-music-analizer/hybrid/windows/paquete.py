@@ -7,7 +7,7 @@ import zipfile
 from instalar import HYBRID, sha
 
 FILES = (
-    'DETTATO-MANIFEST.json', 'adapters.py', 'cuda_device.py', 'evaluate_neon.py',
+    'DETTATO-MANIFEST.json', 'event.schema.json', 'adapters.py', 'cuda_device.py', 'evaluate_neon.py',
     'fetch_dettato.py', 'hybrid.py', 'midi_export.py', 'pipeline.py',
     'summarize_fulltrack.py', 'windows_worker.py', 'rpi4/backend_files.py',
     'rpi4/index.html', 'rpi4/run_engine.py', 'rpi4/server.py',
@@ -20,7 +20,7 @@ FILES = (
 def write(archive, name, data):
     entry = zipfile.ZipInfo(name, (2026, 12, 6, 0, 0, 0))
     entry.external_attr = 0o100644 << 16
-    archive.writestr(entry, data, compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
+    archive.writestr(entry, data, compress_type=zipfile.ZIP_STORED)
 
 
 def build(output):
