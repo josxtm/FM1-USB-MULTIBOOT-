@@ -9,10 +9,10 @@ ConditionPathExists=!/var/lib/fm1-link
 ConditionPathExists=|/boot/firmware/FM1-LINK-SETUP.json
 ConditionPathExists=|/var/lib/fm1-link-setup
 [Service]
-Type=oneshot
-RemainAfterExit=yes
+Type=notify
+NotifyAccess=main
+Restart=no
 UMask=0077
-ExecStart=/usr/bin/python3 /usr/local/share/fm1-link/fm1-link/setup_boot.py up
-ExecStop=/usr/bin/python3 /usr/local/share/fm1-link/fm1-link/setup_boot.py down
+ExecStart=/usr/bin/python3 /usr/local/share/fm1-link/fm1-link/setup_boot.py supervise
 TimeoutStartSec=240
 TimeoutStopSec=150
