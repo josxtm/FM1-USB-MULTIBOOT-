@@ -32,6 +32,8 @@ El lanzador necesita `pywin32==311` para Windows x64. El resumen y el ZIP se esc
 
 El primer CI ampliado pasó la inferencia directa y las siete pruebas de dispositivo y resumen. El lanzador falló al crear el Job Object porque la conversión de texto de PyWin32 311 rechazó `None`. El lanzador usa ahora un nombre único por invocación. Ningún trabajador arrancó en ese intento. [CI 47692713936](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47692713936)
 
+El reintento sobre `89d18e718b259aacdeac542c6f9b36c50cc4fd0b` pasó en Windows Server 2022 x64. La prueba nativa confirmó el rechazo de una asignación por el límite de memoria, la cancelación explícita y el cierre de un descendiente al terminar el proceso padre. Dettato CPU produjo y verificó el ZIP y el resumen desde el trabajador existente. El job verificó el SHA original del manifiesto y completó diez pruebas unitarias. La regresión local en Linux dio 145 PASS, tres omitidas por requerir Windows y una ONNX optativa omitida. [CI 47693075108](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47693075108)
+
 El siguiente punto de reanudación es conectar el lanzador a la cola existente del servidor, validar permisos NTFS y bloqueo del directorio de trabajos, y probar cancelación y recuperación mediante HTTP loopback. La puesta en servicio LAN requiere conservar autenticación y TLS. La prueba CUDA queda pendiente en el MSI / GTX 1060.
 
 ## Benchmark de memoria 16N
