@@ -30,6 +30,8 @@ El lanzador `windows_worker.py` asigna el intérprete suspendido a un Job Object
 
 El lanzador necesita `pywin32==311` para Windows x64. El resumen y el ZIP se escriben en un sistema de archivos local compatible con enlaces duros, como NTFS. La prueba prepara las dependencias y pesos con red y ejecuta la inferencia con `HF_HUB_OFFLINE=1`. Sigue pendiente validar la instalación offline desde cero.
 
+El primer CI ampliado pasó la inferencia directa y las siete pruebas de dispositivo y resumen. El lanzador falló al crear el Job Object porque la conversión de texto de PyWin32 311 rechazó `None`. El lanzador usa ahora un nombre único por invocación. Ningún trabajador arrancó en ese intento. [CI 47692713936](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47692713936)
+
 El siguiente punto de reanudación es conectar el lanzador a la cola existente del servidor, validar permisos NTFS y bloqueo del directorio de trabajos, y probar cancelación y recuperación mediante HTTP loopback. La puesta en servicio LAN requiere conservar autenticación y TLS. La prueba CUDA queda pendiente en el MSI / GTX 1060.
 
 ## Benchmark de memoria 16N

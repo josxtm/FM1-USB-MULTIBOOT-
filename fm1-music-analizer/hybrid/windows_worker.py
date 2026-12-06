@@ -4,6 +4,7 @@ import argparse
 from contextlib import ExitStack, contextmanager
 import subprocess
 import sys
+import uuid
 
 import win32con
 import win32event
@@ -33,7 +34,7 @@ def start_worker(command, *, memory_bytes):
     if memory_bytes <= 0:
         raise ValueError("El límite de memoria debe ser positivo")
     with ExitStack() as handles:
-        job = win32job.CreateJobObject(None, None)
+        job = win32job.CreateJobObject(None, f"FM1-worker-{uuid.uuid4()}")
         handles.callback(job.Close)
         info_class = win32job.JobObjectExtendedLimitInformation
         limits = win32job.QueryInformationJobObject(job, info_class)
