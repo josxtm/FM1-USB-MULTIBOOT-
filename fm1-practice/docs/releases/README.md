@@ -77,6 +77,16 @@ Base RC39-F7, SHA-256 `570f0f620091593b7ff417dd969192809e4f0abc47960bf16da8c063d
 - PASS: CRC, HTML único, sintaxis JS de envolvente y taller, IDs de progreso y correspondencias de perfiles. 72 páginas ajenas, 63 archivos y 47 recursos intactos. Chromium offline con maestro exacto inyectado: 10 rutas de perfiles abiertas, 59 artículos y 213 pasos, filtros, anterior/siguiente, contador de pasos, móvil 390/390; cero errores JS y cero HTTP.
 - NO ACREDITADO: ejecución de ejercicios en emulador de firmware, audio, file://, persistencia real Android/iPad, pruebas físicas. Se cierra la ampliación y validación local del taller, no la comprobación física de los ejercicios. No se publica el ZIP privado ni se inicia fase 9 en esta ejecución.
 
+## Fase 9 — Laboratorios de sonido y secuenciación · RC39-F9-r1
+
+Base RC39-F8, SHA-256 `8a13f7db9a5423579523195cd03c3ecd75d300e29c4c8db0db552f2fb7c722a2`. Maestro RC39-F9-r1 (7748076 bytes), SHA-256 `b9c0abb6a194e4090faafe0ad5062d886c7a52d60c623515db3f4d8b00e5bb16`; HTML SHA-256 `eb26621219db44e90ff2187fe11096afaa20ea7906736fe4023d2e1289b6aafd`.
+
+- Siete experimentos: ADSR con tiempo en sustain y tres presets, filtro con respuesta nativa Web Audio y Q en dB, representación teórica FM/LFO, diagramas de armonía, mezcla y delay. La misma función de síntesis alimenta demostración y render PCM offline.
+- Taller: 16 notas de bajo, 48 velocidades independientes, edición por identidad fija del paso, ensayo continuo y arreglo de 16 compases separados. La duración sonora no se denomina release. Las ediciones se reinician al cambiar ejercicio.
+- Primer intento RC39-F9: prueba PCM de velocidad falló (relación 2.565 en lugar de 127/32) por el suelo absoluto de la envolvente; r1 escala también el suelo. Se corrigió asimismo la etiqueta de duración en sustain. Primer ensayo de interfaz seleccionó la etiqueta numérica en vez del paso previsto; revalidación con índice explícito y evento de cambio, sliders mediante evento de entrada, botones reales.
+- PASS: CRC, HTML único, sintaxis JS, bloque comprimido íntegramente idéntico (73 páginas, 63 archivos y 47 recursos). Chromium offline: siete gráficas, preajuste, reproducción/parada de demostración, edición de pasos, separación ensayo/arreglo, identidad de notas al insertar pasos, parada al navegar, móvil 390/390; 0 errores JS, 0 HTTP. OfflineAudioContext 48 kHz: siete señales finitas no nulas con pico inferior a 1 en ajustes predeterminados; ataques contrastados, cola ADSR, corte y resonancia, FM/LFO, eco, velocidad 3.96874993 (esperada 3.96875), cruce ascendente de 11 a 22 por octava en ventana de 100 ms.
+- Límites: simulación didáctica Web Audio, no emulación FM-1. Pruebas de escucha física, apertura file://, persistencia real y Android/iPad no acreditadas. Ajustes del laboratorio sonoro se aplican al volver a escuchar. Cierre local de fase 9; fase 10 avanzada queda separada. No se publica el ZIP privado.
+
 ## Validación de infraestructura pública
 
 - [PR #79](https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/79), merge eb6b0f990d3bf4069b257a9067503c664e5d8cc2, [CI 46529643076](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46529643076) y [CI 46529642964](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46529642964) satisfactorios: integración no redundante, huella y ZIP de un HTML.
