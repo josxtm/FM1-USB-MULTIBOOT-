@@ -98,13 +98,16 @@ def main(bundle, payload, install):
         assert report['model_sha256'] == settings['engines']['dettato']['sha256']
         assert report['wav_sha256'] == hashlib.sha256(wav).hexdigest()
         assert report['execution_device']['device'] == 'cpu'
+        print('PASS: inferencia Dettato CPU y cuatro exportaciones HTTPS verificadas.', flush=True)
     finally:
         bat('DETENER')
-    try:
-        with socket.create_connection(('127.0.0.1', port), timeout=2):
-            raise AssertionError('Puerto abierto tras DETENER')
-    except ConnectionRefusedError:
-        pass
+    # En Windows un puerto cerrado puede dar timeout antes de devolver
+    # WSAECONNREFUSED. Compruebe el estado local sin depender de un SYN.
+    command = ("$l = @(Get-NetTCPConnection -State Listen -ErrorAction Stop "
+               f"| Where-Object LocalPort -eq {port}); "
+               "if ($l.Count -ne 0) { throw 'Puerto aún en escucha tras DETENER' }")
+    subprocess.run(['powershell.exe', '-NoProfile', '-NonInteractive', '-Command', command],
+                   check=True, timeout=30, env=env)
     bat('INICIAR')
     try:
         assert api('GET', base + 'events.json') == events
