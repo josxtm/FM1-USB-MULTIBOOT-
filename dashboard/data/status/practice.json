@@ -4,22 +4,22 @@
   "project": "MWAVE-FM1",
   "module": "FM1 PRACTICE",
   "status": "in_progress",
-  "stage": "Fase 8 cerrada localmente · RC39-F8",
-  "updated_at": "2026-12-06T00:22:32.018Z",
-  "last_order_summary": "Ampliar y revalidar el taller por firmware; preservar identificadores de progreso.",
-  "summary": "RC39-F8: 20 firmwares y variantes, 59 prácticas, 213 pasos, 59 criterios de autoevaluación y diez rutas nuevas desde perfiles. Chromium offline PASS.",
+  "stage": "Fase 9 cerrada localmente · RC39-F9-r1",
+  "updated_at": "2026-12-06T00:29:43.317Z",
+  "last_order_summary": "Revalidar y corregir laboratorios de sonido y secuenciación; medir PCM offline.",
+  "summary": "RC39-F9-r1: siete experimentos Web Audio, 16 notas y 48 velocidades por paso, ensayo/arreglo separados. Pruebas PCM 48 kHz y Chromium offline PASS.",
   "evidence": [
-    "RC39-F8 SHA-256 8a13f7db9a5423579523195cd03c3ecd75d300e29c4c8db0db552f2fb7c722a2",
-    "10 nuevas rutas de perfil abiertas, 59 prácticas, 213 pasos, filtros, anterior/siguiente y contador comprobados; 0 JS y 0 HTTP",
-    "183 identificadores antiguos y 72 páginas ajenas, 63 archivos y 47 recursos preservados",
-    "Registro PR #129 commit f349add2e1cc5696a14adcf71b555dd17f00ef1f"
+    "RC39-F9-r1 SHA-256 b9c0abb6a194e4090faafe0ad5062d886c7a52d60c623515db3f4d8b00e5bb16",
+    "7/7 señales PCM finitas no nulas, velocidad 3.96874993 frente a 3.96875, octava 11→22 cruces en 100 ms; contrastes ADSR, filtro, FM, LFO y eco",
+    "73 páginas, 63 archivos y 47 recursos embebidos idénticos; 0 JS errors, 0 HTTP",
+    "PR #129, commit 1ea5ba491458b736a31ceec4d599617513935a0a"
   ],
   "blockers": [
-    "PR #129 sigue abierta.",
-    "NACHTBAR y Hybrid Piano solo en emulador si disponible, sin instalación; no ejecutados en emulador.",
-    "No acreditados audio, file://, persistencia Android/iPad, pruebas físicas; los controles históricos no se recertifican individualmente."
+    "PR #129 abierta; fusión no acreditada.",
+    "Escucha física, file://, persistencia real y Android/iPad no acreditados; simulación Web Audio no es emulación del FM-1.",
+    "Ediciones del secuenciador se reinician al cambiar ejercicio; ajustes de sonido se aplican al volver a escuchar."
   ],
-  "next_step": "Fase 9: revalidar laboratorios de síntesis y secuenciación; preservar contenidos y corregir problemas medibles.",
+  "next_step": "Fase 10: laboratorios avanzados, progresiones y producción; conservar base y revalidar funcionalidades avanzadas.",
   "links": [
     {
       "label": "Manifiesto",
@@ -34,7 +34,7 @@
     "overall_percent": null,
     "quality": "unknown",
     "as_of": null,
-    "basis": "Fases 4–8 cerradas localmente; sin denominador ponderado global.",
+    "basis": "Fases 4–9 cerradas localmente; sin denominador ponderado global.",
     "phases": [
       {
         "id": "4",
@@ -83,11 +83,20 @@
       },
       {
         "id": "9",
-        "name": "Laboratorios",
+        "name": "Laboratorios de sonido y secuenciación",
+        "status": "complete",
+        "percent": 100,
+        "evidence": [
+          "7 experimentos, 16 notas, 48 velocidades, PCM 48 kHz y Chromium offline PASS"
+        ]
+      },
+      {
+        "id": "10",
+        "name": "Laboratorios avanzados",
         "status": "not_started",
         "percent": null,
         "evidence": [
-          "Habilitada tras cierre local fase 8"
+          "Habilitada tras cierre local fase 9"
         ]
       }
     ]
