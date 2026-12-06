@@ -11,6 +11,9 @@ import os
 import platform
 import pwd
 import re
+import signal
+import socket
+import threading
 import stat
 import tempfile
 import uuid
@@ -107,23 +110,54 @@ def check_host():
     if account.pw_uid==0:raise RuntimeError("invalid service account")
     return account
 
+def notify_ready():
+    address=os.environ.get("NOTIFY_SOCKET")
+    if not address:raise RuntimeError("systemd notify socket required")
+    if address.startswith("@"):address="\0"+address[1:]
+    with socket.socket(socket.AF_UNIX,socket.SOCK_DGRAM) as sock:
+        sock.settimeout(2)
+        sock.sendto(b"READY=1",address)
+
+def supervise_guard(ident,expected,stop,command=ap.probe,contain_command=ap.run,notify=notify_ready):
+    """No automatic repair/restart of a changed firewall."""
+    try:
+        if not stop.is_set():
+            ap.verify_guard(command,ident,expected)
+            notify()
+            while not stop.wait(2):
+                ap.verify_guard(command,ident,expected)
+    except Exception:
+        # Keep changed rules intact; never delete someone else's firewall.
+        ap.contain(contain_command,ident)
+        raise
+    else:
+        ap.locked("down",contain_command,ident)
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action",choices=("up","down"))
+    parser.add_argument("action",choices=("up","down","supervise"))
     args=parser.parse_args()
     try:
         account=check_host()
         fd=os.open(LOCK,os.O_CREAT|os.O_RDWR|os.O_NOFOLLOW,0o600)
         try:
             fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
-            if args.action=="up":
+            if args.action in ("up","supervise"):
                 profile,ident=import_seed(BOOT/SEED_NAME,STATE,account.pw_uid,account.pw_gid)
                 install_profile(NM,profile)
                 # Refuse any other active WLAN or guard before loading profile.
                 if ap.active_uuid(ap.run) is not None or ap.table_exists(ap.run):
                     raise RuntimeError("network already in use")
                 ap.run("nmcli","connection","load",str(NM))
-                ap.locked("up",ap.run,ident,rules=str(ROOT/"network/fm1-link.nft"))
+                if args.action=="supervise":
+                    stop=threading.Event()
+                    def on_stop(*_):stop.set()
+                    signal.signal(signal.SIGTERM,on_stop)
+                    signal.signal(signal.SIGINT,on_stop)
+                    expected=ap.locked("up",ap.run,ident,rules=str(ROOT/"network/fm1-link.nft"),capture=True)
+                    supervise_guard(ident,expected,stop)
+                else:
+                    ap.locked("up",ap.run,ident,rules=str(ROOT/"network/fm1-link.nft"))
             else:
                 _,ident,_,_=load_state(STATE,account.pw_uid)
                 ap.locked("down",ap.run,ident)
