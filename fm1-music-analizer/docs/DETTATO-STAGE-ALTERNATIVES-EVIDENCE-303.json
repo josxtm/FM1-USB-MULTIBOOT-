@@ -1,0 +1,311 @@
+{
+  "banks": {
+    "neon": {
+      "all_rows": {
+        "grouped": 115,
+        "raw": 121,
+        "repair": 115
+      },
+      "applied": 0,
+      "attack": {
+        "grouped": {
+          "certain": 115,
+          "f1": 0.9663865546218487,
+          "fn": 8,
+          "fp": 0,
+          "possible": 115,
+          "precision": 1.0,
+          "sensitivity": 0.9349593495934959,
+          "tp": 115
+        },
+        "raw": {
+          "certain": 117,
+          "f1": 0.9669421487603306,
+          "fn": 6,
+          "fp": 2,
+          "possible": 117,
+          "precision": 0.9831932773109243,
+          "sensitivity": 0.9512195121951219,
+          "tp": 117
+        },
+        "raw_to_repair": {
+          "gained": {
+            "audio_support": 2
+          },
+          "lost": {
+            "score_below_threshold": 4
+          }
+        },
+        "repair": {
+          "certain": 115,
+          "f1": 0.9663865546218487,
+          "fn": 8,
+          "fp": 0,
+          "possible": 115,
+          "precision": 1.0,
+          "sensitivity": 0.9349593495934959,
+          "tp": 115
+        },
+        "repair_to_grouped": {
+          "gained": {},
+          "lost": {}
+        },
+        "score_discard_partition": {
+          "no_reference_edge": 2,
+          "with_any_reference_edge": 4
+        }
+      },
+      "complete": {
+        "grouped": {
+          "certain": 104,
+          "f1": 0.8739495798319328,
+          "fn": 19,
+          "fp": 11,
+          "possible": 104,
+          "precision": 0.9043478260869565,
+          "sensitivity": 0.8455284552845529,
+          "tp": 104
+        },
+        "raw": {
+          "certain": 111,
+          "f1": 0.9173553719008265,
+          "fn": 12,
+          "fp": 8,
+          "possible": 111,
+          "precision": 0.9327731092436975,
+          "sensitivity": 0.9024390243902439,
+          "tp": 111
+        },
+        "raw_to_repair": {
+          "gained": {
+            "audio_support": 2,
+            "end": 2
+          },
+          "lost": {
+            "end": 7,
+            "score_below_threshold": 4
+          }
+        },
+        "repair": {
+          "certain": 104,
+          "f1": 0.8739495798319328,
+          "fn": 19,
+          "fp": 11,
+          "possible": 104,
+          "precision": 0.9043478260869565,
+          "sensitivity": 0.8455284552845529,
+          "tp": 104
+        },
+        "repair_to_grouped": {
+          "gained": {},
+          "lost": {}
+        },
+        "score_discard_partition": {
+          "no_reference_edge": 2,
+          "with_any_reference_edge": 4
+        }
+      },
+      "confidence": null,
+      "grouping_audit": {
+        "group_dedup": 0,
+        "group_member_rows": 115,
+        "of_these_negative_start": 0,
+        "outside_audio": {
+          "grouped": 0,
+          "raw": 2,
+          "repair": 0
+        },
+        "repair_rows_not_emitted_by_grouped": 0
+      },
+      "input": {
+        "ref_sha256": "8073541b405c2f5da4fe80e07b78fb6b6e7f334df7f9b00b4bf57b65597bf019",
+        "trace_sha256": "23b400c90ff9ff1ea0aa82795e7859876a570ed4420a5b601f4c7903e495f58b",
+        "wav_sha256": "4dfc27d04fa2556a7dec29ac2bd3fa635b3efa9b0bcaffcb1bd66cf4f3b40bf7"
+      },
+      "insertion_outcomes_global": {
+        "discarded_score": 242
+      },
+      "kit_rows": 8,
+      "raw_discard_reasons_global": {
+        "score_below_threshold": 6
+      },
+      "scored_rows": {
+        "grouped": 115,
+        "raw": 119,
+        "repair": 115
+      },
+      "selection": "BLOCKED_FOR_SELECTION",
+      "variant_rows": 121
+    },
+    "tectonic": {
+      "all_rows": {
+        "grouped": 170,
+        "raw": 220,
+        "repair": 173
+      },
+      "applied": 0,
+      "attack": {
+        "grouped": {
+          "certain": 144,
+          "f1": 0.8622754491017964,
+          "fn": 30,
+          "fp": 16,
+          "possible": 144,
+          "precision": 0.9,
+          "sensitivity": 0.8275862068965517,
+          "tp": 144
+        },
+        "raw": {
+          "certain": 157,
+          "f1": 0.8241469816272966,
+          "fn": 17,
+          "fp": 50,
+          "possible": 157,
+          "precision": 0.7584541062801933,
+          "sensitivity": 0.9022988505747126,
+          "tp": 157
+        },
+        "raw_to_repair": {
+          "gained": {},
+          "lost": {
+            "score_below_threshold": 13
+          }
+        },
+        "repair": {
+          "certain": 144,
+          "f1": 0.8622754491017964,
+          "fn": 30,
+          "fp": 16,
+          "possible": 144,
+          "precision": 0.9,
+          "sensitivity": 0.8275862068965517,
+          "tp": 144
+        },
+        "repair_to_grouped": {
+          "gained": {},
+          "lost": {}
+        },
+        "score_discard_partition": {
+          "no_reference_edge": 34,
+          "with_any_reference_edge": 13
+        }
+      },
+      "capture_resources": {
+        "rss_kib": 1596396,
+        "seconds": 71.259693754
+      },
+      "complete": {
+        "grouped": {
+          "certain": 144,
+          "f1": 0.8622754491017964,
+          "fn": 30,
+          "fp": 16,
+          "possible": 144,
+          "precision": 0.9,
+          "sensitivity": 0.8275862068965517,
+          "tp": 144
+        },
+        "raw": {
+          "certain": 148,
+          "f1": 0.7769028871391076,
+          "fn": 26,
+          "fp": 59,
+          "possible": 148,
+          "precision": 0.714975845410628,
+          "sensitivity": 0.8505747126436781,
+          "tp": 148
+        },
+        "raw_to_repair": {
+          "gained": {
+            "end": 5
+          },
+          "lost": {
+            "score_below_threshold": 9
+          }
+        },
+        "repair": {
+          "certain": 144,
+          "f1": 0.8622754491017964,
+          "fn": 30,
+          "fp": 16,
+          "possible": 144,
+          "precision": 0.9,
+          "sensitivity": 0.8275862068965517,
+          "tp": 144
+        },
+        "repair_to_grouped": {
+          "gained": {},
+          "lost": {}
+        },
+        "score_discard_partition": {
+          "no_reference_edge": 38,
+          "with_any_reference_edge": 9
+        }
+      },
+      "confidence": null,
+      "grouping_audit": {
+        "group_dedup": 0,
+        "group_member_rows": 170,
+        "of_these_negative_start": 3,
+        "outside_audio": {
+          "grouped": 2,
+          "raw": 3,
+          "repair": 5
+        },
+        "repair_rows_not_emitted_by_grouped": 3
+      },
+      "input": {
+        "ref_sha256": "84c2c7a60ed73e096b4d1545a1f16e2b2e6a0f2834264a4a81f9acc957b76386",
+        "trace_sha256": "0f143ae3405447b79bcec1da2faae9785d542fd8281d5afd0ce32b83af3df509",
+        "wav_sha256": "61b06a2e779b2627e8b6e6e45552e19b87af5f4603299d9dac1868cf79277bf8"
+      },
+      "insertion_outcomes_global": {
+        "discarded_score": 434
+      },
+      "kit_rows": 1,
+      "raw_discard_reasons_global": {
+        "score_below_threshold": 47
+      },
+      "scored_rows": {
+        "grouped": 160,
+        "raw": 207,
+        "repair": 160
+      },
+      "selection": "BLOCKED_FOR_SELECTION",
+      "variant_rows": 220
+    }
+  },
+  "base": "380a2ff2f6f15b3a810f8577452e880e695cf03e",
+  "confidence": null,
+  "diagnostic": "PASS",
+  "editions_applied": 0,
+  "id": "DETTATO-STAGE-ALTERNATIVES-303",
+  "parity": {
+    "neon_grouped_matches_archived_full_stock": true,
+    "tectonic_archive_sha256": "1df4f53ed0ecad03995993fa10e37e899eaa8cc9fa9dc9ba121882aa462575fc",
+    "tectonic_grouped_scored_rows_exact_archive": 160
+  },
+  "selector": "BLOCKED_FOR_SELECTION",
+  "tooling": {
+    "dettato": "2.0.1",
+    "numpy": "2.2.6",
+    "observed_weights_sha256": {
+      "dettato": "696d22c5341c6e3df1bdb5670cb7945b65aa36f06811dfa5dfe73dc06cd53be5",
+      "dettato-drums": "fbdf6243f721dc2e445270671a9361104028d331b6b9d4641ce24102cdef9613",
+      "dettato-evidence": "25f06767a6ad72a9d409701b11ae500bd54622b3d7ddde8dd51152a148a3833a",
+      "dettato-grouper": "4d46f18dc59201d4392b5ee31a3e0640ea89268cf1fa7b8b087dcd910193e07c"
+    },
+    "observer_sha256": "7a59fe0d197f59eab6d6f2efb32f47f801719a177226ff906f80fc22755f3d01",
+    "python": "3.12.16",
+    "safetensors": "0.6.2",
+    "scripts_sha256": {
+      "audit.py": "10ba9ff4e75bf945d6aa7abf76740993d6519a0da48e409abe3cba750553f651",
+      "capture.py": "3b6691472ad2826b3c3c8b3b021a2389994e25f742ee2e19a461356883afc2cd",
+      "test_audit.py": "97b0dbdd991f4c6f6e8793ead8a17f40904456e29627ae645b67a73f0f58df9a"
+    },
+    "soundfile": "0.13.1",
+    "soxr": "0.5.0.post1",
+    "synthetic_qa_passed": 9,
+    "torch": "2.7.1+cpu"
+  }
+}
