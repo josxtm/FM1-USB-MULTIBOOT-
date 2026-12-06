@@ -13,9 +13,7 @@ def validate(message, seen, authorized=None):
     mid = message['message_id']
     if not isinstance(mid, str) or not ID.fullmatch(mid):
         return 'ERROR', 'invalid_message_id'
-    if mid in seen:
-        return ('DUPLICATE', 'already_seen') if seen[mid] == message else ('ERROR', 'message_id_conflict')
-    if message['type'] not in TYPES:
+    if not isinstance(message['type'], str) or message['type'] not in TYPES:
         return 'ERROR', 'invalid_type'
     if not isinstance(message['correlation_id'], str) or not ID.fullmatch(message['correlation_id']):
         return 'ERROR', 'invalid_correlation'
@@ -33,7 +31,13 @@ def validate(message, seen, authorized=None):
             return 'ERROR', 'timestamp_not_utc'
     except (ValueError, TypeError, AttributeError):
         return 'ERROR', 'invalid_timestamp'
-    if not isinstance(message['evidence_url'], str) or not message['evidence_url'].startswith('https://github.com/'):
+    from urllib.parse import urlsplit
+    try:
+        url = urlsplit(message['evidence_url'])
+        valid_url = url.scheme == 'https' and url.hostname == 'github.com' and not url.username and not url.password and url.port in (None, 443)
+    except (ValueError, TypeError, AttributeError):
+        valid_url = False
+    if not valid_url:
         return 'ERROR', 'invalid_evidence_url'
     if not all(isinstance(message[x], str) and message[x].strip() for x in ('sender', 'recipient', 'scope', 'payload_ref', 'status')):
         return 'ERROR', 'invalid_field'
@@ -41,4 +45,6 @@ def validate(message, seen, authorized=None):
         return 'ERROR', 'missing_error_code'
     if authorized is None or authorized(message['sender'], message['scope']) is not True:
         return 'ERROR', 'authorization_unverified'
+    if mid in seen:
+        return ('DUPLICATE', 'already_seen') if seen[mid] == message else ('ERROR', 'message_id_conflict')
     return 'ACCEPT', 'transport_valid_only_no_cho_transition'
