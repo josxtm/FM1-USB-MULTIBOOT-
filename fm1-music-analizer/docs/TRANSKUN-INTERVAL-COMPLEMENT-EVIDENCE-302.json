@@ -1,0 +1,301 @@
+{
+  "banks": {
+    "Neon Skyline": {
+      "accepted_note_events": 125,
+      "arch": "x86_64",
+      "checkpoint_sha256": "50a80010effc2a59ffcd068a95cd2b29bd7f23a27a3515bc3ccd209c89a3d44c",
+      "config_segments_seconds": [
+        16,
+        8
+      ],
+      "configuration_sha256": "d3d989214eb148230ee5df476d994dcde6af595904d3f968f1221d2e3bea5ac6",
+      "control_events": 1,
+      "det_kit_not_scored": 8,
+      "duration_seconds": 30.96772916666667,
+      "inference_seconds": 34.568770736999994,
+      "input_frames": 1365677,
+      "input_pcm_sha256": "188741522035b1e030a8db664c5d4166afeac61d072a8506c95a6499b2312253",
+      "input_rate_source": 48000,
+      "load_seconds": 1.250200231000008,
+      "max_rss_kib": 1315752,
+      "model_rate": 44100,
+      "output_seal_sha256": "e9d9a379b7c94f4a00b7aa06349a63feac153822c63d76f0f5d3578f216962f4",
+      "packages": {
+        "mir_eval": "0.8.2",
+        "moduleconf": "0.1.4",
+        "ncls": "0.0.70",
+        "numpy": "2.2.6",
+        "pretty-midi": "0.2.11",
+        "scipy": "1.17.0",
+        "soxr": "0.5.0.post1",
+        "torch": "2.7.1+cpu",
+        "torch-optimizer": "0.3.0",
+        "transkun": "2.0.1"
+      },
+      "parameter_count": 13613711,
+      "python": "3.12.16",
+      "quarantined_events": 0,
+      "reference_sha256": "8073541b405c2f5da4fe80e07b78fb6b6e7f334df7f9b00b4bf57b65597bf019",
+      "runner_sha256": "630a2dae385dd2e5ef7684ec263bc1198cdf7a573543c9ab75aa0ad301646c9e",
+      "scores": {
+        "attack": {
+          "bp_always_lost_if_replaced": 2,
+          "by_engine": {
+            "Basic Pitch": {
+              "f1": 0.654275092936803,
+              "fn": 35,
+              "fp": 58,
+              "precision": 0.6027397260273972,
+              "sensitivity": 0.7154471544715447,
+              "tp": 88
+            },
+            "Dettato GROUPED": {
+              "f1": 0.9663865546218487,
+              "fn": 8,
+              "fp": 0,
+              "precision": 1.0,
+              "sensitivity": 0.9349593495934959,
+              "tp": 115
+            },
+            "Dettato RAW": {
+              "f1": 0.9669421487603306,
+              "fn": 6,
+              "fp": 2,
+              "precision": 0.9831932773109243,
+              "sensitivity": 0.9512195121951219,
+              "tp": 117
+            },
+            "Transkun": {
+              "f1": 0.8709677419354839,
+              "fn": 15,
+              "fp": 17,
+              "precision": 0.864,
+              "sensitivity": 0.8780487804878049,
+              "tp": 108
+            }
+          },
+          "grouped_always_lost_if_replaced": 7,
+          "grouped_always_preserved_if_replaced": 108,
+          "lost_from_current_combined_certain_if_replaced": 7,
+          "no_identity_matched_by_bp_or_grouped": 8,
+          "raw_always_lost_if_replaced": 10,
+          "still_shared_omissions_after_transkun": 8,
+          "transkun_exclusive_absent_even_in_raw": 0,
+          "transkun_exclusive_also_in_raw_possible": 0,
+          "transkun_exclusive_confirmed": 0,
+          "transkun_exclusive_possible_but_not_certain": 0
+        },
+        "complete": {
+          "bp_always_lost_if_replaced": 3,
+          "by_engine": {
+            "Basic Pitch": {
+              "f1": 0.22304832713754646,
+              "fn": 93,
+              "fp": 116,
+              "precision": 0.2054794520547945,
+              "sensitivity": 0.24390243902439024,
+              "tp": 30
+            },
+            "Dettato GROUPED": {
+              "f1": 0.8739495798319328,
+              "fn": 19,
+              "fp": 11,
+              "precision": 0.9043478260869565,
+              "sensitivity": 0.8455284552845529,
+              "tp": 104
+            },
+            "Dettato RAW": {
+              "f1": 0.9173553719008265,
+              "fn": 12,
+              "fp": 8,
+              "precision": 0.9327731092436975,
+              "sensitivity": 0.9024390243902439,
+              "tp": 111
+            },
+            "Transkun": {
+              "f1": 0.6532258064516129,
+              "fn": 42,
+              "fp": 44,
+              "precision": 0.648,
+              "sensitivity": 0.6585365853658537,
+              "tp": 81
+            }
+          },
+          "grouped_always_lost_if_replaced": 23,
+          "grouped_always_preserved_if_replaced": 81,
+          "lost_from_current_combined_certain_if_replaced": 23,
+          "no_identity_matched_by_bp_or_grouped": 19,
+          "raw_always_lost_if_replaced": 32,
+          "still_shared_omissions_after_transkun": 19,
+          "transkun_exclusive_absent_even_in_raw": 0,
+          "transkun_exclusive_also_in_raw_possible": 0,
+          "transkun_exclusive_confirmed": 0,
+          "transkun_exclusive_possible_but_not_certain": 0
+        }
+      },
+      "separate_pedal": true,
+      "wav_sha256": "4dfc27d04fa2556a7dec29ac2bd3fa635b3efa9b0bcaffcb1bd66cf4f3b40bf7",
+      "weights_bytes": 56408978
+    },
+    "Tectonic": {
+      "accepted_note_events": 111,
+      "arch": "x86_64",
+      "checkpoint_sha256": "50a80010effc2a59ffcd068a95cd2b29bd7f23a27a3515bc3ccd209c89a3d44c",
+      "config_segments_seconds": [
+        16,
+        8
+      ],
+      "configuration_sha256": "d3d989214eb148230ee5df476d994dcde6af595904d3f968f1221d2e3bea5ac6",
+      "control_events": 5,
+      "det_kit_not_scored": 1,
+      "dettato_reproduction": {
+        "drums": 1,
+        "load_seconds": 0.5568299100000047,
+        "observer_sha": "7a59fe0d197f59eab6d6f2efb32f47f801719a177226ff906f80fc22755f3d01",
+        "peak_rss_kib": 1583240,
+        "seconds": 76.146292109,
+        "torch": "2.7.1+cpu",
+        "wav_sha": "61b06a2e779b2627e8b6e6e45552e19b87af5f4603299d9dac1868cf79277bf8"
+      },
+      "duration_seconds": 13.714285714285714,
+      "inference_seconds": 22.006066703999977,
+      "input_frames": 604800,
+      "input_pcm_sha256": "63d197a8f2e6b09ffc6bcb32dcf0e927447e40ca2dbd613843db5a0d70739bd1",
+      "input_rate_source": 44100,
+      "load_seconds": 1.3711520300000188,
+      "max_rss_kib": 1339852,
+      "model_rate": 44100,
+      "output_seal_sha256": "6a6ebb8dfbdff1d2d7418d75477ed11f687220b899635e7071036592771a4945",
+      "packages": {
+        "mir_eval": "0.8.2",
+        "moduleconf": "0.1.4",
+        "ncls": "0.0.70",
+        "numpy": "2.2.6",
+        "pretty-midi": "0.2.11",
+        "scipy": "1.17.0",
+        "soxr": "0.5.0.post1",
+        "torch": "2.7.1+cpu",
+        "torch-optimizer": "0.3.0",
+        "transkun": "2.0.1"
+      },
+      "parameter_count": 13613711,
+      "python": "3.12.16",
+      "quarantined_events": 0,
+      "reference_sha256": "84c2c7a60ed73e096b4d1545a1f16e2b2e6a0f2834264a4a81f9acc957b76386",
+      "runner_sha256": "630a2dae385dd2e5ef7684ec263bc1198cdf7a573543c9ab75aa0ad301646c9e",
+      "scores": {
+        "attack": {
+          "bp_always_lost_if_replaced": 65,
+          "by_engine": {
+            "Basic Pitch": {
+              "f1": 0.8486646884272997,
+              "fn": 31,
+              "fp": 20,
+              "precision": 0.8773006134969326,
+              "sensitivity": 0.8218390804597702,
+              "tp": 143
+            },
+            "Dettato GROUPED": {
+              "f1": 0.8622754491017964,
+              "fn": 30,
+              "fp": 16,
+              "precision": 0.9,
+              "sensitivity": 0.8275862068965517,
+              "tp": 144
+            },
+            "Dettato RAW": {
+              "f1": 0.8241469816272966,
+              "fn": 17,
+              "fp": 50,
+              "precision": 0.7584541062801933,
+              "sensitivity": 0.9022988505747126,
+              "tp": 157
+            },
+            "Transkun": {
+              "f1": 0.6881720430107527,
+              "fn": 78,
+              "fp": 9,
+              "precision": 0.9142857142857143,
+              "sensitivity": 0.5517241379310345,
+              "tp": 96
+            }
+          },
+          "grouped_always_lost_if_replaced": 49,
+          "grouped_always_preserved_if_replaced": 95,
+          "lost_from_current_combined_certain_if_replaced": 77,
+          "no_identity_matched_by_bp_or_grouped": 1,
+          "raw_always_lost_if_replaced": 61,
+          "still_shared_omissions_after_transkun": 1,
+          "transkun_exclusive_absent_even_in_raw": 0,
+          "transkun_exclusive_also_in_raw_possible": 0,
+          "transkun_exclusive_confirmed": 0,
+          "transkun_exclusive_possible_but_not_certain": 0
+        },
+        "complete": {
+          "bp_always_lost_if_replaced": 88,
+          "by_engine": {
+            "Basic Pitch": {
+              "f1": 0.6172106824925816,
+              "fn": 70,
+              "fp": 59,
+              "precision": 0.6380368098159509,
+              "sensitivity": 0.5977011494252874,
+              "tp": 104
+            },
+            "Dettato GROUPED": {
+              "f1": 0.8622754491017964,
+              "fn": 30,
+              "fp": 16,
+              "precision": 0.9,
+              "sensitivity": 0.8275862068965517,
+              "tp": 144
+            },
+            "Dettato RAW": {
+              "f1": 0.7769028871391076,
+              "fn": 26,
+              "fp": 59,
+              "precision": 0.714975845410628,
+              "sensitivity": 0.8505747126436781,
+              "tp": 148
+            },
+            "Transkun": {
+              "f1": 0.30824372759856633,
+              "fn": 131,
+              "fp": 62,
+              "precision": 0.4095238095238095,
+              "sensitivity": 0.2471264367816092,
+              "tp": 43
+            }
+          },
+          "grouped_always_lost_if_replaced": 101,
+          "grouped_always_preserved_if_replaced": 43,
+          "lost_from_current_combined_certain_if_replaced": 122,
+          "no_identity_matched_by_bp_or_grouped": 9,
+          "raw_always_lost_if_replaced": 107,
+          "still_shared_omissions_after_transkun": 9,
+          "transkun_exclusive_absent_even_in_raw": 0,
+          "transkun_exclusive_also_in_raw_possible": 0,
+          "transkun_exclusive_confirmed": 0,
+          "transkun_exclusive_possible_but_not_certain": 0
+        }
+      },
+      "separate_pedal": true,
+      "wav_sha256": "61b06a2e779b2627e8b6e6e45552e19b87af5f4603299d9dac1868cf79277bf8",
+      "weights_bytes": 56408978
+    }
+  },
+  "baseline_seals": {
+    "neon_basic_pitch": "90dab8acbd49bfb27daee25112c60c9b61067d022958498aef6c199ed58338b7",
+    "neon_dettato": "23b400c90ff9ff1ea0aa82795e7859876a570ed4420a5b601f4c7903e495f58b",
+    "tectonic_basic_pitch": "189f4900dcde70178fb81f6a68289b0783b93ccdaf8853c01353cf2067d98f4b",
+    "tectonic_dettato_reproduced": "e06428092501d4aeac88706435da09fa17ee9799c275735d3296093b1e431490"
+  },
+  "confidence": null,
+  "evaluation_sha256": "188b7b7e722e6ea184b6ae07543ab3b58bddae8b367feb18d2c1fd5d3cec5d3d",
+  "id": "TRANSKUN-INTERVAL-COMPLEMENT-302",
+  "protocol_sha256": "49474ef2eee713e85f0d313b30dec6137ad030a86ae469ec4d874cc5776eac5f",
+  "qa_sha256": "453235ac80b61470e6918e5d2f22d68963bad1f410eea627deebe4c9553ca31b",
+  "score_peak_rss_kib": 54092,
+  "score_seconds": 0.42111431099999663,
+  "selection": "BLOCKED_FOR_SELECTION"
+}
