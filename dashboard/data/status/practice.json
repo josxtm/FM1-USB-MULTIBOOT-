@@ -4,22 +4,23 @@
   "project": "MWAVE-FM1",
   "module": "FM1 PRACTICE",
   "status": "in_progress",
-  "stage": "Fase 9 cerrada localmente · RC39-F9-r1",
-  "updated_at": "2026-12-06T00:29:43.317Z",
-  "last_order_summary": "Revalidar y corregir laboratorios de sonido y secuenciación; medir PCM offline.",
-  "summary": "RC39-F9-r1: siete experimentos Web Audio, 16 notas y 48 velocidades por paso, ensayo/arreglo separados. Pruebas PCM 48 kHz y Chromium offline PASS.",
+  "stage": "Fase 10 cerrada localmente · RC39-F10",
+  "updated_at": "2026-12-06T00:53:52.765Z",
+  "last_order_summary": "Completar fase 10 con generación armónica, MIDI multipista y regresión de audio; preservar maestro.",
+  "summary": "RC39-F10: generador diatónico reproducible, 192 combinaciones verificadas; exportación MIDI tipos 0/1, arreglo de 40 compases; parada de transportes corregida. Regresión completa fase 9 PASS.",
   "evidence": [
-    "RC39-F9-r1 SHA-256 b9c0abb6a194e4090faafe0ad5062d886c7a52d60c623515db3f4d8b00e5bb16",
-    "7/7 señales PCM finitas no nulas, velocidad 3.96874993 frente a 3.96875, octava 11→22 cruces en 100 ms; contrastes ADSR, filtro, FM, LFO y eco",
-    "73 páginas, 63 archivos y 47 recursos embebidos idénticos; 0 JS errors, 0 HTTP",
-    "PR #129, commit 1ea5ba491458b736a31ceec4d599617513935a0a"
+    "RC39-F10 SHA-256 4c3e0fa4cedf0be92bd18d8d7ad81d238e35a639f79df41ff56809739737ac2a",
+    "192 combinaciones verificadas por comprobador independiente; MIDI decodificado con mido, tempo, notas, canales y cierre de eventos PASS",
+    "Estudio automático 128/64/256/96 ataques en cuatro pistas; solo bajo 64; 8 compases Groove contrastados; transporte y ancho móvil 390/390 PASS",
+    "71 páginas intactas, solo PRODUCCION y ESTUDIO modificadas, 63 archivos y 47 recursos iguales; regresión PCM fase 9 PASS, 0 JS y 0 HTTP",
+    "PR #129, commit 3648c20a91ce7361bcf7e8bea14aef5410d80fdb; ZIP e informe guardados en biblioteca privada"
   ],
   "blockers": [
-    "PR #129 abierta; fusión no acreditada.",
-    "Escucha física, file://, persistencia real y Android/iPad no acreditados; simulación Web Audio no es emulación del FM-1.",
-    "Ediciones del secuenciador se reinician al cambiar ejercicio; ajustes de sonido se aplican al volver a escuchar."
+    "PR documental #129 permanece abierta; fusión no acreditada.",
+    "MIDI exporta eventos musicales, no audio, panorama, efectos ni automatización de filtro; importación física no ensayada.",
+    "Escucha física, file://, persistencia real y dispositivos Android/iPad no acreditados; generador didáctico, no emulación FM-1."
   ],
-  "next_step": "Fase 10: laboratorios avanzados, progresiones y producción; conservar base y revalidar funcionalidades avanzadas.",
+  "next_step": "Fase 11: auditoría y optimización de GUI, preservando funciones y maestro RC39-F10; no iniciar fase 12 sin cierre local.",
   "links": [
     {
       "label": "Manifiesto",
@@ -34,7 +35,7 @@
     "overall_percent": null,
     "quality": "unknown",
     "as_of": null,
-    "basis": "Fases 4–9 cerradas localmente; sin denominador ponderado global.",
+    "basis": "Fases 4–10 cerradas localmente; sin denominador ponderado global.",
     "phases": [
       {
         "id": "4",
@@ -93,10 +94,19 @@
       {
         "id": "10",
         "name": "Laboratorios avanzados",
+        "status": "complete",
+        "percent": 100,
+        "evidence": [
+          "192 combinaciones, MIDI tipos 0/1, transporte, regresión fase 9 PASS"
+        ]
+      },
+      {
+        "id": "11",
+        "name": "GUI y usabilidad",
         "status": "not_started",
         "percent": null,
         "evidence": [
-          "Habilitada tras cierre local fase 9"
+          "Habilitada tras cierre local fase 10"
         ]
       }
     ]
