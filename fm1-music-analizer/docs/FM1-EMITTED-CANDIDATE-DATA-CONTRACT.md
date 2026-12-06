@@ -52,3 +52,7 @@ Sin nueva reserva natural ni datos suficientes para entrenar. Fase 16D abierta, 
 ### Cortes 292–293 · First Light (LoopCraft)
 
 [Informe y receta](LOOPCRAFT-FIRST-LIGHT-292-293.md). Nueva cadena y composición electrónica autorizada, WAV/PCM, siete insertos y MIDI repetidos de forma exacta, 635 comandos, testigo limitado de altura del bajo 12/12. En 24 comandos de bajo, Basic Pitch emparejó altura/inicio 15 en el inserto y 13 en mezcla; completos de comando 4 y 3. No se atribuyen las otras emisiones ni se mide precisión global. **Reproducir** como banco de comandos. **Bloqueado** para entrenamiento (una cadena), finales acústicos y selección. Siguiente paso: verificar ataques y finales por intervención causal, sin reusar supresiones como entradas de inferencia.
+
+### Corte 294 · Reloj causal del bajo de First Light
+
+[Informe](LOOPCRAFT-BASS-CAUSAL-CLOCK-294.md). Guardado y recarga conservan la mezcla, MIDI e inserto; seis supresiones de patrón confirman el arranque a +4–5 muestras. El residuo se prolonga 375–495 ms respecto del Note Off de comando y sobrepasa el siguiente ataque en 6/6 casos en ambos buses. **No se admite un final acústico local**; evidencia contextual, no etiqueta o selector. Continúan bloqueados el aprendizaje y la selección.
