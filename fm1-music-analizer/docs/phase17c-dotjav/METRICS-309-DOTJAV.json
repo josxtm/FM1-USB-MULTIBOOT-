@@ -1,0 +1,247 @@
+{
+  "arms": {
+    "bp-grave": {
+      "attack": {
+        "fn": 69,
+        "fp": 23,
+        "multi_candidate_reference_rows": 0,
+        "precision": 0.603448275862069,
+        "recall": 0.33653846153846156,
+        "tp": 35
+      },
+      "complete_command": {
+        "fn": 95,
+        "fp": 49,
+        "multi_candidate_reference_rows": 0,
+        "precision": 0.15517241379310345,
+        "recall": 0.08653846153846154,
+        "tp": 9
+      },
+      "drums_unscored": null,
+      "grid": null,
+      "grid_state": "ABSTAIN_CLOCK",
+      "outside_physical": 0,
+      "patterns": {
+        "16": {
+          "exact_pairs": null,
+          "reference_pairs": 0
+        },
+        "32": {
+          "exact_pairs": null,
+          "reference_pairs": 3
+        },
+        "64": {
+          "exact_pairs": null,
+          "reference_pairs": 1
+        }
+      },
+      "stock_total": 86
+    },
+    "bp-melodico": {
+      "attack": {
+        "fn": 39,
+        "fp": 19,
+        "multi_candidate_reference_rows": 0,
+        "precision": 0.32142857142857145,
+        "recall": 0.1875,
+        "tp": 9
+      },
+      "complete_command": {
+        "fn": 39,
+        "fp": 19,
+        "multi_candidate_reference_rows": 0,
+        "precision": 0.32142857142857145,
+        "recall": 0.1875,
+        "tp": 9
+      },
+      "drums_unscored": null,
+      "grid": null,
+      "grid_state": "ABSTAIN_CLOCK",
+      "outside_physical": 0,
+      "patterns": {
+        "16": {
+          "exact_pairs": null,
+          "reference_pairs": 7
+        },
+        "32": {
+          "exact_pairs": null,
+          "reference_pairs": 3
+        },
+        "64": {
+          "exact_pairs": null,
+          "reference_pairs": 1
+        }
+      },
+      "stock_total": 86
+    },
+    "det-grave": {
+      "attack": {
+        "fn": 65,
+        "fp": 0,
+        "multi_candidate_reference_rows": 0,
+        "precision": 1.0,
+        "recall": 0.375,
+        "tp": 39
+      },
+      "complete_command": {
+        "fn": 75,
+        "fp": 10,
+        "multi_candidate_reference_rows": 0,
+        "precision": 0.7435897435897436,
+        "recall": 0.27884615384615385,
+        "tp": 29
+      },
+      "drums_unscored": 105,
+      "grid": null,
+      "grid_state": "ABSTAIN_CLOCK",
+      "outside_physical": 1,
+      "patterns": {
+        "16": {
+          "exact_pairs": null,
+          "reference_pairs": 0
+        },
+        "32": {
+          "exact_pairs": null,
+          "reference_pairs": 3
+        },
+        "64": {
+          "exact_pairs": null,
+          "reference_pairs": 1
+        }
+      },
+      "stock_total": 78
+    },
+    "det-melodico": {
+      "attack": {
+        "fn": 10,
+        "fp": 0,
+        "multi_candidate_reference_rows": 0,
+        "precision": 1.0,
+        "recall": 0.7916666666666666,
+        "tp": 38
+      },
+      "complete_command": {
+        "fn": 18,
+        "fp": 8,
+        "multi_candidate_reference_rows": 0,
+        "precision": 0.7894736842105263,
+        "recall": 0.625,
+        "tp": 30
+      },
+      "drums_unscored": 105,
+      "grid": null,
+      "grid_state": "ABSTAIN_CLOCK",
+      "outside_physical": 1,
+      "patterns": {
+        "16": {
+          "exact_pairs": null,
+          "reference_pairs": 7
+        },
+        "32": {
+          "exact_pairs": null,
+          "reference_pairs": 3
+        },
+        "64": {
+          "exact_pairs": null,
+          "reference_pairs": 1
+        }
+      },
+      "stock_total": 78
+    }
+  },
+  "clock": {
+    "bp": {
+      "accepted": false,
+      "attack": 0.2575181423338308,
+      "bpm": 115,
+      "flux": 0.010263885422655532,
+      "margin": 0.032043117955647876,
+      "score": 0.18334186526047822
+    },
+    "det": {
+      "accepted": true,
+      "attack": 0.7679976250322682,
+      "bpm": 141,
+      "flux": 0.6183659860944986,
+      "margin": 0.5139741187060807,
+      "score": 0.7231081333509373
+    }
+  },
+  "confidence": null,
+  "cut_label": "309-DOTJAV",
+  "environment": "Linux x86_64 CPU; MSI Windows/CUDA not tested",
+  "inference_captures_sha256": {
+    "bp": "2d8e1d4cc3a3c10daee4733836c7b8e84fe36cdcb3b3d4dda4b2fb0901d62d24",
+    "det": "432e4adf89aaf4567bfe093fcb383c537c0f4a953868769aea17989dc5731d9b"
+  },
+  "phase": "17C",
+  "private_transfer": {
+    "delivered": false,
+    "eligible_distinct_grids": 0
+  },
+  "reference_bpm": 141,
+  "reference_sha256": "2bb7224d54d6795a5dfcc7b9487bdbd7bfc2686099986b7a1b964f5d5d19301d",
+  "resources": {
+    "bp": {
+      "exit": 0,
+      "peak_rss_kib": 256616,
+      "seconds": 2.154267000999994
+    },
+    "det": {
+      "exit": 0,
+      "peak_rss_kib": 1600444,
+      "seconds": 74.88555601499999
+    }
+  },
+  "selection": "BLOCKED_FOR_SELECTION",
+  "sha256_extractors": {
+    "phase16k/patterns.py": "8b8e1cfc37f15e878c7f9bcd9c389118532060118a680e7fa6a2169ee5ec39c6",
+    "phase16m/expand.py": "50f5303d024348f4b7a09b6300631eae33b62bbeb87e1ed01a108d9617968b09",
+    "phase16o/compare.py": "5423a2a2e75be2878da5b695191fe2eb7c573a917737b52b01eac75f3201b327"
+  },
+  "sha256_protocol": "82ceb366e8b0b13bc77bc3e57987d331da4984835e3c8b66b9fcfccd2e723f1f",
+  "sha256_seals": {
+    "bp-grave.json": "ab8465ace0557667399f35f74972e917a49ac6fd728dfe7b5635af9744e3e567",
+    "bp-melodico.json": "b2fb6897a64c24ab7e8b450980e1b3691eac27744c8fac55b28c1b289a327109",
+    "clocks.json": "8c259603566982a8c8c49adebabfd5b21b0bad0670151e2581622693316f8de3",
+    "det-grave.json": "b96e924d6e3d5b5915e4906713e80a6c66fcf687c013fa10d350b4b23eaa493d",
+    "det-melodico.json": "6825fb08102ac29636259727b87037db74d502cd4e56ec30adfdbb46def29a40"
+  },
+  "source_admission": {
+    "bars_zero_based": [
+      24,
+      32
+    ],
+    "bounds_frames": [
+      1801532,
+      2402043
+    ],
+    "command_counts": {
+      "grave": 104,
+      "melodico": 48
+    },
+    "crop_peak": 0.8365138173103333,
+    "frames": 600511,
+    "isolated_lead_clock_delta_if_140_ms": -293.1292517006838,
+    "isolated_lead_clock_delta_ms": -1.3378684807256236,
+    "original_render_pcm_sha256": "400ddd62eb74b6751e3d254fe8075326e6f042f76d69c3026398030b103239ee",
+    "pcm_sha256": "68de8713478364357c824055b84474e7271f5e25d0233c36f3cdb273e7a52470",
+    "project_sha256": "82b619add6c17a79a863be5622b4959115246ccf18ec2cd04716e2acd6f22d3f",
+    "reference_bpm": 141,
+    "reference_sha256": "2bb7224d54d6795a5dfcc7b9487bdbd7bfc2686099986b7a1b964f5d5d19301d",
+    "repeat_relative_rms": 3.423126957447052e-08,
+    "replay_render_pcm_sha256": "5f4039a6dfdbafc94bcc5fbc749833dfbcd1bc146b3ba544b455b8c0371feb51",
+    "sr": 44100,
+    "wav_sha256": "654072d29d8ddb13bae9d8d3cdef43ca1e7e25b1ff5a9273b72bfe8a513db94c"
+  },
+  "status": "ABSTAIN_CLOCK_FOR_PATTERNS_NOTES_EVALUATED",
+  "tests": {
+    "independent_holdout": "SKIPPED",
+    "new_17c": 6,
+    "physical_msi": "SKIPPED",
+    "reused_cut304": 10,
+    "reused_cut305": 5,
+    "reused_cut306": 6
+  },
+  "wav_sha256": "654072d29d8ddb13bae9d8d3cdef43ca1e7e25b1ff5a9273b72bfe8a513db94c"
+}
