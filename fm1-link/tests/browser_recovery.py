@@ -1,5 +1,6 @@
 """Chromium recovery UI against real HTTP and simulated USB."""
 import sys
+import json
 import threading
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
@@ -24,10 +25,12 @@ def main():
         try:
             with sync_playwright() as p:
                 browser=p.chromium.launch(headless=True)
-                page=browser.new_page(viewport={"width":390,"height":844},has_touch=True,is_mobile=True)
+                page=browser.new_page(viewport={"width":390,"height":844},has_touch=True,is_mobile=True,accept_downloads=True)
                 errors=[]
                 page.on("pageerror",lambda e:errors.append(str(e)))
                 page.goto("http://127.0.0.1:"+str(server.server_port))
+                page.locator('[data-tab="monitor"]').click()
+                expect(page.locator("#export-diagnostics")).to_be_disabled()
                 page.locator('[data-tab="settings"]').click()
                 page.locator("#token").fill("a"*43)
                 page.locator("#connect").click()
@@ -56,6 +59,26 @@ def main():
                 expect(page.locator("#transport")).to_have_text("STOPPED")
                 assert not recovery.status()["running"]
                 assert all(msg!=(0xFA,) for _,msg in bridges[-1].sent)
+                page.locator('[data-tab="monitor"]').click()
+                expect(page.locator("#export-diagnostics")).to_be_enabled()
+                with page.expect_download() as downloaded:
+                    page.locator("#export-diagnostics").click()
+                download=downloaded.value
+                assert download.suggested_filename=="FM1-LINK-R22-diagnostic.json"
+                raw=Path(download.path()).read_text()
+                report=json.loads(raw)
+                assert report["schema"]==1 and report["running"] is False
+                assert report["recovery_state"]=="ready"
+                assert report["worker_diagnostics"]["scope"]=="midi_worker_only"
+                assert report["clock_timing"]["scope"]=="software_pre_send_dispatch"
+                assert "a"*43 not in raw
+                assert not {"token","routes","recent","recovery_reason","shutdown_errors","bindings"} & set(report)
+                assert report["age_ms"]<=5000
+                page.locator('[data-tab="settings"]').click()
+                page.locator("#disconnect").click()
+                page.locator('[data-tab="monitor"]').click()
+                expect(page.locator("#export-diagnostics")).to_be_disabled()
+                print("PASS Chromium R22 diagnostic export: confirmed state, allowlist, no token, disabled when disconnected")
                 assert not errors,errors
                 browser.close()
                 print("PASS Chromium USB recovery: waiting, disarmed, manual arm, no automatic start")
