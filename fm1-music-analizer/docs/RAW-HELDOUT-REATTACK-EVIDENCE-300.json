@@ -1,0 +1,231 @@
+{
+  "banks": {
+    "Caesium kick only": {
+      "candidate_shared_identities_exposed": 0,
+      "new_ops": 0,
+      "peak_process_rss_kib": 113312,
+      "proposal_seal_sha256": "0a7aa02b9e4582491a130cceb0b9344173e923236ff5d1bee4fa4e1b72652657",
+      "reference_sha": null,
+      "scope_references": 0,
+      "scores": {
+        "attack": {
+          "baseline": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "sensitivity": null,
+            "tp": 0
+          },
+          "experimental": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "sensitivity": null,
+            "tp": 0
+          },
+          "gains_certain": 0,
+          "losses_certain": 0,
+          "lost_from_always_matched": 0,
+          "shared_missed_attacks_recovered_certain": 0
+        },
+        "complete": {
+          "baseline": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "sensitivity": null,
+            "tp": 0
+          },
+          "experimental": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "sensitivity": null,
+            "tp": 0
+          },
+          "gains_certain": 0,
+          "losses_certain": 0,
+          "lost_from_always_matched": 0,
+          "shared_missed_attacks_recovered_certain": null
+        }
+      },
+      "selector_stats": {
+        "accepted": 0,
+        "bad_interval": 0,
+        "evaluated": 0,
+        "multiple_proposals_same_owner": 0,
+        "outside_or_no_owner": 0,
+        "owner_ambiguity": 0,
+        "raw_predecessor_ambiguous": 0,
+        "wave_abstention": 0
+      },
+      "stage_seal_sha256": "41cdbe37292b894d254cc632c724b360ea6d75d3ff38580a0d9d662456e56352",
+      "wall_seconds": 0.016997365999998237,
+      "wav_sha": "979ab962702d4683961689f8a494168b26e238e369eca54c66881c5b5240cf0c"
+    },
+    "Neon Skyline": {
+      "candidate_shared_identities_exposed": 4,
+      "new_ops": 0,
+      "peak_process_rss_kib": 113312,
+      "proposal_seal_sha256": "1e2acb06ea8d8565b908cb742de0e668284615ce8cae2f18867b8b95745f1101",
+      "reference_sha": "8073541b405c2f5da4fe80e07b78fb6b6e7f334df7f9b00b4bf57b65597bf019",
+      "scope_references": 123,
+      "scores": {
+        "attack": {
+          "baseline": {
+            "f1": 0.9663865546218487,
+            "fn": 8,
+            "fp": 0,
+            "precision": 1.0,
+            "sensitivity": 0.9349593495934959,
+            "tp": 115
+          },
+          "experimental": {
+            "f1": 0.9663865546218487,
+            "fn": 8,
+            "fp": 0,
+            "precision": 1.0,
+            "sensitivity": 0.9349593495934959,
+            "tp": 115
+          },
+          "gains_certain": 0,
+          "losses_certain": 0,
+          "lost_from_always_matched": 0,
+          "shared_missed_attacks_recovered_certain": 0
+        },
+        "complete": {
+          "baseline": {
+            "f1": 0.8739495798319328,
+            "fn": 19,
+            "fp": 11,
+            "precision": 0.9043478260869565,
+            "sensitivity": 0.8455284552845529,
+            "tp": 104
+          },
+          "experimental": {
+            "f1": 0.8739495798319328,
+            "fn": 19,
+            "fp": 11,
+            "precision": 0.9043478260869565,
+            "sensitivity": 0.8455284552845529,
+            "tp": 104
+          },
+          "gains_certain": 0,
+          "losses_certain": 0,
+          "lost_from_always_matched": 0,
+          "shared_missed_attacks_recovered_certain": null
+        }
+      },
+      "selector_stats": {
+        "accepted": 0,
+        "bad_interval": 0,
+        "evaluated": 6,
+        "multiple_proposals_same_owner": 0,
+        "outside_or_no_owner": 112,
+        "owner_ambiguity": 3,
+        "raw_predecessor_ambiguous": 0,
+        "wave_abstention": 6
+      },
+      "stage_seal_sha256": "23b400c90ff9ff1ea0aa82795e7859876a570ed4420a5b601f4c7903e495f58b",
+      "wall_seconds": 0.08991214200000286,
+      "wav_sha": "4dfc27d04fa2556a7dec29ac2bd3fa635b3efa9b0bcaffcb1bd66cf4f3b40bf7"
+    },
+    "Tectonic": {
+      "candidate_shared_identities_exposed": 0,
+      "new_ops": 0,
+      "peak_process_rss_kib": 95608,
+      "proposal_seal_sha256": "8f6c1383d9c50bcb664cca7991d3f6af49065488a10e056c55187c0865f45b0e",
+      "reference_sha": "84c2c7a60ed73e096b4d1545a1f16e2b2e6a0f2834264a4a81f9acc957b76386",
+      "scope_references": 174,
+      "scores": {
+        "attack": {
+          "baseline": {
+            "f1": 0.8622754491017964,
+            "fn": 30,
+            "fp": 16,
+            "precision": 0.9,
+            "sensitivity": 0.8275862068965517,
+            "tp": 144
+          },
+          "experimental": {
+            "f1": 0.8622754491017964,
+            "fn": 30,
+            "fp": 16,
+            "precision": 0.9,
+            "sensitivity": 0.8275862068965517,
+            "tp": 144
+          },
+          "gains_certain": 0,
+          "losses_certain": 0,
+          "lost_from_always_matched": 0,
+          "shared_missed_attacks_recovered_certain": 0
+        },
+        "complete": {
+          "baseline": {
+            "f1": 0.8622754491017964,
+            "fn": 30,
+            "fp": 16,
+            "precision": 0.9,
+            "sensitivity": 0.8275862068965517,
+            "tp": 144
+          },
+          "experimental": {
+            "f1": 0.8622754491017964,
+            "fn": 30,
+            "fp": 16,
+            "precision": 0.9,
+            "sensitivity": 0.8275862068965517,
+            "tp": 144
+          },
+          "gains_certain": 0,
+          "losses_certain": 0,
+          "lost_from_always_matched": 0,
+          "shared_missed_attacks_recovered_certain": null
+        }
+      },
+      "selector_stats": {
+        "accepted": 0,
+        "bad_interval": 0,
+        "evaluated": 0,
+        "multiple_proposals_same_owner": 0,
+        "outside_or_no_owner": 220,
+        "owner_ambiguity": 0,
+        "raw_predecessor_ambiguous": 0,
+        "wave_abstention": 0
+      },
+      "stage_seal_sha256": "9b7b6a4ae48cea41677dbb68e5657f208184b807e5b8cdb0a988eeb9b2352282",
+      "wall_seconds": 0.036550634999997555,
+      "wav_sha": "61b06a2e779b2627e8b6e6e45552e19b87af5f4603299d9dac1868cf79277bf8"
+    }
+  },
+  "cli_sha256": "e2124a78115b01b32da2e4b4e6d0de5b4ce551491e205865cb8edfcdff85face",
+  "confidence": null,
+  "diagnosis_evidence_sha256": "ac1d2e354b6ec1a098a5cdfbda630345734a9664d37257678a7b310eed686d52",
+  "env": {
+    "architecture": "x86_64",
+    "numpy": "2.3.5",
+    "python": "3.12.16",
+    "scipy": "1.17.0"
+  },
+  "eval_seconds": 0.38036034900000004,
+  "evaluation_sha256": "6b562c4a9fa192fe41b224afabcbb4817db1f59535b86705845c8f8ce11113f6",
+  "id": "RAW-HELDOUT-REATTACK-300",
+  "prereg_sha256": "086416ff0d56f722dadb2bc14b1a690f53a89256f63b879734f57d641b3c73d3",
+  "prototype_sha256": "73d3a4f40ce9af36064c5e9ad480b7602eb23ee69dabd232ee923ccb994a1437",
+  "qa_sha256": "5ad7fc46066d9650b43325d3911d07fc3d79789c53fc3a8a69d99fb5f259a3b1",
+  "selection": "BLOCKED_FOR_SELECTION",
+  "status": "FAIL",
+  "tectonic_stock": {
+    "drums": 1,
+    "load_seconds": 0.6050371899999902,
+    "observer_sha": "7a59fe0d197f59eab6d6f2efb32f47f801719a177226ff906f80fc22755f3d01",
+    "peak_rss_kib": 1610384,
+    "seconds": 84.52165602699999,
+    "torch": "2.7.1+cpu",
+    "wav_sha": "61b06a2e779b2627e8b6e6e45552e19b87af5f4603299d9dac1868cf79277bf8"
+  }
+}
