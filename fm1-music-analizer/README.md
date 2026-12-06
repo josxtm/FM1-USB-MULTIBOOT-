@@ -33,7 +33,7 @@ La fase de investigación, comparación e integración externa queda incorporada
 4. **15 %: timbres**, FM, ADSR, filtros, LFO y efectos.
 5. **10 %: External Intelligence**, hipótesis nuevas y modelos compatibles con Pascal.
 
-Objetivo: al menos 95 % tanto de precisión como de sensibilidad, aspirando al 100 % dentro de ámbitos verificables. Referencias aisladas de inferencia, reserva independiente, regresiones por identidad y `confidence:null` / `BLOCKED_FOR_SELECTION`. Última fase cerrada: [16O, corte 306](docs/PHASE16O-FINAL-306.md).
+Objetivo: al menos 95 % tanto de precisión como de sensibilidad, aspirando al 100 % dentro de ámbitos verificables. Referencias aisladas de inferencia, reserva independiente, regresiones por identidad y `confidence:null` / `BLOCKED_FOR_SELECTION`. Última fase cerrada: [17A, corte 307](docs/PHASE17A-FINAL-307.md), separación diagnóstica desde la mezcla original de First Light. Se conserva el [corte 306 de la fase 16O](docs/PHASE16O-FINAL-306.md) como referencia.
 
 Esta rama es documental. Los ZIP privados, las grabaciones, el código del motor y los enlaces privados no se publican aquí.
 
