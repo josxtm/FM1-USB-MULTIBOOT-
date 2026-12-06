@@ -1,0 +1,2 @@
+# Dettato verifica el SHA-256 de los bytes del manifiesto.
+/fm1-music-analizer/hybrid/DETTATO-MANIFEST.json -text

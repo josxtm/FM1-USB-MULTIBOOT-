@@ -11,3 +11,11 @@ La prueba GitHub Windows prevista es x86-64 CPU, no una prueba física del MSI n
 **Backend y tablet: BLOCKED en Windows** hasta sustituir y probar por plataforma `fcntl`, `resource`, `prctl`, señales/grupos de procesos, permisos y diagnóstico `/proc`. No se recomienda ejecutar el servidor Linux sin adaptar, ni exponerlo por LAN. Mantener TLS y autenticación para la futura conexión; no desactivar el certificado. El servidor Linux, los datos de trabajos, Dot, PRACTICE y el maestro privado no se modifican por este cambio de plataforma.
 
 **Instalación offline completa, GPU física y comparativa CPU/CUDA: BLOCKED/SKIPPED** hasta contar con dependencias Windows y pesos legítimos verificados y pruebas específicas. No se exige ahora al usuario intervención en hardware. `confidence:null`, `BLOCKED_FOR_SELECTION`; no se publica una versión maestra ni se activa ningún corrector rechazado.
+
+## Relevo CODEX JAV — integridad del manifiesto
+
+Base `11f2a9a79dad46ec893cc629e13baecda4665cef`, rama de trabajo `feat/fm1-music-analizer-codexjav`. En Windows Server 2022 x86-64, la instalación y la verificación de pesos pasaron. La inferencia se detuvo con `ValueError: model or manifest SHA-256 mismatch`: el manifiesto con CRLF produjo `3ead2fa3628eaa1f52996caa909386e4948f87db3a59389cc202f145e12e353c`. [CI 47644068806](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47644068806)
+
+La regla `-text` en `.gitattributes` se aplica únicamente a `fm1-music-analizer/hybrid/DETTATO-MANIFEST.json`. Git conserva los bytes del blob y el SHA-256 fijado `0aaffa4a736ec77bd4085903f7fa08aad3db5b5109b84266623bcee888fd9e52`. En un checkout de prueba con `core.autocrlf=true`, se reprodujo el hash CRLF antes de aplicar la regla y se comprobó el hash original y la igualdad byte a byte después de aplicarla. El pipeline conserva la comprobación del manifiesto y de los pesos.
+
+Punto de reanudación: ejecutar `gh workflow run fm1-windows-engine.yml --ref feat/fm1-music-analizer-codexjav` y comprobar el SHA de la ejecución y el resultado del job `windows-cpu`. La adaptación del backend comienza tras el PASS de esta prueba.
