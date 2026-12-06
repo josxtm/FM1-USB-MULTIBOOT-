@@ -4,29 +4,29 @@
   "project": "MWAVE-FM1",
   "module": "FM1 PRACTICE",
   "status": "in_progress",
-  "stage": "Fase 5 cerrada localmente · RC39-F5-pre2 · fase 6 habilitada",
-  "updated_at": "2026-12-05T23:59:31.936Z",
-  "last_order_summary": "Cerrar fase 5: revalidar maestro e índice, conservar 66 decisiones, registrar manifiesto por PR y copia privada.",
-  "summary": "Integración local de fase 5 completada: RC39-F5-pre2, índice 2.1.168-r1, 68 tutoriales y 333 pasos; 66 decisiones cotejadas. Manifiesto publicado en PR #129, pendiente de fusión. Copia privada guardada.",
+  "stage": "Fase 6 cerrada localmente · RC39-F6-pre2",
+  "updated_at": "2026-12-06T00:07:20.634Z",
+  "last_order_summary": "Consolidar conocimiento integrado y revalidar accesos del catálogo, manuales y matriz; preservar datos e historial.",
+  "summary": "RC39-F6-pre2: 68/68 rutas de tutoriales, 16 accesos a 15 fichas, 333 enlaces a pasos, ocho tarjetas sintéticas redundantes retiradas. Índice original preservado; pruebas offline de perfiles y navegación PASS.",
   "evidence": [
-    "RC39-F5-pre2 SHA-256 c74322b64cea15646e70d7e611928b583084b3a42e57d64c1d6cb3ff59251960",
-    "Índice, cobertura y 66 variantes cotejados con artefacto 15924028138; 73 páginas, 72 ajenas intactas, 63 archivos y 47 recursos",
-    "CI de fuente 47499575879 SUCCESS; pruebas estáticas revalidadas; Chromium offline PASS en informe previo",
-    "PR #129, head 3fad3641ff665af08ed9767378a56c8c44739eb3; diff de un Markdown, 36 adiciones, 0 eliminaciones"
+    "RC39-F6-pre2 SHA-256 9e4a3f30659be195383f37a04895f71d05868e355ac21695662df0f07643971a",
+    "68 perfiles y 16 rutas renderizados, 4 comprobaciones negativas de forks, 333 destinos validados; 0 errores JS/HTTP",
+    "1004 registros originales, 72 páginas ajenas, 63 archivos y 47 recursos intactos; índice/matriz/66 variantes idénticos al artefacto",
+    "PR #129 ampliada, commit e8a903591620596bd30558b5504a6053432c96e8; ZIP e informe guardados en biblioteca privada"
   ],
   "blockers": [
-    "PR documental #129 abierta: sin ejecución de CI del head observada; sincronizador excluye la ruta por filtro; estado combinado pending. No se fuerza fusión.",
-    "Revisión central REVIEW_REQUIRED y 14 pistas no verificadas, separadas de integración local.",
-    "file://, pruebas Android/iPad y físicas no acreditadas."
+    "PR documental #129 pendiente de fusión, sin certificar CI del nuevo head.",
+    "14 pistas no verificadas y hallazgos de CHOA permanecen abiertos; no equivalen a fallo de integración local.",
+    "file://, persistencia real Android/iPad, emulador FM-1 y pruebas físicas no acreditados."
   ],
-  "next_step": "Revalidar fase 6 sobre RC39-F5-pre2 sin duplicar registros. Comprobar PR documental cuando cambie su estado.",
+  "next_step": "Revalidar y consolidar fase 7 (clases y prácticas) sobre RC39-F6-pre2; mantener bloqueo secuencial de fases posteriores.",
   "links": [
     {
-      "label": "Manifiesto fase 5",
+      "label": "Manifiesto",
       "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/129"
     },
     {
-      "label": "CI del índice",
+      "label": "CI índice fijado",
       "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47499575879"
     }
   ],
@@ -34,7 +34,7 @@
     "overall_percent": null,
     "quality": "unknown",
     "as_of": null,
-    "basis": "Fases 4 y 5 cerradas en su alcance local; registro documental publicado por PR, fusión pendiente. No hay medición global validada.",
+    "basis": "Fases 4–6 cerradas localmente; sin denominador ponderado global. No equivale a validación física.",
     "phases": [
       {
         "id": "4",
@@ -42,7 +42,7 @@
         "status": "complete",
         "percent": 100,
         "evidence": [
-          "RC39-F4 preservada"
+          "15 fichas preservadas"
         ]
       },
       {
@@ -51,16 +51,25 @@
         "status": "complete",
         "percent": 100,
         "evidence": [
-          "Índice fijado integrado, 66 decisiones verificadas, manifiesto PR #129 y copia privada"
+          "Índice fijado y 66 decisiones preservados"
         ]
       },
       {
         "id": "6",
-        "name": "Revalidación y consolidación",
+        "name": "Consolidación y revalidación",
+        "status": "complete",
+        "percent": 100,
+        "evidence": [
+          "68 rutas, 16 accesos manuales y 333 enlaces; pruebas offline PASS"
+        ]
+      },
+      {
+        "id": "7",
+        "name": "Clases y prácticas",
         "status": "not_started",
         "percent": null,
         "evidence": [
-          "Habilitada tras cierre local de fase 5"
+          "Habilitada tras cierre local de fase 6"
         ]
       }
     ]
