@@ -49,14 +49,17 @@ def main():
                 assert read_config(state) is None
                 assert worker.phase=="maintenance"
             finally:server.shutdown();thread.join(timeout=3)
-        with EnrollmentGateway(("127.0.0.1",port),TOKEN,lambda:snap,
+        def unavailable_scan():raise OSError("ALSA unavailable")
+        with EnrollmentGateway(("127.0.0.1",port),TOKEN,unavailable_scan,
                 activate=lambda b:finish_rebind(state,b),cancel=lambda:finish_rebind(state)) as server:
             thread=threading.Thread(target=server.serve_forever,daemon=True);thread.start()
             try:
                 page.goto(base)
                 page.locator("#token").fill(TOKEN)
                 page.locator("#scan").click()
+                expect(page.locator("#status")).to_contain_text("USB scan unavailable")
                 expect(page.locator("#cancel-rebind")).to_be_enabled()
+                expect(page.locator("#activate")).to_be_disabled()
                 page.once("dialog",lambda d:d.accept())
                 page.locator("#cancel-rebind").click()
                 expect(page.locator("#status")).to_contain_text("Asignaciones anteriores recuperadas")
@@ -64,5 +67,5 @@ def main():
                 assert worker.phase=="maintenance"
             finally:server.shutdown();thread.join(timeout=3)
         browser.close()
-        print("PASS Chromium USB reassignment: explicit maintenance, persistent pending state, cancel")
+        print("PASS Chromium USB reassignment: explicit maintenance, persistent pending state, cancel even with ALSA scan failure")
 if __name__=="__main__":main()
