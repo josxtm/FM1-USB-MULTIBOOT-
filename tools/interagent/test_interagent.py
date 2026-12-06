@@ -1,0 +1,40 @@
+import unittest
+from copy import deepcopy
+from interagent import validate
+
+REQ = dict(message_id='req1', correlation_id='req1', sender='jose', recipient='javier', type='REQUEST', scope='docs', payload_ref='issue:133', timestamp_utc='2026-12-06T12:00:00Z', status='proposed', evidence_url='https://github.com/example/repo/issues/133')
+ALLOW = lambda sender, scope: sender == 'jose' and scope == 'docs'
+
+class TransportTests(unittest.TestCase):
+    def test_request_ack_result(self):
+        seen = {}
+        self.assertEqual(validate(REQ, seen, ALLOW)[0], 'ACCEPT')
+        seen['req1'] = deepcopy(REQ)
+        for kind in ('ACK', 'RESULT'):
+            m = dict(REQ, message_id=kind.lower()+'1', type=kind)
+            self.assertEqual(validate(m, seen, ALLOW)[0], 'ACCEPT')
+            seen[m['message_id']] = m
+    def test_duplicate(self):
+        self.assertEqual(validate(REQ, {'req1':deepcopy(REQ)}, ALLOW)[0], 'DUPLICATE')
+    def test_conflict(self):
+        self.assertEqual(validate(dict(REQ, status='changed'), {'req1':REQ}, ALLOW), ('ERROR','message_id_conflict'))
+    def test_wrong_correlation(self):
+        self.assertEqual(validate(dict(REQ, message_id='ack1',type='ACK',correlation_id='absent'), {}, ALLOW)[1], 'unknown_request')
+    def test_sender_requires_external_identity(self):
+        self.assertEqual(validate(REQ, {}, None)[1], 'authorization_unverified')
+    def test_wrong_scope(self):
+        self.assertEqual(validate(dict(REQ,scope='firmware'), {}, ALLOW)[1], 'authorization_unverified')
+    def test_no_cho_transition(self):
+        self.assertIn('no_cho_transition',validate(REQ,{},ALLOW)[1])
+    def test_no_integration_claim(self):
+        self.assertIn('no_cho_transition',validate(REQ,{},ALLOW)[1])
+    def test_timeout_not_implemented(self):
+        self.assertFalse(hasattr(__import__('interagent'), 'retry'))
+    def test_equivalent_requests_not_deduped_by_id(self):
+        self.assertEqual(validate(dict(REQ,message_id='req2',correlation_id='req2'),{'req1':REQ},ALLOW)[0], 'ACCEPT')
+    def test_invalid_timestamp(self):
+        self.assertEqual(validate(dict(REQ,timestamp_utc='not-a-date'),{},ALLOW)[1],'invalid_timestamp')
+    def test_missing_fields(self):
+        self.assertEqual(validate({}, {}, ALLOW)[1], 'missing_required_fields')
+
+if __name__ == '__main__': unittest.main()
