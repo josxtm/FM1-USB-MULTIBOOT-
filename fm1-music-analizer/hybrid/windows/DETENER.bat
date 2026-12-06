@@ -1,6 +1,8 @@
 @echo off
 setlocal
-set "ROOT=%LOCALAPPDATA%\FM1Analyzer-WinExperimental"
-if defined FM1_INSTALL_ROOT set "ROOT=%FM1_INSTALL_ROOT%"
-"%ROOT%\venv\Scripts\python.exe" -I "%~dp0control.py" stop --root "%ROOT%" %*
+if defined FM1_BOOTSTRAP_PYTHON goto explicit
+py -3.12 -I "%~dp0instalar.py" stop %*
+exit /b %errorlevel%
+:explicit
+"%FM1_BOOTSTRAP_PYTHON%" -I "%~dp0instalar.py" stop %*
 exit /b %errorlevel%

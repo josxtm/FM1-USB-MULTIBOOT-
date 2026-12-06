@@ -24,6 +24,7 @@ def initialize(root, profile, source):
     from cryptography.hazmat.primitives.asymmetric import rsa
     from cryptography.x509.oid import NameOID
 
+    require_private(root, directory=True)
     state = create_private_directory(root / 'private')
     create_private_directory(state / 'control')
     create_private_directory(state / 'runtime')
@@ -63,11 +64,13 @@ def session_id(path):
     return require_private(path).read_text(encoding='ascii') if path.exists() else None
 
 
-def serve(state, nonce):
+def serve(state, nonce, profile):
     from server import create_server
     runtime = state / 'runtime'
     with lock_jobs(runtime):
         settings = json.loads(require_private(state / 'config.json', container=True).read_text(encoding='utf-8-sig'))
+        if settings['engines']['dettato']['device'] != ('cuda' if profile == 'cu126' else 'cpu'):
+            raise ValueError('el dispositivo configurado no corresponde al perfil instalado')
         verify_models(Path(settings['engines']['dettato']['model']).parent)
         with create_server(settings) as server:
             thread = threading.Thread(target=server.serve_forever, daemon=True)
@@ -84,7 +87,7 @@ def serve(state, nonce):
                 stop.unlink(missing_ok=True)
 
 
-def start(root, state):
+def start(root, state, profile):
     runtime = state / 'runtime'
     with lock_jobs(state / 'control'):
         with lock_jobs(runtime):
@@ -94,7 +97,7 @@ def start(root, state):
         with (runtime / 'service.log').open('xb') as log:
             process = subprocess.Popen(
                 [sys.executable, '-I', str(HERE / 'control.py'), 'serve',
-                 '--root', str(root), '--nonce', nonce],
+                 '--root', str(root), '--nonce', nonce, '--profile', profile],
                 env=isolated_env(), stdin=subprocess.DEVNULL, stdout=log, stderr=log,
                 creationflags=subprocess.DETACHED_PROCESS | subprocess.CREATE_NEW_PROCESS_GROUP)
         deadline = time.monotonic() + 120
@@ -142,31 +145,39 @@ def stop(state):
         raise RuntimeError('FM1 no confirmó la parada; consulte service.log.')
 
 
-def diagnose(state):
+def diagnose(state, profile):
+    from cryptography import x509
+    from cryptography.hazmat.primitives import hashes
     import torch
     from cuda_device import configure
-    print('Python:', sys.version.split()[0], 'PyTorch:', torch.__version__, 'runtime CUDA:', torch.version.cuda)
-    print('Código compilado:', torch.cuda.get_arch_list())
-    nvidia = shutil.which('nvidia-smi')
-    if nvidia:
-        subprocess.run([nvidia, '--query-gpu=name,driver_version,memory.total,memory.free',
-                        '--format=csv'], check=False, timeout=15)
-    else:
-        print('nvidia-smi no disponible en PATH.')
-    try:
-        print('Preflight CUDA:', configure('cuda', torch))
-    except (ValueError, RuntimeError) as exc:
-        print('Preflight CUDA no superado:', exc)
     cfg = json.loads(require_private(state / 'config.json', container=True).read_text(encoding='utf-8-sig'))
     verify_models(Path(cfg['engines']['dettato']['model']).parent)
-    print('Pesos: SHA-256 verificados. Diagnóstico sin inferencia: GPU NO VALIDADA.')
+    cert = x509.load_pem_x509_certificate(Path(cfg['tls_cert']).read_bytes())
+    print('Perfil:', profile, 'Python:', sys.version.split()[0], 'PyTorch:', torch.__version__)
+    print('HTTPS:', cfg['bind'], 'puerto:', cfg['port'])
+    print('TLS SHA-256:', cert.fingerprint(hashes.SHA256()).hex(), 'vence:', cert.not_valid_after_utc.isoformat())
+    print('Disco libre (B):', shutil.disk_usage(state).free, 'límite del Job (B):', cfg['windows_job_memory_bytes'])
+    print('Pesos: SHA-256 verificados.')
+    if profile == 'cu126':
+        print('Runtime CUDA:', torch.version.cuda, 'código compilado:', torch.cuda.get_arch_list())
+        nvidia = shutil.which('nvidia-smi')
+        if nvidia:
+            subprocess.run([nvidia, '--query-gpu=name,driver_version,memory.total,memory.free',
+                            '--format=csv'], check=False, timeout=15)
+        else:
+            print('nvidia-smi no disponible en PATH.')
+        try:
+            print('Preflight CUDA:', configure('cuda', torch))
+        except (ValueError, RuntimeError) as exc:
+            print('Preflight CUDA no superado:', exc)
+        print('Diagnóstico sin inferencia. GPU NO VALIDADA.')
 
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('action', choices=('init', 'start', 'stop', 'diag', 'serve'))
     p.add_argument('--root', type=Path, default=default_root())
-    p.add_argument('--profile', choices=('cpu', 'cu126'))
+    p.add_argument('--profile', choices=('cpu', 'cu126'), default='cpu')
     p.add_argument('--models', type=Path)
     p.add_argument('--nonce')
     args = p.parse_args()
@@ -176,13 +187,13 @@ def main():
         return
     state = require_private(root / 'private', directory=True)
     if args.action == 'start':
-        start(root, state)
+        start(root, state, args.profile)
     elif args.action == 'stop':
         stop(state)
     elif args.action == 'diag':
-        diagnose(state)
+        diagnose(state, args.profile)
     else:
-        serve(state, args.nonce)
+        serve(state, args.nonce, args.profile)
 
 
 if __name__ == '__main__':
