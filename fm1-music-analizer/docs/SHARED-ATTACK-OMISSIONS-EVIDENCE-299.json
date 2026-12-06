@@ -1,0 +1,50 @@
+{
+  "archive_baselines_sha256": {
+    "codex110/observed-neon.json": "23b400c90ff9ff1ea0aa82795e7859876a570ed4420a5b601f4c7903e495f58b",
+    "lmms-intake-cut70/replay-bp.json": "189f4900dcde70178fb81f6a68289b0783b93ccdaf8853c01353cf2067d98f4b",
+    "lmms-intake-cut70/replay-det.json": "1df4f53ed0ecad03995993fa10e37e899eaa8cc9fa9dc9ba121882aa462575fc",
+    "vibez-cut66/replay-bp-mix-raw.json": "90dab8acbd49bfb27daee25112c60c9b61067d022958498aef6c199ed58338b7"
+  },
+  "banks": {
+    "Neon Skyline": {
+      "ambiguity_unresolved": 0,
+      "bp_tp": 88,
+      "certain_union": 115,
+      "det_tp": 115,
+      "input_wav_sha": "4dfc27d04fa2556a7dec29ac2bd3fa635b3efa9b0bcaffcb1bd66cf4f3b40bf7",
+      "missed_by_both_all_maxima": 8,
+      "no_matching_edges_either": 8,
+      "omissions_with_raw_edge": 4,
+      "omissions_with_repair_edge": 0,
+      "paired_symptoms": [
+        {
+          "bp": "same_pitch_covered_by_started_event",
+          "det": "same_pitch_covered_by_started_event",
+          "references": 8
+        }
+      ],
+      "reference_sha": "8073541b405c2f5da4fe80e07b78fb6b6e7f334df7f9b00b4bf57b65597bf019",
+      "refs": 123
+    },
+    "Tectonic": {
+      "ambiguity_unresolved": 0,
+      "bp_tp": 143,
+      "certain_union": 173,
+      "det_tp": 144,
+      "input_wav_sha": "61b06a2e779b2627e8b6e6e45552e19b87af5f4603299d9dac1868cf79277bf8",
+      "missed_by_both_all_maxima": 1,
+      "no_matching_edges_either": 1,
+      "paired_symptoms": [
+        {
+          "bp": "near_octave_not_causal",
+          "det": "near_octave_not_causal",
+          "references": 1
+        }
+      ],
+      "reference_sha": "84c2c7a60ed73e096b4d1545a1f16e2b2e6a0f2834264a4a81f9acc957b76386",
+      "refs": 174
+    }
+  },
+  "baseline": "archived frozen inputs and stock outputs; historical counts are verified, not new stock inferences",
+  "id": "SHARED-ATTACK-OMISSIONS-299"
+}
