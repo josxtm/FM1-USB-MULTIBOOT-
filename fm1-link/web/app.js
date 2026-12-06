@@ -10,7 +10,7 @@ let positions=stored("positions",clone(defaults));
 if(!positions||Object.keys(defaults).some(k=>!Array.isArray(positions[k])||positions[k].length!==2||positions[k].some(x=>!Number.isFinite(x)||x<0||x>100)))positions=clone(defaults);
 let colors=stored("colors",["#81d9ba","#71a7e8"]);
 if(!Array.isArray(colors)||colors.length!==2||colors.some(x=>!/^#[0-9a-f]{6}$/i.test(x)))colors=["#81d9ba","#71a7e8"];
-let token="",state=null,busy=false,generation=0,dirty=false,rebindCap=false;
+let token="",state=null,busy=false,generation=0,dirty=false,rebindCap=false,confirmedAt=null;
 function notice(message){$("notice").textContent=message}
 function tab(id){all(".view").forEach(e=>e.hidden=e.id!==id);all("[data-tab]").forEach(e=>e.setAttribute("aria-selected",String(e.dataset.tab===id)));if(id==="nodes")drawGraph()}
 all("[data-tab]").forEach(b=>b.onclick=()=>tab(b.dataset.tab));
@@ -52,6 +52,7 @@ function render(){
   }
   for(const [id,key] of [["received","received"],["sent","sent"],["skipped","skipped_clock_ticks"]])$(id).textContent=live?state[key]:"—";
   $("events").textContent=live?state.recent.map(e=>e.seq+" "+(e.direction==="in"?"IN ":"OUT")+" "+(names[e.role]||e.role)+" · "+e.bytes.map(x=>x.toString(16).padStart(2,"0").toUpperCase()).join(" ")).join("\n")||"Sin eventos recientes":"Sin datos";
+  $("export-diagnostics").disabled=!state||!token||busy||draftBusy||confirmedAt===null;
   const t=state?.clock_timing,w=state?.worker_diagnostics,m=w?.route_monitor;
   const ms=v=>Number.isFinite(v)?(v/1e6).toFixed(3)+" ms":"—";
   const pct=v=>Number.isFinite(v)?v.toFixed(2)+" %":"—";
@@ -70,7 +71,7 @@ async function api(action=null){
     const data=await res.json();
     if(g!==generation)return;
     if(!res.ok||!data.ok||!valid(data.state))throw Error(data.error||"Respuesta no válida");
-    state=data.state;
+    state=data.state;confirmedAt=Date.now();
     if(action?.action==="bpm"||action?.action==="apply_profile")dirty=false;
     if(action?.action==="apply_profile")draftNotice("Perfil aplicado a la sesión. Transporte detenido; no persistido como perfil de arranque.");
     if(action?.action!=="apply_profile")notice(state.recovery_state&&state.recovery_state!=="ready"?"Recuperación USB · "+state.recovery_state:"Sesión conectada · Estado confirmado por el servicio");
@@ -203,4 +204,33 @@ $("rebind").onclick=async()=>{
     notice("MIDI desconectado. Recarga para asignar instrumentos o cancelar.");
   }catch(e){if(g===generation)notice(e.message+" · Comprueba el estado antes de continuar.")}
   finally{busy=false;render()}
+};
+
+function diagnosticSnapshot(s,at,now){
+  if(!s||!Number.isFinite(at)||now-at>5000||now<at)throw Error("Estado no reciente. Actualiza la conexión.");
+  const number=v=>typeof v==="number"&&Number.isFinite(v)&&v>=0?v:null;
+  const pick=(obj,keys)=>Object.fromEntries(keys.map(k=>[k,number(obj?.[k])]));
+  return {
+    schema:1,scope:"software_diagnostics_snapshot_not_physical_certification",
+    captured_at_tablet:new Date(now).toISOString(),
+    confirmed_at_tablet:new Date(at).toISOString(),
+    age_ms:now-at,
+    recovery_state:["ready","waiting","disarmed","maintenance"].includes(s.recovery_state)?s.recovery_state:null,
+    running:typeof s.running==="boolean"?s.running:null,
+    master:["internal","minilab","fm1_a","fm1_b"].includes(s.master)?s.master:null,
+    ...pick(s,["bpm","received","sent","skipped_clock_ticks","held_notes","held_pedals","recovery_count","profile_revision"]),
+    clock_timing:{scope:"software_pre_send_dispatch",...pick(s.clock_timing,["samples","p95_lateness_upper_ns","max_lateness_ns","interval_samples","p95_interval_error_upper_ns","max_interval_error_ns"])},
+    worker_diagnostics:{scope:"midi_worker_only",...pick(s.worker_diagnostics,["cpu_average_percent","peak_rss_kib"]),
+      route_monitor:pick(s.worker_diagnostics?.route_monitor,["successful_samples","last_duration_ns","max_duration_ns","interval_ms","freshness_limit_ms"])},
+    limitations:["Tablet timestamps are not synchronized hardware timestamps.","Counters and dispatch measurements do not certify USB delivery, end-to-end latency or whole-system resource usage."]
+  };
+}
+$("export-diagnostics").onclick=()=>{
+  if($("export-diagnostics").disabled)return;
+  try{
+    const report=diagnosticSnapshot(state,confirmedAt,Date.now());
+    const url=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)+"\n"],{type:"application/json"}));
+    const a=document.createElement("a");a.href=url;a.download="FM1-LINK-R22-diagnostic.json";a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+  }catch(e){notice(e.message)}
 };
