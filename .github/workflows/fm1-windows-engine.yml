@@ -53,4 +53,28 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python -m unittest discover -s fm1-music-analizer/hybrid/tests -p test_cuda_device.py -v
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -m unittest discover -s fm1-music-analizer/hybrid/tests -p test_summarize_fulltrack.py -v
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           Write-Host 'CUDA y dispositivo MSI físico: SKIPPED (runner sin GPU)'
+      - name: Trabajador del backend Windows CPU
+        shell: pwsh
+        env:
+          HF_HUB_OFFLINE: '1'
+          OMP_NUM_THREADS: '2'
+          OPENBLAS_NUM_THREADS: '1'
+        run: |
+          python -m pip install --no-deps 'pywin32==311'
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -m pip check
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -m unittest discover -s fm1-music-analizer/hybrid/tests -p test_windows_worker.py -v
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $sha = '0aaffa4a736ec77bd4085903f7fa08aad3db5b5109b84266623bcee888fd9e52'
+          $result = "$env:RUNNER_TEMP\fm1-backend\result.zip"
+          python fm1-music-analizer/hybrid/windows_worker.py --memory-bytes 6442450944 fm1-music-analizer/hybrid/rpi4/run_engine.py "$env:RUNNER_TEMP\synthetic.wav" dettato "$env:RUNNER_TEMP\fm1-models\manifest.json" $sha $result --device cpu
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $summary = Get-Content -Raw -Encoding utf8 "$env:RUNNER_TEMP\fm1-backend\summary.json" | ConvertFrom-Json
+          if ($summary.motor -ne 'dettato' -or $summary.modelo_sha256 -cne $sha -or $summary.notas -lt 1) {
+            throw 'El resumen validado no corresponde a la inferencia Dettato esperada'
+          }
+          Write-Host 'Dettato CPU desde el trabajador del backend: ZIP y resumen verificados'

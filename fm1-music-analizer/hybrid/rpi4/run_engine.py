@@ -1,11 +1,16 @@
 """Run one engine and verify its ZIP before publishing a job summary."""
-import json,os,sys,zipfile
+import argparse,json,os,sys,zipfile
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent.parent))
 from pipeline import run,check_wav,digest
 from evaluate_neon import validate_archive
 
-wav,engine,model,sha,output=map(str,sys.argv[1:]);run(wav,model,sha,output,engine=engine)
+parser=argparse.ArgumentParser(description=__doc__)
+for name in ('wav','engine','model','sha','output'):parser.add_argument(name)
+parser.add_argument('--device',choices=('cpu','cuda'),default='cpu')
+args=parser.parse_args()
+wav,engine,model,sha,output=args.wav,args.engine,args.model,args.sha,args.output
+run(wav,model,sha,output,engine=engine,device=args.device)
 with zipfile.ZipFile(output) as z:
  names=z.namelist();allowed={'events.json','rejected-events.json','events.csv','events.mid','midi-provenance.json','consensus.json','report.json'}
  if len(names)!=len(set(names)) or set(names)!=allowed or any(i.file_size>64*1024*1024 for i in z.infolist()) or sum(i.file_size for i in z.infolist())>128*1024*1024:raise ValueError('invalid ZIP structure or size')

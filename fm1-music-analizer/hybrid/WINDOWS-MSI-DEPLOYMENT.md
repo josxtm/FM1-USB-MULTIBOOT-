@@ -21,3 +21,17 @@ La regla `-text` en `.gitattributes` se aplica únicamente a `fm1-music-analizer
 Punto de reanudación: ejecutar `gh workflow run fm1-windows-engine.yml --ref feat/fm1-music-analizer-codexjav` y comprobar el SHA de la ejecución y el resultado del job `windows-cpu`. La adaptación del backend comienza tras el PASS de esta prueba.
 
 El primer reintento verificó el SHA original e infirió una nota con Dettato CPU. La generación del resumen falló con `PermissionError: [WinError 32]` al eliminar el temporal abierto. El escritor cierra ahora el temporal tras sincronizarlo, publica con el mismo enlace duro exclusivo y limpia en caso de éxito o error. La prueba local comprueba publicación, rechazo de sobrescritura y limpieza. [CI 47691903988](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47691903988)
+
+El reintento sobre `0ce60d41361503402dbb1a09b041f395e1e4847f` pasó instalación, comprobación de pesos, inferencia Dettato CPU, validación del resumen y cuatro pruebas unitarias de selección de dispositivo. La regresión ligera local en Linux dio 145 PASS y una prueba ONNX optativa omitida. [CI 47692250645](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47692250645)
+
+## Primer avance del backend Windows
+
+El lanzador `windows_worker.py` asigna el intérprete suspendido a un Job Object antes de reanudarlo. El Job limita la memoria comprometida del árbol y termina sus procesos al perder el último identificador. El comando existente `rpi4/run_engine.py` conserva la verificación de WAV, modelo y exportaciones, y acepta `--device cpu|cuda` con CPU por defecto. El CI Windows reutiliza los pesos y el WAV sintético de la prueba del motor para comprobar también ese comando dentro del Job Object. El límite de 6 GiB de la prueba corresponde a memoria comprometida del proceso y sus descendientes.
+
+El lanzador necesita `pywin32==311` para Windows x64. El resumen y el ZIP se escriben en un sistema de archivos local compatible con enlaces duros, como NTFS. La prueba prepara las dependencias y pesos con red y ejecuta la inferencia con `HF_HUB_OFFLINE=1`. Sigue pendiente validar la instalación offline desde cero.
+
+El siguiente punto de reanudación es conectar el lanzador a la cola existente del servidor, validar permisos NTFS y bloqueo del directorio de trabajos, y probar cancelación y recuperación mediante HTTP loopback. La puesta en servicio LAN requiere conservar autenticación y TLS. La prueba CUDA queda pendiente en el MSI / GTX 1060.
+
+## Benchmark de memoria 16N
+
+La ejecución `47642931040` terminó correctamente y publicó únicamente métricas sanitizadas. Se revisó el log y la publicación del artefacto `15986008328`. El proxy de Cloud rechazó la descarga del ZIP y el acceso al host de descarga no fue aprobado, por lo que las cifras internas siguen pendientes de comprobación en este relevo. Se mantiene la decisión de descartar `memmap` por el aumento del pico de memoria total comunicado en el relevo. [Benchmark 47642931040 y artefacto 15986008328](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47642931040/artifacts/15986008328)
