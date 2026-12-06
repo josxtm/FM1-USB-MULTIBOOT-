@@ -1,5 +1,5 @@
 """Experimental LAN backend: explicit engines, one subprocess, no automatic corrections."""
-import argparse,fcntl,hmac,ipaddress,json,os,queue,shutil,signal,ssl,struct,subprocess,sys,threading,time,uuid,wave,zipfile
+import argparse,hmac,ipaddress,json,os,queue,shutil,signal,ssl,struct,subprocess,sys,threading,time,uuid,wave,zipfile
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from pathlib import Path
 
@@ -7,6 +7,7 @@ HERE=Path(__file__).resolve().parent
 HYBRID=HERE.parent
 sys.path.insert(0,str(HYBRID))
 from pipeline import check_wav,digest
+from backend_files import WINDOWS,create_private_directory,job_root,lock_jobs,require_private,write_metadata
 
 ALLOWED_RESULTS={'events.json':'application/json','events.csv':'text/csv','events.mid':'audio/midi','report.json':'application/json'}
 TERMINAL={'completed','failed','cancelled','interrupted'}
@@ -74,36 +75,30 @@ def require_private_address(addr):
 
 class Jobs:
  def __init__(self,root,engines,*,max_bytes=100*1024*1024,ram_limit=2560*1024*1024,min_available=512*1024*1024,min_disk=1024*1024*1024,max_temp_c=80,python=sys.executable):
-  self.root=Path(root).expanduser()
-  if self.root.is_symlink():raise ValueError('job directory cannot be a symlink')
-  self.root=self.root.resolve();self.root.mkdir(mode=0o700,parents=True,exist_ok=True)
-  if self.root.is_symlink() or self.root.stat().st_mode & 0o077:raise ValueError('job directory must be private (0700)')
+  self.root=job_root(root)
   if not isinstance(engines,dict) or any(name not in ('basic-pitch','dettato') or not isinstance(cfg,dict) or not isinstance(cfg.get('model'),str) or not isinstance(cfg.get('sha256'),str) or len(cfg['sha256'])!=64 or any(c not in '0123456789abcdef' for c in cfg['sha256']) for name,cfg in engines.items()):raise ValueError('invalid engine configuration')
-  lock_path=self.root/'.service.lock'
-  if lock_path.is_symlink():raise ValueError('unsafe lock file')
-  self.lock_file=lock_path.open('a+');os.chmod(lock_path,0o600)
-  try:fcntl.flock(self.lock_file.fileno(),fcntl.LOCK_EX|fcntl.LOCK_NB)
-  except OSError:self.lock_file.close();raise ValueError('another service already owns this job directory')
+  self.lock_file=lock_jobs(self.root)
   self.engines=engines;self.max_bytes=max_bytes;self.ram_limit=ram_limit;self.min_available=min_available;self.min_disk=min_disk;self.max_temp_c=max_temp_c;self.python=python
   self.lock=threading.RLock();self.items={};self.processes={};self.verified_engines={};self.reserved_bytes=0;self.queue=queue.Queue(maxsize=10)
   for folder in self.root.iterdir():
-   if folder.is_dir() and not folder.is_symlink() and (folder/'meta.json').is_file():
-    try:
-     data=json.loads((folder/'meta.json').read_text());jid=folder.name
-     if len(jid)!=32 or any(c not in '0123456789abcdef' for c in jid) or data.get('id')!=jid:continue
-     if data.get('state') not in TERMINAL:
-      data.update(state='interrupted',error='servicio reiniciado durante el trabajo');self._save(jid,data)
-      for tmp in folder.glob('.fm1-*.tmp'):tmp.unlink(missing_ok=True)
-     self.items[jid]=data
-    except (OSError,ValueError,TypeError):continue
+   jid=folder.name
+   if len(jid)!=32 or any(c not in '0123456789abcdef' for c in jid):continue
+   try:
+    require_private(folder,directory=True)
+    meta=require_private(folder/'meta.json')
+    data=json.loads(meta.read_text(encoding='utf-8'))
+    if not isinstance(data,dict) or data.get('id')!=jid:continue
+    if data.get('state') not in TERMINAL:
+     data.update(state='interrupted',error='servicio reiniciado durante el trabajo');self._save(jid,data)
+     for tmp in folder.glob('.fm1-*.tmp'):tmp.unlink(missing_ok=True)
+    self.items[jid]=data
+   except (OSError,ValueError,TypeError):continue
   threading.Thread(target=self._worker,daemon=True).start()
  def _save(self,jid,data):
-  folder=self.root/jid;tmp=folder/'meta.tmp'
-  with tmp.open('w',encoding='utf8') as f:json.dump(data,f,ensure_ascii=False);f.flush();os.fsync(f.fileno())
-  os.chmod(tmp,0o600);os.replace(tmp,folder/'meta.json')
+  write_metadata(self.root/jid/'meta.json',json.dumps(data,ensure_ascii=False))
  def _set(self,jid,**changes):
   with self.lock:
-   data=self.items[jid];data.update(changes);self._save(jid,data)
+   data={**self.items[jid],**changes};self._save(jid,data);self.items[jid]=data
  def submit(self,engine,stream,size):
   if engine not in self.engines:raise ValueError('motor no configurado')
   if not 0<size<=self.max_bytes:raise ValueError('tamaño de WAV no permitido')
@@ -112,24 +107,26 @@ class Jobs:
    if self.queue.full():raise ValueError('cola llena')
    if health['disk_free_bytes']<self.min_disk+self.reserved_bytes+size*2:raise ValueError('espacio insuficiente')
    self.reserved_bytes+=size*2
-  jid=uuid.uuid4().hex;folder=self.root/jid
+  jid=uuid.uuid4().hex;folder=self.root/jid;created=False
   try:
-   folder.mkdir(mode=0o700)
+   create_private_directory(folder);created=True
    with (folder/'input.wav').open('xb') as f:
     remaining=size
     while remaining:
      chunk=stream.read(min(65536,remaining))
      if not chunk:raise ValueError('carga incompleta')
      f.write(chunk);remaining-=len(chunk)
-   os.chmod(folder/'input.wav',0o600)
+   if not WINDOWS:os.chmod(folder/'input.wav',0o600)
+   require_private(folder/'input.wav')
    check_wav(folder/'input.wav')
    data={'id':jid,'engine':engine,'state':'queued','created':time.time(),'started':None,'finished':None,'error':None}
    with self.lock:
     if self.queue.full():raise ValueError('cola llena')
     self.items[jid]=data;self._save(jid,data);self.queue.put_nowait(jid)
   except Exception:
-   with self.lock:self.items.pop(jid,None)
-   if folder.is_dir() and not folder.is_symlink():shutil.rmtree(folder)
+   if created:
+    with self.lock:self.items.pop(jid,None)
+    shutil.rmtree(folder)
    raise
   finally:
    with self.lock:self.reserved_bytes-=size*2
@@ -254,17 +251,22 @@ def make_handler(jobs,token):
     jid=parts[2]
     with jobs.lock:
      if jid not in jobs.items:return self._json(404,{'error':'trabajo desconocido'})
-     path=jobs.root/jid/'engine.log'
-     if not path.is_file():return self._json(404,{'error':'registro no disponible'})
+     try:
+      require_private(jobs.root/jid,directory=True)
+      path=require_private(jobs.root/jid/'engine.log')
+     except (OSError,ValueError):return self._json(404,{'error':'registro no disponible'})
      with path.open('rb') as f:f.seek(0,2);size=f.tell();f.seek(max(0,size-32768));text=f.read().decode('utf-8','replace')
      return self._json(200,{'log':text})
    if len(parts)==5 and parts[:2]==['api','jobs'] and parts[3]=='result' and parts[4] in ALLOWED_RESULTS:
     jid,name=parts[2],parts[4]
     with jobs.lock:
      if jobs.items.get(jid,{}).get('state')!='completed':return self._json(404,{'error':'resultado no disponible'})
-     path=jobs.root/jid/'result.zip'
-     if path.is_symlink():return self._json(400,{'error':'archivo de resultado inseguro'})
-     archive=zipfile.ZipFile(path)
+     try:
+      require_private(jobs.root/jid,directory=True)
+      path=require_private(jobs.root/jid/'result.zip')
+      archive=zipfile.ZipFile(path)
+     except (ValueError,zipfile.BadZipFile):return self._json(400,{'error':'archivo de resultado inseguro'})
+     except OSError:return self._json(404,{'error':'resultado no disponible'})
     with archive as z:
      info=z.getinfo(name)
      if info.file_size>64*1024*1024:return self._json(413,{'error':'archivo demasiado grande'})
