@@ -43,8 +43,8 @@ class TransportTests(unittest.TestCase):
         m = dict(REQ, evidence_url='https://github.com@evil.example/issue')
         self.assertEqual(validate(m, {}, ALLOW, verified_actor='jose')[1], 'invalid_evidence_url')
     def test_error_requires_code(self):
-        m = dict(REQ, message_id='err1', type='ERROR')
-        self.assertEqual(validate(m, {'req1':REQ}, ALLOW, verified_actor='jose')[1], 'missing_error_code')
+        m = dict(REQ, message_id='err1', type='ERROR', sender='javier', recipient='jose', in_reply_to='req1')
+        self.assertEqual(validate(m, {'req1':REQ}, ALLOW, verified_actor='javier')[1], 'missing_error_code')
     def test_missing_verified_actor_rejected(self):
         self.assertEqual(validate(REQ, {}, ALLOW)[1], 'github_actor_unverified')
     def test_spoofed_sender_rejected(self):
