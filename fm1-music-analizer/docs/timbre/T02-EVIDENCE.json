@@ -1,0 +1,221 @@
+{
+  "confidence": null,
+  "entorno": {
+    "arquitectura": "x86_64",
+    "numpy": "2.3.5",
+    "os": "Linux",
+    "python": "3.12.16",
+    "scipy": "1.17.0"
+  },
+  "estado": "DIAGNOSTICO_SIN_SELECTOR",
+  "fuente_sha256": "30606a1eecd6cc0811538f2da2f5d13e41c77e2a8a50962bce07379711a8db6b",
+  "historico": {
+    "agregados": {
+      "bass": {
+        "centroide_mediano_hz": 142.45930223194267,
+        "descritas": 14,
+        "grave_mediana": 0.6878559486417247,
+        "persistencia_grave_mediana": 0.9518072289156627,
+        "persistencia_medible": 14,
+        "rms_rango_mediano_db": 7.262673528136531,
+        "ventanas": 14
+      },
+      "coincident_file_starts": {
+        "centroide_mediano_hz": 125.99460718440821,
+        "descritas": 14,
+        "grave_mediana": 0.7536706806122475,
+        "persistencia_grave_mediana": 0.5301204819277109,
+        "persistencia_medible": 14,
+        "rms_rango_mediano_db": 7.678347677966052,
+        "ventanas": 14
+      },
+      "kick": {
+        "centroide_mediano_hz": 69.87984500487184,
+        "descritas": 14,
+        "grave_mediana": 0.989823453957424,
+        "persistencia_grave_mediana": 0.08433734939759036,
+        "persistencia_medible": 14,
+        "rms_rango_mediano_db": 41.81640456447898,
+        "ventanas": 14
+      },
+      "kick_late_120ms": {
+        "centroide_mediano_hz": 124.66071048625791,
+        "descritas": 14,
+        "grave_mediana": 0.7649360428936146,
+        "persistencia_grave_mediana": 0.4819277108433735,
+        "persistencia_medible": 14,
+        "rms_rango_mediano_db": 7.351062099324048,
+        "ventanas": 14
+      }
+    },
+    "sha_manifiesto_corte62": "0be029bfe677e5a6e6813d01f3485238024023e6fd42b7c4d21af10fab1fbcff",
+    "sha_wav_por_condicion": {
+      "bass": [
+        "86e5f1be6d69fdc3159200571a72b69fd5151efb78ca1996fbd179e47eda81f4",
+        "77bbd6a89cf0d38d39166133cc095618e17767d228a18ed8f5d1fda1033d8678"
+      ],
+      "coincident_file_starts": [
+        "ced8b5bf91ffeb85b1c09748142394c4e9c2b6dca3ff17bdce574d6b33565c51",
+        "3869bf2ba41a79e7a6245ad581e0fee8799559d9d6b8d935f287a3215d5723d7"
+      ],
+      "kick": [
+        "aad5021f2ac4a8e4f4d99cd8a0d9965d256e1739a58e6e696a00b6bc42edfef9",
+        "c520e5910c5765de9b18a191044ad36ed8b248d60c0488b70db72f39023975e6"
+      ],
+      "kick_late_120ms": [
+        "d9dcd73188f26a08ad2b48b9c08ef4e5b1895c6a2a47c7230f31f57a48248197",
+        "1f7921e44ad1affbb78e13e620e7d3f47f9a0a4ff36889687e019bf47544c9f0"
+      ]
+    },
+    "tramas_wav": [
+      325662,
+      325641
+    ],
+    "wav_congelados_verificados": 8
+  },
+  "id": "T02",
+  "selection": "BLOCKED_FOR_SELECTION",
+  "sintetico": {
+    "alias_aditivo": {
+      "bandas": [
+        5.733710278102968e-06,
+        0.9999940079044818,
+        2.582225847143259e-07,
+        1.6264622141883325e-10,
+        9.129407160970741e-15
+      ],
+      "centroide_hz": 110.00000039820806,
+      "estado": "DESCRITO",
+      "persistencia_grave": 1.0,
+      "rms_pico_dbfs": -14.295098869490602,
+      "rms_rango_db": 8.691828459585517,
+      "sha_pcm_f32le": "349b9e00430fd9ebfb10b71201395f52b1ad7386df8e37260e919563878b46a1"
+    },
+    "alias_am": {
+      "bandas": [
+        5.733710278102968e-06,
+        0.9999940079044818,
+        2.582225847143259e-07,
+        1.6264622141883325e-10,
+        9.129407160970741e-15
+      ],
+      "centroide_hz": 110.00000039820806,
+      "estado": "DESCRITO",
+      "persistencia_grave": 1.0,
+      "rms_pico_dbfs": -14.295098869490602,
+      "rms_rango_db": 8.691828459585517,
+      "sha_pcm_f32le": "349b9e00430fd9ebfb10b71201395f52b1ad7386df8e37260e919563878b46a1"
+    },
+    "bajo": {
+      "bandas": [
+        0.9274250077333721,
+        0.07257361489650391,
+        1.3203953693183007e-06,
+        5.675921684149976e-08,
+        2.1553795681001948e-10
+      ],
+      "centroide_hz": 58.990971730379954,
+      "estado": "DESCRITO",
+      "persistencia_grave": 0.8214285714285714,
+      "rms_pico_dbfs": -15.05201521831112,
+      "rms_rango_db": 104.59153749832733,
+      "sha_pcm_f32le": "e40576453e1cc5cfed62a060cc3dc9574161ccbff886ff6e47d0422640b6cc37"
+    },
+    "bajo_mas_bombo": {
+      "bandas": [
+        0.9278851731487836,
+        0.07211341351061808,
+        1.3545722869569558e-06,
+        5.8450944015266624e-08,
+        3.1736757442031086e-10
+      ],
+      "centroide_hz": 58.98021083048004,
+      "estado": "DESCRITO",
+      "persistencia_grave": 0.8214285714285714,
+      "rms_pico_dbfs": -12.673020515800811,
+      "rms_rango_db": 104.62585473390833,
+      "sha_pcm_f32le": "5dbb36441e7d14c3c9aecc82e58d2d0b6d8e060624abac90dc07a48bb759eccb"
+    },
+    "bajo_mitad_ganancia": {
+      "bandas": [
+        0.9274250077333721,
+        0.07257361489650391,
+        1.3203953693183007e-06,
+        5.675921684149976e-08,
+        2.1553795681001948e-10
+      ],
+      "centroide_hz": 58.990971730379954,
+      "estado": "DESCRITO",
+      "persistencia_grave": 0.8214285714285714,
+      "rms_pico_dbfs": -21.07261513159074,
+      "rms_rango_db": 98.5709375850477,
+      "sha_pcm_f32le": "991d0308828cc397a478b7405a11e3c24e09d603b36f57cbbcd28420934b58f8"
+    },
+    "bombo_corto": {
+      "bandas": [
+        0.9929933758107957,
+        0.006993081466022864,
+        1.2994181405051992e-05,
+        5.22442016551128e-07,
+        2.6099759884096033e-08
+      ],
+      "centroide_hz": 48.76887014697116,
+      "estado": "DESCRITO",
+      "persistencia_grave": 0.07142857142857142,
+      "rms_pico_dbfs": -17.77660119626294,
+      "rms_rango_db": 81.36919270962578,
+      "sha_pcm_f32le": "b0a99d06278296e5439137511c23646fc7fd8f6dbd64f8af5ce0c4d4f61a1d0d"
+    },
+    "pad": {
+      "bandas": [
+        5.606264120408969e-08,
+        1.4658275174932842e-06,
+        0.667352275765702,
+        0.33264620224961317,
+        9.452615245619911e-11
+      ],
+      "centroide_hz": 275.6382131640536,
+      "estado": "DESCRITO",
+      "persistencia_grave": null,
+      "rms_pico_dbfs": -13.029214575866847,
+      "rms_rango_db": 25.31483812693872,
+      "sha_pcm_f32le": "85d5eb9ffe886fbdb53a468a465392751f88d4c22a2a73fbb6788790c5760b8e"
+    },
+    "percusion_tonal_cola": {
+      "bandas": [
+        0.9999975862551024,
+        2.3892688211890095e-06,
+        2.3612059618680768e-08,
+        8.616029443416732e-10,
+        2.413751096239434e-12
+      ],
+      "centroide_hz": 54.99985122423807,
+      "estado": "DESCRITO",
+      "persistencia_grave": 0.6071428571428571,
+      "rms_pico_dbfs": -16.215479678083085,
+      "rms_rango_db": 15.287302112915949,
+      "sha_pcm_f32le": "1d1e881f9db14692a4d139b72a34248dc938b1f2ca3d3f88cc2b2a4110eccc93"
+    },
+    "pluck": {
+      "bandas": [
+        8.331271424375143e-10,
+        4.461590639435577e-09,
+        0.0013577877140276418,
+        0.9986422069909878,
+        2.6677843649195855e-13
+      ],
+      "centroide_hz": 461.9999996546651,
+      "estado": "DESCRITO",
+      "persistencia_grave": null,
+      "rms_pico_dbfs": -14.54263530790806,
+      "rms_rango_db": 89.82350717414101,
+      "sha_pcm_f32le": "608d51f2c40546fc0c6369c2e2075da12103822c9b3e603e9020ce61bd3b06e8"
+    },
+    "silencio": {
+      "estado": "ABSTAIN_LEVEL",
+      "sha_pcm_f32le": "4f7988030a00d082fe445e00a2ac5dab502300ff1b80e8592dd569867b60ef74"
+    }
+  },
+  "sintetico_fs": 16000,
+  "sintetico_muestras_por_control": 16000
+}
