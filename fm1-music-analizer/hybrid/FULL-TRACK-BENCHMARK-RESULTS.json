@@ -116,7 +116,7 @@
     }
   ],
   "musical_accuracy": "BLOCKED: referencias exhaustivas no disponibles",
-  "dettato_full_track": "PASS técnico en Trilithon y Caesium; Resonance en curso; sin métricas musicales globales",
+  "dettato_full_track": "PASS técnico en Trilithon, Caesium y Resonance; sin métricas musicales globales",
   "notes": "no publicar audio ni resultados nota a nota; mediciones de Caesium y Resonance comparten CPU con Dettato",
   "trilithon_dettato": {
     "wav_sha256": "f660234b771a28c9a180524ae19def2b0279054cdb4540a69af64aa07fb10e07",
@@ -172,6 +172,21 @@
     "bp_pairs": 457,
     "bp_only": 324,
     "dettato_only": 2542,
+    "musical_accuracy": "BLOCKED"
+  },
+  "resonance_dettato": {
+    "wav_sha256": "94067c79c4f15e0e6457cdaed10e875b901e5867407077b2a24d33280e5775ad",
+    "archive_sha256": "64fefb52b1ea3a2d786fcb94620a4988543fe545ce259a13a991d1631aab1bd7",
+    "events": 3488,
+    "quarantine": 0,
+    "midi_exported": 2725,
+    "midi_abstained": 763,
+    "wall_seconds": 1063.603014413995,
+    "max_sampled_tree_rss_bytes": 4217761792,
+    "max_sampled_tree_pss_bytes": 4217190400,
+    "bp_pairs": 151,
+    "bp_only": 687,
+    "dettato_only": 3337,
     "musical_accuracy": "BLOCKED"
   }
 }
