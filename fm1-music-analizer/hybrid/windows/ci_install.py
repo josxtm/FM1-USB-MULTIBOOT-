@@ -1,5 +1,6 @@
 """Ejercer los BAT del ZIP extraído, con instalación vacía y HTTPS verificado."""
 import argparse
+import errno
 import hashlib
 import http.client
 import io
@@ -7,13 +8,81 @@ import json
 import math
 import os
 from pathlib import Path
+import shutil
 import socket
 import ssl
 import struct
 import subprocess
 import sys
 import time
+from types import SimpleNamespace
+from unittest.mock import patch
 import wave
+
+
+def journal(root):
+    return json.loads((root / 'instalacion.json').read_text(encoding='utf-8'))
+
+
+def exercise_recovery(scripts, payload, install, env, bat):
+    # Inject a shortfall at the OS free-space read, using the real verified payload.
+    sys.path.insert(0, str(scripts))
+    try:
+        from instalar import install as install_profile
+        low_space = install.with_name('FM1 sin espacio')
+        with patch('instalar.shutil.disk_usage', return_value=SimpleNamespace(free=0)):
+            try:
+                install_profile('cpu', payload, low_space)
+            except OSError as exc:
+                assert exc.errno == errno.ENOSPC, exc
+            else:
+                raise AssertionError('se admitió una instalación sin espacio')
+        assert not low_space.exists()
+    finally:
+        sys.path.remove(str(scripts))
+
+    corrupt = install.with_name('FM1 payload corrupto')
+    (corrupt / 'wheels').mkdir(parents=True)
+    wheels = sorted((payload / 'wheels').iterdir())
+    for source in wheels[1:]:
+        os.link(source, corrupt / 'wheels' / source.name)
+    (corrupt / 'wheels' / wheels[0].name).write_bytes(b'rueda alterada')
+    corrupt_dest = install.with_name('FM1 destino corrupto')
+    failure = bat('INSTALAR', '--root', str(corrupt_dest), '--payload', str(corrupt),
+                  check=False, capture_output=True)
+    assert failure.returncode and b'SHA-256' in failure.stderr and not corrupt_dest.exists(), failure.stderr
+    shutil.rmtree(corrupt)
+
+    command = [sys.executable, '-I', str(scripts / 'instalar.py'), 'install',
+               '--root', str(install), '--payload', str(payload)]
+    with subprocess.Popen(command, env=env) as process:
+        try:
+            marker = install / 'instalacion.json'
+            deadline = time.monotonic() + 180
+            while time.monotonic() < deadline and process.poll() is None:
+                if marker.is_file():
+                    state = journal(install)
+                    original = install / ('intento-' + state['attempt'])
+                    if (original / 'venv' / 'pyvenv.cfg').is_file():
+                        break
+                time.sleep(0.05)
+            else:
+                raise RuntimeError('el instalador no llegó a crear el entorno para la prueba de interrupción')
+            assert state['state'] == 'installing', state
+        finally:
+            if process.poll() is None:
+                process.kill()
+            process.wait(timeout=15)
+    assert journal(install) == state
+    assert bat('INICIAR', check=False).returncode != 0
+    bat('INSTALAR', '--root', str(install), '--payload', str(payload), '--recover')
+    recovered = journal(install)
+    assert recovered['state'] == 'ready' and recovered['attempt'] != state['attempt'] and original.is_dir()
+    assert bat('INSTALAR', '--root', str(install), '--payload', str(payload), check=False).returncode != 0
+    assert bat('INSTALAR', '--root', str(install), '--payload', str(payload), '--recover', check=False).returncode != 0
+    assert journal(install) == recovered
+    print('PASS: rueda corrupta, espacio insuficiente, interrupción real, recuperación y duplicado.', flush=True)
+    return install / ('intento-' + recovered['attempt']) / 'private'
 
 def request(port, trust, method, path, *, token=None, body=None, engine=None, status=200):
     headers = {}
@@ -50,14 +119,12 @@ def main(bundle, payload, install):
     env['NO_PROXY'] = ''
     env['HF_HUB_OFFLINE'] = '1'
 
-    def bat(name, *args, check=True):
+    def bat(name, *args, check=True, capture_output=False):
         return subprocess.run(['cmd.exe', '/d', '/c', name + '.bat', *args], cwd=scripts,
-                              env=env, timeout=600, check=check)
+                              env=env, timeout=600, check=check, capture_output=capture_output)
 
     assert not install.exists()
-    # cmd.exe has a second level of quotation; cwd is set by subprocess.
-    bat('INSTALAR', '--root', str(install), '--payload', str(payload))
-    state = install / 'private'
+    state = exercise_recovery(scripts, payload, install, env, bat)
     config = state / 'config.json'
     settings = json.loads(config.read_text(encoding='utf-8'))
     assert settings['bind'] == '127.0.0.1'
