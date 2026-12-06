@@ -2,6 +2,8 @@
 
 Fecha UTC: 2026-12-06. Plataforma objetivo: MSI Windows x86-64, 16 GB RAM, NVIDIA GTX 1060, 6 GB VRAM, Pascal SM 6.1; tablet Android por red local. Raspberry Pi y ARM64 pasan a histórico; no se han probado físicamente ni se borran sus resultados.
 
+Para el asistente de instalación, el informe de rendimiento y la revisión publicada, consulte la [auditoría 051](WINDOWS-INSTALLATION-051-RESULT.md).
+
 ## Estado y límites
 
 El motor admite selección explícita `--device cpu` o `--device cuda` para Dettato. CPU es predeterminado; CUDA nunca sustituye silenciosamente CPU ni modifica el umbral musical. La ruta CUDA comprueba runtime PyTorch anterior a CUDA 13, GPU disponible, capacidad mínima y código de compilación compatible con Pascal; exige VRAM libre y aplica una reserva conservadora al asignador de PyTorch. Este límite no cubre toda la memoria CUDA y no garantiza que canciones completas entren en 6 GB. Un error u OOM debe fallar sin publicar resultados incompletos. No se ha medido CUDA ni paridad en GTX 1060.
