@@ -2,6 +2,10 @@
 
 Motor experimental para extraer eventos de nota de una grabación. La entrada actual usa WAV mono o estéreo, hasta 60 segundos y con tempo conocido. La salida es un CSV con altura MIDI, inicio y final. Este módulo es independiente de **FM1 ANALIZER**, que investiga protocolos y compatibilidad del sintetizador.
 
+## Plataforma oficial
+
+Portátil MSI, **Windows x86-64**, 16 GB de RAM, NVIDIA GTX 1060 de 6 GB (Pascal `sm_61`), CPU y CUDA, funcionamiento offline. Raspberry Pi 4 y ARM64 dejan de ser objetivos; se retira el presupuesto experimental de 2,5 GiB. La [directiva de plataforma](docs/PLATAFORMA-MSI-WINDOWS-CUDA.md) define la transición y las validaciones pendientes. Codex adapta el backend; no se ha probado el MSI físico.
+
 ## Historial de compilaciones y ensayos
 
 | Fecha UTC | Versión | Estado | Evidencia |
@@ -23,9 +27,13 @@ La fase de investigación, comparación e integración externa queda incorporada
 
 ## Prioridad de desarrollo
 
-1. Validar la transcripción con grabaciones electrónicas reales y anotaciones alineadas.
-2. Identificar dónde se pierden notas y comprobar que las mejoras no introducen falsas detecciones.
-3. Evaluar la integración con la interfaz y FM1 PRACTICE cuando la validación externa lo justifique.
+1. **30 %: precisión musical**, altura, ataques, duración y reataques.
+2. **25 %: separación instrumental**, bajo, melodía, percusión, acordes y voces simultáneas.
+3. **20 %: patrones**, secuencias, arpegios y estructuras reproducibles en FM-1.
+4. **15 %: timbres**, FM, ADSR, filtros, LFO y efectos.
+5. **10 %: External Intelligence**, hipótesis nuevas y modelos compatibles con Pascal.
+
+Objetivo: al menos 95 % tanto de precisión como de sensibilidad, aspirando al 100 % dentro de ámbitos verificables. Referencias aisladas de inferencia, reserva independiente, regresiones por identidad y `confidence:null` / `BLOCKED_FOR_SELECTION`. Última fase cerrada: [16O, corte 306](docs/PHASE16O-FINAL-306.md).
 
 Esta rama es documental. Los ZIP privados, las grabaciones, el código del motor y los enlaces privados no se publican aquí.
 
