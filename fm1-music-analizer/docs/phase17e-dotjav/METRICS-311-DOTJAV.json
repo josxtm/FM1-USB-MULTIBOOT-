@@ -1,0 +1,377 @@
+{
+  "capture_seconds": 72.951778752,
+  "confidence": null,
+  "cut_label": "311-DOTJAV",
+  "decision": "BLOCKED_NO_NOVEL_SUPPORTED_MECHANISM",
+  "environment": "Linux x86_64 CPU; MSI Windows/CUDA not tested",
+  "group_info": {
+    "duration_s": 13.62,
+    "notes_in": 80,
+    "notes_out": 78,
+    "retune_cents": 0.0,
+    "retune_ratio": 1.0,
+    "tuning_cents": -4.05,
+    "tuning_strength": 0.193
+  },
+  "grouped_stock_sha256": "432e4adf89aaf4567bfe093fcb383c537c0f4a953868769aea17989dc5731d9b",
+  "hop_seconds_on_original_axis": 0.02,
+  "kit_unscored": 105,
+  "observed_total": {
+    "grouped": 78,
+    "raw": 101,
+    "repair": 80
+  },
+  "outside_support": {
+    "grouped": 1,
+    "raw": 2,
+    "repair": 3
+  },
+  "phase": "17E",
+  "reference_sha256": "2bb7224d54d6795a5dfcc7b9487bdbd7bfc2686099986b7a1b964f5d5d19301d",
+  "repair_stats": {
+    "dropped": 21,
+    "inserted": 0,
+    "kept": 80,
+    "transcribed": 101
+  },
+  "roles": {
+    "grave": {
+      "compatible_with_previous_same_pitch_continuation": 23,
+      "factor_counts": {
+        "contiguous_pitch_change": {
+          "absent_omitted": 65,
+          "absent_total": 80,
+          "present_omitted": 0,
+          "present_total": 24
+        },
+        "cross_role_overlap_gt_20ms": {
+          "absent_omitted": 16,
+          "absent_total": 16,
+          "present_omitted": 49,
+          "present_total": 88
+        },
+        "gate_le_120ms": {
+          "absent_omitted": 1,
+          "absent_total": 8,
+          "present_omitted": 64,
+          "present_total": 96
+        },
+        "same_pitch_contiguous_retrigger_le_120ms": {
+          "absent_omitted": 9,
+          "absent_total": 48,
+          "present_omitted": 56,
+          "present_total": 56
+        },
+        "same_role_other_pitch_overlap_gt_20ms": {
+          "absent_omitted": 65,
+          "absent_total": 104,
+          "present_omitted": 0,
+          "present_total": 0
+        }
+      },
+      "factor_joint_profiles": {
+        "omissions": {
+          "cross_role_overlap_gt_20ms": 1,
+          "cross_role_overlap_gt_20ms+gate_le_120ms": 8,
+          "cross_role_overlap_gt_20ms+gate_le_120ms+same_pitch_contiguous_retrigger_le_120ms": 40,
+          "gate_le_120ms+same_pitch_contiguous_retrigger_le_120ms": 16
+        },
+        "population": {
+          "contiguous_pitch_change+cross_role_overlap_gt_20ms+gate_le_120ms": 24,
+          "cross_role_overlap_gt_20ms": 8,
+          "cross_role_overlap_gt_20ms+gate_le_120ms": 16,
+          "cross_role_overlap_gt_20ms+gate_le_120ms+same_pitch_contiguous_retrigger_le_120ms": 40,
+          "gate_le_120ms+same_pitch_contiguous_retrigger_le_120ms": 16
+        }
+      },
+      "identity_transitions": {
+        "attack": {
+          "raw_to_grouped": {
+            "ambiguous_either": 0,
+            "common_certain": 39,
+            "gained_certain": 0,
+            "lost_certain": 21
+          },
+          "raw_to_repair": {
+            "ambiguous_either": 0,
+            "common_certain": 39,
+            "gained_certain": 0,
+            "lost_certain": 21
+          },
+          "repair_to_grouped": {
+            "ambiguous_either": 0,
+            "common_certain": 39,
+            "gained_certain": 0,
+            "lost_certain": 0
+          }
+        },
+        "complete_command": {
+          "raw_to_grouped": {
+            "ambiguous_either": 0,
+            "common_certain": 29,
+            "gained_certain": 0,
+            "lost_certain": 8
+          },
+          "raw_to_repair": {
+            "ambiguous_either": 0,
+            "common_certain": 29,
+            "gained_certain": 0,
+            "lost_certain": 8
+          },
+          "repair_to_grouped": {
+            "ambiguous_either": 0,
+            "common_certain": 29,
+            "gained_certain": 0,
+            "lost_certain": 0
+          }
+        }
+      },
+      "metrics": {
+        "attack": {
+          "grouped": {
+            "fn": 65,
+            "fp": 0,
+            "identity_ambiguous": 0,
+            "precision": 1.0,
+            "recall": 0.375,
+            "tp": 39
+          },
+          "raw": {
+            "fn": 44,
+            "fp": 0,
+            "identity_ambiguous": 0,
+            "precision": 1.0,
+            "recall": 0.5769230769230769,
+            "tp": 60
+          },
+          "repair": {
+            "fn": 65,
+            "fp": 0,
+            "identity_ambiguous": 0,
+            "precision": 1.0,
+            "recall": 0.375,
+            "tp": 39
+          }
+        },
+        "complete_command": {
+          "grouped": {
+            "fn": 75,
+            "fp": 10,
+            "identity_ambiguous": 0,
+            "precision": 0.7435897435897436,
+            "recall": 0.27884615384615385,
+            "tp": 29
+          },
+          "raw": {
+            "fn": 67,
+            "fp": 23,
+            "identity_ambiguous": 0,
+            "precision": 0.6166666666666667,
+            "recall": 0.3557692307692308,
+            "tp": 37
+          },
+          "repair": {
+            "fn": 75,
+            "fp": 10,
+            "identity_ambiguous": 0,
+            "precision": 0.7435897435897436,
+            "recall": 0.27884615384615385,
+            "tp": 29
+          }
+        }
+      },
+      "no_admitted_peak_observed_evidence": {
+        "nearest_window_score_over_stock_threshold_quantiles": {
+          "median": 0.041192591190338135,
+          "p25": 0.021556328982114792,
+          "p75": 0.3656017780303955
+        },
+        "no_local_max_at_frame_centers": 0,
+        "omissions": 43
+      },
+      "omission_causes": {
+        "pre_raw_no_local_peak_above_stock_threshold": 43,
+        "raw_peak_without_physically_valid_note": 1,
+        "repair_dropped_score": 21
+      },
+      "omissions_with_other_pitch_raw_attack_same_band_50ms": 0,
+      "reference_commands": 104
+    },
+    "melodico": {
+      "compatible_with_previous_same_pitch_continuation": 8,
+      "factor_counts": {
+        "contiguous_pitch_change": {
+          "absent_omitted": 9,
+          "absent_total": 17,
+          "present_omitted": 1,
+          "present_total": 31
+        },
+        "cross_role_overlap_gt_20ms": {
+          "absent_omitted": 0,
+          "absent_total": 0,
+          "present_omitted": 10,
+          "present_total": 48
+        },
+        "gate_le_120ms": {
+          "absent_omitted": 10,
+          "absent_total": 48,
+          "present_omitted": 0,
+          "present_total": 0
+        },
+        "same_pitch_contiguous_retrigger_le_120ms": {
+          "absent_omitted": 10,
+          "absent_total": 48,
+          "present_omitted": 0,
+          "present_total": 0
+        },
+        "same_role_other_pitch_overlap_gt_20ms": {
+          "absent_omitted": 10,
+          "absent_total": 48,
+          "present_omitted": 0,
+          "present_total": 0
+        }
+      },
+      "factor_joint_profiles": {
+        "omissions": {
+          "contiguous_pitch_change+cross_role_overlap_gt_20ms": 1,
+          "cross_role_overlap_gt_20ms": 9
+        },
+        "population": {
+          "contiguous_pitch_change+cross_role_overlap_gt_20ms": 31,
+          "cross_role_overlap_gt_20ms": 17
+        }
+      },
+      "identity_transitions": {
+        "attack": {
+          "raw_to_grouped": {
+            "ambiguous_either": 0,
+            "common_certain": 38,
+            "gained_certain": 0,
+            "lost_certain": 1
+          },
+          "raw_to_repair": {
+            "ambiguous_either": 0,
+            "common_certain": 38,
+            "gained_certain": 0,
+            "lost_certain": 1
+          },
+          "repair_to_grouped": {
+            "ambiguous_either": 0,
+            "common_certain": 38,
+            "gained_certain": 0,
+            "lost_certain": 0
+          }
+        },
+        "complete_command": {
+          "raw_to_grouped": {
+            "ambiguous_either": 0,
+            "common_certain": 30,
+            "gained_certain": 0,
+            "lost_certain": 1
+          },
+          "raw_to_repair": {
+            "ambiguous_either": 0,
+            "common_certain": 30,
+            "gained_certain": 0,
+            "lost_certain": 1
+          },
+          "repair_to_grouped": {
+            "ambiguous_either": 0,
+            "common_certain": 30,
+            "gained_certain": 0,
+            "lost_certain": 0
+          }
+        }
+      },
+      "metrics": {
+        "attack": {
+          "grouped": {
+            "fn": 10,
+            "fp": 0,
+            "identity_ambiguous": 0,
+            "precision": 1.0,
+            "recall": 0.7916666666666666,
+            "tp": 38
+          },
+          "raw": {
+            "fn": 9,
+            "fp": 0,
+            "identity_ambiguous": 0,
+            "precision": 1.0,
+            "recall": 0.8125,
+            "tp": 39
+          },
+          "repair": {
+            "fn": 10,
+            "fp": 0,
+            "identity_ambiguous": 0,
+            "precision": 1.0,
+            "recall": 0.7916666666666666,
+            "tp": 38
+          }
+        },
+        "complete_command": {
+          "grouped": {
+            "fn": 18,
+            "fp": 8,
+            "identity_ambiguous": 0,
+            "precision": 0.7894736842105263,
+            "recall": 0.625,
+            "tp": 30
+          },
+          "raw": {
+            "fn": 17,
+            "fp": 8,
+            "identity_ambiguous": 0,
+            "precision": 0.7948717948717948,
+            "recall": 0.6458333333333334,
+            "tp": 31
+          },
+          "repair": {
+            "fn": 18,
+            "fp": 8,
+            "identity_ambiguous": 0,
+            "precision": 0.7894736842105263,
+            "recall": 0.625,
+            "tp": 30
+          }
+        }
+      },
+      "no_admitted_peak_observed_evidence": {
+        "nearest_window_score_over_stock_threshold_quantiles": {
+          "median": 0.011309918016195297,
+          "p25": 0.0103574946988374,
+          "p75": 0.01340052904561162
+        },
+        "no_local_max_at_frame_centers": 0,
+        "omissions": 8
+      },
+      "omission_causes": {
+        "pre_raw_no_local_peak_above_stock_threshold": 8,
+        "raw_peak_without_physically_valid_note": 1,
+        "repair_end_outside_support": 1
+      },
+      "omissions_with_other_pitch_raw_attack_same_band_50ms": 0,
+      "reference_commands": 48
+    }
+  },
+  "selection": "BLOCKED_FOR_SELECTION",
+  "sha256_observer": "96b08219e56ce342cdc333255b4dd659691f5fbda1b206cf112207937ecfafac",
+  "sha256_protocol": "22b833574f60f66e09a6131fb350b36825344b098c44559328989011fc07c12f",
+  "source_thresholds": {
+    "on_nms": 3,
+    "on_th": 0.25,
+    "v2_th": 0.3
+  },
+  "status": "DIAGNOSTIC_ONLY",
+  "tests": {
+    "corrector_trial": "SKIPPED",
+    "independent_music_holdout": "NOT_AVAILABLE",
+    "synthetic_pass": 8
+  },
+  "trace_seals_sha256": {
+    "onsets.npz": "057583b567ac3cf98d7c578282cb03cddb0910926811f94096ad5afbbcd71e85",
+    "stages.json": "5dc6e2d72ff665f41cb1905782a5da6badfb228a9b08ca3e30ca32f71a091f1d"
+  },
+  "wav_sha256": "654072d29d8ddb13bae9d8d3cdef43ca1e7e25b1ff5a9273b72bfe8a513db94c"
+}
