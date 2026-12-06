@@ -2139,3 +2139,7 @@ Ver [267](OCTAVE-COMPETING-FIT-267.md). El ajuste por parciales exclusivos disti
 ### Fase 16D · Candidatos emitidos y evidencia especializada
 
 [Índice 16D](PHASE16D-SCIENCE-TRANSFER-INDEX.md) y [contrato de datos](FM1-EMITTED-CANDIDATE-DATA-CONTRACT.md). [Corte 278](EMITTED-CANDIDATE-CENSUS-278.md): 146 filas de Basic Pitch y Dettato por etapa en cuatro realizaciones derivadas reproducibles. Dos referencias nuevas de altura y soporte en LB302; no hay reserva independiente ni negativos reales inequívocos suficientes: entrenamiento **BLOCKED**. Los desconocidos no son falsos positivos confirmados. [Corte 279](PYIN-EMITTED-PITCH-WITNESS-279.md): la periodicidad confirma 7/8 parejas de ataque admitidas, pero también emisiones sin verdad fuerte. Pasan un armónico espurio y los cuatro ecos indistinguibles de reproducciones deliberadas; no distingue un evento nuevo. No usar como selector ni sustituir motores. `confidence:null` / `BLOCKED_FOR_SELECTION`.
+
+### Fase 16H cerrada · Transkun 2.0.1 (301–302)
+
+[Informe](PHASE16H-FINAL-301-302.md). Único modelo alternativo ejecutado, modelo semi-CRF entrenado para piano, checkpoint oficial 2.0 local. Sobre los WAV completos de Neon y Tectonic, **0** ataques exclusivos correctos frente a Basic Pitch y Dettato GROUPED, sin recuperar ninguno de los 8/1 ataques omitidos por ambos. Tampoco añade una nota completa exclusiva. No incorporar ni reajustar en estos bancos. [Código y QA](phase16h/README.md) como reproducción técnica; `confidence:null` / `BLOCKED_FOR_SELECTION`. Encargo cerrado, sin abrir otra fase.
