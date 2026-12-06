@@ -1,0 +1,810 @@
+{
+  "schema": "FM1-TIMBRE-CAPABILITIES/0",
+  "id": "T03",
+  "fecha_utc": "2026-12-06",
+  "estado": "MATRIZ_DOCUMENTAL_PROVISIONAL",
+  "confidence": null,
+  "selection": "BLOCKED_FOR_SELECTION",
+  "canon_fm1_knowledge": false,
+  "hardware_validado": false,
+  "firmwares": [
+    {
+      "id": "felucca",
+      "nombre": "Felucca",
+      "version": "1.8.4",
+      "alcance": "tag",
+      "fuentes": [
+        {
+          "id": "principal",
+          "url": "https://github.com/hugelton/Felucca/blob/a099e112dafc1654127ad5c9e560257dd0d31159/README.md",
+          "revision": "a099e112dafc1654127ad5c9e560257dd0d31159",
+          "blob_git": "5b15042d9600d15bd54b4c371a565233e5a25d56",
+          "tipo": "doc_autor_fijada"
+        },
+        {
+          "id": "web",
+          "url": "https://github.com/hugelton/Felucca/wiki/Features",
+          "revision": null,
+          "blob_git": null,
+          "tipo": "suplementaria"
+        }
+      ],
+      "motores": "FM6 y familia multiengine de Felucca; lista de 13 en la wiki (documento vivo).",
+      "sonidos": "Bajo, lead, pad, pluck, teclas y percusión: categorías de la wiki.",
+      "osciladores_operadores": "FM6 editable, seis operadores. No equiparar con los demás motores.",
+      "envolventes": "Ataque/decay/release sincronizables en ENV DEST (wiki).",
+      "filtros_resonancia": "Brillo y resonancia accesibles por CC74/71 según wiki; topología por motor no fijada.",
+      "lfo_modulacion": "LFO libre/sync y matriz de cuatro ranuras por pista (wiki).",
+      "efectos": "Insertos, distorsión, slicer, envíos de chorus/delay/reverb (wiki).",
+      "automatizacion": "Movimientos y locks por paso (wiki).",
+      "rangos_verificables": [],
+      "limitaciones": "La documentación operativa complementaria es viva; excluir rutas T04 basadas solo en wiki.",
+      "rutas_t04": []
+    },
+    {
+      "id": "sloop",
+      "nombre": "SLOOP",
+      "version": "2.8.5",
+      "alcance": "tag",
+      "fuentes": [
+        {
+          "id": "principal",
+          "url": "https://github.com/isod89/sloop-fm1/blob/bac9c05ea7627449405aa10e48da21d75b6c8c56/SLOOP.md",
+          "revision": "bac9c05ea7627449405aa10e48da21d75b6c8c56",
+          "blob_git": "cbb159364ad01d3fe9084ffc0f227a1af4f204c0",
+          "tipo": "doc_autor_fijada"
+        }
+      ],
+      "motores": "Doce motores: FM6, modelos físicos y ruido entre ellos; batería y reproducción de muestras.",
+      "sonidos": "Voces DX7, percusión sintetizada o de muestra, bajos y otros timbres de pista.",
+      "osciladores_operadores": "Seis operadores en FM6. Otros motores no comparten arquitectura DX7.",
+      "envolventes": "ENV de pista, macros de envolvente y DECAY de batería por sonido.",
+      "filtros_resonancia": "HP/LP de pista, RESO en AUDIO.",
+      "lfo_modulacion": "LFO de pista y MIDI CC; rangos físicos no fijados.",
+      "efectos": "Drive, slicer, chorus, delay a tempo, reverb, efectos de ejecución y master.",
+      "automatizacion": "Locks y movimiento; no importar valores desde análisis.",
+      "rangos_verificables": [
+        {
+          "control": "FILTER RESO",
+          "min": 0,
+          "max": 10,
+          "unidad": "escala UI",
+          "fuente": "principal"
+        },
+        {
+          "control": "DRUM TUNE",
+          "min": -8,
+          "max": 7,
+          "unidad": "semitonos",
+          "fuente": "principal"
+        },
+        {
+          "control": "DRUM DECAY",
+          "min": -4,
+          "max": 3,
+          "unidad": "escala UI",
+          "fuente": "principal"
+        }
+      ],
+      "limitaciones": "Una envolvente distinta por motor; la forma de un bombo observado no revela su modelo.",
+      "rutas_t04": [
+        {
+          "perfil": "grave_transitorio",
+          "motor": "Batería",
+          "pagina": "DRUMS › SOUND",
+          "controles": [
+            "TUNE",
+            "DECAY"
+          ],
+          "razon": "Aproximar un golpe grave corto sin adivinar su origen.",
+          "fuente": "principal"
+        }
+      ]
+    },
+    {
+      "id": "skiff",
+      "nombre": "SKIFF",
+      "version": "2.7.2",
+      "alcance": "tag",
+      "fuentes": [
+        {
+          "id": "principal",
+          "url": "https://github.com/illuminus5/skiff/blob/392c1dfab4d8d2700e0d24f1ef61cc071d2529ab/README.md",
+          "revision": "392c1dfab4d8d2700e0d24f1ef61cc071d2529ab",
+          "blob_git": "0ada1aab6cc634dccefac5990743b7fa04eafd6c",
+          "tipo": "doc_autor_fijada"
+        }
+      ],
+      "motores": "ANALOG, FM6, PHASE, LOFI, SAMPLE, VOICE, TRIO, WHEEL, GRAIN, PHYS, NOISE, SLICE, DRUM y DRUM-X.",
+      "sonidos": "Categorías de autor: bajo, lead, pad, teclas, pluck, batería, FX.",
+      "osciladores_operadores": "ANALOG: dos osciladores y ruido; TRIO: tres; FM6: seis operadores/32 algoritmos.",
+      "envolventes": "ENV, ENV 2 de modulación, tiempos en ms o valores musicales.",
+      "filtros_resonancia": "ANALOG paso bajo resonante; inserto LP→HP desde 2.5. No extender la topología a todos los motores.",
+      "lfo_modulacion": "LFO libre/sync, matriz de cuatro ranuras, envolvente hacia varios destinos.",
+      "efectos": "Distorsión, slicer, duck; envíos chorus/delay/reverb.",
+      "automatizacion": "Grabación de perillas y parameter locks.",
+      "rangos_verificables": [
+        {
+          "control": "FM6 operador",
+          "min": 1,
+          "max": 6,
+          "unidad": "índice",
+          "fuente": "principal"
+        },
+        {
+          "control": "SEQ › AUTOMATION registros",
+          "min": 0,
+          "max": 64,
+          "unidad": "capacidad documentada",
+          "fuente": "principal"
+        }
+      ],
+      "limitaciones": "16 voces compartidas a dos núcleos en esta revisión; PHYS/GRAIN no disponibles en T5/T6 según manual.",
+      "rutas_t04": [
+        {
+          "perfil": "grave_sostenido",
+          "motor": "ANALOG",
+          "pagina": "ANALOG + ENV",
+          "controles": [
+            "filtro LP resonante",
+            "ENV"
+          ],
+          "razon": "Mantener un cuerpo grave respecto al resto del espectro.",
+          "fuente": "principal"
+        },
+        {
+          "perfil": "brillante_sostenido",
+          "motor": "ANALOG",
+          "pagina": "ENV / FX",
+          "controles": [
+            "ENV",
+            "chorus",
+            "reverb"
+          ],
+          "razon": "Ensayar continuidad y amplitud de cola sin inferir un pad original.",
+          "fuente": "principal"
+        }
+      ]
+    },
+    {
+      "id": "skiff-atlatl",
+      "nombre": "SKIFF Atlatl",
+      "version": "1.2.5",
+      "alcance": "tag_parcial",
+      "fuentes": [
+        {
+          "id": "principal",
+          "url": "https://github.com/LIkst4/skiff-atlatl/blob/2d4e390bc024640d7c8ca0621fc475363be7dd6e/README.md",
+          "revision": "2d4e390bc024640d7c8ca0621fc475363be7dd6e",
+          "blob_git": "b09cd380b0a11c10f0916088510d9a7601378093",
+          "tipo": "doc_autor_fijada"
+        },
+        {
+          "id": "complemento",
+          "url": "https://github.com/LIkst4/skiff-atlatl/blob/2d4e390bc024640d7c8ca0621fc475363be7dd6e/docs/PERFORMANCE.md",
+          "revision": "2d4e390bc024640d7c8ca0621fc475363be7dd6e",
+          "blob_git": "440b64e8ea5d69401c8c8d9a3e6a1f6a532b1eac",
+          "tipo": "doc_autor_fijada"
+        }
+      ],
+      "motores": "SYNTH multioscilador descrito; FMINI y motores heredados según README.",
+      "sonidos": "VA, acid, sonidos de supersaw y texturas; no certificar todos los ejemplos del README para el binario.",
+      "osciladores_operadores": "SYNTH: dos osciladores; VA/WT/aditiva/ruido/órgano/modal entre modelos que describe el manual.",
+      "envolventes": "ENV/ENV 2; 0 a 10 s para A/D/R documentado en el historial 1.1.",
+      "filtros_resonancia": "BLEND LP/BP/HP acreditado en 1.1; ACID citado en el README. Excluir FILTER 2 marcado next.",
+      "lfo_modulacion": "LFO y matriz del fork; no heredar todos los detalles de Skiff 2.7.",
+      "efectos": "Efectos del fork; compresor MULTI marcado next, no acreditado para 1.2.5.",
+      "automatizacion": "Perillas/locks; no acreditar la función de plugin que aparece como next.",
+      "rangos_verificables": [
+        {
+          "control": "A/D/R desde 1.1",
+          "min": 0,
+          "max": 10,
+          "unidad": "s, extremos; escala no lineal",
+          "fuente": "principal"
+        }
+      ],
+      "limitaciones": "El README fijado mezcla base, fork y atlatl-dev; no autorizar importación ni rutas T04 con esa ambigüedad.",
+      "rutas_t04": []
+    },
+    {
+      "id": "x0x",
+      "nombre": "X0X",
+      "version": "1.3.1",
+      "alcance": "tag",
+      "fuentes": [
+        {
+          "id": "principal",
+          "url": "https://github.com/charlesvestal/fm1-x0x/blob/37dbb026c7445a04f01b1c77e23fbdf8d362450e/README.md",
+          "revision": "37dbb026c7445a04f01b1c77e23fbdf8d362450e",
+          "blob_git": "7d9c5d068df86cb1ed0978cba75a55a1ac615824",
+          "tipo": "doc_autor_fijada"
+        },
+        {
+          "id": "complemento",
+          "url": "https://github.com/charlesvestal/fm1-x0x/blob/37dbb026c7445a04f01b1c77e23fbdf8d362450e/docs/MANUAL.md",
+          "revision": "37dbb026c7445a04f01b1c77e23fbdf8d362450e",
+          "blob_git": "b647fe372f1c04afe22f14e5a29ae37d24d9423e",
+          "tipo": "doc_autor_fijada"
+        }
+      ],
+      "motores": "Dos motores 303, 808, 909 y reproductor de breaks.",
+      "sonidos": "Líneas acid, percusión electrónica y breaks.",
+      "osciladores_operadores": "303 monofónico por parte, onda diente de sierra/cuadrada; 808/909 con voces propias.",
+      "envolventes": "303: ENVMOD, DECAY y ACCENT DECAY; no ADSR general.",
+      "filtros_resonancia": "TONE: CUTOFF y RESO; filtro master LP/HP. No traducir escala UI a Hz.",
+      "lfo_modulacion": "Accent y slide por paso; LFO abre el mezclador, no acredita un LFO libre por voz.",
+      "efectos": "Drive, envíos de delay/reverb; master FILTER y PUMP.",
+      "automatizacion": "Knob motion y p-locks.",
+      "rangos_verificables": [
+        {
+          "control": "MIDI CC de TONE",
+          "min": 16,
+          "max": 19,
+          "unidad": "número CC, no rango de cutoff",
+          "fuente": "complemento"
+        },
+        {
+          "control": "PUMP, atenuación documentada",
+          "min": 0,
+          "max": 24,
+          "unidad": "dB de atenuación, 0 desactivado",
+          "fuente": "complemento"
+        }
+      ],
+      "limitaciones": "No es un sintetizador polifónico de acordes por parte 303; no recuperar accent ni slide desde T04.",
+      "rutas_t04": [
+        {
+          "perfil": "grave_sostenido",
+          "motor": "303A/303B",
+          "pagina": "EDIT › TONE",
+          "controles": [
+            "CUTOFF",
+            "RESO",
+            "ENVMOD",
+            "DECAY"
+          ],
+          "razon": "Explorar un bajo filtrado si se busca una variante acid; el perfil no implica acid.",
+          "fuente": "complemento"
+        },
+        {
+          "perfil": "grave_transitorio",
+          "motor": "808/909",
+          "pagina": "EDIT / KIT",
+          "controles": [
+            "DECAY",
+            "ACCENT"
+          ],
+          "razon": "Ensayar una alternativa de percusión analógica modelada.",
+          "fuente": "complemento"
+        }
+      ]
+    },
+    {
+      "id": "melodee",
+      "nombre": "Melodee",
+      "version": "1.6.1",
+      "alcance": "tag",
+      "fuentes": [
+        {
+          "id": "principal",
+          "url": "https://github.com/keremimo/melodee/blob/165d177a425944f3d30b0b669255a6ed0050c3a5/README.md",
+          "revision": "165d177a425944f3d30b0b669255a6ed0050c3a5",
+          "blob_git": "9b2689048b618a2131511924844067a2ca5bcf0c",
+          "tipo": "doc_autor_fijada"
+        },
+        {
+          "id": "complemento",
+          "url": "https://github.com/keremimo/melodee/blob/165d177a425944f3d30b0b669255a6ed0050c3a5/docs/RELEASE_1.6.1.md",
+          "revision": "165d177a425944f3d30b0b669255a6ed0050c3a5",
+          "blob_git": "e8fddb85a9349439af3a149aceeb78466e77f620",
+          "tipo": "doc_autor_fijada"
+        }
+      ],
+      "motores": "PROPHET, FM6, CZ-1, SID y DRUM; la sección Engines declara retirados ANALOG, DIGITAL, PHASE y otros motores históricos.",
+      "sonidos": "VA polifónico, FM, distorsión de fase, chiptune y kits.",
+      "osciladores_operadores": "PROPHET dos osciladores; FM6 seis operadores/32 algoritmos; SID tres osciladores; CZ-1 dos líneas.",
+      "envolventes": "CZ-1 ocho puntos para altura/timbre/volumen; PROPHET envolventes amp/filtro y FM6 por operador.",
+      "filtros_resonancia": "PROPHET con cutoff, resonancia y cantidad de envolvente; SID reproduce sus curvas de filtro.",
+      "lfo_modulacion": "LFO sincronizado al reloj; PROPHET con oscilador B en Lo Freq. Sin asignar un LFO común a todos.",
+      "efectos": "Rack compartido de tres slots y 27 punch FX master; envíos/CHAIN/SPLIT.",
+      "automatizacion": "Hasta cuatro punches temporizados por sección desde 1.6; no equivale a automatización de todos los parámetros.",
+      "rangos_verificables": [
+        {
+          "control": "FM6 algoritmo",
+          "min": 1,
+          "max": 32,
+          "unidad": "índice",
+          "fuente": "principal"
+        },
+        {
+          "control": "CZ-1 puntos por envolvente",
+          "min": 8,
+          "max": 8,
+          "unidad": "puntos",
+          "fuente": "principal"
+        }
+      ],
+      "limitaciones": "Presupuesto de voces depende de motor y guardas; discrepar con una implementación no acredita un preset.",
+      "rutas_t04": [
+        {
+          "perfil": "brillante_corto",
+          "motor": "PROPHET",
+          "pagina": "PROPHET › filtro/amp",
+          "controles": [
+            "envolvente de amplitud",
+            "envolvente de filtro"
+          ],
+          "razon": "Ensayar una caída breve con filtro envolvente.",
+          "fuente": "principal"
+        }
+      ]
+    },
+    {
+      "id": "ghoulbox",
+      "nombre": "GHOULBOX",
+      "version": "2.4.1",
+      "alcance": "tag",
+      "fuentes": [
+        {
+          "id": "principal",
+          "url": "https://github.com/jasonpersinger/ghoulbox-fm1-dungeon-synth/blob/3b61f24384bcbe32b95c49c8e898c6a56ad92758/README.md",
+          "revision": "3b61f24384bcbe32b95c49c8e898c6a56ad92758",
+          "blob_git": "329314e5f868f8d186388b145018643b516cff3c",
+          "tipo": "doc_autor_fijada"
+        }
+      ],
+      "motores": "Felucca como base; GURDY, SAMPLE, FM6 y DRUM/CRYPT citados.",
+      "sonidos": "Zanfona, bordones, pads oscuros, cuerda muestreada y kit CRYPT.",
+      "osciladores_operadores": "GURDY: cuerda melódica frotada, bordones afinables y trompette; FM6 de seis operadores.",
+      "envolventes": "Controles de envolvente por MIDI; RING puede mantener drones durante silencios.",
+      "filtros_resonancia": "Paso bajo/alto master por MIDI; rango físico no consignado.",
+      "lfo_modulacion": "LFO para vibrato, entrada y filtro; controles MIDI externos.",
+      "efectos": "CRSH, TAPE, AMB/CRKL, chorus, delay y reverb.",
+      "automatizacion": "Control MIDI y secuenciador heredado; no certificar automatización exportable.",
+      "rangos_verificables": [],
+      "limitaciones": "Adecuado como aproximación de textura oscura, no motor acid ni reconstrucción de un efecto original.",
+      "rutas_t04": []
+    },
+    {
+      "id": "jiant-fm",
+      "nombre": "JIANT FM",
+      "version": "V10.8.82 (README) / V10.8.76 (CHANGELOG)",
+      "alcance": "version_en_conflicto",
+      "fuentes": [
+        {
+          "id": "principal",
+          "url": "https://github.com/juanjiant-bit/JIANT/blob/845a41c124e5dfe90070e438d8a23bb82056592f/README.md",
+          "revision": "845a41c124e5dfe90070e438d8a23bb82056592f",
+          "blob_git": "47e247e2397357d7c780a0dc889ce6268cfafc5e",
+          "tipo": "doc_autor_fijada"
+        },
+        {
+          "id": "complemento",
+          "url": "https://github.com/juanjiant-bit/JIANT/blob/845a41c124e5dfe90070e438d8a23bb82056592f/CHANGELOG.md",
+          "revision": "845a41c124e5dfe90070e438d8a23bb82056592f",
+          "blob_git": "02ea3fa436a08240650c413ac0df296ca9587854",
+          "tipo": "doc_autor_fijada"
+        }
+      ],
+      "motores": "ANALOG, FM6 y motores de voz; número/tipo varían según revisión (WEST reemplaza NOISE en el historial).",
+      "sonidos": "Bajos, leads, plucks, drones y texturas de motores documentados.",
+      "osciladores_operadores": "ANALOG dos osciladores con modos apilados; FM6 con OPERATOR 1–6.",
+      "envolventes": "OP ENV rate/level; ENV 2 por voz según el README.",
+      "filtros_resonancia": "Filtro por voz en ANALOG; páginas FILTER y filtros según motor.",
+      "lfo_modulacion": "LFO, matriz, MSEQ y modulación por envolvente; no asumir paridad de builds.",
+      "efectos": "Distorsión, slicer, delay, reverbs, TAPE y EQ.",
+      "automatizacion": "MSEQ y controles de ejecución descritos; no afirmar importación de automatización.",
+      "rangos_verificables": [
+        {
+          "control": "ANALOG INT",
+          "min": -24,
+          "max": 24,
+          "unidad": "semitonos; README fijado",
+          "fuente": "principal"
+        },
+        {
+          "control": "FM6 operador",
+          "min": 1,
+          "max": 6,
+          "unidad": "índice; README fijado",
+          "fuente": "principal"
+        }
+      ],
+      "limitaciones": "No resolver identidad de binario por README/CHANGELOG discordantes. Excluido de T04.",
+      "rutas_t04": []
+    },
+    {
+      "id": "sloopdx",
+      "nombre": "sloopDX",
+      "version": "4.0.2",
+      "alcance": "tag",
+      "fuentes": [
+        {
+          "id": "principal",
+          "url": "https://github.com/zvenson/dxsloop/blob/23304e509ace95bc5448ba431df7c515ef4c6282/README.md",
+          "revision": "23304e509ace95bc5448ba431df7c515ef4c6282",
+          "blob_git": "d2a3f22c6c03a59b09fc7552825bf7bcc445ca3f",
+          "tipo": "doc_autor_fijada"
+        },
+        {
+          "id": "complemento",
+          "url": "https://github.com/zvenson/dxsloop/blob/23304e509ace95bc5448ba431df7c515ef4c6282/SLOOP.md",
+          "revision": "23304e509ace95bc5448ba431df7c515ef4c6282",
+          "blob_git": "b2b7b0a12072dcc74a184f23a97610627ccf0bca",
+          "tipo": "doc_autor_fijada"
+        }
+      ],
+      "motores": "FM6 DX7 (msfa/Dexed) y kit sintetizado con el mismo motor.",
+      "sonidos": "Teclas, bajos/leads FM y percusión FM.",
+      "osciladores_operadores": "Seis operadores, 32 algoritmos; kit con operador de ruido.",
+      "envolventes": "Rate/Level por operador, pitch envelope; macro REL.",
+      "filtros_resonancia": "Paso bajo CUT y RESO; no VA independiente.",
+      "lfo_modulacion": "LFO de DX7, sensibilidad y profundidades amp/pitch.",
+      "efectos": "Insertos por pista, chorus, delay y reverb, master y efectos de interpretación.",
+      "automatizacion": "Locks TUNE/DECAY por golpe; no convertirlos en parámetros del original.",
+      "rangos_verificables": [
+        {
+          "control": "SHAPE CUT",
+          "min": 30,
+          "max": 16000,
+          "unidad": "Hz; 127 significa abierto",
+          "fuente": "complemento"
+        },
+        {
+          "control": "SHAPE RESO",
+          "min": 0,
+          "max": 100,
+          "unidad": "%",
+          "fuente": "complemento"
+        },
+        {
+          "control": "SHAPE REL",
+          "min": -40,
+          "max": 40,
+          "unidad": "offset UI",
+          "fuente": "complemento"
+        },
+        {
+          "control": "SHAPE FDBK",
+          "min": -7,
+          "max": 7,
+          "unidad": "offset UI",
+          "fuente": "complemento"
+        }
+      ],
+      "limitaciones": "No sample engines. Comparación del manual con Dexed no acredita identidad acústica física del equipo.",
+      "rutas_t04": [
+        {
+          "perfil": "grave_transitorio",
+          "motor": "Kit FM",
+          "pagina": "DRUMS / SOUND",
+          "controles": [
+            "TUNE",
+            "DECAY",
+            "SWEEP"
+          ],
+          "razon": "Construir un golpe tonal corto con FM como alternativa, no como identificación.",
+          "fuente": "complemento"
+        },
+        {
+          "perfil": "brillante_corto",
+          "motor": "FM6",
+          "pagina": "EDIT › OP1–OP6",
+          "controles": [
+            "Rate 1–4",
+            "Level 1–4"
+          ],
+          "razon": "Cambiar evolución de brillo y decay por operador.",
+          "fuente": "complemento"
+        }
+      ]
+    },
+    {
+      "id": "obervave",
+      "nombre": "OberVave",
+      "version": "3.8",
+      "alcance": "tag",
+      "fuentes": [
+        {
+          "id": "principal",
+          "url": "https://github.com/zvenson/obervave/blob/962f18481dc9d9f0bbea15225c7f9e023cea813c/README.md",
+          "revision": "962f18481dc9d9f0bbea15225c7f9e023cea813c",
+          "blob_git": "97b1862a34aa02eec628475d34dab948bb1d346c",
+          "tipo": "doc_autor_fijada"
+        }
+      ],
+      "motores": "VA polisinfónico estilo analógico, cuatro pistas, ocho voces totales según manual.",
+      "sonidos": "Bajos resonantes, plucks, leads y capas sostenidas.",
+      "osciladores_operadores": "Dos osciladores por voz, sierra/pulso/mezcla, PWM, sync, ruido y X-MOD.",
+      "envolventes": "ADSR de amplitud y filtro, curvas RC analógicas.",
+      "filtros_resonancia": "LP/HP/BP/notch, SEM LP→notch→HP, LP 24 ladder según historial 3.3; cutoff, resonancia, tracking y drive.",
+      "lfo_modulacion": "LFO con SYNC/FREE/SPREAD y rutas a pitch, PWM, filtro y amplitud.",
+      "efectos": "Chorus, ping-pong, plate, drive, DJ filter y compresión master.",
+      "automatizacion": "Grabación de hasta cuatro perillas; MIDI CC no es importación de automatización.",
+      "rangos_verificables": [
+        {
+          "control": "ADSR",
+          "min": 0.0005,
+          "max": 10,
+          "unidad": "s",
+          "fuente": "principal"
+        },
+        {
+          "control": "LFO",
+          "min": 0.05,
+          "max": 30,
+          "unidad": "Hz",
+          "fuente": "principal"
+        },
+        {
+          "control": "OSC 2 intervalo",
+          "min": -24,
+          "max": 24,
+          "unidad": "semitonos",
+          "fuente": "principal"
+        }
+      ],
+      "limitaciones": "X-MOD no equivale a FM6/DX7; misma trayectoria observable no implica mismos valores físicos.",
+      "rutas_t04": [
+        {
+          "perfil": "grave_sostenido",
+          "motor": "VA",
+          "pagina": "FILTER / ENV",
+          "controles": [
+            "Cutoff",
+            "Resonance",
+            "Amp ADSR"
+          ],
+          "razon": "Aproximar cuerpo grave con VA filtrada.",
+          "fuente": "principal"
+        },
+        {
+          "perfil": "brillante_corto",
+          "motor": "VA",
+          "pagina": "ENV",
+          "controles": [
+            "Amp ADSR",
+            "Filter ADSR"
+          ],
+          "razon": "Probar un pluck de caída breve sin asumir un operador FM.",
+          "fuente": "principal"
+        },
+        {
+          "perfil": "brillante_sostenido",
+          "motor": "VA",
+          "pagina": "ENV / LFO",
+          "controles": [
+            "Amp ADSR",
+            "LFO"
+          ],
+          "razon": "Probar una capa sostenida con movimiento lento elegido a mano.",
+          "fuente": "principal"
+        }
+      ]
+    },
+    {
+      "id": "fm1-va",
+      "nombre": "FM-1+VA",
+      "version": "102",
+      "alcance": "manual_versionado",
+      "fuentes": [
+        {
+          "id": "principal",
+          "url": "https://baudgirl.com/work/FM-1%2BVA/manual/102",
+          "revision": "102",
+          "blob_git": null,
+          "tipo": "manual_versionado"
+        }
+      ],
+      "motores": "FM, Virtual Analog y 8-Bit.",
+      "sonidos": "FM/VA tonal; 8-Bit combina batería, bajo y lead según manual.",
+      "osciladores_operadores": "FM de seis operadores; VA selección de onda/Shape/Super/Detune; 8-Bit separado.",
+      "envolventes": "FM ATK/DECAY/REL y envolvente de pitch; VA release y envolvente de filtro.",
+      "filtros_resonancia": "VA cutoff/resonancia, Filter Env/Decay; filtro FM opcional.",
+      "lfo_modulacion": "FM vibrato y LFO Speed; VA LFO a cutoff; 8-Bit vibrato de lead.",
+      "efectos": "No se acredita un rack de FX para los tres motores.",
+      "automatizacion": "Controladores CC y secuenciador; automatización exportable desconocida.",
+      "rangos_verificables": [
+        {
+          "control": "VA Release con ENV activo",
+          "min": 0.1,
+          "max": 2,
+          "unidad": "s",
+          "fuente": "principal"
+        },
+        {
+          "control": "Mixer nivel UI",
+          "min": 0,
+          "max": 99,
+          "unidad": "escala UI",
+          "fuente": "principal"
+        }
+      ],
+      "limitaciones": "Perillas FM afectan a la nota siguiente; VA/8-Bit pueden cambiar notas que ya suenan.",
+      "rutas_t04": []
+    },
+    {
+      "id": "nachtfahrt",
+      "nombre": "NACHTFAHRT",
+      "version": "1.0.2",
+      "alcance": "tag",
+      "fuentes": [
+        {
+          "id": "principal",
+          "url": "https://github.com/FartyPants/fm1-nachtfahrt/blob/5c3d69c4a04421cf4d06390e31eed0bf1271cf92/README.md",
+          "revision": "5c3d69c4a04421cf4d06390e31eed0bf1271cf92",
+          "blob_git": "b0fe19b2eef3d34c80f2327cd6a657abda0b967e",
+          "tipo": "doc_autor_fijada"
+        },
+        {
+          "id": "web",
+          "url": "https://fartypants.github.io/fm1-nachtfahrt/manual/",
+          "revision": null,
+          "blob_git": null,
+          "tipo": "suplementaria"
+        }
+      ],
+      "motores": "Capas Drone, Sequence, Lead, Sequence 2 y Atmosphere; voces estilo analógico/FM.",
+      "sonidos": "Texturas Berlin School, drones, leads gliding y pulsos pluck.",
+      "osciladores_operadores": "Nombres de voces y tres opciones FM del Lead documentados; operadores/osc por voz no acreditados.",
+      "envolventes": "Lead Tone/Attack/Reverb/Echo; no ADSR independiente completo verificado.",
+      "filtros_resonancia": "Filtro móvil por capa con referencia a su ajuste manual.",
+      "lfo_modulacion": "Vibrato y Glide en Lead; motion por capa, no mapa LFO editable general.",
+      "efectos": "Eco y plate heredados de AMB-1; efectos en directo.",
+      "automatizacion": "Movimiento generativo de capas, no automatización importable.",
+      "rangos_verificables": [],
+      "limitaciones": "Dos secuencias de hasta 16 pasos; útil para capas ambientales, no arreglo arbitrario. No extrapolar a lead comercial.",
+      "rutas_t04": []
+    },
+    {
+      "id": "amb-1",
+      "nombre": "AMB-1",
+      "version": "1.3.3",
+      "alcance": "tag",
+      "fuentes": [
+        {
+          "id": "principal",
+          "url": "https://github.com/charlesvestal/fm1-amb/blob/b552bd0b62843894b737e43c90c63b323fb409ca/README.md",
+          "revision": "b552bd0b62843894b737e43c90c63b323fb409ca",
+          "blob_git": "c019e004b898cb587a2f32710afd4eb3af41fcf7",
+          "tipo": "doc_autor_fijada"
+        },
+        {
+          "id": "complemento",
+          "url": "https://github.com/charlesvestal/fm1-amb/blob/b552bd0b62843894b737e43c90c63b323fb409ca/docs/MANUAL.md",
+          "revision": "b552bd0b62843894b737e43c90c63b323fb409ca",
+          "blob_git": "b1659c713bdd034cd83d16ef3d74a4df1076928c",
+          "tipo": "doc_autor_fijada"
+        }
+      ],
+      "motores": "Capas Pad, Bells, Bass, Pulse y Space.",
+      "sonidos": "Pad Rhodes/Voices, campanas, bajo y percusión ambiental.",
+      "osciladores_operadores": "Motores organizados por capa; número de operadores/osc por voz no acreditado.",
+      "envolventes": "Swell de pad y Glide de bajo son macros; no ADSR físico completo.",
+      "filtros_resonancia": "BRIGHT de Pad y TONE de Bells; topología/resonancia no acreditadas.",
+      "lfo_modulacion": "Glide, Fifth y movimiento generativo; la tecla LFO abre Bass, no acredita un LFO general.",
+      "efectos": "Eco de cinta, reverb plate y Space.",
+      "automatizacion": "Ciclos propios y dinámica generativa, sin automatización arbitraria acreditada.",
+      "rangos_verificables": [
+        {
+          "control": "Pad SWELL",
+          "min": 0,
+          "max": 100,
+          "unidad": "escala UI",
+          "fuente": "complemento"
+        },
+        {
+          "control": "Pad BRIGHT",
+          "min": 0,
+          "max": 100,
+          "unidad": "escala UI",
+          "fuente": "complemento"
+        },
+        {
+          "control": "Bass GLIDE tiempo",
+          "min": 0.02,
+          "max": 1.2,
+          "unidad": "s",
+          "fuente": "complemento"
+        },
+        {
+          "control": "Bells OCTAVE",
+          "min": -2,
+          "max": 2,
+          "unidad": "octavas",
+          "fuente": "complemento"
+        }
+      ],
+      "limitaciones": "No tomar repeticiones generativas por transcripción; 0–100 no equivale a ms o Hz.",
+      "rutas_t04": [
+        {
+          "perfil": "brillante_sostenido",
+          "motor": "Pad",
+          "pagina": "ENV › Pad",
+          "controles": [
+            "SWELL",
+            "BRIGHT",
+            "COLOUR"
+          ],
+          "razon": "Ensayar una capa sostenida; sin exportar ni deducir preset.",
+          "fuente": "complemento"
+        }
+      ]
+    },
+    {
+      "id": "nachtbar",
+      "nombre": "NACHTBAR",
+      "version": "WIP, snapshot",
+      "alcance": "snapshot",
+      "fuentes": [
+        {
+          "id": "principal",
+          "url": "https://github.com/FartyPants/fm1-nachtbar/blob/febc3117ee91b4c866dac82efd30653037a63010/README.md",
+          "revision": "febc3117ee91b4c866dac82efd30653037a63010",
+          "blob_git": "bd645ae49fb5312559452560f28537c93f8da7df",
+          "tipo": "doc_autor_fijada"
+        },
+        {
+          "id": "web",
+          "url": "https://fartypants.github.io/fm1-nachtbar/manual/",
+          "revision": null,
+          "blob_git": null,
+          "tipo": "suplementaria"
+        }
+      ],
+      "motores": "Sax, cuerdas, piano agudo muestreado y percusión de acompañamiento según README.",
+      "sonidos": "Textura jazzy, cuerdas y ataques de piano, no acid.",
+      "osciladores_operadores": "El README traza herencia de TENOR SAX y NACHTFAHRT; operadores/osc no acreditados.",
+      "envolventes": "Envolventes editables no acreditadas.",
+      "filtros_resonancia": "Filtros y resonancia no acreditados.",
+      "lfo_modulacion": "Modulación independiente no acreditada.",
+      "efectos": "Retardo con interpolación gliding descrito; no rangos verificados.",
+      "automatizacion": "Acompañamiento generativo y progresiones; no automatización importable acreditada.",
+      "rangos_verificables": [],
+      "limitaciones": "Snapshot, no release estable validado. Manual web no accesible en la revisión.",
+      "rutas_t04": []
+    },
+    {
+      "id": "hybrid-piano",
+      "nombre": "Hybrid Piano",
+      "version": "nightly WIP, snapshot",
+      "alcance": "snapshot",
+      "fuentes": [
+        {
+          "id": "principal",
+          "url": "https://github.com/FartyPants/fm1-piano/blob/f3881bb70864a692e4f012950b465e6d721b1542/README.md",
+          "revision": "f3881bb70864a692e4f012950b465e6d721b1542",
+          "blob_git": "df29cacefd138e99aa8ff8d70a3e022f0ec42e3e",
+          "tipo": "doc_autor_fijada"
+        },
+        {
+          "id": "web",
+          "url": "https://fartypants.github.io/fm1-piano/hybrid/nightly/manual/",
+          "revision": null,
+          "blob_git": null,
+          "tipo": "suplementaria"
+        }
+      ],
+      "motores": "Ataque de piano muestreado; cola modelada.",
+      "sonidos": "Piano, variantes preparadas y color de cuerpo; no sinte genérico.",
+      "osciladores_operadores": "Una capa de velocidad modelada por filtro; no operadores musicales editables acreditados.",
+      "envolventes": "Amortiguación y pedal de sustain; cola modelada, no ADSR genérico.",
+      "filtros_resonancia": "Filtro de color dependiente de velocidad; controles de cuerpo/EQ, sin resonancia de sinte verificada.",
+      "lfo_modulacion": "Tape wobble de cuerpo; no LFO asignable acreditado.",
+      "efectos": "Cinco tipos de reverb y delay ping-pong.",
+      "automatizacion": "CC64 de sustain; automatización por secuencia no acreditada.",
+      "rangos_verificables": [
+        {
+          "control": "Polifonía máxima declarada",
+          "min": 16,
+          "max": 16,
+          "unidad": "voces",
+          "fuente": "principal"
+        }
+      ],
+      "limitaciones": "Hasta 16 voces según README, no verificado físicamente. Manual web no accesible; no usar nightly como versión estable.",
+      "rutas_t04": []
+    }
+  ]
+}
