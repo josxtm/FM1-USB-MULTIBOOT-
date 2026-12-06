@@ -59,6 +59,15 @@ Maestro de partida RC39-F5-pre2, SHA-256 `c74322b64cea15646e70d7e611928b583084b3
 - PASS en Chromium con documento exacto inyectado y red deshabilitada: 68 perfiles renderizados con sus botones, 16 rutas de manual, cuatro controles negativos de forks homónimos, lectura de historial de alias con datos sintéticos en memoria, apertura de SHRUB, recuperación de búsqueda desde matriz y apertura de Hybrid Piano; cero errores JS y cero HTTP. NO ACREDITADO: persistencia real en dispositivo, file://, emulador FM-1 y prueba física. Navegación URL de ensayo bloqueada por política; se usó inyección offline, no se eludió la política.
 - Cierre local de consolidación; 14 pistas no verificadas y hallazgos de CHOA siguen como mantenimiento independiente. No se modifica la base pública, no se certifica hardware, no se inicia fase 7 en esta ejecución.
 
+## Fase 7 — Academia y curso por géneros · RC39-F7
+
+Base RC39-F6-pre2, SHA-256 `9e4a3f30659be195383f37a04895f71d05868e355ac21695662df0f07643971a`. Maestro RC39-F7, 7740861 bytes, SHA-256 `570f0f620091593b7ff417dd969192809e4f0abc47960bf16da8c063d6a19e25`; HTML SHA-256 `182a66e3192f9aa6e0a6fe174072ea05f8f465f53858a1270d17ae059c151e7d`.
+
+- Conservadas las 30 lecciones de Academia y los 27 ejercicios de nueve bloques musicales. Añadidos 81 pasos y 57 criterios de logro (30+27), enlaces a manuales y recursos de apoyo; sin duplicar tutoriales. Para nuevas lecciones, respuesta correcta y autoevaluación de práctica habilitan finalización; se conservan las claves anteriores. Confirmación antes de reiniciar el curso por géneros.
+- RC39-F7-pre1: primera revisión pasó pruebas offline; sustituida por RC39-F7, que corrige nomenclatura de notas, evita asumir etiquetas de controles y orienta las prácticas multipista al laboratorio correspondiente. No se modifican los simuladores de audio.
+- PASS: CRC ZIP, HTML único, sintaxis JS de envolvente y curso, 27 identificadores originales y enlaces internos; 72 páginas ajenas, 63 archivos y 47 recursos intactos. Chromium offline con maestro exacto inyectado: 30 lecciones renderizadas, bloqueo por respuesta incorrecta y falta de autoevaluación, conservación de finalización en memoria, 27 procedimientos/81 pasos, filtro y contador, cancelación de reinicio, navegación al laboratorio, ancho móvil 390/390; 0 errores JS y 0 HTTP.
+- Límites: ejercicios musicales propios, no emulación ni instrucciones de firmware verificadas físicamente. Recursos de apoyo requieren adaptar los patrones; audio, persistencia real Android/iPad, file:// y hardware no acreditados en esta ejecución. Cierre local de fase 7 (Academia y curso); la fase 8 de ampliación/revalidación del taller por firmware queda separada. No se publica el maestro privado.
+
 ## Validación de infraestructura pública
 
 - [PR #79](https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/79), merge eb6b0f990d3bf4069b257a9067503c664e5d8cc2, [CI 46529643076](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46529643076) y [CI 46529642964](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46529642964) satisfactorios: integración no redundante, huella y ZIP de un HTML.
