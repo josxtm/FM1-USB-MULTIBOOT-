@@ -27,6 +27,11 @@ class WindowsWorker:
     def terminate(self):
         win32job.TerminateJobObject(self._job, 1)
 
+    def peak_job_memory(self):
+        return win32job.QueryInformationJobObject(
+            self._job, win32job.JobObjectExtendedLimitInformation,
+        )["PeakJobMemoryUsed"]
+
 
 @contextmanager
 def start_worker(command, *, memory_bytes, env=None):

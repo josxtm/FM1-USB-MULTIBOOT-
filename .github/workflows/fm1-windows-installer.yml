@@ -1,13 +1,22 @@
 name: FM1 Windows experimental installer
 on:
   workflow_dispatch:
-  push:
-    branches: [feat/fm1-music-analizer-codexjav]
-    paths: ['fm1-music-analizer/hybrid/windows/**', '.github/workflows/fm1-windows-installer.yml']
+    inputs:
+      benchmark_only:
+        description: Ejecutar solo el benchmark multiplataforma
+        type: boolean
+        default: false
+      publish:
+        description: Publicar el ZIP únicamente tras superar todas las puertas
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
   package-windows-cpu:
+    if: inputs.benchmark_only == false
+    outputs:
+      zip_sha: ${{ steps.candidate.outputs.zip_sha }}
     runs-on: windows-2022
     timeout-minutes: 55
     steps:
@@ -19,11 +28,13 @@ jobs:
           python-version: '3.12.10'
           architecture: x64
       - name: Crear ZIP y preparar ruedas y pesos verificados
+        id: candidate
         shell: pwsh
         run: |
           $art = New-Item -ItemType Directory "$env:RUNNER_TEMP\fm1-artifacts"
           python fm1-music-analizer/hybrid/windows/paquete.py build "$art\FM1-Windows-Experimental.zip"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          "zip_sha=$((Get-FileHash "$art\FM1-Windows-Experimental.zip" -Algorithm SHA256).Hash.ToLowerInvariant())" >> $env:GITHUB_OUTPUT
           Expand-Archive "$art\FM1-Windows-Experimental.zip" "$env:RUNNER_TEMP\FM1 bundle"
           python -B "$env:RUNNER_TEMP\FM1 bundle\windows\paquete.py" check "$env:RUNNER_TEMP\FM1 bundle"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
@@ -34,12 +45,8 @@ jobs:
         run: |
           python fm1-music-analizer/hybrid/windows/ci_install.py "$env:RUNNER_TEMP\FM1 bundle" "$env:RUNNER_TEMP\fm1-payload" "$env:RUNNER_TEMP\FM1 clean"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-      - uses: actions/upload-artifact@v4
-        with:
-          name: FM1-Windows-Experimental
-          path: ${{ runner.temp }}/fm1-artifacts/*
-          if-no-files-found: error
   linux-regression:
+    if: inputs.benchmark_only == false
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -52,3 +59,84 @@ jobs:
       - run: python -m unittest discover -s fm1-music-analizer/hybrid/tests -v
         env:
           FM1_REQUIRE_QA_DEPS: '1'
+  full-track:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2022, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 65
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.10'
+          architecture: x64
+      - name: Preparar entorno CPU y pesos fijados
+        run: |
+          python -m pip install 'torch==2.6.0' --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install --no-deps -r fm1-music-analizer/hybrid/requirements-dettato-lock.txt -r fm1-music-analizer/hybrid/requirements-qa-lock.txt 'decorator==5.3.2' 'psutil==7.0.0' 'colorama==0.4.6'
+          if [[ "$RUNNER_OS" == 'Windows' ]]; then python -m pip install --no-deps 'pywin32==311'; fi
+          python -m pip check
+          python fm1-music-analizer/hybrid/fetch_dettato.py fulltrack-models
+      - name: Verificar mezcla completa del autor
+        run: python fm1-music-analizer/hybrid/benchmark_windows_package.py prepare fulltrack-work
+      - name: Medir Dettato stock y verificar exportaciones
+        env:
+          HF_HUB_OFFLINE: '1'
+          HTTP_PROXY: 'http://127.0.0.1:1'
+          HTTPS_PROXY: 'http://127.0.0.1:1'
+          ALL_PROXY: 'http://127.0.0.1:1'
+          NO_PROXY: ''
+        run: |
+          python fm1-music-analizer/hybrid/benchmark_windows_package.py run fulltrack-work fulltrack-models "metrics-${{ matrix.os }}.json"
+          cat "metrics-${{ matrix.os }}.json" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FM1-metricas-${{ matrix.os }}
+          path: metrics-${{ matrix.os }}.json
+          if-no-files-found: error
+  compare-full-track:
+    runs-on: ubuntu-latest
+    needs: full-track
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: FM1-metricas-*
+          merge-multiple: true
+      - name: Comparar exportaciones con la entrada idéntica
+        run: |
+          set -o pipefail
+          python fm1-music-analizer/hybrid/benchmark_windows_package.py compare metrics-ubuntu-24.04.json metrics-windows-2022.json | tee -a "$GITHUB_STEP_SUMMARY"
+  publish-revision:
+    if: inputs.publish && !inputs.benchmark_only
+    needs: [package-windows-cpu, linux-regression, compare-full-track]
+    runs-on: ubuntu-latest
+    env:
+      TESTED_ZIP_SHA: ${{ needs.package-windows-cpu.outputs.zip_sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.10'
+      - name: Reconstruir y verificar el ZIP probado
+        run: |
+          mkdir artifact
+          file="artifact/FM1-Windows-Experimental-051-${GITHUB_SHA:0:7}.zip"
+          python fm1-music-analizer/hybrid/windows/paquete.py build "$file"
+          echo "$TESTED_ZIP_SHA  $file" | sha256sum --check
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FM1-Windows-Experimental-051-${{ github.run_id }}
+          path: artifact/*
+          if-no-files-found: error
