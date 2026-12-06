@@ -11,6 +11,9 @@ import sys
 import threading
 from pathlib import Path
 
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from network.ap_lifecycle import guard_fingerprint
+
 RULES=Path(__file__).resolve().parents[1]/"network/fm1-link.nft"
 CHILD="""import socket,time
 s=socket.socket()
@@ -117,8 +120,14 @@ def main():
         ]
         for pid,host,port,_,label in checks:tcp(pid,host,port,True,"baseline "+label)
         run("nft","-c","-f",str(RULES));run("nft","-f",str(RULES));loaded=True
+        expected=guard_fingerprint(run)
         for pid,host,port,allowed,label in checks:tcp(pid,host,port,allowed,label+(" permitted" if allowed else " blocked"))
         dhcp(client)
+        assert guard_fingerprint(run)==expected,"counter increments changed rule digest"
+        print("PASS firewall fingerprint stable under traffic",flush=True)
+        run("nft","add","rule","inet","fm1_link_guard","input","counter","accept")
+        assert guard_fingerprint(run)!=expected,"changed rule not detected"
+        print("PASS firewall fingerprint detects added rule",flush=True)
         print(run("nft","list","table","inet","fm1_link_guard"),flush=True)
         run("nft","delete","table","inet","fm1_link_guard");loaded=False
         for pid,host,port,_,label in checks:tcp(pid,host,port,True,"after removal "+label)
