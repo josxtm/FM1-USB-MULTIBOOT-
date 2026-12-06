@@ -13,3 +13,7 @@ Cada proceso registra RSS/PSS/espacio virtual agregado del árbol, anónimo del 
 ## Estado
 
 Workflow físico: **PENDING** al guardar este hito; los valores no se anticipan. Si el runner falla en prevalidación, dependencias, licencia, hashes o inferencia se documentará como BLOCKED/FAIL, no como prueba superada. El código experimental permanece aislado, selección manual, `confidence:null` y `BLOCKED_FOR_SELECTION`; PR #119 permanece en borrador. Sin audio, pesos ni transcripciones individuales en artefactos.
+
+## Primer intento: comprobación de entrada FAIL
+
+[Workflow 47642738920](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47642738920): prevalidaciones de almacenamiento físico, cgroup privado y preasignación PASS. El archivo comprimido coincide con el SHA congelado, pero FFmpeg del contenedor Debian Bookworm produjo PCM `9bad6245e243e209fc1a9bed6e9fa464d617074f3eb5edfac93786849bfc238d` en lugar de `9d510229dcbb016a009ee3402fbdb243b4c0df2765ab10d2e041d01ea4cb81f7`. La guarda detuvo la prueba antes de cargar pesos o inferir: **FAIL de identidad, no resultado musical ni de memoria**. Se cambia la imagen a Debian Trixie, para usar la familia FFmpeg 7 que generó el PCM histórico, conservando el mismo control SHA. La segunda ejecución deberá verificarlo; no se modifica la referencia para favorecer el resultado.
