@@ -62,7 +62,9 @@ class EnrollmentGateway(Gateway):
 class EnrollmentHandler(Handler):
     def do_GET(self):
         if not self.guard(self.path.startswith("/api/")):return
-        if self.path=="/api/scan":
+        if self.path=="/api/capabilities":
+            self.reply(200,{"ok":True,"can_activate":self.server.activate is not None,"can_cancel":self.server.cancel is not None})
+        elif self.path=="/api/scan":
             try:self.reply(200,{"ok":True,**describe(self.server.scan()),"can_activate":self.server.activate is not None,"can_cancel":self.server.cancel is not None})
             except (OSError,ValueError,RuntimeError,subprocess.SubprocessError):
                 self.reply(503,{"ok":False,"error":"USB scan unavailable"})
