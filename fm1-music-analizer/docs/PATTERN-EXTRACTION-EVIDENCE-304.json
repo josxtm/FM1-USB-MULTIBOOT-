@@ -1,0 +1,217 @@
+{
+  "banks": {
+    "neon": {
+      "band_midi": [
+        28,
+        47
+      ],
+      "clock": {
+        "accepted": true,
+        "attack": 0.943595456484007,
+        "bpm": 124,
+        "flux": 0.06018440570927768,
+        "margin": 0.4779075843886157,
+        "score": 0.6785721412515882
+      },
+      "complete_bars": 16,
+      "expected_bpm": 124,
+      "extraction_abstained_bars": 0,
+      "inferred_stats": {
+        "duplicate": 0,
+        "edge_unassigned": 0,
+        "in_bar_rows": 60,
+        "off_grid": 0,
+        "tail_rows": 0
+      },
+      "inferred_steps": 60,
+      "inputs": {
+        "frames": 1486451,
+        "rate": 48000,
+        "stock_physical": 115,
+        "stock_sha256": "23b400c90ff9ff1ea0aa82795e7859876a570ed4420a5b601f4c7903e495f58b",
+        "wav_sha256": "4dfc27d04fa2556a7dec29ac2bd3fa635b3efa9b0bcaffcb1bd66cf4f3b40bf7"
+      },
+      "pcm_sha256": "88f3271a590de0bd18673e361df8f9fa0dd5a8aa312fee5faf5d8fb040464e6a",
+      "ref_abstained_bars": 0,
+      "ref_stats": {
+        "duplicate": 0,
+        "edge_unassigned": 0,
+        "in_bar_rows": 66,
+        "off_grid": 0,
+        "tail_rows": 0
+      },
+      "ref_steps": 66,
+      "reference_sha256": "8073541b405c2f5da4fe80e07b78fb6b6e7f334df7f9b00b4bf57b65597bf019",
+      "repeat_extraction_exact_bytes_second_run": true,
+      "repeat_pairs": {
+        "1": {
+          "exact_pairs": 0,
+          "max_polyphony_per_exact_step": 0,
+          "missed_reference_pairs": 0,
+          "non_exact_proposed_pairs": 0,
+          "proposed_pair_steps_exposure": {},
+          "proposed_pairs": 0,
+          "reference_pairs": 0,
+          "same_repetition_wrong_steps": 0
+        },
+        "2": {
+          "exact_pairs": 0,
+          "max_polyphony_per_exact_step": 0,
+          "missed_reference_pairs": 0,
+          "non_exact_proposed_pairs": 0,
+          "proposed_pair_steps_exposure": {},
+          "proposed_pairs": 0,
+          "reference_pairs": 0,
+          "same_repetition_wrong_steps": 0
+        },
+        "4": {
+          "exact_pairs": 0,
+          "max_polyphony_per_exact_step": 0,
+          "missed_reference_pairs": 2,
+          "non_exact_proposed_pairs": 1,
+          "proposed_pair_steps_exposure": {
+            "added": 0,
+            "correct": 38,
+            "omitted": 6,
+            "pitch_substitution": 0,
+            "rhythmic_neighbor": 0
+          },
+          "proposed_pairs": 1,
+          "reference_pairs": 2,
+          "same_repetition_wrong_steps": 1
+        }
+      },
+      "scope": "4/4 anchor 0, tonal low band, full bars only",
+      "sealed_inference_sha256": "ac02dda2dd34cb19a36e9bca76d7173724fa3846371bb2ebbcf9902ec0daf845",
+      "status": "EVALUATED",
+      "steps": {
+        "added": 0,
+        "correct": 60,
+        "omitted": 6,
+        "pitch_substitution": 0,
+        "rhythmic_neighbor": 0
+      }
+    },
+    "tectonic": {
+      "band_midi": [
+        28,
+        47
+      ],
+      "clock": {
+        "accepted": true,
+        "attack": 0.9166155347311309,
+        "bpm": 140,
+        "flux": 0.6522425988940853,
+        "margin": 0.7837733076993996,
+        "score": 0.8373036539800172
+      },
+      "complete_bars": 8,
+      "expected_bpm": 140,
+      "extraction_abstained_bars": 0,
+      "inferred_stats": {
+        "duplicate": 0,
+        "edge_unassigned": 0,
+        "in_bar_rows": 62,
+        "off_grid": 0,
+        "tail_rows": 0
+      },
+      "inferred_steps": 62,
+      "inputs": {
+        "frames": 604800,
+        "rate": 44100,
+        "stock_physical": 168,
+        "stock_sha256": "05b6636cad103a534936ab5ba1fde1a94a264590ca251676b1799b82c968e1a4",
+        "wav_sha256": "61b06a2e779b2627e8b6e6e45552e19b87af5f4603299d9dac1868cf79277bf8"
+      },
+      "known_exact_in_scope": {
+        "events_per_bar": 8,
+        "first_bar_one_based": 5,
+        "notes_per_step_limit": 1,
+        "reference_only_role_not_inferred": true,
+        "reference_track_index": 8,
+        "second_bar_one_based": 6
+      },
+      "pcm_sha256": "63d197a8f2e6b09ffc6bcb32dcf0e927447e40ca2dbd613843db5a0d70739bd1",
+      "ref_abstained_bars": 0,
+      "ref_stats": {
+        "duplicate": 0,
+        "edge_unassigned": 0,
+        "in_bar_rows": 73,
+        "off_grid": 0,
+        "tail_rows": 0
+      },
+      "ref_steps": 73,
+      "reference_sha256": "84c2c7a60ed73e096b4d1545a1f16e2b2e6a0f2834264a4a81f9acc957b76386",
+      "repeat_extraction_exact_bytes_second_run": true,
+      "repeat_pairs": {
+        "1": {
+          "exact_pairs": 1,
+          "max_polyphony_per_exact_step": 1,
+          "missed_reference_pairs": 0,
+          "non_exact_proposed_pairs": 0,
+          "proposed_pair_steps_exposure": {
+            "added": 0,
+            "correct": 16,
+            "omitted": 0,
+            "pitch_substitution": 0,
+            "rhythmic_neighbor": 0
+          },
+          "proposed_pairs": 1,
+          "reference_pairs": 1,
+          "same_repetition_wrong_steps": 0
+        },
+        "2": {
+          "exact_pairs": 0,
+          "max_polyphony_per_exact_step": 0,
+          "missed_reference_pairs": 0,
+          "non_exact_proposed_pairs": 0,
+          "proposed_pair_steps_exposure": {},
+          "proposed_pairs": 0,
+          "reference_pairs": 0,
+          "same_repetition_wrong_steps": 0
+        },
+        "4": {
+          "exact_pairs": 0,
+          "max_polyphony_per_exact_step": 0,
+          "missed_reference_pairs": 0,
+          "non_exact_proposed_pairs": 0,
+          "proposed_pair_steps_exposure": {},
+          "proposed_pairs": 0,
+          "reference_pairs": 0,
+          "same_repetition_wrong_steps": 0
+        }
+      },
+      "scope": "4/4 anchor 0, tonal low band, full bars only",
+      "sealed_inference_sha256": "53ee80634cf2025bbe2b56b6fd797dbfb390d5edc1181e6d37061dab7673b97e",
+      "status": "EVALUATED",
+      "steps": {
+        "added": 0,
+        "correct": 62,
+        "omitted": 11,
+        "pitch_substitution": 0,
+        "rhythmic_neighbor": 0
+      }
+    }
+  },
+  "base": "55f9976df4746b6ee17b8c97a7cadc2ba04acc07",
+  "confidence": null,
+  "cut": 304,
+  "editions_applied": 0,
+  "first_light": "NOT_EVALUATED: archived score span is not an equivalent full-band comparable stock input; PCM16 not admitted by this prototype",
+  "frozen_existing_tectonic_scoped_grouped_exact_rows": 160,
+  "selector": "BLOCKED_FOR_SELECTION",
+  "tooling": {
+    "dettato": "2.0.1",
+    "file_sha256": {
+      "capture_tectonic.py": "44a1139d605f4cfd2ca9df38e36a35251b7e6b09988ecba7f8e3b6794db8c62d",
+      "evaluate.py": "f3782ae48efc139e7e049ba8e63160438dc03e839f75c784fe3e9dc06fdcea14",
+      "patterns.py": "8b8e1cfc37f15e878c7f9bcd9c389118532060118a680e7fa6a2169ee5ec39c6",
+      "test_patterns.py": "1e86e28734b70503aa926d27c3efd9a8170493a33686e24c396c4f4f26889ec8"
+    },
+    "numpy": "2.3.5",
+    "python": "3.12.16",
+    "scipy": "1.17.0",
+    "tests_passed": 10,
+    "torch": "2.7.1+cpu"
+  }
+}
