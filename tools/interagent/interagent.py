@@ -10,6 +10,8 @@ def validate(message, seen, authorized=None, verified_actor=None):
     """Validate transport only. verified_actor must come from trusted GitHub API metadata, never message payload."""
     if not isinstance(message, dict) or FIELDS - message.keys():
         return 'ERROR', 'missing_required_fields'
+    if not isinstance(seen, dict):
+        return 'ERROR', 'invalid_seen_store'
     mid = message['message_id']
     if not isinstance(mid, str) or not ID.fullmatch(mid):
         return 'ERROR', 'invalid_message_id'
@@ -21,10 +23,23 @@ def validate(message, seen, authorized=None, verified_actor=None):
         if message['correlation_id'] != mid:
             return 'ERROR', 'request_correlation_mismatch'
     else:
-        if message['correlation_id'] not in seen or seen[message['correlation_id']]['type'] != 'REQUEST':
+        request = seen.get(message['correlation_id'])
+        if not isinstance(request, dict) or request.get('type') != 'REQUEST':
             return 'ERROR', 'unknown_request'
-        if message.get('in_reply_to') and message['in_reply_to'] not in seen:
+        if message['sender'] != request.get('recipient') or message['recipient'] != request.get('sender'):
+            return 'ERROR', 'reply_party_mismatch'
+        if message['scope'] != request.get('scope'):
+            return 'ERROR', 'reply_scope_mismatch'
+        parent_id = message.get('in_reply_to')
+        if not isinstance(parent_id, str) or not parent_id:
+            return 'ERROR', 'missing_parent'
+        parent = seen.get(parent_id)
+        if not isinstance(parent, dict):
             return 'ERROR', 'unknown_parent'
+        if parent.get('correlation_id') != message['correlation_id']:
+            return 'ERROR', 'parent_correlation_mismatch'
+        if parent_id != message['correlation_id'] and parent.get('type') != 'ACK':
+            return 'ERROR', 'invalid_parent_type'
     try:
         ts = datetime.fromisoformat(message['timestamp_utc'].replace('Z', '+00:00'))
         if ts.utcoffset() is None or ts.utcoffset().total_seconds() != 0:
@@ -47,7 +62,11 @@ def validate(message, seen, authorized=None, verified_actor=None):
         return 'ERROR', 'github_actor_unverified'
     if verified_actor != message['sender']:
         return 'ERROR', 'github_actor_mismatch'
-    if authorized is None or authorized(verified_actor, message['scope']) is not True:
+    try:
+        permitted = authorized is not None and authorized(verified_actor, message['scope']) is True
+    except Exception:
+        permitted = False
+    if not permitted:
         return 'ERROR', 'authorization_unverified'
     if mid in seen:
         return ('DUPLICATE', 'already_seen') if seen[mid] == message else ('ERROR', 'message_id_conflict')
