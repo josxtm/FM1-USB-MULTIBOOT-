@@ -48,6 +48,17 @@ Fecha de auditoría: 2026-12-01. El maestro privado no se ha descargado ni valid
 
 **Decisión:** cierre de integración local de la fase 5 sobre la revisión fijada. Las pistas documentales y la revisión central continúan como mantenimiento independiente; no se certifica una versión histórica para otra versión ni una prueba física. El registro documental no implica nuevo producto ni CI privado. El maestro y los informes detallados permanecen privados. [Estado anterior del panel](https://github.com/josxtm/FM1-USB-MULTIBOOT-/commit/1c02e71e471b5c85380a2f201eec71e45a672484).
 
+## Fase 6 — Consolidación y revalidación local · RC39-F6-pre2
+
+Maestro de partida RC39-F5-pre2, SHA-256 `c74322b64cea15646e70d7e611928b583084b3a42e57d64c1d6cb3ff59251960`. Maestro nuevo RC39-F6-pre2 (7735688 bytes), SHA-256 `9e4a3f30659be195383f37a04895f71d05868e355ac21695662df0f07643971a`; HTML SHA-256 `98a16204aefe5d6421c2171d77b9b0b3ff388a0aa5271ff509a28cf86abe9cd1`. Índice fijado 2.1.168-r1, datos originales y 66 variantes sin cambios.
+
+- Reparada asociación desactualizada: 45 → 68 tutoriales accesibles en catálogo; mapa de identidad por repositorio y fichas documentales explícitas. Se conservan 1004 registros originales; se retiran ocho tarjetas sintéticas redundantes y se mantienen sus identificadores como alias de lectura de historial. No se altera ni se borra almacenamiento del usuario.
+- 16 accesos a 15 fichas de fase 4 (Skiff y Atlatl comparten ficha diferenciada); 333 enlaces desde matriz a tutorial. Fuente histórica Groove OS 2.0 corregida en perfil.
+- RC39-F6-pre1: prueba de enlaces de matriz fallida por navegación de fragmento dentro del iframe. RC39-F6-pre2: se cancela navegación por defecto y se revela el artículo. Se conserva la base; no se entrega pre1 como válida.
+- PASS: CRC, HTML único, sintaxis JS de envolvente y módulo, índice/matriz/variantes idénticos al artefacto, 68 objetivos y 333 instrucciones exactas, 333 destinos de matriz, 72 páginas ajenas sin cambios, 63 archivos y 47 recursos.
+- PASS en Chromium con documento exacto inyectado y red deshabilitada: 68 perfiles renderizados con sus botones, 16 rutas de manual, cuatro controles negativos de forks homónimos, lectura de historial de alias con datos sintéticos en memoria, apertura de SHRUB, recuperación de búsqueda desde matriz y apertura de Hybrid Piano; cero errores JS y cero HTTP. NO ACREDITADO: persistencia real en dispositivo, file://, emulador FM-1 y prueba física. Navegación URL de ensayo bloqueada por política; se usó inyección offline, no se eludió la política.
+- Cierre local de consolidación; 14 pistas no verificadas y hallazgos de CHOA siguen como mantenimiento independiente. No se modifica la base pública, no se certifica hardware, no se inicia fase 7 en esta ejecución.
+
 ## Validación de infraestructura pública
 
 - [PR #79](https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/79), merge eb6b0f990d3bf4069b257a9067503c664e5d8cc2, [CI 46529643076](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46529643076) y [CI 46529642964](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46529642964) satisfactorios: integración no redundante, huella y ZIP de un HTML.
