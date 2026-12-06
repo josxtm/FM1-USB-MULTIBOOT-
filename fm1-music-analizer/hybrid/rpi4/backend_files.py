@@ -47,7 +47,7 @@ def _windows_path(path, *, missing=False):
     return path
 
 
-def _check_windows_acl(path):
+def _check_windows_acl(path, *, owner_rights=False):
     try:
         security = win32security.GetNamedSecurityInfo(
             str(path), win32security.SE_FILE_OBJECT,
@@ -60,6 +60,9 @@ def _check_windows_acl(path):
     trusted = _trusted_windows_sids()
     if owner not in trusted or acl is None:
         raise ValueError('propietario o DACL NTFS no permitido')
+    if owner_rights:
+        # CPython 3.12.10 uses the OWNER RIGHTS SID for mkdir(mode=0o700).
+        trusted = (*trusted, 'S-1-3-4')
     for index in range(acl.GetAceCount()):
         header, _, sid = acl.GetAce(index)
         if header[0] == win32security.ACCESS_DENIED_ACE_TYPE:
@@ -68,7 +71,7 @@ def _check_windows_acl(path):
             raise ValueError('DACL NTFS concede acceso a una identidad no permitida')
 
 
-def require_private(path, *, directory=False, container=False):
+def require_private(path, *, directory=False, container=False, owner_rights=False):
     """Check type, ownership and permissions before using existing state."""
     path = Path(path)
     if WINDOWS:
@@ -80,7 +83,7 @@ def require_private(path, *, directory=False, container=False):
     if not right_type or (not directory and info.st_nlink != 1):
         raise ValueError('tipo o enlaces de archivo no permitidos')
     if WINDOWS:
-        _check_windows_acl(path)
+        _check_windows_acl(path, owner_rights=owner_rights)
     elif info.st_mode & 0o077:
         raise ValueError('permisos privados requeridos (0700/0600)')
     return path

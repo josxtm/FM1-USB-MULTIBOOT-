@@ -134,7 +134,13 @@ def require_space(path, needed):
 def install_guard(root):
     import msvcrt
 
-    with (root / '.fm1-install.guard').open('a+b') as guard:
+    path = root / '.fm1-install.guard'
+    try:
+        guard = path.open('x+b')
+    except FileExistsError:
+        ordinary_file(path)
+        guard = path.open('r+b')
+    with guard:
         guard.seek(0)
         try:
             msvcrt.locking(guard.fileno(), msvcrt.LK_NBLCK, 1)
@@ -143,13 +149,18 @@ def install_guard(root):
         yield
 
 
+def ordinary_file(path):
+    info = path.lstat()
+    if (not stat.S_ISREG(info.st_mode) or info.st_nlink != 1
+            or info.st_file_attributes & stat.FILE_ATTRIBUTE_REPARSE_POINT):
+        raise ValueError('archivo de instalación inseguro')
+
+
 def read_state(root):
     journal = root / 'instalacion.json'
     if not os.path.lexists(journal):
         raise ValueError('la ruta ya existe sin un registro de instalación consecutivo; elija otra ruta')
-    info = journal.lstat()
-    if not stat.S_ISREG(info.st_mode) or info.st_file_attributes & stat.FILE_ATTRIBUTE_REPARSE_POINT:
-        raise ValueError('registro de instalación inseguro')
+    ordinary_file(journal)
     state = json.loads(journal.read_text(encoding='utf-8'))
     attempt = state.get('attempt', '') if isinstance(state, dict) else ''
     if (not isinstance(state, dict) or state.get('schema') != 1 or state.get('profile') not in PROFILES
@@ -240,7 +251,9 @@ def operate(action, profile, root):
         raise ValueError('el perfil seleccionado no tiene una instalación lista')
     attempt = windows_root(root / ('intento-' + state['attempt']))
     scripts = windows_root(attempt / 'venv' / 'Scripts')
-    subprocess.run([str(scripts / 'python.exe'), '-I',
+    python = scripts / 'python.exe'
+    ordinary_file(python)
+    subprocess.run([str(python), '-I',
                     str(HERE / 'control.py'), action, '--root', str(attempt), '--profile', profile],
                    check=True, env=isolated_env())
 

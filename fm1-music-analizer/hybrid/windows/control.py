@@ -24,7 +24,8 @@ def initialize(root, profile, source):
     from cryptography.hazmat.primitives.asymmetric import rsa
     from cryptography.x509.oid import NameOID
 
-    require_private(root, directory=True)
+    require_private(root, directory=True, owner_rights=True)
+    require_private(root.parent, directory=True, owner_rights=True)
     state = create_private_directory(root / 'private')
     create_private_directory(state / 'control')
     create_private_directory(state / 'runtime')
