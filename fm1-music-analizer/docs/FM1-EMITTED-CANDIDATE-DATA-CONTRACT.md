@@ -60,3 +60,7 @@ Sin nueva reserva natural ni datos suficientes para entrenar. Fase 16D abierta, 
 ### Corte 295 · Respuesta al gate y estado de inserto
 
 [Informe](LOOPCRAFT-GATE-RELEASE-295.md). Acortar 48→24 ticks con ataques intactos: seis efectos coinciden a −1 muestra del Note Off acortado en los cuatro buses. Quitar el conjunto de efectos de Bass, tras retirar el limitador de máster, adelanta el último residuo medido 247–364 ms; aun así sobrepasa el siguiente ataque en 6/6. No atribuir el residuo a una cola audible ni a un efecto individual. **Reproducir** como QA causal de un solo proyecto; **no usar** como referencia local de duración, entrada de inferencia ni selector. Entrenamiento BLOCKED.
+
+## Estado operativo: DEFERRED_INSUFFICIENT_REFERENCES
+
+Se conserva íntegramente el contrato y el censo. No es requisito para cerrar 16D ni prioridad de 16F; reanudar solo con banco suficiente.
