@@ -26,11 +26,16 @@ def summarize(wav,archive):
 
 def write_atomic(output,result):
  output=Path(output);output.parent.mkdir(parents=True,exist_ok=True)
- with tempfile.NamedTemporaryFile(dir=output.parent,prefix='.fm1-full-',delete=False) as f:
-  tmp=Path(f.name)
-  try:
-   f.write((json.dumps(result,ensure_ascii=False,indent=2,allow_nan=False)+'\n').encode());f.flush();os.fsync(f.fileno());os.link(tmp,output)
-  finally:tmp.unlink(missing_ok=True)
+ tmp=None
+ try:
+  with tempfile.NamedTemporaryFile(dir=output.parent,prefix='.fm1-full-',delete=False) as f:
+   tmp=Path(f.name)
+   f.write((json.dumps(result,ensure_ascii=False,indent=2,allow_nan=False)+'\n').encode())
+   f.flush()
+   os.fsync(f.fileno())
+  os.link(tmp,output)
+ finally:
+  if tmp is not None:tmp.unlink(missing_ok=True)
 
 if __name__=='__main__':
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('wav');p.add_argument('archive');p.add_argument('--out',required=True);a=p.parse_args();write_atomic(a.out,summarize(a.wav,a.archive))
