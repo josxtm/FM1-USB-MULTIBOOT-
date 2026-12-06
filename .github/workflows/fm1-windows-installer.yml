@@ -6,6 +6,10 @@ on:
         description: Ejecutar solo el benchmark multiplataforma
         type: boolean
         default: false
+      resume_run:
+        description: ID del CI finalizado con todas las pruebas verdes y un fallo de publicación
+        type: string
+        default: ''
       publish:
         description: Publicar el ZIP únicamente tras superar todas las puertas
         type: boolean
@@ -14,7 +18,7 @@ permissions:
   contents: read
 jobs:
   package-windows-cpu:
-    if: inputs.benchmark_only == false
+    if: inputs.benchmark_only == false && inputs.resume_run == ''
     outputs:
       zip_sha: ${{ steps.candidate.outputs.zip_sha }}
     runs-on: windows-2022
@@ -46,7 +50,7 @@ jobs:
           python fm1-music-analizer/hybrid/windows/ci_install.py "$env:RUNNER_TEMP\FM1 bundle" "$env:RUNNER_TEMP\fm1-payload" "$env:RUNNER_TEMP\FM1 clean"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
   linux-regression:
-    if: inputs.benchmark_only == false
+    if: inputs.benchmark_only == false && inputs.resume_run == ''
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -60,6 +64,7 @@ jobs:
         env:
           FM1_REQUIRE_QA_DEPS: '1'
   full-track:
+    if: inputs.resume_run == ''
     strategy:
       fail-fast: false
       matrix:
@@ -117,24 +122,84 @@ jobs:
           set -o pipefail
           python fm1-music-analizer/hybrid/benchmark_windows_package.py compare metrics-ubuntu-24.04.json metrics-windows-2022.json | tee -a "$GITHUB_STEP_SUMMARY"
   publish-revision:
-    if: inputs.publish && !inputs.benchmark_only
+    if: >-
+      ${{ always() && !cancelled() && inputs.publish && !inputs.benchmark_only &&
+      (inputs.resume_run != '' || (needs.package-windows-cpu.result == 'success' &&
+      needs.linux-regression.result == 'success' && needs.compare-full-track.result == 'success')) }}
     needs: [package-windows-cpu, linux-regression, compare-full-track]
-    runs-on: ubuntu-latest
+    runs-on: windows-2022
+    permissions:
+      contents: read
+      actions: read
     env:
       TESTED_ZIP_SHA: ${{ needs.package-windows-cpu.outputs.zip_sha }}
+      RESUME_RUN: ${{ inputs.resume_run }}
     steps:
       - uses: actions/checkout@v4
         with:
+          fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12.10'
-      - name: Reconstruir y verificar el ZIP probado
+          architecture: x64
+      - name: Acreditar el CI anterior y su SHA probado
+        if: inputs.resume_run != ''
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          mkdir artifact
-          file="artifact/FM1-Windows-Experimental-051-${GITHUB_SHA:0:7}.zip"
+          $ErrorActionPreference = 'Stop'
+          if ($env:RESUME_RUN -notmatch '^[0-9]+$') { throw 'ID de ejecución inválido' }
+          $root = "repos/$env:GITHUB_REPOSITORY/actions"
+          $run = gh api "$root/runs/$env:RESUME_RUN" | ConvertFrom-Json
+          if ($LASTEXITCODE -ne 0 -or $run.status -ne 'completed' -or
+              $run.path -ne '.github/workflows/fm1-windows-installer.yml' -or
+              $run.head_branch -ne $env:GITHUB_REF_NAME -or
+              $run.head_repository.full_name -ne $env:GITHUB_REPOSITORY -or
+              $run.event -ne 'workflow_dispatch') { throw 'CI previo no reconocido' }
+          git merge-base --is-ancestor $run.head_sha $env:GITHUB_SHA
+          if ($LASTEXITCODE -ne 0) { throw 'La ejecución anterior no está en la historia de la rama' }
+          $changes = @(git diff --name-only $run.head_sha $env:GITHUB_SHA)
+          if ($LASTEXITCODE -ne 0 -or @($changes | Where-Object { $_ -ne $run.path }).Count) {
+            throw 'El material probado cambió desde el CI anterior'
+          }
+          $previous = gh api "$root/runs/$env:RESUME_RUN/jobs?per_page=100" | ConvertFrom-Json
+          if ($LASTEXITCODE -ne 0) { throw 'No se pudieron leer los jobs anteriores' }
+          foreach ($name in @('package-windows-cpu', 'linux-regression', 'full-track (ubuntu-24.04)',
+                              'full-track (windows-2022)', 'compare-full-track')) {
+            $matching = @($previous.jobs | Where-Object name -eq $name)
+            if ($matching.Count -ne 1 -or $matching[0].conclusion -ne 'success') {
+              throw "El job $name no acredita un PASS"
+            }
+          }
+          $publisher = @($previous.jobs | Where-Object name -eq 'publish-revision')
+          if ($publisher.Count -ne 1 -or $publisher[0].conclusion -ne 'failure') {
+            throw 'El CI anterior no corresponde a una publicación fallida'
+          }
+          $log = (gh api "$root/jobs/$($publisher[0].id)/logs") -join "`n"
+          if ($LASTEXITCODE -ne 0) { throw 'No se pudo recuperar el registro de publicación' }
+          $matches = [regex]::Matches($log, '\bTESTED_ZIP_SHA:[ \t]+([a-f0-9]{64})\b')
+          $hashes = @($matches | ForEach-Object { $_.Groups[1].Value } | Sort-Object -Unique)
+          if ($hashes.Count -ne 1) { throw 'No se pudo acreditar un SHA-256 único del ZIP probado' }
+          "TESTED_ZIP_SHA=$($hashes[0])" >> $env:GITHUB_ENV
+          "Prior CI $($run.id) PASS técnico sobre $($run.head_sha). SHA-256 del ZIP $($hashes[0])." |
+            Out-File -Append -Encoding utf8 $env:GITHUB_STEP_SUMMARY
+      - name: Reconstruir en Windows y verificar el ZIP probado
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ($env:TESTED_ZIP_SHA -notmatch '^[a-f0-9]{64}$') { throw 'Falta el SHA-256 probado' }
+          New-Item -ItemType Directory artifact | Out-Null
+          $file = "artifact/FM1-Windows-Experimental-051-$($env:GITHUB_SHA.Substring(0,7)).zip"
           python fm1-music-analizer/hybrid/windows/paquete.py build "$file"
-          echo "$TESTED_ZIP_SHA  $file" | sha256sum --check
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $actual = (Get-FileHash "$file" -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($actual -cne $env:TESTED_ZIP_SHA) { throw "SHA-256 inesperado: $actual" }
+          Expand-Archive "$file" "$env:RUNNER_TEMP/FM1 verificado"
+          python -B "$env:RUNNER_TEMP/FM1 verificado/windows/paquete.py" check "$env:RUNNER_TEMP/FM1 verificado"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Write-Host "ZIP verificado SHA-256 $actual"
       - uses: actions/upload-artifact@v4
         with:
           name: FM1-Windows-Experimental-051-${{ github.run_id }}
