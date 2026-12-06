@@ -1,0 +1,56 @@
+name: FM1 Windows x64 CPU engine
+on:
+  workflow_dispatch:
+  push:
+    branches: [feat/fm1-music-analizer-hybrid-engine]
+    paths: ['.github/workflows/fm1-windows-engine.yml', 'fm1-music-analizer/hybrid/pipeline.py', 'fm1-music-analizer/hybrid/cuda_device.py']
+permissions:
+  contents: read
+jobs:
+  windows-cpu:
+    runs-on: windows-2022
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Instalar dependencias CPU fijadas
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          python -m pip install 'torch==2.6.0' --index-url https://download.pytorch.org/whl/cpu
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -m pip install --no-deps -r fm1-music-analizer/hybrid/requirements-dettato-lock.txt -r fm1-music-analizer/hybrid/requirements-qa-lock.txt 'decorator==5.3.2'
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -m pip check
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Preparar pesos locales verificados
+        shell: pwsh
+        run: |
+          python fm1-music-analizer/hybrid/fetch_dettato.py "$env:RUNNER_TEMP\fm1-models"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Inferencia sintética Windows CPU
+        shell: pwsh
+        env:
+          HF_HUB_OFFLINE: '1'
+          OMP_NUM_THREADS: '2'
+          OPENBLAS_NUM_THREADS: '1'
+        run: |
+          $script = @'
+          import math, struct, sys, wave
+          sr=22050
+          with wave.open(sys.argv[1], 'wb') as w:
+              w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr)
+              w.writeframes(b''.join(struct.pack('<h', int(5000*math.sin(2*math.pi*220*i/sr)) if sr//4<i<sr*5//4 else 0) for i in range(sr*2)))
+          '@
+          $script | Set-Content -Encoding utf8 "$env:RUNNER_TEMP\make_wav.py"
+          python "$env:RUNNER_TEMP\make_wav.py" "$env:RUNNER_TEMP\synthetic.wav"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python fm1-music-analizer/hybrid/pipeline.py "$env:RUNNER_TEMP\synthetic.wav" --engine dettato --device cpu --model "$env:RUNNER_TEMP\fm1-models\manifest.json" --sha256 0aaffa4a736ec77bd4085903f7fa08aad3db5b5109b84266623bcee888fd9e52 --out "$env:RUNNER_TEMP\result.zip"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python fm1-music-analizer/hybrid/summarize_fulltrack.py "$env:RUNNER_TEMP\synthetic.wav" "$env:RUNNER_TEMP\result.zip" --out "$env:RUNNER_TEMP\summary.json"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -m unittest discover -s fm1-music-analizer/hybrid/tests -p test_cuda_device.py -v
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Write-Host 'CUDA y dispositivo MSI físico: SKIPPED (runner sin GPU)'

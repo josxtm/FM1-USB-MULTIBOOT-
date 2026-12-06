@@ -118,7 +118,7 @@ def filter_audio_support(raw_events, frames, sample_rate):
             rejected.append({'event_index':index,'reason':str(exc),'raw':safe(row),'raw_end':safe(row.get('end')),'status':'abstained_out_of_support_or_invalid'})
     return accepted,rejected
 
-def run(wav, model, expected_sha, output, reference=None, engine="basic-pitch"):
+def run(wav, model, expected_sha, output, reference=None, engine="basic-pitch", device="cpu"):
     import pretty_midi
     wav,model,output=map(Path,(wav,model,output))
     if output.exists(): raise FileExistsError(output)
@@ -128,6 +128,9 @@ def run(wav, model, expected_sha, output, reference=None, engine="basic-pitch"):
     if sha.lower()!=expected_sha.lower(): raise ValueError('model or manifest SHA-256 mismatch')
     started=time.perf_counter()
     preprocessing=None
+    if engine == 'basic-pitch' and device != 'cpu': raise ValueError('Basic Pitch CUDA no está validado')
+    from cuda_device import configure
+    device_info=configure(device)
     if engine == 'basic-pitch':
         adapter=BasicPitchONNX(model,sha);events=adapter.transcribe_raw(wav);preprocessing=getattr(adapter,'preprocessing',None)
     elif engine == 'dettato':
@@ -140,7 +143,7 @@ def run(wav, model, expected_sha, output, reference=None, engine="basic-pitch"):
             if digest(model.parent/name) != expected[name]: raise ValueError('Dettato weights hash mismatch: '+name)
         os.environ['DETTATO_WEIGHTS']=str(model.parent.resolve())
         from dettato import Dettato as DettatoModel
-        events=Dettato(DettatoModel.from_pretrained('cpu'),sha).transcribe_raw(wav)
+        events=Dettato(DettatoModel.from_pretrained(device_info['device']),sha).transcribe_raw(wav)
     else:
         raise ValueError('unknown engine')
     elapsed=time.perf_counter()-started
@@ -153,6 +156,7 @@ def run(wav, model, expected_sha, output, reference=None, engine="basic-pitch"):
     writer=csv.DictWriter(csv_io,fieldnames=columns,extrasaction='ignore'); writer.writeheader(); writer.writerows(rows)
     midi_bytes, midi_provenance=export_midi(events,metadata['frames']/metadata['sample_rate'])
     report={'wav_sha256':wav_sha,'wav':metadata,'model_sha256':sha,'engine':engine,'events':len(rows),'rejected_temporal_events':len(rejected),'audio_support_gate':'RAW-END-OUTSIDE-AUDIO-72/v1','inference_seconds':elapsed,'consensus':'experimental; only in-support output eligible','midi_note_ends':'note_off when known, otherwise detected end playback fallback; quantized within audio','midi_velocity':'100 where unknown, playback placeholder','audio_preprocessing':preprocessing if preprocessing is not None else 'native engine loader; exact model input not captured'}
+    report['execution_device']=device_info
     report['midi_exported']=sum(x['midi_status']=='exported' for x in midi_provenance)
     report['midi_abstained']=sum(x['midi_status']=='abstained' for x in midi_provenance)
     if reference is not None:
@@ -180,6 +184,6 @@ def run(wav, model, expected_sha, output, reference=None, engine="basic-pitch"):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('wav'); p.add_argument('--engine',choices=('basic-pitch','dettato'),default='basic-pitch'); p.add_argument('--model',required=True); p.add_argument('--sha256',required=True); p.add_argument('--out',required=True); p.add_argument('--reference')
-    a=p.parse_args(); print(json.dumps(run(a.wav,a.model,a.sha256,a.out,a.reference,a.engine),indent=2))
+    p.add_argument('wav'); p.add_argument('--device',choices=('cpu','cuda'),default='cpu'); p.add_argument('--engine',choices=('basic-pitch','dettato'),default='basic-pitch'); p.add_argument('--model',required=True); p.add_argument('--sha256',required=True); p.add_argument('--out',required=True); p.add_argument('--reference')
+    a=p.parse_args(); print(json.dumps(run(a.wav,a.model,a.sha256,a.out,a.reference,a.engine,a.device),indent=2))
 if __name__=='__main__': main()
