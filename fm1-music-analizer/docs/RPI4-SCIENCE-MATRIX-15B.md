@@ -1,6 +1,8 @@
 # Fase 15B · Matriz científica y operativa ARM64
 
-**Objetivo vigente: Raspberry Pi 4 Model B, 4 GB, Cortex-A72 de cuatro núcleos, sistema aarch64.** Interfaz en tablet Android por red local, análisis offline. Especificación del hardware: [Raspberry Pi Ltd](https://www.raspberrypi.com/products/raspberry-pi-4-model-b/specifications/). No extrapolar reloj, temperatura, RAM utilizable o rendimiento a partir de otra revisión. Ninguna prueba física confirmada: el entorno disponible para estos cortes es Linux x86-64. Esta matriz apoya QA y decisiones de ciencia; el backend, instalador y paquete corresponden a Codex.
+> **Archivo histórico desde el 6 de diciembre de 2026 UTC.** Raspberry Pi 4 y ARM64 ya no son objetivos de FM1 MUSIC ANALIZER y el límite experimental de 2,5 GiB queda retirado. Consultar la [directiva MSI Windows/CUDA](PLATAFORMA-MSI-WINDOWS-CUDA.md). Las cifras y pruebas siguientes conservan su alcance original.
+
+**Objetivo en la fase 15B: Raspberry Pi 4 Model B, 4 GB, Cortex-A72 de cuatro núcleos, sistema aarch64.** Interfaz en tablet Android por red local, análisis offline. Especificación del hardware: [Raspberry Pi Ltd](https://www.raspberrypi.com/products/raspberry-pi-4-model-b/specifications/). No extrapolar reloj, temperatura, RAM utilizable o rendimiento a partir de otra revisión. Ninguna prueba física confirmada: el entorno disponible para estos cortes es Linux x86-64. Esta matriz apoya QA y decisiones de ciencia; el backend, instalador y paquete corresponden a Codex.
 
 Separar: **A.** validez científica por banco; **B.** viabilidad observada en esa Raspberry (ningún método aún); **C.** candidato a optimización con pruebas; **D.** laboratorio, no activar. La clasificación técnica es independiente de `confidence:null/BLOCKED_FOR_SELECTION`.
 
