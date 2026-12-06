@@ -56,3 +56,7 @@ Sin nueva reserva natural ni datos suficientes para entrenar. Fase 16D abierta, 
 ### Corte 294 · Reloj causal del bajo de First Light
 
 [Informe](LOOPCRAFT-BASS-CAUSAL-CLOCK-294.md). Guardado y recarga conservan la mezcla, MIDI e inserto; seis supresiones de patrón confirman el arranque a +4–5 muestras. El residuo se prolonga 375–495 ms respecto del Note Off de comando y sobrepasa el siguiente ataque en 6/6 casos en ambos buses. **No se admite un final acústico local**; evidencia contextual, no etiqueta o selector. Continúan bloqueados el aprendizaje y la selección.
+
+### Corte 295 · Respuesta al gate y estado de inserto
+
+[Informe](LOOPCRAFT-GATE-RELEASE-295.md). Acortar 48→24 ticks con ataques intactos: seis efectos coinciden a −1 muestra del Note Off acortado en los cuatro buses. Quitar el conjunto de efectos de Bass, tras retirar el limitador de máster, adelanta el último residuo medido 247–364 ms; aun así sobrepasa el siguiente ataque en 6/6. No atribuir el residuo a una cola audible ni a un efecto individual. **Reproducir** como QA causal de un solo proyecto; **no usar** como referencia local de duración, entrada de inferencia ni selector. Entrenamiento BLOCKED.
