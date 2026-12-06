@@ -1,0 +1,126 @@
+{
+  "codigo_sha256": "e8f9e749e64f0581e9375d089a969810536db3ece9bb6a389784febdc477730d",
+  "confidence": null,
+  "control_retenido": {
+    "brillante_corto": {
+      "abstenciones": 0,
+      "aciertos": 4,
+      "con_rutas": 4,
+      "errores": 0,
+      "ventanas": 4
+    },
+    "brillante_sostenido": {
+      "abstenciones": 0,
+      "aciertos": 4,
+      "con_rutas": 4,
+      "errores": 0,
+      "ventanas": 4
+    },
+    "grave_sostenido": {
+      "abstenciones": 0,
+      "aciertos": 4,
+      "con_rutas": 4,
+      "errores": 0,
+      "ventanas": 4
+    },
+    "grave_transitorio": {
+      "abstenciones": 0,
+      "aciertos": 4,
+      "con_rutas": 4,
+      "errores": 0,
+      "ventanas": 4
+    }
+  },
+  "controles_pcm_sha256": "6e136f1d55be7751a648af6ccbd56631aa9569360c55980875221146024eb612",
+  "entorno": {
+    "arquitectura": "x86_64",
+    "numpy": "2.3.5",
+    "os": "Linux",
+    "python": "3.12.16",
+    "scipy": "1.17.0"
+  },
+  "estado": "DIAGNOSTICO_NO_VALIDADO",
+  "historico": {
+    "bass": {
+      "abstenciones": 14,
+      "aciertos": 0,
+      "con_rutas": 0,
+      "errores": 0,
+      "expectativa_descriptiva": "grave_sostenido",
+      "perfiles": {
+        "ABSTAIN": 14
+      },
+      "ventanas": 14
+    },
+    "coincident_file_starts": {
+      "abstenciones": 14,
+      "aciertos": null,
+      "con_rutas": 0,
+      "errores": null,
+      "expectativa_descriptiva": null,
+      "perfiles": {
+        "ABSTAIN": 14
+      },
+      "ventanas": 14
+    },
+    "kick": {
+      "abstenciones": 0,
+      "aciertos": 14,
+      "con_rutas": 14,
+      "errores": 0,
+      "expectativa_descriptiva": "grave_transitorio",
+      "perfiles": {
+        "grave_transitorio": 14
+      },
+      "ventanas": 14
+    },
+    "kick_late_120ms": {
+      "abstenciones": 14,
+      "aciertos": null,
+      "con_rutas": 0,
+      "errores": null,
+      "expectativa_descriptiva": null,
+      "perfiles": {
+        "ABSTAIN": 14
+      },
+      "ventanas": 14
+    }
+  },
+  "historico_manifiesto_sha256": "0be029bfe677e5a6e6813d01f3485238024023e6fd42b7c4d21af10fab1fbcff",
+  "id": "T04",
+  "matriz_sha256": "09a6d215e41024037acf051107895b384daa79ede317b4c1c68862582b2fadc4",
+  "negativos": {
+    "alias_aditivo": {
+      "hipotesis_instrumental": null,
+      "motivo": "PERFIL_DIAGNOSTICO",
+      "perfil": "grave_sostenido",
+      "rutas": 0
+    },
+    "alias_am": {
+      "hipotesis_instrumental": null,
+      "motivo": "PERFIL_DIAGNOSTICO",
+      "perfil": "grave_sostenido",
+      "rutas": 0
+    },
+    "bajo_mas_bombo": {
+      "hipotesis_instrumental": null,
+      "motivo": "PERFIL_DIAGNOSTICO",
+      "perfil": "grave_sostenido",
+      "rutas": 0
+    },
+    "percusion_tonal_cola": {
+      "hipotesis_instrumental": null,
+      "motivo": "PERFIL_DIAGNOSTICO",
+      "perfil": "grave_sostenido",
+      "rutas": 0
+    },
+    "silencio": {
+      "hipotesis_instrumental": null,
+      "motivo": "ABSTAIN_LEVEL_OR_SPECTRUM",
+      "perfil": null,
+      "rutas": 0
+    }
+  },
+  "selection": "BLOCKED_FOR_SELECTION",
+  "t02_codigo_sha256": "30606a1eecd6cc0811538f2da2f5d13e41c77e2a8a50962bce07379711a8db6b"
+}
