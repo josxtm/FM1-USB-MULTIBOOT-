@@ -1106,3 +1106,7 @@ Sin nueva reserva natural ni datos suficientes para entrenar. Fase 16D abierta, 
 ### Cierre 16D y resultado 16F (296–298)
 
 [16D cerrada parcialmente](PHASE16D-CLOSURE.md). [Informe final 16F](PHASE16F-FINAL-296-298.md): Dettato stock y Basic Pitch repetidos sobre Tectonic/Neon con ámbitos congelados. A recupera un ataque en Tectonic ya detectado por Dettato, pero suma FP de nota completa y dos ataques no emparejados en Neon; B abstiene todas las altas. No incorporar A ni B. Reproducir [QA y prototipo de laboratorio](phase16f/README.md) solo si procede. Aprendizaje aplazado, selección bloqueada; no abrir otra fase por esta entrega.
+
+### Fase 16G cerrada (299–300)
+
+[Informe](PHASE16G-FINAL-299-300.md). Neon: ocho ataques de comando omitidos por ambos bajo eventos previos de igual altura; cuatro llegan a RAW y ninguno a REPAIR. Tectonic: una omisión común, otra octava cercana no adjudicable. La [regla experimental](phase16g/README.md) expuso los cuatro objetivos elegibles de Neon entre seis candidatos y se abstuvo en todos; no mejora precisión ni sensibilidad, y no debe incorporarse. Evaluador y 9 QA reproducibles. Mantener `confidence:null` / `BLOCKED_FOR_SELECTION`. Encargo finito cerrado, sin abrir otra fase.
