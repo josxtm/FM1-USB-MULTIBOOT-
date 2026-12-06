@@ -68,6 +68,15 @@ Base RC39-F6-pre2, SHA-256 `9e4a3f30659be195383f37a04895f71d05868e355ac21695662d
 - PASS: CRC ZIP, HTML único, sintaxis JS de envolvente y curso, 27 identificadores originales y enlaces internos; 72 páginas ajenas, 63 archivos y 47 recursos intactos. Chromium offline con maestro exacto inyectado: 30 lecciones renderizadas, bloqueo por respuesta incorrecta y falta de autoevaluación, conservación de finalización en memoria, 27 procedimientos/81 pasos, filtro y contador, cancelación de reinicio, navegación al laboratorio, ancho móvil 390/390; 0 errores JS y 0 HTTP.
 - Límites: ejercicios musicales propios, no emulación ni instrucciones de firmware verificadas físicamente. Recursos de apoyo requieren adaptar los patrones; audio, persistencia real Android/iPad, file:// y hardware no acreditados en esta ejecución. Cierre local de fase 7 (Academia y curso); la fase 8 de ampliación/revalidación del taller por firmware queda separada. No se publica el maestro privado.
 
+## Fase 8 — Taller por firmware · RC39-F8
+
+Base RC39-F7, SHA-256 `570f0f620091593b7ff417dd969192809e4f0abc47960bf16da8c063d6a19e25`. Maestro RC39-F8, 7745686 bytes, SHA-256 `8a13f7db9a5423579523195cd03c3ecd75d300e29c4c8db0db552f2fb7c722a2`; HTML SHA-256 `b78accd9b9932b05f7c0efb072debd81d26d4abc4c19a77331a1ac34789b083f`.
+
+- 20 firmwares y variantes, 59 prácticas, 213 pasos y 59 comprobaciones de aprendizaje. Diez ejercicios nuevos (30 pasos) para CTL-1, NACHTBAR, GHOULBOX, Hybrid Piano y Atlatl, basados en la documentación de fase 4. Diez rutas nuevas desde perfiles; 49 prácticas y 183 identificadores de progreso anteriores preservados.
+- Criterios de autoevaluación para cada ejercicio, enlaces a fichas revisadas en castellano cuando disponibles y contador de pasos. Las prácticas de NACHTBAR y Hybrid Piano solo en emulador si disponible, sin instalación ni guardado. No se recertifica cada control histórico de los 49 ejercicios ni se extrapolan versiones.
+- PASS: CRC, HTML único, sintaxis JS de envolvente y taller, IDs de progreso y correspondencias de perfiles. 72 páginas ajenas, 63 archivos y 47 recursos intactos. Chromium offline con maestro exacto inyectado: 10 rutas de perfiles abiertas, 59 artículos y 213 pasos, filtros, anterior/siguiente, contador de pasos, móvil 390/390; cero errores JS y cero HTTP.
+- NO ACREDITADO: ejecución de ejercicios en emulador de firmware, audio, file://, persistencia real Android/iPad, pruebas físicas. Se cierra la ampliación y validación local del taller, no la comprobación física de los ejercicios. No se publica el ZIP privado ni se inicia fase 9 en esta ejecución.
+
 ## Validación de infraestructura pública
 
 - [PR #79](https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/79), merge eb6b0f990d3bf4069b257a9067503c664e5d8cc2, [CI 46529643076](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46529643076) y [CI 46529642964](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/46529642964) satisfactorios: integración no redundante, huella y ZIP de un HTML.
