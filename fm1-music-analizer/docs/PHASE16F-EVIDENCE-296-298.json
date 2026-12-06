@@ -171,7 +171,7 @@
         "seconds": 35.403723441,
         "tonal_emissions": 0
       },
-      "duration": 6,
+      "duration": 6.0,
       "input_pcm_mono_sha": "9875400153a2c08f1443455abf16af1486e36c2b64f98365a81ea57a4644f826",
       "wav_sha": "979ab962702d4683961689f8a494168b26e238e369eca54c66881c5b5240cf0c"
     },
@@ -336,7 +336,7 @@
             "f1": 0.9663865546218487,
             "fn": 8,
             "fp": 0,
-            "precision": 1,
+            "precision": 1.0,
             "sensitivity": 0.9349593495934959,
             "tp": 115
           }
