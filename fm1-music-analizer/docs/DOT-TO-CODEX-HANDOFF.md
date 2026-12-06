@@ -2,6 +2,10 @@
 
 **Revisión 1.3 · 3 de diciembre de 2026 · Consolidación científica.** Punto de entrada para [EXTERNAL INTELLIGENCE v1.0](external-intelligence-v1.0.md), la [verificación v2.77](builds/v2.77-verificacion.md) y la [PR #119](https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/119). No es una autorización de fusión o una nueva versión. El maestro privado v2.77 permanece congelado. Dot valida acústica, transcripción y timbre; Codex implementa el coordinador. Este documento vive en la rama documental, no en la rama de Codex.
 
+**Vigente desde el 6 de diciembre de 2026 UTC: [directiva MSI Windows/CUDA](PLATAFORMA-MSI-WINDOWS-CUDA.md).** Objetivo único: Windows x86-64, 16 GB de RAM, GTX 1060 de 6 GB (Pascal `sm_61`), CPU/CUDA y operación offline. Raspberry Pi 4, ARM64 y el límite experimental de 2,5 GiB son históricos; no condicionan nuevos ensayos. Esta nota no reabre la [fase 16O](PHASE16O-FINAL-306.md).
+
+**Traspaso vigente:** Codex es responsable de la adaptación del backend a Windows/CUDA; los hitos ARM64 de abajo se archivan como evidencia y no se trasladan como tareas pendientes. La adaptación y la prueba en el MSI físico quedan por acreditar. Dot conserva la validación independiente y no altera la rama de Codex ni la PR #119.
+
 ## 1. Qué puede pasar a implementación
 
 | ID | Estado | Acción |
