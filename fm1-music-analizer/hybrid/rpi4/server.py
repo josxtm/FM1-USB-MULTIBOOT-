@@ -1,5 +1,6 @@
 """Experimental LAN backend: explicit engines, one subprocess, no automatic corrections."""
 import argparse,hmac,ipaddress,json,os,queue,shutil,signal,ssl,struct,subprocess,sys,threading,time,uuid,wave,zipfile
+from contextlib import ExitStack,contextmanager
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from pathlib import Path
 
@@ -9,10 +10,38 @@ sys.path.insert(0,str(HYBRID))
 from pipeline import check_wav,digest
 from backend_files import WINDOWS,create_private_directory,job_root,lock_jobs,require_private,write_metadata
 
+if WINDOWS:
+ import pywintypes,win32api,win32con,win32process
+ from windows_worker import start_worker
+
 ALLOWED_RESULTS={'events.json':'application/json','events.csv':'text/csv','events.mid':'audio/midi','report.json':'application/json'}
 TERMINAL={'completed','failed','cancelled','interrupted'}
 _CPU_LOCK=threading.Lock()
 _CPU_PREVIOUS=None
+DEFAULT_RAM_LIMIT=(6*1024**3 if WINDOWS else 2560*1024**2)
+
+@contextmanager
+def linux_worker(command,limit,log,env):
+ with log.open('xb') as f:
+  os.chmod(log,0o600)
+  proc=subprocess.Popen([command[0],str(HERE/'worker.py'),str(limit),*command],
+                        stdout=f,stderr=subprocess.STDOUT,start_new_session=True,env=env)
+ try:yield proc
+ finally:
+  if proc.poll() is None:stop_worker(proc)
+  proc.wait()
+
+def stop_worker(proc,*,gentle=False):
+ if WINDOWS:
+  proc.terminate()
+ else:
+  try:os.killpg(proc.pid,signal.SIGTERM if gentle else signal.SIGKILL)
+  except ProcessLookupError:pass
+
+def discard_outputs(folder):
+ for path in (*folder.glob('.fm1-*.tmp'),folder/'result.zip',folder/'summary.json',folder/'summary.tmp'):
+  try:path.unlink(missing_ok=True)
+  except OSError:pass # The metadata state independently prevents downloads.
 
 def cpu_utilization():
  global _CPU_PREVIOUS
@@ -27,6 +56,12 @@ def cpu_utilization():
  except (OSError,ValueError,IndexError):return None
 
 def process_rss(pid):
+ if WINDOWS:
+  try:
+   handle=win32api.OpenProcess(win32con.PROCESS_QUERY_INFORMATION|win32con.PROCESS_VM_READ,False,pid)
+   try:return win32process.GetProcessMemoryInfo(handle)['WorkingSetSize']
+   finally:handle.Close()
+  except pywintypes.error:return None
  try:
   for line in Path('/proc',str(pid),'status').read_text().splitlines():
    if line.startswith('VmRSS:'):return int(line.split()[1])*1024
@@ -53,6 +88,13 @@ def cgroup_memory(root=None):
  except (OSError,StopIteration,ValueError):return None
 
 def diagnostics(root):
+ if WINDOWS:
+  try:memory=win32api.GlobalMemoryStatusEx()
+  except pywintypes.error:memory={}
+  return {'ram_total_bytes':memory.get('TotalPhys'),'ram_available_bytes':memory.get('AvailPhys'),
+          'swap_total_bytes':None,'swap_libre_bytes':None,'cache_bytes':None,'temperature_c':None,
+          'load_1m':None,'cpu_utilizacion_porcentaje':None,'disk_free_bytes':shutil.disk_usage(root).free,
+          'cgroup_v2':None,'rss_servidor_bytes':process_rss(os.getpid()),'throttling':None}
  values={}
  try:
   entries={line.split(':',1)[0]:int(line.split()[1])*1024 for line in Path('/proc/meminfo').read_text().splitlines() if line.startswith(('MemTotal:','MemAvailable:','SwapTotal:','SwapFree:','Cached:'))}
@@ -74,9 +116,12 @@ def require_private_address(addr):
  return addr
 
 class Jobs:
- def __init__(self,root,engines,*,max_bytes=100*1024*1024,ram_limit=2560*1024*1024,min_available=512*1024*1024,min_disk=1024*1024*1024,max_temp_c=80,python=sys.executable):
+ def __init__(self,root,engines,*,max_bytes=100*1024*1024,ram_limit=DEFAULT_RAM_LIMIT,min_available=512*1024*1024,min_disk=1024*1024*1024,max_temp_c=80,python=sys.executable):
   self.root=job_root(root)
   if not isinstance(engines,dict) or any(name not in ('basic-pitch','dettato') or not isinstance(cfg,dict) or not isinstance(cfg.get('model'),str) or not isinstance(cfg.get('sha256'),str) or len(cfg['sha256'])!=64 or any(c not in '0123456789abcdef' for c in cfg['sha256']) for name,cfg in engines.items()):raise ValueError('invalid engine configuration')
+  if any(cfg.get('device','cpu') not in (('cpu','cuda') if name=='dettato' else ('cpu',)) for name,cfg in engines.items()):
+   raise ValueError('dispositivo no admitido por el motor')
+  if type(ram_limit) is not int or ram_limit<=0:raise ValueError('el límite de memoria debe ser un entero positivo')
   self.lock_file=lock_jobs(self.root)
   self.engines=engines;self.max_bytes=max_bytes;self.ram_limit=ram_limit;self.min_available=min_available;self.min_disk=min_disk;self.max_temp_c=max_temp_c;self.python=python
   self.lock=threading.RLock();self.items={};self.processes={};self.verified_engines={};self.reserved_bytes=0;self.queue=queue.Queue(maxsize=10)
@@ -89,8 +134,9 @@ class Jobs:
     data=json.loads(meta.read_text(encoding='utf-8'))
     if not isinstance(data,dict) or data.get('id')!=jid:continue
     if data.get('state') not in TERMINAL:
-     data.update(state='interrupted',error='servicio reiniciado durante el trabajo');self._save(jid,data)
-     for tmp in folder.glob('.fm1-*.tmp'):tmp.unlink(missing_ok=True)
+     data.update(state='interrupted',finished=time.time(),stage=None,error='servicio reiniciado durante el trabajo')
+     self._save(jid,data)
+    if data['state']!='completed':discard_outputs(folder)
     self.items[jid]=data
    except (OSError,ValueError,TypeError):continue
   threading.Thread(target=self._worker,daemon=True).start()
@@ -119,7 +165,7 @@ class Jobs:
    if not WINDOWS:os.chmod(folder/'input.wav',0o600)
    require_private(folder/'input.wav')
    check_wav(folder/'input.wav')
-   data={'id':jid,'engine':engine,'state':'queued','created':time.time(),'started':None,'finished':None,'error':None}
+   data={'id':jid,'engine':engine,'device':self.engines[engine].get('device','cpu'),'state':'queued','created':time.time(),'started':None,'finished':None,'error':None}
    with self.lock:
     if self.queue.full():raise ValueError('cola llena')
     self.items[jid]=data;self._save(jid,data);self.queue.put_nowait(jid)
@@ -137,55 +183,69 @@ class Jobs:
    try:self._execute(jid)
    except Exception:
     with self.lock:
-     proc=self.processes.pop(jid,None)
-     if proc is not None and proc.poll() is None:
-      try:os.killpg(proc.pid,signal.SIGKILL)
-      except ProcessLookupError:pass
+     discard_outputs(self.root/jid)
      if jid in self.items:self._set(jid,state='failed',finished=time.time(),stage=None,error='fallo interno del trabajador')
    finally:self.queue.task_done()
  def _execute(self,jid):
-  with self.lock:
-   if self.items.get(jid,{}).get('state')!='queued':return
-   health=diagnostics(self.root)
-   if health['ram_available_bytes'] is None or health['ram_available_bytes']<self.min_available or health['disk_free_bytes']<self.min_disk or (health['temperature_c'] is not None and health['temperature_c']>=self.max_temp_c):
-    self._set(jid,state='failed',finished=time.time(),error='recursos insuficientes o temperatura elevada');return
-   engine=self.items[jid]['engine'];cfg=self.engines[engine];model=Path(cfg['model']);expected=cfg['sha256'];python=cfg.get('python',self.python)
-   if not model.is_file() or len(expected)!=64 or digest(model)!=expected:
-    self._set(jid,state='failed',finished=time.time(),error='modelo o manifiesto ausente o hash incorrecto');return
-   folder=self.root/jid;log=folder/'engine.log';out=folder/'result.zip'
-   cmd=[python,str(HERE/'worker.py'),str(self.ram_limit),python,str(HERE/'run_engine.py'),str(folder/'input.wav'),engine,str(model),expected,str(out)]
-   try:
-    with log.open('wb') as f:
-     os.chmod(log,0o600);proc=subprocess.Popen(cmd,stdout=f,stderr=subprocess.STDOUT,start_new_session=True,env={**os.environ,'HOME':str(folder),'HF_HUB_OFFLINE':'1','PIP_NO_INDEX':'1','OMP_NUM_THREADS':'2','OPENBLAS_NUM_THREADS':'1'})
-    self.processes[jid]=proc;self._set(jid,state='analysing',started=time.time(),stage='inferencia y exportación')
-   except (OSError,ValueError):
-    self._set(jid,state='failed',finished=time.time(),stage=None,error='no se pudo iniciar el motor');return
-  try:
-   resource_failure=None
-   while True:
-    try:rc=proc.wait(timeout=2);break
-    except subprocess.TimeoutExpired:
-     current=diagnostics(self.root)
-     if current['disk_free_bytes']<self.min_disk or (current['temperature_c'] is not None and current['temperature_c']>=self.max_temp_c):
-      resource_failure='espacio insuficiente o temperatura elevada durante análisis'
-      try:os.killpg(proc.pid,signal.SIGKILL)
-      except ProcessLookupError:pass
-      rc=proc.wait();break
-   for tmp in folder.glob('.fm1-*.tmp'):tmp.unlink(missing_ok=True)
+  with ExitStack() as worker:
    with self.lock:
-    self.processes.pop(jid,None)
-    if self.items[jid]['state']=='cancelling':out.unlink(missing_ok=True);(folder/'summary.json').unlink(missing_ok=True);(folder/'summary.tmp').unlink(missing_ok=True);self._set(jid,state='cancelled',finished=time.time(),stage=None);return
-    if resource_failure:self._set(jid,state='failed',finished=time.time(),stage=None,error=resource_failure);return
-    if rc!=0 or not (folder/'summary.json').is_file() or not out.is_file() or out.is_symlink() or not zipfile.is_zipfile(out):out.unlink(missing_ok=True);(folder/'summary.tmp').unlink(missing_ok=True);self._set(jid,state='failed',finished=time.time(),stage=None,error='fallo del motor o exportación; consultar registro local');return
-    with zipfile.ZipFile(out) as z:
-     names=z.namelist()
-     if len(names)!=len(set(names)) or z.testzip() is not None or not set(ALLOWED_RESULTS).issubset(names):raise ValueError('ZIP incompleto')
-    summary=json.loads((folder/'summary.json').read_text())
-    if summary.get('motor')!=engine or summary.get('modelo_sha256')!=expected:raise ValueError('invalid verified summary')
-    self.verified_engines[engine]=expected
+    if self.items.get(jid,{}).get('state')!='queued':return
+    health=diagnostics(self.root)
+    if health['ram_available_bytes'] is None or health['ram_available_bytes']<self.min_available or health['disk_free_bytes']<self.min_disk or (health['temperature_c'] is not None and health['temperature_c']>=self.max_temp_c):
+     self._set(jid,state='failed',finished=time.time(),error='recursos insuficientes o temperatura elevada');return
+    engine=self.items[jid]['engine'];cfg=self.engines[engine];model=Path(cfg['model']);expected=cfg['sha256']
+    device=self.items[jid]['device']
+    if not model.is_file() or digest(model)!=expected:
+     self._set(jid,state='failed',finished=time.time(),error='modelo o manifiesto ausente o hash incorrecto');return
+    folder=self.root/jid;log=folder/'engine.log';out=folder/'result.zip'
+    python=shutil.which(cfg.get('python',self.python))
+    if python is None:
+     self._set(jid,state='failed',finished=time.time(),error='intérprete no disponible');return
+    require_private(folder,directory=True)
+    wav=require_private(folder/'input.wav')
+    command=[python,str(HERE/'run_engine.py'),str(wav),engine,str(model),expected,str(out),'--device',device]
+    env={**os.environ,'HOME':str(folder),'HF_HUB_OFFLINE':'1','PIP_NO_INDEX':'1','OMP_NUM_THREADS':'2','OPENBLAS_NUM_THREADS':'1'}
+    if WINDOWS:
+     command.extend(('--log',str(log)))
+     proc=worker.enter_context(start_worker(command,memory_bytes=self.ram_limit,env=env))
+    else:
+     proc=worker.enter_context(linux_worker(command,self.ram_limit,log,env))
+    self._set(jid,state='analysing',started=time.time(),stage='inferencia y exportación')
+    self.processes[jid]=proc
+   try:
+    resource_failure=None
+    while True:
+     try:rc=proc.wait(timeout=2);break
+     except (subprocess.TimeoutExpired,TimeoutError):
+      current=diagnostics(self.root)
+      if current['disk_free_bytes']<self.min_disk or (current['temperature_c'] is not None and current['temperature_c']>=self.max_temp_c):
+       resource_failure='espacio insuficiente o temperatura elevada durante análisis'
+       stop_worker(proc)
+       rc=proc.wait();break
+   finally:
+    with self.lock:
+     self.processes.pop(jid,None)
+     worker.close()
+   with self.lock:
+    if self.items[jid]['state']=='cancelling':
+     discard_outputs(folder)
+     self._set(jid,state='cancelled',finished=time.time(),stage=None);return
+    if resource_failure or rc!=0:
+     discard_outputs(folder)
+     error=resource_failure or 'fallo del motor o exportación; consultar registro local'
+     self._set(jid,state='failed',finished=time.time(),stage=None,error=error);return
+    try:
+     with zipfile.ZipFile(require_private(out)) as archive:
+      names=archive.namelist()
+      if len(names)!=len(set(names)) or archive.testzip() is not None or not set(ALLOWED_RESULTS).issubset(names):raise ValueError('ZIP incompleto')
+     summary=json.loads(require_private(folder/'summary.json').read_text(encoding='utf-8'))
+     if summary.get('motor')!=engine or summary.get('modelo_sha256')!=expected or summary.get('dispositivo')!=device:
+      raise ValueError('resumen incompatible con el trabajo')
+    except (OSError,ValueError,TypeError,AttributeError,zipfile.BadZipFile):
+     discard_outputs(folder)
+     self._set(jid,state='failed',finished=time.time(),stage=None,error='fallo de ejecución o validación');return
     self._set(jid,state='completed',finished=time.time(),stage=None,resumen=summary)
-  except Exception:
-   with self.lock:self.processes.pop(jid,None);out.unlink(missing_ok=True);(folder/'summary.json').unlink(missing_ok=True);(folder/'summary.tmp').unlink(missing_ok=True);self._set(jid,state='failed',finished=time.time(),stage=None,error='fallo de ejecución o validación')
+    self.verified_engines[engine]=expected
  def engine_status(self,name):
   cfg=self.engines.get(name)
   if cfg is None:return {'estado':'NO INSTALADO'}
@@ -209,14 +269,15 @@ class Jobs:
    row=self.items[jid]
    if row['state']=='queued':self._set(jid,state='cancelled',finished=time.time());return
    if row['state']!='analysing':raise ValueError('trabajo no cancelable')
-   proc=self.processes[jid];self._set(jid,state='cancelling')
-   try:os.killpg(proc.pid,signal.SIGTERM)
-   except ProcessLookupError:pass
-   def kill():
-    try:
-     if proc.poll() is None:os.killpg(proc.pid,signal.SIGKILL)
-    except ProcessLookupError:pass
-   timer=threading.Timer(3,kill);timer.daemon=True;timer.start()
+   proc=self.processes.get(jid)
+   if proc is None:raise ValueError('trabajo finalizando')
+   self._set(jid,state='cancelling')
+   stop_worker(proc,gentle=True)
+   if not WINDOWS:
+    def kill():
+     with self.lock:
+      if self.processes.get(jid) is proc and proc.poll() is None:stop_worker(proc)
+    timer=threading.Timer(3,kill);timer.daemon=True;timer.start()
  def delete(self,jid):
   with self.lock:
    if self.items[jid]['state'] not in TERMINAL:raise ValueError('cancele antes de eliminar')
@@ -297,29 +358,48 @@ def make_handler(jobs,token):
 class LimitedHTTPServer(ThreadingHTTPServer):
  daemon_threads=True
  request_queue_size=16
- def __init__(self,address,handler,*,max_clients=16):
-  self._slots=threading.BoundedSemaphore(max_clients);super().__init__(address,handler)
+ def __init__(self,address,handler,*,max_clients=16,tls=None):
+  self._slots=threading.BoundedSemaphore(max_clients);self._tls=tls;super().__init__(address,handler)
  def process_request(self,request,client_address):
   if not self._slots.acquire(blocking=False):self.shutdown_request(request);return
   try:super().process_request(request,client_address)
   except Exception:self._slots.release();raise
  def process_request_thread(self,request,client_address):
-  try:super().process_request_thread(request,client_address)
+  try:
+   if self._tls is None:
+    super().process_request_thread(request,client_address)
+   else:
+    request.settimeout(10)
+    try:connection=self._tls.wrap_socket(request,server_side=True)
+    except OSError:self.shutdown_request(request);return
+    with connection:super().process_request_thread(connection,client_address)
   finally:self._slots.release()
 
-def main():
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('--config',required=True);a=p.parse_args();cfg=json.loads(Path(a.config).read_text());token_path=Path(cfg['token_file'])
- if token_path.stat().st_mode & 0o077:raise ValueError('token file must be private (0600)')
- token=token_path.read_text().strip()
- if len(token)<32:raise ValueError('token too short')
- if os.geteuid()==0:raise ValueError('do not run as root')
+def create_server(cfg):
+ if not WINDOWS and os.geteuid()==0:raise ValueError('do not run as root')
  bind=require_private_address(cfg.get('bind','127.0.0.1'))
- if not ipaddress.ip_address(bind).is_loopback and (not cfg.get('tls_cert') or not cfg.get('tls_key')):raise ValueError('TLS certificate and key required for LAN access')
- jobs=Jobs(cfg['data_dir'],cfg['engines'],max_bytes=cfg.get('max_upload_bytes',100*1024*1024),ram_limit=cfg.get('analysis_address_space_bytes',2560*1024*1024),min_available=cfg.get('min_available_bytes',512*1024*1024),min_disk=cfg.get('min_disk_bytes',1024*1024*1024),max_temp_c=cfg.get('max_temp_c',80))
- server=LimitedHTTPServer((bind,cfg.get('port',8765)),make_handler(jobs,token))
- if not ipaddress.ip_address(bind).is_loopback:
-  if not cfg.get('tls_cert') or not cfg.get('tls_key'):raise ValueError('TLS certificate and key required for LAN access')
-  if Path(cfg['tls_key']).stat().st_mode & 0o077:raise ValueError('TLS private key must be private (0600)')
-  context=ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER);context.minimum_version=ssl.TLSVersion.TLSv1_2;context.load_cert_chain(cfg['tls_cert'],cfg['tls_key']);server.socket=context.wrap_socket(server.socket,server_side=True)
- server.serve_forever()
+ cert,key=cfg.get('tls_cert'),cfg.get('tls_key')
+ if (WINDOWS or not ipaddress.ip_address(bind).is_loopback or cert or key) and not (cert and key):
+  raise ValueError('se requieren certificado TLS y clave privada')
+ token=require_private(cfg['token_file'],container=True).read_text(encoding='ascii').strip()
+ if len(token)<32 or not token.isprintable() or any(char.isspace() for char in token):raise ValueError('token inválido')
+ context=None
+ if cert:
+  private_key=require_private(key,container=True)
+  context=ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+  context.minimum_version=ssl.TLSVersion.TLSv1_2
+  context.load_cert_chain(cert,private_key)
+ ram_key='windows_job_memory_bytes' if WINDOWS else 'analysis_address_space_bytes'
+ jobs=Jobs(cfg['data_dir'],cfg['engines'],max_bytes=cfg.get('max_upload_bytes',100*1024*1024),ram_limit=cfg.get(ram_key,DEFAULT_RAM_LIMIT),min_available=cfg.get('min_available_bytes',512*1024*1024),min_disk=cfg.get('min_disk_bytes',1024*1024*1024),max_temp_c=cfg.get('max_temp_c',80))
+ try:return LimitedHTTPServer((bind,cfg.get('port',8765)),make_handler(jobs,token),tls=context)
+ except Exception:jobs.lock_file.close();raise
+
+def main():
+ p=argparse.ArgumentParser(description=__doc__)
+ p.add_argument('--config',required=True)
+ args=p.parse_args()
+ cfg=json.loads(Path(args.config).read_text(encoding='utf-8-sig'))
+ with create_server(cfg) as server:
+  print(f'FM1 listo en {server.server_address[0]}:{server.server_port}',flush=True)
+  server.serve_forever()
 if __name__=='__main__':main()

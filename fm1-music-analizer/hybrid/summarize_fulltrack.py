@@ -28,7 +28,7 @@ def write_atomic(output,result):
  output=Path(output);output.parent.mkdir(parents=True,exist_ok=True)
  tmp=None
  try:
-  with tempfile.NamedTemporaryFile(dir=output.parent,prefix='.fm1-full-',delete=False) as f:
+  with tempfile.NamedTemporaryFile(dir=output.parent,prefix='.fm1-full-',suffix='.tmp',delete=False) as f:
    tmp=Path(f.name)
    f.write((json.dumps(result,ensure_ascii=False,indent=2,allow_nan=False)+'\n').encode())
    f.flush()

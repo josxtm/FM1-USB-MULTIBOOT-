@@ -29,7 +29,7 @@ class WindowsWorker:
 
 
 @contextmanager
-def start_worker(command, *, memory_bytes):
+def start_worker(command, *, memory_bytes, env=None):
     """Arranca suspendido y asigna el proceso al Job antes de ejecutar código."""
     if memory_bytes <= 0:
         raise ValueError("El límite de memoria debe ser positivo")
@@ -46,7 +46,7 @@ def start_worker(command, *, memory_bytes):
         process, thread, pid, _ = win32process.CreateProcess(
             command[0], subprocess.list2cmdline(command), None, None, False,
             win32con.CREATE_SUSPENDED | win32con.CREATE_NO_WINDOW,
-            None, None, win32process.STARTUPINFO(),
+            env, None, win32process.STARTUPINFO(),
         )
         handles.callback(process.Close)
         try:
