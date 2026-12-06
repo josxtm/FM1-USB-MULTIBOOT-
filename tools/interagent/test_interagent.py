@@ -34,6 +34,17 @@ class TransportTests(unittest.TestCase):
         self.assertEqual(validate(dict(REQ,message_id='req2',correlation_id='req2'),{'req1':REQ},ALLOW)[0], 'ACCEPT')
     def test_invalid_timestamp(self):
         self.assertEqual(validate(dict(REQ,timestamp_utc='not-a-date'),{},ALLOW)[1],'invalid_timestamp')
+    def test_duplicate_without_authorization_rejected(self):
+        self.assertEqual(validate(REQ, {'req1':deepcopy(REQ)}, None)[1], 'authorization_unverified')
+    def test_evidence_host_spoof_rejected(self):
+        m = dict(REQ, evidence_url='https://github.com.evil.example/issue')
+        self.assertEqual(validate(m, {}, ALLOW)[1], 'invalid_evidence_url')
+    def test_evidence_userinfo_spoof_rejected(self):
+        m = dict(REQ, evidence_url='https://github.com@evil.example/issue')
+        self.assertEqual(validate(m, {}, ALLOW)[1], 'invalid_evidence_url')
+    def test_error_requires_code(self):
+        m = dict(REQ, message_id='err1', type='ERROR')
+        self.assertEqual(validate(m, {'req1':REQ}, ALLOW)[1], 'missing_error_code')
     def test_missing_fields(self):
         self.assertEqual(validate({}, {}, ALLOW)[1], 'missing_required_fields')
 
