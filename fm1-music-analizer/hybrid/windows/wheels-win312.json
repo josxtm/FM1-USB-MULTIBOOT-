@@ -1,0 +1,356 @@
+{
+  "common": [
+    {
+      "filename": "jinja2-3.1.6-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/62/a1/3d680cbfd5f4b8f15abc1d571870c5fc3e594bb582bc3b64ea099db13e56/jinja2-3.1.6-py3-none-any.whl",
+      "sha256": "85ece4451f492d0c13c5dd7c13a64681a86afae63a5f347908daf103ce6d2f67",
+      "license": "License :: OSI Approved :: BSD License",
+      "version": "3.1.6",
+      "project": "Jinja2"
+    },
+    {
+      "filename": "markupsafe-3.0.3-cp312-cp312-win_amd64.whl",
+      "url": "https://files.pythonhosted.org/packages/aa/5b/bec5aa9bbbb2c946ca2733ef9c4ca91c91b6a24580193e891b5f7dbe8e1e/markupsafe-3.0.3-cp312-cp312-win_amd64.whl",
+      "sha256": "26a5784ded40c9e318cfc2bdb30fe164bdb8665ded9cd64d500a34fb42067b1c",
+      "license": "BSD-3-Clause",
+      "version": "3.0.3",
+      "project": "MarkupSafe"
+    },
+    {
+      "filename": "pyyaml-6.0.4-cp312-cp312-win_amd64.whl",
+      "url": "https://files.pythonhosted.org/packages/a3/95/307a6ceafbad9a08300743d19329c31726224e583e05c4fe5358522ba283/pyyaml-6.0.4-cp312-cp312-win_amd64.whl",
+      "sha256": "131d11bd9b60d705a6388366d77ed67850995a4d2be85fe149785a257c17e531",
+      "license": "License :: OSI Approved :: MIT License",
+      "version": "6.0.4",
+      "project": "PyYAML"
+    },
+    {
+      "filename": "anyio-4.16.0-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/a9/16/7757fb84c819accc7d7e9af5291b261e4abb8627ee040f99e7d35ef2457a/anyio-4.16.0-py3-none-any.whl",
+      "sha256": "c66ae634e0b8228396b801741beb3294326d4b6102f7bba4041c0dfb58c29026",
+      "license": "MIT",
+      "version": "4.16.0",
+      "project": "anyio"
+    },
+    {
+      "filename": "attrs-26.1.0-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/64/b4/17d4b0b2a2dc85a6df63d1157e028ed19f90d4cd97c36717afef2bc2f395/attrs-26.1.0-py3-none-any.whl",
+      "sha256": "c647aa4a12dfbad9333ca4e71fe62ddc36f4e63b2d260a37a8b83d2f043ac309",
+      "license": "MIT",
+      "version": "26.1.0",
+      "project": "attrs"
+    },
+    {
+      "filename": "cffi-2.1.1-cp312-cp312-win_amd64.whl",
+      "url": "https://files.pythonhosted.org/packages/d9/79/615cc094e2fb508cade7de88d3b4f6c4ec2bab695c97bce9153dc65aadf5/cffi-2.1.1-cp312-cp312-win_amd64.whl",
+      "sha256": "f53e442b08449d42821fa4a4fba000095af9f62742a500f978a9f557ec44339a",
+      "license": "MIT-0",
+      "version": "2.1.1",
+      "project": "cffi"
+    },
+    {
+      "filename": "click-8.5.1-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/31/7d/164b7ffc8624fe9efb4221bf9af485d5c1e41b9ae118045d2b6dc5457d8b/click-8.5.1-py3-none-any.whl",
+      "sha256": "8bb5376d2006950386f8c6427613334a2acadc5f559cb80e638d00b4df957e37",
+      "license": "BSD-3-Clause",
+      "version": "8.5.1",
+      "project": "click"
+    },
+    {
+      "filename": "cryptography-48.0.1-cp311-abi3-win_amd64.whl",
+      "url": "https://files.pythonhosted.org/packages/c5/69/0572c77dbace6fef72f33755bd52ea399c71367250d366237f8691826b9e/cryptography-48.0.1-cp311-abi3-win_amd64.whl",
+      "sha256": "39489bfca54c7a1f6b297efcd8bc608ab92d16c4ca631b0cad4da46724588b24",
+      "license": "Apache-2.0 OR BSD-3-Clause",
+      "version": "48.0.1",
+      "project": "cryptography"
+    },
+    {
+      "filename": "decorator-5.3.2-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/c0/bb/03ad4489fe19a410fe0065bbfb5424d28455eac9115e9cee7a56b6b1ec37/decorator-5.3.2-py3-none-any.whl",
+      "sha256": "d3fb2a434ac31e231d14175ecbda823d83f26b7e45270cd7cd4d0350264b79e2",
+      "license": "BSD-2-Clause",
+      "version": "5.3.2",
+      "project": "decorator"
+    },
+    {
+      "filename": "dettato-2.0.1-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/61/1c/6d9b409d8ae772a7c9d93a58a56dd9451c768ec6964b71c26acff3be016f/dettato-2.0.1-py3-none-any.whl",
+      "sha256": "389b458f14de715bd8c3850764c80f84338062c20934529bb4e7ae89453cf6ef",
+      "license": "Apache-2.0",
+      "version": "2.0.1",
+      "project": "dettato"
+    },
+    {
+      "filename": "filelock-4.2.4-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/e0/1b/5e74289a1878e666bb4b65fe5805a04cafcac2aa5f519ef1ead67ef91c56/filelock-4.2.4-py3-none-any.whl",
+      "sha256": "301241438c57936ef93f4243a94f2559022268bfcf9b375a9a72eb0f8db8358e",
+      "license": "MIT",
+      "version": "4.2.4",
+      "project": "filelock"
+    },
+    {
+      "filename": "fsspec-2026.9.0-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/6c/c0/a98505f18594f1bce828bb159cec0fcf9860562f1a2c85913409fc8f3d9e/fsspec-2026.9.0-py3-none-any.whl",
+      "sha256": "8dd6e646e99ea382bd85f97a45e6b526a442d79423a7dc673f1e2756d05fcb5f",
+      "license": "BSD-3-Clause",
+      "version": "2026.9.0",
+      "project": "fsspec"
+    },
+    {
+      "filename": "h11-0.16.0-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/04/4b/29cac41a4d98d144bf5f6d33995617b185d14b22401f75ca86f384e87ff1/h11-0.16.0-py3-none-any.whl",
+      "sha256": "63cf8bbe7522de3bf65932fda1d9c2772064ffb3dae62d55932da54b31cb6c86",
+      "license": "License :: OSI Approved :: MIT License",
+      "version": "0.16.0",
+      "project": "h11"
+    },
+    {
+      "filename": "hf_xet-1.8.0-cp38-abi3-win_amd64.whl",
+      "url": "https://files.pythonhosted.org/packages/97/4d/2c76a992b370ff77d0b5219275779f8c9a7dabb8ee649deb265dfed84d0f/hf_xet-1.8.0-cp38-abi3-win_amd64.whl",
+      "sha256": "92188598dedc1e1f5609bd718d4db8687a6c89915553912571e2f587892eecec",
+      "license": "Apache-2.0",
+      "version": "1.8.0",
+      "project": "hf-xet"
+    },
+    {
+      "filename": "httpcore2-2.17.1-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/41/b8/9d380c914fa04858b241e4a83e3b45f6f0518a839d221e4f4472498aedb9/httpcore2-2.17.1-py3-none-any.whl",
+      "sha256": "b2c2d4eea12e99def2ff6df2b3c79db51a443af605ba05aff597dea495a0a5f8",
+      "license": "BSD-3-Clause",
+      "version": "2.17.1",
+      "project": "httpcore2"
+    },
+    {
+      "filename": "httpx2-2.17.1-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/06/8f/c27911a14599cf1193f7a23bae6cf8c0cbed6526dc2919a44c5fbf355237/httpx2-2.17.1-py3-none-any.whl",
+      "sha256": "8bfe9522275b4ba60161493b4cd22d2c397ad31e52e99a594c46c91a519beae6",
+      "license": "BSD-3-Clause",
+      "version": "2.17.1",
+      "project": "httpx2"
+    },
+    {
+      "filename": "huggingface_hub-2.5.0-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/2f/fa/918231dbefebfee731685a29f7677c7105bf59901532c416aa333a91959f/huggingface_hub-2.5.0-py3-none-any.whl",
+      "sha256": "f8565260f2031f5a62301d01d8d80bf6f889390f3c3f1b1cfe6d7e10b5a02db8",
+      "license": "License :: OSI Approved :: Apache Software License",
+      "version": "2.5.0",
+      "project": "huggingface_hub"
+    },
+    {
+      "filename": "idna-3.20-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/58/a2/bb081bab032533a855d44de1d56f8e8426114ff1ba5d1f07a438a0a654f8/idna-3.20-py3-none-any.whl",
+      "sha256": "ab7ae7122974553370f0bdb919e1a960b2cd1bc1ef0276416d896db81c14582c",
+      "license": "BSD-3-Clause",
+      "version": "3.20",
+      "project": "idna"
+    },
+    {
+      "filename": "importlib_resources-7.1.0-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/8a/db/55a262f3606bebcae07cc14095338471ad7c0bbcaa37707e6f0ee49725b7/importlib_resources-7.1.0-py3-none-any.whl",
+      "sha256": "1bd7b48b4088eddb2cd16382150bb515af0bd2c70128194392725f82ad2c96a1",
+      "license": "Apache-2.0",
+      "version": "7.1.0",
+      "project": "importlib_resources"
+    },
+    {
+      "filename": "jsonschema-4.23.0-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/69/4a/4f9dbeb84e8850557c02365a0eee0649abe5eb1d84af92a25731c6c0f922/jsonschema-4.23.0-py3-none-any.whl",
+      "sha256": "fbadb6f8b144a8f8cf9f0b89ba94501d143e50411a1278633f56a7acf7fd5566",
+      "license": "License :: OSI Approved :: MIT License",
+      "version": "4.23.0",
+      "project": "jsonschema"
+    },
+    {
+      "filename": "jsonschema_specifications-2025.9.1-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/41/45/1a4ed80516f02155c51f51e8cedb3c1902296743db0bbc66608a0db2814f/jsonschema_specifications-2025.9.1-py3-none-any.whl",
+      "sha256": "98802fee3a11ee76ecaca44429fda8a41bff98b00a0f2838151b113f210cc6fe",
+      "license": "MIT",
+      "version": "2025.9.1",
+      "project": "jsonschema-specifications"
+    },
+    {
+      "filename": "mido-1.3.3-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/fd/28/45deb15c11859d2f10702b32e71de9328a9fa494f989626916db39a9617f/mido-1.3.3-py3-none-any.whl",
+      "sha256": "01033c9b10b049e4436fca2762194ca839b09a4334091dd3c34e7f4ae674fd8a",
+      "license": "License :: OSI Approved :: MIT License",
+      "version": "1.3.3",
+      "project": "mido"
+    },
+    {
+      "filename": "mir_eval-0.8.2-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/1b/5a/69ce896a32ebc8c75deae00b1fba9837567405fa6ef37b377f2e85b856ae/mir_eval-0.8.2-py3-none-any.whl",
+      "sha256": "114cda33d8e17408c170598e0b36ed0d71ff4a2fee8eaf9e165b58ecf1c87170",
+      "license": "License :: OSI Approved :: MIT License",
+      "version": "0.8.2",
+      "project": "mir_eval"
+    },
+    {
+      "filename": "mpmath-1.3.0-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/43/e3/7d92a15f894aa0c9c4b49b8ee9ac9850d6e63b03c9c32c0367a13ae62209/mpmath-1.3.0-py3-none-any.whl",
+      "sha256": "a0b2b9fe80bbcd81a6647ff13108738cfb482d481d826cc0e02f5b35e5c88d2c",
+      "license": "License :: OSI Approved :: BSD License",
+      "version": "1.3.0",
+      "project": "mpmath"
+    },
+    {
+      "filename": "networkx-3.7-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/7e/cd/fe58041e9011f307c490e3e17dd48cc516448f7c698a3f2d9d9d65d7e6a8/networkx-3.7-py3-none-any.whl",
+      "sha256": "e3fd2c13a7814cee3746340d8d7f8598a67f16a58bf47fb7f8793fab6efca1b0",
+      "license": "BSD-3-Clause",
+      "version": "3.7",
+      "project": "networkx"
+    },
+    {
+      "filename": "numpy-1.26.4-cp312-cp312-win_amd64.whl",
+      "url": "https://files.pythonhosted.org/packages/16/2e/86f24451c2d530c88daf997cb8d6ac622c1d40d19f5a031ed68a4b73a374/numpy-1.26.4-cp312-cp312-win_amd64.whl",
+      "sha256": "08beddf13648eb95f8d867350f6a018a4be2e5ad54c8d8caed89ebca558b2818",
+      "license": "License :: OSI Approved :: BSD License",
+      "version": "1.26.4",
+      "project": "numpy"
+    },
+    {
+      "filename": "packaging-26.4-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/ba/7b/5504f91c9c2733f693d7759e50ede5d27119d4da7e5836c46d3b5ff81d56/packaging-26.4-py3-none-any.whl",
+      "sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",
+      "license": "Apache-2.0 OR BSD-2-Clause",
+      "version": "26.4",
+      "project": "packaging"
+    },
+    {
+      "filename": "pretty_midi-0.2.11.post0-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/db/4f/fae82739ec54708915e90772938ac2745f2084550223f94cbee175a24910/pretty_midi-0.2.11.post0-py3-none-any.whl",
+      "sha256": "a3e2321736245a9c92259716d85a4762f16b7bde2f591fb0dba95bdb6e793d8a",
+      "license": "License :: OSI Approved :: MIT License",
+      "version": "0.2.11.post0",
+      "project": "pretty_midi"
+    },
+    {
+      "filename": "pycparser-3.12-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/b6/ae/315bbeee126a769cbde43cf4908acb4b40408d8bf8bbf334dd7368d8dadf/pycparser-3.12-py3-none-any.whl",
+      "sha256": "a076f3f489b39b43ed13563a1dafe42447445bec2e294154ec5c57fcdda4c85e",
+      "license": "BSD-3-Clause",
+      "version": "3.12",
+      "project": "pycparser"
+    },
+    {
+      "filename": "pywin32-311-cp312-cp312-win_amd64.whl",
+      "url": "https://files.pythonhosted.org/packages/d1/a8/a0e8d07d4d051ec7502cd58b291ec98dcc0c3fff027caad0470b72cfcc2f/pywin32-311-cp312-cp312-win_amd64.whl",
+      "sha256": "b8c095edad5c211ff31c05223658e71bf7116daa0ecf3ad85f3201ea3190d067",
+      "license": "License :: OSI Approved :: Python Software Foundation License",
+      "version": "311",
+      "project": "pywin32"
+    },
+    {
+      "filename": "referencing-0.37.0-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/2c/58/ca301544e1fa93ed4f80d724bf5b194f6e4b945841c5bfd555878eea9fcb/referencing-0.37.0-py3-none-any.whl",
+      "sha256": "381329a9f99628c9069361716891d34ad94af76e461dcb0335825aecc7692231",
+      "license": "MIT",
+      "version": "0.37.0",
+      "project": "referencing"
+    },
+    {
+      "filename": "rpds_py-2026.9.1-cp312-cp312-win_amd64.whl",
+      "url": "https://files.pythonhosted.org/packages/1c/84/1700cc748d0eaa747486e4e82882d2575224e6e9a3148df583058850c629/rpds_py-2026.9.1-cp312-cp312-win_amd64.whl",
+      "sha256": "5ce8943f79c2210f7abcc28e86367b03b28d95027fd01c46d2472373ae70c86f",
+      "license": "MIT",
+      "version": "2026.9.1",
+      "project": "rpds-py"
+    },
+    {
+      "filename": "safetensors-0.8.0-cp310-abi3-win_amd64.whl",
+      "url": "https://files.pythonhosted.org/packages/1b/6d/3fba214c1e5e0f69991677ec3bc17023f0421776975e1de0c682dca475e2/safetensors-0.8.0-cp310-abi3-win_amd64.whl",
+      "sha256": "096ec1a98435df7beb08853bb5aa9081a84f23d0adc67ed1a0a10550f608373f",
+      "license": "License :: OSI Approved :: Apache Software License",
+      "version": "0.8.0",
+      "project": "safetensors"
+    },
+    {
+      "filename": "scipy-1.17.1-cp312-cp312-win_amd64.whl",
+      "url": "https://files.pythonhosted.org/packages/a2/84/dc08d77fbf3d87d3ee27f6a0c6dcce1de5829a64f2eae85a0ecc1f0daa73/scipy-1.17.1-cp312-cp312-win_amd64.whl",
+      "sha256": "41b71f4a3a4cab9d366cd9065b288efc4d4f3c0b37a91a8e0947fb5bd7f31d87",
+      "license": "License :: OSI Approved :: BSD License",
+      "version": "1.17.1",
+      "project": "scipy"
+    },
+    {
+      "filename": "setuptools-78.1.0-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/54/21/f43f0a1fa8b06b32812e0975981f4677d28e0f3271601dc88ac5a5b83220/setuptools-78.1.0-py3-none-any.whl",
+      "sha256": "3e386e96793c8702ae83d17b853fb93d3e09ef82ec62722e61da5cd22376dcd8",
+      "license": "License :: OSI Approved :: MIT License",
+      "version": "78.1.0",
+      "project": "setuptools"
+    },
+    {
+      "filename": "six-1.17.0-py2.py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/b7/ce/149a00dd41f10bc29e5921b496af8b574d8413afcd5e30dfa0ed46c2cc5e/six-1.17.0-py2.py3-none-any.whl",
+      "sha256": "4721f391ed90541fddacab5acf947aa0d3dc7d27b2e1e8eda2be8970586c3274",
+      "license": "License :: OSI Approved :: MIT License",
+      "version": "1.17.0",
+      "project": "six"
+    },
+    {
+      "filename": "soundfile-0.14.0-py2.py3-none-win_amd64.whl",
+      "url": "https://files.pythonhosted.org/packages/ed/97/b39c18ac1df45e755ca22b8b00e872929da5d107998a207a5e4ac831bfda/soundfile-0.14.0-py2.py3-none-win_amd64.whl",
+      "sha256": "299491d3499460fb1b74bb4bd78b57ffc2d243a5fafa7b6ec1b264875c78453e",
+      "license": "License :: OSI Approved :: BSD License",
+      "version": "0.14.0",
+      "project": "soundfile"
+    },
+    {
+      "filename": "soxr-1.2.0-cp312-abi3-win_amd64.whl",
+      "url": "https://files.pythonhosted.org/packages/6a/3c/e8860e8079f89ca2b73a89b769bc5b495163ce1a0e3e607a184f1b4c55eb/soxr-1.2.0-cp312-abi3-win_amd64.whl",
+      "sha256": "a1e43e0fef9b87e58eddf4b760b0b3d5c23a58e29bf2a16b72f6b0b8880ec02c",
+      "license": "LGPL-2.1-or-later",
+      "version": "1.2.0",
+      "project": "soxr"
+    },
+    {
+      "filename": "sympy-1.13.1-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/b2/fe/81695a1aa331a842b582453b605175f419fe8540355886031328089d840a/sympy-1.13.1-py3-none-any.whl",
+      "sha256": "db36cdc64bf61b9b24578b6f7bab1ecdd2452cf008f34faa33776680c26d66f8",
+      "license": "License :: OSI Approved :: BSD License",
+      "version": "1.13.1",
+      "project": "sympy"
+    },
+    {
+      "filename": "tqdm-4.70.1-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/a7/03/921a3d3c75785aca9ebfbfcabfbc3a1be12e2ab5265deb026d55a5a3f83e/tqdm-4.70.1-py3-none-any.whl",
+      "sha256": "c293e525e6fef9c20e8728fd4612df02a0aa31bb5fe91ecd93e123b1b7bffa73",
+      "license": "MPL-2.0 AND MIT",
+      "version": "4.70.1",
+      "project": "tqdm"
+    },
+    {
+      "filename": "truststore-0.10.5-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/51/e9/3a7820be2bb0fe53b6bc9c3be26d3d1158004e4c3ab953aa6840b955b1e9/truststore-0.10.5-py3-none-any.whl",
+      "sha256": "9aaaedaefaf06d8b206278cf8b5012bc897f485a874503501e12d776df78951c",
+      "license": "MIT",
+      "version": "0.10.5",
+      "project": "truststore"
+    },
+    {
+      "filename": "typing_extensions-4.16.0-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/49/d3/b8441a820a491ddfc024b0b0cf0393375b75ea13866d9c66727e54c2fc80/typing_extensions-4.16.0-py3-none-any.whl",
+      "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+      "license": "PSF-2.0",
+      "version": "4.16.0",
+      "project": "typing_extensions"
+    }
+  ],
+  "cpu": {
+    "project": "torch",
+    "version": "2.6.0+cpu",
+    "filename": "torch-2.6.0+cpu-cp312-cp312-win_amd64.whl",
+    "url": "https://download-r2.pytorch.org/whl/cpu/torch-2.6.0%2Bcpu-cp312-cp312-win_amd64.whl",
+    "sha256": "4027d982eb2781c93825ab9527f17fbbb12dbabf422298e4b954be60016f87d8",
+    "license": "BSD-3-Clause; CUDA incorpora avisos y términos NVIDIA"
+  },
+  "cu126": {
+    "project": "torch",
+    "version": "2.6.0+cu126",
+    "filename": "torch-2.6.0+cu126-cp312-cp312-win_amd64.whl",
+    "url": "https://download-r2.pytorch.org/whl/cu126/torch-2.6.0%2Bcu126-cp312-cp312-win_amd64.whl",
+    "sha256": "b10c39c83e5d1afd639b5c9f5683b351e97e41390a93f59c59187004a9949924",
+    "license": "BSD-3-Clause; CUDA incorpora avisos y términos NVIDIA"
+  }
+}

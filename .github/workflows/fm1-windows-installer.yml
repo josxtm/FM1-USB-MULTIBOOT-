@@ -1,0 +1,54 @@
+name: FM1 Windows experimental installer
+on:
+  workflow_dispatch:
+  push:
+    branches: [feat/fm1-music-analizer-codexjav]
+    paths: ['fm1-music-analizer/hybrid/windows/**', '.github/workflows/fm1-windows-installer.yml']
+permissions:
+  contents: read
+jobs:
+  package-windows-cpu:
+    runs-on: windows-2022
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.10'
+          architecture: x64
+      - name: Crear ZIP y preparar ruedas y pesos verificados
+        shell: pwsh
+        run: |
+          $art = New-Item -ItemType Directory "$env:RUNNER_TEMP\fm1-artifacts"
+          python fm1-music-analizer/hybrid/windows/paquete.py build "$art\FM1-Windows-Experimental.zip"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Expand-Archive "$art\FM1-Windows-Experimental.zip" "$env:RUNNER_TEMP\FM1 bundle"
+          python -B "$env:RUNNER_TEMP\FM1 bundle\windows\paquete.py" check "$env:RUNNER_TEMP\FM1 bundle"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python fm1-music-analizer/hybrid/windows/instalar.py prepare --profile cpu --payload "$env:RUNNER_TEMP\fm1-payload"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Instalar sin índice y validar los BAT del ZIP
+        shell: pwsh
+        run: |
+          python fm1-music-analizer/hybrid/windows/ci_install.py "$env:RUNNER_TEMP\FM1 bundle" "$env:RUNNER_TEMP\fm1-payload" "$env:RUNNER_TEMP\FM1 clean"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FM1-Windows-Experimental
+          path: ${{ runner.temp }}/fm1-artifacts/*
+          if-no-files-found: error
+  linux-regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install mir_eval==0.8.2 jsonschema==4.23.0 pretty_midi==0.2.11.post0 soundfile==0.13.1
+      - run: python -m unittest discover -s fm1-music-analizer/hybrid/tests -v
+        env:
+          FM1_REQUIRE_QA_DEPS: '1'
