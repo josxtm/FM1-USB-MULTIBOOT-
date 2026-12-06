@@ -1,0 +1,164 @@
+{
+  "branch_base": "4d2a9346d1b32d19354c0c4db106e4f74cfe86d7",
+  "confidence": null,
+  "cut_label": "308-DOTJAV",
+  "environment": "Linux x86_64 CPU; MSI Windows/CUDA not tested",
+  "gate": "FAIL_MUSICAL_GATE",
+  "loopcraft": {
+    "binary_sha256": "7137ddf5282866b47e512e4659acabe6032092734b2a605ca8002a7471f76d38",
+    "cargo_lock_sha256": "58fa9661acaec1285ae75ee7e0c75864cb36fb9bb39c133426ab5bf403282581",
+    "source_tar_sha256": "a909781033b45bdb92598216d9439bed5ac87905278fd83fb4e5d634dcdf1fb1"
+  },
+  "midi_sha256": "45c042d5ff3b51f728b369c93107041260a41749569349b10eada9a96a1b72f8",
+  "mix_sha256": "c49fae35ce6dfdb80deccbed353e0c3603e1344229efb9ecc190cb183bd585a2",
+  "resources": {
+    "bass": {
+      "exit": 0,
+      "rss_peak_kib": 1810376,
+      "seconds": 186.214002253
+    },
+    "mix": {
+      "exit": 0,
+      "rss_peak_kib": 1810236,
+      "seconds": 186.084353074
+    },
+    "other": {
+      "exit": 0,
+      "rss_peak_kib": 1810356,
+      "seconds": 185.092295775
+    },
+    "separator": {
+      "exit": 0,
+      "rss_peak_kib": 1351440,
+      "seconds": 6.31378853199999
+    }
+  },
+  "roles": {
+    "bass": {
+      "attack": {
+        "estimate": 72,
+        "gained": 0,
+        "lost": 0,
+        "multi_candidate_rows_estimate": 0,
+        "multi_candidate_rows_stock": 0,
+        "stock": 72,
+        "unmatched_estimate": 1,
+        "unmatched_stock": 0
+      },
+      "complete_command": {
+        "estimate": 71,
+        "gained": 0,
+        "lost": 1,
+        "multi_candidate_rows_estimate": 0,
+        "multi_candidate_rows_stock": 0,
+        "stock": 72,
+        "unmatched_estimate": 2,
+        "unmatched_stock": 0
+      },
+      "estimate_census": {
+        "kit": 0,
+        "outside_band": 66,
+        "outside_support": 0,
+        "tonal": 139
+      },
+      "reference": 72,
+      "stock_census": {
+        "kit": 477,
+        "outside_band": 273,
+        "outside_support": 0,
+        "tonal": 345
+      }
+    },
+    "other": {
+      "attack": {
+        "estimate": 32,
+        "gained": 0,
+        "lost": 0,
+        "multi_candidate_rows_estimate": 0,
+        "multi_candidate_rows_stock": 0,
+        "stock": 32,
+        "unmatched_estimate": 259,
+        "unmatched_stock": 241
+      },
+      "complete_command": {
+        "estimate": 19,
+        "gained": 1,
+        "lost": 3,
+        "multi_candidate_rows_estimate": 0,
+        "multi_candidate_rows_stock": 0,
+        "stock": 21,
+        "unmatched_estimate": 272,
+        "unmatched_stock": 252
+      },
+      "estimate_census": {
+        "kit": 31,
+        "outside_band": 94,
+        "outside_support": 0,
+        "tonal": 385
+      },
+      "reference": 32,
+      "stock_census": {
+        "kit": 477,
+        "outside_band": 72,
+        "outside_support": 0,
+        "tonal": 345
+      }
+    }
+  },
+  "seals": {
+    "bass.json": "1efdf466e5ed763dd845b136cd171f5a8c75f716f3ae72792394045de2564d98",
+    "bass.wav": "6422859d168d550c2e84ac6d0406ee00c7a15b8a9c1ec8e237a06edd451216a0",
+    "mix.json": "6bfabda963dde04c7c251566e0ae03fdc0c86d3c10abb22fde57500d02d5254a",
+    "other.json": "cadeafb2b8f0462baf3eea97d379d3576c6f2a520b034788899eab1a96b24fbf",
+    "other.wav": "d4c63a68b2a012f7cc609ec6b546f8cf7695da0fe8e2c3d128663c28ae413c3d",
+    "separation.json": "5b269c64e6c63a20eafc780cc348c59d7db10027c992bd2f1d6af0707dcc6289"
+  },
+  "selection": "BLOCKED_FOR_SELECTION",
+  "separator": {
+    "checkpoints": {
+      "bass": "8d85a5bd3f996a8867fca0e8442e077e5a3f5ec747a6112742452a8f347b39c8",
+      "drums": "9619578f885c54737cb0234f9f9a4a679ee4f31438fd77fd1dbe02bb16c2da0a",
+      "other": "b52fbbf76479e752bd72e02304c602ac7802aa5bfbfb9cd12054b2695d5093ab",
+      "vocals": "b62c91cedbc7a066f1778ead5b5cecb377aa3a46a31af1cce7c5c8769339d083"
+    },
+    "inputs": {
+      "pcm": "4bd2bea475c031044225f958ff4170a257fc6c7735bd84d80930b0b639c80f2e",
+      "wav": "c49fae35ce6dfdb80deccbed353e0c3603e1344229efb9ecc190cb183bd585a2"
+    },
+    "outputs": {
+      "bass": "6422859d168d550c2e84ac6d0406ee00c7a15b8a9c1ec8e237a06edd451216a0",
+      "other": "d4c63a68b2a012f7cc609ec6b546f8cf7695da0fe8e2c3d128663c28ae413c3d"
+    },
+    "seconds_separation_and_silence": 3.5133117649999974,
+    "silence_pass": true
+  },
+  "separator_dependencies": {
+    "numpy": "2.2.6",
+    "openunmix": "1.3.0",
+    "scipy": "1.17.0",
+    "torch": "2.7.1+cpu"
+  },
+  "source_sha256": {
+    "PROTOCOL-17B.md": "cdb3c1f1318df531c5ca394dd28a3cedf8e3d0478a9f2bac7f2db6ba2a5269c2",
+    "phase17b.py": "e93ca9d748da858a36970a1d879088c8c86d6747741e427597b771a72e623fc8",
+    "test_phase17b.py": "cedbe121444da437a3b4651690bca2e3c4b737b8d985added89f9fd84dc82d50"
+  },
+  "tests": {
+    "independent_holdout": "SKIPPED",
+    "physical_msi": "SKIPPED",
+    "separation_silence": true,
+    "synthetic_unit": 6
+  },
+  "transcription_dependencies": {
+    "dettato": "2.0.1",
+    "huggingface_hub": "2.6.0",
+    "mido": "1.3.3",
+    "numpy": "2.2.6",
+    "safetensors": "0.8.0",
+    "scipy": "1.17.0",
+    "soundfile": "0.14.0",
+    "soxr": "1.2.0",
+    "torch": "2.7.1+cpu",
+    "torchaudio": "2.7.1+cpu"
+  }
+}
