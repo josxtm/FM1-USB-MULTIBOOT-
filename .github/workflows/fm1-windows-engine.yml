@@ -78,3 +78,10 @@ jobs:
             throw 'El resumen validado no corresponde a la inferencia Dettato esperada'
           }
           Write-Host 'Dettato CPU desde el trabajador del backend: ZIP y resumen verificados'
+      - name: Servidor y cola Windows por HTTPS loopback
+        shell: pwsh
+        env:
+          HF_HUB_OFFLINE: '1'
+        run: |
+          python fm1-music-analizer/hybrid/rpi4/ci_windows_backend.py "$env:RUNNER_TEMP\synthetic.wav" "$env:RUNNER_TEMP\fm1-models\manifest.json" 0aaffa4a736ec77bd4085903f7fa08aad3db5b5109b84266623bcee888fd9e52
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

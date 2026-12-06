@@ -8,7 +8,7 @@ El motor admite selección explícita `--device cpu` o `--device cuda` para Dett
 
 La prueba GitHub Windows prevista es x86-64 CPU, no una prueba física del MSI ni de GPU. La compatibilidad real depende del controlador y de que la distribución de PyTorch incluya código SM compatible; se comprueba en tiempo de ejecución, no se presupone. CUDA 13 no se admite. Basic Pitch sigue siendo la ruta ONNX parcial documentada; su CUDA no se declara validado.
 
-**Backend y tablet: BLOCKED en Windows** hasta sustituir y probar por plataforma `fcntl`, `resource`, `prctl`, señales/grupos de procesos, permisos y diagnóstico `/proc`. No se recomienda ejecutar el servidor Linux sin adaptar, ni exponerlo por LAN. Mantener TLS y autenticación para la futura conexión; no desactivar el certificado. El servidor Linux, los datos de trabajos, Dot, PRACTICE y el maestro privado no se modifican por este cambio de plataforma.
+El servidor compartido se inicia desde `rpi4/server.py` también en Windows. En Windows requiere TLS para loopback y LAN, además de token para la API. La validación en runner cubre loopback; la conexión LAN a la tablet sigue pendiente.
 
 **Instalación offline completa, GPU física y comparativa CPU/CUDA: BLOCKED/SKIPPED** hasta contar con dependencias Windows y pesos legítimos verificados y pruebas específicas. No se exige ahora al usuario intervención en hardware. `confidence:null`, `BLOCKED_FOR_SELECTION`; no se publica una versión maestra ni se activa ningún corrector rechazado.
 
@@ -39,3 +39,50 @@ El siguiente punto de reanudación es conectar el lanzador a la cola existente d
 ## Benchmark de memoria 16N
 
 La ejecución `47642931040` terminó correctamente y publicó únicamente métricas sanitizadas. Se revisó el log y la publicación del artefacto `15986008328`. El proxy de Cloud rechazó la descarga del ZIP y el acceso al host de descarga no fue aprobado, por lo que las cifras internas siguen pendientes de comprobación en este relevo. Se mantiene la decisión de descartar `memmap` por el aumento del pico de memoria total comunicado en el relevo. [Benchmark 47642931040 y artefacto 15986008328](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47642931040/artifacts/15986008328)
+
+## Servidor y cola Windows — fase CODEX JAV
+
+Referencia inicial `5c1989e8c7594e9d640886fb8c6eb713a778b85b`. El servidor compartido conserva la API y la cola secuencial. Para cada análisis Windows usa el Job Object con un límite predeterminado de 6 GiB de memoria comprometida. El Job termina al cancelar o al finalizar el proceso servidor. El reinicio recupera metadatos duraderos, marca los trabajos activos o en cola como interrumpidos y conserva los resultados completados. Solo se habilita descarga tras validar el ZIP, el manifiesto y el dispositivo efectivo.
+
+### Puesta en marcha local
+
+Usar Python x64 y las dependencias Dettato y QA de la ruta Windows, incluido `pywin32==311`. Desde la raíz del repositorio, crear un directorio dedicado con ACL protegida en un volumen NTFS local.
+
+```powershell
+$fm1Data = Join-Path $env:LOCALAPPDATA 'FM1Analyzer'
+python fm1-music-analizer/hybrid/rpi4/backend_files.py $fm1Data
+python -c "import pathlib,secrets,sys; p=pathlib.Path(sys.argv[1]); f=p.open('x',encoding='ascii'); f.write(secrets.token_urlsafe(36)); f.close()" (Join-Path $fm1Data 'token')
+```
+
+Crear `config.json` y la clave TLS dentro de ese directorio para que hereden la ACL. Usar un certificado de confianza para el cliente y con el nombre que se usará al conectar. Configuración de ejemplo con rutas ilustrativas y SHA del manifiesto fijado.
+
+```json
+{
+  "bind": "127.0.0.1",
+  "port": 8765,
+  "token_file": "C:/ruta/FM1Analyzer/token",
+  "data_dir": "C:/ruta/FM1Analyzer/jobs",
+  "tls_cert": "C:/ruta/FM1Analyzer/server.crt",
+  "tls_key": "C:/ruta/FM1Analyzer/server.key",
+  "windows_job_memory_bytes": 6442450944,
+  "engines": {
+    "dettato": {
+      "model": "C:/ruta/modelos/manifest.json",
+      "sha256": "0aaffa4a736ec77bd4085903f7fa08aad3db5b5109b84266623bcee888fd9e52",
+      "device": "cpu"
+    }
+  }
+}
+```
+
+```powershell
+python fm1-music-analizer/hybrid/rpi4/server.py --config (Join-Path $fm1Data 'config.json')
+```
+
+El directorio padre de los trabajos y los contenedores de configuración, token y clave deben ser privados. Se admiten ACL para la cuenta del servicio, SYSTEM y Administradores locales. Usar una cuenta de Windows dedicada con acceso al intérprete y los modelos. El servidor rechaza puntos de reanálisis y archivos privados con enlaces duros adicionales. La exclusión en Windows usa bloqueo de rango en `.service.lock`. Los temporales de metadatos se cierran y sincronizan antes del reemplazo. Las exportaciones se publican de forma exclusiva con enlaces duros en NTFS.
+
+CPU es el valor predeterminado. Para solicitar CUDA, cambiar `engines.dettato.device` a `cuda` y reiniciar el servidor. Un error de CUDA deja el trabajo en `failed` y el diagnóstico queda en el registro autenticado. La prueba CPU de CI comprueba este fallo explícito.
+
+### Evidencia y reanudación
+
+El CI Windows reutiliza WAV sintético y pesos con hash fijado. El guion prueba NTFS, TLS con validación de identidad, autenticación, subida, estado, JSON/CSV/MIDI, cancelación, exclusión y recuperación mediante el comando real del servidor. La regresión Linux usa la suite ligera existente. Para reanudar, verificar el run asociado al SHA publicado y someterlo a auditoría. Sigue pendiente la validación del MSI físico con CUDA, el acceso LAN desde la tablet y la instalación offline desde cero.

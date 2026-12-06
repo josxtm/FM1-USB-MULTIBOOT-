@@ -239,7 +239,8 @@ class Jobs:
       names=archive.namelist()
       if len(names)!=len(set(names)) or archive.testzip() is not None or not set(ALLOWED_RESULTS).issubset(names):raise ValueError('ZIP incompleto')
      summary=json.loads(require_private(folder/'summary.json').read_text(encoding='utf-8'))
-     if summary.get('motor')!=engine or summary.get('modelo_sha256')!=expected or summary.get('dispositivo')!=device:
+     actual_device='cuda:0' if device=='cuda' else 'cpu'
+     if summary.get('motor')!=engine or summary.get('modelo_sha256')!=expected or summary.get('dispositivo')!=actual_device:
       raise ValueError('resumen incompatible con el trabajo')
     except (OSError,ValueError,TypeError,AttributeError,zipfile.BadZipFile):
      discard_outputs(folder)
@@ -293,7 +294,8 @@ def make_handler(jobs,token):
   def _auth(self):
    try:ip=ipaddress.ip_address(self.client_address[0]);private=ip.is_private or ip.is_loopback
    except ValueError:private=False
-   return private and hmac.compare_digest(self.headers.get('Authorization',''), 'Bearer '+token)
+   credential=self.headers.get('Authorization','').encode('latin-1')
+   return private and hmac.compare_digest(credential,('Bearer '+token).encode('ascii'))
   def _parts(self):return self.path.split('?',1)[0].strip('/').split('/')
   def do_GET(self):
    if self.path=='/':
@@ -398,7 +400,8 @@ def main():
  p=argparse.ArgumentParser(description=__doc__)
  p.add_argument('--config',required=True)
  args=p.parse_args()
- cfg=json.loads(Path(args.config).read_text(encoding='utf-8-sig'))
+ path=require_private(args.config,container=True) if WINDOWS else Path(args.config)
+ cfg=json.loads(path.read_text(encoding='utf-8-sig'))
  with create_server(cfg) as server:
   print(f'FM1 listo en {server.server_address[0]}:{server.server_port}',flush=True)
   server.serve_forever()
