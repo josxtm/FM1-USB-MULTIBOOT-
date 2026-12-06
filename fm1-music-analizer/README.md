@@ -35,6 +35,10 @@ La fase de investigación, comparación e integración externa queda incorporada
 
 Objetivo: al menos 95 % tanto de precisión como de sensibilidad, aspirando al 100 % dentro de ámbitos verificables. Referencias aisladas de inferencia, reserva independiente, regresiones por identidad y `confidence:null` / `BLOCKED_FOR_SELECTION`. Última fase cerrada: [17A, corte 307](docs/PHASE17A-FINAL-307.md), separación diagnóstica desde la mezcla original de First Light. Se conserva el [corte 306 de la fase 16O](docs/PHASE16O-FINAL-306.md) como referencia.
 
+## Línea paralela de timbre e instrumentos
+
+Dot original: [T01, inteligencia externa](docs/timbre/T01-INTELIGENCIA-EXTERNA.md) y [T02, caracterización sonora](docs/timbre/T02-CARACTERIZACION-SONORA.md), cerradas para auditoría. Diagnóstico de rasgos, no identificación de fuente ni selección automática. T03/T04 no iniciadas. DotJav conserva precisión musical, separación y patrones; CodexJav, ingeniería Windows/CUDA.
+
 Esta rama es documental. Los ZIP privados, las grabaciones, el código del motor y los enlaces privados no se publican aquí.
 
 [FM1 DOCUMENTATION STANDARD v1.0](../FM1-DOCUMENTATION-STANDARD.md) · [Inventario del ecosistema](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/PROJECTS.json)
