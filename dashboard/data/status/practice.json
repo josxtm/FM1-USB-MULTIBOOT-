@@ -4,22 +4,22 @@
   "project": "MWAVE-FM1",
   "module": "FM1 PRACTICE",
   "status": "in_progress",
-  "stage": "Fase 7 cerrada localmente · RC39-F7",
-  "updated_at": "2026-12-06T00:14:35.382Z",
-  "last_order_summary": "Completar revisión pedagógica de Academia y curso por géneros, conservar progreso y validar offline.",
-  "summary": "RC39-F7: 30 lecciones y 27 ejercicios conservados, 81 pasos nuevos, 57 criterios de logro, evaluación de lecciones y navegación a recursos. Chromium offline PASS.",
+  "stage": "Fase 8 cerrada localmente · RC39-F8",
+  "updated_at": "2026-12-06T00:22:32.018Z",
+  "last_order_summary": "Ampliar y revalidar el taller por firmware; preservar identificadores de progreso.",
+  "summary": "RC39-F8: 20 firmwares y variantes, 59 prácticas, 213 pasos, 59 criterios de autoevaluación y diez rutas nuevas desde perfiles. Chromium offline PASS.",
   "evidence": [
-    "RC39-F7 SHA-256 570f0f620091593b7ff417dd969192809e4f0abc47960bf16da8c063d6a19e25",
-    "30 lecciones renderizadas, 27 procedimientos, 81 pasos, filtro y contador, bloqueo de finalización incorrecta y cancelación de reinicio: PASS",
-    "72 páginas ajenas, 63 archivos y 47 recursos intactos; 0 JS errors, 0 HTTP",
-    "Registro PR #129 commit 055edeb187ce89f4bcbde71b12836e60df7732a6"
+    "RC39-F8 SHA-256 8a13f7db9a5423579523195cd03c3ecd75d300e29c4c8db0db552f2fb7c722a2",
+    "10 nuevas rutas de perfil abiertas, 59 prácticas, 213 pasos, filtros, anterior/siguiente y contador comprobados; 0 JS y 0 HTTP",
+    "183 identificadores antiguos y 72 páginas ajenas, 63 archivos y 47 recursos preservados",
+    "Registro PR #129 commit f349add2e1cc5696a14adcf71b555dd17f00ef1f"
   ],
   "blockers": [
-    "PR #129 abierta, fusión no acreditada.",
-    "Audio, file://, persistencia real Android/iPad, pruebas físicas no acreditados; no equivalen a fracaso documental.",
-    "Los recursos de apoyo no son presets idénticos ni emulación del FM-1."
+    "PR #129 sigue abierta.",
+    "NACHTBAR y Hybrid Piano solo en emulador si disponible, sin instalación; no ejecutados en emulador.",
+    "No acreditados audio, file://, persistencia Android/iPad, pruebas físicas; los controles históricos no se recertifican individualmente."
   ],
-  "next_step": "Fase 8: ampliar y revalidar el taller de prácticas por firmware, sin duplicar la Academia ni el curso por géneros.",
+  "next_step": "Fase 9: revalidar laboratorios de síntesis y secuenciación; preservar contenidos y corregir problemas medibles.",
   "links": [
     {
       "label": "Manifiesto",
@@ -34,7 +34,7 @@
     "overall_percent": null,
     "quality": "unknown",
     "as_of": null,
-    "basis": "Fases 4–7 cerradas localmente; sin denominador ponderado global.",
+    "basis": "Fases 4–8 cerradas localmente; sin denominador ponderado global.",
     "phases": [
       {
         "id": "4",
@@ -75,10 +75,19 @@
       {
         "id": "8",
         "name": "Taller por firmware",
+        "status": "complete",
+        "percent": 100,
+        "evidence": [
+          "59 prácticas, 213 pasos, 59 criterios, 10 rutas de perfiles; Chromium offline PASS"
+        ]
+      },
+      {
+        "id": "9",
+        "name": "Laboratorios",
         "status": "not_started",
         "percent": null,
         "evidence": [
-          "Habilitada tras cierre local de fase 7"
+          "Habilitada tras cierre local fase 8"
         ]
       }
     ]
