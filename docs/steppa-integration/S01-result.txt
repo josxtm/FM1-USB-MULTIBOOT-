@@ -1,0 +1,39 @@
+=== an ===
+PASS decode: base HELLO 1/2/3/4/5/6/255
+PASS decode: base HELLO off
+PASS decode: base HELLO invalid version geometry flags
+PASS decode: base checksum and len24
+PASS decode: base non-canonical pack7 padding
+PASS decode: base rectangle literal and exact RGB565
+PASS decode: base fill 240x240 and RGB565
+PASS decode: base reject outside x/y and width zero
+PASS decode: base RLE underflow, overflow, truncated
+PASS decode: panel lengths 21/27 and v5 prefix only
+PASS decode: panel 26 B rejected vs opaque tail accepted
+PASS decode: v5 55 56 57 classified as unknown
+PASS decode: Big1 edge and RGB565
+PASS decode: Big2 INFO RECT SYNC
+PASS decode: Big2 reject unsupported INFO and trailing SYNC
+PASS ANALIZER: rollover, duplicate, framebuffer
+PASS ANALIZER: events inert; gap invalidates coverage
+PASS ANALIZER: fragmentation/clock, RX GAP, passive rebuild, TX events=0
+=== sc ===
+PASS decode: base HELLO 1/2/3/4/5/6/255
+PASS decode: base HELLO off
+PASS decode: base HELLO invalid version geometry flags
+PASS decode: base checksum and len24
+PASS decode: base non-canonical pack7 padding
+PASS decode: base rectangle literal and exact RGB565
+PASS decode: base fill 240x240 and RGB565
+PASS decode: base reject outside x/y and width zero
+PASS decode: base RLE underflow, overflow, truncated
+PASS decode: panel lengths 21/27 and v5 prefix only
+PASS decode: panel 26 B rejected vs opaque tail accepted
+PASS decode: v5 55 56 57 classified as unknown
+PASS decode: Big1 edge and RGB565
+PASS decode: Big2 INFO RECT SYNC
+PASS decode: Big2 reject unsupported INFO and trailing SYNC
+PASS SCREEN: rollover, duplicate, framebuffer
+PASS SCREEN observation: events inert; stale coverage survives gap
+PASS SCREEN: fragments/clock, lost bytes, close reset
+PASS SCREEN: passive reconnection to Big2, partial SYNC, sink calls=0 bytes=0
