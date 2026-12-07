@@ -145,3 +145,7 @@ python3 fm1-practice/knowledge-base/auto_resolved.py --ref origin/fm1-dashboard-
 
 ## Índice documental y nota de vigencia — 2026-12-01
 [Documentación del protocolo](auto-resolved/README.md) · [Arquitectura y operación](auto-resolved/OPERATION.md) · [Historial y evidencias](auto-resolved/HISTORY.md) · [Incidencias y prioridades](auto-resolved/KNOWN_ISSUES.md). Aplicar el [mantenimiento permanente](DOCUMENTATION-MAINTENANCE.md). Las referencias históricas a pausas o ensayos describen su momento; en la consulta posterior de tareas SCREEN aparece habilitado con referencia v1.3, WIFI y Agenda deshabilitados. Consultar autorización y estado efectivos, no interpretar este índice como cambio de autoridad o certificación de ciclos. El guion conserva versión 1.3 y reglas originales.
+
+## Reconciliación de arquitectura descriptiva — 2026-12-07
+
+[FM1 UNIVERSE — ARCHITECTURE & PROTOCOLS](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/FM1-UNIVERSE.md) · [FM1-UNIVERSE.json](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/FM1-UNIVERSE.json) reúne el universo ampliado. Su JSON no es el mapa operativo del protocolo: `dashboard/data/god-mode-topology.json` sigue siendo la referencia de validación de aristas y de evidencias históricas. No se altera el blob, los cuatro IDs de órdenes, los acuses, la versión v1.3, las autorizaciones, los horarios ni los criterios de adopción. Los lectores de visualización deben distinguir relaciones descriptivas de tráfico observado.
