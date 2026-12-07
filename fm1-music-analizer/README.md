@@ -39,6 +39,8 @@ Objetivo: al menos 95 % tanto de precisión como de sensibilidad, aspirando al 1
 
 Dot original: [T01, inteligencia externa](docs/timbre/T01-INTELIGENCIA-EXTERNA.md) y [T02, caracterización sonora](docs/timbre/T02-CARACTERIZACION-SONORA.md), cerradas para auditoría. Diagnóstico de rasgos, no identificación de fuente ni selección automática. [T03, matriz de los 15 firmwares](docs/timbre/T03-CAPACIDADES-FM1.md) y [T04, comparador experimental](docs/timbre/T04-RESULTADOS.md) publicados para auditoría. T04 no se habilita como recomendador. [T05, banco acústico de referencia](docs/timbre/T05-BANCO-SONORO-FM1.md): 16 renders de laboratorio verificados; T06 no ejecutada por falta de reserva independiente. DotJav conserva precisión musical, separación y patrones; CodexJav, ingeniería Windows/CUDA.
 
+**[SloppyLoops / fm1-emu: informe y ZIP reproducible](docs/timbre/FM1-SLOPPYLOOPS-INFORME-P0.md)**. Captura WAV automática verificada en Linux con ocho firmwares. El informe enlaza el ZIP con código, pruebas e instrucciones. Windows en el MSI y la fidelidad al FM-1 físico siguen sin verificar.
+
 Esta rama es documental. Los ZIP privados, las grabaciones, el código del motor y los enlaces privados no se publican aquí.
 
 [FM1 DOCUMENTATION STANDARD v1.0](../FM1-DOCUMENTATION-STANDARD.md) · [Inventario del ecosistema](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/PROJECTS.json)
