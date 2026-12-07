@@ -25,9 +25,11 @@ Fuente estructurada: [PROJECTS.json](PROJECTS.json). Cada fila representa un pro
 ## Ramas observadas durante el inventario
 
 - `docs/ecosystem-project-registry`
+- `docs/fm1-music-analizer`
 - `docs/fm1-practice`
 - `docs/fm1-practice-visual-v083`
 - `docs/fm1-research-20261129-a`
+- `feat/agendapr-android`
 - `feat/android-fm1-manager-to-usb`
 - `feat/android-ram-loader`
 - `feat/android-sd-catalog`
@@ -43,9 +45,9 @@ Fuente estructurada: [PROJECTS.json](PROJECTS.json). Cada fila representa un pro
 - `feat/fm1-coverflow-architecture`
 - `feat/fm1-coverflow-prototype`
 - `feat/fm1-knowledge-sync-agent`
+- `feat/fm1-link`
 - `feat/fm1-manager-details-pane-redesign`
 - `feat/fm1-manager-v1-1-updates-progress-ui`
-- `feat/fm1-link`
 - `feat/fm1-screen-android`
 - `feat/fm1-sd-readonly-catalog`
 - `feat/fm1-usbc-msc-readonly-explorer`
@@ -56,8 +58,10 @@ Fuente estructurada: [PROJECTS.json](PROJECTS.json). Cada fila representa un pro
 - `feat/modular-fm1-knowledge-sync`
 - `feat/route-practice-legacy-knowledge`
 - `feat/usb-host-sd-diagnostics`
+- `feat/visorpr-android`
 - `fix/fm1-manager-flat-library-availability`
 - `fm1-compatibility-data`
+- `fm1-dashboard-status`
 - `fm1-emulator-qa-runner-fix`
 - `fm1-practice-coverage-v050`
 - `fm1-practice-docs-v060`
