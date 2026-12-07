@@ -1,0 +1,162 @@
+# FM1 UNIVERSE — ARCHITECTURE & PROTOCOLS
+
+**Revisión 1.0.0 · 2026-12-07 · MWAVE-FM1**
+
+Referencia descriptiva común: [FM1-UNIVERSE.json](FM1-UNIVERSE.json). Separa inventario humano, relaciones técnicas declaradas, hipótesis e integraciones demostradas. Este mapa no es un sistema ejecutor, una nueva automatización ni una autorización.
+
+## Inventario
+24 elementos de representación (incluye roles, registros, infraestructura y observadores; no 24 agentes), 32 relaciones descriptivas. Se conservan las 16 identidades y 23 aristas históricas de AUTO-RESOLVED. PROJECTS.json conserva identidades de descubrimiento; los alias kb → knowledge, knowledge (subrol) → knowledge-radar y choa/chocor → cho evitan duplicidades.
+
+| ID | Elemento | Tipo | Responsabilidad | Fuente |
+| --- | --- | --- | --- | --- |
+| knowledge-radar | FM1 Knowledge Radar | module | Módulo compuesto; búsqueda y análisis en tándem. | [canónica](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/docs/fm1-practice/fm1-practice/knowledge-base/MODULE-RESPONSIBILITIES.md) |
+| radar | FM1 Radar | subrole | Descubre fuentes; registra procedencia, versión y evidencia. | [canónica](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/docs/fm1-practice/fm1-practice/knowledge-base/radar/README.md) |
+| knowledge | FM1 Knowledge | subrole | Contrasta, clasifica capacidades y estilos; pide búsquedas. | [canónica](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/docs/fm1-practice/fm1-practice/knowledge-base/knowledge/README.md) |
+| wifi | FM1 WIFI !! | product | Investigación Wi-Fi nativa; entrega a ANALIZER. | [canónica](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/docs/fm1-practice/fm1-practice/knowledge-base/MODULE-RESPONSIBILITIES.md) |
+| analyzer | FM1 ANALIZER !! | product | Protocolos, diagnóstico y propietario de compatibilidad; RX ONLY por defecto. | [canónica](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/feat/fm1-analizer-android/fm1-analizer/README.md) |
+| practice | FM1 PRACTICE !! | product | Formación y biblioteca offline, maestro privado. | [canónica](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/docs/fm1-practice/fm1-practice/README.md) |
+| screen | FM1 SCREEN !! | product | Visualización; USB requerido; Wi-Fi investigación; consume compatibilidad. | [canónica](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/feat/fm1-screen-android/fm1-screen/README.md) |
+| manager | FM1 MANAGER TO USB | product | Gestión histórica de firmwares y microSD; excluido de mantenimiento obligatorio. | [canónica](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/feat/android-fm1-manager-to-usb/android/README.md) |
+| multiboot | FM1 MULTIBOOT OS | product | Investigación de arranque, RAM y multiboot. | [canónica](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/feat/fm1-autonomous-flash-multiboot-5x2r/README.md) |
+| zero | FM1 ZERO W | product | Variante de transporte y control mediante Pi Zero W. | [canónica](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/zero-w-android/zero-w-android/GUION.md) |
+| emulator-qa | FM1 Emulator / QA | service | Ensayos emulados y software; no certifica hardware. | [canónica](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/docs/fm1-practice/fm1-practice/knowledge-base/emulator/README.md) |
+| choa | CHOA | role | Audita, emite findings, conflictos, destinos y evidencias. | [canónica](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/docs/fm1-practice/fm1-practice/knowledge-base/CHO-V2-USER-GUIDE.md) |
+| chocor | CHOCOR | role | Coordina solicitudes y tareas; no acepta automáticamente. | [canónica](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/docs/fm1-practice/fm1-practice/knowledge-base/CHO-V2-USER-GUIDE.md) |
+| kb | Base de conocimiento central | service | Lotes inmutables, evidencias, índices y conflictos. | [canónica](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/docs/fm1-practice/fm1-practice/knowledge-base/CONTRACT.md) |
+| proposals | Propuestas | record | Registro de aportaciones y propuestas; no agente. | [canónica](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/docs/fm1-practice/fm1-practice/knowledge-base/CHO-V2-USER-GUIDE.md) |
+| orders | Órdenes | record | Buzón selectivo; no agente ni permiso. | [canónica](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/docs/fm1-practice/fm1-practice/knowledge-base/AUTO-RESOLVED.md) |
+| link | FM1 LINK !! | product | Router MIDI, canales, filtros, reloj, perfiles y monitor; Pi Zero W y dos FM-1. | [canónica](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/feat/fm1-link/fm1-link/README.md) |
+| music-analyzer | FM1 MUSIC ANALIZER !! | product | Transcripción, separación, patrones, timbres y recreación musical; MSI Windows/CUDA. | [canónica](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/docs/fm1-music-analizer/fm1-music-analizer/README.md) |
+| agenda | Agenda | observer | Visor original de nodos, relaciones, estados y PR. | [canónica](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/fm1-dashboard-status/dashboard/DOCUMENTATION.md) |
+| dashboard | Dashboard | data_infrastructure | Datos y telemetría publicada para visores; no tarea autónoma. | [canónica](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/fm1-dashboard-status/dashboard/DOCUMENTATION.md) |
+| agendapr | AgendaPR | observer | Visor Android con renderer original de Agenda, no una réplica. | [canónica](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/feat/agendapr-android/agendapr/README.md) |
+| visorpr | VisorPR | observer | Visor PR histórico, independiente; no reactivar. | [canónica](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/feat/visorpr-android/visorpr/README.md) |
+| synchronizer | FM1 Knowledge Synchronizer | workflow | Workflow determinista; construye índices y publica auditorías, solo lectura de datos de integración. | [canónica](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/docs/fm1-practice/fm1-practice/knowledge-base/README.md) |
+| cross-cutting | Mejora transversal FM1 | maintenance | Revisa mantenimiento documental en ciclos autorizados; no reemplaza responsables. | [canónica](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/FM1-DOCUMENTATION-STANDARD.md) |
+
+## Mapa de relaciones
+
+```mermaid
+flowchart LR
+ subgraph K[Knowledge Radar]
+ radar[FM1 Radar] -->|evidencia| knowledge[FM1 Knowledge]
+ knowledge -->|solicitud| radar
+ end
+ knowledge --> proposals[Propuestas]
+ proposals --> choa[CHOA]
+ proposals --> chocor[CHOCOR]
+ choa -->|finding| chocor
+ choa --> kb[Base central]
+ chocor --> kb
+ kb --> practice[PRACTICE]
+ kb --> analyzer[ANALIZER]
+ wifi[WIFI] -. investigación .-> analyzer
+ analyzer -. compatibilidad .-> screen[SCREEN]
+ orders[Órdenes] --> practice
+ orders --> analyzer
+ orders --> K
+ orders --> wifi
+ kb --> sync[Sincronizador]
+ sync --> choa
+ sync --> chocor
+ music[MUSIC ANALIZER] -. conceptual .-> practice
+ practice -. conceptual .-> link[LINK]
+ qa[Emulator / QA] -. evidencia .-> music
+ dashboard[Dashboard] --> agenda[Agenda]
+ dashboard -. observación prevista .-> agendapr[AgendaPR]
+```
+
+Diagrama resumido; el inventario de aristas completo es el JSON. Las flechas no prueban transporte. Los roles y canales no son nuevos ejecutores. Las aristas de órdenes siguen siendo las cuatro históricas, con autorización efectiva separada. Manager, Multiboot, Zero W y Emulator/QA conservan sus propuestas declaradas; VisorPR es independiente.
+
+| Origen | Destino | Tipo | Estado | Ámbito |
+| --- | --- | --- | --- | --- |
+| radar | knowledge | evidence | declared | legacy_protocol |
+| knowledge | radar | request | declared | legacy_protocol |
+| knowledge | proposals | proposal | declared | legacy_protocol |
+| wifi | proposals | proposal | declared | legacy_protocol |
+| analyzer | proposals | proposal | declared | legacy_protocol |
+| practice | proposals | proposal | declared | legacy_protocol |
+| screen | proposals | proposal | declared | legacy_protocol |
+| manager | proposals | proposal | declared | legacy_protocol |
+| multiboot | proposals | proposal | declared | legacy_protocol |
+| zero | proposals | proposal | declared | legacy_protocol |
+| emulator-qa | proposals | proposal | declared | legacy_protocol |
+| proposals | choa | audit | declared | legacy_protocol |
+| proposals | chocor | routing | declared | legacy_protocol |
+| choa | chocor | finding | declared | legacy_protocol |
+| choa | kb | review | declared | legacy_protocol |
+| chocor | kb | routing | declared | legacy_protocol |
+| kb | practice | index | declared | legacy_protocol |
+| kb | analyzer | index | declared | legacy_protocol |
+| analyzer | screen | compatibility | declared | legacy_protocol |
+| orders | knowledge-radar | order | declared | legacy_protocol |
+| orders | wifi | order | declared | legacy_protocol |
+| orders | analyzer | order | declared | legacy_protocol |
+| orders | practice | order | declared | legacy_protocol |
+| wifi | analyzer | research | documented | descriptive_only |
+| kb | synchronizer | input | documented | descriptive_only |
+| synchronizer | choa | audit-report | documented | descriptive_only |
+| synchronizer | chocor | coordination-report | documented | descriptive_only |
+| dashboard | agenda | observation | documented | descriptive_only |
+| dashboard | agendapr | observation | documented | descriptive_only |
+| music-analyzer | practice | musical-learning | conceptual | descriptive_only |
+| practice | link | musical-performance | conceptual | descriptive_only |
+| emulator-qa | music-analyzer | research-evidence | documented | descriptive_only |
+
+## Protocolos y directivas
+
+| Protocolo / mecanismo | Versión | Estado | Alcance | Fuente |
+| --- | --- | --- | --- | --- |
+| CHO v2 | 2 | vigente | Coordina solicitudes, respuestas y tareas; CHOA emite hallazgos; CHOCOR propone asignaciones inequívocas. | [documento](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/docs/fm1-practice/fm1-practice/knowledge-base/CHO-V2-USER-GUIDE.md) |
+| AUTO-RESOLVED | 1.3 | vigente | Autonomía local, recuperación, alternativa acotada, cooperación real, validación y registro; adopción individual, no ejecutor. | [documento](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/docs/fm1-practice/fm1-practice/knowledge-base/AUTO-RESOLVED.md) |
+| Knowledge CONTRACT | 2 | vigente | Lotes compatibles v1/v2, evidencias, destinos, índices, conflictos e integración verificable. | [documento](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/docs/fm1-practice/fm1-practice/knowledge-base/CONTRACT.md) |
+| FM1 DOCUMENTATION STANDARD | 1.0 | vigente | Mantenimiento profesional permanente en ciclos existentes; Manager excluido. | [documento](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/FM1-DOCUMENTATION-STANDARD.md) |
+| EXTERNAL INTELLIGENCE | 1.0 | evaluación | Solo MUSIC ANALIZER; admisión, banco congelado, reserva independiente, métricas y no regresión. | [documento](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/docs/fm1-music-analizer/fm1-music-analizer/docs/external-intelligence-v1.0.md) |
+| AGENTS — coordinación y seguridad | — | vigente | Descubrimiento, ramas propias, PR, autoridad, evidencias y límites. | [documento](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/AGENTS.md) |
+| Observador de paquetes AUTO-RESOLVED | — | mecanismo | Lectura coherente de acuses, resultados, SHA, deduplicación; no genera tráfico. | [documento](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/docs/fm1-practice/fm1-practice/knowledge-base/auto-resolved/README.md) |
+| Ciclo de mantenimiento permanente | — | mecanismo | Recuperar, detectar, mantener, compartir, comprobar, registrar; no nueva automatización. | [documento](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/docs/fm1-practice/fm1-practice/knowledge-base/DOCUMENTATION-MAINTENANCE.md) |
+
+Historial: CHO original (detalle no auditado), CONTRACT v1 compatible, GOD MODE v1.0 (piloto), AUTO-RESOLVED v1.1 intermedia, v1.2 órdenes/resultado/recuperación y v1.3 autonomía interna vigente. Los documentos históricos no son órdenes vigentes. No confundir protocolos musicales USB/MIDI con protocolos de coordinación.
+
+## AUTO-RESOLVED: alcance y estado
+
+Ciclo: recuperar → priorizar → resolver con alternativa segura y acotada → cooperar solo si es preciso → continuar trabajo independiente si persiste bloqueo → validar y registrar. CHOA audita; CHOCOR coordina. El buzón no confiere autoridad. La evidencia histórica AR-CHECK-002 fue 3/4 (WIFI pausado); el cierre técnico común v1.3 registró 111 pruebas, 0 errores y 2 avisos, no certificación universal. [Guion](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/docs/fm1-practice/fm1-practice/knowledge-base/AUTO-RESOLVED.md) · [Cierre técnico](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/docs/fm1-practice/fm1-practice/knowledge-base/reports/AUTO-RESOLVED-CIERRE-TECNICO-v1.3.md).
+
+| Nodo | Referencia de adopción (no estado operativo actual) |
+| --- | --- |
+| FM1 Knowledge Radar | v1.3 referencia observada; acuse histórico |
+| FM1 Radar | comparte productor Knowledge Radar |
+| FM1 Knowledge | comparte productor Knowledge Radar |
+| FM1 WIFI !! | pausado según referencia; sin acuse histórico |
+| FM1 ANALIZER !! | v1.3 referencia observada; acuse histórico |
+| FM1 PRACTICE !! | v1.3 referencia observada; acuse histórico |
+| FM1 SCREEN !! | v1.3 referencia posterior observada; no certificación actual |
+| FM1 MANAGER TO USB | aplazado; no incorporar |
+| FM1 MULTIBOOT OS | aplazado; no incorporar |
+| FM1 ZERO W | aplazado; no incorporar |
+| FM1 Emulator / QA | adaptación v1.3 documentada; certificación individual separada |
+| CHOA | adaptación v1.3 documentada; no ejecutor de producto |
+| CHOCOR | adaptación v1.3 documentada; no permiso global |
+| Base de conocimiento central | adaptación v1.3 documentada |
+| Propuestas | no aplica |
+| Órdenes | no aplica |
+| FM1 LINK !! | sin autorización documentada |
+| FM1 MUSIC ANALIZER !! | sin autorización documentada |
+| Agenda | referencia v1.3; pausada; observador |
+| Dashboard | no aplica |
+| AgendaPR | sin autorización documentada |
+| VisorPR | sin autorización documentada |
+| FM1 Knowledge Synchronizer | infraestructura existente; no agente nuevo |
+| Mejora transversal FM1 | referencia v1.3 observada; no certificación actual |
+
+## Consumo y mantenimiento: fuente única
+
+- Todos los agentes y visores consultan la revisión integrada de main del JSON y fijan su SHA. Si no hay acceso, usan la última revisión verificada con aviso de obsolescencia; nunca completan aristas por inferencia. Las copias históricas y snapshots siguen identificados por su SHA.
+- PROJECTS.json es descubrimiento; project-registry.json / module-registry.json de CHO siguen definiendo capacidades y destinos técnicos. El mapa descriptivo no los sustituye. Los IDs de aristas de AUTO-RESOLVED siguen validándose con el mapa histórico de protocolo en `fm1-dashboard-status`; no se altera su blob 6db7a7ba56d05515296082aa6ed5d05afc328c5c ni los acuses existentes.
+- Dashboard, Agenda, AgendaPR y VisorPR leen topología descriptiva separada de estado/PR/paquetes. No crear un evento al descargar una arista. Mostrar hora UTC, fuente, revisión y estado desconocido si no hay evidencia. Los horarios publicados no son la configuración efectiva del planificador. La GUI original privada y las APK requieren sus propias modificaciones/pruebas/despliegues.
+- Cada responsable mantiene documentación local y propone por PR cambios de identidad, alcance, relación y protocolo a esta referencia. CHOA verifica IDs, fuentes, duplicidades y relaciones; CHOCOR coordina dependencias reales sin activar tareas; mejora transversal revisa deriva en sus ciclos existentes. No crear un mapa alternativo, no reactivar pausados, ni cambiar frecuencias o permisos. Manager queda excluido por orden expresa del mantenimiento obligatorio.
+- Las nuevas relaciones quedan como descriptivas o conceptuales hasta evidencia específica; solo se modifican rutas operativas mediante autorización y validación separadas. GitHub Actions y agentes externos son colaboradores, no nodos de producto. Dot: timbres; DotJav: precisión/separación/patrones; CodexJav: Windows/CUDA; Codex: implementación y pruebas.
+
+## Límites de esta revisión
+
+No se ha comprobado el planificador actual, la última ejecución de cada módulo, compilaciones ni hardware. El inventario de ramas es de descubrimiento y conserva antecedentes; los cambios semánticos necesitan PR. Este documento no modifica producto, GUI privada, telemetría, permisos ni estados. El nuevo JSON no reemplaza el esquema de telemetría histórica. Ver [AGENTS.md](AGENTS.md) y [FM1-DOCUMENTATION-STANDARD.md](FM1-DOCUMENTATION-STANDARD.md).
