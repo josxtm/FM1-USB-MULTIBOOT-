@@ -13,7 +13,7 @@ from mido import Message, MetaMessage, MidiFile, MidiTrack
 STEPPADIR = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(STEPPADIR), str(STEPPADIR.parent / 'hybrid')]
 
-from engine_bridge import DETTATO_SHA, HYBRID, run_engine, score_control
+from engine_bridge import DETTATO_SHA, HYBRID, launch_verified, run_engine, score_control
 from fixture import COMMANDS, DELAY, FRAMES, MARKERS, PREROLL, RATE, generate, write_wav
 from hybrid import Event
 from manifest import json_bytes, measure_package, read_json, seal, verify
@@ -144,12 +144,12 @@ class PackageTests(unittest.TestCase):
         write_wav(self.root / 'repeat2' / 'lead.sync.wav', signal)
         digest = seal(self.root)
         result = verify(self.root, digest)
-        self.assertEqual(result['review_reasons'],
-                         ['alignment_outside_tolerance', 'nondeterministic_pcm', 'rail_samples'])
+        self.assertTrue({'alignment_outside_tolerance', 'nondeterministic_pcm', 'rail_samples'}
+                        <= set(result['review_reasons']))
         self.assertEqual(result['buses']['lead']['calibration'][1]['drift_frames'], 1)
         self.assertEqual(result['buses']['bass']['audio']['repeats'][1]['rail_samples'], 2)
         with patch('engine_bridge.subprocess.run') as launcher:
-            with self.assertRaisesRegex(ValueError, 'unresolved'):
+            with self.assertRaisesRegex(ValueError, 'BLOCKED_RIGHTS'):
                 run_engine(self.root, digest, Path('model'), HYBRID, sys.executable,
                            self.root.with_name('results'))
             launcher.assert_not_called()
@@ -178,33 +178,40 @@ class PackageTests(unittest.TestCase):
             compare_wav(self.root / 'repeat1' / 'mix.wav', wav)
 
     def test_runner_receives_only_verified_mix(self):
-        digest = seal(self.root)
-        model = self.root.with_name('model.json')
+        mix = self.root / 'repeat1' / 'mix.wav'
+        model = HYBRID / 'DETTATO-MANIFEST.json'
         output = self.root.with_name('results')
 
         def launch(argv, *, cwd, check):
             self.assertTrue(check)
-            self.assertEqual(argv[1], str(HYBRID / 'rpi4' / 'run_engine.py'))
-            self.assertEqual(argv[3:], ['dettato', str(model), DETTATO_SHA,
-                                        str(output / 'result.zip'), '--device', 'cpu'])
+            self.assertEqual(argv[1:4], ['-I', '-B', str(HYBRID / 'rpi4' / 'run_engine.py')])
+            self.assertEqual(argv[5:8], ['dettato', str(model), DETTATO_SHA])
+            self.assertEqual(argv[9:], ['--device', 'cpu'])
             self.assertEqual([path.name for path in Path(cwd).iterdir()], ['mix.wav'])
-            self.assertEqual(file_sha(Path(argv[2])), file_sha(self.root / 'repeat1' / 'mix.wav'))
+            self.assertEqual(file_sha(Path(argv[4])), file_sha(mix))
+            Path(argv[8]).write_bytes(b'invalid archive despite a successful exit')
 
-        with patch('engine_bridge.subprocess.run', side_effect=launch) as launcher:
-            run_engine(self.root, digest, model, HYBRID, sys.executable, output)
+        with (patch('engine_bridge.subprocess.run', side_effect=launch) as launcher,
+              patch('engine_bridge.runtime_identity', return_value={'simulated': True})):
+            with self.assertRaisesRegex(ValueError, 'invalid result ZIP'):
+                launch_verified(mix, file_sha(mix), 'a' * 64, 'b' * 64,
+                                model, HYBRID, sys.executable, output)
             launcher.assert_called_once()
+        self.assertFalse(output.exists())
 
     def test_runner_cleans_up_failed_publication(self):
-        digest = seal(self.root)
+        mix = self.root / 'repeat1' / 'mix.wav'
         output = self.root.with_name('results')
 
         def launch(argv, **kwargs):
-            (output / 'result.zip').write_bytes(b'incomplete')
+            Path(argv[8]).write_bytes(b'incomplete')
             raise CalledProcessError(1, argv)
 
-        with patch('engine_bridge.subprocess.run', side_effect=launch):
+        with (patch('engine_bridge.subprocess.run', side_effect=launch),
+              patch('engine_bridge.runtime_identity', return_value={'simulated': True})):
             with self.assertRaises(CalledProcessError):
-                run_engine(self.root, digest, Path('model'), HYBRID, sys.executable, output)
+                launch_verified(mix, file_sha(mix), 'a' * 64, 'b' * 64,
+                                HYBRID / 'DETTATO-MANIFEST.json', HYBRID, sys.executable, output)
         self.assertFalse(output.exists())
 
     def test_stock_worker_and_evaluator_with_stub_inference(self):

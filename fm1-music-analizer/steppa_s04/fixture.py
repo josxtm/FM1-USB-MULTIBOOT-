@@ -48,6 +48,7 @@ def render_control(folder):
 
 def generate(root):
     root.mkdir()
+    (root / 'fixture.py').write_bytes(Path(__file__).read_bytes())
     source = root / 'source.mid'
     mid = MidiFile(type=1, ticks_per_beat=480)
     mid.tracks.append(MidiTrack([MetaMessage('set_tempo', tempo=500000),
@@ -87,7 +88,19 @@ def generate(root):
               'routing': [{'track': 1, 'channel': 1, 'bus': 'bass', 'instrument': 'square control'},
                           {'track': 2, 'channel': 4, 'bus': 'lead', 'instrument': 'square control'}],
               'preroll_frames': PREROLL, 'tail_frames': TAIL,
+              'activity': {'first_active_frames': {'mix': PREROLL + DELAY, 'bass': PREROLL + DELAY,
+                                                   'lead': PREROLL + DELAY + RATE // 2}},
               'calibration': {'method': 'two external impulses before known fixture delay',
                               'marker_frames': MARKERS, 'radius_frames': 128, 'min_peak_fs': 0.1,
                               'alignment_tolerance_frames': 0}}
     (root / 'recipe.json').write_bytes(json_bytes(recipe))
+
+    case = {'case_id': CASE_ID, 'split': 'development', 'source_kind': 'own_smf',
+            'group_id': 's04-control', 'source_revision': 'original S04 fixture generation',
+            'profile_id': 's04-synthetic-control', 'evidence_ids': ['original control oracle'],
+            'routes': [{'route_id': 'bass', 'track_index': 1, 'channel': 1, 'role': 'bass_1',
+                        'bus': 'bass', 'patch_ref': 'square control', 'ref_scope': 'exhaustive'},
+                       {'route_id': 'lead', 'track_index': 2, 'channel': 4, 'role': 'lead',
+                        'bus': 'lead', 'patch_ref': 'square control', 'ref_scope': 'exhaustive'}],
+            'acoustic': [], 'split_seal_ref': None, 'prior_bank_refs': []}
+    (root / 'case.json').write_bytes(json_bytes(case))

@@ -79,6 +79,8 @@ def compare_wav(first, second):
         pcm = [sha256(), sha256()]
         peaks = [0, 0]
         rails = [0, 0]
+        first_active = [None, None]
+        last_active = [None, None]
         full_scale = 1 << (width * 8 - 1)
         squared_difference = 0
         maximum_difference = 0
@@ -90,7 +92,13 @@ def compare_wav(first, second):
                 if len(block) != size * channels * width:
                     raise ValueError('truncated PCM')
                 pcm[index].update(block)
-            for x, y in zip(*(samples(block, width) for block in blocks), strict=True):
+            for index, (x, y) in enumerate(zip(*(samples(block, width) for block in blocks), strict=True)):
+                frame = frames - remaining + index // channels
+                for side, sample in enumerate((x, y)):
+                    if sample:
+                        if first_active[side] is None:
+                            first_active[side] = frame
+                        last_active[side] = frame
                 peaks[0] = max(peaks[0], abs(x))
                 peaks[1] = max(peaks[1], abs(y))
                 rails[0] += x in (-full_scale, full_scale - 1)
@@ -104,10 +112,33 @@ def compare_wav(first, second):
         raise ValueError('WAV changed during measurement')
     return {'channels': channels, 'bits': width * 8, 'sample_rate': rate, 'frames': frames,
             'repeats': [{'wav_sha256': hashes[i], 'pcm_sha256': pcm[i].hexdigest(),
-                         'peak_fs': peaks[i] / full_scale, 'rail_samples': rails[i]} for i in range(2)],
+                         'peak_fs': peaks[i] / full_scale, 'rail_samples': rails[i],
+                         'first_active_frame': first_active[i], 'last_active_frame': last_active[i]} for i in range(2)],
             'same_wav': hashes[0] == hashes[1], 'same_pcm': pcm[0].digest() == pcm[1].digest(),
             'max_difference_fs': maximum_difference / full_scale,
             'rms_difference_fs': sqrt(squared_difference / (frames * channels)) / full_scale}
+
+
+def pcm_file_facts(path):
+    channels, width, rate, frames = inspect_container(path)
+    digest = sha256()
+    rails = 0
+    full_scale = 1 << (width * 8 - 1)
+    with wave.open(str(path), 'rb') as stream:
+        if geometry(stream) != (channels, width, rate, frames):
+            raise ValueError('decoded calibration geometry disagrees with RIFF')
+        remaining = frames
+        while remaining:
+            count = min(65536, remaining)
+            data = stream.readframes(count)
+            if len(data) != count * channels * width:
+                raise ValueError('truncated calibration PCM')
+            digest.update(data)
+            rails += sum(n in (-full_scale, full_scale - 1) for n in samples(data, width))
+            remaining -= count
+    return {'sample_rate_hz': rate, 'channels': channels, 'bits': width * 8,
+            'frames': frames, 'encoding': 'signed_pcm_le', 'pcm_sha256': digest.hexdigest(),
+            'clip_samples': rails}
 
 
 def measure_markers(path, sample_rate, markers, radius, min_peak_fs):
@@ -138,3 +169,34 @@ def measure_markers(path, sample_rate, markers, radius, min_peak_fs):
             'latency_ms': 1000 * offsets[0] / sample_rate,
             'drift_frames': offsets[1] - offsets[0],
             'drift_ms': 1000 * (offsets[1] - offsets[0]) / sample_rate}
+
+
+def pcm_anchor(path, first_frame, frames):
+    channels, width, _, total = inspect_container(path)
+    if type(first_frame) is not int or type(frames) is not int or not (
+        0 <= first_frame < first_frame + frames <= total and frames <= 4096
+    ):
+        raise ValueError('invalid audio anchor window')
+    with wave.open(str(path), 'rb') as stream:
+        stream.setpos(first_frame)
+        data = stream.readframes(frames)
+    if len(data) != frames * channels * width or not any(data):
+        raise ValueError('missing or silent audio anchor')
+    return sha256(data).hexdigest()
+
+
+def active_between(path, start, end):
+    """Test digital silence only inside the requested frame range."""
+    with wave.open(str(path), 'rb') as stream:
+        stream.setpos(start)
+        remaining = end - start
+        frame_bytes = stream.getsampwidth() * stream.getnchannels()
+        while remaining:
+            count = min(remaining, 65536)
+            chunk = stream.readframes(count)
+            if len(chunk) != count * frame_bytes:
+                raise ValueError('truncated PCM in musical window')
+            if any(chunk):
+                return True
+            remaining -= count
+    return False
