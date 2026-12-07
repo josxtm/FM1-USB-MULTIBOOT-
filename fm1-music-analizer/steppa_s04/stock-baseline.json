@@ -1,0 +1,17 @@
+{
+  "commit": "d847b6ffaa1d00c8c5c41b30c3fd21a18c1c6f53",
+  "files": {
+    "DETTATO-MANIFEST.json": "0aaffa4a736ec77bd4085903f7fa08aad3db5b5109b84266623bcee888fd9e52",
+    "adapters.py": "975c967d018096a8a104f68cf10288bada00442430f8d91d83cd2926d318a9d3",
+    "cuda_device.py": "b8b3780839d741ff9a323add7ecd938fb7bc98ff0fbb03e8c3fbfcba3e91db06",
+    "evaluate_neon.py": "de3683fc80d260d1cdd09a7e9f0188098aa03ffb068f24a2f760383ac157adad",
+    "event.schema.json": "5101570b10bef43f963653501cea39f5b50cbca55b7547a4fa9ccb762f2d13de",
+    "hybrid.py": "8ebc9f6fb8c2a62abee370891d6971d4bc2e113eb90e4f4b6c7e6f0595c952cc",
+    "midi_export.py": "499a0159f00a6d2d823b3c525faca7a6481d6643efcc8ce47b0f0344aedde4bb",
+    "pipeline.py": "41a40f30f05d009e810acdf96b991e9ed1383467820007d9954495b003461c91",
+    "requirements-dettato-lock.txt": "46422485e4b52d6a532a63debfd0f730723edab093f13f005876acbdb093a388",
+    "rpi4/run_engine.py": "a7f1eaed83ff768ee374941edfa1d479a2fb1a626f843fa4968ee09a49e5e25c",
+    "summarize_fulltrack.py": "c4a1ae6895b12740c420b2885a8a5b287243fd539313f3d2363da4c126c417af",
+    "windows/wheels-win312.json": "79a3ae1fcc8eb1b382d7df09f5e94c638348deb83ef492d83e6ae761a848c378"
+  }
+}
