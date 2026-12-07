@@ -1,0 +1,1206 @@
+{
+  "schema_version": 2,
+  "date_utc": "2026-12-03T22:25:50.233508+00:00",
+  "status": "diagnostic_not_acceptance",
+  "dataset": {
+    "name": "vocadito v3, track 10, solo voice",
+    "doi": "10.5281/zenodo.5578807",
+    "license": "CC BY 4.0",
+    "dataset_zip_sha256": "e0d6b99d3f9c594afe5ae5c4d7bdacebe569e53b809e90b89d1c771c4f9990e3",
+    "wav_sha256": "0978bde1c130ae26a9cfcd90012f12fdaf9877bbe45cf21c5237ba7ac9b8703b",
+    "independence": "not independent; track is in Basic Pitch repository test resources"
+  },
+  "engine": {
+    "name": "Basic Pitch Python ONNX 0.4.0",
+    "model_sha256": "2c3c1d144bfa61ad236e92e169c13535c880469a12a047d4e73451f2c059a0ec",
+    "events": 28
+  },
+  "method": "mir_eval 0.8.2, reference Hz, 50 cents, onset 50ms, offset max(50ms,20% reference duration)",
+  "annotator_A1": {
+    "onset": {
+      "tp": 10,
+      "fp": 18,
+      "fn": 25
+    },
+    "complete": {
+      "tp": 8,
+      "fp": 20,
+      "fn": 27
+    }
+  },
+  "annotator_A2": {
+    "onset": {
+      "tp": 9,
+      "fp": 19,
+      "fn": 18
+    },
+    "complete": {
+      "tp": 7,
+      "fp": 21,
+      "fn": 20
+    }
+  },
+  "synthetic_silence": {
+    "duration_s": 2,
+    "events": 0
+  },
+  "limits": "one solo voice recording, no electronic music or independent holdout; no master comparison; hybrid preserves baseline and is not an accuracy improvement",
+  "dettato": {
+    "version": "2.0.1",
+    "model_manifest_sha256": "0aaffa4a736ec77bd4085903f7fa08aad3db5b5109b84266623bcee888fd9e52",
+    "events": 27,
+    "annotator_A1": {
+      "onset": {
+        "tp": 13,
+        "fp": 14,
+        "fn": 22
+      },
+      "complete": {
+        "tp": 9,
+        "fp": 18,
+        "fn": 26
+      }
+    },
+    "annotator_A2": {
+      "onset": {
+        "tp": 14,
+        "fp": 13,
+        "fn": 13
+      },
+      "complete": {
+        "tp": 10,
+        "fp": 17,
+        "fn": 17
+      }
+    },
+    "inference_seconds_including_load": 55.195864923,
+    "separate_run_seconds_including_load": 45.177390841,
+    "separate_run_peak_rss_kib": 1588988
+  },
+  "consensus": {
+    "accepted_proposals": 0,
+    "abstentions": 41,
+    "selected_output": "Basic Pitch baseline unchanged"
+  },
+  "phase4": {
+    "status": "development_only_not_acceptance",
+    "audio": "original FluidSynth-generated electronic-style mixture with bass, lead, pad and kick; not a natural recording",
+    "wav_sha256": "c364d12a2f83fc39fb838cfd605753df1b7ff14d1ae9800f6250060657966163",
+    "reference_sha256": "942e2bdc234ad283b0790916b050be371132e398d7e5db6d857355329fb5bac6",
+    "soundfont_sha256": "c5378b62028c920cb11e4803327983fee2f2cdff5dc89c708e39da417e51c854",
+    "soundfont": "TimGM6mb, GPL-2, not redistributed",
+    "reference": "27 scheduled notes; detected ends measured against scheduled MIDI Note Off",
+    "basic_pitch": {
+      "onset": [
+        24,
+        23,
+        3
+      ],
+      "complete": [
+        3,
+        44,
+        24
+      ],
+      "seconds": 2.947
+    },
+    "dettato": {
+      "onset": [
+        26,
+        0,
+        1
+      ],
+      "complete": [
+        24,
+        2,
+        3
+      ],
+      "seconds": 33.02
+    },
+    "hybrid": {
+      "onset": [
+        24,
+        23,
+        3
+      ],
+      "complete": [
+        3,
+        44,
+        24
+      ],
+      "abstentions": 49,
+      "accepted": 0,
+      "baseline": "basic-pitch"
+    },
+    "metrics": "TP FP FN; independently crosschecked mir_eval 0.8.2; CPU times overlap and are not benchmark comparisons",
+    "long_test": {
+      "duration_s": 70.5902947845805,
+      "method": "13 concatenations of same synthetic development clip",
+      "full_events": 569,
+      "block_events": 562,
+      "onset_match": 555,
+      "block_only": 7,
+      "full_only": 14,
+      "complete_match": 546,
+      "complete_block_only": 16,
+      "complete_full_only": 23,
+      "conclusion": "FAIL parity; experimental only"
+    }
+  },
+  "phase5": {
+    "status": "experimental_not_accepted",
+    "basis": "same 70.59s repeated synthetic development audio; full inference is comparison, not truth",
+    "fixed_edge_oracle": "PASS sample-grid ownership, four rates, 7.2s core and 0.9s overlap; only sample-aligned synthetic events",
+    "block_results": [
+      {
+        "core_s": 7.2,
+        "overlap_s": 0.9,
+        "onset_match": 550,
+        "block_only": 21,
+        "full_only": 19,
+        "complete_match": 531,
+        "complete_block_only": 40,
+        "complete_full_only": 38
+      },
+      {
+        "core_s": 10,
+        "overlap_s": 3,
+        "onset_match": 550,
+        "block_only": 19,
+        "full_only": 19,
+        "complete_match": 534,
+        "complete_block_only": 35,
+        "complete_full_only": 35
+      },
+      {
+        "core_s": 20,
+        "overlap_s": 2,
+        "onset_match": 555,
+        "block_only": 7,
+        "full_only": 14,
+        "complete_match": 546,
+        "complete_block_only": 16,
+        "complete_full_only": 23
+      },
+      {
+        "core_s": 20,
+        "overlap_s": 4,
+        "onset_match": 558,
+        "block_only": 14,
+        "full_only": 11,
+        "complete_match": 546,
+        "complete_block_only": 26,
+        "complete_full_only": 23
+      }
+    ],
+    "distance_to_boundary_20_2": "onset: 11 of 14 full-only and 5 of 7 block-only >2 seconds from nearest boundary; no causal claim",
+    "duration_smoke_tests": [
+      {
+        "seconds": 65.16,
+        "elapsed": 3.829,
+        "events": 524,
+        "cumulative_rss_kib": 297848
+      },
+      {
+        "seconds": 195.481,
+        "elapsed": 6.56,
+        "events": 1567,
+        "cumulative_rss_kib": 302548
+      },
+      {
+        "seconds": 325.801,
+        "elapsed": 9.341,
+        "events": 2610,
+        "cumulative_rss_kib": 305324
+      },
+      {
+        "seconds": 651.603,
+        "elapsed": 18.167,
+        "events": 5234,
+        "cumulative_rss_kib": 306432
+      }
+    ],
+    "duration_limit": "repeated synthetic clip with tails and gaps; no accuracy or identity measurements",
+    "selection_test": "retrospective explicit Dettato baseline, no automatic decision and no improvement over Dettato",
+    "master": "BLOCKED unavailable in environment"
+  },
+  "phase6": {
+    "status": "experimental_parity_not_accuracy_certification",
+    "method": "Basic Pitch 0.4.0 official preprocessing and globally aligned model windows, disk-backed activations and one upstream global decoder",
+    "development": {
+      "wav_sha256": "0b8ba5e640925f76c5be98f82b6859cbbde685080c02a61bdeee87ea8185da96",
+      "duration_s": 70.5902947845805,
+      "description": "13 repetitions of same synthetic development mix",
+      "model_sha256": "2c3c1d144bfa61ad236e92e169c13535c880469a12a047d4e73451f2c059a0ec",
+      "events_full": 569,
+      "events_global": 569,
+      "exact_ordered_pitch_onset_end_raw_score": true,
+      "onset_tp_fp_fn": [
+        312,
+        257,
+        39
+      ],
+      "complete_tp_fp_fn": [
+        22,
+        547,
+        329
+      ],
+      "reference": "351 programmed MIDI notes; MIREX offset against note-off",
+      "global_seconds_including_load": 3.8676,
+      "global_peak_rss_kib": 328780,
+      "full_previous_process_seconds": 3.2893,
+      "full_previous_process_peak_rss_kib": 323084,
+      "timing_caveat": "different processes and runs; not a controlled performance comparison"
+    },
+    "vocal_contrast": {
+      "wav_sha256": "0978bde1c130ae26a9cfcd90012f12fdaf9877bbe45cf21c5237ba7ac9b8703b",
+      "description": "Vocadito track 10, 44.1kHz; used before, not independent",
+      "events_full": 28,
+      "events_global": 28,
+      "exact_ordered_pitch_onset_end_raw_score": true
+    },
+    "limitations": "full WAV resampled in RAM and global decoder allocates memory; memmapped activations do not establish streaming, lower peak RAM, offline certification, independent holdout or musical gain"
+  },
+  "phase7": {
+    "status": "experimental_native_rate_only",
+    "model_sha256": "2c3c1d144bfa61ad236e92e169c13535c880469a12a047d4e73451f2c059a0ec",
+    "benchmark_single_runs": [
+      {
+        "duration_s": 30,
+        "wav_sha256": "fc16436bbfb9f9f7a9e8f900e065ff9d6b758460026442a127d3f235bd55dc44",
+        "events": 249,
+        "event_fields_sha256": "91922b9b8a47a666ff045aea7860eaad2212ebbfcaa56143221923a204fa6fd3",
+        "whole": {
+          "elapsed_s": 2.006,
+          "cpu_s": 2.686,
+          "peak_rss_kib": 303808
+        },
+        "stream_native": {
+          "elapsed_s": 1.542,
+          "cpu_s": 2.418,
+          "peak_rss_kib": 234952
+        },
+        "temp_activation_bytes": 4540800
+      },
+      {
+        "duration_s": 70.5902947846,
+        "wav_sha256": "0b8ba5e640925f76c5be98f82b6859cbbde685080c02a61bdeee87ea8185da96",
+        "events": 569,
+        "event_fields_sha256": "964bc9e28080adcad1120f9904cd5e2174f9e9039706790b249d2a592e67e00f",
+        "whole": {
+          "elapsed_s": 3.325,
+          "cpu_s": 4.967,
+          "peak_rss_kib": 329504
+        },
+        "stream_native": {
+          "elapsed_s": 2.972,
+          "cpu_s": 5.245,
+          "peak_rss_kib": 258392
+        },
+        "temp_activation_bytes": 10683200
+      },
+      {
+        "duration_s": 195.4808163,
+        "wav_sha256": "903fcada0d9d687af87e9780607a65f4cac873d1fb208ab0aeaa5784e5f8bfdb",
+        "events": 1563,
+        "event_fields_sha256": "7e0b470cf226b38fd324d7123d50a0b869d1ed4f60ea94bd23e0dc8898d33960",
+        "whole": {
+          "elapsed_s": 6.528,
+          "cpu_s": 10.678,
+          "peak_rss_kib": 410692
+        },
+        "stream_native": {
+          "elapsed_s": 5.415,
+          "cpu_s": 9.643,
+          "peak_rss_kib": 328340
+        },
+        "temp_activation_bytes": 29587360
+      },
+      {
+        "duration_s": 325.8013605,
+        "wav_sha256": "497c125e77b34b4e9aed9e8faed71fb8a8cb4b77ea3587e839f3ed753d523910",
+        "events": 2606,
+        "event_fields_sha256": "5aab4fc3e24ff3b28feb092715dc0d383bbda3dfa997b80f0f145771c92e0234",
+        "whole": {
+          "elapsed_s": 9.921,
+          "cpu_s": 16.193,
+          "peak_rss_kib": 487020
+        },
+        "stream_native": {
+          "elapsed_s": 9.668,
+          "cpu_s": 16.216,
+          "peak_rss_kib": 393096
+        },
+        "temp_activation_bytes": 49311680
+      },
+      {
+        "duration_s": 651.6027210884,
+        "wav_sha256": "260e271d8382a3e9d96d89cdf20a740bb7292b7f51fd23c2e9c3d84df93f3c0b",
+        "events": 5191,
+        "event_fields_sha256": "72b49fca1227e9d66304318b7812de2198d8309d94c0a2a56d90c80172903ba9",
+        "whole": {
+          "elapsed_s": 23.798,
+          "cpu_s": 35.434,
+          "peak_rss_kib": 715244
+        },
+        "stream_native": {
+          "elapsed_s": 25.054,
+          "cpu_s": 38.56,
+          "peak_rss_kib": 578264
+        },
+        "temp_activation_bytes": 98625120
+      }
+    ],
+    "caveat": "one run per mode, separate processes; 10-minute runs overlapped with another experiment; synthetic repeated clip, 22050 Hz stereo; no broad accuracy or speed claim",
+    "rate_contrast": "eight resampled variants of same 5.4s synthetic clip, 16/22.05/44.1/48 kHz mono/stereo; whole mode exact event parity, not independent",
+    "fresh_vocal": "Vocadito v3 track 1 SHA b509768315efad8120183b48e01d6090f1649d5bcc691241940dc7a100274ab8; exact event parity whole mode, model training overlap unknown; not electronic",
+    "stream_limits": "only native 22050 Hz WAV mono/stereo; no streaming resampling, global decoding and activation storage remain unbounded in duration; not default"
+  },
+  "phase8": {
+    "status": "development_diagnostic_not_acceptance",
+    "dataset": {
+      "name": "Groove MIDI Dataset v1.0.0",
+      "license": "CC BY 4.0",
+      "owner": "Google LLC",
+      "reference": "GROOVE-DEV-MANIFEST.json",
+      "source_audio_sha256": "a95d0c1e9d4ec05b97d57887c70b815e6fbb2963f0924a69f422eb02e953bd21",
+      "source_midi_sha256": "866559edca020bd4513bd0c1759ce9a375a80dea85040e5874f10860d4bfd208",
+      "clip_sha256": "c7cf50ee243f9521339200b6aba405c99396a3e39c20a59838baeee1ab278390",
+      "selection": "first 8 seconds; development, not independent holdout; first/last 50ms excluded"
+    },
+    "dettato": {
+      "drum_onset_exact_gm": {
+        "tp": 46,
+        "fp": 44,
+        "fn": 22,
+        "precision": 0.5111111111111111,
+        "recall": 0.6764705882352942,
+        "f1": 0.5822784810126582
+      },
+      "tonal_events_unscored": 0,
+      "model_seconds_concurrent": 49.2356
+    },
+    "basic_pitch": {
+      "drum_metrics": "SKIPPED, no drum-track output",
+      "tonal_events_unscored": 5,
+      "model_seconds_concurrent": 2.3428
+    },
+    "hybrid": {
+      "baseline": "basic-pitch",
+      "drum_metrics": "SKIPPED, baseline has no drum track",
+      "tonal_events_unscored": 5,
+      "accepted": 0,
+      "abstentions": 95
+    },
+    "trace": {
+      "decoder_source_sha256": "85c55fb1f09b39179d388fba65c7becb9bf9f86276495405e067a566ca3dc248",
+      "notes_same_as_stock": true,
+      "notes": 5,
+      "attack_candidates": 10,
+      "candidate_discarded": 10,
+      "first_mask_owner_count": 0,
+      "note": "diagnostic; Melodia masks not traced; no automatic onset correction"
+    },
+    "limitations": "one human-performed electronic drum control only; MIDI GM exact pitch is not acoustic ground truth; no bass/pads/song or independent reserve; no accuracy improvement",
+    "dot_handoff": "1a7e9bac7e6998f34d18d12765b33c337a2698ee",
+    "onset_owner": {
+      "policy": "synthetic prototype only",
+      "synthetic_tests": 5,
+      "connected_to_pipeline": false,
+      "independent_holdout": "SKIPPED",
+      "trace_python_equivalence": "BLOCKED"
+    },
+    "calibration": "Dot TS diagnostic only; selection blocked; no confidence transfer to Python"
+  },
+  "phase9_scientific_transfer": {
+    "date_utc": "2026-12-04",
+    "status": "diagnostic_not_acceptance",
+    "melodia_vectors": {
+      "status": "PASS",
+      "vectors": 4,
+      "writes": 641,
+      "scope": "synthetic, stock decoder output retained"
+    },
+    "fmp2_base": {
+      "three_reference_hashes": "PASS",
+      "complex_byte_identity": "FAIL",
+      "complex_sample_tolerance": "SKIPPED: reference PCM not available"
+    },
+    "fvs1_stage": {
+      "eight_controls": "PASS",
+      "full_note": "BLOCKED: transition and remaining harmonics unspecified"
+    },
+    "independent_onset_accuracy": "BLOCKED: authorized original inputs not available",
+    "new_electronic_accuracy": "SKIPPED: no new independently verified annotations"
+  },
+  "phase10_fmp2_grid": {
+    "date_utc": "2026-12-04",
+    "status": "PASS_SYNTHETIC_NUMERIC_ONLY",
+    "pcm_vectors": 8,
+    "samples": 256000,
+    "acceptance": "all published SHA-256 exact",
+    "fvs1_full_note": "BLOCKED: transition and remaining harmonics unspecified"
+  },
+  "phase10_owner_groove": {
+    "date_utc": "2026-12-04",
+    "dataset": "Groove development 8s",
+    "wav_sha256": "c7cf50ee243f9521339200b6aba405c99396a3e39c20a59838baeee1ab278390",
+    "status": "PASS_INTEGRATION_ONLY",
+    "stock_events": 5,
+    "proposals": 0,
+    "modified": 0,
+    "event_origin": "Melodia",
+    "precision": "NOT_MEASURED"
+  },
+  "phase10_neon": {
+    "source": "Vibez demo",
+    "revision": "1d2c708ffedfbe03256e1cc9003c57be417cdfcd",
+    "demo_sha256": "6bfb9b3715c311f0d5ae522fe276dc6297b97f996c90dfe6cb290944b9eb7e02",
+    "source_fetch": "PASS",
+    "render_and_benchmark": "BLOCKED: Rust/Cargo 1.94 and exact frozen driver/reference manifest unavailable"
+  },
+  "phase11_audio_support": {
+    "date_utc": "2026-12-04",
+    "status": "PASS_SYNTHETIC_GUARD",
+    "cases": "Dot 5.5 s boundary and outside-end vectors plus invalid intervals",
+    "musical_accuracy": "NOT_MEASURED"
+  },
+  "phase11_fvs1_whole": {
+    "date_utc": "2026-12-04",
+    "status": "PASS_SYNTHETIC_NUMERIC_ONLY",
+    "pcm_vectors": 14,
+    "samples": 448000,
+    "acceptance": "all published SHA-256 exact",
+    "independent_acoustic_validation": "BLOCKED"
+  },
+  "phase11_release": {
+    "date_utc": "2026-12-04",
+    "status": "PASS_SYNTHETIC_PROPOSALS_ONLY",
+    "vectors": 5,
+    "positive_end_s": 0.85,
+    "independent_real_replay": "BLOCKED",
+    "automatic_activation": "BLOCKED"
+  },
+  "phase11_onset_egset": {
+    "status": "FAIL_ACTIVATION",
+    "source": "Dot independent result, not reproduced locally",
+    "recovered_attacks": 8,
+    "previously_correct_attacks_lost": 4
+  },
+  "neon_replay_pcm": {
+    "date_utc": "2026-12-04",
+    "status": "PASS_SOURCE_RENDER_REPRODUCTION",
+    "source_revision": "1d2c708ffedfbe03256e1cc9003c57be417cdfcd",
+    "renders": 2,
+    "output_hashes_per_render": 6,
+    "stereo_frames_per_render": 9398706,
+    "original_tonal_command_references": 123,
+    "transcription_scores": "NOT_YET_MEASURED"
+  },
+  "neon_basic_pitch_local": {
+    "status": "PASS_DIAGNOSTIC_ONLY",
+    "source_revision": "1d2c708ffedfbe03256e1cc9003c57be417cdfcd",
+    "wav_sha256": "4dfc27d04fa2556a7dec29ac2bd3fa635b3efa9b0bcaffcb1bd66cf4f3b40bf7",
+    "pcm_sha256": "88f3271a590de0bd18673e361df8f9fa0dd5a8aa312fee5faf5d8fb040464e6a",
+    "model_sha256": "2c3c1d144bfa61ad236e92e169c13535c880469a12a047d4e73451f2c059a0ec",
+    "reference": "123 tonal project command gates, no audible end, no drum kit",
+    "events": 144,
+    "rejected_temporal_events": 0,
+    "onset": {
+      "tp": 88,
+      "fp": 56,
+      "fn": 35
+    },
+    "complete": {
+      "tp": 30,
+      "fp": 114,
+      "fn": 93
+    },
+    "mir_eval": "same counts",
+    "wall_s": 3.4077,
+    "cpu_s": 4.5473,
+    "max_rss_kib": 298936,
+    "dot_comparison": "Dot had 146 events; local trace and pipeline match; cause unresolved"
+  },
+  "neon_dettato_local": {
+    "status": "PASS_DIAGNOSTIC_ONLY",
+    "wav_sha256": "4dfc27d04fa2556a7dec29ac2bd3fa635b3efa9b0bcaffcb1bd66cf4f3b40bf7",
+    "model_manifest_sha256": "0aaffa4a736ec77bd4085903f7fa08aad3db5b5109b84266623bcee888fd9e52",
+    "reference": "123 tonal command gates; silent unassigned drum kit",
+    "total_events": 123,
+    "tonal_events": 115,
+    "excluded_percussion_labeled_events": 8,
+    "rejected_temporal_events": 0,
+    "onset": {
+      "tp": 115,
+      "fp": 0,
+      "fn": 8
+    },
+    "complete": {
+      "tp": 104,
+      "fp": 11,
+      "fn": 19
+    },
+    "mir_eval": "same counts",
+    "wall_s": 169.1646,
+    "cpu_s": 295.7606,
+    "max_rss_kib": 1772456,
+    "conditions": "some diagnostics concurrent; resources indicative",
+    "all_emissions": {
+      "onset": {
+        "tp": 115,
+        "fp": 8,
+        "fn": 8
+      },
+      "complete": {
+        "tp": 104,
+        "fp": 19,
+        "fn": 19
+      },
+      "scope": "all outputs, silent drum kit; command gates not acoustic ends"
+    }
+  },
+  "neon_hybrid_local": {
+    "status": "SAFE_ABSTENTION_NO_IMPROVEMENT",
+    "baseline": "basic-pitch",
+    "secondary": "dettato",
+    "events": 144,
+    "accepted_proposals": 0,
+    "abstentions": 179,
+    "onset": {
+      "tp": 88,
+      "fp": 56,
+      "fn": 35
+    },
+    "complete": {
+      "tp": 30,
+      "fp": 114,
+      "fn": 93
+    },
+    "notes": "baseline unchanged; no automatic selection"
+  },
+  "phase13_evaluator_integrity": {
+    "status": "PASS_SYNTHETIC_NEGATIVE_CONTROLS",
+    "completion_attestation": "NOT_INDEPENDENTLY_VERIFIED",
+    "tests": 73
+  },
+  "phase13_neon_resampling": {
+    "status": "PASS_DIAGNOSTIC_REPLAY",
+    "soxr_pcm_sha256": "15d89d7bd0066df82690b128ad2c6dae9a7d7afe424455504a472b3df4632cc6",
+    "poly_pcm_sha256": "6d98d57ae2b8d7dd11d14c276286133abcf88f56d38156754ffbe195fa026351",
+    "soxr_events": 144,
+    "poly_events": 146,
+    "exact_triples_common": 135,
+    "soxr_only": 9,
+    "poly_only": 11,
+    "common_correct_onset_identities": 88,
+    "common_correct_complete_identities": 30,
+    "selection": "BLOCKED_FOR_SELECTION"
+  },
+  "phase13_neon_dettato_stages": {
+    "status": "PASS_DIAGNOSTIC_STOCK_EXACT",
+    "stock_events": 123,
+    "tonal_raw": 121,
+    "tonal_repair": 115,
+    "tonal_grouped": 115,
+    "drum_labeled": 8,
+    "raw": {
+      "onset": {
+        "tp": 119,
+        "fp": 2,
+        "fn": 4
+      },
+      "complete": {
+        "tp": 113,
+        "fp": 8,
+        "fn": 10
+      }
+    },
+    "repair": {
+      "onset": {
+        "tp": 115,
+        "fp": 0,
+        "fn": 8
+      },
+      "complete": {
+        "tp": 104,
+        "fp": 11,
+        "fn": 19
+      }
+    },
+    "grouped": {
+      "onset": {
+        "tp": 115,
+        "fp": 0,
+        "fn": 8
+      },
+      "complete": {
+        "tp": 104,
+        "fp": 11,
+        "fn": 19
+      }
+    },
+    "raw_to_repair": {
+      "onset_gained": 0,
+      "onset_lost": 4,
+      "complete_gained": 2,
+      "complete_lost": 11
+    },
+    "repair_to_grouped": {
+      "onset_gained": 0,
+      "onset_lost": 0,
+      "complete_gained": 0,
+      "complete_lost": 0
+    },
+    "score_discards": 6,
+    "window_vetoes": 0,
+    "inserted": 0,
+    "group_dedup": 0,
+    "selection": "BLOCKED_FOR_SELECTION"
+  },
+  "phase13_tectonic_local": {
+    "status": "CONDITIONAL_DIAGNOSTIC_PARTIAL_REFERENCE",
+    "wav_sha256": "8ea4c2b4aefef6e93f1455e6e050ebd6ae19f80fd497e9789ea0295bdb04b031",
+    "reference_sha256": "84c2c7a60ed73e096b4d1545a1f16e2b2e6a0f2834264a4a81f9acc957b76386",
+    "reference_total": 190,
+    "reference_scored": 174,
+    "scope": "three tonal command tracks, percussion not globally annotated; MIDI gates not acoustic ends",
+    "basic_pitch": {
+      "onset": {
+        "tp": 143,
+        "fp": 19,
+        "fn": 31
+      },
+      "complete": {
+        "tp": 104,
+        "fp": 58,
+        "fn": 70
+      },
+      "wall_s": 2.7264,
+      "cpu_s": 3.7592,
+      "max_rss_kib": 295928
+    },
+    "dettato": {
+      "onset": {
+        "tp": 144,
+        "fp": 17,
+        "fn": 30
+      },
+      "complete": {
+        "tp": 144,
+        "fp": 17,
+        "fn": 30
+      },
+      "rejected_temporal_events": 2,
+      "percussion_labeled_excluded": 1,
+      "wall_s": 74.6257,
+      "cpu_s": 130.0425,
+      "max_rss_kib": 1610532
+    },
+    "hybrid": {
+      "baseline": "basic-pitch",
+      "accepted": 0,
+      "abstentions": 224,
+      "output": "baseline unchanged"
+    },
+    "render_limitations": "18 expected empty sample warnings; missing Carla/lsmod warnings, project has no Carla tags; impact not independently excluded",
+    "selection": "BLOCKED_FOR_SELECTION"
+  },
+  "phase14_expanded_2026_12_05": {
+    "status": "diagnostic_not_acceptance",
+    "lightweight_tests": {
+      "executed": 98,
+      "passed": 97,
+      "skipped": 1
+    },
+    "onnx_silence": {
+      "status": "PASS_diagnostic_only",
+      "samples": 21830,
+      "sample_rate": 22050,
+      "channels": 1,
+      "batch_size": 1,
+      "runtime": "onnxruntime 1.32.0 CPU",
+      "model_sha256": "2c3c1d144bfa61ad236e92e169c13535c880469a12a047d4e73451f2c059a0ec",
+      "global_inferred_onset_shape": [
+        85,
+        88
+      ],
+      "nonfinite_count": 0,
+      "notes_generated": false,
+      "qualification": "This run did not reproduce the nonfinite observation reported by Dot; conditions require investigation."
+    },
+    "realization_manifest": "synthetic tests pass; external dataset manifests not available",
+    "recovery": "diagnostic only; no correction approved",
+    "independent_musical_improvement": "BLOCKED"
+  },
+  "phase14_final_2026_12_05": {
+    "status": "diagnostic_not_acceptance",
+    "atomic_vectors": {
+      "source": "ATOMIC-RELATED-EDITS-QA-202.json",
+      "passed": 11,
+      "total": 11,
+      "qualification": "witness evidence is fixture-only; no automatic application"
+    },
+    "onnx_silence": {
+      "runtime": "1.20.1 CPU intra 2 inter 1",
+      "batch_1_inferred_nonfinite": 7480,
+      "batch_2_inferred_nonfinite": 0,
+      "batch_3_inferred_nonfinite": 0,
+      "events_per_batch": [
+        0,
+        0,
+        0
+      ],
+      "details": "ONNX-BATCH-QA-2026-12-05.json"
+    },
+    "neon_identity": {
+      "scope": "tonal, non-quarantined, project command gates",
+      "raw_quarantined": 2,
+      "raw_complete": [
+        111,
+        8,
+        12
+      ],
+      "grouped_complete": [
+        104,
+        11,
+        19
+      ],
+      "complete_reference_ids_lost": 11,
+      "complete_reference_ids_gained": 4,
+      "qualification": "retrospective; historical universe differs; not new inference"
+    },
+    "realization": "PASS Neon external Dot 208 manifest and negative controls; new_render, exact relation not certified; other banks not run",
+    "independent_music_recovery": "BLOCKED",
+    "onnx_thread_batch_matrix": {
+      "default": [
+        0,
+        0,
+        0
+      ],
+      "intra2_inter1": [
+        7480,
+        0,
+        0
+      ],
+      "intra1_inter1": [
+        7480,
+        7480,
+        7480
+      ],
+      "stock_events_all_zero": true,
+      "runtime": "onnxruntime 1.20.1 CPU, numpy 1.26.4",
+      "source_block_sha_mismatch": "open; see QA-REPORT.md"
+    }
+  },
+  "phase14_engineering_2026_12_05": {
+    "status": "diagnostic_not_musical_certification",
+    "synthetic_e2e": "E2E-SYNTHETIC-QA-2026-12-05.json",
+    "onnx_signal_matrix": "ONNX-SIGNAL-MATRIX-QA-2026-12-05.json",
+    "onnx_controller_sha_discrepancy": "resolved: published file has one additional trailing LF",
+    "technical_candidate_extracted_tests": {
+      "discovered": 101,
+      "passed": 100,
+      "skipped": 1
+    },
+    "external_realizations": {
+      "Neon": "PASS against external manifest; new_render",
+      "Tectonic": "BLOCKED historical WAV differs from local render",
+      "Jersey": "BLOCKED inputs unavailable",
+      "Immelmann": "BLOCKED inputs unavailable",
+      "NiftySardine": "BLOCKED inputs unavailable"
+    },
+    "jersey_atomic_replay": "BLOCKED required WAV, trace, frozen references"
+  },
+  "phase15_2026_12_05": {
+    "status": "diagnostic_not_musical_certification",
+    "long_synthetic_duration_s": 651.6027210884354,
+    "offline_global_whole": {
+      "wav_sha256": "260e271d8382a3e9d96d89cdf20a740bb7292b7f51fd23c2e9c3d84df93f3c0b",
+      "mode": "whole",
+      "events": 5191,
+      "event_fields_sha256": "72b49fca1227e9d66304318b7812de2198d8309d94c0a2a56d90c80172903ba9",
+      "elapsed_s": 25.899434318000203,
+      "cpu_s": 38.283639069,
+      "peak_rss_kib_linux": 733008,
+      "temp_activation_bytes": 98625120,
+      "details": {
+        "windows": 398,
+        "activation_frames": 56037,
+        "hop_samples": 36164,
+        "model_rate_hz": 22050,
+        "overlap_samples": 7680,
+        "decoder": "global",
+        "preprocessing": "upstream librosa whole WAV"
+      }
+    },
+    "offline_global_stream_native": {
+      "wav_sha256": "260e271d8382a3e9d96d89cdf20a740bb7292b7f51fd23c2e9c3d84df93f3c0b",
+      "mode": "stream-native",
+      "events": 5191,
+      "event_fields_sha256": "72b49fca1227e9d66304318b7812de2198d8309d94c0a2a56d90c80172903ba9",
+      "elapsed_s": 28.918558086000303,
+      "cpu_s": 42.717819284,
+      "peak_rss_kib_linux": 618428,
+      "temp_activation_bytes": 98625120,
+      "details": {
+        "windows": 398,
+        "activation_frames": 56037,
+        "hop_samples": 36164,
+        "model_rate_hz": 22050,
+        "overlap_samples": 7680,
+        "decoder": "global",
+        "preprocessing": "native-rate streaming WAV; no resampling"
+      }
+    },
+    "event_hash_equal": true,
+    "offline_pipeline": {
+      "elapsed_seconds": 30.49126764399989,
+      "cpu_seconds": 43.427837444,
+      "peak_rss_kib": 805176,
+      "events": 5191,
+      "quarantine": 0,
+      "midi_abstentions": 0,
+      "zip_sha256": "0788d78c3369600259570c280af1b85184e2e136cfccafe4b455fb16f263472c",
+      "scope": "synthetic repeated audio, Basic Pitch ONNX CPU, WAV validation and ZIP reimport; no musical accuracy assertion"
+    },
+    "offline_install": "PASS limited ONNX route; pip check FAIL because declared TensorFlow is absent",
+    "physical_devices": "SKIPPED Raspberry Pi, Android and browser",
+    "basic_pitch_cold_warm": {
+      "scope": "Basic Pitch ONNX 0.4.0, single 3-second synthetic note, repeated same adapter, CPU; cold includes load, warm reuses model",
+      "model_sha256": "2c3c1d144bfa61ad236e92e169c13535c880469a12a047d4e73451f2c059a0ec",
+      "wav_sha256": "45e2f6e4676fb3c4fb7d1124c68818ce644850c74d27e6c1d2dc715a71a6cf09",
+      "peak_rss_kib": 308460,
+      "results": [
+        {
+          "elapsed_seconds": 2.8585140140003205,
+          "cpu_seconds": 2.8529995329999998,
+          "events": 1,
+          "event_sha256": "b91ba2b78c96b3f038dc60574202c9eb4e6536f38d85c2e7c0491f3b84142502"
+        },
+        {
+          "elapsed_seconds": 0.09877566399973148,
+          "cpu_seconds": 0.16360155099999973,
+          "events": 1,
+          "event_sha256": "b91ba2b78c96b3f038dc60574202c9eb4e6536f38d85c2e7c0491f3b84142502"
+        }
+      ],
+      "parity_exact": true
+    },
+    "dettato_cold_warm": {
+      "scope": "real Dettato 2.0.1 stock, 3-second synthetic note, repeated same in-memory model, CPU, no musical accuracy claim",
+      "manifest_sha256": "0aaffa4a736ec77bd4085903f7fa08aad3db5b5109b84266623bcee888fd9e52",
+      "model_bytes": 112763490,
+      "wav_sha256": "45e2f6e4676fb3c4fb7d1124c68818ce644850c74d27e6c1d2dc715a71a6cf09",
+      "model_load_seconds": 0.6021133350004675,
+      "peak_rss_kib": 1601368,
+      "results": [
+        {
+          "events": 1,
+          "event_sha256": "cf7bc56f9ea091d1d7d13c4c8adb6329c20fa3db151179c4d3a47ec82e5034ee",
+          "elapsed_seconds": 30.89156590499988,
+          "cpu_seconds": 53.745083793
+        },
+        {
+          "events": 1,
+          "event_sha256": "cf7bc56f9ea091d1d7d13c4c8adb6329c20fa3db151179c4d3a47ec82e5034ee",
+          "elapsed_seconds": 25.681499973999962,
+          "cpu_seconds": 47.759904082
+        }
+      ],
+      "parity_exact": true
+    },
+    "timing_qualification": "Mediciones individuales en procesos separados; se solaparon parcialmente y tienen carga de CPU distinta. No comparar como benchmark controlado entre motores.",
+    "jersey_214": {
+      "status": "PASS_diagnostic_PCM_and_stock_trace",
+      "project_sha256": "1ee7f2e9ca0186dc8c01e9571872ce0eb6cb6edb6137bfd73a8f5ab719187acf",
+      "renderer_sha256": "7580e832b9a10041ef632ebf2d70d588f41c31be8c6c80d1f9a96d1c0871298b",
+      "six_project_and_pcm_full_and_crop": "6/6 match Dot 214",
+      "render_wav_headers": "hash differs from Dot 214",
+      "xpma_crop_pcm_sha256": "8a381851a56fa8e646df81759ef1adca706d8e25173afa8754ca7a2a32f66268",
+      "xpma_crop_wav_sha256": "d20f5a9edd6a35b7090490fd3be833cf1c2790045f817d191ffdcfa9fa21ce53",
+      "stock_observer": {
+        "raw": 98,
+        "valid": 96,
+        "quarantined": 2,
+        "exact_equal": true
+      },
+      "token": 70,
+      "candidate": "1/70/0",
+      "isolated_overlap_ms": 370.77704225229445,
+      "pair_gap_ms": 19.439408310100603,
+      "single_restoration": "abstained_overlap",
+      "atomic_bundle": "abstained_missing_independent_witness",
+      "reference_identity_delta": "BLOCKED frozen canonical reference not transferred; no musical improvement claimed"
+    },
+    "lightweight_current": {
+      "discovered": 105,
+      "pass": 104,
+      "skipped": 1,
+      "network": "blocked via unshare -Urn"
+    },
+    "candidate_83ad7f2": {
+      "artifact_id": 15931656649,
+      "run_id": 47517372983,
+      "zip_sha256": "4b3358de0c9734d0d2d3e7b8e4fd0eb7cd39ad40ee26a2ca73481d182b97f4ce",
+      "extracted_tests": {
+        "pass": 103,
+        "skipped": 1
+      },
+      "note": "candidate snapshot predates one subsequent unit test"
+    }
+  },
+  "phase15b_rpi4_2026_12_05": {
+    "status": "experimental_not_physical",
+    "target": "Raspberry Pi 4 Model B ARM64 4GB",
+    "source_commit": "8029808f631748ac79e6f79ae4ffb37c074cd46e",
+    "artifact_run": 47536999708,
+    "artifact_id": 15939478063,
+    "zip_sha256": "b9f668b7c11e366ce2195bf1fae36333b7efd4afb26006af09f93a6f141198dc",
+    "lightweight_tests": {
+      "passed": 110,
+      "skipped": 1
+    },
+    "x86_loopback_real_inference": "PASS synthetic one note; JSON CSV MIDI reimport",
+    "x86_cancellation": "PASS",
+    "x86_chromium_1280x800": "PASS viewport, theme, token login",
+    "arm64_physical": "SKIPPED",
+    "arm64_emulation": "SKIPPED",
+    "tls_lan": "SKIPPED",
+    "systemd_cgroup": "SKIPPED",
+    "hotspot": "BLOCKED",
+    "musical_accuracy": "not measured"
+  },
+  "rpi4_phase16": {
+    "date_utc": "2026-12-05",
+    "status": "diagnostic_not_acceptance",
+    "arm64_generic_ci": {
+      "run": 47548986409,
+      "status": "PASS",
+      "engine": "Basic Pitch 0.4.0 ONNX",
+      "input": "señales sintéticas",
+      "pip_check": "FAIL: TensorFlow no instalado",
+      "physical_rpi": "BLOCKED"
+    },
+    "x86_64_server": {
+      "status": "PASS",
+      "input": "nota sintética",
+      "events_json": 1,
+      "events_csv": 1,
+      "events_midi": 1,
+      "network": "loopback; TLS LAN no probado"
+    },
+    "musical_accuracy": null,
+    "automatic_selection": "BLOCKED_FOR_SELECTION",
+    "artifact": {
+      "workflow": 47549846158,
+      "artifact_id": 15944962147,
+      "source_commit": "6a3d9f9554b7a77bd078006ba21ef0dfd997297a",
+      "sha256_inner": "c6c3df505c1c8642c4d3ec63aaeaa4cce9d10ca812b8e9fbc5d470a160d6b16e",
+      "sha256_container": "f5e49e6f9afc2e40a92eda1fdf37df969015ccfee2dec1052191f1a4b4370f7b",
+      "recovered_and_verified": true,
+      "extracted_tests": "113 PASS, 1 SKIPPED, dependencias preexistentes x86-64"
+    }
+  },
+  "rpi4_phase16b": {
+    "utc": "2026-12-05",
+    "arm64_offline": {
+      "workflow": 47551109622,
+      "environment": "contenedor Debian Bookworm en runner ARM64 genérico; network none",
+      "test_status": "118 PASS, 1 SKIPPED",
+      "six_synthetic_wav": "PASS de integridad; no es precisión musical",
+      "model_sha256": "2c3c1d144bfa61ad236e92e169c13535c880469a12a047d4e73451f2c059a0ec",
+      "peak_rss_kib": 414944,
+      "pip_check": "FAIL: TensorFlow ausente",
+      "artifact_id": 15945219318
+    },
+    "physical_rpi": "BLOCKED",
+    "dettato_arm64": {
+      "workflow": 47551477760,
+      "input": "WAV sintético 2 s",
+      "events": 1,
+      "quarantine": 0,
+      "wall_seconds": 40.32,
+      "peak_rss_kib": 1506580,
+      "platform": "Ubuntu ARM64 genérico",
+      "pip_check": "PASS con sympy 1.14.0 y decorator 5.3.2",
+      "offline": "no verificado",
+      "physical": "BLOCKED"
+    },
+    "automatic_selection": "BLOCKED_FOR_SELECTION",
+    "cross_architecture": {
+      "status": "PARTIAL",
+      "same_wav_hash": "5 PCM16 sintéticos",
+      "identity_onset_end_order_quarantine": "coinciden en cinco archivos",
+      "raw_score": "tres archivos difieren, diferencia máxima 1.1920928955078125e-07",
+      "float_chord": "WAV SHA diferente; comparación no válida",
+      "versions": "Basic Pitch 0.4.0, ONNX Runtime 1.32.0, NumPy 1.26.4"
+    },
+    "candidate": {
+      "workflow": 47551801032,
+      "artifact_id": 15945643822,
+      "source_commit": "379de04cb7ef790b98e96e80c686c2910adef280",
+      "sha256_inner": "5bd14ef17fd9af6840f0b3e1700a18ee70d923813aa61436d65a51c96a31497e",
+      "sha256_container": "2e5ef99f5c5dddcf5e4c46a214727c04d8b10cf36cc766722246302b9c93c6ca",
+      "extract_tests": "119 PASS, 1 SKIPPED con dependencias existentes en x86-64",
+      "models_included": false,
+      "wheelhouse_included": false
+    },
+    "backend_arm64_offline": {
+      "workflow": 47551864794,
+      "source_commit": "4f783dc",
+      "status": "PASS",
+      "input": "WAV sintético 2 segundos",
+      "events": 1,
+      "quarantine": 0,
+      "network": "contenedor sin red exterior; HTTP loopback",
+      "outputs": [
+        "JSON",
+        "CSV",
+        "MIDI"
+      ],
+      "pip_check": "FAIL: TensorFlow ausente",
+      "physical": "BLOCKED"
+    }
+  },
+  "rpi4_phase16c": {
+    "utc": "2026-12-05",
+    "dot_commit": "8de389e",
+    "wheelhouse_verifier": "2 PASS en controles sintéticos",
+    "lightweight": "121 PASS, 1 SKIPPED",
+    "onnx": "pip check FAIL conocido por TensorFlow; salida 2 como perfil parcial",
+    "dettato_offline": {
+      "workflow": 47556576001,
+      "status": "PASS acotado en contenedor ARM64 genérico",
+      "pip_check": "PASS",
+      "dettato_direct_rss_kib": 1754368,
+      "dettato_direct_wall_seconds": 39.8,
+      "backend_sequence": [
+        "basic-pitch",
+        "dettato",
+        "basic-pitch"
+      ],
+      "elapsed_seconds": [
+        13.287,
+        40.896,
+        2.072
+      ],
+      "each_events": 1,
+      "each_quarantines": 0,
+      "memory_max_bytes": 2684354560,
+      "memory_peak_bytes": 2684354560,
+      "memory_events_max_final": 1290,
+      "oom": 0,
+      "oom_kill": 0,
+      "swap": 0,
+      "caveat": "pico de contenedor acumulado, incluye instalación/caché; no es RAM física Pi"
+    },
+    "physical_rpi": "BLOCKED",
+    "automatic_selection": "BLOCKED_FOR_SELECTION",
+    "candidate": {
+      "workflow": 47557035809,
+      "artifact_id": 15948655559,
+      "source_commit": "49a0999b60e0a62cc9d5e53e821b9319bc398840",
+      "sha256_inner": "715ead07bad31670332c0c1284b30db7b3c737a912be38bceaac61a55dd13c4f",
+      "sha256_container": "666454116c97252c5968fac8e156ad8fad0a9ef0fdb4d2242e99467d5008c1c7",
+      "extract_tests": "122 PASS, 1 SKIPPED; dependencias preexistentes x86-64",
+      "wheelhouse_included": false,
+      "models_included": false
+    },
+    "installer_repeat": {
+      "workflow": 47556870247,
+      "status": "PASS acotado: instalación y tres trabajos secuenciales sin red ARM64 genérico",
+      "bp_pip_check": "FAIL TensorFlow ausente, perfil parcial código 2",
+      "dettato_pip_check": "PASS",
+      "seconds": [
+        12.534,
+        38.394,
+        2.123
+      ],
+      "cgroup_peak_bytes": 2684354560,
+      "cgroup_memory_events_max": 1392,
+      "oom_kill": 0,
+      "physical": "BLOCKED"
+    }
+  },
+  "rpi4_phase16d": {
+    "utc": "2026-12-05",
+    "dot_commit": "9a651d8",
+    "test_worker_exit": {
+      "isolated_pass": 30,
+      "negative_control": "PASS: trabajador vivo detectado",
+      "suites": "3 × (123 PASS, 1 SKIPPED)",
+      "scope": "trabajador directo; descendientes no certificados"
+    },
+    "arm64_memory": {
+      "workflow": 47565622115,
+      "after_bp_install_current": 682713088,
+      "after_bp_install_file": 622960640,
+      "after_det_install_current": 1660678144,
+      "after_det_install_file": 1508786176,
+      "peak_bytes": 2684354560,
+      "events_max_after_direct": 1309,
+      "oom_kill": 0,
+      "note": "cgroup completo, memoria acumulada y caché; sin inferencia física"
+    },
+    "neon_engine_comparison": {
+      "status": "diagnóstico, no métricas de precisión",
+      "pairs": 88,
+      "basic_only": 56,
+      "dettato_only": 35,
+      "octave_candidate_pairs": 44
+    },
+    "td3_mo": "posible fuente futura; sin adaptador ni dependencia",
+    "physical": "BLOCKED",
+    "automatic_selection": "BLOCKED_FOR_SELECTION",
+    "candidate": {
+      "workflow": 47566135617,
+      "artifact_id": 15952660282,
+      "snapshot": "134bb50dfecb76372a4b9dfa7e510aa6773bacbd",
+      "sha256_inner": "6a4341b7b6dc284df77d37e44529da69b5ed8ecf78d587a56c162483cfc28a43",
+      "sha256_container": "5c93ba18aec51830e5f9e31b7cb8af4c23ba2d2820338a59e73c42172d1021ef",
+      "tests": "127 PASS, 1 SKIPPED; dependencias preexistentes x86-64",
+      "models_included": false,
+      "wheels_included": false
+    },
+    "candidate_revised": {
+      "workflow": 47566539117,
+      "artifact_id": 15951693648,
+      "snapshot": "74fa669b53763dcfc3cade27963d951476cf9c9e",
+      "sha256_inner": "eb485c4cacf6fa92b2a3b85d7c2ea15ed16af013732b037bc4ff532318baf259",
+      "sha256_container": "7d7eca08976caccec7f0c1c24536f45185519339fc7dc785fe4f9d6683b0b41f",
+      "tests": "128 PASS, 1 SKIPPED; dependencias preexistentes x86-64",
+      "models_included": false,
+      "wheels_included": false
+    }
+  },
+  "rpi4_phase16e": {
+    "utc": "2026-12-05",
+    "reference_rc2": "74fa669b53763dcfc3cade27963d951476cf9c9e",
+    "dot_fixed": "9a651d8",
+    "full_tracks": "FULL-TRACK-BENCHMARK-RESULTS.json",
+    "cross_arch": {
+      "workflow": 47570603952,
+      "status": "PASS de ejecución; diferencias numéricas en 2 entradas, PCM interno distinto en 3",
+      "input": "4 WAV sintéticos idénticos"
+    },
+    "activation_experiment": {
+      "track": "Trilithon completo",
+      "stock_rss_median_kib": 472736,
+      "memmap_rss_median_kib": 451452,
+      "raw_event_fields_equal": true,
+      "events": 1583,
+      "repetitions_per_mode": 3,
+      "accepted": false,
+      "limitations": "Dettato concurrente; ruta experimental sin exportación ni reserva independiente"
+    },
+    "dettato_full": {
+      "trilithon": "PASS técnico: 8536 eventos en JSON/CSV; 1618 abstenciones MIDI",
+      "caesium": "PASS técnico: 2999 eventos en JSON/CSV; 632 abstenciones MIDI",
+      "resonance": "PASS técnico: 3488 eventos JSON/CSV; 763 abstenciones MIDI",
+      "precision_global": "BLOCKED: referencias exhaustivas ausentes",
+      "etapas_internas": "SKIPPED en inferencia stock"
+    },
+    "automatic_selection": "BLOCKED_FOR_SELECTION",
+    "physical": "BLOCKED"
+  }
+}

@@ -1,0 +1,74 @@
+name: FM1 Dettato 16N physical storage
+# Trixie conserva el decodificador FFmpeg 7 del PCM congelado de 16E.
+on:
+  workflow_dispatch:
+  push:
+    branches: [feat/fm1-music-analizer-hybrid-engine]
+    paths: ['.github/workflows/fm1-dettato-memory-16n.yml']
+permissions:
+  contents: read
+jobs:
+  physical-memory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Preparar informe y verificar almacenamiento
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/fm1-16n-private" "$RUNNER_TEMP/fm1-16n-public"
+          fs=$(findmnt -n -o FSTYPE -T "$RUNNER_TEMP")
+          printf 'filesystem=%s\n' "$fs" | tee "$RUNNER_TEMP/fm1-16n-public/environment.txt"
+          case "$fs" in ext4|xfs|btrfs) ;; *) echo 'BLOCKED: almacenamiento no verificado como físico' | tee -a "$RUNNER_TEMP/fm1-16n-public/environment.txt"; exit 1 ;; esac
+          available=$(df -PB1 "$RUNNER_TEMP" | awk 'NR==2 {print $4}')
+          echo "available_bytes=$available" | tee -a "$RUNNER_TEMP/fm1-16n-public/environment.txt"
+          test "$available" -ge 10737418240 || { echo 'BLOCKED: menos de 10 GiB libres' | tee -a "$RUNNER_TEMP/fm1-16n-public/environment.txt"; exit 1; }
+          uname -a >> "$RUNNER_TEMP/fm1-16n-public/environment.txt"
+          docker version >> "$RUNNER_TEMP/fm1-16n-public/environment.txt"
+      - name: Construir entorno CPU fijado
+        run: docker build -f fm1-music-analizer/hybrid/ci16n/Dockerfile -t fm1-16n "$GITHUB_WORKSPACE"
+      - name: Verificar cgroup privado y espacio para buffers
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker run --rm --cgroupns=private --memory=1g --memory-swap=1g fm1-16n python -c "from pathlib import Path;p=Path('/sys/fs/cgroup');assert int((p/'memory.max').read_text())==1073741824;assert (p/'memory.peak').is_file();print('cgroup v2 privado PASS')" | tee "$RUNNER_TEMP/fm1-16n-public/cgroup-preflight.txt"
+          available=$(df -PB1 "$RUNNER_TEMP" | awk 'NR==2 {print $4}')
+          test "$available" -ge 4294967296 || { echo 'BLOCKED: menos de 4 GiB después de construir imagen' | tee -a "$RUNNER_TEMP/fm1-16n-public/cgroup-preflight.txt"; exit 1; }
+          python - "$RUNNER_TEMP/fm1-16n-private" <<'PY'
+          import os,sys,tempfile
+          fd,p=tempfile.mkstemp(dir=sys.argv[1],prefix='preflight-')
+          try: os.posix_fallocate(fd,0,2216620032)
+          finally: os.close(fd);os.unlink(p)
+          print('preasignación 2.216.620.032 B PASS')
+          PY
+      - name: Preparar WAV y pesos autorizados sin publicar
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="$RUNNER_TEMP/fm1-16n-private"
+          curl --fail --location --retry 3 'https://raw.githubusercontent.com/ichbinsoftware/everythingisremixed/7503f389b840497702da323309540852c7639fd9/src/6.Caesium/6.Caesium_Master.m4a' -o "$root/source.m4a"
+          echo '075bb20019df340b48c19522c84465768581c2cf191a94067b067bdc1ec45368  '"$root/source.m4a" | sha256sum --check
+          docker run --rm -v "$GITHUB_WORKSPACE:/src:ro" -v "$root:/work" fm1-16n ffmpeg -nostdin -loglevel error -i /work/source.m4a -c:a pcm_f32le /work/caesium.wav
+          docker run --rm -v "$GITHUB_WORKSPACE:/src:ro" -v "$root:/work" fm1-16n python -c "import hashlib,soundfile as s;h=hashlib.sha256();f=s.SoundFile('/work/caesium.wav');assert (f.samplerate,f.channels,f.frames)==(48000,2,10951616);[(h.update(b.astype('<f4',copy=False).tobytes())) for b in f.blocks(blocksize=65536,dtype='float32',always_2d=True)];print('pcm_sha256='+h.hexdigest());assert h.hexdigest()=='9d510229dcbb016a009ee3402fbdb243b4c0df2765ab10d2e041d01ea4cb81f7'" | tee "$RUNNER_TEMP/fm1-16n-public/pcm.txt"
+          docker run --rm -v "$GITHUB_WORKSPACE:/src:ro" -v "$root:/work" -e HF_HUB_OFFLINE=0 fm1-16n python fm1-music-analizer/hybrid/fetch_dettato.py /work/models > "$RUNNER_TEMP/fm1-16n-public/model-hashes.txt"
+      - name: Ejecutar stock y mapeado con cgroups independientes
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="$RUNNER_TEMP/fm1-16n-private"
+          for mode in stock mapped; do
+            docker run --rm --network=none --cgroupns=private --cpus=2 --memory=6g --memory-swap=6g -v "$GITHUB_WORKSPACE:/src:ro" -v "$root:/work" fm1-16n python fm1-music-analizer/hybrid/benchmark_dettato_16n.py run --mode "$mode" --wav /work/caesium.wav --models /work/models --work "/work/$mode" > "$RUNNER_TEMP/fm1-16n-public/$mode-console.txt"
+            cp "$root/$mode/metrics-public.json" "$RUNNER_TEMP/fm1-16n-public/$mode.json"
+            docker run --rm --network=none -v "$GITHUB_WORKSPACE:/src:ro" -v "$root:/work" fm1-16n python fm1-music-analizer/hybrid/summarize_fulltrack.py /work/caesium.wav "/work/$mode/events-private.zip" --out "/work/$mode/validation-private.json"
+          done
+          docker run --rm --network=none -v "$GITHUB_WORKSPACE:/src:ro" -v "$root:/work" fm1-16n python fm1-music-analizer/hybrid/benchmark_dettato_16n.py compare /work/stock/metrics-public.json /work/mapped/metrics-public.json --output /work/comparison.json
+          cp "$root/comparison.json" "$RUNNER_TEMP/fm1-16n-public/comparison.json"
+      - name: Publicar solo métricas sanitizadas
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: FM1-16N-metricas-${{ github.run_id }}
+          path: ${{ runner.temp }}/fm1-16n-public/
+          if-no-files-found: warn
+          retention-days: 14
