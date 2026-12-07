@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "date": "2026-12-08",
   "quality": "research",
-  "limitations": "Análisis de los MP4 aportados por el propietario; se recuperó la voz del segundo y se leyeron los rótulos del primero, sin transcripción oral utilizable. Las referencias YouTube corresponden al orden aportado. Versiones del tutorial no visibles; las versiones de ports Teensy no identifican las versiones nativas del vídeo. Sin pruebas físicas propias, compilación ni TX. No publicar vídeos, transcripción literal ni archivos privados. Solo investigación documental; no autoriza cambios de firmware, hardware, bootloader, QueryGate ni fases STEPPA. LINK y MUSIC ANALYZER no son destinos técnicos habilitados en project-registry.json; solo se anotan como interesados conceptuales.",
+  "limitations": "Análisis de los MP4 aportados por el propietario; se recuperó la voz del segundo y se leyeron los rótulos del primero, sin transcripción oral utilizable. Las referencias YouTube corresponden al orden aportado. Versiones del tutorial no visibles; las versiones de ports Teensy no identifican las versiones nativas del vídeo. Sin pruebas físicas propias, compilación ni TX. No publicar vídeos, transcripción literal ni archivos privados. Solo investigación documental; no autoriza cambios de firmware, hardware, bootloader, QueryGate ni fases STEPPA. LINK y MUSIC ANALYZER no son destinos técnicos habilitados en project-registry.json; solo se anotan como interesados conceptuales. CI inicial rechazó los destinos de servicio/consumidor directo; se conservan solo practice/analyzer, SCREEN consume compatibilidad de ANALIZER. No ampliar registros ni permisos.",
   "tutorials": {
     "FM-1 original": {
       "ver": "no identificada",
@@ -95,8 +95,7 @@
       "status": "El Teensy 4.1 ejecuta firmwares C portados; el FM-1 requiere firmware terminal. ROMS/*.R1, SD FAT32 y almacenamiento DATA/STATES. Catálogo ports/index.html muestra 122 entradas, cinco porter tested (BBL Jam Box 1.0.1, Felucca 1.8.1, JIANT FM 10.8.42, SLOOP 2.8.5, X0X 1.3); las restantes no probadas según tabla, no equivalen a validación independiente. README resumen antiguo discrepa en versiones. No confundir con firmware nativo. GPL-3.0 runtime; terminal MPL-2.0. No instalar.",
       "module": "documentation.leads",
       "targets": [
-        "practice",
-        "knowledge-radar"
+        "practice"
       ],
       "verification_status": "confirmed",
       "evidence": [
@@ -118,8 +117,7 @@
         }
       ],
       "integration_status": {
-        "practice": "pending",
-        "knowledge-radar": "pending"
+        "practice": "pending"
       }
     },
     {
@@ -128,8 +126,7 @@
       "status": "LINK_PROTOCOL.md describe trama A5 5A tipo longitud LE y L spans RLE RGB565 panel high byte first, A audio estéreo PCM16 LE 44.1 kHz 128 frames, D LED, Z sync, I entradas cada 4 ms, R redraw. terminal.c blob b7b099c56236b9115aa9de8c53923cc97a31677f líneas 407–535 y 717–738 fija PK_MAX=4096, emite I de 30 bytes con rst offset 27, boots 28, gen 29; doc omite los dos bytes de diagnóstico. No confundir con SysEx fm1-base. No hay CRC de paquete en framing descrito. El terminal emite I y R, por lo que RX ONLY no permite operar el protocolo completo. Propuesta de fixture pasivo offline, no implementación.",
       "module": "transport.usb",
       "targets": [
-        "analyzer",
-        "screen"
+        "analyzer"
       ],
       "verification_status": "confirmed",
       "evidence": [
@@ -143,8 +140,7 @@
         }
       ],
       "integration_status": {
-        "analyzer": "pending",
-        "screen": "pending"
+        "analyzer": "pending"
       }
     },
     {
