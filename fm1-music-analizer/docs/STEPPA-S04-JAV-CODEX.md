@@ -2,6 +2,8 @@
 
 **7 de diciembre de 2026 UTC · CodexJav · PASS de infraestructura con controles sintéticos.** La validación del host Windows, los plugins y los formatos propietarios sigue bloqueada. El centro decide el cierre conjunto de S04. **S05 permanece en `NOT_STARTED`.**
 
+La [revisión de auditoría R1](STEPPA-S04-JAV-CODEX-R1.md) documenta las nuevas puertas y reemplaza el procedimiento de admisión original.
+
 ## Baseline y alcance
 
 - Guion y autorización de primera ronda en PR #142, head `bdaf06f525c449afe0947d686c82a6724ae737fd`. Knowledge Synchronizer `47936555380` y Shared Catalogue `47936555270` finalizaron en success. S00 de ingeniería aceptada en PR #143. [Acta de S00](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/bdaf06f525c449afe0947d686c82a6724ae737fd/fm1-practice/knowledge-base/reports/STEPPA-S00-CONTROL-2026-12-07.md) · [PR #143](https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/143)
