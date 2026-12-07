@@ -684,7 +684,7 @@
     }
   ],
   "runtime": {
-    "source": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/fm1-dashboard-status/dashboard/data/status",
+    "source": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/tree/fm1-dashboard-status/dashboard/data/status",
     "schedule_source": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/fm1-dashboard-status/dashboard/data/schedules.json",
     "rule": "No presentar estado sin fecha, origen y evidencia; instantáneas y horarios no son scheduler efectivo. Si no se verifica, desconocido. Solo animar paquetes observados; nunca inferir de aristas.",
     "verified_current_schedule": false
