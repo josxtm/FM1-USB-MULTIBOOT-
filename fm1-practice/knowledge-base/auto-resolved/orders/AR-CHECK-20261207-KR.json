@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "id": "AR-CHECK-20261207-KR",
+  "targets": [
+    "knowledge-radar"
+  ],
+  "priority": "normal",
+  "mode": "once",
+  "action": "verify-route",
+  "objective": "Prueba puntual de recepción y validación de la ruta de órdenes de Knowledge Radar en su ciclo habitual. Solo lectura del mapa y registro habitual de acuse; no abre una investigación ni reanuda ningún nodo.",
+  "acceptance": "Verificar esquema 1, extremos orders y knowledge-radar y una única arista orders:knowledge-radar:order de tipo order. Registrar received y completed, o blocked con motivo, en el estado habitual del nodo; incluir el SHA del blob de la orden y, al completar, el SHA del blob de topología verificado."
+}
