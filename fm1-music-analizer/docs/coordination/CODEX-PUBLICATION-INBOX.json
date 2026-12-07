@@ -1,0 +1,17 @@
+{
+  "schema": "FM1-PUBLICATION-NOTICE/1",
+  "notices": [
+    {
+      "kind": "PUBLICATION_NOTICE",
+      "scope": "READ_ONLY",
+      "status": "FIXTURE",
+      "commit": "83ff785e0887549a97b54d63a6c370894aa198ab",
+      "report": "fm1-music-analizer/docs/timbre/FM1-SLOPPYLOOPS-INFORME-P0.md",
+      "bundle": "fm1-music-analizer/docs/timbre/FM1-SLOPPYLOOPS-POC-EVIDENCIAS.zip",
+      "to": [
+        "CodexJav",
+        "CodexJos"
+      ]
+    }
+  ]
+}
