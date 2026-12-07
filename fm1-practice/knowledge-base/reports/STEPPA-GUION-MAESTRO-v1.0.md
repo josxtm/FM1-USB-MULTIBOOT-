@@ -1,5 +1,5 @@
 # FM1 STEPPA INTEGRATION — guion maestro v1.0
-Fecha UTC: 2026-12-07. Estado: PROPUESTO / PENDIENTE DE APROBACIÓN DEL PROPIETARIO. ID: STEPPA-INTEGRATION-001.
+Fecha UTC: 2026-12-07. Estado: APROBADO PARA DESARROLLO POR FASES, coordinación 2026-12-07. ID: STEPPA-INTEGRATION-001.
 Documento transversal; no es un nodo, una orden AUTO-RESOLVED, una autorización TX, un cambio de plataforma ni una activación de tareas. No sustituye hojas de ruta de producto.
 ## Referencia y baseline
 - [Informe fuente](STEPPA-REUSE-2026-12-07.md), blob 8e83e28a633124618be0ad8956d9db39ac21fd5c.
@@ -44,4 +44,16 @@ Primero S00; luego tres líneas independientes S01->S02->S03, S04->S05->S06, S07
 ## Registro obligatorio al final de cada fase
 ID, fecha UTC, responsable, estado NOT_STARTED/IN_PROGRESS/PASS/FAIL/BLOCKED/SKIPPED, commit inicial y final, PR/run, versión/entorno, pruebas ejecutadas/omitidas y motivo, artefactos y SHA-256 cuando existan, fallos e hipótesis, criterios pendientes, siguiente paso y rollback. No usar porcentaje artificial: progreso por puertas obligatorias superadas y verificación separada documental/software/física. Si un fallo no bloquea otra línea, continuar solo el trabajo independiente autorizado. No cambiar alcance para maquillar cierre. No publicar logs/corpus privados.
 ## Estado inicial
-S00: investigación previa publicada, CI del head anterior verde, auditoría baseline completa aún pendiente; guion redactado, aprobación pendiente. S01–S11: NOT_STARTED para este guion (no niega funciones previas de producto). No se ha ejecutado código, plugins, firmware ni pruebas físicas en este ciclo. No se han enviado órdenes ni cambiado nodos. 
+S00: investigación previa publicada, CI del head anterior verde, auditoría baseline completa aún pendiente; guion aprobado por el propietario; auditoría S00 pendiente de entregas de los agentes. S01–S11: NOT_STARTED para este guion (no niega funciones previas de producto). No se ha ejecutado código, plugins, firmware ni pruebas físicas en este ciclo. No se han enviado órdenes ni cambiado nodos. 
+
+## Organización de ejecución aprobada — 2026-12-07
+El propietario designa CodexJav, DotJav y CodexJos como equipo ejecutor; el hilo STEPPA INTEGRATION de MWAVE-FM1 es el centro de dirección, revisión y aceptación. Esta asignación es coordinación humana, no un registro de órdenes AUTO-RESOLVED ni prueba de que los agentes hayan recibido mensajes. No amplía permisos GitHub, TX ni autorización física.
+- CodexJav: ingeniería MUSIC ANALIZER (S04 implementación tras entrega de DotJav, S05 render/pipeline, S06 benchmark); mantener Windows MSI/CUDA, coordinar con la línea musical existente y no sobrescribir trabajos ajenos.
+- DotJav: investigación técnica y musical de STEPPA (S04 fuentes, formatos, licencias y referencias; S05 diseño de casos y criterios independientes; S06 revisión de métricas sin entrenar sobre reserva; S09 contenidos formativos y validación documental). No modificar los archivos de implementación de CodexJav ni el maestro privado de PRACTICE; entregarlo al responsable cuando proceda.
+- CodexJos: ingeniería protocolos/pantalla/enrutamiento (S01–S03, S07); preparar S08 con QA. ANALIZER primero, SCREEN consume su resultado; no iniciar TX ni pruebas físicas sin permiso específico. S10 opcional queda fuera de la primera ronda.
+- Centro de control: consolida S00, verifica entregas, PR/diffs/CI/artefactos y dependencias, autoriza la siguiente fase dentro del alcance aprobado, mantiene estado y coordina el cierre S11 con los responsables/CHOA/CHOCOR existentes. El propietario conserva autoridad de cambios de alcance, hardware y fusiones según política.
+### Primera ronda: S00 exclusivamente, tres auditorías independientes
+STEPPA-S00-JAV-CODEX: inventariar implementación MUSIC ANALIZER, HEAD, rama, PR, entorno, baseline de pruebas, integración posible sin cambios de backend; entregar plan de pipeline y bloqueos.
+STEPPA-S00-JAV-DOT: inventariar fuentes oficiales, formatos MIDI Maker/STEMS, licencia, disponibilidad y restricciones; proponer matriz de 12 casos, tolerancias y separación de reserva. No descargar ni redistribuir material sin verificar permisos; distinguir documentación de ejecución.
+STEPPA-S00-JOS-CODEX: inventariar código/fixtures/CI actuales de ANALIZER, SCREEN y LINK, localizar decoders y perfiles existentes, comparar alcance con fm1-base, listar brechas y riesgos; no modificar producto todavía.
+Cada agente entrega su informe independiente con ID, SHA de referencia, rutas, comandos/resultado o NO EJECUTADO, fuentes, duplicados, riesgos y propuesta de siguiente fase. No editar el guion común ni archivos de otro agente. No fusionar PR ni modificar workflows. Si se publica una aportación, usar rama propia y PR de alcance limitado hacia la rama canónica del módulo; no main. Los agentes necesitan recibir las instrucciones por sus canales disponibles; no hay acuse confirmado. El centro de control acepta S00 antes de comenzar S01/S04/S07.
