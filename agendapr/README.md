@@ -23,3 +23,7 @@ Original v24 recibido del propietario y verificado a nivel de integridad. Prueba
 
 ## Recepción de fuente privada
 Ver [SOURCE-RECOVERY.md](SOURCE-RECOVERY.md). Inventario local no ejecutable, con comprobación SHA-256 y de miembros del ZIP. Las pruebas sintéticas no certifican el origen ni el aspecto del Site.
+
+## Topología maestra FM1 — reconciliación 2026-12-07
+
+[FM1 UNIVERSE — ARCHITECTURE & PROTOCOLS](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/FM1-UNIVERSE.md) · [FM1-UNIVERSE.json](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/FM1-UNIVERSE.json). La aplicación debe leer el JSON descriptivo integrado de main (contrato de consumo en [Dashboard](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/fm1-dashboard-status/dashboard/data/universe-source.json)); no empaquetar un segundo inventario estático como fuente vigente. Validar revisión/SHA, IDs únicos, endpoints y alcance; conservar GUI original, posiciones, colores y preferencias por ID. Estado/PR y paquetes observados se consultan aparte; un nodo o arista nuevos no generan eventos. Si falla la red, conservar última revisión verificada con aviso y fecha. No modificar el mapa de órdenes ni activar módulos. Esta directiva es documental: no se acredita implementación, paridad, build ni actualización de APK privada.
