@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "repository": "josxtm/FM1-USB-MULTIBOOT-",
-  "review_date": "2026-11-29",
+  "review_date": "2026-12-07",
   "default_branch": "main",
-  "purpose": "Directorio de descubrimiento, no certificación de releases ni GitHub Projects.",
+  "purpose": "Directorio de descubrimiento. Arquitectura completa en FM1-UNIVERSE.json; no certificación de releases ni autorización de destinos.",
   "knowledge_base": {
     "branch": "docs/fm1-practice",
     "path": "fm1-practice/knowledge-base",
@@ -132,16 +132,58 @@
       "branch": "feat/fm1-link",
       "entry": "fm1-link/README.md",
       "status": "source_verified",
-      "scope": "Prototipo de router ALSA para Raspberry Pi Zero W original, dos FM-1 y MiniLab 3; reloj, web, imagen y pruebas físicas pendientes.",
+      "scope": "Router MIDI para Zero W original, dos FM-1 y MiniLab 3; revisión 13 e instalador SD documentados; validación física y ARMv6 no acreditadas por esta revisión.",
       "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/feat/fm1-link/fm1-link/README.md",
+      "physical_validation": "not_audited"
+    },
+    {
+      "id": "music-analyzer",
+      "name": "FM1 MUSIC ANALIZER !!",
+      "branch": "docs/fm1-music-analizer",
+      "entry": "fm1-music-analizer/README.md",
+      "status": "documentation_verified",
+      "scope": "Motor de análisis de audio, transcripción, separación, patrones y timbres; objetivo MSI Windows/CUDA. Desarrollo y pruebas físicas separados.",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/docs/fm1-music-analizer/fm1-music-analizer/README.md",
+      "physical_validation": "not_audited"
+    },
+    {
+      "id": "agenda",
+      "name": "Agenda / Dashboard",
+      "branch": "fm1-dashboard-status",
+      "entry": "dashboard/DOCUMENTATION.md",
+      "status": "documentation_verified",
+      "scope": "Observador y datos de estado/telemetría; Agenda pausada según última referencia; renderer privado, sin autoridad de ejecución.",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/fm1-dashboard-status/dashboard/DOCUMENTATION.md",
+      "physical_validation": "not_audited"
+    },
+    {
+      "id": "agendapr",
+      "name": "AgendaPR",
+      "branch": "feat/agendapr-android",
+      "entry": "agendapr/README.md",
+      "status": "documentation_verified",
+      "scope": "Visor Android independiente basado en la fuente original privada de Agenda; comprobar compilación y paridad vigentes.",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/feat/agendapr-android/agendapr/README.md",
+      "physical_validation": "not_audited"
+    },
+    {
+      "id": "visorpr",
+      "name": "VisorPR",
+      "branch": "feat/visorpr-android",
+      "entry": "visorpr/README.md",
+      "status": "source_verified",
+      "scope": "Visor histórico de PR; candidato sin firma documentado, automatización desactivada según orden del propietario; no es AgendaPR.",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/feat/visorpr-android/visorpr/README.md",
       "physical_validation": "not_audited"
     }
   ],
   "observed_branches": [
     "docs/ecosystem-project-registry",
+    "docs/fm1-music-analizer",
     "docs/fm1-practice",
     "docs/fm1-practice-visual-v083",
     "docs/fm1-research-20261129-a",
+    "feat/agendapr-android",
     "feat/android-fm1-manager-to-usb",
     "feat/android-ram-loader",
     "feat/android-sd-catalog",
@@ -157,6 +199,7 @@
     "feat/fm1-coverflow-architecture",
     "feat/fm1-coverflow-prototype",
     "feat/fm1-knowledge-sync-agent",
+    "feat/fm1-link",
     "feat/fm1-manager-details-pane-redesign",
     "feat/fm1-manager-v1-1-updates-progress-ui",
     "feat/fm1-screen-android",
@@ -169,8 +212,10 @@
     "feat/modular-fm1-knowledge-sync",
     "feat/route-practice-legacy-knowledge",
     "feat/usb-host-sd-diagnostics",
+    "feat/visorpr-android",
     "fix/fm1-manager-flat-library-availability",
     "fm1-compatibility-data",
+    "fm1-dashboard-status",
     "fm1-emulator-qa-runner-fix",
     "fm1-practice-coverage-v050",
     "fm1-practice-docs-v060",
@@ -182,7 +227,12 @@
     "goose/fase3b-4a-preflight",
     "main",
     "test/fm1-manager-integral-validation",
-    "zero-w-android",
-    "feat/fm1-link"
-  ]
+    "zero-w-android"
+  ],
+  "universe": {
+    "revision": "1.0.0",
+    "path": "FM1-UNIVERSE.json",
+    "guide": "FM1-UNIVERSE.md",
+    "scope": "Mapa descriptivo; rutas operativas y estados se verifican en fuentes propias."
+  }
 }
