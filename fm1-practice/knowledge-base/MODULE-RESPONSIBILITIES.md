@@ -12,38 +12,9 @@ FM1 Knowledge Radar es un módulo principal compuesto por dos compañeros que tr
 
 No son productos independientes: son las dos funciones compañeras de **FM1 Knowledge Radar**. No se vuelve a investigar lo que ya está documentado sin comprobar primero la biblioteca.
 
-## Mapa
+## Mapa de relaciones
 
-```mermaid
-flowchart TB
-  SOURCES["Web · GitHub · YouTube · X · foros · comunidades"]
-  subgraph FKR["FM1 Knowledge Radar · módulo principal"]
-    RADAR["FM1 Radar<br/>encuentra y documenta fuentes"]
-    KNOWLEDGE["FM1 Knowledge<br/>contrasta, analiza y clasifica"]
-    RADAR --> KNOWLEDGE
-    KNOWLEDGE -. "solicita búsquedas adicionales" .-> RADAR
-  end
-  KB["Base central<br/>lotes · evidencias · índices"]
-  CHOA["CHOA<br/>audita calidad y destinos"]
-  CHOCOR["CHOCOR<br/>coordina solicitudes y tareas"]
-  PRACTICE["FM1 PRACTICE<br/>biblioteca offline"]
-  ANALYZER["FM1 ANALIZER<br/>diagnóstico y compatibilidad"]
-  SCREEN["FM1 SCREEN<br/>visualización; consume compatibilidad"]
-  OTHER["WIFI · MANAGER TO USB · MULTIBOOT OS · ZERO W · Emulator/QA"]
-
-  SOURCES --> RADAR
-  KNOWLEDGE --> KB
-  KB --> PRACTICE
-  KB --> ANALYZER
-  KB --> CHOA
-  CHOA --> CHOCOR
-  CHOCOR -. "busca, revisa o integra" .-> FKR
-  CHOCOR -. "coordina al responsable" .-> ANALYZER
-  ANALYZER -. "resultado de compatibilidad, integración por validar" .-> SCREEN
-  OTHER -. "solicitudes y destinos declarados" .-> KB
-```
-
-Las conexiones continuas representan el flujo de conocimiento definido por la arquitectura y los índices PRACTICE/ANALIZER. Las discontinuas representan coordinación o consumo que requiere contrato e integración verificables.
+[FM1 UNIVERSE — ARCHITECTURE & PROTOCOLS](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/FM1-UNIVERSE.md) · [FM1-UNIVERSE.json](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/FM1-UNIVERSE.json) es la referencia única y ampliada del ecosistema (PR #137). El diagrama inicial de 29/11 se conserva en el historial Git, no como mapa vigente duplicado. Consultar el JSON de main integrado, fijar SHA y distinguir aristas descriptivas, conceptuales y operativas. Las responsabilidades de esta tabla son el alcance original de CHO/Knowledge; los nuevos proyectos constan en el inventario maestro. Los destinos técnicos siguen en project-registry.json y module-registry.json; ninguna relación descriptiva habilita un canal.
 
 ## Responsabilidades del ecosistema
 
@@ -63,6 +34,10 @@ Las conexiones continuas representan el flujo de conocimiento definido por la ar
 | **FM1 MULTIBOOT OS** | Investigación/prototipos de arranque y multiboot. | Su estado de seguridad física se valida por separado. |
 | **FM1 ZERO W** | Variante de control/transporte mediante Raspberry Pi Zero. | Arranque, conectividad e integración física requieren validación propia. |
 | **FM1 Emulator / QA** | Verificación de software y flujos emulados. | No sustituye pruebas en Android ni en el FM-1 físico. |
+
+## Proyectos incorporados al inventario descriptivo
+
+LINK, MUSIC ANALIZER, Agenda/Dashboard, AgendaPR y VisorPR tienen identidad y fuentes en el documento maestro. No son nuevos destinos técnicos ni receptores de órdenes por este cambio. Radar y Knowledge siguen como funciones de Knowledge Radar; CHOA y CHOCOR, roles de CHO; Agenda sigue observador.
 
 ## Reglas de intercambio
 
