@@ -1,0 +1,726 @@
+{
+  "schema": 1,
+  "revision": "1.0.0",
+  "review_date": "2026-12-07",
+  "repository": "josxtm/FM1-USB-MULTIBOOT-",
+  "authority": "descriptive_only",
+  "canonical_path": "FM1-UNIVERSE.json",
+  "legacy_protocol_topology": {
+    "source": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/fm1-dashboard-status/dashboard/data/god-mode-topology.json",
+    "blob_sha": "6db7a7ba56d05515296082aa6ed5d05afc328c5c",
+    "node_count": 16,
+    "edge_count": 23,
+    "order_edges": [
+      "orders:knowledge-radar:order",
+      "orders:wifi:order",
+      "orders:analyzer:order",
+      "orders:practice:order"
+    ],
+    "rule": "No sustituir mapa de validación, no añadir permisos, conservar IDs y evidencias."
+  },
+  "nodes": [
+    {
+      "id": "knowledge-radar",
+      "parent": null,
+      "name": "FM1 Knowledge Radar",
+      "kind": "module",
+      "project_id": "knowledge-radar",
+      "scope": "Módulo compuesto; búsqueda y análisis en tándem.",
+      "source": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/docs/fm1-practice/fm1-practice/knowledge-base/MODULE-RESPONSIBILITIES.md",
+      "auto_resolved_reference": "v1.3 referencia observada; acuse histórico"
+    },
+    {
+      "id": "radar",
+      "parent": "knowledge-radar",
+      "name": "FM1 Radar",
+      "kind": "subrole",
+      "project_id": "knowledge-radar",
+      "scope": "Descubre fuentes; registra procedencia, versión y evidencia.",
+      "source": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/docs/fm1-practice/fm1-practice/knowledge-base/radar/README.md",
+      "auto_resolved_reference": "comparte productor Knowledge Radar"
+    },
+    {
+      "id": "knowledge",
+      "parent": "knowledge-radar",
+      "name": "FM1 Knowledge",
+      "kind": "subrole",
+      "project_id": "knowledge-radar",
+      "scope": "Contrasta, clasifica capacidades y estilos; pide búsquedas.",
+      "source": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/docs/fm1-practice/fm1-practice/knowledge-base/knowledge/README.md",
+      "auto_resolved_reference": "comparte productor Knowledge Radar"
+    },
+    {
+      "id": "wifi",
+      "parent": null,
+      "name": "FM1 WIFI !!",
+      "kind": "product",
+      "project_id": "wifi",
+      "scope": "Investigación Wi-Fi nativa; entrega a ANALIZER.",
+      "source": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/docs/fm1-practice/fm1-practice/knowledge-base/MODULE-RESPONSIBILITIES.md",
+      "auto_resolved_reference": "pausado según referencia; sin acuse histórico"
+    },
+    {
+      "id": "analyzer",
+      "parent": null,
+      "name": "FM1 ANALIZER !!",
+      "kind": "product",
+      "project_id": "analyzer",
+      "scope": "Protocolos, diagnóstico y propietario de compatibilidad; RX ONLY por defecto.",
+      "source": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/feat/fm1-analizer-android/fm1-analizer/README.md",
+      "auto_resolved_reference": "v1.3 referencia observada; acuse histórico"
+    },
+    {
+      "id": "practice",
+      "parent": null,
+      "name": "FM1 PRACTICE !!",
+      "kind": "product",
+      "project_id": "practice",
+      "scope": "Formación y biblioteca offline, maestro privado.",
+      "source": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/docs/fm1-practice/fm1-practice/README.md",
+      "auto_resolved_reference": "v1.3 referencia observada; acuse histórico"
+    },
+    {
+      "id": "screen",
+      "parent": null,
+      "name": "FM1 SCREEN !!",
+      "kind": "product",
+      "project_id": "screen",
+      "scope": "Visualización; USB requerido; Wi-Fi investigación; consume compatibilidad.",
+      "source": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/feat/fm1-screen-android/fm1-screen/README.md",
+      "auto_resolved_reference": "v1.3 referencia posterior observada; no certificación actual"
+    },
+    {
+      "id": "manager",
+      "parent": null,
+      "name": "FM1 MANAGER TO USB",
+      "kind": "product",
+      "project_id": "manager",
+      "scope": "Gestión histórica de firmwares y microSD; excluido de mantenimiento obligatorio.",
+      "source": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/feat/android-fm1-manager-to-usb/android/README.md",
+      "auto_resolved_reference": "aplazado; no incorporar"
+    },
+    {
+      "id": "multiboot",
+      "parent": null,
+      "name": "FM1 MULTIBOOT OS",
+      "kind": "product",
+      "project_id": "multiboot",
+      "scope": "Investigación de arranque, RAM y multiboot.",
+      "source": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/feat/fm1-autonomous-flash-multiboot-5x2r/README.md",
+      "auto_resolved_reference": "aplazado; no incorporar"
+    },
+    {
+      "id": "zero",
+      "parent": null,
+      "name": "FM1 ZERO W",
+      "kind": "product",
+      "project_id": "zero",
+      "scope": "Variante de transporte y control mediante Pi Zero W.",
+      "source": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/zero-w-android/zero-w-android/GUION.md",
+      "auto_resolved_reference": "aplazado; no incorporar"
+    },
+    {
+      "id": "emulator-qa",
+      "parent": null,
+      "name": "FM1 Emulator / QA",
+      "kind": "service",
+      "project_id": "emulator-qa",
+      "scope": "Ensayos emulados y software; no certifica hardware.",
+      "source": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/docs/fm1-practice/fm1-practice/knowledge-base/emulator/README.md",
+      "auto_resolved_reference": "adaptación v1.3 documentada; certificación individual separada"
+    },
+    {
+      "id": "choa",
+      "parent": null,
+      "name": "CHOA",
+      "kind": "role",
+      "project_id": "cho",
+      "scope": "Audita, emite findings, conflictos, destinos y evidencias.",
+      "source": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/docs/fm1-practice/fm1-practice/knowledge-base/CHO-V2-USER-GUIDE.md",
+      "auto_resolved_reference": "adaptación v1.3 documentada; no ejecutor de producto"
+    },
+    {
+      "id": "chocor",
+      "parent": null,
+      "name": "CHOCOR",
+      "kind": "role",
+      "project_id": "cho",
+      "scope": "Coordina solicitudes y tareas; no acepta automáticamente.",
+      "source": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/docs/fm1-practice/fm1-practice/knowledge-base/CHO-V2-USER-GUIDE.md",
+      "auto_resolved_reference": "adaptación v1.3 documentada; no permiso global"
+    },
+    {
+      "id": "kb",
+      "parent": null,
+      "name": "Base de conocimiento central",
+      "kind": "service",
+      "project_id": "knowledge",
+      "scope": "Lotes inmutables, evidencias, índices y conflictos.",
+      "source": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/docs/fm1-practice/fm1-practice/knowledge-base/CONTRACT.md",
+      "auto_resolved_reference": "adaptación v1.3 documentada"
+    },
+    {
+      "id": "proposals",
+      "parent": null,
+      "name": "Propuestas",
+      "kind": "record",
+      "project_id": null,
+      "scope": "Registro de aportaciones y propuestas; no agente.",
+      "source": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/docs/fm1-practice/fm1-practice/knowledge-base/CHO-V2-USER-GUIDE.md",
+      "auto_resolved_reference": "no aplica"
+    },
+    {
+      "id": "orders",
+      "parent": null,
+      "name": "Órdenes",
+      "kind": "record",
+      "project_id": null,
+      "scope": "Buzón selectivo; no agente ni permiso.",
+      "source": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/docs/fm1-practice/fm1-practice/knowledge-base/AUTO-RESOLVED.md",
+      "auto_resolved_reference": "no aplica"
+    },
+    {
+      "id": "link",
+      "parent": null,
+      "name": "FM1 LINK !!",
+      "kind": "product",
+      "project_id": "link",
+      "scope": "Router MIDI, canales, filtros, reloj, perfiles y monitor; Pi Zero W y dos FM-1.",
+      "source": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/feat/fm1-link/fm1-link/README.md",
+      "auto_resolved_reference": "sin autorización documentada"
+    },
+    {
+      "id": "music-analyzer",
+      "parent": null,
+      "name": "FM1 MUSIC ANALIZER !!",
+      "kind": "product",
+      "project_id": "music-analyzer",
+      "scope": "Transcripción, separación, patrones, timbres y recreación musical; MSI Windows/CUDA.",
+      "source": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/docs/fm1-music-analizer/fm1-music-analizer/README.md",
+      "auto_resolved_reference": "sin autorización documentada"
+    },
+    {
+      "id": "agenda",
+      "parent": null,
+      "name": "Agenda",
+      "kind": "observer",
+      "project_id": "agenda",
+      "scope": "Visor original de nodos, relaciones, estados y PR.",
+      "source": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/fm1-dashboard-status/dashboard/DOCUMENTATION.md",
+      "auto_resolved_reference": "referencia v1.3; pausada; observador"
+    },
+    {
+      "id": "dashboard",
+      "parent": null,
+      "name": "Dashboard",
+      "kind": "data_infrastructure",
+      "project_id": "agenda",
+      "scope": "Datos y telemetría publicada para visores; no tarea autónoma.",
+      "source": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/fm1-dashboard-status/dashboard/DOCUMENTATION.md",
+      "auto_resolved_reference": "no aplica"
+    },
+    {
+      "id": "agendapr",
+      "parent": null,
+      "name": "AgendaPR",
+      "kind": "observer",
+      "project_id": "agendapr",
+      "scope": "Visor Android con renderer original de Agenda, no una réplica.",
+      "source": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/feat/agendapr-android/agendapr/README.md",
+      "auto_resolved_reference": "sin autorización documentada"
+    },
+    {
+      "id": "visorpr",
+      "parent": null,
+      "name": "VisorPR",
+      "kind": "observer",
+      "project_id": "visorpr",
+      "scope": "Visor PR histórico, independiente; no reactivar.",
+      "source": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/feat/visorpr-android/visorpr/README.md",
+      "auto_resolved_reference": "sin autorización documentada"
+    },
+    {
+      "id": "synchronizer",
+      "parent": null,
+      "name": "FM1 Knowledge Synchronizer",
+      "kind": "workflow",
+      "project_id": null,
+      "scope": "Workflow determinista; construye índices y publica auditorías, solo lectura de datos de integración.",
+      "source": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/docs/fm1-practice/fm1-practice/knowledge-base/README.md",
+      "auto_resolved_reference": "infraestructura existente; no agente nuevo"
+    },
+    {
+      "id": "cross-cutting",
+      "parent": null,
+      "name": "Mejora transversal FM1",
+      "kind": "maintenance",
+      "project_id": null,
+      "scope": "Revisa mantenimiento documental en ciclos autorizados; no reemplaza responsables.",
+      "source": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/FM1-DOCUMENTATION-STANDARD.md",
+      "auto_resolved_reference": "referencia v1.3 observada; no certificación actual"
+    }
+  ],
+  "edges": [
+    {
+      "id": "radar:knowledge:evidence",
+      "source": "radar",
+      "target": "knowledge",
+      "kind": "evidence",
+      "status": "declared",
+      "scope": "legacy_protocol",
+      "evidence": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/fm1-dashboard-status/dashboard/data/god-mode-topology.json",
+      "transport_verified": false
+    },
+    {
+      "id": "knowledge:radar:request",
+      "source": "knowledge",
+      "target": "radar",
+      "kind": "request",
+      "status": "declared",
+      "scope": "legacy_protocol",
+      "evidence": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/fm1-dashboard-status/dashboard/data/god-mode-topology.json",
+      "transport_verified": false
+    },
+    {
+      "id": "knowledge:proposals:proposal",
+      "source": "knowledge",
+      "target": "proposals",
+      "kind": "proposal",
+      "status": "declared",
+      "scope": "legacy_protocol",
+      "evidence": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/fm1-dashboard-status/dashboard/data/god-mode-topology.json",
+      "transport_verified": false
+    },
+    {
+      "id": "wifi:proposals:proposal",
+      "source": "wifi",
+      "target": "proposals",
+      "kind": "proposal",
+      "status": "declared",
+      "scope": "legacy_protocol",
+      "evidence": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/fm1-dashboard-status/dashboard/data/god-mode-topology.json",
+      "transport_verified": false
+    },
+    {
+      "id": "analyzer:proposals:proposal",
+      "source": "analyzer",
+      "target": "proposals",
+      "kind": "proposal",
+      "status": "declared",
+      "scope": "legacy_protocol",
+      "evidence": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/fm1-dashboard-status/dashboard/data/god-mode-topology.json",
+      "transport_verified": false
+    },
+    {
+      "id": "practice:proposals:proposal",
+      "source": "practice",
+      "target": "proposals",
+      "kind": "proposal",
+      "status": "declared",
+      "scope": "legacy_protocol",
+      "evidence": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/fm1-dashboard-status/dashboard/data/god-mode-topology.json",
+      "transport_verified": false
+    },
+    {
+      "id": "screen:proposals:proposal",
+      "source": "screen",
+      "target": "proposals",
+      "kind": "proposal",
+      "status": "declared",
+      "scope": "legacy_protocol",
+      "evidence": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/fm1-dashboard-status/dashboard/data/god-mode-topology.json",
+      "transport_verified": false
+    },
+    {
+      "id": "manager:proposals:proposal",
+      "source": "manager",
+      "target": "proposals",
+      "kind": "proposal",
+      "status": "declared",
+      "scope": "legacy_protocol",
+      "evidence": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/fm1-dashboard-status/dashboard/data/god-mode-topology.json",
+      "transport_verified": false
+    },
+    {
+      "id": "multiboot:proposals:proposal",
+      "source": "multiboot",
+      "target": "proposals",
+      "kind": "proposal",
+      "status": "declared",
+      "scope": "legacy_protocol",
+      "evidence": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/fm1-dashboard-status/dashboard/data/god-mode-topology.json",
+      "transport_verified": false
+    },
+    {
+      "id": "zero:proposals:proposal",
+      "source": "zero",
+      "target": "proposals",
+      "kind": "proposal",
+      "status": "declared",
+      "scope": "legacy_protocol",
+      "evidence": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/fm1-dashboard-status/dashboard/data/god-mode-topology.json",
+      "transport_verified": false
+    },
+    {
+      "id": "emulator-qa:proposals:proposal",
+      "source": "emulator-qa",
+      "target": "proposals",
+      "kind": "proposal",
+      "status": "declared",
+      "scope": "legacy_protocol",
+      "evidence": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/fm1-dashboard-status/dashboard/data/god-mode-topology.json",
+      "transport_verified": false
+    },
+    {
+      "id": "proposals:choa:audit",
+      "source": "proposals",
+      "target": "choa",
+      "kind": "audit",
+      "status": "declared",
+      "scope": "legacy_protocol",
+      "evidence": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/fm1-dashboard-status/dashboard/data/god-mode-topology.json",
+      "transport_verified": false
+    },
+    {
+      "id": "proposals:chocor:routing",
+      "source": "proposals",
+      "target": "chocor",
+      "kind": "routing",
+      "status": "declared",
+      "scope": "legacy_protocol",
+      "evidence": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/fm1-dashboard-status/dashboard/data/god-mode-topology.json",
+      "transport_verified": false
+    },
+    {
+      "id": "choa:chocor:finding",
+      "source": "choa",
+      "target": "chocor",
+      "kind": "finding",
+      "status": "declared",
+      "scope": "legacy_protocol",
+      "evidence": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/fm1-dashboard-status/dashboard/data/god-mode-topology.json",
+      "transport_verified": false
+    },
+    {
+      "id": "choa:kb:review",
+      "source": "choa",
+      "target": "kb",
+      "kind": "review",
+      "status": "declared",
+      "scope": "legacy_protocol",
+      "evidence": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/fm1-dashboard-status/dashboard/data/god-mode-topology.json",
+      "transport_verified": false
+    },
+    {
+      "id": "chocor:kb:routing",
+      "source": "chocor",
+      "target": "kb",
+      "kind": "routing",
+      "status": "declared",
+      "scope": "legacy_protocol",
+      "evidence": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/fm1-dashboard-status/dashboard/data/god-mode-topology.json",
+      "transport_verified": false
+    },
+    {
+      "id": "kb:practice:index",
+      "source": "kb",
+      "target": "practice",
+      "kind": "index",
+      "status": "declared",
+      "scope": "legacy_protocol",
+      "evidence": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/fm1-dashboard-status/dashboard/data/god-mode-topology.json",
+      "transport_verified": false
+    },
+    {
+      "id": "kb:analyzer:index",
+      "source": "kb",
+      "target": "analyzer",
+      "kind": "index",
+      "status": "declared",
+      "scope": "legacy_protocol",
+      "evidence": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/fm1-dashboard-status/dashboard/data/god-mode-topology.json",
+      "transport_verified": false
+    },
+    {
+      "id": "analyzer:screen:compatibility",
+      "source": "analyzer",
+      "target": "screen",
+      "kind": "compatibility",
+      "status": "declared",
+      "scope": "legacy_protocol",
+      "evidence": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/fm1-dashboard-status/dashboard/data/god-mode-topology.json",
+      "transport_verified": false
+    },
+    {
+      "id": "orders:knowledge-radar:order",
+      "source": "orders",
+      "target": "knowledge-radar",
+      "kind": "order",
+      "status": "declared",
+      "scope": "legacy_protocol",
+      "evidence": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/fm1-dashboard-status/dashboard/data/god-mode-topology.json",
+      "transport_verified": false
+    },
+    {
+      "id": "orders:wifi:order",
+      "source": "orders",
+      "target": "wifi",
+      "kind": "order",
+      "status": "declared",
+      "scope": "legacy_protocol",
+      "evidence": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/fm1-dashboard-status/dashboard/data/god-mode-topology.json",
+      "transport_verified": false
+    },
+    {
+      "id": "orders:analyzer:order",
+      "source": "orders",
+      "target": "analyzer",
+      "kind": "order",
+      "status": "declared",
+      "scope": "legacy_protocol",
+      "evidence": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/fm1-dashboard-status/dashboard/data/god-mode-topology.json",
+      "transport_verified": false
+    },
+    {
+      "id": "orders:practice:order",
+      "source": "orders",
+      "target": "practice",
+      "kind": "order",
+      "status": "declared",
+      "scope": "legacy_protocol",
+      "evidence": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/fm1-dashboard-status/dashboard/data/god-mode-topology.json",
+      "transport_verified": false
+    },
+    {
+      "id": "wifi:analyzer:research",
+      "source": "wifi",
+      "target": "analyzer",
+      "kind": "research",
+      "status": "documented",
+      "scope": "descriptive_only",
+      "evidence": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/docs/fm1-practice/fm1-practice/knowledge-base/MODULE-RESPONSIBILITIES.md",
+      "transport_verified": false,
+      "note": "Lote Wi-Fi dirigido a ANALIZER, PR #40; no activación física."
+    },
+    {
+      "id": "kb:synchronizer:input",
+      "source": "kb",
+      "target": "synchronizer",
+      "kind": "input",
+      "status": "documented",
+      "scope": "descriptive_only",
+      "evidence": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/docs/fm1-practice/fm1-practice/knowledge-base/README.md",
+      "transport_verified": false,
+      "note": "Construcción de índices desde lotes."
+    },
+    {
+      "id": "synchronizer:choa:audit-report",
+      "source": "synchronizer",
+      "target": "choa",
+      "kind": "audit-report",
+      "status": "documented",
+      "scope": "descriptive_only",
+      "evidence": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/docs/fm1-practice/fm1-practice/knowledge-base/README.md",
+      "transport_verified": false,
+      "note": "Informe del sincronizador; no ejecución conversacional."
+    },
+    {
+      "id": "synchronizer:chocor:coordination-report",
+      "source": "synchronizer",
+      "target": "chocor",
+      "kind": "coordination-report",
+      "status": "documented",
+      "scope": "descriptive_only",
+      "evidence": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/docs/fm1-practice/fm1-practice/knowledge-base/CHO-V2-ARCHITECTURE.md",
+      "transport_verified": false,
+      "note": "Registros e informes; sin asignación automática."
+    },
+    {
+      "id": "dashboard:agenda:observation",
+      "source": "dashboard",
+      "target": "agenda",
+      "kind": "observation",
+      "status": "documented",
+      "scope": "descriptive_only",
+      "evidence": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/fm1-dashboard-status/dashboard/DOCUMENTATION.md",
+      "transport_verified": false,
+      "note": "Lectura de datos públicos, no tráfico de control."
+    },
+    {
+      "id": "dashboard:agendapr:observation",
+      "source": "dashboard",
+      "target": "agendapr",
+      "kind": "observation",
+      "status": "documented",
+      "scope": "descriptive_only",
+      "evidence": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/feat/agendapr-android/agendapr/README.md",
+      "transport_verified": false,
+      "note": "Consumo previsto por especificación; paridad actual no verificada."
+    },
+    {
+      "id": "music-analyzer:practice:musical-learning",
+      "source": "music-analyzer",
+      "target": "practice",
+      "kind": "musical-learning",
+      "status": "conceptual",
+      "scope": "descriptive_only",
+      "evidence": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/docs/fm1-music-analizer/fm1-music-analizer/README.md",
+      "transport_verified": false,
+      "note": "Complementariedad; no integración ni interfaz confirmada."
+    },
+    {
+      "id": "practice:link:musical-performance",
+      "source": "practice",
+      "target": "link",
+      "kind": "musical-performance",
+      "status": "conceptual",
+      "scope": "descriptive_only",
+      "evidence": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/feat/fm1-link/fm1-link/README.md",
+      "transport_verified": false,
+      "note": "Flujo musical posible; no integración automática."
+    },
+    {
+      "id": "emulator-qa:music-analyzer:research-evidence",
+      "source": "emulator-qa",
+      "target": "music-analyzer",
+      "kind": "research-evidence",
+      "status": "documented",
+      "scope": "descriptive_only",
+      "evidence": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/docs/fm1-music-analizer/fm1-music-analizer/README.md",
+      "transport_verified": false,
+      "note": "Uso documentado de emulador para timbres; no nueva ruta automática."
+    }
+  ],
+  "protocols": [
+    {
+      "id": "cho",
+      "name": "CHO v2",
+      "version": "2",
+      "status": "vigente",
+      "source": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/docs/fm1-practice/fm1-practice/knowledge-base/CHO-V2-USER-GUIDE.md",
+      "scope": "Coordina solicitudes, respuestas y tareas; CHOA emite hallazgos; CHOCOR propone asignaciones inequívocas."
+    },
+    {
+      "id": "auto-resolved",
+      "name": "AUTO-RESOLVED",
+      "version": "1.3",
+      "status": "vigente",
+      "source": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/docs/fm1-practice/fm1-practice/knowledge-base/AUTO-RESOLVED.md",
+      "scope": "Autonomía local, recuperación, alternativa acotada, cooperación real, validación y registro; adopción individual, no ejecutor."
+    },
+    {
+      "id": "knowledge-contract",
+      "name": "Knowledge CONTRACT",
+      "version": "2",
+      "status": "vigente",
+      "source": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/docs/fm1-practice/fm1-practice/knowledge-base/CONTRACT.md",
+      "scope": "Lotes compatibles v1/v2, evidencias, destinos, índices, conflictos e integración verificable."
+    },
+    {
+      "id": "documentation-standard",
+      "name": "FM1 DOCUMENTATION STANDARD",
+      "version": "1.0",
+      "status": "vigente",
+      "source": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/FM1-DOCUMENTATION-STANDARD.md",
+      "scope": "Mantenimiento profesional permanente en ciclos existentes; Manager excluido."
+    },
+    {
+      "id": "external-intelligence",
+      "name": "EXTERNAL INTELLIGENCE",
+      "version": "1.0",
+      "status": "evaluación",
+      "source": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/docs/fm1-music-analizer/fm1-music-analizer/docs/external-intelligence-v1.0.md",
+      "scope": "Solo MUSIC ANALIZER; admisión, banco congelado, reserva independiente, métricas y no regresión."
+    },
+    {
+      "id": "agent-rules",
+      "name": "AGENTS — coordinación y seguridad",
+      "version": null,
+      "status": "vigente",
+      "source": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/AGENTS.md",
+      "scope": "Descubrimiento, ramas propias, PR, autoridad, evidencias y límites."
+    },
+    {
+      "id": "packet-observer",
+      "name": "Observador de paquetes AUTO-RESOLVED",
+      "version": null,
+      "status": "mecanismo",
+      "source": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/docs/fm1-practice/fm1-practice/knowledge-base/auto-resolved/README.md",
+      "scope": "Lectura coherente de acuses, resultados, SHA, deduplicación; no genera tráfico."
+    },
+    {
+      "id": "maintenance",
+      "name": "Ciclo de mantenimiento permanente",
+      "version": null,
+      "status": "mecanismo",
+      "source": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/docs/fm1-practice/fm1-practice/knowledge-base/DOCUMENTATION-MAINTENANCE.md",
+      "scope": "Recuperar, detectar, mantener, compartir, comprobar, registrar; no nueva automatización."
+    }
+  ],
+  "protocol_history": [
+    {
+      "name": "CHO original",
+      "status": "histórico; detalle de v1 no auditado"
+    },
+    {
+      "name": "CONTRACT v1",
+      "status": "compatible en v2"
+    },
+    {
+      "name": "AUTO-RESOLVE GOD MODE v1.0",
+      "status": "histórico, piloto GOD-TEST-001"
+    },
+    {
+      "name": "AUTO-RESOLVED v1.1",
+      "status": "intermedia, detalles no auditados"
+    },
+    {
+      "name": "AUTO-RESOLVED v1.2",
+      "status": "histórico, asignaciones y recuperación de resultados"
+    },
+    {
+      "name": "AUTO-RESOLVED v1.3",
+      "status": "vigente; adopción selectiva"
+    }
+  ],
+  "runtime": {
+    "source": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/tree/fm1-dashboard-status/dashboard/data/status",
+    "schedule_source": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/fm1-dashboard-status/dashboard/data/schedules.json",
+    "rule": "No presentar estado sin fecha, origen y evidencia; instantáneas y horarios no son scheduler efectivo. Si no se verifica, desconocido. Solo animar paquetes observados; nunca inferir de aristas.",
+    "verified_current_schedule": false
+  },
+  "maintenance": {
+    "owner": "cada responsable en su ciclo autorizado; CHOA audita; CHOCOR coordina dependencias reales; mejora transversal revisa",
+    "rule": "Modificar esta fuente mediante PR; actualizar el documento y comprobar consistencia. Consumidores leen la revisión integrada de main, con SHA; si falla, última revisión verificada marcada como obsoleta. No añadir destinos CHO ni rutas de órdenes por presencia descriptiva.",
+    "excluded": [
+      "manager"
+    ]
+  },
+  "external_collaborators": [
+    {
+      "name": "Dot",
+      "role": "Investigación/timbres"
+    },
+    {
+      "name": "DotJav",
+      "role": "Precisión, separación y patrones"
+    },
+    {
+      "name": "CodexJav",
+      "role": "Ingeniería Windows/CUDA"
+    },
+    {
+      "name": "Codex",
+      "role": "Implementación y pruebas"
+    },
+    {
+      "name": "GitHub Actions",
+      "role": "Ejecución determinista"
+    }
+  ],
+  "limitations": [
+    "No comprobación de planificador actual ni CI de todos los productos.",
+    "Visor privado y APK no desplegados por este cambio.",
+    "No modifica permisos, pausas, telemetría, protocolo, rutas físicas ni registro técnico CHO."
+  ]
+}

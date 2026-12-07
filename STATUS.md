@@ -25,3 +25,9 @@ Revisión: 2026-11-29. Este documento registra evidencia de repositorio; no es u
 - research_unverified: investigación identificada, implementación no localizada.
 
 Pendiente general: auditar releases/APK, últimos workflows de producto y matriz de pruebas físicas por firmware. No se han auditado tableros GitHub Projects. El inventario no reemplaza estados técnicos propios de cada rama.
+
+## Arquitectura común — 2026-12-07
+
+[FM1 UNIVERSE — ARCHITECTURE & PROTOCOLS](FM1-UNIVERSE.md) · [Mapa maestro JSON](FM1-UNIVERSE.json). Es la referencia de relaciones y protocolos de todo el ecosistema. El inventario de descubrimiento no autoriza rutas operativas.
+
+Reconciliación 2026-12-07: se incorporan MUSIC ANALIZER, Agenda/Dashboard, AgendaPR y VisorPR al descubrimiento. LINK tiene revisión 13 documentada. No se actualizan estados operativos sin evidencias actuales; consultar fuentes propias. El snapshot previo conserva su fecha y criterios.

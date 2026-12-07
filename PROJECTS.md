@@ -17,12 +17,19 @@ Fuente estructurada: [PROJECTS.json](PROJECTS.json). Cada fila representa un pro
 | FM1 Emulator / QA | [docs/fm1-practice](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/docs/fm1-practice/fm1-practice/knowledge-base/emulator/README.md) | `documentation_verified` | Documentación y flujo QA; no sustituye pruebas físicas. |
 | FM1 LINK !! | [feat/fm1-link](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/feat/fm1-link/fm1-link/README.md) | `source_verified` | Router MIDI para Zero W original; prototipo de rutas explícitas. Validación física pendiente. |
 
+| FM1 MUSIC ANALIZER !! | [docs/fm1-music-analizer](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/docs/fm1-music-analizer/fm1-music-analizer/README.md) | `documentation_verified` | Motor de análisis de audio, transcripción, separación, patrones y timbres; objetivo MSI Windows/CUDA. Desarrollo y pruebas físicas separados. |
+| Agenda / Dashboard | [fm1-dashboard-status](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/fm1-dashboard-status/dashboard/DOCUMENTATION.md) | `documentation_verified` | Observador y datos de estado/telemetría; Agenda pausada según última referencia; renderer privado, sin autoridad de ejecución. |
+| AgendaPR | [feat/agendapr-android](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/feat/agendapr-android/agendapr/README.md) | `documentation_verified` | Visor Android independiente basado en la fuente original privada de Agenda; comprobar compilación y paridad vigentes. |
+| VisorPR | [feat/visorpr-android](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/feat/visorpr-android/visorpr/README.md) | `source_verified` | Visor histórico de PR; candidato sin firma documentado, automatización desactivada según orden del propietario; no es AgendaPR. |
+
 ## Ramas observadas durante el inventario
 
 - `docs/ecosystem-project-registry`
+- `docs/fm1-music-analizer`
 - `docs/fm1-practice`
 - `docs/fm1-practice-visual-v083`
 - `docs/fm1-research-20261129-a`
+- `feat/agendapr-android`
 - `feat/android-fm1-manager-to-usb`
 - `feat/android-ram-loader`
 - `feat/android-sd-catalog`
@@ -38,9 +45,9 @@ Fuente estructurada: [PROJECTS.json](PROJECTS.json). Cada fila representa un pro
 - `feat/fm1-coverflow-architecture`
 - `feat/fm1-coverflow-prototype`
 - `feat/fm1-knowledge-sync-agent`
+- `feat/fm1-link`
 - `feat/fm1-manager-details-pane-redesign`
 - `feat/fm1-manager-v1-1-updates-progress-ui`
-- `feat/fm1-link`
 - `feat/fm1-screen-android`
 - `feat/fm1-sd-readonly-catalog`
 - `feat/fm1-usbc-msc-readonly-explorer`
@@ -51,8 +58,10 @@ Fuente estructurada: [PROJECTS.json](PROJECTS.json). Cada fila representa un pro
 - `feat/modular-fm1-knowledge-sync`
 - `feat/route-practice-legacy-knowledge`
 - `feat/usb-host-sd-diagnostics`
+- `feat/visorpr-android`
 - `fix/fm1-manager-flat-library-availability`
 - `fm1-compatibility-data`
+- `fm1-dashboard-status`
 - `fm1-emulator-qa-runner-fix`
 - `fm1-practice-coverage-v050`
 - `fm1-practice-docs-v060`
@@ -67,3 +76,9 @@ Fuente estructurada: [PROJECTS.json](PROJECTS.json). Cada fila representa un pro
 - `zero-w-android`
 
 Las ramas auxiliares, históricas y de pruebas no son automáticamente productos nuevos. El workflow de inventario genera un informe actualizado de ramas y discrepancias; los cambios semánticos al registro requieren revisión mediante PR.
+
+## Arquitectura común — 2026-12-07
+
+[FM1 UNIVERSE — ARCHITECTURE & PROTOCOLS](FM1-UNIVERSE.md) · [Mapa maestro JSON](FM1-UNIVERSE.json). Es la referencia de relaciones y protocolos de todo el ecosistema. El inventario de descubrimiento no autoriza rutas operativas.
+
+La lista de ramas histórica no es un inventario en vivo; las nuevas entradas verificadas constan en PROJECTS.json.
