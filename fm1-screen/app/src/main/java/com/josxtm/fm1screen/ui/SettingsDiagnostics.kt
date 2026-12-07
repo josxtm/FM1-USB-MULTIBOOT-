@@ -76,7 +76,8 @@ internal fun DiagnosticsSettings(app: MainActivity) {
         Note("Recibidos ${stats.patchesPerSecond} bloques/s · publicados ${stats.displaysPerSecond}/s · dibujados ${app.rendersPerSecond}/s")
         if (stats.wire == Wire.BIG2) Note("SYNC recibidos · ${stats.syncsPerSecond} fotogramas/s")
         else Note("FPS recibidos · sin marca de fotograma de origen")
-        Note("${stats.blocks} bloques · ${stats.fullFrames} coberturas completas · ${stats.coverage * 100 / (SIDE * SIDE)} % del LCD")
+        Note("${stats.blocks} bloques · ${stats.fullFrames} coberturas completas · ${stats.coverage * 100 / (SIDE * SIDE)} % de cobertura vigente del LCD")
+        if (stats.retainedImageMayBeStale) Note("La imagen visible puede conservar píxeles anteriores a la interrupción")
         Note("${app.uiDiscardedFrames} presentaciones omitidas · ${app.transferBytes} B transferidos por regiones")
         Note(stats.sinceGraphicsMs?.let { "Último bloque hace ${it / 1000.0} s" } ?: "Sin bloques gráficos")
     }
