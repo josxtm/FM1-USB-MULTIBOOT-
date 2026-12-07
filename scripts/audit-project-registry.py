@@ -65,7 +65,7 @@ blob_url = f"https://api.github.com/repos/{repo}/git/blobs/{legacy['blob_sha']}"
 with urlopen(Request(blob_url, headers=headers), timeout=30) as response:
     blob = json.load(response)
 raw = base64.b64decode(blob['content'])
-require(hashlib.sha1(b'blob ' + str(len(raw)).encode() + b'\\0' + raw).hexdigest() == legacy['blob_sha'], 'legacy blob SHA mismatch')
+require(hashlib.sha1(b'blob ' + str(len(raw)).encode() + bytes([0]) + raw).hexdigest() == legacy['blob_sha'], 'legacy blob SHA mismatch')
 old = json.loads(raw)
 require(len(old['nodes']) == legacy['node_count'] and len(old['edges']) == legacy['edge_count'], 'legacy counts drift')
 require({n['id']: n['parent'] for n in old['nodes']} == {n['id']: n['parent'] for n in nodes if n['id'] in {o['id'] for o in old['nodes']}}, 'legacy node identities/parents drift')
