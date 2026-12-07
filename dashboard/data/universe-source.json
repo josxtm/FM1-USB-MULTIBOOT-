@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "authority": "descriptive_only",
+  "source": {
+    "repository": "josxtm/FM1-USB-MULTIBOOT-",
+    "ref": "main",
+    "path": "FM1-UNIVERSE.json",
+    "guide": "FM1-UNIVERSE.md",
+    "contents_api": "https://api.github.com/repos/josxtm/FM1-USB-MULTIBOOT-/contents/FM1-UNIVERSE.json?ref=main",
+    "expected_schema": 1
+  },
+  "legacy_protocol": {
+    "path": "dashboard/data/god-mode-topology.json",
+    "blob_sha": "6db7a7ba56d05515296082aa6ed5d05afc328c5c",
+    "purpose": "protocol validation and historical evidence, not complete inventory"
+  },
+  "runtime": {
+    "status_directory": "dashboard/data/status",
+    "schedules": "dashboard/data/schedules.json",
+    "animate_only_observed": true
+  },
+  "consumer_rules": [
+    "Fetch the integrated main revision; pin commit and content SHA; validate unique IDs, parent and endpoint references.",
+    "Never infer state, permissions or packet events from topology; preserve positions and colors by stable ID.",
+    "On failure label last verified cache stale with revision/date; no invented data.",
+    "No deployment or runtime mutation implied by this contract."
+  ]
+}
