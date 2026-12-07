@@ -2,7 +2,7 @@
 
 **Misión P0 · 7 de diciembre de 2026.** Captura sonora automática de firmwares sin modificar el producto.
 
-> Esta publicación contiene solo el informe técnico. Los nombres de scripts, JSON y capturas remiten al paquete de evidencia privado entregado a Jose; no están adjuntos a esta rama. Los resultados son de laboratorio y no implican integración.
+> **Paquete reproducible:** [descargar el ZIP de la PoC y las evidencias](./FM1-SLOPPYLOOPS-POC-EVIDENCIAS.zip?raw=true) (903.423 bytes). Contiene código, instrucciones, plan, testigos y resultados. Comprobar SHA-256 `b526e75b1bdeaf422047f16f1aa2f6182abbb3340ccbef8b5e82f48980ffcf33` antes de usarlo. No incluye firmware, WAV ni bancos de presets. Es material de consulta: no constituye una tarea ni autoriza integración.
 
 ## Veredicto
 
