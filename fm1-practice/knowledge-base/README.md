@@ -71,3 +71,7 @@ Aplicar [instrucciones locales](AGENTS.md) y [FM1 DOCUMENTATION STANDARD v1.0](h
 
 ## Mantenimiento continuo — corazón documental
 La base central es la memoria verificable del ecosistema. [FM1 DOCUMENTATION STANDARD v1.0](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/FM1-DOCUMENTATION-STANDARD.md) establece un ciclo permanente de recuperación, detección, mantenimiento, aportación de conocimiento, comprobación y registro. No termina con la documentación inicial de los nodos. Consultar el [procedimiento local](DOCUMENTATION-MAINTENANCE.md) y [AGENTS.md](AGENTS.md). Conservar fuentes canónicas, lotes y evidencias; no duplicar manuales, logs o índices. Los responsables mantienen su documentación; CHOA audita y CHOCOR coordina dependencias. Se utilizan los ciclos existentes, no un nuevo ejecutor; no se reanudan proyectos pausados.
+
+## Fuente única de arquitectura — reconciliación 2026-12-07
+
+[FM1 UNIVERSE — ARCHITECTURE & PROTOCOLS](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/FM1-UNIVERSE.md) · [FM1-UNIVERSE.json](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/FM1-UNIVERSE.json). Consultar la revisión integrada de `main` y fijar SHA antes de representar o cambiar relaciones. El JSON es descriptivo y no confiere permisos, destinos CHO, órdenes ni estado operativo. Las copias históricas conservan su SHA; si falla la lectura, señalar última versión verificada como obsoleta. No reactivar módulos, variar horarios ni simular paquetes. El mapa de validación de AUTO-RESOLVED y los acuses históricos se conservan sin cambios.
