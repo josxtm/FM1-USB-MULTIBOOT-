@@ -8,10 +8,10 @@ import signal
 import subprocess
 import time
 from pathlib import Path
-from alsa_bridge import AlsaBridge, Session, verify_routes
+from alsa_bridge import AlsaBridge, Session, verify_routes, validate_steppa_identities
 from control import ControlSocket, RouteMonitor
 from midi_engine import load_profile
-from profile_store import normalize_profile
+from profile_store import normalize_profile,profile_from_status
 from usb_router import validate_config
 
 FAULTS=(OSError,RuntimeError,ValueError,subprocess.SubprocessError)
@@ -44,6 +44,8 @@ class Recovery:
                       routes=self.profile["routes"],recent=[],received=0,sent=0,
                       skipped_clock_ticks=0,held_notes=0,held_pedals=0,
                       profile_revision=self.revision)
+            if "steppa" in self.profile:
+                data["steppa"]=self.profile["steppa"]
         else:
             data=self.session.status()
         elapsed=max(1,time.monotonic_ns()-self.worker_started_ns)
@@ -58,7 +60,7 @@ class Recovery:
     def remember(self):
         if self.session is not None:
             s=self.session.status()
-            self.profile=normalize_profile({k:s[k] for k in ("master","bpm","routes")})
+            self.profile=normalize_profile(profile_from_status(s))
             self.revision=max(self.revision,s["profile_revision"])
 
     def detach(self):
@@ -76,6 +78,8 @@ class Recovery:
                     else:
                         self.shutdown_errors=session.shutdown()
             finally:
+                if session is not None and session.steppa is not None:
+                    session.steppa.invalidate()
                 bridge.close()
 
     def fault(self,exc):
@@ -161,9 +165,13 @@ class Recovery:
             if s.held or s.pedals or self.now()-s.last_musical<300_000_000:
                 raise ValueError("release keys and pedals; wait 300 ms")
             try:
+                # Verify freshly on explicit STEPPA arm, not on the hot path.
+                if s.steppa is not None:
+                    self.bridge.check()
                 # Best effort reset only through newly verified destinations.
-                s.emit(s.engine.receive("internal",(0xFC,)))
-                s.emit(s.engine.panic())
+                if not s.jam_diagnostic:
+                    s.emit(s.engine.receive("internal",(0xFC,)))
+                    s.emit(s.panic_events())
             except FAULTS as exc:
                 self.fault(exc)
                 raise ValueError("arm failed; inspect instruments") from exc
@@ -173,6 +181,10 @@ class Recovery:
             return self.status()
         if self.phase!="ready": raise ValueError("manual arm required")
         try:
+            if data.get("action")=="apply_profile" and isinstance(data.get("profile"),dict) and "steppa" in data["profile"]:
+                if isinstance(self.bridge, AlsaBridge):
+                    validate_steppa_identities(self.bridge.state[1])
+                    self.bridge.check()
             self.session.command(data,self.now())
         except ValueError:
             raise

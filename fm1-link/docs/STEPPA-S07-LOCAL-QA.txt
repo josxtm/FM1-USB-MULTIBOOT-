@@ -1,0 +1,288 @@
+STEPPA-S07-JOS-DOT — registro local de pruebas (Linux x86-64, Python 3.12.16)
+Destinos en memoria; ninguna apertura de puerto MIDI o escritura a hardware.
+=== Suite completa: 243 detectadas, EPERM en dos pruebas de socket Unix ===
+test_apply_stopped (test_activation.ActivationTests.test_apply_stopped) ... ok
+test_external_master_refused (test_activation.ActivationTests.test_external_master_refused) ... ok
+test_held_note_and_quiet_window (test_activation.ActivationTests.test_held_note_and_quiet_window) ... ok
+test_http_validation (test_activation.ActivationTests.test_http_validation) ... ok
+test_invalid_profile_no_side_effect (test_activation.ActivationTests.test_invalid_profile_no_side_effect) ... ok
+test_master_change_refused (test_activation.ActivationTests.test_master_change_refused) ... ok
+test_running_refused (test_activation.ActivationTests.test_running_refused) ... ok
+test_send_failure_no_commit (test_activation.ActivationTests.test_send_failure_no_commit) ... ok
+test_stale_revision (test_activation.ActivationTests.test_stale_revision) ... ok
+test_unrouted_pedal_refused (test_activation.ActivationTests.test_unrouted_pedal_refused) ... ok
+test_direct_path_refused (test_alsa_bridge.GuardTests.test_direct_path_refused) ... ok
+test_generation_change (test_alsa_bridge.GuardTests.test_generation_change) ... ok
+test_missing_device (test_alsa_bridge.GuardTests.test_missing_device) ... ok
+test_missing_or_changed_subscription (test_alsa_bridge.GuardTests.test_missing_or_changed_subscription) ... ok
+test_virtual_ports_and_messages (test_alsa_bridge.MockAlsaTests.test_virtual_ports_and_messages) ... ok
+test_closed_session (test_alsa_bridge.SessionTests.test_closed_session) ... ok
+test_external_master_and_timeout (test_alsa_bridge.SessionTests.test_external_master_and_timeout) ... ok
+test_internal_end_to_end (test_alsa_bridge.SessionTests.test_internal_end_to_end) ... ok
+test_late_ticks_no_burst (test_alsa_bridge.SessionTests.test_late_ticks_no_burst) ... ok
+test_shutdown_continues_after_failure (test_alsa_bridge.SessionTests.test_shutdown_continues_after_failure) ... ok
+test_credentials_private_unique_no_overwrite (test_ap_config.APTests.test_credentials_private_unique_no_overwrite) ... ok
+test_invalid_inputs (test_ap_config.APTests.test_invalid_inputs) ... ok
+test_profile (test_ap_config.APTests.test_profile) ... ok
+test_shrub_example (test_ap_config.APTests.test_shrub_example) ... ok
+test_activation_rollback (test_ap_lifecycle.LifecycleTests.test_activation_rollback) ... ok
+test_down_before_delete (test_ap_lifecycle.LifecycleTests.test_down_before_delete) ... ok
+test_existing_connection (test_ap_lifecycle.LifecycleTests.test_existing_connection) ... ok
+test_existing_table (test_ap_lifecycle.LifecycleTests.test_existing_table) ... ok
+test_failed_rollback_retains_firewall (test_ap_lifecycle.LifecycleTests.test_failed_rollback_retains_firewall) ... ok
+test_firewall_first (test_ap_lifecycle.LifecycleTests.test_firewall_first) ... ok
+test_lock_excludes_second_operation (test_ap_lifecycle.LifecycleTests.test_lock_excludes_second_operation) ... ok
+test_missing_live_address (test_ap_lifecycle.LifecycleTests.test_missing_live_address) ... ok
+test_other_active_connection_retains_firewall (test_ap_lifecycle.LifecycleTests.test_other_active_connection_retains_firewall) ... ok
+test_symlink_lock_rejected (test_ap_lifecycle.LifecycleTests.test_symlink_lock_rejected) ... ok
+test_wrong_address_rollback (test_ap_lifecycle.LifecycleTests.test_wrong_address_rollback) ... ok
+test_wrong_profile (test_ap_lifecycle.LifecycleTests.test_wrong_profile) ... ok
+test_bounded_and_duplicate (test_commission_seed.SeedTests.test_bounded_and_duplicate) ... ok
+test_private_stage_no_activation (test_commission_seed.SeedTests.test_private_stage_no_activation) ... ok
+test_refuse_overwrite (test_commission_seed.SeedTests.test_refuse_overwrite) ... ok
+test_refuse_symlink_and_fifo (test_commission_seed.SeedTests.test_refuse_symlink_and_fifo) ... ok
+test_refuse_untrusted_parent (test_commission_seed.SeedTests.test_refuse_untrusted_parent) ... ok
+test_reject_injection_and_invalid_channel (test_commission_seed.SeedTests.test_reject_injection_and_invalid_channel) ... ok
+test_reject_schema_and_unknown_fields (test_commission_seed.SeedTests.test_reject_schema_and_unknown_fields) ... ok
+test_reject_weak_and_shared_keys (test_commission_seed.SeedTests.test_reject_weak_and_shared_keys) ... ok
+test_roundtrip (test_commission_seed.SeedTests.test_roundtrip) ... ok
+test_bad_commands (test_control.ControlTests.test_bad_commands) ... ok
+test_bpm_live (test_control.ControlTests.test_bpm_live) ... ok
+test_external_master_guard (test_control.ControlTests.test_external_master_guard) ... ok
+test_idle_default (test_control.ControlTests.test_idle_default) ... ok
+test_panic (test_control.ControlTests.test_panic) ... ok
+test_start_stop_continue (test_control.ControlTests.test_start_stop_continue) ... ok
+test_background_scan_does_not_block_health (test_control.MonitorTests.test_background_scan_does_not_block_health) ... ok
+test_fault_latched (test_control.MonitorTests.test_fault_latched) ... ok
+test_good_then_stale (test_control.MonitorTests.test_good_then_stale) ... ok
+test_public_directory_refused (test_control.SocketTests.test_public_directory_refused) ... ok
+test_round_trip (test_control.SocketTests.test_round_trip) ... ERROR
+test_second_listener_refused (test_control.SocketTests.test_second_listener_refused) ... ERROR
+test_symlink_refused (test_control.SocketTests.test_symlink_refused) ... ok
+test_ambiguous_endpoint (test_enroll_usb.EnrollmentTests.test_ambiguous_endpoint) ... ok
+test_auth_and_export (test_enroll_usb.EnrollmentTests.test_auth_and_export) ... ok
+test_duplicate_slot (test_enroll_usb.EnrollmentTests.test_duplicate_slot) ... ok
+test_existing_subscription (test_enroll_usb.EnrollmentTests.test_existing_subscription) ... ok
+test_generation_changed (test_enroll_usb.EnrollmentTests.test_generation_changed) ... ok
+test_valid (test_enroll_usb.EnrollmentTests.test_valid) ... ok
+test_wrong_direction (test_enroll_usb.EnrollmentTests.test_wrong_direction) ... ok
+test_containment_never_deactivates_other_uuid (test_guard_integrity.GuardTests.test_containment_never_deactivates_other_uuid) ... ok
+test_counters_do_not_change_digest (test_guard_integrity.GuardTests.test_counters_do_not_change_digest) ... ok
+test_initial_failure_never_ready (test_guard_integrity.GuardTests.test_initial_failure_never_ready) ... ok
+test_missing_table_rejected (test_guard_integrity.GuardTests.test_missing_table_rejected) ... ok
+test_pre_stopped_clean_shutdown (test_guard_integrity.GuardTests.test_pre_stopped_clean_shutdown) ... ok
+test_rule_order_changes_digest (test_guard_integrity.GuardTests.test_rule_order_changes_digest) ... ok
+test_verdict_changes_digest (test_guard_integrity.GuardTests.test_verdict_changes_digest) ... ok
+test_verify_detects_change (test_guard_integrity.GuardTests.test_verify_detects_change) ... ok
+test_watch_fault_no_delete (test_guard_integrity.GuardTests.test_watch_fault_no_delete) ... ok
+test_watch_normal_stop (test_guard_integrity.GuardTests.test_watch_normal_stop) ... ok
+test_auth_export_and_explicit_commit (test_headless_session.HeadlessTests.test_auth_export_and_explicit_commit) ... ok
+test_empty_state (test_headless_session.HeadlessTests.test_empty_state) ... ok
+test_invalid_master (test_headless_session.HeadlessTests.test_invalid_master) ... ok
+test_never_overwrite (test_headless_session.HeadlessTests.test_never_overwrite) ... ok
+test_persistent_session (test_headless_session.HeadlessTests.test_persistent_session) ... ok
+test_standalone_cannot_commit (test_headless_session.HeadlessTests.test_standalone_cannot_commit) ... ok
+test_stopping_prevents_start (test_headless_session.HeadlessTests.test_stopping_prevents_start) ... ok
+test_symlink_refused (test_headless_session.HeadlessTests.test_symlink_refused) ... ok
+test_unsafe_permissions_refused (test_headless_session.HeadlessTests.test_unsafe_permissions_refused) ... ok
+test_worker_exit_refused (test_headless_session.HeadlessTests.test_worker_exit_refused) ... ok
+test_worker_must_be_disarmed (test_headless_session.HeadlessTests.test_worker_must_be_disarmed) ... ok
+test_worker_shutdown (test_headless_session.HeadlessTests.test_worker_shutdown) ... ok
+test_boot_is_not_commissioned (test_image_preparation.ImagePreparationTests.test_boot_is_not_commissioned) ... ok
+test_manifest_and_runtime_gate (test_image_preparation.ImagePreparationTests.test_manifest_and_runtime_gate) ... ok
+test_missing_lite_export (test_image_preparation.ImagePreparationTests.test_missing_lite_export) ... ok
+test_no_overwrite (test_image_preparation.ImagePreparationTests.test_no_overwrite) ... ok
+test_pinned_revision_required (test_image_preparation.ImagePreparationTests.test_pinned_revision_required) ... ok
+test_stage_and_manifest (test_image_preparation.ImagePreparationTests.test_stage_and_manifest) ... ok
+test_apply_and_permissions (test_install_appliance.InstallerTests.test_apply_and_permissions) ... ok
+test_credentials_independent (test_install_appliance.InstallerTests.test_credentials_independent) ... ok
+test_dry_preflight (test_install_appliance.InstallerTests.test_dry_preflight) ... ok
+test_external_master_rejected (test_install_appliance.InstallerTests.test_external_master_rejected) ... ok
+test_hash_mismatch (test_install_appliance.InstallerTests.test_hash_mismatch) ... ok
+test_no_overwrite (test_install_appliance.InstallerTests.test_no_overwrite) ... ok
+test_package_alignment (test_install_appliance.InstallerTests.test_package_alignment) ... ok
+test_placeholder_rejected (test_install_appliance.InstallerTests.test_placeholder_rejected) ... ok
+test_private_directory_handover_last (test_install_appliance.InstallerTests.test_private_directory_handover_last) ... ok
+test_rollback (test_install_appliance.InstallerTests.test_rollback) ... ok
+test_symlink_source (test_install_appliance.InstallerTests.test_symlink_source) ... ok
+test_verified_bundle (test_install_appliance.InstallerTests.test_verified_bundle) ... ok
+test_125_bpm_period (test_midi_engine.ClockTests.test_125_bpm_period) ... ok
+test_long_run_no_accumulated_rounding (test_midi_engine.ClockTests.test_long_run_no_accumulated_rounding) ... ok
+test_stall_no_burst (test_midi_engine.ClockTests.test_stall_no_burst) ... ok
+test_stop_restart (test_midi_engine.ClockTests.test_stop_restart) ... ok
+test_tempo_bounds (test_midi_engine.ClockTests.test_tempo_bounds) ... ok
+test_tempo_change (test_midi_engine.ClockTests.test_tempo_change) ... ok
+test_example_profile (test_midi_engine.ProfileTests.test_example_profile) ... ok
+test_invalid_profile (test_midi_engine.ProfileTests.test_invalid_profile) ... ok
+test_invalid_transport (test_midi_engine.ProfileTests.test_invalid_transport) ... ok
+test_output_collision (test_midi_engine.ProfileTests.test_output_collision) ... ok
+test_bad_bytes (test_midi_engine.RoutingTests.test_bad_bytes) ... ok
+test_cc_allow_and_block (test_midi_engine.RoutingTests.test_cc_allow_and_block) ... ok
+test_channel_a (test_midi_engine.RoutingTests.test_channel_a) ... ok
+test_channel_b (test_midi_engine.RoutingTests.test_channel_b) ... ok
+test_duplicate_route (test_midi_engine.RoutingTests.test_duplicate_route) ... ok
+test_fm_notes_never_echo (test_midi_engine.RoutingTests.test_fm_notes_never_echo) ... ok
+test_internal_clock_and_transport (test_midi_engine.RoutingTests.test_internal_clock_and_transport) ... ok
+test_invalid_route (test_midi_engine.RoutingTests.test_invalid_route) ... ok
+test_note_off (test_midi_engine.RoutingTests.test_note_off) ... ok
+test_only_selected_master (test_midi_engine.RoutingTests.test_only_selected_master) ... ok
+test_panic (test_midi_engine.RoutingTests.test_panic) ... ok
+test_pitchbend (test_midi_engine.RoutingTests.test_pitchbend) ... ok
+test_program_change_default_block (test_midi_engine.RoutingTests.test_program_change_default_block) ... ok
+test_sysex_and_sensing_block (test_midi_engine.RoutingTests.test_sysex_and_sensing_block) ... ok
+test_unknown_master (test_midi_engine.RoutingTests.test_unknown_master) ... ok
+test_wrong_channel (test_midi_engine.RoutingTests.test_wrong_channel) ... ok
+test_zero_velocity (test_midi_engine.RoutingTests.test_zero_velocity) ... ok
+test_scoped_table_no_global_flush (test_network_templates.NetworkTemplateTests.test_scoped_table_no_global_flush) ... ok
+test_web_service_manual (test_network_templates.NetworkTemplateTests.test_web_service_manual) ... ok
+test_empty_and_sparse_routes (test_optimization.OptimizationTests.test_empty_and_sparse_routes) ... ok
+test_full_channel_matrix_equivalence (test_optimization.OptimizationTests.test_full_channel_matrix_equivalence) ... ok
+test_half_even_ties (test_optimization.OptimizationTests.test_half_even_ties) ... ok
+test_random_poll_equivalence (test_optimization.OptimizationTests.test_random_poll_equivalence) ... ok
+test_rounding_exact (test_optimization.OptimizationTests.test_rounding_exact) ... ok
+test_tempo_and_restart_equivalence (test_optimization.OptimizationTests.test_tempo_and_restart_equivalence) ... ok
+test_exact_commit_required (test_package_source.PackageTests.test_exact_commit_required) ... ok
+test_manifest (test_package_source.PackageTests.test_manifest) ... ok
+test_reproducibility (test_package_source.PackageTests.test_reproducibility) ... ok
+test_symlink_rejected (test_package_source.PackageTests.test_symlink_rejected) ... ok
+test_unlisted_secret_rejected (test_package_source.PackageTests.test_unlisted_secret_rejected) ... ok
+test_auth_and_invalid (test_profile_store.DraftHTTPTests.test_auth_and_invalid) ... ok
+test_large_request (test_profile_store.DraftHTTPTests.test_large_request) ... ok
+test_no_store (test_profile_store.DraftHTTPTests.test_no_store) ... ok
+test_stage_and_read_no_live_command (test_profile_store.DraftHTTPTests.test_stage_and_read_no_live_command) ... ok
+test_cc_validation (test_profile_store.StoreTests.test_cc_validation) ... ok
+test_duplicate_channels (test_profile_store.StoreTests.test_duplicate_channels) ... ok
+test_invalid_bpm (test_profile_store.StoreTests.test_invalid_bpm) ... ok
+test_invalid_does_not_replace (test_profile_store.StoreTests.test_invalid_does_not_replace) ... ok
+test_limits (test_profile_store.StoreTests.test_limits) ... ok
+test_public_directory_refused (test_profile_store.StoreTests.test_public_directory_refused) ... ok
+test_roundtrip_and_active_untouched (test_profile_store.StoreTests.test_roundtrip_and_active_untouched) ... ok
+test_symlink_read_refused (test_profile_store.StoreTests.test_symlink_read_refused) ... ok
+test_authenticated_cancel_endpoint (test_rebind.RebindTests.test_authenticated_cancel_endpoint) ... ok
+test_authenticated_rebind_endpoint (test_rebind.RebindTests.test_authenticated_rebind_endpoint) ... ok
+test_cancel_preserves_live_profile (test_rebind.RebindTests.test_cancel_preserves_live_profile) ... ok
+test_commit_new_bindings (test_rebind.RebindTests.test_commit_new_bindings) ... ok
+test_direct_command_not_exposed (test_rebind.RebindTests.test_direct_command_not_exposed) ... ok
+test_failed_replace_preserves_record (test_rebind.RebindTests.test_failed_replace_preserves_record) ... ok
+test_held_note_refused (test_rebind.RebindTests.test_held_note_refused) ... ok
+test_maintenance_no_reconnect (test_rebind.RebindTests.test_maintenance_no_reconnect) ... ok
+test_ready_stopped_releases_ports (test_rebind.RebindTests.test_ready_stopped_releases_ports) ... ok
+test_running_refused (test_rebind.RebindTests.test_running_refused) ... ok
+test_stale_revision_refused (test_rebind.RebindTests.test_stale_revision_refused) ... ok
+test_arm_validation (test_recovery.RecoveryTests.test_arm_validation) ... ok
+test_disarmed_close_silent (test_recovery.RecoveryTests.test_disarmed_close_silent) ... ok
+test_external_master_rejected (test_recovery.RecoveryTests.test_external_master_rejected) ... ok
+test_initial_disarmed_no_midi (test_recovery.RecoveryTests.test_initial_disarmed_no_midi) ... ok
+test_recovery_retains_profile_no_resume (test_recovery.RecoveryTests.test_recovery_retains_profile_no_resume) ... ok
+test_retry_backoff (test_recovery.RecoveryTests.test_retry_backoff) ... ok
+test_send_failure_recovers (test_recovery.RecoveryTests.test_send_failure_recovers) ... ok
+test_apply (test_router.RouterTest.test_apply) ... ok
+test_cycle (test_router.RouterTest.test_cycle) ... ok
+test_duplicate (test_router.RouterTest.test_duplicate) ... ok
+test_fanout (test_router.RouterTest.test_fanout) ... ok
+test_injection (test_router.RouterTest.test_injection) ... ok
+test_missing_port_preflight (test_router.RouterTest.test_missing_port_preflight) ... ok
+test_parse (test_router.RouterTest.test_parse) ... ok
+test_self (test_router.RouterTest.test_self) ... ok
+test_different_seed_refused (test_setup_boot.SetupBootTests.test_different_seed_refused) ... ok
+test_failed_stage_preserves_seed (test_setup_boot.SetupBootTests.test_failed_stage_preserves_seed) ... ok
+test_import_persists_before_removing_seed (test_setup_boot.SetupBootTests.test_import_persists_before_removing_seed) ... ok
+test_interrupted_import_same_seed (test_setup_boot.SetupBootTests.test_interrupted_import_same_seed) ... ok
+test_invalid_seed_no_state (test_setup_boot.SetupBootTests.test_invalid_seed_no_state) ... ok
+test_missing_seed_no_state (test_setup_boot.SetupBootTests.test_missing_seed_no_state) ... ok
+test_partial_or_unsafe_state_refused (test_setup_boot.SetupBootTests.test_partial_or_unsafe_state_refused) ... ok
+test_profile_create_and_idempotent (test_setup_boot.SetupBootTests.test_profile_create_and_idempotent) ... ok
+test_profile_failed_publication_is_clean (test_setup_boot.SetupBootTests.test_profile_failed_publication_is_clean) ... ok
+test_profile_symlink_refused (test_setup_boot.SetupBootTests.test_profile_symlink_refused) ... ok
+test_restart_without_seed (test_setup_boot.SetupBootTests.test_restart_without_seed) ... ok
+test_symlink_state_refused (test_setup_boot.SetupBootTests.test_symlink_state_refused) ... ok
+test_draft_persists_without_activation_then_rebind_keeps_policy (test_steppa_s07.SteppaTests.test_draft_persists_without_activation_then_rebind_keeps_policy) ... ok
+test_hotplug_invalidation_no_old_note_off_or_start_and_revision (test_steppa_s07.SteppaTests.test_hotplug_invalidation_no_old_note_off_or_start_and_revision) ... ok
+test_identity_matching_rejects_external_edges_generation_and_nonmusical_ports (test_steppa_s07.SteppaTests.test_identity_matching_rejects_external_edges_generation_and_nonmusical_ports) ... ok
+test_jam_no_confirmation_no_actions_no_writes (test_steppa_s07.SteppaTests.test_jam_no_confirmation_no_actions_no_writes) ... ok
+test_jam_recovery_cannot_carry_confirmation (test_steppa_s07.SteppaTests.test_jam_recovery_cannot_carry_confirmation) ... ok
+test_jam_simulated_confirmation_is_scoped_in_time_role_and_generation (test_steppa_s07.SteppaTests.test_jam_simulated_confirmation_is_scoped_in_time_role_and_generation) ... ok
+test_malformed_midi_does_not_activate_transport (test_steppa_s07.SteppaTests.test_malformed_midi_does_not_activate_transport) ... ok
+test_mixer_opt_in_one_event_on_press_and_panic_uses_note_off (test_steppa_s07.SteppaTests.test_mixer_opt_in_one_event_on_press_and_panic_uses_note_off) ... ok
+test_normal_pads_notes_velocity_edges_and_no_echo (test_steppa_s07.SteppaTests.test_normal_pads_notes_velocity_edges_and_no_echo) ... ok
+test_one_master_cc_edges_continue_blocked_no_late_burst (test_steppa_s07.SteppaTests.test_one_master_cc_edges_continue_blocked_no_late_burst) ... ok
+test_unknown_profile_and_reserved_validations_fail_closed (test_steppa_s07.SteppaTests.test_unknown_profile_and_reserved_validations_fail_closed) ... ok
+test_exact_due_timestamp_after_skip (test_timing_diagnostics.TimingTests.test_exact_due_timestamp_after_skip) ... ok
+test_histogram_and_interval_error (test_timing_diagnostics.TimingTests.test_histogram_and_interval_error) ... ok
+test_histogram_empty (test_timing_diagnostics.TimingTests.test_histogram_empty) ... ok
+test_histogram_overflow_bounded (test_timing_diagnostics.TimingTests.test_histogram_overflow_bounded) ... ok
+test_monitor_metrics_preserve_stale_detection (test_timing_diagnostics.TimingTests.test_monitor_metrics_preserve_stale_detection) ... ok
+test_session_timing_and_reset (test_timing_diagnostics.TimingTests.test_session_timing_and_reset) ... ok
+test_skip_not_counted_as_interval_error (test_timing_diagnostics.TimingTests.test_skip_not_counted_as_interval_error) ... ok
+test_sleep_caps (test_timing_diagnostics.TimingTests.test_sleep_caps) ... ok
+test_worker_scope (test_timing_diagnostics.TimingTests.test_worker_scope) ... ok
+test_ambiguity_rejected (test_usb_router.USBRouterTests.test_ambiguity_rejected) ... ok
+test_duplicate_slot_rejected (test_usb_router.USBRouterTests.test_duplicate_slot_rejected) ... ok
+test_external_route_refused (test_usb_router.USBRouterTests.test_external_route_refused) ... ok
+test_idempotent (test_usb_router.USBRouterTests.test_idempotent) ... ok
+test_identical_devices_and_renumbering (test_usb_router.USBRouterTests.test_identical_devices_and_renumbering) ... ok
+test_listing (test_usb_router.USBRouterTests.test_listing) ... ok
+test_other_port_external_route_refused (test_usb_router.USBRouterTests.test_other_port_external_route_refused) ... ok
+test_race_generation_change (test_usb_router.USBRouterTests.test_race_generation_change) ... ok
+test_reconnect (test_usb_router.USBRouterTests.test_reconnect) ... ok
+test_sysfs_identity (test_usb_router.USBRouterTests.test_sysfs_identity) ... ok
+test_unknown_connection_format_rejected (test_usb_router.USBRouterTests.test_unknown_connection_format_rejected) ... ok
+test_wrong_direction (test_usb_router.USBRouterTests.test_wrong_direction) ... ok
+test_wrong_pid_and_missing_device (test_usb_router.USBRouterTests.test_wrong_pid_and_missing_device) ... ok
+test_command (test_web_gateway.GatewayTests.test_command) ... ok
+test_conflict (test_web_gateway.GatewayTests.test_conflict) ... ok
+test_invalid_or_unknown_command (test_web_gateway.GatewayTests.test_invalid_or_unknown_command) ... ok
+test_origin_guard (test_web_gateway.GatewayTests.test_origin_guard) ... ok
+test_oversized_body (test_web_gateway.GatewayTests.test_oversized_body) ... ok
+test_path_traversal (test_web_gateway.GatewayTests.test_path_traversal) ... ok
+test_requires_token (test_web_gateway.GatewayTests.test_requires_token) ... ok
+test_service_unavailable (test_web_gateway.GatewayTests.test_service_unavailable) ... ok
+test_static_assets (test_web_gateway.GatewayTests.test_static_assets) ... ok
+test_status (test_web_gateway.GatewayTests.test_status) ... ok
+test_wrong_token (test_web_gateway.GatewayTests.test_wrong_token) ... ok
+test_actual_routes_and_events (test_web_gateway.TelemetryTests.test_actual_routes_and_events) ... ok
+test_bounded_and_no_clock_or_sysex_payload (test_web_gateway.TelemetryTests.test_bounded_and_no_clock_or_sysex_payload) ... ok
+test_bad_token (test_web_gateway.TokenTests.test_bad_token) ... ok
+test_private_token (test_web_gateway.TokenTests.test_private_token) ... ok
+
+======================================================================
+ERROR: test_round_trip (test_control.SocketTests.test_round_trip)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_control.py", line 95, in test_round_trip
+    server=ControlSocket(Path(tmp)/"run")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "control.py", line 79, in __init__
+    self.sock=socket.socket(socket.AF_UNIX,socket.SOCK_DGRAM)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "socket.py (stdlib)", line 233, in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_second_listener_refused (test_control.SocketTests.test_second_listener_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_control.py", line 112, in test_second_listener_refused
+    server=ControlSocket(Path(tmp)/"run")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "control.py", line 79, in __init__
+    self.sock=socket.socket(socket.AF_UNIX,socket.SOCK_DGRAM)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "socket.py (stdlib)", line 233, in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+PermissionError: [Errno 1] Operation not permitted
+
+----------------------------------------------------------------------
+Ran 243 tests in 3.326s
+
+FAILED (errors=2)
+=== Suite con únicamente esos dos casos excluidos: 241 PASS ===
+
+----------------------------------------------------------------------
+Ran 241 tests in 1.775s
+
+OK
+=== Baseline: mismos dos errores EPERM ===
+ERROR: test_round_trip (test_control.SocketTests.test_round_trip)
+ERROR: test_second_listener_refused (test_control.SocketTests.test_second_listener_refused)

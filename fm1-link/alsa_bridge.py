@@ -2,14 +2,16 @@
 """Experimental single-session ALSA bridge. No automatic start or reconnect."""
 import argparse
 import json
+import re
 import signal
 import time
 import uuid
 from collections import deque
 from pathlib import Path
-from midi_engine import load_profile, DESTINATIONS, NANOSECONDS, PPQN
+from midi_engine import load_profile, DESTINATIONS, NANOSECONDS, PPQN, validate_message
 from control import RouteMonitor, ControlSocket
 from profile_store import normalize_profile
+from steppa_profile import SteppaGate
 from usb_router import validate_config, resolve, snapshot, run, parse_listing
 
 def bindings_state(config, snap, engine):
@@ -25,7 +27,17 @@ def bindings_state(config, snap, engine):
     slots = {v["slot"] for v in config.values()}
     managed = {ep for ep,d in devices.items() if d["slot"] in slots}
     identities = {r:devices[ep] for r,ep in bound.items()}
+    if hasattr(engine,"steppa"):
+        validate_steppa_identities(identities)
     return bound, identities, managed, inputs
+
+def validate_steppa_identities(identities):
+    if any(not str(d.get("generation","")).isdigit() or int(d["generation"]) < 1
+           for d in identities.values()):
+        raise ValueError("STEPPA requires the current USB generation")
+    name=identities["minilab"]["port"]
+    if re.search(r"(?<![a-z0-9])(?:mcu|hui|alv|daw|thru|din)(?![a-z0-9])",name,re.I):
+        raise ValueError("STEPPA requires the enrolled musical MiniLab port")
 
 def verify_routes(snap, state, virtual, expected):
     devices, edges, _, _ = snap
@@ -85,8 +97,9 @@ class ClockTiming:
                 "max_interval_error_ns":self.jitter_max if self.jitter_count else None}
 
 class Session:
-    def __init__(self,engine,clock,send):
+    def __init__(self,engine,clock,send,allow_steppa=True):
         self.engine,self.clock,self.send=engine,clock,send
+        self.allow_steppa=allow_steppa
         self.last_external=None
         self.started=False
         self.closed=False
@@ -99,6 +112,19 @@ class Session:
         self.last_musical=None
         self.profile_revision=0
         self.timing=ClockTiming()
+        self.steppa=SteppaGate(engine.steppa) if hasattr(engine,"steppa") else None
+        self.steppa_recent=deque(maxlen=16)
+
+    @property
+    def jam_diagnostic(self):
+        return self.steppa is not None and self.steppa.mode=="jam-diagnostic"
+
+    def panic_events(self):
+        if self.steppa is None:
+            return self.engine.panic()
+        events=[(role,(0x80 | ch,note,0)) for role,ch,note in sorted(self.steppa.active_notes)]
+        self.steppa.active_notes.clear()
+        return events
 
     def record(self,direction,role,message):
         if message[0] == 0xF8:
@@ -107,6 +133,8 @@ class Session:
         self.recent.append(dict(seq=self.sequence,direction=direction,role=role,bytes=list(message)))
 
     def emit(self,events):
+        if self.jam_diagnostic:
+            return
         for role,message in events:
             self.send(role,message)
             self.sent+=1
@@ -117,7 +145,7 @@ class Session:
             raise RuntimeError("session already started or closed")
         self.started=True
         self.last_musical=now
-        if self.engine.master=="internal" and autoplay:
+        if self.engine.master=="internal" and autoplay and not self.jam_diagnostic:
             self.clock.start(now)
             self.emit(self.engine.receive("internal",(0xFA,)))
 
@@ -126,7 +154,22 @@ class Session:
             raise RuntimeError("session inactive")
         if role==self.engine.master and tuple(message) in ((0xF8,),(0xFA,),(0xFB,)):
             self.last_external=now
-        events=self.engine.receive(role,message)
+        # Legacy profiles retain the unmodified Engine path.
+        if self.jam_diagnostic:
+            data=validate_message(message)
+            events=[]
+            if role=="minilab" and data is not None and data[0]<0xF0:
+                action=self.steppa.diagnostic(data,now) if forward else None
+                if action is not None:
+                    self.steppa_recent.append(action)
+        else:
+            events=self.engine.receive(role,message)
+            if self.steppa is not None and role=="minilab" and message and message[0]<0xF0:
+                action=self.steppa.local_transport(message,forward)
+                if action=="stop" or (action=="start" and not self.engine.running):
+                    self.command({"action":action},now)
+                if forward and events:
+                    events=self.steppa.normal_events(events)
         self.received+=1
         if role=='minilab' and message and message[0]<0xF0:
             self.last_musical=now
@@ -148,7 +191,7 @@ class Session:
             self.emit(events)
 
     def tick(self,now):
-        if not self.started or self.closed:
+        if not self.started or self.closed or self.jam_diagnostic:
             return
         if self.engine.master=="internal":
             pulse=self.clock.poll(now)
@@ -159,7 +202,7 @@ class Session:
             raise RuntimeError("external MIDI clock lost")
 
     def status(self):
-        return {"master":self.engine.master,"running":self.engine.running,
+        result={"master":self.engine.master,"running":self.engine.running,
                 "bpm":float(60*NANOSECONDS/(PPQN*self.clock.period)) if self.engine.master=="internal" else None,
                 "skipped_clock_ticks":self.clock.skipped,
                 "clock_timing":self.timing.status(),
@@ -169,6 +212,11 @@ class Session:
                 "routes":[dict(source=r.source,destination=r.destination,input_channel=r.input_channel,
                                output_channel=r.output_channel,kinds=list(r.kinds),cc_allow=list(r.cc_allow)) for r in self.engine.routes],
                 "recent":list(self.recent)}
+        if self.steppa is not None:
+            result.update(steppa=self.engine.steppa, steppa_diagnostics={
+                "mode":self.steppa.mode,"simulated_only":self.jam_diagnostic,
+                "blocked":self.steppa.blocked,"recent":list(self.steppa_recent)})
+        return result
 
     def command(self,data,now):
         if not self.started or self.closed:
@@ -184,8 +232,12 @@ class Session:
             raise ValueError("unsupported command")
         if action=="status":
             return self.status()
+        if self.jam_diagnostic:
+            raise ValueError("JAM diagnóstico: ninguna salida MIDI")
+        if action=="continue" and self.steppa is not None:
+            raise ValueError("Continue no está acreditado para STEPPA")
         if action=="panic":
-            self.emit(self.engine.panic())
+            self.emit(self.panic_events())
             return self.status()
         if self.engine.master!="internal":
             raise ValueError("transport and tempo controlled by external master")
@@ -198,7 +250,7 @@ class Session:
             if self.engine.running:
                 self.clock.stop()
                 self.emit(self.engine.receive("internal",(0xFC,)))
-                self.emit(self.engine.panic())
+                self.emit(self.panic_events())
         else:
             if self.engine.running:
                 raise ValueError("stop before start or continue")
@@ -213,6 +265,8 @@ class Session:
         if expected_revision!=self.profile_revision:
             raise ValueError("Perfil activo cambiado; actualiza el estado")
         candidate=normalize_profile(profile)
+        if "steppa" in candidate and not self.allow_steppa:
+            raise ValueError("STEPPA requires the recovery supervisor")
         if candidate["master"]!=self.engine.master:
             raise ValueError("Cambiar maestro requiere rearme manual")
         if self.held or self.pedals or now-self.last_musical<300_000_000:
@@ -220,8 +274,14 @@ class Session:
         engine,clock=load_profile(candidate)
         # Clear the OLD channels before switching; no Start/Continue is emitted.
         # If a send fails the outer session shuts down; no partial profile commit.
-        self.emit(self.engine.panic())
+        # Entering the diagnostic profile intentionally sends no traffic at all.
+        if getattr(engine,"steppa",{}).get("mode")!="jam-diagnostic":
+            self.emit(self.panic_events())
+        if self.steppa is not None:
+            self.steppa.invalidate()
         self.engine,self.clock=engine,clock
+        self.steppa=SteppaGate(engine.steppa) if hasattr(engine,"steppa") else None
+        self.steppa_recent.clear()
         self.timing=ClockTiming()
         self.profile_revision+=1
         return self.status()
@@ -232,10 +292,15 @@ class Session:
         self.closed=True
         self.clock.stop()
         errors=[]
+        if self.jam_diagnostic:
+            self.steppa.invalidate()
+            return errors
         # Best effort for each independent output, including after a send failure.
         events=[(d,(0xFC,)) for d in DESTINATIONS if d!=self.engine.master] if self.started else []
         if self.started:
-            events+=self.engine.panic()
+            events+=self.panic_events()
+        if self.steppa is not None:
+            self.steppa.invalidate()
         for d,msg in events:
             try:
                 self.send(d,msg)
@@ -334,6 +399,8 @@ def main():
         verify_routes(snapshot(),state,(),set())
         print(json.dumps({"bindings":state[0],"master":engine.master,"mode":"preflight"}))
         return
+    if hasattr(engine,"steppa"):
+        parser.error("STEPPA requires the recovery supervisor")
     if engine.master=="internal" and not args.autostart and not args.control_dir:
         parser.error("internal master requires --control-dir or explicit --autostart")
     import rtmidi
@@ -345,7 +412,7 @@ def main():
     signal.signal(signal.SIGINT,request_stop)
     bridge=AlsaBridge(config,engine,rtmidi)
     monitor=RouteMonitor(lambda:verify_routes(bridge.scan(),bridge.state,bridge.virtual,bridge.expected))
-    session=Session(engine,clock,bridge.send)
+    session=Session(engine,clock,bridge.send,allow_steppa=False)
     control=None
     try:
         if args.control_dir:

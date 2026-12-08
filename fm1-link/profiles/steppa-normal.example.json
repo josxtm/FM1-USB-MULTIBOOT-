@@ -1,0 +1,9 @@
+{
+  "master": "internal",
+  "bpm": 125,
+  "routes": [
+    {"source":"minilab","destination":"fm1_a","input_channel":1,"output_channel":1,"kinds":[128,144],"cc_allow":[]},
+    {"source":"minilab","destination":"fm1_a","input_channel":10,"output_channel":10,"kinds":[128,144],"cc_allow":[]}
+  ],
+  "steppa": {"schema":"fm1-link-steppa/1","firmware":"1.0.1","mode":"normal","transport":[],"jam":[]}
+}

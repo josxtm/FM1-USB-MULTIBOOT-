@@ -1,6 +1,8 @@
 """Pure MIDI 1.0 routing and clock core. No device I/O or wall-clock sleeps."""
 from dataclasses import dataclass
 from fractions import Fraction
+from copy import deepcopy
+from steppa_profile import validate as validate_steppa
 
 ROLES = ("minilab", "fm1_a", "fm1_b")
 DESTINATIONS = ("fm1_a", "fm1_b")
@@ -170,7 +172,7 @@ class Clock:
 
 def load_profile(data):
     """Validate a JSON-compatible static profile, return a fresh engine and clock."""
-    if not isinstance(data,dict) or set(data) != {"master","bpm","routes"} or not isinstance(data["routes"],list):
+    if not isinstance(data,dict) or set(data) not in ({"master","bpm","routes"}, {"master","bpm","routes","steppa"}) or not isinstance(data["routes"],list):
         raise ValueError("invalid profile")
     routes = []
     fields = {"source","destination","input_channel","output_channel","kinds","cc_allow"}
@@ -180,4 +182,8 @@ def load_profile(data):
         if not isinstance(row["kinds"],list) or not isinstance(row["cc_allow"],list):
             raise ValueError("kinds and cc_allow must be lists")
         routes.append(Route(**{**row,"kinds":tuple(row["kinds"]),"cc_allow":tuple(row["cc_allow"])}))
-    return Engine(routes,data["master"]),Clock(data["bpm"])
+    engine = Engine(routes,data["master"])
+    if "steppa" in data:
+        validate_steppa(data["steppa"], engine.routes, engine.master)
+        engine.steppa = deepcopy(data["steppa"])
+    return engine,Clock(data["bpm"])
