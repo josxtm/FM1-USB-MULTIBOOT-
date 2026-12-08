@@ -51,6 +51,13 @@
         "analyzer"
       ],
       "dependencies": []
+    },
+    "music.theory": {
+      "projects": [
+        "practice",
+        "knowledge"
+      ],
+      "dependencies": []
     }
   }
 }

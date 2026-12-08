@@ -1,0 +1,14 @@
+# FM1 MUSIC THEORY CORE v1.0.0
+
+Motor compartido experimental, independiente del HTML FM1 MUSIC THEORY v1.0. No sustituye a la aplicación. No contiene comunicaciones, audio, interfaz ni firmware.
+
+## Construcción y uso
+Requisitos: Python 3 (biblioteca estándar); Node.js para las pruebas de equivalencia. Ejecutar `python build_catalog.py` para generar `catalog.json` legible a partir de la fuente congelada comprimida (`source.zlib.b64`). El SHA-256 de los datos originales descomprimidos se comprueba antes de construir. Con `--html /ruta/FM1-MUSIC-THEORY-v1.0.html` también se comprueban el hash del HTML original y la igualdad del catálogo incrustado. No se requiere Internet.
+
+Python: `from engine import load, recognize, voicing, transpose`. JavaScript: importar `pitchClasses`, `transpose`, `voicing`, `recognize` de `engine.mjs` y proporcionar el JSON previamente cargado. El integrador offline puede incrustarlo en su propio HTML. `recognize(catalog, notes, kind, mode)` admite `chords`/`scales` y `exact`/`contains`; devuelve una lista de IDs, fundamentales 0..11 y cantidad de clases de altura faltantes. No decide automáticamente la tonalidad ni el acorde único. `transpose` devuelve clases de altura, `voicing` devuelve notas MIDI; raíz 0..11, base Do MIDI 60 por defecto. Las inversiones reproducen la disposición ascendente del HTML original (elevar la nota inferior hasta superar la superior); no representan todas las disposiciones posibles. Cierre de escala opcional únicamente en posición fundamental. Los IDs numerados conservan el orden del catálogo v1.0; no reasignar ni reordenar IDs existentes. Las extensiones compuestas conservan sus semitonos absolutos, no solo el módulo 12.
+
+## Validación
+`python test_core.py` tras construir. 156 filas (89 acordes/67 escalas), 1872 transposiciones, 10392 disposiciones, 36 casos de reconocimiento comparados entre JavaScript y Python. Cuatro pruebas locales PASS. 82 firmas distintas de clases de altura de acordes y 67 de escalas respecto de la fundamental: no eliminar nombres equivalentes. No es una medición de precisión de análisis de audio. No se han probado dispositivos físicos, Web MIDI, producción de audio, ni integración en aplicaciones consumidoras.
+
+## Registro y mantenimiento
+Versión 1.0.0: extracción conservadora de la fuente v1.0, identificadores, generador y dos adaptadores. Pendiente: integrar mediante PR de cada producto; validar lote CONTRACT v2 y consumidores autorizados; añadir notación enarmónica portable y pruebas de corpus armónico. Sin ampliación de permisos ni destinos CHO. Aplicar FM1 DOCUMENTATION STANDARD v1.0, preservar fuente y resultados, registrar cambios e incidencias; la referencia de arquitectura es FM1-UNIVERSE.json de main. No confundir la prueba matemática con validación musical contextual o física.

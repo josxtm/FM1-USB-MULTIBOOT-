@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "version": "1.0.0",
+  "date": "2026-12-08",
+  "quality": "original",
+  "limitations": "Referencia documental al núcleo musical compartido; no es firmware ni prueba de integración en el maestro privado PRACTICE. Comprobaciones matemáticas locales; no validación física, MIDI o análisis de audio.",
+  "tutorials": {},
+  "catalogue": [],
+  "extra_leads": [
+    {
+      "name": "FM1 MUSIC THEORY CORE v1.0.0",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/351ed22461f799ab8ef0a514fbf0cd60a139e9ac/fm1-practice/knowledge-base/music-theory-core/README.md",
+      "status": "Núcleo validado localmente; incorporación al producto pendiente",
+      "module": "music.theory",
+      "targets": [
+        "practice"
+      ],
+      "verification_status": "confirmed",
+      "evidence": [
+        {
+          "kind": "source_code",
+          "reference": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/351ed22461f799ab8ef0a514fbf0cd60a139e9ac/fm1-practice/knowledge-base/music-theory-core/build_catalog.py"
+        },
+        {
+          "kind": "software_test",
+          "reference": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/351ed22461f799ab8ef0a514fbf0cd60a139e9ac/fm1-practice/knowledge-base/music-theory-core/TEST-RESULTS.txt"
+        }
+      ],
+      "dependencies": [],
+      "integration_status": {
+        "practice": "pending"
+      },
+      "catalogue_sha256": "d9e08c1ff738dbce5a01c3ca750c952b1ad718483b292dd8dd468b33b669f424",
+      "source_data_sha256": "4c3e01a94008bbdf25c511e78444eb57340de746e2d5296e0a4dec139af4d521",
+      "chord_types": 89,
+      "scale_types": 67,
+      "root_transpositions": 1872
+    }
+  ]
+}
