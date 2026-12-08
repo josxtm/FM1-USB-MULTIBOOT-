@@ -3,6 +3,8 @@
 ## Fuente única de arquitectura (obligatoria)
 Antes de trabajar en cualquier módulo o visualizar relaciones, consultar [FM1-UNIVERSE.md](FM1-UNIVERSE.md) y [FM1-UNIVERSE.json](FM1-UNIVERSE.json) de main integrado, fijar revisión/SHA y no usar mapas locales como autoridad. Proponer cambios por PR documental a main, preservar IDs existentes y evidencias. No confundir mapa descriptivo con permisos, destinos CHO, estados o acuses. No activar pausados ni cambiar programación. Si la fuente no es accesible, marcar la copia verificada como obsoleta y no inferir nuevas rutas.
 
+Para nuevos proyectos, registrar alcance, evidencia y rama/entrada realmente localizadas (null si no hay); no confundir iniciativas transversales ni líneas de investigación con agentes o destinos. Consultar [registro de alcance](FM1-UNIVERSE-INTAKE.md). Revisar avisos de consumidores y ramas del CI de inventario existente; no crear nuevas automatizaciones.
+
 ## Descubrimiento obligatorio
 1. Leer README.md, PROJECTS.json y STATUS.md de main. La ausencia de código en main no significa ausencia de proyectos.
 2. Elegir la rama y entrada del proyecto en PROJECTS.json. Leer sus instrucciones locales, PR y documentación antes de cambiar código. No fusionar ramas de producto por conveniencia.
