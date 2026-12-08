@@ -118,6 +118,23 @@ internal fun AppearanceSettings(app: MainActivity) {
         val before = original
         if (before != null) {
             Caption(role.label)
+            // Keep samples reachable before the two-dimensional drag surface in a short drawer.
+            Disclosure(stringResource(R.string.appearance_samples)) {
+                val mint = app.originalTheme
+                val samples = (listOf(mint.body, mint.key, mint.knob, mint.mark) + presets.take(9).map(Theme::body)).distinct()
+                samples.chunked(5).forEach { row ->
+                    Row(horizontalArrangement = Arrangement.spacedBy(3.dp)) {
+                        row.forEach { sample ->
+                            Box(Modifier.weight(1f).height(48.dp).clip(RoundedCornerShape(6.dp))
+                                .clickable(role = Role.Button) { preview(sample) }
+                                .semantics { contentDescription = sample.hex }, contentAlignment = Alignment.Center) {
+                                Sample(sample, 24.dp)
+                            }
+                        }
+                        repeat(5 - row.size) { Box(Modifier.weight(1f)) }
+                    }
+                }
+            }
             key(role) { ColorPicker(role.get(theme), ::preview) }
             Row(verticalAlignment = Alignment.CenterVertically) {
                 OutlinedTextField(hex, {
@@ -138,22 +155,6 @@ internal fun AppearanceSettings(app: MainActivity) {
                     app.applyCustomTheme(before, app.theme ?: theme)
                 }
                 Action(stringResource(R.string.appearance_cancel), Glyph.CLOSE, Modifier.weight(1f), click = ::cancel)
-            }
-            Disclosure(stringResource(R.string.appearance_samples)) {
-                val mint = app.originalTheme
-                val samples = (listOf(mint.body, mint.key, mint.knob, mint.mark) + presets.take(9).map(Theme::body)).distinct()
-                samples.chunked(5).forEach { row ->
-                    Row(horizontalArrangement = Arrangement.spacedBy(3.dp)) {
-                        row.forEach { sample ->
-                            Box(Modifier.weight(1f).height(48.dp).clip(RoundedCornerShape(6.dp))
-                                .clickable(role = Role.Button) { preview(sample) }
-                                .semantics { contentDescription = sample.hex }, contentAlignment = Alignment.Center) {
-                                Sample(sample, 24.dp)
-                            }
-                        }
-                        repeat(5 - row.size) { Box(Modifier.weight(1f)) }
-                    }
-                }
             }
             if (minOf(theme.body.contrast(theme.label), theme.key.contrast(theme.padText),
                     theme.padActive.contrast(theme.padText), theme.button.contrast(theme.keyText)) < 4.5) {
