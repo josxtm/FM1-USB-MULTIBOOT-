@@ -1,7 +1,7 @@
 """STEPPA STOP while idle: memory sinks only; no ALSA or USB."""
 import unittest
 from test_steppa_s07 import A, B, make, profile, route
-from test_steppa_s07_r1 import ReleaseRecoveryTests
+import test_steppa_s07_r1
 
 class IdleStopTests(unittest.TestCase):
     def two_roles(self):
@@ -57,7 +57,7 @@ class IdleStopTests(unittest.TestCase):
 
 class IdleStopRecoveryTests(unittest.TestCase):
     def test_idle_stop_partial_failure_retries_pending_only(self):
-        case=ReleaseRecoveryTests()
+        case=test_steppa_s07_r1.ReleaseRecoveryTests()
         case.setUp()
         case.old.fail_role=B
         case.old.failures=1
