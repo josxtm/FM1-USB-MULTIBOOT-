@@ -1,11 +1,11 @@
 # FM1 UNIVERSE — ARCHITECTURE & PROTOCOLS
 
-**Revisión 1.2.0 · 2026-12-08 · MWAVE-FM1**
+**Revisión 1.3.0 · 2026-12-08 · MWAVE-FM1**
 
 Referencia descriptiva común: [FM1-UNIVERSE.json](FM1-UNIVERSE.json). Separa inventario humano, relaciones técnicas declaradas, hipótesis e integraciones demostradas. Este mapa no es un sistema ejecutor, una nueva automatización ni una autorización.
 
 ## Inventario
-28 elementos de representación (incluye roles, registros, infraestructura y observadores; no 28 agentes), 47 relaciones descriptivas. Se conservan las 16 identidades y 23 aristas históricas de AUTO-RESOLVED. PROJECTS.json conserva identidades de descubrimiento; los alias kb → knowledge, knowledge (subrol) → knowledge-radar y choa/chocor → cho evitan duplicidades.
+29 elementos de representación (incluye roles, registros, infraestructura y observadores; no 29 agentes), 58 relaciones descriptivas. Se conservan las 16 identidades y 23 aristas históricas de AUTO-RESOLVED. PROJECTS.json conserva identidades de descubrimiento; los alias kb → knowledge, knowledge (subrol) → knowledge-radar y choa/chocor → cho evitan duplicidades.
 
 | ID | Elemento | Tipo | Responsabilidad | Fuente |
 | --- | --- | --- | --- | --- |
@@ -37,6 +37,7 @@ Referencia descriptiva común: [FM1-UNIVERSE.json](FM1-UNIVERSE.json). Separa in
 | connection-lab | FM1 CONNECTION LAB | product | Simulación visual de montajes MIDI/audio/USB y conexiones para directo o grabación; desarrollo no localizado. | [canónica](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/docs/module-coordination/connection-lab.md) |
 | td3-practice | TD-3 PRACTICE !!! | product | HTML independiente de aprendizaje del TD-3; entregable no localizado. | [canónica](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/docs/module-coordination/td3-practice.md) |
 | youtube-radar | YouTube FM1 Radar | subrole | Especialización de Radar para vídeo: descubrimiento, deduplicación, clasificación y registro; no productor independiente. | [canónica](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/docs/module-coordination/youtube-radar.md) |
+| music-theory | FM1 MUSIC THEORY !! | product | Teoría musical offline; catálogo y motor compartido versionado, integraciones de producto pendientes. | [canónica](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/docs/fm1-practice/fm1-practice/knowledge-base/music-theory-core/README.md) |
 
 ## Mapa de relaciones
 
@@ -78,6 +79,13 @@ flowchart LR
  lab[CONNECTION LAB] -. conceptual .-> link
  lab -. conceptual .-> td3[TD-3 PRACTICE]
  lab -. audio .-> music
+ theory[MUSIC THEORY] -. catálogo .-> kb
+ theory -. aprendizaje .-> practice
+ theory -. diagnóstico .-> music
+ theory -. secuencias .-> steppa
+ theory -. observación .-> link
+ theory -. ejercicios .-> td3
+ theory -. inventario .-> agendapr
 ```
 
 Diagrama resumido; el inventario de aristas completo es el JSON. Las flechas no prueban transporte. Los roles y canales no son nuevos ejecutores. Las aristas de órdenes siguen siendo las cuatro históricas, con autorización efectiva separada. Manager, Multiboot, Zero W y Emulator/QA conservan sus propuestas declaradas; VisorPR es independiente.
@@ -131,6 +139,17 @@ Diagrama resumido; el inventario de aristas completo es el JSON. Las flechas no 
 | youtube-radar | radar | video-evidence | documented | descriptive_only |
 | youtube-radar | knowledge | video-review | documented | descriptive_only |
 | connection-lab | music-analyzer | audio-learning | conceptual | descriptive_only |
+| music-theory | kb | catalogue-reference | documented | descriptive_only |
+| music-theory | practice | musical-learning | documented | descriptive_only |
+| music-theory | music-analyzer | harmonic-diagnostics | documented | descriptive_only |
+| music-theory | steppa | sequence-annotation | documented | descriptive_only |
+| music-theory | link | midi-observation | documented | descriptive_only |
+| music-theory | td3-practice | monophonic-learning | documented | descriptive_only |
+| music-theory | choa | quality-review | documented | descriptive_only |
+| music-theory | chocor | dependency-review | documented | descriptive_only |
+| knowledge-radar | music-theory | source-review | conceptual | descriptive_only |
+| emulator-qa | music-theory | software-review | conceptual | descriptive_only |
+| music-theory | agendapr | inventory-reference | documented | descriptive_only |
 
 ## Protocolos y directivas
 
@@ -181,12 +200,15 @@ Ciclo: recuperar → priorizar → resolver con alternativa segura y acotada →
 | FM1 CONNECTION LAB | sin autorización documentada |
 | TD-3 PRACTICE !!! | sin autorización documentada |
 | YouTube FM1 Radar | comparte productor Knowledge Radar; sin autorización independiente |
+| FM1 MUSIC THEORY !! | sin autorización documentada |
 
 ## Iniciativas recientes y líneas de investigación
 
 [Registro de alcance](FM1-UNIVERSE-INTAKE.md). STEPPA es transversal, no un nuevo ejecutor; BBL es investigación de Knowledge Radar pendiente de selección (PR #148). CONNECTION LAB y TD-3 PRACTICE quedan como proyectos de descubrimiento sin rama ni artefacto verificados. Las PR de STEPPA y BBL no se fusionan por esta revisión. DotJos sustituye a CodexJos dentro del guion STEPPA; no se amplían atribuciones.
 
 Reconciliación v1.2: [CONNECTION LAB](docs/module-coordination/connection-lab.md), [TD-3 PRACTICE](docs/module-coordination/td3-practice.md) y [YouTube FM1 Radar](docs/module-coordination/youtube-radar.md) tienen fichas propias; las dos primeras no acreditan recuperación de producto. [Acta STEPPA](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/5933e8ca8dcaf0af4715b72295fb26fedb0fdb43/fm1-practice/knowledge-base/reports/STEPPA-S01-S04-CONTROL.md) y [cierre documental BBL](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/bf6477d6107f3d9f425fb6db2b6572092f10d67e/fm1-practice/knowledge-base/reports/BBL-RESEARCH-PHASE-07-PEDAGOGY-AND-CLOSURE-2026-12-08.md) son evidencias de sus responsables, no estados de ejecución ni autorizaciones nuevas. Los CI Knowledge Synchronizer de #142 y #148 fallan en la revisión consultada; no fusionar por esta reconciliación.
+
+Reconciliación v1.3: MUSIC THEORY es producto independiente con CORE compartido localizado e integrado en KB (#179). Las relaciones nuevas son descriptivas; no amplían los destinos técnicos, las cuatro órdenes, ni certifican adopción en AgendaPR. Ver [acta de coordinación](https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/186).
 
 ## Consumo y mantenimiento: fuente única
 

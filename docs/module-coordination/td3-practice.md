@@ -14,3 +14,7 @@ Entregable esperado: HTML privado y evidencia de versión/huella; pruebas de tut
 
 ## Coordinación común obligatoria
 Consultar [FM1 UNIVERSE JSON](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/FM1-UNIVERSE.json), [arquitectura](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/FM1-UNIVERSE.md), [AGENTS](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/AGENTS.md), [estándar documental](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/FM1-DOCUMENTATION-STANDARD.md) y [CONTRACT v2](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/docs/fm1-practice/fm1-practice/knowledge-base/CONTRACT.md). Recuperar revisión y SHA antes de trabajar. Compartir conocimiento mediante el responsable y los destinos técnicos ya autorizados; no ampliar CHO ni AUTO-RESOLVED por presencia en el mapa. Sin nuevas automatizaciones, órdenes o permisos. Distinguir documentación, simulación y prueba física. No publicar maestros privados. No duplicar código de módulos existentes.
+
+## Complemento musical v1.0
+
+Acid Bass Lab de MUSIC THEORY: 16 pasos, 67 escalas, 12 fundamentales; pruebas de interfaz en Chromium en memoria sin red. Complemento separado, no se ha recuperado ni modificado el HTML maestro de TD-3 PRACTICE. No envía MIDI ni emula el circuito físico. [Acta de coordinación](https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/186).

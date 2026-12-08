@@ -55,3 +55,7 @@ Este seguimiento no modifica la revisión v1.2, el mapa, el registro técnico ni
 ## Acta de certificación — 2026-12-08
 
 [FM1 UNIVERSE — CERTIFICACIÓN DE INTEGRACIÓN v1.0](FM1-UNIVERSE-CERTIFICATION.md). Núcleo documental y coordinación PASS; 15/15 referencias aplicables, 31/31 fuentes únicas y ocho protocolos; rutas históricas intactas. SCREEN #154 y AgendaPR 0.1.4 #176 CI PASS e integradas; snapshot de horarios #174 y guías Dashboard #177 integrados. Candidatos privados Agenda v26 / AgendaPR 0.1.4 superan 36/36 comprobaciones dirigidas más regresión 28/47 con red/almacenamiento simulados. Aceptación integral de despliegue condicionada a firma, Site, red/prueba física y recuperación de dos fuentes. No cambia la arquitectura v1.2, programación, permisos ni destinos.
+
+## FM1 MUSIC THEORY !! — reconciliación v1.3
+
+Producto independiente de teoría musical offline; [núcleo canónico](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/docs/fm1-practice/fm1-practice/knowledge-base/music-theory-core/README.md) integrado por #179. Se registran dependencias descriptivas de PRACTICE, MUSIC ANALIZER, STEPPA, LINK, TD-3, auditoría y observación; no nuevos permisos, horarios, órdenes ni destinos. [Acta de avance](https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/186). Los maestros privados de los consumidores, el archivo central y las pruebas físicas siguen pendientes.
