@@ -51,3 +51,7 @@ Los cambios de código se limitan a la corrección del auditor existente y al sh
 - Nuevas búsquedas de ramas connection/td3/td-3 sin resultado y búsqueda de repositorio FM1 accesible solo devuelve repositorio principal. CONNECTION LAB y TD-3 PRACTICE mantienen fichas, sin fuente de producto recuperada.
 
 Este seguimiento no modifica la revisión v1.2, el mapa, el registro técnico ni las autoridades. Los estados de CI y PR son observaciones temporales por SHA; consultar origen antes de actuar.
+
+## Acta de certificación — 2026-12-08
+
+[FM1 UNIVERSE — CERTIFICACIÓN DE INTEGRACIÓN v1.0](FM1-UNIVERSE-CERTIFICATION.md). Núcleo documental y coordinación PASS; 15/15 referencias aplicables, 31/31 fuentes únicas y ocho protocolos; rutas históricas intactas. SCREEN #154 y AgendaPR 0.1.4 #176 CI PASS e integradas; snapshot de horarios #174 y guías Dashboard #177 integrados. Candidatos privados Agenda v26 / AgendaPR 0.1.4 superan 36/36 comprobaciones dirigidas más regresión 28/47 con red/almacenamiento simulados. Aceptación integral de despliegue condicionada a firma, Site, red/prueba física y recuperación de dos fuentes. No cambia la arquitectura v1.2, programación, permisos ni destinos.
