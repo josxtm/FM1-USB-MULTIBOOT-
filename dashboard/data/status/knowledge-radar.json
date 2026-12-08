@@ -4,10 +4,10 @@
   "project": "MWAVE-FM1",
   "module": "firmware.tutorials",
   "status": "in_progress",
-  "stage": "Inventario integrado y matriz recuperada",
-  "updated_at": "2026-12-05T00:28:00Z",
-  "last_order_summary": "Integrar inventario #125 con CI verde, recuperar matriz y solicitar catálogo diario #127.",
-  "summary": "PR #125 fusionada y artefacto de CI inspeccionado: 509 filas de catálogo del 30/11, 58 con tutorial documental, 12 referencias y 439 pendientes. Solicitud diaria #127 abierta.",
+  "stage": "Matriz recuperada y orden de ruta verificada",
+  "updated_at": "2026-12-08T00:38:00Z",
+  "last_order_summary": "Recuperar matriz vigente, verificar AR-CHECK-20261207-KR y abrir solicitud diaria #150.",
+  "summary": "Instantánea 05/12: 554 filas, 58 con tutorial, 13 referencias y 483 pendientes por cruce nominal. Orden de ruta verificada; solicitud diaria #150 abierta.",
   "evidence": [
     "Merge 6ea52ef8e9bab798bb67894bf1768a8128e3fe8c",
     "CI 46329750496 y 46329750440 success",
@@ -19,13 +19,17 @@
     "PR #125 inventario blob f6b93dd95b03d713ed3d12a0ab78522ae011fba8",
     "PR #125 merge ac67bd1bda41880b32ab6e326080097341bd0f73",
     "CI 47250297025 artefacto 15800670102; auditoría REVIEW_REQUIRED, 66 conflictos, 0 errores",
-    "PR #127 c8ff5332e47b52fa430cdc56678cb77a776d23f0"
+    "PR #127 c8ff5332e47b52fa430cdc56678cb77a776d23f0",
+    "Run 47917954132 success; artefacto 16101679745; revisión 24311a7627e29e6264c98a9ae5ce2811b66629e7",
+    "PR #150 commit 02f9768399ff6ac8493ad8f13b8684a288bd009d",
+    "SQ-80: un cierre previo; entrega observada única dirigida a practice, no se duplica"
   ],
   "blockers": [
-    "Instantánea del 30/11 no vigente para porcentaje actual; PR #127 pendiente de CI.",
-    "Conflictos documentales pendientes de revisión; enriquecimiento musical no medido."
+    "Matriz por nombre no certifica identidad de variantes ni enriquecimiento musical.",
+    "CI #150 pendiente de comprobar; checkpoint de rastreo no recuperado.",
+    "CHOA: 66 conflictos, 0 errores; REVIEW_REQUIRED."
   ],
-  "next_step": "Verificar CI #127 y nueva instantánea; seleccionar candidatos por identidad y revisar conflictos.",
+  "next_step": "Validar CI #150 y preparar lote FMEL-1, MONK-1 y Arctic Scream con fuentes versionadas.",
   "links": [
     {
       "label": "PR 68",
@@ -50,30 +54,38 @@
     {
       "label": "CI Knowledge",
       "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47250297025"
+    },
+    {
+      "label": "CI Knowledge vigente",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47917954132"
+    },
+    {
+      "label": "Solicitud diaria #150",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/150"
     }
   ],
   "progress": {
     "overall_percent": null,
     "quality": "unknown",
     "as_of": null,
-    "basis": "Matriz v0.7.0 recuperada, instantánea 30/11; no mide enriquecimiento musical ni catálogo actualizado.",
+    "basis": "Matriz v0.7.0 de 05/12 con cruce nominal; no certifica revisión exhaustiva ni enriquecimiento musical.",
     "phases": [
       {
         "id": "discovery",
         "name": "Descubrimiento",
-        "status": "in_progress",
+        "status": "unknown",
         "percent": null,
         "evidence": [
-          "PR #125 integrada"
+          "117 fuentes históricas en inventario"
         ]
       },
       {
         "id": "documentation",
         "name": "Documentación",
-        "status": "in_progress",
+        "status": "unknown",
         "percent": null,
         "evidence": [
-          "58/509 filas con tutorial en instantánea 30/11"
+          "58/554 filas con tutorial nominal; 10 fuera del catálogo"
         ]
       },
       {
@@ -145,6 +157,25 @@
       "reference": "bf0c044bd244de85cfa3c56e12b5344a43bb02b6",
       "result_blob": "f6507202f60148b0b615e045328e414e30aa8aeb",
       "evidence": "Acuse recuperado en una nueva invocación manual de Knowledge Radar: PR #84 fusionada, CI 46533591968 y 46533591963 correctos; resultado inmutable leído en merge y rama actual, ocho criterios exactos verificados, sin nueva ejecución ni segundo lote."
+    },
+    {
+      "id": "AR-CHECK-20261207-KR:knowledge-radar:received",
+      "order_id": "AR-CHECK-20261207-KR",
+      "order_blob": "73c6699cd78ef3a810ab6bea5e7b7f3b5a648622",
+      "edge_id": "orders:knowledge-radar:order",
+      "timestamp": "2026-12-08T00:38:00Z",
+      "state": "received",
+      "evidence": "Orden integrada #136; observador run 47917954132 indica process."
+    },
+    {
+      "id": "AR-CHECK-20261207-KR:knowledge-radar:completed",
+      "order_id": "AR-CHECK-20261207-KR",
+      "order_blob": "73c6699cd78ef3a810ab6bea5e7b7f3b5a648622",
+      "edge_id": "orders:knowledge-radar:order",
+      "timestamp": "2026-12-08T00:38:00Z",
+      "state": "completed",
+      "evidence": "Schema 1, extremos y arista única de tipo order comprobados.",
+      "reference": "6db7a7ba56d05515296082aa6ed5d05afc328c5c"
     }
   ]
 }
