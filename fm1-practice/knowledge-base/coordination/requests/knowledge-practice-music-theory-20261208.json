@@ -1,0 +1,22 @@
+{
+  "request_id": "knowledge-practice-music-theory-20261208",
+  "origin_project": "knowledge",
+  "destination_project": "practice",
+  "module": "music.theory",
+  "objective": "Incorporar el HTML musical y su catálogo canónico al maestro privado vigente de PRACTICE mediante un integrador no destructivo; recuperar el maestro autorizado y verificar los resultados sin publicar originales privados.",
+  "priority": "high",
+  "status": "pending",
+  "created_at": "2026-12-08T11:46:01Z",
+  "dependencies": [],
+  "related_batches": [
+    "2026-12-08-music-theory-core-v1.0.0.json"
+  ],
+  "related_pull_requests": [
+    "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/179"
+  ],
+  "acceptance_criteria": [
+    "Verificar versión y huella del maestro autorizado; si no es recuperable, registrar bloqueo sin reconstruirlo ni retroceder.",
+    "Conservar páginas y recursos originales y probar menú, navegación, audio y regresiones offline en la versión real.",
+    "Generar salida privada versionada con único HTML, verificar ZIP y cumplir FM1 CENTRAL ARCHIVE antes de cerrar."
+  ]
+}
