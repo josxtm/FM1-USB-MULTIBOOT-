@@ -254,6 +254,9 @@ class Session:
                 self.clock.stop()
                 self.emit(self.engine.receive("internal",(0xFC,)))
                 self.emit(self.panic_events())
+            elif self.steppa is not None:
+                # Live notes can exist while the transport is stopped.
+                self.emit(self.panic_events())
         else:
             if self.engine.running:
                 raise ValueError("stop before start or continue")

@@ -1,0 +1,9 @@
+# S07-R2 — STOP con reloj parado y notas activas
+
+2026-12-08. Candidata separada sobre #166 9c3c1233cfcb701e75b41aa457442b990b21fb89, no fusión. S07 documenta Note Off explícitos de notas rastreadas en STOP/Panic. En Session.command la limpieza estaba dentro de engine.running; cuando el MiniLab toca notas con reloj parado, STOP no libera ninguna. Caso reproducido offline; no evidencia de atasco físico.
+
+Cambio acotado: si STOP y reloj parado y perfil STEPPA normal, emitir panic_events (solo Note Off de notas activas). JAM conserva rechazo previo, perfil genérico intacto, ningún STOP de transporte redundante. La contabilidad de entrega R1 se conserva; un fallo no borra el Off pendiente. La acción es explícita, no se habilita TX físico ni autoarranque.
+
+Prueba dirigida local: extracción de Session.command y panic_events/record/send_tracked/emit exacta por longitud y FNV-1a32 (2047 caracteres 6e3db458, 805 caracteres 9b7b0cbc). Archivo original Git blob a15375602d15e26dbb295fa526b7a734c47385cf recuperado por conector. Harness de estado, reloj, motor y sumidero simulados; implementación de delivered copiada de SteppaGate. No checkout completo. Python unittest: original 3 PASS / 2 FAIL (notas activas en reposo y fallo de release no ejercitado); candidata 5/5 PASS, exit 0. Casos: dos destinos y STOP repetido, STOP en marcha, legacy idle, JAM sin salida, fallo segundo destino mantiene pendiente. FNV es comprobación de transcripción no criptográfica. No ALSA, USB ni red.
+
+Se incluyen seis regresiones para ejecución futura sobre el checkout completo (incluido CC local y recuperación real de Session/Recovery con puentes en memoria). Aún no ejecutadas en ese entorno. Ejecutar desde fm1-link: PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=tests:. python3 -m unittest -v test_steppa_s07_r2; después suite completa. CI formal y red aislada pendientes. No modificar workflow ni desplegar imagen. No declarar S07 cerrada.
