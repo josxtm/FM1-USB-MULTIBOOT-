@@ -4,125 +4,42 @@
   "project": "MWAVE-FM1",
   "module": "firmware.tutorials",
   "status": "in_progress",
-  "stage": "Tres tutoriales y fichas integrados en base central",
-  "updated_at": "2026-12-08T08:27:14.941Z",
-  "last_order_summary": "Publicar fichas y tutoriales FMEL-1, MONK-1 y Arctic Scream; corregir esquema y comprobar PR #167.",
-  "summary": "PR #167 fusionada con ambos CI verdes y lote releído en docs/fm1-practice. Tres tutoriales documentales y tres fichas musicales nuevos; integración privada y prueba física pendientes.",
+  "stage": "Catálogo diario y contraste de fuentes",
+  "updated_at": "2026-12-08T08:31:43Z",
+  "last_order_summary": "Resolver publicación diaria y continuar investigación documental incremental.",
+  "summary": "PR #150 fusionada; solicitud UTC 2026-12-08 confirmada. PR #167 integrada con CI correcto. Fuentes versionadas FiMba, Tessera y AISLING consultadas; lote nuevo no publicado.",
   "evidence": [
-    "Merge 6ea52ef8e9bab798bb67894bf1768a8128e3fe8c",
-    "CI 46329750496 y 46329750440 success",
-    "CHOA run 46523409568; artefacto 15427184696",
-    "Manual en 69639507670e871fb5c48e7ff49868f8ddb087eb; workflow experimental en 3d85f5d745db89c8e649a996a19809b65303588b",
-    "PR 84; merge bf0c044bd244de85cfa3c56e12b5344a43bb02b6",
-    "CI 46533591968 y 46533591963; blob f6507202f60148b0b615e045328e414e30aa8aeb",
-    "PR #121 merge dbbc3b29825baac04bd744a19c04cb7e49094009",
-    "PR #125 inventario blob f6b93dd95b03d713ed3d12a0ab78522ae011fba8",
-    "PR #125 merge ac67bd1bda41880b32ab6e326080097341bd0f73",
-    "CI 47250297025 artefacto 15800670102; auditoría REVIEW_REQUIRED, 66 conflictos, 0 errores",
-    "PR #127 c8ff5332e47b52fa430cdc56678cb77a776d23f0",
-    "Run 47917954132 success; artefacto 16101679745; revisión 24311a7627e29e6264c98a9ae5ce2811b66629e7",
-    "PR #150 commit 02f9768399ff6ac8493ad8f13b8684a288bd009d",
-    "SQ-80: un cierre previo; entrega observada única dirigida a practice, no se duplica",
-    "Revisión 0eda9d4d93718de05070528fc727fb9326c5afd6 y delta de lotes sin cambios hasta la base observada 3de197bb59522aa9c4bc0eca367b5d740f9cd8de.",
-    "PR #167: tres tutoriales y fichas; blob 13c8ed5ba4a2b5cf9553456518772d4bb98c455b, commit 2e8cee132badde09fa2f8b3df29584aaaa347335, relectura conforme.",
-    "CI 48019306231 falló por schema; corregido tras lectura build.py 4084f0ed3f33d5e08977e7cba58b8901e73189c7; nuevos runs 48019426568 y 48019426897 pendientes.",
-    "PR #148 runs 48018293330 y 48018293295 success, borrador sujeto a CHOA.",
-    "SQ-80: cierre previo conservado sin repetir efecto; no se añade recepción de paquete.",
-    "PR #167 merge 59c1bb883e2ef13c17490ccbf0175e383dfba301; blob 13c8ed5ba4a2b5cf9553456518772d4bb98c455b releído en rama integrada.",
-    "CI 48019426568 y 48019426897 success; artefacto 16147594362 identificado (sin descargar)."
+    "PR #150: ff66718b8e3b02acda880ca2caae59f3a0c4bca5",
+    "PR #167: CI 48019628031, artefacto 16149094169",
+    "FM1 Knowledge Synchronizer: 48020244641 completed success",
+    "FM1 Shared Catalogue: 48020244671 completed success"
   ],
   "blockers": [
-    "PR #150 CI verde pero GitHub indica no fusionable; solicitud integrada aún 05/12.",
-    "Checkpoint de descubrimiento no recuperado; matriz nominal del 05/12, enriquecimiento global sin medición fiable.",
-    "PR #148 permanece borrador a revisión CHOA."
+    "PR #148 en borrador con conflicto; matriz vigente no verificada en este ciclo."
   ],
-  "next_step": "Recuperar artefacto posterior al merge #167, verificar cobertura y siguiente identidad pendiente; resolver #150 sin duplicar la petición diaria.",
+  "next_step": "Verificar catálogo generado y matriz; contrastar duplicados antes de publicar lote FiMba/Tessera/AISLING.",
   "links": [
     {
-      "label": "PR 68",
-      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/68"
-    },
-    {
-      "label": "PR 84",
-      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/84"
-    },
-    {
-      "label": "SHRUB #121",
-      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/121"
-    },
-    {
-      "label": "Inventario #125",
-      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/125"
-    },
-    {
-      "label": "Catálogo #127",
-      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/127"
-    },
-    {
-      "label": "CI Knowledge",
-      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47250297025"
-    },
-    {
-      "label": "CI Knowledge vigente",
-      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47917954132"
-    },
-    {
-      "label": "Solicitud diaria #150",
+      "label": "PR #150",
       "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/150"
     },
     {
-      "label": "Lote #167",
+      "label": "PR #167",
       "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/167"
-    },
-    {
-      "label": "CI lote",
-      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/48019426568"
-    },
-    {
-      "label": "CI catálogo lote",
-      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/48019426897"
-    },
-    {
-      "label": "Merge lote #167",
-      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/commit/59c1bb883e2ef13c17490ccbf0175e383dfba301"
-    },
-    {
-      "label": "Artefacto Knowledge",
-      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/48019426568/artifacts/16147594362"
     }
   ],
   "progress": {
     "overall_percent": null,
     "quality": "unknown",
     "as_of": null,
-    "basis": "Instantánea nominal del 05/12; lote #167 integrado, falta regenerar y verificar matriz tras fusión; no se calcula cobertura global.",
+    "basis": "No se ha verificado matriz vigente completa tras la fusión.",
     "phases": [
       {
-        "id": "discovery",
-        "name": "Descubrimiento",
+        "id": "coverage",
+        "name": "Cobertura documental",
         "status": "unknown",
         "percent": null,
-        "evidence": [
-          "Tres identidades contrastadas por repositorio y versión; cuatro documentos primarios leídos."
-        ]
-      },
-      {
-        "id": "documentation",
-        "name": "Documentación",
-        "status": "unknown",
-        "percent": null,
-        "evidence": [
-          "58/554 tutoriales nominales históricos; 10 fuera del catálogo; tres nuevos tutoriales integrados por #167, matriz posterior no verificada."
-        ]
-      },
-      {
-        "id": "music",
-        "name": "Clasificación musical",
-        "status": "unknown",
-        "percent": null,
-        "evidence": [
-          "Tres fichas nuevas integradas en base central; afinidad musical inferida; consumo PRACTICE pendiente."
-        ]
+        "evidence": []
       }
     ]
   },
