@@ -122,9 +122,7 @@ class Session:
     def panic_events(self):
         if self.steppa is None:
             return self.engine.panic()
-        events=[(role,(0x80 | ch,note,0)) for role,ch,note in sorted(self.steppa.active_notes)]
-        self.steppa.active_notes.clear()
-        return events
+        return [(role,(0x80 | ch,note,0)) for role,ch,note in sorted(self.steppa.active_notes)]
 
     def record(self,direction,role,message):
         if message[0] == 0xF8:
@@ -132,11 +130,16 @@ class Session:
         self.sequence+=1
         self.recent.append(dict(seq=self.sequence,direction=direction,role=role,bytes=list(message)))
 
+    def send_tracked(self,role,message):
+        self.send(role,message)
+        if self.steppa is not None:
+            self.steppa.delivered(role,message)
+
     def emit(self,events):
         if self.jam_diagnostic:
             return
         for role,message in events:
-            self.send(role,message)
+            self.send_tracked(role,message)
             self.sent+=1
             self.record('out',role,message)
 
@@ -299,11 +302,9 @@ class Session:
         events=[(d,(0xFC,)) for d in DESTINATIONS if d!=self.engine.master] if self.started else []
         if self.started:
             events+=self.panic_events()
-        if self.steppa is not None:
-            self.steppa.invalidate()
         for d,msg in events:
             try:
-                self.send(d,msg)
+                self.send_tracked(d,msg)
             except Exception as exc:
                 errors.append(str(exc))
         return errors

@@ -26,6 +26,7 @@ function render(){
   const live=state!==null&&ready, internal=live&&state.master==="internal", jam=state?.steppa?.mode==="jam-diagnostic", enabled=internal&&!busy&&!jam;
   $("recovery-panel").hidden=!phase||phase==="ready";
   $("recovery-reason").textContent=phase==="waiting"?"Esperando USB: "+(state.recovery_reason||""):phase==="disarmed"?"USB verificado. Detén los secuenciadores, suelta teclas y pedales. Rearma antes de tocar.":phase==="maintenance"?"MIDI desconectado. Consulta Ajustes para completar la reasignación.":"";
+  if(phase==="disarmed"&&state.unresolved_note_releases>0) $("recovery-reason").textContent+=" Hubo liberaciones de notas sin verificar. Comprueba los instrumentos antes de rearmar.";
   $("arm").disabled=busy||draftBusy||phase!=="disarmed"||state.held_notes!==0||state.held_pedals!==0;
   $("connection").textContent=live?(jam?"JAM diagnóstico · sin salida MIDI":state.steppa?"STEPPA normal":"Sesión activa"):phase==="waiting"?"Esperando USB":phase==="disarmed"?"Rearme requerido":phase==="maintenance"?"Mantenimiento":"Sin sesión";
   $("master").textContent=live?names[state.master]:"—";
@@ -82,7 +83,7 @@ async function api(action=null){
 $("connect").onclick=()=>{rebindCap=false;generation++;token=$("token").value.trim();$("token").value="";state=null;if(!token){notice("Introduce la clave local.");render();return}if(!busy)api();loadCapabilities()};
 $("disconnect").onclick=()=>{rebindCap=false;generation++;token="";state=null;notice("Interfaz desconectada; el motor puede seguir funcionando.");render()};
 all("[data-action]").forEach(b=>b.onclick=()=>api({action:b.dataset.action}));
-$("arm").onclick=()=>{if(state?.recovery_state==="disarmed"&&confirm("¿Rearmar MIDI? Detén los secuenciadores y libera las teclas y pedales. No inicia el reloj."))api({action:"arm",expected_revision:state.profile_revision})};
+$("arm").onclick=()=>{if(state?.recovery_state==="disarmed"&&confirm("¿Rearmar MIDI? Detén los secuenciadores y libera las teclas y pedales. No inicia el reloj."+ (state.unresolved_note_releases>0?" Comprueba antes que no quede ninguna nota sonando.":"")))api({action:"arm",expected_revision:state.profile_revision})};
 $("bpm").oninput=()=>{dirty=true};
 all("[data-delta]").forEach(b=>b.onclick=()=>{dirty=true;$("bpm").value=Math.max(40,Math.min(240,(Number($("bpm").value)||125)+Number(b.dataset.delta)))});
 $("apply-bpm").onclick=()=>{const bpm=Number($("bpm").value);if(!Number.isFinite(bpm)||bpm<40||bpm>240){notice("BPM debe estar entre 40 y 240.");return}api({action:"bpm",bpm})};
@@ -221,7 +222,7 @@ function diagnosticSnapshot(s,at,now){
     recovery_state:["ready","waiting","disarmed","maintenance"].includes(s.recovery_state)?s.recovery_state:null,
     running:typeof s.running==="boolean"?s.running:null,
     master:["internal","minilab","fm1_a","fm1_b"].includes(s.master)?s.master:null,
-    ...pick(s,["bpm","received","sent","skipped_clock_ticks","held_notes","held_pedals","recovery_count","profile_revision"]),
+    ...pick(s,["bpm","received","sent","skipped_clock_ticks","held_notes","held_pedals","recovery_count","profile_revision","unresolved_note_releases"]),
     clock_timing:{scope:"software_pre_send_dispatch",...pick(s.clock_timing,["samples","p95_lateness_upper_ns","max_lateness_ns","interval_samples","p95_interval_error_upper_ns","max_interval_error_ns"])},
     worker_diagnostics:{scope:"midi_worker_only",...pick(s.worker_diagnostics,["cpu_average_percent","peak_rss_kib"]),
       route_monitor:pick(s.worker_diagnostics?.route_monitor,["successful_samples","last_duration_ns","max_duration_ns","interval_ms","freshness_limit_ms"])},

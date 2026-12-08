@@ -35,6 +35,7 @@ class Recovery:
         self.retry_at=0
         self.recoveries=0
         self.shutdown_errors=[]
+        self.unresolved_note_releases=0
         self.worker_started_ns=time.monotonic_ns()
         self.cpu_started_ns=time.process_time_ns()
 
@@ -55,7 +56,8 @@ class Recovery:
             "peak_rss_kib":resource.getrusage(resource.RUSAGE_SELF).ru_maxrss if sys.platform=="linux" else None,
             "route_monitor":monitor_metrics}
         return dict(data,recovery_state=self.phase,recovery_reason=self.reason,
-                    recovery_count=self.recoveries,shutdown_errors=list(self.shutdown_errors))
+                    recovery_count=self.recoveries,shutdown_errors=list(self.shutdown_errors),
+                    unresolved_note_releases=self.unresolved_note_releases)
 
     def remember(self):
         if self.session is not None:
@@ -79,6 +81,11 @@ class Recovery:
                         self.shutdown_errors=session.shutdown()
             finally:
                 if session is not None and session.steppa is not None:
+                    pending=len(session.steppa.active_notes)
+                    if pending:
+                        self.unresolved_note_releases+=pending
+                        self.shutdown_errors.append(
+                            f"{pending} release(s) unverified; inspect instrument before arming")
                     session.steppa.invalidate()
                 bridge.close()
 
@@ -107,7 +114,9 @@ class Recovery:
             session.profile_revision=self.revision
             self.bridge,self.monitor,self.session=bridge,monitor,session
             self.phase="disarmed"
-            self.reason="USB verified; release keys and pedals, then arm manually"
+            self.reason=("USB verified; inspect instruments for unresolved releases before arming"
+                         if self.unresolved_note_releases else
+                         "USB verified; release keys and pedals, then arm manually")
         except FAULTS as exc:
             if monitor is not None: monitor.close()
             if bridge is not None: bridge.close()

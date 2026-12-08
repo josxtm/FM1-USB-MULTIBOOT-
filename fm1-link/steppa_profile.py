@@ -144,8 +144,7 @@ class SteppaGate:
                     continue
                 if pressed:
                     self.active_notes.add(key)
-                else:
-                    self.active_notes.remove(key)
+                # Keep the note pending until the sink accepts its release.
             elif kind == 176:
                 # The only optional performance CC is the documented mixer toggle.
                 # A fixture-configured button is high on press, low on release.
@@ -158,6 +157,11 @@ class SteppaGate:
                 self.mixer_down.add(key)
                 message = (message[0], 111, 127)
             yield role, message
+
+    def delivered(self, role, message):
+        kind = message[0] & 240
+        if kind == 128 or (kind == 144 and message[2] == 0):
+            self.active_notes.discard((role, message[0] & 15, message[1]))
 
     def local_transport(self, data, forward):
         if data[0] & 240 != 176:

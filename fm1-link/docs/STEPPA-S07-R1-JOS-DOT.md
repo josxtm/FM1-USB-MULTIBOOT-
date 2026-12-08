@@ -1,0 +1,22 @@
+# STEPPA-S07-R1-JOS-DOT · liberaciones pendientes y recuperación
+
+**Dictamen:** corrección **PASS offline**; CI alojado, dos pruebas AF_UNIX, navegador y aislamiento de red **BLOCKED** en el entorno disponible; S08 no iniciada. Base exacta de R1: [`846f3552b5553ccd8e19f86fb525217b3b17ea52`](https://github.com/josxtm/FM1-USB-MULTIBOOT-/commit/846f3552b5553ccd8e19f86fb525217b3b17ea52), [PR #166](https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/166); criterios [registro central #142](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/0fcd1a39203b2badab77b77d26947100c0228ecc/fm1-practice/knowledge-base/reports/STEPPA-S01-S04-CONTROL.md). Cero TX físico, sin imagen, firmware, bootloader, workflows o firewall modificados. Plazo: 8 de diciembre de 2026 UTC.
+
+**Causa confirmada:** S07 eliminaba del seguimiento una nota al emitir la intención de Off, y Panic vaciaba las notas antes de entregar a ambos destinos. Una excepción del segundo envío en ambos casos impedía al desconectarse reintentar el Off pendiente. La regresión reproduce la falta de Off con un puente en memoria; no prueba un atasco de nota en hardware.
+
+**Corrección mínima:** conservar la nota hasta que retorne el sumidero sin error. En un corte, el supervisor verifica las rutas e identidad del puente anterior antes de intentar parar y liberar solo las notas todavía pendientes. No vuelve a enviar Off ya aceptados por el sumidero. Si la identidad cambió o persistió el fallo, registra un contador acumulado de liberaciones sin verificar, avisa en el estado de recuperación/tablet y no lleva esas notas a la nueva generación. El contador es de incertidumbre de entrega, no de notas realmente sonando; se conserva en memoria del supervisor y no se usa para autorizar envíos. No hay reanudación automática. Un retorno de envío solo acredita aceptación local por el puente, no recepción por el sintetizador. JAM sigue sin ruta MIDI ni confirmación física.
+
+| Prueba | Antes → después |
+|---|---|
+| Off normal A correcto, B falla una vez | B no liberado → un reintento solo en B |
+| Panic multirrol, A correcto y B falla | B no liberado → un reintento solo en B |
+| Cambio de identidad junto al fallo | Sin contador explícito → 1 liberación no verificada, cero reintentos a nueva generación, queda desarmada |
+| Fallo que se mantiene | Sin contador explícito → 1 liberación no verificada y cierre; no afirmar resolución |
+
+**Evidencia:** 4/4 regresiones nuevas fallan sobre S07 y pasan sobre R1; 32/32 en conjunto dirigido (R1, S07, Recovery, Activation). Suite completa 247 detectadas, 245 PASS + 2 EPERM de AF_UNIX (mismos casos que S07), y reejecución 245/245 excluyendo explícitamente solo esos dos. Sintaxis Node en ambas apps, compilación Python, chequeo de rutas, oráculo de rendimiento y empaquetado local. Chromium se intentó: no hay navegador en el entorno y su descarga devolvió 403; sin prueba visual declarada. `unshare --net true` devuelve EPERM: no se intentó tocar firewall ni simular aprobación. El flujo existente sigue limitado en push a la rama base, y el disparo manual construiría imagen; no se ha usado y no hay CI verde del candidato.
+
+[Benchmark R1](STEPPA-S07-R1-PERFORMANCE.json): Linux x86-64/Python 3.12.16; 20.000 pulsos con reloj virtual, cinco repeticiones por variante y BPM, 120.002 salidas simuladas por caso, cero ticks omitidos. A 125 BPM, CPU mediana 308,63 ms (ruta genérica) y 329,15 ms (STEPPA). RSS pico conjunto 13.568 KiB. No certifica latencia USB, jitter ni CPU de Zero W física.
+
+Reproducir: desde `fm1-link/`, `PYTHONPATH=tests:. python3 -m unittest -v test_steppa_s07_r1 test_steppa_s07 test_recovery test_activation`; para suite completa, `python3 -m unittest discover -s tests -v`; benchmark `PYTHONPATH=. python3 tests/bench_steppa_s07.py`. Ejecutar solo con destinos simulados. Registro local [R1 QA](STEPPA-S07-R1-QA.txt). Hash SHA‑256 del test `14a7adea2ecc190ed8587fc044f46404a9885170fa81806fe370d2bc15d9f982` y del benchmark `0d566a04f3b9825b784521800c6cd4fa579aed8199cdefd50c7c8ca82c7c9504`.
+
+**S08:** [plan físico no ejecutado](STEPPA-S08-PLAN-FISICO.md), SHA-256 `baa9e328a9682f9d0af119530f30b08c28c02a23c0ce6f5e7bf75b597fa0fe10`. **Rollback**: no desplegar ni fusionar mientras esté pendiente auditoría; si es preciso, seleccionar el perfil previo con reloj detenido y bridge desarmado, conservar evidencia de liberaciones inciertas y revisar instrumentos antes de cualquier nuevo rearme. No reinyectar eventos de una generación anterior.
