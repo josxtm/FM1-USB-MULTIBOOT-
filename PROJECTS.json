@@ -183,8 +183,10 @@
       "entry": null,
       "status": "research_unverified",
       "scope": "Simulación visual de montajes MIDI/audio/USB y conexiones para directo o grabación; desarrollo no localizado.",
-      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/FM1-UNIVERSE-INTAKE.md",
-      "physical_validation": "not_audited"
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/docs/module-coordination/connection-lab.md",
+      "physical_validation": "not_audited",
+      "coordination_doc": "docs/module-coordination/connection-lab.md",
+      "coordination_status": "documented_product_source_unlocated"
     },
     {
       "id": "td3-practice",
@@ -193,8 +195,10 @@
       "entry": null,
       "status": "research_unverified",
       "scope": "HTML independiente de aprendizaje del TD-3; entregable no localizado.",
-      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/FM1-UNIVERSE-INTAKE.md",
-      "physical_validation": "not_audited"
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/docs/module-coordination/td3-practice.md",
+      "physical_validation": "not_audited",
+      "coordination_doc": "docs/module-coordination/td3-practice.md",
+      "coordination_status": "documented_product_source_unlocated"
     }
   ],
   "observed_branches": [
@@ -250,7 +254,7 @@
     "zero-w-android"
   ],
   "universe": {
-    "revision": "1.1.0",
+    "revision": "1.2.0",
     "path": "FM1-UNIVERSE.json",
     "guide": "FM1-UNIVERSE.md",
     "scope": "Mapa descriptivo; rutas operativas y estados se verifican en fuentes propias."
