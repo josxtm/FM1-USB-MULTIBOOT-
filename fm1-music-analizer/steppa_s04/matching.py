@@ -125,7 +125,8 @@ def score_view(case_id, policy, notes, predictions, *, role, coverage, view, abs
             # false-positive denominator for a complete-note view.
             if full and row['end_us'] is None:
                 if side == 0:
-                    coverage = 'partial'
+                    if coverage == 'exhaustive':
+                        coverage = 'partial'
                     continue
             grouped[row['pitch']][side].append((identity, row['start_us'], row['end_us']))
 
