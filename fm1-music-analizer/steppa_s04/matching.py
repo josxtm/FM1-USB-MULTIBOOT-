@@ -63,6 +63,17 @@ def match(reference, predictions, *, tolerance=50000, full=False):
     ambiguous = set()
     for component in nx.connected_components(neighbors):
         edges = {pair: value for pair, value in costs.items() if pair[0] in component}
+        # A complete bipartite component with one cost has a closed-form optimum.
+        # Every matching of maximum cardinality has the same cost, so sorted
+        # pairing preserves the existing canonical tie break exactly.
+        left_nodes = sorted({pair[0] for pair in edges})
+        right_nodes = sorted({pair[1] for pair in edges})
+        if (len(edges) == len(left_nodes) * len(right_nodes)
+                and len(set(edges.values())) == 1):
+            selected.extend(zip(left_nodes, right_nodes))
+            if len(left_nodes) > 1 or len(right_nodes) > 1:
+                ambiguous.update(component)
+            continue
         optimum = solve(edges)
         possibilities = [(left, right) for left, right in edges if solve(edges, ((left, right),)) == optimum]
         choices = defaultdict(int)
