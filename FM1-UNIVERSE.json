@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": "1.1.0",
+  "revision": "1.2.0",
   "review_date": "2026-12-08",
   "repository": "josxtm/FM1-USB-MULTIBOOT-",
   "authority": "descriptive_only",
@@ -276,7 +276,7 @@
       "kind": "product",
       "project_id": "connection-lab",
       "scope": "Simulación visual de montajes MIDI/audio/USB y conexiones para directo o grabación; desarrollo no localizado.",
-      "source": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/FM1-UNIVERSE-INTAKE.md",
+      "source": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/docs/module-coordination/connection-lab.md",
       "auto_resolved_reference": "sin autorización documentada"
     },
     {
@@ -286,8 +286,18 @@
       "kind": "product",
       "project_id": "td3-practice",
       "scope": "HTML independiente de aprendizaje del TD-3; entregable no localizado.",
-      "source": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/FM1-UNIVERSE-INTAKE.md",
+      "source": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/docs/module-coordination/td3-practice.md",
       "auto_resolved_reference": "sin autorización documentada"
+    },
+    {
+      "id": "youtube-radar",
+      "parent": "radar",
+      "name": "YouTube FM1 Radar",
+      "kind": "subrole",
+      "project_id": "knowledge-radar",
+      "scope": "Especialización de Radar para vídeo: descubrimiento, deduplicación, clasificación y registro; no productor independiente.",
+      "source": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/docs/module-coordination/youtube-radar.md",
+      "auto_resolved_reference": "comparte productor Knowledge Radar; sin autorización independiente"
     }
   ],
   "edges": [
@@ -751,6 +761,39 @@
       "evidence": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/FM1-UNIVERSE-INTAKE.md",
       "transport_verified": false,
       "note": "Metodología didáctica complementaria; aplicaciones independientes."
+    },
+    {
+      "id": "youtube-radar:radar:video-evidence",
+      "source": "youtube-radar",
+      "target": "radar",
+      "kind": "video-evidence",
+      "status": "documented",
+      "scope": "descriptive_only",
+      "evidence": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/docs/module-coordination/youtube-radar.md",
+      "transport_verified": false,
+      "note": "Hallazgos al inventario existente, sin productor adicional."
+    },
+    {
+      "id": "youtube-radar:knowledge:video-review",
+      "source": "youtube-radar",
+      "target": "knowledge",
+      "kind": "video-review",
+      "status": "documented",
+      "scope": "descriptive_only",
+      "evidence": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/docs/module-coordination/youtube-radar.md",
+      "transport_verified": false,
+      "note": "Contraste y clasificación dentro de Knowledge Radar, no destino técnico."
+    },
+    {
+      "id": "connection-lab:music-analyzer:audio-learning",
+      "source": "connection-lab",
+      "target": "music-analyzer",
+      "kind": "audio-learning",
+      "status": "conceptual",
+      "scope": "descriptive_only",
+      "evidence": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/docs/module-coordination/connection-lab.md",
+      "transport_verified": false,
+      "note": "Interés en montajes de audio y multipista; no integración ni compatibilidad certificada."
     }
   ],
   "protocols": [
@@ -897,8 +940,21 @@
       "status": "documented_pending_selection",
       "source": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/a3cb39a9aa21b5451df8fbb5d078241cb259a34f/fm1-practice/knowledge-base/reports/BBL-MOD-SWAPPER-VIDEO-FUNCTIONAL-INVENTORY-2026-12-08.md",
       "related_pr": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/148",
-      "note": "24 funcionalidades; no nodo, orden, selección ni integración."
+      "note": "24/24 funcionalidades investigadas documentalmente, 7/7 fases de investigación; 0/24 validación física propia. PR #148 abierta, CI Knowledge Synchronizer FAIL en revisión consultada; sin implementación ni selección.",
+      "closure_source": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/bf6477d6107f3d9f425fb6db2b6572092f10d67e/fm1-practice/knowledge-base/reports/BBL-RESEARCH-PHASE-07-PEDAGOGY-AND-CLOSURE-2026-12-08.md"
     }
   ],
-  "initiative_register": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/FM1-UNIVERSE-INTAKE.md"
+  "initiative_register": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/FM1-UNIVERSE-INTAKE.md",
+  "initiative_evidence": [
+    {
+      "id": "steppa",
+      "source": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/5933e8ca8dcaf0af4715b72295fb26fedb0fdb43/fm1-practice/knowledge-base/reports/STEPPA-S01-S04-CONTROL.md",
+      "note": "Acta declara S00–S03 aceptadas software/documentación, S07 autorizada dentro de su alcance; S04-R1 pendiente; PR #142 abierta y CI Knowledge Synchronizer FAIL; no cambiar estado ni fusionar."
+    },
+    {
+      "id": "youtube-radar",
+      "source": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/cb4e05375989bf18fe4bf7a7554279c09107e19c/fm1-practice/knowledge-base/radar/YOUTUBE-INVENTORY.md",
+      "note": "PR #128 abierta; CI PASS en revisión consultada, no estado de automatización."
+    }
+  ]
 }
