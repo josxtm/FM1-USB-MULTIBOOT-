@@ -34,4 +34,4 @@ Excepción vigente: no normalizar ni revisar periódicamente la documentación d
 
 
 ## Almacén central privado — regla transversal
-Aplicar [FM1-CENTRAL-ARCHIVE.md](FM1-CENTRAL-ARCHIVE.md) a cada entregable ZIP, HTML o APK de todos los productores FM1, consultar el depósito privado antes de solicitar otra subida y registrar evidencia real de archivo antes de cerrar una entrega. CHOA audita y CHOCOR coordina bloqueos; no publicar datos privados, ampliar permisos, reactivar nodos ni modificar frecuencias. La publicación no acredita adopción individual.
+Aplicar [FM1-CENTRAL-ARCHIVE.md](FM1-CENTRAL-ARCHIVE.md) a todo archivo entregable generado por cualquier productor FM1, consultar el depósito privado antes de solicitar otra subida y aplicar la puerta de cierre v1.4: almacén central y Dropbox verificados si ambos son accesibles y autorizados; al menos una copia verificada si el otro destino está bloqueado, con incidencia registrada; ninguna copia verificada impide validar la entrega. CHOA audita y CHOCOR coordina bloqueos; no publicar datos privados, ampliar permisos, reactivar nodos ni modificar frecuencias. La publicación no acredita adopción individual.
