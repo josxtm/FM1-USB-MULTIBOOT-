@@ -1,0 +1,458 @@
+{
+  "schema": 1,
+  "version": "1.0.0",
+  "date": "2026-12-08",
+  "quality": "research",
+  "limitations": "Tres identidades pendientes de la matriz 0.7.0 (590 filas, 64 tutoriales, 13 referencias, 513 pendientes) del artefacto 16150520105, CI integrado 48020810982, revisión c270fbc5bfc3b6217d2c881047b9e44d2badcb87. Dedupe de nombre y URL/repositorio en practice-index.json sin coincidencias. Instantánea 08/12/2026 blob c2e9d560e215267067b092219196c827c36ad06a; fechas de release proceden de esta instantánea. Sin ejecución de emulador, prueba física, instalación, visionado ni validación de compatibilidad. Afinidades y prácticas propias, no testimonios; no consulta directa al Hub. IDs de géneros propuestos para filtros. No se modifican lotes previos ni tareas CHOA/CHOCOR.",
+  "tutorials": {
+    "Demake": {
+      "ver": "0.4.25",
+      "typ": "Tutorial verificado documentalmente; ejercicio original no ejecutado",
+      "src": "https://github.com/InigoHernandez/demake-synth/blob/v0.4.25/web/manual.html",
+      "goal": "Construir una secuencia lo-fi de dos capas con contraste de duración y filtro",
+      "steps": [
+        "Abrir el simulador oficial sin conectar hardware, en una sesión de prueba sin proyectos personales; bajar MASTER.",
+        "En HOME elegir sintetizador 1 con SELECT y una grabación con PRESETS. Tocar una frase corta y registrar el sonido.",
+        "Abrir SEQ (Roll), con transporte detenido y REC desarmado ajustar longitud con K4 a 16 pasos; armar REC y escribir cuatro notas a diferentes alturas; desarmar REC.",
+        "Elegir sintetizador 2 con SELECT, escoger otro sonido desde HOME y repetir con longitud de 12 pasos si el roll permite escritura de notas; comprobar Follow (Free) en K3 para conservar la frase.",
+        "Pulsar PLAY y comparar la relación temporal de los dos patrones. En SEL variar Cutoff del sintetizador 2 y registrar el contraste.",
+        "Detener PLAY, anotar longitudes y ajustes; no guardar sobre proyectos existentes."
+      ],
+      "result": "Se espera que dos patrones con longitudes distintas coincidan y se separen periódicamente; el filtro alterará el contenido espectral de la capa 2. Resultado esperado, no medido.",
+      "warning": "No utilizar las combinaciones de borrado SEQ/HOME + OCT−. No instalar ni guardar en hardware: la región de datos comparte espacio con otros firmwares; el README declara que no hay copia de seguridad propia. La versión anterior 0.4.24 tenía problemas en flash nueva; no extrapolar la corrección sin prueba física.",
+      "module": "firmware.tutorials",
+      "targets": [
+        "practice"
+      ],
+      "verification_status": "confirmed",
+      "evidence": [
+        {
+          "kind": "documentation",
+          "reference": "https://github.com/InigoHernandez/demake-synth/blob/v0.4.25/README.md",
+          "blob_sha": "9924f7f8aa708851284e030844e284a8cf83768c",
+          "section": "What it does; On the FM-1",
+          "accessed_utc": "2026-12-08"
+        },
+        {
+          "kind": "documentation",
+          "reference": "https://github.com/InigoHernandez/demake-synth/blob/v0.4.25/web/manual.html",
+          "blob_sha": "cee1eba2b4e2befead0e0afb06b8b54dc8d639c5",
+          "section": "The panel; The rolls; Chords; Scenes and songs; Sound",
+          "accessed_utc": "2026-12-08"
+        },
+        {
+          "kind": "documentation",
+          "reference": "https://github.com/InigoHernandez/demake-synth/commit/805269b2a0f5972d0cafa990d8f7f9c6e32be81e",
+          "section": "Mensaje de commit de etiqueta v0.4.25: soporte del chip nuevo",
+          "accessed_utc": "2026-12-08"
+        }
+      ],
+      "integration_status": {
+        "practice": "pending"
+      },
+      "physical_test_status": "not_tested",
+      "emulator_test_status": "not_tested"
+    },
+    "Penumbra": {
+      "ver": "1.14",
+      "typ": "Tutorial verificado documentalmente; ejercicio original no ejecutado",
+      "src": "https://github.com/MadMooneyham/Penumbra/blob/v1.14/MANUAL.md",
+      "goal": "Crear una transición de escena y comparar gesto temporal con cambio persistente",
+      "steps": [
+        "Abrir simulador oficial en sesión de prueba, con nivel de salida bajo. Confirmar que TOTALITY está activo o elegir una sesión desechable.",
+        "Desde HOME, en DRONE, registrar FILTER y SWARM; variar uno cada vez para comparar densidad y brillo.",
+        "Tocar una frase de tres notas blancas separadas, escuchando la relación con el drone; mantener FX y mover K1 (SHIMMER) moderadamente; soltar FX.",
+        "Con PRESET avanzar una escena y esperar la transición documentada de 12 segundos; anotar el cambio de tonalidad o ambiente mostrado.",
+        "Con HOME y SELECT probar MORPH hacia la siguiente escena solo parcialmente y volver, comparando el gesto con PRESET.",
+        "Pulsar SEQ para detener el reloj y permitir la extinción de las colas; restituir los ajustes de prueba."
+      ],
+      "result": "Se espera una textura que evoluciona con el drone, un gesto de efecto que retorna al soltarse y una transición gradual; no se ha oído ni medido en esta ejecución.",
+      "warning": "No mantener feedback o FREEZE de forma innecesaria; nivel bajo. No usar SAVE ni conectar hardware. El manual 1.14 describe siete páginas HOME aunque el resumen README enumera seis: usar el manual y confirmar visualmente.",
+      "module": "firmware.tutorials",
+      "targets": [
+        "practice"
+      ],
+      "verification_status": "confirmed",
+      "evidence": [
+        {
+          "kind": "documentation",
+          "reference": "https://github.com/MadMooneyham/Penumbra/blob/v1.14/README.md",
+          "blob_sha": "ea04298f6fb164076f671fc69afc896920757af4",
+          "section": "What's in it; Backups; Journeys",
+          "accessed_utc": "2026-12-08"
+        },
+        {
+          "kind": "documentation",
+          "reference": "https://github.com/MadMooneyham/Penumbra/blob/v1.14/MANUAL.md",
+          "blob_sha": "6d7252c6a90aff400e750ab7134d8e6a228647a7",
+          "section": "1 Starting; 2 Shaping on HOME; 3 Gestures; 4 Scenes and journeys",
+          "accessed_utc": "2026-12-08"
+        }
+      ],
+      "integration_status": {
+        "practice": "pending"
+      },
+      "physical_test_status": "not_tested",
+      "emulator_test_status": "not_tested"
+    },
+    "OFFWORLD": {
+      "ver": "0.5.0",
+      "typ": "Tutorial verificado documentalmente; ejercicio original no ejecutado",
+      "src": "https://github.com/swtdr34mz-afk/OFFWORLD/blob/v0.5.0/docs/MANUAL.md",
+      "goal": "Diseñar una textura de metales cinematográficos con macro de ataque y espacio",
+      "steps": [
+        "Abrir la demo oficial en sesión de prueba y comenzar con volumen bajo. Seleccionar OFFWORLD BRASS con PRESET; confirmar DRONE desactivado.",
+        "Tocar un acorde de tres notas y comparar K1 SWELL en BRASS y TIDE, esperando las colas entre tomas.",
+        "Mantener el acorde, activar PLAY (DRONE) y soltar las teclas; probar K2 DRIFT moderadamente y comparar el movimiento estéreo.",
+        "Reducir el volumen y variar K3 SPACE entre ROOM y HALL evitando FREEZE; comparar con el mismo acorde.",
+        "Con K4 RAIN comparar DRY y DRIZZLE; si se necesita liberar las notas, mantener REC un segundo según el manual y comprobar DRONE desactivado.",
+        "Restituir los valores anotados, dejar apagar las colas y no guardar cues ni presets sobre una sesión propia."
+      ],
+      "result": "Se espera un acorde sostenido con diferencias de ataque, anchura, espacio y ruido ambiental. No se certifica el comportamiento exacto del emulador ni la respuesta física.",
+      "warning": "No confundir ARP EPIC con arpegiador secuencial ni SEQ LOW HOLD con secuenciador. SAVE almacena cues y una pulsación larga en CUES los borra; evitarlo. MASTER a nivel prudente por drones largos.",
+      "module": "firmware.tutorials",
+      "targets": [
+        "practice"
+      ],
+      "verification_status": "confirmed",
+      "evidence": [
+        {
+          "kind": "documentation",
+          "reference": "https://github.com/swtdr34mz-afk/OFFWORLD/blob/v0.5.0/README.md",
+          "blob_sha": "87d6141489eb6a99c24f5a1408cd7e697cec1053",
+          "section": "Version 0.5; 0.4.1; 0.4; Controls",
+          "accessed_utc": "2026-12-08"
+        },
+        {
+          "kind": "documentation",
+          "reference": "https://github.com/swtdr34mz-afk/OFFWORLD/blob/v0.5.0/docs/MANUAL.md",
+          "blob_sha": "4cf542c177295b38745ab199e9da83e77257990e",
+          "section": "Quick start; Sound; Four macros; SPLIT; Saving",
+          "accessed_utc": "2026-12-08"
+        }
+      ],
+      "integration_status": {
+        "practice": "pending"
+      },
+      "physical_test_status": "not_tested",
+      "emulator_test_status": "not_tested"
+    }
+  },
+  "catalogue": [
+    {
+      "name": "Demake",
+      "version": "0.4.25",
+      "author": "Sequencist",
+      "release_date": "2026-11-15",
+      "catalogue_key": "hub:demake",
+      "kind": "Rompler / secuenciador lo-fi",
+      "status": "Documentación primaria leída; afinidad musical inferida; integración pendiente",
+      "url": "https://github.com/InigoHernandez/demake-synth/blob/v0.4.25/README.md",
+      "summary_es": [
+        "Tres sintetizadores utilizan 64 grabaciones integradas del autor.",
+        "Doce voces compartidas según manual; no se ha medido el reparto.",
+        "Cada sintetizador dispone de roll de hasta 256 pasos y ocho patrones.",
+        "Graba interpretación con microtiming; permite nudge y variación por probabilidad.",
+        "El sistema de acordes ofrece dieciséis progresiones y cuatro propias.",
+        "Dieciséis escenas combinan patrones; modo canción organiza hasta 128 pasos.",
+        "Filtros con siete tipos y bypass, envolvente y LFO por sintetizador.",
+        "Reverb, delay y modulación por sintetizador y tratamiento global de medios.",
+        "MIDI USB bidireccional, entrada TRS y clock declarados por autor.",
+        "v0.4.25 incorpora soporte documentado de flash nueva; cabecera README conserva 0.4.24.",
+        "Guardados pueden solaparse con datos de otros firmwares; no hay herramienta propia de backup según README."
+      ],
+      "genres": [
+        {
+          "id": "ambient",
+          "fit": "primary",
+          "reason": "Capas de muestras, modulación y reverbs prolongadas.",
+          "verification_status": "hypothesis",
+          "demonstrated_use": null
+        },
+        {
+          "id": "minimal",
+          "fit": "secondary",
+          "reason": "Patrones de longitud independiente, microtiming y variación.",
+          "verification_status": "hypothesis",
+          "demonstrated_use": null
+        },
+        {
+          "id": "dub-techno",
+          "fit": "secondary",
+          "reason": "Eco de cinta, filtro, acordes y color lo-fi.",
+          "verification_status": "hypothesis",
+          "demonstrated_use": null
+        },
+        {
+          "id": "melodic-techno",
+          "fit": "secondary",
+          "reason": "Armonización, secuencias y escenas.",
+          "verification_status": "hypothesis",
+          "demonstrated_use": null
+        }
+      ],
+      "example_es": "Proponer un motivo de 16 pasos y otra capa de 12 a 120 BPM; mantener variación desactivada al principio y aplicar eco solo a la segunda capa para comparar el desplazamiento de acentos.",
+      "limitations": [
+        "README en etiqueta v0.4.25 muestra estado 0.4.24; sección On the FM-1 y commit de etiqueta confirman el alcance del cambio de flash, no se modifica el manual histórico.",
+        "Riesgo de solapamiento de guardados en 0xB0000–0xC0000; sin backup propio según autor.",
+        "No se ha medido audio, latencia, licencia de grabaciones para redistribución ni compatibilidad física."
+      ],
+      "community_recommendations": null,
+      "latest_other_version": null,
+      "searches": [
+        {
+          "url": "https://github.com/InigoHernandez/demake-synth/blob/v0.4.25/README.md",
+          "result": "Fuente primaria de la etiqueta leída, secciones citadas"
+        },
+        {
+          "url": "https://github.com/InigoHernandez/demake-synth/blob/v0.4.25/web/manual.html",
+          "result": "Fuente primaria de la etiqueta leída, secciones citadas"
+        },
+        {
+          "url": "https://github.com/InigoHernandez/demake-synth/commit/805269b2a0f5972d0cafa990d8f7f9c6e32be81e",
+          "result": "Fuente primaria de la etiqueta leída, secciones citadas"
+        }
+      ],
+      "beta": true,
+      "lineage": "Plataforma CS-1 y Felucca",
+      "synthesis": "Reproducción de grabaciones con filtro y modulación",
+      "sampler": "64 grabaciones internas; carga de archivos no documentada en manual leído",
+      "sequencer": "Tres rolls de hasta 256 pasos, escenas y canción",
+      "midi": "Notas USB y TRS de entrada, salida USB, clock in/out según README",
+      "version_contrast": "Tag v0.4.25 fijado; README mantiene cabecera 0.4.24; mensaje de commit 805269b2 confirma corrección de flash nueva.",
+      "module": "firmware.catalogue",
+      "targets": [
+        "practice"
+      ],
+      "verification_status": "confirmed",
+      "evidence": [
+        {
+          "kind": "documentation",
+          "reference": "https://github.com/InigoHernandez/demake-synth/blob/v0.4.25/README.md",
+          "blob_sha": "9924f7f8aa708851284e030844e284a8cf83768c",
+          "section": "What it does; On the FM-1",
+          "accessed_utc": "2026-12-08"
+        },
+        {
+          "kind": "documentation",
+          "reference": "https://github.com/InigoHernandez/demake-synth/blob/v0.4.25/web/manual.html",
+          "blob_sha": "cee1eba2b4e2befead0e0afb06b8b54dc8d639c5",
+          "section": "The panel; The rolls; Chords; Scenes and songs; Sound",
+          "accessed_utc": "2026-12-08"
+        },
+        {
+          "kind": "documentation",
+          "reference": "https://github.com/InigoHernandez/demake-synth/commit/805269b2a0f5972d0cafa990d8f7f9c6e32be81e",
+          "section": "Mensaje de commit de etiqueta v0.4.25: soporte del chip nuevo",
+          "accessed_utc": "2026-12-08"
+        }
+      ],
+      "integration_status": {
+        "practice": "pending"
+      },
+      "physical_test_status": "not_tested",
+      "emulator_test_status": "not_tested"
+    },
+    {
+      "name": "Penumbra",
+      "version": "1.14",
+      "author": "Lunar Eclipse Forge",
+      "release_date": "2026-11-30",
+      "catalogue_key": "hub:penumbra",
+      "kind": "Drone / ambient generativo",
+      "status": "Documentación primaria leída; afinidad musical inferida; integración pendiente",
+      "url": "https://github.com/MadMooneyham/Penumbra/blob/v1.14/README.md",
+      "summary_es": [
+        "Instrumento generativo de texturas espaciales basado en Felucca y X0X.",
+        "Cinco voces de drone pueden sostenerse o entrar gradualmente.",
+        "VOX ofrece ocho voces y cuatro timbres documentados.",
+        "BLOOM y PULSE añaden acentos y expansiones sonoras.",
+        "Las mareas modulan niveles, panorama y efectos lentamente.",
+        "El looper conserva grados de la tonalidad durante cambios de escena.",
+        "PRESET realiza transición de doce segundos; SELECT permite MORPH manual.",
+        "HOME contiene siete páginas de control según el manual 1.14.",
+        "Los gestos FX permiten shimmer, realimentación, congelación y filtrado temporal.",
+        "MIDI, automatización CC y copia de seguridad están descritos por el autor.",
+        "El enfoque es mezcla y transformación evolutiva, no percusión convencional."
+      ],
+      "genres": [
+        {
+          "id": "ambient",
+          "fit": "primary",
+          "reason": "Drones autónomos, escenas, looper y modulación lenta.",
+          "verification_status": "hypothesis",
+          "demonstrated_use": null
+        },
+        {
+          "id": "dub-techno",
+          "fit": "secondary",
+          "reason": "Delay de cinta, filtros y espacio; kick limitado.",
+          "verification_status": "hypothesis",
+          "demonstrated_use": null
+        },
+        {
+          "id": "melodic-techno",
+          "fit": "secondary",
+          "reason": "Capas sostenidas, escalas y transiciones para un arreglo externo.",
+          "verification_status": "hypothesis",
+          "demonstrated_use": null
+        }
+      ],
+      "example_es": "En una sesión ambiental, mantener un pedal y grabar una frase breve; comparar el contraste de dos escenas en una transición y añadir una base rítmica externa solo si se necesita.",
+      "limitations": [
+        "README habla de seis páginas HOME; manual 1.14 enumera siete incluyendo THROWS. Mantener discrepancia y usar manual para ejercicios.",
+        "No se ha comprobado el mapa de CC, reloj, compatibilidad USB, límites de voces simultáneas ni prueba física.",
+        "No asumir que todos los gestos retornan: algunos ajustes de voz son persistentes."
+      ],
+      "community_recommendations": null,
+      "latest_other_version": null,
+      "searches": [
+        {
+          "url": "https://github.com/MadMooneyham/Penumbra/blob/v1.14/README.md",
+          "result": "Fuente primaria de la etiqueta leída, secciones citadas"
+        },
+        {
+          "url": "https://github.com/MadMooneyham/Penumbra/blob/v1.14/MANUAL.md",
+          "result": "Fuente primaria de la etiqueta leída, secciones citadas"
+        }
+      ],
+      "beta": false,
+      "lineage": "Felucca / X0X",
+      "synthesis": "Drone de cinco voces, VOX y PULSE/BLOOM",
+      "sampler": null,
+      "sequencer": "Looper por capas, escenas y viajes",
+      "midi": "README declara 66 controles CC bidireccionales, clock y PC; sin verificación de protocolo",
+      "module": "firmware.catalogue",
+      "targets": [
+        "practice"
+      ],
+      "verification_status": "confirmed",
+      "evidence": [
+        {
+          "kind": "documentation",
+          "reference": "https://github.com/MadMooneyham/Penumbra/blob/v1.14/README.md",
+          "blob_sha": "ea04298f6fb164076f671fc69afc896920757af4",
+          "section": "What's in it; Backups; Journeys",
+          "accessed_utc": "2026-12-08"
+        },
+        {
+          "kind": "documentation",
+          "reference": "https://github.com/MadMooneyham/Penumbra/blob/v1.14/MANUAL.md",
+          "blob_sha": "6d7252c6a90aff400e750ab7134d8e6a228647a7",
+          "section": "1 Starting; 2 Shaping on HOME; 3 Gestures; 4 Scenes and journeys",
+          "accessed_utc": "2026-12-08"
+        }
+      ],
+      "integration_status": {
+        "practice": "pending"
+      },
+      "physical_test_status": "not_tested",
+      "emulator_test_status": "not_tested"
+    },
+    {
+      "name": "OFFWORLD",
+      "version": "0.5.0",
+      "author": "swtdr34mz",
+      "release_date": "2026-11-26",
+      "catalogue_key": "hub:offworld",
+      "kind": "Sintetizador de drones / metales",
+      "status": "Documentación primaria leída; afinidad musical inferida; integración pendiente",
+      "url": "https://github.com/swtdr34mz-afk/OFFWORLD/blob/v0.5.0/README.md",
+      "summary_es": [
+        "Diseñado para texturas de ciencia ficción de los años ochenta.",
+        "Cada voz combina osciladores desafinados y un sub senoidal.",
+        "Filtro de 24 dB con envolvente independiente para ataques de metales.",
+        "Manual declara ocho voces; límite no medido.",
+        "SWELL, DRIFT, SPACE y RAIN son macros con puntos nombrados.",
+        "DRONE sostiene acordes; EPIC amplía una nota a raíz, quinta y octava.",
+        "LOW HOLD y SPLIT permiten sostener registro grave separado.",
+        "GLIDE ofrece modos POLY, MONO y LEGATO.",
+        "MEMORY retiene tres segundos de audio; CUES guarda hasta ocho estados.",
+        "WORLD combina paisaje sonoro generado y evolución ambiental.",
+        "v0.5 modifica pantalla y visualización de notas; sin muestras según manual."
+      ],
+      "genres": [
+        {
+          "id": "ambient",
+          "fit": "primary",
+          "reason": "Drones y reverberación larga con ruido ambiental sintetizado.",
+          "verification_status": "hypothesis",
+          "demonstrated_use": null
+        },
+        {
+          "id": "synthwave",
+          "fit": "primary",
+          "reason": "Metales polifónicos y estética sonora ochentera.",
+          "verification_status": "hypothesis",
+          "demonstrated_use": null
+        },
+        {
+          "id": "melodic-techno",
+          "fit": "secondary",
+          "reason": "Capas de acordes y transiciones; no secuenciador rítmico.",
+          "verification_status": "hypothesis",
+          "demonstrated_use": null
+        },
+        {
+          "id": "techno",
+          "fit": "experimental",
+          "reason": "Efectos de tensión y transiciones, no motor de batería.",
+          "verification_status": "hypothesis",
+          "demonstrated_use": null
+        }
+      ],
+      "example_es": "En un proyecto externo de 122 BPM, usar un acorde sostenido como puente entre dos frases rítmicas y comparar SWELL y SPACE sin variar notas; mantener RAIN bajo para no enmascarar el arreglo.",
+      "limitations": [
+        "Beta según instantánea del 08/12; no prueba propia.",
+        "Reverberación de hasta 30 s o FREEZE; nivel de salida prudente.",
+        "Guardado diferido hasta silencio: apagar durante un drone puede perder ajustes.",
+        "No inferir afinidad Acid de un nombre de preset ni compatibilidad de presión MIDI."
+      ],
+      "community_recommendations": null,
+      "latest_other_version": null,
+      "searches": [
+        {
+          "url": "https://github.com/swtdr34mz-afk/OFFWORLD/blob/v0.5.0/README.md",
+          "result": "Fuente primaria de la etiqueta leída, secciones citadas"
+        },
+        {
+          "url": "https://github.com/swtdr34mz-afk/OFFWORLD/blob/v0.5.0/docs/MANUAL.md",
+          "result": "Fuente primaria de la etiqueta leída, secciones citadas"
+        }
+      ],
+      "beta": true,
+      "lineage": "fm1-base / felucca-bsp",
+      "synthesis": "Osciladores saw/pulse, sub, filtro y ruido sintetizado",
+      "sampler": "Sin muestras según manual; MEMORY congela audio reciente",
+      "sequencer": "No secuenciador convencional documentado; SEQ activa LOW HOLD",
+      "midi": "Notas y presión polifónica por USB o TRS, cualquier canal, según manual",
+      "module": "firmware.catalogue",
+      "targets": [
+        "practice"
+      ],
+      "verification_status": "confirmed",
+      "evidence": [
+        {
+          "kind": "documentation",
+          "reference": "https://github.com/swtdr34mz-afk/OFFWORLD/blob/v0.5.0/README.md",
+          "blob_sha": "87d6141489eb6a99c24f5a1408cd7e697cec1053",
+          "section": "Version 0.5; 0.4.1; 0.4; Controls",
+          "accessed_utc": "2026-12-08"
+        },
+        {
+          "kind": "documentation",
+          "reference": "https://github.com/swtdr34mz-afk/OFFWORLD/blob/v0.5.0/docs/MANUAL.md",
+          "blob_sha": "4cf542c177295b38745ab199e9da83e77257990e",
+          "section": "Quick start; Sound; Four macros; SPLIT; Saving",
+          "accessed_utc": "2026-12-08"
+        }
+      ],
+      "integration_status": {
+        "practice": "pending"
+      },
+      "physical_test_status": "not_tested",
+      "emulator_test_status": "not_tested"
+    }
+  ],
+  "extra_leads": []
+}
