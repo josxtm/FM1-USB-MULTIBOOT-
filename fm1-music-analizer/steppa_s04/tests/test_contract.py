@@ -308,7 +308,55 @@ class ContractTests(unittest.TestCase):
             self.assertEqual(document['reasons'], [code])
             self.assertEqual(document['metadata_mask']['event_ids'], [])
 
-    def test_case_launch_receipt_and_scoring_with_stock_and_simulated_inference(self):
+    def alignment_for_test(self, recipe, spec, roles, tech, technical, *, delta=0, pdc=(0, 0)):
+        trace = self.trace(recipe, spec, roles, tech)
+        # Vary just the MIX bus; stable and different PDC on other buses is allowed.
+        trace['runs'][0]['captures']['mix'].update(latency_frames=DELAY - delta // 2, pdc_frames=pdc[0])
+        trace['runs'][1]['captures']['mix'].update(latency_frames=DELAY + (delta + 1) // 2, pdc_frames=pdc[1])
+        _, registry = self.trust(technical, trace)
+        return project(self.root, technical, registry)[0]
+
+    def test_trace_latency_near_2ms_at_fixture_rate(self):
+        recipe, spec, roles = self.configure_simulated_session()
+        tech = measure_package(self.root)
+        technical = seal(self.root)
+        self.assertEqual(RATE, 44100)
+        for delta, admission in ((88, 'ready'), (89, 'blocked'), (160, 'blocked')):
+            with self.subTest(delta=delta):
+                doc = self.alignment_for_test(recipe, spec, roles, tech, technical, delta=delta)
+                self.assertEqual(doc['admission'], admission)
+                self.assertEqual(doc['reasons'], ['BLOCKED_ALIGNMENT'] if admission == 'blocked' else [])
+
+    def test_trace_latency_exact_2ms_at_48khz_is_inclusive(self):
+        recipe, spec, roles = self.configure_simulated_session()
+        for path in self.root.glob('repeat*/*.wav'):
+            with wave.open(str(path), 'rb') as stream:
+                settings = stream.getparams()
+                pcm = stream.readframes(settings.nframes)
+            with wave.open(str(path), 'wb') as stream:
+                stream.setparams(settings)
+                stream.setframerate(48000)
+                stream.writeframes(pcm)
+        tech = measure_package(self.root)
+        technical = seal(self.root)
+        self.assertEqual(tech['review_reasons'], [])
+        for delta, admission in ((96, 'ready'), (97, 'blocked')):
+            with self.subTest(delta=delta):
+                doc = self.alignment_for_test(recipe, spec, roles, tech, technical, delta=delta)
+                self.assertEqual(doc['admission'], admission)
+                self.assertEqual(doc['reasons'], ['BLOCKED_ALIGNMENT'] if admission == 'blocked' else [])
+
+    def test_trace_requires_same_pdc_across_repeats_per_bus_only(self):
+        recipe, spec, roles = self.configure_simulated_session()
+        tech = measure_package(self.root)
+        technical = seal(self.root)
+        for pdc, admission in (((32, 32), 'ready'), ((0, 1024), 'blocked')):
+            with self.subTest(pdc=pdc):
+                doc = self.alignment_for_test(recipe, spec, roles, tech, technical, pdc=pdc)
+                self.assertEqual(doc['admission'], admission)
+                self.assertEqual(doc['reasons'], ['BLOCKED_ALIGNMENT'] if admission == 'blocked' else [])
+
+    def run_stock_scoring_fixture(self, predictions, *, known_ends=True):
         recipe, spec, roles = self.configure_simulated_session()
         technical = seal(self.root)
         trace = self.trace(recipe, spec, roles, measure_package(self.root))
@@ -334,9 +382,9 @@ class ContractTests(unittest.TestCase):
                 weights[f'{stage}/{name}'] = file_sha(path)
         test_model.write_bytes(json_bytes(weights))
         shift = (PREROLL + DELAY) / RATE
-        fake = [Event(pitch, onset + shift, end + shift, 'dettato', note_off=end + shift,
+        fake = [Event(pitch, onset + shift, end + shift, 'dettato', note_off=end + shift if known_ends else None,
                       model_family='dettato', model_id='dettato-pipeline', model_revision=DETTATO_SHA)
-                for pitch, onset, end in COMMANDS]
+                for pitch, onset, end in predictions]
         __import__('jsonschema')
         __import__('pretty_midi')
         library = SimpleNamespace(Dettato=SimpleNamespace(from_pretrained=lambda _: None))
@@ -364,14 +412,37 @@ class ContractTests(unittest.TestCase):
         measurement = self.workspace / 'evaluation'
         result = score_corpus(self.root, scientific, output, receipt, self.registry_path, registry_sha,
                               HYBRID, measurement)
-        self.assertEqual([row['metrics']['tp'] for row in result['views']], [3, 3, 3])
         self.assertEqual(result['metrics_csv_sha256'], file_sha(measurement / 'metrics.csv'))
         self.assertEqual(receipt, file_sha(output / 'receipt.json'))
+        return result, output, receipt, scientific, registry_sha
+
+    def test_case_launch_receipt_and_scoring_with_stock_and_simulated_inference(self):
+        result, output, receipt, scientific, registry_sha = self.run_stock_scoring_fixture(COMMANDS)
+        self.assertEqual([row['metrics']['tp'] for row in result['views']], [3, 3, 3])
         with (output / 'result.zip').open('ab') as stream:
             stream.write(b'tamper')
         with self.assertRaisesRegex(ValueError, 'output hash'):
             score_corpus(self.root, scientific, output, receipt, self.registry_path, registry_sha,
                          HYBRID, self.workspace / 'rejected')
+
+    def test_empty_stock_zip_counts_all_exhaustive_reference_misses(self):
+        result, *_ = self.run_stock_scoring_fixture([])
+        self.assertEqual(result['unscored']['predictions_without_note_off'], 0)
+        for row in result['views']:
+            metrics = row['metrics']
+            self.assertEqual((metrics['coverage'], metrics['tp'], metrics['fp'], metrics['fn']),
+                             ('exhaustive', 0, 0, len(COMMANDS)))
+            self.assertIsNone(metrics['precision'])
+            self.assertEqual((metrics['recall'], metrics['f1']), (0, 0))
+
+    def test_stock_predictions_with_unknown_note_off_still_mask_complete_view(self):
+        result, *_ = self.run_stock_scoring_fixture(COMMANDS, known_ends=False)
+        self.assertEqual(result['unscored']['predictions_without_note_off'], len(COMMANDS))
+        for row in result['views'][:2]:
+            self.assertEqual((row['metrics']['coverage'], row['metrics']['tp']), ('exhaustive', len(COMMANDS)))
+        complete = result['views'][2]['metrics']
+        self.assertEqual(complete['coverage'], 'none')
+        self.assertTrue(all(complete[key] is None for key in ('tp', 'fp', 'fn', 'precision', 'recall', 'f1')))
 
     def test_rejects_zip_wrong_structure_and_provenance(self):
         root = self.workspace

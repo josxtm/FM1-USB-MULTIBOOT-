@@ -1,0 +1,73 @@
+test_empty_stock_zip_counts_all_exhaustive_reference_misses (test_contract.ContractTests.test_empty_stock_zip_counts_all_exhaustive_reference_misses) ... FAIL
+test_stock_predictions_with_unknown_note_off_still_mask_complete_view (test_contract.ContractTests.test_stock_predictions_with_unknown_note_off_still_mask_complete_view) ... ok
+test_trace_latency_near_2ms_at_fixture_rate (test_contract.ContractTests.test_trace_latency_near_2ms_at_fixture_rate) ... 
+  test_trace_latency_near_2ms_at_fixture_rate (test_contract.ContractTests.test_trace_latency_near_2ms_at_fixture_rate) (delta=89) ... FAIL
+  test_trace_latency_near_2ms_at_fixture_rate (test_contract.ContractTests.test_trace_latency_near_2ms_at_fixture_rate) (delta=160) ... FAIL
+test_trace_latency_exact_2ms_at_48khz_is_inclusive (test_contract.ContractTests.test_trace_latency_exact_2ms_at_48khz_is_inclusive) ... 
+  test_trace_latency_exact_2ms_at_48khz_is_inclusive (test_contract.ContractTests.test_trace_latency_exact_2ms_at_48khz_is_inclusive) (delta=97) ... FAIL
+test_trace_requires_same_pdc_across_repeats_per_bus_only (test_contract.ContractTests.test_trace_requires_same_pdc_across_repeats_per_bus_only) ... 
+  test_trace_requires_same_pdc_across_repeats_per_bus_only (test_contract.ContractTests.test_trace_requires_same_pdc_across_repeats_per_bus_only) (pdc=(0, 1024)) ... FAIL
+
+======================================================================
+FAIL: test_empty_stock_zip_counts_all_exhaustive_reference_misses (test_contract.ContractTests.test_empty_stock_zip_counts_all_exhaustive_reference_misses)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/steppa-s04-dotjos/r1/fm1-music-analizer/steppa_s04/tests/test_contract.py", line 433, in test_empty_stock_zip_counts_all_exhaustive_reference_misses
+    self.assertEqual((metrics['coverage'], metrics['tp'], metrics['fp'], metrics['fn']),
+AssertionError: Tuples differ: ('none', None, None, None) != ('exhaustive', 0, 0, 3)
+
+First differing element 0:
+'none'
+'exhaustive'
+
+- ('none', None, None, None)
++ ('exhaustive', 0, 0, 3)
+
+======================================================================
+FAIL: test_trace_latency_near_2ms_at_fixture_rate (test_contract.ContractTests.test_trace_latency_near_2ms_at_fixture_rate) (delta=89)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/steppa-s04-dotjos/r1/fm1-music-analizer/steppa_s04/tests/test_contract.py", line 327, in test_trace_latency_near_2ms_at_fixture_rate
+    self.assertEqual(doc['admission'], admission)
+AssertionError: 'ready' != 'blocked'
+- ready
++ blocked
+
+
+======================================================================
+FAIL: test_trace_latency_near_2ms_at_fixture_rate (test_contract.ContractTests.test_trace_latency_near_2ms_at_fixture_rate) (delta=160)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/steppa-s04-dotjos/r1/fm1-music-analizer/steppa_s04/tests/test_contract.py", line 327, in test_trace_latency_near_2ms_at_fixture_rate
+    self.assertEqual(doc['admission'], admission)
+AssertionError: 'ready' != 'blocked'
+- ready
++ blocked
+
+
+======================================================================
+FAIL: test_trace_latency_exact_2ms_at_48khz_is_inclusive (test_contract.ContractTests.test_trace_latency_exact_2ms_at_48khz_is_inclusive) (delta=97)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/steppa-s04-dotjos/r1/fm1-music-analizer/steppa_s04/tests/test_contract.py", line 346, in test_trace_latency_exact_2ms_at_48khz_is_inclusive
+    self.assertEqual(doc['admission'], admission)
+AssertionError: 'ready' != 'blocked'
+- ready
++ blocked
+
+
+======================================================================
+FAIL: test_trace_requires_same_pdc_across_repeats_per_bus_only (test_contract.ContractTests.test_trace_requires_same_pdc_across_repeats_per_bus_only) (pdc=(0, 1024))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/steppa-s04-dotjos/r1/fm1-music-analizer/steppa_s04/tests/test_contract.py", line 356, in test_trace_requires_same_pdc_across_repeats_per_bus_only
+    self.assertEqual(doc['admission'], admission)
+AssertionError: 'ready' != 'blocked'
+- ready
++ blocked
+
+
+----------------------------------------------------------------------
+Ran 5 tests in 12.994s
+
+FAILED (failures=5)
