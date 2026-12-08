@@ -178,3 +178,13 @@ def verify_trace(root, tech, routes, trace):
         if run['events'] != ordered:
             raise ValueError('BLOCKED_TIMING: delivered event bytes or order differ')
         check_audio_trace(root, tech, index, run['captures'], by_bus)
+
+    # Each run may be inside the local sync tolerance but on opposite sides
+    # of the mark; enforce the inter-run ceiling independently, per bus.
+    for bus, first in runs[0]['captures'].items():
+        second = runs[1]['captures'][bus]
+        rate = tech['buses'][bus]['audio']['sample_rate']
+        if abs(second['latency_frames'] - first['latency_frames']) * 1000 > 2 * rate:
+            raise ValueError(f'BLOCKED_ALIGNMENT: attested latency differs between runs ({bus})')
+        if second['pdc_frames'] != first['pdc_frames']:
+            raise ValueError(f'BLOCKED_ALIGNMENT: PDC differs between runs ({bus})')

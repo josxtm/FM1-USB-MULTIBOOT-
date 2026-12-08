@@ -72,8 +72,10 @@ def score_corpus(root, seal_sha, results, receipt_sha, registry_path, registry_s
     policy = document['evaluation']['policy_id']
     missing_off = sum(row['end_us'] is None for row in pitched)
     unscored['predictions_without_note_off'] = missing_off
+    # No tonal prediction is a scored miss, not missing end-time evidence.
+    # A nonempty output with unknown Note Off retains the abstention policy.
     views = [score_view(document['case_id'], policy, expected, pitched, role='aggregate',
-                        coverage=('none' if view == 'complete' and (not pitched or missing_off)
+                        coverage=('none' if view == 'complete' and missing_off
                                   else 'exhaustive'),
                         view=view, device_role_labels=False, abstained=quarantine)
              for view in ('attack', 'attack20', 'complete')]
