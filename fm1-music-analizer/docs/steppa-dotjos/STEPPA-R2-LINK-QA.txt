@@ -1,0 +1,50 @@
+STEPPA R2 LINK — candidato 9c3c1233cfcb701e75b41aa457442b990b21fb89
+2026-12-08T09:03:26Z
+Linux 6.18.64 x86_64 GNU/Linux
+Python 3.12.16
+6edaf740bfe47967964f4a7cc7922be8b871e3d908267d802f5dfdb2279e5717  tests/test_control.py
+cfefbd83da2847c6084abbde47b039d984186e1b268b1c2d5ec326cc75c174c1  tests/firewall_traffic.py
+e4c119e5f9c4043595226fc23f3826b7341903b07a5b58ea3689d2ebe09e541d  network/fm1-link.nft
+=== AF_UNIX: solo dos casos pendientes ===
+test_round_trip (test_control.SocketTests.test_round_trip) ... ERROR
+test_second_listener_refused (test_control.SocketTests.test_second_listener_refused) ... ERROR
+
+======================================================================
+ERROR: test_round_trip (test_control.SocketTests.test_round_trip)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "fm1-link/tests/test_control.py", line 95, in test_round_trip
+    server=ControlSocket(Path(tmp)/"run")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "fm1-link/control.py", line 79, in __init__
+    self.sock=socket.socket(socket.AF_UNIX,socket.SOCK_DGRAM)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<stdlib>/socket.py", line 233, in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_second_listener_refused (test_control.SocketTests.test_second_listener_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "fm1-link/tests/test_control.py", line 112, in test_second_listener_refused
+    server=ControlSocket(Path(tmp)/"run")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "fm1-link/control.py", line 79, in __init__
+    self.sock=socket.socket(socket.AF_UNIX,socket.SOCK_DGRAM)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<stdlib>/socket.py", line 233, in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+PermissionError: [Errno 1] Operation not permitted
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.001s
+
+FAILED (errors=2)
+AF_UNIX_EXIT=1
+=== Red: preflight sin tocar interfaces ni reglas ===
+unshare: unshare failed: Operation not permitted
+NETNS_PREFLIGHT_EXIT=1
+NETNS_TRAFFIC_NOT_RUN=1
+MIDI_PHYSICAL_NOT_USED=1
+Paths in tracebacks normalized for publication; remaining output unchanged.
