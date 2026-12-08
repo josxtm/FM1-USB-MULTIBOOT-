@@ -1,0 +1,11 @@
+test_catalogue (__main__.CoreTests.test_catalogue) ... ok
+test_js_python_equivalence (__main__.CoreTests.test_js_python_equivalence) ... ok
+test_known_examples (__main__.CoreTests.test_known_examples) ... ok
+test_transpositions_and_voicings (__main__.CoreTests.test_transpositions_and_voicings) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.309s
+
+OK
+JS/Python parity: 1872 transpositions and 36 recognition cases
+Voicings verified: 10392; transpositions: 1872
