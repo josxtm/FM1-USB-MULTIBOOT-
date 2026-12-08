@@ -24,5 +24,15 @@
     "Never infer state, permissions or packet events from topology; preserve positions and colors by stable ID.",
     "On failure label last verified cache stale with revision/date; no invented data.",
     "No deployment or runtime mutation implied by this contract."
-  ]
+  ],
+  "reader": {
+    "path": "dashboard/tools/universe-reader.mjs",
+    "tests": "dashboard/tools/universe-reader.test.mjs",
+    "integration_guide": "dashboard/tools/UNIVERSE-READER.md",
+    "status": "component_tested_renderer_pending",
+    "minimum_refresh_ms": 300000,
+    "commit_api": "https://api.github.com/repos/josxtm/FM1-USB-MULTIBOOT-/commits/main",
+    "pinned_content_api": "https://api.github.com/repos/josxtm/FM1-USB-MULTIBOOT-/contents/FM1-UNIVERSE.json?ref={commit_sha}",
+    "note": "No deployment; preserve existing private renderer, state/PR/telemetry and legacy protocol separately."
+  }
 }
