@@ -4,20 +4,26 @@
   "project": "MWAVE-FM1",
   "module": "firmware.tutorials",
   "status": "in_progress",
-  "stage": "Catálogo diario y contraste de fuentes",
-  "updated_at": "2026-12-08T08:31:43Z",
-  "last_order_summary": "Resolver publicación diaria y continuar investigación documental incremental.",
-  "summary": "PR #150 fusionada; solicitud UTC 2026-12-08 confirmada. PR #167 integrada con CI correcto. Fuentes versionadas FiMba, Tessera y AISLING consultadas; lote nuevo no publicado.",
+  "stage": "Catálogo 08/12 y segundo lote integrados",
+  "updated_at": "2026-12-08T08:34:48.148Z",
+  "last_order_summary": "Cerrar #150, auditar matriz y publicar tres tutoriales adicionales por #168.",
+  "summary": "Catálogo actualizado a 590 filas y PR #168 fusionada con CI verde. Matriz v0.7.0 de la prueba de fusión: 64 tutoriales nominales, 13 referencias y 513 pendientes. Tres fichas musicales adicionales integradas.",
   "evidence": [
     "PR #150: ff66718b8e3b02acda880ca2caae59f3a0c4bca5",
     "PR #167: CI 48019628031, artefacto 16149094169",
     "FM1 Knowledge Synchronizer: 48020244641 completed success",
-    "FM1 Shared Catalogue: 48020244671 completed success"
+    "FM1 Shared Catalogue: 48020244671 completed success",
+    "PR #150 merge ff66718b8e3b02acda880ca2caae59f3a0c4bca5; catálogo 08/12 blob c2e9d560e215267067b092219196c827c36ad06a; 422 Hub y 168 externas.",
+    "PR #168 merge c270fbc5bfc3b6217d2c881047b9e44d2badcb87; blob 65d7b1000b7ade07ad13791bcb87007501ba2e8c releído; CI 48020717413 y 48020717579 success.",
+    "Artefacto 16149102677 CRC y SHA-256 verificados; auditoría de fusión de prueba a8f01710ff8b66423c4d37e2539f954e26de64f0; 19 lotes, 74 tutoriales PRACTICE, 51 fichas, 66 conflictos y 0 errores.",
+    "AUTO-RESOLVED: cuatro órdenes propias closed; entrega SQ-80 observada única dirigida a practice; sin nueva recepción ni efecto."
   ],
   "blockers": [
-    "PR #148 en borrador con conflicto; matriz vigente no verificada en este ciclo."
+    "Matriz nominal no certifica identidad, cobertura exhaustiva ni enriquecimiento musical global.",
+    "66 conflictos documentales; CHOA REVIEW_REQUIRED, 0 errores en artefacto 16149102677.",
+    "Checkpoint de descubrimiento no recuperado; PR #148 continúa borrador."
   ],
-  "next_step": "Verificar catálogo generado y matriz; contrastar duplicados antes de publicar lote FiMba/Tessera/AISLING.",
+  "next_step": "Recuperar artefacto posterior al merge #168; siguiente lote Demake, Penumbra, OFFWORLD; revisar identidad y versiones antes de publicar.",
   "links": [
     {
       "label": "PR #150",
@@ -26,20 +32,52 @@
     {
       "label": "PR #167",
       "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/167"
+    },
+    {
+      "label": "Catálogo 08/12",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/commit/0ee4a0b793dffebcbd9e0d135e4d07c3b1504f1d"
+    },
+    {
+      "label": "Lote #168",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/168"
+    },
+    {
+      "label": "Knowledge v2.1.216-r1",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/48020717413/artifacts/16149102677"
     }
   ],
   "progress": {
     "overall_percent": null,
     "quality": "unknown",
     "as_of": null,
-    "basis": "No se ha verificado matriz vigente completa tras la fusión.",
+    "basis": "Matriz v0.7.0 08/12/2026, 590 filas, cruce nominal. No equivale a revisión exhaustiva ni clasificación musical validada.",
     "phases": [
       {
-        "id": "coverage",
-        "name": "Cobertura documental",
+        "id": "discovery",
+        "name": "Descubrimiento",
         "status": "unknown",
         "percent": null,
-        "evidence": []
+        "evidence": [
+          "590 filas en instantánea (422 Hub, 168 externas)."
+        ]
+      },
+      {
+        "id": "documentation",
+        "name": "Documentación",
+        "status": "unknown",
+        "percent": null,
+        "evidence": [
+          "64 tutoriales nominales, 13 referencias, 513 pendientes; 10 tutoriales y 6 referencias fuera del catálogo."
+        ]
+      },
+      {
+        "id": "music",
+        "name": "Clasificación musical",
+        "status": "unknown",
+        "percent": null,
+        "evidence": [
+          "Tres fichas adicionales integradas #168; 51 fichas de catálogo en índice PRACTICE, no todas enriquecidas."
+        ]
       }
     ]
   },
