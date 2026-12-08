@@ -1,0 +1,80 @@
+# FM1 FIRMWARE LAB — F4.01 STEPPA y F4.02 SLOOP
+Fecha local 2026-12-08. [F3](FIRMWARE-LAB-F3-SHORTLIST-2026-12-08.md) head 34b98c632551c7c6dc140c46125d85c3af4ba671, blob 7a341c2d0ee49d195c7640b1d51fef1ed0709ba7. CI F3 [Knowledge](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/48044272256) y [Catalogue](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/48044272258) completed/success comprobados. [PR #180](https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/180) borrador. Dos expedientes F4 documentales preparados con reservas. No F5 física, instalación, TX, cambios de producto, permisos, registros, mapa, automatizaciones ni fusión. 
+## F4.01 — STEPPA (FWL-01), reutilización y delta
+### Fuentes y alcance
+- [Guion STEPPA v1.0](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/0cdf1cc254ad404196c5c61da0f7295bcab306b0/fm1-practice/knowledge-base/reports/STEPPA-GUION-MAESTRO-v1.0.md), blob 390aa549cb6058bcf4e0a038559a983f7c9e8e08.
+- [Acta central](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/165848b0f24aec32eabfc251950e6b82aa8594ab/fm1-practice/knowledge-base/reports/STEPPA-S01-S04-CONTROL.md), blob 6785cd40b5a17866547783d917a04e0a307a4aee, PR #142 head 165848b0f24aec32eabfc251950e6b82aa8594ab comprobado abierto. Acta recuperada conserva 4/12 fases cerradas, T1 sintético aceptado, T2/T3 bloqueados por host/derechos/JAM, S09 integración autorizada pendiente evidencia. No tomar este snapshot como estado de entregas posteriores, no ordenar trabajo a agentes.
+- [S09 diez prácticas](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/1c5576c35f71847314ce87342fc1ccb319c75b19/fm1-music-analizer/docs/steppa-dotjos/STEPPA-R2-S09-PRACTICAS.md), blob 0ff6d1285d0f77d3373ad1163b92b12ddd6ab94a; conservar P1–P10 y sus límites, no crear duplicados. 
+- Web revisada 8 dic: [manual 1.0](https://danzaimusic.com/firmware/steppa/readme/), [instalador con referencia detallada](https://danzaimusic.com/firmware/steppa/install/), [updates](https://danzaimusic.com/updates/), [plugins 1.0](https://danzaimusic.com/firmware/steppa/plugins/), [STEMS](https://danzaimusic.com/firmware/steppa/stems/), [reproductor](https://danzaimusic.com/firmware/steppa/play.html). Lectura textual, no ejecutar página de instalación, plugins o WASM; no abrir puertos. 
+### Identidad, arquitectura y revisión
+STEPPA 1.0 público 3 dic, 1.0.1 4 dic: cambios declarados en continuidad del sonido al mutear/cambiar niveles y presets, acordes grandes, zoom, SONG y navegación HOME. Manual aún rotulado 1.0, instalador mostrado 1.0 e identidad FM-1_96010000; no hashear ni atribuir ese binario a 1.0.1. Baseline de S09 1.0.1 documental. No inventar changelog de estructuras internas. fm1-base/felucca-bsp startup/USB/storage bajo MPL2 según autor; motor y plugins no asumidos redistribuibles. No se dispone de fuentes completas del motor para auditoría exhaustiva, ni prueba física propia. 
+Arquitectura musical documentada: AUTO/código, SONG editable por patrones, JAM con tomas y mezcla; dos bajos, synth, batería y one-shots. JOINED agrupa bajos en JAM; SPLIT usa la cuarta parte como segundo bajo en lugar de LEAD. No equiparar estas partes lógicas con voces físicas o buses USB. Páginas EDIT para sonido, STEP para patrón/voz, PIANO para motivos, PERFORM y FX para directo, SYSTEM diagnóstico. Diseño sonoro: P4 SUB y CUTOFF A/B por separado, P7 TONE por paso frente a THIS SECTION/ALL SECTIONS, no afirmar captura de CC. Motor completo, número de voces y rangos por modelo no acreditados aquí.
+### Aprendizaje por referencia, no duplicación
+| Nivel | Ficha S09 existente | Aplicación |
+|---|---|---|
+| Inicial | P1 código, P2 canción AABB, P5 percusión | Entender base generada, estructura y modo PLAY SONG |
+| Medio | P3 doble bajo, P4 diseño, P6 PIANO, P7 automatización | Alternancia, subgrave, REST/TIE y cambios por sección |
+| Avanzado | P8 MIDI, P9 stems, P10 MiniLab3 | Procedencia, referencia MIX y mapeo; gates T2/T3/S08 |
+Primeros cinco minutos de mesa: leer P1/P2, dibujar AABB, elegir kick 1/5/9/13 y bajo propio; comprobar repeticiones. No es una ejecución del firmware. El reproductor web sirve para escuchar una base, no demuestra edición ni igualdad PCM. Actualización 1.0.1: incorporar advertencia de HOME BACK y zoom solo como delta documentado, no duplicar fichas ni modificar maestro. Ejercicios F2 techno/minimal/melodic sirven para expectativas de notas, no importar automáticamente .mid a STEPPA, ni usar archivos Maker como corpus. No reproducir canciones ajenas. 
+### Conectividad y exportación
+Manual declara MIDI notas/CC y transporte/clock; modo JAM condiciona partes y mapeos. Mapa USB JAM de diez canales documentado en guion STEPPA, cinco pares mix/drums/bass1/bass2/synth, no FX independiente acreditado ni descriptor capturado. Plugins DRUMS anuncian nueve salidas estéreo; no es UAC del equipo. STEMS WAV24bit 44100 estéreo según autor, exportador por re-render aislado de cada parte, FX/MIX, BASS separado si SPLIT. AUTO guarda código; JAM sobre SONG guardada no incluye toda la canción; render sobre base vacía según documentación. No sumar stems como verdad exacta, no quitar metadatos MIDI Maker, no ejecutar exportador ni host por bloqueos actuales. No confundir formatos. Conservar código, versión y referencia/hash solo de material propio permitido. 
+### Riesgos y cierre
+Autor reporta sobrecarga/ONE CORE en SYSTEM, posibles pérdidas al cambiar de firmware. Sin pruebas de recuperación, presets propios ni archivo JAM auténtico permitido. Reusar S04/S07/S09, no rehacer captura, decoder, corpus, fichas, ni reabrir reserva T06. PRACTICE pendiente maestro privado y QA de su propio responsable. F4.01 cubierto por referencias y delta; huecos del motor cerrado/validación quedan explícitos, no certificar expediente físico ni proyecto STEPPA terminado.
+## F4.02 — SLOOP (FWL-02), 2.8.5 beta
+### Fuentes fijadas
+[README](https://github.com/isod89/sloop-fm1/blob/main/README.md) b43504f4aade3b13b4c577fc2330fb357d79d4f0; [SLOOP.md](https://github.com/isod89/sloop-fm1/blob/main/SLOOP.md) cbb159364ad01d3fe9084ffc0f227a1af4f204c0; [GUIDE.md](https://github.com/isod89/sloop-fm1/blob/main/GUIDE.md) b8353578b2484864d485de13256fdc09582fe9eb (cabecera/convenciones); [BUILDING.md](https://github.com/isod89/sloop-fm1/blob/main/BUILDING.md) 3c3af5e6a8292f7dd05c1ee8d88994f24c6bef42; [EDITOR_PROTOCOL](https://github.com/isod89/sloop-fm1/blob/main/web/EDITOR_PROTOCOL.md) d4da9f2710ec3ad26520582867eef4ab75a2a434; [editor.c](https://github.com/isod89/sloop-fm1/blob/main/firmware/src/editor.c) 8c70a413ad93b51b7f4c60a0ca9067c694a4b7fe (inspección selectiva); [sampleio.py](https://github.com/isod89/sloop-fm1/blob/main/tools/sampleio.py) 29eb0b775ebca5f9309404e5b88b4abe6dc6acea. Blobs de texto, no binario. [BBL EDU](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/53f18dfaeda04b56f6f14c1fe5224006784142cb/fm1-practice/knowledge-base/reports/BBL-RESEARCH-PHASE-07-PEDAGOGY-AND-CLOSURE-2026-12-08.md), a957526dba691c2d48f858914973d7063dd79def, vídeo 15:05–20:00 versión desconocida; no repetir extracción ni copiar mapa antiguo.
+### Arquitectura y recursos
+Felucca derivado GPL3; DSP entero 44100, dos cores desde 2.7 según autor. Tres partes synth con ocho voces compartidas, batería 16 sonidos/seis voces; 12 motores, 153 presets, 37 kits, 32 presets usuario. 64 pasos por pista con longitud/división propia, ties/slide, nudge, fills, 24 locks por pista; reloj común declarado, no medida. Build usa toolchain JieLi pi32v2 y SDK AC79; genera app, loader y FWSC. No compilar ni instalar. 2.8.5 conoce chip UC25HQ80 además de Puya según autor; riesgo de revisiones anteriores, beta persiste. 
+| Motor | Uso musical propuesto |
+|---|---|
+| ANALOG | Bajo ACID 303, leads, pads |
+| DIGITAL | Keys, bajos FM, campanas |
+| PHASE | CZ bass/pluck |
+| FM6 | DX7, pianos eléctricos, pads |
+| TRIO | Stabs dub, acordes y strings |
+| VOICE | Formantes, coro y voz sintética |
+| LOFI | Chip/retro |
+| SAMPLE | Instrumentos y chops |
+| PHYS | Cuerdas, resonadores y percusión modelada |
+| WHEEL | Órgano |
+| GRAIN | Nubes y freeze |
+| NOISE | Texturas y FX |
+FM6 msfa/Dexed adaptado a enteros, seis operadores/32 algoritmos, macros ALG/FB/MLVL/MRAT/MEG/VMOD/DTUN/PTCH. ADSR común no gobierna envolvente FM6 según manual. Seis voces por pista FM6 documentadas, no sumar a las ocho compartidas sin medir. Proyecto conserva referencia PTCH, no parche completo; banco B1–B27 y backup asociado. No atribuir presets como reproducción de artistas.
+### Mapa contextual 2.8.5 y primeros pasos
+| Contexto/gesto | Función | Precaución |
+|---|---|---|
+| ALGORITHM giro normal | Pista 1–4 | con paso mantenido, selecciona parámetro lock |
+| PRESETS giro normal | Sonido/kit | paso mantenido, valor de lock |
+| SELECT giro HOME/capa | Tempo | en página navega; drums grid/kit |
+| SEQ corto / mantenido | Página / grid de pasos | tecla blanca paso; primeras cuatro negras página |
+| SEQ + paso mantenido + K2/K3/K4 | Nivel/velocidad, ratchet, nudge | tap paso activo lo elimina |
+| SEQ sin paso + K1/K2/K3/K4 | Sonido/nota, división, swing, longitud | no mezclar con edición de paso |
+| SEL mantenido | Raíz; K1 CHORD, K2 SCALE, K3 KEYS, K4 TRANSPOSE | SEL botón distinto SELECT |
+| FX mantenido | Efectos momentáneos, K1 FILT, K2 DUST, K3 DUCK, K4 track filter | teclas no graban notas |
+| GLO mantenido | Mute 1–4/solo 5–8, fill 9/10, K1–4 niveles | no grabar cambios sin evidencia |
+| EDIT + OCT−/OCT+ | Undo/redo un nivel | no recupera todos los locks/nudges |
+| REC corto | Arma/record/fin de free take según contexto | mantener REC borra pista |
+| SAVE capa | 1–4 reproducir, 5–8 guardar secciones | mutación; solo plan de copia/sim |
+HOME mantenido abre menú, HOME tap con capa la bloquea; guía indica 16 blancas F3..G5, panel de 4×4 tiles. No deducir todas las páginas desde vídeo. 
+Primeros pasos en mesa: cuadrícula 16, kick 1/5/9/13, snare 5/13, hats 3/7/11/15. En entorno autorizado y revisión fija, pista4, SEQ, K1 sonido, blancas pasos; PLAY. Pista1 bajo en PRESETS, seleccionar tempo y SCALE/CHORD OFF según contexto, grabar o escribir motivo; pista2 pad/7TH; pista3 lead. Rec libre define longitud/tempo desde primer ataque hasta REC, opción tempo fijo START note/count, QUANT off conserva microtiming; no asumir todos los estados. 
+### Ejercicios progresivos propuestos (no ejecutados)
+S1 techno 136: crear patrón 4 compases, 64 pasos 1/16, elegir 3 lanes, comparar paso con fill. S2 minimal 126: bajo y pluck con silencios, paso mantenido y ratchet; modificar un lock solo, evaluar retorno al valor base. S3 acid 142: ACID 303/legato, nota monofónica, slide nativo separado de SMF; medir pitch y transición. S4 melodic 124: Am–F–C–G y lead, verificar máximo de voces y duración, no equiparar modo CHORD a nota MIDI exacta. S5 tech house 128: comparar desplazamientos originales con nudge nativo; cuantización de nudge calculada abajo. S6 dub 120: DUB CHORD o pad polifónico, send delay/reverb y master DUCK; comprobar voicing y cola, distinguir efecto de datos MIDI. S7 directo: variante B, cadena AABB, mute/solo y fill, no borrar originales. S8 FM6/patch: comparar dos macros en copia, conservar banco y proyecto juntos. S9 samples: presupuesto, zonas y kit; reutilizar BBL guion04, sin escribir slots. S10 persistencia: guardar secciones y comprobar restauración solo en simulador autorizado. 
+### Efectos, samples y guardado
+27 punch-in FX, filtros master/track, DUST reduce rate/bits, DUCK kick, chorus/delay/reverb por send, TEXTURE bed sin pista; no medir DSP aquí. 4 slots ~7.38s mono22.05k ADPCM4, 16 zonas, máximo 81408 bytes datos; kit usa slot o USR3+4 (~15s), comparte memoria con instrumentos. sampleio.py confirma SIZE 0x14000, offset512, 16 zonas y RATE22050; reutilizar pruebas BBL, no ejecutar encoder otra vez. CHOP, recorte, asignación nota raíz; no perder WAV original, no enviar samples. 
+A–D son secciones de una canción, no cuatro canciones; cadena rápida hasta 8 y song hasta 16 bloques con duración, backup editor separado por canción. Autosave de trabajo detenido según manual, 2.5s inactividad y límite de frecuencia; no prometer atomicidad ante corte. Backup JSON incluye trabajo, secciones, banco FM6, muestras, 32 presets y settings. Restaurar sustituye datos; no ejecutar. Cambio de firmware no garantiza conservar proyectos de otro. Manual 2.8.5 beta reconoce chip nuevo; no recomendar flashing. 
+### Conectividad documentada
+USB MIDI device in/out, TRS IN, no BLE MIDI; el manual excluye teclado USB directo (ambos devices). MiniLab3 necesita host adecuado, no cable directo. Canales por defecto 1/2/3 synth, 10 drums; configurar CH1..4 únicos, OTHER SEL/OFF; clock USB/TRS o INT, IN=CLOCK, OUT=SEQ/KEYS; CC5 glide, 7 nivel,10 pan,71 reso según motor,72/73/75 env,74 filtro bipolar,91/93/94 sends,64 sustain y bend. MIDI LEARN hasta16, cambia asignaciones, no activarlo. USB audio salida del dispositivo hacia host master estéreo PCM16 44.1/48, no stems; puede incluir click/count-in. MASTER/FULL distingue nivel de grabación. Editor offline desktop, PWA Android según manual, no asumir iPad/WebMIDI o permiso. 
+Protocolo FL SysEx, header no comercial, datos 7bit, v14 signed, perfiles y límites por versión. Documento describe v9 FM6, editor.c comentario menciona v10 SYN kits y ED_PROTO en INFO; no fijar versión universal sin identificar dispositivo. STEP_GET describe hasta cuatro notas por step; GET y SET distintos y algunas órdenes mutan; no activar transporte ni QueryGate. Revisar parser por captura offline de versión concreta en futura adopción, no copiar protocolo a ANALIZER ahora.
+### Ensayo offline de representabilidad de los seis fixtures F2
+ZIP local existente /mnt/data/FM1-FIRMWARE-LAB-F2-patrones-MIDI.zip, 8814 B, SHA256 66fdb3ad50b052449ed72b15656dbeaaa94d9e48a6b91551b09d598efe0f1f2d, testzip sin errores. Se releyó manifest y hash de cada .mid, no regeneración. Modelo de mapeo: role0 drums T4, role1 bass T1, role2 harmony T2, role3 lead T3; canales MIDI cero-based 9/0/1/2. PPQ480, 1/16=120 ticks, cuatro barras=64 pasos. Para cada fixture: hash coincide, índices y finales dentro 7680, <=4 notas synth por step/track, nudge redondeado en [-32,31], pico simultáneo synth <=8 en eventos (off antes que on), canales corresponden. 36/36 PASS. 
+| Fixture | Notas | Pico synth (teórico) | Máx notas/step/track synth | Onsets offgrid | Nudge redondeado / error |
+|---|---:|---:|---:|---:|---|
+| minimal | 84 | 3 | 3 | 0 | 0 |
+| techno | 76 | 4 | 3 | 0 | 0 |
+| acid | 72 | 1 | 1 | 0 | 0 |
+| melodic | 100 | 4 | 3 | 0 | 0 |
+| tech_house | 88 | 4 | 3 | 4 (+8 ticks) | +4 unidades = 7.5 ticks, error 0.5 ticks |
+| dub | 92 | 5 | 4 | 0 | 0 |
+Método Python: sorted on/off por tick y delta, máximo acumulado de roles no cero; round(tick/120) y contador por role+step; residual tick-step*120; round(residual*64/120); error con Fraction. 512 notas originales, 6×6 checks. No se interpretó otra vez SMF ni ejecutó secuenciador; lectura de manifest y comparación de hashes. No medir duración exacta de notas, release/ratchets/voice stealing, curva velocity ni compatibilidad de GM drum notes (36/39/42: mapear kick/clap/hat por manual, no asumir coincidencia directa). Tech house: 0.5 tick a128 BPM ~0.49 ms de error ideal, no medida de jitter. Minimal no tiene desplazamientos de onset en fixture: prueba nativa de nudge separada; no decir que MIDI codifica p-lock, slide o efectos. No generar proyectos nativos, importar, transmitir o renderizar. 
+## Cierre parcial de F4
+F4.01 y F4.02 documentados, 2/10 expedientes; STEPPA por reutilización/delta, SLOOP por revisión de manual, fuentes seleccionadas y modelo offline. No auditoría exhaustiva de cada línea del motor, no binarios verificados, 0 pruebas físicas, 0 render de firmware en este acto. Contador 91 históricos FWL +36 nuevas comprobaciones de representabilidad =127 heterogéneas; no cobertura de producto. Siguiente JIANT FM y Melodee. CI de nuevo SHA pendiente; PR sigue borrador. No cambios de alcance operativo.
