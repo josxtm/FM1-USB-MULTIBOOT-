@@ -31,3 +31,7 @@ Pendiente general: auditar releases/APK, últimos workflows de producto y matriz
 [FM1 UNIVERSE — ARCHITECTURE & PROTOCOLS](FM1-UNIVERSE.md) · [Mapa maestro JSON](FM1-UNIVERSE.json). Es la referencia de relaciones y protocolos de todo el ecosistema. El inventario de descubrimiento no autoriza rutas operativas.
 
 Reconciliación 2026-12-07: se incorporan MUSIC ANALIZER, Agenda/Dashboard, AgendaPR y VisorPR al descubrimiento. LINK tiene revisión 13 documentada. No se actualizan estados operativos sin evidencias actuales; consultar fuentes propias. El snapshot previo conserva su fecha y criterios.
+
+## Reconciliación 2026-12-08
+
+FM1 UNIVERSE v1.1.0: 27 elementos, 44 relaciones, 18 entradas de descubrimiento; dos nuevas sin rama localizada, STEPPA transversal, BBL investigación pendiente de selección. [Alcance y evidencia](FM1-UNIVERSE-INTAKE.md). No se acredita ejecución, nueva integración ni cambio de permisos.
