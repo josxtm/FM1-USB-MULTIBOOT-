@@ -16,3 +16,13 @@ Investigación de Knowledge Radar, no nodo ni iniciativa de implementación apro
 
 ## Revisión y mantenimiento
 Los dos proyectos con rama no localizada se mantienen como descubrimiento pendiente, con branch y entry nulos hasta localizar un repositorio o artefacto autorizado. Este texto no sustituye sus fuentes privadas. El registro no añade agentes, horarios, rutas de órdenes, destinos técnicos ni permisos; conservar ramas y PR de STEPPA/BBL sin fusionar por esta reconciliación.
+
+## Reconciliación v1.2 — 2026-12-08
+
+- [CONNECTION LAB](docs/module-coordination/connection-lab.md) y [TD-3 PRACTICE](docs/module-coordination/td3-practice.md): fichas documentales de coordinación; sin rama de producto localizada. Corregir nombres de hilos de referencia: «FM1 CONNECTION LAB !!» y «TD-3 PRACTICE !!». No afirmar recuperación de HTML.
+- [YouTube FM1 Radar](docs/module-coordination/youtube-radar.md): especialización de Radar, no nuevo productor; PR #128 abierta y CI PASS en revisión consultada.
+- [STEPPA acta](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/5933e8ca8dcaf0af4715b72295fb26fedb0fdb43/fm1-practice/knowledge-base/reports/STEPPA-S01-S04-CONTROL.md): S00–S03 aceptadas documental/software por su centro; S07 autorizada por su acta, S04-R1 pendiente. PR #142 abierta; Knowledge Synchronizer FAIL. No aceptar fases ni ejecutar tareas desde este mapa.
+- [BBL cierre fase 7](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/bf6477d6107f3d9f425fb6db2b6572092f10d67e/fm1-practice/knowledge-base/reports/BBL-RESEARCH-PHASE-07-PEDAGOGY-AND-CLOSURE-2026-12-08.md): 24/24 investigadas documentalmente, 241 comprobaciones heterogéneas reportadas, 0/24 validaciones físicas propias; PR #148 abierta, Knowledge Synchronizer FAIL. Selección de funciones pendiente.
+- AgendaPR PR #163: CI shell PASS en consulta, no firma, instalación ni Site desplegado acreditados.
+
+Las fichas nuevas sirven como puntos de consulta del propietario y agentes. No hay nueva orden, autorización de integración física ni ampliación de registros técnicos.
