@@ -1,4 +1,4 @@
-# FM1 — Directiva transversal de almacén central privado v1.3
+# FM1 — Directiva transversal de almacén central privado v1.4
 
 Aprobación del propietario: 2026-12-08. Aplicable a todo productor de entregables FM1, en sus ejecuciones autorizadas. No es un nodo, canal de órdenes, permiso nuevo ni almacenamiento público.
 
@@ -51,6 +51,17 @@ Aprobado por el propietario el 08/12/2026. La finalidad del respaldo es disponib
 - Organizar cada entregable independiente por módulo, sin ZIP global. Mantener un índice JSON privado versionado de réplicas efectivas y verificar su lectura. No publicar rutas, referencias privadas ni inventarios aquí. No contabilizar un histórico no requerido como incidencia o criterio de cierre. No pedir resubidas masivas.
 - La recuperación se prueba durante la actividad habitual autorizada. Escalar solo bloqueos de archivos necesarios tras consultar las vías autorizadas; no activar pausados ni forzar pruebas artificiales. Mantener diferenciadas la existencia, la integridad de la réplica y la descarga de bytes verificada por consumidor. La implantación operativa no equivale a certificación universal de acceso.
 - Los permisos y las pruebas de colaboradores externos quedan pendientes hasta autorización expresa del propietario y comprobación real por entorno. Se conservan las exclusiones de materiales restringidos, las funciones de CHOA/CHOCOR y la cadencia y pausas existentes.
+
+## Puerta de cierre obligatoria con doble respaldo (v1.4)
+
+Orden del propietario del 08/12/2026, aplicable desde esa fecha a todos los hilos, agentes y módulos productores FM1, presentes y futuros. Esta sección prevalece sobre cualquier criterio anterior incompatible, sin ampliar permisos ni levantar restricciones de privacidad.
+
+- Alcance: todo archivo nuevo generado como entregable o versión persistente (ZIP, HTML, APK, PDF, informes, código fuente, datos, documentación y demás formatos). Los temporales internos de compilación o ejecución no son entregables. No obliga a duplicar históricos innecesarios.
+- Antes de validar la acción generadora o declarar cerrada la entrega, el productor guarda la copia exacta tanto en el almacén central privado como en Dropbox, en sus rutas autorizadas por módulo. No diferir la primera copia a la conciliación periódica. Usar ambos destinos si son accesibles y autorizados; no exigir intervención del propietario si existe una alternativa autorizada.
+- Verificar por destino existencia posterior, nombre/version y tamaño, y SHA-256 cuando se disponga de los bytes recuperados. Registrar fecha UTC, módulo, revisión, tamaño, SHA-256 del original cuando disponible, referencias privadas, estado individual de cada destino y evidencia real. Mantener el índice maestro privado y el índice de réplicas mediante los procedimientos existentes. No confundir hash del original con hash verificado de la copia.
+- Dos copias verificadas: VALIDATED_DUAL. Una copia verificada y el otro destino inaccesible, bloqueado o no autorizado: VALIDATED_SINGLE, con motivo y segunda copia PENDING_REPLICA cuando proceda. Ninguna copia verificada: NOT_VALIDATED; no cerrar la entrega. Una segunda copia accesible pero aún no realizada no satisface la regla de doble respaldo. La validación de almacenamiento no sustituye pruebas funcionales ni aprobación del producto.
+- Los bloqueos de la segunda copia se registran para conciliación por el mecanismo central existente en su siguiente ejecución autorizada, sin crear automatizaciones. Si el material no puede replicarse por privacidad, respetar la restricción y utilizar únicamente el destino permitido. Nunca publicar originales privados en GitHub como sustitución.
+- En el informe de cada entrega mostrar ambos estados y el resultado de la puerta de cierre. CHOA comprueba evidencias, CHOCOR coordina bloqueos; Agenda refleja únicamente hechos verificados. Los nodos deben consultar esta directiva vigente en su siguiente ejecución autorizada. No simular acuses ni reactivar nodos.
 
 ## Privacidad
 GitHub solo conserva esta regla y evidencia sanitizada autorizada. No publicar archivos maestros, contenidos, nombres sensibles, enlaces privados ni identificadores. No cambia la arquitectura, los permisos, la autoridad de AUTO-RESOLVED ni el contrato de conocimiento.
