@@ -1,0 +1,72 @@
+name: STEPPA S03 R1 isolated endurance
+on:
+  push:
+    branches: [test/steppa-s03-r1-endurance]
+permissions:
+  contents: read
+jobs:
+  thirty-minute-rx-only:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 0232db4098bcd7cc237010a33b5899dd8ca1c3d2
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: android-actions/setup-android@v3
+      - name: Run existing thirtyMinuteWallClockRx only
+        working-directory: fm1-screen
+        env:
+          FM1_S03_WALL_CLOCK: '1'
+        run: |
+          set -euo pipefail
+          mkdir -p ../s03-r1-evidence
+          log=../s03-r1-evidence/wall.log
+          (
+            echo "SOURCE $(git rev-parse HEAD)"
+            sha256sum core/src/main/kotlin/com/josxtm/fm1screen/transport/MirrorSession.kt core/src/test/kotlin/com/josxtm/fm1screen/SteppaS03Test.kt core/src/test/resources/steppa-s02-rx-vectors.json
+            java -version
+            echo "BEGIN_UTC $(date -u +%FT%TZ)"
+            set +e
+            bash ./gradlew --no-daemon :core:test --tests 'com.josxtm.fm1screen.SteppaS03Test.thirtyMinuteWallClockRx'
+            rc=$?
+            echo "EXIT $rc"
+            echo "END_UTC $(date -u +%FT%TZ)"
+            exit "$rc"
+          ) 2>&1 | tee "$log"
+      - name: Preserve and validate exact test report
+        if: always()
+        working-directory: fm1-screen
+        run: |
+          set -euo pipefail
+          mkdir -p ../s03-r1-evidence
+          xml=core/build/test-results/test/TEST-com.josxtm.fm1screen.SteppaS03Test.xml
+          cp "$xml" ../s03-r1-evidence/
+          python3 - "$xml" <<'PY' | tee ../s03-r1-evidence/metrics.txt
+          import re, sys, xml.etree.ElementTree as ET
+          r=ET.parse(sys.argv[1]).getroot()
+          assert [r.get(k) for k in ('tests','failures','errors','skipped')] == ['1','0','0','0'], r.attrib
+          assert [e.get('name') for e in r.findall('testcase')] == ['thirtyMinuteWallClockRx']
+          out=r.findtext('system-out') or ''
+          print(out, end='')
+          assert 'S03 RUN_START wall=true ticks=90000' in out
+          line,=re.findall(r'^S03 PASS (.+)$',out,re.M)
+          m=dict(s.split('=') for s in line.split())
+          assert int(m['elapsedMs']) >= 1800000
+          expected=dict(ticks='90000',losses='30',reconnects='14',rgbChecks='90',txAttempts='0',txBytes='0',rgb565leSha256='a14c495a2793a1c04648df704dc99f3b456fe94325dfb67db52f7981f60c6ee8')
+          assert all(m.get(k)==v for k,v in expected.items()), m
+          assert re.findall(r'^EXIT (\d+)$',open('../s03-r1-evidence/wall.log').read(),re.M)==['0']
+          print('VERIFIED tests=1 failures=0 skipped=0 exit=0')
+          PY
+          (cd ../s03-r1-evidence && sha256sum wall.log metrics.txt TEST-*.xml | tee SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: STEPPA-S03-JOS-DOT-R1
+          path: s03-r1-evidence/
+          if-no-files-found: error
+          retention-days: 30
