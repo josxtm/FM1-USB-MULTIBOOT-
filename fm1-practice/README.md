@@ -57,3 +57,7 @@ Radar descubre fuentes, Knowledge contrasta y clasifica, PRACTICE transforma evi
 No subir ZIP maestro ni recursos de terceros sin licencia, no generar APK sin autorización literal GENERAAPK, no modificar firmware, bootloader ni otros productos. No fusionar a main por conveniencia.
 
 [Instantánea auditada](https://github.com/josxtm/FM1-USB-MULTIBOOT-/commit/3740c9b86ffd1795bd4677e422f336dd504c94e9) · [Historial previo del README](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/3740c9b86ffd1795bd4677e422f336dd504c94e9/fm1-practice/README.md).
+
+## Arquitectura común FM1 UNIVERSE
+
+Consultar [mapa maestro](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/FM1-UNIVERSE.json) y [documentación](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/FM1-UNIVERSE.md) de `main` integrado antes de trabajar o representar relaciones. Fijar SHA, preservar IDs y etiquetar como obsoleta cualquier copia que no pueda actualizarse. No sustituir contratos técnicos, permisos, estados, telemetría ni aristas operativas de AUTO-RESOLVED. No reactivar módulos ni ampliar alcance por esta referencia.
