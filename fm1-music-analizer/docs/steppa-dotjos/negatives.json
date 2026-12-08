@@ -1,0 +1,99 @@
+{
+  "attested_drift_between_runs": {
+    "admission": "ready",
+    "attested_latency_frames": [
+      -48,
+      112
+    ],
+    "attested_pdc_frames": [
+      0,
+      0
+    ],
+    "measured_sync_frames": [
+      [
+        32,
+        32
+      ],
+      [
+        32,
+        32
+      ]
+    ],
+    "pcm_match": true,
+    "reasons": []
+  },
+  "empty_pitch_predictions": [
+    {
+      "coverage": "exhaustive",
+      "fn": 3,
+      "fp": 0,
+      "recall": 0.0,
+      "tp": 0,
+      "view": "attack"
+    },
+    {
+      "coverage": "exhaustive",
+      "fn": 3,
+      "fp": 0,
+      "recall": 0.0,
+      "tp": 0,
+      "view": "attack20"
+    },
+    {
+      "coverage": "none",
+      "fn": null,
+      "fp": null,
+      "recall": null,
+      "tp": null,
+      "view": "complete"
+    }
+  ],
+  "kind": "synthetic software repro only",
+  "pdc_changes_between_runs": {
+    "admission": "ready",
+    "attested_latency_frames": [
+      32,
+      32
+    ],
+    "attested_pdc_frames": [
+      0,
+      1024
+    ],
+    "measured_sync_frames": [
+      [
+        32,
+        32
+      ],
+      [
+        32,
+        32
+      ]
+    ],
+    "pcm_match": true,
+    "reasons": []
+  },
+  "sample_rate_hz": 44100,
+  "stable_control": {
+    "admission": "ready",
+    "attested_latency_frames": [
+      32,
+      32
+    ],
+    "attested_pdc_frames": [
+      0,
+      0
+    ],
+    "measured_sync_frames": [
+      [
+        32,
+        32
+      ],
+      [
+        32,
+        32
+      ]
+    ],
+    "pcm_match": true,
+    "reasons": []
+  }
+}
