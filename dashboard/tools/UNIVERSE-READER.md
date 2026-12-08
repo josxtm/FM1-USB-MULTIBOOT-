@@ -20,3 +20,7 @@ El lector verifica el blob Git de la respuesta, esquema, IDs, padres, extremos, 
 
 ## Evidencia
 Node v22.16.0, comando `node --test dashboard/tools/universe-reader.test.mjs`: 19 pruebas locales PASS, 0 fallos/omitidas; HTTP simulado, SHA real, cache, actualización atómica, timeout, 429, concurrencia, validaciones y negativos de autoridad. Fuente blob 2f660f6e2d3205872eedfea57f4e8b96939ea83e; pruebas blob 36b2b0716d46a6fa2c6a43ec9323e33f83d21013. Prueba real de red desde Site/WebView, adaptación del renderer y APK: NO EJECUTADO. El componente no se ha cargado en los visores privados.
+
+## Evidencia posterior — 2026-12-08
+
+La sección de integración y el último párrafo anteriores conservan el estado original del componente #162. Posteriormente se recuperaron los ZIP maestros autorizados, se insertó el lector en el renderer original y se ensayaron los candidatos privados. Últimos candidatos Agenda v26 y AgendaPR 0.1.4: Node --check PASS, Chromium headless con proyección del grafo v1.2 (28/47, no bytes exactos del blob), histórico 15 y recuperación a 28, 18/18 pruebas dirigidas de horarios/acuses por visor, 0 errores JS en ensayo final. El código de producto privado no se publica. Candidato Android #176 acepta el ZIP exacto por SHA. Aún no se acredita conexión GitHub desde Site/WebView, despliegue, firma ni prueba física. [Snapshot #174](https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/174): 24 h de vigencia máxima; fallos/expiración muestran datos históricos o no confirmados, no extrapolar próximas horas ni inferir ejecución de acuses.
