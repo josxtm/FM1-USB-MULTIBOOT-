@@ -52,3 +52,7 @@ Los valores anteriores proceden del log del CI validado, no del ZIP. Usa `--firs
 
 ## Cambio de destino de Feedback
 La activación privada descrita en documentación previa queda sustituida por el canal público de Issues. Ver `docs/PUBLIC-FEEDBACK-CHANNEL.md`. La APK existente aún no incorpora este cambio.
+
+## Arquitectura común FM1 UNIVERSE
+
+Consultar [mapa maestro](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/FM1-UNIVERSE.json) y [documentación](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/FM1-UNIVERSE.md) de `main` integrado antes de trabajar o representar relaciones. Fijar SHA, preservar IDs y etiquetar como obsoleta cualquier copia que no pueda actualizarse. No sustituir contratos técnicos, permisos, estados, telemetría ni aristas operativas de AUTO-RESOLVED. No reactivar módulos ni ampliar alcance por esta referencia.
