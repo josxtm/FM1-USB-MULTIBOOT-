@@ -182,11 +182,11 @@
       "branch": null,
       "entry": null,
       "status": "research_unverified",
-      "scope": "Simulación visual de montajes MIDI/audio/USB y conexiones para directo o grabación; desarrollo no localizado.",
+      "scope": "Simulación visual de montajes MIDI/audio/USB; entregables privados localizados, lectura binaria independiente y validación física pendientes.",
       "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/docs/module-coordination/connection-lab.md",
       "physical_validation": "not_audited",
       "coordination_doc": "docs/module-coordination/connection-lab.md",
-      "coordination_status": "documented_product_source_unlocated"
+      "coordination_status": "documented_product_artifact_located_binary_readback_pending"
     },
     {
       "id": "td3-practice",
@@ -264,7 +264,7 @@
     "zero-w-android"
   ],
   "universe": {
-    "revision": "1.3.0",
+    "revision": "1.4.0",
     "path": "FM1-UNIVERSE.json",
     "guide": "FM1-UNIVERSE.md",
     "scope": "Mapa descriptivo; rutas operativas y estados se verifican en fuentes propias."
