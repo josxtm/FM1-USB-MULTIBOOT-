@@ -1,0 +1,8 @@
+JUnit version 4.13.2
+..............................................S03 RUN_START wall=false ticks=90000
+S03 PASS elapsedMs=281 ticks=90000 losses=30 reconnects=14 rgbChecks=90 peakBytes=19 peakChunks=3 dxMs=0 txAttempts=0 txBytes=0 rgb565leSha256=a14c495a2793a1c04648df704dc99f3b456fe94325dfb67db52f7981f60c6ee8
+...
+Time: 0.62
+
+OK (49 tests)
+

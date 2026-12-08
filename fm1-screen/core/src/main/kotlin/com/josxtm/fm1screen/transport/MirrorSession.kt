@@ -56,6 +56,8 @@ data class MirrorStats(
     val sessionMillis: Long? = null,
     val sinceRenewalMs: Long? = null,
     val manualResync: Long = 0,
+    /** Whether the displayed image may include pixels from before a known interruption. */
+    val retainedImageMayBeStale: Boolean = false,
 )
 
 interface MirrorListener {
@@ -133,6 +135,7 @@ class MirrorSession(
     private var firstPatchNanos = 0L
     private var firstAppliedNanos = 0L
     private var frameSynced = false
+    private var coverageInterrupted = false
     private var patches = 0
     private var completed = 0
     private var published = 0
@@ -219,9 +222,11 @@ class MirrorSession(
         lostBytes += bytes
         framer.reset()
         expected = -1
+        invalidateCoverage()
         refresh = true
         loseLiveness("Se perdieron fragmentos en la entrada MIDI")
-        observer.midiLog(MidiCategory.ERROR, "RX saturado · $bytes B descartados · resincronización solicitada")
+        observer.midiLog(MidiCategory.ERROR, "RX saturado · $bytes B descartados · cobertura invalidada")
+        publishStats()
     }
 
     @JvmOverloads
@@ -351,6 +356,7 @@ class MirrorSession(
         lastProbed = null
         expected = -1
         framebuffer.reset()
+        coverageInterrupted = false
         framer.reset()
         dirtySince = -1L
         frameSynced = false
@@ -415,8 +421,10 @@ class MirrorSession(
         if (event == MirrorEvent.Invalid) {
             invalid++
             if (protocol == wire) {
+                invalidateCoverage()
                 refresh = true
                 awaitingRepair = true
+                publishStats()
             }
             sample(MidiCategory.ERROR) { "RX ${protocol.title} · trama inválida · ${bytes.hex(24)}" }
             return
@@ -432,7 +440,12 @@ class MirrorSession(
         }
         if (wire == null && (event is MirrorEvent.Panel || event == MirrorEvent.PanelIgnored || event == MirrorEvent.Sync)) return
         if (event is MirrorEvent.Hello && !event.enabled) {
-            if (wire == protocol && waiting) loseLiveness("El firmware confirmó que el espejo se detuvo")
+            if (wire == protocol) {
+                expected = -1
+                invalidateCoverage()
+                if (waiting) loseLiveness("El firmware confirmó que el espejo se detuvo")
+                publishStats()
+            }
             return
         }
         if (event is MirrorEvent.Hello) {
@@ -461,6 +474,7 @@ class MirrorSession(
                 }
             }
             is MirrorEvent.Pixels -> {
+                var discontinuity = false
                 event.sequence?.let {
                     if (expected >= 0 && it == ((expected - 1) and 255)) {
                         duplicates++
@@ -468,6 +482,8 @@ class MirrorSession(
                     }
                     if (expected >= 0 && it != expected) {
                         gaps += (it - expected) and 255
+                        invalidateCoverage()
+                        discontinuity = true
                         refresh = true
                         awaitingRepair = true
                     }
@@ -491,11 +507,13 @@ class MirrorSession(
                 blocks++
                 if (!wasFull && framebuffer.covered == SIDE * SIDE) {
                     if (protocol != Wire.BIG2) completeFrames++
+                    coverageInterrupted = false
                     repairs = 0
                     exhausted = false
                     awaitingRepair = false
                     waitingForFull = false
-                }
+                    publishStats()
+                } else if (discontinuity) publishStats()
             }
             is MirrorEvent.Panel -> if (version >= 2) observer.panel(event.state)
             MirrorEvent.Sync -> {
@@ -517,6 +535,14 @@ class MirrorSession(
             awaitingRepair = false
         }
         lastMessage = now
+    }
+
+    private fun invalidateCoverage() {
+        // A refresh/loss starts a new coverage interval, not a new physical session.
+        // Leave the presentation buffer and pending dirty regions intact.
+        coverageInterrupted = coverageInterrupted || lastPixels >= 0
+        framebuffer.forgetCoverage()
+        frameSynced = false
     }
 
     private fun loseLiveness(reason: String) {
@@ -640,7 +666,10 @@ class MirrorSession(
         val livenessExpected = heartbeat || identity.atlatl && wire == Wire.BIG1 || wire == Wire.BIG2 || wire == Wire.BASE
         val silent = livenessExpected && lastMessage >= 0 && now - lastMessage >= 4600
         val incomplete = framebuffer.covered < SIDE * SIDE && now - lastPixels >= 3500
-        if (silent) loseLiveness("Sin respuestas de sesión tras las renovaciones MIDI")
+        if (silent) {
+            if (!awaitingRepair) invalidateCoverage()
+            loseLiveness("Sin respuestas de sesión tras las renovaciones MIDI")
+        }
         val repair = fullSent && (refresh || silent || incomplete) && now >= nextFull
         if (repair && repairs >= 3 && (silent || lastMessage < 0)) {
             exhausted = true
@@ -665,7 +694,7 @@ class MirrorSession(
                 fullSent = true
                 refresh = false
                 waitingForFull = true
-                framebuffer.forgetCoverage()
+                invalidateCoverage()
             }
         }
     }
@@ -690,6 +719,7 @@ class MirrorSession(
             blocks, completeFrames, retries, lostBytes,
             clockCount, identity, sound, watchStarted?.let { now - it },
             lastHello.takeIf { watchStarted?.let { started -> it >= started } == true }?.let { now - it }, manualResync,
+            retainedImageMayBeStale = coverageInterrupted,
         ))
     }
 
