@@ -199,6 +199,16 @@
       "physical_validation": "not_audited",
       "coordination_doc": "docs/module-coordination/td3-practice.md",
       "coordination_status": "documented_product_source_unlocated"
+    },
+    {
+      "id": "music-theory",
+      "name": "FM1 MUSIC THEORY !!",
+      "branch": "docs/fm1-practice",
+      "entry": "fm1-practice/knowledge-base/music-theory-core/README.md",
+      "status": "source_verified",
+      "scope": "Teoría musical offline; catálogo y motor compartido versionado, integraciones de producto pendientes.",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/docs/fm1-practice/fm1-practice/knowledge-base/music-theory-core/README.md",
+      "physical_validation": "not_audited"
     }
   ],
   "observed_branches": [
@@ -254,7 +264,7 @@
     "zero-w-android"
   ],
   "universe": {
-    "revision": "1.2.0",
+    "revision": "1.3.0",
     "path": "FM1-UNIVERSE.json",
     "guide": "FM1-UNIVERSE.md",
     "scope": "Mapa descriptivo; rutas operativas y estados se verifican en fuentes propias."

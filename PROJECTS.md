@@ -24,6 +24,7 @@ Fuente estructurada: [PROJECTS.json](PROJECTS.json). Cada fila representa un pro
 
 | FM1 CONNECTION LAB | [Alcance pendiente](FM1-UNIVERSE-INTAKE.md) | `research_unverified` | Simulación de montaje; rama y entregable no localizados. |
 | TD-3 PRACTICE !!! | [Alcance pendiente](FM1-UNIVERSE-INTAKE.md) | `research_unverified` | Guía HTML independiente; rama y entregable no localizados. |
+| FM1 MUSIC THEORY !! | [docs/fm1-practice](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/docs/fm1-practice/fm1-practice/knowledge-base/music-theory-core/README.md) | `source_verified` | Teoría musical offline; catálogo y motor compartido versionado, integraciones de producto pendientes. |
 
 ## Ramas observadas durante el inventario
 
