@@ -4,10 +4,10 @@
   "project": "MWAVE-FM1",
   "module": "firmware.tutorials",
   "status": "in_progress",
-  "stage": "Catálogo 08/12 y segundo lote integrados",
-  "updated_at": "2026-12-08T08:34:48.148Z",
-  "last_order_summary": "Cerrar #150, auditar matriz y publicar tres tutoriales adicionales por #168.",
-  "summary": "Catálogo actualizado a 590 filas y PR #168 fusionada con CI verde. Matriz v0.7.0 de la prueba de fusión: 64 tutoriales nominales, 13 referencias y 513 pendientes. Tres fichas musicales adicionales integradas.",
+  "stage": "Tercer lote integrado y auditoría posterior verificada",
+  "updated_at": "2026-12-08T08:42:37.971Z",
+  "last_order_summary": "Cerrar CI posterior #168; auditar matriz y publicar Demake, Penumbra y OFFWORLD mediante #169.",
+  "summary": "PR #169 fusionada con CI verde antes y después; lote releído e índice definitivo auditado. Matriz nominal 590 filas: 67 tutoriales, 13 referencias y 510 pendientes. Tres fichas musicales adicionales.",
   "evidence": [
     "PR #150: ff66718b8e3b02acda880ca2caae59f3a0c4bca5",
     "PR #167: CI 48019628031, artefacto 16149094169",
@@ -16,14 +16,19 @@
     "PR #150 merge ff66718b8e3b02acda880ca2caae59f3a0c4bca5; catálogo 08/12 blob c2e9d560e215267067b092219196c827c36ad06a; 422 Hub y 168 externas.",
     "PR #168 merge c270fbc5bfc3b6217d2c881047b9e44d2badcb87; blob 65d7b1000b7ade07ad13791bcb87007501ba2e8c releído; CI 48020717413 y 48020717579 success.",
     "Artefacto 16149102677 CRC y SHA-256 verificados; auditoría de fusión de prueba a8f01710ff8b66423c4d37e2539f954e26de64f0; 19 lotes, 74 tutoriales PRACTICE, 51 fichas, 66 conflictos y 0 errores.",
-    "AUTO-RESOLVED: cuatro órdenes propias closed; entrega SQ-80 observada única dirigida a practice; sin nueva recepción ni efecto."
+    "AUTO-RESOLVED: cuatro órdenes propias closed; entrega SQ-80 observada única dirigida a practice; sin nueva recepción ni efecto.",
+    "Run integrado #168 48020810982 success, ZIP 16150520105 CRC y SHA-256 verificados.",
+    "PR #169 merge d7f6118bf31dc16ad6591701bf33a51c17acc2d5; blob 7a8d9a6ccdb6a327078d19c828f27aadd86c491e releído. CI 48021844172 y 48021844177 success.",
+    "Run integrado #169 48021958137 success; ZIP 16149961827 SHA-256 f06d3747b4e38bdad6067bd4b0bdc7820f0fd8afdb0c8758e42d2c2448a1fcea CRC correcto; 20 lotes, 77 tutoriales PRACTICE, 54 fichas, 66 conflictos y 0 errores.",
+    "AUTO-RESOLVED: cuatro órdenes propias closed; sin delivery propia. SQ-80 sigue único, entrega a practice; no se repite efecto ni acuse."
   ],
   "blockers": [
-    "Matriz nominal no certifica identidad, cobertura exhaustiva ni enriquecimiento musical global.",
-    "66 conflictos documentales; CHOA REVIEW_REQUIRED, 0 errores en artefacto 16149102677.",
-    "Checkpoint de descubrimiento no recuperado; PR #148 continúa borrador."
+    "66 conflictos: 58 original/seed y 8 original/research; requieren revisión CHOA, no eliminación automática.",
+    "PR #148 en borrador, sin revisiones registradas y con prohibición de fusión automática.",
+    "Checkpoint no incluido en artefactos Knowledge consultados; script localizado, búsqueda de PR/commits no devolvió resultados.",
+    "Cobertura exhaustiva por identidad y enriquecimiento musical global no medidos."
   ],
-  "next_step": "Recuperar artefacto posterior al merge #168; siguiente lote Demake, Penumbra, OFFWORLD; revisar identidad y versiones antes de publicar.",
+  "next_step": "Revisar ocho discrepancias original/research con CHOA y siguiente lote Chipbox, ECHOFIELD, Golana; recuperar checkpoint sin repetir rastreo.",
   "links": [
     {
       "label": "PR #150",
@@ -44,13 +49,25 @@
     {
       "label": "Knowledge v2.1.216-r1",
       "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/48020717413/artifacts/16149102677"
+    },
+    {
+      "label": "Lote #169",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/169"
+    },
+    {
+      "label": "CI integrado #169",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/48021958137"
+    },
+    {
+      "label": "Knowledge v2.1.219-r1",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/48021958137/artifacts/16149961827"
     }
   ],
   "progress": {
     "overall_percent": null,
     "quality": "unknown",
     "as_of": null,
-    "basis": "Matriz v0.7.0 08/12/2026, 590 filas, cruce nominal. No equivale a revisión exhaustiva ni clasificación musical validada.",
+    "basis": "Matriz v0.7.0 de 08/12/2026, artefacto integrado 16149961827. Cruce nominal no equivale a cobertura exhaustiva ni a enriquecimiento musical validado.",
     "phases": [
       {
         "id": "discovery",
@@ -58,7 +75,7 @@
         "status": "unknown",
         "percent": null,
         "evidence": [
-          "590 filas en instantánea (422 Hub, 168 externas)."
+          "590 filas en instantánea; 510 pendientes."
         ]
       },
       {
@@ -67,7 +84,7 @@
         "status": "unknown",
         "percent": null,
         "evidence": [
-          "64 tutoriales nominales, 13 referencias, 513 pendientes; 10 tutoriales y 6 referencias fuera del catálogo."
+          "67 tutoriales nominales y 13 referencias dentro; 10 tutoriales y 6 referencias fuera. 77 tutoriales PRACTICE en índice."
         ]
       },
       {
@@ -76,7 +93,7 @@
         "status": "unknown",
         "percent": null,
         "evidence": [
-          "Tres fichas adicionales integradas #168; 51 fichas de catálogo en índice PRACTICE, no todas enriquecidas."
+          "54 fichas de catálogo en índice; tres nuevas fichas musicales por #169; no todas enriquecidas."
         ]
       }
     ]
