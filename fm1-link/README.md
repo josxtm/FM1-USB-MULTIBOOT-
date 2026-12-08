@@ -349,3 +349,7 @@ Monitor > Descargar diagnóstico R22 (JSON) exporta una instantánea del último
 Para el banco R22: anotar por separado SHA de imagen, versiones de firmware, modelo, alimentación y topología, sin claves; descargar evidencia antes del Start, durante carga a 125 y 240 BPM, después de Stop y tras cada recuperación USB. Conservar instantáneas junto a tiempos de prueba, conteo independiente de pulsos en destino y resultados PASS/FAIL/SKIPPED. El export no es un registrador de 8 h ni prueba automatizada de aprobación. Prueba Chromium móvil ampliada para descargar JSON, verificar campos y ausencia de token, y deshabilitar tras desconexión; CI pendiente de consulta.
 
 La imagen R21.1 (CI #189, commit 2fb8715139a2371c211075e70c497e99dc6de21d) tenía los cinco trabajos software SUCCESS y construcción ARM en curso al consultar. No incluye este export posterior. No se solicita otra construcción hasta confirmar R21.1 y prueba de export. Sin hardware físico no se cierran los objetivos R22.
+
+## Arquitectura común FM1 UNIVERSE
+
+Consultar [mapa maestro](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/FM1-UNIVERSE.json) y [documentación](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/FM1-UNIVERSE.md) de `main` integrado antes de trabajar o representar relaciones. Fijar SHA, preservar IDs y etiquetar como obsoleta cualquier copia que no pueda actualizarse. No sustituir contratos técnicos, permisos, estados, telemetría ni aristas operativas de AUTO-RESOLVED. No reactivar módulos ni ampliar alcance por esta referencia.
