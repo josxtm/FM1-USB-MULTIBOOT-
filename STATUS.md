@@ -39,3 +39,7 @@ FM1 UNIVERSE v1.1.0: 27 elementos, 44 relaciones, 18 entradas de descubrimiento;
 ## Reconciliación vigente FM1 UNIVERSE v1.2 — 2026-12-08
 
 28 elementos, 47 relaciones, 18 proyectos, ocho protocolos; PR #164 y #165 integradas. [Registro de alcance y seguimiento](FM1-UNIVERSE-INTAKE.md) actualiza el diagnóstico temporal de CI, sin alterar mapa ni autoridades. AT23 reparado (#171); STEPPA y BBL CI PASS en heads consultados; AgendaPR 0.1.3 compilada e integrada, candidatos privados compatibles con la proyección v1.2 en prueba simulada. SCREEN CI nuevo en curso. Firma/instalación, despliegue del Site y recuperación de fuentes privadas de los nuevos productos siguen como puertas distintas.
+
+## Acta de certificación — 2026-12-08
+
+[FM1 UNIVERSE — CERTIFICACIÓN DE INTEGRACIÓN v1.0](FM1-UNIVERSE-CERTIFICATION.md). Núcleo documental y coordinación PASS; 15/15 referencias aplicables, 31/31 fuentes únicas y ocho protocolos; rutas históricas intactas. SCREEN #154 y AgendaPR 0.1.4 #176 CI PASS e integradas; snapshot de horarios #174 y guías Dashboard #177 integrados. Candidatos privados Agenda v26 / AgendaPR 0.1.4 superan 36/36 comprobaciones dirigidas más regresión 28/47 con red/almacenamiento simulados. Aceptación integral de despliegue condicionada a firma, Site, red/prueba física y recuperación de dos fuentes. No cambia la arquitectura v1.2, programación, permisos ni destinos.
