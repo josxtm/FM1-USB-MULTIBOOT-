@@ -86,12 +86,58 @@ while True:
     page += 1
 missing = sorted({p['branch'] for p in projects if p['branch']} - branches)
 report = {'repository': repo, 'branch_count': len(branches), 'branches': sorted(branches), 'new_since_review': sorted(branches-known), 'removed_since_review': sorted(known-branches), 'missing_project_branches': missing, 'research_without_branch': [p['id'] for p in projects if not p['branch']]}
+
+# Check live local documentation pointers, not renderer behavior or permissions.
+# Research without a located branch and the explicit Manager exception are not failures.
+from urllib.parse import quote, urlencode
+from urllib.error import HTTPError, URLError
+consumer_refs = {}
+skipped_consumers = {}
+cache = {}
+for project in projects:
+    pid = project['id']
+    if pid == 'manager':
+        skipped_consumers[pid] = 'excluded_by_owner'
+        continue
+    if not project['branch']:
+        skipped_consumers[pid] = 'research_without_branch'
+        continue
+    if pid in {'wifi', 'cho', 'knowledge', 'knowledge-radar', 'emulator-qa'}:
+        ref, path = 'docs/fm1-practice', 'fm1-practice/knowledge-base/AGENTS.md'
+    else:
+        ref, path = project['branch'], project['entry']
+    key = (ref, path)
+    if key not in cache:
+        locator = f'https://api.github.com/repos/{repo}/contents/{quote(path, safe="/")}?' + urlencode({'ref': ref})
+        try:
+            with urlopen(Request(locator, headers=headers), timeout=15) as response:
+                item = json.load(response)
+            content = base64.b64decode(item['content']).decode('utf-8')
+            pointer = f'https://github.com/{repo}/blob/main/FM1-UNIVERSE.json'
+            cache[key] = {'status': 'reference_present' if pointer in content else 'reference_missing',
+                          'ref': ref, 'path': path, 'blob_sha': item['sha']}
+        except (HTTPError, URLError, TimeoutError, ValueError, KeyError) as exc:
+            cache[key] = {'status': 'unavailable', 'ref': ref, 'path': path,
+                          'reason': str(exc)}
+    consumer_refs[pid] = cache[key]
+# A present documentation link is not evidence that a running agent or private app uses it.
+report['consumer_documentation'] = consumer_refs
+report['consumer_excluded_or_unlocated'] = skipped_consumers
+report['consumer_reference_missing'] = sorted(k for k, v in consumer_refs.items() if v['status'] == 'reference_missing')
+report['consumer_reference_unavailable'] = sorted(k for k, v in consumer_refs.items() if v['status'] == 'unavailable')
+report['consumer_reference_present'] = sorted(k for k, v in consumer_refs.items() if v['status'] == 'reference_present')
+report['consumer_scope'] = 'Documentation only; no runtime adoption, private renderer or authorization certification.'
+
 out = root / 'registry-audit'
 out.mkdir(exist_ok=True)
 (out / 'branches.json').write_text(json.dumps(report, indent=2, ensure_ascii=False)+'\n', encoding='utf-8')
 lines = ['# FM1 — Auditoría del inventario', '', f'Ramas actuales: {len(branches)}', '']
 for label, key in [('Ramas nuevas', 'new_since_review'), ('Ramas retiradas', 'removed_since_review'), ('Ramas de proyecto ausentes', 'missing_project_branches'), ('Investigaciones sin rama', 'research_without_branch')]:
     lines.extend(['## '+label, *(['- '+s for s in report[key]] or ['- Ninguna']), ''])
+lines.extend(['## Referencias locales FM1 UNIVERSE', '', 'Comprobación documental; no certifica aplicación en ejecución.', ''])
+for label, key in [('Referencia presente', 'consumer_reference_present'), ('Referencia ausente', 'consumer_reference_missing'), ('Fuente no disponible', 'consumer_reference_unavailable')]:
+    lines.extend(['### '+label, *(['- '+s for s in report[key]] or ['- Ninguna']), ''])
+lines.extend(['### Excluidos / sin rama', *(['- '+k+': '+v for k, v in sorted(skipped_consumers.items())] or ['- Ninguno']), ''])
 lines.extend(['## Ramas actuales', *['- '+s for s in report['branches']], ''])
 summary = '\n'.join(lines)
 (out / 'report.md').write_text(summary, encoding='utf-8')
