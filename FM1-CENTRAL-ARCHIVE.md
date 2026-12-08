@@ -1,4 +1,4 @@
-# FM1 — Directiva transversal de almacén central privado v1.2
+# FM1 — Directiva transversal de almacén central privado v1.3
 
 Aprobación del propietario: 2026-12-08. Aplicable a todo productor de entregables FM1, en sus ejecuciones autorizadas. No es un nodo, canal de órdenes, permiso nuevo ni almacenamiento público.
 
@@ -42,6 +42,15 @@ El propietario ha autorizado Dropbox como réplica secundaria de entregables ele
 - Distinguir `PENDING_REPLICA`, `REPLICA_FOUND`, `REPLICA_CONTENT_VERIFIED` (huella del proveedor contrastada) y `HASH_VERIFIED` (bytes recuperados y SHA-256 comprobado). Si faltan herramientas o permisos, registrar `BLOCKED_ACCESS` y continuar el trabajo independiente sin inventar entregables.
 - Existe un piloto de réplica con subida y metadatos comprobados. Esto no certifica una descarga independiente ni la cobertura completa. La aceptación sigue siendo por consumidor y por archivo. Los colaboradores externos requieren autorización y conexión propias; no asumir permisos por pertenencia a FM1.
 - CHOA audita el acceso y CHOCOR coordina bloqueos conforme a sus funciones. Mantener tareas pausadas, frecuencias, permisos, arquitectura y exclusión de mantenimiento de Manager. No crear ejecutores adicionales.
+
+## Prioridad operativa y explotación (v1.3)
+
+Aprobado por el propietario el 08/12/2026. La finalidad del respaldo es disponibilidad de entregables necesarios, no duplicación exhaustiva del histórico. Este criterio sustituye cualquier objetivo de cobertura porcentual histórica.
+
+- Conservar íntegramente los originales y versiones existentes. Replicar en Dropbox, cuando esté autorizado, la versión vigente de desarrollo, la estable/aprobada, las versiones de rollback necesarias y nuevos entregables elegibles. Clasificar según evidencia de dependencias y aprobación, no exclusivamente por fecha o nombre. Si falta evidencia, mantener el archivo histórico disponible bajo demanda en el depósito canónico; no eliminar ni declarar obsoleto automáticamente.
+- Organizar cada entregable independiente por módulo, sin ZIP global. Mantener un índice JSON privado versionado de réplicas efectivas y verificar su lectura. No publicar rutas, referencias privadas ni inventarios aquí. No contabilizar un histórico no requerido como incidencia o criterio de cierre. No pedir resubidas masivas.
+- La recuperación se prueba durante la actividad habitual autorizada. Escalar solo bloqueos de archivos necesarios tras consultar las vías autorizadas; no activar pausados ni forzar pruebas artificiales. Mantener diferenciadas la existencia, la integridad de la réplica y la descarga de bytes verificada por consumidor. La implantación operativa no equivale a certificación universal de acceso.
+- Los permisos y las pruebas de colaboradores externos quedan pendientes hasta autorización expresa del propietario y comprobación real por entorno. Se conservan las exclusiones de materiales restringidos, las funciones de CHOA/CHOCOR y la cadencia y pausas existentes.
 
 ## Privacidad
 GitHub solo conserva esta regla y evidencia sanitizada autorizada. No publicar archivos maestros, contenidos, nombres sensibles, enlaces privados ni identificadores. No cambia la arquitectura, los permisos, la autoridad de AUTO-RESOLVED ni el contrato de conocimiento.
