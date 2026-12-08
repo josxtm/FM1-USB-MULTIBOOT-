@@ -1,11 +1,11 @@
 # FM1 UNIVERSE — ARCHITECTURE & PROTOCOLS
 
-**Revisión 1.0.0 · 2026-12-07 · MWAVE-FM1**
+**Revisión 1.1.0 · 2026-12-08 · MWAVE-FM1**
 
 Referencia descriptiva común: [FM1-UNIVERSE.json](FM1-UNIVERSE.json). Separa inventario humano, relaciones técnicas declaradas, hipótesis e integraciones demostradas. Este mapa no es un sistema ejecutor, una nueva automatización ni una autorización.
 
 ## Inventario
-24 elementos de representación (incluye roles, registros, infraestructura y observadores; no 24 agentes), 32 relaciones descriptivas. Se conservan las 16 identidades y 23 aristas históricas de AUTO-RESOLVED. PROJECTS.json conserva identidades de descubrimiento; los alias kb → knowledge, knowledge (subrol) → knowledge-radar y choa/chocor → cho evitan duplicidades.
+27 elementos de representación (incluye roles, registros, infraestructura y observadores; no 27 agentes), 44 relaciones descriptivas. Se conservan las 16 identidades y 23 aristas históricas de AUTO-RESOLVED. PROJECTS.json conserva identidades de descubrimiento; los alias kb → knowledge, knowledge (subrol) → knowledge-radar y choa/chocor → cho evitan duplicidades.
 
 | ID | Elemento | Tipo | Responsabilidad | Fuente |
 | --- | --- | --- | --- | --- |
@@ -33,6 +33,9 @@ Referencia descriptiva común: [FM1-UNIVERSE.json](FM1-UNIVERSE.json). Separa in
 | visorpr | VisorPR | observer | Visor PR histórico, independiente; no reactivar. | [canónica](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/feat/visorpr-android/visorpr/README.md) |
 | synchronizer | FM1 Knowledge Synchronizer | workflow | Workflow determinista; construye índices y publica auditorías, solo lectura de datos de integración. | [canónica](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/docs/fm1-practice/fm1-practice/knowledge-base/README.md) |
 | cross-cutting | Mejora transversal FM1 | maintenance | Revisa mantenimiento documental en ciclos autorizados; no reemplaza responsables. | [canónica](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/FM1-DOCUMENTATION-STANDARD.md) |
+| steppa | STEPPA INTEGRATION | initiative | Guion transversal por fases; coordinación de reutilización técnica, sin agente autónomo. | [canónica](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/0cdf1cc254ad404196c5c61da0f7295bcab306b0/fm1-practice/knowledge-base/reports/STEPPA-GUION-MAESTRO-v1.0.md) |
+| connection-lab | FM1 CONNECTION LAB | product | Simulación visual de montajes MIDI/audio/USB y conexiones para directo o grabación; desarrollo no localizado. | [canónica](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/FM1-UNIVERSE-INTAKE.md) |
+| td3-practice | TD-3 PRACTICE !!! | product | HTML independiente de aprendizaje del TD-3; entregable no localizado. | [canónica](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/FM1-UNIVERSE-INTAKE.md) |
 
 ## Mapa de relaciones
 
@@ -64,6 +67,13 @@ flowchart LR
  qa[Emulator / QA] -. evidencia .-> music
  dashboard[Dashboard] --> agenda[Agenda]
  dashboard -. observación prevista .-> agendapr[AgendaPR]
+ steppa[STEPPA · iniciativa] -. fases .-> analyzer
+ steppa -. fases .-> screen
+ steppa -. fases .-> music
+ steppa -. fases .-> link
+ steppa -. fases .-> practice
+ lab[CONNECTION LAB] -. conceptual .-> link
+ lab -. conceptual .-> td3[TD-3 PRACTICE]
 ```
 
 Diagrama resumido; el inventario de aristas completo es el JSON. Las flechas no prueban transporte. Los roles y canales no son nuevos ejecutores. Las aristas de órdenes siguen siendo las cuatro históricas, con autorización efectiva separada. Manager, Multiboot, Zero W y Emulator/QA conservan sus propuestas declaradas; VisorPR es independiente.
@@ -102,6 +112,18 @@ Diagrama resumido; el inventario de aristas completo es el JSON. Las flechas no 
 | music-analyzer | practice | musical-learning | conceptual | descriptive_only |
 | practice | link | musical-performance | conceptual | descriptive_only |
 | emulator-qa | music-analyzer | research-evidence | documented | descriptive_only |
+| steppa | knowledge-radar | phase-scope | documented | descriptive_only |
+| steppa | choa | phase-scope | documented | descriptive_only |
+| steppa | analyzer | phase-scope | documented | descriptive_only |
+| steppa | screen | phase-scope | documented | descriptive_only |
+| steppa | music-analyzer | phase-scope | documented | descriptive_only |
+| steppa | link | phase-scope | documented | descriptive_only |
+| steppa | emulator-qa | phase-scope | documented | descriptive_only |
+| steppa | practice | phase-scope | documented | descriptive_only |
+| connection-lab | link | setup-learning | conceptual | descriptive_only |
+| connection-lab | practice | setup-learning | conceptual | descriptive_only |
+| connection-lab | td3-practice | setup-learning | conceptual | descriptive_only |
+| td3-practice | practice | musical-learning | conceptual | descriptive_only |
 
 ## Protocolos y directivas
 
@@ -148,6 +170,13 @@ Ciclo: recuperar → priorizar → resolver con alternativa segura y acotada →
 | VisorPR | sin autorización documentada |
 | FM1 Knowledge Synchronizer | infraestructura existente; no agente nuevo |
 | Mejora transversal FM1 | referencia v1.3 observada; no certificación actual |
+| STEPPA INTEGRATION | no aplica; no orden ni agente |
+| FM1 CONNECTION LAB | sin autorización documentada |
+| TD-3 PRACTICE !!! | sin autorización documentada |
+
+## Iniciativas recientes y líneas de investigación
+
+[Registro de alcance](FM1-UNIVERSE-INTAKE.md). STEPPA es transversal, no un nuevo ejecutor; BBL es investigación de Knowledge Radar pendiente de selección (PR #148). CONNECTION LAB y TD-3 PRACTICE quedan como proyectos de descubrimiento sin rama ni artefacto verificados. Las PR de STEPPA y BBL no se fusionan por esta revisión. DotJos sustituye a CodexJos dentro del guion STEPPA; no se amplían atribuciones.
 
 ## Consumo y mantenimiento: fuente única
 
