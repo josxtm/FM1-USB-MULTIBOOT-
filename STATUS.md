@@ -50,3 +50,7 @@ FM1 UNIVERSE v1.1.0: 27 elementos, 44 relaciones, 18 entradas de descubrimiento;
 
 ## Reconciliación FM1 UNIVERSE v1.4 — 2026-12-08
 30 elementos, 69 relaciones descriptivas, 19 proyectos y ocho protocolos/mecanismos. FIRMWARE LAB es iniciativa transversal (F6 diseño; F5 abierta), no agente ni destino adicional. [Ficha](docs/module-coordination/firmware-lab.md). CONNECTION LAB: entregables privados localizados, lectura binaria independiente de candidato pendiente; TD-3 sin fuente localizada. MUSIC THEORY CORE integrado, consumidores privados pendientes. La certificación v1.2 sigue siendo histórica; esta revisión requiere CI del inventario y verificación independiente de los visores. Directiva de respaldo v1.4 aplicable; evidencia privada permanece en índice privado. No se modifican autoridades, topología histórica, programación ni ramas de producto.
+
+## Acta complementaria v1.1 — 2026-12-08
+
+[Certificación de integración, extensión v1.4](FM1-UNIVERSE-CERTIFICATION.md#7-acta-complementaria-v11--fm1-universe-140-2026-12-08). 16/16 referencias aplicables, 23 aristas y cuatro órdenes históricas conservadas; cuatro pruebas de proyección de 1.3/1.4 en visores privados PASS. Originales de los visores respaldados en Dropbox y contenedor alternativo privado; VALIDATED_SINGLE, ubicación canónica pendiente de acceso. #195 actualización de pin técnico en revisión. No implica despliegue ni aceptación física.
