@@ -118,3 +118,6 @@ En el informe habitual incluir un bloque breve: nodo, fecha UTC, revisión inspe
 
 
 Referencias: [GitHub README](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes) · [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Diátaxis](https://diataxis.fr/).
+
+## 8. Archivo privado de entregables
+La [directiva transversal del almacén central](FM1-CENTRAL-ARCHIVE.md) establece la puerta de cierre para ZIP, HTML y APK: conservar versión, comprobar copia privada, registrar integridad y separar aprobación de archivado. No altera exclusiones, programación, permisos o alcance de este estándar. CHOA audita evidencia disponible y CHOCOR coordina bloqueos reales.

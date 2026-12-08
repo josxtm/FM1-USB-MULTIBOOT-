@@ -31,3 +31,7 @@ Leer y aplicar [FM1 DOCUMENTATION STANDARD v1.0](FM1-DOCUMENTATION-STANDARD.md) 
 Aplicar el ciclo de la sección 7 del estándar en cada ejecución autorizada: recuperar, detectar, mantener, compartir conocimiento reutilizable por CONTRACT v2, comprobar y registrar. La finalización de la implantación o de una fase no termina la obligación documental. No crear versiones/commits si no cambia nada; justificar no-op en el informe ordinario. La mejora transversal conserva esta revisión permanente, sin activar pausados ni sustituir el desarrollo de los módulos.
 
 Excepción vigente: no normalizar ni revisar periódicamente la documentación de FM1 Manager To USB; conservar sus fuentes e historial, sin reactivar su desarrollo.
+
+
+## Almacén central privado — regla transversal
+Aplicar [FM1-CENTRAL-ARCHIVE.md](FM1-CENTRAL-ARCHIVE.md) a cada entregable ZIP, HTML o APK de todos los productores FM1, consultar el depósito privado antes de solicitar otra subida y registrar evidencia real de archivo antes de cerrar una entrega. CHOA audita y CHOCOR coordina bloqueos; no publicar datos privados, ampliar permisos, reactivar nodos ni modificar frecuencias. La publicación no acredita adopción individual.
