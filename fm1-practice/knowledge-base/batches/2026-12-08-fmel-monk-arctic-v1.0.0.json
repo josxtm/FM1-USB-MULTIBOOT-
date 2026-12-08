@@ -1,0 +1,435 @@
+{
+  "schema": 2,
+  "version": "1.0.0",
+  "date": "2026-12-08",
+  "quality": "research",
+  "limitations": "Investigación documental del catálogo compartido 05/12/2026, 554 filas nominales. Tres identidades confirmadas por repositorio y etiqueta. Sin ejecución de emulador, prueba física, instalación, visionado ni prueba de compatibilidad. Afinidades y ejercicios son propuestas propias, no testimonios. No se consultó directamente el catálogo Hub. IDs de géneros propuestos para filtros, no se modifica registro canónico.",
+  "tutorials": {
+    "FMEL-1": {
+      "ver": "1.3",
+      "typ": "Tutorial verificado documentalmente; ejercicio original no ejecutado",
+      "src": "https://github.com/AntonioAltea/fmel-1/blob/v1.3/web/emu/index.html",
+      "goal": "Construir una textura de dos cintas y comparar el tratamiento lo-fi",
+      "steps": [
+        "Abrir el simulador oficial en sesión de prueba; bajar volumen y escoger A FLUTE con PRESETS.",
+        "En HOME registrar TONE, ATTACK y RELEASE iniciales; tocar dos notas separadas y repetir una frase de cuatro pulsos.",
+        "En SEL (LAYER), escoger B CHOIR como segunda cinta; subir MIX moderadamente y comparar con la capa desactivada.",
+        "En LFO (LOFI), variar WOW y FLUTTER por separado, anotando el efecto; comparar sección activada y desactivada mediante pulsación larga de LFO.",
+        "En FX, elegir ECHO o REVERB y ajustar MIX conservadoramente; comparar la misma frase seca y procesada.",
+        "Restituir los valores anotados, dejar apagar las colas y registrar versión visible, controles y resultado observado."
+      ],
+      "result": "Se espera distinguir la mezcla de flauta y coro, el movimiento de afinación de cinta y la cola de efectos; no es una observación propia.",
+      "warning": "No instalar para esta práctica. No sobrescribir ajustes propios. Las cintas tienen licencia separada de uso no comercial; no redistribuir muestras o renders sin revisar derechos.",
+      "module": "firmware.tutorials",
+      "targets": [
+        "practice"
+      ],
+      "verification_status": "confirmed",
+      "evidence": [
+        {
+          "kind": "documentation",
+          "reference": "https://github.com/AntonioAltea/fmel-1/blob/v1.3/README.md",
+          "blob_sha": "3476d6a42ecbe6455a53e822a7781c4c60d77",
+          "section": "What is this; Sounds; New in 1.3; The tapes",
+          "accessed_utc": "2026-12-08"
+        },
+        {
+          "kind": "documentation",
+          "reference": "https://github.com/AntonioAltea/fmel-1/blob/v1.3/web/emu/index.html",
+          "blob_sha": "6aafdd9e99b1d9fdefa862285fe213562e67670d",
+          "section": "Manual integrado: PRESETS, HOME, SEL LAYER, LFO LOFI, FX",
+          "accessed_utc": "2026-12-08"
+        }
+      ],
+      "integration_status": {
+        "practice": "pending"
+      },
+      "physical_test_status": "not_tested",
+      "emulator_test_status": "not_tested"
+    },
+    "MONK-1": {
+      "ver": "0.10",
+      "typ": "Tutorial verificado documentalmente; ejercicio original no ejecutado",
+      "src": "https://github.com/charlesvestal/fm1-monk/blob/v0.10/docs/MANUAL.md",
+      "goal": "Diseñar una voz monofónica expresiva y una variante de coro",
+      "steps": [
+        "Abrir el emulador oficial y elegir Jerry con PRESETS; comenzar con volumen bajo y HOLD desactivado.",
+        "Mantener una nota y variar ALGORITHM (vocal); escuchar el cambio sin cambiar de altura intencionadamente.",
+        "En HOME, ajustar Head y Breath por separado y comparar el brillo y el soplo con los valores iniciales.",
+        "Mantener una tecla y tocar otra; comparar Glide a cero y a un valor moderado.",
+        "En EDIT (Choir), probar pocas voces y aumentar Detune moderadamente; repetir la misma nota.",
+        "En GLO seleccionar Pressure VOWEL; probar aftertouch mediante el gesto documentado del simulador o Shift en teclado del ordenador. Anotar valores y restituir los originales."
+      ],
+      "result": "Se espera una voz solista que cambia vocales y desliza notas; el coro engrosa una sola altura, no crea polifonía de acordes.",
+      "warning": "No mantener SAVE pulsado: reinicia la voz actual. Los siete últimos botones físicos no tienen aftertouch según el manual. Sin comprobación propia.",
+      "module": "firmware.tutorials",
+      "targets": [
+        "practice"
+      ],
+      "verification_status": "confirmed",
+      "evidence": [
+        {
+          "kind": "documentation",
+          "reference": "https://github.com/charlesvestal/fm1-monk/blob/v0.10/docs/MANUAL.md",
+          "blob_sha": "2d31e0eaf84df86bfacc369f4598e12dec940b35",
+          "section": "Getting started; Controls; Playing; The pages; MIDI; Saving",
+          "accessed_utc": "2026-12-08"
+        }
+      ],
+      "integration_status": {
+        "practice": "pending"
+      },
+      "physical_test_status": "not_tested",
+      "emulator_test_status": "not_tested"
+    },
+    "Arctic Scream": {
+      "ver": "2.2.0",
+      "typ": "Tutorial verificado documentalmente; ejercicio original no ejecutado",
+      "src": "https://github.com/PolarPatch/Arctic-scream-FM-1/blob/v2.2.0/MANUAL.md",
+      "goal": "Crear un drone ambiental en dos pistas y contrastar movimiento del mezclador",
+      "steps": [
+        "Abrir la demo del autor, bajar MASTER y seleccionar T1 mediante ALGORITHM; anotar el preset y sus valores.",
+        "Escoger un sonido sostenido; tocar una nota grave. Revisar LATCH y detener la nota con la misma tecla si está activo.",
+        "En HOME ajustar CUTOFF y WARP por separado, en incrementos pequeños; comparar el timbre con la situación inicial.",
+        "Seleccionar T2 mediante ALGORITHM y escoger un sonido contrastante con PRESETS; tocar una nota a intervalo de quinta respecto a T1.",
+        "En HOME repetir hasta DRIFT; comparar AMOUNT en OFF y en valor moderado, con PACE lento; observar la evolución de ambas pistas.",
+        "Volver AMOUNT a OFF, liberar notas sostenidas y esperar las colas; documentar resultado y avisos CPU sin guardar sobre un proyecto existente."
+      ],
+      "result": "Se espera superposición de dos capas y redistribución gradual del nivel y espacio estéreo; el movimiento depende de pistas audibles.",
+      "warning": "Seis voces compartidas según manual; puede omitir notas por carga. Evitar realimentación alta y escuchar a bajo nivel. No probar radio, instalación ni protocolos físicos.",
+      "module": "firmware.tutorials",
+      "targets": [
+        "practice"
+      ],
+      "verification_status": "confirmed",
+      "evidence": [
+        {
+          "kind": "documentation",
+          "reference": "https://github.com/PolarPatch/Arctic-scream-FM-1/blob/v2.2.0/MANUAL.md",
+          "blob_sha": "744f7e35a2324204bfcfdc00c0bae5fac0f84f28",
+          "section": "The basics; HOME; DRIFT; encabezado 2.0 y adiciones de 2.2.0",
+          "accessed_utc": "2026-12-08"
+        },
+        {
+          "kind": "documentation",
+          "reference": "https://github.com/PolarPatch/Arctic-scream-FM-1/blob/v2.2.0/README.md",
+          "section": "What's new, 2.2.0, 2.1.9, 2.1; contrastado con manual de la misma etiqueta",
+          "accessed_utc": "2026-12-08"
+        }
+      ],
+      "integration_status": {
+        "practice": "pending"
+      },
+      "physical_test_status": "not_tested",
+      "emulator_test_status": "not_tested"
+    }
+  },
+  "catalogue": [
+    {
+      "name": "FMEL-1",
+      "version": "1.3",
+      "kind": "Instrumento de muestras / texturas de cinta",
+      "status": "Documentación primaria leída; clasificación musical inferida; integración pendiente",
+      "url": "https://github.com/AntonioAltea/fmel-1/blob/v1.3/README.md",
+      "author": "Antonio Altea",
+      "release_date": "2026-11-10",
+      "catalogue_key": "hub:fmel",
+      "summary_es": [
+        "Proyecto derivado de Dinghy, sobre plataforma Felucca.",
+        "Reproduce cinco familias de cinta Mellotron y un piano Steinway separado.",
+        "El selector PRESETS cambia el sonido principal.",
+        "LAYER permite combinar dos fuentes y ajustar mezcla, octava y desafinación.",
+        "HOME ofrece tono, transposición, ataque y liberación.",
+        "LOFI modela irregularidades de cinta, saturación y ruido.",
+        "FX incluye vibrato, eco y reverberación.",
+        "SELECT altera temporalmente la velocidad de la cinta.",
+        "El manual integrado documenta controles y el simulador del autor.",
+        "La versión 1.3 añade persistencia en flash UC25HQ80 según README.",
+        "No es una emulación de síntesis FM ni una biblioteca de muestras de libre redistribución."
+      ],
+      "genres": [
+        {
+          "id": "ambient",
+          "fit": "primary",
+          "reason": "Capas sostenidas, envolvente y reverberación.",
+          "verification_status": "hypothesis",
+          "demonstrated_use": null
+        },
+        {
+          "id": "dub-techno",
+          "fit": "secondary",
+          "reason": "Eco, desgaste y texturas de fondo; ritmo externo.",
+          "verification_status": "hypothesis",
+          "demonstrated_use": null
+        },
+        {
+          "id": "melodic-techno",
+          "fit": "secondary",
+          "reason": "Frases melódicas y capas armónicas, no bajo resonante específico.",
+          "verification_status": "hypothesis",
+          "demonstrated_use": null
+        },
+        {
+          "id": "synthwave",
+          "fit": "secondary",
+          "reason": "Color de cinta y sonidos de teclado.",
+          "verification_status": "hypothesis",
+          "demonstrated_use": null
+        }
+      ],
+      "example_es": "A 122 BPM en un proyecto externo, alternar una textura de dos notas y una respuesta de flauta cada cuatro compases; comparar eco seco y húmedo.",
+      "limitations": [
+        "No hay test propio de audio ni polifonía cuantificada.",
+        "Cinco cintas de Bernie Kornowicz con restricción no comercial indicada por autor; piano VCSL CC0 según README.",
+        "No se valida licencia de cada render ni compatibilidad física."
+      ],
+      "community_recommendations": null,
+      "stable_beta_status": "no beta según instantánea del 05/12; no certifica última release",
+      "latest_other_version": null,
+      "beta": false,
+      "lineage": "Dinghy / Felucca",
+      "synthesis": "Reproducción de muestras",
+      "sampler": "Muestras incluidas; importación propia no confirmada",
+      "sequencer": "ARP/SEQ presentes en manual del simulador; comportamiento no auditado",
+      "midi": "CC1: vibrato según README",
+      "searches": [
+        {
+          "url": "https://github.com/AntonioAltea/fmel-1/blob/v1.3/README.md",
+          "result": "README leído"
+        },
+        {
+          "url": "https://github.com/AntonioAltea/fmel-1/blob/v1.3/web/index.html",
+          "result": "404; alternativa web/emu/index.html leída"
+        },
+        {
+          "url": "https://github.com/AntonioAltea/fmel-1/blob/v1.3/web/emu/index.html",
+          "result": "Manual integrado leído"
+        }
+      ],
+      "module": "firmware.catalogue",
+      "targets": [
+        "practice"
+      ],
+      "verification_status": "confirmed",
+      "evidence": [
+        {
+          "kind": "documentation",
+          "reference": "https://github.com/AntonioAltea/fmel-1/blob/v1.3/README.md",
+          "blob_sha": "3476d6a42ecbe6455a53e822a7781c4c60d77",
+          "section": "What is this; Sounds; New in 1.3; The tapes",
+          "accessed_utc": "2026-12-08"
+        },
+        {
+          "kind": "documentation",
+          "reference": "https://github.com/AntonioAltea/fmel-1/blob/v1.3/web/emu/index.html",
+          "blob_sha": "6aafdd9e99b1d9fdefa862285fe213562e67670d",
+          "section": "Manual integrado: PRESETS, HOME, SEL LAYER, LFO LOFI, FX",
+          "accessed_utc": "2026-12-08"
+        }
+      ],
+      "integration_status": {
+        "practice": "pending"
+      },
+      "physical_test_status": "not_tested",
+      "emulator_test_status": "not_tested"
+    },
+    {
+      "name": "MONK-1",
+      "version": "0.10",
+      "kind": "Sintetizador vocal por formantes",
+      "status": "Documentación primaria leída; clasificación musical inferida; integración pendiente",
+      "url": "https://github.com/charlesvestal/fm1-monk/blob/v0.10/docs/MANUAL.md",
+      "author": "Charles Vestal",
+      "release_date": "2026-11-05",
+      "catalogue_key": "hub:monk",
+      "summary_es": [
+        "Utiliza MonkSynth de Jonathan Taylor como fuente vocal.",
+        "Doce cantantes con configuración independiente seleccionables mediante PRESETS.",
+        "La voz es monofónica con prioridad a la tecla más reciente.",
+        "ALGORITHM modifica la vocal independientemente de la página.",
+        "Head y Breath permiten variar brillo y componente de aire.",
+        "Glide interpola la altura entre teclas mantenidas.",
+        "EDIT permite un coro de hasta diez voces sobre una nota.",
+        "LFO, FX y ENV ofrecen vibrato, eco estéreo y ADSR.",
+        "GLO asigna presión y sensibilidad; las teclas físicas tienen restricciones de aftertouch.",
+        "El manual indica entrada de notas MIDI y CC de vocal, glide, nivel, eco y head.",
+        "ARP, SEQ, REC y SEL no tienen función; usar secuenciador externo."
+      ],
+      "genres": [
+        {
+          "id": "minimal",
+          "fit": "secondary",
+          "reason": "Frases vocales cortas y variaciones de vocal.",
+          "verification_status": "hypothesis",
+          "demonstrated_use": null
+        },
+        {
+          "id": "high-tech-minimal",
+          "fit": "secondary",
+          "reason": "Acentos tímbricos y automatización externa de CC.",
+          "verification_status": "hypothesis",
+          "demonstrated_use": null
+        },
+        {
+          "id": "techno",
+          "fit": "experimental",
+          "reason": "Textura vocal y efectos; no motor rítmico.",
+          "verification_status": "hypothesis",
+          "demonstrated_use": null
+        },
+        {
+          "id": "ambient",
+          "fit": "secondary",
+          "reason": "Coro y notas sostenidas con eco.",
+          "verification_status": "hypothesis",
+          "demonstrated_use": null
+        }
+      ],
+      "example_es": "A 126 BPM desde un secuenciador externo, disparar una frase original de tres notas con silencios y automatizar CC1 gradualmente en la repetición.",
+      "limitations": [
+        "Monofónico; coro no equivale a acordes.",
+        "Siete últimas teclas físicas sin aftertouch.",
+        "No se ha comprobado el emulador, la licencia de activos ni el hardware."
+      ],
+      "community_recommendations": null,
+      "stable_beta_status": "beta según instantánea del 05/12",
+      "latest_other_version": null,
+      "beta": true,
+      "lineage": "MonkSynth de Jonathan Taylor",
+      "synthesis": "Formantes vocales",
+      "sampler": null,
+      "sequencer": "Sin secuenciador propio según manual",
+      "midi": "Entrada cualquier canal; salida canal 1; CC1, 5, 7, 12, 13, 120/123; aftertouch",
+      "searches": [
+        {
+          "url": "https://github.com/charlesvestal/fm1-monk/blob/v0.10/docs/MANUAL.md",
+          "result": "Manual versionado leído; emulador enlazado, no ejecutado"
+        }
+      ],
+      "module": "firmware.catalogue",
+      "targets": [
+        "practice"
+      ],
+      "verification_status": "confirmed",
+      "evidence": [
+        {
+          "kind": "documentation",
+          "reference": "https://github.com/charlesvestal/fm1-monk/blob/v0.10/docs/MANUAL.md",
+          "blob_sha": "2d31e0eaf84df86bfacc369f4598e12dec940b35",
+          "section": "Getting started; Controls; Playing; The pages; MIDI; Saving",
+          "accessed_utc": "2026-12-08"
+        }
+      ],
+      "integration_status": {
+        "practice": "pending"
+      },
+      "physical_test_status": "not_tested",
+      "emulator_test_status": "not_tested"
+    },
+    {
+      "name": "Arctic Scream",
+      "version": "2.2.0",
+      "kind": "Sintetizador de drones / generativo",
+      "status": "Documentación primaria leída; clasificación musical inferida; integración pendiente",
+      "url": "https://github.com/PolarPatch/Arctic-scream-FM-1/blob/v2.2.0/MANUAL.md",
+      "author": "PolarPatch",
+      "release_date": "2026-11-30",
+      "catalogue_key": "hub:arctic",
+      "summary_es": [
+        "Instrumento orientado a drones y atmósferas evolutivas.",
+        "Cuatro pistas comparten seis voces y efectos.",
+        "Holvut crea una fuente de realimentación con resonancia y saturación.",
+        "HOME controla volumen, filtro, WARP y MORPH.",
+        "DRIFT redistribuye niveles y posición estéreo lentamente.",
+        "Luovos boazu combina senos acoplados para drones graves.",
+        "JIEHKKI organiza piezas generativas de duración prolongada.",
+        "Secuenciador de 64 pasos, arpegiador y modo canción según README.",
+        "MOTION registra movimientos de controles desde 2.1.",
+        "2.2.0 incorpora CELL y mantiene pistas independientes al avanzar la canción.",
+        "El manual describe gestión de CPU y guardado condicionado por silencio o fundido."
+      ],
+      "genres": [
+        {
+          "id": "ambient",
+          "fit": "primary",
+          "reason": "Drones autónomos, capas, modulación lenta y reverberación.",
+          "verification_status": "hypothesis",
+          "demonstrated_use": null
+        },
+        {
+          "id": "dub-techno",
+          "fit": "secondary",
+          "reason": "Eco, filtros y capas espaciales.",
+          "verification_status": "hypothesis",
+          "demonstrated_use": null
+        },
+        {
+          "id": "melodic-techno",
+          "fit": "secondary",
+          "reason": "Texturas armónicas de fondo con secuencias.",
+          "verification_status": "hypothesis",
+          "demonstrated_use": null
+        },
+        {
+          "id": "techno",
+          "fit": "experimental",
+          "reason": "Transiciones y efectos de tensión, con límites de voces.",
+          "verification_status": "hypothesis",
+          "demonstrated_use": null
+        }
+      ],
+      "example_es": "A 124 BPM, alternar una quinta sostenida durante ocho compases y una segunda capa filtrada; variar DRIFT lentamente y reservar los graves para el bajo externo.",
+      "limitations": [
+        "Seis voces compartidas y posible CPU FULL: NOTE DROPPED.",
+        "Realimentación y ecos largos requieren nivel prudente.",
+        "RTP-MIDI, Link, Bluetooth MIDI y Big Screen están documentados por autor, no validados por ANALIZER aquí.",
+        "Sin reproducción de vídeos ni prueba propia."
+      ],
+      "community_recommendations": null,
+      "stable_beta_status": "no beta según instantánea del 05/12; no certifica última release",
+      "latest_other_version": null,
+      "beta": false,
+      "lineage": "Holvut inspirado en Audrey II, implementación propia según autor; otros antecedentes en README",
+      "synthesis": "Múltiples fuentes, entre ellas feedback y senos acoplados",
+      "sampler": "Carga de WAV en demo según README",
+      "sequencer": "64 pasos, modo canción y MOTION",
+      "midi": "RTP-MIDI, Link y Bluetooth MIDI documentados desde 2.1.9; sin evaluación de compatibilidad",
+      "searches": [
+        {
+          "url": "https://github.com/PolarPatch/Arctic-scream-FM-1/blob/v2.2.0/MANUAL.md",
+          "result": "Documento de autor leído en v2.2.0"
+        },
+        {
+          "url": "https://github.com/PolarPatch/Arctic-scream-FM-1/blob/v2.2.0/README.md",
+          "result": "Documento de autor leído en v2.2.0"
+        }
+      ],
+      "module": "firmware.catalogue",
+      "targets": [
+        "practice"
+      ],
+      "verification_status": "confirmed",
+      "evidence": [
+        {
+          "kind": "documentation",
+          "reference": "https://github.com/PolarPatch/Arctic-scream-FM-1/blob/v2.2.0/MANUAL.md",
+          "blob_sha": "744f7e35a2324204bfcfdc00c0bae5fac0f84f28",
+          "section": "The basics; HOME; DRIFT; encabezado 2.0 y adiciones de 2.2.0",
+          "accessed_utc": "2026-12-08"
+        },
+        {
+          "kind": "documentation",
+          "reference": "https://github.com/PolarPatch/Arctic-scream-FM-1/blob/v2.2.0/README.md",
+          "section": "What's new, 2.2.0, 2.1.9, 2.1; contrastado con manual de la misma etiqueta",
+          "accessed_utc": "2026-12-08"
+        }
+      ],
+      "integration_status": {
+        "practice": "pending"
+      },
+      "physical_test_status": "not_tested",
+      "emulator_test_status": "not_tested"
+    }
+  ],
+  "extra_leads": []
+}
