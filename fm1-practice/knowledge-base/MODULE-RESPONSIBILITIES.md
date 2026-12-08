@@ -49,3 +49,7 @@ LINK, MUSIC ANALIZER, Agenda/Dashboard, AgendaPR y VisorPR tienen identidad y fu
 
 ## Mantenimiento documental permanente
 [FM1 DOCUMENTATION STANDARD v1.0](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/FM1-DOCUMENTATION-STANDARD.md) es una directiva transversal, no un nuevo nodo. La base central conserva conocimiento y referencias canónicas; cada módulo conserva su documentación técnica. Radar y Knowledge aportan fuentes y contraste, CHOA audita y CHOCOR coordina hallazgos con dependencias reales. La mejora transversal existente verifica el mantenimiento de forma incremental y no termina por cerrar la implantación inicial. No cambia la topología, autoridad, horarios o pausas. [Procedimiento](DOCUMENTATION-MAINTENANCE.md).
+
+
+## Almacén privado de entregables (2026-12-08)
+La [directiva transversal](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/FM1-CENTRAL-ARCHIVE.md), aplicable tras su integración en main, exige a cada productor conservar y verificar ZIP/HTML/APK en el depósito privado. La base central enlaza solo información sanitizada; CHOA audita disponibilidad e integridad con evidencia accesible; CHOCOR coordina bloqueos con el responsable real. No amplía permisos, destinos CHO ni estado operativo; Agenda sigue observador.
