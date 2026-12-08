@@ -1,0 +1,19 @@
+S07-R1 · pruebas Chromium offline · 2026-12-08 UTC
+SHA producto: 9c3c1233cfcb701e75b41aa457442b990b21fb89
+Playwright 1.51.0, Chromium Headless Shell 134.0.6998.35, Linux x86_64. HTTP loopback con dispositivos y backend MIDI simulados. Sin imagen, MIDI físico ni cambios de red.
+El intento inicial con otra versión no consiguió instalar Chromium (403); con la versión fijada, el mirror oficial alternativo sí entregó los binarios.
+=== browser_smoke.py · exit 0 ===
+PASS Chromium 1280x800, touch emulation=False: console, nodes, profile staging, persistence
+PASS Chromium 390x844, touch emulation=True: console, nodes, profile staging, persistence
+=== browser_recovery.py · exit 0 ===
+PASS Chromium R22 diagnostic export: confirmed state, allowlist, no token, disabled when disconnected
+PASS Chromium USB recovery: waiting, disarmed, manual arm, no automatic start
+=== browser_enrollment.py · exit 0 ===
+PASS Chromium USB enrollment: mobile scan, binding export, stale snapshot rejection
+=== browser_prepare_sd.py · exit 0 ===
+PASS Chromium offline SD seed: cryptographic generation, download and format validation
+=== browser_headless.py · exit 0 ===
+PASS Chromium headless enrollment: cancel, explicit commit, persistent disarmed session configuration
+=== browser_rebind.py · exit 0 ===
+PASS Chromium USB reassignment: explicit maintenance, persistent pending state, cancel even with ALSA scan failure
+AF_UNIX (2 pruebas), namespace de red y CI remoto continúan bloqueados.
