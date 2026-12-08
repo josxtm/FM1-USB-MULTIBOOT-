@@ -17,22 +17,28 @@
   "runtime": {
     "status_directory": "dashboard/data/status",
     "schedules": "dashboard/data/schedules.json",
-    "animate_only_observed": true
+    "animate_only_observed": true,
+    "schedule_snapshot": {
+      "verification": "observed_configuration_snapshot",
+      "freshness_max_ms": 86400000,
+      "rule": "After failed read, missing verification, or expiry, show unknown/historical; do not extrapolate next run or infer execution. Flexible timing has no countdown."
+    }
   },
   "consumer_rules": [
     "Fetch the integrated main revision; pin commit and content SHA; validate unique IDs, parent and endpoint references.",
     "Never infer state, permissions or packet events from topology; preserve positions and colors by stable ID.",
     "On failure label last verified cache stale with revision/date; no invented data.",
-    "No deployment or runtime mutation implied by this contract."
+    "No deployment or runtime mutation implied by this contract.",
+    "Manual clock markers are local preferences, not scheduled-task evidence. Generic in_progress is not AUTO-RESOLVED activity; only evidenced recent receipts are indicated, not execution. Do not animate cached PRs on failed read."
   ],
   "reader": {
     "path": "dashboard/tools/universe-reader.mjs",
     "tests": "dashboard/tools/universe-reader.test.mjs",
     "integration_guide": "dashboard/tools/UNIVERSE-READER.md",
-    "status": "component_tested_renderer_pending",
+    "status": "private_renderer_candidates_tested_deployment_pending",
     "minimum_refresh_ms": 300000,
     "commit_api": "https://api.github.com/repos/josxtm/FM1-USB-MULTIBOOT-/commits/main",
     "pinned_content_api": "https://api.github.com/repos/josxtm/FM1-USB-MULTIBOOT-/contents/FM1-UNIVERSE.json?ref={commit_sha}",
-    "note": "No deployment; preserve existing private renderer, state/PR/telemetry and legacy protocol separately."
+    "note": "Agenda v26 y AgendaPR 0.1.4-alpha: renderer original ensayado con proyección v1.2, red y almacenamiento simulados; despliegue Site, firma, red/WebView y prueba física pendientes. No se publica fuente privada."
   }
 }
