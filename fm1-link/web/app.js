@@ -113,7 +113,7 @@ async function api(action=null){
 $("connect").onclick=()=>{rebindCap=false;generation++;token=$("token").value.trim();$("token").value="";state=null;if(!token){notice("Introduce la clave local.");render();return}if(!busy)api();loadCapabilities()};
 $("disconnect").onclick=()=>{rebindCap=false;generation++;token="";state=null;notice("Interfaz desconectada; el motor puede seguir funcionando.");render()};
 all("[data-action]").forEach(b=>b.onclick=()=>api({action:b.dataset.action}));
-$("arm").onclick=()=>{if(state?.recovery_state==="disarmed"&&confirm("¿Rearmar MIDI? Detén los secuenciadores y libera las teclas y pedales. No inicia el reloj."))api({action:"arm",expected_revision:state.profile_revision})};
+$("arm").onclick=()=>{if(state?.recovery_state==="disarmed"&&confirm("¿Rearmar MIDI? Detén los secuenciadores, libera teclas y pedales y centra el pitch bend. No inicia el reloj."))api({action:"arm",expected_revision:state.profile_revision})};
 $("bpm").oninput=()=>{dirty=true};
 all("[data-delta]").forEach(b=>b.onclick=()=>{dirty=true;$("bpm").value=Math.max(40,Math.min(240,(Number($("bpm").value)||125)+Number(b.dataset.delta)))});
 $("apply-bpm").onclick=()=>{const bpm=Number($("bpm").value);if(!Number.isFinite(bpm)||bpm<40||bpm>240){notice("BPM debe estar entre 40 y 240.");return}api({action:"bpm",bpm})};
@@ -212,7 +212,7 @@ $("activate-draft").onclick=()=>{
 };
 $("stage-draft").onclick=()=>serverDraft(true);
 $("load-draft").onclick=()=>serverDraft(false);
-redrawDraft();showLibrary();render();setInterval(()=>{if(token&&!busy&&!draftBusy)api()},1000);
+redrawDraft();showLibrary();render();setInterval(()=>{if(!currentHarmony())renderHarmony(null);if(token&&!busy&&!draftBusy)api()},1000);
 
 
 async function loadCapabilities(){
