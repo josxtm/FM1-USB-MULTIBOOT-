@@ -62,3 +62,7 @@ Rama de producto: `feat/fm1-screen-android` · [PR #25](https://github.com/josxt
 ## Licencia y créditos
 
 [GNU GPL v3](LICENSE) · [Atribuciones y licencias de componentes](docs/LICENCIAS-Y-ATRIBUCIONES.md). Interfaz basada en RemoteFM1Android; protocolos y fuentes documentados en [PROTOCOLS.md](PROTOCOLS.md).
+
+## Arquitectura común FM1 UNIVERSE
+
+Consultar [mapa maestro](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/FM1-UNIVERSE.json) y [documentación](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/FM1-UNIVERSE.md) de `main` integrado antes de trabajar o representar relaciones. Fijar SHA, preservar IDs y etiquetar como obsoleta cualquier copia que no pueda actualizarse. No sustituir contratos técnicos, permisos, estados, telemetría ni aristas operativas de AUTO-RESOLVED. No reactivar módulos ni ampliar alcance por esta referencia.
