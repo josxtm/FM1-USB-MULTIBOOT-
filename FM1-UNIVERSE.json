@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": "1.3.0",
+  "revision": "1.4.0",
   "review_date": "2026-12-08",
   "repository": "josxtm/FM1-USB-MULTIBOOT-",
   "authority": "descriptive_only",
@@ -275,7 +275,7 @@
       "name": "FM1 CONNECTION LAB",
       "kind": "product",
       "project_id": "connection-lab",
-      "scope": "Simulación visual de montajes MIDI/audio/USB y conexiones para directo o grabación; desarrollo no localizado.",
+      "scope": "Simulación visual de montajes MIDI/audio/USB; entregables privados localizados, lectura binaria independiente y validación física pendientes.",
       "source": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/docs/module-coordination/connection-lab.md",
       "auto_resolved_reference": "sin autorización documentada"
     },
@@ -308,6 +308,16 @@
       "scope": "Teoría musical offline; catálogo y motor compartido versionado, integraciones de producto pendientes.",
       "source": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/docs/fm1-practice/fm1-practice/knowledge-base/music-theory-core/README.md",
       "auto_resolved_reference": "sin autorización documentada"
+    },
+    {
+      "id": "firmware-lab",
+      "parent": null,
+      "name": "FM1 FIRMWARE LAB",
+      "kind": "initiative",
+      "project_id": null,
+      "scope": "Investigación comparativa, primeros pasos y diseño transversal de reutilización de firmwares; sin ejecutor autónomo.",
+      "source": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/docs/module-coordination/firmware-lab.md",
+      "auto_resolved_reference": "no aplica; no orden ni agente"
     }
   ],
   "edges": [
@@ -925,6 +935,127 @@
       "evidence": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/186",
       "transport_verified": false,
       "note": "Identidad descriptiva para visor; no acredita despliegue ni recepción."
+    },
+    {
+      "id": "firmware-lab:practice:learning-design",
+      "source": "firmware-lab",
+      "target": "practice",
+      "kind": "learning-design",
+      "status": "conceptual",
+      "scope": "descriptive_only",
+      "evidence": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/5a5b54382163b94dba2a728ced1a909dc1eb7628/fm1-practice/knowledge-base/reports/FM1-FIRMWARE-LAB-F6-GUION-APROVECHAMIENTO-2026-12-08.md",
+      "transport_verified": false,
+      "note": "A1 aprendizaje contextual; recuperar maestro antes de integrar."
+    },
+    {
+      "id": "firmware-lab:music-theory:harmony-design",
+      "source": "firmware-lab",
+      "target": "music-theory",
+      "kind": "harmony-design",
+      "status": "conceptual",
+      "scope": "descriptive_only",
+      "evidence": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/5a5b54382163b94dba2a728ced1a909dc1eb7628/fm1-practice/knowledge-base/reports/FM1-FIRMWARE-LAB-F6-GUION-APROVECHAMIENTO-2026-12-08.md",
+      "transport_verified": false,
+      "note": "A2 reutilizar CORE e IDs; no catálogo paralelo."
+    },
+    {
+      "id": "firmware-lab:music-analyzer:audio-profile-design",
+      "source": "firmware-lab",
+      "target": "music-analyzer",
+      "kind": "audio-profile-design",
+      "status": "conceptual",
+      "scope": "descriptive_only",
+      "evidence": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/5a5b54382163b94dba2a728ced1a909dc1eb7628/fm1-practice/knowledge-base/reports/FM1-FIRMWARE-LAB-F6-GUION-APROVECHAMIENTO-2026-12-08.md",
+      "transport_verified": false,
+      "note": "A3 perfiles de audio por versión/ruta; capturas autorizadas pendientes."
+    },
+    {
+      "id": "firmware-lab:connection-lab:connectivity-design",
+      "source": "firmware-lab",
+      "target": "connection-lab",
+      "kind": "connectivity-design",
+      "status": "conceptual",
+      "scope": "descriptive_only",
+      "evidence": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/5a5b54382163b94dba2a728ced1a909dc1eb7628/fm1-practice/knowledge-base/reports/FM1-FIRMWARE-LAB-F6-GUION-APROVECHAMIENTO-2026-12-08.md",
+      "transport_verified": false,
+      "note": "A4 compatibilidad offline; maestro privado y prueba física separados."
+    },
+    {
+      "id": "firmware-lab:link:clock-routing-design",
+      "source": "firmware-lab",
+      "target": "link",
+      "kind": "clock-routing-design",
+      "status": "conceptual",
+      "scope": "descriptive_only",
+      "evidence": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/5a5b54382163b94dba2a728ced1a909dc1eb7628/fm1-practice/knowledge-base/reports/FM1-FIRMWARE-LAB-F6-GUION-APROVECHAMIENTO-2026-12-08.md",
+      "transport_verified": false,
+      "note": "A4 perfiles MIDI y reloj, sin TX ni rutas operativas."
+    },
+    {
+      "id": "firmware-lab:analyzer:protocol-profile-design",
+      "source": "firmware-lab",
+      "target": "analyzer",
+      "kind": "protocol-profile-design",
+      "status": "conceptual",
+      "scope": "descriptive_only",
+      "evidence": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/5a5b54382163b94dba2a728ced1a909dc1eb7628/fm1-practice/knowledge-base/reports/FM1-FIRMWARE-LAB-F6-GUION-APROVECHAMIENTO-2026-12-08.md",
+      "transport_verified": false,
+      "note": "A5 compatibilidad por propietario; separar layouts y versiones."
+    },
+    {
+      "id": "firmware-lab:screen:display-profile-design",
+      "source": "firmware-lab",
+      "target": "screen",
+      "kind": "display-profile-design",
+      "status": "conceptual",
+      "scope": "descriptive_only",
+      "evidence": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/5a5b54382163b94dba2a728ced1a909dc1eb7628/fm1-practice/knowledge-base/reports/FM1-FIRMWARE-LAB-F6-GUION-APROVECHAMIENTO-2026-12-08.md",
+      "transport_verified": false,
+      "note": "A5 consumir evidencia revisada de ANALIZER, no activar mirror."
+    },
+    {
+      "id": "firmware-lab:kb:knowledge-reuse",
+      "source": "firmware-lab",
+      "target": "kb",
+      "kind": "knowledge-reuse",
+      "status": "conceptual",
+      "scope": "descriptive_only",
+      "evidence": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/5a5b54382163b94dba2a728ced1a909dc1eb7628/fm1-practice/knowledge-base/reports/FM1-FIRMWARE-LAB-F6-GUION-APROVECHAMIENTO-2026-12-08.md",
+      "transport_verified": false,
+      "note": "A6 compartir delta sanitizado por CONTRACT v2, no destino nuevo."
+    },
+    {
+      "id": "firmware-lab:td3-practice:acid-learning-design",
+      "source": "firmware-lab",
+      "target": "td3-practice",
+      "kind": "acid-learning-design",
+      "status": "conceptual",
+      "scope": "descriptive_only",
+      "evidence": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/5a5b54382163b94dba2a728ced1a909dc1eb7628/fm1-practice/knowledge-base/reports/FM1-FIRMWARE-LAB-F6-GUION-APROVECHAMIENTO-2026-12-08.md",
+      "transport_verified": false,
+      "note": "X0X y enseñanza Acid por roles; maestro TD-3 pendiente."
+    },
+    {
+      "id": "firmware-lab:steppa:reuse-coordination",
+      "source": "firmware-lab",
+      "target": "steppa",
+      "kind": "reuse-coordination",
+      "status": "conceptual",
+      "scope": "descriptive_only",
+      "evidence": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/5a5b54382163b94dba2a728ced1a909dc1eb7628/fm1-practice/knowledge-base/reports/FM1-FIRMWARE-LAB-F6-GUION-APROVECHAMIENTO-2026-12-08.md",
+      "transport_verified": false,
+      "note": "Reusar S09 y gates S04/S07, evitar duplicación."
+    },
+    {
+      "id": "firmware-lab:emulator-qa:validation-design",
+      "source": "firmware-lab",
+      "target": "emulator-qa",
+      "kind": "validation-design",
+      "status": "conceptual",
+      "scope": "descriptive_only",
+      "evidence": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/5a5b54382163b94dba2a728ced1a909dc1eb7628/fm1-practice/knowledge-base/reports/FM1-FIRMWARE-LAB-F6-GUION-APROVECHAMIENTO-2026-12-08.md",
+      "transport_verified": false,
+      "note": "F5 abierta; emulador exacto, evidencia y pruebas físicas pendientes."
     }
   ],
   "protocols": [
@@ -1086,6 +1217,11 @@
       "id": "youtube-radar",
       "source": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/cb4e05375989bf18fe4bf7a7554279c09107e19c/fm1-practice/knowledge-base/radar/YOUTUBE-INVENTORY.md",
       "note": "PR #128 abierta; CI PASS en revisión consultada, no estado de automatización."
+    },
+    {
+      "id": "firmware-lab",
+      "source": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/5a5b54382163b94dba2a728ced1a909dc1eb7628/fm1-practice/knowledge-base/reports/FM1-FIRMWARE-LAB-F6-GUION-APROVECHAMIENTO-2026-12-08.md",
+      "note": "PR #180 abierta, CI PASS en head 5a5b54382163b94dba2a728ced1a909dc1eb7628; F6 diseño documental, F5 no cerrada, no integración de productos."
     }
   ]
 }
