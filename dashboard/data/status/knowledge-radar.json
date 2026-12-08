@@ -4,10 +4,10 @@
   "project": "MWAVE-FM1",
   "module": "firmware.tutorials",
   "status": "in_progress",
-  "stage": "Matriz recuperada y orden de ruta verificada",
-  "updated_at": "2026-12-08T00:38:00Z",
-  "last_order_summary": "Recuperar matriz vigente, verificar AR-CHECK-20261207-KR y abrir solicitud diaria #150.",
-  "summary": "Instantánea 05/12: 554 filas, 58 con tutorial, 13 referencias y 483 pendientes por cruce nominal. Orden de ruta verificada; solicitud diaria #150 abierta.",
+  "stage": "Lote de tres firmwares publicado; CI pendiente",
+  "updated_at": "2026-12-08T08:26:06.604Z",
+  "last_order_summary": "Publicar fichas y tutoriales FMEL-1, MONK-1 y Arctic Scream; corregir esquema y comprobar PR #167.",
+  "summary": "Tres tutoriales y tres fichas musicales nuevos publicados y releídos en PR #167. Error inicial de contenedor corregido a schema 1; nuevo CI pendiente. Sin integración privada ni pruebas físicas.",
   "evidence": [
     "Merge 6ea52ef8e9bab798bb67894bf1768a8128e3fe8c",
     "CI 46329750496 y 46329750440 success",
@@ -22,14 +22,19 @@
     "PR #127 c8ff5332e47b52fa430cdc56678cb77a776d23f0",
     "Run 47917954132 success; artefacto 16101679745; revisión 24311a7627e29e6264c98a9ae5ce2811b66629e7",
     "PR #150 commit 02f9768399ff6ac8493ad8f13b8684a288bd009d",
-    "SQ-80: un cierre previo; entrega observada única dirigida a practice, no se duplica"
+    "SQ-80: un cierre previo; entrega observada única dirigida a practice, no se duplica",
+    "Revisión 0eda9d4d93718de05070528fc727fb9326c5afd6 y delta de lotes sin cambios hasta la base observada 3de197bb59522aa9c4bc0eca367b5d740f9cd8de.",
+    "PR #167: tres tutoriales y fichas; blob 13c8ed5ba4a2b5cf9553456518772d4bb98c455b, commit 2e8cee132badde09fa2f8b3df29584aaaa347335, relectura conforme.",
+    "CI 48019306231 falló por schema; corregido tras lectura build.py 4084f0ed3f33d5e08977e7cba58b8901e73189c7; nuevos runs 48019426568 y 48019426897 pendientes.",
+    "PR #148 runs 48018293330 y 48018293295 success, borrador sujeto a CHOA.",
+    "SQ-80: cierre previo conservado sin repetir efecto; no se añade recepción de paquete."
   ],
   "blockers": [
-    "Matriz por nombre no certifica identidad de variantes ni enriquecimiento musical.",
-    "CI #150 pendiente de comprobar; checkpoint de rastreo no recuperado.",
-    "CHOA: 66 conflictos, 0 errores; REVIEW_REQUIRED."
+    "CI de #167 todavía pendiente tras corrección de esquema; no fusionar hasta verde.",
+    "PR #150: CI verde, fusionabilidad variable y revisión base anterior; no duplicar solicitud diaria.",
+    "Matriz nominal de 05/12; checkpoint de rastreo sin recuperar y enriquecimiento global sin medición fiable."
   ],
-  "next_step": "Validar CI #150 y preparar lote FMEL-1, MONK-1 y Arctic Scream con fuentes versionadas.",
+  "next_step": "Comprobar CI del commit 2e8cee1, revisar #167, resolver #150 sin nueva petición y continuar con siguiente candidato del índice.",
   "links": [
     {
       "label": "PR 68",
@@ -62,13 +67,25 @@
     {
       "label": "Solicitud diaria #150",
       "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/150"
+    },
+    {
+      "label": "Lote #167",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/167"
+    },
+    {
+      "label": "CI lote",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/48019426568"
+    },
+    {
+      "label": "CI catálogo lote",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/48019426897"
     }
   ],
   "progress": {
     "overall_percent": null,
     "quality": "unknown",
     "as_of": null,
-    "basis": "Matriz v0.7.0 de 05/12 con cruce nominal; no certifica revisión exhaustiva ni enriquecimiento musical.",
+    "basis": "Matriz v0.7.0 de 05/12 (554 filas, 58 tutoriales nominales, 13 referencias); lote #167 no integrado; cobertura exhaustiva y musical no medidas.",
     "phases": [
       {
         "id": "discovery",
@@ -76,7 +93,7 @@
         "status": "unknown",
         "percent": null,
         "evidence": [
-          "117 fuentes históricas en inventario"
+          "Tres identidades contrastadas por repositorio y versión; cuatro documentos primarios leídos."
         ]
       },
       {
@@ -85,7 +102,7 @@
         "status": "unknown",
         "percent": null,
         "evidence": [
-          "58/554 filas con tutorial nominal; 10 fuera del catálogo"
+          "58/554 tutoriales nominales históricos; 10 fuera del catálogo; tres nuevos tutoriales pendientes de CI #167."
         ]
       },
       {
@@ -93,7 +110,9 @@
         "name": "Clasificación musical",
         "status": "unknown",
         "percent": null,
-        "evidence": []
+        "evidence": [
+          "Tres fichas nuevas con afinidades inferidas, pendientes de integración."
+        ]
       }
     ]
   },
