@@ -40,8 +40,25 @@ jobs:
         run: python3 "$KB/sync_audit.py" --out dist --validate-only
       - name: Install dependency for existing emulator tests
         run: python3 -m pip install playwright==1.52.0
+      - name: Resolve actual checked-out PR scope base
+        if: github.event_name == 'pull_request'
+        env:
+          EXPECTED_PR_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          # The checkout is GitHub's synthetic merge commit. Its first parent
+          # is the base actually merged; the event's base.sha may be older.
+          mapfile -t parents < <(git cat-file -p HEAD | sed -n '/^$/q; s/^parent //p')
+          if [[ ${#parents[@]} != 2 || "${parents[1]}" != "$EXPECTED_PR_HEAD" || ! "${parents[0]}" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "Unexpected PR merge commit; refusing ambiguous scope audit" >&2
+            exit 1
+          fi
+          base="${parents[0]}"
+          git fetch --no-tags --depth=1 origin "$base"
+          printf 'AT23_SCOPE_BASE=%s\n' "$base" >> "$GITHUB_ENV"
+          printf 'Actual PR scope base: %s (event base: %s)\n' "$base" "$SCOPE_BASE"
       - name: Run unit and acceptance tests
-        run: python3 -m unittest discover -s "$KB" -v
+        run: SCOPE_BASE="${AT23_SCOPE_BASE:-$SCOPE_BASE}" python3 -m unittest discover -s "$KB" -v
       - name: Build versioned package and product indexes
         run: python3 "$KB/build.py" --out dist --version "$VERSION"
       - name: Generate coverage v0.7.0 from consolidated practice index
