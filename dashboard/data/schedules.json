@@ -1,23 +1,26 @@
 {
   "schema": 1,
   "timezone": "Europe/Madrid",
-  "updated_at": "2026-11-29T15:03:53Z",
-  "refresh_policy": "La página consulta estos datos al abrirse; botón para recargar manualmente.",
+  "updated_at": "2026-12-08T09:46:44Z",
+  "refresh_policy": "Instantánea manual de configuración consultada; no telemetría ni ejecución en tiempo real. Tras valid_until mostrar estado desconocido; no extrapolar siguiente ejecución ni activar tareas. Horario flexible es orientativo. No expone IDs ni instrucciones privadas. Sin cambios de programación.",
   "actions": [
     {
       "key": "analyzer",
       "title": "FM1 ANALIZER — Desarrollo",
       "frequency": "Cada hora",
       "minute": 20,
-      "enabled": true,
+      "enabled": false,
       "modules": [
         "protocol-analysis",
         "connectivity.wifi",
         "display.screen"
       ],
-      "next_run": "2026-11-29T17:20:00+01:00",
+      "next_run": null,
       "start_at": "2026-11-29T12:20:00Z",
-      "interval_hours": 1
+      "interval_hours": 1,
+      "schedule_status": "paused",
+      "timing_mode": "exact_schedule",
+      "configuration_updated_at": "2026-12-02T08:02:35.120007Z"
     },
     {
       "key": "knowledge-radar",
@@ -30,51 +33,122 @@
         "firmware.catalogue",
         "documentation.leads"
       ],
-      "next_run": "2026-11-29T17:30:00+01:00",
+      "next_run": "2026-12-08T13:30:00+01:00",
       "start_at": "2026-11-29T12:30:00Z",
-      "interval_hours": 4
+      "interval_hours": 4,
+      "schedule_status": "active",
+      "timing_mode": "exact_schedule",
+      "configuration_updated_at": "2026-12-08T08:32:33.315180Z"
     },
     {
       "key": "agenda",
       "title": "Agenda general FM1",
       "frequency": "Cada 6 horas",
       "minute": 40,
-      "enabled": true,
+      "enabled": false,
       "modules": [
         "todos los proyectos y módulos registrados"
       ],
-      "next_run": "2026-11-29T19:40:00+01:00",
+      "next_run": null,
       "start_at": "2026-11-29T12:40:00Z",
-      "interval_hours": 6
+      "interval_hours": 6,
+      "schedule_status": "paused",
+      "timing_mode": "exact_schedule",
+      "configuration_updated_at": "2026-12-01T03:11:56.663338Z"
     },
     {
       "key": "practice",
       "title": "FM1 PRACTICE — Producción",
       "frequency": "Cada hora",
       "minute": 0,
-      "enabled": true,
+      "enabled": false,
       "modules": [
         "firmware.tutorials",
         "firmware.catalogue",
         "documentation.leads"
       ],
-      "next_run": "2026-11-29T17:00:00+01:00",
+      "next_run": null,
       "start_at": "2026-11-29T12:00:00Z",
-      "interval_hours": 1
+      "interval_hours": 1,
+      "schedule_status": "paused",
+      "timing_mode": "exact_schedule",
+      "configuration_updated_at": "2026-12-05T23:03:08.745066Z"
     },
     {
       "key": "wifi",
       "title": "FM1 WIFI — Desarrollo",
       "frequency": "Cada hora",
       "minute": 10,
-      "enabled": true,
+      "enabled": false,
       "modules": [
         "connectivity.wifi",
         "display.screen"
       ],
-      "next_run": "2026-11-29T17:10:00+01:00",
+      "next_run": null,
       "start_at": "2026-11-29T12:10:00Z",
-      "interval_hours": 1
+      "interval_hours": 1,
+      "schedule_status": "paused",
+      "timing_mode": "exact_schedule",
+      "configuration_updated_at": "2026-12-01T03:11:58.906172Z"
+    },
+    {
+      "key": "youtube-radar",
+      "title": "YouTube FM1 Radar",
+      "frequency": "Diaria · horario flexible",
+      "interval_hours": 24,
+      "start_at": "2026-12-04T09:00:00+01:00",
+      "enabled": true,
+      "next_run": "2026-12-09T09:00:00+01:00",
+      "schedule_status": "active",
+      "timing_mode": "flexible_schedule",
+      "configuration_updated_at": "2026-12-08T08:25:32.018344Z",
+      "modules": [
+        "documentation.leads"
+      ]
+    },
+    {
+      "key": "screen",
+      "title": "FM1 SCREEN — Desarrollo",
+      "frequency": "Cada hora",
+      "interval_hours": 1,
+      "start_at": "2026-11-29T15:50:00+01:00",
+      "enabled": false,
+      "next_run": null,
+      "schedule_status": "paused",
+      "timing_mode": "exact_schedule",
+      "configuration_updated_at": "2026-12-05T21:16:40.171247Z",
+      "modules": [
+        "display.screen"
+      ]
+    },
+    {
+      "key": "visorpr",
+      "title": "Revisar y continuar VisorPR",
+      "frequency": "Diaria · horario flexible",
+      "interval_hours": 24,
+      "start_at": "2026-12-02T17:42:44Z",
+      "enabled": false,
+      "next_run": null,
+      "schedule_status": "paused",
+      "timing_mode": "flexible_schedule",
+      "configuration_updated_at": "2026-12-04T01:19:44.998918Z",
+      "modules": []
+    },
+    {
+      "key": "cross-cutting",
+      "title": "FM1 mejora transversal",
+      "frequency": "Cada hora · horario flexible",
+      "interval_hours": 1,
+      "start_at": "2026-11-30T22:32:20Z",
+      "enabled": false,
+      "next_run": null,
+      "schedule_status": "paused",
+      "timing_mode": "flexible_schedule",
+      "configuration_updated_at": "2026-12-06T01:12:53.093078Z",
+      "modules": []
     }
-  ]
+  ],
+  "verified_at": "2026-12-08T09:46:44Z",
+  "valid_until": "2026-12-09T09:46:44Z",
+  "verification": "observed_configuration_snapshot"
 }
