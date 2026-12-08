@@ -1,4 +1,4 @@
-# FM1 — Directiva transversal de almacén central privado v1.1
+# FM1 — Directiva transversal de almacén central privado v1.2
 
 Aprobación del propietario: 2026-12-08. Aplicable a todo productor de entregables FM1, en sus ejecuciones autorizadas. No es un nodo, canal de órdenes, permiso nuevo ni almacenamiento público.
 
@@ -32,6 +32,16 @@ El FM1 MASTER FILE INDEX es el catálogo privado del almacén, no otro repositor
 - Si falta acceso, registrar `BLOCKED_ACCESS` con entorno, etapa, error concreto y archivo solicitado; intentar únicamente una vía privada alternativa autorizada y verificable. Si ninguna existe, conservar el bloqueo y continuar trabajo independiente. No utilizar el repositorio público, enlaces de sesión ni mecanismos que eludan restricciones.
 - CHOA distingue `INDEX_FOUND`, `ARCHIVED_VERIFIED`, `HASH_VERIFIED` y `BLOCKED_ACCESS`; el acceso se certifica por consumidor y ejecución, no por el éxito del almacén central ni por otro nodo. CHOCOR coordina bloqueos reales sin crear canales nuevos. En el siguiente ciclo autorizado de cada nodo, incorporar evidencia de recuperación real cuando proceda, con fecha, resultado y referencia sanitizada. No activar tareas pausadas ni forzar una prueba ajena al alcance.
 - Primera evidencia independiente: STEPPA recuperó y verificó dos archivos ZIP de PRACTICE el 08/12/2026. Consultar el [registro técnico sanitizado](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/60c90754e6ed2f7e18a177a66674adb0ba85ad91/fm1-practice/knowledge-base/reports/STEPPA-S01-S04-CONTROL.md). Esta evidencia elimina el bloqueo de acceso de esa ejecución, no certifica el resto de los módulos.
+
+## Recuperación redundante privada (v1.2)
+
+El propietario ha autorizado Dropbox como réplica secundaria de entregables elegibles. La Biblioteca sigue siendo el origen canónico y el MASTER FILE INDEX el catálogo. Las rutas y referencias privadas se consultan exclusivamente en las instrucciones privadas autorizadas o el índice; no se publican en GitHub.
+
+- Antes de pedir otro adjunto al propietario, cada consumidor intenta localizar la versión exacta mediante el índice, recuperar desde la Biblioteca y, si no es posible, consultar la réplica Dropbox mediante una conexión autorizada. Comprobar existencia, tamaño, SHA-256 e integridad antes de utilizar el archivo. No confundir existencia de un conector, referencia o enlace con acceso binario real.
+- La tarea central existente concilia ambas ubicaciones. Solo replica artefactos autorizados para la audiencia del destino; no copia reservas ciegas, credenciales, kits de firma ni material restringido. No sobrescribe ni elimina originales; registra ruta e identificador del proveedor, estado y evidencia en el índice privado. No conserva enlaces temporales ni crea enlaces públicos.
+- Distinguir `PENDING_REPLICA`, `REPLICA_FOUND`, `REPLICA_CONTENT_VERIFIED` (huella del proveedor contrastada) y `HASH_VERIFIED` (bytes recuperados y SHA-256 comprobado). Si faltan herramientas o permisos, registrar `BLOCKED_ACCESS` y continuar el trabajo independiente sin inventar entregables.
+- Existe un piloto de réplica con subida y metadatos comprobados. Esto no certifica una descarga independiente ni la cobertura completa. La aceptación sigue siendo por consumidor y por archivo. Los colaboradores externos requieren autorización y conexión propias; no asumir permisos por pertenencia a FM1.
+- CHOA audita el acceso y CHOCOR coordina bloqueos conforme a sus funciones. Mantener tareas pausadas, frecuencias, permisos, arquitectura y exclusión de mantenimiento de Manager. No crear ejecutores adicionales.
 
 ## Privacidad
 GitHub solo conserva esta regla y evidencia sanitizada autorizada. No publicar archivos maestros, contenidos, nombres sensibles, enlaces privados ni identificadores. No cambia la arquitectura, los permisos, la autoridad de AUTO-RESOLVED ni el contrato de conocimiento.
