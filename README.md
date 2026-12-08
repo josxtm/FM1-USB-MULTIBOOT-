@@ -24,6 +24,9 @@ Repositorio central de proyectos independientes de software, investigación y do
 | AgendaPR | [feat/agendapr-android](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/feat/agendapr-android/agendapr/README.md) | `documentation_verified` | Visor Android independiente basado en la fuente original privada de Agenda; comprobar compilación y paridad vigentes. |
 | VisorPR | [feat/visorpr-android](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/feat/visorpr-android/visorpr/README.md) | `source_verified` | Visor histórico de PR; candidato sin firma documentado, automatización desactivada según orden del propietario; no es AgendaPR. |
 
+| FM1 CONNECTION LAB | [Alcance pendiente](FM1-UNIVERSE-INTAKE.md) | `research_unverified` | Simulación de montaje; rama y entregable no localizados. |
+| TD-3 PRACTICE !!! | [Alcance pendiente](FM1-UNIVERSE-INTAKE.md) | `research_unverified` | Guía HTML independiente; rama y entregable no localizados. |
+
 ## Puntos de entrada
 
 - [PROJECTS.md](PROJECTS.md): inventario humano.
@@ -33,7 +36,7 @@ Repositorio central de proyectos independientes de software, investigación y do
 - [Base de conocimiento](https://github.com/josxtm/FM1-USB-MULTIBOOT-/tree/docs/fm1-practice/fm1-practice/knowledge-base) · [Contrato](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/docs/fm1-practice/fm1-practice/knowledge-base/CONTRACT.md) · [Guía de CHOA y CHOCOR](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/docs/fm1-practice/fm1-practice/knowledge-base/CHO-V2-USER-GUIDE.md).
 - [Todas las ramas](https://github.com/josxtm/FM1-USB-MULTIBOOT-/branches) · [Actions](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions).
 
-El inventario separa código localizado, documentación y líneas de investigación. No implica que las APK estén publicadas, que el firmware sea seguro para instalar ni que se hayan realizado pruebas físicas. Reconciliación de descubrimiento: 2026-12-07; estado técnico por módulo.
+El inventario separa código localizado, documentación y líneas de investigación. No implica que las APK estén publicadas, que el firmware sea seguro para instalar ni que se hayan realizado pruebas físicas. Reconciliación de descubrimiento: 2026-12-08; estado técnico por módulo.
 
 ## Estándar documental del ecosistema
 [FM1 DOCUMENTATION STANDARD v1.0](FM1-DOCUMENTATION-STANDARD.md) — directiva común obligatoria para los módulos incluidos, excepto FM1 Manager To USB por decisión del propietario: funciones, características, manuales, cambios, compilaciones/ejecuciones, errores y evidencias. La documentación se mantiene en cada rama y no exige resolver previamente fallos de producto. Consultar el procedimiento en [AGENTS.md](AGENTS.md).

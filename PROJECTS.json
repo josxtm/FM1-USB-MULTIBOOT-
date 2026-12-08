@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "repository": "josxtm/FM1-USB-MULTIBOOT-",
-  "review_date": "2026-12-07",
+  "review_date": "2026-12-08",
   "default_branch": "main",
   "purpose": "Directorio de descubrimiento. Arquitectura completa en FM1-UNIVERSE.json; no certificación de releases ni autorización de destinos.",
   "knowledge_base": {
@@ -175,6 +175,26 @@
       "scope": "Visor histórico de PR; candidato sin firma documentado, automatización desactivada según orden del propietario; no es AgendaPR.",
       "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/feat/visorpr-android/visorpr/README.md",
       "physical_validation": "not_audited"
+    },
+    {
+      "id": "connection-lab",
+      "name": "FM1 CONNECTION LAB",
+      "branch": null,
+      "entry": null,
+      "status": "research_unverified",
+      "scope": "Simulación visual de montajes MIDI/audio/USB y conexiones para directo o grabación; desarrollo no localizado.",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/FM1-UNIVERSE-INTAKE.md",
+      "physical_validation": "not_audited"
+    },
+    {
+      "id": "td3-practice",
+      "name": "TD-3 PRACTICE !!!",
+      "branch": null,
+      "entry": null,
+      "status": "research_unverified",
+      "scope": "HTML independiente de aprendizaje del TD-3; entregable no localizado.",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/FM1-UNIVERSE-INTAKE.md",
+      "physical_validation": "not_audited"
     }
   ],
   "observed_branches": [
@@ -230,7 +250,7 @@
     "zero-w-android"
   ],
   "universe": {
-    "revision": "1.0.0",
+    "revision": "1.1.0",
     "path": "FM1-UNIVERSE.json",
     "guide": "FM1-UNIVERSE.md",
     "scope": "Mapa descriptivo; rutas operativas y estados se verifican en fuentes propias."

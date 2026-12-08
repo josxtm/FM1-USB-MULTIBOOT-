@@ -22,6 +22,9 @@ Fuente estructurada: [PROJECTS.json](PROJECTS.json). Cada fila representa un pro
 | AgendaPR | [feat/agendapr-android](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/feat/agendapr-android/agendapr/README.md) | `documentation_verified` | Visor Android independiente basado en la fuente original privada de Agenda; comprobar compilación y paridad vigentes. |
 | VisorPR | [feat/visorpr-android](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/feat/visorpr-android/visorpr/README.md) | `source_verified` | Visor histórico de PR; candidato sin firma documentado, automatización desactivada según orden del propietario; no es AgendaPR. |
 
+| FM1 CONNECTION LAB | [Alcance pendiente](FM1-UNIVERSE-INTAKE.md) | `research_unverified` | Simulación de montaje; rama y entregable no localizados. |
+| TD-3 PRACTICE !!! | [Alcance pendiente](FM1-UNIVERSE-INTAKE.md) | `research_unverified` | Guía HTML independiente; rama y entregable no localizados. |
+
 ## Ramas observadas durante el inventario
 
 - `docs/ecosystem-project-registry`
