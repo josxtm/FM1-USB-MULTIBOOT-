@@ -52,3 +52,7 @@ Instantánea documental de 2026-12-01, [código auditado](https://github.com/jos
 ANALIZER es responsable de compatibilidad por firmware/protocolo; SCREEN consume resultados. CHOA audita conocimiento y CHOCOR coordina dependencias. RX ONLY es el estado inicial, no una autorización TX general. No modificar firmware, bootloader o hardware.
 
 Rama `feat/fm1-analizer-android` · [PR #28](https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/28) · [Actions](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/workflows/fm1-analizer-android.yml) · [Licencia](LICENSE).
+
+## Arquitectura común FM1 UNIVERSE
+
+Consultar [mapa maestro](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/FM1-UNIVERSE.json) y [documentación](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/FM1-UNIVERSE.md) de `main` integrado antes de trabajar o representar relaciones. Fijar SHA, preservar IDs y etiquetar como obsoleta cualquier copia que no pueda actualizarse. No sustituir contratos técnicos, permisos, estados, telemetría ni aristas operativas de AUTO-RESOLVED. No reactivar módulos ni ampliar alcance por esta referencia.
