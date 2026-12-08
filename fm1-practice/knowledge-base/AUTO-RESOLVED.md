@@ -149,3 +149,7 @@ python3 fm1-practice/knowledge-base/auto_resolved.py --ref origin/fm1-dashboard-
 ## Reconciliación de arquitectura descriptiva — 2026-12-07
 
 [FM1 UNIVERSE — ARCHITECTURE & PROTOCOLS](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/FM1-UNIVERSE.md) · [FM1-UNIVERSE.json](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/FM1-UNIVERSE.json) reúne el universo ampliado. Su JSON no es el mapa operativo del protocolo: `dashboard/data/god-mode-topology.json` sigue siendo la referencia de validación de aristas y de evidencias históricas. No se altera el blob, los cuatro IDs de órdenes, los acuses, la versión v1.3, las autorizaciones, los horarios ni los criterios de adopción. Los lectores de visualización deben distinguir relaciones descriptivas de tráfico observado.
+
+
+## Archivo central privado — puerta de cierre transversal (2026-12-08)
+Aplicar la [directiva FM1-CENTRAL-ARCHIVE.md](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/FM1-CENTRAL-ARCHIVE.md) una vez integrada en main. Recuperar primero la versión autorizada desde el depósito privado; guardar y verificar cada ZIP/HTML/APK entregable generado antes de declarar su cierre íntegro. Si no hay acceso, registrar PENDING_ARCHIVE o BLOCKED_ACCESS y continuar trabajo independiente. CHOA audita evidencia real, CHOCOR coordina dependencias; Agenda observa. No introducir órdenes selectivas, acuses artificiales, cambios de topología, permisos, horarios o reactivaciones. Esta incorporación documental no acredita adopción individual ni ejecución física.

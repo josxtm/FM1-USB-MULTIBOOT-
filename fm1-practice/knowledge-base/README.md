@@ -75,3 +75,7 @@ La base central es la memoria verificable del ecosistema. [FM1 DOCUMENTATION STA
 ## Fuente única de arquitectura — reconciliación 2026-12-07
 
 [FM1 UNIVERSE — ARCHITECTURE & PROTOCOLS](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/FM1-UNIVERSE.md) · [FM1-UNIVERSE.json](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/FM1-UNIVERSE.json). Consultar la revisión integrada de `main` y fijar SHA antes de representar o cambiar relaciones. El JSON es descriptivo y no confiere permisos, destinos CHO, órdenes ni estado operativo. Las copias históricas conservan su SHA; si falla la lectura, señalar última versión verificada como obsoleta. No reactivar módulos, variar horarios ni simular paquetes. El mapa de validación de AUTO-RESOLVED y los acuses históricos se conservan sin cambios.
+
+
+## Almacén central privado de entregables
+Consultar [FM1-CENTRAL-ARCHIVE.md](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/FM1-CENTRAL-ARCHIVE.md) tras su integración en main. El maestro privado no se reconstruye ni publica: consultar el depósito, recuperar versión autorizada, guardar la nueva entrega y verificarla; informar bloqueo si falta acceso. CHOA y CHOCOR mantienen sus funciones de auditoría y coordinación, no nuevos permisos de almacenamiento.
