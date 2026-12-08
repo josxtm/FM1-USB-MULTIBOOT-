@@ -1,11 +1,11 @@
 # FM1 UNIVERSE — ARCHITECTURE & PROTOCOLS
 
-**Revisión 1.1.0 · 2026-12-08 · MWAVE-FM1**
+**Revisión 1.2.0 · 2026-12-08 · MWAVE-FM1**
 
 Referencia descriptiva común: [FM1-UNIVERSE.json](FM1-UNIVERSE.json). Separa inventario humano, relaciones técnicas declaradas, hipótesis e integraciones demostradas. Este mapa no es un sistema ejecutor, una nueva automatización ni una autorización.
 
 ## Inventario
-27 elementos de representación (incluye roles, registros, infraestructura y observadores; no 27 agentes), 44 relaciones descriptivas. Se conservan las 16 identidades y 23 aristas históricas de AUTO-RESOLVED. PROJECTS.json conserva identidades de descubrimiento; los alias kb → knowledge, knowledge (subrol) → knowledge-radar y choa/chocor → cho evitan duplicidades.
+28 elementos de representación (incluye roles, registros, infraestructura y observadores; no 28 agentes), 47 relaciones descriptivas. Se conservan las 16 identidades y 23 aristas históricas de AUTO-RESOLVED. PROJECTS.json conserva identidades de descubrimiento; los alias kb → knowledge, knowledge (subrol) → knowledge-radar y choa/chocor → cho evitan duplicidades.
 
 | ID | Elemento | Tipo | Responsabilidad | Fuente |
 | --- | --- | --- | --- | --- |
@@ -34,8 +34,9 @@ Referencia descriptiva común: [FM1-UNIVERSE.json](FM1-UNIVERSE.json). Separa in
 | synchronizer | FM1 Knowledge Synchronizer | workflow | Workflow determinista; construye índices y publica auditorías, solo lectura de datos de integración. | [canónica](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/docs/fm1-practice/fm1-practice/knowledge-base/README.md) |
 | cross-cutting | Mejora transversal FM1 | maintenance | Revisa mantenimiento documental en ciclos autorizados; no reemplaza responsables. | [canónica](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/FM1-DOCUMENTATION-STANDARD.md) |
 | steppa | STEPPA INTEGRATION | initiative | Guion transversal por fases; coordinación de reutilización técnica, sin agente autónomo. | [canónica](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/0cdf1cc254ad404196c5c61da0f7295bcab306b0/fm1-practice/knowledge-base/reports/STEPPA-GUION-MAESTRO-v1.0.md) |
-| connection-lab | FM1 CONNECTION LAB | product | Simulación visual de montajes MIDI/audio/USB y conexiones para directo o grabación; desarrollo no localizado. | [canónica](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/FM1-UNIVERSE-INTAKE.md) |
-| td3-practice | TD-3 PRACTICE !!! | product | HTML independiente de aprendizaje del TD-3; entregable no localizado. | [canónica](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/FM1-UNIVERSE-INTAKE.md) |
+| connection-lab | FM1 CONNECTION LAB | product | Simulación visual de montajes MIDI/audio/USB y conexiones para directo o grabación; desarrollo no localizado. | [canónica](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/docs/module-coordination/connection-lab.md) |
+| td3-practice | TD-3 PRACTICE !!! | product | HTML independiente de aprendizaje del TD-3; entregable no localizado. | [canónica](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/docs/module-coordination/td3-practice.md) |
+| youtube-radar | YouTube FM1 Radar | subrole | Especialización de Radar para vídeo: descubrimiento, deduplicación, clasificación y registro; no productor independiente. | [canónica](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/docs/module-coordination/youtube-radar.md) |
 
 ## Mapa de relaciones
 
@@ -43,6 +44,8 @@ Referencia descriptiva común: [FM1-UNIVERSE.json](FM1-UNIVERSE.json). Separa in
 flowchart LR
  subgraph K[Knowledge Radar]
  radar[FM1 Radar] -->|evidencia| knowledge[FM1 Knowledge]
+ ytradar[YouTube FM1 Radar] -. hallazgos .-> radar
+ ytradar -. contraste .-> knowledge
  knowledge -->|solicitud| radar
  end
  knowledge --> proposals[Propuestas]
@@ -74,6 +77,7 @@ flowchart LR
  steppa -. fases .-> practice
  lab[CONNECTION LAB] -. conceptual .-> link
  lab -. conceptual .-> td3[TD-3 PRACTICE]
+ lab -. audio .-> music
 ```
 
 Diagrama resumido; el inventario de aristas completo es el JSON. Las flechas no prueban transporte. Los roles y canales no son nuevos ejecutores. Las aristas de órdenes siguen siendo las cuatro históricas, con autorización efectiva separada. Manager, Multiboot, Zero W y Emulator/QA conservan sus propuestas declaradas; VisorPR es independiente.
@@ -124,6 +128,9 @@ Diagrama resumido; el inventario de aristas completo es el JSON. Las flechas no 
 | connection-lab | practice | setup-learning | conceptual | descriptive_only |
 | connection-lab | td3-practice | setup-learning | conceptual | descriptive_only |
 | td3-practice | practice | musical-learning | conceptual | descriptive_only |
+| youtube-radar | radar | video-evidence | documented | descriptive_only |
+| youtube-radar | knowledge | video-review | documented | descriptive_only |
+| connection-lab | music-analyzer | audio-learning | conceptual | descriptive_only |
 
 ## Protocolos y directivas
 
@@ -173,10 +180,13 @@ Ciclo: recuperar → priorizar → resolver con alternativa segura y acotada →
 | STEPPA INTEGRATION | no aplica; no orden ni agente |
 | FM1 CONNECTION LAB | sin autorización documentada |
 | TD-3 PRACTICE !!! | sin autorización documentada |
+| YouTube FM1 Radar | comparte productor Knowledge Radar; sin autorización independiente |
 
 ## Iniciativas recientes y líneas de investigación
 
 [Registro de alcance](FM1-UNIVERSE-INTAKE.md). STEPPA es transversal, no un nuevo ejecutor; BBL es investigación de Knowledge Radar pendiente de selección (PR #148). CONNECTION LAB y TD-3 PRACTICE quedan como proyectos de descubrimiento sin rama ni artefacto verificados. Las PR de STEPPA y BBL no se fusionan por esta revisión. DotJos sustituye a CodexJos dentro del guion STEPPA; no se amplían atribuciones.
+
+Reconciliación v1.2: [CONNECTION LAB](docs/module-coordination/connection-lab.md), [TD-3 PRACTICE](docs/module-coordination/td3-practice.md) y [YouTube FM1 Radar](docs/module-coordination/youtube-radar.md) tienen fichas propias; las dos primeras no acreditan recuperación de producto. [Acta STEPPA](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/5933e8ca8dcaf0af4715b72295fb26fedb0fdb43/fm1-practice/knowledge-base/reports/STEPPA-S01-S04-CONTROL.md) y [cierre documental BBL](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/bf6477d6107f3d9f425fb6db2b6572092f10d67e/fm1-practice/knowledge-base/reports/BBL-RESEARCH-PHASE-07-PEDAGOGY-AND-CLOSURE-2026-12-08.md) son evidencias de sus responsables, no estados de ejecución ni autorizaciones nuevas. Los CI Knowledge Synchronizer de #142 y #148 fallan en la revisión consultada; no fusionar por esta reconciliación.
 
 ## Consumo y mantenimiento: fuente única
 
