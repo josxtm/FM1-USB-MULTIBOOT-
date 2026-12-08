@@ -1,4 +1,4 @@
-# FM1 — Directiva transversal de almacén central privado v1.0
+# FM1 — Directiva transversal de almacén central privado v1.1
 
 Aprobación del propietario: 2026-12-08. Aplicable a todo productor de entregables FM1, en sus ejecuciones autorizadas. No es un nodo, canal de órdenes, permiso nuevo ni almacenamiento público.
 
@@ -21,6 +21,17 @@ El depósito canónico privado es la carpeta `/ALMACEN CENTRAL/FM1/` de la Bibli
 
 ## Aceptación por nodo
 En el informe ordinario, registrar referencia a esta directiva, prueba de acceso real (lectura), prueba de guardado y lectura posterior de un entregable auténtico cuando se genere, integridad comprobada, resultado y bloqueos. Sin entregable nuevo, verificar lectura autorizada si procede y marcar prueba de escritura pendiente; no crear archivos ficticios. Nodos pausados: política aplicable en futura ejecución autorizada, sin reactivación. Publicación de la regla no prueba adopción individual; los acuses provienen del nodo real. Usar estados política publicada, adoptada documentalmente, lectura verificada, escritura verificada y bloqueado/pendiente; no simular acuses.
+
+## Índice maestro privado y recuperación por consumidor (v1.1)
+
+El FM1 MASTER FILE INDEX es el catálogo privado del almacén, no otro repositorio de entregables ni una autorización de acceso. Consultar la página privada desde las instrucciones autorizadas del nodo; si no está accesible, consultar la Biblioteca canónica. No almacenar la URL privada o sus identificadores en este repositorio público.
+
+- Buscar por módulo y nombre/version exactos. El índice mantiene ruta, referencia privada auténtica, tamaño, SHA-256 cuando verificado, estado de archivo, fecha y estado de aprobación separado. Un nombre coincidente o una versión más reciente no autorizan sustituir el maestro.
+- La tarea central existente concilia el depósito y actualiza el índice cada hora. Paginación completa, identificadores únicos, conservar las variantes y el inventario anterior si la consulta falla; verificar lectura posterior y no afirmar actualización si falta acceso.
+- Recuperar los bytes mediante una herramienta de archivos autorizada, comprobar tamaño, SHA-256 conocido e integridad del formato. La lectura del índice o de metadatos de una página no acredita descarga binaria; la lectura de Pages no admite ZIP/APK ordinarios.
+- Si falta acceso, registrar `BLOCKED_ACCESS` con entorno, etapa, error concreto y archivo solicitado; intentar únicamente una vía privada alternativa autorizada y verificable. Si ninguna existe, conservar el bloqueo y continuar trabajo independiente. No utilizar el repositorio público, enlaces de sesión ni mecanismos que eludan restricciones.
+- CHOA distingue `INDEX_FOUND`, `ARCHIVED_VERIFIED`, `HASH_VERIFIED` y `BLOCKED_ACCESS`; el acceso se certifica por consumidor y ejecución, no por el éxito del almacén central ni por otro nodo. CHOCOR coordina bloqueos reales sin crear canales nuevos. En el siguiente ciclo autorizado de cada nodo, incorporar evidencia de recuperación real cuando proceda, con fecha, resultado y referencia sanitizada. No activar tareas pausadas ni forzar una prueba ajena al alcance.
+- Primera evidencia independiente: STEPPA recuperó y verificó dos archivos ZIP de PRACTICE el 08/12/2026. Consultar el [registro técnico sanitizado](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/60c90754e6ed2f7e18a177a66674adb0ba85ad91/fm1-practice/knowledge-base/reports/STEPPA-S01-S04-CONTROL.md). Esta evidencia elimina el bloqueo de acceso de esa ejecución, no certifica el resto de los módulos.
 
 ## Privacidad
 GitHub solo conserva esta regla y evidencia sanitizada autorizada. No publicar archivos maestros, contenidos, nombres sensibles, enlaces privados ni identificadores. No cambia la arquitectura, los permisos, la autoridad de AUTO-RESOLVED ni el contrato de conocimiento.
