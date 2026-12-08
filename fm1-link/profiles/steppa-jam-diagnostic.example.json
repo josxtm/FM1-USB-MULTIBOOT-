@@ -1,0 +1,16 @@
+{
+  "master": "internal",
+  "bpm": 125,
+  "routes": [],
+  "steppa": {
+    "schema":"fm1-link-steppa/1",
+    "firmware":"1.0.1",
+    "mode":"jam-diagnostic",
+    "transport":[],
+    "jam":[
+      {"channel":15,"number":21,"kind":"cc","role":"fm1_a","action":"observe-knob","encoding":"relative-twos-complement"},
+      {"channel":15,"number":22,"kind":"cc","role":"fm1_a","action":"observe-button","encoding":"edge"},
+      {"channel":16,"number":60,"kind":"note","role":"fm1_a","action":"observe-note","encoding":"edge"}
+    ]
+  }
+}

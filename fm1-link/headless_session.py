@@ -17,7 +17,7 @@ import time
 from pathlib import Path
 from control import private_directory, request
 from enroll_usb import EnrollmentGateway
-from profile_store import normalize_profile,DraftStore
+from profile_store import normalize_profile,DraftStore,profile_from_status
 from recovery import run_supervisor
 from usb_router import validate_config
 from web_gateway import Gateway,read_token
@@ -96,7 +96,7 @@ def begin_rebind(directory,status):
     if status.get("recovery_state")!="maintenance" or status.get("running") is not False:
         raise ValueError("MIDI must be detached first")
     previous=checked_config({"bindings":record["bindings"],
-        "profile":{k:status[k] for k in ("master","bpm","routes")}})
+        "profile":profile_from_status(status)})
     replace_record(directory,record,{"mode":"enrollment","previous":previous})
 
 def finish_rebind(directory,bindings=None):

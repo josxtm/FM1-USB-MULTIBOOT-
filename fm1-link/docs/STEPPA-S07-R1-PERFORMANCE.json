@@ -1,0 +1,62 @@
+{
+  "architecture": "x86_64",
+  "peak_rss_kib": 13568,
+  "physical_tx": 0,
+  "python": "3.12.16",
+  "rows": [
+    {
+      "bpm": 40,
+      "cpu_ms_median": 303.852149,
+      "messages_per_repeat": 120002,
+      "profile": "legacy",
+      "skipped_ticks": 0,
+      "wall_ms_median": 303.865397
+    },
+    {
+      "bpm": 40,
+      "cpu_ms_median": 354.505004,
+      "messages_per_repeat": 120002,
+      "profile": "steppa",
+      "skipped_ticks": 0,
+      "wall_ms_median": 355.042496
+    },
+    {
+      "bpm": 125,
+      "cpu_ms_median": 308.625197,
+      "messages_per_repeat": 120002,
+      "profile": "legacy",
+      "skipped_ticks": 0,
+      "wall_ms_median": 308.642623
+    },
+    {
+      "bpm": 125,
+      "cpu_ms_median": 329.150415,
+      "messages_per_repeat": 120002,
+      "profile": "steppa",
+      "skipped_ticks": 0,
+      "wall_ms_median": 329.197627
+    },
+    {
+      "bpm": 240,
+      "cpu_ms_median": 274.17239,
+      "messages_per_repeat": 120002,
+      "profile": "legacy",
+      "skipped_ticks": 0,
+      "wall_ms_median": 274.258096
+    },
+    {
+      "bpm": 240,
+      "cpu_ms_median": 332.686439,
+      "messages_per_repeat": 120002,
+      "profile": "steppa",
+      "skipped_ticks": 0,
+      "wall_ms_median": 332.731743
+    }
+  ],
+  "scope": "software_simulated_destinations",
+  "workload": {
+    "input_messages": 100000,
+    "repeats": 5,
+    "ticks": 20000
+  }
+}

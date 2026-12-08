@@ -1,0 +1,83 @@
+S07-R1 · ejecuciones locales · cero MIDI físico
+=== Antes, S07 exacta + cuatro tests, 4 FAIL ===
+test_generation_loss_reports_and_does_not_replay_new_generation (test_steppa_s07_r1.ReleaseRecoveryTests.test_generation_loss_reports_and_does_not_replay_new_generation) ... FAIL
+test_partial_panic_does_not_repeat_delivered_off (test_steppa_s07_r1.ReleaseRecoveryTests.test_partial_panic_does_not_repeat_delivered_off) ... FAIL
+test_permanent_failure_keeps_uncertainty_visible (test_steppa_s07_r1.ReleaseRecoveryTests.test_permanent_failure_keeps_uncertainty_visible) ... FAIL
+test_transient_note_off_only_retries_pending_release (test_steppa_s07_r1.ReleaseRecoveryTests.test_transient_note_off_only_retries_pending_release) ... FAIL
+
+======================================================================
+FAIL: test_generation_loss_reports_and_does_not_replay_new_generation (test_steppa_s07_r1.ReleaseRecoveryTests.test_generation_loss_reports_and_does_not_replay_new_generation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_steppa_s07_r1.py", line 73, in test_generation_loss_reports_and_does_not_replay_new_generation
+    self.assertEqual(self.r.status().get("unresolved_note_releases"),1)
+AssertionError: None != 1
+
+======================================================================
+FAIL: test_partial_panic_does_not_repeat_delivered_off (test_steppa_s07_r1.ReleaseRecoveryTests.test_partial_panic_does_not_repeat_delivered_off)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_steppa_s07_r1.py", line 63, in test_partial_panic_does_not_repeat_delivered_off
+    self.assertEqual(self.releases(self.old.attempts),[
+AssertionError: Lists differ: [('fm1_a', (128, 60, 0)), ('fm1_b', (128, 60, 0))] != [('fm1_a', (128, 60, 0)), ('fm1_b', (128, 60, 0)), ('fm1_b', (128, 60, 0))]
+
+Second list contains 1 additional elements.
+First extra element 2:
+('fm1_b', (128, 60, 0))
+
+- [('fm1_a', (128, 60, 0)), ('fm1_b', (128, 60, 0))]
++ [('fm1_a', (128, 60, 0)), ('fm1_b', (128, 60, 0)), ('fm1_b', (128, 60, 0))]
+?                                              +++++++++++++++++++++++++
+
+
+======================================================================
+FAIL: test_permanent_failure_keeps_uncertainty_visible (test_steppa_s07_r1.ReleaseRecoveryTests.test_permanent_failure_keeps_uncertainty_visible)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_steppa_s07_r1.py", line 88, in test_permanent_failure_keeps_uncertainty_visible
+    self.assertEqual(self.r.status().get("unresolved_note_releases"),1)
+AssertionError: None != 1
+
+======================================================================
+FAIL: test_transient_note_off_only_retries_pending_release (test_steppa_s07_r1.ReleaseRecoveryTests.test_transient_note_off_only_retries_pending_release)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_steppa_s07_r1.py", line 53, in test_transient_note_off_only_retries_pending_release
+    self.assertEqual(self.releases(self.old.attempts),[
+AssertionError: Lists differ: [('fm1_a', (128, 60, 32)), ('fm1_b', (128, 60, 32))] != [('fm1_a', (128, 60, 32)), ('fm1_b', (128, 60, 32)), ('fm1_b', (128, 60, 0))]
+
+Second list contains 1 additional elements.
+First extra element 2:
+('fm1_b', (128, 60, 0))
+
+- [('fm1_a', (128, 60, 32)), ('fm1_b', (128, 60, 32))]
++ [('fm1_a', (128, 60, 32)), ('fm1_b', (128, 60, 32)), ('fm1_b', (128, 60, 0))]
+?                                                    +++++++++++++++++++++++++
+
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.004s
+
+FAILED (failures=4)
+=== Después, suite completa ===
+test_generation_loss_reports_and_does_not_replay_new_generation (test_steppa_s07_r1.ReleaseRecoveryTests.test_generation_loss_reports_and_does_not_replay_new_generation) ... ok
+test_partial_panic_does_not_repeat_delivered_off (test_steppa_s07_r1.ReleaseRecoveryTests.test_partial_panic_does_not_repeat_delivered_off) ... ok
+test_permanent_failure_keeps_uncertainty_visible (test_steppa_s07_r1.ReleaseRecoveryTests.test_permanent_failure_keeps_uncertainty_visible) ... ok
+test_transient_note_off_only_retries_pending_release (test_steppa_s07_r1.ReleaseRecoveryTests.test_transient_note_off_only_retries_pending_release) ... ok
+ERROR: test_round_trip (test_control.SocketTests.test_round_trip)
+PermissionError: [Errno 1] Operation not permitted
+ERROR: test_second_listener_refused (test_control.SocketTests.test_second_listener_refused)
+PermissionError: [Errno 1] Operation not permitted
+Ran 247 tests in 2.243s
+FAILED (errors=2)
+=== Después, solo dos AF_UNIX excluidas ===
+
+----------------------------------------------------------------------
+Ran 245 tests in 1.325s
+
+OK
+=== Navegador ===
+playwright._impl._errors.Error: BrowserType.launch: Executable doesn't exist at /home/agent/.cache/ms-playwright/chromium_headless_shell-1234/chrome-headless-shell-linux64/chrome-headless-shell
+Chrome for Testing, descarga: HTTP 403.
+=== Aislamiento de red ===
+unshare: unshare failed: Operation not permitted

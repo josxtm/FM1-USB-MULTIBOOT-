@@ -30,9 +30,14 @@ def normalize_profile(data):
             "routes":[dict(source=r.source,destination=r.destination,input_channel=r.input_channel,
                            output_channel=r.output_channel,kinds=list(r.kinds),cc_allow=list(r.cc_allow))
                       for r in engine.routes]}
+    if "steppa" in data:
+        result["steppa"]=engine.steppa
     if len(encode(result))>MAX_PROFILE:
         raise ValueError("perfil demasiado grande")
     return result
+
+def profile_from_status(status):
+    return {k:status[k] for k in ("master","bpm","routes","steppa") if k in status}
 
 def encode(data):
     return json.dumps(data,ensure_ascii=True,allow_nan=False,indent=2).encode()+b"\n"

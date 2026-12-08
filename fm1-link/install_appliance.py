@@ -20,13 +20,14 @@ from usb_router import validate_config
 
 # Fixed destinations only; never install unlisted content as root.
 UNITS=("fm1-link-appliance.target","fm1-link-ap.service","fm1-link-midi.service","fm1-link-http.service")
-CODE=("README.md","router.py","usb_router.py","midi_engine.py","alsa_bridge.py","control.py",
+CODE=("README.md","router.py","usb_router.py","midi_engine.py","steppa_profile.py","alsa_bridge.py","control.py",
       "recovery.py","web_gateway.py","profile_store.py","ap_config.py","install_appliance.py","enroll_usb.py",
     "enrollment/index.html","enrollment/app.js","enrollment/style.css",
     "commission_seed.py","enrollment/prepare_sd.html","setup_boot.py","headless_session.py",
     "systemd/setup/fm1-link-setup-ap.service","systemd/setup/fm1-link-setup-http.service",
       "routes.example.json","bindings.example.json","profile.example.json",
-      "profiles/shrub-163-dual.example.json","web/index.html","web/style.css","web/app.js",
+      "profiles/shrub-163-dual.example.json","profiles/steppa-normal.example.json",
+      "profiles/steppa-jam-diagnostic.example.json","web/index.html","web/style.css","web/app.js",
       "network/fm1-link.nft","network/ap_lifecycle.py")
 SOURCE=set(CODE)|{"systemd/system/"+u for u in UNITS}
 NM="/etc/NetworkManager/system-connections/FM1-LINK.nmconnection"

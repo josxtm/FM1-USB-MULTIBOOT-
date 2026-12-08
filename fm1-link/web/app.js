@@ -18,22 +18,24 @@ document.body.classList.toggle("light",stored("light",false)===true);
 $("theme").onclick=()=>save("light",document.body.classList.toggle("light"));
 $("full").onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else notice("Este navegador no permite pantalla completa; usa Añadir a inicio si está disponible.")}catch{notice("Pantalla completa no disponible.")}};
 function valid(s){return s&&typeof s.running==="boolean"&&Object.prototype.hasOwnProperty.call(names,s.master)&&(s.bpm===null||Number.isFinite(s.bpm))&&Array.isArray(s.routes)&&Array.isArray(s.recent)&&["received","sent","skipped_clock_ticks"].every(k=>Number.isSafeInteger(s[k])&&s[k]>=0)}
+function profileState(s){return {master:s.master,bpm:s.bpm,routes:s.routes,...(s.steppa?{steppa:s.steppa}:{})}}
 function render(){
   $("rebind").hidden=$("rebind-help").hidden=!rebindCap;
   $("rebind").disabled=!token||!state||busy||draftBusy||state.running||state.held_notes!==0||state.held_pedals!==0||!["ready","waiting","disarmed","maintenance"].includes(state.recovery_state);
   const phase=state?.recovery_state, ready=!phase||phase==="ready";
-  const live=state!==null&&ready, internal=live&&state.master==="internal", enabled=internal&&!busy;
+  const live=state!==null&&ready, internal=live&&state.master==="internal", jam=state?.steppa?.mode==="jam-diagnostic", enabled=internal&&!busy&&!jam;
   $("recovery-panel").hidden=!phase||phase==="ready";
   $("recovery-reason").textContent=phase==="waiting"?"Esperando USB: "+(state.recovery_reason||""):phase==="disarmed"?"USB verificado. Detén los secuenciadores, suelta teclas y pedales. Rearma antes de tocar.":phase==="maintenance"?"MIDI desconectado. Consulta Ajustes para completar la reasignación.":"";
+  if(phase==="disarmed"&&state.unresolved_note_releases>0) $("recovery-reason").textContent+=" Hubo liberaciones de notas sin verificar. Comprueba los instrumentos antes de rearmar.";
   $("arm").disabled=busy||draftBusy||phase!=="disarmed"||state.held_notes!==0||state.held_pedals!==0;
-  $("connection").textContent=live?"Sesión activa":phase==="waiting"?"Esperando USB":phase==="disarmed"?"Rearme requerido":phase==="maintenance"?"Mantenimiento":"Sin sesión";
+  $("connection").textContent=live?(jam?"JAM diagnóstico · sin salida MIDI":state.steppa?"STEPPA normal":"Sesión activa"):phase==="waiting"?"Esperando USB":phase==="disarmed"?"Rearme requerido":phase==="maintenance"?"Mantenimiento":"Sin sesión";
   $("master").textContent=live?names[state.master]:"—";
   $("tempo").textContent=live&&state.bpm!==null?String(Math.round(state.bpm*10)/10):"—";
   $("transport").textContent=live?(state.running?"RUNNING":"STOPPED"):phase==="disarmed"?"REARME":phase==="waiting"?"ESPERANDO USB":phase==="maintenance"?"MANTENIMIENTO":"SIN DATOS";
   if(live&&state.bpm!==null&&!dirty)$("bpm").value=state.bpm;
   $("bpm").disabled=!enabled;
   all("[data-delta], [data-preset], #apply-bpm").forEach(b=>b.disabled=!enabled);
-  all("[data-action]").forEach(b=>{const a=b.dataset.action;b.disabled=busy||!live||(a!=="panic"&&(!internal||(a==="stop"?!state.running:state.running)))});
+  all("[data-action]").forEach(b=>{const a=b.dataset.action;b.disabled=busy||!live||jam||(a==="continue"&&!!state.steppa)||(a!=="panic"&&(!internal||(a==="stop"?!state.running:state.running)))});
   $("export").disabled=!internal||busy;
   $("copy-active").disabled=!live||state.bpm===null||busy;
   $("load-draft").disabled=$("stage-draft").disabled=!token||busy||draftBusy;
@@ -81,12 +83,12 @@ async function api(action=null){
 $("connect").onclick=()=>{rebindCap=false;generation++;token=$("token").value.trim();$("token").value="";state=null;if(!token){notice("Introduce la clave local.");render();return}if(!busy)api();loadCapabilities()};
 $("disconnect").onclick=()=>{rebindCap=false;generation++;token="";state=null;notice("Interfaz desconectada; el motor puede seguir funcionando.");render()};
 all("[data-action]").forEach(b=>b.onclick=()=>api({action:b.dataset.action}));
-$("arm").onclick=()=>{if(state?.recovery_state==="disarmed"&&confirm("¿Rearmar MIDI? Detén los secuenciadores y libera las teclas y pedales. No inicia el reloj."))api({action:"arm",expected_revision:state.profile_revision})};
+$("arm").onclick=()=>{if(state?.recovery_state==="disarmed"&&confirm("¿Rearmar MIDI? Detén los secuenciadores y libera las teclas y pedales. No inicia el reloj."+ (state.unresolved_note_releases>0?" Comprueba antes que no quede ninguna nota sonando.":"")))api({action:"arm",expected_revision:state.profile_revision})};
 $("bpm").oninput=()=>{dirty=true};
 all("[data-delta]").forEach(b=>b.onclick=()=>{dirty=true;$("bpm").value=Math.max(40,Math.min(240,(Number($("bpm").value)||125)+Number(b.dataset.delta)))});
 $("apply-bpm").onclick=()=>{const bpm=Number($("bpm").value);if(!Number.isFinite(bpm)||bpm<40||bpm>240){notice("BPM debe estar entre 40 y 240.");return}api({action:"bpm",bpm})};
 all("[data-preset]").forEach(b=>b.onclick=()=>api({action:"bpm",bpm:Number(b.dataset.preset)}));
-$("export").onclick=()=>{if(!state||state.bpm===null)return;const data={master:state.master,bpm:state.bpm,routes:state.routes};const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));const a=document.createElement("a");a.href=url;a.download="fm1-link-profile.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+$("export").onclick=()=>{if(!state||state.bpm===null)return;const data=profileState(state);const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));const a=document.createElement("a");a.href=url;a.download="fm1-link-profile.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
 function drawGraph(){
   all("[data-node]").forEach(n=>{const [x,y]=positions[n.dataset.node];n.style.left=x+"%";n.style.top=y+"%"});
   const svg=$("cables");svg.replaceChildren();
@@ -112,7 +114,8 @@ let library=stored("profiles",[]);
 if(!Array.isArray(library))library=[];
 library=library.filter(x=>x&&typeof x.name==="string"&&x.name.length<=64&&x.profile).slice(0,40);
 function normalize(p){
-  if(!p||Object.keys(p).sort().join()!=="bpm,master,routes"||!["internal","minilab","fm1_a","fm1_b"].includes(p.master)||typeof p.bpm!=="number"||!Number.isFinite(p.bpm)||p.bpm<40||p.bpm>240||!Array.isArray(p.routes)||p.routes.length>32)throw Error("Perfil inválido: comprueba maestro, BPM y rutas.");
+  if(!p||!["bpm,master,routes","bpm,master,routes,steppa"].includes(Object.keys(p).sort().join())||!["internal","minilab","fm1_a","fm1_b"].includes(p.master)||typeof p.bpm!=="number"||!Number.isFinite(p.bpm)||p.bpm<40||p.bpm>240||!Array.isArray(p.routes)||p.routes.length>32)throw Error("Perfil inválido: comprueba maestro, BPM y rutas.");
+  if(p.steppa!==undefined&&(!p.steppa||p.master!=="internal"||p.steppa.schema!=="fm1-link-steppa/1"||p.steppa.firmware!=="1.0.1"||!["normal","jam-diagnostic"].includes(p.steppa.mode)))throw Error("Perfil STEPPA inválido.");
   const ins=new Set(),outs=new Set();
   for(const r of p.routes){
     if(!r||Object.keys(r).sort().join()!=="cc_allow,destination,input_channel,kinds,output_channel,source"||r.source!=="minilab"||!["fm1_a","fm1_b"].includes(r.destination)||![r.input_channel,r.output_channel].every(n=>Number.isInteger(n)&&n>=1&&n<=16)||!Array.isArray(r.kinds)||!Array.isArray(r.cc_allow)||r.kinds.some(k=>!midiKinds.some(m=>m[0]===k))||r.cc_allow.some(n=>!Number.isInteger(n)||n<0||n>119)||new Set(r.kinds).size!==r.kinds.length||new Set(r.cc_allow).size!==r.cc_allow.length||r.kinds.includes(128)!==r.kinds.includes(144))throw Error("Ruta inválida. Note On y Off deben ir juntos; CC 0–119.");
@@ -131,6 +134,7 @@ function getDraft(){
 function controlField(label,element){const l=document.createElement("label");l.append(document.createTextNode(label),element);return l}
 function selectField(options,value,change){const el=document.createElement("select");for(const [v,t] of options){const o=document.createElement("option");o.value=v;o.textContent=t;el.append(o)}el.value=value;el.onchange=()=>change(el.value);return el}
 function redrawDraft(){
+  $("draft-mode").textContent=draft.steppa?"STEPPA 1.0.1 · "+draft.steppa.mode+" · las asignaciones específicas se conservan desde el JSON.":"Perfil MIDI genérico.";
   $("draft-master").value=draft.master;$("draft-bpm").value=draft.bpm;
   const root=$("draft-routes");root.replaceChildren();
   draft.routes.forEach((r,i)=>{
@@ -151,7 +155,7 @@ function redrawDraft(){
 $("draft-master").onchange=()=>draft.master=$("draft-master").value;
 $("draft-bpm").oninput=()=>draft.bpm=Number($("draft-bpm").value);
 $("add-route").onclick=()=>{if(draft.routes.length>=32)return draftNotice("Máximo 32 rutas.");draft.routes.push(newRoute());redrawDraft()};
-$("copy-active").onclick=()=>{if(state&&state.bpm!==null){draft=clone({master:state.master,bpm:state.bpm,routes:state.routes});redrawDraft();draftNotice("Sesión copiada al borrador; no aplicada.")}};
+$("copy-active").onclick=()=>{if(state&&state.bpm!==null){draft=clone(profileState(state));redrawDraft();draftNotice("Sesión copiada al borrador; no aplicada.")}};
 function showLibrary(){
   $("profile-list").replaceChildren();
   for(const item of library){const o=document.createElement("option");o.value=item.name;o.textContent=item.name;$("profile-list").append(o)}
@@ -218,7 +222,7 @@ function diagnosticSnapshot(s,at,now){
     recovery_state:["ready","waiting","disarmed","maintenance"].includes(s.recovery_state)?s.recovery_state:null,
     running:typeof s.running==="boolean"?s.running:null,
     master:["internal","minilab","fm1_a","fm1_b"].includes(s.master)?s.master:null,
-    ...pick(s,["bpm","received","sent","skipped_clock_ticks","held_notes","held_pedals","recovery_count","profile_revision"]),
+    ...pick(s,["bpm","received","sent","skipped_clock_ticks","held_notes","held_pedals","recovery_count","profile_revision","unresolved_note_releases"]),
     clock_timing:{scope:"software_pre_send_dispatch",...pick(s.clock_timing,["samples","p95_lateness_upper_ns","max_lateness_ns","interval_samples","p95_interval_error_upper_ns","max_interval_error_ns"])},
     worker_diagnostics:{scope:"midi_worker_only",...pick(s.worker_diagnostics,["cpu_average_percent","peak_rss_kib"]),
       route_monitor:pick(s.worker_diagnostics?.route_monitor,["successful_samples","last_duration_ns","max_duration_ns","interval_ms","freshness_limit_ms"])},
