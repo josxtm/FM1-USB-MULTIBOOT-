@@ -82,3 +82,7 @@ Mantener README o equivalente, características, instalación/operación, arquit
 
 ## Índice documental — 2026-12-01
 [Portada](README.md) · [Arquitectura](ARCHITECTURE.md) · [Compilaciones y pruebas](TESTING.md) · [Historial](HISTORY.md) · [Incidencias y prioridades](KNOWN_ISSUES.md). El guion describe objetivos de desarrollo, no funciones físicas acreditadas. La edición de diagnóstico revisada solo ofrece lectura y catálogo. Mantener proyecto aplazado y aplicar mantenimiento permanente mediante revisiones autorizadas, sin reactivar Manager ni Zero W.
+
+## Arquitectura común FM1 UNIVERSE
+
+Consultar [mapa maestro](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/FM1-UNIVERSE.json) y [documentación](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/FM1-UNIVERSE.md) de `main` integrado antes de trabajar o representar relaciones. Fijar SHA, preservar IDs y etiquetar como obsoleta cualquier copia que no pueda actualizarse. No sustituir contratos técnicos, permisos, estados, telemetría ni aristas operativas de AUTO-RESOLVED. No reactivar módulos ni ampliar alcance por esta referencia.
