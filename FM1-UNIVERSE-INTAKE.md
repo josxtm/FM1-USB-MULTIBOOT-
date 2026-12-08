@@ -26,3 +26,18 @@ Los dos proyectos con rama no localizada se mantienen como descubrimiento pendie
 - AgendaPR PR #163: CI shell PASS en consulta, no firma, instalación ni Site desplegado acreditados.
 
 Las fichas nuevas sirven como puntos de consulta del propietario y agentes. No hay nueva orden, autorización de integración física ni ampliación de registros técnicos.
+
+## Seguimiento de incidencias — 2026-12-08 (posterior a v1.2)
+Este seguimiento actualiza el diagnóstico temporal de la revisión v1.2; no altera los 28 elementos, 47 aristas, 18 proyectos ni 8 mecanismos. Los resultados anteriores permanecen como histórico, no como estado operativo.
+
+| Incidencia | Resultado observado | Pendiente |
+|---|---|---|
+| STEPPA #142 | Head 251e9949b9be3112ee8ccc7e83f26dc1f575d0af; [Synchronizer 48024003148](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/48024003148) y [Catalogue 48024003158](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/48024003158) SUCCESS; PR abierta, mergeable. Referencia base actualizada y nuevo informe de alcance; entregas intactas. | Aceptación por centro STEPPA; no fusionada. |
+| BBL #148 | Head 77cba5c2e2096c9226374359d156966e2015b427; [Synchronizer 48019203691](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/48019203691) y [Catalogue 48019203647](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/48019203647) SUCCESS; mergeable=true, borrador. | Revisión del responsable; no fusionada. |
+| AT23 recurrente | [PR #171](https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/171) integrada en docs/fm1-practice, merge 28234fde41abd75d6a22bf150ec82f2651471ece. Reproducción local Git shallow y [CI 48024435487](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/48024435487), 121 tests PASS; el primer padre del merge real es la base de AT23. No cambia asserts, CHOA baseline, admisión de órdenes, frecuencias ni permisos. | Observar futuros CI; no afirmar que todos los futuros fallos queden resueltos. |
+| AgendaPR | [PR #163](https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/163) integrada, merge ddf203c6b3596e7f693e92aca277368e6c14245b; [CI posterior 48024048173](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/48024048173) SUCCESS; artefacto 16150328790 descargado, CRC, identidad, SHA-256 APK 4c4e781c453e68f900e95e2fac4faf85add2c80765edcacdb5303b573544efae y commit comprobados. ZIP privado SHA-256 dc6380d51f73fa8c6016d30022ec1de874b08877aab8fb86db11cc789a5d834e comprobado. Kit privado entregable al propietario. | Firma original, instalación, red WebView y prueba física; no publicar fuente ni clave. |
+| Agenda | ZIP candidato v25 preservado, CRC y SHA-256 634f2629aa7fbe2790f1b6ef4fe063534519bbe76ab2223d4d5821a7d3dfda4f comprobados. | Navegador conectado no accesible desde sesión; Site no desplegado. |
+| CONNECTION LAB / TD-3 PRACTICE | Nueva búsqueda de ramas y repositorios accesibles sin coincidencias; las fichas de coordinación permanecen vigentes. | Recuperación de entregables privados; no reconstruir ni inventar versiones. |
+| SCREEN #154 | APK/tablet PASS, teléfono FAIL tras reintento; [run 47958538754](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47958538754), AssertionError: Could not reach Muestras within the drawer after searching both directions. #149 tiene candidato S03 con CI PASS, no integrado en rama de producto. | Coordinar con responsable SCREEN/STEPPA; no fusionar candidato ajeno ni relajar smoke visual. |
+
+Los cambios de código se limitan a la corrección del auditor existente y al shell AgendaPR ya revisado. No se altera topología, autoridad, telemetría ni hardware.
