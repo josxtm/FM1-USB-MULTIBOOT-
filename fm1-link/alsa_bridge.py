@@ -84,6 +84,71 @@ class ClockTiming:
                 "p95_interval_error_upper_ns":self._p95(self.jitter_bins,self.jitter_count,self.jitter_max),
                 "max_interval_error_ns":self.jitter_max if self.jitter_count else None}
 
+class HarmonicInput:
+    """Bounded observation of received MiniLab keys, never of sounding audio.
+
+    Manual arm supplies an assumed silent/centered baseline. The transport has
+    no upstream sequence numbers, so silent loss cannot be certified absent.
+    Ambiguous pitch/hold semantics fail closed until a new session.
+    """
+    def __init__(self):
+        self.notes = [set() for _ in range(16)]
+        self.faults = [None] * 16
+        self.armed = False
+
+    def invalidate(self, channel, reason):
+        if self.faults[channel] is None:
+            self.faults[channel] = reason
+        self.notes[channel].clear()
+
+    def disable(self):
+        for channel in range(16):
+            self.invalidate(channel, "observer_fault")
+
+    def arm(self):
+        for channel, notes in enumerate(self.notes):
+            if notes:
+                self.invalidate(channel, "baseline_not_empty")
+        self.armed = True
+
+    def observe(self, role, message):
+        if role != "minilab":
+            return
+        status = message[0]
+        if status >= 0xF0:
+            if status not in (0xF8, 0xFA, 0xFB, 0xFC, 0xFE, 0xF2):
+                for channel in range(16):
+                    self.invalidate(channel, "unsupported_system")
+            return
+        channel = status & 15
+        if self.faults[channel] is not None:
+            return
+        kind = status & 0xF0
+        notes = self.notes[channel]
+        if kind == 0x90 and message[2] > 0:
+            if message[1] in notes:
+                self.invalidate(channel, "repeated_note_on")
+            else:
+                notes.add(message[1])
+        elif kind in (0x80, 0x90):
+            if message[1] not in notes:
+                self.invalidate(channel, "unmatched_note_off")
+            else:
+                notes.remove(message[1])
+        elif kind == 0xE0 and tuple(message[1:]) != (0, 64):
+            self.invalidate(channel, "pitch_bend")
+        elif kind == 0xB0 and (message[1] in (64, 66, 69) and message[2] >= 64 or
+                               message[1] in (6, 38, 96, 97, 98, 99, 100, 101, 120, 121, 123, 124, 125, 126, 127)):
+            self.invalidate(channel, "unsupported_cc")
+
+    def snapshot(self):
+        return {"scope": "observed_minilab_keys_not_audio", "baseline": "operator_assumed",
+                "channels": [dict(channel=i+1, valid=self.armed and self.faults[i] is None,
+                                  reason=self.faults[i] or (None if self.armed else "await_arm"),
+                                  notes=sorted(self.notes[i]) if self.armed and self.faults[i] is None else [])
+                             for i in range(16)]}
+
+
 class Session:
     def __init__(self,engine,clock,send):
         self.engine,self.clock,self.send=engine,clock,send
@@ -98,6 +163,7 @@ class Session:
         self.pedals=set()
         self.last_musical=None
         self.profile_revision=0
+        self.harmonic=HarmonicInput()
         self.timing=ClockTiming()
 
     def record(self,direction,role,message):
@@ -146,6 +212,11 @@ class Session:
                 self.record('in',role,tuple(message[:3]))
         if forward:
             self.emit(events)
+        # Observe only after the existing routing work; never send from the observer.
+        try:
+            self.harmonic.observe(role,message)
+        except Exception:
+            self.harmonic.disable()
 
     def tick(self,now):
         if not self.started or self.closed:
@@ -168,7 +239,7 @@ class Session:
                 "profile_revision":self.profile_revision,
                 "routes":[dict(source=r.source,destination=r.destination,input_channel=r.input_channel,
                                output_channel=r.output_channel,kinds=list(r.kinds),cc_allow=list(r.cc_allow)) for r in self.engine.routes],
-                "recent":list(self.recent)}
+                "recent":list(self.recent),"harmony":self.harmonic.snapshot()}
 
     def command(self,data,now):
         if not self.started or self.closed:

@@ -353,3 +353,9 @@ La imagen R21.1 (CI #189, commit 2fb8715139a2371c211075e70c497e99dc6de21d) tení
 ## Arquitectura común FM1 UNIVERSE
 
 Consultar [mapa maestro](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/FM1-UNIVERSE.json) y [documentación](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/FM1-UNIVERSE.md) de `main` integrado antes de trabajar o representar relaciones. Fijar SHA, preservar IDs y etiquetar como obsoleta cualquier copia que no pueda actualizarse. No sustituir contratos técnicos, permisos, estados, telemetría ni aristas operativas de AUTO-RESOLVED. No reactivar módulos ni ampliar alcance por esta referencia.
+
+## Candidato MUSIC THEORY — monitor armónico de entrada
+
+PR #184: observación nominal del MiniLab en la sesión headless existente, 16 canales, cálculo de candidatos exactos en el navegador (89 fórmulas proyectadas de CORE v1.0.0, SHA-256 d9e08c1ff738dbce5a01c3ca750c952b1ad718483b292dd8dd468b33b669f424). Se exige un mínimo de tres clases. Muestra todos los candidatos y bajo observado, no selecciona tonalidad ni inversión única. No abre puertos, suscripciones, rutas, API, TX ni red adicionales. Las 12 clases se resaltan por canal; sin datos antiguos cuando se pierde la sesión. La observación arranca tras el rearme existente, con baseline silencioso y centrado supuesto por operador. Los mensajes ambiguos o sustain/bend invalidan el canal hasta nueva sesión. No se detectan pérdidas silenciosas previas a la recepción; no equivale a notas audibles. Diagnóstico exportable R22 no cambia. Sin hardware ni medición ARMv6 certificada.
+
+Pruebas del componente aislado: 9 unitarias Python y 1069 comparaciones exactas JavaScript/Python sobre el catálogo fijado PASS locales. Se añaden pruebas de integración de Session para ejecución en suite LINK; CI de producto y pruebas del candidato completo pendientes. No se genera SD ni ZIP de producto en este cambio. Aplicar FM1 CENTRAL ARCHIVE vigente antes de cerrar cualquier entrega.
