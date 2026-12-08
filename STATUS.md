@@ -47,3 +47,6 @@ FM1 UNIVERSE v1.1.0: 27 elementos, 44 relaciones, 18 entradas de descubrimiento;
 ## FM1 UNIVERSE v1.3 — MUSIC THEORY
 
 29 elementos, 58 relaciones, 19 proyectos y ocho protocolos. CORE localizado e integrado en KB por #179; adaptadores y complementos en preparación, no integraciones efectivas. Ver [acta F00–F10](https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/186). Se conservan las rutas y estados históricos; no acredita despliegue de AgendaPR.
+
+## Reconciliación FM1 UNIVERSE v1.4 — 2026-12-08
+30 elementos, 69 relaciones descriptivas, 19 proyectos y ocho protocolos/mecanismos. FIRMWARE LAB es iniciativa transversal (F6 diseño; F5 abierta), no agente ni destino adicional. [Ficha](docs/module-coordination/firmware-lab.md). CONNECTION LAB: entregables privados localizados, lectura binaria independiente de candidato pendiente; TD-3 sin fuente localizada. MUSIC THEORY CORE integrado, consumidores privados pendientes. La certificación v1.2 sigue siendo histórica; esta revisión requiere CI del inventario y verificación independiente de los visores. Directiva de respaldo v1.4 aplicable; evidencia privada permanece en índice privado. No se modifican autoridades, topología histórica, programación ni ramas de producto.
