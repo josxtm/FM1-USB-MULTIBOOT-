@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "revision": "1.0.0",
-  "review_date": "2026-12-07",
+  "revision": "1.1.0",
+  "review_date": "2026-12-08",
   "repository": "josxtm/FM1-USB-MULTIBOOT-",
   "authority": "descriptive_only",
   "canonical_path": "FM1-UNIVERSE.json",
@@ -258,6 +258,36 @@
       "scope": "Revisa mantenimiento documental en ciclos autorizados; no reemplaza responsables.",
       "source": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/FM1-DOCUMENTATION-STANDARD.md",
       "auto_resolved_reference": "referencia v1.3 observada; no certificación actual"
+    },
+    {
+      "id": "steppa",
+      "parent": null,
+      "name": "STEPPA INTEGRATION",
+      "kind": "initiative",
+      "project_id": null,
+      "scope": "Guion transversal por fases; coordinación de reutilización técnica, sin agente autónomo.",
+      "source": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/0cdf1cc254ad404196c5c61da0f7295bcab306b0/fm1-practice/knowledge-base/reports/STEPPA-GUION-MAESTRO-v1.0.md",
+      "auto_resolved_reference": "no aplica; no orden ni agente"
+    },
+    {
+      "id": "connection-lab",
+      "parent": null,
+      "name": "FM1 CONNECTION LAB",
+      "kind": "product",
+      "project_id": "connection-lab",
+      "scope": "Simulación visual de montajes MIDI/audio/USB y conexiones para directo o grabación; desarrollo no localizado.",
+      "source": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/FM1-UNIVERSE-INTAKE.md",
+      "auto_resolved_reference": "sin autorización documentada"
+    },
+    {
+      "id": "td3-practice",
+      "parent": null,
+      "name": "TD-3 PRACTICE !!!",
+      "kind": "product",
+      "project_id": "td3-practice",
+      "scope": "HTML independiente de aprendizaje del TD-3; entregable no localizado.",
+      "source": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/FM1-UNIVERSE-INTAKE.md",
+      "auto_resolved_reference": "sin autorización documentada"
     }
   ],
   "edges": [
@@ -589,6 +619,138 @@
       "evidence": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/docs/fm1-music-analizer/fm1-music-analizer/README.md",
       "transport_verified": false,
       "note": "Uso documentado de emulador para timbres; no nueva ruta automática."
+    },
+    {
+      "id": "steppa:knowledge-radar:phase-scope",
+      "source": "steppa",
+      "target": "knowledge-radar",
+      "kind": "phase-scope",
+      "status": "documented",
+      "scope": "descriptive_only",
+      "evidence": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/0cdf1cc254ad404196c5c61da0f7295bcab306b0/fm1-practice/knowledge-base/reports/STEPPA-GUION-MAESTRO-v1.0.md",
+      "transport_verified": false,
+      "note": "S00: fuentes y evidencia; no orden ni aceptación de fase."
+    },
+    {
+      "id": "steppa:choa:phase-scope",
+      "source": "steppa",
+      "target": "choa",
+      "kind": "phase-scope",
+      "status": "documented",
+      "scope": "descriptive_only",
+      "evidence": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/0cdf1cc254ad404196c5c61da0f7295bcab306b0/fm1-practice/knowledge-base/reports/STEPPA-GUION-MAESTRO-v1.0.md",
+      "transport_verified": false,
+      "note": "S00/S11: auditoría y revisión; no orden ni aceptación de fase."
+    },
+    {
+      "id": "steppa:analyzer:phase-scope",
+      "source": "steppa",
+      "target": "analyzer",
+      "kind": "phase-scope",
+      "status": "documented",
+      "scope": "descriptive_only",
+      "evidence": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/0cdf1cc254ad404196c5c61da0f7295bcab306b0/fm1-practice/knowledge-base/reports/STEPPA-GUION-MAESTRO-v1.0.md",
+      "transport_verified": false,
+      "note": "S01/S02: protocolos, perfiles y fixtures RX ONLY; no orden ni aceptación de fase."
+    },
+    {
+      "id": "steppa:screen:phase-scope",
+      "source": "steppa",
+      "target": "screen",
+      "kind": "phase-scope",
+      "status": "documented",
+      "scope": "descriptive_only",
+      "evidence": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/0cdf1cc254ad404196c5c61da0f7295bcab306b0/fm1-practice/knowledge-base/reports/STEPPA-GUION-MAESTRO-v1.0.md",
+      "transport_verified": false,
+      "note": "S03: renderer y replay; no orden ni aceptación de fase."
+    },
+    {
+      "id": "steppa:music-analyzer:phase-scope",
+      "source": "steppa",
+      "target": "music-analyzer",
+      "kind": "phase-scope",
+      "status": "documented",
+      "scope": "descriptive_only",
+      "evidence": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/0cdf1cc254ad404196c5c61da0f7295bcab306b0/fm1-practice/knowledge-base/reports/STEPPA-GUION-MAESTRO-v1.0.md",
+      "transport_verified": false,
+      "note": "S04–S06: corpus y evaluación; no orden ni aceptación de fase."
+    },
+    {
+      "id": "steppa:link:phase-scope",
+      "source": "steppa",
+      "target": "link",
+      "kind": "phase-scope",
+      "status": "documented",
+      "scope": "descriptive_only",
+      "evidence": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/0cdf1cc254ad404196c5c61da0f7295bcab306b0/fm1-practice/knowledge-base/reports/STEPPA-GUION-MAESTRO-v1.0.md",
+      "transport_verified": false,
+      "note": "S07: perfiles MIDI; no orden ni aceptación de fase."
+    },
+    {
+      "id": "steppa:emulator-qa:phase-scope",
+      "source": "steppa",
+      "target": "emulator-qa",
+      "kind": "phase-scope",
+      "status": "documented",
+      "scope": "descriptive_only",
+      "evidence": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/0cdf1cc254ad404196c5c61da0f7295bcab306b0/fm1-practice/knowledge-base/reports/STEPPA-GUION-MAESTRO-v1.0.md",
+      "transport_verified": false,
+      "note": "S02/S08: QA; física solo autorizada; no orden ni aceptación de fase."
+    },
+    {
+      "id": "steppa:practice:phase-scope",
+      "source": "steppa",
+      "target": "practice",
+      "kind": "phase-scope",
+      "status": "documented",
+      "scope": "descriptive_only",
+      "evidence": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/0cdf1cc254ad404196c5c61da0f7295bcab306b0/fm1-practice/knowledge-base/reports/STEPPA-GUION-MAESTRO-v1.0.md",
+      "transport_verified": false,
+      "note": "S09: formación; no orden ni aceptación de fase."
+    },
+    {
+      "id": "connection-lab:link:setup-learning",
+      "source": "connection-lab",
+      "target": "link",
+      "kind": "setup-learning",
+      "status": "conceptual",
+      "scope": "descriptive_only",
+      "evidence": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/FM1-UNIVERSE-INTAKE.md",
+      "transport_verified": false,
+      "note": "Complementariedad de representación física y rutas MIDI; no integración."
+    },
+    {
+      "id": "connection-lab:practice:setup-learning",
+      "source": "connection-lab",
+      "target": "practice",
+      "kind": "setup-learning",
+      "status": "conceptual",
+      "scope": "descriptive_only",
+      "evidence": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/FM1-UNIVERSE-INTAKE.md",
+      "transport_verified": false,
+      "note": "Formación de montaje; no integración."
+    },
+    {
+      "id": "connection-lab:td3-practice:setup-learning",
+      "source": "connection-lab",
+      "target": "td3-practice",
+      "kind": "setup-learning",
+      "status": "conceptual",
+      "scope": "descriptive_only",
+      "evidence": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/FM1-UNIVERSE-INTAKE.md",
+      "transport_verified": false,
+      "note": "Uso y aprendizaje del TD-3; no integración."
+    },
+    {
+      "id": "td3-practice:practice:musical-learning",
+      "source": "td3-practice",
+      "target": "practice",
+      "kind": "musical-learning",
+      "status": "conceptual",
+      "scope": "descriptive_only",
+      "evidence": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/FM1-UNIVERSE-INTAKE.md",
+      "transport_verified": false,
+      "note": "Metodología didáctica complementaria; aplicaciones independientes."
     }
   ],
   "protocols": [
@@ -716,11 +878,27 @@
     {
       "name": "GitHub Actions",
       "role": "Ejecución determinista"
+    },
+    {
+      "name": "DotJos",
+      "role": "STEPPA: protocolos, pantalla y enrutamiento; sustituye CodexJos en el guion; no autorización adicional",
+      "source": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/0cdf1cc254ad404196c5c61da0f7295bcab306b0/fm1-practice/knowledge-base/reports/STEPPA-GUION-MAESTRO-v1.0.md"
     }
   ],
   "limitations": [
     "No comprobación de planificador actual ni CI de todos los productos.",
     "Visor privado y APK no desplegados por este cambio.",
     "No modifica permisos, pausas, telemetría, protocolo, rutas físicas ni registro técnico CHO."
-  ]
+  ],
+  "research_lines": [
+    {
+      "id": "bbl-mod-swapper",
+      "owner": "knowledge-radar",
+      "status": "documented_pending_selection",
+      "source": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/a3cb39a9aa21b5451df8fbb5d078241cb259a34f/fm1-practice/knowledge-base/reports/BBL-MOD-SWAPPER-VIDEO-FUNCTIONAL-INVENTORY-2026-12-08.md",
+      "related_pr": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/148",
+      "note": "24 funcionalidades; no nodo, orden, selección ni integración."
+    }
+  ],
+  "initiative_register": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/FM1-UNIVERSE-INTAKE.md"
 }
