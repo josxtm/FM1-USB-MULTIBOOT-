@@ -1,0 +1,416 @@
+{
+  "schema": 1,
+  "version": "1.0.0",
+  "date": "2026-12-08",
+  "quality": "research",
+  "limitations": "Selección de tres filas pendientes del artefacto 16149094169, revisión 59c1bb8; identidades contrastadas con instantánea 08/12 blob c2e9d560e215267067b092219196c827c36ad06a. AISLING actualizado de 1.8 a 1.8.2 antes de publicar. Sin ejecución de emulador, prueba física, instalación, visionado ni validación de compatibilidad. Afinidades y prácticas propias, no testimonios. No consulta directa al Hub. Identificadores de género propuestos para filtros, no se modifica registro canónico.",
+  "tutorials": {
+    "FiMba-1": {
+      "ver": "0.7.0",
+      "typ": "Tutorial verificado documentalmente; ejercicio original no ejecutado",
+      "src": "https://github.com/jadamsowers/fm1-fimba/blob/v0.7.0/README.md",
+      "goal": "Diseñar un motivo de kalimba y comparar material y ataque",
+      "steps": [
+        "Abrir el simulador oficial en sesión desechable y bajar MASTER; comprobar que el layout es Tine en SEL (Keys).",
+        "Elegir Steel con SELECT y registrar escala, tonalidad y valores de HOME (Tine).",
+        "Tocar un motivo de tres teclas blancas alternando lados del centro; repetir exactamente la digitación.",
+        "Cambiar SELECT a Bamboo y comparar el mismo motivo; volver a Steel y probar Hardness y Decay por separado.",
+        "En ENV (Body), comparar Box y Board manteniendo el resto; usar REC para apagar las resonancias antes de comparar.",
+        "Restituir valores, registrar diferencias esperadas/observadas y conservar solo las notas de ensayo."
+      ],
+      "result": "Se espera contraste de brillo, resonancia y duración sin cambiar deliberadamente el motivo. No se ha comprobado el audio.",
+      "warning": "Beta; no instalar. REC amortigua todas las láminas; PLAY congela la nube granular, no es transporte. SAVE largo reinicia ajustes; evitarlo.",
+      "module": "firmware.tutorials",
+      "targets": [
+        "practice"
+      ],
+      "verification_status": "confirmed",
+      "evidence": [
+        {
+          "kind": "documentation",
+          "reference": "https://github.com/jadamsowers/fm1-fimba/blob/v0.7.0/README.md",
+          "blob_sha": "6acce9848347125ab1b1cf7f3f631e5f1407a77a",
+          "section": "How we got here; Controls; Buttons; Encoders; Tine; Character; Body",
+          "accessed_utc": "2026-12-08"
+        }
+      ],
+      "integration_status": {
+        "practice": "pending"
+      },
+      "physical_test_status": "not_tested",
+      "emulator_test_status": "not_tested"
+    },
+    "Tessera Synth": {
+      "ver": "3.7.7",
+      "typ": "Tutorial verificado documentalmente; ejercicio original no ejecutado",
+      "src": "https://github.com/Rastapopolix/tessera/blob/v3.7.7/GETTING_STARTED.md",
+      "goal": "Comparar patrón generativo repetible y variación controlada con ritmo independiente",
+      "steps": [
+        "Abrir el simulador oficial con un proyecto de prueba; comprobar los sonidos actuales y bajar MASTER.",
+        "Elegir pista 1 con ALGORITHM, abrir SEQ (GEN), seleccionar TURING en MODE y activar PLAY.",
+        "Comparar dos vueltas con PROB en 0 y otras dos con PROB alrededor de 20.",
+        "En ARP (EVOLVE), anotar el valor de ROLL y probar otro; volver al valor original y observar el patrón.",
+        "Seleccionar pista 4 y elegir ATLAS si se ha cargado un kit de percusión; ajustar DENS con moderación.",
+        "Volver a pista 1, probar EVERY 4 y AMOUNT moderado; detener PLAY y registrar semilla, parámetros y diferencias."
+      ],
+      "result": "Se espera comparar la estabilidad del patrón con su evolución y una capa rítmica separada; no se certifica repetibilidad PCM.",
+      "warning": "Solo simulador, sin instalación ni escritura en FM-1. Experimental; autor advierte que ciertos guardados pueden sobrescribir calibración de radio del firmware original. Proyectos SOURCE KEYS incompatibles con 3.6.2 o anteriores.",
+      "module": "firmware.tutorials",
+      "targets": [
+        "practice"
+      ],
+      "verification_status": "confirmed",
+      "evidence": [
+        {
+          "kind": "documentation",
+          "reference": "https://github.com/Rastapopolix/tessera/blob/v3.7.7/README.md",
+          "blob_sha": "25e5be3471b5c79106f77d9d4eab835e19af486c",
+          "section": "What's inside; New in 3.7; Install",
+          "accessed_utc": "2026-12-08"
+        },
+        {
+          "kind": "documentation",
+          "reference": "https://github.com/Rastapopolix/tessera/blob/v3.7.7/GETTING_STARTED.md",
+          "blob_sha": "8f4bf5b6674f8f136bd057bf6b6a3e42b2de6b16",
+          "section": "Hear it; Let a generator play; Find a line; Let it play itself",
+          "accessed_utc": "2026-12-08"
+        }
+      ],
+      "integration_status": {
+        "practice": "pending"
+      },
+      "physical_test_status": "not_tested",
+      "emulator_test_status": "not_tested"
+    },
+    "AISLING": {
+      "ver": "1.8.2",
+      "typ": "Tutorial verificado documentalmente; ejercicio original no ejecutado",
+      "src": "https://github.com/stephencummins/fm1-aisling/blob/v1.8.2/docs/MANUAL.md",
+      "goal": "Construir una respuesta melódica sobre una textura generativa y comparar densidad",
+      "steps": [
+        "Abrir el emulador del autor sin conectar hardware, bajar MASTER y seleccionar Skellig con PRESETS.",
+        "Escuchar un ciclo inicial; anotar tonalidad y tempo mostrados.",
+        "Tocar tres o más notas blancas separadas, hacer una pausa y observar si Lead responde a la frase.",
+        "Abrir ARP (Sequence); anotar Density y Length, reducir Density y comparar con la configuración inicial.",
+        "Pulsar REC brevemente para retener el eco; repetir brevemente y pulsar REC de nuevo para liberarlo.",
+        "Pulsar PLAY para detener la pieza, esperar la cola de efectos y restituir los valores anotados."
+      ],
+      "result": "Se espera una textura con respuesta de Lead y diferencias en densidad de arpa y retención del eco; sin observación propia.",
+      "warning": "No instalar ni guardar sobre datos propios. AISLING comparte almacenamiento con NACHTFAHRT, DUB-1 y AMB-1; el primer guardado puede reemplazar datos. MASTER no regula audio USB; usar nivel del receptor.",
+      "module": "firmware.tutorials",
+      "targets": [
+        "practice"
+      ],
+      "verification_status": "confirmed",
+      "evidence": [
+        {
+          "kind": "documentation",
+          "reference": "https://github.com/stephencummins/fm1-aisling/blob/v1.8.2/README.md",
+          "blob_sha": "07b14509569f9c947b7460aa3f9f8aaa1d3d928e",
+          "section": "MIDI; Saved pieces; What's new in 1.8.2",
+          "accessed_utc": "2026-12-08"
+        },
+        {
+          "kind": "documentation",
+          "reference": "https://github.com/stephencummins/fm1-aisling/blob/v1.8.2/docs/MANUAL.md",
+          "blob_sha": "8b8cb9e92d95598f8395c308155173c98502daca",
+          "section": "Getting started; Controls; version 1.8.2",
+          "accessed_utc": "2026-12-08"
+        }
+      ],
+      "integration_status": {
+        "practice": "pending"
+      },
+      "physical_test_status": "not_tested",
+      "emulator_test_status": "not_tested"
+    }
+  },
+  "catalogue": [
+    {
+      "name": "FiMba-1",
+      "version": "0.7.0",
+      "author": "jadamsowers",
+      "release_date": "2026-11-09",
+      "catalogue_key": "hub:fimba",
+      "kind": "Modelado físico / instrumento de láminas",
+      "status": "Documentación primaria leída; afinidad musical inferida; integración pendiente",
+      "url": "https://github.com/jadamsowers/fm1-fimba/blob/v0.7.0/README.md",
+      "summary_es": [
+        "Kalimba virtual con láminas modeladas físicamente.",
+        "Deriva de FoMni, sobre X0X y Felucca según el autor.",
+        "Las teclas blancas se organizan como láminas; existe layout Keyboard alternativo.",
+        "SELECT cambia entre seis materiales, entre ellos acero, bambú y vidrio.",
+        "Hardness controla el carácter del ataque; Decay ajusta duración.",
+        "ENV permite elegir cuerpo resonante.",
+        "Character incorpora desgaste, deslizamiento y afinación.",
+        "FX ofrece eco ping-pong, reverberación y color de cinta.",
+        "LFO controla la nube granular y su dispersión.",
+        "ARP conmuta patrones de mbira, no un arpegiador universal.",
+        "El autor documenta beta y simulador WASM; no se ha repetido su prueba física."
+      ],
+      "genres": [
+        {
+          "id": "ambient",
+          "fit": "primary",
+          "reason": "Resonancias y nube granular.",
+          "verification_status": "hypothesis",
+          "demonstrated_use": null
+        },
+        {
+          "id": "minimal",
+          "fit": "secondary",
+          "reason": "Motivos de láminas y patrones cortos.",
+          "verification_status": "hypothesis",
+          "demonstrated_use": null
+        },
+        {
+          "id": "melodic-techno",
+          "fit": "secondary",
+          "reason": "Plucks tonales para contraste con capas sostenidas.",
+          "verification_status": "hypothesis",
+          "demonstrated_use": null
+        }
+      ],
+      "example_es": "A 122 BPM en un proyecto externo, repetir un motivo de tres notas sobre cuatro pulsos con dos silencios; comparar Steel y Bamboo y variar el decaimiento antes de añadir eco.",
+      "limitations": [
+        "Beta según autor.",
+        "No se ha medido polifonía, latencia o fidelidad física.",
+        "No se ha comprobado licencia de activos ni MIDI detallado."
+      ],
+      "community_recommendations": null,
+      "latest_other_version": null,
+      "searches": [
+        {
+          "url": "https://github.com/jadamsowers/fm1-fimba/blob/v0.7.0/README.md",
+          "result": "Documento de autor versionado leído, secciones citadas"
+        }
+      ],
+      "beta": true,
+      "lineage": "FoMni → FiMba-1; antecedentes X0X/Felucca",
+      "synthesis": "Modelado de láminas y cuerpos resonantes",
+      "sampler": null,
+      "sequencer": "Patrones de mbira",
+      "midi": "Simulador admite MIDI según README; mapeo pendiente",
+      "module": "firmware.catalogue",
+      "targets": [
+        "practice"
+      ],
+      "verification_status": "confirmed",
+      "evidence": [
+        {
+          "kind": "documentation",
+          "reference": "https://github.com/jadamsowers/fm1-fimba/blob/v0.7.0/README.md",
+          "blob_sha": "6acce9848347125ab1b1cf7f3f631e5f1407a77a",
+          "section": "How we got here; Controls; Buttons; Encoders; Tine; Character; Body",
+          "accessed_utc": "2026-12-08"
+        }
+      ],
+      "integration_status": {
+        "practice": "pending"
+      },
+      "physical_test_status": "not_tested",
+      "emulator_test_status": "not_tested"
+    },
+    {
+      "name": "Tessera Synth",
+      "version": "3.7.7",
+      "author": "Theo Dainis (Rastapopolix)",
+      "release_date": "2026-12-02",
+      "catalogue_key": "hub:tessera",
+      "kind": "Groovebox generativa",
+      "status": "Documentación primaria leída; afinidad musical inferida; integración pendiente",
+      "url": "https://github.com/Rastapopolix/tessera/blob/v3.7.7/README.md",
+      "summary_es": [
+        "Cuatro pistas pueden combinar pasos escritos y trece generadores.",
+        "Deriva de Melodee (Tess), a su vez de Melodee y Felucca.",
+        "TURING, EUCLID y otros motores generan frases con semilla.",
+        "EVOLVE cambia patrones; FORM construye secciones.",
+        "CHAIN, ENERGY y PIECE estructuran composiciones largas.",
+        "QNT CHRD vincula otras pistas con una pista de acordes.",
+        "Incluye 16 conexiones de modulación y dos buses MIX.",
+        "Motores FM6, ORACLE, TRIO, PHYS y DRUM documentados.",
+        "En 3.7, SOURCE KEYS permite capturar frases para generadores compatibles.",
+        "USB audio estéreo y stems por pista declarados por autor, no comprobados.",
+        "La condición experimental y la advertencia de calibración deben conservarse."
+      ],
+      "genres": [
+        {
+          "id": "minimal",
+          "fit": "primary",
+          "reason": "Variación por probabilidad, condiciones y patrones repetibles.",
+          "verification_status": "hypothesis",
+          "demonstrated_use": null
+        },
+        {
+          "id": "high-tech-minimal",
+          "fit": "primary",
+          "reason": "Modulación cruzada, microvariación y estructuras por secciones.",
+          "verification_status": "hypothesis",
+          "demonstrated_use": null
+        },
+        {
+          "id": "melodic-techno",
+          "fit": "secondary",
+          "reason": "Generadores armónicos y seguimiento de acordes.",
+          "verification_status": "hypothesis",
+          "demonstrated_use": null
+        },
+        {
+          "id": "ambient",
+          "fit": "secondary",
+          "reason": "Evolución y forma de larga duración.",
+          "verification_status": "hypothesis",
+          "demonstrated_use": null
+        }
+      ],
+      "example_es": "Crear un patrón de bajo de una pista y percusión en otra; comparar cuatro vueltas estáticas con una variación cada cuatro compases antes de preparar una progresión armónica.",
+      "limitations": [
+        "Experimental aun si instantánea no marca beta.",
+        "Riesgo documentado de sobrescribir calibración de radio en determinados guardados; no realizar en dispositivo.",
+        "SOURCE KEYS exige 3.7 o posterior; no se certifica intercambio USB ni MIDI."
+      ],
+      "community_recommendations": null,
+      "latest_other_version": null,
+      "searches": [
+        {
+          "url": "https://github.com/Rastapopolix/tessera/blob/v3.7.7/README.md",
+          "result": "Documento de autor versionado leído, secciones citadas"
+        },
+        {
+          "url": "https://github.com/Rastapopolix/tessera/blob/v3.7.7/GETTING_STARTED.md",
+          "result": "Documento de autor versionado leído, secciones citadas"
+        }
+      ],
+      "beta": false,
+      "lineage": "Melodee (Tess) / Melodee / Felucca",
+      "synthesis": "FM6, ORACLE, TRIO, PHYS, DRUM",
+      "sampler": null,
+      "sequencer": "Pasos, 13 generadores, estructura larga y modulación",
+      "midi": "MIDI OUT por pista y CLOCK OUT USB; detalles en README, sin validación propia",
+      "module": "firmware.catalogue",
+      "targets": [
+        "practice"
+      ],
+      "verification_status": "confirmed",
+      "evidence": [
+        {
+          "kind": "documentation",
+          "reference": "https://github.com/Rastapopolix/tessera/blob/v3.7.7/README.md",
+          "blob_sha": "25e5be3471b5c79106f77d9d4eab835e19af486c",
+          "section": "What's inside; New in 3.7; Install",
+          "accessed_utc": "2026-12-08"
+        },
+        {
+          "kind": "documentation",
+          "reference": "https://github.com/Rastapopolix/tessera/blob/v3.7.7/GETTING_STARTED.md",
+          "blob_sha": "8f4bf5b6674f8f136bd057bf6b6a3e42b2de6b16",
+          "section": "Hear it; Let a generator play; Find a line; Let it play itself",
+          "accessed_utc": "2026-12-08"
+        }
+      ],
+      "integration_status": {
+        "practice": "pending"
+      },
+      "physical_test_status": "not_tested",
+      "emulator_test_status": "not_tested"
+    },
+    {
+      "name": "AISLING",
+      "version": "1.8.2",
+      "author": "CU_STE",
+      "release_date": "2026-12-07",
+      "catalogue_key": "hub:aisling",
+      "kind": "Ambient generativo irlandés",
+      "status": "Documentación primaria leída; afinidad musical inferida; integración pendiente",
+      "url": "https://github.com/stephencummins/fm1-aisling/blob/v1.8.2/README.md",
+      "summary_es": [
+        "Fork de NACHTFAHRT, descendiente de DUB-1 y AMB-1.",
+        "Cinco capas: drone, dos secuencias, lead y atmósfera.",
+        "La fuente principal de arpa simula cuerdas y sus resonancias.",
+        "Lead ofrece voces como flauta, fiddle, chanter y voz.",
+        "Trabaja con modos y progresiones de doble tónica.",
+        "Genera respuestas a frases de tres o más notas.",
+        "ARP controla densidad, longitud y páginas de secuencia.",
+        "REC permite retener el eco; PLAY detiene la pieza.",
+        "MIDI de entrada, clock y salida por capas documentados por el autor.",
+        "Desde 1.7 existe modo RUN4; la prueba limitada del autor no certifica nuestro iPad.",
+        "1.8.2 cambia el aspecto, no el sonido ni guardados frente a 1.8; 1.8.1 corresponde a SMK-37 Elite."
+      ],
+      "genres": [
+        {
+          "id": "ambient",
+          "fit": "primary",
+          "reason": "Drones, respuesta melódica y evolución de filtros.",
+          "verification_status": "hypothesis",
+          "demonstrated_use": null
+        },
+        {
+          "id": "dub-techno",
+          "fit": "secondary",
+          "reason": "Eco retenido y capas espaciales; ritmo externo.",
+          "verification_status": "hypothesis",
+          "demonstrated_use": null
+        },
+        {
+          "id": "melodic-techno",
+          "fit": "experimental",
+          "reason": "Material armónico y motivos para un arreglo externo; no groove techno nativo.",
+          "verification_status": "hypothesis",
+          "demonstrated_use": null
+        }
+      ],
+      "example_es": "Usar una frase modal de tres notas como semilla; comparar ocho compases de textura de arpa densa y otros ocho más espaciados antes de introducir una capa rítmica externa.",
+      "limitations": [
+        "Datos compartidos con otros firmwares de la genealogía.",
+        "El manual indica Type A probado por autor y Type B no probado; no inferir compatibilidad.",
+        "Sin prueba de RUN4, USB audio ni dispositivo propio."
+      ],
+      "community_recommendations": null,
+      "latest_other_version": null,
+      "searches": [
+        {
+          "url": "https://github.com/stephencummins/fm1-aisling/blob/v1.8.2/README.md",
+          "result": "Documento de autor versionado leído, secciones citadas"
+        },
+        {
+          "url": "https://github.com/stephencummins/fm1-aisling/blob/v1.8.2/docs/MANUAL.md",
+          "result": "Documento de autor versionado leído, secciones citadas"
+        }
+      ],
+      "beta": false,
+      "lineage": "AMB-1 → DUB-1 → NACHTFAHRT → AISLING",
+      "synthesis": "Voces sintetizadas y Patch; sin muestras según autor",
+      "sampler": "No utiliza muestras según README",
+      "sequencer": "Dos secuencias generativas y lead responsivo",
+      "midi": "PC 0–7 para piezas base, CC16–19 y 74–79; MIDI OUT canales 1–4 según README",
+      "version_contrast": "v1.8 leída inicialmente; v1.8.2 manual y README reabiertos tras nueva instantánea.",
+      "module": "firmware.catalogue",
+      "targets": [
+        "practice"
+      ],
+      "verification_status": "confirmed",
+      "evidence": [
+        {
+          "kind": "documentation",
+          "reference": "https://github.com/stephencummins/fm1-aisling/blob/v1.8.2/README.md",
+          "blob_sha": "07b14509569f9c947b7460aa3f9f8aaa1d3d928e",
+          "section": "MIDI; Saved pieces; What's new in 1.8.2",
+          "accessed_utc": "2026-12-08"
+        },
+        {
+          "kind": "documentation",
+          "reference": "https://github.com/stephencummins/fm1-aisling/blob/v1.8.2/docs/MANUAL.md",
+          "blob_sha": "8b8cb9e92d95598f8395c308155173c98502daca",
+          "section": "Getting started; Controls; version 1.8.2",
+          "accessed_utc": "2026-12-08"
+        }
+      ],
+      "integration_status": {
+        "practice": "pending"
+      },
+      "physical_test_status": "not_tested",
+      "emulator_test_status": "not_tested"
+    }
+  ],
+  "extra_leads": []
+}
