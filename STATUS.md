@@ -35,3 +35,7 @@ Reconciliación 2026-12-07: se incorporan MUSIC ANALIZER, Agenda/Dashboard, Agen
 ## Reconciliación 2026-12-08
 
 FM1 UNIVERSE v1.1.0: 27 elementos, 44 relaciones, 18 entradas de descubrimiento; dos nuevas sin rama localizada, STEPPA transversal, BBL investigación pendiente de selección. [Alcance y evidencia](FM1-UNIVERSE-INTAKE.md). No se acredita ejecución, nueva integración ni cambio de permisos.
+
+## Reconciliación vigente FM1 UNIVERSE v1.2 — 2026-12-08
+
+28 elementos, 47 relaciones, 18 proyectos, ocho protocolos; PR #164 y #165 integradas. [Registro de alcance y seguimiento](FM1-UNIVERSE-INTAKE.md) actualiza el diagnóstico temporal de CI, sin alterar mapa ni autoridades. AT23 reparado (#171); STEPPA y BBL CI PASS en heads consultados; AgendaPR 0.1.3 compilada e integrada, candidatos privados compatibles con la proyección v1.2 en prueba simulada. SCREEN CI nuevo en curso. Firma/instalación, despliegue del Site y recuperación de fuentes privadas de los nuevos productos siguen como puertas distintas.
