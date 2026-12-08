@@ -1,0 +1,65 @@
+name: AgendaPR - publish verified 0.1.2 candidate
+on:
+  push:
+    branches: [feat/agendapr-android]
+    paths: ['.github/workflows/agendapr-publish-v012.yml']
+permissions:
+  actions: read
+  contents: write
+concurrency:
+  group: agendapr-release-v012
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: josxtm/FM1-USB-MULTIBOOT-
+      TAG: agendapr-v0.1.2-alpha
+      SOURCE: 5657e99f24f052b9902b0ec66e9e86e3558c4beb
+    steps:
+      - name: Verify completed CI and exact artifact
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api "repos/$GH_REPO/actions/runs/47259232491" | jq -e --arg sha "$SOURCE" '.conclusion=="success" and .status=="completed" and .head_sha==$sha and .head_branch=="feat/agendapr-android"'
+          gh api "repos/$GH_REPO/actions/artifacts/15804889333" | jq -e '.expired==false and .workflow_run.id==47259232491 and .name=="AgendaPR-v0.1.2-alpha-shell-for-signing"'
+          gh api "repos/$GH_REPO/actions/artifacts/15804889333/zip" > candidate.zip
+          echo 'b28f1f15b5ff5a26bfe646031157807bb801d403cb71544427687dc44302b74c  candidate.zip' | sha256sum -c -
+          python3 - <<'PY'
+          import hashlib, io, pathlib, zipfile
+          with zipfile.ZipFile("candidate.zip") as z:
+              assert z.testzip() is None
+              assert set(z.namelist()) == {"AgendaPR-v0.1.2-alpha-unsigned.apk","SHA256SUMS","agendapr-badging.txt","source-commit.txt"}
+              assert z.read("source-commit.txt").decode().strip() == "5657e99f24f052b9902b0ec66e9e86e3558c4beb"
+              assert "package: name='com.josxtm.agendapr' versionCode='3' versionName='0.1.2-alpha'" in z.read("agendapr-badging.txt").decode()
+              apk=z.read("AgendaPR-v0.1.2-alpha-unsigned.apk")
+              assert hashlib.sha256(apk).hexdigest()=="d168e1a071ecd9bdd966dabfb25f836947e25375367933570815a5b4659aba43"
+              with zipfile.ZipFile(io.BytesIO(apk)) as az:
+                  assert az.testzip() is None
+                  assert not any(n.startswith("assets/") for n in az.namelist())
+              pathlib.Path("AgendaPR-v0.1.2-alpha-unsigned.apk").write_bytes(apk)
+              pathlib.Path("SHA256SUMS").write_text("d168e1a071ecd9bdd966dabfb25f836947e25375367933570815a5b4659aba43  AgendaPR-v0.1.2-alpha-unsigned.apk\n")
+          PY
+      - name: Publish only the validated unsigned APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat > RELEASE-NOTES.md <<'EOF'
+          AgendaPR 0.1.2-alpha — candidato Android sin firmar (versionCode 3).
+          
+          CI #47259232491 SUCCESS; commit 5657e99f24f052b9902b0ec66e9e86e3558c4beb.
+          
+          APK SHA-256: d168e1a071ecd9bdd966dabfb25f836947e25375367933570815a5b4659aba43
+          
+          Contenedor Android sin código privado de Agenda. Requiere firma con el certificado permanente del propietario y la importación privada de AgendaPR-v0.1.2-alpha-fuente-privada.zip (SHA-256 cef9286b7fc928b16b162594c8c7eeae7eb9df5e21452a1457d740b10bc786ae).
+          
+          No es instalable sin firma. Prueba física de esta revisión y frescura de estados de módulos pendientes. No contiene el ZIP privado, credenciales ni claves.
+          EOF
+          if gh release view "$TAG" --repo "$GH_REPO" >/dev/null 2>&1; then
+            echo "Release already exists; refusing to overwrite"
+            exit 1
+          fi
+          gh release create "$TAG" AgendaPR-v0.1.2-alpha-unsigned.apk SHA256SUMS --repo "$GH_REPO" --target "$SOURCE" --title "AgendaPR v0.1.2-alpha (candidato sin firmar)" --prerelease --latest=false --notes-file RELEASE-NOTES.md
+          gh release view "$TAG" --repo "$GH_REPO" --json url,tagName,isPrerelease,assets

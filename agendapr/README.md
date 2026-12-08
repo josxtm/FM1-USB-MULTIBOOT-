@@ -27,3 +27,10 @@ Ver [SOURCE-RECOVERY.md](SOURCE-RECOVERY.md). Inventario local no ejecutable, co
 ## Topología maestra FM1 — reconciliación 2026-12-07
 
 [FM1 UNIVERSE — ARCHITECTURE & PROTOCOLS](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/FM1-UNIVERSE.md) · [FM1-UNIVERSE.json](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/FM1-UNIVERSE.json). La aplicación debe leer el JSON descriptivo integrado de main (contrato de consumo en [Dashboard](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/fm1-dashboard-status/dashboard/data/universe-source.json)); no empaquetar un segundo inventario estático como fuente vigente. Validar revisión/SHA, IDs únicos, endpoints y alcance; conservar GUI original, posiciones, colores y preferencias por ID. Estado/PR y paquetes observados se consultan aparte; un nodo o arista nuevos no generan eventos. Si falla la red, conservar última revisión verificada con aviso y fecha. No modificar el mapa de órdenes ni activar módulos. Esta directiva es documental: no se acredita implementación, paridad, build ni actualización de APK privada.
+
+## Descarga de AgendaPR — candidato 0.1.2-alpha
+- CI validado: [47259232491](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47259232491).
+- [Artefacto original del CI](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47259232491/artifacts/15804889333).
+- [Prerrelease AgendaPR v0.1.2-alpha](https://github.com/josxtm/FM1-USB-MULTIBOOT-/releases/tag/agendapr-v0.1.2-alpha) (publicación iniciada mediante CI; comprobar su existencia antes de usarla).
+- APK sin firmar SHA-256: `d168e1a071ecd9bdd966dabfb25f836947e25375367933570815a5b4659aba43`; código versión 3, paquete com.josxtm.agendapr.
+- Para instalar se requiere firma permanente del propietario e importar por separado la fuente privada 0.1.2. No publicar la fuente privada ni la clave. Esta distribución no acredita prueba física.
