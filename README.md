@@ -45,3 +45,8 @@ El inventario separa código localizado, documentación y líneas de investigaci
 ## Arquitectura común — 2026-12-07
 
 [FM1 UNIVERSE — ARCHITECTURE & PROTOCOLS](FM1-UNIVERSE.md) · [Mapa maestro JSON](FM1-UNIVERSE.json). Es la referencia de relaciones y protocolos de todo el ecosistema. El inventario de descubrimiento no autoriza rutas operativas.
+
+
+## Hardware del laboratorio
+
+- [Zoom LiveTrak L6 — registro de adquisición e integración](FM1-HARDWARE-ZOOM-L6.md): disponible desde 2026-12-09; pruebas físicas pendientes.
