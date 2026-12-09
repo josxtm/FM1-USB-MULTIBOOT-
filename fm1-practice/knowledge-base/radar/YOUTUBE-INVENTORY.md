@@ -6,6 +6,34 @@ Registro acumulativo de fuentes públicas candidatas para MWAVE-FM1. Cada nueva 
 
 Orden del usuario: todo vídeo nuevo interesante para MWAVE-FM1 se incorpora al inventario central en la misma operación de búsqueda, sin solicitar autorización adicional por cada registro. Aplica a búsquedas manuales, hallazgos aportados por el usuario, YouTube FM1 Radar y Knowledge Radar. Recuperar primero la versión más reciente (incluida PR documental abierta), deduplicar por ID de YouTube y conservar metadatos, fuente, fecha real o estimada, prioridad, firmware, módulos y estado de evidencia. Registrar también candidatos no verificables en sección separada, sin contarlos como confirmados. Actualizar el registro existente mediante PR documental, conservar histórico, verificar lectura posterior y declarar bloqueo si no se puede persistir. No dar por guardado un hallazgo sin evidencia de escritura. No modificar productos, permisos, frecuencias ni activar nodos pausados.
 
+## Fuente permanente prioritaria — Bronsky_Basevi (alta 2026-12-09)
+
+- Canal canónico: [Bronsky_Basevi](https://www.youtube.com/channel/UC9n3yeBB9VoczIqDctYXiSg), @bronskybasevi. ID: `UC9n3yeBB9VoczIqDctYXiSg`. Fuente comunitaria, P1, seguimiento permanente dentro del ciclo autorizado existente de FM1 Knowledge Radar; consultar novedades de vídeos y Shorts, recuperar pendientes y deduplicar antes de incorporar nuevos hallazgos. No crear automatización ni variar horarios.
+- Alcance: MIDI USB, MiniLab 3, audio USB, editores, SLOOP, NACHTFAHRT y herramientas externas. Localizar código, licencia y descargas de SPECTRA 2000, MINILAB / FM1 BRIDGE, M SUITE y FM1 VISUALS ENGINE; contrastar versiones y reproducibilidad antes de promover a conocimiento validado. No contactar al autor sin autorización. No modificar hardware ni bootloader.
+- Procedencia: consulta de YouTube mediante TubeAlfred el 2026-12-09, 30 resultados iniciales del canal; selección de 18 referencias de la [solicitud #198](https://github.com/josxtm/FM1-USB-MULTIBOOT-/issues/198). Fechas exactas de publicación no verificadas; versiones desconocidas salvo nombres explícitos. Solo vídeo principal inspeccionado a partir del archivo aportado por Jose; demás metadatos/títulos/descripciones, no visionado completo. Prioridades y destinos orientativos, no órdenes de desarrollo.
+- Deduplicación: IDs contrastados contra inventario de la rama base y revisión abierta #128; no acredita contraste de todos los lotes ni duplicados de contenido. Mantener revisión #128 independiente.
+
+| ID | Vídeo | Firmware/tema | Prioridad | Destino de interés | Evidencia y pendiente |
+|---|---|---|---|---|---|
+| miIkdUgp2dU | [FM1 interconectado](https://www.youtube.com/watch?v=miIkdUgp2dU) | NACHTFAHRT | P1 | LINK, MUSIC ANALIZER | Vídeo aportado e inspeccionado; puente MIDI y analizador visibles, sin certificación de cableado |
+| L46pCYi8-yM | [M Suite para SLOOP](https://www.youtube.com/watch?v=L46pCYi8-yM) | SLOOP | P1 | LINK, PRACTICE, ANALIZER | Descripción: editor, sampler, mapeo MiniLab 3; código/licencia pendientes |
+| QSfTwnS3HFo | [FM1 a DAW](https://www.youtube.com/watch?v=QSfTwnS3HFo) | AMB-1 | P1 | LINK, MUSIC ANALIZER | Descripción: audio y MIDI; contrastar por versión |
+| kGx7JH8vahA | [FM1 MIDI Visuals](https://www.youtube.com/watch?v=kGx7JH8vahA) | NACHTFAHRT | P1 | LINK, SCREEN | Descripción: MIDI Bridge y Visuals Engine; no acredita espejo TFT |
+| iCPa4RZARfY | [Editor, sampler y mapeado MIDI](https://www.youtube.com/watch?v=iCPa4RZARfY) | Desconocido | P1 | LINK, PRACTICE | Título; contenido pendiente |
+| nbGgsTvtIfA | [FM1 en DAW y VST](https://www.youtube.com/watch?v=nbGgsTvtIfA) | Desconocido | P2 | LINK, ANALIZER | Título; no acredita plugins funcionales |
+| Mr_1aJM58T8 | [Sampler FM1](https://www.youtube.com/watch?v=Mr_1aJM58T8) | SLOOP | P2 | PRACTICE | Descripción; pendiente de contraste |
+| Q21f_8eJZ_8 | [SLOOP FM1](https://www.youtube.com/watch?v=Q21f_8eJZ_8) | SLOOP | P2 | PRACTICE | Título; pendiente |
+| Lewr4QbTQmE | [Top 10 firmwares](https://www.youtube.com/watch?v=Lewr4QbTQmE) | Varios | P2 | PRACTICE, ANALIZER | Descripción; no adoptar ranking sin contraste |
+| FOqpPaC37Ic | [NACHTFAHRT](https://www.youtube.com/watch?v=FOqpPaC37Ic) | NACHTFAHRT | P2 | PRACTICE, MUSIC ANALIZER | Metadatos; pendiente |
+| JphxOPfWh3Y | [Nacht Bar](https://www.youtube.com/watch?v=JphxOPfWh3Y) | NACHTBAR | P2 | PRACTICE | Descripción; pendiente |
+| JwMarON4iTQ | [Firmwares ambient/drone](https://www.youtube.com/watch?v=JwMarON4iTQ) | Varios | P2 | MUSIC ANALIZER, PRACTICE | Descripción; posible duplicado de contenido |
+| YgudUhMWV6I | [Nuevo chip FM1](https://www.youtube.com/watch?v=YgudUhMWV6I) | Hardware | P1 | ANALIZER, PRACTICE | Descripción; contrastar JEDEC y fuentes oficiales |
+| WkRXY_0_thw | [Recuperación FM1 bloqueado](https://www.youtube.com/watch?v=WkRXY_0_thw) | Hardware | P1 | PRACTICE, ANALIZER | Descripción; solo documentación, no modificar bootloader |
+| Ldcz8AQGRzA | [Backup FM1](https://www.youtube.com/watch?v=Ldcz8AQGRzA) | Hardware | P1 | PRACTICE | Descripción; verificar procedimiento |
+| EJzzU6m7x3Q | [Consejos para evitar bloqueos](https://www.youtube.com/watch?v=EJzzU6m7x3Q) | Hardware | P1 | PRACTICE | Título; solo documentación |
+| nUyt8tn1IxU | [Protege tu FM1](https://www.youtube.com/watch?v=nUyt8tn1IxU) | Hardware | P1 | PRACTICE | Título; solo documentación |
+| pVxKGFMZkeg | [FM2 evo](https://www.youtube.com/watch?v=pVxKGFMZkeg) | Concepto | P2 | Knowledge Radar | Autor lo describe como render no oficial; no producto real |
+
 ## 2026-12-04 — búsqueda retrospectiva 2026-11-04 a 2026-12-04
 
 Origen: resultados de la sesión de búsqueda solicitada por el usuario el 04-12-2026. Windsor.ai solo permite analítica de canales propios; TubeAlfred devolvió HTTP 402, sin créditos. La sesión informó resultados de búsqueda web, cobertura parcial. Este registro conserva esos resultados como **candidatos pendientes**, no como una validación independiente de su existencia, fechas, títulos, duración, BPM o prestaciones. No se ha reproducido ningún vídeo en esta operación de archivo. Fecha de referencia comunitaria distinta de fecha de subida.
