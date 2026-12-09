@@ -24,6 +24,10 @@ La página HTML Radar conservada en este directorio es material auxiliar histór
 
 [Revisión auditada](https://github.com/josxtm/FM1-USB-MULTIBOOT-/commit/e8c4839d1c6ecdc5089752c41171e9f6e894d856).
 
+## Fuentes permanentes
+
+[Directorio de fuentes — canales, webs, repositorios y comunidades](SOURCE-REGISTRY.md): recuperar en cada ciclo autorizado, revisar novedades según prioridad y restricciones de acceso, y registrar resultados en los inventarios existentes. Las nuevas fuentes aportadas por Jose se añaden al directorio sin crear automatizaciones adicionales.
+
 ## Inventario audiovisual
 
 [YouTube FM1 Radar — inventario acumulativo](YOUTUBE-INVENTORY.md): búsquedas, referencias, prioridades y estados de verificación. Recuperar antes de cada nuevo ciclo autorizado y contrastar IDs, fechas y duplicados. No equivale a conocimiento validado ni modifica la programación.
