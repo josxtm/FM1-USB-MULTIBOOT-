@@ -43,7 +43,6 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.res.stringResource
 import com.josxtm.fm1screen.R
 import com.josxtm.fm1screen.MainActivity
 import com.josxtm.fm1screen.data.ColorRole
@@ -84,14 +83,14 @@ internal fun AppearanceSettings(app: MainActivity) {
             repeat(3 - row.size) { Box(Modifier.weight(1f)) }
         }
     }
-    if (app.themes.any { app.isCustomTheme(it.name) }) Disclosure(stringResource(R.string.appearance_saved)) {
+    if (app.themes.any { app.isCustomTheme(it.name) }) Disclosure(screenString(R.string.appearance_saved)) {
         app.themes.filter { app.isCustomTheme(it.name) }.forEach { saved ->
             ThemeTile(saved, theme.name == saved.name, Modifier.fillMaxWidth(), showName = true) { choose(saved) }
         }
     }
 
     if (theme.name == "CUSTOM") {
-        Caption(stringResource(R.string.appearance_custom))
+        Caption(screenString(R.string.appearance_custom))
         ColorRole.entries.chunked(5).forEach { roles ->
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(3.dp)) {
                 roles.forEach { option ->
@@ -119,7 +118,7 @@ internal fun AppearanceSettings(app: MainActivity) {
         if (before != null) {
             Caption(role.label)
             // Keep samples reachable before the two-dimensional drag surface in a short drawer.
-            Disclosure(stringResource(R.string.appearance_samples)) {
+            Disclosure(screenString(R.string.appearance_samples)) {
                 val mint = app.originalTheme
                 val samples = (listOf(mint.body, mint.key, mint.knob, mint.mark) + presets.take(9).map(Theme::body)).distinct()
                 samples.chunked(5).forEach { row ->
@@ -143,61 +142,61 @@ internal fun AppearanceSettings(app: MainActivity) {
                         Rgb.hex(it)?.let { color -> app.previewTheme(role.set(app.theme ?: theme, color)) }
                     }
                 }, label = { Text("HEX") }, singleLine = true, modifier = Modifier.weight(1f).testTag("color-hex"))
-                Action(stringResource(R.string.appearance_reset_color), Glyph.REFRESH) {
+                Action(screenString(R.string.appearance_reset_color), Glyph.REFRESH) {
                     val restored = role.reset(app.theme ?: theme, app.originalTheme)
                     hex = role.get(restored).hex
                     app.previewTheme(restored)
                 }
             }
             Row(Modifier.fillMaxWidth()) {
-                Action(stringResource(R.string.appearance_accept), Glyph.CHECK, Modifier.weight(1f), enabled = Rgb.hex(hex) != null) {
+                Action(screenString(R.string.appearance_accept), Glyph.CHECK, Modifier.weight(1f), enabled = Rgb.hex(hex) != null) {
                     original = null
                     app.applyCustomTheme(before, app.theme ?: theme)
                 }
-                Action(stringResource(R.string.appearance_cancel), Glyph.CLOSE, Modifier.weight(1f), click = ::cancel)
+                Action(screenString(R.string.appearance_cancel), Glyph.CLOSE, Modifier.weight(1f), click = ::cancel)
             }
             if (minOf(theme.body.contrast(theme.label), theme.key.contrast(theme.padText),
                     theme.padActive.contrast(theme.padText), theme.button.contrast(theme.keyText)) < 4.5) {
-                Note(stringResource(R.string.appearance_contrast))
+                Note(screenString(R.string.appearance_contrast))
             }
         }
     }
     Row(Modifier.fillMaxWidth()) {
-        Action(stringResource(R.string.appearance_import), Glyph.IMPORT, Modifier.weight(1f)) { cancel(); app.importTheme() }
-        Action(stringResource(R.string.appearance_export), Glyph.EXPORT, Modifier.weight(1f)) { app.exportTheme(theme) }
+        Action(screenString(R.string.appearance_import), Glyph.IMPORT, Modifier.weight(1f)) { cancel(); app.importTheme() }
+        Action(screenString(R.string.appearance_export), Glyph.EXPORT, Modifier.weight(1f)) { app.exportTheme(theme) }
     }
     Row(Modifier.fillMaxWidth()) {
-        Action(stringResource(R.string.appearance_reset), Glyph.REFRESH, Modifier.weight(1f)) { cancel(); app.restoreTheme() }
-        Action(stringResource(R.string.appearance_undo), Glyph.UNDO, Modifier.weight(1f), enabled = app.canUndoTheme) { cancel(); app.undoTheme() }
+        Action(screenString(R.string.appearance_reset), Glyph.REFRESH, Modifier.weight(1f)) { cancel(); app.restoreTheme() }
+        Action(screenString(R.string.appearance_undo), Glyph.UNDO, Modifier.weight(1f), enabled = app.canUndoTheme) { cancel(); app.undoTheme() }
     }
-    Disclosure(stringResource(R.string.appearance_manage)) {
-        OutlinedTextField(managingName, { managingName = it.take(40) }, label = { Text(stringResource(R.string.appearance_name)) },
+    Disclosure(screenString(R.string.appearance_manage)) {
+        OutlinedTextField(managingName, { managingName = it.take(40) }, label = { Text(screenString(R.string.appearance_name)) },
             singleLine = true, modifier = Modifier.fillMaxWidth())
-        Action(stringResource(R.string.appearance_save), enabled = managingName.isNotBlank()) {
+        Action(screenString(R.string.appearance_save), enabled = managingName.isNotBlank()) {
             original = null
             app.saveTheme(theme.copy(name = managingName))
         }
         if (app.isCustomTheme(theme.name)) {
             Row(Modifier.fillMaxWidth()) {
-                Action(stringResource(R.string.appearance_rename), enabled = managingName.isNotBlank() && managingName != theme.name) {
+                Action(screenString(R.string.appearance_rename), enabled = managingName.isNotBlank() && managingName != theme.name) {
                     app.saveTheme(theme.copy(name = managingName), theme.name)
                 }
-                Action(stringResource(R.string.appearance_duplicate)) {
+                Action(screenString(R.string.appearance_duplicate)) {
                     val stem = "${theme.name.take(28)} copia"
                     val names = app.themes.map(Theme::name).toSet()
                     val copy = generateSequence(1) { it + 1 }.map { if (it == 1) stem else "$stem $it" }
                         .first { it !in names }
                     app.saveTheme(theme.copy(name = copy))
                 }
-                Action(stringResource(R.string.appearance_delete)) { remove = true }
+                Action(screenString(R.string.appearance_delete)) { remove = true }
             }
         }
     }
     if (remove) {
-        AlertDialog(onDismissRequest = { remove = false }, title = { Text(stringResource(R.string.appearance_delete_theme)) },
+        AlertDialog(onDismissRequest = { remove = false }, title = { Text(screenString(R.string.appearance_delete_theme)) },
             text = { Note(theme.name) },
-            confirmButton = { Action(stringResource(R.string.appearance_delete_theme)) { remove = false; app.removeTheme(theme) } },
-            dismissButton = { Action(stringResource(R.string.appearance_cancel)) { remove = false } })
+            confirmButton = { Action(screenString(R.string.appearance_delete_theme)) { remove = false; app.removeTheme(theme) } },
+            dismissButton = { Action(screenString(R.string.appearance_cancel)) { remove = false } })
     }
 }
 
@@ -251,7 +250,7 @@ private fun Sample(value: Rgb, size: Dp) {
 private fun ColorPicker(color: Rgb, onColor: (Rgb) -> Unit) {
     val hsv = remember(color) { FloatArray(3).apply { AndroidColor.colorToHSV(color.argb, this) } }
     val hue = hsv[0]
-    val hueLabel = stringResource(R.string.appearance_hue)
+    val hueLabel = screenString(R.string.appearance_hue)
     val latestHue by rememberUpdatedState(hue)
     val latestColor by rememberUpdatedState(onColor)
     fun pick(point: Offset, width: Int, height: Int) {
