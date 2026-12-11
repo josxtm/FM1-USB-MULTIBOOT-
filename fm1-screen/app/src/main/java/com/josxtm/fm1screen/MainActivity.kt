@@ -109,6 +109,11 @@ class MainActivity : ComponentActivity(), TransportListener {
 
     internal val compatibility by lazy { CompatibilityStore(this, "SCREEN") }
     private val prefs by lazy { getSharedPreferences("preferences", MODE_PRIVATE) }
+    private var screenLanguage by mutableStateOf(com.josxtm.fm1screen.ui.ScreenLanguage.ES)
+    private fun selectLanguage(value: com.josxtm.fm1screen.ui.ScreenLanguage) {
+        screenLanguage = value
+        prefs.edit().putString("screenLanguage", value.tag).apply()
+    }
     private val main = Handler(Looper.getMainLooper())
     private val disk = Executors.newSingleThreadExecutor()
     private lateinit var transport: MidiTransport
@@ -251,6 +256,7 @@ class MainActivity : ComponentActivity(), TransportListener {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        screenLanguage = com.josxtm.fm1screen.ui.ScreenLanguage.from(prefs.getString("screenLanguage", null))
         displayClock = Choreographer.getInstance()
         dynamicPanel = prefs.getBoolean("dynamicPanel", false)
         presentation = enumValue(prefs.getString("presentation", null), PresentationMode.ULTRA)
@@ -278,6 +284,7 @@ class MainActivity : ComponentActivity(), TransportListener {
         transport.use(link)
         if (BuildConfig.DEBUG && intent.getBooleanExtra("fm1.demo", false)) changeDemo(true)
         setContent {
+            com.josxtm.fm1screen.ui.ScreenLanguageProvider(screenLanguage, ::selectLanguage) {
             MaterialTheme(colorScheme = darkColorScheme()) {
                 val active = theme ?: originalTheme
                 val chip = when {
@@ -309,6 +316,7 @@ class MainActivity : ComponentActivity(), TransportListener {
                     faceplate.displayAlone = false
                 }
             }
+        }
         }
         main.postDelayed(metrics, 1000)
         compatibility
