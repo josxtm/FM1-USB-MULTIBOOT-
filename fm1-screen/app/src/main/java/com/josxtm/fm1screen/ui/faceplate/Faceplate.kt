@@ -159,7 +159,17 @@ private fun Chip(theme: Theme, chip: PanelChip, height: Float, pad: Float, font:
             .padding(horizontal = pad.dp).testTag("chip"),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
         Box(Modifier.size(7.dp).clip(CircleShape).background(dot.copy(alpha = if (chip == PanelChip.SEARCHING) 0.5f else 1f)))
-        BasicText(chip.text, style = TextStyle(fontFamily = RfmFonts.ui, fontWeight = FontWeight.SemiBold,
+        val language = com.josxtm.fm1screen.ui.LocalScreenLanguage.current
+        val labels = when (language) {
+            com.josxtm.fm1screen.ui.ScreenLanguage.ES -> listOf("DEMO", "FM-1 conectado", "Sin señal", "Buscando FM-1")
+            com.josxtm.fm1screen.ui.ScreenLanguage.EN -> listOf("DEMO", "FM-1 linked", "No signal", "Finding FM-1")
+            com.josxtm.fm1screen.ui.ScreenLanguage.DE -> listOf("DEMO", "FM-1 verbunden", "Kein Signal", "FM-1 suchen")
+            com.josxtm.fm1screen.ui.ScreenLanguage.FR -> listOf("DÉMO", "FM-1 connecté", "Pas de signal", "Recherche FM-1")
+            com.josxtm.fm1screen.ui.ScreenLanguage.ZH -> listOf("演示", "FM-1 已连接", "无信号", "搜索 FM-1")
+            com.josxtm.fm1screen.ui.ScreenLanguage.JA -> listOf("デモ", "FM-1 接続済み", "信号なし", "FM-1 を検索中")
+            com.josxtm.fm1screen.ui.ScreenLanguage.RU -> listOf("ДЕМО", "FM-1 подключён", "Нет сигнала", "Поиск FM-1")
+        }
+        BasicText(labels[chip.ordinal], style = TextStyle(fontFamily = RfmFonts.ui, fontWeight = FontWeight.SemiBold,
                                                fontSize = dsp(font), color = theme.label.color), maxLines = 1)
     }
 }
