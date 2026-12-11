@@ -1,0 +1,10 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {FeluccaState} from './felucca-state.mjs';
+const f=(cmd,...p)=>[240,125,70,76,cmd,...p,247];
+const info=f(1,49,46,56,46,52,0,1,1,1,16,0,65,0,1,16);
+const track=f(27,0,1,0,2,0,64,0,0);
+const dump=f(4,0,2,0,64,1,64);
+test('snapshot requires info track and dump',()=>{const s=new FeluccaState();assert.throws(()=>s.accept(dump));s.accept(info);s.accept(track);s.accept(dump);assert.equal(s.snapshot().parameterSnapshotKnown,true);assert.equal(s.snapshot().physicalScreenKnown,false);const copy=s.snapshot();copy.dump.parameters[0]=99;assert.equal(s.snapshot().dump.parameters[0],0);});
+test('push invalidates snapshot',()=>{const s=new FeluccaState();s.accept(info);s.accept(track);s.accept(dump);s.accept(f(23,0,0,1,64));assert.equal(s.snapshot().parameterSnapshotKnown,false);s.accept(dump);s.accept(f(24,0,2,0));assert.equal(s.snapshot().track,null);assert.throws(()=>s.accept(dump));});
+test('mismatched preset and reset',()=>{const s=new FeluccaState();s.accept(info);s.accept(track);s.accept(dump);assert.throws(()=>s.accept(f(4,0,3,0,64,1,64)));assert.equal(s.snapshot().dump,null);s.reset();assert.equal(s.snapshot().info,null);});
