@@ -541,7 +541,19 @@ def verify(apk, out, device, build, original=None):
     configuration_categories(out, landscape)
     if build >= 29:
         tap("Compatibilidad")
-        node("Buscar firmware")
+        try:
+            node("Buscar firmware")
+        except AssertionError:
+            diagnostics = out / "diagnostics"
+            diagnostics.mkdir(exist_ok=True)
+            tree = hierarchy()
+            if tree is not None:
+                ET.ElementTree(tree).write(diagnostics / "compatibility-failure.xml", encoding="utf-8")
+                for item in tree.iter("node"):
+                    print("UI:", {k: item.get(k) for k in ("text", "content-desc", "bounds", "scrollable", "clickable")}, flush=True)
+            (diagnostics / "compatibility-failure.png").write_bytes(adb("exec-out", "screencap", "-p", binary=True))
+            (diagnostics / "compatibility-logcat.txt").write_text(adb("logcat", "-d", "-t", "1000"))
+            raise
         tap("Seleccionar firmware")
         tap("SKIFF Atlatl")
         reveal("LCD · Sin probar")
