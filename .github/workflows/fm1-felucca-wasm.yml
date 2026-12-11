@@ -23,7 +23,12 @@ jobs:
           curl --fail --location --retry 3 "$base/" -o evidence/index.html
           curl --fail --location --retry 3 "$base/felucca.wasm" -o evidence/felucca.wasm
           sha256sum evidence/felucca.wasm > evidence/wasm.sha256
-          grep -n '1\.8\.4' evidence/index.html > evidence/version-reference.txt
+          if grep -n '1\.8\.4' evidence/index.html > evidence/version-reference.txt; then
+            echo "HTML reference found; binary version not independently verified" >> evidence/version-reference.txt
+          else
+            echo "UNVERIFIED: HTML does not identify version 1.8.4" > evidence/version-reference.txt
+          fi
+          strings evidence/felucca.wasm | grep -Ei 'felucca|v1\.[0-9]+\.[0-9]+' | head -100 > evidence/binary-version-candidates.txt || true
       - name: Execute original renderer offline
         run: |
           node fm1-screen/tools/felucca-wasm-probe.mjs evidence/felucca.wasm evidence/frame.rgb565 | tee evidence/probe.json
