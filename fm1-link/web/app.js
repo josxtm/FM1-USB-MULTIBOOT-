@@ -18,6 +18,37 @@ document.body.classList.toggle("light",stored("light",false)===true);
 $("theme").onclick=()=>save("light",document.body.classList.toggle("light"));
 $("full").onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else notice("Este navegador no permite pantalla completa; usa Añadir a inicio si está disponible.")}catch{notice("Pantalla completa no disponible.")}};
 function valid(s){return s&&typeof s.running==="boolean"&&Object.prototype.hasOwnProperty.call(names,s.master)&&(s.bpm===null||Number.isFinite(s.bpm))&&Array.isArray(s.routes)&&Array.isArray(s.recent)&&["received","sent","skipped_clock_ticks"].every(k=>Number.isSafeInteger(s[k])&&s[k]>=0)}
+// Generated projection of CORE v1.0.0; catalogue SHA-256 d9e08c1ff738dbce5a01c3ca750c952b1ad718483b292dd8dd468b33b669f424.
+const HARMONIC_CHORDS=[["Mayor",145],["Menor",137],["Disminuido",73],["Aumentado",273],["Quinta de potencia",129],["Mayor con quinta disminuida",81],["Suspendido de segunda",133],["Suspendido de cuarta",161],["Suspendido de segunda y cuarta",165],["Suspendido con séptima",1185],["Séptima suspendida de segunda",1157],["Novena suspendida",1189],["Trecena suspendida",1701],["Séptima mayor suspendida",2209],["Suspendido con sexta",673],["Mayor con sexta",657],["Menor con sexta",649],["Mayor seis-nueve",661],["Menor seis-nueve",653],["Mayor con novena añadida",149],["Menor con novena añadida",141],["Mayor con segunda añadida",149],["Menor con segunda añadida",141],["Mayor con cuarta añadida",177],["Menor con cuarta añadida",169],["Mayor con oncena añadida",177],["Menor con oncena añadida",169],["Mayor con oncena aumentada añadida",209],["Mayor con trecena añadida",657],["Menor con trecena añadida",649],["Aumentado con novena añadida",277],["Séptima mayor",2193],["Séptima menor",1161],["Séptima dominante",1169],["Séptima disminuida",585],["Semidisminuido",1097],["Menor con séptima mayor",2185],["Aumentado con séptima mayor",2321],["Mayor séptima con quinta disminuida",2129],["Dominante con quinta aumentada",1297],["Dominante con quinta disminuida",1105],["Menor séptima con quinta aumentada",1289],["Novena mayor",2197],["Novena menor",1165],["Novena dominante",1173],["Menor novena con séptima mayor",2189],["Semidisminuido con novena",1101],["Mayor novena con quinta aumentada",2325],["Dominante novena con quinta aumentada",1301],["Dominante novena con quinta disminuida",1109],["Oncena mayor",2229],["Oncena menor",1197],["Oncena dominante",1205],["Oncena menor con séptima mayor",2221],["Mayor con oncena aumentada",2257],["Mayor novena con oncena aumentada",2261],["Dominante novena con oncena aumentada",1237],["Menor séptima con oncena añadida",1193],["Trecena mayor",2741],["Trecena menor",1709],["Trecena dominante",1717],["Menor trecena con séptima mayor",2733],["Trecena mayor con oncena aumentada",2773],["Trecena dominante con oncena aumentada",1749],["Menor séptima con trecena añadida",1673],["Dominante con trecena añadida",1681],["Dominante con novena menor",1171],["Dominante con novena aumentada",1177],["Dominante con oncena aumentada",1233],["Dominante con trecena menor",1425],["Dominante quinta aumentada y novena menor",1299],["Dominante quinta aumentada y novena aumentada",1305],["Dominante quinta disminuida y novena menor",1107],["Dominante quinta disminuida y novena aumentada",1113],["Dominante novena menor y oncena aumentada",1235],["Dominante novena aumentada y oncena aumentada",1241],["Dominante novena menor y trecena menor",1427],["Dominante novena aumentada y trecena menor",1433],["Dominante con ambas novenas",1179],["Trecena dominante con novena menor",1683],["Trecena dominante con novena aumentada",1689],["Trecena dominante con novena menor y oncena aumentada",1747],["Dominante alterado (ejemplo)",1307],["Cuartal de tres notas",1057],["Cuartal de cuatro notas",1065],["Quintal de tres notas",133],["Quintal de cuatro notas",645],["Clúster cromático",7],["Clúster diatónico",21]];
+const HARMONIC_NAMES=["C","C♯/D♭","D","D♯/E♭","E","F","F♯/G♭","G","G♯/A♭","A","A♯/B♭","B"];
+function harmonicResult(notes){
+  if(!Array.isArray(notes)||notes.length>128||notes.some(n=>!Number.isInteger(n)||n<0||n>127)||new Set(notes).size!==notes.length)return null;
+  const pcs=[...new Set(notes.map(n=>n%12))].sort((a,b)=>a-b), bass=notes.length?Math.min(...notes)%12:null;
+  const mask=pcs.reduce((m,p)=>m|(1<<p),0), candidates=[];
+  if(pcs.length>=3)HARMONIC_CHORDS.forEach(([name,pattern],i)=>{
+    for(let root=0;root<12;root++)if((((pattern<<root)|(pattern>>>(12-root)))&4095)===mask)
+      candidates.push({id:"chord-"+String(i+1).padStart(3,"0"),name,root,bass});
+  });
+  return {pcs,bass,candidates};
+}
+function harmonicView(s,ch){
+  if(!s||s.recovery_state!=="ready"||s.harmony?.scope!=="observed_minilab_keys_not_audio"||s.harmony?.baseline!=="operator_assumed"||!Array.isArray(s.harmony.channels)||s.harmony.channels.length!==16)return {reason:"Sin observación disponible",result:null};
+  const row=s.harmony.channels[ch-1];
+  if(row?.channel!==ch||row.valid!==true)return {reason:"Observación no fiable · nueva sesión requerida",result:null};
+  const result=harmonicResult(row.notes);
+  return {reason:result?null:"Datos no válidos",result};
+}
+function renderHarmony(s){
+  const channel=Number($("harmony-channel").value), view=harmonicView(s,channel), r=view.result;
+  $("harmony-status").textContent=view.reason|| (r.pcs.length<3?"Toca al menos 3 clases de nota":r.candidates.length?`${r.candidates.length} candidato(s) exacto(s)`:"Sin coincidencia exacta");
+  $("harmony-bass").textContent=r&&r.bass!==null?HARMONIC_NAMES[r.bass]:"—";
+  for(const key of all("[data-pc]"))key.classList.toggle("active",!!r&&r.pcs.includes(Number(key.dataset.pc)));
+  const out=$("harmony-candidates");out.replaceChildren();
+  if(r)for(const c of r.candidates){const li=document.createElement("li");li.textContent=HARMONIC_NAMES[c.root]+" · "+c.name+(c.bass!==c.root?" / bajo "+HARMONIC_NAMES[c.bass]:"");out.append(li)}
+}
+
+function currentHarmony(){return state&&confirmedAt!==null&&Date.now()-confirmedAt>=0&&Date.now()-confirmedAt<=5000?state:null}
+$("harmony-channel").onchange=()=>renderHarmony(currentHarmony());
 function render(){
   $("rebind").hidden=$("rebind-help").hidden=!rebindCap;
   $("rebind").disabled=!token||!state||busy||draftBusy||state.running||state.held_notes!==0||state.held_pedals!==0||!["ready","waiting","disarmed","maintenance"].includes(state.recovery_state);
@@ -52,6 +83,7 @@ function render(){
   }
   for(const [id,key] of [["received","received"],["sent","sent"],["skipped","skipped_clock_ticks"]])$(id).textContent=live?state[key]:"—";
   $("events").textContent=live?state.recent.map(e=>e.seq+" "+(e.direction==="in"?"IN ":"OUT")+" "+(names[e.role]||e.role)+" · "+e.bytes.map(x=>x.toString(16).padStart(2,"0").toUpperCase()).join(" ")).join("\n")||"Sin eventos recientes":"Sin datos";
+  renderHarmony(currentHarmony());
   $("export-diagnostics").disabled=!state||!token||busy||draftBusy||confirmedAt===null;
   const t=state?.clock_timing,w=state?.worker_diagnostics,m=w?.route_monitor;
   const ms=v=>Number.isFinite(v)?(v/1e6).toFixed(3)+" ms":"—";
@@ -81,7 +113,7 @@ async function api(action=null){
 $("connect").onclick=()=>{rebindCap=false;generation++;token=$("token").value.trim();$("token").value="";state=null;if(!token){notice("Introduce la clave local.");render();return}if(!busy)api();loadCapabilities()};
 $("disconnect").onclick=()=>{rebindCap=false;generation++;token="";state=null;notice("Interfaz desconectada; el motor puede seguir funcionando.");render()};
 all("[data-action]").forEach(b=>b.onclick=()=>api({action:b.dataset.action}));
-$("arm").onclick=()=>{if(state?.recovery_state==="disarmed"&&confirm("¿Rearmar MIDI? Detén los secuenciadores y libera las teclas y pedales. No inicia el reloj."))api({action:"arm",expected_revision:state.profile_revision})};
+$("arm").onclick=()=>{if(state?.recovery_state==="disarmed"&&confirm("¿Rearmar MIDI? Detén los secuenciadores, libera teclas y pedales y centra el pitch bend. No inicia el reloj."))api({action:"arm",expected_revision:state.profile_revision})};
 $("bpm").oninput=()=>{dirty=true};
 all("[data-delta]").forEach(b=>b.onclick=()=>{dirty=true;$("bpm").value=Math.max(40,Math.min(240,(Number($("bpm").value)||125)+Number(b.dataset.delta)))});
 $("apply-bpm").onclick=()=>{const bpm=Number($("bpm").value);if(!Number.isFinite(bpm)||bpm<40||bpm>240){notice("BPM debe estar entre 40 y 240.");return}api({action:"bpm",bpm})};
@@ -180,7 +212,7 @@ $("activate-draft").onclick=()=>{
 };
 $("stage-draft").onclick=()=>serverDraft(true);
 $("load-draft").onclick=()=>serverDraft(false);
-redrawDraft();showLibrary();render();setInterval(()=>{if(token&&!busy&&!draftBusy)api()},1000);
+redrawDraft();showLibrary();render();setInterval(()=>{if(!currentHarmony())renderHarmony(null);if(token&&!busy&&!draftBusy)api()},1000);
 
 
 async function loadCapabilities(){

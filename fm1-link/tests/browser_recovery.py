@@ -61,6 +61,31 @@ def main():
                 assert all(msg!=(0xFA,) for _,msg in bridges[-1].sent)
                 page.locator('[data-tab="monitor"]').click()
                 expect(page.locator("#export-diagnostics")).to_be_enabled()
+                # Real gateway and worker session; simulated USB only.
+                with lock:
+                    b=bridges[-1]
+                    previous=len(b.sent)
+                    b.queue=[("minilab",(0x90,n,100)) for n in (64,67,72)]
+                    b.queue += [("minilab",(0x91,n,100)) for n in (60,63,67,70)]
+                    now[0]+=1
+                    recovery.step()
+                    assert b.sent[previous:]==[("fm1_a",(0x90,n,100)) for n in (64,67,72)]
+                expect(page.locator("#harmony-bass")).to_have_text("E")
+                expect(page.locator("#harmony-candidates")).to_contain_text("C · Mayor / bajo E")
+                expect(page.locator("[data-pc].active")).to_have_count(3)
+                page.locator("#harmony-channel").select_option("2")
+                expect(page.locator("#harmony-candidates")).to_contain_text("C · Séptima menor")
+                expect(page.locator("[data-pc].active")).to_have_count(4)
+                with lock:
+                    b.queue=[("minilab",(0xB1,64,127))]
+                    now[0]+=1
+                    recovery.step()
+                expect(page.locator("#harmony-status")).to_contain_text("no fiable")
+                expect(page.locator("#harmony-candidates li")).to_have_count(0)
+                expect(page.locator("[data-pc].active")).to_have_count(0)
+                page.locator("#harmony-channel").select_option("1")
+                expect(page.locator("#harmony-candidates")).to_contain_text("C · Mayor / bajo E")
+                print("PASS harmonic monitor: channel separation, exact candidates, no additional TX, abstention")
                 with page.expect_download() as downloaded:
                     page.locator("#export-diagnostics").click()
                 download=downloaded.value
@@ -72,12 +97,14 @@ def main():
                 assert report["worker_diagnostics"]["scope"]=="midi_worker_only"
                 assert report["clock_timing"]["scope"]=="software_pre_send_dispatch"
                 assert "a"*43 not in raw
-                assert not {"token","routes","recent","recovery_reason","shutdown_errors","bindings"} & set(report)
+                assert not {"token","routes","recent","recovery_reason","shutdown_errors","bindings","harmony"} & set(report)
                 assert report["age_ms"]<=5000
                 page.locator('[data-tab="settings"]').click()
                 page.locator("#disconnect").click()
                 page.locator('[data-tab="monitor"]').click()
                 expect(page.locator("#export-diagnostics")).to_be_disabled()
+                expect(page.locator("#harmony-status")).to_have_text("Sin observación disponible")
+                expect(page.locator("#harmony-candidates li")).to_have_count(0)
                 print("PASS Chromium R22 diagnostic export: confirmed state, allowlist, no token, disabled when disconnected")
                 assert not errors,errors
                 browser.close()

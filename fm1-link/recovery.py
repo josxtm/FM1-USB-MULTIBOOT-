@@ -167,6 +167,10 @@ class Recovery:
             except FAULTS as exc:
                 self.fault(exc)
                 raise ValueError("arm failed; inspect instruments") from exc
+            try:
+                s.harmonic.arm()
+            except Exception:
+                s.harmonic.disable()
             self.phase="ready"
             self.reason=""
             self.shutdown_errors=[]
