@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "checked": "2026-11-28",
+  "fingerprints": [
+    {
+      "id": "skiff-atlatl",
+      "version": "1.2.5",
+      "sha256": null,
+      "descriptor": "Felucca",
+      "usbVid": "1209",
+      "usbPid": "0001",
+      "editorReply": "FELUCCA V1.2.5",
+      "protocol": "P01",
+      "mode": "candidato no exclusivo",
+      "url": "https://github.com/LIkst4/skiff-atlatl/blob/2d4e390bc024640d7c8ca0621fc475363be7dd6e/firmware/src/editor.c#L619-L654"
+    },
+    {
+      "id": "hyp1",
+      "version": null,
+      "sha256": null,
+      "descriptor": "RedtailWorks HYP-1 FM-1",
+      "usbVid": "1209",
+      "usbPid": "0001",
+      "protocol": null,
+      "mode": "escucha pasiva"
+    }
+  ]
+}

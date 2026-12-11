@@ -1,0 +1,21 @@
+# Genealogía de los firmwares
+
+`firmware-lineage.json` registra las relaciones verificadas. `compatibility-matrix.json` cubre los 15 objetivos y separa Skiff de Atlatl. La familia de código se registra independientemente de la familia LCD. `catalog.json` mantiene filas diferentes para los paquetes Big Screen de origen externo.
+
+| Familia de código | Relación y alcance |
+| --- | --- |
+| Felucca | Skiff utiliza Felucca y la revisión inicial de Atlatl deriva de Skiff. Sloop, X0X y Melodee documentan su ascendencia Felucca. El protocolo LCD depende de cada versión. |
+| Plataforma | felucca-bsp extrae componentes de Felucca. fm1-base usa ese BSP. LOOM-8, CTL-1 y el AMB-1 actual dependen de fm1-base, según submódulos. La versión instalada se comprueba por separado. |
+| Ambient | DUB-1 deriva de AMB-1. Nachtfahrt deriva de DUB-1. Nachtbar acredita ascendencia vía Tenor Sax con aportes de Hybrid Piano y Nachtfahrt. |
+| Otras ramas de Felucca | GHOULBOX deriva de Felucca 1.4.1. JIANT deriva de Felucca 1.1.5.1 y acredita el sistema de canciones de Sloop. DARK-1 deriva de PERF-1 y acredita HYP-1, AMB-1 y la plataforma Felucca. |
+| Pendientes | La compatibilidad LCD nativa de estas revisiones, Baud Girl VA e Hybrid Piano requiere evidencia adicional. |
+
+- [Atlatl y Skiff](https://github.com/LIkst4/skiff-atlatl/blob/2d4e390bc024640d7c8ca0621fc475363be7dd6e/README.md#L29-L40) · [Sloop](https://github.com/isod89/sloop-fm1/blob/bac9c05ea7627449405aa10e48da21d75b6c8c56/README.md#L1-L6) · [X0X](https://github.com/charlesvestal/fm1-x0x/blob/6515e77d978c23414c80162558532f0b4312dd4f/README.md#L34-L41) · [Melodee](https://github.com/keremimo/melodee/blob/73b54d4946c945a17b28bd99462dbaa07afecca2/README.md#L43-L48)
+- [Base y BSP](https://github.com/charlesvestal/fm1-base/blob/faa386fd901d022e5fa3be01afd288ede59426e6/.gitmodules) · [LOOM-8](https://github.com/charlesvestal/fm1-loom/blob/c9b9712ddc815a3029e4fe1fe16d126848ff663b/README.md#L28-L41) · [CTL-1](https://github.com/charlesvestal/fm1-ctl/blob/e9c9c62895c48946ec21cbf3905cec1f7be62da9/.gitmodules) · [AMB-1](https://github.com/charlesvestal/fm1-amb/blob/da0047dc468a7f4f299e0d54fd12bac0c0c11a96/README.md#L40-L63)
+- [DUB-1](https://github.com/sbegueria/fm1-dub/blob/f3ef9ed0d7c81d0057034d628f3470508b8a2fa4/README.md#L13-L18) · [Nachtfahrt](https://github.com/FartyPants/fm1-nachtfahrt/blob/f2de0d6f884d02ef29be58c010056224ef5dd98d/README.md#L55-L58) · [Nachtbar](https://github.com/FartyPants/fm1-nachtbar/blob/febc3117ee91b4c866dac82efd30653037a63010/README.md#L87-L94)
+- [Compilaciones Big Screen](https://github.com/pfkellogg/fm1-big-screen-builds/blob/fd069205cd4e076b7a810458074aa4edea6c983a/README.md) · [Baud Girl VA en catálogo comunitario](https://github.com/aroum/fm1-custom-fw/blob/b4ef642f650fadfc358bb252bfc9bfd99befae40/README.md#L180)
+
+
+La inspección del editor confirmó que GHOULBOX y JIANT mantienen la cabecera INFO de Felucca. GHOULBOX agrega un sufijo GB a la identidad y JIANT devuelve su propia cadena. Esto confirma la estructura de consulta en el código. La compatibilidad del editor completo y del LCD nativo siguen pendientes. [GHOULBOX INFO](https://github.com/jasonpersinger/ghoulbox-fm1-dungeon-synth/blob/3b61f24384bcbe32b95c49c8e898c6a56ad92758/firmware/src/editor.c#L457-L468) · [JIANT INFO](https://github.com/juanjiant-bit/JIANT/blob/45944befcce8b8c8147f275f4d0c697510c09e7d/firmware/src/editor.c#L435-L446)
+
+DARK-1 1.0.7, GHOULBOX 2.4.1 y JIANT V10.8.48 tienen parches de terceros que agregan el emisor V1 por USB MIDI. Se verificó el prefijo FS en los adaptadores. Esta evidencia aplica a esas variantes por separado. [DARK-1 original](https://github.com/sparky480v/Dark-1/blob/518372aca446b5570390307d51add77a340e48f1/README.md#L13-L27) · [Parche DARK-1](https://github.com/pfkellogg/fm1-big-screen-builds/blob/fd069205cd4e076b7a810458074aa4edea6c983a/fw/dark1-1.0.7-bigscreen.patch#L299-L380) · [Parche GHOULBOX](https://github.com/pfkellogg/fm1-big-screen-builds/blob/fd069205cd4e076b7a810458074aa4edea6c983a/fw/ghoulbox-2.4.1-bigscreen.patch#L339-L418) · [Parche JIANT](https://github.com/pfkellogg/fm1-big-screen-builds/blob/fd069205cd4e076b7a810458074aa4edea6c983a/fw/jiant-V10.8.48-bigscreen.patch#L352-L431)
