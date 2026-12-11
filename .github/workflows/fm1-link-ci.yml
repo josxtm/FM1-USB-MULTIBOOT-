@@ -5,6 +5,12 @@ on:
     paths:
       - 'fm1-link/**'
       - '.github/workflows/fm1-link-ci.yml'
+  pull_request:
+    branches: [feat/fm1-link]
+    paths:
+      - 'fm1-link/**'
+      - 'docs/music-theory-link-observer/**'
+      - '.github/workflows/fm1-link-ci.yml'
   workflow_dispatch:
 permissions:
   contents: read
@@ -20,6 +26,18 @@ jobs:
       - run: python3 router.py check routes.example.json
       - run: python3 -m compileall -q router.py usb_router.py midi_engine.py alsa_bridge.py control.py web_gateway.py profile_store.py recovery.py ap_config.py network/ap_lifecycle.py package_source.py install_appliance.py enroll_usb.py commission_seed.py setup_boot.py headless_session.py image/prepare_pi_gen.py tests
       - run: node --check web/app.js
+      - name: Verify canonical chord projection
+        run: |
+          set -eu
+          core="$RUNNER_TEMP/music-theory-core"
+          mkdir -p "$core"
+          pin=351ed22461f799ab8ef0a514fbf0cd60a139e9ac
+          git fetch --no-tags --depth=1 origin "$pin"
+          for f in build_catalog.py source.zlib.b64 engine.py; do
+            git show "$pin:fm1-practice/knowledge-base/music-theory-core/$f" > "$core/$f"
+          done
+          python3 "$core/build_catalog.py"
+          python3 ../docs/music-theory-link-observer/check_projection.py --core "$core" --app web/app.js
       - run: node --check enrollment/app.js
 
   browser:
@@ -70,12 +88,14 @@ jobs:
           python-version: '3.11'
       - run: python fm1-link/tests/bench_core.py --out performance/core.json
       - uses: actions/upload-artifact@v4
+        if: github.event_name != 'pull_request'
         with:
           name: FM1-LINK-performance-${{ github.sha }}
           path: performance/core.json
           if-no-files-found: error
 
   package:
+    if: github.event_name != 'pull_request'
     needs: [fixtures, browser, network, performance]
     runs-on: ubuntu-24.04
     steps:
