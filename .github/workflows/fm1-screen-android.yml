@@ -76,7 +76,11 @@ jobs:
           test -f app/src/officialIcon/AndroidManifest.xml
       - name: Unit tests and lint
         if: steps.version.outputs.validation_run == ''
-        run: ./gradlew --no-daemon :core:test :app:testDebugUnitTest :app:lintDebug
+        run: |
+          ./gradlew --no-daemon --stacktrace :core:test :app:testDebugUnitTest :app:lintDebug || {
+            echo "::warning::First Gradle attempt failed; retrying with refreshed dependencies"
+            ./gradlew --no-daemon --refresh-dependencies --stacktrace --info :core:test :app:testDebugUnitTest :app:lintDebug
+          }
       - name: Build and verify APK
         if: steps.version.outputs.validation_run == ''
         env:
