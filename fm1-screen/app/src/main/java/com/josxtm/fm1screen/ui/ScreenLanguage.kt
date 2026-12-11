@@ -5,6 +5,7 @@ import android.content.res.Configuration
 import androidx.compose.runtime.*
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
@@ -43,7 +44,7 @@ fun ScreenLanguageProvider(language: ScreenLanguage, change: (ScreenLanguage) ->
         })
     }
     CompositionLocalProvider(LocalScreenLanguage provides language, LocalLanguageChange provides change,
-        LocalContext provides localized, LocalConfiguration provides localized.resources.configuration, content = content)
+        LocalResources provides localized.resources, content = content)
 }
 
 @Composable
