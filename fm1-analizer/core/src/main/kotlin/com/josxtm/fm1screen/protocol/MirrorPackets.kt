@@ -35,23 +35,64 @@ sealed interface MirrorEvent {
     data object Invalid : MirrorEvent
 }
 
+/** Offline observation, not a graphics event, device identity, or a request to act. */
+data class BaseV5Diagnostic(
+    val opcode: Int, val status: Status, val bodyBytes: Int? = null,
+    val midiPacketCount: Int? = null, val chunkOffset: Int? = null, val snapshotBytes: Int? = null,
+) {
+    enum class Status { ENVELOPE_INVALID, SHAPE_INVALID, METADATA_ONLY }
+}
+
 object MirrorPackets {
     private fun ByteArray.u(index: Int) = this[index].toInt() and 255
     private fun ByteArray.le7(index: Int) = u(index) or (u(index + 1) shl 7)
     private fun ByteArray.le16(index: Int) = u(index) or (u(index + 1) shl 8)
     private fun ByteArray.le32(index: Int) = le16(index) or (le16(index + 2) shl 16)
 
+    private fun framed7(message: ByteArray): Boolean =
+        message.size in 6..MAX_SYSEX && message.u(0) == 0xF0 &&
+            message.u(message.lastIndex) == 0xF7 &&
+            (1 until message.lastIndex).none { message.u(it) >= 128 }
+
+    private fun packedBaseOpcode(message: ByteArray): Int? =
+        if (message.size >= 10 && message.u(1) == 0 && message.u(2) == 0x32 && (message.u(3) and 3) == 1)
+            (message.u(3) ushr 2) or ((message.u(4) and 7) shl 5)
+        else null
+
     fun identify(message: ByteArray): Wire? {
-        if (message.size < 6 || message.size > MAX_SYSEX ||
-            message.u(0) != 0xF0 || message.u(message.lastIndex) != 0xF7) return null
-        if ((1 until message.lastIndex).any { message.u(it) >= 128 }) return null
+        if (!framed7(message)) return null
         return when {
             message.u(1) == 0x7D && message.u(2) == 0x42 && message.u(3) == 0x53 -> Wire.BIG2
             message.u(1) == 0x7D && message.u(2) == 0x46 && message.u(3) == 0x53 -> Wire.BIG1
-            message.u(1) == 0x00 && message.u(2) == 0x32 &&
-                message.size >= 10 && (message.u(3) and 3) == 1 &&
-                ((message.u(3) ushr 2) or ((message.u(4) and 7) shl 5)) in 0x50..0x54 -> Wire.BASE
+            packedBaseOpcode(message)?.let { it in 0x50..0x54 } == true -> Wire.BASE
             else -> null
+        }
+    }
+
+    /**
+     * Optional offline inspection of one already-framed device-to-host message.
+     * Does not expose embedded MIDI, hash contents, or snapshot bytes; never reassembles state.
+     * Feature decoding and device/transport capability are deliberately unrelated to this result.
+     */
+    fun inspectBaseV5(message: ByteArray): BaseV5Diagnostic? {
+        if (!framed7(message)) return null
+        val op = packedBaseOpcode(message)?.takeIf { it in 0x55..0x57 } ?: return null
+        val b = baseBody(message)
+            ?: return BaseV5Diagnostic(op, BaseV5Diagnostic.Status.ENVELOPE_INVALID)
+        val valid = BaseV5Diagnostic.Status.METADATA_ONLY
+        val invalid = BaseV5Diagnostic(op, BaseV5Diagnostic.Status.SHAPE_INVALID, b.size)
+        return when (op) {
+            0x55 -> if (b.size in 4..128 && b.size % 4 == 0 && b.indices.step(4).all { (b.u(it) and 15) >= 2 })
+                BaseV5Diagnostic(op, valid, b.size, midiPacketCount = b.size / 4) else invalid
+            0x56 -> if (b.size == 4) BaseV5Diagnostic(op, valid, b.size) else invalid
+            else -> {
+                // S02 caps are those of the pinned upstream, not a negotiation of a new build.
+                if (b.size !in 5..972) return invalid
+                val offset = b.le16(0)
+                val total = b.le16(2)
+                if (total !in 1..6144 || offset >= total || b.size - 4 > total - offset) invalid
+                else BaseV5Diagnostic(op, valid, b.size, chunkOffset = offset, snapshotBytes = total)
+            }
         }
     }
 
@@ -151,14 +192,19 @@ object MirrorPackets {
         else -> null
     }
 
-    private fun decodeBase(m: ByteArray, materializePanel: Boolean): MirrorEvent {
-        val data = unpackBase(m) ?: return MirrorEvent.Invalid
-        if (data.size < 7 || data.u(0) != 0 || data.u(1) != 0x59) return MirrorEvent.Invalid
+    private fun baseBody(message: ByteArray): ByteArray? {
+        val data = unpackBase(message) ?: return null
+        if (data.size < 7 || data.u(0) != 0 || data.u(1) != 0x59) return null
         val size = data.le16(3) or (data.u(5) shl 16)
-        if (size != data.size - 7) return MirrorEvent.Invalid
+        if (size != data.size - 7) return null
         val b = data.copyOfRange(6, data.lastIndex)
-        if ((b.sumOf { it.toInt() and 255 }.inv() and 255) != data.u(data.lastIndex)) return MirrorEvent.Invalid
-        return when (data.u(2)) {
+        return b.takeIf { (it.sumOf { byte -> byte.toInt() and 255 }.inv() and 255) == data.u(data.lastIndex) }
+    }
+
+    private fun decodeBase(m: ByteArray, materializePanel: Boolean): MirrorEvent {
+        val b = baseBody(m) ?: return MirrorEvent.Invalid
+        val size = b.size
+        return when (packedBaseOpcode(m)) {
             0x50 -> if (size == 4 && b.u(0) >= 1 && b.u(1) in 0..1 &&
                 b.u(2) == SIDE - 1 && b.u(3) == SIDE - 1) MirrorEvent.Hello(b.u(0), b.u(1) == 1)
                 else MirrorEvent.Invalid
@@ -169,7 +215,7 @@ object MirrorPackets {
                 val w = b.u(2)
                 val h = b.u(3)
                 if (!rectangle(x, y, w, h)) return MirrorEvent.Invalid
-                val pixels = if (data.u(2) == 0x51) expand(b, 5, b.size, w * h, false)
+                val pixels = if (packedBaseOpcode(m) == 0x51) expand(b, 5, b.size, w * h, false)
                     else if (size == 7) ShortArray(w * h) { ((b.u(5) shl 8) or b.u(6)).toShort() } else null
                 if (pixels == null) MirrorEvent.Invalid
                 else MirrorEvent.Pixels(Patch(x, y, w, h, pixels), b.u(4))

@@ -1,0 +1,59 @@
+{
+  "schema": "fm1-mirror-rx/1",
+  "scope": "ANALIZER_OFFLINE_DIAGNOSTIC",
+  "activation": "NOT_AUTOMATIC",
+  "direction": "RX_ONLY",
+  "maxTxAttempts": 0,
+  "maxTxBytes": 0,
+  "guardRails": {
+    "openDevice": false,
+    "autoProbe": false,
+    "requestRefresh": false,
+    "forwardEmbeddedMidi": false,
+    "applySnapshot": false,
+    "inferFirmwareFromWire": false
+  },
+  "evidence": "SYNTHETIC_OFFLINE_ONLY",
+  "transports": {
+    "offlineMidi1ByteStream": "REPLAY",
+    "usbMidi": "NOT_TESTED",
+    "bleMidi": "NOT_TESTED",
+    "wifi": "NOT_TESTED",
+    "usbAudio": "OUT_OF_SCOPE"
+  },
+  "geometry": { "width": 240, "height": 240, "pixels": "RGB565", "goldenByteOrder": "LE_ROW_MAJOR" },
+  "maxSysexBytes": 4096,
+  "protocols": {
+    "BASE": {
+      "reference": "https://github.com/charlesvestal/fm1-base/blob/94bfb85395073f8816bba439e72fd1acc48c9f52/device/mirror.c",
+      "graphicsOpcodes": ["51", "52"],
+      "metadataOpcodes": ["50", "53", "54", "55", "56", "57"],
+      "diagnosticOpcodes": ["55", "56", "57"],
+      "graphicsSequenceModulus": 256,
+      "observedHello": { "decoderReports": [1, 255], "documentedRange": [1, 5], "aboveDocumentedRange": "UNVERIFIED_NO_PROMOTION" },
+      "eventsV5": {
+        "disposition": "METADATA_ONLY_OFFLINE",
+        "maxMidiPackets": 32,
+        "maxStateChunkDataBytes": 968,
+        "maxAdvertisedStateBytes": 6144,
+        "reassemble": false
+      }
+    },
+    "BIG1": { "headerHex": "f07d4653", "maxRowBytes": 70, "sequence": false, "sync": false },
+    "BIG2": {
+      "reference": "https://github.com/konsumer/foma/tree/885100f027356014b42a1d9c7d9902eb3ac41801/bigscreen",
+      "headerHex": "f07d4253", "infoVersion": 2, "format": 0, "maxRectBytes": 256,
+      "sequence": false, "sync": true, "syncProvesCompleteCoverage": false
+    }
+  },
+  "unverifiedFirmwareProfiles": [
+    { "firmware": "STEPPA", "version": "1.0.1", "graphicWire": null, "hardwareCapture": null },
+    { "firmware": "BANG BANG", "version": null, "viewerVersion": "1.2", "graphicWire": null, "viewerProtocolDocumented": "BASE", "hardwareCapture": null }
+  ],
+  "unknown": "NO_AUTO_PROFILE_NO_TX",
+  "coverage": {
+    "gapClearsCurrentCoverage": true,
+    "retainedPixelsMayBeStale": true,
+    "physicalReconnectStartsNewSession": true
+  }
+}
