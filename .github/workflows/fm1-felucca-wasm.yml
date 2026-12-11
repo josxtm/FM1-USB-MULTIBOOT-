@@ -1,0 +1,36 @@
+name: FM1 Felucca WASM research
+on:
+  pull_request:
+    paths:
+      - 'fm1-screen/tools/felucca-wasm-probe.mjs'
+      - '.github/workflows/fm1-felucca-wasm.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Recover published browser demo and record provenance
+        run: |
+          mkdir -p evidence
+          base=https://hugelton.github.io/Felucca/webapp/try
+          curl --fail --location --retry 3 "$base/" -o evidence/index.html
+          curl --fail --location --retry 3 "$base/felucca.wasm" -o evidence/felucca.wasm
+          sha256sum evidence/felucca.wasm > evidence/wasm.sha256
+          grep -n '1\.8\.4' evidence/index.html > evidence/version-reference.txt
+      - name: Execute original renderer offline
+        run: |
+          node fm1-screen/tools/felucca-wasm-probe.mjs evidence/felucca.wasm evidence/frame.rgb565 | tee evidence/probe.json
+          test -s evidence/frame.rgb565
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: felucca-wasm-research-evidence
+          path: evidence/
+          retention-days: 30
