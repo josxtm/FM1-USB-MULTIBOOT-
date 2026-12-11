@@ -134,7 +134,7 @@ private fun StatusRow(theme: Theme, chip: PanelChip, spec: FaceplateLayout.Statu
     Box(Modifier.place(PRect(x, y, statusWidth, h))) {
         Row(Modifier.fillMaxSize(), verticalAlignment = Alignment.CenterVertically) {
             Chip(theme, chip, spec.chipHeight * s, spec.chipPad * s, spec.chipFont * s)
-            Spacer(Modifier.weight(1f))
+            com.josxtm.fm1screen.ui.LanguageSelector(theme.label.color, theme.accent.color, spec.chipHeight * s, spec.chipFont * s, Modifier.weight(1f).padding(horizontal = 4.dp))
             BasicText(
                 word,
                 Modifier.height(44.dp).wrapContentSize(Alignment.CenterEnd).testTag("word")
@@ -198,7 +198,10 @@ private fun FullView(feed: PanelFeed, ui: FaceplateUi, theme: Theme, chip: Panel
         }
         if (compactNavigation) {
             Box(Modifier.align(Alignment.TopStart).padding(start = 8.dp, top = 4.dp)) {
-                Chip(theme, chip, 18f, 5f, 7f)
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Chip(theme, chip, 18f, 5f, 7f)
+                    com.josxtm.fm1screen.ui.LanguageSelector(theme.label.color, theme.accent.color, 18f, 7f, Modifier.width((w - 200f).coerceIn(1f, 360f).dp).padding(start = 4.dp))
+                }
             }
         }
         KnobGrid(PanelKnob.MAIN, L.main, m, theme, feed)
