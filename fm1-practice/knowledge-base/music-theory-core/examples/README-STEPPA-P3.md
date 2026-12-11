@@ -1,0 +1,12 @@
+# F05 — ejemplo educativo STEPPA P3, dos bajos
+2026-12-11. Candidato offline, no incorporación al maestro ni aprobación S09.
+Fuente del ejercicio: [STEPPA-S09-IMPORT-CANDIDATE-v1.json, ficha P3](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/d3745d1a162cffa88e5961c0f5d61f74c6adc0b1/fm1-practice/knowledge-base/reports/STEPPA-S09-IMPORT-CANDIDATE-v1.json) (blob 42a5bc853b75a1144e78ab22961ccff42ec3db7b). P3 especifica 16 pasos; BASS 1 en 1,5,9,13; BASS 2 en 4,8,12,16; notas cortas en la escala y hueco real entre líneas.
+La elección de Do menor natural (scale-006, raíz 0), notas MIDI 36/36/43/36 y 51/53/58/55 y duración de dos unidades de cuatro por paso es un ejemplo original, no dato extraído de STEPPA. Unidades de tiempo abstractas: no PPQ de MIDI/Maker. Solo eventos propios con track explícita bass1/bass2, hasta 32 eventos, sin inferir roles, sin modificar entrada. Comprueba ataques, pertenencia a escala, solapamiento y ausencia de hueco también al repetir el bucle. No admite notas que crucen el final del compás. Las clases de altura provienen del CORE canónico fijado por SHA-256, sin duplicar catálogo ni motor.
+## Reproducir
+Desde music-theory-core:
+- `python build_catalog.py`
+- `python examples/test_steppa_p3.py`
+- `python examples/steppa_p3.py`
+Salida JSON pedagógica, no esquema de importación ni gate. No autodetección tonal, confianza nula. Cualquier alteración requiere revisión del usuario, no autocorrección.
+## Evidencia
+10/10 tests locales PASS (incluidas las doce raíces, no mutación, nota cromática, ataque erróneo, faltantes/duplicados, solapamiento, contacto, borde circular, entradas inválidas y tamaño acotado). Ejemplo 8/8 notas en escala, ataques correctos, cero conflictos. CORE JSON SHA-256 d9e08c1ff738dbce5a01c3ca750c952b1ad718483b292dd8dd468b33b669f424. Fuente y tests contrastados por blobs Git 61d44ef54bc0bfa2e60fa13f00f21ea54cd76594 / 6f4a2a0a58fb3217b15d5215e8c929c66361e2a9. Se reejecutaron además 12/12 tests del adaptador SEQUENCE/LINK original (observer.py blob 001b98f3d4e2ecf4e276cceb92f317bacb0c954f). No hardware, MIDI real, audio, Windows ni corpus. No constituye S05/S06, no reserva, no modifica S04 ni el guion/PR #142, no importa el maestro privado y no habilita S08. FM1 UNIVERSE v1.4.0, blob e28ec7906b41cf093fb439f5ddcc5686f7b90628. Sin nuevo destino CHO ni automatización. Respaldo privado de la revisión pendiente (NOT_VALIDATED); no cerrar entrega conforme a FM1 CENTRAL ARCHIVE v1.4.
