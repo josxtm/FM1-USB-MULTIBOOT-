@@ -5,7 +5,7 @@ import android.content.res.Configuration
 import androidx.compose.runtime.*
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalConfiguration
-import androidx.compose.ui.platform.LocalResources
+import android.content.res.Resources
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
@@ -31,6 +31,14 @@ enum class ScreenLanguage(val tag: String, val label: String) {
         fun from(tag: String?) = entries.firstOrNull { it.tag == tag } ?: ES
     }
 }
+private val LocalScreenResources = compositionLocalOf<Resources?> { null }
+
+@Composable
+internal fun screenString(id: Int, vararg args: Any): String {
+    val resources = LocalScreenResources.current ?: LocalContext.current.resources
+    return if (args.isEmpty()) resources.getString(id) else resources.getString(id, *args)
+}
+
 val LocalScreenLanguage = compositionLocalOf { ScreenLanguage.ES }
 val LocalLanguageChange = compositionLocalOf<((ScreenLanguage) -> Unit)?> { null }
 
@@ -44,7 +52,7 @@ fun ScreenLanguageProvider(language: ScreenLanguage, change: (ScreenLanguage) ->
         })
     }
     CompositionLocalProvider(LocalScreenLanguage provides language, LocalLanguageChange provides change,
-        LocalResources provides localized.resources, content = content)
+        LocalScreenResources provides localized.resources, content = content)
 }
 
 @Composable
