@@ -51,9 +51,10 @@ jobs:
           mkdir -p evidence
           git -C upstream rev-parse HEAD > evidence/source-commit.txt
           emcc --version > evidence/compiler.txt
-          grep -F '#define FELUCCA_VERSION "1.8.4"' upstream/firmware/src/felucca.c
           cp upstream/build/emu/felucca.wasm evidence/
           sha256sum evidence/felucca.wasm > evidence/wasm.sha256
+          grep -F '#define FELUCCA_VERSION "v1.8.4"' upstream/firmware/src/felucca.c > evidence/version.txt
+          git -C upstream submodule status --recursive > evidence/submodules.txt
           node fm1-screen/tools/felucca-wasm-probe.mjs evidence/felucca.wasm evidence/frame.rgb565 > evidence/probe.json
           node fm1-screen/tools/felucca-wasm-probe.mjs evidence/felucca.wasm evidence/replay.rgb565 > evidence/replay.json
           cmp evidence/frame.rgb565 evidence/replay.rgb565
