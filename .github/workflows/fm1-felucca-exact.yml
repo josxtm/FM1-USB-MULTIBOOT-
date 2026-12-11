@@ -1,0 +1,56 @@
+name: FM1 Felucca exact 1.8.4
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/fm1-felucca-exact.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: hugelton/Felucca
+          ref: v1.8.4
+          submodules: recursive
+          path: upstream
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install host tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y emscripten python3-pil python3-numpy python3-fonttools python3-lz4
+      - name: Generate upstream assets and compile browser only
+        working-directory: upstream
+        run: |
+          mkdir -p build/gen
+          python3 tools/gen_aa_font.py build/gen/ui_fonts.h --preset inter-tight
+          python3 tools/gen_aa_icons.py build/gen/ui_icons.h
+          python3 tools/gen_aa_keycaps.py build/gen/ui_keycaps.h
+          python3 tools/gen_ui_palettes.py build/gen/ui_palettes.h
+          python3 tools/gen_tables.py build/gen/felucca_tables.h
+          python3 tools/gen_fm6_patches.py build/gen/felucca_fm6.h
+          python3 tools/gen_samples.py build/gen/felucca_samples.h
+          python3 tools/gen_adpcm.py build/gen/felucca_adpcm.h
+          EMU_PREVIEW=0 sh web/emu/build.sh
+      - name: Verify provenance and renderer
+        run: |
+          mkdir -p evidence
+          git -C upstream rev-parse HEAD > evidence/source-commit.txt
+          emcc --version > evidence/compiler.txt
+          grep -F '#define FELUCCA_VERSION "1.8.4"' upstream/firmware/src/felucca.c
+          cp upstream/build/emu/felucca.wasm evidence/
+          sha256sum evidence/felucca.wasm > evidence/wasm.sha256
+          node fm1-screen/tools/felucca-wasm-probe.mjs evidence/felucca.wasm evidence/frame.rgb565 > evidence/probe.json
+          node fm1-screen/tools/felucca-wasm-probe.mjs evidence/felucca.wasm evidence/replay.rgb565 > evidence/replay.json
+          cmp evidence/frame.rgb565 evidence/replay.rgb565
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: felucca-exact-184-evidence
+          path: evidence/
