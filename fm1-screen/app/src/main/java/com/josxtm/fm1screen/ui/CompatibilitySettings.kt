@@ -14,6 +14,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
@@ -167,7 +169,7 @@ private fun ValidationForm(app: MainActivity, firmware: Firmware, save: (List<St
 @Composable
 private fun TextInput(label: String, text: String, singleLine: Boolean = true, change: (String) -> Unit) {
     OutlinedTextField(text, change, label = { Caption(label) },
-        singleLine = singleLine, modifier = Modifier.fillMaxWidth())
+        singleLine = singleLine, modifier = Modifier.fillMaxWidth().semantics { contentDescription = label })
 }
 
 @Composable
