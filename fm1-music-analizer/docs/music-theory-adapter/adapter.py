@@ -1,20 +1,24 @@
 """Read-only harmonic diagnostics for already-transcribed pitched MIDI events."""
-import argparse, csv, hashlib, json, math, re
+import argparse, csv, hashlib, io, json, math, re
 from collections import Counter, defaultdict
 from pathlib import Path
-from core.engine import load, recognize, transpose
+from core.engine import recognize
 
 CAT = Path(__file__).parent / 'core/catalog.json'
 SHA = 'd9e08c1ff738dbce5a01c3ca750c952b1ad718483b292dd8dd468b33b669f424'
 
 def catalogue():
-    if hashlib.sha256(CAT.read_bytes()).hexdigest() != SHA:
+    raw = CAT.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != SHA:
         raise ValueError('Core catalogue hash mismatch')
-    return load(CAT)
+    return json.loads(raw.decode('utf-8'))
 
 def read_events(path, pitch, start, end):
+    return parse_events(Path(path).read_bytes(), pitch, start, end)
+
+def parse_events(raw, pitch, start, end):
     if len({pitch,start,end}) != 3: raise ValueError('Three distinct column names required')
-    with open(path, newline='', encoding='utf-8-sig') as f:
+    with io.StringIO(raw.decode('utf-8-sig'), newline='') as f:
         rows = csv.DictReader(f)
         fields = rows.fieldnames or []
         if len(fields)!=len(set(fields)) or not {pitch,start,end} <= set(fields):
@@ -33,6 +37,7 @@ def read_events(path, pitch, start, end):
 def analyze(events, min_seconds=.08):
     if not math.isfinite(min_seconds) or min_seconds<0: raise ValueError('Invalid minimum span')
     c=catalogue(); changes=defaultdict(Counter)
+    events=list(events)
     for n,a,b in events:
         if type(n) is not int or not (0<=n<=127 and math.isfinite(a) and math.isfinite(b) and 0<=a<b): raise ValueError('Invalid event')
         changes[a][n]+=1; changes[b][n]-=1
@@ -48,7 +53,15 @@ def analyze(events, min_seconds=.08):
     for s in spans:
         pcs=tuple(s['pitch_classes']); eligible=len(pcs)>=3 and s['end']-s['start']>=min_seconds
         if eligible and pcs not in cache: cache[pcs]=recognize(c,pcs,'chords','exact')
-        s['candidates']=cache.get(pcs,[]) if eligible else []
+        s['candidates']=[dict(x) for x in cache.get(pcs,[])] if eligible else []
+        roots=sorted({x['root'] for x in s['candidates']})
+        s['ambiguity']={'candidate_count':len(s['candidates']), 'roots':roots,
+                        'status':('MULTIPLE_ROOTS' if len(roots)>1 else
+                                  'MULTIPLE_FORMULAS' if len(s['candidates'])>1 else
+                                  'SINGLE_EXACT_MATCH' if roots else 'NO_MATCH')}
+        s['bass_interpretations']=[{'id':x['id'],'root':x['root'],
+                                    'bass_interval_pc':(s['bass_pc']-x['root'])%12}
+                                   for x in s['candidates']]
         s['status']='EXACT_SET_MATCH' if s['candidates'] else 'ABSTAIN'
         s['selected']=None; s['confidence']=None
     observed=[i for i,v in enumerate(support) if v>0]
@@ -59,6 +72,8 @@ def analyze(events, min_seconds=.08):
 def main():
     p=argparse.ArgumentParser(description=__doc__); p.add_argument('csv',type=Path); p.add_argument('--pitch',required=True); p.add_argument('--start',required=True); p.add_argument('--end',required=True); p.add_argument('--out',required=True,type=Path); p.add_argument('--min-seconds',type=float,default=.08); a=p.parse_args()
     if a.csv.resolve()==a.out.resolve(): p.error('Output must differ from input')
-    events=read_events(a.csv,a.pitch,a.start,a.end); report=analyze(events,a.min_seconds); report['input_sha256']=hashlib.sha256(a.csv.read_bytes()).hexdigest()
-    with a.out.open('x',encoding='utf-8') as f: json.dump(report,f,indent=2,ensure_ascii=False,allow_nan=False); f.write('\n')
+    raw=a.csv.read_bytes()
+    events=parse_events(raw,a.pitch,a.start,a.end); report=analyze(events,a.min_seconds); report['input_sha256']=hashlib.sha256(raw).hexdigest()
+    payload=json.dumps(report,indent=2,ensure_ascii=False,allow_nan=False)+'\n'
+    with a.out.open('x',encoding='utf-8') as f: f.write(payload)
 if __name__=='__main__': main()
