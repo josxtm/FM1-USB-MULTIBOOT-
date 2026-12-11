@@ -552,6 +552,10 @@ def verify(apk, out, device, build, original=None):
                 for item in tree.iter("node"):
                     print("UI:", {k: item.get(k) for k in ("text", "content-desc", "bounds", "scrollable", "clickable")}, flush=True)
             (diagnostics / "compatibility-failure.png").write_bytes(adb("exec-out", "screencap", "-p", binary=True))
+            logs = adb("logcat", "-d", "-b", "crash")
+            (diagnostics / "compatibility-crash.txt").write_text(logs)
+            print("CRASH BUFFER:", logs, flush=True)
+            print("ACTIVITY STATE:", adb("shell", "dumpsys", "activity", "activities"), flush=True)
             (diagnostics / "compatibility-logcat.txt").write_text(adb("logcat", "-d", "-t", "1000"))
             raise
         tap("Seleccionar firmware")
