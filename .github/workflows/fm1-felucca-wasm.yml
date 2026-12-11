@@ -16,6 +16,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Validate offline FL decoder
+        run: |
+          mkdir -p evidence
+          set -o pipefail
+          node --test fm1-screen/tools/felucca-fl.test.mjs | tee evidence/fl-tests.txt
       - name: Recover published browser demo and record provenance
         run: |
           mkdir -p evidence
