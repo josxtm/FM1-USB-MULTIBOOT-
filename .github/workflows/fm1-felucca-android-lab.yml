@@ -14,7 +14,7 @@ jobs:
   webview:
     if: github.head_ref == 'feat/dotjos-felucca-android-offline-b' && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
         with:
@@ -77,32 +77,61 @@ jobs:
         run: |
           bash fm1-screen/tests/build_felucca_android_lab.sh "$RUNNER_TEMP/felucca-lab.apk" "$GITHUB_WORKSPACE/fm1-screen/app/src/debug/assets/felucca-lab"
           (cd "$RUNNER_TEMP" && sha256sum felucca-lab.apk) > evidence/local-apk.sha256
-      - name: Enable KVM on disposable runner
+      - name: Prepare and diagnose emulator acceleration
         id: kvm
         run: |
-          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
-          sudo udevadm control --reload-rules
-          sudo udevadm trigger --name-match=kvm
-          test -r /dev/kvm && test -w /dev/kvm
-      - name: Android 29 WebView
-        uses: reactivecircus/android-emulator-runner@v2
-        with:
-          api-level: 29
-          arch: x86_64
-          target: google_apis
-          avd-name: felucca-lab-api29
-          emulator-options: -no-snapshot -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
-          script: bash fm1-screen/tests/validate_felucca_android.sh 29 evidence/api29 "$RUNNER_TEMP/felucca-lab.apk"
+          mkdir -p evidence
+          (
+            id
+            uname -a
+            ls -l /dev/kvm || true
+            sudo modprobe kvm || true
+            if grep -qw vmx /proc/cpuinfo; then sudo modprobe kvm_intel || true
+            elif grep -qw svm /proc/cpuinfo; then sudo modprobe kvm_amd || true; fi
+            echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+            sudo udevadm control --reload-rules
+            sudo udevadm trigger --name-match=kvm
+            sudo udevadm settle --timeout=15 || true
+            for attempt in 1 2 3 4 5; do
+              if [[ -c /dev/kvm ]]; then
+                sudo chmod a+rw /dev/kvm
+                break
+              fi
+              sleep 2
+            done
+            ls -l /dev/kvm || true
+          ) 2>&1 | tee evidence/kvm-preflight.txt
+          if python3 -c 'import os,fcntl; fd=os.open("/dev/kvm",os.O_RDWR); assert fcntl.ioctl(fd,0xAE00,0)==12; os.close(fd)' >> evidence/kvm-preflight.txt 2>&1; then
+            echo "disable=false" >> "$GITHUB_OUTPUT"
+            echo "KVM" | tee evidence/acceleration.txt
+          else
+            echo "disable=true" >> "$GITHUB_OUTPUT"
+            echo "TCG/software: functional validation only" | tee evidence/acceleration.txt
+            echo "::warning::KVM unavailable; using supported software emulation, not a performance benchmark."
+          fi
       - name: Android 35 WebView
-        if: '!cancelled() && steps.kvm.outcome == ''success'''
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 35
           arch: x86_64
           target: google_apis
           avd-name: felucca-lab-api35
+          disable-linux-hw-accel: ${{ steps.kvm.outputs.disable }}
+          emulator-boot-timeout: 1200
           emulator-options: -no-snapshot -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
           script: bash fm1-screen/tests/validate_felucca_android.sh 35 evidence/api35 "$RUNNER_TEMP/felucca-lab.apk"
+      - name: Android 29 WebView
+        if: '!cancelled() && steps.kvm.outcome == ''success'''
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 29
+          arch: x86_64
+          target: google_apis
+          avd-name: felucca-lab-api29
+          disable-linux-hw-accel: ${{ steps.kvm.outputs.disable }}
+          emulator-boot-timeout: 1200
+          emulator-options: -no-snapshot -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
+          script: bash fm1-screen/tests/validate_felucca_android.sh 29 evidence/api29 "$RUNNER_TEMP/felucca-lab.apk"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
