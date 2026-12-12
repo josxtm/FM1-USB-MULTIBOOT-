@@ -1,0 +1,27 @@
+name: FM1 FMA1 offline intake
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/fm1-fma1-offline.yml'
+      - 'fm1-screen/tools/*fma1*'
+      - 'fm1-screen/tools/felucca-fl*.mjs'
+      - 'fm1-screen/tools/felucca-state*.mjs'
+      - 'fm1-screen/tools/fixtures/felucca-184.mjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline-intake:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify ZIP and full offline intake
+        run: |
+          python3 -m unittest discover -s fm1-screen/tools -p 'test_*fma1_archive.py' -v
+      - name: Verify FMA1 and FL evidence regressions
+        run: |
+          node --test fm1-screen/tools/felucca-fl-fma1.test.mjs fm1-screen/tools/felucca-fl-evidence.test.mjs
