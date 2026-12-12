@@ -97,18 +97,25 @@ private inline fun coherentEdge(crossSection: (Int, Int) -> Int): Boolean {
 
 internal data class Inspection(val issue: PanelIssue?, val quality: OpticalQuality)
 
-internal fun inspect(frame: Mat, q: List<Point>, profile: OpticalProfile): Inspection = withMats {
+internal fun inspect(frame: Mat, q: List<Point>, profile: OpticalProfile): Inspection =
+    inspectTile(frame, q) { issue, pixels ->
+        Inspection(issue, quality(pixels, q, frame.cols(), frame.rows(), profile))
+    }
+
+internal fun hasVisibleScreen(frame: Mat, q: List<Point>): Boolean =
+    inspectTile(frame, q) { issue, _ -> issue == null }
+
+private fun <T> inspectTile(frame: Mat, q: List<Point>, result: (PanelIssue?, ByteArray) -> T): T = withMats {
     val crop = Mat().temp()
     warp(frame, q, 80, 80, crop, margin = 8)
     val tile = if (frame.channels() == 1) crop else Mat().temp().also { gray(crop, it) }
     val pixels = ByteArray(80 * 80)
     tile.get(0, 0, pixels)
-    val quality = quality(pixels, q, frame.cols(), frame.rows(), profile)
     fun at(x: Int, y: Int) = pixels[y * 80 + x].toInt() and 255
     if (!coherentEdge { i, d -> at(8 + d, i) } ||
         !coherentEdge { i, d -> at(i, 8 + d) } ||
         !coherentEdge { i, d -> at(71 - d, i) } ||
-        !coherentEdge { i, d -> at(i, 71 - d) }) return Inspection(PanelIssue.LCD_BOUNDARY, quality)
+        !coherentEdge { i, d -> at(i, 71 - d) }) return result(PanelIssue.LCD_BOUNDARY, pixels)
     // Require contrast in several quadrants. Uniform glare/off/cover fails closed.
     var textured = 0
     for (x in listOf(14, 40)) for (y in listOf(14, 40)) {
@@ -116,5 +123,5 @@ internal fun inspect(frame: Mat, q: List<Point>, profile: OpticalProfile): Inspe
         Core.meanStdDev(tile.submat(y, y+26, x, x+26).temp(), MatOfDouble().temp(), std)
         if (std.toArray()[0] >= 10) textured++
     }
-    Inspection(if (textured >= 3) null else PanelIssue.LCD_CONTRAST, quality)
+    result(if (textured >= 3) null else PanelIssue.LCD_CONTRAST, pixels)
 }

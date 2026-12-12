@@ -19,11 +19,11 @@ internal fun analysisFrame(frame: Mat, out: Mat) = withMats {
     }
 }
 
-internal fun Hit.originalCorners(analysis: Mat, original: Mat): List<Point> {
-    if (analysis.cols() == original.cols() && analysis.rows() == original.rows()) return q
+internal fun List<Point>.originalCorners(analysis: Mat, original: Mat): List<Point> {
+    if (analysis.cols() == original.cols() && analysis.rows() == original.rows()) return this
     val sx = original.cols().toDouble() / analysis.cols()
     val sy = original.rows().toDouble() / analysis.rows()
-    return q.map { Point((it.x + .5)*sx - .5, (it.y + .5)*sy - .5) }
+    return map { Point((it.x + .5)*sx - .5, (it.y + .5)*sy - .5) }
 }
 
 // Never retain or blend image pixels. Reset the estimator after a break in visibility.

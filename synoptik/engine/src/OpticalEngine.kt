@@ -65,6 +65,13 @@ class OpticalEngine(
     private var closed = false
     private var latest: Result? = null
 
+    /** A frozen calibration frame establishes the session's sequence floor only. */
+    internal fun beginAfter(calibration: FrameMeta) {
+        check(!closed && last == null)
+        require(ActiveSession(calibration.sourceId, calibration.sessionId, calibration.kind) == session)
+        last = calibration
+    }
+
     /** Replace the complete assignment atomically from a single current scan. */
     fun confirm(selection: Map<String, Candidate>) {
         check(!closed)
@@ -112,7 +119,7 @@ class OpticalEngine(
                 PanelDiagnostics(issue, null, null), null)
         }
         track.last = hit
-        val raw = hit.originalCorners(analysis, original)
+        val raw = hit.q.originalCorners(analysis, original)
         val quad = raw.normalized(meta.width, meta.height)
         val sampling = raw.sides().min()
         val (issue, quality) = inspect(original, raw, profile)
@@ -173,7 +180,7 @@ class OpticalEngine(
             val steady = !gap && tracks.isNotEmpty() && assigned.size == tracks.size &&
                 assigned.all { (id, hit) -> tracks.getValue(id).compatible(hit, radius = .025) }
             choices = if (!full) emptyMap() else hits.withIndex().associate { (index, hit) ->
-                val raw = hit.originalCorners(current, frame)
+                val raw = hit.q.originalCorners(current, frame)
                 Candidate("${meta.sequence}/$index", profile.id, meta,
                     raw.normalized(meta.width, meta.height), hit.score, raw.sides().min()) to hit
             }
