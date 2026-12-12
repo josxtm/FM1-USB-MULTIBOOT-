@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// BRIDGE-01. Offline host adapter for the pinned web engine. No transport.
+// BRIDGE-02. Offline host adapter for the pinned web engine. No transport.
 import {createHash} from 'node:crypto';
 import {decodeFL} from './felucca-fl.mjs';
 import {FeluccaState} from './felucca-state.mjs';
@@ -87,12 +87,12 @@ function render(module, {track, dump}) {
 export class FeluccaBridge {
   #module;
   #hash;
-  #state = new FeluccaState();
-  #epoch = 0;
+  #state;
   #frameRevision = 0;
   #current = null;
 
-  constructor(wasm, trustedSha256) {
+  constructor(wasm, trustedSha256, options) {
+    this.#state = new FeluccaState(options);
     const bytes = Uint8Array.from(wasm);
     this.#hash = sha256(bytes);
     if (this.#hash !== trustedSha256) throw Error('Unexpected bridge SHA-256');
@@ -103,12 +103,16 @@ export class FeluccaBridge {
   }
 
   reset() {
-    this.#epoch++;
     this.#state.reset();
     this.#current = null;
   }
 
-  accept(input) {
+  beginDump() {
+    this.#current = null;
+    return this.#state.beginDump();
+  }
+
+  accept(input, proof) {
     try {
       // Work on one bounded copy, without truncating invalid bytes to uint8.
       if (!(Array.isArray(input) || input instanceof Uint8Array) || input.length > 664)
@@ -116,13 +120,10 @@ export class FeluccaBridge {
       const frame = Array.from(input);
       const {command, payload} = decodeFL(frame);
       validatePush(command, payload);
-      if (!this.#state.accept(frame)) return false;
+      if (!this.#state.accept(frame, proof)) return false;
       this.#current = null;
       const snapshot = this.#state.snapshot();
-      if (command === 1) {
-        validateProfile(snapshot.info);
-        this.#epoch++;
-      }
+      if (command === 1) validateProfile(snapshot.info);
       if (command === 27 && (!snapshot.info || snapshot.track.tracks.length !== tracks))
         throw Error('Expected INFO and four tracks');
       if (snapshot.parameterSnapshotKnown) {
@@ -139,8 +140,9 @@ export class FeluccaBridge {
 
   snapshot() {
     return {
-      sourceCommit, firmwareVersion: this.#state.info?.version ?? null, rendererSha256: this.#hash,
-      epoch: this.#epoch, stateRevision: this.#state.revision,
+      sourceCommit, firmwareVersion: this.#state.version, rendererSha256: this.#hash,
+      dumpSourceSha256: this.#state.dumpSourceSha256, liveSynchronized: false,
+      epoch: this.#state.epoch, stateRevision: this.#state.revision,
       parameterSnapshotRevision: this.#current ? this.#state.revision : null,
       virtualFrameRevision: this.#current ? this.#frameRevision : null,
       parameterSnapshotKnown: !!this.#current, parameterSynchronized: !!this.#current,

@@ -1,4 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
+import {generateKeyPairSync, sign} from 'node:crypto';
+import {dumpMessage} from '../felucca-state.mjs';
+
 // Synthetic receive-only fixtures. Values read from the v1.8.4 host boot,
 // with explicit variations in the tests. No instrument capture.
 export const frame = (command, ...payload) => [240, 125, 70, 76, command, ...payload, 247];
@@ -46,3 +49,18 @@ export const changed = frame(23, 1, 0, ...v14(155));
 export const reload = frame(24, 0, 4, 0);
 export const stepChanged = frame(26, 63, 0);
 export const trackChanged = frame(32, 1, 39, ...v14(-24));
+
+// Test-only source. Keep signing keys out of the host and never sign arbitrary
+// live traffic. These fixtures know the originating track when they are made.
+export function syntheticSource() {
+  const {publicKey, privateKey} = generateKeyPairSync('ed25519');
+  return {
+    sourceKey: publicKey,
+    capture(ticket, observedTrack, bytes) {
+      const signature = sign(null, dumpMessage(ticket, observedTrack, bytes), privateKey);
+      return {observedTrack, signature};
+    },
+  };
+}
+
+export const twins = selected => track(selected).with(13, 0); // both ANALOG / PC4
