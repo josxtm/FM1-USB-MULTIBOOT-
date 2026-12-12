@@ -5,10 +5,12 @@ El historial distingue cambios de producto, resultados de CI y pruebas físicas.
 ## [Unreleased]
 
 ### En desarrollo
+- [FELUCCA LIVE · BRIDGE-01](docs/FELUCCA-BRIDGE-01.md) aplica instantáneas FL al motor web en memoria del host. Incluye fixtures, verificación del framebuffer, invalidación y contrato Android. Sin cambios en la APK.
 - Localización de la futura compilación 032: recursos de siete idiomas y cambios parciales en textos de ajustes. La propiedad `fm1Build` todavía vale 31 en la revisión auditada; no existe una APK 032 acreditada.
 - [Contrato 032](docs/MULTILINGUAL-032.md) · [Ficha de desarrollo](docs/builds/032-in-progress.md).
 
 ### Corregido
+- [BRIDGE-02](docs/FELUCCA-BRIDGE-02.md) impide que un DUMP tardío reaparezca tras CHANGED o se atribuya a otra pista con el mismo motor y preset. Exige procedencia verificable. Incorpora las dos regresiones y los 282 rechazos de [AUDIT-02](https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/202#issuecomment-7640236368) en la suite host.
 - Regresión de idioma inicial: español mediante contexto local de Activity, sin alterar idioma global. PR #92 fusionada, CI 46551044662 satisfactorio en teléfono y tablet, sistema en-US. Se conserva versionCode 31; 032 aún incompleta.
 - La ejecución 46274438571 y la revalidación documental 46549881002 fallaron ambas con `Visible control missing: Abrir configuración`; antecedentes preservados. [Issue #90](https://github.com/josxtm/FM1-USB-MULTIBOOT-/issues/90) · [Ficha 031](docs/builds/031.md).
 
