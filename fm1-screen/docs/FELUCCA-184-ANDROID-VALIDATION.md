@@ -1,0 +1,26 @@
+# FM1 SCREEN · Felucca 1.8.4 · Validación Android offline
+
+**Autoridad:** entorno virtual de laboratorio, no LCD del instrumento. Base funcional: `6d6cb0f` (Bloque B y [receta de activos](FELUCCA-184-ANDROID-BLOCK-B.md)). Conserva código y permisos de SCREEN 032, GUI y traducciones intactas. El workflow se limita a PR de la rama del laboratorio. No publica APK ni WASM: archiva solo registros, métricas y PNG de laboratorio.
+
+## Criterios previos
+
+- Android API 29 y 35, x86-64, con WebView del sistema; emuladores desechables sin periféricos, con Wi-Fi y datos apagados y sin ruta de audio.
+- 20 sesiones Android de una sola imagen, diez por ruta; exigir 20 identidades RGB565 exactas, procedencia virtual, dimensiones 240 × 240, cero callbacks al cancelar y cerrar dos veces, y salida satisfactoria de instrumentación. Verificar los dos PNG de cada API volviendo a los bytes RGB565 de la referencia. Cualquier fallo se conserva; no actualizar proveedor ni cambiar hashes para conseguir PASS.
+- Medir duración por sesión desde antes de entrar al hilo principal hasta la devolución y PSS del proceso de la app (KiB; antes, después de cada sesión y tras un segundo sin trabajo). Son muestras de puntos concretos, no picos ni PSS combinado. No son un benchmark de hardware. Los informes distinguen primera sesión y repeticiones.
+- Prueba sin dispositivos MIDI ni driver de salida de audio del emulador. El adaptador solo recibe activos locales fijados; no invoca puertos, audio, firmware o controles físicos. No extrapolar a otras pantallas de la app.
+
+## Integración futura de SCREEN (sin activarla)
+
+El consumidor llama en el hilo principal a `FeluccaOfflinePreview.start(route, callback)` y toma `Frame.toBitmap()` al completar; limpia el bitmap anterior y cierra su sesión al desaparecer. El consumidor debe invalidar por generación propia al cambiar selección o abandonar una pantalla, sin almacenar una imagen como si fuera vigente; el adaptador no usa el búfer físico de SCREEN. Presentar siempre «Felucca virtual (offline)». No conectar a colas TX ni sondear la unidad. Rollback: retirar el consumidor y los activos debug; no hay migración ni datos persistentes de producto.
+
+## Estados conocidos y abstención
+
+ORIGINAL corresponde al arranque virtual fijado. BRIDGE_REPLAY demuestra aplicación de un estado sintético conocido (141 valores revisados por Node; BPM a 155), no el estado observado del instrumento. Un estado físico futuro requiere origen y frescura acreditados de INFO → TRACK → DUMP, identidad de captura independiente del receptor y prueba de invalidación. DUMP v1.8.4 carece de identificador de solicitud y pista; no se puede suplir esa carencia con timestamps o firmando al recibir. Ante aviso de edición, pérdida, desconexión o origen no acreditado, invalidar y abstenerse. Ni siquiera unos parámetros sincronizados demostrarían el LCD, el cursor o la navegación física. El Android actual no ingiere tramas físicas.
+
+## Reproducción y custodia
+
+Ejecutar el workflow de laboratorio desde la PR (instalación previa online de SDK y dependencias, ejecución del instrumento virtual sin red). Para uso local, preparar los activos y compilar según el Bloque B, luego ejecutar `bash tests/validate_felucca_android.sh 29 ruta-de-evidencia` o sustituir 29 por 35 con una imagen AOSP/Google APIs equivalente. Usar solo un AVD de pruebas, nunca una tablet de producción: verificamos huella de emulador y un único destino local antes de desactivar la red e instalar.
+
+El CI conserva resultados, recibos de identidad y fotogramas de diagnóstico. Aplicar custodia MWAVE-FM1 solo a originales recuperados y comprobados mediante tamaño, CRC y SHA-256; no declarar respaldo doble sin releer ambos destinos. Código GPL-3.0-only; licencias upstream según el Bloque B.
+
+**Estado:** protocolo y automatización. La ejecución se documenta por SHA y enlace al run; este documento no declara PASS anticipado.
