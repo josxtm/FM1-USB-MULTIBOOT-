@@ -13,7 +13,42 @@ import android.widget.TextView;
 /** Independent opt-in consumer. Never writes to SCREEN's physical framebuffer. */
 public final class FeluccaVirtualPanel extends LinearLayout {
     private final ImageView image;
-    private final TextView status;
+    private final TextView status, title;
+    private final Button original, synthetic, cancel;
+    private Labels labels;
+    private enum State { EMPTY, BUSY, ORIGINAL, SYNTHETIC, INVALID, UNAVAILABLE }
+    private State state = State.EMPTY;
+
+    /** Localized labels supplied by SCREEN; standalone lab uses Spanish defaults. */
+    public static final class Labels {
+        private final String title, description, original, synthetic, cancel, busy, invalid, unavailable, empty;
+        public Labels(String title, String description, String original, String synthetic, String cancel, String busy, String invalid, String unavailable, String empty) {
+            this.title = title;
+            this.description = description;
+            this.original = original;
+            this.synthetic = synthetic;
+            this.cancel = cancel;
+            this.busy = busy;
+            this.invalid = invalid;
+            this.unavailable = unavailable;
+            this.empty = empty;
+        }
+        private boolean sameAs(Labels other) {
+            return other != null && title.equals(other.title) &&
+                    description.equals(other.description) &&
+                    original.equals(other.original) &&
+                    synthetic.equals(other.synthetic) &&
+                    cancel.equals(other.cancel) &&
+                    busy.equals(other.busy) &&
+                    invalid.equals(other.invalid) &&
+                    unavailable.equals(other.unavailable) &&
+                    empty.equals(other.empty);
+        }
+    }
+    private static final Labels SPANISH = new Labels("FELUCCA 1.8.4 · VIRTUAL OFFLINE",
+            "Imagen virtual offline; no es el LCD físico", "Inicio virtual", "Estado sintético",
+            "Cancelar", "Generando imagen virtual…", "Imagen virtual no verificada",
+            "No disponible", "Sin imagen · LCD físico no sincronizado");
     private FeluccaOfflinePreview session;
     private long generation;
 
@@ -25,8 +60,7 @@ public final class FeluccaVirtualPanel extends LinearLayout {
         int pad = dp(12);
         setPadding(pad, pad, pad, pad);
 
-        TextView title = new TextView(context);
-        title.setText("FELUCCA 1.8.4 · VIRTUAL OFFLINE");
+        title = new TextView(context);
         title.setTextColor(Color.WHITE);
         title.setTextSize(18);
         title.setGravity(Gravity.CENTER);
@@ -39,18 +73,18 @@ public final class FeluccaVirtualPanel extends LinearLayout {
         addView(status, new LayoutParams(-1, -2));
         image = new ImageView(context);
         image.setTag("felucca-image");
-        image.setContentDescription("Imagen virtual offline; no es el LCD físico");
         image.setScaleType(ImageView.ScaleType.FIT_CENTER);
         // Keep the action strip above the weighted image, inside the visible area.
         LinearLayout actions = new LinearLayout(context);
         actions.setOrientation(HORIZONTAL);
         addView(actions, new LayoutParams(-1, -2));
-        addButton(actions, "Inicio virtual", "felucca-original", () ->
+        original = addButton(actions, "felucca-original", () ->
                 render(FeluccaOfflinePreview.Route.ORIGINAL));
-        addButton(actions, "Estado sintético", "felucca-bridge", () ->
+        synthetic = addButton(actions, "felucca-bridge", () ->
                 render(FeluccaOfflinePreview.Route.BRIDGE_REPLAY));
-        addButton(actions, "Cancelar", "felucca-cancel", this::clear);
+        cancel = addButton(actions, "felucca-cancel", this::clear);
         addView(image, new LayoutParams(-1, 0, 1f));
+        setLabels(SPANISH);
         clear();
     }
 
@@ -58,21 +92,48 @@ public final class FeluccaVirtualPanel extends LinearLayout {
         return Math.round(value * getResources().getDisplayMetrics().density);
     }
 
-    private void addButton(LinearLayout row, String label, String tag, Runnable run) {
+    private Button addButton(LinearLayout row, String tag, Runnable run) {
         Button button = new Button(getContext());
-        button.setText(label);
         button.setAllCaps(false);
-        button.setContentDescription(label);
         button.setTag(tag);
         button.setOnClickListener(v -> run.run());
         row.addView(button, new LayoutParams(0, -2, 1f));
+        return button;
+    }
+
+    public void setLabels(Labels next) {
+        if (next.sameAs(labels)) return;
+        labels = next;
+        title.setText(next.title);
+        image.setContentDescription(next.description);
+        label(original, next.original);
+        label(synthetic, next.synthetic);
+        label(cancel, next.cancel);
+        showState(state);
+    }
+
+    private static void label(Button button, String text) {
+        button.setText(text);
+        button.setContentDescription(text);
+    }
+
+    private void showState(State next) {
+        state = next;
+        status.setText(switch (next) {
+            case EMPTY -> labels.empty;
+            case BUSY -> labels.busy;
+            case ORIGINAL -> labels.original + " · NO LIVE";
+            case SYNTHETIC -> labels.synthetic + " · NO LIVE";
+            case INVALID -> labels.invalid;
+            case UNAVAILABLE -> labels.unavailable;
+        });
     }
 
     /** Must be called on UI thread. A replacement invalidates the previous session. */
     private void render(FeluccaOfflinePreview.Route route) {
         clear();
         final long ticket = generation;
-        status.setText("Generando imagen virtual…");
+        showState(State.BUSY);
         session = new FeluccaOfflinePreview(getContext());
         session.start(route, new FeluccaOfflinePreview.Callback() {
             @Override public void onFrame(FeluccaOfflinePreview.Frame frame) {
@@ -80,20 +141,20 @@ public final class FeluccaVirtualPanel extends LinearLayout {
                 session = null;
                 if (frame.route != route || frame.liveSynchronized ||
                         !"virtual-offline".equals(frame.provenance)) {
-                    status.setText("Imagen virtual no verificada");
+                    showState(State.INVALID);
                     return;
                 }
                 Bitmap bitmap = frame.toBitmap();
                 image.setImageBitmap(bitmap);
-                status.setText(route == FeluccaOfflinePreview.Route.ORIGINAL
-                        ? "Inicio virtual · NO LIVE"
-                        : "Estado sintético · NO LIVE");
+                showState(route == FeluccaOfflinePreview.Route.ORIGINAL
+                        ? State.ORIGINAL : State.SYNTHETIC);
             }
             @Override public void onUnavailable(String reason) {
                 if (ticket != generation) return;
                 session = null;
                 image.setImageDrawable(null);
-                status.setText("No disponible · " + reason);
+                android.util.Log.w("FeluccaPreview", reason);
+                showState(State.UNAVAILABLE);
             }
         });
     }
@@ -106,7 +167,7 @@ public final class FeluccaVirtualPanel extends LinearLayout {
             session = null;
         }
         image.setImageDrawable(null);
-        status.setText("Sin imagen · LCD físico no sincronizado");
+        showState(State.EMPTY);
     }
 
     @Override protected void onDetachedFromWindow() {

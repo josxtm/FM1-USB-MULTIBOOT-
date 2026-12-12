@@ -56,6 +56,7 @@ public final class FeluccaMainOverlayProbe {
 
             verifyRotation(host, activity, lifecycle);
             verifyBackground(host, activity, lifecycle);
+            verifyLanguages(host, activity, lifecycle);
         } finally {
             try { host.getUiAutomation().setRotation(UiAutomation.ROTATION_UNFREEZE); }
             finally {
@@ -126,6 +127,38 @@ public final class FeluccaMainOverlayProbe {
         click(host, CLOSE);
         await(host, ENTRY);
         Log.i(TAG, "MAIN_OVERLAY_BACKGROUND_PASS");
+    }
+
+    private static void verifyLanguages(Instrumentation host, Activity activity, Lifecycle lifecycle) {
+        int pauses = lifecycle.pauses.get();
+        click(host, ENTRY);
+        await(host, EMPTY);
+        click(host, "Inicio virtual");
+        await(host, "Inicio virtual · NO LIVE");
+        String[][] languages = {
+                {"UK/USA", "Virtual startup", "Synthetic state", "Cancel", "Close virtual viewer"},
+                {"DE", "Virtueller Start", "Synthetischer Zustand", "Abbrechen", "Virtuelle Ansicht schließen"},
+                {"FR", "Démarrage virtuel", "État synthétique", "Annuler", "Fermer la vue virtuelle"},
+                {"中文", "虚拟启动", "合成状态", "取消", "关闭虚拟查看器"},
+                {"日本語", "仮想起動", "合成状態", "キャンセル", "仮想ビューアを閉じる"},
+                {"РУС", "Виртуальный запуск", "Синтетическое состояние", "Отмена", "Закрыть виртуальный экран"},
+                {"ES", "Inicio virtual", "Estado sintético", "Cancelar", CLOSE}
+        };
+        for (String[] row : languages) {
+            click(host, row[0]);
+            await(host, row[1] + " · NO LIVE");
+            await(host, row[1]);
+            await(host, row[2]);
+            await(host, row[3]);
+            await(host, row[4]);
+        }
+        click(host, "Estado sintético");
+        await(host, "Estado sintético · NO LIVE");
+        click(host, CLOSE);
+        await(host, ENTRY);
+        if (lifecycle.pauses.get() != pauses || activity.isDestroyed())
+            throw new AssertionError("Language switch paused or destroyed MainActivity");
+        Log.i(TAG, "MAIN_OVERLAY_LANGUAGES_PASS");
     }
 
     private static void shell(Instrumentation host, String command) throws Exception {

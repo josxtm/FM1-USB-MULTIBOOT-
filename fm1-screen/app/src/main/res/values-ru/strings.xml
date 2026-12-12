@@ -200,4 +200,14 @@
     <string name="role_pad_text">Текст клавиш</string>
     <string name="role_button_active">Активная кнопка</string>
     <string name="role_copy">копия</string>
+    <string name="felucca_title">FELUCCA 1.8.4 · ВИРТУАЛЬНО ОФЛАЙН</string>
+    <string name="felucca_description">Виртуальное изображение, не физический LCD</string>
+    <string name="felucca_original">Виртуальный запуск</string>
+    <string name="felucca_synthetic">Синтетическое состояние</string>
+    <string name="felucca_cancel">Отмена</string>
+    <string name="felucca_busy">Создание виртуального изображения…</string>
+    <string name="felucca_invalid">Виртуальное изображение не проверено</string>
+    <string name="felucca_unavailable">Недоступно</string>
+    <string name="felucca_empty">Нет изображения · Физический LCD не синхронизирован</string>
+    <string name="felucca_close">Закрыть виртуальный экран</string>
 </resources>

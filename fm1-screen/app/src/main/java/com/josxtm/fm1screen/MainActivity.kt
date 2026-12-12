@@ -25,6 +25,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.windowInsetsPadding
@@ -86,6 +87,8 @@ import com.josxtm.fm1screen.transport.MirrorStats
 import com.josxtm.fm1screen.transport.Target
 import com.josxtm.fm1screen.transport.TransportListener
 import com.josxtm.fm1screen.ui.Settings
+import com.josxtm.fm1screen.ui.screenString
+import com.josxtm.fm1screen.ui.LanguageSelector
 import com.josxtm.fm1screen.ui.SettingsGear
 import com.josxtm.fm1screen.ui.QuickCapture
 import com.josxtm.fm1screen.ui.faceplate.FaceplateUi
@@ -332,16 +335,26 @@ class MainActivity : ComponentActivity(), TransportListener {
                     }
                 }
                 if (BuildConfig.DEBUG && BuildConfig.FELUCCA_LAB && demo && feluccaVisible) {
+                    val labels = FeluccaVirtualPanel.Labels(
+                        screenString(R.string.felucca_title), screenString(R.string.felucca_description),
+                        screenString(R.string.felucca_original), screenString(R.string.felucca_synthetic),
+                        screenString(R.string.felucca_cancel), screenString(R.string.felucca_busy),
+                        screenString(R.string.felucca_invalid), screenString(R.string.felucca_unavailable),
+                        screenString(R.string.felucca_empty)
+                    )
                     Dialog(onDismissRequest = ::closeFelucca,
                         properties = DialogProperties(usePlatformDefaultWidth = false, dismissOnClickOutside = false)) {
                         Surface(Modifier.fillMaxSize()) {
                             Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
                                 TextButton(onClick = ::closeFelucca, modifier = Modifier.align(Alignment.End)) {
-                                    Text("Cerrar visor virtual")
+                                    Text(screenString(R.string.felucca_close))
                                 }
+                                LanguageSelector(MaterialTheme.colorScheme.onSurface, MaterialTheme.colorScheme.primary,
+                                    32f, 12f, Modifier.fillMaxWidth().padding(horizontal = 12.dp))
                                 AndroidView(factory = { context ->
                                     FeluccaVirtualPanel(context).also { feluccaPanel = it }
-                                }, modifier = Modifier.weight(1f).fillMaxSize())
+                                }, modifier = Modifier.weight(1f).fillMaxSize(),
+                                    update = { it.setLabels(labels) })
                             }
                         }
                     }

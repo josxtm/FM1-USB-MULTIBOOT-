@@ -200,4 +200,14 @@
     <string name="role_pad_text">Texto de pads</string>
     <string name="role_button_active">Botones activos</string>
     <string name="role_copy">copia</string>
+    <string name="felucca_title">FELUCCA 1.8.4 · VIRTUAL OFFLINE</string>
+    <string name="felucca_description">Imagen virtual offline; no es el LCD físico</string>
+    <string name="felucca_original">Inicio virtual</string>
+    <string name="felucca_synthetic">Estado sintético</string>
+    <string name="felucca_cancel">Cancelar</string>
+    <string name="felucca_busy">Generando imagen virtual…</string>
+    <string name="felucca_invalid">Imagen virtual no verificada</string>
+    <string name="felucca_unavailable">No disponible</string>
+    <string name="felucca_empty">Sin imagen · LCD físico no sincronizado</string>
+    <string name="felucca_close">Cerrar visor virtual</string>
 </resources>
