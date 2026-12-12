@@ -56,6 +56,9 @@ jobs:
         if: steps.version.outputs.validation_run == ''
       - uses: gradle/actions/setup-gradle@v4
         if: steps.version.outputs.validation_run == ''
+        with:
+          # Persist Gradle dependencies for this trusted development branch/PR.
+          cache-read-only: ${{ github.ref != 'refs/heads/feat/fm1-screen-android' && !(github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'feat/fm1-screen-android') }}
       - uses: android-actions/setup-android@v3
         if: steps.version.outputs.validation_run == ''
         with:
@@ -77,10 +80,24 @@ jobs:
       - name: Unit tests and lint
         if: steps.version.outputs.validation_run == ''
         run: |
-          ./gradlew --no-daemon --stacktrace :core:test :app:testDebugUnitTest :app:lintDebug || {
-            echo "::warning::First Gradle attempt failed; retrying with refreshed dependencies"
-            ./gradlew --no-daemon --refresh-dependencies --stacktrace --info :core:test :app:testDebugUnitTest :app:lintDebug
-          }
+          # Keep cached artifacts. Refreshing everything increases Central traffic.
+          for attempt in 1 2 3; do
+            log="$RUNNER_TEMP/fm1-gradle-attempt-$attempt.log"
+            if ./gradlew --no-daemon --stacktrace --info :core:test :app:testDebugUnitTest :app:lintDebug 2>&1 | tee "$log"; then
+              exit 0
+            fi
+            if ! grep -qiE '429 Too Many Requests|HTTP[^[:cntrl:]]*429|status code 429' "$log"; then
+              echo "::error::Gradle failed without evidence of HTTP 429; not retrying."
+              exit 1
+            fi
+            if [[ "$attempt" == 3 ]]; then
+              echo "::error::Maven Central HTTP 429 persisted after bounded retries."
+              exit 1
+            fi
+            delay=$((attempt * 90))
+            echo "::warning::HTTP 429 detected; backing off for ${delay}s without refreshing dependencies."
+            sleep "$delay"
+          done
       - name: Build and verify APK
         if: steps.version.outputs.validation_run == ''
         env:
