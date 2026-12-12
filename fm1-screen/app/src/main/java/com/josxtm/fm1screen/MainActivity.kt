@@ -34,6 +34,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.Button
 import androidx.compose.material3.TextButton
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.ui.window.Dialog
@@ -317,8 +318,21 @@ class MainActivity : ComponentActivity(), TransportListener {
                     else -> PanelChip.SEARCHING
                 }
                 val safeArea = Modifier.windowInsetsPadding(WindowInsets.safeDrawing)
-                Box(Modifier.fillMaxSize().semantics { testTagsAsResourceId = true }) {
-                    val inset = if (faceplate.displayAlone) Modifier else safeArea
+                val labHeader = BuildConfig.DEBUG && BuildConfig.FELUCCA_LAB && demo && !faceplate.displayAlone
+                Column(Modifier.fillMaxSize().then(if (labHeader) safeArea else Modifier)
+                    .semantics { testTagsAsResourceId = true }) {
+                    if (labHeader) {
+                        Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp),
+                            verticalAlignment = Alignment.CenterVertically) {
+                            Text("NO LIVE", modifier = Modifier.weight(1f))
+                            Button(onClick = { feluccaVisible = true }, enabled = !faceplate.sheetOpen) {
+                                Text("FELUCCA")
+                            }
+                        }
+                    }
+                    val panelSafeArea = if (labHeader) Modifier else safeArea
+                    Box(Modifier.weight(1f).fillMaxWidth()) {
+                    val inset = if (faceplate.displayAlone) Modifier else panelSafeArea
                     val panelSemantics = if (faceplate.sheetOpen) Modifier.semantics { hideFromAccessibility() } else Modifier
                     FaceplateView(feed, faceplate, active, chip, protector, modifier = inset.then(panelSemantics))
                     Settings(this@MainActivity, active, faceplate.sheetOpen) {
@@ -326,15 +340,13 @@ class MainActivity : ComponentActivity(), TransportListener {
                         clearMessage()
                     }
                     if (!faceplate.displayAlone && !faceplate.sheetOpen) {
-                        Box(Modifier.align(Alignment.TopEnd).then(safeArea).padding(end = 4.dp)) {
+                        Box(Modifier.align(Alignment.TopEnd).then(panelSafeArea).padding(end = 4.dp)) {
                             androidx.compose.foundation.layout.Row {
-                                if (BuildConfig.DEBUG && BuildConfig.FELUCCA_LAB && demo) {
-                                    TextButton(onClick = { feluccaVisible = true }) { Text("FELUCCA") }
-                                }
                                 QuickCapture(this@MainActivity, active)
                                 SettingsGear(active) { faceplate.sheetOpen = true }
                             }
                         }
+                    }
                     }
                 }
                 if (BuildConfig.DEBUG && BuildConfig.FELUCCA_LAB && demo && feluccaVisible) {

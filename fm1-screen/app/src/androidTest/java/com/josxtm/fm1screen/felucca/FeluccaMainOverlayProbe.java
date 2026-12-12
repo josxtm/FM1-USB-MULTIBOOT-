@@ -17,6 +17,7 @@ import android.graphics.Rect;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Color;
+import android.view.MotionEvent;
 import java.io.File;
 import java.io.FileOutputStream;
 import android.util.Log;
@@ -39,8 +40,9 @@ public final class FeluccaMainOverlayProbe {
         Lifecycle lifecycle = new Lifecycle(activity);
         host.runOnMainSync(() -> activity.getApplication().registerActivityLifecycleCallbacks(lifecycle));
         try {
-            click(host, ENTRY);
+            touchEntry(host);
             await(host, EMPTY);
+            Log.i(TAG, "MAIN_ENTRY_TOUCH_PASS");
             click(host, "Inicio virtual");
             await(host, "Inicio virtual · NO LIVE");
             click(host, CLOSE);
@@ -71,6 +73,22 @@ public final class FeluccaMainOverlayProbe {
                     activity.finish();
                 });
             }
+        }
+    }
+
+    // Real coordinate injection, not accessibility ACTION_CLICK, to exercise hit testing.
+    private static void touchEntry(Instrumentation host) {
+        AccessibilityNodeInfo node = await(host, ENTRY);
+        Rect bounds = new Rect();
+        node.getBoundsInScreen(bounds);
+        float density = host.getTargetContext().getResources().getDisplayMetrics().density;
+        if (bounds.width() < 48 * density || bounds.height() < 40 * density)
+            throw new AssertionError("Entry touch target too small: " + bounds);
+        long now = SystemClock.uptimeMillis();
+        for (int action : new int[]{MotionEvent.ACTION_DOWN, MotionEvent.ACTION_UP}) {
+            MotionEvent event = MotionEvent.obtain(now, SystemClock.uptimeMillis(), action,
+                    bounds.exactCenterX(), bounds.exactCenterY(), 0);
+            try { host.sendPointerSync(event); } finally { event.recycle(); }
         }
     }
 

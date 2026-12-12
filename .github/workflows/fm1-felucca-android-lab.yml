@@ -91,7 +91,7 @@ jobs:
       - name: Build separate SCREEN LAB acceptance APK (not a production release)
         working-directory: fm1-screen
         run: |
-          ./gradlew --no-daemon --stacktrace -PfeluccaIntegration=true -Pfm1Build=33 :app:assembleDebug :app:assembleDebugAndroidTest
+          ./gradlew --no-daemon --stacktrace -PfeluccaIntegration=true -Pfm1Build=34 :app:assembleDebug :app:assembleDebugAndroidTest
           unzip -l app/build/outputs/apk/debug/app-debug.apk > ../evidence/full-screen-assets.txt
           grep -F 'assets/felucca-lab/felucca.wasm' ../evidence/full-screen-assets.txt
           grep -F 'assets/felucca-lab/felucca-bridge.wasm' ../evidence/full-screen-assets.txt
@@ -151,19 +151,19 @@ jobs:
           grep -F 'MAIN_OVERLAY_LANGUAGES_PASS' evidence/full-screen-api35/webview-probe.txt
           (cd fm1-screen/app/build/outputs/apk/debug && sha256sum -c "$GITHUB_WORKSPACE/evidence/full-screen-tested-apk.sha256")
           mkdir -p acceptance
-          apk=FM1-SCREEN-LAB-FELUCCA-v1.0-comp.033.apk
+          apk=FM1-SCREEN-LAB-FELUCCA-v1.0-comp.034.apk
           cp fm1-screen/app/build/outputs/apk/debug/app-debug.apk "acceptance/$apk"
           sdktools="$ANDROID_HOME/build-tools/35.0.0"
           "$sdktools/apksigner" verify --verbose --print-certs "acceptance/$apk" > acceptance/apk-signature.txt
           "$sdktools/aapt" dump badging "acceptance/$apk" > acceptance/apk-metadata.txt
-          grep -F "package: name='com.josxtm.fm1screen.felucca' versionCode='33' versionName='1.0'" acceptance/apk-metadata.txt
+          grep -F "package: name='com.josxtm.fm1screen.felucca' versionCode='34' versionName='1.0'" acceptance/apk-metadata.txt
           grep -F "application-label:'FM1 SCREEN LAB'" acceptance/apk-metadata.txt
           (cd acceptance && sha256sum "$apk" > "$apk.sha256" && sha256sum -c "$apk.sha256")
           git archive --format=zip --output="$PWD/acceptance/corresponding-source.zip" HEAD fm1-screen shared/compatibility/android .github/workflows/fm1-felucca-android-lab.yml
           cp evidence/commit.txt evidence/felucca-commit.txt evidence/submodules.txt evidence/compiler.txt evidence/asset-sha256.txt acceptance/
           cp evidence/full-screen-api35/result.json acceptance/android-api35-result.json
           cat > acceptance/README.txt <<'EOF'
-          FM1 SCREEN LAB - FELUCCA - compilation 033, acceptance only.
+          FM1 SCREEN LAB - FELUCCA - compilation 034, acceptance only.
           Separate package: com.josxtm.fm1screen.felucca. Can coexist with 032.
           Install the APK, launch FM1 SCREEN LAB and tap FELUCCA; DEMO starts automatically.
           Both original and synthetic views are OFFLINE, NOT the physical LCD.
@@ -179,7 +179,7 @@ jobs:
         if: success() && github.head_ref == 'test/screen-032-felucca-reconciled-20261212'
         uses: actions/upload-artifact@v4
         with:
-          name: FM1-SCREEN-LAB-FELUCCA-comp.033-${{ github.run_id }}-${{ github.run_attempt }}
+          name: FM1-SCREEN-LAB-FELUCCA-comp.034-${{ github.run_id }}-${{ github.run_attempt }}
           path: acceptance/
           if-no-files-found: error
           retention-days: 30

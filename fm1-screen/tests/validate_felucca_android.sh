@@ -81,6 +81,7 @@ grep -F 'PANEL_GEOMETRY_PASS' "$out/webview-probe.txt"
 grep -F 'ASSET_REJECTION_PASS 6/6' "$out/webview-probe.txt"
 if [[ -z "$apk" ]]; then
   grep -F 'MAIN_OVERLAY_PASS' "$out/webview-probe.txt"
+  grep -F 'MAIN_ENTRY_TOUCH_PASS' "$out/webview-probe.txt"
   grep -F 'MAIN_OVERLAY_ROTATION_PASS' "$out/webview-probe.txt"
   grep -F 'MAIN_OVERLAY_BACKGROUND_PASS' "$out/webview-probe.txt"
   grep -F 'MAIN_OVERLAY_LANGUAGES_PASS' "$out/webview-probe.txt"

@@ -17,7 +17,8 @@ import android.widget.TextView;
 public final class FeluccaVirtualPanel extends LinearLayout {
     private final ImageView image;
     private final TextView status, title;
-    private final LinearLayout controls;
+    private final LinearLayout controls, actions;
+    private boolean stacked;
     private boolean wide;
     private final Button original, synthetic, cancel;
     private Labels labels;
@@ -88,7 +89,7 @@ public final class FeluccaVirtualPanel extends LinearLayout {
         image.setBackgroundColor(Color.rgb(8, 13, 16));
         image.setPadding(dp(4), dp(4), dp(4), dp(4));
         // Keep the action strip above the weighted image, inside the visible area.
-        LinearLayout actions = new LinearLayout(context);
+        actions = new LinearLayout(context);
         actions.setOrientation(HORIZONTAL);
         controls.addView(actions, new LayoutParams(-1, -2));
         original = addButton(actions, "felucca-original", () ->
@@ -108,6 +109,20 @@ public final class FeluccaVirtualPanel extends LinearLayout {
             wide = next;
             setOrientation(wide ? HORIZONTAL : VERTICAL);
             setGravity(Gravity.CENTER);
+        }
+        // Large landscape tablets have room for independent, legible actions.
+        boolean stack = wide && height >= dp(280);
+        if (stack != stacked) {
+            stacked = stack;
+            actions.setOrientation(stack ? VERTICAL : HORIZONTAL);
+            for (Button button : new Button[]{original, synthetic, cancel}) {
+                LayoutParams bp = new LayoutParams(stack ? -1 : 0, -2, stack ? 0f : 1f);
+                if (stack) bp.topMargin = dp(4);
+                button.setLayoutParams(bp);
+                button.setMinHeight(dp(stack ? 56 : 48));
+                button.setAutoSizeTextTypeUniformWithConfiguration(stack ? 14 : 11,
+                        stack ? 18 : 14, 1, TypedValue.COMPLEX_UNIT_SP);
+            }
         }
         LayoutParams cp = (LayoutParams) controls.getLayoutParams();
         LayoutParams ip = (LayoutParams) image.getLayoutParams();
