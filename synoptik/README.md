@@ -5,7 +5,7 @@
 
 Proyecto Android del ecosistema MWAVE-FM1, independiente de FM1 SCREEN !!. Captura óptica física de pantallas de instrumentos, detección y rectificación, selección y escritorio libre multipantalla. Prioridad: FM-1. Extensible a Arturia MiniLab 3 y perfiles genéricos.
 
-Estado: F00 infraestructura documental; no APK, CI ni compatibilidad física certificada. Pruebas previas comunicadas: 13/13 fotogramas muestreados de un vídeo FM-1 localizados con plantilla de otra grabación; no son una prueba continua ni evidencia publicada en este repositorio. Reproducir con material autorizado antes de certificar.
+Estado en desarrollo: app Android manual-first con fuente local y demo, diagnóstico USB, CI y APK de depuración. Compatibilidad física pendiente. Pruebas previas comunicadas: 13/13 fotogramas muestreados de un vídeo FM-1 localizados con plantilla de otra grabación; no son una prueba continua ni evidencia publicada en este repositorio. Reproducir con material autorizado antes de certificar.
 
 Hardware objetivo: Android tablet 13,4", UGREEN FineCam Lite 4K/30 anunciada, USB host, brazo K&F MS-57, luces USB. Una unidad FM-1 disponible inicialmente; segunda pendiente de entrega (15–29 diciembre). Montaje posterior elevado mirando a las superficies inclinadas; encuadrar las pantallas, no necesariamente instrumentos completos. MiniLab 3 para pruebas multiformato. No depender de móvil ni Internet. Raspberry Pi como alternativa, no requisito del MVP.
 
@@ -13,6 +13,7 @@ Fecha límite de puesta en servicio: 30/12/2026; uso previsto 31/12/2026. APK ca
 
 - [Guion](ROADMAP.md)
 - [Arquitectura e interfaces](docs/ARCHITECTURE.md)
+- [Android · compilación, uso y evaluación UVC](docs/ANDROID-DEVELOPMENT.md)
 - [Coordinación](AGENTS.md)
 - [Pruebas y aceptación](docs/ACCEPTANCE.md)
 - [Perfiles](profiles/devices.json)

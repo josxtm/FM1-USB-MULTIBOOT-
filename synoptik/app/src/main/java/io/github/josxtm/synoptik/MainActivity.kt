@@ -1,0 +1,271 @@
+package io.github.josxtm.synoptik
+
+import android.net.Uri
+import android.os.Bundle
+import android.view.WindowManager
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.darkColorScheme
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.repeatOnLifecycle
+import android.content.Intent
+import android.graphics.Bitmap
+import android.os.SystemClock
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.withContext
+
+class MainActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+        val preferences = getSharedPreferences("source", MODE_PRIVATE)
+        val store = RegionStore(applicationContext)
+        setContent {
+            MaterialTheme(colorScheme = darkColorScheme(
+                primary = Color(0xff83e5bb),
+                background = Color(0xff0b1115),
+                surface = Color(0xff141d23),
+                onSurface = Color(0xffeef7f3),
+                error = Color(0xffff9999),
+            )) {
+                Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+                    var video by rememberSaveable { mutableStateOf(preferences.getString("video", null)) }
+                    var locked by rememberSaveable { mutableStateOf(false) }
+                    var confirmUnlock by rememberSaveable { mutableStateOf(false) }
+                    var diagnostic by rememberSaveable { mutableStateOf(false) }
+                    var importError by remember { mutableStateOf<String?>(null) }
+                    val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+                        if (uri != null && uri.scheme == "content") {
+                            val granted = runCatching {
+                                contentResolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                            }.isSuccess
+                            if (granted) {
+                                val previous = preferences.getString("localDocument", null)
+                                preferences.edit().putString("video", uri.toString())
+                                    .putString("localDocument", uri.toString()).apply()
+                                video = uri.toString()
+                                importError = null
+                                if (previous != null && previous != video) {
+                                    runCatching { contentResolver.releasePersistableUriPermission(
+                                        Uri.parse(previous), Intent.FLAG_GRANT_READ_URI_PERMISSION,
+                                    ) }
+                                }
+                            } else {
+                                importError = "El proveedor no permite conservar el acceso. Elige un vídeo del dispositivo."
+                            }
+                        }
+                    }
+                    LaunchedEffect(locked, diagnostic) {
+                        if (locked && !diagnostic) {
+                            window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+                        } else {
+                            window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+                        }
+                    }
+                    BackHandler(diagnostic || locked) {
+                        if (diagnostic) diagnostic = false else confirmUnlock = true
+                    }
+                    if (confirmUnlock) {
+                        AlertDialog(
+                            onDismissRequest = { confirmUnlock = false },
+                            title = { Text("¿Salir del modo bloqueado?") },
+                            confirmButton = {
+                                TextButton(onClick = {
+                                    locked = false
+                                    confirmUnlock = false
+                                }) { Text("Salir del bloqueo") }
+                            },
+                            dismissButton = {
+                                TextButton(onClick = { confirmUnlock = false }) { Text("Cancelar") }
+                            },
+                        )
+                    }
+                    Column(Modifier.windowInsetsPadding(WindowInsets.safeDrawing).padding(16.dp)) {
+                        FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                Image(painterResource(R.drawable.synoptik_icon), null, Modifier.size(36.dp))
+                                Text("SYNOPTIK !!", style = MaterialTheme.typography.headlineSmall)
+                            }
+                            if (diagnostic) {
+                                OutlinedButton(onClick = { diagnostic = false }) { Text("Volver al Studio") }
+                            } else if (locked) {
+                                Button(onClick = { confirmUnlock = true }) { Text("Studio bloqueado · Salir") }
+                            } else {
+                                OutlinedButton(onClick = { picker.launch(arrayOf("video/*")) }) { Text("Abrir vídeo") }
+                                OutlinedButton(onClick = {
+                                    video = null
+                                    importError = null
+                                    preferences.edit().remove("video").apply()
+                                }, enabled = video != null) { Text("Demo") }
+                                OutlinedButton(onClick = { diagnostic = true }) { Text("USB") }
+                                Button(onClick = { locked = true }) { Text("Bloquear Studio") }
+                            }
+                        }
+                        importError?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+                        if (diagnostic) UsbDiagnostics() else key(video) {
+                            ReplayStudio(video, locked, store)
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun ReplayStudio(source: String?, locked: Boolean, store: RegionStore) {
+    val context = LocalContext.current.applicationContext
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    var regions by rememberSaveable(stateSaver = RegionStore.saver(source)) { mutableStateOf(store.load(source)) }
+    var selected by rememberSaveable { mutableStateOf(0) }
+    var position by rememberSaveable { mutableLongStateOf(0L) }
+    var playing by rememberSaveable { mutableStateOf(false) }
+    var seekTo by remember { mutableStateOf<Long?>(null) }
+    var duration by remember { mutableLongStateOf(0L) }
+    var frame by remember { mutableStateOf<Bitmap?>(null) }
+    var error by remember { mutableStateOf<String?>(null) }
+    var message by remember { mutableStateOf("") }
+
+    LaunchedEffect(source, lifecycle) {
+        lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
+            var decoder: ReplaySource? = null
+            val uri = source?.let(Uri::parse)
+            try {
+                withContext(Dispatchers.IO) { decoder = ReplaySource(context, uri) }
+                val replay = requireNotNull(decoder)
+                duration = replay.durationMs
+                error = null
+                snapshotFlow { Pair(playing, seekTo) }.collectLatest { (running, seek) ->
+                    val start = (seek ?: position).coerceIn(0, duration - 1)
+                    val epoch = SystemClock.elapsedRealtime()
+                    do {
+                        val before = SystemClock.elapsedRealtime()
+                        val at = (start + (before - epoch)).coerceAtMost(duration - 1)
+                        val decoded = withContext(Dispatchers.IO) { replay.frame(at) }
+                        frame = decoded
+                        position = at
+                        error = if (decoded == null) "No se pudo leer este fotograma." else null
+                        if (!running || decoded == null || at >= duration - 1) {
+                            if (running) playing = false
+                            break
+                        }
+                        delay((200 - (SystemClock.elapsedRealtime() - before)).coerceAtLeast(1))
+                    } while (true)
+                }
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                frame = null
+                duration = 0
+                playing = false
+                error = "No se puede reproducir este archivo. Comprueba el acceso y el formato de vídeo."
+            } finally {
+                withContext(kotlinx.coroutines.NonCancellable + Dispatchers.IO) { decoder?.close() }
+            }
+        }
+    }
+
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Text(
+            if (source == null) "DEMO · REPLAY" else "VÍDEO LOCAL · REPLAY",
+            color = MaterialTheme.colorScheme.primary,
+            style = MaterialTheme.typography.labelLarge,
+        )
+        error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+        BoxWithConstraints(Modifier.fillMaxWidth().weight(1f)) {
+            val wide = maxWidth >= 780.dp
+            val editRegion = regions[selected]
+            val panelEditor: @Composable (Modifier) -> Unit = { modifier ->
+                Column(modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    ReplayControls(playing, position, duration, onPlay = {
+                        seekTo = if (!playing && position >= duration - 1) 0L else null
+                        playing = !playing
+                    }, onSeek = {
+                        playing = false
+                        seekTo = it
+                    })
+                    frame?.let { current ->
+                        RegionEditor(current, regions, selected, onSelect = { selected = it }, onEdit = { replacement ->
+                            regions = regions.toMutableList().apply { set(selected, replacement) }
+                            message = ""
+                        })
+                        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Button(
+                                onClick = {
+                                    val snapshot = regions
+                                    val saved = store.save(source, snapshot)
+                                    message = if (saved) "Recortes guardados" else "No se pudieron guardar los recortes"
+                                },
+                                enabled = regions.all { it.isValid(current.width, current.height) },
+                            ) { Text("Guardar recortes") }
+                            OutlinedButton(onClick = {
+                                regions = regions.toMutableList().apply { set(selected, defaultRegions(source == null)[selected]) }
+                                message = ""
+                            }) { Text("Restablecer ${editRegion.id}") }
+                        }
+                    }
+                    if (message.isNotEmpty()) Text(message)
+                }
+            }
+            if (locked) {
+                PanelPreviews(frame, regions, wide, Modifier.fillMaxSize().verticalScroll(rememberScrollState()))
+            } else if (wide) {
+                Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                    panelEditor(Modifier.weight(1.25f).verticalScroll(rememberScrollState()))
+                    PanelPreviews(frame, regions, false, Modifier.weight(1f).verticalScroll(rememberScrollState()))
+                }
+            } else {
+                Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    panelEditor(Modifier.fillMaxWidth())
+                    PanelPreviews(frame, regions, false, Modifier.fillMaxWidth())
+                }
+            }
+        }
+    }
+}
