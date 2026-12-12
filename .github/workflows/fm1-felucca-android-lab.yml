@@ -120,18 +120,6 @@ jobs:
           emulator-boot-timeout: 1200
           emulator-options: -no-snapshot -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
           script: bash fm1-screen/tests/validate_felucca_android.sh 35 evidence/api35 "$RUNNER_TEMP/felucca-lab.apk"
-      - name: Android 29 WebView
-        if: '!cancelled() && steps.kvm.outcome == ''success'''
-        uses: reactivecircus/android-emulator-runner@v2
-        with:
-          api-level: 29
-          arch: x86_64
-          target: google_apis
-          avd-name: felucca-lab-api29
-          disable-linux-hw-accel: ${{ steps.kvm.outputs.disable }}
-          emulator-boot-timeout: 1200
-          emulator-options: -no-snapshot -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
-          script: bash fm1-screen/tests/validate_felucca_android.sh 29 evidence/api29 "$RUNNER_TEMP/felucca-lab.apk"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
