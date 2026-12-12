@@ -5,6 +5,7 @@ import android.app.Activity;
 import android.app.Instrumentation;
 import android.content.Intent;
 import android.graphics.Bitmap;
+import android.graphics.RectF;
 import android.graphics.drawable.BitmapDrawable;
 import android.os.SystemClock;
 import android.widget.ImageView;
@@ -46,6 +47,8 @@ public final class FeluccaPanelProbe {
                 }
                 if (!route.frameHash.equals(digest.get()))
                     throw new AssertionError("Incorrect displayed bitmap: " + route);
+                host.waitForIdleSync();
+                host.runOnMainSync(() -> verifyGeometry(image));
                 Log.i(TAG, "PANEL_FRAME " + route.id + " " + digest.get());
             }
             host.runOnMainSync(() -> {
@@ -66,9 +69,26 @@ public final class FeluccaPanelProbe {
                 if (image.getDrawable() != null) throw new AssertionError("Bitmap after exit");
             });
             Log.i(TAG, "PANEL_LIFECYCLE_PASS");
+            Log.i(TAG, "PANEL_GEOMETRY_PASS");
         } finally {
             host.runOnMainSync(activity::finish);
         }
+    }
+
+    private static void verifyGeometry(ImageView image) {
+        if (!(image.getDrawable() instanceof BitmapDrawable drawable))
+            throw new AssertionError("Missing displayed bitmap");
+        if (drawable.isFilterBitmap() || drawable.getIntrinsicWidth() != 240 ||
+                drawable.getIntrinsicHeight() != 240 || image.getScaleType() != ImageView.ScaleType.FIT_CENTER)
+            throw new AssertionError("LCD samples or scaling policy changed");
+        RectF frame = new RectF(0, 0, 240, 240);
+        image.getImageMatrix().mapRect(frame);
+        float w = image.getWidth() - image.getPaddingLeft() - image.getPaddingRight();
+        float h = image.getHeight() - image.getPaddingTop() - image.getPaddingBottom();
+        if (frame.width() <= 0 || Math.abs(frame.width() - frame.height()) > 1 ||
+                frame.left < -1 || frame.top < -1 || frame.right > w + 1 || frame.bottom > h + 1 ||
+                Math.abs(frame.centerX() - w / 2) > 2 || Math.abs(frame.centerY() - h / 2) > 2)
+            throw new AssertionError("LCD not square, centered and fully visible: " + frame + " / " + w + "x" + h);
     }
 
     private static String hash(Bitmap bitmap) throws Exception {

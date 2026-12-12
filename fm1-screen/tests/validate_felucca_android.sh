@@ -77,12 +77,16 @@ grep -Fx 'INSTRUMENTATION_CODE: -1' "$out/instrumentation.normalized.txt"
 grep -F 'PANEL_FRAME original be958ccdd96fa929898101e6677192c0f6732683456668be04d62c7009378642' "$out/webview-probe.txt"
 grep -F 'PANEL_FRAME bridge 05c817275cb37744f9e5b03bbb9ed0a98d2c61f7d249b3a8a1141ddfeee5a7b0' "$out/webview-probe.txt"
 grep -F 'PANEL_LIFECYCLE_PASS' "$out/webview-probe.txt"
+grep -F 'PANEL_GEOMETRY_PASS' "$out/webview-probe.txt"
 grep -F 'ASSET_REJECTION_PASS 6/6' "$out/webview-probe.txt"
 if [[ -z "$apk" ]]; then
   grep -F 'MAIN_OVERLAY_PASS' "$out/webview-probe.txt"
   grep -F 'MAIN_OVERLAY_ROTATION_PASS' "$out/webview-probe.txt"
   grep -F 'MAIN_OVERLAY_BACKGROUND_PASS' "$out/webview-probe.txt"
   grep -F 'MAIN_OVERLAY_LANGUAGES_PASS' "$out/webview-probe.txt"
+  for orientation in portrait landscape; do
+    "${d[@]}" exec-out run-as "$app" cat "files/overlay-${orientation}.png" > "$out/overlay-${orientation}.png"
+  done
 fi
 for route in original bridge; do
   "${d[@]}" exec-out run-as "$app" cat "files/virtual-${route}.png" > "$out/virtual-${route}.png"
@@ -124,6 +128,18 @@ for route, digest in expected.items():
         "maximumMs": max(ms), "maximumPostSessionAppPssKiB": max(row["appPssKiB"] for row in frames),
         "pngSha256": hashlib.sha256(png.read_bytes()).hexdigest(),
     }
+overlay = {}
+for orientation in ("portrait", "landscape"):
+    path = directory / f"overlay-{orientation}.png"
+    if path.exists():
+        with Image.open(path) as bitmap:
+            bitmap.load()
+            w, h = bitmap.size
+            assert (h > w if orientation == "portrait" else w > h)
+            overlay[orientation] = {"width": w, "height": h, "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
+if overlay:
+    assert len(overlay) == 2
+    events["overlayScreenshots"] = overlay
 events["summary"] = report
 events["target"] = "disposable Android emulator; not physical instrument"
 (directory / "result.json").write_text(json.dumps(events, indent=2) + "\n")

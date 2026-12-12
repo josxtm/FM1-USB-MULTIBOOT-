@@ -14,6 +14,9 @@ import java.util.function.BooleanSupplier;
 import android.content.Intent;
 import android.os.SystemClock;
 import android.graphics.Rect;
+import android.graphics.Bitmap;
+import java.io.File;
+import java.io.FileOutputStream;
 import android.util.Log;
 import android.view.accessibility.AccessibilityNodeInfo;
 import java.util.ArrayDeque;
@@ -69,7 +72,7 @@ public final class FeluccaMainOverlayProbe {
     }
 
     // Exercise actual emulator rotation; MainActivity declares configuration changes.
-    private static void verifyRotation(Instrumentation host, Activity activity, Lifecycle lifecycle) {
+    private static void verifyRotation(Instrumentation host, Activity activity, Lifecycle lifecycle) throws Exception {
         int initial = activity.getResources().getConfiguration().orientation;
         if (initial != Configuration.ORIENTATION_PORTRAIT && initial != Configuration.ORIENTATION_LANDSCAPE)
             throw new AssertionError("Unknown starting orientation");
@@ -84,6 +87,7 @@ public final class FeluccaMainOverlayProbe {
         await(host, EMPTY);
         click(host, "Inicio virtual");
         await(host, "Inicio virtual · NO LIVE");
+        saveOverlayScreenshot(host, activity, initial);
         if (!host.getUiAutomation().setRotation(targetRotation))
             throw new AssertionError("Rotation command rejected");
         until(() -> activity.getResources().getConfiguration().orientation == target, "rotation");
@@ -92,6 +96,7 @@ public final class FeluccaMainOverlayProbe {
         await(host, "Estado sintético");
         await(host, "Cancelar");
         await(host, CLOSE);
+        saveOverlayScreenshot(host, activity, target);
         click(host, "Estado sintético");
         await(host, "Estado sintético · NO LIVE");
         if (!host.getUiAutomation().setRotation(initialRotation))
@@ -103,6 +108,22 @@ public final class FeluccaMainOverlayProbe {
         if (lifecycle.pauses.get() != pauses || activity.isDestroyed())
             throw new AssertionError("Rotation unexpectedly paused or destroyed MainActivity");
         Log.i(TAG, "MAIN_OVERLAY_ROTATION_PASS");
+    }
+
+    private static void saveOverlayScreenshot(Instrumentation host, Activity activity, int orientation) throws Exception {
+        host.waitForIdleSync();
+        Bitmap screenshot = host.getUiAutomation().takeScreenshot();
+        if (screenshot == null) throw new AssertionError("Overlay screenshot unavailable");
+        try {
+            boolean portrait = orientation == Configuration.ORIENTATION_PORTRAIT;
+            if (portrait ? screenshot.getHeight() <= screenshot.getWidth() : screenshot.getWidth() <= screenshot.getHeight())
+                throw new AssertionError("Screenshot orientation mismatch");
+            File output = new File(activity.getFilesDir(), portrait ? "overlay-portrait.png" : "overlay-landscape.png");
+            try (FileOutputStream stream = new FileOutputStream(output)) {
+                if (!screenshot.compress(Bitmap.CompressFormat.PNG, 100, stream))
+                    throw new AssertionError("Could not save overlay screenshot");
+            }
+        } finally { screenshot.recycle(); }
     }
 
     private static void verifyBackground(Instrumentation host, Activity activity, Lifecycle lifecycle) throws Exception {

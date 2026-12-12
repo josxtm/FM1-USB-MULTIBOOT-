@@ -4,6 +4,9 @@ package com.josxtm.fm1screen.felucca;
 import android.content.Context;
 import android.graphics.Color;
 import android.graphics.Bitmap;
+import android.graphics.drawable.BitmapDrawable;
+import android.content.res.ColorStateList;
+import android.util.TypedValue;
 import android.view.Gravity;
 import android.widget.Button;
 import android.widget.ImageView;
@@ -57,23 +60,26 @@ public final class FeluccaVirtualPanel extends LinearLayout {
         setOrientation(VERTICAL);
         setGravity(Gravity.CENTER_HORIZONTAL);
         setBackgroundColor(Color.rgb(20, 27, 30));
-        int pad = dp(12);
+        int pad = dp(8);
         setPadding(pad, pad, pad, pad);
 
         title = new TextView(context);
-        title.setTextColor(Color.WHITE);
-        title.setTextSize(18);
+        title.setTextColor(Color.rgb(141, 229, 201));
+        title.setTextSize(16);
         title.setGravity(Gravity.CENTER);
         addView(title, new LayoutParams(-1, -2));
 
         status = new TextView(context);
         status.setTag("felucca-status");
         status.setTextColor(Color.WHITE);
+        status.setTextSize(13);
         status.setGravity(Gravity.CENTER);
         addView(status, new LayoutParams(-1, -2));
         image = new ImageView(context);
         image.setTag("felucca-image");
         image.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        image.setBackgroundColor(Color.rgb(8, 13, 16));
+        image.setPadding(dp(4), dp(4), dp(4), dp(4));
         // Keep the action strip above the weighted image, inside the visible area.
         LinearLayout actions = new LinearLayout(context);
         actions.setOrientation(HORIZONTAL);
@@ -95,6 +101,14 @@ public final class FeluccaVirtualPanel extends LinearLayout {
     private Button addButton(LinearLayout row, String tag, Runnable run) {
         Button button = new Button(getContext());
         button.setAllCaps(false);
+        button.setMinWidth(0);
+        button.setMinimumWidth(0);
+        button.setMinHeight(dp(48));
+        button.setPadding(dp(4), dp(4), dp(4), dp(4));
+        button.setMaxLines(2);
+        button.setAutoSizeTextTypeUniformWithConfiguration(11, 14, 1, TypedValue.COMPLEX_UNIT_SP);
+        button.setTextColor(Color.WHITE);
+        button.setBackgroundTintList(ColorStateList.valueOf(Color.rgb(49, 70, 76)));
         button.setTag(tag);
         button.setOnClickListener(v -> run.run());
         row.addView(button, new LayoutParams(0, -2, 1f));
@@ -145,7 +159,11 @@ public final class FeluccaVirtualPanel extends LinearLayout {
                     return;
                 }
                 Bitmap bitmap = frame.toBitmap();
-                image.setImageBitmap(bitmap);
+                // Preserve the actual 240x240 samples; no density rescaling or smoothing.
+                bitmap.setDensity(Bitmap.DENSITY_NONE);
+                BitmapDrawable drawable = new BitmapDrawable(getResources(), bitmap);
+                drawable.setFilterBitmap(false);
+                image.setImageDrawable(drawable);
                 showState(route == FeluccaOfflinePreview.Route.ORIGINAL
                         ? State.ORIGINAL : State.SYNTHETIC);
             }
