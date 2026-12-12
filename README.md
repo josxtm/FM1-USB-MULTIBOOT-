@@ -50,3 +50,8 @@ El inventario separa código localizado, documentación y líneas de investigaci
 ## Hardware del laboratorio
 
 - [Zoom LiveTrak L6 — registro de adquisición e integración](FM1-HARDWARE-ZOOM-L6.md): disponible desde 2026-12-09; pruebas físicas pendientes.
+
+## SYNOPTIK !! — Universal Optical Display
+
+- [Proyecto SYNOPTIK](synoptik/README.md) · [Guion](synoptik/ROADMAP.md) · [SYNC #207](https://github.com/josxtm/FM1-USB-MULTIBOOT-/issues/207).
+- Captura óptica física multipantalla Android. Proyecto independiente de SCREEN; F00 documental, sin APK certificada. Incorporación descriptiva al inventario; no activa canales ni permisos.
