@@ -37,6 +37,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.hideFromAccessibility
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.unit.dp
 import androidx.core.content.FileProvider
 import androidx.core.view.WindowCompat
@@ -294,7 +295,7 @@ class MainActivity : ComponentActivity(), TransportListener {
                     else -> PanelChip.SEARCHING
                 }
                 val safeArea = Modifier.windowInsetsPadding(WindowInsets.safeDrawing)
-                Box(Modifier.fillMaxSize()) {
+                Box(Modifier.fillMaxSize().semantics { testTagsAsResourceId = true }) {
                     val inset = if (faceplate.displayAlone) Modifier else safeArea
                     val panelSemantics = if (faceplate.sheetOpen) Modifier.semantics { hideFromAccessibility() } else Modifier
                     FaceplateView(feed, faceplate, active, chip, protector, modifier = inset.then(panelSemantics))

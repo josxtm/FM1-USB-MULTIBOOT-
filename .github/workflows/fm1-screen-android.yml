@@ -71,6 +71,8 @@ jobs:
           for file in pathlib.Path('assets').rglob('*.json'):
               json.loads(file.read_text())
           PY
+      - name: Validate seven language resources and format arguments
+        run: python3 tests/validate_languages.py
       - name: Generate approved launcher icon
         if: steps.version.outputs.validation_run == ''
         run: |

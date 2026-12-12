@@ -31,7 +31,7 @@ def hierarchy():
 def find(tree, text):
     if tree is None:
         return None
-    for attribute in ("content-desc", "text"):
+    for attribute in ("resource-id", "content-desc", "text"):
         for item in tree.iter("node"):
             if item.get(attribute) == text:
                 return item
@@ -373,7 +373,7 @@ def validate_tablet(out, size, build):
     tap("DARK")
     shot(out, "theme-dark", size)
     tap("CUSTOM")
-    tap("Fondo principal")
+    tap("color-role-BODY")
     reveal_and_tap("Muestras")
     reveal_and_tap("#4FCDBF")
     wait_panel_color(bytes.fromhex("4FCDBF"), tolerance=18)
@@ -594,7 +594,7 @@ def verify(apk, out, device, build, original=None):
                 tap("DARK")
                 shot(out, "theme-dark-portrait", portrait)
                 reveal_and_tap("CUSTOM")
-                reveal_and_tap("Fondo principal")
+                reveal_and_tap("color-role-BODY")
                 reveal_and_tap("Muestras")
                 reveal_and_tap("#4FCDBF")
                 wait_panel_color(bytes.fromhex("4FCDBF"), tolerance=18)
