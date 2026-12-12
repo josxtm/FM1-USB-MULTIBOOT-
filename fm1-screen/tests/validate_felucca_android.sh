@@ -62,7 +62,7 @@ else
 fi
 "${d[@]}" logcat -c
 rc=0
-timeout 240 "${d[@]}" shell am instrument -w "${args[@]}" "$runner" \
+timeout 600 "${d[@]}" shell am instrument -w "${args[@]}" "$runner" \
   | tee "$out/instrumentation.txt" || rc=$?
 "${d[@]}" logcat -d -v brief FeluccaProbe:I chromium:W '*:S' > "$out/webview-probe.txt"
 "${d[@]}" shell dumpsys midi > "$out/midi-after.txt"
@@ -92,7 +92,7 @@ for route in original bridge; do
   "${d[@]}" exec-out run-as "$app" cat "files/virtual-${route}.png" > "$out/virtual-${route}.png"
 done
 /usr/bin/python3 - "$api" "$out" <<'PY'
-import hashlib, json, pathlib, re, statistics, sys
+import hashlib, json, math, pathlib, re, statistics, sys
 from PIL import Image
 api, directory = int(sys.argv[1]), pathlib.Path(sys.argv[2])
 events = {"BASE": [], "FRAME": [], "AFTER": []}
@@ -100,7 +100,9 @@ for line in (directory / "webview-probe.txt").read_text().splitlines():
     m = re.search(r"FeluccaProbe\s*\(\s*\d+\):\s*(BASE|FRAME|AFTER) (\{.*\})$", line)
     if m:
         events[m[1]].append(json.loads(m[2]))
-assert len(events["BASE"]) == len(events["AFTER"]) == 1 and len(events["FRAME"]) == 20
+assert len(events["BASE"]) == len(events["AFTER"]) == 1
+assert events["BASE"][0]["cyclesPerRoute"] == 50 and len(events["FRAME"]) == 100
+assert events["AFTER"][0]["cancelledSessions"] == 20
 assert events["BASE"][0]["api"] == api and events["BASE"][0]["abi"] == "x86_64"
 assert events["AFTER"][0]["cancelSuppressedCallbacks"] is True
 expected = {
@@ -110,7 +112,7 @@ expected = {
 report = {}
 for route, digest in expected.items():
     frames = [row for row in events["FRAME"] if row["route"] == route]
-    assert [row["cycle"] for row in frames] == list(range(10))
+    assert [row["cycle"] for row in frames] == list(range(50))
     assert all(row["rgb565_sha256"] == digest and row["width"] == row["height"] == 240
                and row["provenance"] == "virtual-offline" and not row["liveSynchronized"]
                for row in frames)
@@ -123,9 +125,20 @@ for route, digest in expected.items():
             rgb565.extend((r & 248 | g >> 5, (g & 28) << 3 | b >> 3))
     assert hashlib.sha256(rgb565).hexdigest() == digest
     ms = [row["durationMs"] for row in frames]
+    memory = [row["appPssKiB"] for row in frames]
+    assert all(0 <= value <= 20000 for value in ms)
+    assert all(value > 0 for value in memory)
+    warm = sorted(ms[1:])
+    first_window = statistics.median(memory[5:15])
+    last_window = statistics.median(memory[-10:])
     report[route] = {
-        "firstMs": ms[0], "medianSubsequentMs": statistics.median(ms[1:]),
-        "maximumMs": max(ms), "maximumPostSessionAppPssKiB": max(row["appPssKiB"] for row in frames),
+        "sessions": len(frames),
+        "firstMs": ms[0], "medianSubsequentMs": statistics.median(warm),
+        "p95SubsequentMs": warm[math.ceil(0.95 * len(warm)) - 1],
+        "maximumMs": max(ms), "maximumPostSessionAppPssKiB": max(memory),
+        "earlyPostWarmupMedianAppPssKiB": first_window,
+        "lateMedianAppPssKiB": last_window,
+        "lateMinusEarlyAppPssKiB": last_window - first_window,
         "pngSha256": hashlib.sha256(png.read_bytes()).hexdigest(),
     }
 overlay = {}
@@ -142,5 +155,8 @@ if overlay:
     events["overlayScreenshots"] = overlay
 events["summary"] = report
 events["target"] = "disposable Android emulator; not physical instrument"
+events["performanceScope"] = "Repeated independent one-frame sessions; app-process PSS only; descriptive metrics, not physical-device acceptance or proof of leak absence"
+print("FELUCCA_ENDURANCE_PASS 100 exact frames / 20 immediate cancellations")
+print(json.dumps(report, sort_keys=True))
 (directory / "result.json").write_text(json.dumps(events, indent=2) + "\n")
 PY

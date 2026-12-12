@@ -27,13 +27,16 @@ import java.util.concurrent.atomic.AtomicBoolean;
 /** Dedicated offline laboratory probe. Never runs as part of the production UI. */
 public final class FeluccaDeviceProbe {
     private static final String TAG = "FeluccaProbe";
+    private static final int CYCLES = 50;
+    private static final int CANCELLATIONS = 20;
     private FeluccaDeviceProbe() {}
 
     public static void verify(Instrumentation host) throws Exception {
         Context context = host.getTargetContext();
         Log.i(TAG, "BASE " + new JSONObject().put("api", Build.VERSION.SDK_INT)
-                .put("abi", Build.SUPPORTED_ABIS[0]).put("appPssKiB", Debug.getPss()));
-        for (int cycle = 0; cycle < 10; cycle++) {
+                .put("abi", Build.SUPPORTED_ABIS[0]).put("appPssKiB", Debug.getPss())
+                .put("cyclesPerRoute", CYCLES));
+        for (int cycle = 0; cycle < CYCLES; cycle++) {
             for (FeluccaOfflinePreview.Route route : FeluccaOfflinePreview.Route.values()) {
                 CompletableFuture<FeluccaOfflinePreview.Frame> done = new CompletableFuture<>();
                 long start = SystemClock.elapsedRealtime();
@@ -91,15 +94,18 @@ public final class FeluccaDeviceProbe {
             }
         }
         AtomicBoolean stale = new AtomicBoolean(false);
-        host.runOnMainSync(() -> {
-            FeluccaOfflinePreview cancelled = new FeluccaOfflinePreview(context);
-            cancelled.start(FeluccaOfflinePreview.Route.ORIGINAL, new FeluccaOfflinePreview.Callback() {
-                public void onFrame(FeluccaOfflinePreview.Frame f) { stale.set(true); }
-                public void onUnavailable(String e) { stale.set(true); }
+        for (int cycle = 0; cycle < CANCELLATIONS; cycle++) {
+            FeluccaOfflinePreview.Route route = FeluccaOfflinePreview.Route.values()[cycle % 2];
+            host.runOnMainSync(() -> {
+                FeluccaOfflinePreview cancelled = new FeluccaOfflinePreview(context);
+                cancelled.start(route, new FeluccaOfflinePreview.Callback() {
+                    public void onFrame(FeluccaOfflinePreview.Frame f) { stale.set(true); }
+                    public void onUnavailable(String e) { stale.set(true); }
+                });
+                cancelled.close();
+                cancelled.close();
             });
-            cancelled.close();
-            cancelled.close();
-        });
+        }
         host.waitForIdleSync();
         Thread.sleep(1000);
         host.waitForIdleSync();
@@ -108,7 +114,8 @@ public final class FeluccaDeviceProbe {
         android.content.pm.PackageInfo provider = WebView.getCurrentWebViewPackage();
         if (provider == null) throw new AssertionError("WebView provider unavailable");
         Log.i(TAG, "AFTER " + new JSONObject().put("appPssKiB", Debug.getPss())
-                .put("cancelSuppressedCallbacks", true).put("webViewPackage", provider.packageName)
+                .put("cancelSuppressedCallbacks", true).put("cancelledSessions", CANCELLATIONS)
+                .put("webViewPackage", provider.packageName)
                 .put("webViewVersion", provider.versionName));
     }
 
