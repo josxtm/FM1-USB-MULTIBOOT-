@@ -38,6 +38,9 @@ jobs:
           echo "EM_CONFIG=$RUNNER_TEMP/emsdk/.emscripten" >> "$GITHUB_ENV"
       - name: Generate upstream assets and compile browser only
         working-directory: upstream
+        env:
+          # Reproduce ui_menu.c __DATE__ from CI 48899683877 (UTC).
+          SOURCE_DATE_EPOCH: '1797032448'
         run: |
           emcc --version
           mkdir -p build/gen

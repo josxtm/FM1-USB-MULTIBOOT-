@@ -11,6 +11,9 @@ git diff --quiet --ignore-submodules=none HEAD -- || die "modified upstream or s
 test "$(git -C firmware/bsp rev-parse HEAD)" = 9670b5d34082700d0a7413eb6264abe1756c0ece || die "unexpected BSP"
 test "$(git -C firmware/engines rev-parse HEAD)" = 9a304aac5b2c29b14f38b8c7777f2dea5531bb92 || die "unexpected engines"
 test -s build/emu/felucca.wasm || die "build the independent reference first"
+# Pin the virtual About page's __DATE__ to the audited 2026-12-11 build.
+export SOURCE_DATE_EPOCH=1797032448
+echo 'd4a73d499656b319d1cd88fd9b0fe2f5adc719cce3da59a6ad22e26f5d8b4f3b  build/emu/felucca.wasm' | sha256sum -c - || die "reference differs from CI 48899683877"
 emcc --version | head -1 | grep -F ' 3.1.74 ' || die "expected Emscripten 3.1.74"
 
 # Only the version-pinned editor's accessors, without ed_handle, OTA or USB.

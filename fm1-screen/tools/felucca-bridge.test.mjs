@@ -13,8 +13,8 @@ import {
 const hash = data => createHash('sha256').update(data).digest('hex');
 const root = process.env.FELUCCA;
 const bpm155 = dump({g: {0: 155}});
-const referenceHash = '189dcf05205279d56bfde2f87a45520779bd91ba4d8b86e65f84c319ff16d493';
-const bridgeHash = '2eaf1ef6d4bdf40b6cdc9ecdd277ad66d39ba80c264a8ae402a0a9da6cfee1fc';
+const referenceHash = 'd4a73d499656b319d1cd88fd9b0fe2f5adc719cce3da59a6ad22e26f5d8b4f3b';
+const bridgeHash = '3a84a55ddde663ef56f1c26567a166d55a891a70f9eab6a0461941788ad3ff26';
 
 test('synthetic FL replies exercise the existing reducer, with opaque tail', () => {
   const state = new FeluccaState();
@@ -57,6 +57,20 @@ describe('BRIDGE-01 / upstream v1.8.4', {
     for (let i = 0; i < 1024; i++) ex.web_render(128);
     reference = new Uint8Array(ex.memory.buffer, ex.web_screen(), 115200).slice();
     assert.equal(hash(reference), 'be958ccdd96fa929898101e6677192c0f6732683456668be04d62c7009378642');
+  });
+
+  test('AUDIT-01 raw RGB565 has high byte first and rejects the swapped control', () => {
+    const raw = Buffer.from(reference);
+    const swapped = Buffer.from(raw).swap16();
+    let background = 0;
+    for (let i = 0; i < raw.length; i += 2) {
+      if (raw.readUInt16BE(i) === 0x2104) {
+        background++;
+        assert.equal(swapped.readUInt16BE(i), 0x0421);
+      }
+    }
+    assert.equal(background, 36086);
+    assert.notEqual(hash(swapped), hash(reference));
   });
 
   test('closed ABI, no imports, MIDI, audio buffers, panel or storage controls', () => {
