@@ -152,7 +152,9 @@ public final class FeluccaOfflinePreview implements AutoCloseable {
     private void append(Route route, String payload, String recipe, int offset) {
         if (closed) return;
         if (offset >= payload.length()) {
-            evaluate("JSON.stringify(FeluccaReplay.render(" + JSONObject.quote(route.id) + "," + recipe + "))",
+            evaluate("(function(){try{return JSON.stringify(FeluccaReplay.render("
+                            + JSONObject.quote(route.id) + "," + recipe + "));}"
+                            + "catch(e){return JSON.stringify({wasmError:e&&e.name||'Error'});}})()",
                     value -> {
                         if (closed) return;
                         io.execute(() -> decode(route, value));
@@ -183,6 +185,16 @@ public final class FeluccaOfflinePreview implements AutoCloseable {
             if (!(wrapped instanceof String) || ((String) wrapped).length() > 154500)
                 throw new IOException("Respuesta WebView inválida");
             JSONObject obj = new JSONObject((String) wrapped);
+            if (obj.has("wasmError")) {
+                String engineError = obj.optString("wasmError");
+                String category = switch (engineError) {
+                    case "CompileError", "LinkError", "RuntimeError", "EvalError",
+                            "ReferenceError", "TypeError", "RangeError" -> engineError;
+                    default -> "Error";
+                };
+                main.post(() -> fail("Motor virtual WebView: " + category));
+                return;
+            }
             if (!"virtual-offline".equals(obj.getString("source")) || obj.getBoolean("live"))
                 throw new IOException("Procedencia");
             int draws = obj.getInt("draws");
@@ -254,3 +266,4 @@ public final class FeluccaOfflinePreview implements AutoCloseable {
             throw new IllegalStateException("Main thread required");
     }
 }
+

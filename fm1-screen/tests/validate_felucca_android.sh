@@ -18,9 +18,22 @@ prop() { "${d[@]}" shell getprop "$1" | tr -d '\r'; }
 "${d[@]}" shell cmd connectivity airplane-mode enable
 "${d[@]}" shell svc wifi disable
 "${d[@]}" shell svc data disable
-"${d[@]}" shell settings get global airplane_mode_on | tr -d '\r' | grep -Fx 1
-"${d[@]}" shell settings get global wifi_on | tr -d '\r' | grep -Fx 0
-"${d[@]}" shell settings get global mobile_data | tr -d '\r' | grep -Fx 0
+{
+  printf 'airplane_mode_on='; "${d[@]}" shell settings get global airplane_mode_on | tr -d '\r'
+  printf 'wifi_on='; "${d[@]}" shell settings get global wifi_on | tr -d '\r'
+  printf 'mobile_data='; "${d[@]}" shell settings get global mobile_data | tr -d '\r'
+} | tee "$out/network-settings.txt"
+grep -Fx 'airplane_mode_on=1' "$out/network-settings.txt"
+grep -Fx 'wifi_on=0' "$out/network-settings.txt"
+# API 35 can leave the unscoped mobile_data key unset. Observe system routing instead.
+for attempt in {1..15}; do
+  "${d[@]}" shell dumpsys connectivity | tr -d '\r' > "$out/connectivity.txt"
+  if grep -Ei '^[[:space:]]*Active default network:[[:space:]]+(none|null)[[:space:]]*$' "$out/connectivity.txt"; then
+    break
+  fi
+  if [[ "$attempt" == 15 ]]; then echo 'Could not verify offline routing' >&2; exit 1; fi
+  sleep 1
+done
 "${d[@]}" shell dumpsys webviewupdate > "$out/webview.txt"
 "${d[@]}" shell dumpsys midi > "$out/midi-before.txt"
 if [[ -n "$apk" ]]; then
