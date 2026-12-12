@@ -97,7 +97,7 @@ fun FaceplateView(feed: PanelFeed, ui: FaceplateUi, theme: Theme, chip: PanelChi
             when (page) {
                 FaceplateUi.Page.FULL -> FullView(feed, ui, theme, chip, protector, k, w, panelH, chrome, onWord)
                 FaceplateUi.Page.CONTROLS -> ControlsView(feed, ui, theme, chip, w, panelH, chrome, onWord)
-                FaceplateUi.Page.SCREEN -> ScreenOnlyView(feed, ui, theme, chip, w, h, chrome, onWord)
+                FaceplateUi.Page.SCREEN -> ScreenOnlyView(feed, ui, theme, chip, w, panelH, chrome, onWord)
             }
         }
         }
@@ -109,7 +109,8 @@ fun FaceplateView(feed: PanelFeed, ui: FaceplateUi, theme: Theme, chip: PanelChi
                 Chip(theme, chip, 22f, 5f, 8f)
                 com.josxtm.fm1screen.ui.LanguageSelector(
                     theme.label.color, theme.accent.color, 28f, 10f,
-                    Modifier.weight(1f).padding(start = 4.dp))
+                    Modifier.weight(1f).padding(start = 4.dp),
+                    onPageSwipe = { ui.move(it) })
             }
         }
         AnimatedVisibility(ui.displayAlone, enter = fadeIn(tween(250)) + scaleIn(tween(250), 0.92f),

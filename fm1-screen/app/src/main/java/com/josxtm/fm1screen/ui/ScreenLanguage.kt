@@ -11,6 +11,11 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.pointerInput
+import kotlin.math.abs
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.ui.Modifier
@@ -57,10 +62,39 @@ fun ScreenLanguageProvider(language: ScreenLanguage, change: (ScreenLanguage) ->
 }
 
 @Composable
-fun LanguageSelector(color: Color, accent: Color, height: Float, font: Float, modifier: Modifier = Modifier) {
+fun LanguageSelector(color: Color, accent: Color, height: Float, font: Float,
+                     modifier: Modifier = Modifier, onPageSwipe: ((Int) -> Unit)? = null) {
     val change = LocalLanguageChange.current ?: return
     val active = LocalScreenLanguage.current
-    Row(modifier.testTag("language-selector").clipToBounds().horizontalScroll(rememberScrollState()), verticalAlignment = Alignment.CenterVertically,
+    val scroll = rememberScrollState()
+    val pageSwipe by rememberUpdatedState(onPageSwipe)
+    // An overflowing strip owns horizontal scroll. When all languages fit, a
+    // deliberate swipe navigates the panel; a stationary tap selects a locale.
+    // Initial-pass consumption cancels a child click only after the swipe threshold.
+    val navigation = if (onPageSwipe == null) Modifier else Modifier.pointerInput(scroll) {
+        awaitEachGesture {
+            val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
+            if (scroll.maxValue != 0) return@awaitEachGesture
+            var direction = 0
+            while (true) {
+                val event = awaitPointerEvent(PointerEventPass.Initial)
+                val point = event.changes.firstOrNull { it.id == down.id } ?: break
+                val dx = (point.position.x - down.position.x) / density
+                val dy = (point.position.y - down.position.y) / density
+                if (direction == 0 && abs(dx) > 60 && abs(dx) > abs(dy) * 1.3f) {
+                    direction = if (dx < 0) 1 else -1
+                }
+                if (direction != 0) point.consume()
+                if (!point.pressed) {
+                    if (direction != 0) pageSwipe?.invoke(direction)
+                    break
+                }
+            }
+        }
+    }
+    Row(modifier.testTag("language-selector").clipToBounds().then(navigation)
+        .horizontalScroll(scroll, enabled = onPageSwipe == null || scroll.maxValue > 0),
+        verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(3.dp)) {
         ScreenLanguage.entries.forEach { language ->
             Box(Modifier.height(height.dp).background(if (active == language) accent.copy(alpha = .28f) else color.copy(alpha = .07f), RoundedCornerShape(6.dp))
