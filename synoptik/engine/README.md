@@ -2,7 +2,7 @@
 
 En desarrollo por CODEXJOS para F02 y la parte óptica de F03/F04.
 [Vínculo de coordinación](https://github.com/josxtm/FM1-USB-MULTIBOOT-/issues/207) ·
-[Guion](../ROADMAP.md) · [Arquitectura](../docs/ARCHITECTURE.md) ·
+[Informe de pruebas offline](INFORME-OFFLINE.md) · [Guion](../ROADMAP.md) · [Arquitectura](../docs/ARCHITECTURE.md) ·
 [Aceptación](../docs/ACCEPTANCE.md) · [Responsabilidades](../AGENTS.md).
 
 El motor Kotlin procesa imágenes orientadas sin espejo con la API Java de OpenCV.
@@ -22,7 +22,12 @@ curl -fL https://repo.maven.apache.org/maven2/org/openpnp/opencv/4.9.0-0/opencv-
 ./synoptik/engine/test.sh
 ```
 
-La última orden funciona sin red, webcam ni Gradle. Verifica SHA-256 de los dos
+La última orden funciona sin red, webcam ni Gradle. Ejecuta las regresiones,
+el ensayo 4K, 360.000 pasos de reloj y 5.000 cuadros con dos paneles.
+Para cambiar la longitud de la prueba de vídeo usar, por ejemplo,
+`SYNOPTIK_ENDURANCE_FRAMES=25000 ./synoptik/engine/test.sh`.
+Rango permitido de 100 a 1.000.000 cuadros. Las pruebas de detección conservan
+los mismos 100 cuadros por método. El script verifica SHA-256 de los dos
 insumos y compila contra la fuente exacta de #210 en `5e3f1dadb977bf659f2d8e780415a78f0e4ef425`.
 Si esa revisión ya no está en la punta, usar `CONTRACT_KT` con la ruta absoluta de la copia
 verificada de OpticalContract.kt. Una discrepancia detiene la prueba.
@@ -54,11 +59,11 @@ Se invocan las API de OpenCV (Apache-2.0), sin copiar ejemplos ni binarios.
 4. Continuar con `process(frame, meta).use { result -> ... }`. Para cada panel
    consultar `presentation(panel.observation, active, nowNs)` y `panel.pixelsAt(active, nowNs)`
    en cada repintado, incluso si cesa el vídeo. Usar el reloj monotónico del contrato.
-   Ocultar al recibir null. DEGRADED indica muestreo menor de 240 px y requiere
+   Ocultar al recibir null. DEGRADED indica muestreo inferior al objetivo del perfil y requiere
    aviso aunque el origen sea actual. REPLAY y SYNTHETIC nunca son LIVE.
    Para `needsConfirmation` ofrecer selección de nuevo, con escaneo explícito.
 5. El llamador posee los originales y puede liberarlos al volver de la llamada.
-   El motor mantiene un gris anterior y recortes de 240 × 240 del cuadro actual.
+   El motor mantiene un gris anterior de análisis y los recortes actuales (240 × 240 en FM-1).
    Cerrar Result al consumirlo. Los Mat prestados caducan también al confirmar,
    procesar otro cuadro válido o cerrar el motor. Para otro hilo, copiar solo la
    ROI necesaria y descartar resultados antiguos por sesión y secuencia.
@@ -75,7 +80,10 @@ Se invocan las API de OpenCV (Apache-2.0), sin copiar ejemplos ni binarios.
   La supresión de duplicados usa IoU >0,35. El score ordena propuestas y no es una probabilidad.
 - Entre escaneos comparte Lucas-Kanade piramidal de ida y vuelta entre paneles
   y vuelve a estimar la homografía desde anclajes de referencia. Reescanea al
-  fallar el seguimiento, a petición y cada 250 ms según los tiempos de entrada.
+  fallar el seguimiento o a petición. El plazo ordinario de 250 ms se amplía a 500 ms
+  tras ocho cuadros estables y a 1 s tras 24. Un panel perdido, oculto o con
+  movimiento apreciable restablece el plazo corto. Cada cuadro que llega se analiza
+  aunque no se ejecute el detector completo.
   Una asociación única cercana permite recuperar un panel. Ante coincidencias
   ambiguas o pérdida conjunta exige confirmación. Un desplazamiento grande puede
   requerir selección manual. Dos copias idénticas intercambiadas entre cuadros
@@ -86,6 +94,48 @@ Se invocan las API de OpenCV (Apache-2.0), sin copiar ejemplos ni binarios.
   física de encuadre, reflejos, compresión y enfoque. Sin OCR ni píxeles históricos.
 - La suite no requiere UVC, audio, MIDI, red ni cambios del instrumento.
   El modo manual, la interfaz y la captura siguen en sus ramas respectivas.
+
+## Calibración y seguimiento para integración
+
+El [seguimiento](src/Tracking.kt) limita el lado largo del análisis a 1.440 px.
+Las cuatro esquinas se vuelven a expresar en coordenadas del original antes de
+evaluar el LCD. Un lado menor de 24 px en la imagen de análisis se descarta.
+En un cuadro UHD horizontal equivale a unos 64 px de origen. Se conserva el formato
+gris, BGR o RGBA en el recorte. Cada sesión debe mantener formato y orientación.
+
+- `panel.diagnostics.quad` da la estimación actual. `renderQuad` explica la
+  transformación aplicada a los píxeles de salida y es nulo cuando no se muestran.
+  Solo las coordenadas del recorte se suavizan. Los movimientos superiores al 1,5 %
+  del lado menor, con umbral acotado entre 1 y 4 px, se aplican de inmediato.
+  La pérdida del LCD, la ambigüedad y los saltos de tiempo mayores de 160 ms
+  descartan el historial del filtro.
+- [Calidad y encuadre](src/Calibration.kt). Consultar `panel.diagnostics.quality`
+  si hay carcasa localizada. Incluye luminancia media, fracción de valores
+  ≥250/255 y un índice de nitidez sobre el interior del LCD. `CHECK_FOCUS`
+  indica baja energía de detalle, `CHECK_GLARE` saturación y `CHECK_LIGHT`
+  poca luz. `CENTER` y `REDUCE_TILT` se basan en margen y perspectiva.
+  Las indicaciones dependen del contenido. Una pantalla blanca puede parecer
+  un reflejo. No habilitan píxeles cuando el motor los ha ocultado.
+- `result.framing(targetMinPx = 240)` estima la escala necesaria para que el
+  lado menor de todos los LCD seleccionados alcance el objetivo. Para otros
+  perfiles pasar el objetivo de muestreo deseado. Sin selección o sin todas
+  las geometrías devuelve null. La estimación reserva un margen del 5 % por
+  lado tras centrar el conjunto. Si no cabe, sugiere aumentar resolución o
+  ampliar el campo. Solo con una distancia medida puede calcularse
+  `suggestedDistanceMm(distanciaActualMm)`. Se supone focal constante y planos
+  aproximadamente coplanares. La estimación cubre los LCD, no toda la carcasa
+  necesaria para el detector. Comprobar la detección después de cada ajuste.
+- `OpticalProfile.FM1` es el perfil por defecto. El parámetro opcional
+  `profile = OpticalProfile("wide-lab", 192, 64)` cambia el identificador,
+  aspecto físico y tamaño de salida para **otra plantilla calibrada**.
+  Usar un perfil por instancia. Límites de 32 a 2.048 px por eje y relación
+  entre 1:6 y 6:1. El caso panorámico es ficticio. No certifica un MiniLab 3.
+- `singleDevice = false` es el modo predeterminado. Solo si la instalación
+  garantiza una única unidad puede activarse `singleDevice = true`. Permite
+  recuperar desplazamientos de hasta tres lados menores al observar una
+  ubicación consistente en dos escaneos distintos separados como máximo 500 ms.
+  Si el motor ha visto varias unidades, queda desactivado el resto de la sesión.
+  No hay forma de distinguir por apariencia un reemplazo idéntico bajo oclusión.
 
 ## Registro de cambios y ejecución · 12/12/2026 UTC
 
@@ -166,7 +216,7 @@ pueda distinguir estos casos sin cambiar el contrato #210. Usar siempre
 | `HOUSING_LOST` | No se encontró una carcasa compatible | Ocultar y esperar redetección |
 | `LCD_BOUNDARY` | Falta evidencia de al menos un borde | Ocultar y comprobar encuadre u obstrucción |
 | `LCD_CONTRAST` | Interior sin suficiente contraste | Ocultar y revisar iluminación o pantalla |
-| `LOW_SAMPLING` | Lado menor por debajo de 240 píxeles | Mostrar aviso de calidad si se permite pintar |
+| `LOW_SAMPLING` | Algún lado por debajo de la resolución del perfil | Mostrar aviso de calidad si se permite pintar |
 | `null` | Sin advertencia óptica | Mantener las comprobaciones de frescura |
 
 `quad` contiene las cuatro esquinas normalizadas y `samplingMinPx` mide
