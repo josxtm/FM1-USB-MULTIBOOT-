@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SYNOPTIK Studio — F05</title>
+<style>
+:root{color-scheme:dark;font:15px system-ui,sans-serif;--bg:#0b1115;--panel:#141d23;--line:#2c4047;--mint:#83e5bb;--amber:#ffc778;--red:#ff9999;--ink:#eef7f3;--dim:#a7bab8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink)}button,input,select{font:inherit}button,select,input{color:inherit;background:#18262c;border:1px solid #3b5055;border-radius:8px;min-height:48px;padding:0 12px}button{cursor:pointer}button:disabled{opacity:.42;cursor:default}button:hover:not(:disabled){border-color:var(--mint)}:focus-visible{outline:2px solid var(--mint);outline-offset:3px}input{width:100%;min-width:0}button.primary{background:var(--mint);color:#10251c;border-color:transparent;font-weight:750}.icon{min-width:48px;font-size:19px}.muted{color:var(--dim)}.kicker{color:var(--mint);font-size:11px;letter-spacing:.17em;font-weight:750;text-transform:uppercase}h1,h2,p{margin:0}h1{font-size:20px;letter-spacing:.075em}h2{font-size:18px}small{font-size:12px}
+header{height:auto;min-height:75px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 24px}.brand,.tools,.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.brand{gap:12px}.brand svg{width:47px;height:47px}.demo{border:1px solid #594d38;border-radius:40px;padding:6px 11px;color:var(--amber);font-size:11px;font-weight:780;letter-spacing:.08em}.shell{display:grid;grid-template-columns:270px minmax(0,1fr);gap:18px;padding:18px 24px 12px;max-width:1700px;margin:auto}.side,.work{border:1px solid var(--line);background:var(--panel);border-radius:16px;min-width:0}.side{padding:16px;display:grid;align-content:start;gap:14px}.work{padding:16px;display:grid;gap:12px;align-content:start}.row.between{justify-content:space-between}.vstack{display:grid;gap:8px}.pool{display:grid;gap:6px}.candidate-map{width:100%;border-radius:8px;display:block;background:#0d191e}.candidate-map text{font:800 12px system-ui;fill:#d7f9e9}.candidate-map polygon{fill:#315a4b;stroke:#83e5bb;stroke-width:1.5}.candidate-map [aria-disabled=true] polygon{fill:#25343a;stroke:#637c77}.candidate{display:flex;justify-content:space-between;align-items:center;text-align:left;width:100%}.candidate b{color:var(--mint)}.muted.note{font-size:12px;line-height:1.55}.rule{margin:0;border:0;border-top:1px solid var(--line)}
+.view{position:relative;overflow:hidden;border:1px solid #34494e;border-radius:12px;background:radial-gradient(circle,#25373d 1px,transparent 1px) #0d161a;background-size:18px 18px;aspect-ratio:16/9;min-height:200px}.tile{position:absolute;background:#152328;border:1px solid #475b5e;border-radius:10px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 8px 26px #0006}.tile.selected{border:2px solid var(--mint)}.tile-head{display:flex;align-items:center;justify-content:space-between;gap:5px;padding:0 8px;min-height:48px;background:#1a2a2e}.move{touch-action:none;cursor:grab;min-width:48px;min-height:48px;padding:0 7px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:60%;text-align:left;background:none;border:0}.state{font-size:11px;font-weight:800;letter-spacing:.04em;color:var(--amber);white-space:nowrap}.loss{color:var(--red)}.preview{margin:0 8px 7px;flex:1;min-height:0;display:grid;place-items:center;overflow:hidden;background:#071013;border-radius:7px}.lcd{width:100%;height:100%;display:block}.unavailable{color:var(--red);font-size:12px;font-weight:750;text-align:center;padding:5px}.resize{position:absolute;bottom:2px;right:2px;touch-action:none;cursor:nwse-resize;background:#122229ee;color:var(--mint)}.empty{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:8px;padding:16px}.section-title{min-width:0}.details{font-size:12px;padding:10px 0;color:var(--dim)}.details button{width:100%;margin-top:5px}.notice{min-height:34px;padding:6px 24px;color:var(--dim);font-size:13px}.source{position:relative;aspect-ratio:16/9;background:#071013;border-radius:12px;overflow:hidden;touch-action:none}.source svg{width:100%;height:100%;display:block}.source .point{position:absolute;translate:-50% -50%;width:48px;height:48px;min-width:48px;padding:0;background:#0b191ccc;color:#fff;border:2px solid var(--mint);border-radius:50%;touch-action:none;font-weight:780}.stagecopy{font-size:12px;line-height:1.5}.editor{display:grid;gap:12px}.editing-layout{display:grid;grid-template-columns:minmax(0,1fr) 195px;gap:13px;align-items:start}.editor .source{min-height:0}.field{display:grid;gap:4px;color:var(--dim);font-size:13px}.editor label select{width:100%}.error{color:var(--red)}.help{margin:0 24px 16px;padding:0 6px;color:var(--dim);font-size:13px}.help summary,.details summary{display:flex;align-items:center;min-height:48px;cursor:pointer}.live .side,.live .edit-only,.live .help{display:none!important}.live .shell{grid-template-columns:1fr;max-width:none;padding-top:10px}.live .work{padding:0;border:0;background:transparent}.live .view{width:min(100%,calc((100dvh - 116px)*16/9));margin:auto;min-height:0}.live .tile-head{min-height:30px}.live .tile-head strong{font-size:12px}.live .notice{min-height:0}.live .brand .sub{display:none}.live header{min-height:64px}.live .move,.live .resize{display:none}
+[hidden]{display:none!important}@media(min-width:901px) and (orientation:landscape){.side{max-height:calc(100dvh - 120px);overflow:auto;overscroll-behavior:contain}.work{align-self:start}}@media(max-width:900px){.shell{grid-template-columns:210px minmax(0,1fr);padding:10px;gap:8px}.editing-layout{grid-template-columns:1fr}header{padding:8px 10px}.side,.work{padding:10px}.tile-head{padding-inline:3px}}@media(max-width:670px){.shell{grid-template-columns:1fr}.side{grid-row:2}.work{grid-row:1}.view{min-height:0}.tile-head{min-height:32px}.move,.resize{font-size:11px;padding:0 4px}.state{font-size:9px}.live .demo{font-size:9px}}
+</style>
+<body>
+<header><div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><rect x="2" y="2" width="124" height="124" rx="29" fill="#141d23"/><path d="M22 44 V23 H43 M85 23 H106 V44 M22 84 V105 H43 M85 105 H106 V84" fill="none" stroke="#83e5bb" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><g fill="#83e5bb"><rect x="31" y="43" width="30" height="30" rx="5"/><rect x="67" y="43" width="30" height="30" rx="5"/><rect x="43" y="80" width="42" height="12" rx="3"/></g><path d="M36 63 h5 v-10 h5 v7 h5 v-12 h5 M72 63 h5 v-10 h5 v7 h5 v-12 h5" fill="none" stroke="#19362e" stroke-width="2"/></svg><div><h1>SYNOPTIK<span style="color:var(--mint)"> !!</span></h1><div class="kicker sub">Studio · Mission 31D</div></div></div>
+<div class="tools"><span class="demo">◇ SIMULACIÓN</span><button class="icon edit-only" id="helpButton" aria-label="Ayuda" title="Ayuda">ⓘ</button><button class="primary edit-only" id="goLive">⛶ &nbsp;Modo LIVE</button><button id="leaveLive" hidden>🔒 &nbsp;Salir del modo LIVE</button></div></header>
+<main class="shell">
+<aside class="side" aria-label="Panel de instrumentos">
+<div><div class="kicker">01 / Fuente</div><h2>Instrumentos</h2><p class="muted note">Banco sintético · 16:9</p></div>
+<button class="primary" id="scan">⌖ &nbsp;Escanear pantallas</button><button id="manual">⊞ &nbsp;Cuatro esquinas</button>
+<div id="pool" class="pool"></div>
+<hr class="rule">
+<div><div class="kicker">02 / Memoria</div><h2>Distribuciones</h2></div>
+<label class="field">Nombre<input id="layoutName" maxlength="32" value="Set 31D"></label><button id="save">▣ &nbsp;Guardar distribución</button>
+<label class="field">Guardadas<select id="saved"></select></label><button id="load">↶ &nbsp;Restaurar</button>
+<details class="details"><summary>⚙ &nbsp;Simular incidencias</summary><button id="simLost">A · Ocultar LCD</button><button id="simStale">A · Caducar imagen</button><button id="simAmbig">A · Identidad dudosa</button><button id="simBlur">B · Calidad baja</button><button id="simOff">Desconectar fuente</button><button id="simTimer">A · Ocultar LCD en 5 s</button><button id="simRecover">Restaurar fuente</button></details>
+</aside>
+<section class="work" aria-label="Área de Studio">
+<div id="workTitle" class="row between edit-only"><div class="section-title"><div class="kicker">03 / Mesa</div><h2>Escritorio</h2></div><div class="tools"><button id="edit" title="Cuatro esquinas del panel seleccionado">⌗ Ajustar</button><button id="remove" title="Retirar el panel seleccionado">− Retirar</button></div></div>
+<div id="board" class="view" aria-label="Lienzo de paneles"></div>
+<div id="editor" class="editor" hidden><div class="row between"><div><div class="kicker">Calibración</div><h2 id="editorTitle">Cuatro esquinas</h2></div><button id="cancel">Cancelar</button></div><div class="editing-layout"><div id="source" class="source" aria-label="Fuente de prueba"></div><div class="vstack"><p class="muted stagecopy">Mueve 1–4 en sentido horario, desde la esquina superior izquierda física. También funcionan las flechas.</p><label class="field">Relación de aspecto<select id="aspect"><option value="1">Cuadrada · 1:1</option><option value="3.3333333333333335">Panorámica · 10:3</option></select></label><p id="geometry" aria-live="polite"></p><button id="reset">Restablecer esquinas</button><button class="primary" id="apply">✓ Aplicar</button></div></div></div>
+<div class="row between edit-only" id="workFoot"><small class="muted">⠿ Arrastra el nombre · ◩ Redimensiona desde la esquina</small><small class="muted" id="panelCount"></small></div>
+</section>
+</main>
+<p class="notice" id="notice" role="status" aria-live="polite"></p>
+<details class="help" id="help"><summary>ⓘ &nbsp;Cómo probar Studio</summary>Escanea, añade A y B y ajusta cada panel. No hay cámara ni detector: las dos pantallas son dibujos de prueba. En modo LIVE no puedes editar; la fuente sigue siendo simulada. Diagnóstico de pérdida: activa una incidencia, entra en modo LIVE y comprueba que la etiqueta permanece visible. Para salir se requiere una segunda acción.</details>
+<dialog id="unlock"><form method="dialog" class="vstack"><h2>¿Volver a edición?</h2><p class="muted">Se desbloquean los controles de Studio.</p><button value="cancel" autofocus>Seguir en LIVE</button><button class="primary" value="confirm">Volver a edición</button></form></dialog>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const fmt=x=>Math.round(x*100);
+const clone=x=>JSON.parse(JSON.stringify(x));
+const clamp=(n,min,max)=>Math.min(max,Math.max(min,n));
+const KEY="synoptik.studio.f05.layouts.v1";
+const fixtures=[
+  {id:"A",name:"FM-1 · A",wide:false,aspect:1,quad:[[.16,.22],[.35,.17],[.37,.68],[.14,.72]],sample:123},
+  {id:"B",name:"Genérica · B",wide:true,aspect:10/3,quad:[[.54,.34],[.86,.42],[.84,.62],[.52,.55]],sample:76}
+];
+const initial=[[.20,.20],[.40,.20],[.40,.59],[.20,.59]];
+let panels=[],selected=null,scanToken=0,scanState="idle",live=false,draft=null;
+let fixtureStates={},connected=true,recovering=false,session=1,recoveryTimer;
+const labels={REPLAY:"SIMULACIÓN",SCANNING:"BUSCANDO",DEGRADED:"CALIDAD BAJA",LOST:"PERDIDA",STALE:"CADUCADA",DISCONNECTED:"SIN FUENTE",AMBIG:"CONFIRMAR ID",RECHECK:"CONFIRMAR ENCUADRE",RECOVER:"RECUPERANDO"};
+function notify(t){$("notice").textContent=t;}
+function quadValid(q){
+ if(!Array.isArray(q)||q.length!==4||!q.every(p=>Array.isArray(p)&&p.length===2&&p.every(v=>Number.isFinite(v)&&v>=0&&v<=1)))return false;
+ return q.every(([x,y],i)=>{
+  const [u,v]=q[(i+1)%4], [w,z]=q[(i+2)%4];
+  return (u-x)*(z-v)-(v-y)*(w-u)>0.00015 && Math.hypot(u-x,v-y)>.025;
+ });
+}
+function readLayouts(){
+ try{
+  const v=JSON.parse(localStorage.getItem(KEY)??'{"version":1,"layouts":[]}');
+  if(v.version!==1||!Array.isArray(v.layouts))throw Error();
+  return v.layouts;
+ }catch{return null;}
+}
+function svg(tag,attrs={},str=""){
+ const el=document.createElementNS("http://www.w3.org/2000/svg",tag);
+ for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);
+ if(str)el.textContent=str;return el;
+}
+function lcd(kind){
+ const wide=kind==="B";
+ const v=svg("svg",{viewBox:wide?"0 0 300 90":"0 0 200 200",class:"lcd",role:"img","aria-label":"Imagen sintética"});
+ const w=wide?300:200,h=wide?90:200;
+ v.append(svg("rect",{x:0,y:0,width:w,height:h,fill:wide?"#233427":"#132f27"}));
+ for(let i=12;i<h;i+=14)v.append(svg("line",{x1:0,x2:w,y1:i,y2:i,stroke:"#88e6ac",opacity:".12"}));
+ v.append(svg("text",{x:12,y:22,fill:"#c2f6cc","font-size":12,"font-family":"monospace"},wide?"BANCO B / SINTÉTICO":"BANCO A / SINTÉTICO"));
+ if(wide){
+  for(let i=0;i<16;i++)v.append(svg("rect",{x:14+i*17,y:50,width:10,height:22,rx:2,fill:i%4===0?"#a8eab9":"#4a7b59"}));
+ }else{
+  v.append(svg("text",{x:13,y:72,fill:"#cdf9d8","font-size":29,"font-family":"monospace"},"PANEL A"));
+  v.append(svg("path",{d:"M15 130H36L50 112L63 150L81 125H116L135 113L148 146L162 130H185",fill:"none",stroke:"#83e5bb","stroke-width":3}));
+  v.append(svg("text",{x:13,y:178,fill:"#a8eab9","font-size":11,"font-family":"monospace"},"PATRÓN DE PRUEBA"));
+ }return v;
+}
+function observe(p){
+ if(!connected)return "DISCONNECTED";
+ if(recovering)return "RECOVER";
+ if(p.confirmed!==session)return fixtureStates[p.kind]==="AMBIG"?"AMBIG":"RECHECK";
+ return fixtureStates[p.kind]??"REPLAY";
+}
+function tile(p){
+ const el=document.createElement("article");
+ el.className="tile"+(!live&&p.id===selected?" selected":"");
+ el.dataset.panel=p.id;el.style.zIndex=p.z;
+ function position(){for(const [k,v] of Object.entries({left:p.x,top:p.y,width:p.w,height:p.h}))el.style[k]=(v*100)+"%";}
+ position();
+ const head=document.createElement("div");head.className="tile-head";
+ const title=document.createElement(live?"strong":"button");
+ title.textContent=(live?"":"⠿ ")+p.name;
+ if(!live){title.className="move";title.title="Seleccionar o mover "+p.name;
+ bindGesture(title,p,false,position); title.onkeydown=e=>panelKeys(e,p,false); title.onclick=()=>select(p.id);}
+ const s=observe(p), st=document.createElement("span");st.className="state"+(["LOST","STALE","DISCONNECTED","AMBIG","RECHECK"].includes(s)?" loss":"");
+ st.textContent=labels[s];if(s==="DEGRADED")st.title="Muestra sintética: muestreo bajo; no es una medición de cámara";head.append(title,st);
+ const preview=document.createElement("div");preview.className="preview";
+ if(s==="REPLAY"||s==="DEGRADED"){
+  const img=lcd(p.kind);img.style.aspectRatio=p.aspect;preview.append(img);
+ }else{
+  const msg=document.createElement("p");msg.className="unavailable";msg.textContent=labels[s];preview.append(msg);
+ }
+ el.append(head,preview);
+ if(!live){
+  const rs=document.createElement("button");rs.className="resize icon";rs.textContent="◩";rs.setAttribute("aria-label","Redimensionar "+p.name);
+  bindGesture(rs,p,true,position);rs.onkeydown=e=>panelKeys(e,p,true);el.append(rs);
+ }return el;
+}
+function select(id){
+ if(live)return;
+ selected=id;
+ for(const el of $("board").children)el.classList.toggle("selected",el.dataset.panel===id);
+ $("edit").disabled=$("remove").disabled=!panels.some(p=>p.id===id);
+}
+function transform(p,original,dx,dy,resize){
+ if(resize){p.w=clamp(original.w+dx,.23,1-original.x);p.h=clamp(original.h+dy,.25,1-original.y);}
+ else {p.x=clamp(original.x+dx,0,1-original.w);p.y=clamp(original.y+dy,0,1-original.h);}
+}
+function bindGesture(el,p,resize,update){
+ el.onpointerdown=e=>{
+  if(live||!e.isPrimary||e.button!==0)return;
+  select(p.id);el.setPointerCapture(e.pointerId);
+  const a=e.clientX,b=e.clientY,old={...p},r=$("board").getBoundingClientRect();
+  el.onpointermove=m=>{if(!live&&m.pointerId===e.pointerId){transform(p,old,(m.clientX-a)/r.width,(m.clientY-b)/r.height,resize);update();}};
+  el.onpointercancel=()=>{Object.assign(p,old);update();el.onpointermove=null;};
+  el.onpointerup=()=>{el.onpointermove=null;};
+  el.onlostpointercapture=()=>{el.onpointermove=null;};
+ };
+}
+function arrow(e){return {ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];}
+function panelKeys(e,p,resize){
+ const d=arrow(e);if(!d||live)return;e.preventDefault();
+ select(p.id);transform(p,{...p},d[0]*.02,d[1]*.02,resize);
+ const el=e.currentTarget.closest(".tile");Object.assign(el.style,{left:p.x*100+"%",top:p.y*100+"%",width:p.w*100+"%",height:p.h*100+"%"});
+}
+function renderBoard(){
+ const b=$("board");b.replaceChildren(...panels.map(tile));
+ if(!panels.length){
+  const em=document.createElement("div");em.className="empty";
+  const title=document.createElement("h2");title.textContent="Tu mesa está vacía";
+  const label=document.createElement("p");label.className="muted";label.textContent="Escanea la fuente o añade cuatro esquinas.";
+  em.append(title,label);b.append(em);
+ }select(selected);sync();
+}
+function renderPool(){
+ const box=$("pool");box.replaceChildren();
+ if(scanState!=="done"){const p=document.createElement("p");p.className="muted note";p.textContent=scanState==="scan"?"Buscando candidatos ficticios…":"Sin candidatos";box.append(p);return;}
+ const map=svg("svg",{viewBox:"0 0 220 124",class:"candidate-map",role:"group","aria-label":"Encuadre de candidatos simulados"});
+ box.append(map);
+ for(const f of fixtures){
+  const taken=panels.some(p=>p.kind===f.id);
+  const blocked=live||draft||!connected||taken||panels.length>=8;
+  const choose=()=>{if(!blocked)openEditor({name:f.name,kind:f.id,candidate:f.id,quad:f.quad,aspect:f.aspect});};
+  const hit=svg("g",{role:"button",tabindex:blocked?"-1":"0","aria-label":"Contorno "+f.name,"aria-disabled":blocked});
+  hit.append(svg("polygon",{points:f.quad.map(([x,y])=>[x*220,y*124].join(",")).join(" ")}));
+  hit.append(svg("text",{x:f.id==="A"?48:145,y:f.id==="A"?56:62},f.id));
+  hit.onclick=choose;hit.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();choose();}};
+  map.append(hit);
+  const bt=document.createElement("button");bt.className="candidate";
+  const txt=document.createElement("span");txt.textContent=f.name;
+  const plus=document.createElement("b");plus.textContent=taken?"✓":"＋";bt.append(txt,plus);
+  bt.disabled=!!blocked;bt.setAttribute("aria-label","Añadir "+f.name);
+  bt.title="Muestra sintética: lado menor "+f.sample+" px";
+  bt.onclick=choose;box.append(bt);
+ }
+}
+function sync(){
+ const edit=!!draft;
+ document.body.classList.toggle("live",live);
+ $("leaveLive").hidden=!live;$("goLive").disabled=edit||!panels.length;
+ $("scan").disabled=live||edit||!connected||scanState==="scan";
+ $("manual").disabled=live||edit||!connected||panels.length>=8;
+ $("save").disabled=live||edit||!panels.length;
+ $("load").disabled=live||edit||!$("saved").value;
+ $("edit").disabled=live||edit||!connected||!panels.some(p=>p.id===selected);
+ $("remove").disabled=live||edit||!panels.some(p=>p.id===selected);
+ $("board").hidden=edit;$("editor").hidden=!edit;
+ $("workTitle").hidden=edit;$("workFoot").hidden=edit;
+ $("panelCount").textContent=panels.length+" / 8 paneles";
+}
+function renderSource(){
+ const source=$("source");source.replaceChildren();
+ const img=svg("svg",{viewBox:"0 0 1000 562.5",preserveAspectRatio:"none",role:"img","aria-label":"Encuadre simulado con dos pantallas"});
+ img.append(svg("rect",{width:1000,height:562.5,fill:"#18292d"}));
+ img.append(svg("path",{d:"M0 465L1000 404V562H0Z",fill:"#0f1e23"}));
+ fixtures.forEach((f,i)=>{
+  const poly=f.quad.map(([x,y])=>[x*1000,y*562.5].join(",")).join(" ");
+  img.append(svg("polygon",{points:poly,fill:i?"#44654c":"#254d42",stroke:"#779b89","stroke-width":8}));
+  img.append(svg("text",{x:i?580:182,y:i?280:258,fill:"#a2cfb4","font-size":24,"font-family":"monospace"},f.name));
+ });
+ const overlay=svg("polygon",{"stroke-width":4,fill:"#83e5bb18"});img.append(overlay);source.append(img);
+ const corners=["superior izquierda","superior derecha","inferior derecha","inferior izquierda"];
+ const buttons=draft.quad.map((xy,i)=>{
+  const el=document.createElement("button");el.className="point";el.textContent=i+1;el.setAttribute("aria-label","Esquina "+corners[i]);source.append(el);
+  el.onpointerdown=e=>{
+   if(!e.isPrimary||e.button!==0||live||!draft)return;
+   el.setPointerCapture(e.pointerId);const r=source.getBoundingClientRect(),a=e.clientX,b=e.clientY,old=[...draft.quad[i]];
+   el.onpointermove=m=>{if(!draft||m.pointerId!==e.pointerId)return;draft.quad[i]=[clamp(old[0]+(m.clientX-a)/r.width,0,1),clamp(old[1]+(m.clientY-b)/r.height,0,1)];paint();};
+   el.onpointerup=el.onlostpointercapture=()=>{el.onpointermove=null;};
+   el.onpointercancel=()=>{if(draft){draft.quad[i]=old;paint();}el.onpointermove=null;};
+  };
+  el.onkeydown=e=>{
+   const d=arrow(e);if(!d||!draft||live)return;e.preventDefault();
+   const step=e.shiftKey ? .025 : .005;
+   draft.quad[i]=draft.quad[i].map((n,j)=>clamp(n+d[j]*step,0,1));paint();
+  };
+  return el;
+ });
+ function paint(){
+  if(!draft)return;
+  const valid=quadValid(draft.quad);
+  overlay.setAttribute("points",draft.quad.map(([x,y])=>[x*1000,y*562.5].join(",")).join(" "));
+  overlay.setAttribute("stroke",valid?"#83e5bb":"#ff9999");
+  buttons.forEach((el,i)=>{const [x,y]=draft.quad[i];el.style.left="clamp(24px, "+x*100+"%, calc(100% - 24px))";el.style.top="clamp(24px, "+y*100+"%, calc(100% - 24px))";el.title=fmt(x)+"%, "+fmt(y)+"%";});
+  $("geometry").textContent=valid?"✓ Geometría válida":"Esquinas cruzadas, repetidas o demasiado juntas";
+  $("geometry").classList.toggle("error",!valid);$("apply").disabled=!valid||!connected;
+ }
+ paint();
+}
+function openEditor(seed){
+ if(live||!connected||draft||(!seed.id&&panels.length>=8))return;
+ const quad=clone(seed.quad??initial);
+ draft={...seed,quad,original:clone(quad)};
+ $("editorTitle").textContent=seed.name??"Pantalla manual";
+ $("aspect").value=String(seed.aspect??1);
+ renderSource();sync();$("source").querySelector("button").focus();
+}
+function closeEditor(){draft=null;sync();}
+function apply(){
+ if(live||!draft||!connected||!quadValid(draft.quad))return;
+ const old=panels.find(p=>p.id===draft.id);
+ const props={quad:clone(draft.quad),aspect:Number($("aspect").value),confirmed:session};
+ if(old){Object.assign(old,props);if(fixtureStates[old.kind]==="AMBIG")delete fixtureStates[old.kind];}
+ else{
+  if(panels.length>=8||(draft.candidate&&panels.some(p=>p.candidate===draft.candidate)))return;
+  const i=panels.length,w=i===1?.40:.36,h=i===1?.36:.68;
+  const id="panel-"+crypto.randomUUID();
+  const base={id,name:draft.name??"Manual · "+(i+1),kind:draft.kind??"manual",candidate:draft.candidate??null};
+  panels.push({...base,...props,x:i===1?.54:Math.min(.06+i*.05,.56),y:i===1?.30:Math.min(.10+i*.035,.28),w,h,z:Math.max(0,...panels.map(p=>p.z))+1});
+  selected=id;
+ }
+ closeEditor();renderBoard();renderPool();notify("Encuadre confirmado para esta sesión. Las vistas son sintéticas.");$("edit").focus();
+}
+function refreshSaved(){
+ const layouts=readLayouts();$("saved").replaceChildren();
+ const placeholder=document.createElement("option");placeholder.value="";placeholder.textContent=layouts===null?"Almacenamiento no disponible":"Elige una distribución";$("saved").append(placeholder);
+ if(layouts)for(const e of layouts){if(typeof e?.name!=="string")continue;const o=document.createElement("option");o.value=o.textContent=e.name;$("saved").append(o);}
+}
+function persist(){
+ if(live||draft||!panels.length)return;
+ const name=$("layoutName").value.trim();
+ if(!name){notify("Escribe un nombre.");return;}
+ try{
+  const layouts=readLayouts();if(!layouts)throw Error();
+  if(layouts.some(e=>e.name===name)){notify("Ese nombre ya existe. Usa otro para conservar la versión anterior.");return;}
+  if(layouts.length>=20){notify("Límite de 20 distribuciones en esta demo.");return;}
+  const stored=panels.map(({id,name,kind,quad,aspect,x,y,w,h,z})=>({id,name,kind,quad,aspect,x,y,w,h,z}));
+  localStorage.setItem(KEY,JSON.stringify({version:1,layouts:[...layouts,{name,panels:stored}]}));
+  refreshSaved();$("saved").value=name;sync();notify("Distribución «"+name+"» guardada en este navegador.");
+ }catch{notify("No se pudo guardar. No se modificó la mesa.");}
+}
+function validPanel(p){
+ return !!p&&typeof p.id==="string"&&p.id.length>0&&typeof p.name==="string"&&p.name.length>0&&["A","B","manual"].includes(p.kind)&&quadValid(p.quad)&&[1,10/3].includes(p.aspect)&&Number.isSafeInteger(p.z)&&p.z>0&&[p.x,p.y,p.w,p.h].every(Number.isFinite)&&p.x>=0&&p.y>=0&&p.w>=.23&&p.h>=.25&&p.x+p.w<=1+1e-8&&p.y+p.h<=1+1e-8;
+}
+function restore(){
+ if(live||draft)return;
+ const entry=readLayouts()?.find(e=>e.name===$("saved").value), list=entry?.panels;
+ if(!Array.isArray(list)||!list.length||list.length>8||!list.every(validPanel)||new Set(list.map(p=>p.id)).size!==list.length||new Set(list.map(p=>p.z)).size!==list.length){
+  notify("Distribución no válida. Se conserva la mesa actual.");return;
+ }
+ panels=clone(list).map(p=>({...p,confirmed:null,candidate:null}));
+ selected=panels[0].id;renderBoard();renderPool();notify("Mesa restaurada. Confirma los encuadres antes de mostrar imagen.");
+}
+function incident(text){if(live||draft)return false;notify(text);return true;}
+$("scan").onclick=()=>{
+ if(live||draft||!connected||scanState==="scan")return;
+ scanState="scan";const token=++scanToken;renderPool();sync();
+ setTimeout(()=>{if(token!==scanToken||!connected)return;scanState="done";renderPool();sync();if(!live)notify("Dos candidatos sintéticos. Confírmalos uno a uno.");},420);
+};
+$("manual").onclick=()=>openEditor({});
+$("edit").onclick=()=>{const p=panels.find(p=>p.id===selected);if(p)openEditor(p);};
+$("remove").onclick=()=>{if(live||draft)return;panels=panels.filter(p=>p.id!==selected);selected=panels[0]?.id??null;renderBoard();renderPool();};
+$("cancel").onclick=()=>{closeEditor();renderBoard();(selected?$("edit"):$("manual")).focus();};
+$("apply").onclick=apply;
+$("reset").onclick=()=>{if(draft){draft.quad=clone(draft.original);renderSource();$("source").querySelector("button").focus();}};
+$("save").onclick=persist;$("load").onclick=restore;$("saved").onchange=sync;
+$("goLive").onclick=async()=>{
+ if(live||draft||!panels.length)return;
+ live=true;renderBoard();renderPool();notify("Controles bloqueados · fuente simulada");
+ $("leaveLive").focus();
+ try{if(document.fullscreenEnabled)await document.documentElement.requestFullscreen();}catch{/* el bloqueo se conserva */}
+};
+$("leaveLive").onclick=()=>{if(live){$("unlock").returnValue="cancel";$("unlock").showModal();}};
+$("unlock").onclose=()=>{
+ if($("unlock").returnValue!=="confirm"||!live)return;
+ live=false;renderBoard();renderPool();notify("Edición desbloqueada.");$("goLive").focus();
+ if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+};
+$("helpButton").onclick=()=>{$("help").open=!$("help").open;if($("help").open)$("help").scrollIntoView({block:"nearest"});};
+$("simLost").onclick=()=>{if(incident("A · Se ha ocultado el LCD. B sigue independiente.")){fixtureStates.A="LOST";renderBoard();}};
+$("simStale").onclick=()=>{if(incident("A · Imagen caducada. No se conserva el último cuadro.")){fixtureStates.A="STALE";renderBoard();}};
+$("simAmbig").onclick=()=>{if(incident("A · Confirma la identidad; la posición no identifica al instrumento.")){fixtureStates.A="AMBIG";panels.filter(p=>p.kind==="A").forEach(p=>p.confirmed=null);renderBoard();}};
+$("simBlur").onclick=()=>{if(incident("B · Calidad baja; cuadro simulado vigente.")){fixtureStates.B="DEGRADED";renderBoard();}};
+$("simTimer").onclick=()=>{
+ if(!incident("A se ocultará en 5 s. Puedes entrar en LIVE para observar el aviso."))return;
+ const plannedSession=session;
+ setTimeout(()=>{if(connected&&session===plannedSession){fixtureStates.A="LOST";renderBoard();notify("A · LCD oculto. Los demás paneles no cambian.");}},5000);
+};
+$("simOff").onclick=()=>{
+ if(!incident("Fuente desconectada. Se ocultan las dos imágenes."))return;
+ connected=false;recovering=false;clearTimeout(recoveryTimer);scanToken++;scanState="idle";renderPool();renderBoard();
+};
+$("simRecover").onclick=()=>{
+ if(!incident("Recuperando fuente…"))return;
+ const reconnect=!connected;connected=true;recovering=true;clearTimeout(recoveryTimer);
+ if(reconnect)session++;
+ fixtureStates={};renderBoard();
+ recoveryTimer=setTimeout(()=>{recovering=false;renderBoard();notify(reconnect?"Sesión nueva. Confirma el encuadre de cada panel.":"Incidencia despejada. Un encuadre dudoso todavía exige confirmación.");},450);
+};
+refreshSaved();renderBoard();renderPool();
+</script>
+</body></html>
