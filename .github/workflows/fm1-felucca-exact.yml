@@ -3,6 +3,10 @@ on:
   pull_request:
     paths:
       - '.github/workflows/fm1-felucca-exact.yml'
+      - 'fm1-screen/tools/felucca-bridge*'
+      - 'fm1-screen/tools/fixtures/felucca-184.mjs'
+      - 'fm1-screen/tools/felucca-fl*.mjs'
+      - 'fm1-screen/tools/felucca-state*.mjs'
   workflow_dispatch:
 permissions:
   contents: read
@@ -63,3 +67,11 @@ jobs:
         with:
           name: felucca-exact-184-evidence
           path: evidence/
+
+      - name: Verify offline BRIDGE-01 against the independent browser build
+        env:
+          FELUCCA: upstream
+        run: |
+          sh fm1-screen/tools/felucca-bridge-build.sh "$FELUCCA"
+          cmp evidence/felucca.wasm "$FELUCCA/build/emu/felucca.wasm"
+          node --test --experimental-test-isolation=none --test-reporter=tap fm1-screen/tools/felucca-*.test.mjs
