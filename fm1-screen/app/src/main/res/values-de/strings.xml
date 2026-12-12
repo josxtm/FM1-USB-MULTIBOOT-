@@ -184,4 +184,20 @@
     <string name="perf_gaps">%1$s fehlende Blöcke laut Sequenz</string>
     <string name="perf_renew">Letzte Start- oder Erneuerungssendung · %1$s</string>
     <string name="perf_signal">Letztes Sitzungssignal · %1$s</string>
+    <string name="role_body">Gehäuse</string>
+    <string name="role_panel">Bedienfeld</string>
+    <string name="role_pad">Tasten</string>
+    <string name="role_button">Tastenknöpfe</string>
+    <string name="role_knob">Drehregler</string>
+    <string name="role_mark">Markierungen</string>
+    <string name="role_text">Text</string>
+    <string name="role_label">Beschriftungen</string>
+    <string name="role_accent">Akzent</string>
+    <string name="role_navigation">Navigation</string>
+    <string name="role_bezel">LCD-Rahmen</string>
+    <string name="role_active">Aktive Anzeige</string>
+    <string name="role_pad_active">Aktive Taste</string>
+    <string name="role_pad_text">Tastenbeschriftung</string>
+    <string name="role_button_active">Aktiver Knopf</string>
+    <string name="role_copy">Kopie</string>
 </resources>

@@ -184,4 +184,20 @@
     <string name="perf_gaps">%1$s missing blocks by sequence</string>
     <string name="perf_renew">Last start or renewal transmission · %1$s</string>
     <string name="perf_signal">Last session signal · %1$s</string>
+    <string name="role_body">Body</string>
+    <string name="role_panel">Panel</string>
+    <string name="role_pad">Keys</string>
+    <string name="role_button">Buttons</string>
+    <string name="role_knob">Knobs</string>
+    <string name="role_mark">Marks</string>
+    <string name="role_text">Text</string>
+    <string name="role_label">Labels</string>
+    <string name="role_accent">Accent</string>
+    <string name="role_navigation">Navigation</string>
+    <string name="role_bezel">LCD bezel</string>
+    <string name="role_active">Active indicator</string>
+    <string name="role_pad_active">Active key</string>
+    <string name="role_pad_text">Key text</string>
+    <string name="role_button_active">Active button</string>
+    <string name="role_copy">copy</string>
 </resources>

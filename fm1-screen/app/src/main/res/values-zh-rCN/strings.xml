@@ -184,4 +184,20 @@
     <string name="perf_gaps">按序列缺失 %1$s 块</string>
     <string name="perf_renew">最近启动或续期发送 · %1$s</string>
     <string name="perf_signal">最近会话信号 · %1$s</string>
+    <string name="role_body">外壳</string>
+    <string name="role_panel">面板</string>
+    <string name="role_pad">琴键</string>
+    <string name="role_button">按钮</string>
+    <string name="role_knob">旋钮</string>
+    <string name="role_mark">标记</string>
+    <string name="role_text">文字</string>
+    <string name="role_label">标签</string>
+    <string name="role_accent">强调色</string>
+    <string name="role_navigation">导航</string>
+    <string name="role_bezel">LCD 边框</string>
+    <string name="role_active">活动指示</string>
+    <string name="role_pad_active">活动琴键</string>
+    <string name="role_pad_text">琴键文字</string>
+    <string name="role_button_active">活动按钮</string>
+    <string name="role_copy">副本</string>
 </resources>

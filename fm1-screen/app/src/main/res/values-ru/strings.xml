@@ -184,4 +184,20 @@
     <string name="perf_gaps">Пропущено по последовательности %1$s блоков</string>
     <string name="perf_renew">Последняя отправка запуска или продления · %1$s</string>
     <string name="perf_signal">Последний сигнал сеанса · %1$s</string>
+    <string name="role_body">Корпус</string>
+    <string name="role_panel">Панель</string>
+    <string name="role_pad">Клавиши</string>
+    <string name="role_button">Кнопки</string>
+    <string name="role_knob">Регуляторы</string>
+    <string name="role_mark">Метки</string>
+    <string name="role_text">Текст</string>
+    <string name="role_label">Подписи</string>
+    <string name="role_accent">Акцент</string>
+    <string name="role_navigation">Навигация</string>
+    <string name="role_bezel">Рамка LCD</string>
+    <string name="role_active">Активный индикатор</string>
+    <string name="role_pad_active">Активная клавиша</string>
+    <string name="role_pad_text">Текст клавиш</string>
+    <string name="role_button_active">Активная кнопка</string>
+    <string name="role_copy">копия</string>
 </resources>

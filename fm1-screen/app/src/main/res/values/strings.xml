@@ -184,4 +184,20 @@
     <string name="perf_gaps">%1$s bloques ausentes según secuencia</string>
     <string name="perf_renew">Último envío de inicio o renovación · %1$s</string>
     <string name="perf_signal">Última señal de sesión · %1$s</string>
+    <string name="role_body">Carcasa</string>
+    <string name="role_panel">Panel</string>
+    <string name="role_pad">Teclas</string>
+    <string name="role_button">Botones</string>
+    <string name="role_knob">Mandos</string>
+    <string name="role_mark">Marcas</string>
+    <string name="role_text">Texto</string>
+    <string name="role_label">Etiquetas</string>
+    <string name="role_accent">Acento</string>
+    <string name="role_navigation">Navegación</string>
+    <string name="role_bezel">Marco LCD</string>
+    <string name="role_active">Indicador activo</string>
+    <string name="role_pad_active">Tecla activa</string>
+    <string name="role_pad_text">Texto de teclas</string>
+    <string name="role_button_active">Botón activo</string>
+    <string name="role_copy">copia</string>
 </resources>

@@ -95,6 +95,7 @@ internal fun AppearanceSettings(app: MainActivity) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(3.dp)) {
                 roles.forEach { option ->
                     val selected = original != null && role == option
+                    val optionLabel = option.localizedLabel()
                     Box(Modifier.weight(1f).height(48.dp).clip(RoundedCornerShape(8.dp))
                         .background(if (selected) colors.selection.color else colors.raised.color)
                         .selectable(selected, role = Role.Button) {
@@ -104,7 +105,7 @@ internal fun AppearanceSettings(app: MainActivity) {
                             original = current
                             hex = option.get(current).hex
                         }
-                        .semantics { contentDescription = option.label }, contentAlignment = Alignment.Center) {
+                        .semantics { contentDescription = optionLabel }, contentAlignment = Alignment.Center) {
                         Column(horizontalAlignment = Alignment.CenterHorizontally,
                             verticalArrangement = Arrangement.spacedBy(2.dp)) {
                             SettingsIcon(option.glyph(), if (selected) colors.onSelection.color else colors.text.color, 21.dp)
@@ -116,7 +117,7 @@ internal fun AppearanceSettings(app: MainActivity) {
         }
         val before = original
         if (before != null) {
-            Caption(role.label)
+            Caption(role.localizedLabel())
             // Keep samples reachable before the two-dimensional drag surface in a short drawer.
             Disclosure(screenString(R.string.appearance_samples)) {
                 val mint = app.originalTheme
@@ -181,8 +182,9 @@ internal fun AppearanceSettings(app: MainActivity) {
                 Action(screenString(R.string.appearance_rename), enabled = managingName.isNotBlank() && managingName != theme.name) {
                     app.saveTheme(theme.copy(name = managingName), theme.name)
                 }
+                val copyLabel = screenString(R.string.role_copy)
                 Action(screenString(R.string.appearance_duplicate)) {
-                    val stem = "${theme.name.take(28)} copia"
+                    val stem = "${theme.name.take(28)} $copyLabel"
                     val names = app.themes.map(Theme::name).toSet()
                     val copy = generateSequence(1) { it + 1 }.map { if (it == 1) stem else "$stem $it" }
                         .first { it !in names }
@@ -274,3 +276,22 @@ private fun ColorPicker(color: Rgb, onColor: (Rgb) -> Unit) {
         }, valueRange = 0f..359.9f, modifier = Modifier.semantics { contentDescription = hueLabel })
     }
 }
+
+@Composable
+private fun ColorRole.localizedLabel(): String = screenString(when (this) {
+    ColorRole.BODY -> R.string.role_body
+    ColorRole.PANEL -> R.string.role_panel
+    ColorRole.PAD -> R.string.role_pad
+    ColorRole.BUTTON -> R.string.role_button
+    ColorRole.KNOB -> R.string.role_knob
+    ColorRole.MARK -> R.string.role_mark
+    ColorRole.TEXT -> R.string.role_text
+    ColorRole.LABEL -> R.string.role_label
+    ColorRole.ACCENT -> R.string.role_accent
+    ColorRole.NAVIGATION -> R.string.role_navigation
+    ColorRole.BEZEL -> R.string.role_bezel
+    ColorRole.ACTIVE -> R.string.role_active
+    ColorRole.PAD_ACTIVE -> R.string.role_pad_active
+    ColorRole.PAD_TEXT -> R.string.role_pad_text
+    ColorRole.BUTTON_ACTIVE -> R.string.role_button_active
+})

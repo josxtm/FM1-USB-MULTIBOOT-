@@ -184,4 +184,20 @@
     <string name="perf_gaps">シーケンス上の欠落 %1$s ブロック</string>
     <string name="perf_renew">最終開始または更新送信 · %1$s</string>
     <string name="perf_signal">最終セッション信号 · %1$s</string>
+    <string name="role_body">筐体</string>
+    <string name="role_panel">パネル</string>
+    <string name="role_pad">キー</string>
+    <string name="role_button">ボタン</string>
+    <string name="role_knob">ノブ</string>
+    <string name="role_mark">目盛り</string>
+    <string name="role_text">文字</string>
+    <string name="role_label">ラベル</string>
+    <string name="role_accent">アクセント</string>
+    <string name="role_navigation">ナビゲーション</string>
+    <string name="role_bezel">LCD 枠</string>
+    <string name="role_active">アクティブ表示</string>
+    <string name="role_pad_active">アクティブキー</string>
+    <string name="role_pad_text">キー文字</string>
+    <string name="role_button_active">アクティブボタン</string>
+    <string name="role_copy">コピー</string>
 </resources>
