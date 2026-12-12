@@ -164,4 +164,12 @@
     <string name="batch_no_frame">Принятые FPS · нет метки исходного кадра</string>
     <string name="batch_no_latency">Внутренняя задержка: нет измерений MIDI или LCD</string>
     <string name="batch_no_loss">Потеря блоков · без последовательности не измеряется</string>
+    <string name="metric_rx">RX %1$s сообщений · %2$s B/s · %3$s Clock F8</string>
+    <string name="metric_tx">TX %1$s сообщений · %2$s B/s · %3$s запросов · %4$s ответов</string>
+    <string name="metric_frames">Принято %1$s блоков/с · опубликовано %2$s/с · отрисовано %3$s/с</string>
+    <string name="metric_sync">Принято SYNC · %1$s кадров/с</string>
+    <string name="metric_coverage">%1$s блоков · %2$s полных покрытий · %3$s %% LCD</string>
+    <string name="metric_discard">Пропущено %1$s отображений · передано по областям %2$s B</string>
+    <string name="metric_reconnect">%1$s переподключений · %2$s ручных ресинхронизаций · %3$s повторов</string>
+    <string name="metric_bad">%1$s неверных графических кадров SysEx</string>
 </resources>

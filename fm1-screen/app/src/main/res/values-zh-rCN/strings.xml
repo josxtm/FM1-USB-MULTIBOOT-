@@ -164,4 +164,12 @@
     <string name="batch_no_frame">接收 FPS · 无源帧标记</string>
     <string name="batch_no_latency">内部延迟：无 MIDI 或 LCD 样本</string>
     <string name="batch_no_loss">块丢失 · 无序列无法测量</string>
+    <string name="metric_rx">RX %1$s 条消息 · %2$s B/s · %3$s Clock F8</string>
+    <string name="metric_tx">TX %1$s 条消息 · %2$s B/s · %3$s 请求 · %4$s 响应</string>
+    <string name="metric_frames">接收 %1$s 块/s · 发布 %2$s/s · 绘制 %3$s/s</string>
+    <string name="metric_sync">接收 SYNC · %1$s 帧/s</string>
+    <string name="metric_coverage">%1$s 块 · %2$s 次完整覆盖 · LCD 的 %3$s %%</string>
+    <string name="metric_discard">跳过 %1$s 次呈现 · 分区传输 %2$s B</string>
+    <string name="metric_reconnect">%1$s 次重连 · %2$s 次手动重同步 · %3$s 次重试</string>
+    <string name="metric_bad">%1$s 个无效图形 SysEx 帧</string>
 </resources>

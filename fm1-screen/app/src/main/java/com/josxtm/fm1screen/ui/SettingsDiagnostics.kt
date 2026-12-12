@@ -66,19 +66,19 @@ internal fun DiagnosticsSettings(app: MainActivity) {
         Note("${screenString(R.string.batch_ident)} · ${firmware?.trim() ?: screenString(R.string.batch_unknown)} · ${identity.packageId ?: screenString(R.string.batch_no_package)}")
         app.profile?.let { Note("${screenString(R.string.batch_profile)} · ${it.name} · ${it.version}") }
         app.deviceList.forEach { Note(listOf(it.name, it.details).filter(String::isNotBlank).joinToString(" · ")) }
-        Note("RX ${stats.midiMessages} mensajes · ${stats.bytesPerSecond} B/s · ${stats.clockMessages} Clock F8")
-        Note("TX ${stats.txMessages} mensajes · ${stats.txBytesPerSecond} B/s · ${stats.requests} solicitudes · ${stats.replies} respuestas")
+        Note(screenString(R.string.metric_rx, stats.midiMessages, stats.bytesPerSecond, stats.clockMessages))
+        Note(screenString(R.string.metric_tx, stats.txMessages, stats.txBytesPerSecond, stats.requests, stats.replies))
         stats.lastSysExTx?.let { Note("${screenString(R.string.batch_last_tx)} · " + it.take(160)) }
         stats.lastSysExRx?.let { Note("${screenString(R.string.batch_last_rx)} · " + it.take(160)) }
         app.controlBlocked?.let { Note("${screenString(R.string.batch_blocked)} · $it") }
     }
     Disclosure(screenString(R.string.diag_graphics)) {
         Note("${screenString(R.string.batch_mode)} · ${app.presentation.title}")
-        Note("Recibidos ${stats.patchesPerSecond} bloques/s · publicados ${stats.displaysPerSecond}/s · dibujados ${app.rendersPerSecond}/s")
-        if (stats.wire == Wire.BIG2) Note("SYNC recibidos · ${stats.syncsPerSecond} fotogramas/s")
+        Note(screenString(R.string.metric_frames, stats.patchesPerSecond, stats.displaysPerSecond, app.rendersPerSecond))
+        if (stats.wire == Wire.BIG2) Note(screenString(R.string.metric_sync, stats.syncsPerSecond))
         else Note(screenString(R.string.batch_no_frame))
-        Note("${stats.blocks} bloques · ${stats.fullFrames} coberturas completas · ${stats.coverage * 100 / (SIDE * SIDE)} % del LCD")
-        Note("${app.uiDiscardedFrames} presentaciones omitidas · ${app.transferBytes} B transferidos por regiones")
+        Note(screenString(R.string.metric_coverage, stats.blocks, stats.fullFrames, stats.coverage * 100 / (SIDE * SIDE)))
+        Note(screenString(R.string.metric_discard, app.uiDiscardedFrames, app.transferBytes))
         Note(stats.sinceGraphicsMs?.let { "Último bloque hace ${it / 1000.0} s" } ?: screenString(R.string.diag_no_graphics))
     }
     Disclosure(screenString(R.string.diag_latency)) {
@@ -119,8 +119,8 @@ internal fun DiagnosticsSettings(app: MainActivity) {
         Note("${screenString(R.string.batch_duration)} · ${stats.sessionMillis?.let { "${it / 1_000} s" } ?: screenString(R.string.diag_no_session)}")
         Note("Último envío de inicio o renovación · ${stats.sinceRenewalMs?.let { "$it ms" } ?: screenString(R.string.diag_unknown)}")
         Note("Última señal de sesión · ${stats.sinceSessionMs?.let { "$it ms" } ?: screenString(R.string.diag_unknown)}")
-        Note("${ports.reconnections} reconexiones · ${stats.manualResync} resincronizaciones manuales · ${stats.retries} reintentos")
-        Note("${stats.bad} tramas gráficas SysEx inválidas")
+        Note(screenString(R.string.metric_reconnect, ports.reconnections, stats.manualResync, stats.retries))
+        Note(screenString(R.string.metric_bad, stats.bad))
     }
     Disclosure(screenString(R.string.diag_console)) { MidiConsole(app) }
     Disclosure(screenString(R.string.diag_report)) {

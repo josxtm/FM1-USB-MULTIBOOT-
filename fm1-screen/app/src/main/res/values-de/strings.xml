@@ -164,4 +164,12 @@
     <string name="batch_no_frame">Empfangene FPS · keine Quellbildmarkierung</string>
     <string name="batch_no_latency">Interne Latenz: keine MIDI- oder LCD-Messwerte</string>
     <string name="batch_no_loss">Blockverlust · ohne Sequenz nicht messbar</string>
+    <string name="metric_rx">RX %1$s Nachrichten · %2$s B/s · %3$s Clock F8</string>
+    <string name="metric_tx">TX %1$s Nachrichten · %2$s B/s · %3$s Anfragen · %4$s Antworten</string>
+    <string name="metric_frames">Empfangen %1$s Blöcke/s · veröffentlicht %2$s/s · gezeichnet %3$s/s</string>
+    <string name="metric_sync">SYNC empfangen · %1$s Bilder/s</string>
+    <string name="metric_coverage">%1$s Blöcke · %2$s vollständige Abdeckungen · %3$s %% des LCD</string>
+    <string name="metric_discard">%1$s Darstellungen übersprungen · %2$s B regional übertragen</string>
+    <string name="metric_reconnect">%1$s Neuverbindungen · %2$s manuelle Resynchronisierungen · %3$s Wiederholungen</string>
+    <string name="metric_bad">%1$s ungültige Grafik-SysEx-Frames</string>
 </resources>
