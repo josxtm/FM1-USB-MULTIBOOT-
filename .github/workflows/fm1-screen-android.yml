@@ -252,6 +252,7 @@ jobs:
             fm1-screen/distribution/screenshots/*.png
             fm1-screen/distribution/screenshots/*.mp4
             fm1-screen/distribution/screenshots/validation.json
+            fm1-screen/distribution/screenshots/languages.json
             fm1-screen/distribution/screenshots/compatibility-instrumentation.txt
           if-no-files-found: warn
           retention-days: 30

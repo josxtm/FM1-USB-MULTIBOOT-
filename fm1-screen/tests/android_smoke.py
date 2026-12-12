@@ -443,6 +443,80 @@ def baseline(apk, out, device):
     return info, result
 
 
+# Fixed UI expectations for the seven approved locales. Hardware legends are unchanged.
+LANGUAGES = (
+    ("es", "Abrir configuración", "Cerrar configuración", "Conexión"),
+    ("en", "Open settings", "Close settings", "Connection"),
+    ("de", "Einstellungen öffnen", "Einstellungen schließen", "Verbindung"),
+    ("fr", "Ouvrir les paramètres", "Fermer les paramètres", "Connexion"),
+    ("zh-CN", "打开设置", "关闭设置", "连接"),
+    ("ja", "設定を開く", "設定を閉じる", "接続"),
+    ("ru", "Открыть настройки", "Закрыть настройки", "Подключение"),
+)
+
+
+def select_language(tag):
+    target = "language-" + tag
+    for direction in (1, -1):
+        for _ in range(8):
+            tree = hierarchy()
+            strip = find(tree, "language-selector")
+            assert strip is not None, "Language selector missing in FULL CONTROL"
+            x1, y1, x2, y2 = bounds(strip)
+            assert x2 > x1 and y2 > y1, "Language selector has empty bounds"
+            item = find(tree, target)
+            if item is not None:
+                a, b, c, d = bounds(item)
+                left, right = max(a, x1), min(c, x2)
+                top, bottom = max(b, y1), min(d, y2)
+                if right - left >= 8 and bottom > top:
+                    press(((left + right) // 2, (top + bottom) // 2))
+                    time.sleep(.4)
+                    return
+            inset = max(1, (x2-x1)//8)
+            start, end = x1 + inset, x2 - inset
+            assert end > start, "Language selector is too narrow to scroll"
+            if direction == 1:
+                start, end = end, start
+            y = (y1+y2)//2
+            adb("shell", "input", "swipe", str(start), str(y), str(end), str(y), "280")
+            time.sleep(.25)
+    raise AssertionError(f"Language unavailable: {tag}")
+
+
+def verify_languages(out, portrait, landscape):
+    tap(PAGES[0])
+    report = []
+    for orientation, rotation, size in (("landscape", 1, landscape), ("portrait", 0, portrait)):
+        rotate(rotation, size)
+        expect_page(0)
+        lcd = bounds(node("FM-1 display"))
+        for tag, open_label, close_label, connection in LANGUAGES:
+            select_language(tag)
+            assert bounds(node("FM-1 display")) == lcd, f"LCD geometry changed: {tag}"
+            tap(open_label)
+            node(close_label)
+            node(connection)
+            shot(out, f"language-{orientation}-{tag}", size)
+            tap(close_label)
+            report.append({"orientation": orientation, "language": tag,
+                           "lcd_bounds": lcd, "settings_visible": True})
+        # Test that the selected locale survives a genuine process restart.
+        if orientation == "portrait":
+            adb("shell", "am", "force-stop", PACKAGE)
+            adb("shell", "am", "start", "-W", "-n", ACTIVITY, "--ez", "fm1.demo", "true")
+            node(LANGUAGES[-1][1])
+            expect_page(0)
+        select_language("es")
+        node(GEAR)
+    rotate(1, landscape)
+    (out / "languages.json").write_text(json.dumps({
+        "cases": report, "persisted_locale": "ru", "restored_locale": "es",
+        "scope": "DEMO, full control, settings accessibility and LCD geometry"
+    }, indent=2) + "\n")
+    print("Seven languages x two orientations; locale persistence PASS", flush=True)
+
+
 def verify(apk, out, device, build, original=None):
     out.mkdir(parents=True, exist_ok=True)
     before, pre_stats = baseline(original, out, device) if original else ({}, None)
@@ -459,6 +533,7 @@ def verify(apk, out, device, build, original=None):
     gear = node(GEAR)
     assert gear.get("content-desc") == GEAR, "Settings gear accessibility label is not Spanish"
     assert find(hierarchy(), "Open settings") is None, "Unexpected English settings label"
+    verify_languages(out, portrait, landscape)
     if device == "tablet":
         test_media(out)
     tap(GEAR)
