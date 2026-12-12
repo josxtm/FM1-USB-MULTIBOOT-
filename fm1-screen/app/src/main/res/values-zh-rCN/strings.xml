@@ -69,4 +69,18 @@
     <string name="appearance_delete">删除</string>
     <string name="appearance_delete_theme">删除主题</string>
     <string name="appearance_hue">色相</string>
+    <string name="diag_analyze">分析 30 秒</string>
+    <string name="diag_cancel">取消分析</string>
+    <string name="diag_communications">通信</string>
+    <string name="diag_graphics">图形引擎</string>
+    <string name="diag_latency">延迟</string>
+    <string name="diag_stability">稳定性</string>
+    <string name="diag_console">技术控制台</string>
+    <string name="diag_report">导出报告</string>
+    <string name="diag_export">导出日志</string>
+    <string name="diag_share">分享诊断</string>
+    <string name="diag_filter">MIDI 筛选</string>
+    <string name="diag_all">全部</string>
+    <string name="diag_more">显示更多</string>
+    <string name="diag_buffers">缓冲区</string>
 </resources>

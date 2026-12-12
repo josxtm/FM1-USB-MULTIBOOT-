@@ -69,4 +69,18 @@
     <string name="appearance_delete">削除</string>
     <string name="appearance_delete_theme">テーマを削除</string>
     <string name="appearance_hue">色相</string>
+    <string name="diag_analyze">30秒間分析</string>
+    <string name="diag_cancel">分析を中止</string>
+    <string name="diag_communications">通信</string>
+    <string name="diag_graphics">描画エンジン</string>
+    <string name="diag_latency">遅延</string>
+    <string name="diag_stability">安定性</string>
+    <string name="diag_console">技術コンソール</string>
+    <string name="diag_report">レポート出力</string>
+    <string name="diag_export">ログを出力</string>
+    <string name="diag_share">診断を共有</string>
+    <string name="diag_filter">MIDIフィルター</string>
+    <string name="diag_all">すべて</string>
+    <string name="diag_more">さらに表示</string>
+    <string name="diag_buffers">バッファー</string>
 </resources>

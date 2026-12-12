@@ -69,4 +69,18 @@
     <string name="appearance_delete">Удалить</string>
     <string name="appearance_delete_theme">Удалить тему</string>
     <string name="appearance_hue">Оттенок</string>
+    <string name="diag_analyze">Анализ 30 секунд</string>
+    <string name="diag_cancel">Отменить анализ</string>
+    <string name="diag_communications">Связь</string>
+    <string name="diag_graphics">Графический движок</string>
+    <string name="diag_latency">Задержка</string>
+    <string name="diag_stability">Стабильность</string>
+    <string name="diag_console">Техническая консоль</string>
+    <string name="diag_report">Экспорт отчёта</string>
+    <string name="diag_export">Экспорт журналов</string>
+    <string name="diag_share">Поделиться диагностикой</string>
+    <string name="diag_filter">Фильтр MIDI</string>
+    <string name="diag_all">Все</string>
+    <string name="diag_more">Показать ещё</string>
+    <string name="diag_buffers">Буферы</string>
 </resources>

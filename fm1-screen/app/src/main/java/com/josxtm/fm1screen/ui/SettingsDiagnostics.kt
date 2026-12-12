@@ -13,6 +13,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.sp
+import com.josxtm.fm1screen.R
 import com.josxtm.fm1screen.MainActivity
 import com.josxtm.fm1screen.performance.HealthLevel
 import com.josxtm.fm1screen.performance.Stage
@@ -48,17 +49,17 @@ internal fun DiagnosticsSettings(app: MainActivity) {
     Status(healthLevel(queue, 25.0, 75.0), "Ocupación RX · ${percent(queue)}")
 
     val remaining = app.analysisRemaining
-    if (remaining == null) Action("Analizar 30 segundos", Glyph.ACTIVITY, enabled = app.canAnalyze, click = app::startAnalysis)
+    if (remaining == null) Action(screenString(R.string.diag_analyze), Glyph.ACTIVITY, enabled = app.canAnalyze, click = app::startAnalysis)
     else {
         Note("Observación en curso · $remaining s")
-        Action("Cancelar análisis", Glyph.CLOSE, click = app::cancelAnalysis)
+        Action(screenString(R.string.diag_cancel), Glyph.CLOSE, click = app::cancelAnalysis)
     }
     app.analysisFinding?.let {
         Caption(it.action)
         Note(it.reason)
     }
 
-    Disclosure("Comunicaciones") {
+    Disclosure(screenString(R.string.diag_communications)) {
         val identity = stats.identity
         val firmware = if (identity.atlatl) "SKIFF Atlatl ${identity.version.orEmpty()}" else identity.reportedName
         Note("${app.link.title} · ${stats.wire?.title ?: "Protocolo sin confirmar"}")
@@ -71,7 +72,7 @@ internal fun DiagnosticsSettings(app: MainActivity) {
         stats.lastSysExRx?.let { Note("Último SysEx RX · " + it.take(160)) }
         app.controlBlocked?.let { Note("Control bloqueado · $it") }
     }
-    Disclosure("Motor gráfico") {
+    Disclosure(screenString(R.string.diag_graphics)) {
         Note("Modo · ${app.presentation.title}")
         Note("Recibidos ${stats.patchesPerSecond} bloques/s · publicados ${stats.displaysPerSecond}/s · dibujados ${app.rendersPerSecond}/s")
         if (stats.wire == Wire.BIG2) Note("SYNC recibidos · ${stats.syncsPerSecond} fotogramas/s")
@@ -80,7 +81,7 @@ internal fun DiagnosticsSettings(app: MainActivity) {
         Note("${app.uiDiscardedFrames} presentaciones omitidas · ${app.transferBytes} B transferidos por regiones")
         Note(stats.sinceGraphicsMs?.let { "Último bloque hace ${it / 1000.0} s" } ?: "Sin bloques gráficos")
     }
-    Disclosure("Latencia") {
+    Disclosure(screenString(R.string.diag_latency)) {
         Note("Tiempos internos · del callback MIDI al registro de dibujo Android")
         if (app.performanceStages.isEmpty()) Note("Latencia interna sin muestras de MIDI o LCD")
         app.performanceStages.forEach { (stage, sample) ->
@@ -107,25 +108,25 @@ internal fun DiagnosticsSettings(app: MainActivity) {
         }
         Status(level, "Estado térmico · $thermalLabel")
     }
-    Disclosure("Buffers") {
+    Disclosure(screenString(R.string.diag_buffers)) {
         val depth = app.rxDepth
         Note("RX ${depth.chunks} fragmentos / ${depth.bytes} B · pico ${depth.peakChunks} / ${depth.peakBytes} B")
         Note("${stats.lostBytes} B descartados en la cola · ${stats.discardedPackets} mensajes descartados")
         if (stats.wire == Wire.BASE) Note("${stats.gaps} bloques ausentes según secuencia")
         else Note("Pérdida de bloques · no medible sin secuencia")
     }
-    Disclosure("Estabilidad") {
+    Disclosure(screenString(R.string.diag_stability)) {
         Note("Duración · ${stats.sessionMillis?.let { "${it / 1_000} s" } ?: "sin sesión"}")
         Note("Último envío de inicio o renovación · ${stats.sinceRenewalMs?.let { "$it ms" } ?: "sin dato"}")
         Note("Última señal de sesión · ${stats.sinceSessionMs?.let { "$it ms" } ?: "sin dato"}")
         Note("${ports.reconnections} reconexiones · ${stats.manualResync} resincronizaciones manuales · ${stats.retries} reintentos")
         Note("${stats.bad} tramas gráficas SysEx inválidas")
     }
-    Disclosure("Consola técnica") { MidiConsole(app) }
-    Disclosure("Exportación de informe") {
+    Disclosure(screenString(R.string.diag_console)) { MidiConsole(app) }
+    Disclosure(screenString(R.string.diag_report)) {
         Row(Modifier.fillMaxWidth()) {
-            Action("Exportar registros", Glyph.EXPORT, Modifier.weight(1f), click = app::exportLogs)
-            Action("Compartir diagnóstico", Glyph.LINK, Modifier.weight(1f), click = app::shareLogs)
+            Action(screenString(R.string.diag_export), Glyph.EXPORT, Modifier.weight(1f), click = app::exportLogs)
+            Action(screenString(R.string.diag_share), Glyph.LINK, Modifier.weight(1f), click = app::shareLogs)
         }
     }
 }
@@ -137,11 +138,12 @@ private fun decimal(value: Double) = String.format(Locale.ROOT, "%.2f", value)
 private fun MidiConsole(app: MainActivity) {
     var filter by rememberSaveable { mutableStateOf<MidiCategory?>(null) }
     var limit by rememberSaveable { mutableStateOf(30) }
-    ChoiceMenu("Filtro MIDI", filter?.title ?: "Todo", listOf<MidiCategory?>(null) + MidiCategory.entries,
-        { it?.title ?: "Todo" }) { filter = it; limit = 30 }
+    val allLabel = screenString(R.string.diag_all)
+    ChoiceMenu(screenString(R.string.diag_filter), filter?.title ?: allLabel, listOf<MidiCategory?>(null) + MidiCategory.entries,
+        { it?.title ?: allLabel }) { filter = it; limit = 30 }
     val entries = app.logs.asReversed().filter { filter == null || it.category == filter }
     entries.take(limit).forEach {
         Text(it.line, color = DrawerColors.current.secondary.color, fontFamily = RfmFonts.mono, fontSize = 10.sp)
     }
-    if (entries.size > limit) Action("Mostrar más") { limit += 30 }
+    if (entries.size > limit) Action(screenString(R.string.diag_more)) { limit += 30 }
 }

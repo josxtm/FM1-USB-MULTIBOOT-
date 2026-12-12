@@ -69,4 +69,18 @@
     <string name="appearance_delete">Delete</string>
     <string name="appearance_delete_theme">Delete theme</string>
     <string name="appearance_hue">Hue</string>
+    <string name="diag_analyze">Analyze for 30 seconds</string>
+    <string name="diag_cancel">Cancel analysis</string>
+    <string name="diag_communications">Communications</string>
+    <string name="diag_graphics">Graphics engine</string>
+    <string name="diag_latency">Latency</string>
+    <string name="diag_stability">Stability</string>
+    <string name="diag_console">Technical console</string>
+    <string name="diag_report">Report export</string>
+    <string name="diag_export">Export logs</string>
+    <string name="diag_share">Share diagnostics</string>
+    <string name="diag_filter">MIDI filter</string>
+    <string name="diag_all">All</string>
+    <string name="diag_more">Show more</string>
+    <string name="diag_buffers">Buffers</string>
 </resources>
