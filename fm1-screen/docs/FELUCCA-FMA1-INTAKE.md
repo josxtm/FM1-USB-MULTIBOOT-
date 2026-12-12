@@ -16,3 +16,9 @@ python -m unittest discover -s fm1-screen/tools -p test_verify_fma1_archive.py -
 ```
 
 Replace TRUSTED_ZIP_SHA256 with a separately verified digest; if unavailable, omit that option and externalDigestMatched remains false. An internal manifest is integrity evidence, not authentication. Keep the report and raw data private. Local Python tests: 7/7 PASS with synthetic archives (valid, digest mismatch, missing/duplicate/altered manifest, unsafe/duplicate entry names, reduced/invalid raw, corrupt CRC, size limit). No real ANALIZER archive, Android integration or physical instrument was tested by this gate. No TX, no renderer, no live synchronization, no new permissions. No dependency on additional modules. Existing 032 remains frozen.
+
+## Unified offline intake and CI
+
+Preferred host entry point: `python3 fm1-screen/tools/inspect_fma1_archive.py /private/session.zip --expected-sha256 TRUSTED_ZIP_SHA256`. Optional external digest as above. The verified raw journal passes directly via stdin to the existing Node inspector; no intermediate raw file is needed. A digest or source-format mismatch, invalid journal, timeout or unexpected decoder authority rejects the entire result. The JSON report is sensitive session evidence; keep it private. Do not pipe into a renderer or a live transport.
+
+Six additional synthetic integration tests exercise fragmented FL, GAP and observed TX, rejection before decoding, structurally invalid journals, CLI failure without partial output and decoder digest mismatch. Dedicated read-only CI `.github/workflows/fm1-fma1-offline.yml` runs both Python test suites and existing FL/FMA1 Node regressions. Results pending remote execution; no physical capture or Android production integration implied. SCREEN 032 remains unchanged.
