@@ -79,22 +79,22 @@ internal fun DiagnosticsSettings(app: MainActivity) {
         else Note(screenString(R.string.batch_no_frame))
         Note(screenString(R.string.metric_coverage, stats.blocks, stats.fullFrames, stats.coverage * 100 / (SIDE * SIDE)))
         Note(screenString(R.string.metric_discard, app.uiDiscardedFrames, app.transferBytes))
-        Note(stats.sinceGraphicsMs?.let { "Último bloque hace ${it / 1000.0} s" } ?: screenString(R.string.diag_no_graphics))
+        Note(stats.sinceGraphicsMs?.let { screenString(R.string.perf_last_block, it / 1000.0) } ?: screenString(R.string.diag_no_graphics))
     }
     Disclosure(screenString(R.string.diag_latency)) {
-        Note("Tiempos internos · del callback MIDI al registro de dibujo Android")
+        Note(screenString(R.string.perf_internal))
         if (app.performanceStages.isEmpty()) Note(screenString(R.string.batch_no_latency))
         app.performanceStages.forEach { (stage, sample) ->
             Note("${stage.title} · P50 ${decimal(sample.p50Ms)} · P95 ${decimal(sample.p95Ms)} · P99 ${decimal(sample.p99Ms)} ms · n=${sample.count}")
         }
-        stats.decodingMs?.let { Note("Última decodificación · ${decimal(it)} ms") }
-        stats.processingMs?.let { Note("Recepción al framebuffer · ${decimal(it)} ms") }
+        stats.decodingMs?.let { Note(screenString(R.string.perf_decode, decimal(it))) }
+        stats.processingMs?.let { Note(screenString(R.string.perf_buffer, decimal(it))) }
     }
     Disclosure("Android") {
         val load = app.androidLoad
-        Note("CPU por núcleo · ${percent(load.cpuPercent)} · normalizada · ${percent(load.normalizedCpuPercent)}")
-        Note("Heap JVM ${load.javaHeapBytes / 1024} KiB · nativo ${load.nativeHeapBytes / 1024} KiB")
-        Note("Asignación ${load.allocatedBytesPerSecond?.let { "${it / 1024} KiB/s" } ?: "—"} · GC ${load.gcCount ?: "—"} ciclos / ${load.gcMillis ?: "—"} ms")
+        Note(screenString(R.string.perf_cpu, percent(load.cpuPercent), percent(load.normalizedCpuPercent)))
+        Note(screenString(R.string.perf_heap, load.javaHeapBytes / 1024, load.nativeHeapBytes / 1024))
+        Note(screenString(R.string.perf_alloc, load.allocatedBytesPerSecond?.let { "${it / 1024} KiB/s" } ?: "—", load.gcCount ?: "—", load.gcMillis ?: "—"))
         val thermal = app.thermalStatus
         val level = when {
             thermal == null -> HealthLevel.UNKNOWN
@@ -110,15 +110,15 @@ internal fun DiagnosticsSettings(app: MainActivity) {
     }
     Disclosure(screenString(R.string.diag_buffers)) {
         val depth = app.rxDepth
-        Note("RX ${depth.chunks} fragmentos / ${depth.bytes} B · pico ${depth.peakChunks} / ${depth.peakBytes} B")
-        Note("${stats.lostBytes} B descartados en la cola · ${stats.discardedPackets} mensajes descartados")
-        if (stats.wire == Wire.BASE) Note("${stats.gaps} bloques ausentes según secuencia")
+        Note(screenString(R.string.perf_depth, depth.chunks, depth.bytes, depth.peakChunks, depth.peakBytes))
+        Note(screenString(R.string.perf_lost, stats.lostBytes, stats.discardedPackets))
+        if (stats.wire == Wire.BASE) Note(screenString(R.string.perf_gaps, stats.gaps))
         else Note(screenString(R.string.batch_no_loss))
     }
     Disclosure(screenString(R.string.diag_stability)) {
         Note("${screenString(R.string.batch_duration)} · ${stats.sessionMillis?.let { "${it / 1_000} s" } ?: screenString(R.string.diag_no_session)}")
-        Note("Último envío de inicio o renovación · ${stats.sinceRenewalMs?.let { "$it ms" } ?: screenString(R.string.diag_unknown)}")
-        Note("Última señal de sesión · ${stats.sinceSessionMs?.let { "$it ms" } ?: screenString(R.string.diag_unknown)}")
+        Note(screenString(R.string.perf_renew, stats.sinceRenewalMs?.let { "$it ms" } ?: screenString(R.string.diag_unknown)))
+        Note(screenString(R.string.perf_signal, stats.sinceSessionMs?.let { "$it ms" } ?: screenString(R.string.diag_unknown)))
         Note(screenString(R.string.metric_reconnect, ports.reconnections, stats.manualResync, stats.retries))
         Note(screenString(R.string.metric_bad, stats.bad))
     }

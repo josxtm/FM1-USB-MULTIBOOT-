@@ -172,4 +172,16 @@
     <string name="metric_discard">表示スキップ %1$s 回 · 領域転送 %2$s B</string>
     <string name="metric_reconnect">再接続 %1$s 回 · 手動再同期 %2$s 回 · 再試行 %3$s 回</string>
     <string name="metric_bad">無効なグラフィック SysEx フレーム %1$s 件</string>
+    <string name="perf_last_block">最終ブロック %1$s 秒前</string>
+    <string name="perf_internal">内部時間 · MIDI コールバックから Android 描画記録まで</string>
+    <string name="perf_decode">最終デコード · %1$s ms</string>
+    <string name="perf_buffer">受信からフレームバッファまで · %1$s ms</string>
+    <string name="perf_cpu">コア別 CPU · %1$s · 正規化 · %2$s</string>
+    <string name="perf_heap">JVM ヒープ %1$s KiB · ネイティブ %2$s KiB</string>
+    <string name="perf_alloc">割り当て %1$s · GC %2$s 回 / %3$s ms</string>
+    <string name="perf_depth">RX %1$s チャンク / %2$s B · ピーク %3$s / %4$s B</string>
+    <string name="perf_lost">キュー破棄 %1$s B · メッセージ破棄 %2$s 件</string>
+    <string name="perf_gaps">シーケンス上の欠落 %1$s ブロック</string>
+    <string name="perf_renew">最終開始または更新送信 · %1$s</string>
+    <string name="perf_signal">最終セッション信号 · %1$s</string>
 </resources>

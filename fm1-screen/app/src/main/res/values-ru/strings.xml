@@ -172,4 +172,16 @@
     <string name="metric_discard">Пропущено %1$s отображений · передано по областям %2$s B</string>
     <string name="metric_reconnect">%1$s переподключений · %2$s ручных ресинхронизаций · %3$s повторов</string>
     <string name="metric_bad">%1$s неверных графических кадров SysEx</string>
+    <string name="perf_last_block">Последний блок %1$s с назад</string>
+    <string name="perf_internal">Внутреннее время · от callback MIDI до регистрации отрисовки Android</string>
+    <string name="perf_decode">Последнее декодирование · %1$s мс</string>
+    <string name="perf_buffer">От приёма до кадрового буфера · %1$s мс</string>
+    <string name="perf_cpu">CPU на ядро · %1$s · нормализовано · %2$s</string>
+    <string name="perf_heap">Куча JVM %1$s КиБ · нативная %2$s КиБ</string>
+    <string name="perf_alloc">Выделение %1$s · GC %2$s циклов / %3$s мс</string>
+    <string name="perf_depth">RX %1$s фрагментов / %2$s Б · пик %3$s / %4$s Б</string>
+    <string name="perf_lost">Отброшено в очереди %1$s Б · сообщений %2$s</string>
+    <string name="perf_gaps">Пропущено по последовательности %1$s блоков</string>
+    <string name="perf_renew">Последняя отправка запуска или продления · %1$s</string>
+    <string name="perf_signal">Последний сигнал сеанса · %1$s</string>
 </resources>

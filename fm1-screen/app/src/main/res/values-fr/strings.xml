@@ -172,4 +172,16 @@
     <string name="metric_discard">%1$s présentations ignorées · %2$s B transférés par région</string>
     <string name="metric_reconnect">%1$s reconnexions · %2$s resynchronisations manuelles · %3$s tentatives</string>
     <string name="metric_bad">%1$s trames graphiques SysEx invalides</string>
+    <string name="perf_last_block">Dernier bloc il y a %1$s s</string>
+    <string name="perf_internal">Temps internes · du callback MIDI à la trace de dessin Android</string>
+    <string name="perf_decode">Dernier décodage · %1$s ms</string>
+    <string name="perf_buffer">Réception vers framebuffer · %1$s ms</string>
+    <string name="perf_cpu">CPU par cœur · %1$s · normalisée · %2$s</string>
+    <string name="perf_heap">Tas JVM %1$s KiB · natif %2$s KiB</string>
+    <string name="perf_alloc">Allocation %1$s · GC %2$s cycles / %3$s ms</string>
+    <string name="perf_depth">RX %1$s fragments / %2$s B · pic %3$s / %4$s B</string>
+    <string name="perf_lost">%1$s B rejetés en file · %2$s messages rejetés</string>
+    <string name="perf_gaps">%1$s blocs manquants selon la séquence</string>
+    <string name="perf_renew">Dernier envoi de démarrage ou renouvellement · %1$s</string>
+    <string name="perf_signal">Dernier signal de session · %1$s</string>
 </resources>

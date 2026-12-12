@@ -172,4 +172,16 @@
     <string name="metric_discard">跳过 %1$s 次呈现 · 分区传输 %2$s B</string>
     <string name="metric_reconnect">%1$s 次重连 · %2$s 次手动重同步 · %3$s 次重试</string>
     <string name="metric_bad">%1$s 个无效图形 SysEx 帧</string>
+    <string name="perf_last_block">上一块距今 %1$s s</string>
+    <string name="perf_internal">内部耗时 · MIDI 回调至 Android 绘制记录</string>
+    <string name="perf_decode">最近解码 · %1$s ms</string>
+    <string name="perf_buffer">接收到帧缓冲 · %1$s ms</string>
+    <string name="perf_cpu">每核 CPU · %1$s · 归一化 · %2$s</string>
+    <string name="perf_heap">JVM 堆 %1$s KiB · 原生 %2$s KiB</string>
+    <string name="perf_alloc">分配 %1$s · GC %2$s 次 / %3$s ms</string>
+    <string name="perf_depth">RX %1$s 片段 / %2$s B · 峰值 %3$s / %4$s B</string>
+    <string name="perf_lost">队列丢弃 %1$s B · 丢弃 %2$s 条消息</string>
+    <string name="perf_gaps">按序列缺失 %1$s 块</string>
+    <string name="perf_renew">最近启动或续期发送 · %1$s</string>
+    <string name="perf_signal">最近会话信号 · %1$s</string>
 </resources>
