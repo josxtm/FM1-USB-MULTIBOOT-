@@ -133,4 +133,15 @@
     <string name="compat_no_screen">此固件无 SCREEN 测试</string>
     <string name="compat_knobs">旋钮</string>
     <string name="compat_last_test">最近测试 · %1$s · %2$s</string>
+    <string name="batch_ident">识别</string>
+    <string name="batch_received">接收协议</string>
+    <string name="batch_mirror">镜像</string>
+    <string name="batch_profile">已应用配置</string>
+    <string name="batch_save_capture">保存 %1$s</string>
+    <string name="batch_version">版本</string>
+    <string name="batch_no_version">目录无版本</string>
+    <string name="batch_family">系列</string>
+    <string name="batch_parent">上游固件</string>
+    <string name="batch_unclassified">未分类</string>
+    <string name="batch_no_data">无数据</string>
 </resources>

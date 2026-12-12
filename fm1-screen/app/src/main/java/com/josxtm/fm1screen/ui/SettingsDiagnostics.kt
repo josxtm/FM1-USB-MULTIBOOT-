@@ -63,8 +63,8 @@ internal fun DiagnosticsSettings(app: MainActivity) {
         val identity = stats.identity
         val firmware = if (identity.atlatl) "SKIFF Atlatl ${identity.version.orEmpty()}" else identity.reportedName
         Note("${app.link.title} · ${stats.wire?.title ?: "Protocolo sin confirmar"}")
-        Note("Identificación · ${firmware?.trim() ?: "desconocida"} · ${identity.packageId ?: "sin identificador de paquete"}")
-        app.profile?.let { Note("Perfil aplicado · ${it.name} · ${it.version}") }
+        Note("${screenString(R.string.batch_ident)} · ${firmware?.trim() ?: "desconocida"} · ${identity.packageId ?: "sin identificador de paquete"}")
+        app.profile?.let { Note("${screenString(R.string.batch_profile)} · ${it.name} · ${it.version}") }
         app.deviceList.forEach { Note(listOf(it.name, it.details).filter(String::isNotBlank).joinToString(" · ")) }
         Note("RX ${stats.midiMessages} mensajes · ${stats.bytesPerSecond} B/s · ${stats.clockMessages} Clock F8")
         Note("TX ${stats.txMessages} mensajes · ${stats.txBytesPerSecond} B/s · ${stats.requests} solicitudes · ${stats.replies} respuestas")

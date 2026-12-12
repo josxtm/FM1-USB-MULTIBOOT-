@@ -133,4 +133,15 @@
     <string name="compat_no_screen">Нет тестов SCREEN для этой прошивки</string>
     <string name="compat_knobs">Регуляторы</string>
     <string name="compat_last_test">Последний тест · %1$s · %2$s</string>
+    <string name="batch_ident">Идентификация</string>
+    <string name="batch_received">Полученный протокол</string>
+    <string name="batch_mirror">Зеркалирование</string>
+    <string name="batch_profile">Применённый профиль</string>
+    <string name="batch_save_capture">Сохранить %1$s</string>
+    <string name="batch_version">Версия</string>
+    <string name="batch_no_version">Версия в каталоге отсутствует</string>
+    <string name="batch_family">Семейство</string>
+    <string name="batch_parent">Базовая прошивка</string>
+    <string name="batch_unclassified">Не классифицировано</string>
+    <string name="batch_no_data">Нет данных</string>
 </resources>

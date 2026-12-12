@@ -133,4 +133,15 @@
     <string name="compat_no_screen">Keine SCREEN-Tests für diese Firmware</string>
     <string name="compat_knobs">Drehregler</string>
     <string name="compat_last_test">Letzter Test · %1$s · %2$s</string>
+    <string name="batch_ident">Identifikation</string>
+    <string name="batch_received">Empfangenes Protokoll</string>
+    <string name="batch_mirror">Spiegelung</string>
+    <string name="batch_profile">Aktives Profil</string>
+    <string name="batch_save_capture">%1$s speichern</string>
+    <string name="batch_version">Version</string>
+    <string name="batch_no_version">Keine Katalogversion</string>
+    <string name="batch_family">Familie</string>
+    <string name="batch_parent">Basis</string>
+    <string name="batch_unclassified">Nicht klassifiziert</string>
+    <string name="batch_no_data">Keine Daten</string>
 </resources>

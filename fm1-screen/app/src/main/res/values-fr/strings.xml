@@ -133,4 +133,15 @@
     <string name="compat_no_screen">Aucun test SCREEN pour ce firmware</string>
     <string name="compat_knobs">Encodeurs</string>
     <string name="compat_last_test">Dernier test · %1$s · %2$s</string>
+    <string name="batch_ident">Identification</string>
+    <string name="batch_received">Protocole reçu</string>
+    <string name="batch_mirror">Duplication</string>
+    <string name="batch_profile">Profil appliqué</string>
+    <string name="batch_save_capture">Enregistrer %1$s</string>
+    <string name="batch_version">Version</string>
+    <string name="batch_no_version">Version absente du catalogue</string>
+    <string name="batch_family">Famille</string>
+    <string name="batch_parent">Parent</string>
+    <string name="batch_unclassified">Non classé</string>
+    <string name="batch_no_data">Aucune donnée</string>
 </resources>

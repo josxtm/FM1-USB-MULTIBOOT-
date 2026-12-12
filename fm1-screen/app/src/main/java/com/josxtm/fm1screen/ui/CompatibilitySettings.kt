@@ -73,8 +73,8 @@ internal fun CompatibilitySettings(app: MainActivity) {
     }
     if (chosen != null) {
         Caption(chosen.name)
-        Note("Versión · ${chosen.version.ifBlank { "Sin versión en catálogo" }}")
-        Note("Familia · ${chosen.family.ifBlank { "Sin clasificar" }} · Padre · ${chosen.parent.ifBlank { "Sin datos" }}")
+        Note("${screenString(R.string.batch_version)} · ${chosen.version.ifBlank { screenString(R.string.batch_no_version) }}")
+        Note("${screenString(R.string.batch_family)} · ${chosen.family.ifBlank { screenString(R.string.batch_unclassified) }} · ${screenString(R.string.batch_parent)} · ${chosen.parent.ifBlank { screenString(R.string.batch_no_data) }}")
         val results = sorted.filter { it[2] == chosen.id }
         val latest = latestFor(chosen, results)
         val status = ResultStatus.from(latest?.get(5).orEmpty())

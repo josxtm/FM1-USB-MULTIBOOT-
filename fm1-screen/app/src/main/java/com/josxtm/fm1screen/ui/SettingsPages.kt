@@ -82,9 +82,9 @@ internal fun ConnectionSettings(app: MainActivity) {
         identity.reportedName != null -> identity.reportedName.orEmpty()
         else -> null
     }
-    Note(firmware?.let { "Identificación · $it" } ?: screenString(R.string.page_unknown_firmware))
-    Note(stats.wire?.let { "Protocolo recibido · ${it.title}" } ?: screenString(R.string.page_unknown_protocol))
-    Note(if (app.streaming) "Duplicación · ${stats.state.title}" else screenString(R.string.page_mirror_off))
+    Note(firmware?.let { "${screenString(R.string.batch_ident)} · $it" } ?: screenString(R.string.page_unknown_firmware))
+    Note(stats.wire?.let { "${screenString(R.string.batch_received)} · ${it.title}" } ?: screenString(R.string.page_unknown_protocol))
+    Note(if (app.streaming) "${screenString(R.string.batch_mirror)} · ${stats.state.title}" else screenString(R.string.page_mirror_off))
     val blocked = app.requestBlocked
     Action(screenString(R.string.page_resync), Glyph.REFRESH, enabled = app.streaming && blocked == null, click = app::refreshPicture)
     Disclosure(screenString(R.string.page_advanced_connection)) {
@@ -106,7 +106,7 @@ private fun FirmwareSettings(app: MainActivity) {
     val automaticLabel = screenString(R.string.page_automatic)
     ChoiceMenu(screenString(R.string.page_firmware_profile), if (app.autoProfile) automaticLabel else profile?.name ?: screenString(R.string.page_no_profile),
         listOf<FirmwareProfile?>(null) + app.profiles, { it?.name ?: automaticLabel }, choose = app::selectProfile)
-    if (profile != null) Note("Perfil aplicado · ${profile.name} · ${profile.version}")
+    if (profile != null) Note("${screenString(R.string.batch_profile)} · ${profile.name} · ${profile.version}")
     ChoiceMenu(screenString(R.string.page_manual_protocol), app.protocol.title, Wire.entries, Wire::title, choose = app::selectProtocol)
     Row(Modifier.fillMaxWidth()) {
         Action(screenString(R.string.page_import_profile), Glyph.IMPORT, Modifier.weight(1f), click = app::importProfile)
@@ -191,7 +191,7 @@ internal fun QuickCapture(app: MainActivity, theme: Theme) {
         DropdownMenu(open, { open = false }, containerColor = colors.panel.color, tonalElevation = 0.dp) {
             CompositionLocalProvider(DrawerColors provides colors) {
                 CaptureKind.entries.forEach { kind ->
-                    DropdownMenuItem(text = { Note("Guardar ${kind.title}", colors.text.color) },
+                    DropdownMenuItem(text = { Note(screenString(R.string.batch_save_capture, kind.title), colors.text.color) },
                         enabled = app.hasImage || kind == CaptureKind.INTERFACE,
                         onClick = { open = false; app.png(kind) })
                 }

@@ -133,4 +133,15 @@
     <string name="compat_no_screen">このファームウェアのSCREEN検証なし</string>
     <string name="compat_knobs">ノブ</string>
     <string name="compat_last_test">最終テスト · %1$s · %2$s</string>
+    <string name="batch_ident">識別</string>
+    <string name="batch_received">受信プロトコル</string>
+    <string name="batch_mirror">ミラーリング</string>
+    <string name="batch_profile">適用プロファイル</string>
+    <string name="batch_save_capture">%1$s を保存</string>
+    <string name="batch_version">バージョン</string>
+    <string name="batch_no_version">カタログにバージョンなし</string>
+    <string name="batch_family">系列</string>
+    <string name="batch_parent">親ファームウェア</string>
+    <string name="batch_unclassified">未分類</string>
+    <string name="batch_no_data">データなし</string>
 </resources>
