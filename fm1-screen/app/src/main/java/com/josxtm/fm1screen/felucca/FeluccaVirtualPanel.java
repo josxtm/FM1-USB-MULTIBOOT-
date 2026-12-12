@@ -17,6 +17,8 @@ import android.widget.TextView;
 public final class FeluccaVirtualPanel extends LinearLayout {
     private final ImageView image;
     private final TextView status, title;
+    private final LinearLayout controls;
+    private boolean wide;
     private final Button original, synthetic, cancel;
     private Labels labels;
     private enum State { EMPTY, BUSY, ORIGINAL, SYNTHETIC, INVALID, UNAVAILABLE }
@@ -63,18 +65,23 @@ public final class FeluccaVirtualPanel extends LinearLayout {
         int pad = dp(8);
         setPadding(pad, pad, pad, pad);
 
+        controls = new LinearLayout(context);
+        controls.setOrientation(VERTICAL);
+        controls.setGravity(Gravity.CENTER_VERTICAL);
+        addView(controls, new LayoutParams(-1, -2));
+
         title = new TextView(context);
         title.setTextColor(Color.rgb(141, 229, 201));
         title.setTextSize(16);
         title.setGravity(Gravity.CENTER);
-        addView(title, new LayoutParams(-1, -2));
+        controls.addView(title, new LayoutParams(-1, -2));
 
         status = new TextView(context);
         status.setTag("felucca-status");
         status.setTextColor(Color.WHITE);
         status.setTextSize(13);
         status.setGravity(Gravity.CENTER);
-        addView(status, new LayoutParams(-1, -2));
+        controls.addView(status, new LayoutParams(-1, -2));
         image = new ImageView(context);
         image.setTag("felucca-image");
         image.setScaleType(ImageView.ScaleType.FIT_CENTER);
@@ -83,7 +90,7 @@ public final class FeluccaVirtualPanel extends LinearLayout {
         // Keep the action strip above the weighted image, inside the visible area.
         LinearLayout actions = new LinearLayout(context);
         actions.setOrientation(HORIZONTAL);
-        addView(actions, new LayoutParams(-1, -2));
+        controls.addView(actions, new LayoutParams(-1, -2));
         original = addButton(actions, "felucca-original", () ->
                 render(FeluccaOfflinePreview.Route.ORIGINAL));
         synthetic = addButton(actions, "felucca-bridge", () ->
@@ -92,6 +99,31 @@ public final class FeluccaVirtualPanel extends LinearLayout {
         addView(image, new LayoutParams(-1, 0, 1f));
         setLabels(SPANISH);
         clear();
+    }
+
+    @Override protected void onMeasure(int widthSpec, int heightSpec) {
+        int width = MeasureSpec.getSize(widthSpec), height = MeasureSpec.getSize(heightSpec);
+        boolean next = width >= dp(440) && width > height * 1.25f;
+        if (next != wide) {
+            wide = next;
+            setOrientation(wide ? HORIZONTAL : VERTICAL);
+            setGravity(Gravity.CENTER);
+        }
+        LayoutParams cp = (LayoutParams) controls.getLayoutParams();
+        LayoutParams ip = (LayoutParams) image.getLayoutParams();
+        int cw = wide ? Math.min(dp(300), width * 45 / 100) : -1;
+        int ch = wide ? -1 : -2;
+        int iw = wide ? 0 : -1, ih = wide ? -1 : 0;
+        if (cp.width != cw || cp.height != ch) {
+            cp.width = cw; cp.height = ch;
+            cp.rightMargin = wide ? dp(8) : 0;
+            controls.setLayoutParams(cp);
+        }
+        if (ip.width != iw || ip.height != ih) {
+            ip.width = iw; ip.height = ih; ip.weight = 1f;
+            image.setLayoutParams(ip);
+        }
+        super.onMeasure(widthSpec, heightSpec);
     }
 
     private int dp(int value) {

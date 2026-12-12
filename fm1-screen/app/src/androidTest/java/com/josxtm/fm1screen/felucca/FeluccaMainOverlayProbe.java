@@ -15,6 +15,8 @@ import android.content.Intent;
 import android.os.SystemClock;
 import android.graphics.Rect;
 import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.graphics.Color;
 import java.io.File;
 import java.io.FileOutputStream;
 import android.util.Log;
@@ -111,19 +113,67 @@ public final class FeluccaMainOverlayProbe {
     }
 
     private static void saveOverlayScreenshot(Instrumentation host, Activity activity, int orientation) throws Exception {
-        host.waitForIdleSync();
-        Bitmap screenshot = host.getUiAutomation().takeScreenshot();
-        if (screenshot == null) throw new AssertionError("Overlay screenshot unavailable");
+        boolean portrait = orientation == Configuration.ORIENTATION_PORTRAIT;
+        Bitmap reference = BitmapFactory.decodeFile(new File(activity.getFilesDir(), "virtual-original.png").getAbsolutePath());
+        if (reference == null || reference.getWidth() != 240 || reference.getHeight() != 240)
+            throw new AssertionError("Missing original reference bitmap");
         try {
-            boolean portrait = orientation == Configuration.ORIENTATION_PORTRAIT;
-            if (portrait ? screenshot.getHeight() <= screenshot.getWidth() : screenshot.getWidth() <= screenshot.getHeight())
-                throw new AssertionError("Screenshot orientation mismatch");
-            File output = new File(activity.getFilesDir(), portrait ? "overlay-portrait.png" : "overlay-landscape.png");
-            try (FileOutputStream stream = new FileOutputStream(output)) {
-                if (!screenshot.compress(Bitmap.CompressFormat.PNG, 100, stream))
-                    throw new AssertionError("Could not save overlay screenshot");
+            long deadline = SystemClock.elapsedRealtime() + 10000;
+            while (SystemClock.elapsedRealtime() < deadline) {
+                host.waitForIdleSync();
+                AccessibilityNodeInfo node = find(host, "Imagen virtual offline; no es el LCD físico");
+                if (node == null) { SystemClock.sleep(120); continue; }
+                Rect bounds = new Rect();
+                node.getBoundsInScreen(bounds);
+                node.recycle();
+                Bitmap screenshot = host.getUiAutomation().takeScreenshot();
+                if (screenshot == null) { SystemClock.sleep(120); continue; }
+                try {
+                    int pad = Math.round(4 * activity.getResources().getDisplayMetrics().density);
+                    bounds.inset(pad, pad);
+                    int side = Math.min(bounds.width(), bounds.height());
+                    int available = Math.min(screenshot.getWidth(), screenshot.getHeight());
+                    if (side >= available * 0.55f &&
+                            (portrait ? screenshot.getHeight() > screenshot.getWidth() : screenshot.getWidth() > screenshot.getHeight()) &&
+                            matchesVisibleFrame(screenshot, bounds, side, reference)) {
+                        File output = new File(activity.getFilesDir(), portrait ? "overlay-portrait.png" : "overlay-landscape.png");
+                        try (FileOutputStream stream = new FileOutputStream(output)) {
+                            if (!screenshot.compress(Bitmap.CompressFormat.PNG, 100, stream))
+                                throw new AssertionError("Could not save overlay screenshot");
+                        }
+                        Log.i(TAG, "OVERLAY_VISIBLE_FRAME " + (portrait ? "portrait" : "landscape") + " sidePx=" + side);
+                        return;
+                    }
+                } finally { screenshot.recycle(); }
+                SystemClock.sleep(120);
             }
-        } finally { screenshot.recycle(); }
+            throw new AssertionError("Composited LCD not visible or too small");
+        } finally { reference.recycle(); }
+    }
+
+    private static boolean matchesVisibleFrame(Bitmap shot, Rect bounds, int side, Bitmap reference) {
+        // Compare bright, locally uniform reference samples rather than dark background pixels.
+        int left = bounds.centerX() - side / 2, top = bounds.centerY() - side / 2;
+        if (left < 0 || top < 0 || left + side > shot.getWidth() || top + side > shot.getHeight()) return false;
+        int checked = 0, matched = 0;
+        for (int y = 3; y < 237; y += 2) for (int x = 3; x < 237; x += 2) {
+            int color = reference.getPixel(x, y);
+            if (Math.max(Color.red(color), Math.max(Color.green(color), Color.blue(color))) < 100) continue;
+            if (distance(color, reference.getPixel(x - 1, y)) > 20 ||
+                    distance(color, reference.getPixel(x + 1, y)) > 20 ||
+                    distance(color, reference.getPixel(x, y - 1)) > 20 ||
+                    distance(color, reference.getPixel(x, y + 1)) > 20) continue;
+            checked++;
+            int sx = left + Math.min(side - 1, (int) ((x + 0.5f) * side / 240));
+            int sy = top + Math.min(side - 1, (int) ((y + 0.5f) * side / 240));
+            if (distance(color, shot.getPixel(sx, sy)) <= 55) matched++;
+        }
+        return checked >= 20 && matched * 100 >= checked * 75;
+    }
+
+    private static int distance(int a, int b) {
+        return Math.abs(Color.red(a) - Color.red(b)) + Math.abs(Color.green(a) - Color.green(b)) +
+                Math.abs(Color.blue(a) - Color.blue(b));
     }
 
     private static void verifyBackground(Instrumentation host, Activity activity, Lifecycle lifecycle) throws Exception {

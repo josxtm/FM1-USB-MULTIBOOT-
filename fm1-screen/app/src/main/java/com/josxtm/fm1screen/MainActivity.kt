@@ -30,6 +30,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -346,11 +348,21 @@ class MainActivity : ComponentActivity(), TransportListener {
                         properties = DialogProperties(usePlatformDefaultWidth = false, dismissOnClickOutside = false)) {
                         Surface(Modifier.fillMaxSize()) {
                             Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
-                                TextButton(onClick = ::closeFelucca, modifier = Modifier.align(Alignment.End)) {
-                                    Text(screenString(R.string.felucca_close))
+                                if (LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE) {
+                                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                                        LanguageSelector(MaterialTheme.colorScheme.onSurface, MaterialTheme.colorScheme.primary,
+                                            32f, 12f, Modifier.weight(1f).padding(horizontal = 8.dp))
+                                        TextButton(onClick = ::closeFelucca) {
+                                            Text(screenString(R.string.felucca_close))
+                                        }
+                                    }
+                                } else {
+                                    TextButton(onClick = ::closeFelucca, modifier = Modifier.align(Alignment.End)) {
+                                        Text(screenString(R.string.felucca_close))
+                                    }
+                                    LanguageSelector(MaterialTheme.colorScheme.onSurface, MaterialTheme.colorScheme.primary,
+                                        32f, 12f, Modifier.fillMaxWidth().padding(horizontal = 12.dp))
                                 }
-                                LanguageSelector(MaterialTheme.colorScheme.onSurface, MaterialTheme.colorScheme.primary,
-                                    32f, 12f, Modifier.fillMaxWidth().padding(horizontal = 12.dp))
                                 AndroidView(factory = { context ->
                                     FeluccaVirtualPanel(context).also { feluccaPanel = it }
                                 }, modifier = Modifier.weight(1f).fillMaxSize(),
