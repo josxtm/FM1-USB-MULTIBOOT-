@@ -5,3 +5,6 @@ El CI conserva las 20 pruebas del motor, y añade 2 imágenes verificadas en Ima
 
 ## Fase C — consumidor dentro de SCREEN debug
 CI #6 48970451056: SUCCESS, ambos hashes de ImageView y PANEL_LIFECYCLE_PASS. Fase C: mismo código y misma sonda en APK completa de SCREEN de la rama de laboratorio, activación exclusiva mediante -PfeluccaIntegration=true y manifiesto debug no exportado. No se inicia MainActivity, ni se abre transporte. CI ejecuta APK mínimo de referencia y APK completa por separado en Android 15, con las mismas comprobaciones y red deshabilitada. Solo se archivan evidencias; no distribuir APK de integración ni activos WASM. El código de la comp.032 distribuida no cambia. Pendiente resultado CI; el laboratorio sigue basado en rama experimental comp.031 y no acredita la integración en 032 hasta un traslado y nueva prueba expresamente autorizados.
+
+## Incidencia CI #7
+Run 48971327593: compilación completa y KVM correctos; preflight devuelve airplane_mode_on=1, wifi_on=1, mobile_data=1 inmediatamente tras órdenes de desconexión, antes de instrumentación. No acredita fallo del WASM. Corrección: hasta 30 comprobaciones acotadas, dos observaciones consecutivas de modo avión, Wi-Fi apagada y ruta por defecto ausente; conservar historial y verificar aislamiento al final. No modificar CSP ni hashes. Pendiente ejecución.
