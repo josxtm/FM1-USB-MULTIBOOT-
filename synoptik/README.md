@@ -18,3 +18,6 @@ Fecha límite de puesta en servicio: 30/12/2026; uso previsto 31/12/2026. APK ca
 - [Perfiles](profiles/devices.json)
 
 No modifica firmware, bootloader ni hardware de los instrumentos, no transmite MIDI, no genera audio. No altera GUI/traducciones ni ramas de FM1 SCREEN 032/FELUCCA LIVE. Mantener captura física diferenciada de reconstrucción digital/virtual. No publicar vídeos privados, datos personales, APK ni material de terceros sin autorización. Entregables privados según FM1-CENTRAL-ARCHIVE.md. Nombre de trabajo elegido para el proyecto, no marca registrada verificada.
+
+## Coordinación
+[SYNOPTIK SYNC #207](https://github.com/josxtm/FM1-USB-MULTIBOOT-/issues/207): ACK, dependencias, evidencias y bloqueos.
