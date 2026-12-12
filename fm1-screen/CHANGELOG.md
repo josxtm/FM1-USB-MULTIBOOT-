@@ -5,6 +5,7 @@ El historial distingue cambios de producto, resultados de CI y pruebas físicas.
 ## [Unreleased]
 
 ### En desarrollo
+- [FELUCCA LIVE · BRIDGE-01](docs/FELUCCA-BRIDGE-01.md) aplica instantáneas FL al motor web en memoria del host. Incluye fixtures, verificación del framebuffer, invalidación y contrato Android. Sin cambios en la APK.
 - Localización de la futura compilación 032: recursos de siete idiomas y cambios parciales en textos de ajustes. La propiedad `fm1Build` todavía vale 31 en la revisión auditada; no existe una APK 032 acreditada.
 - [Contrato 032](docs/MULTILINGUAL-032.md) · [Ficha de desarrollo](docs/builds/032-in-progress.md).
 

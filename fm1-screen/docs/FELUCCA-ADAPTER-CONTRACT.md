@@ -11,3 +11,5 @@ Outputs must carry independent provenance: firmware version, renderer hash, virt
 The upstream web_midi interface is channel MIDI, not a generic FL SysEx ingress. Do not pass FL messages to it or assume it updates the editor state. Investigate existing exported setters or a separately reviewed host-only bridge before implementing state application. No changes to the physical firmware.
 
 Acceptance: malformed input tests, reset and invalidation tests, deterministic virtual framebuffer, source/version provenance, explicit unknown navigation state, no outbound MIDI and no audio output. Physical validation remains separate.
+
+[BRIDGE-01](FELUCCA-BRIDGE-01.md) implements this boundary for the pinned v1.8.4 host variant. Only a verified engine readback and redraw can mark its selected-track and global parameters as synchronized. The independent browser reference remains unchanged.
