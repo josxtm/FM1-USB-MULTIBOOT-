@@ -1,0 +1,66 @@
+name: FM1 Felucca WASM research
+on:
+  pull_request:
+    paths:
+      - 'fm1-screen/tools/felucca-wasm-probe.mjs'
+      - '.github/workflows/fm1-felucca-wasm.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate offline FL decoder
+        run: |
+          mkdir -p evidence
+          set -o pipefail
+          node --test fm1-screen/tools/felucca-fl.test.mjs fm1-screen/tools/felucca-state.test.mjs | tee evidence/fl-tests.txt
+      - name: Recover published browser demo and record provenance
+        run: |
+          mkdir -p evidence
+          base=https://hugelton.github.io/Felucca/webapp/try
+          curl --fail --location --retry 3 "$base/" -o evidence/index.html
+          curl --fail --location --retry 3 "$base/felucca.wasm" -o evidence/felucca.wasm
+          sha256sum evidence/felucca.wasm > evidence/wasm.sha256
+          if grep -n '1\.8\.4' evidence/index.html > evidence/version-reference.txt; then
+            echo "HTML reference found; binary version not independently verified" >> evidence/version-reference.txt
+          else
+            echo "UNVERIFIED: HTML does not identify version 1.8.4" > evidence/version-reference.txt
+          fi
+          strings evidence/felucca.wasm | grep -Ei 'felucca|v1\.[0-9]+\.[0-9]+' | head -100 > evidence/binary-version-candidates.txt || true
+      - name: Execute original renderer offline
+        run: |
+          node fm1-screen/tools/felucca-wasm-probe.mjs evidence/felucca.wasm evidence/frame.rgb565 | tee evidence/probe.json
+          test "$(wc -c < evidence/frame.rgb565)" -eq 115200
+          node fm1-screen/tools/felucca-wasm-probe.mjs evidence/felucca.wasm evidence/replay.rgb565 > evidence/replay.json
+          cmp evidence/frame.rgb565 evidence/replay.rgb565
+      - name: Export RGB565 visual evidence in both byte orders
+        run: |
+          python3 - <<'PY'
+          import struct, zlib, pathlib
+          raw = pathlib.Path('evidence/frame.rgb565').read_bytes()
+          assert len(raw) == 115200
+          def chunk(tag, data):
+              return struct.pack('>I', len(data)) + tag + data + struct.pack('>I', zlib.crc32(tag+data))
+          for order, label in [('>', 'high-first'), ('<', 'low-first')]:
+              pixels = bytearray()
+              for i, (v,) in enumerate(struct.iter_unpack(order+'H', raw)):
+                  if i % 240 == 0: pixels.append(0)
+                  pixels.extend(((v>>11)*255//31, ((v>>5)&63)*255//63, (v&31)*255//31))
+              png = b'\x89PNG\r\n\x1a\n' + chunk(b'IHDR', struct.pack('>IIBBBBB',240,240,8,2,0,0,0)) + chunk(b'IDAT',zlib.compress(pixels)) + chunk(b'IEND',b'')
+              pathlib.Path('evidence/frame-'+label+'.png').write_bytes(png)
+          PY
+          cat evidence/version-reference.txt evidence/binary-version-candidates.txt
+          sha256sum evidence/*.rgb565 evidence/*.png
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: felucca-wasm-research-evidence
+          path: evidence/
+          retention-days: 30
