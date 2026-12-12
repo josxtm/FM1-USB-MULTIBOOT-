@@ -1,0 +1,104 @@
+package synoptik.engine
+
+import org.opencv.core.*
+import org.opencv.imgproc.Imgproc
+import synoptik.contract.Quad
+import synoptik.contract.Point as UnitPoint
+import kotlin.math.*
+
+// JNI Mats own native memory. A scope releases all temporaries even on early rejection.
+internal class Mats {
+    private val owned = mutableListOf<Mat>()
+    fun <T : Mat> T.temp(): T = apply { owned.add(this) }
+    fun release() = owned.asReversed().forEach { it.release() }
+}
+
+internal inline fun <T> withMats(block: Mats.() -> T): T {
+    val scope = Mats()
+    return try { scope.block() } finally { scope.release() }
+}
+
+internal fun gray(image: Mat, out: Mat) {
+    require(image.depth() == CvType.CV_8U && min(image.rows(), image.cols()) >= 2)
+    when (image.channels()) {
+        1 -> image.copyTo(out)
+        3 -> Imgproc.cvtColor(image, out, Imgproc.COLOR_BGR2GRAY)
+        4 -> Imgproc.cvtColor(image, out, Imgproc.COLOR_RGBA2GRAY)
+        else -> error("Expected gray, BGR or RGBA")
+    }
+}
+
+internal fun Quad.pixels(w: Int, h: Int) = listOf(tl, tr, br, bl).map {
+    Point(it.x * (w - 1), it.y * (h - 1))
+}
+
+internal fun List<Point>.normalized(w: Int, h: Int): Quad {
+    val p = map { UnitPoint(it.x / (w - 1), it.y / (h - 1)) }
+    return Quad(p[0], p[1], p[2], p[3])
+}
+
+internal fun Point.distance(b: Point) = hypot(x - b.x, y - b.y)
+internal fun List<Point>.center() = Point(sumOf { it.x } / size, sumOf { it.y } / size)
+internal fun List<Point>.sides() = indices.map { get(it).distance(get((it + 1) % size)) }
+
+internal fun project(points: List<Point>, h: Mat): List<Point> = withMats {
+    val result = MatOfPoint2f().temp()
+    Core.perspectiveTransform(MatOfPoint2f(*points.toTypedArray()).temp(), result, h)
+    result.toList()
+}
+
+internal fun validScreen(q: List<Point>, w: Int, h: Int): Boolean {
+    if (q.size != 4 || q.any { it.x !in 0.0..w-1.0 || it.y !in 0.0..h-1.0 }) return false
+    val sides = q.sides()
+    if (sides.min() < 24 || sides.max() > 3 * sides.min()) return false
+    // Physical winding, reject reflections and collapsed angles even in rotated views.
+    return q.indices.all { i ->
+        val a = q[i]
+        val b = q[(i + 1) % 4]
+        val c = q[(i + 2) % 4]
+        (b.x-a.x)*(c.y-b.y) - (b.y-a.y)*(c.x-b.x) > .25 * a.distance(b) * b.distance(c)
+    }
+}
+
+internal fun iou(a: List<Point>, b: List<Point>): Double = withMats {
+    val first = MatOfPoint2f(*a.toTypedArray()).temp()
+    val second = MatOfPoint2f(*b.toTypedArray()).temp()
+    val overlap = Imgproc.intersectConvexConvex(first, second, Mat().temp()).toDouble()
+    overlap / (Imgproc.contourArea(first) + Imgproc.contourArea(second) - overlap)
+}
+
+internal fun warp(frame: Mat, q: List<Point>, side: Int, out: Mat, margin: Int = 0) = withMats {
+    val lo = margin.toDouble()
+    val hi = side - 1.0 - lo
+    val h = Imgproc.getPerspectiveTransform(
+        MatOfPoint2f(*q.toTypedArray()).temp(),
+        MatOfPoint2f(Point(lo,lo), Point(hi,lo), Point(hi,hi), Point(lo,hi)).temp()
+    ).temp()
+    Imgproc.warpPerspective(frame, out, h, Size(side.toDouble(), side.toDouble()))
+}
+
+// Visibility is deliberately independent of the static housing match. Check for
+// an active interior and a persistent LCD boundary along all four physical sides.
+internal fun visible(luma: Mat, q: List<Point>): Boolean = withMats {
+    val tile = Mat().temp()
+    warp(luma, q, 80, tile, margin = 8)
+    val pixels = ByteArray(80 * 80)
+    tile.get(0, 0, pixels)
+    fun at(x: Int, y: Int) = pixels[y * 80 + x].toInt() and 255
+    val supported = IntArray(4)
+    for (i in 14..65) {
+        if ((4..12).any { abs(at(it+2,i) - at(it-2,i)) >= 25 }) supported[0]++
+        if ((4..12).any { abs(at(i,it+2) - at(i,it-2)) >= 25 }) supported[1]++
+        if ((67..75).any { abs(at(it+2,i) - at(it-2,i)) >= 25 }) supported[2]++
+        if ((67..75).any { abs(at(i,it+2) - at(i,it-2)) >= 25 }) supported[3]++
+    }
+    if (supported.min() < 32) return false
+    // Require contrast in several quadrants. Uniform glare/off/cover fails closed.
+    var textured = 0
+    for (x in listOf(14, 40)) for (y in listOf(14, 40)) {
+        val std = MatOfDouble().temp()
+        Core.meanStdDev(tile.submat(y, y+26, x, x+26).temp(), MatOfDouble().temp(), std)
+        if (std.toArray()[0] >= 10) textured++
+    }
+    textured >= 3
+}
