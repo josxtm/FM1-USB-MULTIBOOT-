@@ -55,16 +55,16 @@ internal fun CompatibilitySettings(app: MainActivity) {
     TextInput(screenString(R.string.compat_search), query) { query = it }
     Disclosure(screenString(R.string.compat_filter)) {
         Action(screenString(R.string.compat_all)) { filter = "" }
-        ResultStatus.entries.forEach { result -> Action(result.label) { filter = result.wireValue } }
+        ResultStatus.entries.forEach { result -> Action(result.localizedLabel()) { filter = result.wireValue } }
     }
-    if (filter.isNotEmpty()) Note("Filtro · ${ResultStatus.from(filter).label}")
+    if (filter.isNotEmpty()) Note(screenString(R.string.compat_filter_value, ResultStatus.from(filter).localizedLabel()))
     val matching = state.data.catalog.filter { fw ->
         val text = listOf(fw.name, fw.id, fw.version, fw.family, fw.parent).joinToString(" ")
         text.contains(query.trim(), ignoreCase = true) &&
             (filter.isEmpty() || ResultStatus.from(latestFor(fw, sorted)?.get(5).orEmpty()).wireValue == filter)
     }
     val chosen = state.data.catalog.firstOrNull { it.id == selected }
-    ChoiceMenu(screenString(R.string.compat_select), chosen?.name ?: "Elegir · ${matching.size}", matching, { firmware ->
+    ChoiceMenu(screenString(R.string.compat_select), chosen?.name ?: screenString(R.string.compat_choose, matching.size), matching, { firmware ->
         firmware.name + firmware.version.takeIf { it.isNotBlank() }?.let { " · $it" }.orEmpty()
     }) { firmware ->
         selected = firmware.id
@@ -79,8 +79,8 @@ internal fun CompatibilitySettings(app: MainActivity) {
         val latest = latestFor(chosen, results)
         val status = ResultStatus.from(latest?.get(5).orEmpty())
         val testedVersion = latest?.let { " · v${it[3]}" }.orEmpty()
-        Note("LCD · ${status.label}$testedVersion", status.color)
-        Note(latest?.let { "Última prueba · ${it[3]} · ${it[1]}" } ?: "Sin pruebas registradas")
+        Note("LCD · ${status.localizedLabel()}$testedVersion", status.color)
+        Note(latest?.let { screenString(R.string.compat_last_test, it[3], it[1]) } ?: screenString(R.string.compat_no_tests))
         Action(screenString(R.string.compat_validate)) { form = !form }
         if (form) androidx.compose.runtime.key(chosen.id) {
             ValidationForm(app, chosen) { row ->
@@ -92,20 +92,20 @@ internal fun CompatibilitySettings(app: MainActivity) {
         if (history) {
             results.take(50).forEach { row ->
                 val pending = state.pending.any { it.id == row[0] }
-                val local = if (pending) "Pendiente de sincronizar" else "Registro sincronizado"
-                Note("${row[1]} · v${row[3]} · LCD ${ResultStatus.from(row[5]).label} · $local")
+                val local = if (pending) screenString(R.string.compat_pending_sync) else screenString(R.string.compat_synced)
+                Note("${row[1]} · v${row[3]} · LCD ${ResultStatus.from(row[5]).localizedLabel()} · $local")
                 Note("Build ${row[4]} · ${row[6]} · ${row[7]}${row[8].takeIf { it.isNotBlank() }?.let { " · $it FPS" }.orEmpty()}")
-                Note("Knobs ${ResultStatus.from(row[9]).label} · Botones ${ResultStatus.from(row[10]).label} · LEDs ${ResultStatus.from(row[11]).label}")
+                Note("${screenString(R.string.compat_knobs)} ${ResultStatus.from(row[9]).localizedLabel()} · ${screenString(R.string.compat_buttons)} ${ResultStatus.from(row[10]).localizedLabel()} · LEDs ${ResultStatus.from(row[11]).localizedLabel()}")
                 if (row[12].isNotBlank()) Note(row[12])
             }
             state.data.analizer.filter { it[2] == chosen.id }.take(30).forEach { row ->
                 Note("ANALIZER · v${row[3]} · ${row[7]} · ${row[8]}")
                 if (row[9].isNotBlank()) Note(row[9])
             }
-            if (results.isEmpty()) Note("Sin validaciones SCREEN para este firmware")
+            if (results.isEmpty()) Note(screenString(R.string.compat_no_screen))
         }
     }
-    Note("${state.pendingCount} pendientes de sincronizar")
+    Note(screenString(R.string.compat_pending_count, state.pendingCount))
     if (state.message.isNotEmpty()) Note(state.message)
     Action(screenString(R.string.compat_sync), enabled = state.hasKey && state.pendingCount > 0) { store.synchronize() }
     Action(screenString(R.string.compat_refresh)) { store.refresh() }
@@ -113,7 +113,7 @@ internal fun CompatibilitySettings(app: MainActivity) {
     Action(screenString(R.string.compat_import)) { import.launch(arrayOf("application/json", "text/plain")) }
     Disclosure(screenString(R.string.compat_api)) {
         var secret by remember { mutableStateOf("") }
-        Note(if (state.hasKey) "Clave configurada en este dispositivo" else "Clave pendiente de configurar")
+        Note(if (state.hasKey) screenString(R.string.compat_key_ready) else screenString(R.string.compat_key_missing))
         OutlinedTextField(secret, { if (it.length <= 512) secret = it }, label = { Caption(screenString(R.string.compat_private)) },
             singleLine = true, visualTransformation = PasswordVisualTransformation(),
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password), modifier = Modifier.fillMaxWidth())
@@ -148,7 +148,7 @@ private fun ValidationForm(app: MainActivity, firmware: Firmware, save: (List<St
     TextInput(screenString(R.string.compat_protocol), protocol) { if (it.length <= 100) protocol = it }
     TextInput(screenString(R.string.compat_connection), connection) { if (it.length <= 50) connection = it }
     TextInput(screenString(R.string.compat_fps), fps) { if (it.length <= 12) fps = it }
-    StatusPicker("Knobs", knobs) { knobs = it }
+    StatusPicker(screenString(R.string.compat_knobs), knobs) { knobs = it }
     StatusPicker(screenString(R.string.compat_buttons), buttons) { buttons = it }
     StatusPicker("LEDs", leds) { leds = it }
     TextInput(screenString(R.string.compat_notes), notes, singleLine = false) { if (it.length <= 4_000) notes = it }
@@ -157,7 +157,7 @@ private fun ValidationForm(app: MainActivity, firmware: Firmware, save: (List<St
     val validFps = fpsNumber.isEmpty() || fpsNumber.toDoubleOrNull()?.let { it.isFinite() && it >= 0 } == true
     val literalText = listOf(version, protocol, connection, notes).none { it.trimStart().startsWith('=') }
     if (!validFps) Note(screenString(R.string.compat_invalid_fps))
-    if (!literalText) Note("Los campos de texto no pueden empezar por =")
+    if (!literalText) Note(screenString(R.string.compat_invalid_text))
     Action(screenString(R.string.compat_save), enabled = version.isNotBlank() && !app.demo && validFps && literalText &&
         (physical || listOf(lcd, knobs, buttons, leds).all { it == ResultStatus.PENDING })) {
         val row = listOf(UUID.randomUUID().toString(), Instant.now().toString(), firmware.id, version.trim(),
@@ -175,8 +175,8 @@ private fun TextInput(label: String, text: String, singleLine: Boolean = true, c
 
 @Composable
 private fun StatusPicker(label: String, current: ResultStatus, change: (ResultStatus) -> Unit) {
-    Disclosure("$label · ${current.label}") {
-        ResultStatus.entries.forEach { result -> Action(result.label) { change(result) } }
+    Disclosure("$label · ${current.localizedLabel()}") {
+        ResultStatus.entries.forEach { result -> Action(result.localizedLabel()) { change(result) } }
     }
 }
 
@@ -189,3 +189,11 @@ private val ResultStatus.color: Color get() = when (this) {
     ResultStatus.FAIL -> Color(0xFFF47373)
     ResultStatus.PENDING -> Color(0xFFA0A6AB)
 }
+
+@Composable
+private fun ResultStatus.localizedLabel(): String = screenString(when (this) {
+    ResultStatus.PENDING -> R.string.compat_pending
+    ResultStatus.PASS -> R.string.compat_pass
+    ResultStatus.PARTIAL -> R.string.compat_partial
+    ResultStatus.FAIL -> R.string.compat_fail
+})
