@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "profiles": [
+    {
+      "id": "fm1",
+      "name": "M-VAVE FM-1",
+      "priority": "P0",
+      "aspect": [
+        1,
+        1
+      ],
+      "nativePixels": [
+        240,
+        240
+      ],
+      "activeWidthMm": 27.7,
+      "geometryStatus": "estimated",
+      "detector": "physical_template_and_quad",
+      "validation": "preliminary_video_only"
+    },
+    {
+      "id": "minilab3",
+      "name": "Arturia MiniLab 3",
+      "priority": "P1",
+      "aspect": null,
+      "nativePixels": null,
+      "detector": "profile_to_validate",
+      "validation": "not_run"
+    },
+    {
+      "id": "generic",
+      "name": "Pantalla genérica",
+      "priority": "P0",
+      "aspect": null,
+      "detector": "quad_or_manual",
+      "validation": "not_run"
+    }
+  ]
+}
