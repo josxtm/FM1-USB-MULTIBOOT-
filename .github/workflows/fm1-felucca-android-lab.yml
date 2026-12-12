@@ -41,6 +41,10 @@ jobs:
       - uses: android-actions/setup-android@v3
         with:
           packages: 'platforms;android-35 build-tools;35.0.0'
+      - name: Validate laboratory shell syntax before expensive builds
+        run: |
+          bash -n fm1-screen/tests/validate_felucca_android.sh
+          bash -n fm1-screen/tests/build_felucca_android_lab.sh
       - name: Prepare pinned host dependencies
         run: |
           sudo apt-get update
