@@ -83,4 +83,15 @@
     <string name="diag_all">すべて</string>
     <string name="diag_more">さらに表示</string>
     <string name="diag_buffers">バッファー</string>
+    <string name="diag_open">開いている</string>
+    <string name="diag_closed">閉じている</string>
+    <string name="diag_no_samples">測定値なし</string>
+    <string name="diag_no_data">データなし</string>
+    <string name="diag_p95">内部 P95 遅延</string>
+    <string name="diag_cpu">正規化 CPU</string>
+    <string name="diag_rx">RX 使用率</string>
+    <string name="diag_observing">監視中</string>
+    <string name="diag_no_graphics">描画ブロックなし</string>
+    <string name="diag_no_session">セッションなし</string>
+    <string name="diag_unknown">不明</string>
 </resources>

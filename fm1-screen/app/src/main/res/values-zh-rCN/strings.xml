@@ -83,4 +83,15 @@
     <string name="diag_all">全部</string>
     <string name="diag_more">显示更多</string>
     <string name="diag_buffers">缓冲区</string>
+    <string name="diag_open">已打开</string>
+    <string name="diag_closed">已关闭</string>
+    <string name="diag_no_samples">无采样</string>
+    <string name="diag_no_data">无数据</string>
+    <string name="diag_p95">内部 P95 延迟</string>
+    <string name="diag_cpu">归一化 CPU</string>
+    <string name="diag_rx">RX 占用率</string>
+    <string name="diag_observing">正在监测</string>
+    <string name="diag_no_graphics">无图形数据块</string>
+    <string name="diag_no_session">无会话</string>
+    <string name="diag_unknown">未知</string>
 </resources>

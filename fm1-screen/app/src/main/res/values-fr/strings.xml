@@ -83,4 +83,15 @@
     <string name="diag_all">Tout</string>
     <string name="diag_more">Afficher plus</string>
     <string name="diag_buffers">Tampons</string>
+    <string name="diag_open">ouvert</string>
+    <string name="diag_closed">fermé</string>
+    <string name="diag_no_samples">aucune mesure</string>
+    <string name="diag_no_data">aucune donnée</string>
+    <string name="diag_p95">Latence interne P95</string>
+    <string name="diag_cpu">CPU normalisé</string>
+    <string name="diag_rx">Occupation RX</string>
+    <string name="diag_observing">Observation en cours</string>
+    <string name="diag_no_graphics">Aucun bloc graphique</string>
+    <string name="diag_no_session">aucune session</string>
+    <string name="diag_unknown">inconnu</string>
 </resources>

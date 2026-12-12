@@ -83,4 +83,15 @@
     <string name="diag_all">Alle</string>
     <string name="diag_more">Mehr anzeigen</string>
     <string name="diag_buffers">Puffer</string>
+    <string name="diag_open">offen</string>
+    <string name="diag_closed">geschlossen</string>
+    <string name="diag_no_samples">keine Messwerte</string>
+    <string name="diag_no_data">keine Daten</string>
+    <string name="diag_p95">Interne P95-Latenz</string>
+    <string name="diag_cpu">Normierte CPU-Last</string>
+    <string name="diag_rx">RX-Auslastung</string>
+    <string name="diag_observing">Messung läuft</string>
+    <string name="diag_no_graphics">Keine Grafikblöcke</string>
+    <string name="diag_no_session">keine Sitzung</string>
+    <string name="diag_unknown">unbekannt</string>
 </resources>

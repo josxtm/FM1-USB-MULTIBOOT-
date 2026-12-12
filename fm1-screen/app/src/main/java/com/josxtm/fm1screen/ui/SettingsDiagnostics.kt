@@ -43,15 +43,15 @@ internal fun DiagnosticsSettings(app: MainActivity) {
         ports.rxOpen -> HealthLevel.OK
         else -> HealthLevel.UNKNOWN
     }, stats.state.title)
-    Note("RX ${if (ports.rxOpen) "abierto" else "cerrado"} · TX ${if (ports.txOpen) "abierto" else "cerrado"}")
-    Status(healthLevel(latency?.p95Ms, 20.0, 50.0), "Latencia interna P95 · ${latency?.p95Ms?.let { "${decimal(it)} ms" } ?: "sin muestras"}")
-    Status(healthLevel(cpu, 40.0, 70.0), "CPU normalizada · ${percent(cpu)}")
-    Status(healthLevel(queue, 25.0, 75.0), "Ocupación RX · ${percent(queue)}")
+    Note("RX ${if (ports.rxOpen) screenString(R.string.diag_open) else screenString(R.string.diag_closed)} · TX ${if (ports.txOpen) screenString(R.string.diag_open) else screenString(R.string.diag_closed)}")
+    Status(healthLevel(latency?.p95Ms, 20.0, 50.0), "${screenString(R.string.diag_p95)} · ${latency?.p95Ms?.let { "${decimal(it)} ms" } ?: screenString(R.string.diag_no_samples)}")
+    Status(healthLevel(cpu, 40.0, 70.0), "${screenString(R.string.diag_cpu)} · ${percent(cpu)}")
+    Status(healthLevel(queue, 25.0, 75.0), "${screenString(R.string.diag_rx)} · ${percent(queue)}")
 
     val remaining = app.analysisRemaining
     if (remaining == null) Action(screenString(R.string.diag_analyze), Glyph.ACTIVITY, enabled = app.canAnalyze, click = app::startAnalysis)
     else {
-        Note("Observación en curso · $remaining s")
+        Note("${screenString(R.string.diag_observing)} · $remaining s")
         Action(screenString(R.string.diag_cancel), Glyph.CLOSE, click = app::cancelAnalysis)
     }
     app.analysisFinding?.let {
@@ -79,7 +79,7 @@ internal fun DiagnosticsSettings(app: MainActivity) {
         else Note("FPS recibidos · sin marca de fotograma de origen")
         Note("${stats.blocks} bloques · ${stats.fullFrames} coberturas completas · ${stats.coverage * 100 / (SIDE * SIDE)} % del LCD")
         Note("${app.uiDiscardedFrames} presentaciones omitidas · ${app.transferBytes} B transferidos por regiones")
-        Note(stats.sinceGraphicsMs?.let { "Último bloque hace ${it / 1000.0} s" } ?: "Sin bloques gráficos")
+        Note(stats.sinceGraphicsMs?.let { "Último bloque hace ${it / 1000.0} s" } ?: screenString(R.string.diag_no_graphics))
     }
     Disclosure(screenString(R.string.diag_latency)) {
         Note("Tiempos internos · del callback MIDI al registro de dibujo Android")
@@ -116,9 +116,9 @@ internal fun DiagnosticsSettings(app: MainActivity) {
         else Note("Pérdida de bloques · no medible sin secuencia")
     }
     Disclosure(screenString(R.string.diag_stability)) {
-        Note("Duración · ${stats.sessionMillis?.let { "${it / 1_000} s" } ?: "sin sesión"}")
-        Note("Último envío de inicio o renovación · ${stats.sinceRenewalMs?.let { "$it ms" } ?: "sin dato"}")
-        Note("Última señal de sesión · ${stats.sinceSessionMs?.let { "$it ms" } ?: "sin dato"}")
+        Note("Duración · ${stats.sessionMillis?.let { "${it / 1_000} s" } ?: screenString(R.string.diag_no_session)}")
+        Note("Último envío de inicio o renovación · ${stats.sinceRenewalMs?.let { "$it ms" } ?: screenString(R.string.diag_unknown)}")
+        Note("Última señal de sesión · ${stats.sinceSessionMs?.let { "$it ms" } ?: screenString(R.string.diag_unknown)}")
         Note("${ports.reconnections} reconexiones · ${stats.manualResync} resincronizaciones manuales · ${stats.retries} reintentos")
         Note("${stats.bad} tramas gráficas SysEx inválidas")
     }
@@ -131,7 +131,8 @@ internal fun DiagnosticsSettings(app: MainActivity) {
     }
 }
 
-private fun percent(value: Double?) = value?.let { "${decimal(it)} %" } ?: "sin datos"
+@Composable
+private fun percent(value: Double?) = value?.let { "${decimal(it)} %" } ?: screenString(R.string.diag_no_data)
 private fun decimal(value: Double) = String.format(Locale.ROOT, "%.2f", value)
 
 @Composable
