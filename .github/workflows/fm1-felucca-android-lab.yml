@@ -5,7 +5,7 @@ on:
     paths:
       - '.github/workflows/fm1-felucca-android-lab.yml'
       - 'fm1-screen/app/src/**/felucca/**'
-      - 'fm1-screen/tests/validate_felucca_android.sh'
+      - 'fm1-screen/tests/*felucca_android*.sh'
       - 'fm1-screen/tools/felucca-*'
       - 'fm1-screen/assets/felucca-lab/**'
 permissions:
@@ -34,10 +34,6 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - uses: gradle/actions/wrapper-validation@v4
-      - uses: gradle/actions/setup-gradle@v4
-        with:
-          cache-read-only: true
       - uses: android-actions/setup-android@v3
         with:
           packages: 'platforms;android-35 build-tools;35.0.0'
@@ -77,9 +73,10 @@ jobs:
           sh fm1-screen/tools/felucca-bridge-build.sh "$FELUCCA"
           node fm1-screen/tools/felucca-stage-android.mjs "$FELUCCA" fm1-screen/app/src/debug/assets/felucca-lab
           (cd fm1-screen/app/src/debug/assets/felucca-lab && sha256sum *.wasm recipe.json) > evidence/asset-sha256.txt
-      - name: Compile once for both emulators
-        working-directory: fm1-screen
-        run: ./gradlew --no-daemon :app:assembleDebug :app:assembleDebugAndroidTest
+      - name: Build a permissionless lab APK once for both emulators (no Gradle)
+        run: |
+          bash fm1-screen/tests/build_felucca_android_lab.sh "$RUNNER_TEMP/felucca-lab.apk" "$GITHUB_WORKSPACE/fm1-screen/app/src/debug/assets/felucca-lab"
+          (cd "$RUNNER_TEMP" && sha256sum felucca-lab.apk) > evidence/local-apk.sha256
       - name: Enable KVM on disposable runner
         id: kvm
         run: |
@@ -95,7 +92,7 @@ jobs:
           target: google_apis
           avd-name: felucca-lab-api29
           emulator-options: -no-snapshot -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
-          script: bash fm1-screen/tests/validate_felucca_android.sh 29 evidence/api29
+          script: bash fm1-screen/tests/validate_felucca_android.sh 29 evidence/api29 "$RUNNER_TEMP/felucca-lab.apk"
       - name: Android 35 WebView
         if: '!cancelled() && steps.kvm.outcome == ''success'''
         uses: reactivecircus/android-emulator-runner@v2
@@ -105,7 +102,7 @@ jobs:
           target: google_apis
           avd-name: felucca-lab-api35
           emulator-options: -no-snapshot -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
-          script: bash fm1-screen/tests/validate_felucca_android.sh 35 evidence/api35
+          script: bash fm1-screen/tests/validate_felucca_android.sh 35 evidence/api35 "$RUNNER_TEMP/felucca-lab.apk"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

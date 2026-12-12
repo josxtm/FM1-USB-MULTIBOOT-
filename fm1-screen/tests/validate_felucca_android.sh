@@ -5,7 +5,9 @@ api=${1:?API 29 or 35}
 out=${2:?evidence directory}
 [[ "$api" == 29 || "$api" == 35 ]]
 here=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
+apk=${3:-}
 app=com.josxtm.fm1screen
+if [[ -n "$apk" ]]; then app=com.josxtm.fm1screen.lab; fi
 mkdir -p "$out"
 mapfile -t serials < <(adb devices | awk 'NR > 1 && NF {print $1}')
 [[ "${#serials[@]}" == 1 && "${serials[0]}" =~ ^emulator-[0-9]+$ ]]
@@ -21,12 +23,20 @@ prop() { "${d[@]}" shell getprop "$1" | tr -d '\r'; }
 "${d[@]}" shell settings get global mobile_data | tr -d '\r' | grep -Fx 0
 "${d[@]}" shell dumpsys webviewupdate > "$out/webview.txt"
 "${d[@]}" shell dumpsys midi > "$out/midi-before.txt"
-"${d[@]}" install -r "$here/app/build/outputs/apk/debug/app-debug.apk"
-"${d[@]}" install -r "$here/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk"
+if [[ -n "$apk" ]]; then
+  "${d[@]}" install -r "$apk"
+  runner="$app/$app.FeluccaLab"
+  args=()
+else
+  "${d[@]}" install -r "$here/app/build/outputs/apk/debug/app-debug.apk"
+  "${d[@]}" install -r "$here/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk"
+  runner="$app.test/$app.CompatibilityInstrumentation"
+  args=(-e feluccaOffline true)
+fi
 "${d[@]}" logcat -c
 rc=0
-timeout 240 "${d[@]}" shell am instrument -w -e feluccaOffline true \
-  "$app.test/$app.CompatibilityInstrumentation" | tee "$out/instrumentation.txt" || rc=$?
+timeout 240 "${d[@]}" shell am instrument -w "${args[@]}" "$runner" \
+  | tee "$out/instrumentation.txt" || rc=$?
 "${d[@]}" logcat -d -v brief FeluccaProbe:I chromium:W '*:S' > "$out/webview-probe.txt"
 "${d[@]}" shell dumpsys midi > "$out/midi-after.txt"
 [[ "$rc" == 0 ]]

@@ -1,6 +1,6 @@
 # FM1 SCREEN · Felucca 1.8.4 · Validación Android offline
 
-**Autoridad:** entorno virtual de laboratorio, no LCD del instrumento. Base funcional: `6d6cb0f` (Bloque B y [receta de activos](FELUCCA-184-ANDROID-BLOCK-B.md)). Conserva código y permisos de SCREEN 032, GUI y traducciones intactas. El workflow se limita a PR de la rama del laboratorio. No publica APK ni WASM: archiva solo registros, métricas y PNG de laboratorio.
+**Autoridad:** entorno virtual de laboratorio, no LCD del instrumento. Base funcional: `6d6cb0f` (Bloque B y [receta de activos](FELUCCA-184-ANDROID-BLOCK-B.md)). Conserva código y permisos de SCREEN 032, GUI y traducciones intactas. El workflow se limita a PR de la rama del laboratorio. El intento [48925546456](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/48925546456) preparó ambos WASM exactos, pero Gradle no resolvió Kotlin 2.1.21; no arrancó Android. Ruta nueva: APK mínimo sin dependencias Gradle/Kotlin, compilado con Java 17 y build-tools 35.0.0. Usa las mismas clases de producción y la misma sonda, sin permisos, GUI ni servicios. No acredita la compilación ni la integración visual de SCREEN completo. No publica APK ni WASM: archiva solo registros, métricas y PNG de laboratorio.
 
 ## Criterios previos
 
@@ -19,7 +19,7 @@ ORIGINAL corresponde al arranque virtual fijado. BRIDGE_REPLAY demuestra aplicac
 
 ## Reproducción y custodia
 
-Ejecutar el workflow de laboratorio desde la PR (instalación previa online de SDK y dependencias, ejecución del instrumento virtual sin red). Para uso local, preparar los activos y compilar según el Bloque B, luego ejecutar `bash tests/validate_felucca_android.sh 29 ruta-de-evidencia` o sustituir 29 por 35 con una imagen AOSP/Google APIs equivalente. Usar solo un AVD de pruebas, nunca una tablet de producción: verificamos huella de emulador y un único destino local antes de desactivar la red e instalar.
+Ejecutar el workflow de laboratorio desde la PR (instalación previa online de SDK y dependencias, ejecución del instrumento virtual sin red). Para el APK aislado, ejecutar `bash tests/build_felucca_android_lab.sh /ruta/nueva/felucca-lab.apk /ruta/a/activos`; pasar ese APK como tercer argumento del script siguiente. Para probar dentro de la compilación completa de SCREEN, preparar los activos y compilar según el Bloque B, luego ejecutar `bash tests/validate_felucca_android.sh 29 ruta-de-evidencia` o sustituir 29 por 35 con una imagen AOSP/Google APIs equivalente. Usar solo un AVD de pruebas, nunca una tablet de producción: verificamos huella de emulador y un único destino local antes de desactivar la red e instalar.
 
 El CI conserva resultados, recibos de identidad y fotogramas de diagnóstico. Aplicar custodia MWAVE-FM1 solo a originales recuperados y comprobados mediante tamaño, CRC y SHA-256; no declarar respaldo doble sin releer ambos destinos. Código GPL-3.0-only; licencias upstream según el Bloque B.
 
