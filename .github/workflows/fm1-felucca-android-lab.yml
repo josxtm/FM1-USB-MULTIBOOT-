@@ -1,0 +1,129 @@
+name: FM1 Felucca Android offline lab
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - '.github/workflows/fm1-felucca-android-lab.yml'
+      - 'fm1-screen/app/src/**/felucca/**'
+      - 'fm1-screen/tests/*felucca_android*.sh'
+      - 'fm1-screen/tools/felucca-*'
+      - 'fm1-screen/assets/felucca-lab/**'
+permissions:
+  contents: read
+jobs:
+  webview:
+    if: github.head_ref == 'feat/dotjos-felucca-android-offline-b' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: hugelton/Felucca
+          ref: a099e112dafc1654127ad5c9e560257dd0d31159
+          submodules: recursive
+          path: upstream
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: 'platforms;android-35 build-tools;35.0.0'
+      - name: Prepare pinned host dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y python3-pil python3-numpy python3-fonttools python3-lz4
+          git clone --depth 1 --branch 3.1.74 https://github.com/emscripten-core/emsdk.git "$RUNNER_TEMP/emsdk"
+          "$RUNNER_TEMP/emsdk/emsdk" install 3.1.74
+          "$RUNNER_TEMP/emsdk/emsdk" activate 3.1.74
+          echo "$RUNNER_TEMP/emsdk/upstream/emscripten" >> "$GITHUB_PATH"
+          echo "EM_CONFIG=$RUNNER_TEMP/emsdk/.emscripten" >> "$GITHUB_ENV"
+      - name: Reproduce both exact WASMs and stage private debug assets
+        env:
+          SOURCE_DATE_EPOCH: '1797032448'
+        run: |
+          export FELUCCA="$PWD/upstream"
+          test "$(git -C "$FELUCCA" rev-parse HEAD)" = a099e112dafc1654127ad5c9e560257dd0d31159
+          mkdir -p evidence
+          git rev-parse HEAD > evidence/commit.txt
+          git -C "$FELUCCA" rev-parse HEAD > evidence/felucca-commit.txt
+          git -C "$FELUCCA" submodule status --recursive > evidence/submodules.txt
+          emcc --version > evidence/compiler.txt
+          (
+            cd "$FELUCCA"
+            mkdir -p build/gen
+            python3 tools/gen_aa_font.py build/gen/ui_fonts.h --preset inter-tight
+            python3 tools/gen_aa_icons.py build/gen/ui_icons.h
+            python3 tools/gen_aa_keycaps.py build/gen/ui_keycaps.h
+            python3 tools/gen_ui_palettes.py build/gen/ui_palettes.h
+            python3 tools/gen_tables.py build/gen/felucca_tables.h
+            python3 tools/gen_fm6_patches.py build/gen/felucca_fm6.h
+            python3 tools/gen_samples.py build/gen/felucca_samples.h
+            python3 tools/gen_adpcm.py build/gen/felucca_adpcm.h
+            EMU_PREVIEW=0 sh web/emu/build.sh
+          )
+          sh fm1-screen/tools/felucca-bridge-build.sh "$FELUCCA"
+          node fm1-screen/tools/felucca-stage-android.mjs "$FELUCCA" fm1-screen/app/src/debug/assets/felucca-lab
+          (cd fm1-screen/app/src/debug/assets/felucca-lab && sha256sum *.wasm recipe.json) > evidence/asset-sha256.txt
+      - name: Build a permissionless lab APK once for both emulators (no Gradle)
+        run: |
+          bash fm1-screen/tests/build_felucca_android_lab.sh "$RUNNER_TEMP/felucca-lab.apk" "$GITHUB_WORKSPACE/fm1-screen/app/src/debug/assets/felucca-lab"
+          (cd "$RUNNER_TEMP" && sha256sum felucca-lab.apk) > evidence/local-apk.sha256
+      - name: Prepare and diagnose emulator acceleration
+        id: kvm
+        run: |
+          mkdir -p evidence
+          (
+            id
+            uname -a
+            ls -l /dev/kvm || true
+            sudo modprobe kvm || true
+            if grep -qw vmx /proc/cpuinfo; then sudo modprobe kvm_intel || true
+            elif grep -qw svm /proc/cpuinfo; then sudo modprobe kvm_amd || true; fi
+            echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+            sudo udevadm control --reload-rules
+            sudo udevadm trigger --name-match=kvm
+            sudo udevadm settle --timeout=15 || true
+            for attempt in 1 2 3 4 5; do
+              if [[ -c /dev/kvm ]]; then
+                sudo chmod a+rw /dev/kvm
+                break
+              fi
+              sleep 2
+            done
+            ls -l /dev/kvm || true
+          ) 2>&1 | tee evidence/kvm-preflight.txt
+          if python3 -c 'import os,fcntl; fd=os.open("/dev/kvm",os.O_RDWR); assert fcntl.ioctl(fd,0xAE00,0)==12; os.close(fd)' >> evidence/kvm-preflight.txt 2>&1; then
+            echo "disable=false" >> "$GITHUB_OUTPUT"
+            echo "KVM" | tee evidence/acceleration.txt
+          else
+            echo "disable=true" >> "$GITHUB_OUTPUT"
+            echo "TCG/software: functional validation only" | tee evidence/acceleration.txt
+            echo "::warning::KVM unavailable; using supported software emulation, not a performance benchmark."
+          fi
+      - name: Android 35 WebView
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          arch: x86_64
+          target: google_apis
+          avd-name: felucca-lab-api35
+          disable-linux-hw-accel: ${{ steps.kvm.outputs.disable }}
+          emulator-boot-timeout: 1200
+          emulator-options: -no-snapshot -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
+          script: bash fm1-screen/tests/validate_felucca_android.sh 35 evidence/api35 "$RUNNER_TEMP/felucca-lab.apk"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: FM1-FELUCCA-ANDROID-LAB-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence/
+          if-no-files-found: warn
+          retention-days: 30

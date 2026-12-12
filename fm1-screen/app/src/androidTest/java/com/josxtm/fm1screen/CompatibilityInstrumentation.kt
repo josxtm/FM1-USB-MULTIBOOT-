@@ -11,8 +11,11 @@ import java.time.Instant
 import java.util.UUID
 
 class CompatibilityInstrumentation : Instrumentation() {
+    private var feluccaOffline = false
+
     override fun onCreate(arguments: Bundle) {
         super.onCreate(arguments)
+        feluccaOffline = arguments.getString("feluccaOffline") == "true"
         start()
     }
 
@@ -20,6 +23,12 @@ class CompatibilityInstrumentation : Instrumentation() {
         super.onStart()
         val result = Bundle()
         try {
+            if (feluccaOffline) {
+                com.josxtm.fm1screen.felucca.FeluccaDeviceProbe.verify(this)
+                result.putString("result", "FM1_FELUCCA_OFFLINE_PASS")
+                finish(Activity.RESULT_OK, result)
+                return
+            }
             val row = listOf(UUID.randomUUID().toString(), Instant.now().toString(), "fixture", "01.02", "29",
                 "pass", "BIG SCREEN", "USB", "23.5", "pending", "partial", "fail", "Prueba local Ñ")
             CompatibilityOutbox(targetContext).use { box ->
