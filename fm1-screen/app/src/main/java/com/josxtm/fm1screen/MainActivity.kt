@@ -26,6 +26,9 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.ui.platform.testTag
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.windowInsetsPadding
@@ -325,7 +328,9 @@ class MainActivity : ComponentActivity(), TransportListener {
                         Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp),
                             verticalAlignment = Alignment.CenterVertically) {
                             Text("NO LIVE", modifier = Modifier.weight(1f))
-                            Button(onClick = { feluccaVisible = true }, enabled = !faceplate.sheetOpen) {
+                            Button(onClick = { feluccaVisible = true }, enabled = !faceplate.sheetOpen,
+                                modifier = Modifier.widthIn(min = 112.dp).heightIn(min = 48.dp)
+                                    .testTag("felucca-entry")) {
                                 Text("FELUCCA")
                             }
                         }

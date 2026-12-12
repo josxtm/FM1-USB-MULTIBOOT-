@@ -79,11 +79,28 @@ public final class FeluccaMainOverlayProbe {
     // Real coordinate injection, not accessibility ACTION_CLICK, to exercise hit testing.
     private static void touchEntry(Instrumentation host) {
         AccessibilityNodeInfo node = await(host, ENTRY);
+        // A text descendant is not the touch target. Measure the tagged clickable
+        // ancestor, not a larger unrelated container or the glyph bounds.
+        AccessibilityNodeInfo button = null;
+        for (int depth = 0; node != null && depth < 8; depth++, node = node.getParent()) {
+            if (node.isClickable() && node.isEnabled() && node.isVisibleToUser()
+                    && "felucca-entry".equals(node.getViewIdResourceName())) {
+                button = node;
+                break;
+            }
+        }
+        if (button == null) {
+            logVisibleNodes(host);
+            throw new AssertionError("Tagged clickable entry missing");
+        }
         Rect bounds = new Rect();
-        node.getBoundsInScreen(bounds);
+        button.getBoundsInScreen(bounds);
         float density = host.getTargetContext().getResources().getDisplayMetrics().density;
-        if (bounds.width() < 48 * density || bounds.height() < 40 * density)
+        if (bounds.width() < Math.round(48 * density) || bounds.height() < Math.round(48 * density)) {
+            logVisibleNodes(host);
             throw new AssertionError("Entry touch target too small: " + bounds);
+        }
+        Log.i(TAG, "MAIN_ENTRY_TOUCH_BOUNDS " + bounds + " density=" + density);
         long now = SystemClock.uptimeMillis();
         for (int action : new int[]{MotionEvent.ACTION_DOWN, MotionEvent.ACTION_UP}) {
             MotionEvent event = MotionEvent.obtain(now, SystemClock.uptimeMillis(), action,
