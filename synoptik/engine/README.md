@@ -152,3 +152,56 @@ unzip -p "$work/opencv.aar" classes.jar > "$work/official.jar" &&
 git show 5e3f1dadb977bf659f2d8e780415a78f0e4ef425:synoptik/contracts/v0.1/OpticalContract.kt > "$work/OpticalContract.kt" &&
 kotlinc -cp "$work/official.jar" "$work/OpticalContract.kt" src/*.kt -d "$work/check.jar"
 ```
+
+## Diagnóstico por panel y pruebas de ocultación · 12/12/2026 UTC
+
+CODEXJOS · `feat/synoptik-engine` · [PR #214](https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/214).
+El motor expone `panel.diagnostics` en cada cuadro procesado para que integración
+pueda distinguir estos casos sin cambiar el contrato #210. Usar siempre
+`pixelsAt` y la política de presentación antes de pintar.
+
+| `issue` | Evidencia actual | Acción sugerida |
+| --- | --- | --- |
+| `IDENTITY_AMBIGUOUS` | Sin asociación fiable | Ocultar y confirmar de nuevo |
+| `HOUSING_LOST` | No se encontró una carcasa compatible | Ocultar y esperar redetección |
+| `LCD_BOUNDARY` | Falta evidencia de al menos un borde | Ocultar y comprobar encuadre u obstrucción |
+| `LCD_CONTRAST` | Interior sin suficiente contraste | Ocultar y revisar iluminación o pantalla |
+| `LOW_SAMPLING` | Lado menor por debajo de 240 píxeles | Mostrar aviso de calidad si se permite pintar |
+| `null` | Sin advertencia óptica | Mantener las comprobaciones de frescura |
+
+`quad` contiene las cuatro esquinas normalizadas y `samplingMinPx` mide
+el lado mínimo en la imagen original. Ambos son nulos si falla la asociación
+o se pierde la carcasa. Cuando falla solo el LCD describen dónde esperaba
+encontrarlo el motor. Nunca autorizan por sí mismos a mostrar píxeles.
+
+### Historial de prueba
+
+- **FAIL reproducido** con el motor de `ce5fec2` y la nueva escena sintética.
+  `covered shown=12 visible dropped=0 missed detections=0 extras=0`.
+  La diferencia de intensidad podía aparecer en posiciones distintas a lo
+  largo de un lado. El motor mostró la cubierta de rayas y la de ruido en
+  6/6 cuadros cada una. Ahora exige que al menos 32 de 52 muestras de cada
+  lado coincidan en desplazamiento y sentido del cambio de intensidad.
+- [Prueba de estrés](test/StressTest.kt) incluida en `./synoptik/engine/test.sh`.
+  Dos paneles en movimiento, 54 cuadros a intervalos simulados de 40 ms,
+  912 × 408, AKAZE y semilla 31. Seis cuadros por caso con imagen limpia,
+  brillo reducido, desenfoque gaussiano, JPEG de calidad 45, combinación
+  de las tres degradaciones, rayas, ruido, saturación y media pantalla tapada.
+  Las cubiertas se extienden más allá del LCD. Una obstrucción que imite sus
+  cuatro bordes sigue siendo un riesgo. Los umbrales pueden descartar LCD
+  reales de bajo contraste.
+- **PASS** en `6aa9a7f59e6e22de4626f69877de9dd59e890c2b` para estas escenas.
+  0/24 cuadros tapados mostrados, A visible en los otros 30/30, B correcto en
+  54/54. Las 84 proyecciones visibles superan IoU ≥0,8. Error máximo de esquina
+  de 0,263 px respecto de la geometría generada. En 36 cuadros sin reescaneo
+  se midió p95 de 86,5 ms de procesamiento local con carga concurrente de
+  compilación. No se acredita 25 fps ni latencia de cámara a panel.
+- **PASS** de bloqueo de ambas identidades con un salto de exactamente 500 ms
+  y de compilación de fuentes contra el AAR oficial 4.9.0. Entorno y contrato
+  del ensayo anterior. Sin cambio de dependencias ni de permisos. Pendientes
+  material anotado independiente, hardware y verificación de archivo privado.
+- **PASS** de la regresión original por cada método, 120/120 LCD con IoU ≥0,8
+  y cero sobrantes en los 100 cuadros, incluidos 20 negativos. Escaneo completo
+  p50/p95 local en ms de 240/619 con SIFT, 120/204 con ORB y 86/148 con AKAZE.
+  La carga del equipo varía entre ejecuciones. Estos valores no demuestran
+  una mejora de velocidad.
