@@ -62,28 +62,28 @@ internal fun DiagnosticsSettings(app: MainActivity) {
     Disclosure(screenString(R.string.diag_communications)) {
         val identity = stats.identity
         val firmware = if (identity.atlatl) "SKIFF Atlatl ${identity.version.orEmpty()}" else identity.reportedName
-        Note("${app.link.title} · ${stats.wire?.title ?: "Protocolo sin confirmar"}")
-        Note("${screenString(R.string.batch_ident)} · ${firmware?.trim() ?: "desconocida"} · ${identity.packageId ?: "sin identificador de paquete"}")
+        Note("${app.link.title} · ${stats.wire?.title ?: screenString(R.string.batch_unconfirmed)}")
+        Note("${screenString(R.string.batch_ident)} · ${firmware?.trim() ?: screenString(R.string.batch_unknown)} · ${identity.packageId ?: screenString(R.string.batch_no_package)}")
         app.profile?.let { Note("${screenString(R.string.batch_profile)} · ${it.name} · ${it.version}") }
         app.deviceList.forEach { Note(listOf(it.name, it.details).filter(String::isNotBlank).joinToString(" · ")) }
         Note("RX ${stats.midiMessages} mensajes · ${stats.bytesPerSecond} B/s · ${stats.clockMessages} Clock F8")
         Note("TX ${stats.txMessages} mensajes · ${stats.txBytesPerSecond} B/s · ${stats.requests} solicitudes · ${stats.replies} respuestas")
-        stats.lastSysExTx?.let { Note("Último SysEx TX · " + it.take(160)) }
-        stats.lastSysExRx?.let { Note("Último SysEx RX · " + it.take(160)) }
-        app.controlBlocked?.let { Note("Control bloqueado · $it") }
+        stats.lastSysExTx?.let { Note("${screenString(R.string.batch_last_tx)} · " + it.take(160)) }
+        stats.lastSysExRx?.let { Note("${screenString(R.string.batch_last_rx)} · " + it.take(160)) }
+        app.controlBlocked?.let { Note("${screenString(R.string.batch_blocked)} · $it") }
     }
     Disclosure(screenString(R.string.diag_graphics)) {
-        Note("Modo · ${app.presentation.title}")
+        Note("${screenString(R.string.batch_mode)} · ${app.presentation.title}")
         Note("Recibidos ${stats.patchesPerSecond} bloques/s · publicados ${stats.displaysPerSecond}/s · dibujados ${app.rendersPerSecond}/s")
         if (stats.wire == Wire.BIG2) Note("SYNC recibidos · ${stats.syncsPerSecond} fotogramas/s")
-        else Note("FPS recibidos · sin marca de fotograma de origen")
+        else Note(screenString(R.string.batch_no_frame))
         Note("${stats.blocks} bloques · ${stats.fullFrames} coberturas completas · ${stats.coverage * 100 / (SIDE * SIDE)} % del LCD")
         Note("${app.uiDiscardedFrames} presentaciones omitidas · ${app.transferBytes} B transferidos por regiones")
         Note(stats.sinceGraphicsMs?.let { "Último bloque hace ${it / 1000.0} s" } ?: screenString(R.string.diag_no_graphics))
     }
     Disclosure(screenString(R.string.diag_latency)) {
         Note("Tiempos internos · del callback MIDI al registro de dibujo Android")
-        if (app.performanceStages.isEmpty()) Note("Latencia interna sin muestras de MIDI o LCD")
+        if (app.performanceStages.isEmpty()) Note(screenString(R.string.batch_no_latency))
         app.performanceStages.forEach { (stage, sample) ->
             Note("${stage.title} · P50 ${decimal(sample.p50Ms)} · P95 ${decimal(sample.p95Ms)} · P99 ${decimal(sample.p99Ms)} ms · n=${sample.count}")
         }
@@ -103,20 +103,20 @@ internal fun DiagnosticsSettings(app: MainActivity) {
             else -> HealthLevel.OK
         }
         val thermalLabel = when (thermal) {
-            0 -> "normal"; 1 -> "leve"; 2 -> "moderado"; 3 -> "severo"; 4 -> "crítico"
-            5 -> "emergencia"; 6 -> "apagado"; else -> "no disponible"
+            0 -> screenString(R.string.batch_normal); 1 -> screenString(R.string.batch_light); 2 -> screenString(R.string.batch_moderate); 3 -> screenString(R.string.batch_severe); 4 -> screenString(R.string.batch_critical)
+            5 -> screenString(R.string.batch_emergency); 6 -> screenString(R.string.batch_shutdown); else -> screenString(R.string.batch_unavailable)
         }
-        Status(level, "Estado térmico · $thermalLabel")
+        Status(level, "${screenString(R.string.batch_thermal)} · $thermalLabel")
     }
     Disclosure(screenString(R.string.diag_buffers)) {
         val depth = app.rxDepth
         Note("RX ${depth.chunks} fragmentos / ${depth.bytes} B · pico ${depth.peakChunks} / ${depth.peakBytes} B")
         Note("${stats.lostBytes} B descartados en la cola · ${stats.discardedPackets} mensajes descartados")
         if (stats.wire == Wire.BASE) Note("${stats.gaps} bloques ausentes según secuencia")
-        else Note("Pérdida de bloques · no medible sin secuencia")
+        else Note(screenString(R.string.batch_no_loss))
     }
     Disclosure(screenString(R.string.diag_stability)) {
-        Note("Duración · ${stats.sessionMillis?.let { "${it / 1_000} s" } ?: screenString(R.string.diag_no_session)}")
+        Note("${screenString(R.string.batch_duration)} · ${stats.sessionMillis?.let { "${it / 1_000} s" } ?: screenString(R.string.diag_no_session)}")
         Note("Último envío de inicio o renovación · ${stats.sinceRenewalMs?.let { "$it ms" } ?: screenString(R.string.diag_unknown)}")
         Note("Última señal de sesión · ${stats.sinceSessionMs?.let { "$it ms" } ?: screenString(R.string.diag_unknown)}")
         Note("${ports.reconnections} reconexiones · ${stats.manualResync} resincronizaciones manuales · ${stats.retries} reintentos")

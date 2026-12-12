@@ -144,4 +144,24 @@
     <string name="batch_parent">親ファームウェア</string>
     <string name="batch_unclassified">未分類</string>
     <string name="batch_no_data">データなし</string>
+    <string name="batch_unconfirmed">未確認プロトコル</string>
+    <string name="batch_unknown">不明</string>
+    <string name="batch_no_package">パッケージIDなし</string>
+    <string name="batch_last_tx">最終 SysEx TX</string>
+    <string name="batch_last_rx">最終 SysEx RX</string>
+    <string name="batch_blocked">操作ロック中</string>
+    <string name="batch_mode">モード</string>
+    <string name="batch_thermal">温度状態</string>
+    <string name="batch_normal">正常</string>
+    <string name="batch_light">軽度</string>
+    <string name="batch_moderate">中程度</string>
+    <string name="batch_severe">重度</string>
+    <string name="batch_critical">危険</string>
+    <string name="batch_emergency">緊急</string>
+    <string name="batch_shutdown">シャットダウン</string>
+    <string name="batch_unavailable">利用不可</string>
+    <string name="batch_duration">継続時間</string>
+    <string name="batch_no_frame">受信FPS · 元フレームマーカーなし</string>
+    <string name="batch_no_latency">内部遅延：MIDI/LCDサンプルなし</string>
+    <string name="batch_no_loss">ブロック損失 · シーケンスなしでは測定不可</string>
 </resources>

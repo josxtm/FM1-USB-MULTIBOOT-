@@ -144,4 +144,24 @@
     <string name="batch_parent">Basis</string>
     <string name="batch_unclassified">Nicht klassifiziert</string>
     <string name="batch_no_data">Keine Daten</string>
+    <string name="batch_unconfirmed">Unbestätigtes Protokoll</string>
+    <string name="batch_unknown">unbekannt</string>
+    <string name="batch_no_package">keine Paket-ID</string>
+    <string name="batch_last_tx">Letztes SysEx TX</string>
+    <string name="batch_last_rx">Letztes SysEx RX</string>
+    <string name="batch_blocked">Steuerung gesperrt</string>
+    <string name="batch_mode">Modus</string>
+    <string name="batch_thermal">Thermischer Status</string>
+    <string name="batch_normal">normal</string>
+    <string name="batch_light">leicht</string>
+    <string name="batch_moderate">mäßig</string>
+    <string name="batch_severe">schwer</string>
+    <string name="batch_critical">kritisch</string>
+    <string name="batch_emergency">Notfall</string>
+    <string name="batch_shutdown">Abschaltung</string>
+    <string name="batch_unavailable">nicht verfügbar</string>
+    <string name="batch_duration">Dauer</string>
+    <string name="batch_no_frame">Empfangene FPS · keine Quellbildmarkierung</string>
+    <string name="batch_no_latency">Interne Latenz: keine MIDI- oder LCD-Messwerte</string>
+    <string name="batch_no_loss">Blockverlust · ohne Sequenz nicht messbar</string>
 </resources>

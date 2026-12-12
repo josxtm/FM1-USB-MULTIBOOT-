@@ -144,4 +144,24 @@
     <string name="batch_parent">上游固件</string>
     <string name="batch_unclassified">未分类</string>
     <string name="batch_no_data">无数据</string>
+    <string name="batch_unconfirmed">协议未确认</string>
+    <string name="batch_unknown">未知</string>
+    <string name="batch_no_package">无软件包标识</string>
+    <string name="batch_last_tx">最近 SysEx TX</string>
+    <string name="batch_last_rx">最近 SysEx RX</string>
+    <string name="batch_blocked">控制已锁定</string>
+    <string name="batch_mode">模式</string>
+    <string name="batch_thermal">温度状态</string>
+    <string name="batch_normal">正常</string>
+    <string name="batch_light">轻微</string>
+    <string name="batch_moderate">中等</string>
+    <string name="batch_severe">严重</string>
+    <string name="batch_critical">危急</string>
+    <string name="batch_emergency">紧急</string>
+    <string name="batch_shutdown">关机</string>
+    <string name="batch_unavailable">不可用</string>
+    <string name="batch_duration">持续时间</string>
+    <string name="batch_no_frame">接收 FPS · 无源帧标记</string>
+    <string name="batch_no_latency">内部延迟：无 MIDI 或 LCD 样本</string>
+    <string name="batch_no_loss">块丢失 · 无序列无法测量</string>
 </resources>

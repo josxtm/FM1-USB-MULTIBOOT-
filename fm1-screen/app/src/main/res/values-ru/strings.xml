@@ -144,4 +144,24 @@
     <string name="batch_parent">Базовая прошивка</string>
     <string name="batch_unclassified">Не классифицировано</string>
     <string name="batch_no_data">Нет данных</string>
+    <string name="batch_unconfirmed">Протокол не подтверждён</string>
+    <string name="batch_unknown">неизвестно</string>
+    <string name="batch_no_package">нет ID пакета</string>
+    <string name="batch_last_tx">Последний SysEx TX</string>
+    <string name="batch_last_rx">Последний SysEx RX</string>
+    <string name="batch_blocked">Управление заблокировано</string>
+    <string name="batch_mode">Режим</string>
+    <string name="batch_thermal">Тепловое состояние</string>
+    <string name="batch_normal">норма</string>
+    <string name="batch_light">лёгкий</string>
+    <string name="batch_moderate">умеренный</string>
+    <string name="batch_severe">сильный</string>
+    <string name="batch_critical">критический</string>
+    <string name="batch_emergency">аварийный</string>
+    <string name="batch_shutdown">отключение</string>
+    <string name="batch_unavailable">недоступно</string>
+    <string name="batch_duration">Длительность</string>
+    <string name="batch_no_frame">Принятые FPS · нет метки исходного кадра</string>
+    <string name="batch_no_latency">Внутренняя задержка: нет измерений MIDI или LCD</string>
+    <string name="batch_no_loss">Потеря блоков · без последовательности не измеряется</string>
 </resources>

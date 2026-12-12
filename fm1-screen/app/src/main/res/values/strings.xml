@@ -144,4 +144,24 @@
     <string name="batch_parent">Padre</string>
     <string name="batch_unclassified">Sin clasificar</string>
     <string name="batch_no_data">Sin datos</string>
+    <string name="batch_unconfirmed">Protocolo sin confirmar</string>
+    <string name="batch_unknown">desconocida</string>
+    <string name="batch_no_package">sin identificador de paquete</string>
+    <string name="batch_last_tx">Último SysEx TX</string>
+    <string name="batch_last_rx">Último SysEx RX</string>
+    <string name="batch_blocked">Control bloqueado</string>
+    <string name="batch_mode">Modo</string>
+    <string name="batch_thermal">Estado térmico</string>
+    <string name="batch_normal">normal</string>
+    <string name="batch_light">leve</string>
+    <string name="batch_moderate">moderado</string>
+    <string name="batch_severe">severo</string>
+    <string name="batch_critical">crítico</string>
+    <string name="batch_emergency">emergencia</string>
+    <string name="batch_shutdown">apagado</string>
+    <string name="batch_unavailable">no disponible</string>
+    <string name="batch_duration">Duración</string>
+    <string name="batch_no_frame">FPS recibidos · sin marca de fotograma de origen</string>
+    <string name="batch_no_latency">Latencia interna sin muestras de MIDI o LCD</string>
+    <string name="batch_no_loss">Pérdida de bloques · no medible sin secuencia</string>
 </resources>
