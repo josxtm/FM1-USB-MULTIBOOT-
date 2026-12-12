@@ -11,26 +11,40 @@ La suite genera sus propios datos. No se distribuye una plantilla física ni se 
 
 ## Reproducción en Linux
 
-Usar JDK 21, Kotlin/JVM 1.9.24 (`kotlinc` y `kotlin` en PATH), Git y sha256sum.
+Usar JDK 21, Kotlin/JVM 1.9.24 (`kotlinc` y `kotlin` en PATH), Git, sha256sum y unzip para el AAR.
 Desde la raíz, preparar una vez el contrato propuesto [#210](https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/210)
-y el paquete de escritorio para las pruebas. No se cambia de rama.
+y los paquetes de OpenCV para escritorio y Android. No se cambia de rama.
 
 ```sh
 git fetch --depth=1 origin refs/pull/210/head
 export OPENCV_JAR="$HOME/opencv-4.9.0-0.jar"
+export OPENCV_AAR="$HOME/opencv-4.9.0.aar"
 curl -fL https://repo.maven.apache.org/maven2/org/openpnp/opencv/4.9.0-0/opencv-4.9.0-0.jar -o "$OPENCV_JAR"
+curl -fL https://repo.maven.apache.org/maven2/org/opencv/opencv/4.9.0/opencv-4.9.0.aar -o "$OPENCV_AAR"
 ./synoptik/engine/test.sh
 ```
 
-La última orden funciona sin red, webcam ni Gradle. Ejecuta las regresiones,
+Una vez preparados los archivos, ejecutar solo la última orden por lote de cambios.
+El script invoca `kotlinc` una vez para el contrato, el motor y todas las pruebas.
+Con `OPENCV_AAR` configurado, la API de OpenCV para compilar proviene únicamente
+de `classes.jar` del AAR oficial. Del paquete de escritorio se extrae solo el
+cargador de pruebas. Los dos grupos de pruebas reutilizan el mismo código
+compilado con las bibliotecas nativas de escritorio. Sin `OPENCV_AAR` se conserva
+la ejecución JVM y el registro indica que se omitió la comprobación Android.
+
+La última orden funciona sin red, webcam ni Gradle. Ejecuta las 15 comprobaciones
+de #210 y después las regresiones del motor,
 el ensayo 4K, 360.000 pasos de reloj y 5.000 cuadros con dos paneles.
 Para cambiar la longitud de la prueba de vídeo usar, por ejemplo,
 `SYNOPTIK_ENDURANCE_FRAMES=25000 ./synoptik/engine/test.sh`.
 Rango permitido de 100 a 1.000.000 cuadros. Las pruebas de detección conservan
-los mismos 100 cuadros por método. El script verifica SHA-256 de los dos
-insumos y compila contra la fuente exacta de #210 en `5e3f1dadb977bf659f2d8e780415a78f0e4ef425`.
+los mismos 100 cuadros por método. El script verifica el SHA-256 de cada
+insumo y compila contra la fuente exacta de #210 en `5e3f1dadb977bf659f2d8e780415a78f0e4ef425`.
 Si esa revisión ya no está en la punta, usar `CONTRACT_KT` con la ruta absoluta de la copia
-verificada de OpticalContract.kt. Una discrepancia detiene la prueba.
+verificada de OpticalContract.kt y colocar ContractTest.kt junto a ella.
+Si falta ContractTest.kt tanto en Git como en esa carpeta, aparece `SKIP #210`
+y se ejecutan las pruebas del motor. Una huella incorrecta detiene el lote
+antes de compilar.
 El cargador `nu.pattern` de OpenPnP se usa solo en [la prueba JVM](test/EngineTest.kt).
 CODEXJAV debe seleccionar una única biblioteca para Android tras revisar ABI,
 licencias, permisos y compilación. No empaquetar el JAR de escritorio.
@@ -191,17 +205,9 @@ pendiente en ambos destinos. La PR presenta fuentes para revisión y no cierra l
 
 **PASS de compilación de fuentes** en el mismo SHA con el classes.jar del
 AAR oficial org.opencv:opencv:4.9.0. No se ha enlazado ni cargado código nativo
-Android. Desde `synoptik/engine`, con el contrato anterior disponible en Git,
-se puede repetir en un directorio temporal con estas órdenes.
-
-```sh
-work=$(mktemp -d)
-curl -fL https://repo.maven.apache.org/maven2/org/opencv/opencv/4.9.0/opencv-4.9.0.aar -o "$work/opencv.aar"
-echo "932519cec0b771759fd2910f9ba33beea06408d752f7e6b51b01b5ddac9d8dab  $work/opencv.aar" | sha256sum -c - &&
-unzip -p "$work/opencv.aar" classes.jar > "$work/official.jar" &&
-git show 5e3f1dadb977bf659f2d8e780415a78f0e4ef425:synoptik/contracts/v0.1/OpticalContract.kt > "$work/OpticalContract.kt" &&
-kotlinc -cp "$work/official.jar" "$work/OpticalContract.kt" src/*.kt -d "$work/check.jar"
-```
+Android. En las revisiones posteriores se usa la [ejecución agrupada](#reproducción-en-linux)
+con `OPENCV_AAR` para comprobar esa API y ejecutar las pruebas en una sola compilación.
+La comprobación no ensambla una APK.
 
 ## Diagnóstico por panel y pruebas de ocultación · 12/12/2026 UTC
 
@@ -255,3 +261,14 @@ encontrarlo el motor. Nunca autorizan por sí mismos a mostrar píxeles.
   p50/p95 local en ms de 240/619 con SIFT, 120/204 con ORB y 86/148 con AKAZE.
   La carga del equipo varía entre ejecuciones. Estos valores no demuestran
   una mejora de velocidad.
+
+## Comprobación agrupada · 12/12/2026 UTC
+
+CODEXJOS · rama `feat/synoptik-engine`, base `5cb7fab`, script Git
+`27385f159e95aa0349fa63d6ea29376eed3d13ab`. PASS en Linux con Kotlin
+1.9.24, JDK 21 y OpenCV 4.9.0. Una invocación de `kotlinc` contra la API
+Android generó el JAR que ejecutó los 15 casos del contrato y la suite JVM
+del motor. Pasaron la escena 4K, 120/120 LCD por método sin sobrantes y
+la resistencia predeterminada de 5.000 cuadros. Se comprobó también que
+un AAR de huella incorrecta detiene el proceso antes de compilar.
+No se midió el ahorro de tiempo frente a ejecuciones separadas.
