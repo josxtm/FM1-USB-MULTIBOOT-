@@ -7,3 +7,4 @@ local.properties
 distribution/
 __pycache__/
 test-distribution/
+/app/src/debug/assets/felucca-lab/
