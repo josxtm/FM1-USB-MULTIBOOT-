@@ -41,8 +41,7 @@ public final class FeluccaVirtualPanel extends LinearLayout {
         image.setTag("felucca-image");
         image.setContentDescription("Imagen virtual offline; no es el LCD físico");
         image.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        addView(image, new LayoutParams(-1, 0, 1f));
-
+        // Keep the action strip above the weighted image, inside the visible area.
         LinearLayout actions = new LinearLayout(context);
         actions.setOrientation(HORIZONTAL);
         addView(actions, new LayoutParams(-1, -2));
@@ -51,6 +50,7 @@ public final class FeluccaVirtualPanel extends LinearLayout {
         addButton(actions, "Estado sintético", "felucca-bridge", () ->
                 render(FeluccaOfflinePreview.Route.BRIDGE_REPLAY));
         addButton(actions, "Cancelar", "felucca-cancel", this::clear);
+        addView(image, new LayoutParams(-1, 0, 1f));
         clear();
     }
 
@@ -61,6 +61,8 @@ public final class FeluccaVirtualPanel extends LinearLayout {
     private void addButton(LinearLayout row, String label, String tag, Runnable run) {
         Button button = new Button(getContext());
         button.setText(label);
+        button.setAllCaps(false);
+        button.setContentDescription(label);
         button.setTag(tag);
         button.setOnClickListener(v -> run.run());
         row.addView(button, new LayoutParams(0, -2, 1f));

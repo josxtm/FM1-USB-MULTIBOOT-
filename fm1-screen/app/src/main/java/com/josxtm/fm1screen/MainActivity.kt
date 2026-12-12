@@ -335,7 +335,7 @@ class MainActivity : ComponentActivity(), TransportListener {
                     Dialog(onDismissRequest = ::closeFelucca,
                         properties = DialogProperties(usePlatformDefaultWidth = false, dismissOnClickOutside = false)) {
                         Surface(Modifier.fillMaxSize()) {
-                            Column(Modifier.fillMaxSize()) {
+                            Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
                                 TextButton(onClick = ::closeFelucca, modifier = Modifier.align(Alignment.End)) {
                                     Text("Cerrar visor virtual")
                                 }

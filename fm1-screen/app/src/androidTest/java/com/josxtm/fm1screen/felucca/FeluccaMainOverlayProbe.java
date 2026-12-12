@@ -5,6 +5,7 @@ import android.app.Activity;
 import android.app.Instrumentation;
 import android.content.Intent;
 import android.os.SystemClock;
+import android.graphics.Rect;
 import android.util.Log;
 import android.view.accessibility.AccessibilityNodeInfo;
 import java.util.ArrayDeque;
@@ -52,14 +53,41 @@ public final class FeluccaMainOverlayProbe {
         queue.add(root);
         for (int count = 0; !queue.isEmpty() && count < 2000; count++) {
             AccessibilityNodeInfo node = queue.removeFirst();
-            if (node.getText() != null && label.contentEquals(node.getText()) && node.isVisibleToUser())
-                return node;
+            if (matches(node, label) && node.isVisibleToUser()) {
+                Rect bounds = new Rect();
+                node.getBoundsInScreen(bounds);
+                if (!bounds.isEmpty()) return node;
+            }
             for (int i = 0; i < node.getChildCount(); i++) {
                 AccessibilityNodeInfo child = node.getChild(i);
                 if (child != null) queue.addLast(child);
             }
         }
         return null;
+    }
+
+    private static boolean matches(AccessibilityNodeInfo node, String label) {
+        return (node.getText() != null && label.contentEquals(node.getText())) ||
+                (node.getContentDescription() != null && label.contentEquals(node.getContentDescription()));
+    }
+
+    private static void logVisibleNodes(Instrumentation host) {
+        AccessibilityNodeInfo root = host.getUiAutomation().getRootInActiveWindow();
+        if (root == null) { Log.e(TAG, "OVERLAY_TREE empty"); return; }
+        ArrayDeque<AccessibilityNodeInfo> queue = new ArrayDeque<>();
+        queue.add(root);
+        for (int count = 0; !queue.isEmpty() && count < 120; count++) {
+            AccessibilityNodeInfo node = queue.removeFirst();
+            Rect bounds = new Rect();
+            node.getBoundsInScreen(bounds);
+            Log.e(TAG, "OVERLAY_TREE class=" + node.getClassName() + " text=" + node.getText()
+                    + " desc=" + node.getContentDescription() + " visible=" + node.isVisibleToUser()
+                    + " clickable=" + node.isClickable() + " bounds=" + bounds);
+            for (int i = 0; i < node.getChildCount(); i++) {
+                AccessibilityNodeInfo child = node.getChild(i);
+                if (child != null) queue.addLast(child);
+            }
+        }
     }
 
     private static AccessibilityNodeInfo await(Instrumentation host, String label) {
@@ -69,6 +97,7 @@ public final class FeluccaMainOverlayProbe {
             if (node != null) return node;
             SystemClock.sleep(100);
         }
+        logVisibleNodes(host);
         throw new AssertionError("Missing visible label: " + label);
     }
 
@@ -77,6 +106,7 @@ public final class FeluccaMainOverlayProbe {
         for (int depth = 0; node != null && depth < 8; depth++, node = node.getParent()) {
             if (node.isClickable() && node.performAction(AccessibilityNodeInfo.ACTION_CLICK)) return;
         }
+        logVisibleNodes(host);
         throw new AssertionError("Cannot click: " + label);
     }
 }
