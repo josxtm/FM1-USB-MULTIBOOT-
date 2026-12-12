@@ -198,6 +198,7 @@ fun main() = withMats {
     Core.setRNGSeed(31)
     println("OpenCV ${Core.VERSION}")
     val ref = housing().temp()
+    continuityTests(ref)
     genericTests(ref)
     guards(ref)
     tracking(ref)

@@ -15,8 +15,9 @@ internal data class Pairing(val ref: Point, val scene: Point)
 internal data class Hit(val q: List<Point>, val anchors: List<Pairing>, val score: Double)
 
 /** Calibrated housing in reference pixels. Mutable, confined to one analysis thread. */
-internal class Detector(reference: Mat, lcd: Quad, method: Features, mask: Mat?, private val aspect: Double) : Closeable {
-    private val screen = lcd.pixels(reference.cols(), reference.rows())
+internal class Detector private constructor(
+    private val method: Features, private val aspect: Double, private val screen: List<Point>
+) : Closeable {
     private val extractor: Feature2D = when (method) {
         Features.SIFT -> SIFT.create(2400)
         Features.ORB -> ORB.create(2800)
@@ -24,9 +25,22 @@ internal class Detector(reference: Mat, lcd: Quad, method: Features, mask: Mat?,
     }
     private val matcher = BFMatcher.create(extractor.defaultNorm(), false)
     private val descriptors = Mat()
-    private val points: List<KeyPoint>
+    private var points = emptyList<Point>()
 
-    init {
+    constructor(saved: Reference) : this(saved.method, saved.profile.aspect, saved.screen) {
+        try {
+            saved.populate(descriptors, extractor.descriptorType(), extractor.descriptorSize())
+            points = saved.points
+        } catch (e: Exception) {
+            close()
+            throw e
+        }
+    }
+
+    fun export(profile: OpticalProfile) = Reference.encode(profile, method, screen, points, descriptors)
+
+    constructor(reference: Mat, lcd: Quad, method: Features, mask: Mat?, aspect: Double) :
+        this(method, aspect, lcd.pixels(reference.cols(), reference.rows())) {
         try {
             points = withMats {
                 val mono = Mat().temp()
@@ -45,7 +59,7 @@ internal class Detector(reference: Mat, lcd: Quad, method: Features, mask: Mat?,
                 val keys = MatOfKeyPoint().temp()
                 extractor.detectAndCompute(mono, allowed, keys, descriptors)
                 require(keys.rows() >= MIN) { "Insufficient static housing detail" }
-                keys.toList()
+                keys.toList().map { it.pt }
             }
         } catch (e: Exception) {
             close()
@@ -76,7 +90,7 @@ internal class Detector(reference: Mat, lcd: Quad, method: Features, mask: Mat?,
                 val m = pair.toArray()
                 if (m.size < 2 || m[0].distance >= .75 * m[1].distance) return@mapNotNull null
                 val point = scene[m[0].queryIdx].pt
-                Pairing(points[m[0].trainIdx].pt,
+                Pairing(points[m[0].trainIdx],
                     Point((point.x+.5)/scale-.5, (point.y+.5)/scale-.5))
             }
         } finally {

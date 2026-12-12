@@ -1,11 +1,12 @@
 package synoptik.engine
 
+import org.opencv.core.Core
 import org.opencv.core.Mat
 import synoptik.contract.*
 import java.io.Closeable
 
 /** Evidence from this frame only. Presentation and expiry remain governed by #210. */
-enum class PanelIssue { IDENTITY_AMBIGUOUS, HOUSING_LOST, LCD_BOUNDARY, LCD_CONTRAST, LOW_SAMPLING }
+enum class PanelIssue { REPEATED_FRAME, IDENTITY_AMBIGUOUS, HOUSING_LOST, LCD_BOUNDARY, LCD_CONTRAST, LOW_SAMPLING }
 
 data class PanelDiagnostics(
     val issue: PanelIssue?,
@@ -45,17 +46,37 @@ class Result internal constructor(
  * One instance per active capture session. Call serially. Reference and mask
  * are borrowed during construction only. Inputs remain owned by the caller.
  */
-class OpticalEngine(
+class OpticalEngine private constructor(
     val session: ActiveSession,
-    reference: Mat,
-    lcd: Quad,
-    method: Features = Features.AKAZE,
-    housingMask: Mat? = null,
-    val profile: OpticalProfile = OpticalProfile.FM1,
-    // Explicit deployment guarantee, disabled permanently after any multi-hit scan.
-    private val singleDevice: Boolean = false
+    val profile: OpticalProfile,
+    private val singleDevice: Boolean,
+    private val detector: Detector
 ) : Closeable {
-    private val detector = Detector(reference, lcd, method, housingMask, profile.aspect)
+    constructor(
+        session: ActiveSession,
+        reference: Mat,
+        lcd: Quad,
+        method: Features = Features.AKAZE,
+        housingMask: Mat? = null,
+        profile: OpticalProfile = OpticalProfile.FM1,
+        singleDevice: Boolean = false
+    ) : this(session, profile, singleDevice, Detector(reference, lcd, method, housingMask, profile.aspect))
+
+    fun exportReference(): ByteArray {
+        check(!closed)
+        return detector.export(profile)
+    }
+
+    companion object {
+        /** Always start without assignments or single-device assumptions. */
+        fun restore(session: ActiveSession, bytes: ByteArray): OpticalEngine {
+            val ref = Reference.decode(bytes)
+            return OpticalEngine(session, ref.profile, false, Detector(ref))
+        }
+    }
+
+    private var lastChange: FrameMeta? = null
+    private var frozen = false
     private var previous = Mat()
     private var last: FrameMeta? = null
     private val cadence = ScanCadence()
@@ -161,7 +182,28 @@ class OpticalEngine(
         val panels = linkedMapOf<String, Panel>()
         try {
             analysisFrame(frame, current)
-            val gap = prev != null && meta.hostTimeNs - prev.hostTimeNs >= 500_000_000L
+            // Some transports refresh sequence and host time even on a stuck image.
+            // Compare the entire analysis plane so a still LCD alone never blocks a neighbor.
+            val live = session.kind == SourceKind.USB_UVC || session.kind == SourceKind.LOCAL_NETWORK
+            val change = lastChange
+            val repeated = live && change != null &&
+                Core.norm(current, previous, Core.NORM_INF) == 0.0
+            val observed = if (repeated) checkNotNull(change) else meta
+            if (meta.hostTimeNs - observed.hostTimeNs >= 500_000_000L) {
+                frozen = true
+                last = meta
+                choices = emptyMap()
+                for ((id, track) in tracks) {
+                    track.stabilizer.reset()
+                    if (multiple) track.locked = true
+                    panels[id] = Panel(PanelObservation(id, observed, State.STALE, false, false, false),
+                        PanelDiagnostics(PanelIssue.REPEATED_FRAME, null, null), null)
+                }
+                current.release()
+                return Result(emptyList(), panels, false, tracks.filterValues { it.locked }.keys)
+                    .also { latest = it }
+            }
+            val gap = frozen || (prev != null && meta.hostTimeNs - prev.hostTimeNs >= 500_000_000L)
             if (gap && multiple) tracks.values.forEach { it.locked = true }
             var full = scan || prev == null || gap || tracks.isEmpty() ||
                 cadence.due(meta.hostTimeNs)
@@ -184,10 +226,12 @@ class OpticalEngine(
                 Candidate("${meta.sequence}/$index", profile.id, meta,
                     raw.normalized(meta.width, meta.height), hit.score, raw.sides().min()) to hit
             }
-            for (id in tracks.keys) panels[id] = panel(id, meta, assigned[id], frame, current)
+            for (id in tracks.keys) panels[id] = panel(id, observed, assigned[id], frame, current)
             cadence.record(meta.hostTimeNs, full, steady && panels.values.all { it.observation.pixelsReady })
             previous.release()
             previous = current
+            lastChange = observed
+            frozen = false
             last = meta
             return Result(choices.keys.toList(), panels, full, tracks.filterValues { it.locked }.keys)
                 .also { latest = it }
