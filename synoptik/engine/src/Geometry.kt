@@ -47,10 +47,11 @@ internal fun project(points: List<Point>, h: Mat): List<Point> = withMats {
     result.toList()
 }
 
-internal fun validScreen(q: List<Point>, w: Int, h: Int): Boolean {
+internal fun validScreen(q: List<Point>, w: Int, h: Int, aspect: Double = 1.0): Boolean {
     if (q.size != 4 || q.any { it.x !in 0.0..w-1.0 || it.y !in 0.0..h-1.0 }) return false
     val sides = q.sides()
-    if (sides.min() < 24 || sides.max() > 3 * sides.min()) return false
+    val corrected = sides.mapIndexed { i, length -> if (i % 2 == 0) length / aspect else length }
+    if (sides.min() < 24 || corrected.max() > 3 * corrected.min()) return false
     // Physical winding, reject reflections and collapsed angles even in rotated views.
     return q.indices.all { i ->
         val a = q[i]
@@ -67,14 +68,15 @@ internal fun iou(a: List<Point>, b: List<Point>): Double = withMats {
     overlap / (Imgproc.contourArea(first) + Imgproc.contourArea(second) - overlap)
 }
 
-internal fun warp(frame: Mat, q: List<Point>, side: Int, out: Mat, margin: Int = 0) = withMats {
+internal fun warp(frame: Mat, q: List<Point>, width: Int, height: Int, out: Mat, margin: Int = 0) = withMats {
     val lo = margin.toDouble()
-    val hi = side - 1.0 - lo
+    val right = width - 1.0 - lo
+    val bottom = height - 1.0 - lo
     val h = Imgproc.getPerspectiveTransform(
         MatOfPoint2f(*q.toTypedArray()).temp(),
-        MatOfPoint2f(Point(lo,lo), Point(hi,lo), Point(hi,hi), Point(lo,hi)).temp()
+        MatOfPoint2f(Point(lo,lo), Point(right,lo), Point(right,bottom), Point(lo,bottom)).temp()
     ).temp()
-    Imgproc.warpPerspective(frame, out, h, Size(side.toDouble(), side.toDouble()))
+    Imgproc.warpPerspective(frame, out, h, Size(width.toDouble(), height.toDouble()))
 }
 
 // A textured cover can produce large gradients at arbitrary locations. Require
@@ -93,18 +95,20 @@ private inline fun coherentEdge(crossSection: (Int, Int) -> Int): Boolean {
     return false
 }
 
-// Infer visibility separately from the housing match. A null result means
-// both the LCD outline and interior have enough contrast for this heuristic.
-internal fun visibilityIssue(luma: Mat, q: List<Point>): PanelIssue? = withMats {
-    val tile = Mat().temp()
-    warp(luma, q, 80, tile, margin = 8)
+internal data class Inspection(val issue: PanelIssue?, val quality: OpticalQuality)
+
+internal fun inspect(frame: Mat, q: List<Point>, profile: OpticalProfile): Inspection = withMats {
+    val crop = Mat().temp()
+    warp(frame, q, 80, 80, crop, margin = 8)
+    val tile = if (frame.channels() == 1) crop else Mat().temp().also { gray(crop, it) }
     val pixels = ByteArray(80 * 80)
     tile.get(0, 0, pixels)
+    val quality = quality(pixels, q, frame.cols(), frame.rows(), profile)
     fun at(x: Int, y: Int) = pixels[y * 80 + x].toInt() and 255
     if (!coherentEdge { i, d -> at(8 + d, i) } ||
         !coherentEdge { i, d -> at(i, 8 + d) } ||
         !coherentEdge { i, d -> at(71 - d, i) } ||
-        !coherentEdge { i, d -> at(i, 71 - d) }) return PanelIssue.LCD_BOUNDARY
+        !coherentEdge { i, d -> at(i, 71 - d) }) return Inspection(PanelIssue.LCD_BOUNDARY, quality)
     // Require contrast in several quadrants. Uniform glare/off/cover fails closed.
     var textured = 0
     for (x in listOf(14, 40)) for (y in listOf(14, 40)) {
@@ -112,5 +116,5 @@ internal fun visibilityIssue(luma: Mat, q: List<Point>): PanelIssue? = withMats 
         Core.meanStdDev(tile.submat(y, y+26, x, x+26).temp(), MatOfDouble().temp(), std)
         if (std.toArray()[0] >= 10) textured++
     }
-    if (textured >= 3) null else PanelIssue.LCD_CONTRAST
+    Inspection(if (textured >= 3) null else PanelIssue.LCD_CONTRAST, quality)
 }

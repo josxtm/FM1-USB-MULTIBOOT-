@@ -192,7 +192,7 @@ private fun guards(ref: Mat) = withMats {
     println("PASS replay, obsolete selection, sequence 10->9, clock, buffer invalidation, geometry, mask")
 }
 
-fun main(args: Array<String>) = withMats {
+fun main() = withMats {
     nu.pattern.OpenCV.loadLocally()
     Core.setNumThreads(2)
     Core.setRNGSeed(31)
@@ -201,5 +201,8 @@ fun main(args: Array<String>) = withMats {
     guards(ref)
     tracking(ref)
     stress(ref)
-    for (method in Features.values()) benchmark(ref, method, args.firstOrNull()?.toInt() ?: 100)
+    opticsTests(ref)
+    simulatedClock()
+    for (method in Features.values()) benchmark(ref, method, 100)
+    endurance(ref, System.getenv("SYNOPTIK_ENDURANCE_FRAMES")?.toInt() ?: 5000)
 }

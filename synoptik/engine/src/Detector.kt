@@ -15,7 +15,7 @@ internal data class Pairing(val ref: Point, val scene: Point)
 internal data class Hit(val q: List<Point>, val anchors: List<Pairing>, val score: Double)
 
 /** Calibrated housing in reference pixels. Mutable, confined to one analysis thread. */
-internal class Detector(reference: Mat, lcd: Quad, method: Features, mask: Mat?) : Closeable {
+internal class Detector(reference: Mat, lcd: Quad, method: Features, mask: Mat?, private val aspect: Double) : Closeable {
     private val screen = lcd.pixels(reference.cols(), reference.rows())
     private val extractor: Feature2D = when (method) {
         Features.SIFT -> SIFT.create(2400)
@@ -31,7 +31,7 @@ internal class Detector(reference: Mat, lcd: Quad, method: Features, mask: Mat?)
             points = withMats {
                 val mono = Mat().temp()
                 gray(reference, mono)
-                require(validScreen(screen, mono.cols(), mono.rows()))
+                require(validScreen(screen, mono.cols(), mono.rows(), aspect))
                 val allowed = Mat(mono.size(), CvType.CV_8U, Scalar(255.0)).temp()
                 if (mask != null) {
                     require(mask.size() == mono.size() && mask.type() == CvType.CV_8UC1)
@@ -106,7 +106,7 @@ internal class Detector(reference: Mat, lcd: Quad, method: Features, mask: Mat?)
         val h = Calib3d.findHomography(src, dst, 0).temp()
         if (h.empty() || !Core.checkRange(h)) return null
         val q = project(screen, h)
-        if (!validScreen(q, image.cols(), image.rows())) return null
+        if (!validScreen(q, image.cols(), image.rows(), aspect)) return null
         val error = project(unique.map { it.ref }, h)
             .mapIndexed { i, p -> p.distance(unique[i].scene) }.sorted()[unique.size/2]
         if (!error.isFinite() || error > tolerance * .7 || error > q.sides().min() * .045) return null

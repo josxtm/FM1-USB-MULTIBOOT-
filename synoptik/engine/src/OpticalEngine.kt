@@ -7,7 +7,13 @@ import java.io.Closeable
 /** Evidence from this frame only. Presentation and expiry remain governed by #210. */
 enum class PanelIssue { IDENTITY_AMBIGUOUS, HOUSING_LOST, LCD_BOUNDARY, LCD_CONTRAST, LOW_SAMPLING }
 
-data class PanelDiagnostics(val issue: PanelIssue?, val quad: Quad?, val samplingMinPx: Double?)
+data class PanelDiagnostics(
+    val issue: PanelIssue?,
+    val quad: Quad?,
+    val samplingMinPx: Double?,
+    val quality: OpticalQuality? = null,
+    val renderQuad: Quad? = null
+)
 
 /** Borrow the returned Mat only until close, confirm or the next process call. Recheck on every repaint. */
 class Panel internal constructor(
@@ -35,8 +41,6 @@ class Result internal constructor(
     }
 }
 
-private data class Track(var last: Hit, var missing: Boolean = false, var locked: Boolean = false)
-
 /**
  * One instance per active capture session. Call serially. Reference and mask
  * are borrowed during construction only. Inputs remain owned by the caller.
@@ -46,12 +50,15 @@ class OpticalEngine(
     reference: Mat,
     lcd: Quad,
     method: Features = Features.AKAZE,
-    housingMask: Mat? = null
+    housingMask: Mat? = null,
+    val profile: OpticalProfile = OpticalProfile.FM1,
+    // Explicit deployment guarantee, disabled permanently after any multi-hit scan.
+    private val singleDevice: Boolean = false
 ) : Closeable {
-    private val detector = Detector(reference, lcd, method, housingMask)
+    private val detector = Detector(reference, lcd, method, housingMask, profile.aspect)
     private var previous = Mat()
     private var last: FrameMeta? = null
-    private var lastScanNs = -1L
+    private val cadence = ScanCadence()
     private var choices = emptyMap<Candidate, Hit>()
     private val tracks = linkedMapOf<String, Track>()
     private var multiple = false
@@ -70,20 +77,19 @@ class OpticalEngine(
         tracks.putAll(selected)
     }
 
-    private fun compatible(last: Hit, hit: Hit): Boolean {
-        val scale = last.q.sides().min()
-        return hit.q.sides().min() / scale in .65..1.55 &&
-            last.q.indices.all { last.q[it].distance(hit.q[it]) < .8 * scale }
-    }
-
     // No ordering by x or score can confer identity. Lock ambiguous assignments
     // until explicit user confirmation, including after both housings disappear.
-    private fun associate(hits: List<Hit>): Map<String, Hit> {
-        val possible = tracks.mapValues { (_, track) -> hits.filter { compatible(track.last, it) } }
+    private fun associate(hits: List<Hit>, scanned: Boolean, now: Long): Map<String, Hit> {
+        val possible = tracks.mapValues { (_, track) -> hits.filter { track.compatible(it) } }
         val assignments = mutableMapOf<String, Hit>()
         for ((id, options) in possible) {
             val track = tracks.getValue(id)
-            val chosen = options.singleOrNull()
+            var chosen = options.singleOrNull()
+            if (track.missing && multiple && tracks.size == 1) track.locked = true
+            if (singleDevice && !multiple && scanned && !track.locked) {
+                val remote = if (chosen == null) hits.singleOrNull() else null
+                if (track.relocated(remote, now)) chosen = remote
+            }
             if (options.size > 1 || (chosen != null && possible.values.count { chosen in it } > 1)) {
                 track.locked = true
             }
@@ -96,29 +102,36 @@ class OpticalEngine(
         return assignments
     }
 
-    private fun panel(id: String, meta: FrameMeta, hit: Hit?, original: Mat, luma: Mat): Panel {
+    private fun panel(id: String, meta: FrameMeta, hit: Hit?, original: Mat, analysis: Mat): Panel {
         val track = tracks.getValue(id)
         track.missing = hit == null
         if (hit == null) {
+            track.stabilizer.reset()
             val issue = if (track.locked) PanelIssue.IDENTITY_AMBIGUOUS else PanelIssue.HOUSING_LOST
             return Panel(PanelObservation(id, meta, State.LOST, false, !track.locked, false),
                 PanelDiagnostics(issue, null, null), null)
         }
         track.last = hit
-        val quad = hit.q.normalized(meta.width, meta.height)
-        val sampling = hit.q.sides().min()
-        val issue = visibilityIssue(luma, hit.q)
+        val raw = hit.originalCorners(analysis, original)
+        val quad = raw.normalized(meta.width, meta.height)
+        val sampling = raw.sides().min()
+        val (issue, quality) = inspect(original, raw, profile)
         if (issue != null) {
+            track.stabilizer.reset()
             return Panel(PanelObservation(id, meta, State.LOST, false, true, false),
-                PanelDiagnostics(issue, quad, sampling), null)
+                PanelDiagnostics(issue, quad, sampling, quality), null)
         }
         val out = Mat()
         try {
-            warp(original, hit.q, 240, out)
-            val state = if (sampling < 240) State.DEGRADED else State.TRACKING
+            val render = track.stabilizer.update(raw, meta.hostTimeNs, meta.width, meta.height, profile.aspect)
+            warp(original, render, profile.width, profile.height, out)
+            val undersampled = raw.sides().withIndex().any { (i, size) ->
+                size < (if (i % 2 == 0) profile.width else profile.height)
+            }
+            val state = if (undersampled) State.DEGRADED else State.TRACKING
             val warning = if (state == State.DEGRADED) PanelIssue.LOW_SAMPLING else null
             return Panel(PanelObservation(id, meta, state, true, true, true),
-                PanelDiagnostics(warning, quad, sampling), out)
+                PanelDiagnostics(warning, quad, sampling, quality, render.normalized(meta.width, meta.height)), out)
         } catch (e: Exception) {
             out.release()
             throw e
@@ -140,29 +153,32 @@ class OpticalEngine(
         val current = Mat()
         val panels = linkedMapOf<String, Panel>()
         try {
-            gray(frame, current)
+            analysisFrame(frame, current)
             val gap = prev != null && meta.hostTimeNs - prev.hostTimeNs >= 500_000_000L
             if (gap && multiple) tracks.values.forEach { it.locked = true }
             var full = scan || prev == null || gap || tracks.isEmpty() ||
-                meta.hostTimeNs - lastScanNs >= 250_000_000L
+                cadence.due(meta.hostTimeNs)
             var hits = emptyList<Hit>()
             if (!full) {
                 val active = tracks.values.filterNot { it.missing || it.locked }
                 hits = detector.flow(previous, current, active.map { it.last })
                 full = hits.size != active.size ||
-                    active.zip(hits).any { (track, hit) -> !compatible(track.last, hit) }
+                    active.zip(hits).any { (track, hit) -> !track.compatible(hit) }
             }
             if (full) {
                 hits = detector.scan(current)
-                lastScanNs = meta.hostTimeNs
                 multiple = multiple || hits.size > 1
             }
-            val assigned = associate(hits)
+            val assigned = associate(hits, full, meta.hostTimeNs)
+            val steady = !gap && tracks.isNotEmpty() && assigned.size == tracks.size &&
+                assigned.all { (id, hit) -> tracks.getValue(id).compatible(hit, radius = .025) }
             choices = if (!full) emptyMap() else hits.withIndex().associate { (index, hit) ->
-                Candidate("${meta.sequence}/$index", "fm1", meta,
-                    hit.q.normalized(meta.width, meta.height), hit.score, hit.q.sides().min()) to hit
+                val raw = hit.originalCorners(current, frame)
+                Candidate("${meta.sequence}/$index", profile.id, meta,
+                    raw.normalized(meta.width, meta.height), hit.score, raw.sides().min()) to hit
             }
             for (id in tracks.keys) panels[id] = panel(id, meta, assigned[id], frame, current)
+            cadence.record(meta.hostTimeNs, full, steady && panels.values.all { it.observation.pixelsReady })
             previous.release()
             previous = current
             last = meta
