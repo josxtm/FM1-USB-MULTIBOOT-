@@ -18,7 +18,9 @@ cp "$root/assets/felucca-lab/"{kernel.js,replay.js} "$work/assets/felucca-lab/"
 cat > "$work/AndroidManifest.xml" <<'MANIFEST'
 <manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.josxtm.fm1screen.lab">
   <uses-sdk android:minSdkVersion="29" android:targetSdkVersion="35"/>
-  <application android:label="Felucca virtual lab" android:debuggable="true" android:allowBackup="false"/>
+  <application android:label="Felucca virtual lab" android:debuggable="true" android:allowBackup="false">
+    <activity android:name=".FeluccaLabActivity" android:exported="false"/>
+  </application>
   <instrumentation android:name="com.josxtm.fm1screen.lab.FeluccaLab"
     android:targetPackage="com.josxtm.fm1screen.lab" android:label="Felucca offline laboratory"/>
 </manifest>
@@ -31,6 +33,7 @@ import android.app.Instrumentation;
 import android.os.Bundle;
 import android.util.Log;
 import com.josxtm.fm1screen.felucca.FeluccaDeviceProbe;
+import com.josxtm.fm1screen.felucca.FeluccaPanelProbe;
 
 public final class FeluccaLab extends Instrumentation {
     @Override public void onCreate(Bundle args) {
@@ -41,6 +44,7 @@ public final class FeluccaLab extends Instrumentation {
         Bundle result = new Bundle();
         try {
             FeluccaDeviceProbe.verify(this);
+            FeluccaPanelProbe.verify(this);
             result.putString("result", "FM1_FELUCCA_OFFLINE_PASS");
             finish(Activity.RESULT_OK, result);
         } catch (Exception | AssertionError error) {
@@ -52,8 +56,8 @@ public final class FeluccaLab extends Instrumentation {
 }
 JAVA
 javac --release 17 -cp "$platform" -d "$work/classes" \
-  "$root/app/src/main/java/com/josxtm/fm1screen/felucca/"{FeluccaOfflinePreview.java,Rgb565.java} \
-  "$root/app/src/androidTest/java/com/josxtm/fm1screen/felucca/FeluccaDeviceProbe.java" "$work/FeluccaLab.java"
+  "$root/app/src/main/java/com/josxtm/fm1screen/felucca/"{FeluccaOfflinePreview.java,Rgb565.java,FeluccaVirtualPanel.java} \
+  "$root/app/src/androidTest/java/com/josxtm/fm1screen/felucca/FeluccaDeviceProbe.java" "$root/tests/felucca-lab/"{FeluccaLabActivity.java,FeluccaPanelProbe.java} "$work/FeluccaLab.java"
 jar --create --file "$work/classes.jar" -C "$work/classes" .
 "$tools/d8" --min-api 29 --lib "$platform" --output "$work/dex" "$work/classes.jar"
 "$tools/aapt2" link -I "$platform" --manifest "$work/AndroidManifest.xml" \

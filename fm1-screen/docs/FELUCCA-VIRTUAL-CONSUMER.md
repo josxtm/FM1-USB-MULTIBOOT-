@@ -1,0 +1,4 @@
+# FELUCCA virtual consumer — Android 15 lab
+Baseline: f464f2b5903f145652937195d9e0d8d3229ed9a1, CI 48927984377 PASS. SCREEN 032 congelada por el propietario; no cambios de traducción ni de su rama.
+Nuevo componente reutilizable FeluccaVirtualPanel, consumidor del adaptador original. Vista independiente con dos estados conocidos, marca visible VIRTUAL OFFLINE / NO LIVE, imagen separada del LCD físico, cancelación, invalidación por generación y limpieza al salir. No persistencia, TX, FL real, reinicio, audio de salida ni modificación del firmware. El Activity de laboratorio no se declara en el manifiesto de SCREEN.
+El CI conserva las 20 pruebas del motor, y añade 2 imágenes verificadas en ImageView (RGB565 round-trip), cancelación, salida y ausencia de imagen obsoleta. Cualquier fallo mantiene el resultado global rojo. No se afirma integración en la APK de producción ni sincronización física. Las pruebas nuevas requieren ejecución; no se declara PASS anticipado.
