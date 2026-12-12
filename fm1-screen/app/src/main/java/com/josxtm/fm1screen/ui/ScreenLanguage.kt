@@ -14,6 +14,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
@@ -59,7 +60,7 @@ fun ScreenLanguageProvider(language: ScreenLanguage, change: (ScreenLanguage) ->
 fun LanguageSelector(color: Color, accent: Color, height: Float, font: Float, modifier: Modifier = Modifier) {
     val change = LocalLanguageChange.current ?: return
     val active = LocalScreenLanguage.current
-    Row(modifier.testTag("language-selector").horizontalScroll(rememberScrollState()), verticalAlignment = Alignment.CenterVertically,
+    Row(modifier.testTag("language-selector").clipToBounds().horizontalScroll(rememberScrollState()), verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(3.dp)) {
         ScreenLanguage.entries.forEach { language ->
             Box(Modifier.height(height.dp).background(if (active == language) accent.copy(alpha = .28f) else color.copy(alpha = .07f), RoundedCornerShape(6.dp))

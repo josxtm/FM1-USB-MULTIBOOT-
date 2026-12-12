@@ -47,6 +47,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.zIndex
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
@@ -207,10 +208,10 @@ private fun FullView(feed: PanelFeed, ui: FaceplateUi, theme: Theme, chip: Panel
             StatusRow(theme, chip, status, m, ui.word, onWord, w)
         }
         if (compactNavigation) {
-            Box(Modifier.align(Alignment.TopStart).padding(start = 8.dp, top = 4.dp)) {
+            Box(Modifier.align(Alignment.TopStart).zIndex(1f).padding(start = 8.dp, top = 4.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Chip(theme, chip, 18f, 5f, 7f)
-                    com.josxtm.fm1screen.ui.LanguageSelector(theme.label.color, theme.accent.color, 18f, 7f, Modifier.width((w - 200f).coerceIn(1f, 360f).dp).padding(start = 4.dp))
+                    Chip(theme, chip, 22f, 5f, 8f)
+                    com.josxtm.fm1screen.ui.LanguageSelector(theme.label.color, theme.accent.color, 24f, 9f, Modifier.width((w - 200f).coerceIn(1f, 360f).dp).padding(start = 4.dp))
                 }
             }
         }

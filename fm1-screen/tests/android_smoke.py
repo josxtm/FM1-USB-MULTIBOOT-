@@ -457,6 +457,7 @@ LANGUAGES = (
 
 def select_language(tag):
     target = "language-" + tag
+    expected = next(row[1] for row in LANGUAGES if row[0] == tag)
     for direction in (1, -1):
         for _ in range(8):
             tree = hierarchy()
@@ -470,9 +471,17 @@ def select_language(tag):
                 left, right = max(a, x1), min(c, x2)
                 top, bottom = max(b, y1), min(d, y2)
                 if right - left >= 8 and bottom > top:
-                    press(((left + right) // 2, (top + bottom) // 2))
-                    time.sleep(.4)
-                    return
+                    point = ((left + right) // 2, (top + bottom) // 2)
+                    print(f"Language {tag}: selector={bounds(strip)}, item={bounds(item)}, tap={point}", flush=True)
+                    press(point)
+                    for _ in range(3):
+                        time.sleep(.25)
+                        current = hierarchy()
+                        if find(current, expected) is not None:
+                            return
+                    active = [n.get("resource-id") for n in current.iter("node")
+                              if n.get("selected") == "true"] if current is not None else []
+                    print(f"Language {tag}: tap not confirmed; selected nodes={active}", flush=True)
             inset = max(1, (x2-x1)//8)
             start, end = x1 + inset, x2 - inset
             assert end > start, "Language selector is too narrow to scroll"
@@ -481,7 +490,7 @@ def select_language(tag):
             y = (y1+y2)//2
             adb("shell", "input", "swipe", str(start), str(y), str(end), str(y), "280")
             time.sleep(.25)
-    raise AssertionError(f"Language unavailable: {tag}")
+    raise AssertionError(f"Language unavailable or not activated: {tag}")
 
 
 def verify_languages(out, portrait, landscape):
