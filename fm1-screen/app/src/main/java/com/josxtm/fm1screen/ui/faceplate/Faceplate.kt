@@ -47,7 +47,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.zIndex
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
@@ -86,13 +85,31 @@ fun FaceplateView(feed: PanelFeed, ui: FaceplateUi, theme: Theme, chip: PanelChi
         val w = maxWidth.value
         val h = maxHeight.value
         val k = kind ?: FaceplateLayout.Kind.pick(w, h)
+        // Keep the compact header outside the animated instrument's touch tree.
+        // Reserve actual layout space rather than layering on top of knobs.
+        val compactHeader = chrome && k == FaceplateLayout.Kind.PHONE_LANDSCAPE && !ui.displayAlone
+        val headerHeight = if (compactHeader) 32f else 0f
+        Box(Modifier.fillMaxSize().padding(top = headerHeight.dp)) {
+        val panelH = (h - headerHeight).coerceAtLeast(1f)
         // the background: sideways swipes change the view (controls on top take their own touches)
         Box(Modifier.fillMaxSize().swipe { ui.move(it) })
         Crossfade(ui.page, animationSpec = tween(250), label = "page") { page ->
             when (page) {
-                FaceplateUi.Page.FULL -> FullView(feed, ui, theme, chip, protector, k, w, h, chrome, onWord)
-                FaceplateUi.Page.CONTROLS -> ControlsView(feed, ui, theme, chip, w, h, chrome, onWord)
+                FaceplateUi.Page.FULL -> FullView(feed, ui, theme, chip, protector, k, w, panelH, chrome, onWord)
+                FaceplateUi.Page.CONTROLS -> ControlsView(feed, ui, theme, chip, w, panelH, chrome, onWord)
                 FaceplateUi.Page.SCREEN -> ScreenOnlyView(feed, ui, theme, chip, w, h, chrome, onWord)
+            }
+        }
+        }
+        if (compactHeader) {
+            Row(Modifier.align(Alignment.TopStart).height(headerHeight.dp)
+                .width((w - 112f).coerceAtLeast(1f).dp)
+                .background(theme.body.color).padding(start = 8.dp, end = 4.dp),
+                verticalAlignment = Alignment.CenterVertically) {
+                Chip(theme, chip, 22f, 5f, 8f)
+                com.josxtm.fm1screen.ui.LanguageSelector(
+                    theme.label.color, theme.accent.color, 28f, 10f,
+                    Modifier.weight(1f).padding(start = 4.dp))
             }
         }
         AnimatedVisibility(ui.displayAlone, enter = fadeIn(tween(250)) + scaleIn(tween(250), 0.92f),
@@ -206,14 +223,6 @@ private fun FullView(feed: PanelFeed, ui: FaceplateUi, theme: Theme, chip: Panel
     Box(Modifier.fillMaxSize()) {
         if (chrome && status != null) {
             StatusRow(theme, chip, status, m, ui.word, onWord, w)
-        }
-        if (compactNavigation) {
-            Box(Modifier.align(Alignment.TopStart).zIndex(1f).padding(start = 8.dp, top = 4.dp)) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Chip(theme, chip, 22f, 5f, 8f)
-                    com.josxtm.fm1screen.ui.LanguageSelector(theme.label.color, theme.accent.color, 24f, 9f, Modifier.width((w - 200f).coerceIn(1f, 360f).dp).padding(start = 4.dp))
-                }
-            }
         }
         KnobGrid(PanelKnob.MAIN, L.main, m, theme, feed)
         val o = L.oct
