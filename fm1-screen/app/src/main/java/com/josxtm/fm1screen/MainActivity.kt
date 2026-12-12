@@ -28,6 +28,14 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.layout.Column
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.ui.viewinterop.AndroidView
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
+import com.josxtm.fm1screen.felucca.FeluccaVirtualPanel
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.getValue
@@ -114,6 +122,14 @@ class MainActivity : ComponentActivity(), TransportListener {
     private fun selectLanguage(value: com.josxtm.fm1screen.ui.ScreenLanguage) {
         screenLanguage = value
         prefs.edit().putString("screenLanguage", value.tag).apply()
+    }
+    // Experimental debug-only view; never feeds the physical LCD or the transport.
+    private var feluccaVisible by mutableStateOf(false)
+    private var feluccaPanel: FeluccaVirtualPanel? = null
+    private fun closeFelucca() {
+        feluccaPanel?.clear()
+        feluccaPanel = null
+        feluccaVisible = false
     }
     private val main = Handler(Looper.getMainLooper())
     private val disk = Executors.newSingleThreadExecutor()
@@ -306,8 +322,26 @@ class MainActivity : ComponentActivity(), TransportListener {
                     if (!faceplate.displayAlone && !faceplate.sheetOpen) {
                         Box(Modifier.align(Alignment.TopEnd).then(safeArea).padding(end = 4.dp)) {
                             androidx.compose.foundation.layout.Row {
+                                if (BuildConfig.DEBUG && BuildConfig.FELUCCA_LAB && demo) {
+                                    TextButton(onClick = { feluccaVisible = true }) { Text("FELUCCA") }
+                                }
                                 QuickCapture(this@MainActivity, active)
                                 SettingsGear(active) { faceplate.sheetOpen = true }
+                            }
+                        }
+                    }
+                }
+                if (BuildConfig.DEBUG && BuildConfig.FELUCCA_LAB && demo && feluccaVisible) {
+                    Dialog(onDismissRequest = ::closeFelucca,
+                        properties = DialogProperties(usePlatformDefaultWidth = false, dismissOnClickOutside = false)) {
+                        Surface(Modifier.fillMaxSize()) {
+                            Column(Modifier.fillMaxSize()) {
+                                TextButton(onClick = ::closeFelucca, modifier = Modifier.align(Alignment.End)) {
+                                    Text("Cerrar visor virtual")
+                                }
+                                AndroidView(factory = { context ->
+                                    FeluccaVirtualPanel(context).also { feluccaPanel = it }
+                                }, modifier = Modifier.weight(1f).fillMaxSize())
                             }
                         }
                     }
@@ -368,6 +402,7 @@ class MainActivity : ComponentActivity(), TransportListener {
     }
 
     override fun onPause() {
+        closeFelucca()
         foreground = false
         cancelAnalysis()
         updateTelemetry()
@@ -381,6 +416,7 @@ class MainActivity : ComponentActivity(), TransportListener {
     }
 
     override fun onDestroy() {
+        closeFelucca()
         dead = true
         compatibility.close()
         main.removeCallbacks(metrics)

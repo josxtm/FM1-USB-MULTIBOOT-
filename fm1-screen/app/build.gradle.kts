@@ -34,6 +34,10 @@ android {
         versionCode = buildNumber.get()
         versionName = "1.0"
         buildConfigField("int", "COMPILATION", buildNumber.get().toString())
+        buildConfigField("boolean", "FELUCCA_LAB", "false")
+    }
+    if (providers.gradleProperty("feluccaIntegration").orNull == "true") {
+        buildTypes.getByName("debug").buildConfigField("boolean", "FELUCCA_LAB", "true")
     }
     if (signingPath != null) {
         signingConfigs {

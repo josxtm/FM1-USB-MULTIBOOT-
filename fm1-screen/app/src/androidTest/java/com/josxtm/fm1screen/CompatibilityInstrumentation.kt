@@ -26,6 +26,7 @@ class CompatibilityInstrumentation : Instrumentation() {
             if (feluccaOffline) {
                 com.josxtm.fm1screen.felucca.FeluccaDeviceProbe.verify(this)
                 com.josxtm.fm1screen.felucca.FeluccaPanelProbe.verify(this)
+                com.josxtm.fm1screen.felucca.FeluccaMainOverlayProbe.verify(this)
                 result.putString("result", "FM1_FELUCCA_OFFLINE_PASS")
                 finish(Activity.RESULT_OK, result)
                 return
