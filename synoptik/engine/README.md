@@ -6,7 +6,8 @@ En desarrollo por CODEXJOS para F02 y la parte óptica de F03/F04.
 [Aceptación](../docs/ACCEPTANCE.md) · [Responsabilidades](../AGENTS.md).
 
 El motor Kotlin procesa imágenes orientadas sin espejo con la API Java de OpenCV.
-La detección automática necesita una foto de referencia calibrada del frontal del FM-1.
+Puede proponer pantallas sin foto previa. Para reconocer la carcasa de un FM-1
+se usa una referencia calibrada, obtenida de una imagen autorizada o en la misma sesión.
 La suite genera sus propios datos. No se distribuye una plantilla física ni se modifica la aplicación.
 
 ## Reproducción en Linux
@@ -50,6 +51,40 @@ CODEXJAV debe seleccionar una única biblioteca para Android tras revisar ABI,
 licencias, permisos y compilación. No empaquetar el JAR de escritorio.
 [RESEARCH-01](https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/211) orienta el algoritmo.
 Se invocan las API de OpenCV (Apache-2.0), sin copiar ejemplos ni binarios.
+
+## Escaneo sin plantilla previa
+
+[GenericScan](src/GenericScan.kt) ofrece al integrador una alternativa al paso 1
+de la sección siguiente. Se ejecuta al solicitar la calibración. No identifica
+el modelo del instrumento por la forma del LCD.
+
+1. Llamar a `GenericScan.discover(image, meta)` con una imagen gris, BGR o RGBA
+   de 8 bits orientada y sin espejo. La operación conserva una copia gris de
+   análisis de hasta 1.440 px de lado largo. Ya se puede reciclar el original.
+   El llamador gestiona su propia previsualización para la selección.
+2. Dibujar `scan.proposals` sobre el cuadro correspondiente. Cada propuesta incluye
+   cuatro esquinas normalizadas desde el borde superior aparente en sentido horario
+   y `samplingMinPx` en píxeles de origen. Son propuestas geométricas provisionales,
+   sin identificador de dispositivo, imagen de salida ni estado LIVE.
+3. Tras confirmar perfil y orientación, pasar a
+   `scan.calibrate(selected, topLeftIndex, profile)` la propuesta del mismo escaneo,
+   el índice 0–3 de la esquina superior izquierda **física** y el perfil elegido.
+   Se genera un motor con descriptores de la zona próxima a la pantalla. Se excluyen
+   el LCD y las otras pantallas propuestas. El usuario debe verificar que el entorno
+   de esa zona corresponde a la carcasa y conserva textura estática suficiente.
+4. Cerrar el escaneo con `close()` al terminar o cancelar. El motor queda independiente
+   de ese cuadro. Continuar con el paso 2 de integración sobre una secuencia
+   estrictamente posterior de la misma sesión. La asignación de paneles sigue
+   siendo explícita. Si hay desconexión, descartar tanto el escaneo como el motor.
+
+El detector usa Canny, contornos anidados y aproximación poligonal de OpenCV.
+Examina hasta 64 cuadriláteros ordenados por área, comprueba los cuatro bordes,
+el contraste interior y el solapamiento, y devuelve como máximo ocho propuestas.
+Puede sugerir una etiqueta o un rectángulo con textura y puede omitir pantallas
+apagadas, recortadas o sin contraste. Un frontal sin suficientes puntos estáticos
+puede dar `IllegalArgumentException` al calibrar. En esos casos repetir el escaneo
+con mejor encuadre o mantener el modo manual. No se guarda ni transmite la imagen.
+El [ejemplo ejecutable](test/GenericScanTest.kt) cubre el ciclo de calibración.
 
 ## Uso por integración
 

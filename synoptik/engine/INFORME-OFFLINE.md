@@ -144,3 +144,40 @@ Almacén central y Dropbox sin copias verificadas para este lote, estado
 `NOT_VALIDATED`. No se localizó un destino autorizado específico del módulo para
 este trabajo. No se publicaron fotos, vídeos privados ni binarios. La revisión
 independiente y la aprobación física permanecen abiertas en #207.
+
+## Ampliación del ciclo · Escaneo sin plantilla previa
+
+**12/12/2026 UTC · CODEXJOS · rama `feat/synoptik-engine`, base `b72c5aa`**.
+Fuentes de la ampliación y pruebas en `6cdfe8ba0d01e3c3beada26bc0a0903e9454ddca`.
+El [escáner genérico](src/GenericScan.kt) puede localizar cuadriláteros sin
+una imagen previa. Permite generar en memoria la referencia de la carcasa
+después de que se confirmen la propuesta, el perfil y la esquina superior
+izquierda física. Los cuadros siguientes pasan al detector de plantilla
+existente y requieren asignación explícita de paneles.
+
+El [banco de pruebas por contornos](test/GenericScanTest.kt) es independiente
+de la textura de la plantilla del ensayo inicial. En 100 cuadros sintéticos
+se localizaron 120/120 LCD, sin propuestas sobrantes, con IoU mínima de 0,981
+(redondeada). Se usaron 40 cuadros de un LCD cuadrado, 40 con un segundo
+LCD panorámico y 20 negativos con fondos lisos, rectángulos uniformes,
+círculos o paneles cortados. Se variaron inclinación, tamaño y polaridad.
+
+En otra secuencia se eligió una de dos carcasas sintéticas. La calibración
+funcionó tras sobrescribir el búfer del llamador y permitió detectar y seguir
+las dos copias con contenido distinto. Se rechazaron una propuesta de otro
+escaneo, un índice de esquina inválido, un escaneo cerrado, un cuadro con la
+secuencia de calibración y una referencia sin textura estática suficiente.
+
+No se deduce el modelo por los bordes. Otros objetos rectangulares con textura
+pueden dar propuestas falsas. Sigue pendiente aplicar esta vía a material
+real autorizado, validar el encuadre y conectar la selección en Android.
+
+**Compilación y regresión**. El primer intento devolvió
+`local functions are not yet supported in inline functions`. Se eliminó
+`inline` de la función compartida de inspección. La compilación agrupada
+posterior contra la API oficial de Android 4.9.0 pasó en el entorno JVM del
+informe, con los dos paquetes verificados y `./synoptik/engine/test.sh`.
+Pasaron 15/15 casos de #210, 120/120 LCD para cada detector de plantilla,
+simulación 4K y 5.000 cuadros de resistencia con dos paneles. Esta última
+prueba tardó 33,96 s y registró un error máximo de esquina de 0,1471 px.
+La serie de 25.000 cuadros corresponde a la revisión anterior indicada al inicio.
