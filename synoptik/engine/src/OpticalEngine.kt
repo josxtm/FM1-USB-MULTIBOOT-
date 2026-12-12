@@ -4,8 +4,17 @@ import org.opencv.core.Mat
 import synoptik.contract.*
 import java.io.Closeable
 
+/** Evidence from this frame only. Presentation and expiry remain governed by #210. */
+enum class PanelIssue { IDENTITY_AMBIGUOUS, HOUSING_LOST, LCD_BOUNDARY, LCD_CONTRAST, LOW_SAMPLING }
+
+data class PanelDiagnostics(val issue: PanelIssue?, val quad: Quad?, val samplingMinPx: Double?)
+
 /** Borrow the returned Mat only until close, confirm or the next process call. Recheck on every repaint. */
-class Panel internal constructor(val observation: PanelObservation, private val crop: Mat?) {
+class Panel internal constructor(
+    val observation: PanelObservation,
+    val diagnostics: PanelDiagnostics,
+    private val crop: Mat?
+) {
     fun pixelsAt(active: ActiveSession?, nowNs: Long): Mat? =
         if (presentation(observation, active, nowNs).showPixels && crop?.empty() == false) crop else null
 
@@ -90,15 +99,26 @@ class OpticalEngine(
     private fun panel(id: String, meta: FrameMeta, hit: Hit?, original: Mat, luma: Mat): Panel {
         val track = tracks.getValue(id)
         track.missing = hit == null
-        if (hit != null) track.last = hit
-        if (hit == null || !visible(luma, hit.q)) {
-            return Panel(PanelObservation(id, meta, State.LOST, false, !track.locked, false), null)
+        if (hit == null) {
+            val issue = if (track.locked) PanelIssue.IDENTITY_AMBIGUOUS else PanelIssue.HOUSING_LOST
+            return Panel(PanelObservation(id, meta, State.LOST, false, !track.locked, false),
+                PanelDiagnostics(issue, null, null), null)
+        }
+        track.last = hit
+        val quad = hit.q.normalized(meta.width, meta.height)
+        val sampling = hit.q.sides().min()
+        val issue = visibilityIssue(luma, hit.q)
+        if (issue != null) {
+            return Panel(PanelObservation(id, meta, State.LOST, false, true, false),
+                PanelDiagnostics(issue, quad, sampling), null)
         }
         val out = Mat()
         try {
             warp(original, hit.q, 240, out)
-            val state = if (hit.q.sides().min() < 240) State.DEGRADED else State.TRACKING
-            return Panel(PanelObservation(id, meta, state, true, true, true), out)
+            val state = if (sampling < 240) State.DEGRADED else State.TRACKING
+            val warning = if (state == State.DEGRADED) PanelIssue.LOW_SAMPLING else null
+            return Panel(PanelObservation(id, meta, state, true, true, true),
+                PanelDiagnostics(warning, quad, sampling), out)
         } catch (e: Exception) {
             out.release()
             throw e

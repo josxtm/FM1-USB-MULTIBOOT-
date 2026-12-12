@@ -77,22 +77,34 @@ internal fun warp(frame: Mat, q: List<Point>, side: Int, out: Mat, margin: Int =
     Imgproc.warpPerspective(frame, out, h, Size(side.toDouble(), side.toDouble()))
 }
 
-// Visibility is deliberately independent of the static housing match. Check for
-// an active interior and a persistent LCD boundary along all four physical sides.
-internal fun visible(luma: Mat, q: List<Point>): Boolean = withMats {
+// A textured cover can produce large gradients at arbitrary locations. Require
+// at least 32 of 52 samples to agree on both offset and polarity on each side.
+private inline fun coherentEdge(crossSection: (Int, Int) -> Int): Boolean {
+    for (offset in -4..4) {
+        var rising = 0
+        var falling = 0
+        for (i in 14..65) {
+            val delta = crossSection(i, offset + 2) - crossSection(i, offset - 2)
+            if (delta >= 25) rising++
+            if (delta <= -25) falling++
+        }
+        if (max(rising, falling) >= 32) return true
+    }
+    return false
+}
+
+// Infer visibility separately from the housing match. A null result means
+// both the LCD outline and interior have enough contrast for this heuristic.
+internal fun visibilityIssue(luma: Mat, q: List<Point>): PanelIssue? = withMats {
     val tile = Mat().temp()
     warp(luma, q, 80, tile, margin = 8)
     val pixels = ByteArray(80 * 80)
     tile.get(0, 0, pixels)
     fun at(x: Int, y: Int) = pixels[y * 80 + x].toInt() and 255
-    val supported = IntArray(4)
-    for (i in 14..65) {
-        if ((4..12).any { abs(at(it+2,i) - at(it-2,i)) >= 25 }) supported[0]++
-        if ((4..12).any { abs(at(i,it+2) - at(i,it-2)) >= 25 }) supported[1]++
-        if ((67..75).any { abs(at(it+2,i) - at(it-2,i)) >= 25 }) supported[2]++
-        if ((67..75).any { abs(at(i,it+2) - at(i,it-2)) >= 25 }) supported[3]++
-    }
-    if (supported.min() < 32) return false
+    if (!coherentEdge { i, d -> at(8 + d, i) } ||
+        !coherentEdge { i, d -> at(i, 8 + d) } ||
+        !coherentEdge { i, d -> at(71 - d, i) } ||
+        !coherentEdge { i, d -> at(i, 71 - d) }) return PanelIssue.LCD_BOUNDARY
     // Require contrast in several quadrants. Uniform glare/off/cover fails closed.
     var textured = 0
     for (x in listOf(14, 40)) for (y in listOf(14, 40)) {
@@ -100,5 +112,5 @@ internal fun visible(luma: Mat, q: List<Point>): Boolean = withMats {
         Core.meanStdDev(tile.submat(y, y+26, x, x+26).temp(), MatOfDouble().temp(), std)
         if (std.toArray()[0] >= 10) textured++
     }
-    textured >= 3
+    if (textured >= 3) null else PanelIssue.LCD_CONTRAST
 }

@@ -53,12 +53,15 @@ private fun tracking(ref: Mat) = OpticalEngine(session, ref, calibration).use { 
     for (cover in listOf(Cover.LCD, Cover.DARK, Cover.GLARE, Cover.HALF)) {
         step(a.copy(cover=cover), b) {
             it.panels.getValue("A").assertHidden()
+            if (cover == Cover.LCD) check(it.panels.getValue("A").diagnostics.issue == PanelIssue.LCD_CONTRAST)
             it.panels.getValue("B").assertCurrent(true)
         }
     }
     repeat(30) {
         step(a.copy(cover=Cover.BODY), b) {
             it.panels.getValue("A").assertHidden()
+            val info = it.panels.getValue("A").diagnostics
+            check(info.issue == PanelIssue.HOUSING_LOST && info.quad == null && info.samplingMinPx == null)
             it.panels.getValue("B").assertCurrent(true)
         }
     }
@@ -89,6 +92,17 @@ private fun tracking(ref: Mat) = OpticalEngine(session, ref, calibration).use { 
     step(a.copy(blue=true), b.copy(blue=false)) {
         it.panels.getValue("A").assertCurrent(true)
         it.panels.getValue("B").assertCurrent(false)
+    }
+    scene(ref, a, b) { frame, _ ->
+        val prev = meta(seq - 1)
+        val gap = meta(seq).copy(hostTimeNs = prev.hostTimeNs + 500_000_000L)
+        engine.process(frame, gap).use { result ->
+            check(result.needsConfirmation == setOf("A", "B"))
+            result.panels.values.forEach {
+                it.assertHidden()
+                check(it.diagnostics.issue == PanelIssue.IDENTITY_AMBIGUOUS && it.diagnostics.quad == null)
+            }
+        }
     }
     println("PASS LK, current pixels, isolation, LCD masks, 3 s loss, recovery, ambiguous swap, freshness and session")
 }
@@ -186,5 +200,6 @@ fun main(args: Array<String>) = withMats {
     val ref = housing().temp()
     guards(ref)
     tracking(ref)
+    stress(ref)
     for (method in Features.values()) benchmark(ref, method, args.firstOrNull()?.toInt() ?: 100)
 }
