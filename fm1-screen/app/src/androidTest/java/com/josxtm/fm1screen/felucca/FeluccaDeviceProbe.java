@@ -1,0 +1,108 @@
+// SPDX-License-Identifier: GPL-3.0-only
+package com.josxtm.fm1screen.felucca;
+
+import android.app.Instrumentation;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.os.Build;
+import android.os.Debug;
+import android.os.SystemClock;
+import android.util.Log;
+import android.webkit.WebView;
+
+import org.json.JSONObject;
+
+import java.io.File;
+import java.io.FileOutputStream;
+import java.security.MessageDigest;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicBoolean;
+
+/** Dedicated offline laboratory probe. Never runs as part of the production UI. */
+public final class FeluccaDeviceProbe {
+    private static final String TAG = "FeluccaProbe";
+    private FeluccaDeviceProbe() {}
+
+    public static void verify(Instrumentation host) throws Exception {
+        Context context = host.getTargetContext();
+        Log.i(TAG, "BASE " + new JSONObject().put("api", Build.VERSION.SDK_INT)
+                .put("abi", Build.SUPPORTED_ABIS[0]).put("appPssKiB", Debug.getPss()));
+        for (int cycle = 0; cycle < 10; cycle++) {
+            for (FeluccaOfflinePreview.Route route : FeluccaOfflinePreview.Route.values()) {
+                CompletableFuture<FeluccaOfflinePreview.Frame> done = new CompletableFuture<>();
+                long start = SystemClock.elapsedRealtime();
+                host.runOnMainSync(() -> {
+                    FeluccaOfflinePreview test = new FeluccaOfflinePreview(context);
+                    test.start(route, new FeluccaOfflinePreview.Callback() {
+                        public void onFrame(FeluccaOfflinePreview.Frame f) { done.complete(f); }
+                        public void onUnavailable(String e) {
+                            done.completeExceptionally(new IllegalStateException(e));
+                        }
+                    });
+                });
+                FeluccaOfflinePreview.Frame frame = done.get(20, TimeUnit.SECONDS);
+                long elapsed = SystemClock.elapsedRealtime() - start;
+                if (frame.liveSynchronized || frame.route != route || !frame.sha256.equals(route.frameHash)
+                        || !"virtual-offline".equals(frame.provenance) || frame.draws <= 0)
+                    throw new AssertionError("Unexpected frame provenance or signature");
+                Bitmap bitmap = frame.toBitmap();
+                try {
+                    if (bitmap.getWidth() != 240 || bitmap.getHeight() != 240)
+                        throw new AssertionError("Unexpected dimensions");
+                    // Round-trip each Android bitmap to independent R5G6B5 samples, including alpha.
+                    int[] argb = new int[240 * 240];
+                    bitmap.getPixels(argb, 0, 240, 0, 0, 240, 240);
+                    MessageDigest hash = MessageDigest.getInstance("SHA-256");
+                    for (int pixel : argb) {
+                        if ((pixel >>> 24) != 255) throw new AssertionError("Nonopaque pixel");
+                        int r = (pixel >>> 19) & 31;
+                        int g = (pixel >>> 10) & 63;
+                        int b = (pixel >>> 3) & 31;
+                        hash.update((byte) ((r << 3) | (g >>> 3)));
+                        hash.update((byte) ((g << 5) | b));
+                    }
+                    StringBuilder bmpHash = new StringBuilder(64);
+                    for (byte b : hash.digest())
+                        bmpHash.append(Character.forDigit((b & 255) >>> 4, 16))
+                               .append(Character.forDigit(b & 15, 16));
+                    if (!frame.sha256.contentEquals(bmpHash))
+                        throw new AssertionError("Bitmap colors or byte order changed");
+                    if (cycle == 0) {
+                        File output = new File(context.getFilesDir(), "virtual-" + route.id + ".png");
+                        try (FileOutputStream stream = new FileOutputStream(output)) {
+                            if (!bitmap.compress(Bitmap.CompressFormat.PNG, 100, stream))
+                                throw new AssertionError("Could not save framebuffer PNG");
+                        }
+                    }
+                } finally {
+                    bitmap.recycle();
+                }
+                Log.i(TAG, "FRAME " + new JSONObject().put("cycle", cycle).put("route", route.id)
+                        .put("durationMs", elapsed).put("appPssKiB", Debug.getPss())
+                        .put("width", 240).put("height", 240).put("draws", frame.draws)
+                        .put("rgb565_sha256", frame.sha256).put("provenance", frame.provenance)
+                        .put("liveSynchronized", frame.liveSynchronized));
+            }
+        }
+        AtomicBoolean stale = new AtomicBoolean(false);
+        host.runOnMainSync(() -> {
+            FeluccaOfflinePreview cancelled = new FeluccaOfflinePreview(context);
+            cancelled.start(FeluccaOfflinePreview.Route.ORIGINAL, new FeluccaOfflinePreview.Callback() {
+                public void onFrame(FeluccaOfflinePreview.Frame f) { stale.set(true); }
+                public void onUnavailable(String e) { stale.set(true); }
+            });
+            cancelled.close();
+            cancelled.close();
+        });
+        host.waitForIdleSync();
+        Thread.sleep(1000);
+        host.waitForIdleSync();
+        if (stale.get()) throw new AssertionError("Callback after close");
+        android.content.pm.PackageInfo provider = WebView.getCurrentWebViewPackage();
+        if (provider == null) throw new AssertionError("WebView provider unavailable");
+        Log.i(TAG, "AFTER " + new JSONObject().put("appPssKiB", Debug.getPss())
+                .put("cancelSuppressedCallbacks", true).put("webViewPackage", provider.packageName)
+                .put("webViewVersion", provider.versionName));
+    }
+}

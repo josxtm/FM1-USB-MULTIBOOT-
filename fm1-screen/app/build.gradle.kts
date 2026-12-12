@@ -21,6 +21,11 @@ android {
             sourceSets[variant].manifest.srcFile(approvedIcon)
         }
     }
+    // Only the dedicated laboratory workflow enables this unexported activity.
+    // Normal debug/release builds retain their original manifest and assets.
+    if (providers.gradleProperty("feluccaIntegration").orNull == "true") {
+        sourceSets["debug"].manifest.srcFile("src/feluccaIntegration/AndroidManifest.xml")
+    }
     defaultConfig {
         applicationId = "com.josxtm.fm1screen"
         minSdk = 29
