@@ -105,6 +105,7 @@ internal fun AppearanceSettings(app: MainActivity) {
                             original = current
                             hex = option.get(current).hex
                         }
+                        .testTag("color-role-${option.name}")
                         .semantics { contentDescription = optionLabel }, contentAlignment = Alignment.Center) {
                         Column(horizontalAlignment = Alignment.CenterHorizontally,
                             verticalArrangement = Arrangement.spacedBy(2.dp)) {
