@@ -1,0 +1,16 @@
+# Arquitectura y contrato v0.1
+Android nativo Kotlin; evaluar Compose y biblioteca UVC compatible con ABI/Android real. No fijar dependencia sin revisar licencia, mantenimiento, formatos y permisos. Sin cloud. USB directo primero; puente RPi Wi-Fi local solo si necesario. Sin acceso USB MIDI, comandos de firmware o generación audio.
+
+Pipeline: CameraSource -> Frame -> Detector -> Tracker -> Rectifier -> DisplayFrame -> Studio. Cámara común: capturar una vez, procesar ROIs por pantalla, render independiente. Escaneo completo inicial y a petición; rastreo económico entre escaneos; redetectar al perder confianza. Usar características físicas de plantilla y contornos; SIFT/ORB/AKAZE + RANSAC; rectificación por homografía. Detector multinstancia debe retirar inliers y repetir o segmentar candidatos; comprobar convexidad, área, orientación, error reproyección y bordes, evitar duplicados. Candidatos genéricos y esquinas manuales si no reconoce equipo. No deducir firmware por imagen sin evidencia.
+ 
+Contratos conceptuales (versionar antes de implementar):
+- Frame: sourceId, sequence, monotonicCaptureNs, width, height, format, transform, buffer ownership; colas acotadas latest-only, liberar buffers.
+- Candidate: ephemeralId, profileId, quad normalizado TL/TR/BR/BL, score, samplingMinPx, qualityFlags. Usuario confirma y asigna displayId estable; dos equipos iguales no tienen identidad intrínseca. Si ambiguo, pedir reasignar, no intercambiar paneles.
+- DisplayFrame: displayId, sourceId, sourceSequence, captureNs, renderNs, state, pixelSize, aspect, provenance=OPTICAL_PHYSICAL, qualityFlags; imagen rectificada solo desde píxeles reales, sin completar caracteres.
+- estados SCANNING/TRACKING/DEGRADED/LOST/STALE/DISCONNECTED. Caducidad monotónica; al perder LCD ocultar imagen o marcar claramente congelada, nunca LIVE; las otras independientes.
+- Layout: version, displayId, nombre, normalized x/y/w/h, aspectLock, zOrder, rotation, source/profile mapping. Guardado atómico, migración, export/import local y fallback manual 4 puntos. Modo LIVE bloqueado, pantalla encendida.
+- Cámara: enumerar formatos UVC reales; resolución/fps negociados visibles; AF/exposición solo si soportados, lock opcional; reconexión USB con permiso, lifecycle, sin fugas. No asumir 4K/30 en Android.
+- Perfiles: tamaño/aspecto opcionales, referencias físicas licenciadas, geometría específica sin dependencia del firmware; desconocido/manual permitido.
+
+Objetivo físico: cámara posterior en brazo elevado, dos LCD FM-1 y eventualmente MiniLab 3; soportes inclinados y luces USB. Encuadre mínimo de pantallas y referencias. Para LCD 27.7 mm estimados, 4K y campo horizontal 30 cm -> ~355 px frontal, ~251 px a 45°; no garantiza legibilidad. Evaluar enfoque, profundidad de campo, reflejos, compresión y muaré. Objetivo 480 px lado menor cuando sea posible; 240 px deseable, criterio final legibilidad física. 
+Interfaces con SCREEN: compartir conocimiento/contratos documentados, no dependencia de sus ramas/GUI. SCREEN conserva visualización digital/virtual; SYNOPTIK captura física. ANALIZER no es dependencia para captura óptica. Inventario propuesto: id synoptik, tipo product, relación descriptiva con screen, sin nuevo canal operativo.
