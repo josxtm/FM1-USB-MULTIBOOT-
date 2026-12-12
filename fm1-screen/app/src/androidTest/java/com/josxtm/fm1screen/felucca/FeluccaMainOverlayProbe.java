@@ -32,8 +32,9 @@ public final class FeluccaMainOverlayProbe {
 
     public static void verify(Instrumentation host) throws Exception {
         Intent intent = new Intent().setClassName(host.getTargetContext(),
-                "com.josxtm.fm1screen.MainActivity").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                .putExtra("fm1.demo", true);
+                "com.josxtm.fm1screen.MainActivity").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        if (!"com.josxtm.fm1screen.felucca".equals(host.getTargetContext().getPackageName()))
+            throw new AssertionError("Acceptance APK must coexist with SCREEN 032");
         Activity activity = host.startActivitySync(intent);
         Lifecycle lifecycle = new Lifecycle(activity);
         host.runOnMainSync(() -> activity.getApplication().registerActivityLifecycleCallbacks(lifecycle));
@@ -184,7 +185,7 @@ public final class FeluccaMainOverlayProbe {
         int pauses = lifecycle.pauses.get(), resumes = lifecycle.resumes.get();
         shell(host, "input keyevent KEYCODE_HOME");
         until(() -> lifecycle.pauses.get() > pauses, "background pause");
-        shell(host, "am start -W -n com.josxtm.fm1screen/.MainActivity -f 0x20000000 --ez fm1.demo true");
+        shell(host, "am start -W -n " + activity.getPackageName() + "/com.josxtm.fm1screen.MainActivity -f 0x20000000");
         until(() -> lifecycle.resumes.get() > resumes, "foreground resume");
         if (activity.isDestroyed()) throw new AssertionError("MainActivity recreated during background test");
         await(host, ENTRY);

@@ -304,7 +304,8 @@ class MainActivity : ComponentActivity(), TransportListener {
         feed.transport = transport
         transport.setPresentationMode(presentation)
         transport.use(link)
-        if (BuildConfig.DEBUG && intent.getBooleanExtra("fm1.demo", false)) changeDemo(true)
+        // The separately installable acceptance build starts offline, without ADB.
+        if (BuildConfig.DEBUG && (BuildConfig.FELUCCA_LAB || intent.getBooleanExtra("fm1.demo", false))) changeDemo(true)
         setContent {
             com.josxtm.fm1screen.ui.ScreenLanguageProvider(screenLanguage, ::selectLanguage) {
             MaterialTheme(colorScheme = darkColorScheme()) {

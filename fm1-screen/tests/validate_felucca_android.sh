@@ -6,7 +6,7 @@ out=${2:?evidence directory}
 [[ "$api" == 29 || "$api" == 35 ]]
 here=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
 apk=${3:-}
-app=com.josxtm.fm1screen
+app=com.josxtm.fm1screen.felucca
 if [[ -n "$apk" ]]; then app=com.josxtm.fm1screen.lab; fi
 mkdir -p "$out"
 mapfile -t serials < <(adb devices | awk 'NR > 1 && NF {print $1}')
@@ -57,7 +57,7 @@ if [[ -n "$apk" ]]; then
 else
   "${d[@]}" install -r "$here/app/build/outputs/apk/debug/app-debug.apk"
   "${d[@]}" install -r "$here/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk"
-  runner="$app.test/$app.CompatibilityInstrumentation"
+  runner="$app.test/com.josxtm.fm1screen.CompatibilityInstrumentation"
   args=(-e feluccaOffline true)
 fi
 "${d[@]}" logcat -c
