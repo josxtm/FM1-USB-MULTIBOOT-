@@ -57,7 +57,7 @@ public final class FeluccaLab extends Instrumentation {
 JAVA
 javac --release 17 -cp "$platform" -d "$work/classes" \
   "$root/app/src/main/java/com/josxtm/fm1screen/felucca/"{FeluccaOfflinePreview.java,Rgb565.java,FeluccaVirtualPanel.java} \
-  "$root/app/src/androidTest/java/com/josxtm/fm1screen/felucca/FeluccaDeviceProbe.java" "$root/tests/felucca-lab/"{FeluccaLabActivity.java,FeluccaPanelProbe.java} "$work/FeluccaLab.java"
+  "$root/app/src/androidTest/java/com/josxtm/fm1screen/felucca/FeluccaDeviceProbe.java" "$root/app/src/debug/java/com/josxtm/fm1screen/lab/FeluccaLabActivity.java" "$root/app/src/androidTest/java/com/josxtm/fm1screen/felucca/FeluccaPanelProbe.java" "$work/FeluccaLab.java"
 jar --create --file "$work/classes.jar" -C "$work/classes" .
 "$tools/d8" --min-api 29 --lib "$platform" --output "$work/dex" "$work/classes.jar"
 "$tools/aapt2" link -I "$platform" --manifest "$work/AndroidManifest.xml" \

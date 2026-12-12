@@ -5,6 +5,10 @@ on:
     paths:
       - '.github/workflows/fm1-felucca-android-lab.yml'
       - 'fm1-screen/app/src/**/felucca/**'
+      - 'fm1-screen/app/src/debug/**'
+      - 'fm1-screen/app/src/feluccaIntegration/**'
+      - 'fm1-screen/app/build.gradle.kts'
+      - 'fm1-screen/app/src/androidTest/**'
       - 'fm1-screen/tests/*felucca_android*.sh'
       - 'fm1-screen/tools/felucca-*'
       - 'fm1-screen/assets/felucca-lab/**'
@@ -73,10 +77,21 @@ jobs:
           sh fm1-screen/tools/felucca-bridge-build.sh "$FELUCCA"
           node fm1-screen/tools/felucca-stage-android.mjs "$FELUCCA" fm1-screen/app/src/debug/assets/felucca-lab
           (cd fm1-screen/app/src/debug/assets/felucca-lab && sha256sum *.wasm recipe.json) > evidence/asset-sha256.txt
-      - name: Build a permissionless lab APK once for both emulators (no Gradle)
+      - name: Build permissionless reference lab APK (no Gradle)
         run: |
           bash fm1-screen/tests/build_felucca_android_lab.sh "$RUNNER_TEMP/felucca-lab.apk" "$GITHUB_WORKSPACE/fm1-screen/app/src/debug/assets/felucca-lab"
           (cd "$RUNNER_TEMP" && sha256sum felucca-lab.apk) > evidence/local-apk.sha256
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: false
+      - name: Build full SCREEN debug integration (not for distribution)
+        working-directory: fm1-screen
+        run: |
+          ./gradlew --no-daemon --stacktrace -PfeluccaIntegration=true :app:assembleDebug :app:assembleDebugAndroidTest
+          unzip -l app/build/outputs/apk/debug/app-debug.apk > ../evidence/full-screen-assets.txt
+          grep -F 'assets/felucca-lab/felucca.wasm' ../evidence/full-screen-assets.txt
+          grep -F 'assets/felucca-lab/felucca-bridge.wasm' ../evidence/full-screen-assets.txt
+          grep -F 'assets/felucca-lab/recipe.json' ../evidence/full-screen-assets.txt
       - name: Prepare and diagnose emulator acceleration
         id: kvm
         run: |
@@ -119,7 +134,10 @@ jobs:
           disable-linux-hw-accel: ${{ steps.kvm.outputs.disable }}
           emulator-boot-timeout: 1200
           emulator-options: -no-snapshot -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
-          script: bash fm1-screen/tests/validate_felucca_android.sh 35 evidence/api35 "$RUNNER_TEMP/felucca-lab.apk"
+          script: |
+            bash fm1-screen/tests/validate_felucca_android.sh 35 evidence/api35 "$RUNNER_TEMP/felucca-lab.apk"
+            bash fm1-screen/tests/validate_felucca_android.sh 35 evidence/full-screen-api35
+
       - uses: actions/upload-artifact@v4
         if: always()
         with:

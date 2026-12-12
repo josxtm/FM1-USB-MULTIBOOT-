@@ -56,11 +56,9 @@ timeout 240 "${d[@]}" shell am instrument -w "${args[@]}" "$runner" \
 tr -d "\r" < "$out/instrumentation.txt" > "$out/instrumentation.normalized.txt"
 grep -Fx 'INSTRUMENTATION_RESULT: result=FM1_FELUCCA_OFFLINE_PASS' "$out/instrumentation.normalized.txt"
 grep -Fx 'INSTRUMENTATION_CODE: -1' "$out/instrumentation.normalized.txt"
-if [[ -n "$apk" ]]; then
-  grep -F 'PANEL_FRAME original be958ccdd96fa929898101e6677192c0f6732683456668be04d62c7009378642' "$out/webview-probe.txt"
-  grep -F 'PANEL_FRAME bridge 05c817275cb37744f9e5b03bbb9ed0a98d2c61f7d249b3a8a1141ddfeee5a7b0' "$out/webview-probe.txt"
-  grep -F 'PANEL_LIFECYCLE_PASS' "$out/webview-probe.txt"
-fi
+grep -F 'PANEL_FRAME original be958ccdd96fa929898101e6677192c0f6732683456668be04d62c7009378642' "$out/webview-probe.txt"
+grep -F 'PANEL_FRAME bridge 05c817275cb37744f9e5b03bbb9ed0a98d2c61f7d249b3a8a1141ddfeee5a7b0' "$out/webview-probe.txt"
+grep -F 'PANEL_LIFECYCLE_PASS' "$out/webview-probe.txt"
 for route in original bridge; do
   "${d[@]}" exec-out run-as "$app" cat "files/virtual-${route}.png" > "$out/virtual-${route}.png"
 done
