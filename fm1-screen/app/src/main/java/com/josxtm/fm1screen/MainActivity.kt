@@ -304,7 +304,8 @@ class MainActivity : ComponentActivity(), TransportListener {
         if (!autoProfile) updateProfile(profiles.firstOrNull { it.id == prefs.getString("profile", "") })
         stayAwake = prefs.getBoolean("stayAwake", true)
         applyScreenFlag()
-        transport = MidiTransport(this, this, prefs.getString("usbDevice", null), performanceMonitor)
+        transport = MidiTransport(this, this, prefs.getString("usbDevice", null), performanceMonitor,
+            receiveOnly = BuildConfig.FELUCCA_LAB)
         feed.transport = transport
         transport.setPresentationMode(presentation)
         transport.use(link)
@@ -609,6 +610,7 @@ class MainActivity : ComponentActivity(), TransportListener {
 
     val requestBlocked: String?
         get() = when {
+            BuildConfig.FELUCCA_LAB -> "LAB · RX ONLY · NO LIVE"
             demo -> "Desactiva el modo DEMO para solicitar la pantalla"
             !connected || !midiPorts.rxOpen -> "Conecta un puerto MIDI del FM-1"
             mirrorStats.identity.packageId?.startsWith("ota-", ignoreCase = true) == true -> "El equipo anuncia un cargador"
@@ -660,6 +662,13 @@ class MainActivity : ComponentActivity(), TransportListener {
     }
 
     fun changeDemo(value: Boolean) {
+        if (BuildConfig.FELUCCA_LAB) {
+            // A mode change cannot restore a previous request or remote-control state.
+            closeFelucca()
+            setWatching(false)
+            viewOnly = true
+            clearPanel()
+        }
         demo = value
         updateTelemetry()
         applyScreenFlag()
@@ -676,9 +685,9 @@ class MainActivity : ComponentActivity(), TransportListener {
 
     private fun configure() {
         if (!::transport.isInitialized) return
-        val remote = !viewOnly && canAuthorizeControl
+        val remote = !BuildConfig.FELUCCA_LAB && !viewOnly && canAuthorizeControl
         feed.setControls(remote)
-        transport.configure(protocol, watch && !demo && foreground, remote)
+        transport.configure(protocol, !BuildConfig.FELUCCA_LAB && watch && !demo && foreground, remote)
     }
 
     override fun frameBuffer(source: FrameBuffer?, timing: FrameTiming?) {
@@ -688,7 +697,7 @@ class MainActivity : ComponentActivity(), TransportListener {
     }
 
     private fun updateTelemetry() {
-        if (::transport.isInitialized) transport.setPanelTelemetry(dynamicPanel && foreground && connected && !demo)
+        if (::transport.isInitialized) transport.setPanelTelemetry(!BuildConfig.FELUCCA_LAB && dynamicPanel && foreground && connected && !demo)
     }
 
     private fun clearPanel() {

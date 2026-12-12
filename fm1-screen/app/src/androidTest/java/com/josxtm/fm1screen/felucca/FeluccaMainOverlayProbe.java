@@ -2,6 +2,7 @@
 package com.josxtm.fm1screen.felucca;
 
 import android.app.Activity;
+import com.josxtm.fm1screen.MainActivity;
 import android.app.Instrumentation;
 import android.app.Application;
 import android.app.UiAutomation;
@@ -65,6 +66,7 @@ public final class FeluccaMainOverlayProbe {
             verifyRotation(host, activity, lifecycle);
             verifyBackground(host, activity, lifecycle);
             verifyLanguages(host, activity, lifecycle);
+            verifyDemoSwitch(host, (MainActivity) activity);
         } finally {
             try { host.getUiAutomation().setRotation(UiAutomation.ROTATION_UNFREEZE); }
             finally {
@@ -74,6 +76,39 @@ public final class FeluccaMainOverlayProbe {
                 });
             }
         }
+    }
+
+    private static void verifyDemoSwitch(Instrumentation host, MainActivity activity) {
+        for (int cycle = 0; cycle < 3; cycle++) {
+            click(host, "Abrir configuración");
+            click(host, "Conexión");
+            click(host, "DEMO");
+            until(() -> !activity.getDemo(), "DEMO disabled");
+            await(host, "RX ONLY · NO LIVE");
+            host.runOnMainSync(() -> {
+                activity.setWatching(true);
+                activity.changeViewOnly(false);
+                activity.refreshPicture();
+                if (activity.getStreaming() || !activity.getViewOnly() ||
+                        activity.getRequestBlocked() == null || activity.getCanAuthorizeControl())
+                    throw new AssertionError("LAB allowed LCD request or remote control");
+            });
+            click(host, "Cerrar configuración");
+            if (find(host, ENTRY) != null)
+                throw new AssertionError("Virtual entry visible in physical mode");
+            click(host, "Abrir configuración");
+            click(host, "Conexión");
+            click(host, "DEMO");
+            until(activity::getDemo, "DEMO restored");
+            click(host, "Cerrar configuración");
+            await(host, ENTRY);
+        }
+        touchEntry(host);
+        await(host, EMPTY);
+        click(host, "Inicio virtual");
+        await(host, "Inicio virtual · NO LIVE");
+        click(host, CLOSE);
+        Log.i(TAG, "MAIN_DEMO_RX_ONLY_PASS");
     }
 
     // Real coordinate injection, not accessibility ACTION_CLICK, to exercise hit testing.
