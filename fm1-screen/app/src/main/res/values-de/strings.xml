@@ -94,4 +94,27 @@
     <string name="diag_no_graphics">Keine Grafikblöcke</string>
     <string name="diag_no_session">keine Sitzung</string>
     <string name="diag_unknown">unbekannt</string>
+    <string name="compat_search">Firmware suchen</string>
+    <string name="compat_filter">LCD-Status filtern</string>
+    <string name="compat_all">Alle</string>
+    <string name="compat_select">Firmware auswählen</string>
+    <string name="compat_validate">FIRMWARE PRÜFEN</string>
+    <string name="compat_history">VERLAUF ANZEIGEN</string>
+    <string name="compat_sync">SYNCHRONISIEREN</string>
+    <string name="compat_refresh">KATALOG AKTUALISIEREN</string>
+    <string name="compat_export">Ausstehende Tests exportieren</string>
+    <string name="compat_import">Ausstehende Tests importieren</string>
+    <string name="compat_api">API-Schlüssel</string>
+    <string name="compat_private">Privater Schlüssel</string>
+    <string name="compat_save_key">Schlüssel speichern</string>
+    <string name="compat_delete_key">Schlüssel entfernen</string>
+    <string name="compat_version">Exakte Version</string>
+    <string name="compat_protocol">Erkanntes Protokoll</string>
+    <string name="compat_connection">USB/BLE-Verbindung</string>
+    <string name="compat_fps">Gemessene FPS</string>
+    <string name="compat_buttons">Tasten</string>
+    <string name="compat_notes">Anmerkungen</string>
+    <string name="compat_physical">Test am physischen FM1 durchgeführt</string>
+    <string name="compat_invalid_fps">Gültigen FPS-Wert eingeben</string>
+    <string name="compat_save">TEST SPEICHERN</string>
 </resources>

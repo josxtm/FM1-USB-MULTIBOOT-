@@ -22,6 +22,7 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import com.josxtm.fm1compatibility.CompatibilityState
 import com.josxtm.fm1compatibility.Firmware
 import com.josxtm.fm1compatibility.ResultStatus
+import com.josxtm.fm1screen.R
 import com.josxtm.fm1screen.BuildConfig
 import com.josxtm.fm1screen.MainActivity
 import java.time.Instant
@@ -51,9 +52,9 @@ internal fun CompatibilitySettings(app: MainActivity) {
             .distinctBy { it[0] }.sortedByDescending { Instant.parse(it[1]) }
     }
 
-    TextInput("Buscar firmware", query) { query = it }
-    Disclosure("Filtrar estado LCD") {
-        Action("Todos") { filter = "" }
+    TextInput(screenString(R.string.compat_search), query) { query = it }
+    Disclosure(screenString(R.string.compat_filter)) {
+        Action(screenString(R.string.compat_all)) { filter = "" }
         ResultStatus.entries.forEach { result -> Action(result.label) { filter = result.wireValue } }
     }
     if (filter.isNotEmpty()) Note("Filtro · ${ResultStatus.from(filter).label}")
@@ -63,7 +64,7 @@ internal fun CompatibilitySettings(app: MainActivity) {
             (filter.isEmpty() || ResultStatus.from(latestFor(fw, sorted)?.get(5).orEmpty()).wireValue == filter)
     }
     val chosen = state.data.catalog.firstOrNull { it.id == selected }
-    ChoiceMenu("Seleccionar firmware", chosen?.name ?: "Elegir · ${matching.size}", matching, { firmware ->
+    ChoiceMenu(screenString(R.string.compat_select), chosen?.name ?: "Elegir · ${matching.size}", matching, { firmware ->
         firmware.name + firmware.version.takeIf { it.isNotBlank() }?.let { " · $it" }.orEmpty()
     }) { firmware ->
         selected = firmware.id
@@ -80,14 +81,14 @@ internal fun CompatibilitySettings(app: MainActivity) {
         val testedVersion = latest?.let { " · v${it[3]}" }.orEmpty()
         Note("LCD · ${status.label}$testedVersion", status.color)
         Note(latest?.let { "Última prueba · ${it[3]} · ${it[1]}" } ?: "Sin pruebas registradas")
-        Action("VALIDAR FIRMWARE") { form = !form }
+        Action(screenString(R.string.compat_validate)) { form = !form }
         if (form) androidx.compose.runtime.key(chosen.id) {
             ValidationForm(app, chosen) { row ->
                 store.save(row)
                 form = false
             }
         }
-        Action("VER HISTORIAL") { history = !history }
+        Action(screenString(R.string.compat_history)) { history = !history }
         if (history) {
             results.take(50).forEach { row ->
                 val pending = state.pending.any { it.id == row[0] }
@@ -106,21 +107,21 @@ internal fun CompatibilitySettings(app: MainActivity) {
     }
     Note("${state.pendingCount} pendientes de sincronizar")
     if (state.message.isNotEmpty()) Note(state.message)
-    Action("SINCRONIZAR", enabled = state.hasKey && state.pendingCount > 0) { store.synchronize() }
-    Action("ACTUALIZAR CATÁLOGO") { store.refresh() }
-    Action("Exportar pruebas pendientes") { export.launch("FM1-SCREEN-validaciones.json") }
-    Action("Importar pruebas pendientes") { import.launch(arrayOf("application/json", "text/plain")) }
-    Disclosure("Clave de la API") {
+    Action(screenString(R.string.compat_sync), enabled = state.hasKey && state.pendingCount > 0) { store.synchronize() }
+    Action(screenString(R.string.compat_refresh)) { store.refresh() }
+    Action(screenString(R.string.compat_export)) { export.launch("FM1-SCREEN-validaciones.json") }
+    Action(screenString(R.string.compat_import)) { import.launch(arrayOf("application/json", "text/plain")) }
+    Disclosure(screenString(R.string.compat_api)) {
         var secret by remember { mutableStateOf("") }
         Note(if (state.hasKey) "Clave configurada en este dispositivo" else "Clave pendiente de configurar")
-        OutlinedTextField(secret, { if (it.length <= 512) secret = it }, label = { Caption("Clave privada") },
+        OutlinedTextField(secret, { if (it.length <= 512) secret = it }, label = { Caption(screenString(R.string.compat_private)) },
             singleLine = true, visualTransformation = PasswordVisualTransformation(),
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password), modifier = Modifier.fillMaxWidth())
-        Action("Guardar clave", enabled = secret.isNotBlank()) {
+        Action(screenString(R.string.compat_save_key), enabled = secret.isNotBlank()) {
             store.setKey(secret)
             secret = ""
         }
-        Action("Eliminar clave", enabled = state.hasKey) { store.setKey(null) }
+        Action(screenString(R.string.compat_delete_key), enabled = state.hasKey) { store.setKey(null) }
     }
 }
 
@@ -142,22 +143,22 @@ private fun ValidationForm(app: MainActivity, firmware: Firmware, save: (List<St
     var leds by rememberSaveable { mutableStateOf(ResultStatus.PENDING) }
     var notes by rememberSaveable { mutableStateOf("") }
     var physical by rememberSaveable { mutableStateOf(false) }
-    TextInput("Versión exacta", version) { if (it.length <= 100) version = it }
+    TextInput(screenString(R.string.compat_version), version) { if (it.length <= 100) version = it }
     StatusPicker("LCD", lcd) { lcd = it }
-    TextInput("Protocolo detectado", protocol) { if (it.length <= 100) protocol = it }
-    TextInput("Conexión USB/BLE", connection) { if (it.length <= 50) connection = it }
-    TextInput("FPS medidos", fps) { if (it.length <= 12) fps = it }
+    TextInput(screenString(R.string.compat_protocol), protocol) { if (it.length <= 100) protocol = it }
+    TextInput(screenString(R.string.compat_connection), connection) { if (it.length <= 50) connection = it }
+    TextInput(screenString(R.string.compat_fps), fps) { if (it.length <= 12) fps = it }
     StatusPicker("Knobs", knobs) { knobs = it }
-    StatusPicker("Botones", buttons) { buttons = it }
+    StatusPicker(screenString(R.string.compat_buttons), buttons) { buttons = it }
     StatusPicker("LEDs", leds) { leds = it }
-    TextInput("Observaciones", notes, singleLine = false) { if (it.length <= 4_000) notes = it }
-    Toggle("Prueba realizada con el FM1 físico", physical) { physical = it }
+    TextInput(screenString(R.string.compat_notes), notes, singleLine = false) { if (it.length <= 4_000) notes = it }
+    Toggle(screenString(R.string.compat_physical), physical) { physical = it }
     val fpsNumber = fps.trim().replace(',', '.')
     val validFps = fpsNumber.isEmpty() || fpsNumber.toDoubleOrNull()?.let { it.isFinite() && it >= 0 } == true
     val literalText = listOf(version, protocol, connection, notes).none { it.trimStart().startsWith('=') }
-    if (!validFps) Note("Introduce un número de FPS válido")
+    if (!validFps) Note(screenString(R.string.compat_invalid_fps))
     if (!literalText) Note("Los campos de texto no pueden empezar por =")
-    Action("GUARDAR PRUEBA", enabled = version.isNotBlank() && !app.demo && validFps && literalText &&
+    Action(screenString(R.string.compat_save), enabled = version.isNotBlank() && !app.demo && validFps && literalText &&
         (physical || listOf(lcd, knobs, buttons, leds).all { it == ResultStatus.PENDING })) {
         val row = listOf(UUID.randomUUID().toString(), Instant.now().toString(), firmware.id, version.trim(),
             BuildConfig.VERSION_CODE.toString(), lcd.wireValue, protocol.trim(), connection.trim(),

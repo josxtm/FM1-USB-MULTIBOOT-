@@ -94,4 +94,27 @@
     <string name="diag_no_graphics">Нет графических блоков</string>
     <string name="diag_no_session">нет сеанса</string>
     <string name="diag_unknown">неизвестно</string>
+    <string name="compat_search">Поиск прошивки</string>
+    <string name="compat_filter">Фильтр состояния LCD</string>
+    <string name="compat_all">Все</string>
+    <string name="compat_select">Выбрать прошивку</string>
+    <string name="compat_validate">ПРОВЕРИТЬ ПРОШИВКУ</string>
+    <string name="compat_history">ИСТОРИЯ</string>
+    <string name="compat_sync">СИНХРОНИЗИРОВАТЬ</string>
+    <string name="compat_refresh">ОБНОВИТЬ КАТАЛОГ</string>
+    <string name="compat_export">Экспорт ожидающих тестов</string>
+    <string name="compat_import">Импорт ожидающих тестов</string>
+    <string name="compat_api">Ключ API</string>
+    <string name="compat_private">Закрытый ключ</string>
+    <string name="compat_save_key">Сохранить ключ</string>
+    <string name="compat_delete_key">Удалить ключ</string>
+    <string name="compat_version">Точная версия</string>
+    <string name="compat_protocol">Обнаруженный протокол</string>
+    <string name="compat_connection">Подключение USB/BLE</string>
+    <string name="compat_fps">Измеренные FPS</string>
+    <string name="compat_buttons">Кнопки</string>
+    <string name="compat_notes">Примечания</string>
+    <string name="compat_physical">Тест выполнен на реальном FM1</string>
+    <string name="compat_invalid_fps">Введите допустимое значение FPS</string>
+    <string name="compat_save">СОХРАНИТЬ ТЕСТ</string>
 </resources>

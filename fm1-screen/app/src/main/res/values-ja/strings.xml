@@ -94,4 +94,27 @@
     <string name="diag_no_graphics">描画ブロックなし</string>
     <string name="diag_no_session">セッションなし</string>
     <string name="diag_unknown">不明</string>
+    <string name="compat_search">ファームウェア検索</string>
+    <string name="compat_filter">LCD状態で絞り込む</string>
+    <string name="compat_all">すべて</string>
+    <string name="compat_select">ファームウェアを選択</string>
+    <string name="compat_validate">ファームウェア検証</string>
+    <string name="compat_history">履歴を表示</string>
+    <string name="compat_sync">同期</string>
+    <string name="compat_refresh">カタログ更新</string>
+    <string name="compat_export">未同期テストを出力</string>
+    <string name="compat_import">未同期テストを読み込む</string>
+    <string name="compat_api">APIキー</string>
+    <string name="compat_private">秘密キー</string>
+    <string name="compat_save_key">キーを保存</string>
+    <string name="compat_delete_key">キーを削除</string>
+    <string name="compat_version">正確なバージョン</string>
+    <string name="compat_protocol">検出されたプロトコル</string>
+    <string name="compat_connection">USB/BLE接続</string>
+    <string name="compat_fps">測定FPS</string>
+    <string name="compat_buttons">ボタン</string>
+    <string name="compat_notes">備考</string>
+    <string name="compat_physical">実機FM1でテスト済み</string>
+    <string name="compat_invalid_fps">有効なFPS値を入力</string>
+    <string name="compat_save">テストを保存</string>
 </resources>

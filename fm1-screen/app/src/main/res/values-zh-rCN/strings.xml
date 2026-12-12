@@ -94,4 +94,27 @@
     <string name="diag_no_graphics">无图形数据块</string>
     <string name="diag_no_session">无会话</string>
     <string name="diag_unknown">未知</string>
+    <string name="compat_search">搜索固件</string>
+    <string name="compat_filter">筛选 LCD 状态</string>
+    <string name="compat_all">全部</string>
+    <string name="compat_select">选择固件</string>
+    <string name="compat_validate">验证固件</string>
+    <string name="compat_history">查看历史</string>
+    <string name="compat_sync">同步</string>
+    <string name="compat_refresh">刷新目录</string>
+    <string name="compat_export">导出待同步测试</string>
+    <string name="compat_import">导入待同步测试</string>
+    <string name="compat_api">API 密钥</string>
+    <string name="compat_private">私有密钥</string>
+    <string name="compat_save_key">保存密钥</string>
+    <string name="compat_delete_key">删除密钥</string>
+    <string name="compat_version">确切版本</string>
+    <string name="compat_protocol">检测到的协议</string>
+    <string name="compat_connection">USB/BLE 连接</string>
+    <string name="compat_fps">实测 FPS</string>
+    <string name="compat_buttons">按键</string>
+    <string name="compat_notes">备注</string>
+    <string name="compat_physical">已在实体 FM1 上测试</string>
+    <string name="compat_invalid_fps">输入有效的 FPS 值</string>
+    <string name="compat_save">保存测试</string>
 </resources>

@@ -94,4 +94,27 @@
     <string name="diag_no_graphics">Sin bloques gráficos</string>
     <string name="diag_no_session">sin sesión</string>
     <string name="diag_unknown">sin dato</string>
+    <string name="compat_search">Buscar firmware</string>
+    <string name="compat_filter">Filtrar estado LCD</string>
+    <string name="compat_all">Todos</string>
+    <string name="compat_select">Seleccionar firmware</string>
+    <string name="compat_validate">VALIDAR FIRMWARE</string>
+    <string name="compat_history">VER HISTORIAL</string>
+    <string name="compat_sync">SINCRONIZAR</string>
+    <string name="compat_refresh">ACTUALIZAR CATÁLOGO</string>
+    <string name="compat_export">Exportar pruebas pendientes</string>
+    <string name="compat_import">Importar pruebas pendientes</string>
+    <string name="compat_api">Clave de la API</string>
+    <string name="compat_private">Clave privada</string>
+    <string name="compat_save_key">Guardar clave</string>
+    <string name="compat_delete_key">Eliminar clave</string>
+    <string name="compat_version">Versión exacta</string>
+    <string name="compat_protocol">Protocolo detectado</string>
+    <string name="compat_connection">Conexión USB/BLE</string>
+    <string name="compat_fps">FPS medidos</string>
+    <string name="compat_buttons">Botones</string>
+    <string name="compat_notes">Observaciones</string>
+    <string name="compat_physical">Prueba realizada con el FM1 físico</string>
+    <string name="compat_invalid_fps">Introduce un número de FPS válido</string>
+    <string name="compat_save">GUARDAR PRUEBA</string>
 </resources>
