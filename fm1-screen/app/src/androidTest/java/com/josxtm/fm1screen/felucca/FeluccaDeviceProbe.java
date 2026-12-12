@@ -14,6 +14,11 @@ import org.json.JSONObject;
 
 import java.io.File;
 import java.io.FileOutputStream;
+import java.io.ByteArrayInputStream;
+import java.io.FileNotFoundException;
+import java.io.InputStream;
+import java.io.ByteArrayOutputStream;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.security.MessageDigest;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.TimeUnit;
@@ -99,10 +104,61 @@ public final class FeluccaDeviceProbe {
         Thread.sleep(1000);
         host.waitForIdleSync();
         if (stale.get()) throw new AssertionError("Callback after close");
+        verifyRejectedAssets(host, context);
         android.content.pm.PackageInfo provider = WebView.getCurrentWebViewPackage();
         if (provider == null) throw new AssertionError("WebView provider unavailable");
         Log.i(TAG, "AFTER " + new JSONObject().put("appPssKiB", Debug.getPss())
                 .put("cancelSuppressedCallbacks", true).put("webViewPackage", provider.packageName)
                 .put("webViewVersion", provider.versionName));
+    }
+
+    private static void verifyRejectedAssets(Instrumentation host, Context context) throws Exception {
+        reject(host, context, FeluccaOfflinePreview.Route.ORIGINAL, "felucca.wasm", true);
+        reject(host, context, FeluccaOfflinePreview.Route.ORIGINAL, "felucca.wasm", false);
+        reject(host, context, FeluccaOfflinePreview.Route.BRIDGE_REPLAY, "felucca-bridge.wasm", false);
+        reject(host, context, FeluccaOfflinePreview.Route.BRIDGE_REPLAY, "recipe.json", false);
+        reject(host, context, FeluccaOfflinePreview.Route.ORIGINAL, "kernel.js", false);
+        reject(host, context, FeluccaOfflinePreview.Route.ORIGINAL, "replay.js", false);
+        Log.i(TAG, "ASSET_REJECTION_PASS 6/6");
+    }
+
+    private static void reject(Instrumentation host, Context context, FeluccaOfflinePreview.Route route,
+                               String target, boolean missing) throws Exception {
+        CompletableFuture<String> done = new CompletableFuture<>();
+        AtomicInteger callbacks = new AtomicInteger();
+        host.runOnMainSync(() -> {
+            FeluccaOfflinePreview test = new FeluccaOfflinePreview(context, path -> {
+                if (!path.equals("felucca-lab/" + target)) return context.getAssets().open(path);
+                if (missing) throw new FileNotFoundException(target);
+                try (InputStream input = context.getAssets().open(path)) {
+                    ByteArrayOutputStream output = new ByteArrayOutputStream();
+                    byte[] buffer = new byte[8192];
+                    int n;
+                    while ((n = input.read(buffer)) != -1) {
+                        if (output.size() + n > 1024 * 1024) throw new AssertionError("Fixture size");
+                        output.write(buffer, 0, n);
+                    }
+                    byte[] data = output.toByteArray();
+                    if (data.length == 0) throw new AssertionError("Empty fixture");
+                    data[0] ^= 1; // same length, changed digest
+                    return new ByteArrayInputStream(data);
+                }
+            });
+            test.start(route, new FeluccaOfflinePreview.Callback() {
+                public void onFrame(FeluccaOfflinePreview.Frame frame) {
+                    callbacks.incrementAndGet();
+                    done.completeExceptionally(new AssertionError("Rejected asset produced a frame"));
+                }
+                public void onUnavailable(String reason) {
+                    callbacks.incrementAndGet();
+                    done.complete(reason);
+                }
+            });
+        });
+        String reason = done.get(20, TimeUnit.SECONDS);
+        if (!"Assets Felucca ausentes o no coinciden con la revisión".equals(reason))
+            throw new AssertionError("Incorrect rejection: " + target + ": " + reason);
+        host.waitForIdleSync();
+        if (callbacks.get() != 1) throw new AssertionError("Repeated terminal callback");
     }
 }

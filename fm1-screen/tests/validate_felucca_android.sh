@@ -77,6 +77,7 @@ grep -Fx 'INSTRUMENTATION_CODE: -1' "$out/instrumentation.normalized.txt"
 grep -F 'PANEL_FRAME original be958ccdd96fa929898101e6677192c0f6732683456668be04d62c7009378642' "$out/webview-probe.txt"
 grep -F 'PANEL_FRAME bridge 05c817275cb37744f9e5b03bbb9ed0a98d2c61f7d249b3a8a1141ddfeee5a7b0' "$out/webview-probe.txt"
 grep -F 'PANEL_LIFECYCLE_PASS' "$out/webview-probe.txt"
+grep -F 'ASSET_REJECTION_PASS 6/6' "$out/webview-probe.txt"
 if [[ -z "$apk" ]]; then
   grep -F 'MAIN_OVERLAY_PASS' "$out/webview-probe.txt"
   grep -F 'MAIN_OVERLAY_ROTATION_PASS' "$out/webview-probe.txt"

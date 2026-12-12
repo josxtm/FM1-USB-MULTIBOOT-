@@ -30,6 +30,10 @@ public final class FeluccaOfflinePreview implements AutoCloseable {
     private static final int CHUNK = 32768;
     private static final String RECIPE_HASH =
             "1336175f6d5fe97d0984d80f5c7c3f8ab02f9723c5ae53f540e46c152bfa04b8";
+    private static final String KERNEL_HASH =
+            "732a235f196c95c5b3db31ec59865572f53520b29db326fdb33fa14757c577b0";
+    private static final String REPLAY_HASH =
+            "bd2cca52f1af8b7e2c890dabb3d901ea00ef04a032726061b23d5788e7403b67";
     private static final String POLICY = "default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; "
             + "connect-src 'none'; base-uri 'none'; form-action 'none'";
 
@@ -77,7 +81,10 @@ public final class FeluccaOfflinePreview implements AutoCloseable {
         }
     }
 
+    @FunctionalInterface
+    interface AssetSource { InputStream open(String path) throws IOException; }
     private final Context app;
+    private final AssetSource assets;
     private final Handler main = new Handler(Looper.getMainLooper());
     private final ExecutorService io = Executors.newSingleThreadExecutor();
     private WebView view;
@@ -86,8 +93,14 @@ public final class FeluccaOfflinePreview implements AutoCloseable {
     private final Runnable timeout = () -> fail("Tiempo agotado en el motor virtual");
 
     public FeluccaOfflinePreview(Context context) {
+        this(context, context.getApplicationContext().getAssets()::open);
+    }
+
+    // Package-private seam for deterministic offline negative tests.
+    FeluccaOfflinePreview(Context context, AssetSource assets) {
         requireMain();
         app = context.getApplicationContext();
+        this.assets = java.util.Objects.requireNonNull(assets);
     }
 
     /** Main thread. One call total; close() cancels pending delivery. */
@@ -104,7 +117,8 @@ public final class FeluccaOfflinePreview implements AutoCloseable {
                         checked(read(route.file, route.length), route.length, route.wasmHash));
                 String recipe = route == Route.ORIGINAL ? "null" :
                         new String(checked(read("recipe.json", 590), 590, RECIPE_HASH), StandardCharsets.UTF_8);
-                String scripts = readText("kernel.js") + "\n" + readText("replay.js");
+                String scripts = new String(checked(read("kernel.js", 3629), 3629, KERNEL_HASH), StandardCharsets.UTF_8)
+                        + "\n" + new String(checked(read("replay.js", 1179), 1179, REPLAY_HASH), StandardCharsets.UTF_8);
                 String html = "<!doctype html><meta charset=utf-8>"
                         + "<meta http-equiv=\"Content-Security-Policy\" content=\"" + POLICY + "\">"
                         + "<script>" + scripts + "</script>";
@@ -208,12 +222,8 @@ public final class FeluccaOfflinePreview implements AutoCloseable {
         }
     }
 
-    private String readText(String name) throws IOException {
-        return new String(read(name, 16384), StandardCharsets.UTF_8);
-    }
-
     private byte[] read(String name, int maximum) throws IOException {
-        try (InputStream input = app.getAssets().open(DIR + name)) {
+        try (InputStream input = assets.open(DIR + name)) {
             ByteArrayOutputStream out = new ByteArrayOutputStream();
             byte[] buf = new byte[8192];
             int n;
