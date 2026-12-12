@@ -3,6 +3,14 @@ package com.josxtm.fm1screen.felucca;
 
 import android.app.Activity;
 import android.app.Instrumentation;
+import android.app.Application;
+import android.app.UiAutomation;
+import android.content.res.Configuration;
+import android.os.Bundle;
+import android.os.ParcelFileDescriptor;
+import java.io.InputStream;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.function.BooleanSupplier;
 import android.content.Intent;
 import android.os.SystemClock;
 import android.graphics.Rect;
@@ -22,6 +30,8 @@ public final class FeluccaMainOverlayProbe {
                 "com.josxtm.fm1screen.MainActivity").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                 .putExtra("fm1.demo", true);
         Activity activity = host.startActivitySync(intent);
+        Lifecycle lifecycle = new Lifecycle(activity);
+        host.runOnMainSync(() -> activity.getApplication().registerActivityLifecycleCallbacks(lifecycle));
         try {
             click(host, ENTRY);
             await(host, EMPTY);
@@ -40,10 +50,116 @@ public final class FeluccaMainOverlayProbe {
             await(host, EMPTY);
             click(host, CLOSE);
             await(host, ENTRY);
+            if (lifecycle.pauses.get() != 0)
+                throw new AssertionError("Opening the overlay paused MainActivity");
             Log.i(TAG, "MAIN_OVERLAY_PASS");
+
+            verifyRotation(host, activity, lifecycle);
+            verifyBackground(host, activity, lifecycle);
         } finally {
-            host.runOnMainSync(activity::finish);
+            try { host.getUiAutomation().setRotation(UiAutomation.ROTATION_UNFREEZE); }
+            finally {
+                host.runOnMainSync(() -> {
+                    activity.getApplication().unregisterActivityLifecycleCallbacks(lifecycle);
+                    activity.finish();
+                });
+            }
         }
+    }
+
+    // Exercise actual emulator rotation; MainActivity declares configuration changes.
+    private static void verifyRotation(Instrumentation host, Activity activity, Lifecycle lifecycle) {
+        int initial = activity.getResources().getConfiguration().orientation;
+        if (initial != Configuration.ORIENTATION_PORTRAIT && initial != Configuration.ORIENTATION_LANDSCAPE)
+            throw new AssertionError("Unknown starting orientation");
+        int target = initial == Configuration.ORIENTATION_PORTRAIT
+                ? Configuration.ORIENTATION_LANDSCAPE : Configuration.ORIENTATION_PORTRAIT;
+        int targetRotation = target == Configuration.ORIENTATION_LANDSCAPE
+                ? UiAutomation.ROTATION_FREEZE_90 : UiAutomation.ROTATION_FREEZE_0;
+        int initialRotation = initial == Configuration.ORIENTATION_LANDSCAPE
+                ? UiAutomation.ROTATION_FREEZE_90 : UiAutomation.ROTATION_FREEZE_0;
+        int pauses = lifecycle.pauses.get();
+        click(host, ENTRY);
+        await(host, EMPTY);
+        click(host, "Inicio virtual");
+        await(host, "Inicio virtual · NO LIVE");
+        if (!host.getUiAutomation().setRotation(targetRotation))
+            throw new AssertionError("Rotation command rejected");
+        until(() -> activity.getResources().getConfiguration().orientation == target, "rotation");
+        await(host, "Inicio virtual · NO LIVE");
+        await(host, "Inicio virtual");
+        await(host, "Estado sintético");
+        await(host, "Cancelar");
+        await(host, CLOSE);
+        click(host, "Estado sintético");
+        await(host, "Estado sintético · NO LIVE");
+        if (!host.getUiAutomation().setRotation(initialRotation))
+            throw new AssertionError("Restore rotation rejected");
+        until(() -> activity.getResources().getConfiguration().orientation == initial, "rotation restore");
+        await(host, "Estado sintético · NO LIVE");
+        click(host, CLOSE);
+        await(host, ENTRY);
+        if (lifecycle.pauses.get() != pauses || activity.isDestroyed())
+            throw new AssertionError("Rotation unexpectedly paused or destroyed MainActivity");
+        Log.i(TAG, "MAIN_OVERLAY_ROTATION_PASS");
+    }
+
+    private static void verifyBackground(Instrumentation host, Activity activity, Lifecycle lifecycle) throws Exception {
+        click(host, ENTRY);
+        await(host, EMPTY);
+        click(host, "Inicio virtual");
+        await(host, "Inicio virtual · NO LIVE");
+        int pauses = lifecycle.pauses.get(), resumes = lifecycle.resumes.get();
+        shell(host, "input keyevent KEYCODE_HOME");
+        until(() -> lifecycle.pauses.get() > pauses, "background pause");
+        shell(host, "am start -W -n com.josxtm.fm1screen/.MainActivity -f 0x20000000 --ez fm1.demo true");
+        until(() -> lifecycle.resumes.get() > resumes, "foreground resume");
+        if (activity.isDestroyed()) throw new AssertionError("MainActivity recreated during background test");
+        await(host, ENTRY);
+        if (find(host, CLOSE) != null) throw new AssertionError("Overlay restored unexpectedly");
+        click(host, ENTRY);
+        await(host, EMPTY);
+        SystemClock.sleep(1200);
+        await(host, EMPTY);
+        click(host, "Estado sintético");
+        await(host, "Estado sintético · NO LIVE");
+        click(host, CLOSE);
+        await(host, ENTRY);
+        Log.i(TAG, "MAIN_OVERLAY_BACKGROUND_PASS");
+    }
+
+    private static void shell(Instrumentation host, String command) throws Exception {
+        try (InputStream input = new ParcelFileDescriptor.AutoCloseInputStream(
+                host.getUiAutomation().executeShellCommand(command))) {
+            byte[] buffer = new byte[1024];
+            int total = 0, count;
+            while ((count = input.read(buffer)) != -1) {
+                total += count;
+                if (total > 16384) throw new AssertionError("Unexpected shell output");
+            }
+        }
+    }
+
+    private static void until(BooleanSupplier condition, String reason) {
+        long deadline = SystemClock.elapsedRealtime() + 20000;
+        while (SystemClock.elapsedRealtime() < deadline) {
+            if (condition.getAsBoolean()) return;
+            SystemClock.sleep(100);
+        }
+        throw new AssertionError("Timeout: " + reason);
+    }
+
+    private static final class Lifecycle implements Application.ActivityLifecycleCallbacks {
+        private final Activity target;
+        final AtomicInteger pauses = new AtomicInteger(), resumes = new AtomicInteger();
+        Lifecycle(Activity target) { this.target = target; }
+        @Override public void onActivityCreated(Activity a, Bundle b) {}
+        @Override public void onActivityStarted(Activity a) {}
+        @Override public void onActivityResumed(Activity a) { if (a == target) resumes.incrementAndGet(); }
+        @Override public void onActivityPaused(Activity a) { if (a == target) pauses.incrementAndGet(); }
+        @Override public void onActivityStopped(Activity a) {}
+        @Override public void onActivitySaveInstanceState(Activity a, Bundle b) {}
+        @Override public void onActivityDestroyed(Activity a) {}
     }
 
     private static AccessibilityNodeInfo find(Instrumentation host, String label) {

@@ -79,6 +79,8 @@ grep -F 'PANEL_FRAME bridge 05c817275cb37744f9e5b03bbb9ed0a98d2c61f7d249b3a8a114
 grep -F 'PANEL_LIFECYCLE_PASS' "$out/webview-probe.txt"
 if [[ -z "$apk" ]]; then
   grep -F 'MAIN_OVERLAY_PASS' "$out/webview-probe.txt"
+  grep -F 'MAIN_OVERLAY_ROTATION_PASS' "$out/webview-probe.txt"
+  grep -F 'MAIN_OVERLAY_BACKGROUND_PASS' "$out/webview-probe.txt"
 fi
 for route in original bridge; do
   "${d[@]}" exec-out run-as "$app" cat "files/virtual-${route}.png" > "$out/virtual-${route}.png"
