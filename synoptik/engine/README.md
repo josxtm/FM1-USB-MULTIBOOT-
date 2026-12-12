@@ -1,6 +1,7 @@
 # SYNOPTIK · Motor óptico FM-1
 
 En desarrollo por CODEXJOS para F02 y la parte óptica de F03/F04.
+[Relevo para integración y auditoría](RELEVO.md) ·
 [Vínculo de coordinación](https://github.com/josxtm/FM1-USB-MULTIBOOT-/issues/207) ·
 [Informe de pruebas offline](INFORME-OFFLINE.md) · [Guion](../ROADMAP.md) · [Arquitectura](../docs/ARCHITECTURE.md) ·
 [Aceptación](../docs/ACCEPTANCE.md) · [Responsabilidades](../AGENTS.md).
