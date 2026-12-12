@@ -35,9 +35,23 @@ android {
 
 kotlin {
     compilerOptions.jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
+
+    // Experimental debug build only: use exact sources from the consolidated tree.
+    sourceSets.named("debug") {
+        kotlin.srcDirs("../engine/src", "../contracts/v0.1")
+        kotlin.exclude("**/ContractTest.kt")
+    }
+    sourceSets.named("androidTest") {
+        // Reuse the proven synthetic fixture, not the desktop runner or its loader.
+        kotlin.srcDir("../engine/test")
+        kotlin.exclude("**/CalibrationTest.kt", "**/ContinuityTest.kt", "**/Endurance.kt",
+            "**/EngineTest.kt", "**/GenericScanTest.kt", "**/StressTest.kt")
+    }
 }
 
 dependencies {
+    // Staging only; pending ABI, 16 KiB, manifest and native license review.
+    debugImplementation("org.opencv:opencv:4.9.0")
     implementation(platform("androidx.compose:compose-bom:2025.04.01"))
     implementation("androidx.activity:activity-compose:1.10.1")
     implementation("androidx.compose.foundation:foundation")
