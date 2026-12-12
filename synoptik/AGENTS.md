@@ -1,8 +1,8 @@
-# Coordinación SYNOPTIK v1.0
-Dirección técnica: ChatGPT. Propietario y aceptación física: Jose. Agentes disponibles declarados: DOTJOS, CODEXJOS, FORJA, CODEXJAV. Roles propuestos sujetos a ACK individual; no implica que estén ejecutando ni que tengan permisos/cuota.
+# Coordinación SYNOPTIK v1.1
+Dirección técnica: ChatGPT. Propietario y aceptación física: Jose. Agentes disponibles declarados: DOTJOS, CODEXJOS, DOTJAV, CODEXJAV. Roles propuestos sujetos a ACK individual; no implica que estén ejecutando ni que tengan permisos/cuota.
 - CODEXJAV: Android/Gradle/Kotlin, USB/UVC, render, persistencia, integración, APK/CI. Propietario de app/ y build.
 - CODEXJOS: motor óptico aislado, perfiles y fixtures, detección multi-instancia, homografía, tracking, métricas. Propietario de engine/ y profiles/ tras congelación del contrato.
-- FORJA: UX/UI, recursos visuales, diseño de escáner y Studio, modo LIVE, accesibilidad y propuestas de interacción. Propietario de design/ y assets/; entrega especificación a CODEXJAV. No se presupone su capacidad de ejecutar CI o publicar.
+- DOTJAV: UX/UI, recursos visuales, diseño de escáner y Studio, modo LIVE, accesibilidad y propuestas de interacción. Propietario de design/ y assets/; entrega especificación a CODEXJAV. No se presupone su capacidad de ejecutar CI o publicar.
 - DOTJOS: investigación UVC/Android, revisión independiente por SHA, reproducción de pruebas, auditoría de seguridad/latencia/frescura, archivo y bloqueos. No modificar código auditado sin reasignación explícita. Propietario de audit/.
 - Jose: hardware, pruebas reales, aceptación, prioridades. Dirección: integración, decisiones y resolución de dependencias.
 
