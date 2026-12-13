@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "repository": "josxtm/FM1-USB-MULTIBOOT-",
-  "review_date": "2026-12-08",
+  "review_date": "2026-12-13",
   "default_branch": "main",
   "purpose": "Directorio de descubrimiento. Arquitectura completa en FM1-UNIVERSE.json; no certificación de releases ni autorización de destinos.",
   "knowledge_base": {
@@ -209,6 +209,16 @@
       "scope": "Teoría musical offline; catálogo y motor compartido versionado, integraciones de producto pendientes.",
       "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/docs/fm1-practice/fm1-practice/knowledge-base/music-theory-core/README.md",
       "physical_validation": "not_audited"
+    },
+    {
+      "id": "chords",
+      "name": "FM1 CHORDS !!",
+      "branch": "feat/fm1-chords-android",
+      "entry": "fm1-chords/README.md",
+      "status": "source_verified",
+      "scope": "APK Android independiente de visualización armónica animada y audio offline; prototipo fuente, compilación y paridad 99% pendientes.",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/feat/fm1-chords-android/fm1-chords/README.md",
+      "physical_validation": "not_audited"
     }
   ],
   "observed_branches": [
@@ -261,10 +271,11 @@
     "goose/fase3b-4a-preflight",
     "main",
     "test/fm1-manager-integral-validation",
-    "zero-w-android"
+    "zero-w-android",
+    "feat/fm1-chords-android"
   ],
   "universe": {
-    "revision": "1.4.0",
+    "revision": "1.5.0",
     "path": "FM1-UNIVERSE.json",
     "guide": "FM1-UNIVERSE.md",
     "scope": "Mapa descriptivo; rutas operativas y estados se verifican en fuentes propias."

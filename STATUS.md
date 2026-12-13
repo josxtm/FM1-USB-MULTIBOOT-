@@ -54,3 +54,7 @@ FM1 UNIVERSE v1.1.0: 27 elementos, 44 relaciones, 18 entradas de descubrimiento;
 ## Acta complementaria v1.1 — 2026-12-08
 
 [Certificación de integración, extensión v1.4](FM1-UNIVERSE-CERTIFICATION.md#7-acta-complementaria-v11--fm1-universe-140-2026-12-08). 16/16 referencias aplicables, 23 aristas y cuatro órdenes históricas conservadas; cuatro pruebas de proyección de 1.3/1.4 en visores privados PASS. Originales de los visores respaldados en Dropbox y contenedor alternativo privado; VALIDATED_SINGLE, ubicación canónica pendiente de acceso. #195 actualización del pin técnico integrada y verificada, ambos CI PASS. No implica despliegue ni aceptación física.
+
+## Reconciliación propuesta v1.5.0 — 2026-12-13
+
+FM1 CHORDS !!: [fuente candidata](https://github.com/josxtm/FM1-USB-MULTIBOOT-/commit/8f5b7f87f5ef3f17e63c6b3ba06982c16473d980) en [rama de producto](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/feat/fm1-chords-android/fm1-chords/README.md). Compilación APK, firma, prueba física y paridad 99% no acreditadas. 31 elementos, 74 relaciones, ocho protocolos; relaciones nuevas conceptuales, sin rutas ni permisos.
