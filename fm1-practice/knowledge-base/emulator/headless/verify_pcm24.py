@@ -5,6 +5,7 @@ must be provided separately after review of the build receipt.
 import argparse
 import hashlib
 import json
+import math
 import os
 import re
 import shutil
@@ -52,13 +53,40 @@ def assess(v15, felucca, raw24, legacy16, official16, candidate16):
             'limitation': 'not physical fidelity, full USB continuity, or semantic audio validation'}
 
 
-def shot(engine, firmware, directory, trace):
+def signal_stats(raw):
+    if not raw or len(raw) % 6:
+        raise ValueError('invalid stereo PCM24 signal')
+    samples = [int.from_bytes(raw[i:i+3], 'little', signed=True) for i in range(0, len(raw), 3)]
+    return {'samples': len(samples), 'peak': max(map(abs, samples)),
+            'rms': math.sqrt(sum(v*v for v in samples) / len(samples)),
+            'nonzero_low_byte_samples': sum(bool(v & 255) for v in samples)}
+
+
+def assess_signal(active_meta, active, quiet_meta, quiet):
+    for meta, raw in ((active_meta, active), (quiet_meta, quiet)):
+        if (meta['rate_hz'], meta['channels'], meta['sample_bytes'], meta['valid_bits']) != (44100, 2, 3, 24):
+            raise ValueError('unexpected V15 control format')
+        if len(raw) != meta['bytes'] or len(raw) != meta['frames'] * 6 or digest_bytes(raw) != meta['sha256']:
+            raise ValueError('inconsistent V15 control evidence')
+    played, baseline = signal_stats(active), signal_stats(quiet)
+    if played['rms'] <= baseline['rms'] or played['peak'] <= baseline['peak']:
+        raise ValueError('V15 note scenario not above quiet control')
+    return {'active': played, 'quiet': baseline,
+            'quiet_sha256': quiet_meta['sha256'],
+            'resolution_note': 'low-byte activity is diagnostic, not effective bit depth or fidelity'}
+
+
+def digest_bytes(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+
+def shot(engine, firmware, directory, trace, notes=True):
     directory.mkdir(mode=0o700)
     (directory / 'work').mkdir()
     raw = directory / 'legacy.raw'
     env = {'PATH': '/usr/bin:/bin', 'LANG': 'C', 'HOME': '/nonexistent',
-           'FM1_BENCH_KEYS': '1000:m903c64,1600:m803c00',
-           'FM1_USB_SEND': '2000:903c64;2400:803c00',
+           'FM1_BENCH_KEYS': '1000:m903c64,1600:m803c00' if notes else '',
+           'FM1_USB_SEND': '2000:903c64;2400:803c00' if notes else '',
            'FM1_USB_WAV': str(raw), 'FM1_USB_RATE': '44100', 'FM1_USB_TRACE': '1'}
     if trace:
         env['FM1_USB_PCM_TRACE'] = '1'
@@ -91,10 +119,14 @@ def worker(a):
         official16 = shot(official, felucca, root / 'official16', False).read_bytes()
         legacy16 = shot(candidate, felucca, root / 'candidate16', True).read_bytes()
         shot(candidate, v15, root / 'candidate24', True)
+        shot(candidate, v15, root / 'quiet24', True, notes=False)
         meta16 = write_capture(root / 'candidate16/engine.log', root / 'pcm16')
         meta24 = write_capture(root / 'candidate24/engine.log', root / 'pcm24')
         result = assess(meta24, meta16, (root / 'pcm24/usb.pcm').read_bytes(),
                         legacy16, official16, (root / 'pcm16/usb.pcm').read_bytes())
+        quiet_meta = write_capture(root / 'quiet24/engine.log', root / 'pcm24-quiet')
+        result['v15_signal_control'] = assess_signal(meta24, (root / 'pcm24/usb.pcm').read_bytes(),
+                                                    quiet_meta, (root / 'pcm24-quiet/usb.pcm').read_bytes())
         for p, expected in ((candidate, a.candidate_sha), (official, OFFICIAL_SHA),
                             (v15, V15_SHA), (felucca, FELUCCA_SHA)):
             if digest(p) != expected: raise RuntimeError('input changed during test')
@@ -127,7 +159,7 @@ def main():
     command.extend(['--candidate-sha', a.candidate_sha])
     process = subprocess.Popen(command, start_new_session=True, close_fds=True, stdin=subprocess.DEVNULL)
     try:
-        return process.wait(timeout=120)
+        return process.wait(timeout=150)
     except BaseException:
         try: os.killpg(process.pid, signal.SIGKILL)
         except ProcessLookupError: pass
