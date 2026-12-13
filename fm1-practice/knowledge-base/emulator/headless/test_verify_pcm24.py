@@ -1,8 +1,9 @@
 import hashlib
+from unittest.mock import patch
 import tempfile
 import unittest
 from pathlib import Path
-from verify_pcm24 import assess, verified_copy
+from verify_pcm24 import assess, verified_copy, assess_signal, signal_stats, shot
 
 
 def meta(raw, width):
@@ -52,6 +53,44 @@ class AcceptanceTests(unittest.TestCase):
             self.assertFalse((root/'bad').exists())
             dest = verified_copy(src, root/'ok', self.m24['sha256'])
             self.assertEqual(dest.read_bytes(), self.raw24)
+
+
+class SignalControlTests(unittest.TestCase):
+    def setUp(self):
+        self.played = b''.join(v.to_bytes(3, 'little', signed=True) for v in (1025, -1025, 2048, -2048))
+        self.quiet = bytes(len(self.played))
+
+    def compare(self, quiet=None):
+        quiet = self.quiet if quiet is None else quiet
+        return assess_signal(meta(self.played, 3), self.played, meta(quiet, 3), quiet)
+
+    def test_active_above_control(self):
+        r = self.compare()
+        self.assertEqual(r['active']['peak'], 2048)
+        self.assertEqual(r['active']['nonzero_low_byte_samples'], 2)
+        self.assertEqual(r['quiet']['rms'], 0)
+
+    def test_identical_control_rejected(self):
+        with self.assertRaisesRegex(ValueError, 'not above'): self.compare(self.played)
+
+    def test_louder_control_rejected(self):
+        quiet = (4096).to_bytes(3, 'little', signed=True) * 4
+        with self.assertRaisesRegex(ValueError, 'not above'): self.compare(quiet)
+
+    def test_bad_control_hash(self):
+        with self.assertRaisesRegex(ValueError, 'inconsistent'):
+            assess_signal(meta(self.played, 3), self.played, dict(meta(self.quiet, 3), sha256='0'*64), self.quiet)
+
+    def test_padded_samples_are_diagnostic_only(self):
+        self.assertEqual(signal_stats(bytes.fromhex('00010000ffff'))['nonzero_low_byte_samples'], 0)
+
+    def test_quiet_shot_disables_both_note_paths(self):
+        with tempfile.TemporaryDirectory() as tmp, patch('verify_pcm24.subprocess.run') as run:
+            root = Path(tmp)
+            shot(root/'engine', root/'firmware', root/'quiet', True, notes=False)
+            env = run.call_args.kwargs['env']
+            self.assertEqual((env['FM1_BENCH_KEYS'], env['FM1_USB_SEND']), ('', ''))
+            self.assertEqual(env['FM1_USB_PCM_TRACE'], '1')
 
 
 if __name__ == '__main__': unittest.main()
