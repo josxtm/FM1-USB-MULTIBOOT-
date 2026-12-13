@@ -1,0 +1,210 @@
+{
+  "environment": {
+    "numpy": "2.3.5",
+    "python": "3.12.16",
+    "scipy": "1.17.0"
+  },
+  "families": {
+    "obervave:lead": {
+      "clip_rms_dbfs": [
+        -24.47,
+        -22.22
+      ],
+      "rise_10_to_90_ms": [
+        250,
+        380
+      ],
+      "span_minus_20_db_ms": [
+        1330,
+        1410
+      ]
+    },
+    "obervave:pad": {
+      "clip_rms_dbfs": [
+        -33.15,
+        -32.38
+      ],
+      "rise_10_to_90_ms": [
+        220,
+        770
+      ],
+      "span_minus_20_db_ms": [
+        1690,
+        1920
+      ]
+    },
+    "obervave:pluck": {
+      "clip_rms_dbfs": [
+        -46.41,
+        -46.39
+      ],
+      "rise_10_to_90_ms": [
+        10,
+        10
+      ],
+      "span_minus_20_db_ms": [
+        400,
+        400
+      ]
+    },
+    "obervave:resonante": {
+      "clip_rms_dbfs": [
+        -27.41,
+        -26.8
+      ],
+      "rise_10_to_90_ms": [
+        10,
+        10
+      ],
+      "span_minus_20_db_ms": [
+        1330,
+        1580
+      ]
+    },
+    "obervave:subgrave": {
+      "clip_rms_dbfs": [
+        -36.8,
+        -35.71
+      ],
+      "rise_10_to_90_ms": [
+        0,
+        0
+      ],
+      "span_minus_20_db_ms": [
+        870,
+        1570
+      ]
+    },
+    "sloopdx:bajo_fm": {
+      "clip_rms_dbfs": [
+        -26.36,
+        -25.23
+      ],
+      "rise_10_to_90_ms": [
+        10,
+        30
+      ],
+      "span_minus_20_db_ms": [
+        530,
+        540
+      ]
+    },
+    "x0x:acid_bass": {
+      "clip_rms_dbfs": [
+        -29.76,
+        -29.36
+      ],
+      "rise_10_to_90_ms": [
+        0,
+        0
+      ],
+      "span_minus_20_db_ms": [
+        530,
+        530
+      ]
+    },
+    "x0x:bombo_909": {
+      "clip_rms_dbfs": [
+        -23.25,
+        -19.51
+      ],
+      "rise_10_to_90_ms": [
+        0,
+        0
+      ],
+      "span_minus_20_db_ms": [
+        320,
+        320
+      ]
+    }
+  },
+  "isolated_shift_check_ms": {
+    "X0X": [
+      [
+        54.88,
+        54.88
+      ],
+      [
+        54.88,
+        54.88
+      ]
+    ],
+    "sloopDX": [
+      [
+        54.88,
+        54.88
+      ],
+      [
+        54.88,
+        54.88
+      ]
+    ]
+  },
+  "isolated_tone_checks": {
+    "X0X": {
+      "repeat_period": [
+        -7.1,
+        -7.7
+      ],
+      "strongest_partial": [
+        -3.5,
+        4.3
+      ]
+    },
+    "sloopDX": {
+      "repeat_period": [
+        -1194.2,
+        -1194.2
+      ],
+      "strongest_partial": [
+        -1185.8,
+        -1195.7
+      ]
+    }
+  },
+  "synthetic_mixes": {
+    "alterno_bajo_55ms": {
+      "HPSS": {
+        "bass_input_snr_db": -7.56,
+        "bass_snr_db": -6.16,
+        "kick_input_snr_db": 7.56,
+        "kick_snr_db": 1.4
+      },
+      "PLANTILLA_REPETIDA_REJILLA_DADA": {
+        "bass_input_snr_db": -7.56,
+        "bass_snr_db": 2.88,
+        "kick_input_snr_db": 7.56,
+        "kick_snr_db": 10.44
+      }
+    },
+    "alterno_simultaneo": {
+      "HPSS": {
+        "bass_input_snr_db": -7.38,
+        "bass_snr_db": -5.98,
+        "kick_input_snr_db": 7.38,
+        "kick_snr_db": 1.4
+      },
+      "PLANTILLA_REPETIDA_REJILLA_DADA": {
+        "bass_input_snr_db": -7.38,
+        "bass_snr_db": 2.88,
+        "kick_input_snr_db": 7.38,
+        "kick_snr_db": 10.26
+      }
+    },
+    "repetitivo_simultaneo": {
+      "HPSS": {
+        "bass_input_snr_db": -9.87,
+        "bass_snr_db": -8.42,
+        "kick_input_snr_db": 9.87,
+        "kick_snr_db": 1.45
+      },
+      "PLANTILLA_REPETIDA_REJILLA_DADA": {
+        "bass_input_snr_db": -9.87,
+        "bass_snr_db": 0.0,
+        "kick_input_snr_db": 9.87,
+        "kick_snr_db": 9.87
+      }
+    }
+  },
+  "wav_pcm_hash_and_geometry_matches": 16
+}
