@@ -9,6 +9,7 @@ from pathlib import Path
 PATTERN = re.compile(r'^FM1_PCM_V1 (\d+) (\d+) (\d+) (\d+) (\d+) (\d+) (\d+) ([0-9a-f]*)$')
 MAX_BYTES = 16 * 1024 * 1024
 
+
 def decode(lines):
     data = bytearray()
     fmt = None
