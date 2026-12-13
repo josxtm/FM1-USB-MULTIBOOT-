@@ -20,14 +20,40 @@
       "source": "https://github.com/hugelton/Felucca/releases/download/v1.8.4/felucca-1.8.4.fwsc",
       "size": 610286,
       "sha256": "fdc33af18a8af69a5c4a490afe94e116a5b486608ebb0a17ecb6e539ee3c4ebe",
-      "license": "GPL-3.0 con componentes de otras licencias; revisión de redistribución pendiente",
-      "status": "PENDING_LICENSE_REVIEW"
+      "license": "GPL-3.0-only (firmware completo); MIT/MPL-2.0 y otros componentes; tres archivos JieLi SDK Apache-2.0. Fuente correspondiente y avisos requeridos.",
+      "status": "PENDING_LICENSE_REVIEW",
+      "corresponding_source": {
+        "url": "https://github.com/hugelton/Felucca/releases/download/v1.8.4/felucca-1.8.4-source.tar.gz",
+        "size": 5998804,
+        "sha256": "b5cec897ef96631f3de6e68be234ab0ef8c5458d4a1c0cad2c2da62808f1f5ab"
+      },
+      "licensing_reference": "https://github.com/hugelton/Felucca/blob/v1.8.4/LICENSING.md"
     }
   ],
   "transport_fixture": {
     "path": "TESTS/bytes-0-255.bin",
     "size": 256,
     "sha256": "40aff2e9d2d8922e47afd4648e6967497158785fbd1da870e7110266bf944880",
-    "git_blob": "c86626638e0bc8cf47ca49bb1525b40e9737ee64"
-  }
+    "git_blob": "c86626638e0bc8cf47ca49bb1525b40e9737ee64",
+    "result": "PASS: create_blob base64, fetch_file base64, decode Python 256 bytes identical and SHA256 verified"
+  },
+  "external_read_checks": [
+    {
+      "path": "pocket/vendor/tether.fwsc",
+      "revision": "70dde7fde2e4567808fb1f4e4a4aecbed6b9f5c4",
+      "source_repository": "utopick/fm1-pocket",
+      "size": 612223,
+      "git_blob": "4dc32cf29b20581a231bda192695cb97c8351467",
+      "result": "BASE64_LENGTH_MATCH_ONLY"
+    },
+    {
+      "path": "pocket/vendor/fm1_web.wasm",
+      "revision": "70dde7fde2e4567808fb1f4e4a4aecbed6b9f5c4",
+      "source_repository": "utopick/fm1-pocket",
+      "size": 3557377,
+      "git_blob": "286287b27e572076338b72e5578ca19e8d962952",
+      "result": "BASE64_LENGTH_MATCH_ONLY"
+    }
+  ],
+  "limitations": "The release assets are not Git-tree files; connector create_blob requires content, not a local file attachment. No verified large-file connector-to-Python transfer or publication of originals. Public upstream reads only; no copy of Pocket assets."
 }
