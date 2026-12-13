@@ -1,0 +1,52 @@
+name: FM1 recover missing artwork
+on:
+  push:
+    branches: ['artist-lab/bb-cover-recovery']
+    paths: ['.github/workflows/artist-lab-bb-missing.yml']
+permissions:
+  contents: read
+jobs:
+  cover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Recover original album artwork
+        run: |
+          python -m pip install Pillow
+          python - <<'PY'
+          import urllib.request, io, pathlib, hashlib, json
+          from html.parser import HTMLParser
+          from PIL import Image, ImageOps
+          class Meta(HTMLParser):
+              def __init__(self): super().__init__(); self.urls=[]
+              def handle_starttag(self,tag,attrs):
+                  a=dict(attrs)
+                  if tag=='meta' and a.get('property')=='og:image' and a.get('content'): self.urls.append(a['content'])
+          def fetch(url):
+              req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'})
+              with urllib.request.urlopen(req,timeout=25) as r: return r.read(10000000)
+          pages=['https://borisbrejcha.bandcamp.com/album/die-maschinen-kontrollieren-uns','https://www.beatport.com/release/die-maschinen-kontrollieren-uns/2433196']
+          pathlib.Path('cover').mkdir()
+          for page in pages:
+              try:
+                  p=Meta(); p.feed(fetch(page).decode('utf-8','replace'))
+                  for url in p.urls:
+                      print('Candidate',url)
+                      im=Image.open(io.BytesIO(fetch(url))); im.load()
+                      assert min(im.size)>=100
+                      im=ImageOps.exif_transpose(im).convert('RGB'); im.thumbnail((400,400))
+                      path=pathlib.Path('cover/01.jpg'); im.save(path,quality=87,optimize=True)
+                      with Image.open(path) as check: check.verify()
+                      manifest=dict(title='Die Maschinen kontrollieren uns',source=url,page=page,sha256=hashlib.sha256(path.read_bytes()).hexdigest(),size=path.stat().st_size)
+                      pathlib.Path('cover/manifest01.json').write_text(json.dumps(manifest))
+                      print(manifest)
+                      raise SystemExit(0)
+              except Exception as e: print(page,str(e))
+          raise SystemExit('No cover recovered')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FM1-BB-missing-cover
+          path: cover/
+          if-no-files-found: error
+          retention-days: 7
