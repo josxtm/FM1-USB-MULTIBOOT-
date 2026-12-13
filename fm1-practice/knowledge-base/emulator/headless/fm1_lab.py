@@ -1,5 +1,5 @@
 """Private headless FM1 controller; upstream v0.6.0; no physical MIDI or GUI."""
-import base64, hashlib, json, re, subprocess, time, uuid, threading
+import base64, hashlib, json, re, subprocess, time, uuid, threading, shutil
 from pathlib import Path
 import websocket
 
@@ -19,14 +19,27 @@ def environment():
     # No inherited FM1 overrides, display, MIDI mappings or proxy configuration.
     return {'PATH': '/usr/bin:/bin', 'LANG': 'C', 'HOME': '/nonexistent'}
 
+def bounded(args):
+    if not Path('/usr/bin/prlimit').is_file(): raise RuntimeError('prlimit required')
+    return ['/usr/bin/prlimit','--as=1073741824','--cpu=40','--fsize=67108864','--nofile=128','--core=0','--',*args]
+
 class Session:
-    def __init__(self, engine, firmware, expected_sha, root):
+    def __init__(self, engine, firmware, expected_sha, root, *, ttl=60, snapshot=None):
         self.engine, self.firmware = Path(engine).resolve(), Path(firmware).resolve()
         preflight(self.engine)
         if sha(self.firmware) != expected_sha: raise ValueError('firmware digest mismatch')
         if self.firmware.suffix != '.fwsc': raise ValueError('expected fwsc')
         self.directory = Path(root).resolve() / uuid.uuid4().hex
         self.directory.mkdir(parents=True, mode=0o700)
+        if type(ttl) is not int or not 1<=ttl<=60: raise ValueError('TTL limit')
+        self.ttl=ttl
+        source=self.firmware
+        self.firmware=self.directory/'input.fwsc'
+        shutil.copyfile(source,self.firmware); self.firmware.chmod(0o400)
+        if sha(self.firmware)!=expected_sha: raise ValueError('firmware copy mismatch')
+        if snapshot is not None:
+            from managed_lab import restore_snapshot
+            restore_snapshot(snapshot,self.directory/'flash.bin',expected_sha)
         self.ws = self.process = self.timer = None
         self.seq = 0
         self.events = []
@@ -35,14 +48,14 @@ class Session:
         # Upstream --remote 0 announces the chosen port; verify address and use loopback only.
         self.log = (self.directory/'engine.log').open('w+b')
         try:
-            self.process = subprocess.Popen([str(self.engine),'--fwsc',str(self.firmware),'--headless','--remote','0','--host','127.0.0.1','--midi','none','--flash',str(self.directory/'flash.bin')],cwd=self.directory,env=environment(),stdin=subprocess.DEVNULL,stdout=self.log,stderr=subprocess.STDOUT)
+            self.process = subprocess.Popen(bounded([str(self.engine),'--fwsc',str(self.firmware),'--headless','--remote','0','--host','127.0.0.1','--midi','none','--flash',str(self.directory/'flash.bin')]),cwd=self.directory,env=environment(),stdin=subprocess.DEVNULL,stdout=self.log,stderr=subprocess.STDOUT)
             until = time.monotonic()+10
             while time.monotonic()<until:
                 output=(self.directory/'engine.log').read_text(errors='replace')
                 match=re.search(r'127\.0\.0\.1:(\d+)',output)
                 if match:
                     self.ws=websocket.create_connection('ws://127.0.0.1:'+match[1],timeout=3,http_proxy_host=None)
-                    self.timer = threading.Timer(60, self.expire); self.timer.daemon = True; self.timer.start()
+                    self.timer = threading.Timer(self.ttl, self.expire); self.timer.daemon = True; self.timer.start()
                     return self
                 if self.process.poll() is not None: raise RuntimeError(output)
                 time.sleep(.05)
@@ -53,6 +66,7 @@ class Session:
         if self.process and self.process.poll() is None: self.process.kill()
     def call(self, method, **params):
         if method not in {'getInfo','getEngineState','getLcd','lcdHash','lcdRevision','getLeds','getAudioMetrics','pressButton','turnEncoder','sendMidi','quit'}: raise ValueError('unsupported method')
+        if self.seq >= 2048: raise RuntimeError('RPC event quota')
         self.seq += 1
         self.ws.send(json.dumps({'jsonrpc':'2.0','id':self.seq,'method':'FM1.'+method,'params':params}))
         result=json.loads(self.ws.recv())
@@ -100,7 +114,7 @@ def shot(engine, firmware, expected_sha, root, duration=2800, usb=False, keys='1
         if len(usb_events)>64 or any(type(t) is not int or not 0<=t<duration or not isinstance(data,bytes) or not 1<=len(data)<=1024 for t,data in usb_events): raise ValueError('invalid USB events')
         env.update(FM1_USB_SEND=';'.join(f'{t}:{data.hex()}' for t,data in usb_events),FM1_USB_TRACE='1',FM1_USB_WAV=str(directory/'usb.raw'))
     with (directory/'engine.log').open('wb') as log:
-        try: rc=subprocess.run(args,cwd=directory,env=env,stdin=subprocess.DEVNULL,stdout=log,stderr=subprocess.STDOUT,timeout=30).returncode
+        try: rc=subprocess.run(bounded(args),cwd=directory,env=env,stdin=subprocess.DEVNULL,stdout=log,stderr=subprocess.STDOUT,timeout=30).returncode
         except subprocess.TimeoutExpired: rc='TIMEOUT'
     files={str(p.relative_to(directory)):{'bytes':p.stat().st_size,'sha256':sha(p)} for p in directory.rglob('*') if p.is_file()}
     (directory/'manifest.json').write_text(json.dumps({'mode':'FULL_SYSTEM','firmware_sha256':expected_sha,'engine_sha256':sha(engine),'exit':rc,'duration_ms':duration,'usb':usb,'keys':keys,'usb_events':[[t,data.hex()] for t,data in usb_events] if usb else [],'interpreter':interpreter,'files':files},indent=2))
