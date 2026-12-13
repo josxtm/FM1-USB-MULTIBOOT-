@@ -34,7 +34,9 @@ public final class MainActivity extends Activity {
     AudioTrack a=null;
     try{
      a=new AudioTrack(AudioManager.STREAM_MUSIC,RATE,AudioFormat.CHANNEL_OUT_MONO,AudioFormat.ENCODING_PCM_16BIT,pcm.length*2,AudioTrack.MODE_STATIC);
-     if(a.getState()!=AudioTrack.STATE_INITIALIZED || a.write(pcm,0,pcm.length)!=pcm.length){a.release();a=null;}
+     // MODE_STATIC becomes initialized only after PCM is written.
+     if(a.getState()==AudioTrack.STATE_UNINITIALIZED || a.write(pcm,0,pcm.length)!=pcm.length
+       || a.getState()!=AudioTrack.STATE_INITIALIZED){a.release();a=null;}
     }catch(RuntimeException ex){if(a!=null)a.release();a=null;}
     final AudioTrack result=a;
     runOnUiThread(()->{if(destroyed){if(result!=null)result.release();return;}audio=result;ready=true;if(foreground)resumeAt(0);invalidate();});
