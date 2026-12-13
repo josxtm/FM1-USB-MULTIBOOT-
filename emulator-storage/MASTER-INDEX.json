@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "service": "emulator-qa",
+  "visibility": "public",
+  "assets": [
+    {
+      "id": "fm1-emu-linux-x86_64",
+      "version": "0.6.0",
+      "path": "ENGINES/v0.6.0/fm1-emu-0.6.0-linux-x86_64.tar.gz",
+      "source": "https://github.com/joakimeriksson/fm1-emu/releases/download/v0.6.0/fm1-emu-0.6.0-linux-x86_64.tar.gz",
+      "size": 3039602,
+      "sha256": "68ab90db2ed4aac39de8f97c48c934350a5c489c5ab50669d56b2aef26a2d5d0",
+      "license": "MIT (motor; revisar avisos de dependencias)",
+      "status": "PENDING_BINARY_IMPORT"
+    },
+    {
+      "id": "felucca",
+      "version": "1.8.4",
+      "path": "FIRMWARES/Felucca/1.8.4/felucca-1.8.4.fwsc",
+      "source": "https://github.com/hugelton/Felucca/releases/download/v1.8.4/felucca-1.8.4.fwsc",
+      "size": 610286,
+      "sha256": "fdc33af18a8af69a5c4a490afe94e116a5b486608ebb0a17ecb6e539ee3c4ebe",
+      "license": "GPL-3.0 con componentes de otras licencias; revisión de redistribución pendiente",
+      "status": "PENDING_LICENSE_REVIEW"
+    }
+  ],
+  "transport_fixture": {
+    "path": "TESTS/bytes-0-255.bin",
+    "size": 256,
+    "sha256": "40aff2e9d2d8922e47afd4648e6967497158785fbd1da870e7110266bf944880",
+    "git_blob": "c86626638e0bc8cf47ca49bb1525b40e9737ee64"
+  }
+}
