@@ -14,3 +14,36 @@ Source commit `e00a44d47d7ddf2e8fb62749edcdf5586212b0de`. Linux OpenJDK 21.0.12.
 
 ## 0.1.2-alpha — H02 transport audit
 2026-12-13. Base source 025dd8eeb3d1f229402810cee959c1907933e066. Android official AudioTrack docs (https://developer.android.com/reference/android/media/AudioTrack#getPlaybackHeadPosition()): MODE_STATIC reports cumulative frames played since reset, not current buffer offset; prior seek implementation conflated the two. New pure JVM PlaybackClock maps cumulative unsigned counter deltas to seek origin. Local Linux OpenJDK 21.0.12.1: javac -encoding UTF-8 -d out PlaybackClock.java PlaybackClockTest.java && java -cp out PlaybackClockTest → PlaybackClock assertions PASS: 16. Exact tested source Git blob hashes: 7726c152b45e4ca399e2c553f7e55e55f6d45f5a and 96e57375a354701802be3c6a0838681b8b4ebbc3. Tests cover seek with nonzero counter, restart, pause/resume baseline, wrap and clamping. Not proof of Android AudioTrack execution. Reference video independently confirmed via ffprobe: 510x732, 1083 frames, 30 fps, 36.1 s. Local gradle/sdkmanager/adb absent; dl.google.com and services.gradle.org DNS unavailable. Manual build script added; APK/physical/parity remain pending. Registry PR #219 audit success independently rechecked; no product workflow runs at base. No new automation.
+
+## 0.1.2-alpha — H03 CODEXJAV
+
+13 de diciembre de 2026, UTC. Orden `H03-CODEXJAV-001`. Rama `feat/fm1-chords-android`, punta remota inicial `dcd095a9afc37220bcfe987410ca87fec3ac77a7`, fuente del APK H03 `43b009430257893d8faecd8eb8902cde909d0937`. Arquitectura, inventario, estándar documental y protocolo de archivo consultados en `main` a la revisión `11d3ecb6d285c854a27979e99fe929cd6a28c0ad`.
+
+### Compilación y corrección
+
+- Zulu OpenJDK 17.0.19, Gradle 8.7, AGP 8.5.2, Android SDK 34 revisión 3 y Build Tools 34.0.0. Ambas revisiones se compilaron con `bash build-android.sh`. El fallo inicial de preparación fue `PKIX path building failed` al descargar el SDK con el almacén de certificados de Zulu. Se usaron los certificados de sistema y el proxy del entorno para SDK y Gradle. El compilador emitió el aviso de API deprecada en `MainActivity.java`.
+- El constructor de `AudioTrack` en `MODE_STATIC` deja la pista en `STATE_NO_STATIC_DATA`. La revisión inicial la liberaba antes de escribir las muestras. H03 carga todas las muestras PCM y verifica después `STATE_INITIALIZED`. [AudioTrack en Android 14](https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-14.0.0_r1/media/java/android/media/AudioTrack.java).
+- `ScoreTest` y `PlaybackClockTest` pasaron con ambas APK. La segunda suite ejecutó 16 aserciones. `gradle --no-daemon :app:testDebugUnitTest` terminó con `NO-SOURCE`. Las dos suites existentes están bajo `tests/` y las ejecuta el script manual.
+- APK `FM1-CHORDS-0.1.2-alpha-H03-debug.apk`, 27 667 bytes. Paquete `com.josxtm.fm1chords`, `versionCode 3`, Android 6.0 o posterior. ZIP íntegro y firma de depuración v1/v2 verificada con `apksigner`. Certificado SHA-256 `807a35fe14b8dc2c6e58a5fa0c61b72068da7dab6cc72af7415f7d29ce991c02`.
+- SHA-256 del APK `54952da9bffa084c4a19fcf0e108fb3b42723f82d32c812f32b339ec5171a98e`.
+
+### Emulador Android 14
+
+- Android Emulator 37.3.10, imagen Google APIs x86_64 API 34 revisión 14, pantalla de 480×800. `/dev/kvm` ausente y `emulator -accel-check` devolvió código 3 con `KVM requires a CPU that supports vmx or svm`. Se usó TCG y SwiftShader. El chequeo inicial de disco bloqueó la creación del AVD. Se alojaron los datos de prueba en un archivo disperso en RAM.
+- El primer arranque llegó a ADB. Una instalación anticipada agotó su tiempo de espera sin confirmar instalación. El registro del invitado mostró `WATCHDOG KILLING SYSTEM PROCESS: Blocked in handler on  on main thread (main) for 91s`, seguido de `DeadSystemException`. El incidente ocurrió antes de arrancar la app. Se amplió el tiempo de espera del watchdog del AVD y se hizo un último arranque en frío, sin snapshots, con instalación condicionada a `sys.boot_completed=1`.
+- El último intento devolvió `sys.boot_completed=1` al vencer el presupuesto de 240 segundos. El script de supervisión imprimió también su mensaje de vencimiento y apagó el AVD antes de llegar al comando de instalación. Se conservaron ambas líneas y se dio por terminado el intento. El cierre de este intento se debió al límite del script. El fallo de `system_server` corresponde al arranque anterior.
+
+  ```text
+  sys.boot_completed=1
+  sys.boot_completed=1 no observado dentro de 240 s
+  OK: killing emulator, bye bye
+  ```
+
+- **Pendiente en Android físico.** Instalar y arrancar la APK H03. Verificar reproducción, audio, animaciones, teclas iluminadas, pausa y reanudación, búsqueda temporal y reinicio de ciclo. Medir sincronización entre AudioTrack y renderizado, fluidez, latencia y errores gráficos. Las capturas y la grabación de la aplicación quedan pendientes.
+
+
+### Archivo y alcance de validación
+
+- FM1 Central Archive v1.4. Dropbox `HASH_VERIFIED` para el APK. Se consultó el índice de réplicas, se guardó una copia versionada, se comprobó el tamaño y se recuperó el binario. El SHA-256 y la comparación byte a byte coincidieron con el original.
+- Biblioteca central `BLOCKED_ACCESS`. El índice canónico y una herramienta de lectura/escritura binaria en la Biblioteca del propietario no estuvieron accesibles en esta sesión. Resultado del APK `VALIDATED_SINGLE`, con réplica central pendiente de conciliación. Aprobación de producto y pruebas físicas pendientes.
+- El vídeo privado original no estuvo disponible en esta ejecución. Se consultó [la referencia y rúbrica H01](H01-REFERENCE-PARITY.md). La comparación directa, la puntuación del 99 % y la validación en la tablet del propietario quedan pendientes.
