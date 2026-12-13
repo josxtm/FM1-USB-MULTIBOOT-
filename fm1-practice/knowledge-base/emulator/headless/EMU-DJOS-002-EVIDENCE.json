@@ -1,0 +1,198 @@
+{
+  "id": "EMU-DJOS-002",
+  "base_sha": "0b768cfb62995175b7b762fe6b4a0fe590039303",
+  "runtime": {
+    "platform": "Linux x86_64",
+    "kernel": "6.18.64",
+    "bwrap": "0.12.0",
+    "python_controller": "3.12.16",
+    "python_worker": "3.13.5",
+    "websocket_client": "1.9.0",
+    "fm1_live": "0.6.0 (6aa022580)",
+    "fm1_live_sha256": "dcd6016abb2c8166e919ff9b4742543f04b1df916c568b5fe80afdf1774302b6"
+  },
+  "assets": [
+    {
+      "name": "fm1-emu-0.6.0-linux-x86_64.tar.gz",
+      "bytes": 3039602,
+      "sha256": "68ab90db2ed4aac39de8f97c48c934350a5c489c5ab50669d56b2aef26a2d5d0",
+      "dropbox_content_hash": "847219bdb1f3ad593185c30c18784edbf1961ad0a0005297b706619147f9b4c5",
+      "verification": "GZIP_TAR_PASS"
+    },
+    {
+      "name": "felucca-1.8.4.fwsc",
+      "bytes": 610286,
+      "sha256": "fdc33af18a8af69a5c4a490afe94e116a5b486608ebb0a17ecb6e539ee3c4ebe",
+      "dropbox_content_hash": "706e572869bbe487b172282869f1e732b4b7b507d6c87a12198e36282093505c",
+      "verification": "SHA256_SIZE_AND_ENGINE_BOOT_PASS"
+    }
+  ],
+  "recovery": {
+    "source": "Dropbox authorized connector, fetch by temporary direct download URL",
+    "clean_coldstart": [
+      {
+        "schema": 1,
+        "result": "PASS",
+        "mode": "FULL_SYSTEM",
+        "engine_archive_sha256": "68ab90db2ed4aac39de8f97c48c934350a5c489c5ab50669d56b2aef26a2d5d0",
+        "firmware_sha256": "fdc33af18a8af69a5c4a490afe94e116a5b486608ebb0a17ecb6e539ee3c4ebe",
+        "lcd_before": 4279305865,
+        "lcd_after": 552416320,
+        "lcd": {
+          "rgba_sha256": "304b86a46fd779ef8b9358924f438f0c3d48cd8b2fda2ce2466479aac3c000ef",
+          "derived_rgb565_sha256": "8acaad2f85660a016f49010c5b433050cd881181360e373b0538b38fca6022c1"
+        },
+        "rpc_exit": 0,
+        "usb_exit": 0,
+        "usb_pcm_bytes": 324060
+      },
+      {
+        "schema": 1,
+        "result": "PASS",
+        "mode": "FULL_SYSTEM",
+        "engine_archive_sha256": "68ab90db2ed4aac39de8f97c48c934350a5c489c5ab50669d56b2aef26a2d5d0",
+        "firmware_sha256": "fdc33af18a8af69a5c4a490afe94e116a5b486608ebb0a17ecb6e539ee3c4ebe",
+        "lcd_before": 4279305865,
+        "lcd_after": 552416320,
+        "lcd": {
+          "rgba_sha256": "304b86a46fd779ef8b9358924f438f0c3d48cd8b2fda2ce2466479aac3c000ef",
+          "derived_rgb565_sha256": "8acaad2f85660a016f49010c5b433050cd881181360e373b0538b38fca6022c1"
+        },
+        "rpc_exit": 0,
+        "usb_exit": 0,
+        "usb_pcm_bytes": 324060
+      }
+    ],
+    "same_size_wrong_fwsc": "REJECTED_BEFORE_SESSION",
+    "test_acquire": {
+      "passed": 8,
+      "failed": 0
+    },
+    "independent_context_readback": {
+      "status": "PASS",
+      "worker": "independent authorized context, same cloud",
+      "matches": 2,
+      "checks": [
+        "size",
+        "SHA-256",
+        "gzip CRC through EOF"
+      ],
+      "reused_local_files": false,
+      "verified_in_memory": true
+    }
+  },
+  "filesystem_trials": [
+    {
+      "result": "PASS_FS_LAB",
+      "instances": [
+        {
+          "initial": 4279305865,
+          "end": 4279305865,
+          "acted": false,
+          "flash_sha256": "17ddcdc8a4edc9240ce574a67eca4e58145cb403810ee7b372dc1e577d2e9ab4",
+          "denied_paths": 5,
+          "readonly_paths": 2,
+          "exit": 0
+        },
+        {
+          "initial": 4279305865,
+          "end": 4279305865,
+          "acted": false,
+          "flash_sha256": "17ddcdc8a4edc9240ce574a67eca4e58145cb403810ee7b372dc1e577d2e9ab4",
+          "denied_paths": 5,
+          "readonly_paths": 2,
+          "exit": 0
+        },
+        {
+          "initial": 4279305865,
+          "end": 552416320,
+          "acted": true,
+          "flash_sha256": "17ddcdc8a4edc9240ce574a67eca4e58145cb403810ee7b372dc1e577d2e9ab4",
+          "denied_paths": 5,
+          "readonly_paths": 2,
+          "exit": 0
+        },
+        {
+          "initial": 4279305865,
+          "end": 4279305865,
+          "acted": false,
+          "flash_sha256": "17ddcdc8a4edc9240ce574a67eca4e58145cb403810ee7b372dc1e577d2e9ab4",
+          "denied_paths": 5,
+          "readonly_paths": 2,
+          "exit": 0
+        }
+      ],
+      "overlap_ms": 2851.132,
+      "unique_flash_inodes": 4,
+      "originals_intact": true,
+      "network_isolation": "NOT_TESTED_BY_THIS_HARNESS",
+      "tenant_isolation": false
+    },
+    {
+      "result": "PASS_FS_LAB",
+      "instances": [
+        {
+          "initial": 4279305865,
+          "end": 552416320,
+          "acted": true,
+          "flash_sha256": "17ddcdc8a4edc9240ce574a67eca4e58145cb403810ee7b372dc1e577d2e9ab4",
+          "denied_paths": 5,
+          "readonly_paths": 2,
+          "exit": 0
+        },
+        {
+          "initial": 4279305865,
+          "end": 4279305865,
+          "acted": false,
+          "flash_sha256": "17ddcdc8a4edc9240ce574a67eca4e58145cb403810ee7b372dc1e577d2e9ab4",
+          "denied_paths": 5,
+          "readonly_paths": 2,
+          "exit": 0
+        },
+        {
+          "initial": 4279305865,
+          "end": 4279305865,
+          "acted": false,
+          "flash_sha256": "17ddcdc8a4edc9240ce574a67eca4e58145cb403810ee7b372dc1e577d2e9ab4",
+          "denied_paths": 5,
+          "readonly_paths": 2,
+          "exit": 0
+        },
+        {
+          "initial": 4279305865,
+          "end": 4279305865,
+          "acted": false,
+          "flash_sha256": "17ddcdc8a4edc9240ce574a67eca4e58145cb403810ee7b372dc1e577d2e9ab4",
+          "denied_paths": 5,
+          "readonly_paths": 2,
+          "exit": 0
+        }
+      ],
+      "overlap_ms": 2842.742,
+      "unique_flash_inodes": 4,
+      "originals_intact": true,
+      "network_isolation": "NOT_TESTED_BY_THIS_HARNESS",
+      "tenant_isolation": false
+    }
+  ],
+  "harness_sha256": "31f7adbda6073ae7ec44d65c61e42cd95780a12595c0b747b6c95e5d4a472d5b",
+  "netguard": {
+    "state": "BLOCKED_IN_CURRENT_WORKER",
+    "exit": 1,
+    "error": "Cannot open netlink socket: Operation not permitted",
+    "lab_rpc": "shared loopback, not tenant isolation"
+  },
+  "kit": {
+    "name": "FM1-EMULATOR-LAB-EMU-DJ-001-r1.zip",
+    "declared_bytes": 20146,
+    "declared_sha256": "73f9b1ed91a4ce65b159c7293562f3332fbc28563c0a5d28fb17c362737879f1",
+    "state": "NOT_RECOVERED"
+  },
+  "limitations": [
+    "No hardware or physical TX",
+    "No PCM24 work",
+    "No CI run claimed",
+    "No service or cross-account grants",
+    "No preset persistence claim"
+  ]
+}
