@@ -1,0 +1,56 @@
+name: FM1 artist lab cover recovery
+on:
+  push:
+    branches: ['artist-lab/bb-cover-recovery']
+    paths: ['.github/workflows/artist-lab-bb-covers.yml']
+permissions:
+  contents: read
+jobs:
+  covers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Recover and validate original cover files
+        run: |
+          python -m pip install Pillow
+          python - <<'PY'
+          import urllib.request, io, pathlib, hashlib, json, concurrent.futures
+          from PIL import Image, ImageOps
+          urls = [
+            ('Die Maschinen kontrollieren uns', ['https://www.vinyls-shop.com/environment/cache/images/productGfx_35486_430_430/Boris-Brejcha--Die-Maschinen-Kontrollieren-Uns-cd.webp']),
+            ('Die Maschinen sind Gestrandet', ['https://vinyl.com.ua/files/images/items/364/364292o4d79ab1a.jpg']),
+            ('Mein Wahres Ich', ['https://f4.bcbits.com/img/a0607030931_10.jpg']),
+            ('My Name Is', ['https://f4.bcbits.com/img/a3052869637_16.jpg']),
+            ('Feuerfalter Part 01', ['https://f4.bcbits.com/img/a2468072787_10.jpg']),
+            ('Feuerfalter Part 02', ['https://geo-media.beatport.com/image_size/1400x1400/2c1f6cc8-df6a-4080-8dc1-1812bd86f9c9.jpg']),
+            ('22', ['https://i1.sndcdn.com/artworks-5IHhBIX1T1Om-0-t500x500.jpg','https://gfx67.decks.de/decks/gfx/co_large/back/end_b/c6u-gb.jpg']),
+            ('Space Diver', ['https://i1.sndcdn.com/artworks-000663885256-flh0ye-t1080x1080.jpg']),
+            ('Never Stop Dancing', ['https://i1.sndcdn.com/artworks-cTFF4mZJTFn5nRoS-BR4aAw-t1080x1080.jpg']),
+            ('Level One', ['https://images.squarespace-cdn.com/content/v1/52b296e1e4b0ddced612b11c/00635a0c-4633-418d-8344-fe87bc5fff53/FSLP007%2B-%2BBoris%2BBrejcha%2B-%2BLevel%2BOne%2B-%2BAlbum%2BCover.jpg'])
+          ]
+          out = pathlib.Path('portadas'); out.mkdir()
+          def get(item):
+              i,(name, links) = item
+              for url in links:
+                  try:
+                      req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'})
+                      with urllib.request.urlopen(req,timeout=18) as r: data=r.read(8000000)
+                      im=Image.open(io.BytesIO(data)); im.load()
+                      assert min(im.size)>=100
+                      im=ImageOps.exif_transpose(im).convert('RGB'); im.thumbnail((400,400))
+                      p=out/f'{i:02}.jpg'; im.save(p,quality=85,optimize=True)
+                      with Image.open(p) as test: test.verify()
+                      return dict(index=i,title=name,source=url,sha256=hashlib.sha256(p.read_bytes()).hexdigest(),size=p.stat().st_size)
+                  except Exception as e: print(name,str(e))
+              return dict(index=i,title=name,error='all sources failed')
+          with concurrent.futures.ThreadPoolExecutor(max_workers=10) as ex: results=list(ex.map(get,enumerate(urls,1)))
+          (out/'manifest.json').write_text(json.dumps(results,indent=2,ensure_ascii=False))
+          print(json.dumps(results,ensure_ascii=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FM1-BB-original-covers
+          path: portadas/
+          retention-days: 7
+      - name: Require all ten images
+        run: test "$(find portadas -name '*.jpg' | wc -l)" -eq 10
