@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "revision": "1.4.0",
-  "review_date": "2026-12-08",
+  "revision": "1.5.0",
+  "review_date": "2026-12-13",
   "repository": "josxtm/FM1-USB-MULTIBOOT-",
   "authority": "descriptive_only",
   "canonical_path": "FM1-UNIVERSE.json",
@@ -318,6 +318,16 @@
       "scope": "Investigación comparativa, primeros pasos y diseño transversal de reutilización de firmwares; sin ejecutor autónomo.",
       "source": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/docs/module-coordination/firmware-lab.md",
       "auto_resolved_reference": "no aplica; no orden ni agente"
+    },
+    {
+      "id": "chords",
+      "parent": null,
+      "name": "FM1 CHORDS !!",
+      "kind": "product",
+      "project_id": "chords",
+      "scope": "APK Android independiente de visualización armónica animada y audio offline; prototipo fuente, compilación y paridad 99% pendientes.",
+      "source": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/feat/fm1-chords-android/fm1-chords/README.md",
+      "auto_resolved_reference": "sin autorización documentada"
     }
   ],
   "edges": [
@@ -1056,6 +1066,61 @@
       "evidence": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/5a5b54382163b94dba2a728ced1a909dc1eb7628/fm1-practice/knowledge-base/reports/FM1-FIRMWARE-LAB-F6-GUION-APROVECHAMIENTO-2026-12-08.md",
       "transport_verified": false,
       "note": "F5 abierta; emulador exacto, evidencia y pruebas físicas pendientes."
+    },
+    {
+      "id": "chords:music-theory:harmony-reference",
+      "source": "chords",
+      "target": "music-theory",
+      "kind": "harmony-reference",
+      "status": "conceptual",
+      "scope": "descriptive_only",
+      "evidence": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/commit/8f5b7f87f5ef3f17e63c6b3ba06982c16473d980",
+      "transport_verified": false,
+      "note": "Relación propuesta; no integración ni autorización operativa."
+    },
+    {
+      "id": "chords:practice:musical-learning",
+      "source": "chords",
+      "target": "practice",
+      "kind": "musical-learning",
+      "status": "conceptual",
+      "scope": "descriptive_only",
+      "evidence": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/commit/8f5b7f87f5ef3f17e63c6b3ba06982c16473d980",
+      "transport_verified": false,
+      "note": "Relación propuesta; no integración ni autorización operativa."
+    },
+    {
+      "id": "chords:music-analyzer:harmonic-visualization",
+      "source": "chords",
+      "target": "music-analyzer",
+      "kind": "harmonic-visualization",
+      "status": "conceptual",
+      "scope": "descriptive_only",
+      "evidence": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/commit/8f5b7f87f5ef3f17e63c6b3ba06982c16473d980",
+      "transport_verified": false,
+      "note": "Relación propuesta; no integración ni autorización operativa."
+    },
+    {
+      "id": "chords:link:midi-observation",
+      "source": "chords",
+      "target": "link",
+      "kind": "midi-observation",
+      "status": "conceptual",
+      "scope": "descriptive_only",
+      "evidence": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/commit/8f5b7f87f5ef3f17e63c6b3ba06982c16473d980",
+      "transport_verified": false,
+      "note": "Relación propuesta; no integración ni autorización operativa."
+    },
+    {
+      "id": "chords:emulator-qa:software-review",
+      "source": "chords",
+      "target": "emulator-qa",
+      "kind": "software-review",
+      "status": "conceptual",
+      "scope": "descriptive_only",
+      "evidence": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/commit/8f5b7f87f5ef3f17e63c6b3ba06982c16473d980",
+      "transport_verified": false,
+      "note": "Relación propuesta; no integración ni autorización operativa."
     }
   ],
   "protocols": [

@@ -1,11 +1,11 @@
 # FM1 UNIVERSE — ARCHITECTURE & PROTOCOLS
 
-**Revisión 1.4.0 · 2026-12-08 · MWAVE-FM1**
+**Revisión 1.5.0 · 2026-12-13 · MWAVE-FM1**
 
 Referencia descriptiva común: [FM1-UNIVERSE.json](FM1-UNIVERSE.json). Separa inventario humano, relaciones técnicas declaradas, hipótesis e integraciones demostradas. Este mapa no es un sistema ejecutor, una nueva automatización ni una autorización.
 
 ## Inventario
-30 elementos de representación (incluye roles, registros, infraestructura y observadores; no 30 agentes), 69 relaciones descriptivas. Se conservan las 16 identidades y 23 aristas históricas de AUTO-RESOLVED. PROJECTS.json conserva identidades de descubrimiento; los alias kb → knowledge, knowledge (subrol) → knowledge-radar y choa/chocor → cho evitan duplicidades.
+31 elementos de representación (incluye roles, registros, infraestructura y observadores; no 31 agentes), 74 relaciones descriptivas. Se conservan las 16 identidades y 23 aristas históricas de AUTO-RESOLVED. PROJECTS.json conserva identidades de descubrimiento; los alias kb → knowledge, knowledge (subrol) → knowledge-radar y choa/chocor → cho evitan duplicidades.
 
 | ID | Elemento | Tipo | Responsabilidad | Fuente |
 | --- | --- | --- | --- | --- |
@@ -39,6 +39,8 @@ Referencia descriptiva común: [FM1-UNIVERSE.json](FM1-UNIVERSE.json). Separa in
 | youtube-radar | YouTube FM1 Radar | subrole | Especialización de Radar para vídeo: descubrimiento, deduplicación, clasificación y registro; no productor independiente. | [canónica](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/docs/module-coordination/youtube-radar.md) |
 | music-theory | FM1 MUSIC THEORY !! | product | Teoría musical offline; catálogo y motor compartido versionado, integraciones de producto pendientes. | [canónica](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/docs/fm1-practice/fm1-practice/knowledge-base/music-theory-core/README.md) |
 | firmware-lab | FM1 FIRMWARE LAB | initiative | Investigación comparativa, primeros pasos y diseño transversal de reutilización de firmwares; sin ejecutor autónomo. | [canónica](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/docs/module-coordination/firmware-lab.md) |
+
+| chords | FM1 CHORDS !! | product | APK Android independiente de visualización armónica animada y audio offline; prototipo fuente, compilación y paridad 99% pendientes. | [canónica](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/feat/fm1-chords-android/fm1-chords/README.md) |
 
 ## Mapa de relaciones
 
@@ -168,6 +170,12 @@ Diagrama resumido; el inventario de aristas completo es el JSON. Las flechas no 
 | firmware-lab | td3-practice | acid-learning-design | conceptual | descriptive_only |
 | firmware-lab | steppa | reuse-coordination | conceptual | descriptive_only |
 | firmware-lab | emulator-qa | validation-design | conceptual | descriptive_only |
+
+| chords | music-theory | harmony-reference | conceptual | descriptive_only |
+| chords | practice | musical-learning | conceptual | descriptive_only |
+| chords | music-analyzer | harmonic-visualization | conceptual | descriptive_only |
+| chords | link | midi-observation | conceptual | descriptive_only |
+| chords | emulator-qa | software-review | conceptual | descriptive_only |
 
 ## Protocolos y directivas
 
