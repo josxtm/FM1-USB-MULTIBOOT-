@@ -13,3 +13,6 @@ Score → common timeline → native Canvas + locally synthesized PCM AudioTrack
 
 ## Roadmap / acceptance
 H01: render reference sequence with independently measured frame/event timeline, check nine states and voice-to-key alignment, compare normalized content bounds, paths, colors, marker timing and audio alignment (exclude Shorts chrome). Define a weighted metric before reporting 99%, test 30/60fps and seek/pause/resume on phone/tablet; measure actual frame timing and latency, no claim of equivalence before evidence. H02: editable progressions and MIDI input/import only after parity; receive-only by default. H03: release signing, installation evidence, hashes and private archive verification. No automation or other project modifications.
+
+## 0.1.1-alpha — H01
+Frame-measured label timing and pitch geometry, loop, 27 white keys, normalized layout, foreground lifecycle guard and seek status check. See [H01 reference and acceptance rubric](H01-REFERENCE-PARITY.md). APK/device/parity pending; initial build instructions unchanged.
