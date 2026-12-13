@@ -16,3 +16,6 @@ H01: render reference sequence with independently measured frame/event timeline,
 
 ## 0.1.1-alpha — H01
 Frame-measured label timing and pitch geometry, loop, 27 white keys, normalized layout, foreground lifecycle guard and seek status check. See [H01 reference and acceptance rubric](H01-REFERENCE-PARITY.md). APK/device/parity pending; initial build instructions unchanged.
+
+## 0.1.2-alpha — H02 transport
+Corrects static AudioTrack cumulative-counter semantics, pause/seek/restart, unsigned wrap and frame-aligned end; uses display vsync and explicitly labels silent fallback. Pure-JVM clock test passes 16 assertions; Android device behavior remains untested. To build manually, use `bash build-android.sh` from fm1-chords on an authorized JDK 17 / Gradle 8.7 / Android SDK 34 host. No scheduled workflow created.

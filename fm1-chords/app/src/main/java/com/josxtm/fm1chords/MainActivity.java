@@ -26,6 +26,8 @@ public final class MainActivity extends Activity {
   private boolean playing=false, ready=false, destroyed=false, foreground=true;
   private AudioTrack audio;
   private static final int RATE=22050;
+  private static final int FRAMES=(int)Math.round(Score.END*RATE);
+  private final PlaybackClock clock=new PlaybackClock(RATE,FRAMES);
   Flow(){super(MainActivity.this);setLayerType(View.LAYER_TYPE_SOFTWARE,null);setKeepScreenOn(true);setContentDescription("FM1 CHORDS. Tap to play or pause; bottom bar to seek.");
    new Thread(()->{
     short[] pcm=renderAudio();
@@ -39,7 +41,7 @@ public final class MainActivity extends Activity {
    },"chords-pcm").start();
   }
   private short[] renderAudio(){
-   int n=(int)(Score.END*RATE);short[] out=new short[n];double[] phase=new double[8];
+   int n=FRAMES;short[] out=new short[n];double[] phase=new double[8];
    for(int k=0;k<n;k++){
     double t=k/(double)RATE, sum=0;
     for(int v=0;v<8;v++){
@@ -51,11 +53,11 @@ public final class MainActivity extends Activity {
     out[k]=(short)(sum/8*9000*Math.max(0,env));
    }return out;
   }
-  private double time(){if(!playing)return offset;if(audio!=null)return Score.clamp(Integer.toUnsignedLong(audio.getPlaybackHeadPosition())/(double)RATE);return Score.clamp(offset+(SystemClock.elapsedRealtime()-anchor)/1000.0);}
-  void pause(){offset=time();playing=false;if(audio!=null)try{audio.pause();}catch(IllegalStateException ignored){}invalidate();}
+  private double time(){if(!playing)return offset;if(audio!=null)return Score.clamp(clock.seconds(audio.getPlaybackHeadPosition()));return Score.clamp(offset+(SystemClock.elapsedRealtime()-anchor)/1000.0);}
+  void pause(){if(audio!=null)try{audio.pause();}catch(IllegalStateException ignored){}offset=time();playing=false;invalidate();}
   void resumeAt(double t){
    offset=Score.clamp(t);if(offset>=Score.END)offset=0;
-   if(audio!=null)try{audio.pause();if(audio.setPlaybackHeadPosition((int)(offset*RATE))!=AudioTrack.SUCCESS)throw new IllegalStateException("seek failed");audio.play();}catch(IllegalStateException ex){audio.release();audio=null;}
+   if(audio!=null)try{audio.pause();int frame=(int)Math.round(offset*RATE);if(audio.setPlaybackHeadPosition(frame)!=AudioTrack.SUCCESS)throw new IllegalStateException("seek failed");clock.start(frame,audio.getPlaybackHeadPosition());audio.play();}catch(IllegalStateException ex){audio.release();audio=null;}
    anchor=SystemClock.elapsedRealtime();playing=true;invalidate();
   }
   void close(){destroyed=true;playing=false;if(audio!=null){audio.release();audio=null;}}
@@ -72,7 +74,7 @@ public final class MainActivity extends Activity {
    white=0;for(int n=28;n<=72;n++){if(!black(n)){white++;continue;}float xx=19+white*step-step*.32f;int col=active[n];if(col!=0)p.setShadowLayer(5,0,0,col);rect(c,xx,389,xx+step*.64f,421,col==0?0xff070a11:col,1.8f);p.clearShadowLayer();}
   }
   @Override protected void onDraw(Canvas c){
-   super.onDraw(c);double now=time();if(playing&&now>=Score.END-.04){pause();resumeAt(0);now=0;}
+   super.onDraw(c);double now=time();if(playing&&now>=Score.END){pause();resumeAt(0);now=0;}
    c.drawColor(0xff090b12);float sc=Math.min(getWidth()/384f,getHeight()/525f);c.save();c.translate((getWidth()-384*sc)/2,(getHeight()-525*sc)/2);c.scale(sc,sc);
    p.setShader(new RadialGradient(150,255,310,new int[]{0xff202438,0xff0a0d15},null,Shader.TileMode.CLAMP));c.drawRect(0,0,384,525,p);p.setShader(null);
    int st=Score.stage(now);
@@ -94,8 +96,8 @@ public final class MainActivity extends Activity {
    c.restore();keyboard(c,now);line(c,19,456,362,456,0xff32394e,1);line(c,19,456,19+(float)(343*now/Score.END),456,0xff7ee8d7,1.4f);
    text(c,""+(st+1)+" / 9",344,469,9,0xff9ca7be,false);
    text(c,st<2?"Una nota se abre en un acorde":st<5?"Descenso cromático de una voz":st<8?"Tensión y resolución":"Regreso a La menor",192,485,13,0xfff2f4ff,true);
-   text(c,!ready?"Preparando audio…":playing?"Ⅱ  PAUSA":"▶  REPRODUCIR",192,512,10,0xff7ee8d7,true);
-   c.restore();if(playing)postInvalidateDelayed(16);
+   text(c,!ready?"Preparando audio…":audio==null?(playing?"Ⅱ  PAUSA · SIN AUDIO":"▶  REPRODUCIR · SIN AUDIO"):playing?"Ⅱ  PAUSA":"▶  REPRODUCIR",192,512,10,0xff7ee8d7,true);
+   c.restore();if(playing)postInvalidateOnAnimation();
   }
   @Override public boolean onTouchEvent(android.view.MotionEvent e){
    if(e.getAction()!=MotionEvent.ACTION_UP)return true;
