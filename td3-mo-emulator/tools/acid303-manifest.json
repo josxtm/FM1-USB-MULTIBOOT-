@@ -1,0 +1,17 @@
+{
+  "repository": "https://github.com/sd88me/mpc-vst-acid303",
+  "revision": "a4b6d227000abaac707228fcf0f5f448b2519a92",
+  "license": "AGPL-3.0",
+  "verification": "GitHub connector read, build not executed",
+  "files": {
+    "src/lemus/distortion.h": "787f09bc11bf359c0fd5177fe5b52fa763cf0a57",
+    "src/lemus/oversampler.h": "ea6cf625669a833da4750ac6ae93726f94e35e34",
+    "src/lemus/voice.cpp": "6a52a5e245be7b9b132965382ab94002607e5ba5",
+    "tools/voicetest/tbtest.cpp": "847c4381ad97325b925b49003d00e0234f40117b",
+    "src/lemus/voice.h": "63e03c4cb7e0e6c94bd5fa6aa1cc3e80d01bf30c",
+    "src/lemus/midi.h": "a1528b13c53875a3995b14b43705339361db78b7",
+    "src/lemus/oversampler.cpp": "c1af409173601a92a539bafae0a8fca7ee18b3c4",
+    "LICENSE": "be3f7b28e564e7dd05eaf59d64adba1a4065ac0e",
+    "THIRD-PARTY-NOTICES.txt": "57ddaa135bbbc66de9676c3cfbf6c3546d80059b"
+  }
+}
