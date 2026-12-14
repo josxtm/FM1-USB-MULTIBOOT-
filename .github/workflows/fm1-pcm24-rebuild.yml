@@ -1,0 +1,51 @@
+name: FM1 PCM24 pinned reproduction one-off
+on:
+  push:
+    branches: [test/fm1-pcm24-rebuild]
+    paths: ['.github/workflows/fm1-pcm24-rebuild.yml']
+permissions: {}
+jobs:
+  reproduce:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 18
+    steps:
+      - name: Fetch pinned public build inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir "$RUNNER_TEMP/pcm24-rebuild"
+          cd "$RUNNER_TEMP/pcm24-rebuild"
+          for file in build_pcm24.sh pcm24-v060.patch; do
+            curl --fail --silent --show-error --location --max-time 30 --proto '=https' "https://raw.githubusercontent.com/josxtm/FM1-USB-MULTIBOOT-/a6fe2754533471ecc95afaf357eb27645cbbb367/fm1-practice/knowledge-base/emulator/headless/$file" -o "$file"
+          done
+          printf '%s\n' '01ef28888b9f11702f3110b9c03deea4c73fa957f43e7a6b27aea762734d20ad  build_pcm24.sh' '978cd6846ea0c59afc2aa1305ed7127bd9d2012d043cc21bd5cb7556ed84f6c2  pcm24-v060.patch' | sha256sum -c -
+          git clone --depth 1 --branch v0.6.0 https://github.com/joakimeriksson/fm1-emu.git upstream
+          test "$(git -C upstream rev-parse HEAD)" = '6aa022580b3f264b58ff60a73896436c0775c5e8'
+          printf '%s\n' '6801cd6fb5561c58886657f3de101ab544efb3aaf816f98b1431ce8ac872e4a3  upstream/Cargo.lock' | sha256sum -c -
+      - name: Provision Debian 13 build environment and locked dependency cache
+        shell: bash
+        run: |
+          set -euo pipefail
+          image='rust:1.100.0-trixie'
+          docker pull --platform linux/amd64 "$image"
+          digest="$(docker image inspect --format '{{index .RepoDigests 0}}' "$image")"
+          [[ "$digest" =~ ^rust@sha256:[0-9a-f]{64}$ ]]
+          echo "FM1_BUILD_IMAGE $digest"
+          work="$RUNNER_TEMP/pcm24-rebuild"
+          docker run --name "fm1-pcm24-deps-${GITHUB_RUN_ID}" --platform linux/amd64 -v "$work:/work:rw" "$digest" bash -ec 'apt-get update -qq; DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends git pkg-config libasound2-dev libx11-dev libxkbcommon-dev libxcursor-dev libxrandr-dev libxi-dev libwayland-dev; rustc -vV; rustup toolchain list; cd /work/upstream; git config --global --add safe.directory /work/upstream; cargo +1.100.0 fetch --locked --target x86_64-unknown-linux-gnu'
+          docker commit "fm1-pcm24-deps-${GITHUB_RUN_ID}" "fm1-pcm24-build:${GITHUB_RUN_ID}"
+          docker rm "fm1-pcm24-deps-${GITHUB_RUN_ID}"
+      - name: Build and execute USB unit tests offline, do not launch firmware
+        shell: bash
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/pcm24-rebuild"
+          docker run --rm --network none --platform linux/amd64 -v "$work:/work:rw" "fm1-pcm24-build:${GITHUB_RUN_ID}" bash -ec 'git config --global --add safe.directory /work/upstream; bash /work/build_pcm24.sh /work/upstream /work/out 1.100.0 || { test ! -f /work/out/usb-tests.log || tail -n 40 /work/out/usb-tests.log; test ! -f /work/out/build.log || tail -n 40 /work/out/build.log; exit 1; }; cat /work/out/provenance.txt; grep "test result:" /work/out/usb-tests.log; cat /work/out/status /work/out/SHA256SUMS; stat -c "FM1_BUILD_BYTES %s" /work/out/fm1-live-pcm24; if grep -q "^2abda55046f1eccc5d514b6123e9f5aed99fad9425213a96e98e6525dcf7e283 " /work/out/SHA256SUMS; then echo FM1_PCM24_REPRODUCTION EXACT_MATCH; else echo FM1_PCM24_REPRODUCTION DIFFERENT_CANDIDATE_NOT_ACCEPTED; fi'
+          docker image rm "fm1-pcm24-build:${GITHUB_RUN_ID}"
+      - name: Clean ephemeral build directory
+        if: always()
+        shell: bash
+        run: |
+          docker rm -f "fm1-pcm24-deps-${GITHUB_RUN_ID}" >/dev/null 2>&1 || true
+          docker run --rm --network none -v "$RUNNER_TEMP/pcm24-rebuild:/work:rw" debian:13 sh -c 'find /work -mindepth 1 -maxdepth 1 -exec rm -rf -- {} +' || true
