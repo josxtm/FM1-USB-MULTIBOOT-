@@ -35,3 +35,6 @@ Antes de los cambios pasaron las 30 pruebas existentes. Con el ejecutable explí
 
 ## Consolidación candidata — TD3-INT-001
 Importación exacta de siete archivos de DOTJOS y cinco del director, encima del commit de CODEXJOS. Los tres documentos compartidos incorporan las adiciones de DOTJOS preservando las de CODEXJOS. La prueba digital 16/16 fue repetida localmente; no es una regresión integral. Ver INTEGRATION-STATUS.md.
+
+## TD3-INT-002 — extensión del verificador
+Añadido native_evidence y soporte opt-in de pines nativos a interop, sin alterar la salida del backend reference. 12 pruebas sintéticas nuevas y 16 digitales repetidas conjuntamente: 28/28 PASS en modo normal y -O. Suite de integración esperada 78, pendiente de ejecución completa. Ver INTEGRATION-STATUS.md para huellas, alcance y limitaciones.
