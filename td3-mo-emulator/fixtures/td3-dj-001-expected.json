@@ -1,0 +1,12 @@
+{
+  "scope": "synthetic software, no calibrated ports",
+  "sample_rate": 48000,
+  "samples": 96000,
+  "midi_clock_ticks": 96,
+  "transport_begin": [0, 250],
+  "transport_end": [96000, 252],
+  "initial_control": {"sample": 0, "pitch_target_octaves": 0, "gate": true, "accent": true, "slide": false, "trigger": true},
+  "slide_control": {"sample": 6000, "pitch_target_octaves": 0.5833333333333334, "gate": true, "accent": false, "slide": true, "trigger": false},
+  "slide_midi_at_6000": [[144, 43, 80], [128, 36, 0]],
+  "physical_tx": 0
+}
