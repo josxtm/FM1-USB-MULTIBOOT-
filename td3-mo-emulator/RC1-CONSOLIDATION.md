@@ -19,3 +19,6 @@ El script conserva los pines históricos, exige exactamente 122 pruebas sin skip
 - El escenario universal es una propuesta con dos planes FM1 y tres sumideros lógicos, no ejecución simultánea de tres motores. El contrato FM1 v1 sigue rechazando TD-3-MO.
 - Calibración física, USB SO, puertos eléctricos, Filter In/FM/CV y paridad exacta de firmware no acreditados. No cambios a main, consumidores, ramas de origen, permisos ni workflows.
 - No declarar RC1 aceptada hasta obtener logs conjuntos, recibos, huellas y revisión. Mantener separada esta rama de las entregas originales.
+
+## Actualización TD3-RC1-INT-004
+El bloqueo del códec se resolvió por reconstrucción exacta verificada. Prueba --with-bank de referencia PASS en normal/-O, recibos idénticos. BankPanel conecta la edición lógica al banco virtual persistente, valida relectura y conserva slots ajenos. Regresión local ampliada 66/66 por modo (54 anteriores, 2 tests históricos del códec, 10 nuevos). Puerta integral actualizada a **132 tests**, todavía pendiente, además del render de pista nativo. [Informe y evidencias](docs/TD3-RC1-INT-004.md). Las secciones anteriores son históricos, no el estado vigente.
