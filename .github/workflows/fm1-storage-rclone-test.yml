@@ -1,0 +1,32 @@
+name: FM1 storage synthetic tests
+on:
+  push:
+    branches:
+      - feat/fm1-storage-rclone
+    paths:
+      - 'fm1-practice/knowledge-base/storage/rclone/**'
+      - '.github/workflows/fm1-storage-rclone-test.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    defaults:
+      run:
+        working-directory: fm1-practice/knowledge-base/storage/rclone
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install distribution rclone
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends rclone
+          rclone version
+          python3 --version
+      - name: Test synthetic local copies only
+        run: |
+          command -v rclone
+          python3 -m unittest -v test_fm1_storage.py
