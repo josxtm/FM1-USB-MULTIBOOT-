@@ -6,6 +6,7 @@ import signal
 import stat
 import subprocess
 import sys
+import tempfile
 import time
 from pathlib import Path
 
@@ -118,18 +119,25 @@ class LocalRuntime:
                    str(self.lab), *map(str,args)]
         if wasm:
             command = ['/usr/bin/unshare','-Urn','--',*command]
-        proc = subprocess.Popen(command, cwd=self.lab, env={'PATH':'/usr/bin:/bin','LANG':'C','TZ':'UTC'},
-                                stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-                                start_new_session=True)
-        try:
-            stdout, _ = proc.communicate(timeout=120)
-        except subprocess.TimeoutExpired:
-            os.killpg(proc.pid, signal.SIGKILL)
-            proc.communicate()
-            raise  # supervisor must confirm no descendants before recovery
-        if len(stdout) > 1024*1024:
-            raise ValueError('oversized response')
-        return proc.returncode, json.loads(stdout)
+        # Private spools avoid buffering unbounded stdout/stderr in memory.
+        with tempfile.TemporaryFile(dir=self.runs) as stdout_file, tempfile.TemporaryFile(dir=self.runs) as stderr_file:
+            proc = subprocess.Popen(command, cwd=self.lab, env={'PATH':'/usr/bin:/bin','LANG':'C','TZ':'UTC'},
+                                    stdin=subprocess.DEVNULL, stdout=stdout_file, stderr=stderr_file,
+                                    start_new_session=True)
+            try:
+                proc.wait(timeout=120)
+            except subprocess.TimeoutExpired:
+                try:
+                    os.killpg(proc.pid, signal.SIGKILL)
+                except ProcessLookupError:
+                    pass
+                proc.wait(timeout=5)
+                raise  # supervisor must confirm no descendants before recovery
+            stdout_file.seek(0)
+            stdout = stdout_file.read(1024*1024+1)
+            if len(stdout) > 1024*1024:
+                raise ValueError('oversized response')
+            return proc.returncode, json.loads(stdout)
 
     def execute(self, job, request):
         if job['lab_commit'] != self.pin or self.preflight(self.lab, self.pin, request) is not True:
