@@ -1,0 +1,35 @@
+{
+  "backend": "reference",
+  "bank_read_checked": false,
+  "bank_snapshot_sha256": null,
+  "deterministic": true,
+  "hardware_access": false,
+  "internal_external_equal": true,
+  "report": {
+    "backend": {
+      "calibrated": false,
+      "controls": {
+        "cutoff": 0.5,
+        "resonance": 0.4,
+        "square": false,
+        "sub": 0.5
+      },
+      "kind": "reference_approximation"
+    },
+    "clipped_samples": 0,
+    "hardware_access": false,
+    "limits": [
+      "experimental track",
+      "uncalibrated audio",
+      "not FM1 v1 receipt"
+    ],
+    "peak_pcm16": 14667,
+    "sample_rate": 48000,
+    "samples": 22000,
+    "schema": "td3mo.track.audio.experimental.v1",
+    "trace_sha256": "d5b21e5aab6c7d33bf17a13eb27bce6f305c2ac69851d71ba0f9347817807b22",
+    "wav_sha256": "ad03f97ac8771951c9fe226aa963087f4e5952f8a6c83ab3bec2b84ab21f76c3"
+  },
+  "schema": "td3mo.rc1.track_check.v1",
+  "status": "PASS"
+}
