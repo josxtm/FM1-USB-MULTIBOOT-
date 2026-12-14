@@ -6,7 +6,7 @@ from pathlib import Path
 import subprocess
 import sys
 
-from lab_contract import PROFILES, WASM_MODES, canonical, unique_pairs
+from lab_contract import KIT_SHA256, PROFILES, WASM_MODES, canonical, unique_pairs
 from verify_dispatch import scenarios
 
 HERE = Path(__file__).resolve().parent
@@ -63,11 +63,19 @@ def verify(native, wasm, matrix):
     tags = ('idle', 'peer-0', 'peer-1', 'peer-2', 'peer-3', 'held', 'button', 'encoder', 'key')
     for name in sorted(names):
         host = PROFILES[name]['mode'] == 'HOST_WASM'
-        for tag in (*tags, 'save') if host else tags:
+        expected_tags = (*tags, 'save') if host else tags
+        for tag in expected_tags:
             case = name + '-' + tag
             receipt = wasm/case/'receipt.json'
             record = read(receipt)
             require(record['status'] == 'CAPTURE_VERIFIED' and record['profile'] == name, case)
+            for key in ('mode', 'engine_sha256', 'subject_sha256'):
+                require(record[key] == PROFILES[name][key], case)
+            require(record.get('kit_sha256') == (KIT_SHA256 if host else None), case)
+            for cap, file in [('lcd.rgb565.native', 'lcd.rgb565le'), ('audio.tap.f32le', 'tap.stereo.f32le')]:
+                path = receipt.parent/'artifacts'/file
+                artifact = record['capabilities'][cap]['artifact']
+                require(artifact == dict(path='artifacts/'+file, bytes=path.stat().st_size, sha256=sha(path)), case)
             wasm_pins[case] = sha(receipt)
         flash = wasm/(name + ('-save' if host else '-idle'))/'receipt.json'
         captured[name]['flash_evidence'] = read(flash)['capabilities']['flash.roundtrip']
