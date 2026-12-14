@@ -7,7 +7,7 @@ PIN = 'a'*64
 class NativeEvidenceTests(unittest.TestCase):
     def setUp(self):
         self.request = {'controls': {'subOsc': .5}}
-        self.report = dict(samples=96000, clipped_samples=0, backend=dict(kind='external_native_unverified', calibrated=False, executable_sha256=PIN, controls=DEFAULTS|self.request['controls'], f32le_sha256='b'*64, peak_f32=.25))
+        self.report = dict(sample_rate=48000, samples=96000, clipped_samples=0, backend=dict(kind='external_native_unverified', calibrated=False, executable_sha256=PIN, controls=DEFAULTS|self.request['controls'], f32le_sha256='b'*64, peak_f32=.25))
     def test_valid(self):
         r = check_native(self.report,self.request,PIN)
         self.assertFalse(r['f32_bytes_verified']); self.assertFalse(r['executable_bytes_verified']); self.assertFalse(r['calibrated'])
@@ -28,4 +28,7 @@ class NativeEvidenceTests(unittest.TestCase):
         with self.assertRaises(ValueError): check_native(self.report,self.request,PIN)
     def test_invalid_f32(self):
         self.report['backend']['f32le_sha256']='bad'
+        with self.assertRaises(ValueError): check_native(self.report,self.request,PIN)
+    def test_bad_rate(self):
+        self.report['sample_rate']=8000
         with self.assertRaises(ValueError): check_native(self.report,self.request,PIN)
