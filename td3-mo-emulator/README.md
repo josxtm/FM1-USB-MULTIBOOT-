@@ -10,7 +10,7 @@ python -m unittest discover -s tests -p test_virtual.py -v
 python -m unittest discover -s tests -p test_reference.py -v
 python -m unittest discover -s tests -p test_contract.py -v
 ```
-El render de referencia es aproximado y no equivale al Acid-303 ni a un TD-3-MO calibrado. El informe contiene SHA-256 del WAV, eventos de gate y trazas MIDI. Memoria sintética de 64 slots; no reproduce datos de fábrica. Pruebas adicionales del codec original: `python -m unittest discover -s tests -p test_commander_adapter.py -v` (pendientes de ejecutar en el runner).
+El render de referencia es aproximado y no equivale al Acid-303 ni a un TD-3-MO calibrado. El informe contiene SHA-256 del WAV, eventos de gate y trazas MIDI. Memoria sintética de 64 slots; no reproduce datos de fábrica. Pruebas adicionales del codec original: `python -m unittest discover -s tests -p test_commander_adapter.py -v` (ejecutadas: 2 PASS, patrones sintéticos).
 ## Motor principal
 ```sh
 sh tools/build_acid303.sh /ruta/checkout-acid303 /ruta/resultados
@@ -23,3 +23,10 @@ Sin conexión MIDI/USB física, niveles CV calibrados, ROM propietaria o automat
 ## Native bridge and logical synchronization
 - `td3mo.sync`: offline MIDI Clock/Start/Stop (24 PPQ), logical pulse traces at 2/24/48 PPQ and pitch target in octaves, gate/accent/slide. No calibrated volts or physical I/O.
 - `td3mo.native`: request validator and local subprocess bridge to `tools/native_voice.cpp` (20 normalized upstream controls, F32LE). Explicit native binary required; no silent fallback to reference synthesis. `tools/build_acid303.sh` builds both harness and adapter from pinned clean checkout. `tools/acid303-manifest.json` pins minimal source blobs. Real build still blocked by source transfer; upstream AGPL obligations must be respected before redistribution. No native binary published.
+
+## Sesión integrada offline
+```sh
+python -m td3mo.run fixtures/diagnostic.json output/session --backend reference
+python -m unittest discover -s tests -v
+```
+El directorio debe ser nuevo. Devuelve audio.wav (PCM16 mono), trace.json (notas MIDI, reloj, Sync y controles lógicos) y report.json (identidad de backend, muestras y SHA-256). Admite steps normalizados o pattern_message_hex (trama SysEx completa de 123 bytes, no ambas). Con SysEx la opción triplet viene del patrón. El motor native exige --executable explícito, sin fallback; se identifica como external_native_unverified hasta acreditar la compilación. No hay acceso físico. Suite Python completa: 30/30 PASS; equivalencia de WAV/traza entre patrón sintético SysEx y pasos normalizados comprobada.
