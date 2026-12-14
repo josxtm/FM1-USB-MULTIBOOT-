@@ -30,3 +30,6 @@ python -m td3mo.run fixtures/diagnostic.json output/session --backend reference
 python -m unittest discover -s tests -v
 ```
 El directorio debe ser nuevo. Devuelve audio.wav (PCM16 mono), trace.json (notas MIDI, reloj, Sync y controles lógicos) y report.json (identidad de backend, muestras y SHA-256). Admite steps normalizados o pattern_message_hex (trama SysEx completa de 123 bytes, no ambas). Con SysEx la opción triplet viene del patrón. El motor native exige --executable explícito, sin fallback; se identifica como external_native_unverified hasta acreditar la compilación. No hay acceso físico. Suite Python completa: 30/30 PASS; equivalencia de WAV/traza entre patrón sintético SysEx y pasos normalizados comprobada.
+
+## TD3-DJ-001 · Interoperabilidad diagnóstica
+[Auditoría, comandos y pines](docs/TD3-DJ-001.md) · [Matriz de panel y puertos](docs/TD3-DJ-001-MATRIX.md) · [Protocolo físico futuro](docs/TD3-DJ-001-CALIBRATION.md). La CLI `td3mo.interop` verifica una sesión existente, no ejecuta el motor ni envía datos. No hay perfil TD-3-MO admitido por FM1 Emulator Lab v1.
