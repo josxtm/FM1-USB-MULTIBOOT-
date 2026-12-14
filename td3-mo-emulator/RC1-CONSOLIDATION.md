@@ -22,3 +22,6 @@ El script conserva los pines históricos, exige exactamente 122 pruebas sin skip
 
 ## Actualización TD3-RC1-INT-004
 El bloqueo del códec se resolvió por reconstrucción exacta verificada. Prueba --with-bank de referencia PASS en normal/-O, recibos idénticos. BankPanel conecta la edición lógica al banco virtual persistente, valida relectura y conserva slots ajenos. Regresión local ampliada 66/66 por modo (54 anteriores, 2 tests históricos del códec, 10 nuevos). Puerta integral actualizada a **132 tests**, todavía pendiente, además del render de pista nativo. [Informe y evidencias](docs/TD3-RC1-INT-004.md). Las secciones anteriores son históricos, no el estado vigente.
+
+## Actualización TD3-RC1-INT-005
+Regresión consolidada: 132 descubiertas, 121 PASS, 0 FAIL, 11 SKIP exclusivamente de Acid-303, normal y -O. LINK y contrato FM1 exactos recuperados; escenario universal reproducido con su SHA histórico. [Informe](docs/TD3-RC1-INT-005.md) · [normal](evidence/TD3-RC1-INT-005/normal.log) · [optimizado](evidence/TD3-RC1-INT-005/optimized.log). Puerta estricta no superada hasta ejecutar las 132 sin skips y pista nativa. Los estados anteriores son históricos.
