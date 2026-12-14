@@ -43,8 +43,8 @@ jobs:
           docker export "$cname" | tar -xf - -C "$work/rootfs" --no-same-owner usr
           test -x "$work/rootfs/usr/bin/python3"
           cd "$work"
-          curl --fail --silent --show-error --location --max-time 30 --proto '=https' 'https://raw.githubusercontent.com/josxtm/FM1-USB-MULTIBOOT-/c7620a4092c0115a76c36b586063e84806f6bc5e/fm1-practice/knowledge-base/emulator/headless/probe_e06_public_request.py' -o pilot.py
-          test "$(git hash-object pilot.py)" = '11c195fb9a8d64de31788dac1db035e7c5ae5a28'
+          curl --fail --silent --show-error --location --max-time 30 --proto '=https' 'https://raw.githubusercontent.com/josxtm/FM1-USB-MULTIBOOT-/597eb5c3be05a4d95f2c8b8485610539a44b6b3b/fm1-practice/knowledge-base/emulator/headless/probe_e06_public_request.py' -o pilot.py
+          test "$(git hash-object pilot.py)" = '9de4a3f116ed0d2f68c37b5c6496880074be8ed3'
           py="$(find /opt/hostedtoolcache/Python -path '*/3.12.*/x64/bin/python3' -print | sort -V | tail -1)"
           test -x "$py"
           "$py" -B pilot.py "$work/pilot" "$work/rootfs/usr"
