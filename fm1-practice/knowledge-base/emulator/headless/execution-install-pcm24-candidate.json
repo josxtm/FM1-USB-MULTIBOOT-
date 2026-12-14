@@ -1,0 +1,78 @@
+{
+  "schema": "fm1.execution.install/v1",
+  "source_commit": "41eda62baa4f7b57f1fba1c1e15a1501e800a06e",
+  "files": {
+    "candidate_service.py": {
+      "bytes": 3759,
+      "sha256": "bbe8b0ce2fb0a26f24cb3a42320f65823563f13626f40b6259ac9f6a4238cf18"
+    },
+    "coldstart.py": {
+      "bytes": 4209,
+      "sha256": "1bac0dd93c45bb049d93316a080f5d0ca3121156ecab2855ad88094227122d23"
+    },
+    "e05_verify_install.py": {
+      "bytes": 3174,
+      "sha256": "be4d3e5e0eb0d61cac51bd668830183ff7acb3566885b064518015f34df9dda5"
+    },
+    "execution_admission.py": {
+      "bytes": 7244,
+      "sha256": "310045526d5a84afd93dfa52bb47ff6e946a7d597a75a17a7182d5c3e21daa1d"
+    },
+    "execution_queue.py": {
+      "bytes": 7622,
+      "sha256": "1b696a5c060d2cf89ce7ece2e9f1352a19157b1d09926c8fa92eaefe4a0560e1"
+    },
+    "execution_worker.py": {
+      "bytes": 7313,
+      "sha256": "75922aeb7e9c59ebec9ff4609219493679a99ff2a04b3621c9d73db59bfb43b8"
+    },
+    "fm1_lab.py": {
+      "bytes": 7930,
+      "sha256": "c67e5029b40187c866a2342ee5bd543f9ba3179687590f0be2b43b48e1f89a60"
+    },
+    "lab_contract.py": {
+      "bytes": 9363,
+      "sha256": "2e3a08fb89e13c824d16ca92b2f305055a8aab039c49be00cd87dba4f3e06621"
+    },
+    "lab_dispatch.py": {
+      "bytes": 14899,
+      "sha256": "59c9f6646301b32b2057daa5e6d8934eb728653a0a2b92edbcac8639163849c5"
+    },
+    "lab_native.py": {
+      "bytes": 5544,
+      "sha256": "4dbd28ac8dd26e56f0a9d93c678aa43d3e2e55e744ffd61ee26ea6b122e4dade"
+    },
+    "lab_wasm.py": {
+      "bytes": 9150,
+      "sha256": "40351c8e7b9001d9bc06a68971e46d397d844dc2a2c5a07a6f141e0a341b56a4"
+    },
+    "lab_wasm_verify.py": {
+      "bytes": 13910,
+      "sha256": "68e221c478a91973f79d0bf26644a4e5706350554dee259bdb21350c470af5a5"
+    },
+    "managed_lab.py": {
+      "bytes": 3229,
+      "sha256": "34594495c09817fa7dc8ff692a0c042c8011d702b55577240f4cfefb1a90aa98"
+    },
+    "netguard.py": {
+      "bytes": 4073,
+      "sha256": "5ab7f1e66f75351bdbdbc8c067461f83769ac7355ace70926c4b74933d77df60"
+    },
+    "pcm_capture.py": {
+      "bytes": 3028,
+      "sha256": "566d5cb625ed3b2065c4ad3a63817a11e5c61ebf39e2a38a3590d67fd4a012fd"
+    },
+    "requirements.txt": {
+      "bytes": 24,
+      "sha256": "c97c2e9ce04654459213d22ec0f2490c45a6c38cf46bfc9a1e26c571b7d34953"
+    },
+    "verify_pcm24.py": {
+      "bytes": 9951,
+      "sha256": "900f596a57e2e5b8a81b51eeb57d6d548541dd28fd13fecff5480318fdf208e0"
+    },
+    "wasm_worker.mjs": {
+      "bytes": 8767,
+      "sha256": "613112be71e4a24ba35f84b1996c618aab6b5292a5f9eaae07fc6c1064a424d4"
+    }
+  }
+}
