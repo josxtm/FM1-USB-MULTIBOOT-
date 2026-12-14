@@ -84,7 +84,7 @@ class Transport:
         self.position = self.phase = 0
         self.running = False
         self.note, self.gate, self.accent, self.slide_out = 36, False, False, False
-        self.last = -1
+        self.last = self.last_tick = -1
 
     def state(self, slide=False, trigger=False):
         return dict(note=self.note,gate=self.gate,accent=self.accent if self.gate else False,slide=slide,trigger=trigger)
@@ -96,8 +96,11 @@ class Transport:
     def receive(self, sample, status, source):
         if type(sample) is not int or sample < 0 or sample < self.last or type(status) is not int or status not in (0xFA,0xFB,0xFC,0xF8) or source not in ('midi_din','midi_usb'):
             raise ValueError('invalid clock event')
+        if source == self.source and status == 0xF8 and sample == self.last_tick:
+            raise ValueError('duplicate selected clock tick at same sample')
         self.last = sample
         if source != self.source: return None
+        if status == 0xF8: self.last_tick = sample
         if status == 0xFA:
             self.position = self.phase = 0
             self.running = True
@@ -107,7 +110,7 @@ class Transport:
             return self.close()
         if status == 0xFB:
             self.running = self.position < len(self.plan)
-            return None
+            return None if self.running else self.close()
         if not self.running: return None
         if self.position == len(self.plan):
             self.running = False
