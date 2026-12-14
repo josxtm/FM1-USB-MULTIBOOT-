@@ -1,40 +1,40 @@
 {
   "schema": 1,
   "date": "2026-12-14",
-  "status": "candidates_unpinned",
-  "rule": "URLs de investigación previa; revisión, disponibilidad, licencia y ejecución pendientes de auditoría F01. No redistribuir sin comprobar.",
+  "status": "partial_audit_pinned",
+  "rule": "Five revisions pinned; see UPSTREAM-AUDIT.md. MIT codec copied unchanged with license; native AGPL engine not incorporated. Other candidate sources remain pending.",
   "sources": [
     {
       "name": "Acid-303",
       "url": "https://github.com/sd88me/mpc-vst-acid303",
       "role": "analog_candidate",
-      "revision": null,
-      "license": null,
-      "verification": "pending"
+      "revision": "a4b6d227000abaac707228fcf0f5f448b2519a92",
+      "license": "AGPL-3.0",
+      "verification": "source_inspected_build_blocked"
     },
     {
       "name": "JC-303",
       "url": "https://github.com/midilab/jc303",
       "role": "reference_dsp",
-      "revision": null,
-      "license": null,
-      "verification": "pending"
+      "revision": "93bf58fe7da7eec9571d6fe47cdf5d6cc995de98",
+      "license": "GPL-3.0 with AGPL files",
+      "verification": "license_triage"
     },
     {
       "name": "TD-3 Commander",
       "url": "https://github.com/mattWoolly/TD-3-Commander",
       "role": "sysex_pattern_candidate",
-      "revision": null,
-      "license": null,
-      "verification": "pending"
+      "revision": "e5b0d9ab3e1cfdc69e684ebe1078202277b5a7a4",
+      "license": "MIT",
+      "verification": "codec_blob_verified_execution_pending"
     },
     {
       "name": "Lemus",
       "url": "https://github.com/lemus-dev/lemus",
       "role": "circuit_cpu_reference",
-      "revision": null,
-      "license": null,
-      "verification": "pending"
+      "revision": "8ad45d5b95155577c7c4010c91283142bb94539c",
+      "license": "AGPL-3.0",
+      "verification": "license_triage"
     },
     {
       "name": "Schwung-303",
@@ -48,9 +48,9 @@
       "name": "Open303",
       "url": "https://github.com/RobinSchmidt/Open303",
       "role": "dsp_reference",
-      "revision": null,
+      "revision": "313bf0d9ade7c1dcb6b3a74f5ea1780a29d70074",
       "license": null,
-      "verification": "pending"
+      "verification": "license_unresolved"
     },
     {
       "name": "Devil Fish",
