@@ -58,3 +58,6 @@ FM1 UNIVERSE v1.1.0: 27 elementos, 44 relaciones, 18 entradas de descubrimiento;
 ## Reconciliación propuesta v1.5.0 — 2026-12-13
 
 FM1 CHORDS !!: [fuente candidata](https://github.com/josxtm/FM1-USB-MULTIBOOT-/commit/8f5b7f87f5ef3f17e63c6b3ba06982c16473d980) en [rama de producto](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/feat/fm1-chords-android/fm1-chords/README.md). Compilación APK, firma, prueba física y paridad 99% no acreditadas. 31 elementos, 74 relaciones, ocho protocolos; relaciones nuevas conceptuales, sin rutas ni permisos.
+
+## TD-3-MO EMULATOR LAB — propuesta v1.6.0 — 2026-12-14
+[Fuente](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/feat/td3-mo-emulator-lab/td3-mo-emulator/README.md) · [evidencia F00](https://github.com/josxtm/FM1-USB-MULTIBOOT-/commit/bfb59c64e1aba76e7b61d6872ebbfdcacf5b5add). Banco headless independiente; infraestructura y contrato verificados localmente (3 tests); DSP, secuenciador, puertos y validación física pendientes. 32 elementos y 78 relaciones descriptivas propuestas; sin cambio de topología histórica, programación, permisos o destinos CHO. CI pendiente de consulta.
