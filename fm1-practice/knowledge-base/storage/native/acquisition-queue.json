@@ -1,6 +1,6 @@
 {
   "schema": "fm1.acquisition.queue/v1",
-  "revision": 4,
+  "revision": 5,
   "policy": "FWI-VERSION-001",
   "items": [
     {
@@ -389,6 +389,78 @@
       "ref": "v3.4",
       "kind": "release",
       "evidence": "Author stable release asset digest and tag README; full-byte validation required before storage; CI 49408566217"
+    },
+    {
+      "id": "hortator",
+      "repo": "DeadActive/hortator",
+      "license": "GPL-3.0-only code; separate assets terms per LICENSING.md",
+      "version": "1.0.1",
+      "bytes": 609649,
+      "sha": "ac81af292e035ee0c4b8b7ab3a78b942e4f03deee31ae213a2613c743cd9110f",
+      "name": "hortator-1.0.1.fwsc",
+      "ref": "drum-v1.0.1",
+      "kind": "release",
+      "evidence": "Author version tag, exact release asset, full byte SHA-256 CI 49411525950; documented release; standard variant, multichannel where supported"
+    },
+    {
+      "id": "hortator-bt",
+      "repo": "DeadActive/hortator",
+      "license": "GPL-3.0-only code; separate assets terms per LICENSING.md",
+      "version": "1.0.1",
+      "bytes": 609649,
+      "sha": "3d5fc15367945576cc590dac20269b108658fd592200b9e4c3626f9b7c8aab61",
+      "name": "hortator-1.0.1-bluetooth.fwsc",
+      "ref": "drum-v1.0.1",
+      "kind": "release",
+      "evidence": "Author version tag, exact release asset, full byte SHA-256 CI 49411525950; documented release; BLE variant, stereo only"
+    },
+    {
+      "id": "hortator",
+      "repo": "DeadActive/hortator",
+      "license": "GPL-3.0-only code; separate assets terms per LICENSING.md",
+      "version": "1.0.0",
+      "bytes": 609649,
+      "sha": "b7f11213b77163884ecbde9e7dc2e531282a417c36eaebc76c79edcb8c386414",
+      "name": "hortator-1.0.0.fwsc",
+      "ref": "drum-v1.0.0",
+      "kind": "release",
+      "evidence": "Author version tag, exact release asset, full byte SHA-256 CI 49411525950; documented release; standard variant, multichannel where supported"
+    },
+    {
+      "id": "hortator-bt",
+      "repo": "DeadActive/hortator",
+      "license": "GPL-3.0-only code; separate assets terms per LICENSING.md",
+      "version": "1.0.0",
+      "bytes": 609649,
+      "sha": "6522cbe306e1779fe695b06a0b78629150bdf505f5fd376c73ae6d5462b942eb",
+      "name": "hortator-1.0.0-bluetooth.fwsc",
+      "ref": "drum-v1.0.0",
+      "kind": "release",
+      "evidence": "Author version tag, exact release asset, full byte SHA-256 CI 49411525950; documented release; BLE variant, stereo only"
+    },
+    {
+      "id": "hortator",
+      "repo": "DeadActive/hortator",
+      "license": "GPL-3.0-only code; separate assets terms per LICENSING.md",
+      "version": "0.26.0",
+      "bytes": 609649,
+      "sha": "f7773531bb4c349d0262249a4acf522c71250d64de2e96d29b3d92d215763963",
+      "name": "hortator-0.26.0.fwsc",
+      "ref": "drum-v0.26.0",
+      "kind": "release",
+      "evidence": "Author version tag, exact release asset, full byte SHA-256 CI 49411525950; pre-1.0 historical lab only; standard variant, multichannel where supported"
+    },
+    {
+      "id": "hortator-bt",
+      "repo": "DeadActive/hortator",
+      "license": "GPL-3.0-only code; separate assets terms per LICENSING.md",
+      "version": "0.26.0",
+      "bytes": 609649,
+      "sha": "f630e3c573174fe9c0240cdd1fa726d0092601a9f8b5d08d0327968a83e901d5",
+      "name": "hortator-0.26.0-bluetooth.fwsc",
+      "ref": "drum-v0.26.0",
+      "kind": "release",
+      "evidence": "Author version tag, exact release asset, full byte SHA-256 CI 49411525950; pre-1.0 historical lab only; BLE variant, stereo only"
     }
   ],
   "rules": [
