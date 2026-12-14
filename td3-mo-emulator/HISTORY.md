@@ -38,3 +38,7 @@ Importación exacta de siete archivos de DOTJOS y cinco del director, encima del
 
 ## TD3-INT-002 — extensión del verificador
 Añadido native_evidence y soporte opt-in de pines nativos a interop, sin alterar la salida del backend reference. 12 pruebas sintéticas nuevas y 16 digitales repetidas conjuntamente: 28/28 PASS en modo normal y -O. Suite de integración esperada 78, pendiente de ejecución completa. Ver INTEGRATION-STATUS.md para huellas, alcance y limitaciones.
+
+## TD3-DJ-002 · 2026-12-14 UTC
+- Propuesta de envoltorio externo compatible con FM1 v1; perfil TD-3-MO de referencia, dos roles FM1 planificados y un reloj verificable en memoria.
+- Ocho pruebas nuevas: 78 PASS / 8 SKIP en el conjunto (normal y -O). Los casos nativos quedan pendientes, sin repetir compilación. [Reproducción](docs/TD3-DJ-002.md).
