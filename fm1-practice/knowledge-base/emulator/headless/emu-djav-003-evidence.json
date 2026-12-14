@@ -1,0 +1,162 @@
+{
+  "directive": "EMU-DJAV-003",
+  "utc_date": "2026-12-14",
+  "base_226": "de12679d67887b9d8a805f163d16b93bd5c0af0a",
+  "environment": {
+    "arch": "Linux x86_64",
+    "node": "24.24.0",
+    "python": "3.12.16",
+    "guard": "trusted single-user, per-process limits and Node filesystem allowlist; not tenant-certified"
+  },
+  "code_sha256": {
+    "lab_contract.py": "b53b089e78b582df500e60315b578a02dd2fa758b3cdada5eaa2e67c7ccfe12f",
+    "lab_dispatch.py": "2486adb6085ced911d90a26a1b20d2dfa4f7ed088a8f434a4b4ef8c8284e7386",
+    "lab_wasm.py": "40351c8e7b9001d9bc06a68971e46d397d844dc2a2c5a07a6f141e0a341b56a4",
+    "wasm_worker.mjs": "613112be71e4a24ba35f84b1996c618aab6b5292a5f9eaae07fc6c1064a424d4",
+    "test_wasm_integration.py": "3c2da3cc89e4e70dfb971cc84b1a57f0ba32eaa2260097c33b4082b386458dec"
+  },
+  "kit_original": {
+    "bytes": 20146,
+    "sha256": "73f9b1ed91a4ce65b159c7293562f3332fbc28563c0a5d28fb17c362737879f1",
+    "manifest_files_verified": 12,
+    "dropbox": "HASH_VERIFIED",
+    "canonical_folder": "BLOCKED_ACCESS"
+  },
+  "verification": {
+    "unit_normal": 61,
+    "unit_optimized": 61,
+    "cli_hosts": [
+      "workbench-v14",
+      "pocket-v15"
+    ],
+    "lcd_pcm_same_repeat": true,
+    "remote_ci": "NOT_CLAIMED",
+    "physical": "NOT_RUN"
+  },
+  "results": {
+    "workbench-v14": {
+      "mode": "HOST_WASM",
+      "request_sha256": "ee87da2fa057ea6113310b15e326830a29d809ad5fcf05164a1918c27cbe1b8d",
+      "virtual_ms": 3300.1360544217687,
+      "lcd_bytes": 115200,
+      "pcm_frames": 145536,
+      "idle_peak": 0,
+      "midi_peak": 0.22529470920562744,
+      "note_off_differs_from_held": true,
+      "key_peak": 0.22529470920562744,
+      "button_lcd_effect": true,
+      "encoder_lcd_effect": true,
+      "flash_bytes": 536576,
+      "flash_changed": true,
+      "flash_restore": "byte-identical",
+      "flash_unchanged_peers": 3,
+      "four_process_wave": true,
+      "lcd_sha256": "1141b75c0b7ea470d3771e1f2b81671731592f3f95890b7a1818edc1f56d7810",
+      "pcm_sha256": "1f8c299cc868a965d5d0d0d5c15882cc0400c7a1dd29f8e596ff03c4d5c93ff1",
+      "midi_max_dispatch_delay_ms": 2.2222222222221717,
+      "flash_evidence": {
+        "status": "RESTORE_VERIFIED",
+        "bytes": 536576,
+        "before_sha256": "fbc150c7bbc760b733f603b707a29c7d27aed194bb5a706b817ea7ad70e77289",
+        "after_sha256": "406db6becb6b04aca915820e3726144fe096f8ae8a2392a5dcd0aab6222e1c6b",
+        "changed": true,
+        "before_revision": 1,
+        "after_revision": 14,
+        "limitation": "fresh instance restores exact bytes; no claim of semantic project compatibility"
+      }
+    },
+    "sloop-wasm": {
+      "mode": "HOST_WASM",
+      "request_sha256": "518aabc42b0420ca4be26679b61ee8ca0c69855b44221025e66d220e0cbfda1d",
+      "virtual_ms": 3300.1360544217687,
+      "lcd_bytes": 115200,
+      "pcm_frames": 145536,
+      "idle_peak": 0,
+      "midi_peak": 0.42724609375,
+      "note_off_differs_from_held": true,
+      "key_peak": 0.430694580078125,
+      "button_lcd_effect": true,
+      "encoder_lcd_effect": true,
+      "flash_bytes": 458752,
+      "flash_changed": true,
+      "flash_restore": "byte-identical",
+      "flash_unchanged_peers": 3,
+      "four_process_wave": true,
+      "lcd_sha256": "0234094f1af7577b4ab32fffa21182b6fd335119263ebf1648dcffc5b1988ab4",
+      "pcm_sha256": "1bf7e61f9180c277357ffe6f5727db05b7a1cb72608b41f4db5b58e79e113d61",
+      "midi_max_dispatch_delay_ms": 2.2222222222221717,
+      "flash_evidence": {
+        "status": "RESTORE_VERIFIED",
+        "bytes": 458752,
+        "before_sha256": "183facbc37f3a18e7fbdd26d4963c44885692139b16d1da7a41da17e5770f9e1",
+        "after_sha256": "a9da53fd53d712856aaef9415998d34fdd5f07fbf6cabe1d9bec181150c1e777",
+        "changed": true,
+        "before_revision": 0,
+        "after_revision": 3,
+        "limitation": "fresh instance restores exact bytes; no claim of semantic project compatibility"
+      }
+    },
+    "felucca-wasm": {
+      "mode": "HOST_WASM",
+      "request_sha256": "ecea3cf87ca9ae3d5177d4a6903b36aabe516306c5606e17022960932cf613c8",
+      "virtual_ms": 3300.1360544217687,
+      "lcd_bytes": 115200,
+      "pcm_frames": 145536,
+      "idle_peak": 0,
+      "midi_peak": 0.496490478515625,
+      "note_off_differs_from_held": true,
+      "key_peak": 0.496490478515625,
+      "button_lcd_effect": true,
+      "encoder_lcd_effect": true,
+      "flash_bytes": 458752,
+      "flash_changed": true,
+      "flash_restore": "byte-identical",
+      "flash_unchanged_peers": 3,
+      "four_process_wave": true,
+      "lcd_sha256": "69a6e30841c65cb9b6496bba8548aed626dd011178f48d63f867251e97ce72da",
+      "pcm_sha256": "12dc76eaf38e08ba62016e9b57a40d705376ab4f01d546564e21edb7a788329e",
+      "midi_max_dispatch_delay_ms": 2.2222222222221717,
+      "flash_evidence": {
+        "status": "RESTORE_VERIFIED",
+        "bytes": 458752,
+        "before_sha256": "183facbc37f3a18e7fbdd26d4963c44885692139b16d1da7a41da17e5770f9e1",
+        "after_sha256": "f2e60c3eec9eca495caae7de7ce0f2306685a3379845aeefbc334ceba9707272",
+        "changed": true,
+        "before_revision": 0,
+        "after_revision": 15,
+        "limitation": "fresh instance restores exact bytes; no claim of semantic project compatibility"
+      }
+    },
+    "pocket-v15": {
+      "mode": "FULL_SYSTEM_WASM",
+      "request_sha256": "243e7d1eb890bbc9ca59965ffb86857f90b7f138aa23174bc7aa68d54dd4abfc",
+      "virtual_ms": 3301,
+      "lcd_bytes": 115200,
+      "pcm_frames": 138496,
+      "idle_peak": 3.0517578125e-05,
+      "midi_peak": 0.102630615234375,
+      "note_off_differs_from_held": true,
+      "key_peak": 0.091064453125,
+      "button_lcd_effect": true,
+      "encoder_lcd_effect": true,
+      "flash_bytes": 1048576,
+      "flash_changed": true,
+      "flash_restore": "byte-identical",
+      "flash_unchanged_peers": 3,
+      "four_process_wave": true,
+      "lcd_sha256": "56b7a5e299094ee2367be0e28769b19ebeb9b955099965be423a0140778ea31f",
+      "pcm_sha256": "57dd779a42a117b9141da792269c7007f5693c382dab7c8ca6148778ab27df2c",
+      "midi_max_dispatch_delay_ms": 1,
+      "flash_evidence": {
+        "status": "RESTORE_VERIFIED",
+        "bytes": 1048576,
+        "before_sha256": "e7ba6ae42a6b0598629889db5a19991da02e3d5d63f8c431479403e470c665b9",
+        "after_sha256": "0ed23ea4fb3415512b125c1af2c27d947c66f96c053791540e838ed326d12282",
+        "changed": true,
+        "before_revision": 0,
+        "after_revision": 103,
+        "limitation": "fresh instance restores exact bytes; no claim of semantic project compatibility"
+      }
+    }
+  }
+}

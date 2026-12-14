@@ -18,6 +18,10 @@ def profile(mode, engine, subject, kind, adapter, caps, evidence):
                 prior_evidence=evidence)
 
 
+KIT_SHA256 = '73f9b1ed91a4ce65b159c7293562f3332fbc28563c0a5d28fb17c362737879f1'
+WASM_CAPS = 'lcd.rgb565.native audio.tap.f32le panel.input midi.virtual.input flash.roundtrip boot.observed'
+WASM_MODES = {'HOST_WASM','FULL_SYSTEM_WASM'}
+
 PROFILES = {
     'native-felucca-184': profile('FULL_SYSTEM', NATIVE, FELUCCA, 'FWSC', 'native-shot',
         'lcd.ppm usb.audio.in.s16le usb.midi.host_to_device usb.sysex.read', '#226'),
@@ -31,11 +35,11 @@ for name, sha in (
     ('sloop-wasm', '51e59fe254602733d2fce4b78a3464351997026db0a4004a27bcbde7e2f7373f'),
     ('felucca-wasm', 'b6918fca8fa30bb70bb2038f6aeed3f586f74e169f0a8b49c4dd0467a8d2a5c2'),
 ):
-    PROFILES[name] = profile('HOST_WASM', sha, sha, 'APP_WASM', 'wasm-kit-pending',
-        'lcd.rgb565.native audio.tap.f32le panel.input midi.virtual.input', '#225')
+    PROFILES[name] = profile('HOST_WASM', sha, sha, 'APP_WASM', 'wasm-kit-v1',
+        WASM_CAPS, '#225')
 PROFILES['pocket-v15'] = profile('FULL_SYSTEM_WASM',
     '2c98fd12edb681eaae08924107b7a844b3b2c7e70916ebc25e8f407ec54bfd87', V15,
-    'FWSC', 'pocket-kit-pending', 'lcd.frame audio.tap.f32le', '#225')
+    'FWSC', 'pocket-interpreter-v1', WASM_CAPS + ' lcd.frame', '#225')
 
 FIELDS = {'schema', 'profile', 'mode', 'engine_sha256', 'subject_sha256', 'subject_kind',
           'duration_ms', 'capabilities', 'events'}
@@ -70,15 +74,29 @@ def plan(request):
         raise ValueError('event quota exceeded')
     last = -1
     for e in events:
-        if not isinstance(e, dict) or set(e) != {'at_ms', 'type', 'channel', 'note', 'velocity'}:
-            raise ValueError('only bounded MIDI note events accepted in v1')
-        t = e['at_ms']
+        if not isinstance(e, dict):
+            raise ValueError('invalid event fields')
+        t, kind = e.get('at_ms'), e.get('type')
         if not integer(t, 0, duration - 1) or t < last:
             raise ValueError('invalid event time or ordering')
-        if e['type'] not in ('note_on', 'note_off') or not integer(e['channel'], 1, 16) or not integer(e['note'], 0, 127):
-            raise ValueError('invalid MIDI event')
-        if not integer(e['velocity'], 1 if e['type'] == 'note_on' else 0, 127):
-            raise ValueError('invalid velocity')
+        if kind in ('note_on', 'note_off'):
+            if set(e) != {'at_ms', 'type', 'channel', 'note', 'velocity'}:
+                raise ValueError('invalid MIDI event fields')
+            if not integer(e['channel'], 1, 16) or not integer(e['note'], 0, 127):
+                raise ValueError('invalid MIDI event')
+            if not integer(e['velocity'], 1 if kind == 'note_on' else 0, 127):
+                raise ValueError('invalid velocity')
+        elif p['mode'] in WASM_MODES and kind in ('button', 'key', 'encoder'):
+            value_key = 'delta' if kind == 'encoder' else 'down'
+            if set(e) != {'at_ms', 'type', 'index', value_key} or not integer(e['index'], 0, {'button':13,'key':26,'encoder':6}[kind]):
+                raise ValueError('invalid panel event fields')
+            if kind == 'encoder':
+                if not integer(e['delta'], -32, 32) or e['delta'] == 0:
+                    raise ValueError('invalid encoder delta')
+            elif type(e['down']) is not bool:
+                raise ValueError('expected boolean key state')
+        else:
+            raise ValueError('unsupported event type')
         last = t
     return {'schema': SCHEMA, 'status': 'PLANNED_NOT_EXECUTED', 'request_sha256': hashlib.sha256(canonical(request)).hexdigest(),
             'profile': name, 'adapter': p['adapter'], 'mode': p['mode'], 'prior_evidence': p['prior_evidence'],
