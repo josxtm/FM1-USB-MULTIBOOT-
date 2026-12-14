@@ -1,0 +1,2 @@
+# USB transport — experimental
+USB Gadget candidato, Raw Gadget y QBridge alternativas. No requisito MVP. Evaluar UDC/dummy_hcd y conexión a QEMU/Android AVD autorizado. Probar primero dispositivo USB MIDI genérico con descriptors y enumeración Android TYPE_USB, después compatibilidad específica FM1/TD3 según protocolo acreditado. No afirmar VID/PID, endpoints o clase sin evidencia. Sin root/privilegios adicionales por defecto, sin hardware físico, sin cambios de kernel/CI no autorizados. Si host no permite conexión guest: BLOCKED. Estado NOT_EXECUTED.
