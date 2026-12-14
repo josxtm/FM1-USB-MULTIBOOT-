@@ -41,3 +41,24 @@ class SessionTests(unittest.TestCase):
         out=self.root/'session'; self.data['steps'][0]['slide']='yes'; self.req.write_text(json.dumps(self.data))
         with self.assertRaises(ValueError): execute(self.req,out)
         self.assertFalse(out.exists())
+    def test_sysex_end_to_end(self):
+        from td3mo.vendor.commander_protocol import Pattern, Step, Time, encode_pattern, msg_pattern, hexstr
+        from td3mo.virtual import VirtualBank, frame, ACK
+        pattern=Pattern(steps=[Step(note=0,slide=True),Step(note=7,accent=True),Step(time=Time.TIE),Step(time=Time.REST)]+[Step(time=Time.REST)]*12,length=4)
+        msg=bytes(msg_pattern(1,2,encode_pattern(pattern)))
+        bank=VirtualBank()
+        self.assertEqual(bank.exchange(msg),ACK)
+        dump=bank.exchange(frame(0x77,bytes([1,2])))
+        self.assertEqual(dump,msg)
+        a=execute(self.req,self.root/'a')
+        del self.data['steps']; self.data['pattern_message_hex']=hexstr(dump)
+        self.req.write_text(json.dumps(self.data))
+        b=execute(self.req,self.root/'b')
+        self.assertEqual(a['artifacts'],b['artifacts'])
+        self.assertEqual(b['pattern_source'],dict(kind='sysex_pattern_message',group=1,slot=2,message_sha256=digest(dump)))
+    def test_sysex_invalid(self):
+        self.data['pattern_message_hex']='F0F7'; self.req.write_text(json.dumps(self.data))
+        with self.assertRaises(ValueError): execute(self.req,self.root/'a')
+        del self.data['steps']; self.req.write_text(json.dumps(self.data))
+        with self.assertRaises(ValueError): execute(self.req,self.root/'b')
+        self.assertFalse((self.root/'a').exists() or (self.root/'b').exists())
