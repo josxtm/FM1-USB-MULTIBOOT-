@@ -1,0 +1,68 @@
+{
+  "kit_sha256": "73f9b1ed91a4ce65b159c7293562f3332fbc28563c0a5d28fb17c362737879f1",
+  "profiles": {
+    "felucca-wasm": {
+      "adapter": "wasm-kit-v1",
+      "engine_sha256": "b6918fca8fa30bb70bb2038f6aeed3f586f74e169f0a8b49c4dd0467a8d2a5c2",
+      "mode": "HOST_WASM",
+      "subject_kind": "APP_WASM",
+      "subject_sha256": "b6918fca8fa30bb70bb2038f6aeed3f586f74e169f0a8b49c4dd0467a8d2a5c2"
+    },
+    "native-felucca-184": {
+      "adapter": "native-shot",
+      "engine_sha256": "dcd6016abb2c8166e919ff9b4742543f04b1df916c568b5fe80afdf1774302b6",
+      "mode": "FULL_SYSTEM",
+      "subject_kind": "FWSC",
+      "subject_sha256": "fdc33af18a8af69a5c4a490afe94e116a5b486608ebb0a17ecb6e539ee3c4ebe"
+    },
+    "native-pcm24-felucca-184": {
+      "adapter": "native-trace",
+      "engine_sha256": "2abda55046f1eccc5d514b6123e9f5aed99fad9425213a96e98e6525dcf7e283",
+      "mode": "FULL_SYSTEM",
+      "subject_kind": "FWSC",
+      "subject_sha256": "fdc33af18a8af69a5c4a490afe94e116a5b486608ebb0a17ecb6e539ee3c4ebe"
+    },
+    "native-pcm24-v15": {
+      "adapter": "native-trace",
+      "engine_sha256": "2abda55046f1eccc5d514b6123e9f5aed99fad9425213a96e98e6525dcf7e283",
+      "mode": "FULL_SYSTEM",
+      "subject_kind": "FWSC",
+      "subject_sha256": "db1642b2b6fa5c2cccb11ffd13878068bb28601678d3644049f99dc40e7edb8a"
+    },
+    "native-tether-12": {
+      "adapter": "native-shot",
+      "engine_sha256": "dcd6016abb2c8166e919ff9b4742543f04b1df916c568b5fe80afdf1774302b6",
+      "mode": "FULL_SYSTEM",
+      "subject_kind": "FWSC",
+      "subject_sha256": "3fbd019be5619e9498a149a38137df98323ea4e66143acdff24cde44e4d274f7"
+    },
+    "native-v15": {
+      "adapter": "native-shot",
+      "engine_sha256": "dcd6016abb2c8166e919ff9b4742543f04b1df916c568b5fe80afdf1774302b6",
+      "mode": "FULL_SYSTEM",
+      "subject_kind": "FWSC",
+      "subject_sha256": "db1642b2b6fa5c2cccb11ffd13878068bb28601678d3644049f99dc40e7edb8a"
+    },
+    "pocket-v15": {
+      "adapter": "pocket-interpreter-v1",
+      "engine_sha256": "2c98fd12edb681eaae08924107b7a844b3b2c7e70916ebc25e8f407ec54bfd87",
+      "mode": "FULL_SYSTEM_WASM",
+      "subject_kind": "FWSC",
+      "subject_sha256": "db1642b2b6fa5c2cccb11ffd13878068bb28601678d3644049f99dc40e7edb8a"
+    },
+    "sloop-wasm": {
+      "adapter": "wasm-kit-v1",
+      "engine_sha256": "51e59fe254602733d2fce4b78a3464351997026db0a4004a27bcbde7e2f7373f",
+      "mode": "HOST_WASM",
+      "subject_kind": "APP_WASM",
+      "subject_sha256": "51e59fe254602733d2fce4b78a3464351997026db0a4004a27bcbde7e2f7373f"
+    },
+    "workbench-v14": {
+      "adapter": "wasm-kit-v1",
+      "engine_sha256": "a62ea3c162750815e8b18b5760ba24c4b5e12fdcd690ce69c038c3c76f3c9b80",
+      "mode": "HOST_WASM",
+      "subject_kind": "APP_WASM",
+      "subject_sha256": "a62ea3c162750815e8b18b5760ba24c4b5e12fdcd690ce69c038c3c76f3c9b80"
+    }
+  }
+}

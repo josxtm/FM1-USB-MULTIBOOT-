@@ -1,4 +1,4 @@
-"""Pinned native dispatcher. Only run on trusted single-user Linux lab workers."""
+"""Pinned native and WASM dispatcher. Only run on trusted single-user Linux lab workers."""
 import argparse
 import json
 import re
@@ -6,7 +6,7 @@ import wave
 from pathlib import Path
 
 from lab_contract import (DUPLEX, HELLO, MIDI, PANEL, PCM24, S16, S24, TAP, TETHER,
-                          V15, canonical, plan, unique_pairs)
+                          V15, WASM_MODES, canonical, plan, unique_pairs)
 from lab_native import QUERIES, check_inputs, digest, native_shot, scripts, settings
 from pcm_capture import decode, write_capture
 from verify_pcm24 import USB_SAVE, check_snapshot, signal_stats
@@ -218,9 +218,17 @@ def success(root, p, *, create=False):
                 limitation='Virtual capture only. No physical or multiuser certification.')
 
 
-def verify_receipt(root, request):
+def verify_receipt(root, request, *, expected_receipt_sha256=None):
     root = Path(root)
     p = plan(request)
+    if p['mode'] in WASM_MODES:
+        try:
+            from lab_wasm_verify import verify_wasm_receipt
+        except ImportError as exc:
+            raise NotImplementedError('WASM receipt verification unavailable') from exc
+        return verify_wasm_receipt(root, p['request'], expected_receipt_sha256=expected_receipt_sha256)
+    if expected_receipt_sha256 is not None:
+        raise ValueError('external receipt pin is WASM-only')
     if p['mode'] != 'FULL_SYSTEM' or canonical(read_json(root/'request.json')) != canonical(p['request']):
         raise ValueError('unexpected request')
     try:
@@ -232,8 +240,13 @@ def verify_receipt(root, request):
     return result
 
 
-def dispatch(request, root, engine=None, firmware=None, *, trusted_lab=False):
+def dispatch(request, root, engine=None, firmware=None, *, trusted_lab=False, kit=None):
     p = plan(request)
+    if p['mode'] in WASM_MODES:
+        from lab_wasm import wasm_dispatch
+        return wasm_dispatch(p, root, engine, firmware, kit, trusted_lab=trusted_lab is True)
+    if kit is not None:
+        raise ValueError('native dispatcher does not accept a WASM kit')
     r = p['request']
     result = {k: p[k] for k in ('schema', 'profile', 'mode', 'request_sha256', 'capabilities')}
     result.update(status='NOT_EXECUTED', isolation='NOT_CERTIFIED')
@@ -269,20 +282,33 @@ def main():
     cli.add_argument('--engine', type=Path)
     cli.add_argument('--firmware', type=Path)
     cli.add_argument('--trusted-lab', action='store_true')
-    cli.add_argument('--verify-only', action='store_true')
+    cli.add_argument('--kit', type=Path, help='Exact DJ001 r1 ZIP for HOST_WASM only')
+    cli.add_argument('--verify-only', action='store_true', help='Re-read a receipt without executing')
+    cli.add_argument('--receipt-sha256', help='Independent receipt pin for WASM --verify-only')
     a = cli.parse_args()
+    expected = OK
     try:
         with a.request.open('rb') as f:
             raw = f.read(65537)
         if len(raw) > 65536:
             raise ValueError('request exceeds 64 KiB')
         request = json.loads(raw, object_pairs_hook=unique_pairs)
-        result = (verify_receipt(a.root, request) if a.verify_only else
-                  dispatch(request, a.root, a.engine, a.firmware, trusted_lab=a.trusted_lab))
+        if a.verify_only:
+            if a.kit is not None or a.engine is not None or a.firmware is not None:
+                raise ValueError('verification does not take runtime inputs')
+            result = verify_receipt(a.root, request, expected_receipt_sha256=a.receipt_sha256)
+            if request['mode'] in WASM_MODES:
+                expected = 'RECEIPT_VERIFIED'
+        else:
+            if a.receipt_sha256 is not None:
+                raise ValueError('receipt pin requires --verify-only')
+            result = dispatch(request, a.root, a.engine, a.firmware, trusted_lab=a.trusted_lab, kit=a.kit)
+    except NotImplementedError as exc:
+        result = dict(status='NOT_EXECUTED', profile=request['profile'], reason=str(exc))
     except (ValueError, OSError, KeyError, TypeError, RecursionError) as exc:
         result = dict(status='ERROR', reason=type(exc).__name__)
     print(json.dumps(result, indent=2))
-    return 0 if result['status'] == 'CAPTURE_VERIFIED' else 2
+    return 0 if result['status'] == expected else 2
 
 
 if __name__ == '__main__':

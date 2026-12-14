@@ -30,6 +30,10 @@ HELLO = 'usb.sysex.hello'
 FELUCCA_CAPS = f'lcd.ppm {S16} {MIDI} {DUPLEX} {DESCRIPTOR} {PANEL}'
 V15_CAPS = f'lcd.rgb565.derived lcd.ppm {TAP} {MIDI} {DUPLEX} {PANEL}'
 
+KIT_SHA256 = '73f9b1ed91a4ce65b159c7293562f3332fbc28563c0a5d28fb17c362737879f1'
+WASM_CAPS = 'lcd.rgb565.native audio.tap.f32le panel.input midi.virtual.input flash.roundtrip boot.observed'
+WASM_MODES = {'HOST_WASM', 'FULL_SYSTEM_WASM'}
+
 PROFILES = {
     'native-felucca-184': profile('FULL_SYSTEM', NATIVE, FELUCCA, 'FWSC', 'native-shot',
         FELUCCA_CAPS, '#226'),
@@ -47,11 +51,11 @@ for name, sha in (
     ('sloop-wasm', '51e59fe254602733d2fce4b78a3464351997026db0a4004a27bcbde7e2f7373f'),
     ('felucca-wasm', 'b6918fca8fa30bb70bb2038f6aeed3f586f74e169f0a8b49c4dd0467a8d2a5c2'),
 ):
-    PROFILES[name] = profile('HOST_WASM', sha, sha, 'APP_WASM', 'wasm-kit-pending',
-        'lcd.rgb565.native audio.tap.f32le panel.input midi.virtual.input', '#225')
+    PROFILES[name] = profile('HOST_WASM', sha, sha, 'APP_WASM', 'wasm-kit-v1',
+        WASM_CAPS, '#225')
 PROFILES['pocket-v15'] = profile('FULL_SYSTEM_WASM',
     '2c98fd12edb681eaae08924107b7a844b3b2c7e70916ebc25e8f407ec54bfd87', V15,
-    'FWSC', 'pocket-kit-pending', 'lcd.frame audio.tap.f32le', '#225')
+    'FWSC', 'pocket-interpreter-v1', WASM_CAPS + ' lcd.frame', '#225')
 
 FIELDS = {'schema', 'profile', 'mode', 'engine_sha256', 'subject_sha256', 'subject_kind',
           'duration_ms', 'capabilities', 'events'}
@@ -63,6 +67,18 @@ def integer(value, lo, hi):
 
 def canonical(value):
     return json.dumps(value, sort_keys=True, separators=(',', ':'), ensure_ascii=True).encode()
+
+
+def validate_wasm_panel(event, kind):
+    limit = {'button': 13, 'key': 26, 'encoder': 6}[kind]
+    value = 'delta' if kind == 'encoder' else 'down'
+    if set(event) != {'at_ms', 'type', 'index', value} or not integer(event['index'], 0, limit):
+        raise ValueError('invalid panel event fields')
+    if kind == 'encoder':
+        if not integer(event['delta'], -32, 32) or event['delta'] == 0:
+            raise ValueError('invalid encoder delta')
+    elif type(event['down']) is not bool:
+        raise ValueError('expected boolean key state')
 
 
 def plan(request):
@@ -85,23 +101,30 @@ def plan(request):
     if not isinstance(events, list) or len(events) > 64:
         raise ValueError('event quota exceeded')
     fields = {'at_ms', 'type', 'channel', 'note', 'velocity'}
+    wasm = p['mode'] in WASM_MODES
+    note_fields = (fields,) if wasm else (fields, fields | {'transport'})
     last = -1
     for e in events:
-        if not isinstance(e, dict) or set(e) not in (fields, fields | {'transport'}):
-            raise ValueError('only bounded MIDI note events accepted in v1')
-        t = e['at_ms']
+        if not isinstance(e, dict):
+            raise ValueError('invalid event fields')
+        t, kind = e.get('at_ms'), e.get('type')
         if not integer(t, 0, duration - 1) or t < last:
             raise ValueError('invalid event time or ordering')
-        if e['type'] not in ('note_on', 'note_off') or not integer(e['channel'], 1, 16) or not integer(e['note'], 0, 127):
+        last = t
+        if wasm and kind in ('button', 'key', 'encoder'):
+            validate_wasm_panel(e, kind)
+            continue
+        if set(e) not in note_fields:
+            raise ValueError('invalid MIDI event fields')
+        if kind not in ('note_on', 'note_off') or not integer(e['channel'], 1, 16) or not integer(e['note'], 0, 127):
             raise ValueError('invalid MIDI event')
-        if not integer(e['velocity'], 1 if e['type'] == 'note_on' else 0, 127):
+        if not integer(e['velocity'], 1 if kind == 'note_on' else 0, 127):
             raise ValueError('invalid velocity')
         if 'transport' in e:
             if e['transport'] != 'usb' or not {MIDI, DUPLEX}.intersection(caps):
                 raise ValueError('USB notes require USB MIDI capability')
             if t >= duration - 40:
                 raise ValueError('USB event outside saved window')
-        last = t
     if {MIDI, DUPLEX}.intersection(caps) and not any(e.get('transport') == 'usb' for e in events):
         raise ValueError('USB MIDI requires explicit USB note events')
     if DUPLEX in caps and PANEL not in caps:
