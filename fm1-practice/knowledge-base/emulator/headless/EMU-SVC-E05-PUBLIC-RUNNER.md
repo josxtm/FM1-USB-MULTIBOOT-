@@ -1,0 +1,20 @@
+# EMU-SVC-001 / E05.2 — public runner acceptance probe
+14/12/2026. Owner decision public-first (e0529ece52fb7006dff809fafb0517028b67decc). Test-only branch test/fm1-e05-public-runner-probe, not merged into main or product branches. A bounded one-off CI experiment triggered by a push changing only the probe workflow on this exact branch; no scheduled service, credentials, protected inputs or public binary artifacts. Standard runners. The experiment is not a production trigger or consumer authorization channel.
+
+## Probe and measured results
+Probe source 85f1c7b129ba1c3366777506c839a1cf5f31733a, blob 7cdfe188859728773145236231432f5833f52cc2, SHA256 022ebd3efcfb56fdf2f9310946c9bb52ba8c77a6e390ecbd238331903231ec16 matched local tested bytes and both hosted logs.
+
+| Run / job | Environment | Native sandbox | WASM network | WASM permission / module | Native resource limits |
+|---|---|---|---|---|---|
+| Local direction | Linux x86_64, Python 3.13.5, Node 22.16.0 | BLOCKED no bwrap | PASS | PASS | PASS |
+| [49193579033](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/49193579033), 151334207046 | Ubuntu 24.04, Python 3.12.3, Node 22.23.5 | BLOCKED no bwrap | FAIL uid_map | FAIL uid_map | PASS |
+| [49193656134](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/49193656134/job/151334454710) | Ubuntu 22.04, Python 3.10.12, Node 22.23.5, bwrap 0.6.1 | PASS | PASS | PASS | PASS |
+| [49193656134](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/49193656134/job/151334455117) | Ubuntu 24.04, bwrap 0.9.0 | FAIL RTM_NEWADDR | FAIL uid_map | FAIL uid_map | PASS |
+
+Stock Bubblewrap package installed only inside ephemeral VMs. No AppArmor, kernel or repository permission changes. The test verifies synthetic read-only input, isolated network/loopback and no physical devices for native; isolated network, denied sibling read/input write and empty WASM module for Node; native prlimit values. It does not test firmware, aggregate quota, process-tree recovery, persistent queue, remote identity or multiuser security. Select ubuntu-22.04 provisionally; do not weaken 24.04 restrictions.
+
+## Public input provenance
+Official [fm1-emu v0.6.0](https://github.com/joakimeriksson/fm1-emu/releases/tag/v0.6.0) Linux x86_64 TAR (3039602 bytes, release SHA256 68ab90db2ed4aac39de8f97c48c934350a5c489c5ab50669d56b2aef26a2d5d0) and [Felucca v1.8.4](https://github.com/hugelton/Felucca/releases/tag/v1.8.4) FWSC (610286 bytes, release SHA256 fdc33af18a8af69a5c4a490afe94e116a5b486608ebb0a17ecb6e539ee3c4ebe) match the pinned original metadata. License review: [fm1-emu MIT](https://github.com/joakimeriksson/fm1-emu/blob/v0.6.0/LICENSE), [Felucca GPL-3.0-only and bundled component licensing](https://github.com/hugelton/Felucca/blob/v1.8.4/LICENSING.md). Use direct upstream releases; no rehosting. This does not establish redistribution permission for all other profiles. The acquisition-only third job is linked to commit 8ddf485a3d7f9b1a0cb951e0f852fec9cf612f74; [run 49193865886](https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/49193865886), pending final readback at initial recording.
+
+## Next compatibility gate
+Ubuntu 22.04 system Python 3.10 lacks hashlib.file_digest used in lab_native.py and verify_pcm24.py. The native sandbox explicitly uses /usr/bin/python3. Correct via reviewed streaming SHA256 compatibility wrapper (no firmware change), or verified newer interpreter compatible with the existing mount boundary. Test actual ELF/runtime dependencies before promotion. No firmware run claimed. E05.2 HOST_PROBE_PASS for Ubuntu 22.04 only; real execution, durable state, authenticated submission and consumer acceptance remain pending. A branch push initiated from the connector demonstrably triggers CI, but must not be used as automatic authorization for arbitrary public requests.
