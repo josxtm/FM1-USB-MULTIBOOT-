@@ -13,7 +13,7 @@ class ContractTests(unittest.TestCase):
         self.assertFalse(c['hardware_access'])
         self.assertEqual(set(c['capabilities'].values()), {'planned'})
         self.assertEqual(set(c['diagnostic_capabilities'].values()), {'software_tested_subset'})
-        self.assertEqual(c['native_backend'], 'blocked_local_source_checkout')
+        self.assertEqual(c['native_backend'], 'adapter_prepared_real_build_blocked')
 
     def test_cli_json(self):
         p = subprocess.run([sys.executable, '-m', 'td3mo', 'capabilities'], capture_output=True, text=True, check=True)
