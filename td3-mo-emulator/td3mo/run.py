@@ -3,13 +3,15 @@ import argparse
 import array
 import hashlib
 import json
-import math
 import struct
 import sys
 import tempfile
 import wave
 from pathlib import Path
 from . import native, reference
+from .commander_adapter import normalize
+from .vendor.commander_protocol import pattern_from_message, unhex
+from .virtual import HEADER
 from .sync import clock_trace, control_trace, midi_clock
 from .virtual import midi_trace, schedule
 
@@ -26,13 +28,26 @@ def execute(request, output, backend='reference', executable=None):
         raise ValueError('explicit backend and native executable must agree')
     raw = request.read_bytes()
     req = json.loads(raw)
-    if not isinstance(req, dict) or set(req) - {'steps','sample_rate','bpm','triplet','bars','gate_ratio','controls','channel','accent_velocity','sync_ppq'}:
+    if not isinstance(req, dict) or set(req) - {'steps','pattern_message_hex','sample_rate','bpm','triplet','bars','gate_ratio','controls','channel','accent_velocity','sync_ppq'}:
         raise ValueError('invalid request fields')
     sr, bpm = req.get('sample_rate', 48000), req.get('bpm', 120)
-    triplet = req.get('triplet', False)
+    if ('steps' in req) == ('pattern_message_hex' in req):
+        raise ValueError('supply exactly one pattern source')
+    if 'pattern_message_hex' in req:
+        msg = bytes(unhex(req['pattern_message_hex']))
+        if len(msg) != 123 or not msg.startswith(HEADER) or msg[-1] != 247 or any(x >= 128 for x in msg[7:-1]):
+            raise ValueError('invalid pattern message')
+        group, slot, payload = pattern_from_message(msg)
+        if not (0 <= group <= 3 and 0 <= slot <= 15) or 'triplet' in req:
+            raise ValueError('invalid address or conflicting triplet setting')
+        pattern = normalize(payload)
+        steps, triplet = pattern['steps'], pattern['triplet']
+        source = dict(kind='sysex_pattern_message',group=group,slot=slot,message_sha256=digest(msg))
+    else:
+        steps, triplet = req['steps'], req.get('triplet', False)
+        source = dict(kind='normalized_steps')
     if type(triplet) is not bool:
         raise ValueError('triplet must be boolean')
-    steps = req['steps']
     if not isinstance(steps, list) or any(not isinstance(s, dict) or set(s) - {'time','note','accent','slide'} or any(type(s[k]) is not bool for k in ('accent','slide') if k in s) for s in steps):
         raise ValueError('invalid normalized steps')
     controls = req.get('controls', {})
@@ -79,7 +94,7 @@ def execute(request, output, backend='reference', executable=None):
             w.setparams((1,2,sr,0,'NONE','not compressed')); w.writeframes(pcm)
         (stage/'trace.json').write_text(json.dumps(trace, indent=2, allow_nan=False)+'\n')
         report = dict(schema='td3mo.session.v1', hardware_access=False, backend=identity,
-                      request_sha256=digest(raw), sample_rate=sr, samples=count,
+                      request_sha256=digest(raw), pattern_source=source, sample_rate=sr, samples=count,
                       duration_seconds=count/sr, peak_pcm16=peak, clipped_samples=clipped,
                       artifacts={n:digest((stage/n).read_bytes()) for n in ('audio.wav','trace.json')},
                       limits=['no physical calibration','provisional gate and triplet timing','CV target in octaves, not volts','not USB device emulation'])
