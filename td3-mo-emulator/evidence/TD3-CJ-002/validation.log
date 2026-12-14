@@ -1,0 +1,36 @@
+2026-12-14T22:19:10Z
+afa7c7af084646b02e72fbce9765a3b1b8a7d4fe
+c90c8e49702b3fc54b876ebe120ce69a3308cfb9
+Linux x86_64
+Python 3.12.14
+git version 2.56.1
+g++ (Debian 14.2.0-19) 14.2.0
+midi_engine.py: OK
+lab_contract.py: OK
+Verified 9 blobs at a4b6d227000abaac707228fcf0f5f448b2519a92
+Harness ran; inspect logs. No TD-3-MO physical fidelity claim.
+tbtest: OK
+native_voice: OK
+time.log: OK
+df.log: OK
+----------------------------------------------------------------------
+Ran 88 tests in 14.579s
+
+OK
+----------------------------------------------------------------------
+Ran 88 tests in 16.183s
+
+OK
+native_voice: OK
+midi_engine.py: OK
+lab_contract.py: OK
+build/native_voice: OK
+build/tbtest: OK
+native/audio.wav: OK
+native/report.json: OK
+native/trace.json: OK
+reference/audio.wav: OK
+reference/report.json: OK
+reference/trace.json: OK
+native-interop.json: OK
+reference-interop.json: OK

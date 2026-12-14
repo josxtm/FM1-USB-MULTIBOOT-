@@ -1,0 +1,22 @@
+VEG decay 0.00: to 10% 19 ms, level after 5 s 0 %
+VEG decay 0.25: to 10% 207 ms, level after 5 s 0 %
+VEG decay 0.49: to 10% 2513 ms, level after 5 s 0 %
+VEG decay 0.75: to 10% >5000 ms, level after 5 s 55 %
+VEG decay 1.00: to 10% >5000 ms, level after 5 s 100 %
+MEG normal decay 0.0: to 10% 33 ms
+MEG normal decay 0.5: to 10% 597 ms
+MEG normal decay 1.0: to 10% 2718 ms
+MEG accent decay 0.0: to 10% 33 ms
+MEG accent decay 0.5: to 10% 597 ms
+MEG accent decay 1.0: to 10% 2718 ms
+soft attack 0.0: VCA current to 90% in 0.0 ms
+soft attack 0.5: VCA current to 90% in 18.0 ms
+soft attack 1.0: VCA current to 90% in 59.0 ms
+TB-303   : cutoff max ring 2511 Hz, min 287 Hz
+Devil Fish: cutoff max ring 5117 Hz, min 147 Hz
+filter tracking max: 2688 Hz/V (C2 608 Hz, C3 3296 Hz)
+slide time 0: 104 ms to within 1% of the octave
+slide time 1: 611 ms to within 1% of the octave
+all at max, muffler 0: finite, peak 1.32
+all at max, muffler 1: finite, peak 0.51
+all at max, muffler 2: finite, peak 0.26

@@ -38,3 +38,9 @@ Importación exacta de siete archivos de DOTJOS y cinco del director, encima del
 
 ## TD3-INT-002 — extensión del verificador
 Añadido native_evidence y soporte opt-in de pines nativos a interop, sin alterar la salida del backend reference. 12 pruebas sintéticas nuevas y 16 digitales repetidas conjuntamente: 28/28 PASS en modo normal y -O. Suite de integración esperada 78, pendiente de ejecución completa. Ver INTEGRATION-STATUS.md para huellas, alcance y limitaciones.
+
+## TD3-CJ-002 · v0.1.0-RC1 · 2026-12-14 UTC
+
+Rama `feat/td3-mo-codexjos-validation` sobre PR #248 en `5f9ca9c6f455c83b9aa3e16db20684e39206d48d`. Inventario y FM1 UNIVERSE de main sin cambios en `11d3ecb6d285c854a27979e99fe929cd6a28c0ad`. La consulta inicial de Git falló con `Failed to connect to proxy port 8080`. La conexión HTTPS autorizada recuperó la candidata y las dos revisiones de prueba. Se reutilizó el checkout limpio de Acid-303, se comprobaron nueve blobs y se recompiló.
+
+Se reprodujeron las 78 pruebas originales y se añadieron diez regresiones. Se alinearon las reglas de entrada entre el productor y el verificador, se optimizó la conversión PCM16 y se añadió protección opcional de recorte. Nueva [guía Linux](docs/LINUX-RC1.md) y [ejecución completa](evidence/TD3-CJ-002/README.md) con 88/88 pruebas por modo, sesión nativa, traza, logs, mediciones y hashes. Resultados locales del módulo, sin cambio de contrato central, destino CHO, automatizaciones, distribución de binarios ni publicación estable.

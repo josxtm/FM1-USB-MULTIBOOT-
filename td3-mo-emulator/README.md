@@ -1,4 +1,6 @@
-# TD-3-MO EMULATOR LAB
+# TD-3-MO EMULATOR LAB · v0.1.0-RC1
+
+**Candidata para Linux.** [Instalación y validación completa](docs/LINUX-RC1.md) · [Resultados TD3-CJ-002](evidence/TD3-CJ-002/README.md) · [Estado de integración](INTEGRATION-STATUS.md).
 
 Banco independiente y sin interfaz gráfica para estudiar el comportamiento analógico y digital del Behringer TD-3-MO. El motor original **Acid-303** genera audio offline desde Python. La equivalencia física con un TD-3-MO sigue pendiente. Sin acceso a hardware, firmware, ROM, GUI ni SDK de Akai.
 
@@ -12,13 +14,18 @@ Desde `td3-mo-emulator/` con Python 3.12+, Git, un compilador C++17, sh, grep y 
 sh tools/build_acid303.sh third_party/acid303 output/build
 (cd output/build && sha256sum -c SHA256SUMS)
 python3 -m td3mo.run fixtures/native.json output/session --backend native --executable output/build/native_voice
-TD3MO_NATIVE=output/build/native_voice python3 -m unittest discover -s tests -v
 python3 -m tools.qa_acid303 output/build/native_voice > output/qa.json
 ```
 
 La sesión requiere un directorio nuevo. Los resultados son `audio.wav` (PCM16 mono), `trace.json` (MIDI y sincronización lógicos) y `report.json` (controles, picos, recortes y SHA-256). Usa solo un ejecutable de confianza. El puente exige una ruta explícita y falla si el motor falla. La etiqueta `external_native_unverified` indica que la CLI admite programas externos y no autentica por sí sola el origen de un binario. Para esta compilación se puede cotejar el SHA-256 de `executable_sha256` con [el registro del build](evidence/TD3-CJ-001/build.sha256).
 
-La suite completa incluye ocho pruebas con el motor real. Sin `TD3MO_NATIVE` se omiten esas ocho. El análisis adicional genera medidas, incluidos 120 segundos a ajustes extremos. Los niveles altos pueden recortar al convertir a PCM16. Véanse [pruebas y criterios](evidence/TD3-CJ-001/README.md).
+Para la validación completa, ejecutar desde una copia nueva el comando siguiente, que incluye compilación, recuperación de las dos dependencias de prueba y ejecución de 88 pruebas en ambos modos de Python.
+
+```sh
+sh tools/validate_rc.sh output/validation
+```
+
+Sin `TD3MO_NATIVE` se omiten once pruebas de motor real y sin las fuentes de LINK y FM1 Emulator Lab se omiten dos más. El análisis adicional genera medidas, incluidos 120 segundos a ajustes extremos. Ante niveles altos, la opción nativa `--prevent-clipping` atenúa la toma completa antes de convertirla a PCM16. La conversión predeterminada mantiene el audio anterior y avisa si recorta. Véanse [pruebas y criterios](evidence/TD3-CJ-001/README.md).
 
 ## Patrones y diagnóstico
 
@@ -47,4 +54,4 @@ Acid-303 utiliza la voz TB-303 de Lemus modificada por sd88me. Las fuentes y los
 ```sh
 python -m td3mo.interop output/session fixtures/native.json --expected-report-sha256 <PIN_INFORME> --expected-executable-sha256 <PIN_EJECUTABLE>
 ```
-Los dos pines deben provenir de una fuente independiente y confiable, no calcularse de un recibo no confiable para darlo por bueno. El verificador revisa artefactos y metadatos, no ejecuta ni autentica el binario ni verifica bytes F32 ausentes. No cambia la elegibilidad del contrato FM1 v1. Véase INTEGRATION-STATUS.md para resultados parciales y puerta conjunta (78 tests esperados).
+Los dos pines deben provenir de una fuente independiente y confiable, no calcularse de un recibo no confiable para darlo por bueno. El verificador revisa artefactos y metadatos, no ejecuta ni autentica el binario ni verifica bytes F32 ausentes. No cambia la elegibilidad del contrato FM1 v1. La [relectura del recibo nativo](evidence/TD3-CJ-002/README.md) incluye ambos pines y puede repetirse sin compilar.
