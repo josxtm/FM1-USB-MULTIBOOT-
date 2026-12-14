@@ -6,9 +6,22 @@ on:
 permissions: {}
 jobs:
   probe:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        image: [ubuntu-22.04, ubuntu-24.04]
+    runs-on: ${{ matrix.image }}
+    timeout-minutes: 8
     steps:
+      - name: Install ordinary Bubblewrap package on ephemeral runner
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ ! -x /usr/bin/bwrap ]; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends bubblewrap
+          fi
+          /usr/bin/bwrap --version
       - name: Fetch and verify fixed public synthetic probe
         shell: bash
         run: |
