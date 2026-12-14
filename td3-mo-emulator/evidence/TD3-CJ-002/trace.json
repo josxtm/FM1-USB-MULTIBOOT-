@@ -1,0 +1,909 @@
+{
+  "schema": "td3mo.trace.v1",
+  "sample_rate": 48000,
+  "samples": 96000,
+  "segments": [
+    {
+      "sample": 0,
+      "samples": 6000,
+      "note": 36,
+      "gate": true,
+      "accent": true,
+      "slide": false,
+      "trigger": true
+    },
+    {
+      "sample": 6000,
+      "samples": 6000,
+      "note": 43,
+      "gate": true,
+      "accent": false,
+      "slide": true,
+      "trigger": false
+    },
+    {
+      "sample": 12000,
+      "samples": 3300,
+      "note": 43,
+      "gate": true,
+      "accent": false,
+      "slide": false,
+      "trigger": false
+    },
+    {
+      "sample": 15300,
+      "samples": 2700,
+      "note": 43,
+      "gate": false,
+      "accent": false,
+      "slide": false,
+      "trigger": false
+    },
+    {
+      "sample": 18000,
+      "samples": 6000,
+      "note": 43,
+      "gate": false,
+      "accent": false,
+      "slide": false,
+      "trigger": false
+    },
+    {
+      "sample": 24000,
+      "samples": 6000,
+      "note": 36,
+      "gate": true,
+      "accent": true,
+      "slide": false,
+      "trigger": true
+    },
+    {
+      "sample": 30000,
+      "samples": 6000,
+      "note": 43,
+      "gate": true,
+      "accent": false,
+      "slide": true,
+      "trigger": false
+    },
+    {
+      "sample": 36000,
+      "samples": 3300,
+      "note": 43,
+      "gate": true,
+      "accent": false,
+      "slide": false,
+      "trigger": false
+    },
+    {
+      "sample": 39300,
+      "samples": 2700,
+      "note": 43,
+      "gate": false,
+      "accent": false,
+      "slide": false,
+      "trigger": false
+    },
+    {
+      "sample": 42000,
+      "samples": 6000,
+      "note": 43,
+      "gate": false,
+      "accent": false,
+      "slide": false,
+      "trigger": false
+    },
+    {
+      "sample": 48000,
+      "samples": 6000,
+      "note": 36,
+      "gate": true,
+      "accent": true,
+      "slide": false,
+      "trigger": true
+    },
+    {
+      "sample": 54000,
+      "samples": 6000,
+      "note": 43,
+      "gate": true,
+      "accent": false,
+      "slide": true,
+      "trigger": false
+    },
+    {
+      "sample": 60000,
+      "samples": 3300,
+      "note": 43,
+      "gate": true,
+      "accent": false,
+      "slide": false,
+      "trigger": false
+    },
+    {
+      "sample": 63300,
+      "samples": 2700,
+      "note": 43,
+      "gate": false,
+      "accent": false,
+      "slide": false,
+      "trigger": false
+    },
+    {
+      "sample": 66000,
+      "samples": 6000,
+      "note": 43,
+      "gate": false,
+      "accent": false,
+      "slide": false,
+      "trigger": false
+    },
+    {
+      "sample": 72000,
+      "samples": 6000,
+      "note": 36,
+      "gate": true,
+      "accent": true,
+      "slide": false,
+      "trigger": true
+    },
+    {
+      "sample": 78000,
+      "samples": 6000,
+      "note": 43,
+      "gate": true,
+      "accent": false,
+      "slide": true,
+      "trigger": false
+    },
+    {
+      "sample": 84000,
+      "samples": 3300,
+      "note": 43,
+      "gate": true,
+      "accent": false,
+      "slide": false,
+      "trigger": false
+    },
+    {
+      "sample": 87300,
+      "samples": 2700,
+      "note": 43,
+      "gate": false,
+      "accent": false,
+      "slide": false,
+      "trigger": false
+    },
+    {
+      "sample": 90000,
+      "samples": 6000,
+      "note": 43,
+      "gate": false,
+      "accent": false,
+      "slide": false,
+      "trigger": false
+    }
+  ],
+  "midi_notes": [
+    [
+      0,
+      144,
+      36,
+      110
+    ],
+    [
+      6000,
+      144,
+      43,
+      80
+    ],
+    [
+      6000,
+      128,
+      36,
+      0
+    ],
+    [
+      15300,
+      128,
+      43,
+      0
+    ],
+    [
+      24000,
+      144,
+      36,
+      110
+    ],
+    [
+      30000,
+      144,
+      43,
+      80
+    ],
+    [
+      30000,
+      128,
+      36,
+      0
+    ],
+    [
+      39300,
+      128,
+      43,
+      0
+    ],
+    [
+      48000,
+      144,
+      36,
+      110
+    ],
+    [
+      54000,
+      144,
+      43,
+      80
+    ],
+    [
+      54000,
+      128,
+      36,
+      0
+    ],
+    [
+      63300,
+      128,
+      43,
+      0
+    ],
+    [
+      72000,
+      144,
+      36,
+      110
+    ],
+    [
+      78000,
+      144,
+      43,
+      80
+    ],
+    [
+      78000,
+      128,
+      36,
+      0
+    ],
+    [
+      87300,
+      128,
+      43,
+      0
+    ]
+  ],
+  "midi_transport": [
+    [
+      0,
+      250
+    ],
+    [
+      0,
+      248
+    ],
+    [
+      1000,
+      248
+    ],
+    [
+      2000,
+      248
+    ],
+    [
+      3000,
+      248
+    ],
+    [
+      4000,
+      248
+    ],
+    [
+      5000,
+      248
+    ],
+    [
+      6000,
+      248
+    ],
+    [
+      7000,
+      248
+    ],
+    [
+      8000,
+      248
+    ],
+    [
+      9000,
+      248
+    ],
+    [
+      10000,
+      248
+    ],
+    [
+      11000,
+      248
+    ],
+    [
+      12000,
+      248
+    ],
+    [
+      13000,
+      248
+    ],
+    [
+      14000,
+      248
+    ],
+    [
+      15000,
+      248
+    ],
+    [
+      16000,
+      248
+    ],
+    [
+      17000,
+      248
+    ],
+    [
+      18000,
+      248
+    ],
+    [
+      19000,
+      248
+    ],
+    [
+      20000,
+      248
+    ],
+    [
+      21000,
+      248
+    ],
+    [
+      22000,
+      248
+    ],
+    [
+      23000,
+      248
+    ],
+    [
+      24000,
+      248
+    ],
+    [
+      25000,
+      248
+    ],
+    [
+      26000,
+      248
+    ],
+    [
+      27000,
+      248
+    ],
+    [
+      28000,
+      248
+    ],
+    [
+      29000,
+      248
+    ],
+    [
+      30000,
+      248
+    ],
+    [
+      31000,
+      248
+    ],
+    [
+      32000,
+      248
+    ],
+    [
+      33000,
+      248
+    ],
+    [
+      34000,
+      248
+    ],
+    [
+      35000,
+      248
+    ],
+    [
+      36000,
+      248
+    ],
+    [
+      37000,
+      248
+    ],
+    [
+      38000,
+      248
+    ],
+    [
+      39000,
+      248
+    ],
+    [
+      40000,
+      248
+    ],
+    [
+      41000,
+      248
+    ],
+    [
+      42000,
+      248
+    ],
+    [
+      43000,
+      248
+    ],
+    [
+      44000,
+      248
+    ],
+    [
+      45000,
+      248
+    ],
+    [
+      46000,
+      248
+    ],
+    [
+      47000,
+      248
+    ],
+    [
+      48000,
+      248
+    ],
+    [
+      49000,
+      248
+    ],
+    [
+      50000,
+      248
+    ],
+    [
+      51000,
+      248
+    ],
+    [
+      52000,
+      248
+    ],
+    [
+      53000,
+      248
+    ],
+    [
+      54000,
+      248
+    ],
+    [
+      55000,
+      248
+    ],
+    [
+      56000,
+      248
+    ],
+    [
+      57000,
+      248
+    ],
+    [
+      58000,
+      248
+    ],
+    [
+      59000,
+      248
+    ],
+    [
+      60000,
+      248
+    ],
+    [
+      61000,
+      248
+    ],
+    [
+      62000,
+      248
+    ],
+    [
+      63000,
+      248
+    ],
+    [
+      64000,
+      248
+    ],
+    [
+      65000,
+      248
+    ],
+    [
+      66000,
+      248
+    ],
+    [
+      67000,
+      248
+    ],
+    [
+      68000,
+      248
+    ],
+    [
+      69000,
+      248
+    ],
+    [
+      70000,
+      248
+    ],
+    [
+      71000,
+      248
+    ],
+    [
+      72000,
+      248
+    ],
+    [
+      73000,
+      248
+    ],
+    [
+      74000,
+      248
+    ],
+    [
+      75000,
+      248
+    ],
+    [
+      76000,
+      248
+    ],
+    [
+      77000,
+      248
+    ],
+    [
+      78000,
+      248
+    ],
+    [
+      79000,
+      248
+    ],
+    [
+      80000,
+      248
+    ],
+    [
+      81000,
+      248
+    ],
+    [
+      82000,
+      248
+    ],
+    [
+      83000,
+      248
+    ],
+    [
+      84000,
+      248
+    ],
+    [
+      85000,
+      248
+    ],
+    [
+      86000,
+      248
+    ],
+    [
+      87000,
+      248
+    ],
+    [
+      88000,
+      248
+    ],
+    [
+      89000,
+      248
+    ],
+    [
+      90000,
+      248
+    ],
+    [
+      91000,
+      248
+    ],
+    [
+      92000,
+      248
+    ],
+    [
+      93000,
+      248
+    ],
+    [
+      94000,
+      248
+    ],
+    [
+      95000,
+      248
+    ],
+    [
+      96000,
+      252
+    ]
+  ],
+  "sync_ppq": 24,
+  "sync_pulse_samples": [
+    0,
+    1000,
+    2000,
+    3000,
+    4000,
+    5000,
+    6000,
+    7000,
+    8000,
+    9000,
+    10000,
+    11000,
+    12000,
+    13000,
+    14000,
+    15000,
+    16000,
+    17000,
+    18000,
+    19000,
+    20000,
+    21000,
+    22000,
+    23000,
+    24000,
+    25000,
+    26000,
+    27000,
+    28000,
+    29000,
+    30000,
+    31000,
+    32000,
+    33000,
+    34000,
+    35000,
+    36000,
+    37000,
+    38000,
+    39000,
+    40000,
+    41000,
+    42000,
+    43000,
+    44000,
+    45000,
+    46000,
+    47000,
+    48000,
+    49000,
+    50000,
+    51000,
+    52000,
+    53000,
+    54000,
+    55000,
+    56000,
+    57000,
+    58000,
+    59000,
+    60000,
+    61000,
+    62000,
+    63000,
+    64000,
+    65000,
+    66000,
+    67000,
+    68000,
+    69000,
+    70000,
+    71000,
+    72000,
+    73000,
+    74000,
+    75000,
+    76000,
+    77000,
+    78000,
+    79000,
+    80000,
+    81000,
+    82000,
+    83000,
+    84000,
+    85000,
+    86000,
+    87000,
+    88000,
+    89000,
+    90000,
+    91000,
+    92000,
+    93000,
+    94000,
+    95000
+  ],
+  "logical_controls": [
+    {
+      "sample": 0,
+      "pitch_target_octaves": 0.0,
+      "gate": true,
+      "accent": true,
+      "slide": false,
+      "trigger": true
+    },
+    {
+      "sample": 6000,
+      "pitch_target_octaves": 0.5833333333333334,
+      "gate": true,
+      "accent": false,
+      "slide": true,
+      "trigger": false
+    },
+    {
+      "sample": 12000,
+      "pitch_target_octaves": 0.5833333333333334,
+      "gate": true,
+      "accent": false,
+      "slide": false,
+      "trigger": false
+    },
+    {
+      "sample": 15300,
+      "pitch_target_octaves": 0.5833333333333334,
+      "gate": false,
+      "accent": false,
+      "slide": false,
+      "trigger": false
+    },
+    {
+      "sample": 24000,
+      "pitch_target_octaves": 0.0,
+      "gate": true,
+      "accent": true,
+      "slide": false,
+      "trigger": true
+    },
+    {
+      "sample": 30000,
+      "pitch_target_octaves": 0.5833333333333334,
+      "gate": true,
+      "accent": false,
+      "slide": true,
+      "trigger": false
+    },
+    {
+      "sample": 36000,
+      "pitch_target_octaves": 0.5833333333333334,
+      "gate": true,
+      "accent": false,
+      "slide": false,
+      "trigger": false
+    },
+    {
+      "sample": 39300,
+      "pitch_target_octaves": 0.5833333333333334,
+      "gate": false,
+      "accent": false,
+      "slide": false,
+      "trigger": false
+    },
+    {
+      "sample": 48000,
+      "pitch_target_octaves": 0.0,
+      "gate": true,
+      "accent": true,
+      "slide": false,
+      "trigger": true
+    },
+    {
+      "sample": 54000,
+      "pitch_target_octaves": 0.5833333333333334,
+      "gate": true,
+      "accent": false,
+      "slide": true,
+      "trigger": false
+    },
+    {
+      "sample": 60000,
+      "pitch_target_octaves": 0.5833333333333334,
+      "gate": true,
+      "accent": false,
+      "slide": false,
+      "trigger": false
+    },
+    {
+      "sample": 63300,
+      "pitch_target_octaves": 0.5833333333333334,
+      "gate": false,
+      "accent": false,
+      "slide": false,
+      "trigger": false
+    },
+    {
+      "sample": 72000,
+      "pitch_target_octaves": 0.0,
+      "gate": true,
+      "accent": true,
+      "slide": false,
+      "trigger": true
+    },
+    {
+      "sample": 78000,
+      "pitch_target_octaves": 0.5833333333333334,
+      "gate": true,
+      "accent": false,
+      "slide": true,
+      "trigger": false
+    },
+    {
+      "sample": 84000,
+      "pitch_target_octaves": 0.5833333333333334,
+      "gate": true,
+      "accent": false,
+      "slide": false,
+      "trigger": false
+    },
+    {
+      "sample": 87300,
+      "pitch_target_octaves": 0.5833333333333334,
+      "gate": false,
+      "accent": false,
+      "slide": false,
+      "trigger": false
+    }
+  ],
+  "electrical_levels_verified": false
+}

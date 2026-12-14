@@ -9,6 +9,7 @@ import struct
 import wave
 from pathlib import Path
 from .native_evidence import check_native
+from .session_json import decode
 
 SCHEMA = 'td3mo.interop.v1'
 LIMIT = 48 * 1024 * 1024
@@ -33,23 +34,9 @@ def read(path, limit=LIMIT):
     return data
 
 
-def obj(pairs):
-    result = {}
-    for k, v in pairs:
-        need(k not in result, 'duplicate JSON key')
-        result[k] = v
-    return result
-
-
-def decode(raw):
-    def bad(_):
-        raise ValueError('non-finite JSON value')
-    return json.loads(raw, object_pairs_hook=obj, parse_constant=bad)
-
-
 def timed(rows, samples):
     need(isinstance(rows, list) and 0 < len(rows) <= 50000, 'bad event count')
-    prev = -1
+    prev = 0
     for row in rows:
         need(isinstance(row, list) and len(row) >= 2, 'bad event')
         t = row[0]
@@ -78,9 +65,10 @@ def midi(notes, transport, count):
         rows.append(dict(sample=t, bytes=data))
     need(not active, 'unterminated note')
     clock = list(timed(transport, count))
+    need(all(len(row) == 2 and type(row[1]) is int for row in clock), 'invalid transport byte')
     need(clock[0] == [0, 0xfa] and clock[-1] == [count, 0xfc], 'invalid transport framing')
     for row in clock[1:-1]:
-        need(len(row) == 2 and row[1] == 0xf8 and row[0] < count, 'non-clock transport rejected')
+        need(row[1] == 0xf8 and row[0] < count, 'non-clock transport rejected')
     need(all(a[0] < b[0] for a,b in zip(clock[1:-1],clock[2:-1])), 'duplicate clock tick')
     return sorted([dict(sample=t, bytes=[s]) for t,s in clock] + rows, key=lambda x:x['sample'])
 
@@ -119,11 +107,16 @@ def inspect(root, request, report_sha256, executable_pin=None):
     need(r['schema'] == 'td3mo.session.v1' and r['hardware_access'] is False, 'unsupported session scope')
     request_raw = read(request,65536)
     need(sha(request_raw) == r['request_sha256'], 'request hash mismatch')
+    req = decode(request_raw)
+    need(isinstance(req, dict), 'invalid request')
+    rate = req.get('sample_rate', 48000)
+    need(type(rate) is int and rate == r['sample_rate'], 'request sample rate mismatch')
     native = None
     if r['backend'] == {'kind':'reference_approximation','calibrated':False}:
+        need('pcm_export' not in r, 'unexpected native export metadata')
         need(executable_pin is None, 'native pin supplied for reference')
     else:
-        native = check_native(r, decode(request_raw), executable_pin)
+        native = check_native(r, req, executable_pin)
     blobs = {n: read(root/n) for n in ('audio.wav','trace.json')}
     need(r['artifacts'] == {n:sha(b) for n,b in blobs.items()}, 'artifact hash mismatch')
     t = decode(blobs['trace.json'])
@@ -141,7 +134,11 @@ def inspect(root, request, report_sha256, executable_pin=None):
     if native is not None:
         peak = max(abs(v[0]) for v in struct.iter_unpack('<h', pcm))
         need(type(r['peak_pcm16']) is int and peak == r['peak_pcm16'], 'PCM peak mismatch')
-        need(peak == round(min(1.,r['backend']['peak_f32'])*32767), 'F32/PCM peak mismatch')
+        gain = r.get('pcm_export', {}).get('gain', 1.)
+        need(peak == round(min(1., r['backend']['peak_f32'] * gain)*32767), 'F32/PCM peak mismatch')
+        if r['clipped_samples']:
+            rails = sum(abs(x) == 32767 for (x,) in struct.iter_unpack('<h', pcm))
+            need(r['clipped_samples'] <= rails, 'too few full-scale PCM samples')
     result = dict(schema=SCHEMA,status='OFFLINE_FIXTURE_VERIFIED',sample_rate=sr,samples=count,
                 hardware_access=False,transport_tx_attempts=0,report_sha256=report_sha256,
                 request_sha256=r['request_sha256'],artifacts=r['artifacts'],

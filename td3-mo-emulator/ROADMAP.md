@@ -38,3 +38,7 @@ F04/F05: códec MIT original recuperado localmente y blob exacto verificado; 2 p
 - F01 y F02 avanzan con checkout limpio, nueve blobs cotejados, dos compilaciones y render nativo reproducible. Sigue pendiente cualquier redistribución del ejecutable.
 - F03 y F09 cuentan con [resultados medidos](evidence/TD3-CJ-001/README.md) de 20 controles, afinación, estrés, recorte, determinismo y equivalencia entre pasos y SysEx sintético.
 - Pendientes de F03/F07 quedan las curvas físicas de los controles y tolerancias frente a capturas autorizadas. F08 y F10 siguen abiertos.
+
+## TD3-CJ-002 · 2026-12-14
+
+F08 y F09 cuentan con la [regresión conjunta y la verificación de recibos nativos](evidence/TD3-CJ-002/README.md). F10 dispone de v0.1.0-RC1 y procedimiento Linux reproducible para revisión. Siguen pendientes un perfil FM1 compatible y la validación física autorizada. No se publica una versión estable.

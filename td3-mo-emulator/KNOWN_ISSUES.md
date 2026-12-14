@@ -30,3 +30,9 @@ El verificador interop acepta únicamente el backend de referencia, no Acid-303.
 ## TD3-INT-002
 - Resuelto en alcance de recibos sintéticos: interop admite metadatos y WAV de sesión nativa mediante pin explícito del ejecutable e informe. Falta prueba con recibo completo real del motor, no se verifican bytes F32 o binario mediante este adaptador.
 - TD3-006 sigue abierta: perfil TD-3-MO no registrado en FM1 v1. No habilitar destinos ni cambiar consumidor.
+
+## TD3-CJ-002 · v0.1.0-RC1
+
+- TD3-007 mitigada en exportación. La opción nativa `--prevent-clipping` evita los recortes de conversión observados en el [ensayo de 120 segundos](evidence/TD3-CJ-002/README.md). La salida predeterminada conserva el recorte anterior con aviso. Puede persistir saturación propia del circuito.
+- Se cerró la prueba pendiente de recibo nativo real. Persisten los límites de verificación sin F32 original y TD3-006 sobre admisión a FM1 v1. El modo estricto depende de reproducir el SHA del ejecutable histórico.
+- Corregidos casos observados en la base. Una velocidad MIDI de 110,5 y Sync de 24,0 PPQ producían sesiones rechazadas por interop. El verificador admitía una primera nota en la muestra −1. Ahora se rechazan estos valores, las claves JSON repetidas, tamaños de petición por encima de 64 KiB y discrepancias de frecuencia. [Regresiones](tests/test_rc.py).

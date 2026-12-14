@@ -7,7 +7,7 @@ def clock_trace(samples, sample_rate=48000, bpm=120, ppq=24):
         raise ValueError('invalid duration')
     if type(sample_rate) is not int or not 8000 <= sample_rate <= 192000:
         raise ValueError('invalid sample rate')
-    if not 20 <= bpm <= 400 or ppq not in (2, 24, 48):
+    if not 20 <= bpm <= 400 or type(ppq) is not int or ppq not in (2, 24, 48):
         raise ValueError('unsupported clock parameters')
     if samples > sample_rate * 120:
         raise ValueError('duration exceeds 120 seconds')

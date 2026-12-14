@@ -1,8 +1,12 @@
 """TD-3-MO laboratory; offline prototype, no calibrated synthesis backend."""
+__version__ = '0.1.0-RC1'
+
+
 def capabilities():
     return {
         'schema': 'td3mo.capabilities.v1',
         'device': 'td-3-mo',
+        'version': __version__,
         'mode': 'offline',
         'status': 'prototype_offline',
         'hardware_access': False,
