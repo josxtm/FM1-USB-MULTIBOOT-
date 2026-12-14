@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "revision": "1.5.0",
-  "review_date": "2026-12-13",
+  "revision": "1.6.0",
+  "review_date": "2026-12-14",
   "repository": "josxtm/FM1-USB-MULTIBOOT-",
   "authority": "descriptive_only",
   "canonical_path": "FM1-UNIVERSE.json",
@@ -327,6 +327,16 @@
       "project_id": "chords",
       "scope": "APK Android independiente de visualización armónica animada y audio offline; prototipo fuente, compilación y paridad 99% pendientes.",
       "source": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/feat/fm1-chords-android/fm1-chords/README.md",
+      "auto_resolved_reference": "sin autorización documentada"
+    },
+    {
+      "id": "td3-mo-emulator",
+      "parent": null,
+      "name": "TD-3-MO EMULATOR LAB",
+      "kind": "product",
+      "project_id": "td3-mo-emulator",
+      "scope": "Banco headless independiente; infraestructura y contrato verificados localmente (3 tests); DSP, secuenciador, puertos y validación física pendientes.",
+      "source": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/feat/td3-mo-emulator-lab/td3-mo-emulator/README.md",
       "auto_resolved_reference": "sin autorización documentada"
     }
   ],
@@ -1121,6 +1131,50 @@
       "evidence": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/commit/8f5b7f87f5ef3f17e63c6b3ba06982c16473d980",
       "transport_verified": false,
       "note": "Relación propuesta; no integración ni autorización operativa."
+    },
+    {
+      "id": "td3-mo-emulator:emulator-qa:software-review",
+      "source": "td3-mo-emulator",
+      "target": "emulator-qa",
+      "kind": "software-review",
+      "status": "conceptual",
+      "scope": "descriptive_only",
+      "evidence": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/commit/bfb59c64e1aba76e7b61d6872ebbfdcacf5b5add",
+      "transport_verified": false,
+      "note": "Relación propuesta; no integración, transporte ni autorización operativa."
+    },
+    {
+      "id": "td3-mo-emulator:connection-lab:virtual-connection",
+      "source": "td3-mo-emulator",
+      "target": "connection-lab",
+      "kind": "virtual-connection",
+      "status": "conceptual",
+      "scope": "descriptive_only",
+      "evidence": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/commit/bfb59c64e1aba76e7b61d6872ebbfdcacf5b5add",
+      "transport_verified": false,
+      "note": "Relación propuesta; no integración, transporte ni autorización operativa."
+    },
+    {
+      "id": "td3-mo-emulator:link:midi-observation",
+      "source": "td3-mo-emulator",
+      "target": "link",
+      "kind": "midi-observation",
+      "status": "conceptual",
+      "scope": "descriptive_only",
+      "evidence": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/commit/bfb59c64e1aba76e7b61d6872ebbfdcacf5b5add",
+      "transport_verified": false,
+      "note": "Relación propuesta; no integración, transporte ni autorización operativa."
+    },
+    {
+      "id": "td3-mo-emulator:td3-practice:musical-learning",
+      "source": "td3-mo-emulator",
+      "target": "td3-practice",
+      "kind": "musical-learning",
+      "status": "conceptual",
+      "scope": "descriptive_only",
+      "evidence": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/commit/bfb59c64e1aba76e7b61d6872ebbfdcacf5b5add",
+      "transport_verified": false,
+      "note": "Relación propuesta; no integración, transporte ni autorización operativa."
     }
   ],
   "protocols": [
