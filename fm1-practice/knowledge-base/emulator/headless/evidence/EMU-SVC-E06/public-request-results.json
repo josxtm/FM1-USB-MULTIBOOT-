@@ -1,0 +1,58 @@
+{
+  "schema": "fm1.execution.evidence/v1",
+  "status": "PUBLIC_REQUEST_TRANSPORT_LAB_PASS",
+  "archive_method": "Direction copied verified hosted log JSON; not an automated ledger",
+  "cases": [
+    {
+      "scope": "DIRECTION_SCREEN_FIXTURE",
+      "job_id": 151339545958,
+      "run_id": 49195246526,
+      "result": {
+        "capabilities": {
+          "lcd.ppm": "CAPTURE_VERIFIED"
+        },
+        "consumer_label": "screen",
+        "cross_runner_durability": "NOT_CERTIFIED",
+        "duplicate_within_job": "NO_NEW_CLAIM",
+        "operator_scope": "SAME_AUTHORIZED_REPO_OPERATOR_NOT_REMOTE_IDENTITY",
+        "profile": "native-felucca-184",
+        "receipt_sha256": "2ec4abfa0359dd295b8685a1de387a06bed38a2754be61b8d8f252800982d468",
+        "request_sha256": "bdf8a0f85775a4dd0eb335029c84fa00b4ef50ae80b8cd52017f7371e2cfb083",
+        "run_id": "49195246526",
+        "source_commit": "8680b1fff070de1cd775aa809be7f84877779a2e",
+        "status": "CAPTURE_VERIFIED"
+      }
+    },
+    {
+      "scope": "ORIGINAL_FWI_REQUEST_SUBMITTED_BY_DIRECTION",
+      "job_id": 151340031516,
+      "run_id": 49195392914,
+      "result": {
+        "capabilities": {
+          "lcd.ppm": "CAPTURE_VERIFIED",
+          "panel.input": "CAPTURE_VERIFIED",
+          "usb.audio.in.s16le": "CAPTURE_VERIFIED",
+          "usb.midi.bidirectional": "CAPTURE_VERIFIED",
+          "usb.midi.host_to_device": "CAPTURE_VERIFIED",
+          "usb.sysex.read": "CAPTURE_VERIFIED"
+        },
+        "consumer_label": "fwi-001",
+        "cross_runner_durability": "NOT_CERTIFIED",
+        "duplicate_within_job": "NO_NEW_CLAIM",
+        "operator_scope": "SAME_AUTHORIZED_REPO_OPERATOR_NOT_REMOTE_IDENTITY",
+        "profile": "native-felucca-184",
+        "receipt_sha256": "a871321ffb33a0e6240e4dfbe78b28a7bef10c569585842ca6d2d9dd9da3f312",
+        "request_sha256": "f9a999cdc05939307736f328c66c39b6703b214491b4bd241e5968f45afe25b6",
+        "run_id": "49195392914",
+        "source_commit": "c2045d1c06ac69bf39fc9b371e9cb6285b65b224",
+        "status": "CAPTURE_VERIFIED"
+      }
+    }
+  ],
+  "limits": [
+    "One native public profile",
+    "No remote module identity or consumer ACK",
+    "No raw capture retention",
+    "No cross-run atomic idempotency certification"
+  ]
+}
