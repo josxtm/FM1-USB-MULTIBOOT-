@@ -1,0 +1,74 @@
+name: FM1 F02 public synthetic capture custody test
+on:
+  push:
+    branches: [test/fm1-f02-public-captures]
+    paths: ['.github/workflows/fm1-f02-public-captures.yml']
+permissions: {}
+jobs:
+  probe:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 12
+    steps:
+      - name: Install ordinary Bubblewrap package on ephemeral runner
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ ! -x /usr/bin/bwrap ]; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends bubblewrap
+          fi
+          /usr/bin/bwrap --version
+      - name: Verify native and WASM synthetic host gates
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl --fail --silent --show-error --location --max-time 30 --proto '=https' 'https://raw.githubusercontent.com/josxtm/FM1-USB-MULTIBOOT-/85f1c7b129ba1c3366777506c839a1cf5f31733a/fm1-practice/knowledge-base/emulator/headless/probe_e05_runner.py' -o probe_e05_runner.py
+          echo '022ebd3efcfb56fdf2f9310946c9bb52ba8c77a6e390ecbd238331903231ec16  probe_e05_runner.py' | sha256sum -c -
+          python3 -B probe_e05_runner.py
+      - name: Provision signed distribution userspace and run two fixed real queued tests inside Bubblewrap
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          work="$(mktemp -d "$RUNNER_TEMP/fm1-native-pilot.XXXXXX")"
+          cname="fm1-userspace-${GITHUB_RUN_ID}"
+          trap 'docker rm -f "$cname" >/dev/null 2>&1 || true; rm -rf -- "$work"' EXIT
+          image='ubuntu@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391'
+          docker pull --platform linux/amd64 "$image"
+          [[ "$image" =~ ^ubuntu@sha256:[0-9a-f]{64}$ ]]
+          echo "USERSPACE_IMAGE $image"
+          docker run --name "$cname" --platform linux/amd64 "$image" /bin/bash -ec 'apt-get update -qq; DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends python3 iproute2 util-linux libasound2t64 libx11-6 libxkbcommon0 libxcursor1 libxrandr2 libxi6 libudev1 libgl1 libxext6 libxinerama1; dpkg-query -W libc6 python3 iproute2 util-linux'
+          mkdir "$work/rootfs" "$work/pilot"
+          docker export "$cname" | tar -xf - -C "$work/rootfs" --no-same-owner usr
+          test -x "$work/rootfs/usr/bin/python3"
+          cd "$work"
+          curl --fail --silent --show-error --location --max-time 30 --proto '=https' 'https://raw.githubusercontent.com/josxtm/FM1-USB-MULTIBOOT-/0813442745a7ba08ef0a2d888cdd4c1948533c8d/fm1-practice/knowledge-base/emulator/headless/probe_f02_public_captures.py' -o pilot.py
+          test "$(git hash-object pilot.py)" = '95a4ae5a559ef799f73d2dea2be70c7ffedd9ebb'
+          py="$(find /opt/hostedtoolcache/Python -path '*/3.12.*/x64/bin/python3' -print | sort -V | tail -1)"
+          test -x "$py"
+          "$py" -B pilot.py "$work/pilot" "$work/rootfs/usr"
+      - name: Retain allowlisted public synthetic signals and receipts
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: fm1-public-synthetic-captures
+          path: ${{ runner.temp }}/fm1-public-captures.zip
+          retention-days: 7
+          if-no-files-found: error
+  readback:
+    needs: probe
+    runs-on: ubuntu-22.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: fm1-public-synthetic-captures
+          path: ${{ runner.temp }}/fm1-readback
+      - name: Verify the transferred archive independently
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl --fail --silent --show-error --location --max-time 30 --proto '=https' 'https://raw.githubusercontent.com/josxtm/FM1-USB-MULTIBOOT-/0813442745a7ba08ef0a2d888cdd4c1948533c8d/fm1-practice/knowledge-base/emulator/headless/probe_f02_public_captures.py' -o verify.py
+          test "$(git hash-object verify.py)" = '95a4ae5a559ef799f73d2dea2be70c7ffedd9ebb'
+          python3 -B verify.py --verify-export "$RUNNER_TEMP/fm1-readback/fm1-public-captures.zip"
