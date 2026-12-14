@@ -42,3 +42,9 @@ Acid-303 utiliza la voz TB-303 de Lemus modificada por sd88me. Las fuentes y los
 
 ## TD3-DIR-001 · Núcleo digital
 [Memoria persistente, comandos virtuales y recepción MIDI](DIGITAL-DIR-001.md). Consultar [estado de consolidación](INTEGRATION-STATUS.md) antes de utilizar el conjunto.
+
+### Verificación de sesión nativa (TD3-INT-002)
+```sh
+python -m td3mo.interop output/session fixtures/native.json --expected-report-sha256 <PIN_INFORME> --expected-executable-sha256 <PIN_EJECUTABLE>
+```
+Los dos pines deben provenir de una fuente independiente y confiable, no calcularse de un recibo no confiable para darlo por bueno. El verificador revisa artefactos y metadatos, no ejecuta ni autentica el binario ni verifica bytes F32 ausentes. No cambia la elegibilidad del contrato FM1 v1. Véase INTEGRATION-STATUS.md para resultados parciales y puerta conjunta (78 tests esperados).
