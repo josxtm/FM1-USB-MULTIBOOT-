@@ -1,0 +1,13 @@
+import {appendCAS} from './execution_ledger_cas.mjs';
+import assert from 'node:assert/strict';
+import {test} from 'node:test';
+const blob='a'.repeat(40), event={type:'claim',id:'a'};
+const replay=events=>{if(events.filter(e=>e.type==='claim').length>1)throw Error('double claim');};
+const fixture=(contents=[''],responses=['committed'])=>{let reads=0,writes=0;return {io:{read:async()=>({blob,content:contents[Math.min(reads++,contents.length-1)]}),compareAndSwap:async()=>({status:responses[Math.min(writes++,responses.length-1)],commit:'b'.repeat(40)})},count:()=>({reads,writes})}};
+test('append',async()=>{const f=fixture();assert.equal((await appendCAS(f.io,replay,event)).status,'COMMITTED');assert.equal(f.count().writes,1)});
+test('idempotent exact duplicate',async()=>{const f=fixture([JSON.stringify(event)+'\n']);assert.equal((await appendCAS(f.io,replay,event)).status,'ALREADY_RECORDED');assert.equal(f.count().writes,0)});
+test('conflict then exact duplicate',async()=>{const f=fixture(['',JSON.stringify(event)+'\n'],['conflict']);assert.equal((await appendCAS(f.io,replay,event)).status,'ALREADY_RECORDED');assert.equal(f.count().writes,1)});
+test('conflict then competing claim rejects',async()=>{const f=fixture(['',JSON.stringify({...event,id:'b'})+'\n'],['conflict']);await assert.rejects(appendCAS(f.io,replay,event),/double claim/);assert.equal(f.count().writes,1)});
+test('unknown write outcome stops',async()=>{const f=fixture([''],['unknown']);await assert.rejects(appendCAS(f.io,replay,event),/unknown write outcome/);assert.equal(f.count().writes,1)});
+test('bounded conflicts',async()=>{const f=fixture([''],['conflict']);assert.equal((await appendCAS(f.io,replay,event,2)).status,'CONFLICT_LIMIT');assert.equal(f.count().writes,2)});
+test('corrupt ledger rejects',async()=>{const f=fixture(['not json']);await assert.rejects(appendCAS(f.io,replay,event));assert.equal(f.count().writes,0)});
