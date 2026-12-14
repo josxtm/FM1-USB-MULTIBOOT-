@@ -43,8 +43,15 @@ jobs:
           docker export "$cname" | tar -xf - -C "$work/rootfs" --no-same-owner usr
           test -x "$work/rootfs/usr/bin/python3"
           cd "$work"
-          curl --fail --silent --show-error --location --max-time 30 --proto '=https' 'https://raw.githubusercontent.com/josxtm/FM1-USB-MULTIBOOT-/597eb5c3be05a4d95f2c8b8485610539a44b6b3b/fm1-practice/knowledge-base/emulator/headless/probe_e06_public_request.py' -o pilot.py
-          test "$(git hash-object pilot.py)" = '9de4a3f116ed0d2f68c37b5c6496880074be8ed3'
+          curl --fail --silent --show-error --location --max-time 30 --proto '=https' 'https://raw.githubusercontent.com/josxtm/FM1-USB-MULTIBOOT-/15bda5d756868883119a7655460e3f70727807e8/fm1-practice/knowledge-base/emulator/headless/probe_e06_public_request.py' -o pilot.py
+          test "$(git hash-object pilot.py)" = '4f653f7a7eab710849ea181d8fe86d023241f2ca'
           py="$(find /opt/hostedtoolcache/Python -path '*/3.12.*/x64/bin/python3' -print | sort -V | tail -1)"
           test -x "$py"
           "$py" -B pilot.py "$work/pilot" "$work/rootfs/usr"
+      - name: Publish only verified public event-free LCD export when present
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: FM1-E06-PUBLIC-LCD-${{ github.run_id }}
+          path: ${{ runner.temp }}/fm1-public-lcd.zip
+          retention-days: 7
+          if-no-files-found: ignore
