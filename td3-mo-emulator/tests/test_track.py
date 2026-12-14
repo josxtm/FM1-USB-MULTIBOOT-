@@ -81,3 +81,18 @@ class TrackTests(unittest.TestCase):
         self.assertFalse(t.receive(6,252,'midi_din')['gate'])
         t.receive(7,251,'midi_din')
         self.assertFalse(t.receive(8,248,'midi_din')['gate'])
+
+    def test_duplicate_clock_tick(self):
+        t=Transport(self.t,self.p)
+        t.receive(0,250,'midi_din')
+        t.receive(0,248,'midi_din')
+        with self.assertRaises(ValueError): t.receive(0,248,'midi_din')
+        self.assertEqual(t.phase,1)
+
+    def test_continue_after_full_gate_completion(self):
+        t=Transport(track((0,0,1)),self.p,gate_ratio=1)
+        t.receive(0,250,'midi_din')
+        for i in range(6): t.receive(i,248,'midi_din')
+        self.assertTrue(t.gate)
+        self.assertFalse(t.receive(6,251,'midi_din')['gate'])
+        self.assertFalse(t.running)
