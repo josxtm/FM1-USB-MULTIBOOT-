@@ -31,3 +31,7 @@ Recuperado códec exacto, lectura del banco con referencia validada y edición l
 
 ## Actualización TD3-RC1-INT-005
 Regresión consolidada: 132 descubiertas, 121 PASS, 0 FAIL, 11 SKIP exclusivamente de Acid-303, normal y -O. LINK y contrato FM1 exactos recuperados; escenario universal reproducido con su SHA histórico. [Informe](docs/TD3-RC1-INT-005.md) · [normal](evidence/TD3-RC1-INT-005/normal.log) · [optimizado](evidence/TD3-RC1-INT-005/optimized.log). Puerta estricta no superada hasta ejecutar las 132 sin skips y pista nativa. Los estados anteriores son históricos.
+
+## TD3-CJ-003 · Validación final virtual · 2026-12-14
+
+**PASS** en la revisión consolidada `39652299480b777ae4f434782d6b01502ee2d37d`. Las 132 pruebas pasaron en Python normal y optimizado, sin omisiones. El render nativo con banco y las comparaciones de audio, recibos y trazas se completaron. [Resultados y reproducción](evidence/TD3-CJ-003/README.md). El contrato FM1 v1 sigue sin admitir TD-3-MO. Sin release ni acreditación física.

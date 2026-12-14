@@ -25,3 +25,7 @@ El bloqueo del códec se resolvió por reconstrucción exacta verificada. Prueba
 
 ## Actualización TD3-RC1-INT-005
 Regresión consolidada: 132 descubiertas, 121 PASS, 0 FAIL, 11 SKIP exclusivamente de Acid-303, normal y -O. LINK y contrato FM1 exactos recuperados; escenario universal reproducido con su SHA histórico. [Informe](docs/TD3-RC1-INT-005.md) · [normal](evidence/TD3-RC1-INT-005/normal.log) · [optimizado](evidence/TD3-RC1-INT-005/optimized.log). Puerta estricta no superada hasta ejecutar las 132 sin skips y pista nativa. Los estados anteriores son históricos.
+
+## TD3-CJ-003 · Cierre de la validación virtual
+
+El 14 de diciembre de 2026 se ejecutó `sh tools/validate_rc.sh output/rc1-final` sin cambios sobre la revisión `39652299480b777ae4f434782d6b01502ee2d37d`. **132/132 PASS por modo, 0 FAIL, 0 ERROR, 0 SKIP.** Pista Acid-303 con banco de 64 posiciones, 22 000 muestras a 48 kHz y cero recortes. Se verificó adicionalmente la recarga desde disco mediante BankPanel. [Informe final y huellas](evidence/TD3-CJ-003/README.md) · [Log del procedimiento](evidence/TD3-CJ-003/validation.log). Este resultado resuelve los pendientes virtuales de INT-005 y mantiene los límites de calibración y admisión FM1.

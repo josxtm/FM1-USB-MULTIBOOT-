@@ -54,3 +54,7 @@ Rama independiente basada en TD3-CJ-002 (9eb775fadd47e96b5696072c61821afde101308
 
 ## TD3-RC1-INT-004 · Banco y panel bidireccionales
 Recuperado códec exacto por conector. Prueba de pista de referencia con banco PASS, normal y -O. Añadidos BankPanel y diez tests; regresión parcial 66/66 por modo, incluye dos tests históricos Commander. Nueva puerta integral 132, pendiente. [Evidencia](docs/TD3-RC1-INT-004.md).
+
+## TD3-CJ-003 · Validación integral de RC1 · 2026-12-14 UTC
+
+Rama `feat/td3-mo-codexjos-final` desde la PR #253 en `39652299480b777ae4f434782d6b01502ee2d37d`. Inventario y FM1 UNIVERSE de main en `11d3ecb6d285c854a27979e99fe929cd6a28c0ad`. La consulta inicial de Git devolvió `Failed to connect to proxy port 8080`. La conexión HTTPS autorizada recuperó la candidata. Se recompiló Acid-303 y se ejecutó el procedimiento original sin modificar los criterios. Pasaron 132/132 pruebas en cada modo, incluidos los once casos omitidos en INT-005. La pista nativa se reprodujo desde el banco persistente. [Registro, entradas, logs y SHA-256](evidence/TD3-CJ-003/README.md). Evidencia local del módulo, sin alta CHO, cambios de consumidores ni release.

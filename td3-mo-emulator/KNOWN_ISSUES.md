@@ -45,3 +45,7 @@ Track y panel son modelos experimentales: panel y banco persistente no están en
 
 ## TD3-RC1-INT-004
 Resuelta la lectura y edición bidireccional de patrones en el banco sintético por BankPanel; no se persiste Track Mode ni se acredita paridad física. Pista de referencia con banco validada; pista nativa y regresión completa de 132 pendientes. Sin alta FM1 v1 ni transporte físico.
+
+## TD3-CJ-003 · 2026-12-14
+
+Resueltas las once omisiones de INT-005 y la validación de la pista nativa con banco. [Resultados](evidence/TD3-CJ-003/README.md). TD3-007 sigue siendo relevante con ganancia extrema. La pista de aceptación no recortó. La opción de protección de la sesión no se aplica al exportador de pistas. Persisten los límites físicos y del contrato FM1 v1.

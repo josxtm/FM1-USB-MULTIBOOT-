@@ -1,0 +1,44 @@
+{
+  "backend": {
+    "calibrated": false,
+    "controls": {
+      "accent": 0.5,
+      "accentDecay": 0.27,
+      "accentSweep": 2,
+      "cutoff": 0.5,
+      "decay": 0.5,
+      "devilFish": 1,
+      "envMod": 0.5,
+      "filterFM": 0,
+      "filterTracking": 0,
+      "muffler": 0,
+      "normalDecay": 0.2,
+      "overdrive": 0,
+      "resonance": 0.5,
+      "slideTime": 0,
+      "softAttack": 0.2,
+      "square": 0,
+      "subOsc": 0.5,
+      "sweepSpeed": 1,
+      "volume": 0.7,
+      "waveOff": 0
+    },
+    "executable_sha256": "25e4c3f2ebcf6bd4cfb7e9f4c215e1f5f61612bb22b7efc77e51f68b782bebd0",
+    "f32le_sha256": "dab906e15094dd408ed02497ed647d3285da60305e170cd4c94b7433583e2659",
+    "kind": "external_native_unverified",
+    "peak_f32": 0.1319212168455124
+  },
+  "clipped_samples": 0,
+  "hardware_access": false,
+  "limits": [
+    "experimental track",
+    "uncalibrated audio",
+    "not FM1 v1 receipt"
+  ],
+  "peak_pcm16": 4323,
+  "sample_rate": 48000,
+  "samples": 22000,
+  "schema": "td3mo.track.audio.experimental.v1",
+  "trace_sha256": "d5b21e5aab6c7d33bf17a13eb27bce6f305c2ac69851d71ba0f9347817807b22",
+  "wav_sha256": "acbaa8c04a9f2ddb9e11cdc67e9a4e4ed7e0c0c4ec66791881a3f66b6ea16c11"
+}

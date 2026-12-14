@@ -1,6 +1,6 @@
 # TD-3-MO EMULATOR LAB · v0.1.0-RC1
 
-**Candidata para Linux.** [Instalación y validación completa](docs/LINUX-RC1.md) · [Resultados TD3-CJ-002](evidence/TD3-CJ-002/README.md) · [Estado de integración](INTEGRATION-STATUS.md).
+**RC1 validada en Linux dentro del alcance virtual.** [Instalación y validación completa](docs/LINUX-RC1.md) · [Validación final TD3-CJ-003](evidence/TD3-CJ-003/README.md) · [Estado de integración](INTEGRATION-STATUS.md).
 
 Banco independiente y sin interfaz gráfica para estudiar el comportamiento analógico y digital del Behringer TD-3-MO. El motor original **Acid-303** genera audio offline desde Python. La equivalencia física con un TD-3-MO sigue pendiente. Sin acceso a hardware, firmware, ROM, GUI ni SDK de Akai.
 
@@ -19,13 +19,13 @@ python3 -m tools.qa_acid303 output/build/native_voice > output/qa.json
 
 La sesión requiere un directorio nuevo. Los resultados son `audio.wav` (PCM16 mono), `trace.json` (MIDI y sincronización lógicos) y `report.json` (controles, picos, recortes y SHA-256). Usa solo un ejecutable de confianza. El puente exige una ruta explícita y falla si el motor falla. La etiqueta `external_native_unverified` indica que la CLI admite programas externos y no autentica por sí sola el origen de un binario. Para esta compilación se puede cotejar el SHA-256 de `executable_sha256` con [el registro del build](evidence/TD3-CJ-001/build.sha256).
 
-Para la validación completa, ejecutar desde una copia nueva el comando siguiente, que incluye compilación, recuperación de las dos dependencias de prueba y ejecución de 88 pruebas en ambos modos de Python.
+Para la validación completa, ejecutar desde una copia nueva el comando siguiente, que incluye compilación, recuperación de las dos dependencias de prueba y ejecución de 132 pruebas en cada modo de Python, más las comprobaciones de pista y del escenario universal.
 
 ```sh
-sh tools/validate_rc.sh output/validation
+sh tools/validate_rc.sh output/rc1-final
 ```
 
-Sin `TD3MO_NATIVE` se omiten once pruebas de motor real y sin las fuentes de LINK y FM1 Emulator Lab se omiten dos más. El análisis adicional genera medidas, incluidos 120 segundos a ajustes extremos. Ante niveles altos, la opción nativa `--prevent-clipping` atenúa la toma completa antes de convertirla a PCM16. La conversión predeterminada mantiene el audio anterior y avisa si recorta. Véanse [pruebas y criterios](evidence/TD3-CJ-001/README.md).
+El script configura las tres dependencias. Al ejecutar unittest manualmente sin `TD3MO_NATIVE` se omiten once pruebas. Sin las fuentes de LINK y FM1 Emulator Lab se pierde también cobertura de interoperabilidad y del escenario universal. El análisis adicional genera medidas, incluidos 120 segundos a ajustes extremos. Ante niveles altos, la opción nativa `--prevent-clipping` atenúa la toma completa antes de convertirla a PCM16. La conversión predeterminada mantiene el audio anterior y avisa si recorta. Véanse [pruebas y criterios](evidence/TD3-CJ-001/README.md).
 
 ## Patrones y diagnóstico
 
@@ -63,4 +63,4 @@ Los dos pines deben provenir de una fuente independiente y confiable, no calcula
 [Track y transporte](DIGITAL-DIR-002.md) · [Panel y audio](DIGITAL-DIR-003.md). Los nuevos modelos son experimentales, con recibo separado de la sesión nativa histórica. Consultar [puerta de RC1 consolidada](RC1-CONSOLIDATION.md) antes de utilizar el conjunto.
 
 ## TD3-RC1-INT-004 · Banco persistente y panel
-[Edición, lectura SysEx y prueba reproducible](docs/TD3-RC1-INT-004.md). BankPanel conserva el snapshot virtual, sin hardware. La puerta consolidada exige ahora 132 tests por modo; no se ha ejecutado íntegramente.
+[Edición, lectura SysEx y prueba reproducible](docs/TD3-RC1-INT-004.md). BankPanel conserva el snapshot virtual, sin hardware. La [pista nativa con banco](evidence/TD3-CJ-003/track-native/acceptance.json) pasó en Python normal y optimizado.

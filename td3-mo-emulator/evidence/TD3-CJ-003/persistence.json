@@ -1,0 +1,40 @@
+{
+  "status": "PASS",
+  "snapshot_sha256": "9f9c516b1f078bcb6963a312e655649ef8c9ae5523c211f9606c3577aaa22fa1",
+  "sysex_sha256": "3d7fe5ef15ad56731fd69c60baa4b724f09285b4ee031575c4546a4100ca5b02",
+  "sysex_bytes": 7872,
+  "samples_checked": 22000,
+  "sample_rate": 48000,
+  "peak_f32": 0.1319212168455124,
+  "peak_pcm16": 4323,
+  "clipped_samples": 0,
+  "midi": [
+    [
+      0,
+      144,
+      36,
+      80
+    ],
+    [
+      6000,
+      144,
+      43,
+      110
+    ],
+    [
+      6000,
+      128,
+      36,
+      0
+    ],
+    [
+      10000,
+      128,
+      43,
+      0
+    ]
+  ],
+  "trace_sha256": "d5b21e5aab6c7d33bf17a13eb27bce6f305c2ac69851d71ba0f9347817807b22",
+  "f32le_sha256": "dab906e15094dd408ed02497ed647d3285da60305e170cd4c94b7433583e2659",
+  "wav_sha256": "acbaa8c04a9f2ddb9e11cdc67e9a4e4ed7e0c0c4ec66791881a3f66b6ea16c11"
+}
