@@ -1,0 +1,39 @@
+{
+  "schema": "fm1.execution.evidence/v1",
+  "status": "PUBLIC_SYNTHETIC_CAPTURE_READBACK_PASS",
+  "run_id": 49196272869,
+  "producer_job": 151342886097,
+  "readback_job": 151343366139,
+  "artifact": {
+    "id": 16710596130,
+    "outer_bytes": 210738,
+    "outer_sha256": "81f64eaffa99b22007f9aea880b24f2a6399d573d759a06846a25ccd4360f0ac",
+    "expires_at": "2026-12-21T02:08:57Z",
+    "inner_bytes": 212086,
+    "inner_sha256": "2e6d701518d8a7af21e520343566a566a6cf283fae98d886bd20e8617c810114",
+    "inner_members": 8
+  },
+  "checks": {
+    "producer": "PASS",
+    "independent_actions_job": "PASS",
+    "connector_download": "PASS",
+    "direction_local_outer_sha": "PASS",
+    "direction_local_inner_sha": "PASS",
+    "crc_both_zips": "PASS",
+    "manifest_members": "7/7",
+    "request_receipt_links": "2/2",
+    "lcd_and_pcm_pins": "3/3"
+  },
+  "classification": "PUBLIC_FIXED_SYNTHETIC_ONLY",
+  "permanent_custody": {
+    "git_sanitized_evidence": "PASS",
+    "central_archive": "NOT_VERIFIED",
+    "dropbox": "NOT_UPLOADED_EXACT_DESTINATION_CONFIRMATION_REQUIRED"
+  },
+  "limitations": [
+    "Only two fixed synthetic Felucca requests; not user or protected data",
+    "Artifact retention seven days",
+    "No full raw run logs or flash, no arbitrary public upload",
+    "Not a full native dispatcher replay bundle; it is a bounded capture export"
+  ]
+}

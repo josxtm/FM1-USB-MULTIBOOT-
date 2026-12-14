@@ -1,0 +1,90 @@
+{
+  "schema": "fm1.execution.evidence/v1",
+  "status": "FOUR_OF_NINE_HOSTED_EXECUTION_PROVEN",
+  "hosted_run": 49196428131,
+  "job": 151343393933,
+  "source_commit": "4da3498c7afb028875b76c33a48a2ef37580fc59",
+  "scope": "Direction one-off public source tests; no new module ingress or physical device claim",
+  "prior_felucca": {
+    "run": 49194580718,
+    "profile": "native-felucca-184",
+    "status": "CAPTURE_VERIFIED"
+  },
+  "matrix": {
+    "native-tether-12": {
+      "capabilities": {
+        "lcd.ppm": "CAPTURE_VERIFIED",
+        "panel.input": "CAPTURE_VERIFIED",
+        "usb.audio.in.s16le": "CAPTURE_VERIFIED",
+        "usb.midi.bidirectional": "CAPTURE_VERIFIED",
+        "usb.midi.host_to_device": "CAPTURE_VERIFIED",
+        "usb.sysex.hello": "CAPTURE_VERIFIED"
+      },
+      "engine_sha256": "dcd6016abb2c8166e919ff9b4742543f04b1df916c568b5fe80afdf1774302b6",
+      "isolation": {
+        "external_route": false,
+        "interfaces": [
+          "lo"
+        ],
+        "loopback": true,
+        "main_routes": 0,
+        "network_changed": true,
+        "readonly_inputs": true
+      },
+      "receipt_sha256": "be0952f1f05b14bb626214f464dd16cf830e1cc4fa34793243c5c89e082a63e0",
+      "request_sha256": "52ee356e3be09bda945deb824b52ce7d0b238f28dee1f7d641ab346b89a784e1",
+      "status": "CAPTURE_VERIFIED",
+      "subject_sha256": "3fbd019be5619e9498a149a38137df98323ea4e66143acdff24cde44e4d274f7"
+    },
+    "native-v15": {
+      "capabilities": {
+        "audio.tap.s16le": "CAPTURE_VERIFIED",
+        "lcd.ppm": "CAPTURE_VERIFIED",
+        "lcd.rgb565.derived": "CAPTURE_VERIFIED",
+        "panel.input": "CAPTURE_VERIFIED",
+        "usb.midi.bidirectional": "CAPTURE_VERIFIED",
+        "usb.midi.host_to_device": "CAPTURE_VERIFIED"
+      },
+      "engine_sha256": "dcd6016abb2c8166e919ff9b4742543f04b1df916c568b5fe80afdf1774302b6",
+      "isolation": {
+        "external_route": false,
+        "interfaces": [
+          "lo"
+        ],
+        "loopback": true,
+        "main_routes": 0,
+        "network_changed": true,
+        "readonly_inputs": true
+      },
+      "receipt_sha256": "92f938ec45998d45bc06bb40e055d3239943353c065ea49fa6aa6d1320ca4789",
+      "request_sha256": "04cae678ec870dfd088fa9e14df7dc6ce21b27b8d61a19d48ce096d269667de2",
+      "status": "CAPTURE_VERIFIED",
+      "subject_sha256": "db1642b2b6fa5c2cccb11ffd13878068bb28601678d3644049f99dc40e7edb8a"
+    },
+    "pocket-v15": {
+      "capabilities": {
+        "audio.tap.f32le": "CAPTURE_VERIFIED",
+        "boot.observed": "OBSERVED",
+        "flash.roundtrip": "RESTORE_VERIFIED",
+        "lcd.frame": "CAPTURE_VERIFIED",
+        "lcd.rgb565.native": "CAPTURE_VERIFIED",
+        "midi.virtual.input": "DISPATCHED",
+        "panel.input": "NOT_EXERCISED"
+      },
+      "engine_sha256": "2c98fd12edb681eaae08924107b7a844b3b2c7e70916ebc25e8f407ec54bfd87",
+      "isolated_network": true,
+      "receipt_sha256": "f1ff76b54df26e5c8e8b0cabf5ccad13befa128b15fcd71b427b02830bdb8baa",
+      "request_sha256": "81165f9a091efcafb503417204ead8259af5b369a3882d15ad6e2961cbb7f24b",
+      "reread": "RECEIPT_VERIFIED",
+      "status": "CAPTURE_VERIFIED",
+      "subject_sha256": "db1642b2b6fa5c2cccb11ffd13878068bb28601678d3644049f99dc40e7edb8a"
+    }
+  },
+  "remaining": {
+    "native-pcm24-v15": "PINNED_PRIVATE_ENGINE_NOT_STAGED",
+    "native-pcm24-felucca-184": "PINNED_PRIVATE_ENGINE_NOT_STAGED",
+    "workbench-v14": "PINNED_KIT_NOT_STAGED; exact reactor also required",
+    "sloop-wasm": "PINNED_KIT_NOT_STAGED; exact WASM also required",
+    "felucca-wasm": "PINNED_KIT_NOT_STAGED; exact WASM also required"
+  }
+}
