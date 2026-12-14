@@ -7,6 +7,7 @@ from pathlib import Path
 
 SCHEMA = 'fm1.emulator.test/v1'
 NATIVE = 'dcd6016abb2c8166e919ff9b4742543f04b1df916c568b5fe80afdf1774302b6'
+PCM24 = '2abda55046f1eccc5d514b6123e9f5aed99fad9425213a96e98e6525dcf7e283'
 V15 = 'db1642b2b6fa5c2cccb11ffd13878068bb28601678d3644049f99dc40e7edb8a'
 FELUCCA = 'fdc33af18a8af69a5c4a490afe94e116a5b486608ebb0a17ecb6e539ee3c4ebe'
 TETHER = '3fbd019be5619e9498a149a38137df98323ea4e66143acdff24cde44e4d274f7'
@@ -18,13 +19,28 @@ def profile(mode, engine, subject, kind, adapter, caps, evidence):
                 prior_evidence=evidence)
 
 
+PANEL = 'panel.input'
+MIDI = 'usb.midi.host_to_device'
+DUPLEX = 'usb.midi.bidirectional'
+S16 = 'usb.audio.in.s16le'
+S24 = 'usb.audio.in.s24le'
+TAP = 'audio.tap.s16le'
+DESCRIPTOR = 'usb.sysex.read'
+HELLO = 'usb.sysex.hello'
+FELUCCA_CAPS = f'lcd.ppm {S16} {MIDI} {DUPLEX} {DESCRIPTOR} {PANEL}'
+V15_CAPS = f'lcd.rgb565.derived lcd.ppm {TAP} {MIDI} {DUPLEX} {PANEL}'
+
 PROFILES = {
     'native-felucca-184': profile('FULL_SYSTEM', NATIVE, FELUCCA, 'FWSC', 'native-shot',
-        'lcd.ppm usb.audio.in.s16le usb.midi.host_to_device usb.sysex.read', '#226'),
-    'native-v15': profile('FULL_SYSTEM', NATIVE, V15, 'FWSC', 'native-shot-pending',
-        'lcd.rgb565.derived audio.tap.s16le usb.midi.bidirectional', '#225'),
-    'native-tether-12': profile('FULL_SYSTEM', NATIVE, TETHER, 'FWSC', 'native-shot-pending',
-        'lcd.ppm usb.audio.in.s16le usb.sysex.hello', '#225'),
+        FELUCCA_CAPS, '#226'),
+    'native-v15': profile('FULL_SYSTEM', NATIVE, V15, 'FWSC', 'native-shot',
+        V15_CAPS, '#225'),
+    'native-tether-12': profile('FULL_SYSTEM', NATIVE, TETHER, 'FWSC', 'native-shot',
+        f'lcd.ppm {S16} {HELLO} {MIDI} {DUPLEX} {PANEL}', '#225'),
+    'native-pcm24-v15': profile('FULL_SYSTEM', PCM24, V15, 'FWSC', 'native-trace',
+        f'{S24} {V15_CAPS}', '#227'),
+    'native-pcm24-felucca-184': profile('FULL_SYSTEM', PCM24, FELUCCA, 'FWSC', 'native-trace',
+        FELUCCA_CAPS, '#227'),
 }
 for name, sha in (
     ('workbench-v14', 'a62ea3c162750815e8b18b5760ba24c4b5e12fdcd690ce69c038c3c76f3c9b80'),
@@ -68,9 +84,10 @@ def plan(request):
     events = request['events']
     if not isinstance(events, list) or len(events) > 64:
         raise ValueError('event quota exceeded')
+    fields = {'at_ms', 'type', 'channel', 'note', 'velocity'}
     last = -1
     for e in events:
-        if not isinstance(e, dict) or set(e) != {'at_ms', 'type', 'channel', 'note', 'velocity'}:
+        if not isinstance(e, dict) or set(e) not in (fields, fields | {'transport'}):
             raise ValueError('only bounded MIDI note events accepted in v1')
         t = e['at_ms']
         if not integer(t, 0, duration - 1) or t < last:
@@ -79,7 +96,23 @@ def plan(request):
             raise ValueError('invalid MIDI event')
         if not integer(e['velocity'], 1 if e['type'] == 'note_on' else 0, 127):
             raise ValueError('invalid velocity')
+        if 'transport' in e:
+            if e['transport'] != 'usb' or not {MIDI, DUPLEX}.intersection(caps):
+                raise ValueError('USB notes require USB MIDI capability')
+            if t >= duration - 40:
+                raise ValueError('USB event outside saved window')
         last = t
+    if {MIDI, DUPLEX}.intersection(caps) and not any(e.get('transport') == 'usb' for e in events):
+        raise ValueError('USB MIDI requires explicit USB note events')
+    if DUPLEX in caps and PANEL not in caps:
+        raise ValueError('bidirectional MIDI requires a virtual panel stimulus')
+    if p['mode'] == 'FULL_SYSTEM':
+        if PANEL in caps and duration < 2100:
+            raise ValueError('panel probe requires at least 2100 ms')
+        if {DESCRIPTOR, HELLO}.intersection(caps) and duration < 1400:
+            raise ValueError('SysEx probe requires at least 1400 ms')
+        if len(events) + int(bool({DESCRIPTOR, HELLO}.intersection(caps))) + 5 * (PANEL in caps) > 64:
+            raise ValueError('event quota including probes exceeded')
     return {'schema': SCHEMA, 'status': 'PLANNED_NOT_EXECUTED', 'request_sha256': hashlib.sha256(canonical(request)).hexdigest(),
             'profile': name, 'adapter': p['adapter'], 'mode': p['mode'], 'prior_evidence': p['prior_evidence'],
             'capabilities': {c: 'NOT_EXECUTED' for c in caps},
@@ -91,6 +124,15 @@ def example(name):
     return dict(schema=SCHEMA, profile=name, mode=p['mode'], engine_sha256=p['engine_sha256'],
                 subject_sha256=p['subject_sha256'], subject_kind=p['subject_kind'], duration_ms=2800,
                 capabilities=[p['capabilities'][0]], events=[])
+
+
+def full_example(name):
+    p = PROFILES[name]
+    if p['mode'] != 'FULL_SYSTEM':
+        raise ValueError('full example requires a native profile')
+    notes = [dict(at_ms=t, type=kind, channel=1, note=60, velocity=v, transport='usb')
+             for t, kind, v in [(2000, 'note_on', 100), (2400, 'note_off', 0)]]
+    return dict(example(name), capabilities=list(p['capabilities']), events=notes)
 
 
 def unique_pairs(pairs):
@@ -106,13 +148,15 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     sub = cli.add_subparsers(dest='command', required=True)
     sub.add_parser('profiles')
-    sub.add_parser('example').add_argument('profile', choices=PROFILES)
+    sample = sub.add_parser('example')
+    sample.add_argument('profile', choices=PROFILES)
+    sample.add_argument('--full', action='store_true', help='all supported native probes')
     sub.add_parser('plan').add_argument('request', type=Path)
     a = cli.parse_args()
     if a.command == 'profiles':
         result = PROFILES
     elif a.command == 'example':
-        result = example(a.profile)
+        result = full_example(a.profile) if a.full else example(a.profile)
     else:
         with a.request.open('rb') as f:
             raw = f.read(65537)
