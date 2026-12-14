@@ -7,10 +7,10 @@
     {
       "name": "Acid-303",
       "url": "https://github.com/sd88me/mpc-vst-acid303",
-      "role": "analog_candidate",
+      "role": "native_headless_voice",
       "revision": "a4b6d227000abaac707228fcf0f5f448b2519a92",
       "license": "AGPL-3.0",
-      "verification": "source_inspected_build_blocked"
+      "verification": "nine_blobs_verified_headless_build_and_render_tested"
     },
     {
       "name": "JC-303",

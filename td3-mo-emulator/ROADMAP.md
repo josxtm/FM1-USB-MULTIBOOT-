@@ -32,3 +32,9 @@ F02/F03: native C++ adapter and Python request validation prepared; 20 controls 
 
 ## Nueva evidencia conjunta — 2026-12-14
 F04/F05: códec MIT original recuperado localmente y blob exacto verificado; 2 pruebas pendientes superadas, más flujo sintético banco -> SysEx -> audio/trazas. F08: interfaz de sesión propia lista para ensayos, no integración efectiva con FM1. F09: 30/30 tests en una única ejecución. F02/F03: Acid-303 aún sin compilar; reconstrucción exacta de fuente extensa pendiente. F07 y F10 abiertos.
+
+## TD3-CJ-001 · 2026-12-14
+
+- F01 y F02 avanzan con checkout limpio, nueve blobs cotejados, dos compilaciones y render nativo reproducible. Sigue pendiente cualquier redistribución del ejecutable.
+- F03 y F09 cuentan con [resultados medidos](evidence/TD3-CJ-001/README.md) de 20 controles, afinación, estrés, recorte, determinismo y equivalencia entre pasos y SysEx sintético.
+- Pendientes de F03/F07 quedan las curvas físicas de los controles y tolerancias frente a capturas autorizadas. F08 y F10 siguen abiertos.

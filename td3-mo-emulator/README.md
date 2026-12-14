@@ -1,32 +1,50 @@
 # TD-3-MO EMULATOR LAB
-ID td3-mo-emulator | Estado: prototipo offline parcial; motor de circuitos pendiente de ejecución.
-Banco headless independiente para el comportamiento analógico y digital del Behringer TD-3-MO. Sin GUI, HTML ni APK. No accede a hardware ni modifica firmware.
-## Operación
-Python 3.12+ (codec externo usa StrEnum). Desde este directorio:
-```sh
-python -m td3mo capabilities
-python -m td3mo.reference fixtures/diagnostic.json diagnostic.wav diagnostic-report.json
-python -m unittest discover -s tests -p test_virtual.py -v
-python -m unittest discover -s tests -p test_reference.py -v
-python -m unittest discover -s tests -p test_contract.py -v
-```
-El render de referencia es aproximado y no equivale al Acid-303 ni a un TD-3-MO calibrado. El informe contiene SHA-256 del WAV, eventos de gate y trazas MIDI. Memoria sintética de 64 slots; no reproduce datos de fábrica. Pruebas adicionales del codec original: `python -m unittest discover -s tests -p test_commander_adapter.py -v` (ejecutadas: 2 PASS, patrones sintéticos).
-## Motor principal
-```sh
-sh tools/build_acid303.sh /ruta/checkout-acid303 /ruta/resultados
-```
-Script de upstream fijado por SHA; requiere checkout exacto o red para obtenerlo, compilador C++17 y sha256sum. No usa SDK de Akai ni GUI. El primer intento real se detuvo por DNS, no por compilador.
-## Documentación
-[Guion](ROADMAP.md) · [Arquitectura](ARCHITECTURE.md) · [Auditoría upstream](UPSTREAM-AUDIT.md) · [Historial](HISTORY.md) · [Incidencias](KNOWN_ISSUES.md) · [Fuentes](SOURCES.json).
-Sin conexión MIDI/USB física, niveles CV calibrados, ROM propietaria o automatizaciones nuevas. No es un destino CHO habilitado ni modifica rutas de órdenes. Integración central propuesta por PR #244; aplicar FM1-DOCUMENTATION-STANDARD.md y políticas de archivo para futuros entregables privados.
 
-## Native bridge and logical synchronization
-- `td3mo.sync`: offline MIDI Clock/Start/Stop (24 PPQ), logical pulse traces at 2/24/48 PPQ and pitch target in octaves, gate/accent/slide. No calibrated volts or physical I/O.
-- `td3mo.native`: request validator and local subprocess bridge to `tools/native_voice.cpp` (20 normalized upstream controls, F32LE). Explicit native binary required; no silent fallback to reference synthesis. `tools/build_acid303.sh` builds both harness and adapter from pinned clean checkout. `tools/acid303-manifest.json` pins minimal source blobs. Real build still blocked by source transfer; upstream AGPL obligations must be respected before redistribution. No native binary published.
+Banco independiente y sin interfaz gráfica para estudiar el comportamiento analógico y digital del Behringer TD-3-MO. El motor original **Acid-303** genera audio offline desde Python. La equivalencia física con un TD-3-MO sigue pendiente. Sin acceso a hardware, firmware, ROM, GUI ni SDK de Akai.
 
-## Sesión integrada offline
+[Escuchar el WAV sintético](evidence/TD3-CJ-001/audio.wav) · [Mediciones y límites de TD3-CJ-001](evidence/TD3-CJ-001/README.md) · [Historial](HISTORY.md)
+
+## Compilar y ejecutar Acid-303
+
+Desde `td3-mo-emulator/` con Python 3.12+, Git, un compilador C++17, sh, grep y sha256sum. Probado en Linux x86-64. La primera compilación descarga [Acid-303 de sd88me](https://github.com/sd88me/mpc-vst-acid303/tree/a4b6d227000abaac707228fcf0f5f448b2519a92). También se puede proporcionar un checkout local limpio en esa revisión. El build comprueba los nueve blobs del [manifiesto](tools/acid303-manifest.json) antes de invocar el compilador.
+
 ```sh
-python -m td3mo.run fixtures/diagnostic.json output/session --backend reference
-python -m unittest discover -s tests -v
+sh tools/build_acid303.sh third_party/acid303 output/build
+(cd output/build && sha256sum -c SHA256SUMS)
+python3 -m td3mo.run fixtures/native.json output/session --backend native --executable output/build/native_voice
+TD3MO_NATIVE=output/build/native_voice python3 -m unittest discover -s tests -v
+python3 -m tools.qa_acid303 output/build/native_voice > output/qa.json
 ```
-El directorio debe ser nuevo. Devuelve audio.wav (PCM16 mono), trace.json (notas MIDI, reloj, Sync y controles lógicos) y report.json (identidad de backend, muestras y SHA-256). Admite steps normalizados o pattern_message_hex (trama SysEx completa de 123 bytes, no ambas). Con SysEx la opción triplet viene del patrón. El motor native exige --executable explícito, sin fallback; se identifica como external_native_unverified hasta acreditar la compilación. No hay acceso físico. Suite Python completa: 30/30 PASS; equivalencia de WAV/traza entre patrón sintético SysEx y pasos normalizados comprobada.
+
+La sesión requiere un directorio nuevo. Los resultados son `audio.wav` (PCM16 mono), `trace.json` (MIDI y sincronización lógicos) y `report.json` (controles, picos, recortes y SHA-256). Usa solo un ejecutable de confianza. El puente exige una ruta explícita y falla si el motor falla. La etiqueta `external_native_unverified` indica que la CLI admite programas externos y no autentica por sí sola el origen de un binario. Para esta compilación se puede cotejar el SHA-256 de `executable_sha256` con [el registro del build](evidence/TD3-CJ-001/build.sha256).
+
+La suite completa incluye ocho pruebas con el motor real. Sin `TD3MO_NATIVE` se omiten esas ocho. El análisis adicional genera medidas, incluidos 120 segundos a ajustes extremos. Los niveles altos pueden recortar al convertir a PCM16. Véanse [pruebas y criterios](evidence/TD3-CJ-001/README.md).
+
+## Patrones y diagnóstico
+
+La sesión acepta `steps` normalizados o `pattern_message_hex` (trama SysEx completa de 123 bytes), exactamente uno de los dos. Con SysEx, `triplet` viene del patrón. El banco de 64 posiciones es sintético. Se conservan el códec MIT de TD-3 Commander y su [licencia](td3mo/vendor/LICENSE-TD3-COMMANDER.txt). El reloj MIDI usa 24 PPQ, Sync lógico admite 2/24/48 PPQ y el tono se expresa en octavas. No se envían mensajes físicos ni voltajes.
+
+```sh
+python3 -m td3mo capabilities
+python3 -m td3mo.run fixtures/diagnostic.json output/reference --backend reference
+```
+
+La referencia aproximada se mantiene para diagnósticos independientes. El [patrón nativo](fixtures/native.json) conserva las notas, tiempos y repeticiones de [diagnostic.json](fixtures/diagnostic.json) y expresa el nivel del suboscilador con la clave nativa `subOsc`.
+
+## Documentación y licencia
+
+[Guion](ROADMAP.md) · [Arquitectura](ARCHITECTURE.md) · [Auditoría y atribuciones AGPL-3.0](UPSTREAM-AUDIT.md) · [Incidencias](KNOWN_ISSUES.md) · [Fuentes](SOURCES.json).
+
+Acid-303 utiliza la voz TB-303 de Lemus modificada por sd88me. Las fuentes y los ejecutables de terceros se quedan en el entorno de compilación. No hay integración automática con FM1 ni destino CHO habilitado. Alta documental propuesta en [PR #244](https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/244). Se aplica el [estándar documental](../FM1-DOCUMENTATION-STANDARD.md).
+
+## TD3-DJ-001 · Interoperabilidad diagnóstica
+[Auditoría, comandos y pines](docs/TD3-DJ-001.md) · [Matriz de panel y puertos](docs/TD3-DJ-001-MATRIX.md) · [Protocolo físico futuro](docs/TD3-DJ-001-CALIBRATION.md). La CLI `td3mo.interop` verifica una sesión existente, no ejecuta el motor ni envía datos. No hay perfil TD-3-MO admitido por FM1 Emulator Lab v1.
+
+## TD3-DIR-001 · Núcleo digital
+[Memoria persistente, comandos virtuales y recepción MIDI](DIGITAL-DIR-001.md). Consultar [estado de consolidación](INTEGRATION-STATUS.md) antes de utilizar el conjunto.
+
+### Verificación de sesión nativa (TD3-INT-002)
+```sh
+python -m td3mo.interop output/session fixtures/native.json --expected-report-sha256 <PIN_INFORME> --expected-executable-sha256 <PIN_EJECUTABLE>
+```
+Los dos pines deben provenir de una fuente independiente y confiable, no calcularse de un recibo no confiable para darlo por bueno. El verificador revisa artefactos y metadatos, no ejecuta ni autentica el binario ni verifica bytes F32 ausentes. No cambia la elegibilidad del contrato FM1 v1. Véase INTEGRATION-STATUS.md para resultados parciales y puerta conjunta (78 tests esperados).

@@ -1,5 +1,6 @@
 """Validated text protocol for a local Acid-303 subprocess. No hardware I/O."""
 import math
+import os
 import struct
 import subprocess
 from pathlib import Path
@@ -12,10 +13,10 @@ CONTROL_DEFAULTS = dict(cutoff=.5, resonance=.5, envMod=.5, decay=.5, accent=.5,
 
 
 def request_text(segments, sample_rate=48000, controls=None):
-    if sample_rate not in (44100, 48000, 96000):
+    if type(sample_rate) is not int or sample_rate not in (44100, 48000, 96000):
         raise ValueError('unsupported native sample rate')
-    supplied = controls or {}
-    if set(supplied) - CONTROL_DEFAULTS.keys():
+    supplied = {} if controls is None else controls
+    if not isinstance(supplied, dict) or set(supplied) - CONTROL_DEFAULTS.keys():
         raise ValueError('unknown native control')
     c = CONTROL_DEFAULTS | supplied
     for k, v in c.items():
@@ -49,7 +50,10 @@ def render_native(executable, segments, sample_rate=48000, controls=None, timeou
     """Return little-endian float32 from explicit local executable; reject partial output."""
     payload, count = request_text(segments, sample_rate, controls)
     exe = Path(executable).resolve(strict=True)
-    p = subprocess.run([str(exe)], input=payload, capture_output=True, timeout=timeout, check=True)
+    # Upstream reads experimental solver and oversampling settings on startup.
+    env = {k: v for k, v in os.environ.items() if not k.startswith('TB_')}
+    p = subprocess.run([str(exe)], input=payload, capture_output=True, timeout=timeout,
+                       check=True, env=env)
     if len(p.stdout) != count * 4 or any(not math.isfinite(v[0]) for v in struct.iter_unpack('<f', p.stdout)):
         raise ValueError('invalid native audio output')
     return p.stdout

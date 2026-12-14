@@ -20,3 +20,21 @@ Final regression of updated capability contract: 12/12 PASS (9 new sync/native t
 
 ## F04/F05/F08/F09 — sesión integral y desbloqueo del codec — 2026-12-14
 Python 3.13.5. Reconstrucción exacta de fuente TD-3 Commander (666 líneas, 23597 bytes; Git blob b7fce58fbe698b652bd13fb70d41883d8287ddb2) y adaptador 90a69ff351d2ddd801bf00b87c9bb8c69361c459; tests originales del adaptador PASS (2). Suite completa en una sola ejecución: python -m unittest discover -s tests -v, 30 PASS, 0 FAIL, 1.568 s. Incluye siete tests de sesión nueva; equivalencia WAV/trazas para patrón sintético escrito y leído en VirtualBank como SysEx vs pasos, y rechazo de trama inválida o doble entrada. No hardware ni dataset de fábrica. Identidades ejecutadas: run.py 8227e8ec6116fad6de8df51cace95144513dd5ab; test_run.py 25541a2c68ec36e71302025988316b65703b9754; __init__.py 0023514b8f80513f252484677b56cf423a4efa91. Fixture diagnostic.json 5a5810bb08d92ef5367f4afd2db55c19ea9dac95. Sesión reproducible: python -m td3mo.run fixtures/diagnostic.json output/session --backend reference. Resultado 48 kHz, 96000 muestras, 2 s, pico 14659 PCM16, 0 clips; WAV SHA256 729d55d6dff194d3682843a4dc5c289d226900058f6f7703dbcf8a20ed02d4ba (idéntico al render anterior), trace.json d86438a17c868454dd5c90212744dbcde63148994926a8ddc5a23212ab88944b, report.json c50fd157324a2863bedf0911c11b8b817d863a09ee5fb7e3439b713ef601dabd. Resultados temporales QA, no release. Acid-303 sin compilación real, no workflow nuevo ni integración de producto ajena.
+
+## TD3-CJ-001 · ejecución nativa · 2026-12-14 UTC
+
+Rama `feat/td3-mo-codexjos-native` desde `feat/td3-mo-emulator-lab` en `891eacdd465ad21ab5b5cd6796ba437070cb77ea`. Consultados inventario y FM1 UNIVERSE de main `11d3ecb6d285c854a27979e99fe929cd6a28c0ad` y alta documental propuesta en PR #244. Evidencias específicas de este módulo, sin nuevo destino CHO, entregable privado ni cambios en main o workflows.
+
+La consulta y clonación iniciales fallaron con `Failed to connect to proxy port 8080`. La conexión Git HTTPS autorizada recuperó Acid-303 `a4b6d227000abaac707228fcf0f5f448b2519a92`. Compilación local sin parches ni dependencias adicionales. Añadidos cotejo automático de los nueve blobs, métricas F32 previas al recorte, aislamiento de ajustes experimentales de entorno, patrón nativo y análisis repetible. Actualizado el estado de capacidades y su prueba. Se documenta TD3-007 por recorte a ganancia elevada.
+
+Antes de los cambios pasaron las 30 pruebas existentes. Con el ejecutable explícito pasaron [41 de 41](evidence/TD3-CJ-001/tests.log), sin omisiones. Sin esa variable se omiten ocho integraciones. [Registro técnico, entorno, hashes y límites](evidence/TD3-CJ-001/README.md) y [comandos](README.md). La validación es local. Queda abierta la caracterización física, fuera del alcance de esta directiva.
+
+## TD3-DJ-001 · 2026-12-14 UTC
+- Auditoría independiente y adaptador de relectura offline a partir de `891eacdd465ad21ab5b5cd6796ba437070cb77ea`. 30/30 base, 39/39 normal y -O con referencias exactas de LINK y Emulator Lab. [Evidencia y reproducción](docs/TD3-DJ-001.md).
+- Sin cambios al motor existente, perfil nativo, firmware, otros módulos ni workflows; física y ejecución Acid-303 no evaluadas.
+
+## Consolidación candidata — TD3-INT-001
+Importación exacta de siete archivos de DOTJOS y cinco del director, encima del commit de CODEXJOS. Los tres documentos compartidos incorporan las adiciones de DOTJOS preservando las de CODEXJOS. La prueba digital 16/16 fue repetida localmente; no es una regresión integral. Ver INTEGRATION-STATUS.md.
+
+## TD3-INT-002 — extensión del verificador
+Añadido native_evidence y soporte opt-in de pines nativos a interop, sin alterar la salida del backend reference. 12 pruebas sintéticas nuevas y 16 digitales repetidas conjuntamente: 28/28 PASS en modo normal y -O. Suite de integración esperada 78, pendiente de ejecución completa. Ver INTEGRATION-STATUS.md para huellas, alcance y limitaciones.

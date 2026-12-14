@@ -1,0 +1,52 @@
+{
+  "schema": "td3mo.session.v1",
+  "hardware_access": false,
+  "backend": {
+    "kind": "external_native_unverified",
+    "executable_sha256": "25e4c3f2ebcf6bd4cfb7e9f4c215e1f5f61612bb22b7efc77e51f68b782bebd0",
+    "calibrated": false,
+    "controls": {
+      "cutoff": 0.5,
+      "resonance": 0.5,
+      "envMod": 0.5,
+      "decay": 0.5,
+      "accent": 0.5,
+      "volume": 0.7,
+      "square": 0,
+      "devilFish": 1,
+      "overdrive": 0,
+      "slideTime": 0,
+      "softAttack": 0.2,
+      "normalDecay": 0.2,
+      "accentDecay": 0.27,
+      "filterTracking": 0,
+      "filterFM": 0,
+      "accentSweep": 2,
+      "sweepSpeed": 1,
+      "muffler": 0,
+      "waveOff": 0,
+      "subOsc": 0.5
+    },
+    "f32le_sha256": "3b29ad5fc95a2e1afdebbf3e13ce2179f2e2390756885502c2dc8c9d3f96fd01",
+    "peak_f32": 0.23340682685375214
+  },
+  "request_sha256": "eb983e8a3ee1968796077372948aac76636a858ca43fe0b8859a67f0ccefe297",
+  "pattern_source": {
+    "kind": "normalized_steps"
+  },
+  "sample_rate": 48000,
+  "samples": 96000,
+  "duration_seconds": 2.0,
+  "peak_pcm16": 7648,
+  "clipped_samples": 0,
+  "artifacts": {
+    "audio.wav": "d8a0d73da4a84cc5ca36becfd1f730f43b816162522179f13f7c19ca599b3394",
+    "trace.json": "d86438a17c868454dd5c90212744dbcde63148994926a8ddc5a23212ab88944b"
+  },
+  "limits": [
+    "no physical calibration",
+    "provisional gate and triplet timing",
+    "CV target in octaves, not volts",
+    "not USB device emulation"
+  ]
+}
