@@ -27,7 +27,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          image='rust:1.100.0-trixie'
+          image='rust@sha256:e84068000361bf3d4a5ba2b7647f62893528b1eb9f847d7a23b493f5ce8ea254'
           docker pull --platform linux/amd64 "$image"
           digest="$(docker image inspect --format '{{index .RepoDigests 0}}' "$image")"
           [[ "$digest" =~ ^rust@sha256:[0-9a-f]{64}$ ]]
@@ -41,7 +41,7 @@ jobs:
         run: |
           set -euo pipefail
           work="$RUNNER_TEMP/pcm24-rebuild"
-          docker run --rm --network none --platform linux/amd64 -v "$work:/work:rw" "fm1-pcm24-build:${GITHUB_RUN_ID}" bash -ec 'git config --global --add safe.directory /work/upstream; bash /work/build_pcm24.sh /work/upstream /work/out 1.100.0 || { test ! -f /work/out/usb-tests.log || tail -n 40 /work/out/usb-tests.log; test ! -f /work/out/build.log || tail -n 40 /work/out/build.log; exit 1; }; cat /work/out/provenance.txt; grep "test result:" /work/out/usb-tests.log; cat /work/out/status /work/out/SHA256SUMS; stat -c "FM1_BUILD_BYTES %s" /work/out/fm1-live-pcm24; if grep -q "^2abda55046f1eccc5d514b6123e9f5aed99fad9425213a96e98e6525dcf7e283 " /work/out/SHA256SUMS; then echo FM1_PCM24_REPRODUCTION EXACT_MATCH; else echo FM1_PCM24_REPRODUCTION DIFFERENT_CANDIDATE_NOT_ACCEPTED; fi'
+          docker run --rm --network none --platform linux/amd64 -v "$work:/work:rw" "fm1-pcm24-build:${GITHUB_RUN_ID}" bash -ec 'git config --global --add safe.directory /work/upstream; chown -R root:root /work/upstream; bash -x /work/build_pcm24.sh /work/upstream /work/out 1.100.0 || { test ! -f /work/out/checkout.log || tail -n 40 /work/out/checkout.log; test ! -f /work/out/usb-tests.log || tail -n 40 /work/out/usb-tests.log; test ! -f /work/out/build.log || tail -n 40 /work/out/build.log; exit 1; }; cat /work/out/provenance.txt; grep "test result:" /work/out/usb-tests.log; cat /work/out/status /work/out/SHA256SUMS; stat -c "FM1_BUILD_BYTES %s" /work/out/fm1-live-pcm24; if grep -q "^2abda55046f1eccc5d514b6123e9f5aed99fad9425213a96e98e6525dcf7e283 " /work/out/SHA256SUMS; then echo FM1_PCM24_REPRODUCTION EXACT_MATCH; else echo FM1_PCM24_REPRODUCTION DIFFERENT_CANDIDATE_NOT_ACCEPTED; fi'
           docker image rm "fm1-pcm24-build:${GITHUB_RUN_ID}"
       - name: Clean ephemeral build directory
         if: always()
