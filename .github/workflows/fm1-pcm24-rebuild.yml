@@ -1,4 +1,4 @@
-name: FM1 PCM24 pinned reproduction one-off
+name: FM1 PCM24 separate candidate parity acceptance
 on:
   push:
     branches: [test/fm1-pcm24-rebuild]
@@ -7,7 +7,7 @@ permissions: {}
 jobs:
   reproduce:
     runs-on: ubuntu-22.04
-    timeout-minutes: 18
+    timeout-minutes: 22
     steps:
       - name: Fetch pinned public build inputs
         shell: bash
@@ -42,10 +42,63 @@ jobs:
           set -euo pipefail
           work="$RUNNER_TEMP/pcm24-rebuild"
           docker run --rm --network none --platform linux/amd64 -v "$work:/work:rw" "fm1-pcm24-build:${GITHUB_RUN_ID}" bash -ec 'git config --global --add safe.directory /work/upstream; chown -R root:root /work/upstream; bash -x /work/build_pcm24.sh /work/upstream /work/out 1.100.0 || { test ! -f /work/out/checkout.log || tail -n 40 /work/out/checkout.log; test ! -f /work/out/usb-tests.log || tail -n 40 /work/out/usb-tests.log; test ! -f /work/out/build.log || tail -n 40 /work/out/build.log; exit 1; }; cat /work/out/provenance.txt; grep "test result:" /work/out/usb-tests.log; cat /work/out/status /work/out/SHA256SUMS; stat -c "FM1_BUILD_BYTES %s" /work/out/fm1-live-pcm24; if grep -q "^2abda55046f1eccc5d514b6123e9f5aed99fad9425213a96e98e6525dcf7e283 " /work/out/SHA256SUMS; then echo FM1_PCM24_REPRODUCTION EXACT_MATCH; else echo FM1_PCM24_REPRODUCTION DIFFERENT_CANDIDATE_NOT_ACCEPTED; fi'
-          docker image rm "fm1-pcm24-build:${GITHUB_RUN_ID}"
+      - name: Verify the independently reviewed new candidate and prepare read-only inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          work="$RUNNER_TEMP/pcm24-rebuild"
+          mkdir "$work/inputs" "$work/verify" "$work/captures" "$work/rootfs"
+          sudo install -m 500 -o "$(id -u)" -g "$(id -g)" "$work/out/fm1-live-pcm24" "$work/inputs/candidate"
+          echo "48acffcc085ca2bb32108a188ba9de29f519484d81422a6539d9162222794453  $work/inputs/candidate" | sha256sum -c -
+          cd "$work"
+          curl --fail --silent --show-error --location --max-time 40 --max-filesize 3039602 --proto '=https' 'https://github.com/joakimeriksson/fm1-emu/releases/download/v0.6.0/fm1-emu-0.6.0-linux-x86_64.tar.gz' -o official.tar.gz
+          echo '68ab90db2ed4aac39de8f97c48c934350a5c489c5ab50669d56b2aef26a2d5d0  official.tar.gz' | sha256sum -c -
+          tar -xOzf official.tar.gz fm1-emu-0.6.0-linux-x86_64/fm1-live > inputs/official
+          curl --fail --silent --show-error --location --max-time 40 --max-filesize 699956 --proto '=https' 'https://raw.githubusercontent.com/m-vave/fm1_open/4c7496daac04a95ff10d1afdcc8f9ead2dbabc41/sdk/firmware/FM-1_015.fwsc' -o inputs/v15.fwsc
+          curl --fail --silent --show-error --location --max-time 40 --max-filesize 610286 --proto '=https' 'https://github.com/hugelton/Felucca/releases/download/v1.8.4/felucca-1.8.4.fwsc' -o inputs/felucca.fwsc
+          printf '%s\n' 'dcd6016abb2c8166e919ff9b4742543f04b1df916c568b5fe80afdf1774302b6  inputs/official' 'db1642b2b6fa5c2cccb11ffd13878068bb28601678d3644049f99dc40e7edb8a  inputs/v15.fwsc' 'fdc33af18a8af69a5c4a490afe94e116a5b486608ebb0a17ecb6e539ee3c4ebe  inputs/felucca.fwsc' | sha256sum -c -
+          chmod 500 inputs/official
+          chmod 400 inputs/*.fwsc
+          cd "$work/verify"
+          for file in verify_pcm24.py pcm_capture.py netguard.py; do
+            curl --fail --silent --show-error --location --max-time 30 --proto '=https' "https://raw.githubusercontent.com/josxtm/FM1-USB-MULTIBOOT-/a6fe2754533471ecc95afaf357eb27645cbbb367/fm1-practice/knowledge-base/emulator/headless/$file" -o "$file"
+          done
+          printf '%s\n' '900f596a57e2e5b8a81b51eeb57d6d548541dd28fd13fecff5480318fdf208e0  verify_pcm24.py' '566d5cb625ed3b2065c4ad3a63817a11e5c61ebf39e2a38a3590d67fd4a012fd  pcm_capture.py' '9ebddebf9e465ab7705119420f2f945d77faaafee74bd4d183b7f6bfb037132f  netguard.py' | sha256sum -c -
+      - name: Stage Debian runtime and execute original acceptance under Bubblewrap
+        shell: bash
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/pcm24-rebuild"
+          cname="fm1-pcm24-runtime-${GITHUB_RUN_ID}"
+          if [ ! -x /usr/bin/bwrap ]; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends bubblewrap
+          fi
+          docker run --name "$cname" --platform linux/amd64 "fm1-pcm24-build:${GITHUB_RUN_ID}" bash -ec 'apt-get update -qq; DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends python3 iproute2 util-linux; dpkg-query -W libc6 python3 iproute2 util-linux'
+          docker export "$cname" | tar -xf - -C "$work/rootfs" --no-same-owner usr
+          docker rm "$cname"
+          for round in 1 2; do
+            /usr/bin/bwrap --unshare-user --unshare-pid --unshare-ipc --unshare-uts --unshare-net --die-with-parent --clearenv --setenv LANG C --ro-bind "$work/rootfs/usr" /usr --symlink usr/bin /bin --symlink usr/lib /lib --symlink usr/lib64 /lib64 --dev /dev --proc /proc --tmpfs /tmp --ro-bind "$work/inputs" /inputs --ro-bind "$work/verify" /code --bind "$work/captures" /work --chdir /work -- /usr/bin/python3 -B /code/verify_pcm24.py --worker "$(readlink /proc/self/ns/net)" --root "/work/round-$round" --candidate /inputs/candidate --candidate-sha 48acffcc085ca2bb32108a188ba9de29f519484d81422a6539d9162222794453 --official /inputs/official --v15 /inputs/v15.fwsc --felucca /inputs/felucca.fwsc
+          done
+          python3 -B - "$work/captures" <<'PY'
+          import json, pathlib, sys, hashlib
+          root=pathlib.Path(sys.argv[1])
+          pins={'pcm16':'db4abb81b2129ffef36b0391e3aa0a48132d3f411d25d1ccfd9b181db3eafa8d','pcm24':'cd33b4ff4e585a172bd74d4793e24fcd22423a200d64c6b23cc7f44e8f073627','pcm24-quiet':'fe571523f2e013ed3e49d56c4d16b03fd586e89acfe6391fc87ebe672cd86482'}
+          out=[]
+          for i in (1,2):
+              p=root/('round-'+str(i))
+              r=json.loads((p/'acceptance.json').read_text())
+              if r['status']!='PASS_CAPTURE_AND_PCM16_PARITY': raise RuntimeError('acceptance')
+              got={n:hashlib.sha256((p/n/'usb.pcm').read_bytes()).hexdigest() for n in pins}
+              if got!=pins: raise RuntimeError('historical PCM differs: '+str(got))
+              out.append({'round':i,'status':r['status'],'hashes':got,'v15_peak':r['v15_peak'],'v15_frames':r['v15_frames'],'felucca_frames':r['felucca_frames'],'quiet_peak':r['v15_signal_control']['quiet']['peak']})
+          print('FM1_PCM24_NEW_CANDIDATE_ACCEPTANCE',json.dumps({'status':'MATCHED_HISTORICAL_PCM_TWO_ROUNDS','candidate_sha256':'48acffcc085ca2bb32108a188ba9de29f519484d81422a6539d9162222794453','rounds':out},sort_keys=True))
+          PY
       - name: Clean ephemeral build directory
         if: always()
         shell: bash
         run: |
-          docker rm -f "fm1-pcm24-deps-${GITHUB_RUN_ID}" >/dev/null 2>&1 || true
+          docker rm -f "fm1-pcm24-deps-${GITHUB_RUN_ID}" "fm1-pcm24-runtime-${GITHUB_RUN_ID}" >/dev/null 2>&1 || true
+          docker image rm "fm1-pcm24-build:${GITHUB_RUN_ID}" >/dev/null 2>&1 || true
           docker run --rm --network none -v "$RUNNER_TEMP/pcm24-rebuild:/work:rw" debian:13 sh -c 'find /work -mindepth 1 -maxdepth 1 -exec rm -rf -- {} +' || true
