@@ -91,6 +91,7 @@ function fm1BatchRun() {
   const lock=LockService.getScriptLock();
   lock.waitLock(5000);
   try {
+    PropertiesService.getScriptProperties().setProperty('FM1_BATCH_LAST_OK','false');
     const start=Date.now();
     const root=fm1BatchRoot_(owner);
     const originals=fm1BatchDir_(root,'01-ORIGINALS',owner,false);
