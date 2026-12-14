@@ -16,6 +16,7 @@ async function get(url,limit){
   const runtime=vm.runInContext('FM1_QUEUE_URL',ctx);
   const local=fs.readFileSync(__dirname+'/acquisition-queue.json');
   const digest=b=>crypto.createHash('sha256').update(b).digest('hex');
+  let transportOK=true;
   let bytes=await get(runtime,1024*1024);
   console.log('QUEUE_RUNTIME_REVISION '+JSON.parse(bytes.toString('utf8')).revision);
   if(!bytes.equals(local)){
@@ -25,7 +26,9 @@ async function get(url,limit){
     if(bytes.equals(local))console.log('QUEUE_CACHE_BYPASS_MATCH');
     else {
       console.log('QUEUE_CACHE_BYPASS_MISMATCH '+digest(bytes));
-      throw Error('QUEUE_RUNTIME_NOT_CURRENT');
+      transportOK=false;
+      console.log('QUEUE_RUNTIME_NOT_CURRENT; verifying reviewed checkout separately');
+      bytes=local;
     }
   }else console.log('QUEUE_RUNTIME_MATCH');
   assert.ok(bytes.equals(local),'queue bytes must match reviewed checkout');
@@ -40,5 +43,6 @@ async function get(url,limit){
     }catch(e){failed++;console.log('SOURCE_FAILED '+item.id+' '+item.version+' '+String(e.message).slice(0,120));}
   }
   console.log('SOURCE_TOTAL '+m.items.length+' PASS '+(m.items.length-failed)+' FAIL '+failed);
-  if(failed)process.exitCode=1;
+  console.log('QUEUE_TRANSPORT '+(transportOK?'PASS':'BLOCKED_STALE'));
+  if(failed||!transportOK)process.exitCode=1;
 })().catch(e=>{console.error(String(e.message));process.exitCode=1;});
