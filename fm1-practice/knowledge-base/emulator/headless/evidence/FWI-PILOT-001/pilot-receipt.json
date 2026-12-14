@@ -1,0 +1,139 @@
+{
+  "schema": "fm1.emulator.test/v1",
+  "profile": "native-felucca-184",
+  "mode": "FULL_SYSTEM",
+  "adapter": "native-shot",
+  "request_sha256": "f9a999cdc05939307736f328c66c39b6703b214491b4bd241e5968f45afe25b6",
+  "engine_sha256": "dcd6016abb2c8166e919ff9b4742543f04b1df916c568b5fe80afdf1774302b6",
+  "subject_sha256": "fdc33af18a8af69a5c4a490afe94e116a5b486608ebb0a17ecb6e539ee3c4ebe",
+  "status": "CAPTURE_VERIFIED",
+  "capabilities": {
+    "lcd.ppm": {
+      "status": "CAPTURE_VERIFIED",
+      "artifact": {
+        "bytes": 172815,
+        "sha256": "eb45caec61df76e868b706b4104bb75cafd9fa4bfcf8edbaf108fab24ddc7cf8",
+        "path": "work/lcd.ppm"
+      },
+      "width": 240,
+      "height": 240
+    },
+    "usb.audio.in.s16le": {
+      "status": "CAPTURE_VERIFIED",
+      "artifact": {
+        "bytes": 429936,
+        "sha256": "b740cc7e9f6727e5ff553c0a8e9ec36f344f247e0d58bc6a66860f716c9b9e64",
+        "path": "usb.raw"
+      },
+      "rate_hz": 44100,
+      "channels": 2,
+      "frames": 107484,
+      "packets": 2436,
+      "empty": 0,
+      "underruns": 0,
+      "valid_bits": 16
+    },
+    "usb.sysex.read": {
+      "status": "CAPTURE_VERIFIED",
+      "request": "f07d464c05001df7",
+      "response": "f07d464c05001d0d0140404010404c454e0000f7",
+      "response_ms": 1202
+    },
+    "panel.input": {
+      "status": "CAPTURE_VERIFIED",
+      "key_id": 21,
+      "midi_pair": [
+        "903c64",
+        "803c00"
+      ]
+    },
+    "usb.midi.host_to_device": {
+      "status": "CAPTURE_VERIFIED",
+      "sent": [
+        [
+          1200,
+          "f07d464c05001df7"
+        ],
+        [
+          2000,
+          "903c64"
+        ],
+        [
+          2400,
+          "803c00"
+        ]
+      ],
+      "acknowledged_packets": 3,
+      "received": [
+        [
+          1202,
+          "f07d464c05001d0d0140404010404c454e0000f7"
+        ],
+        [
+          1353,
+          "903c64"
+        ],
+        [
+          1559,
+          "803c00"
+        ]
+      ],
+      "received_packets": 3
+    },
+    "usb.midi.bidirectional": {
+      "status": "CAPTURE_VERIFIED",
+      "sent": [
+        [
+          1200,
+          "f07d464c05001df7"
+        ],
+        [
+          2000,
+          "903c64"
+        ],
+        [
+          2400,
+          "803c00"
+        ]
+      ],
+      "acknowledged_packets": 3,
+      "received": [
+        [
+          1202,
+          "f07d464c05001d0d0140404010404c454e0000f7"
+        ],
+        [
+          1353,
+          "903c64"
+        ],
+        [
+          1559,
+          "803c00"
+        ]
+      ],
+      "received_packets": 3
+    }
+  },
+  "run_path": "run",
+  "manifest": {
+    "bytes": 1177,
+    "sha256": "20dbc62b0f7efa9da1424cf4c50580a14ad57ebb23455f040eed296fb9e75231",
+    "path": "manifest.json"
+  },
+  "isolation": {
+    "readonly_inputs": true,
+    "network_changed": true,
+    "loopback": true,
+    "interfaces": [
+      "lo"
+    ],
+    "main_routes": 0,
+    "external_route": false
+  },
+  "log": {
+    "bytes": 2106,
+    "sha256": "8fd0d8817518c655a6df802a0e977dbda760f237f27dca679611578015791c21",
+    "path": "engine.log"
+  },
+  "limitation": "Virtual capture only. No physical or multiuser certification."
+}

@@ -1,0 +1,65 @@
+{
+  "schema": "fm1.emulator.test/v1",
+  "profile": "native-felucca-184",
+  "mode": "FULL_SYSTEM",
+  "adapter": "native-shot",
+  "request_sha256": "7f9b72fac52d46d2368e832dd41dc22ab6924e5a9b9fbf2f1159ba1f822b9fab",
+  "engine_sha256": "dcd6016abb2c8166e919ff9b4742543f04b1df916c568b5fe80afdf1774302b6",
+  "subject_sha256": "fdc33af18a8af69a5c4a490afe94e116a5b486608ebb0a17ecb6e539ee3c4ebe",
+  "status": "CAPTURE_VERIFIED",
+  "capabilities": {
+    "lcd.ppm": {
+      "status": "CAPTURE_VERIFIED",
+      "artifact": {
+        "bytes": 172815,
+        "sha256": "c02e819296a96986eb6750e76b56c8283734a5e481291ac76cc29c4f06a45398",
+        "path": "work/lcd.ppm"
+      },
+      "width": 240,
+      "height": 240
+    },
+    "usb.audio.in.s16le": {
+      "status": "CAPTURE_VERIFIED",
+      "artifact": {
+        "bytes": 429936,
+        "sha256": "1cc42d324f6ea9b422f99997fe7f49d97705d24e5586437d38a1df0786017534",
+        "path": "usb.raw"
+      },
+      "rate_hz": 44100,
+      "channels": 2,
+      "frames": 107484,
+      "packets": 2436,
+      "empty": 0,
+      "underruns": 0,
+      "valid_bits": 16
+    },
+    "usb.sysex.read": {
+      "status": "CAPTURE_VERIFIED",
+      "request": "f07d464c05001df7",
+      "response": "f07d464c05001d0d0140404010404c454e0000f7",
+      "response_ms": 1202
+    }
+  },
+  "run_path": "run",
+  "manifest": {
+    "bytes": 1056,
+    "sha256": "dc82c6b8a3d8aa72c4f461dc7baaa9327fe7f15d20eed0087d51ea089a298a2f",
+    "path": "manifest.json"
+  },
+  "isolation": {
+    "readonly_inputs": true,
+    "network_changed": true,
+    "loopback": true,
+    "interfaces": [
+      "lo"
+    ],
+    "main_routes": 0,
+    "external_route": false
+  },
+  "log": {
+    "bytes": 1854,
+    "sha256": "d47c65f75f909c7849ec7b6f7f72da8b8658f0af4126fdc5910db00a5f4e3ffd",
+    "path": "engine.log"
+  },
+  "limitation": "Virtual capture only. No physical or multiuser certification."
+}

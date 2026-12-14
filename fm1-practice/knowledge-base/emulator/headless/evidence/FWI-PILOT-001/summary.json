@@ -1,0 +1,39 @@
+{
+  "consumer": "FWI-001",
+  "execution": "delegated",
+  "pilot": "FWI-PILOT-001",
+  "source_commit": "24ac7e4e833ecc3d978dda98aa8d27a4c8671a4f",
+  "lab_commit": "ec7ea14f3c18e4c8ec4b75cd1da2f06454b3bbee",
+  "cases": {
+    "pilot": {
+      "start_utc": "2026-12-14T01:13:53Z",
+      "end_utc": "2026-12-14T01:13:56Z",
+      "exit_dispatch": 0,
+      "exit_verify_only": 0,
+      "receipt_sha256": "a871321ffb33a0e6240e4dfbe78b28a7bef10c569585842ca6d2d9dd9da3f312",
+      "request_sha256": "f9a999cdc05939307736f328c66c39b6703b214491b4bd241e5968f45afe25b6",
+      "pcm16_peak_abs": 13172,
+      "pcm16_rms": 1321.339293
+    },
+    "no-panel": {
+      "start_utc": "2026-12-14T01:13:56Z",
+      "end_utc": "2026-12-14T01:13:59Z",
+      "exit_dispatch": 0,
+      "exit_verify_only": 0,
+      "receipt_sha256": "5b4c02a5e1c3b63e5e1828ec9be452952e13f4f1c08ec01ef70499cc93ddedf3",
+      "request_sha256": "b4788ac2553130797596e65ce5e93fad0df42c1c2e60770f5fa2d0d2aea799dd",
+      "pcm16_peak_abs": 13049,
+      "pcm16_rms": 967.699207
+    },
+    "idle": {
+      "start_utc": "2026-12-14T01:13:59Z",
+      "end_utc": "2026-12-14T01:14:01Z",
+      "exit_dispatch": 0,
+      "exit_verify_only": 0,
+      "receipt_sha256": "53f27f8e28317ea58d698b769474af088714f3232b6b0a0dd274536e8a3f9092",
+      "request_sha256": "7f9b72fac52d46d2368e832dd41dc22ab6924e5a9b9fbf2f1159ba1f822b9fab",
+      "pcm16_peak_abs": 0,
+      "pcm16_rms": 0.0
+    }
+  }
+}

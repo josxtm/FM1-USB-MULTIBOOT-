@@ -1,0 +1,90 @@
+{
+  "schema": "fm1.emulator.test/v1",
+  "profile": "native-felucca-184",
+  "mode": "FULL_SYSTEM",
+  "adapter": "native-shot",
+  "request_sha256": "b4788ac2553130797596e65ce5e93fad0df42c1c2e60770f5fa2d0d2aea799dd",
+  "engine_sha256": "dcd6016abb2c8166e919ff9b4742543f04b1df916c568b5fe80afdf1774302b6",
+  "subject_sha256": "fdc33af18a8af69a5c4a490afe94e116a5b486608ebb0a17ecb6e539ee3c4ebe",
+  "status": "CAPTURE_VERIFIED",
+  "capabilities": {
+    "lcd.ppm": {
+      "status": "CAPTURE_VERIFIED",
+      "artifact": {
+        "bytes": 172815,
+        "sha256": "4ea8928e0e5dce3fa32028a38f53a0bc827d68ae0f6c62512d784b75c93cf111",
+        "path": "work/lcd.ppm"
+      },
+      "width": 240,
+      "height": 240
+    },
+    "usb.audio.in.s16le": {
+      "status": "CAPTURE_VERIFIED",
+      "artifact": {
+        "bytes": 429936,
+        "sha256": "e3287ba68100b4f0b5b8a4925bbeea081a73cb7a38378f31a34f64cbf442a7a5",
+        "path": "usb.raw"
+      },
+      "rate_hz": 44100,
+      "channels": 2,
+      "frames": 107484,
+      "packets": 2436,
+      "empty": 0,
+      "underruns": 0,
+      "valid_bits": 16
+    },
+    "usb.sysex.read": {
+      "status": "CAPTURE_VERIFIED",
+      "request": "f07d464c05001df7",
+      "response": "f07d464c05001d0d0140404010404c454e0000f7",
+      "response_ms": 1202
+    },
+    "usb.midi.host_to_device": {
+      "status": "CAPTURE_VERIFIED",
+      "sent": [
+        [
+          1200,
+          "f07d464c05001df7"
+        ],
+        [
+          2000,
+          "903c64"
+        ],
+        [
+          2400,
+          "803c00"
+        ]
+      ],
+      "acknowledged_packets": 3,
+      "received": [
+        [
+          1202,
+          "f07d464c05001d0d0140404010404c454e0000f7"
+        ]
+      ],
+      "received_packets": 1
+    }
+  },
+  "run_path": "run",
+  "manifest": {
+    "bytes": 1136,
+    "sha256": "0afa547b9a931878ef3c2e4caf24bc7732765034673318a0e2c87dbebea47bf7",
+    "path": "manifest.json"
+  },
+  "isolation": {
+    "readonly_inputs": true,
+    "network_changed": true,
+    "loopback": true,
+    "interfaces": [
+      "lo"
+    ],
+    "main_routes": 0,
+    "external_route": false
+  },
+  "log": {
+    "bytes": 1982,
+    "sha256": "abdf6e45c67a48f8743afc43eb9bc40c00bf594ba15b4b7c1899c76482c230a3",
+    "path": "engine.log"
+  },
+  "limitation": "Virtual capture only. No physical or multiuser certification."
+}
