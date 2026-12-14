@@ -55,3 +55,9 @@ Acid-303 utiliza la voz TB-303 de Lemus modificada por sd88me. Las fuentes y los
 python -m td3mo.interop output/session fixtures/native.json --expected-report-sha256 <PIN_INFORME> --expected-executable-sha256 <PIN_EJECUTABLE>
 ```
 Los dos pines deben provenir de una fuente independiente y confiable, no calcularse de un recibo no confiable para darlo por bueno. El verificador revisa artefactos y metadatos, no ejecuta ni autentica el binario ni verifica bytes F32 ausentes. No cambia la elegibilidad del contrato FM1 v1. La [relectura del recibo nativo](evidence/TD3-CJ-002/README.md) incluye ambos pines y puede repetirse sin compilar.
+
+## TD3-DJ-002 · Propuesta universal offline
+[Contrato, escenario, pruebas y límites](docs/TD3-DJ-002.md) · [Puertos lógicos y calibración futura](docs/TD3-DJ-002-PHYSICAL.md). Perfil TD-3-MO separado. El escenario conserva FM1 v1 intacto, usa sumideros simulados y no activa consumidores ni destinos CHO.
+
+## TD3-DIR-002/003 · Secuenciador, panel y audio experimental
+[Track y transporte](DIGITAL-DIR-002.md) · [Panel y audio](DIGITAL-DIR-003.md). Los nuevos modelos son experimentales, con recibo separado de la sesión nativa histórica. Consultar [puerta de RC1 consolidada](RC1-CONSOLIDATION.md) antes de utilizar el conjunto.
