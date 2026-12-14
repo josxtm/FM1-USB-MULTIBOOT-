@@ -26,7 +26,7 @@
       "role": "sysex_pattern_candidate",
       "revision": "e5b0d9ab3e1cfdc69e684ebe1078202277b5a7a4",
       "license": "MIT",
-      "verification": "codec_blob_verified_execution_pending"
+      "verification": "codec_blob_verified_synthetic_tests_pass"
     },
     {
       "name": "Lemus",
