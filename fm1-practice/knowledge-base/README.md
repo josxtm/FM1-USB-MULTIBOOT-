@@ -79,3 +79,7 @@ La base central es la memoria verificable del ecosistema. [FM1 DOCUMENTATION STA
 
 ## Almacén central privado de entregables
 Consultar [FM1-CENTRAL-ARCHIVE.md](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/FM1-CENTRAL-ARCHIVE.md) tras su integración en main. El maestro privado no se reconstruye ni publica: consultar el depósito, recuperar versión autorizada, guardar la nueva entrega y verificarla; informar bloqueo si falta acceso. CHOA y CHOCOR mantienen sus funciones de auditoría y coordinación, no nuevos permisos de almacenamiento.
+
+
+## FM1 FIRMWARE INTELLIGENCE (FWI-001)
+Especialización de FIRMWARE LAB, usa catálogo central y emulator-qa. Consultar [operación](firmware-intelligence/README.md) y [guion maestro](firmware-intelligence/MASTER-PLAN.md). Candidato offline de selección/cola y puntuación, sin descargador ni ejecución desplegada. Los informes futuros se comparten por CONTRACT v2 y el índice global, sin destinos nuevos ni acuses implícitos. Todos los consumidores los revisan en su ciclo autorizado; los pausados permanecen pausados.
