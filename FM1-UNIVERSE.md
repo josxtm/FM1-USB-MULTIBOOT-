@@ -1,11 +1,11 @@
 # FM1 UNIVERSE — ARCHITECTURE & PROTOCOLS
 
-**Revisión 1.5.0 · 2026-12-13 · MWAVE-FM1**
+**Revisión 1.6.0 · 2026-12-14 · MWAVE-FM1**
 
 Referencia descriptiva común: [FM1-UNIVERSE.json](FM1-UNIVERSE.json). Separa inventario humano, relaciones técnicas declaradas, hipótesis e integraciones demostradas. Este mapa no es un sistema ejecutor, una nueva automatización ni una autorización.
 
 ## Inventario
-31 elementos de representación (incluye roles, registros, infraestructura y observadores; no 31 agentes), 74 relaciones descriptivas. Se conservan las 16 identidades y 23 aristas históricas de AUTO-RESOLVED. PROJECTS.json conserva identidades de descubrimiento; los alias kb → knowledge, knowledge (subrol) → knowledge-radar y choa/chocor → cho evitan duplicidades.
+32 elementos de representación (incluye roles, registros, infraestructura y observadores; no 32 agentes), 78 relaciones descriptivas. Se conservan las 16 identidades y 23 aristas históricas de AUTO-RESOLVED. PROJECTS.json conserva identidades de descubrimiento; los alias kb → knowledge, knowledge (subrol) → knowledge-radar y choa/chocor → cho evitan duplicidades.
 
 | ID | Elemento | Tipo | Responsabilidad | Fuente |
 | --- | --- | --- | --- | --- |
@@ -41,6 +41,7 @@ Referencia descriptiva común: [FM1-UNIVERSE.json](FM1-UNIVERSE.json). Separa in
 | firmware-lab | FM1 FIRMWARE LAB | initiative | Investigación comparativa, primeros pasos y diseño transversal de reutilización de firmwares; sin ejecutor autónomo. | [canónica](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/docs/module-coordination/firmware-lab.md) |
 
 | chords | FM1 CHORDS !! | product | APK Android independiente de visualización armónica animada y audio offline; prototipo fuente, compilación y paridad 99% pendientes. | [canónica](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/feat/fm1-chords-android/fm1-chords/README.md) |
+| td3-mo-emulator | TD-3-MO EMULATOR LAB | product | Banco headless independiente; infraestructura y contrato verificados localmente (3 tests); DSP, secuenciador, puertos y validación física pendientes. | [canónica](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/feat/td3-mo-emulator-lab/td3-mo-emulator/README.md) |
 
 ## Mapa de relaciones
 
@@ -176,6 +177,10 @@ Diagrama resumido; el inventario de aristas completo es el JSON. Las flechas no 
 | chords | music-analyzer | harmonic-visualization | conceptual | descriptive_only |
 | chords | link | midi-observation | conceptual | descriptive_only |
 | chords | emulator-qa | software-review | conceptual | descriptive_only |
+| td3-mo-emulator | emulator-qa | software-review | conceptual | descriptive_only |
+| td3-mo-emulator | connection-lab | virtual-connection | conceptual | descriptive_only |
+| td3-mo-emulator | link | midi-observation | conceptual | descriptive_only |
+| td3-mo-emulator | td3-practice | musical-learning | conceptual | descriptive_only |
 
 ## Protocolos y directivas
 
