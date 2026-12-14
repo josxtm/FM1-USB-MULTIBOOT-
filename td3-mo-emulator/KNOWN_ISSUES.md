@@ -11,3 +11,5 @@
 - TD3-003: banco sintético y scheduler probados; firmware 2.0.1 externo documentado; codec MIT exacto y adaptador publicados, ejecución del adaptador pendiente. Track/song no documentado por SysEx. Triplet y gate ratio provisionales; mismo pitch con slide no equivale a dos notas MIDI superpuestas.
 - TD3-004: segmentos gate lógicos disponibles, no voltajes, calibración ni puertos del SO.
 - TD3-005: cinco pins y licencias iniciales, Open303 no verificada en raíz, dependencias transitivas pendientes. No binario AGPL distribuido.
+
+- Native transfer: pinned source readable through GitHub connector, but local compiler cannot retrieve it (DNS; archive and raw access attempts also unavailable). Manifest and adapter ready; C++ stub only, not a real backend. Commander codec execution still pending. No new workflows created.
