@@ -1,0 +1,113 @@
+{
+  "directive": "EMU-DJAV-004",
+  "profiles": {
+    "workbench-v14": {
+      "status": "PASS",
+      "mode": "HOST_WASM",
+      "request_sha256": "20e89b49f765822d255a1efed799747befe0aeb3745b77657bd6985a61d9a3d5",
+      "receipt_sha256": "a27d8abbec9f1f883b7fefe777ad2b4d49d347eecec5f893bb069a5a52212b7b",
+      "artifact_count": 2,
+      "lcd_sha256": "5a4e8f13602fd2c3270e098f7d9fe492a0d7d38b83d428572e5bc215e3a8ca52",
+      "lcd_sha256_control": "1141b75c0b7ea470d3771e1f2b81671731592f3f95890b7a1818edc1f56d7810",
+      "pcm_sha256": "1f8c299cc868a965d5d0d0d5c15882cc0400c7a1dd29f8e596ff03c4d5c93ff1",
+      "pcm_frames": 145536,
+      "midi_peak": 0.22529470920562744,
+      "idle_peak": 0.0,
+      "concurrent_verified_processes": 4,
+      "unchanged_concurrent_peers": 3,
+      "flash": "metadata only in verifier; producer checked exact in-memory restore",
+      "usb_or_physical": "NOT_EXECUTED"
+    },
+    "sloop-wasm": {
+      "status": "PASS",
+      "mode": "HOST_WASM",
+      "request_sha256": "79231a945de2a3edbfd82a94240ada20285bf03bfaa69384c53a0eb875f1508b",
+      "receipt_sha256": "8b7f8de6fda6cf4e67b22bf3abc99ab835e98def5ec1303d99f99be7c77ea806",
+      "artifact_count": 2,
+      "lcd_sha256": "e994ac9d116f1d6eef465db80f186edcb5ba0164886e1177b134cfd33c809a57",
+      "lcd_sha256_control": "0234094f1af7577b4ab32fffa21182b6fd335119263ebf1648dcffc5b1988ab4",
+      "pcm_sha256": "1bf7e61f9180c277357ffe6f5727db05b7a1cb72608b41f4db5b58e79e113d61",
+      "pcm_frames": 145536,
+      "midi_peak": 0.42724609375,
+      "idle_peak": 0.0,
+      "concurrent_verified_processes": 4,
+      "unchanged_concurrent_peers": 3,
+      "flash": "metadata only in verifier; producer checked exact in-memory restore",
+      "usb_or_physical": "NOT_EXECUTED"
+    },
+    "felucca-wasm": {
+      "status": "PASS",
+      "mode": "HOST_WASM",
+      "request_sha256": "708eec45bfdb5bd0a050852e4c0deffa3cc28e32219e6c01f9d15b53cc9f4f4b",
+      "receipt_sha256": "9ccaff386f22bb29bb89ded662736266a0b14c278695830a17c9f485bf4871b6",
+      "artifact_count": 2,
+      "lcd_sha256": "67395c971e21e3049e8dbe59c18806d80117350dba94e6cbefd0a954d054c4cc",
+      "lcd_sha256_control": "04ebcd827395607c154caf809e2f7f99b84aed5a39ff2a07ed5eedd62efed2dd",
+      "pcm_sha256": "4e93445d2a2195a8145eeeffe404e1faa193fcab633a222b1ad952bd0aecfae9",
+      "pcm_frames": 145536,
+      "midi_peak": 0.496490478515625,
+      "idle_peak": 0.0,
+      "concurrent_verified_processes": 4,
+      "unchanged_concurrent_peers": 3,
+      "flash": "metadata only in verifier; producer checked exact in-memory restore",
+      "usb_or_physical": "NOT_EXECUTED"
+    },
+    "pocket-v15": {
+      "status": "PASS",
+      "mode": "FULL_SYSTEM_WASM",
+      "request_sha256": "09fbff40b7d33e987924f7dcf80502719dc981ccb1b142f89921b61fc28bab30",
+      "receipt_sha256": "6b0789301d7143ca2b82b3980a487bddd81c29680c564df47d3acbf2565de486",
+      "artifact_count": 2,
+      "lcd_sha256": "58413e1c81664fffc9e1abcd512063b3181125d3b9b9fc5504bb20b4bd558dd6",
+      "lcd_sha256_control": "56b7a5e299094ee2367be0e28769b19ebeb9b955099965be423a0140778ea31f",
+      "pcm_sha256": "57dd779a42a117b9141da792269c7007f5693c382dab7c8ca6148778ab27df2c",
+      "pcm_frames": 138496,
+      "midi_peak": 0.102630615234375,
+      "idle_peak": 3.0517578125e-05,
+      "concurrent_verified_processes": 4,
+      "unchanged_concurrent_peers": 3,
+      "flash": "metadata only in verifier; producer checked exact in-memory restore",
+      "usb_or_physical": "NOT_EXECUTED"
+    }
+  },
+  "worker_controls": {
+    "distinct_network_namespace": true,
+    "interfaces": [
+      "lo"
+    ],
+    "no_routed_ipv4_ipv6": true,
+    "non_loopback_udp_denials": {
+      "AF_INET": 101,
+      "AF_INET6": 99
+    },
+    "node_peer_read_write_denied": true,
+    "production_tenant_isolation": "NOT_CERTIFIED"
+  },
+  "negative": {
+    "authentic_lcd_changed": "REJECTED",
+    "kit_missing": "NOT_EXECUTED",
+    "kit_same_size_corrupt": "REJECTED",
+    "unsupported_event": "REJECTED"
+  },
+  "baseline_228": "f6206a2383f9b042a4225630367489bd4bfbf1a0",
+  "compatibility_229_review": "36ce168056372541a617f70a419a45ee482d95ec",
+  "matrix_normal_and_python_optimized_byte_identical": true,
+  "matrix_source_sha256": "d7d80a1d92f8787869c3f20fb28feef84d9533847e16bc8275f4d3866d7dbcfd",
+  "unit_normal": 76,
+  "unit_optimized": 76,
+  "code_sha256": {
+    "lab_wasm_verify.py": "68e221c478a91973f79d0bf26644a4e5706350554dee259bdb21350c470af5a5",
+    "test_lab_wasm_verify.py": "4fc7dd91689fd608ac716dc2d345eef183b9ce87a9fb6343f470854df2c5ac17",
+    "wasm_verify_matrix.py": "9f8b55e63d29702d4ca268237e528da75c0abb7f4633af4fbf321379f99029ce"
+  },
+  "inputs": {
+    "kit_original_sha256": "73f9b1ed91a4ce65b159c7293562f3332fbc28563c0a5d28fb17c362737879f1",
+    "workbench_wasm_sha256": "a62ea3c162750815e8b18b5760ba24c4b5e12fdcd690ce69c038c3c76f3c9b80"
+  },
+  "coordination": {
+    "merged_dispatcher": "NOT_EXECUTED_BY_DOTJAV",
+    "native_evidence": "NOT_RERUN",
+    "private_custody": "DOTJOS",
+    "ci_remote": "NOT_CLAIMED"
+  }
+}
