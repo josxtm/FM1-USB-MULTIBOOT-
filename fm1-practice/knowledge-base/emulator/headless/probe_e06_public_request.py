@@ -170,7 +170,9 @@ def load_public_request():
     repo='josxtm/FM1-USB-MULTIBOOT-'
     branch='refs/heads/test/fm1-e06-public-request'
     require(os.environ.get('GITHUB_REPOSITORY')==repo and os.environ.get('GITHUB_REF')==branch
-        and os.environ.get('GITHUB_EVENT_NAME')=='push' and os.environ.get('GITHUB_ACTOR')=='javiermansoloredo'
+        and os.environ.get('GITHUB_EVENT_NAME')=='push'
+        and (os.environ.get('GITHUB_ACTOR'), os.environ.get('GITHUB_ACTOR_ID')) in {
+            ('javiermansoloredo','365654905'), ('josxtm','5718144')}
         and os.environ.get('GITHUB_RUN_ATTEMPT')=='1','unapproved test trigger')
     event=json.loads(Path(os.environ['GITHUB_EVENT_PATH']).read_bytes())
     before,after=event['before'],event['after']
