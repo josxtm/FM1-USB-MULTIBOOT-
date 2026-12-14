@@ -1,0 +1,59 @@
+2026-12-14T23:12:38Z
+39652299480b777ae4f434782d6b01502ee2d37d
+89283a6bbc970f66599300201b66ebfb523eb125
+Linux x86_64
+Python 3.12.14
+git version 2.56.1
+g++ (Debian 14.2.0-19) 14.2.0
+midi_engine.py: OK
+lab_contract.py: OK
+Verified 9 blobs at a4b6d227000abaac707228fcf0f5f448b2519a92
+Harness ran; inspect logs. No TD-3-MO physical fidelity claim.
+tbtest: OK
+native_voice: OK
+time.log: OK
+df.log: OK
+----------------------------------------------------------------------
+Ran 132 tests in 20.636s
+
+OK
+----------------------------------------------------------------------
+Ran 132 tests in 27.602s
+
+OK
+native_voice: OK
+midi_engine.py: OK
+lab_contract.py: OK
+build/native_voice: OK
+build/tbtest: OK
+native/audio.wav: OK
+native/report.json: OK
+native/trace.json: OK
+reference/audio.wav: OK
+reference/report.json: OK
+reference/trace.json: OK
+native-interop.json: OK
+reference-interop.json: OK
+universal-receipt.json: OK
+{"backend": "reference", "bank_read_checked": true, "bank_snapshot_sha256": "9f9c516b1f078bcb6963a312e655649ef8c9ae5523c211f9606c3577aaa22fa1", "deterministic": true, "hardware_access": false, "internal_external_equal": true, "report": {"backend": {"calibrated": false, "controls": {"cutoff": 0.5, "resonance": 0.4, "square": false, "sub": 0.5}, "kind": "reference_approximation"}, "clipped_samples": 0, "hardware_access": false, "limits": ["experimental track", "uncalibrated audio", "not FM1 v1 receipt"], "peak_pcm16": 14667, "sample_rate": 48000, "samples": 22000, "schema": "td3mo.track.audio.experimental.v1", "trace_sha256": "d5b21e5aab6c7d33bf17a13eb27bce6f305c2ac69851d71ba0f9347817807b22", "wav_sha256": "ad03f97ac8771951c9fe226aa963087f4e5952f8a6c83ab3bec2b84ab21f76c3"}, "schema": "td3mo.rc1.track_check.v1", "status": "PASS"}
+{"backend": "native", "bank_read_checked": true, "bank_snapshot_sha256": "9f9c516b1f078bcb6963a312e655649ef8c9ae5523c211f9606c3577aaa22fa1", "deterministic": true, "hardware_access": false, "internal_external_equal": true, "report": {"backend": {"calibrated": false, "controls": {"accent": 0.5, "accentDecay": 0.27, "accentSweep": 2, "cutoff": 0.5, "decay": 0.5, "devilFish": 1, "envMod": 0.5, "filterFM": 0, "filterTracking": 0, "muffler": 0, "normalDecay": 0.2, "overdrive": 0, "resonance": 0.5, "slideTime": 0, "softAttack": 0.2, "square": 0, "subOsc": 0.5, "sweepSpeed": 1, "volume": 0.7, "waveOff": 0}, "executable_sha256": "25e4c3f2ebcf6bd4cfb7e9f4c215e1f5f61612bb22b7efc77e51f68b782bebd0", "f32le_sha256": "dab906e15094dd408ed02497ed647d3285da60305e170cd4c94b7433583e2659", "kind": "external_native_unverified", "peak_f32": 0.1319212168455124}, "clipped_samples": 0, "hardware_access": false, "limits": ["experimental track", "uncalibrated audio", "not FM1 v1 receipt"], "peak_pcm16": 4323, "sample_rate": 48000, "samples": 22000, "schema": "td3mo.track.audio.experimental.v1", "trace_sha256": "d5b21e5aab6c7d33bf17a13eb27bce6f305c2ac69851d71ba0f9347817807b22", "wav_sha256": "acbaa8c04a9f2ddb9e11cdc67e9a4e4ed7e0c0c4ec66791881a3f66b6ea16c11"}, "schema": "td3mo.rc1.track_check.v1", "status": "PASS"}
+{"backend": "reference", "bank_read_checked": true, "bank_snapshot_sha256": "9f9c516b1f078bcb6963a312e655649ef8c9ae5523c211f9606c3577aaa22fa1", "deterministic": true, "hardware_access": false, "internal_external_equal": true, "report": {"backend": {"calibrated": false, "controls": {"cutoff": 0.5, "resonance": 0.4, "square": false, "sub": 0.5}, "kind": "reference_approximation"}, "clipped_samples": 0, "hardware_access": false, "limits": ["experimental track", "uncalibrated audio", "not FM1 v1 receipt"], "peak_pcm16": 14667, "sample_rate": 48000, "samples": 22000, "schema": "td3mo.track.audio.experimental.v1", "trace_sha256": "d5b21e5aab6c7d33bf17a13eb27bce6f305c2ac69851d71ba0f9347817807b22", "wav_sha256": "ad03f97ac8771951c9fe226aa963087f4e5952f8a6c83ab3bec2b84ab21f76c3"}, "schema": "td3mo.rc1.track_check.v1", "status": "PASS"}
+{"backend": "native", "bank_read_checked": true, "bank_snapshot_sha256": "9f9c516b1f078bcb6963a312e655649ef8c9ae5523c211f9606c3577aaa22fa1", "deterministic": true, "hardware_access": false, "internal_external_equal": true, "report": {"backend": {"calibrated": false, "controls": {"accent": 0.5, "accentDecay": 0.27, "accentSweep": 2, "cutoff": 0.5, "decay": 0.5, "devilFish": 1, "envMod": 0.5, "filterFM": 0, "filterTracking": 0, "muffler": 0, "normalDecay": 0.2, "overdrive": 0, "resonance": 0.5, "slideTime": 0, "softAttack": 0.2, "square": 0, "subOsc": 0.5, "sweepSpeed": 1, "volume": 0.7, "waveOff": 0}, "executable_sha256": "25e4c3f2ebcf6bd4cfb7e9f4c215e1f5f61612bb22b7efc77e51f68b782bebd0", "f32le_sha256": "dab906e15094dd408ed02497ed647d3285da60305e170cd4c94b7433583e2659", "kind": "external_native_unverified", "peak_f32": 0.1319212168455124}, "clipped_samples": 0, "hardware_access": false, "limits": ["experimental track", "uncalibrated audio", "not FM1 v1 receipt"], "peak_pcm16": 4323, "sample_rate": 48000, "samples": 22000, "schema": "td3mo.track.audio.experimental.v1", "trace_sha256": "d5b21e5aab6c7d33bf17a13eb27bce6f305c2ac69851d71ba0f9347817807b22", "wav_sha256": "acbaa8c04a9f2ddb9e11cdc67e9a4e4ed7e0c0c4ec66791881a3f66b6ea16c11"}, "schema": "td3mo.rc1.track_check.v1", "status": "PASS"}
+universal-receipt.json: OK
+track-reference/acceptance.json: OK
+track-reference/audio.wav: OK
+track-reference/report.json: OK
+track-reference/trace.json: OK
+track-native/acceptance.json: OK
+track-native/audio.wav: OK
+track-native/report.json: OK
+track-native/trace.json: OK
+track-reference-optimized/acceptance.json: OK
+track-reference-optimized/audio.wav: OK
+track-reference-optimized/report.json: OK
+track-reference-optimized/trace.json: OK
+track-native-optimized/acceptance.json: OK
+track-native-optimized/audio.wav: OK
+track-native-optimized/report.json: OK
+track-native-optimized/trace.json: OK
+TD3-RC1 consolidated acceptance PASS (132 tests per mode, offline scope only)
