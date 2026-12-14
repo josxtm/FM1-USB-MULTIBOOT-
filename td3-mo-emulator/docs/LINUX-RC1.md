@@ -11,7 +11,7 @@ sudo apt-get update
 sudo apt-get install ca-certificates git python3 g++ coreutils grep diffutils
 python3 -V
 g++ --version
-git clone --single-branch --branch feat/td3-mo-codexjos-final https://github.com/josxtm/FM1-USB-MULTIBOOT-.git
+git clone --single-branch --branch feat/td3-mo-rc1-consolidated https://github.com/josxtm/FM1-USB-MULTIBOOT-.git
 cd FM1-USB-MULTIBOOT-/td3-mo-emulator
 python3 -m td3mo capabilities
 ```
