@@ -26,6 +26,7 @@ Fuente estructurada: [PROJECTS.json](PROJECTS.json). Cada fila representa un pro
 | TD-3 PRACTICE !!! | [Alcance pendiente](FM1-UNIVERSE-INTAKE.md) | `research_unverified` | Guía HTML independiente; rama y entregable no localizados. |
 | FM1 MUSIC THEORY !! | [docs/fm1-practice](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/docs/fm1-practice/fm1-practice/knowledge-base/music-theory-core/README.md) | `source_verified` | Teoría musical offline; catálogo y motor compartido versionado, integraciones de producto pendientes. |
 | FM1 CHORDS !! | [feat/fm1-chords-android](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/feat/fm1-chords-android/fm1-chords/README.md) | `source_verified` | APK Android independiente de visualización armónica animada y audio offline; prototipo fuente, compilación y paridad 99% pendientes. |
+| TD-3-MO EMULATOR LAB | [feat/td3-mo-emulator-lab](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/feat/td3-mo-emulator-lab/td3-mo-emulator/README.md) | `source_verified` | Banco headless independiente; infraestructura y contrato verificados localmente (3 tests); DSP, secuenciador, puertos y validación física pendientes. |
 
 ## Ramas observadas durante el inventario
 
