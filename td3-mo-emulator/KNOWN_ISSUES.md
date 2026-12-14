@@ -18,3 +18,7 @@
 - TD3-003: cerrado únicamente el subbloqueo de ejecución del codec original, blob b7fce58fbe698b652bd13fb70d41883d8287ddb2; pruebas sintéticas PASS. Persisten hardware, USB y tracks. No confundir con certificación física.
 - TD3-006: sesión offline integrada disponible; contrato del ecosistema FM1 no modificado ni integrado.
 - TD3-001: intentos de descarga directa ZIP/raw continúan sin acceso; el transporte de archivos fuente como texto con comprobación de blob sí funcionó para el codec MIT. Motor Acid-303 pendiente de recuperación íntegra y build.
+
+## TD3-DJ-001
+- TD3-002/004: matriz contrastada con fuentes primarias; discrepancias de documentación en salida principal y alimentación retenidas. No calibración, MIDI físico, tensión, Track ni Poly Chain acreditados.
+- TD3-006: proyección offline verificada; el planificador FM1 v1 rechaza TD-3-MO no registrado. LINK solo con motor puro; aplicación CONNECTION y transporte físico no ejecutados.
