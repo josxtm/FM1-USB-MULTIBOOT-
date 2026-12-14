@@ -6,6 +6,7 @@ on:
     paths:
       - 'fm1-practice/knowledge-base/storage/native/review_release_history.cjs'
       - 'fm1-practice/knowledge-base/storage/native/review_stage2_candidates.cjs'
+      - 'fm1-practice/knowledge-base/storage/native/review_release_history_r4.cjs'
       - '.github/workflows/fm1-storage-release-review.yml'
 permissions:
   contents: read
@@ -19,3 +20,5 @@ jobs:
           persist-credentials: false
       - run: node fm1-practice/knowledge-base/storage/native/review_release_history.cjs
       - run: node fm1-practice/knowledge-base/storage/native/review_stage2_candidates.cjs
+
+      - run: node fm1-practice/knowledge-base/storage/native/review_release_history_r4.cjs
