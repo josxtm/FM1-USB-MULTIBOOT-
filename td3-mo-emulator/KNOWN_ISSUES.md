@@ -30,3 +30,6 @@ El verificador interop acepta únicamente el backend de referencia, no Acid-303.
 ## TD3-INT-002
 - Resuelto en alcance de recibos sintéticos: interop admite metadatos y WAV de sesión nativa mediante pin explícito del ejecutable e informe. Falta prueba con recibo completo real del motor, no se verifican bytes F32 o binario mediante este adaptador.
 - TD3-006 sigue abierta: perfil TD-3-MO no registrado en FM1 v1. No habilitar destinos ni cambiar consumidor.
+
+## TD3-DJ-002 · Límites del escenario universal
+Los dos roles FM1 son planes con sumideros virtuales, no motores ejecutados. CONNECTION y TD-3 PRACTICE tienen datos diagnósticos, no integración validada. Los puertos de filtro no están implementados por el adaptador, y la prueba lógica no sustituye calibración física. [Seguimiento y criterios](docs/TD3-DJ-002.md).

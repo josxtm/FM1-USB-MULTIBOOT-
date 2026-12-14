@@ -1,0 +1,131 @@
+{
+  "date_utc": "2026-12-14",
+  "fixture_sha256": {
+    "td3-dj-002-expected.json": "998779f8d7e5e2c1dd29f0c2a4e12b82407904d06a51c24674957060ca9d99a1",
+    "td3-dj-002-scenario.json": "76445c829cb30e8b912a5ff3a41eda1a0e3149936654e4d2aba049cc0c3ee793"
+  },
+  "implementation_sha256": {
+    "test_universal.py": "87f3e829dfd78243f055ca7b7104cfad929137fc64362c2ce6c2a8989fb34993",
+    "universal.py": "58fb6653b8227da70d952d29ca3be5b3d54d26f186d8ec3400bdd6abcc27c049"
+  },
+  "optimized_receipt_byte_identical": true,
+  "platform": "Linux x86_64 / Python 3.12.16",
+  "receipt_sha256": "ec1002b652e5c8c06a53b3749b5acfd3aa5106c79dd40a55869bd92f939eb839",
+  "reference_commit": "5f9ca9c6f455c83b9aa3e16db20684e39206d48d",
+  "reference_session": {
+    "request_sha256": "e4b88beb8f9aeb996e3016eb427a337205a291895e0bb88bebe1f84b3d154777",
+    "sample_rate": 48000,
+    "samples": 96000,
+    "sha256": {
+      "audio.wav": "729d55d6dff194d3682843a4dc5c289d226900058f6f7703dbcf8a20ed02d4ba",
+      "report.json": "c50fd157324a2863bedf0911c11b8b817d863a09ee5fb7e3439b713ef601dabd",
+      "trace.json": "d86438a17c868454dd5c90212744dbcde63148994926a8ddc5a23212ab88944b"
+    }
+  },
+  "scenario": {
+    "clock_max_error_samples": 0,
+    "clock_ticks": 96,
+    "fm1_engines_launched": 0,
+    "hardware_tested": false,
+    "native_archived_evidence_members_sha256_pass": 7,
+    "native_dsp_rebuilt": false,
+    "physical_tx_attempts": 0,
+    "role_to_profile": {
+      "fm1_a": "native-felucca-184",
+      "fm1_b": "sloop-wasm",
+      "td3": "td3-mo-reference-offline/1"
+    }
+  },
+  "schema": "td3mo.evidence.dj002/v1",
+  "suites": {
+    "base-normal": {
+      "failed": 0,
+      "passed": 70,
+      "seconds": 1.749,
+      "skipped": 8,
+      "skipped_tests": [
+        "test_adapter_rejects_trailing_data (test_acid303.Acid303Tests.test_adapter_rejects_trailing_data)",
+        "test_devil_fish_bypass (test_acid303.Acid303Tests.test_devil_fish_bypass)",
+        "test_mapped_controls (test_acid303.Acid303Tests.test_mapped_controls)",
+        "test_muffler_and_stability (test_acid303.Acid303Tests.test_muffler_and_stability)",
+        "test_pcm_clipping (test_acid303.Acid303Tests.test_pcm_clipping)",
+        "test_pitch_and_sub (test_acid303.Acid303Tests.test_pitch_and_sub)",
+        "test_repeat_and_sysex (test_acid303.Acid303Tests.test_repeat_and_sysex)",
+        "test_rest (test_acid303.Acid303Tests.test_rest)"
+      ],
+      "total": 78
+    },
+    "base-optimized": {
+      "failed": 0,
+      "passed": 70,
+      "seconds": 1.657,
+      "skipped": 8,
+      "skipped_tests": [
+        "test_adapter_rejects_trailing_data (test_acid303.Acid303Tests.test_adapter_rejects_trailing_data)",
+        "test_devil_fish_bypass (test_acid303.Acid303Tests.test_devil_fish_bypass)",
+        "test_mapped_controls (test_acid303.Acid303Tests.test_mapped_controls)",
+        "test_muffler_and_stability (test_acid303.Acid303Tests.test_muffler_and_stability)",
+        "test_pcm_clipping (test_acid303.Acid303Tests.test_pcm_clipping)",
+        "test_pitch_and_sub (test_acid303.Acid303Tests.test_pitch_and_sub)",
+        "test_repeat_and_sysex (test_acid303.Acid303Tests.test_repeat_and_sysex)",
+        "test_rest (test_acid303.Acid303Tests.test_rest)"
+      ],
+      "total": 78
+    },
+    "fm1-normal": {
+      "failed": 0,
+      "passed": 16,
+      "seconds": 0.001,
+      "skipped": 0,
+      "skipped_tests": [],
+      "total": 16
+    },
+    "fm1-optimized": {
+      "failed": 0,
+      "passed": 16,
+      "seconds": 0.001,
+      "skipped": 0,
+      "skipped_tests": [],
+      "total": 16
+    },
+    "td3-normal": {
+      "failed": 0,
+      "passed": 78,
+      "seconds": 2.125,
+      "skipped": 8,
+      "skipped_tests": [
+        "test_adapter_rejects_trailing_data (test_acid303.Acid303Tests.test_adapter_rejects_trailing_data)",
+        "test_devil_fish_bypass (test_acid303.Acid303Tests.test_devil_fish_bypass)",
+        "test_mapped_controls (test_acid303.Acid303Tests.test_mapped_controls)",
+        "test_muffler_and_stability (test_acid303.Acid303Tests.test_muffler_and_stability)",
+        "test_pcm_clipping (test_acid303.Acid303Tests.test_pcm_clipping)",
+        "test_pitch_and_sub (test_acid303.Acid303Tests.test_pitch_and_sub)",
+        "test_repeat_and_sysex (test_acid303.Acid303Tests.test_repeat_and_sysex)",
+        "test_rest (test_acid303.Acid303Tests.test_rest)"
+      ],
+      "total": 86
+    },
+    "td3-optimized": {
+      "failed": 0,
+      "passed": 78,
+      "seconds": 2.075,
+      "skipped": 8,
+      "skipped_tests": [
+        "test_adapter_rejects_trailing_data (test_acid303.Acid303Tests.test_adapter_rejects_trailing_data)",
+        "test_devil_fish_bypass (test_acid303.Acid303Tests.test_devil_fish_bypass)",
+        "test_mapped_controls (test_acid303.Acid303Tests.test_mapped_controls)",
+        "test_muffler_and_stability (test_acid303.Acid303Tests.test_muffler_and_stability)",
+        "test_pcm_clipping (test_acid303.Acid303Tests.test_pcm_clipping)",
+        "test_pitch_and_sub (test_acid303.Acid303Tests.test_pitch_and_sub)",
+        "test_repeat_and_sysex (test_acid303.Acid303Tests.test_repeat_and_sysex)",
+        "test_rest (test_acid303.Acid303Tests.test_rest)"
+      ],
+      "total": 86
+    }
+  },
+  "tests_fm1_and_link_exact_sources": {
+    "fm1": "c12cc677cbe53a5a2758c3e2d56d01430bbddaee07613b6137aae566691e0e15",
+    "fm1_test": "f7e616df5b01cd28664638f04ef9b3ae341df65a025840e9bf69c6a34f787f5d",
+    "link": "1d9ffcc1799e01f9438464e9918197338e665fec509135d557d54386262e8ced"
+  }
+}
