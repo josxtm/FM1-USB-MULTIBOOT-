@@ -6,7 +6,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from lab_contract import (DESCRIPTOR, HELLO, PANEL, PCM24, S16, S24, TAP,
+from lab_contract import (DESCRIPTOR, HELLO, PANEL, PCM24_ENGINES, S16, S24, TAP,
                           plan, unique_pairs)
 from netguard import namespace, worker_probe
 
@@ -103,7 +103,7 @@ def worker(parent):
         env.update(FM1_USB_TRACE='1', FM1_USB_SEND=';'.join(f'{t}:{d}' for t, d in m['usb_events']))
     if S16 in caps or S24 in caps:
         env.update(FM1_USB_WAV='usb.raw', FM1_USB_RATE='44100')
-        if r['engine_sha256'] == PCM24:
+        if r['engine_sha256'] in PCM24_ENGINES:
             env['FM1_USB_PCM_TRACE'] = '1'
     Path('work').mkdir()
     with Path('engine.log').open('xb') as log:
