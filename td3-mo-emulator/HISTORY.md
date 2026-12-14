@@ -44,3 +44,10 @@ Añadido native_evidence y soporte opt-in de pines nativos a interop, sin altera
 Rama `feat/td3-mo-codexjos-validation` sobre PR #248 en `5f9ca9c6f455c83b9aa3e16db20684e39206d48d`. Inventario y FM1 UNIVERSE de main sin cambios en `11d3ecb6d285c854a27979e99fe929cd6a28c0ad`. La consulta inicial de Git falló con `Failed to connect to proxy port 8080`. La conexión HTTPS autorizada recuperó la candidata y las dos revisiones de prueba. Se reutilizó el checkout limpio de Acid-303, se comprobaron nueve blobs y se recompiló.
 
 Se reprodujeron las 78 pruebas originales y se añadieron diez regresiones. Se alinearon las reglas de entrada entre el productor y el verificador, se optimizó la conversión PCM16 y se añadió protección opcional de recorte. Nueva [guía Linux](docs/LINUX-RC1.md) y [ejecución completa](evidence/TD3-CJ-002/README.md) con 88/88 pruebas por modo, sesión nativa, traza, logs, mediciones y hashes. Resultados locales del módulo, sin cambio de contrato central, destino CHO, automatizaciones, distribución de binarios ni publicación estable.
+
+## TD3-DJ-002 · 2026-12-14 UTC
+- Propuesta de envoltorio externo compatible con FM1 v1; perfil TD-3-MO de referencia, dos roles FM1 planificados y un reloj verificable en memoria.
+- Ocho pruebas nuevas: 78 PASS / 8 SKIP en el conjunto (normal y -O). Los casos nativos quedan pendientes, sin repetir compilación. [Reproducción](docs/TD3-DJ-002.md).
+
+## TD3-RC1-INT-003 · Consolidación final candidata
+Rama independiente basada en TD3-CJ-002 (9eb775fadd47e96b5696072c61821afde101308c). Importación exacta de siete archivos TD3-DJ-002 y ocho TD3-DIR-002/003, conservando el código estabilizado y todas las evidencias. Los tres documentos compartidos incorporan las adiciones de DOTJOS y estos apuntes. Regresión conjunta de 122 tests pendiente; no release. Ver RC1-CONSOLIDATION.md.
