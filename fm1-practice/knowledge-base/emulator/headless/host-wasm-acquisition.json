@@ -1,0 +1,70 @@
+{
+  "schema": "fm1.engine.acquisition/v1",
+  "status": "HOST_WASM_ENGINE_IDENTITIES_VERIFIED",
+  "contract_revision": "ec7ea14f3c18e4c8ec4b75cd1da2f06454b3bbee",
+  "profiles": {
+    "workbench-v14": {
+      "source_repo": "https://github.com/m-vave/fm1_open",
+      "source_commit": "4c7496daac04a95ff10d1afdcc8f9ead2dbabc41",
+      "build_recipe": "build_workbench_reactor.py",
+      "wasi_sdk": {
+        "url": "https://github.com/WebAssembly/wasi-sdk/releases/download/wasi-sdk-27/wasi-sdk-27.0-x86_64-linux.tar.gz",
+        "bytes": 124790235,
+        "sha256": "b7d4d944c88503e4f21d84af07ac293e3440b1b6210bfd7fe78e0afd92c23bc2"
+      },
+      "engine": {
+        "bytes": 295723,
+        "sha256": "a62ea3c162750815e8b18b5760ba24c4b5e12fdcd690ce69c038c3c76f3c9b80"
+      },
+      "proof": {
+        "run_id": 49202716907,
+        "job_id": 151363774984,
+        "builds": 2,
+        "status": "EXACT_MATCH"
+      }
+    },
+    "sloop-wasm": {
+      "source_repo": "https://github.com/sabliran/sloop-web-emu",
+      "source_commit": "bbfd8e5b3bfc452520f61afb0d94e2fdfe93fd9d",
+      "path": "docs/sloop.wasm",
+      "blob": "f44a8050ff2e55ecb4b58fbe52871011a067a1c3",
+      "url": "https://raw.githubusercontent.com/sabliran/sloop-web-emu/bbfd8e5b3bfc452520f61afb0d94e2fdfe93fd9d/docs/sloop.wasm",
+      "engine": {
+        "bytes": 1037422,
+        "sha256": "51e59fe254602733d2fce4b78a3464351997026db0a4004a27bcbde7e2f7373f"
+      },
+      "proof": {
+        "status": "EXACT_MATCH",
+        "method": "GitHub connector binary base64 decoded and SHA256 computed in V8"
+      }
+    },
+    "felucca-wasm": {
+      "source_repo": "https://github.com/sabliran/sloop-web-emu",
+      "source_commit": "bbfd8e5b3bfc452520f61afb0d94e2fdfe93fd9d",
+      "path": "docs/felucca.wasm",
+      "blob": "08e87d7f5035b8bf21f0a02d1df9483c7d9cb611",
+      "url": "https://raw.githubusercontent.com/sabliran/sloop-web-emu/bbfd8e5b3bfc452520f61afb0d94e2fdfe93fd9d/docs/felucca.wasm",
+      "engine": {
+        "bytes": 982652,
+        "sha256": "b6918fca8fa30bb70bb2038f6aeed3f586f74e169f0a8b49c4dd0467a8d2a5c2"
+      },
+      "proof": {
+        "status": "EXACT_MATCH",
+        "method": "GitHub connector binary base64 decoded and SHA256 computed in V8"
+      }
+    }
+  },
+  "adapter": {
+    "file": "FM1-EMULATOR-LAB-EMU-DJ-001-r1.zip",
+    "bytes": 20146,
+    "sha256": "73f9b1ed91a4ce65b159c7293562f3332fbc28563c0a5d28fb17c362737879f1",
+    "headless_member_sha256": "298a2901a776b4b847926e151d7dcbd8bad19d572a503e0ffb9cb9ba36357184",
+    "status": "LOCATED_PRIVATE_REPLICA_NOT_RECOVERED"
+  },
+  "execution": "NOT_EXECUTED_IN_HOSTED_RUNNER",
+  "limitations": [
+    "No redistribution of upstream WASM, SDK, original kit or private links",
+    "Source acquisition and exact compilation do not constitute firmware execution",
+    "Keep existing central adapter and exact pins"
+  ]
+}
