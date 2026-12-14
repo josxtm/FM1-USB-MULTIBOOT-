@@ -36,3 +36,9 @@ La referencia aproximada se mantiene para diagnósticos independientes. El [patr
 [Guion](ROADMAP.md) · [Arquitectura](ARCHITECTURE.md) · [Auditoría y atribuciones AGPL-3.0](UPSTREAM-AUDIT.md) · [Incidencias](KNOWN_ISSUES.md) · [Fuentes](SOURCES.json).
 
 Acid-303 utiliza la voz TB-303 de Lemus modificada por sd88me. Las fuentes y los ejecutables de terceros se quedan en el entorno de compilación. No hay integración automática con FM1 ni destino CHO habilitado. Alta documental propuesta en [PR #244](https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/244). Se aplica el [estándar documental](../FM1-DOCUMENTATION-STANDARD.md).
+
+## TD3-DJ-001 · Interoperabilidad diagnóstica
+[Auditoría, comandos y pines](docs/TD3-DJ-001.md) · [Matriz de panel y puertos](docs/TD3-DJ-001-MATRIX.md) · [Protocolo físico futuro](docs/TD3-DJ-001-CALIBRATION.md). La CLI `td3mo.interop` verifica una sesión existente, no ejecuta el motor ni envía datos. No hay perfil TD-3-MO admitido por FM1 Emulator Lab v1.
+
+## TD3-DIR-001 · Núcleo digital
+[Memoria persistente, comandos virtuales y recepción MIDI](DIGITAL-DIR-001.md). Consultar [estado de consolidación](INTEGRATION-STATUS.md) antes de utilizar el conjunto.
