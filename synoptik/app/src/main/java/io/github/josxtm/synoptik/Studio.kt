@@ -169,18 +169,20 @@ internal fun RegionEditor(
     }
 }
 
-private data class Rectified(val region: ManualRegion, val image: Bitmap?)
+internal data class Rectified(val region: ManualRegion, val image: Bitmap?)
 
 @Composable
-internal fun PanelPreviews(frame: Bitmap?, regions: List<ManualRegion>, sideBySide: Boolean, modifier: Modifier) {
+internal fun PanelPreviews(frame: Bitmap?, regions: List<ManualRegion>, sideBySide: Boolean, modifier: Modifier,
+    live: List<Rectified>? = null,
+) {
     var results by remember { mutableStateOf<List<Rectified>>(emptyList()) }
-    LaunchedEffect(frame, regions) {
+    if (live == null) LaunchedEffect(frame, regions) {
         results = if (frame == null) emptyList() else withContext(Dispatchers.Default) {
             regions.map { region -> Rectified(region, rectify(frame, region)) }
         }
     }
     val panel: @Composable (ManualRegion, Modifier) -> Unit = { region, placement ->
-        val output = results.firstOrNull { it.region == region }
+        val output = (live ?: results).firstOrNull { it.region == region }
         val bitmap = if (frame == null) null else output?.image
         Column(placement, verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text("Pantalla ${region.id} · ${region.aspect.label}", style = MaterialTheme.typography.titleMedium)

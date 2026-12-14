@@ -16,7 +16,11 @@ internal class RegionStore(context: Context) {
     fun save(source: String?, regions: List<ManualRegion>): Boolean =
         preferences.edit().putString(key(source), encode(source, regions)).commit()
 
-    private fun key(source: String?) = if (source == null) "demo-v1" else "local-v1"
+    private fun key(source: String?) = when {
+        source == null -> "demo-v1"
+        source.startsWith("usb:") -> "usb-v1-$source"
+        else -> "local-v1"
+    }
 
     companion object {
         fun saver(source: String?) = Saver<List<ManualRegion>, String>(

@@ -22,6 +22,13 @@ android {
             applicationIdSuffix = ".dev"
             versionNameSuffix = "-dev"
         }
+        // Keep the manual USB bench independent of staging-only debug JNI libraries.
+        create("manual") {
+            initWith(getByName("debug"))
+            matchingFallbacks += "debug"
+            applicationIdSuffix = ".manual"
+            versionNameSuffix = "-manual"
+        }
     }
 
     buildFeatures {
@@ -50,6 +57,7 @@ kotlin {
 }
 
 dependencies {
+    implementation("com.herohan:UVCAndroid:1.0.13")
     // Staging only; pending ABI, 16 KiB, manifest and native license review.
     debugImplementation("org.opencv:opencv:4.9.0")
     implementation(platform("androidx.compose:compose-bom:2025.04.01"))

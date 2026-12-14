@@ -50,6 +50,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.lifecycle.repeatOnLifecycle
 import android.content.Intent
 import android.graphics.Bitmap
@@ -57,6 +58,7 @@ import android.os.SystemClock
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.withContext
 
@@ -76,6 +78,7 @@ class MainActivity : ComponentActivity() {
             )) {
                 Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
                     var video by rememberSaveable { mutableStateOf(preferences.getString("video", null)) }
+                    var usb by rememberSaveable { mutableStateOf<String?>(null) }
                     var locked by rememberSaveable { mutableStateOf(false) }
                     var confirmUnlock by rememberSaveable { mutableStateOf(false) }
                     var diagnostic by rememberSaveable { mutableStateOf(false) }
@@ -89,6 +92,7 @@ class MainActivity : ComponentActivity() {
                                 val previous = preferences.getString("localDocument", null)
                                 preferences.edit().putString("video", uri.toString())
                                     .putString("localDocument", uri.toString()).apply()
+                                usb = null
                                 video = uri.toString()
                                 importError = null
                                 if (previous != null && previous != video) {
@@ -139,17 +143,24 @@ class MainActivity : ComponentActivity() {
                             } else {
                                 OutlinedButton(onClick = { picker.launch(arrayOf("video/*")) }) { Text("Abrir vídeo") }
                                 OutlinedButton(onClick = {
+                                    usb = null
                                     video = null
                                     importError = null
                                     preferences.edit().remove("video").apply()
-                                }, enabled = video != null) { Text("Demo") }
+                                }, enabled = video != null || usb != null) { Text("Demo") }
                                 OutlinedButton(onClick = { diagnostic = true }) { Text("USB") }
                                 Button(onClick = { locked = true }) { Text("Bloquear Studio") }
                             }
                         }
                         importError?.let { Text(it, color = MaterialTheme.colorScheme.error) }
-                        if (diagnostic) UsbDiagnostics() else key(video) {
-                            ReplayStudio(video, locked, store)
+                        if (diagnostic) {
+                            UsbDiagnostics { model ->
+                                usb = model
+                                diagnostic = false
+                                importError = null
+                            }
+                        } else key(usb, video) {
+                            Studio(usb ?: video, locked, store, usb != null)
                         }
                     }
                 }
@@ -159,7 +170,7 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-private fun ReplayStudio(source: String?, locked: Boolean, store: RegionStore) {
+private fun Studio(source: String?, locked: Boolean, store: RegionStore, usb: Boolean) {
     val context = LocalContext.current.applicationContext
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     var regions by rememberSaveable(stateSaver = RegionStore.saver(source)) { mutableStateOf(store.load(source)) }
@@ -172,8 +183,57 @@ private fun ReplayStudio(source: String?, locked: Boolean, store: RegionStore) {
     var error by remember { mutableStateOf<String?>(null) }
     var message by remember { mutableStateOf("") }
 
+    var panels by remember { mutableStateOf<List<Rectified>?>(if (usb) emptyList() else null) }
+    var status by remember { mutableStateOf("Conectando") }
+    var received by remember { mutableLongStateOf(0) }
+
+    if (usb) LifecycleStartEffect(source) {
+        onStopOrDispose {
+            frame = null
+            panels = emptyList()
+            status = "Conectando"
+        }
+    }
+
     LaunchedEffect(source, lifecycle) {
         lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
+            if (usb) {
+                val watchdog = launch {
+                    while (true) {
+                        if (frame != null && !freshUsbFrame(SystemClock.elapsedRealtime(), received)) {
+                            frame = null
+                            panels = emptyList()
+                            status = "Imagen caducada"
+                        }
+                        delay(25)
+                    }
+                }
+                try {
+                    captureUsb(context, requireNotNull(source)) { state, incoming ->
+                        val snapshot = regions
+                        val outputs = if (incoming == null) emptyList() else withContext(Dispatchers.Default) {
+                            snapshot.map { Rectified(it, rectify(incoming.image, it)) }
+                        }
+                        if (incoming == null || freshUsbFrame(SystemClock.elapsedRealtime(), incoming.received)) {
+                            received = incoming?.received ?: 0
+                            panels = outputs
+                            frame = incoming?.image
+                            status = state
+                        }
+                    }
+                } catch (cancelled: CancellationException) {
+                    throw cancelled
+                } catch (_: Exception) {
+                    status = "Error de captura. Vuelve a seleccionar USB."
+                } catch (_: LinkageError) {
+                    status = "Biblioteca UVC incompatible con este dispositivo."
+                } finally {
+                    watchdog.cancel()
+                    panels = emptyList()
+                    frame = null
+                }
+                return@repeatOnLifecycle
+            }
             var decoder: ReplaySource? = null
             val uri = source?.let(Uri::parse)
             try {
@@ -213,7 +273,12 @@ private fun ReplayStudio(source: String?, locked: Boolean, store: RegionStore) {
 
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Text(
-            if (source == null) "DEMO · REPLAY" else "VÍDEO LOCAL · REPLAY",
+            when {
+                usb && frame != null -> "USB · LIVE · $status"
+                usb -> "USB · $status"
+                source == null -> "DEMO · REPLAY"
+                else -> "VÍDEO LOCAL · REPLAY"
+            },
             color = MaterialTheme.colorScheme.primary,
             style = MaterialTheme.typography.labelLarge,
         )
@@ -223,7 +288,7 @@ private fun ReplayStudio(source: String?, locked: Boolean, store: RegionStore) {
             val editRegion = regions[selected]
             val panelEditor: @Composable (Modifier) -> Unit = { modifier ->
                 Column(modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    ReplayControls(playing, position, duration, onPlay = {
+                    if (!usb) ReplayControls(playing, position, duration, onPlay = {
                         seekTo = if (!playing && position >= duration - 1) 0L else null
                         playing = !playing
                     }, onSeek = {
@@ -254,16 +319,16 @@ private fun ReplayStudio(source: String?, locked: Boolean, store: RegionStore) {
                 }
             }
             if (locked) {
-                PanelPreviews(frame, regions, wide, Modifier.fillMaxSize().verticalScroll(rememberScrollState()))
+                PanelPreviews(frame, regions, wide, Modifier.fillMaxSize().verticalScroll(rememberScrollState()), panels)
             } else if (wide) {
                 Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                     panelEditor(Modifier.weight(1.25f).verticalScroll(rememberScrollState()))
-                    PanelPreviews(frame, regions, false, Modifier.weight(1f).verticalScroll(rememberScrollState()))
+                    PanelPreviews(frame, regions, false, Modifier.weight(1f).verticalScroll(rememberScrollState()), panels)
                 }
             } else {
                 Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     panelEditor(Modifier.fillMaxWidth())
-                    PanelPreviews(frame, regions, false, Modifier.fillMaxWidth())
+                    PanelPreviews(frame, regions, false, Modifier.fillMaxWidth(), panels)
                 }
             }
         }

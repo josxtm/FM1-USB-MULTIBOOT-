@@ -38,7 +38,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 
 @Composable
-internal fun UsbDiagnostics() {
+internal fun UsbDiagnostics(onStart: (String) -> Unit) {
     val context = LocalContext.current
     val manager = context.getSystemService(UsbManager::class.java)
     val action = "${context.packageName}.USB_PERMISSION"
@@ -118,6 +118,8 @@ internal fun UsbDiagnostics() {
         devices.forEach { device ->
             OutlinedButton(enabled = requested == null, onClick = {
                 message = null
+                selected = null
+                modes = emptyList()
                 requested = device
                 if (ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) {
                     requestUsb(device)
@@ -129,7 +131,10 @@ internal fun UsbDiagnostics() {
             }
         }
         message?.let { Text(it) }
-        if (selected != null) {
+        selected?.let { device ->
+            OutlinedButton(onClick = { onStart(device.usbKey()) }, enabled = requested == null) {
+                Text("Iniciar captura USB")
+            }
             Text("Modos anunciados · captura sin negociar", color = MaterialTheme.colorScheme.primary)
             modes.forEach { mode ->
                 val values = (if (mode.continuous) mode.intervals100ns.take(2).reversed() else mode.intervals100ns)
