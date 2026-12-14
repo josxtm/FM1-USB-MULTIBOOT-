@@ -26,7 +26,7 @@ jobs:
           curl --fail --silent --show-error --location --max-time 30 --proto '=https' 'https://raw.githubusercontent.com/josxtm/FM1-USB-MULTIBOOT-/85f1c7b129ba1c3366777506c839a1cf5f31733a/fm1-practice/knowledge-base/emulator/headless/probe_e05_runner.py' -o probe_e05_runner.py
           echo '022ebd3efcfb56fdf2f9310946c9bb52ba8c77a6e390ecbd238331903231ec16  probe_e05_runner.py' | sha256sum -c -
           python3 -B probe_e05_runner.py
-      - name: Provision signed distribution userspace and run fixed public pilot inside Bubblewrap
+      - name: Provision signed distribution userspace and run two fixed real queued tests inside Bubblewrap
         shell: bash
         run: |
           set -euo pipefail
@@ -34,8 +34,8 @@ jobs:
           work="$(mktemp -d "$RUNNER_TEMP/fm1-native-pilot.XXXXXX")"
           cname="fm1-userspace-${GITHUB_RUN_ID}"
           trap 'docker rm -f "$cname" >/dev/null 2>&1 || true; rm -rf -- "$work"' EXIT
-          docker pull --platform linux/amd64 ubuntu:24.04
-          image="$(docker image inspect --format '{{index .RepoDigests 0}}' ubuntu:24.04)"
+          image='ubuntu@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391'
+          docker pull --platform linux/amd64 "$image"
           [[ "$image" =~ ^ubuntu@sha256:[0-9a-f]{64}$ ]]
           echo "USERSPACE_IMAGE $image"
           docker run --name "$cname" --platform linux/amd64 "$image" /bin/bash -ec 'apt-get update -qq; DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends python3 iproute2 util-linux libasound2t64 libx11-6 libxkbcommon0 libxcursor1 libxrandr2 libxi6 libudev1 libgl1 libxext6 libxinerama1; dpkg-query -W libc6 python3 iproute2 util-linux'
@@ -43,8 +43,8 @@ jobs:
           docker export "$cname" | tar -xf - -C "$work/rootfs" --no-same-owner usr
           test -x "$work/rootfs/usr/bin/python3"
           cd "$work"
-          curl --fail --silent --show-error --location --max-time 30 --proto '=https' 'https://raw.githubusercontent.com/josxtm/FM1-USB-MULTIBOOT-/2ef87fffbee45ab7eedac4edf4f4a21c9307bc1f/fm1-practice/knowledge-base/emulator/headless/probe_e05_native_userspace.py' -o pilot.py
-          echo '4432de463d19fa0309425be570198292d3fa96762e95d45fe4bacd7cfb34e463  pilot.py' | sha256sum -c -
+          curl --fail --silent --show-error --location --max-time 30 --proto '=https' 'https://raw.githubusercontent.com/josxtm/FM1-USB-MULTIBOOT-/664f8032fe0285fab381985b0782bd4a6356f25b/fm1-practice/knowledge-base/emulator/headless/probe_e05_queue_userspace.py' -o pilot.py
+          test "$(git hash-object pilot.py)" = '506e7b496f27268d8f5e7e1cb117512d6b055d39'
           py="$(find /opt/hostedtoolcache/Python -path '*/3.12.*/x64/bin/python3' -print | sort -V | tail -1)"
           test -x "$py"
           "$py" -B pilot.py "$work/pilot" "$work/rootfs/usr"
