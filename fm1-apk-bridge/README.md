@@ -1,6 +1,6 @@
 # FM1 APK BRIDGE — FAB-001
 
-**Estado (2026-12-15):** infraestructura documental inicial; no hay runner Android ejecutado ni E2E acreditada. **Rama aislada:** `feat/fm1-apk-bridge-foundation` desde main `11d3ecb6d285c854a27979e99fe929cd6a28c0ad`.
+**Estado (2026-12-15):** infraestructura reorganizada v1.1, reuse-first; no hay runner Android ejecutado ni E2E acreditada. **Rama aislada:** `feat/fm1-apk-bridge-foundation` desde main `11d3ecb6d285c854a27979e99fe929cd6a28c0ad`.
 
 ## Misión
 Módulo transversal, headless y reutilizable que conecta APK Android reales con laboratorios instrumentales existentes. No emula firmware, no reemplaza motores, no activa hardware ni reescribe APK de producción.
@@ -19,13 +19,15 @@ Módulo transversal, headless y reutilizable que conecta APK Android reales con 
 4. Capturas LCD/audio: solo capacidades respaldadas por perfil y acceso, sin afirmar render o fidelidad física indiscriminadamente.
 
 ## Arquitectura
-`APK real -> AVD existente/Android SDK -> automation adapter (ADB/UIAutomator) -> capture adapter (QA trace / transport acreditado) -> host bridge (Python stdlib, JSONL y validación) -> [FM1 LAB dispatcher | TD3 LAB adapter] -> receipt + evidence`
+`APK real -> AVD existente/Android SDK -> automation adapter (Mobile MCP candidato / ADB fallback) -> transport adapter (Network MIDI candidato / QA trace / USB experimental) -> host bridge (Python stdlib, JSONL y validación) -> [FM1 LAB dispatcher | TD3 LAB adapter] -> receipt + evidence`
 
 La interfaz de herramientas puede publicarse posteriormente como servidor MCP local (tools/resources/prompts), pero el protocolo de datos no dependerá de MCP. Separar control-plane (instalar, lanzar, acciones), data-plane (trazas/replay autorizados) y evidence-plane (artefactos inmutables, hashes).
 
 ## Capas previstas
 - `contracts/`: esquemas FAB_SESSION_V1, FAB_TRACE_V1, FAB_CAPS_V1 y FAB_RECEIPT_V1.
-- `adapters/android/`: ADB/AVD y UIAutomator black-box, opcional Maestro.
+- `adapters/android/`: Mobile MCP candidato, AVD/ADB/UIAutomator base y fallback.
+- `adapters/transports/midi/`: Network MIDI Virtual Device candidato prioritario.
+- `adapters/transports/usb/`: USB Gadget/Raw Gadget/QBridge, ruta experimental independiente.
 - `adapters/instruments/`: delegación a central existente por perfil y admisión, nunca motor alternativo.
 - `bridge/`: validación, session routing, backpressure, rechazos, oráculo.
 - `tests/`: esquemas, fixtures, negativas, replay, UI y E2E segregados.
@@ -39,8 +41,11 @@ No permisos de host ni root por defecto. ADB import/export local por defecto; re
 1. Preflight de ADB/SDK/AVD/KVM/runner GitHub; identidad APK y disponibilidad de binarios.
 2. Tests contractuales offline sin tocar máquinas externas.
 3. UI black-box con APK original por SHA.
-4. Adaptador de traza QA/MIDI admisible, aislado y auditado.
+4. Auditar Mobile MCP y Network MIDI; comprobar UI y MIDI virtual real, o QA identificada si no compatible. USB avanzado no bloquea MVP.
 5. Primera nota C4 hacia perfil FM1 autorizado con receipt auténtico.
 6. TD-3-MO sólo tras su gate nativo.
 
 No se han realizado pruebas de ejecución en esta fase. Ver `docs/MASTER-PLAN.md` y `contracts/README.md`.
+
+## Reorganización v1.1
+Ver [registro de reutilización](docs/REUSE-REGISTER.md), [encargos revisados](docs/AGENT-HANDOFF.md) y [guion maestro](docs/MASTER-PLAN.md). La selección es condicional: no hay dependencias externas instaladas ni validadas. No se crean motores nuevos. ADB sigue disponible si falla Mobile MCP. No confundir MIDI virtual con USB. La procedencia de MIDI virtual original necesita extensión explícita del contrato antes de su uso.
