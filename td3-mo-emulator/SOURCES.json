@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "date": "2026-12-14",
+  "status": "candidates_unpinned",
+  "rule": "URLs de investigación previa; revisión, disponibilidad, licencia y ejecución pendientes de auditoría F01. No redistribuir sin comprobar.",
+  "sources": [
+    {
+      "name": "Acid-303",
+      "url": "https://github.com/sd88me/mpc-vst-acid303",
+      "role": "analog_candidate",
+      "revision": null,
+      "license": null,
+      "verification": "pending"
+    },
+    {
+      "name": "JC-303",
+      "url": "https://github.com/midilab/jc303",
+      "role": "reference_dsp",
+      "revision": null,
+      "license": null,
+      "verification": "pending"
+    },
+    {
+      "name": "TD-3 Commander",
+      "url": "https://github.com/mattWoolly/TD-3-Commander",
+      "role": "sysex_pattern_candidate",
+      "revision": null,
+      "license": null,
+      "verification": "pending"
+    },
+    {
+      "name": "Lemus",
+      "url": "https://github.com/lemus-dev/lemus",
+      "role": "circuit_cpu_reference",
+      "revision": null,
+      "license": null,
+      "verification": "pending"
+    },
+    {
+      "name": "Schwung-303",
+      "url": "https://github.com/charlesvestal/schwung-303",
+      "role": "embedded_candidate",
+      "revision": null,
+      "license": null,
+      "verification": "pending"
+    },
+    {
+      "name": "Open303",
+      "url": "https://github.com/RobinSchmidt/Open303",
+      "role": "dsp_reference",
+      "revision": null,
+      "license": null,
+      "verification": "pending"
+    },
+    {
+      "name": "Devil Fish",
+      "url": "https://www.firstpr.com.au/rwi/dfish/",
+      "role": "modification_reference",
+      "revision": null,
+      "license": null,
+      "verification": "pending"
+    },
+    {
+      "name": "TD3 Studio",
+      "url": "https://www.td3-studio.com/td-3-mo-patterns",
+      "role": "editor_reference",
+      "revision": null,
+      "license": null,
+      "verification": "pending"
+    },
+    {
+      "name": "Afterbirth",
+      "url": "https://github.com/verytired/afterbirth",
+      "role": "reference_dsp",
+      "revision": null,
+      "license": null,
+      "verification": "pending"
+    }
+  ]
+}
