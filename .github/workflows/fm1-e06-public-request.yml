@@ -1,0 +1,50 @@
+name: FM1 E06 public request one-off acceptance
+on:
+  push:
+    branches: [test/fm1-e06-public-request]
+    paths: ['fm1-practice/knowledge-base/emulator/headless/public-requests/**/*.json']
+permissions: {}
+jobs:
+  probe:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 12
+    steps:
+      - name: Install ordinary Bubblewrap package on ephemeral runner
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ ! -x /usr/bin/bwrap ]; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends bubblewrap
+          fi
+          /usr/bin/bwrap --version
+      - name: Verify native and WASM synthetic host gates
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl --fail --silent --show-error --location --max-time 30 --proto '=https' 'https://raw.githubusercontent.com/josxtm/FM1-USB-MULTIBOOT-/85f1c7b129ba1c3366777506c839a1cf5f31733a/fm1-practice/knowledge-base/emulator/headless/probe_e05_runner.py' -o probe_e05_runner.py
+          echo '022ebd3efcfb56fdf2f9310946c9bb52ba8c77a6e390ecbd238331903231ec16  probe_e05_runner.py' | sha256sum -c -
+          python3 -B probe_e05_runner.py
+      - name: Provision signed distribution userspace and execute one admitted public test request inside Bubblewrap
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          work="$(mktemp -d "$RUNNER_TEMP/fm1-native-pilot.XXXXXX")"
+          cname="fm1-userspace-${GITHUB_RUN_ID}"
+          trap 'docker rm -f "$cname" >/dev/null 2>&1 || true; rm -rf -- "$work"' EXIT
+          image='ubuntu@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391'
+          docker pull --platform linux/amd64 "$image"
+          [[ "$image" =~ ^ubuntu@sha256:[0-9a-f]{64}$ ]]
+          echo "USERSPACE_IMAGE $image"
+          docker run --name "$cname" --platform linux/amd64 "$image" /bin/bash -ec 'apt-get update -qq; DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends python3 iproute2 util-linux libasound2t64 libx11-6 libxkbcommon0 libxcursor1 libxrandr2 libxi6 libudev1 libgl1 libxext6 libxinerama1; dpkg-query -W libc6 python3 iproute2 util-linux'
+          mkdir "$work/rootfs" "$work/pilot"
+          docker export "$cname" | tar -xf - -C "$work/rootfs" --no-same-owner usr
+          test -x "$work/rootfs/usr/bin/python3"
+          cd "$work"
+          curl --fail --silent --show-error --location --max-time 30 --proto '=https' 'https://raw.githubusercontent.com/josxtm/FM1-USB-MULTIBOOT-/c7620a4092c0115a76c36b586063e84806f6bc5e/fm1-practice/knowledge-base/emulator/headless/probe_e06_public_request.py' -o pilot.py
+          test "$(git hash-object pilot.py)" = '11c195fb9a8d64de31788dac1db035e7c5ae5a28'
+          py="$(find /opt/hostedtoolcache/Python -path '*/3.12.*/x64/bin/python3' -print | sort -V | tail -1)"
+          test -x "$py"
+          "$py" -B pilot.py "$work/pilot" "$work/rootfs/usr"
