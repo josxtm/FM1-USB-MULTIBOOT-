@@ -1,0 +1,12 @@
+# F01 — upstream audit, 2026-12-14
+Pinned via GitHub connector, no live Git checkout in runner. Scope: source inspection and initial license triage, not complete dependency audit.
+| Source | Revision | License / decision |
+|---|---|---|
+| Acid-303 | a4b6d227000abaac707228fcf0f5f448b2519a92 | AGPL-3.0; preferred circuit voice; no code or binary redistributed here |
+| TD-3 Commander | e5b0d9ab3e1cfdc69e684ebe1078202277b5a7a4 | MIT; pure protocol.py copied unchanged with LICENSE, exact blob comparison |
+| JC-303 | 93bf58fe7da7eec9571d6fe47cdf5d6cc995de98 | GPL-3.0 repository plus AGPL files documented upstream; separate comparator |
+| Lemus | 8ad45d5b95155577c7c4010c91283142bb94539c | AGPL-3.0; same voice lineage as Acid-303, not independent validation; original TB-303 ROM required for CPU mode |
+| Open303 | 313bf0d9ade7c1dcb6b3a74f5ea1780a29d70074 | license file not located at root; no vendoring pending review |
+Acid-303 native host build recipe verified from tools/voicetest/build.sh (blob e908fd8fec91b0eefa9213924cadde95a44d1b70), voice.h (63e03c4cb7e0e6c94bd5fa6aa1cc3e80d01bf30c) and tbtest.cpp (847c4381ad97325b925b49003d00e0234f40117b). Its x86 path requires g++ C++17 and two translation units, no Akai SDK/ARM compiler/ROM. Upstream documentation admits estimated sweep/muffler circuitry; TD-3-MO calibration still required. Build script runs the upstream time and df modes, does not claim their PASS from exit code alone. No AGPL code imported, no linking or distribution until license obligations assessed.
+TD-3 Commander protocol.py blob b7fce58fbe698b652bd13fb70d41883d8287ddb2 and LICENSE blob 012db8854c8048d4b62a842159f7fd8bca665e8a verified identical after copy. Upstream DESIGN.md af172ddcc38ec20330146cd2b2fec10ab0e3033b describes external hardware bench with firmware 2.0.1. Packed arrays consume note steps only; ties/rests do not. Track/song SysEx not documented; extra knobs largely analog. Source: https://github.com/mattWoolly/TD-3-Commander/blob/e5b0d9ab3e1cfdc69e684ebe1078202277b5a7a4/docs/DESIGN.md
+Blocker: local runner git ls-remote failed DNS (Could not resolve host: github.com); codeload/raw retrieval unavailable. No claim of native compilation or execution. Connector returned text and supports exact remote source copy, but cannot execute Python/C++ or transfer a checkout into local runner. No new workflows, remote physical writes, or private binaries.
