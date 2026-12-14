@@ -61,3 +61,6 @@ Los dos pines deben provenir de una fuente independiente y confiable, no calcula
 
 ## TD3-DIR-002/003 · Secuenciador, panel y audio experimental
 [Track y transporte](DIGITAL-DIR-002.md) · [Panel y audio](DIGITAL-DIR-003.md). Los nuevos modelos son experimentales, con recibo separado de la sesión nativa histórica. Consultar [puerta de RC1 consolidada](RC1-CONSOLIDATION.md) antes de utilizar el conjunto.
+
+## TD3-RC1-INT-004 · Banco persistente y panel
+[Edición, lectura SysEx y prueba reproducible](docs/TD3-RC1-INT-004.md). BankPanel conserva el snapshot virtual, sin hardware. La puerta consolidada exige ahora 132 tests por modo; no se ha ejecutado íntegramente.
