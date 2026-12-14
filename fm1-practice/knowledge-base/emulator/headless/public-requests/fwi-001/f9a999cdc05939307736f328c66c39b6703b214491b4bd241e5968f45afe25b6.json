@@ -1,0 +1,40 @@
+{
+  "schema": "fm1.execution.public-request/v1",
+  "consumer": "fwi-001",
+  "request_sha256": "f9a999cdc05939307736f328c66c39b6703b214491b4bd241e5968f45afe25b6",
+  "request": {
+    "schema": "fm1.emulator.test/v1",
+    "profile": "native-felucca-184",
+    "mode": "FULL_SYSTEM",
+    "engine_sha256": "dcd6016abb2c8166e919ff9b4742543f04b1df916c568b5fe80afdf1774302b6",
+    "subject_sha256": "fdc33af18a8af69a5c4a490afe94e116a5b486608ebb0a17ecb6e539ee3c4ebe",
+    "subject_kind": "FWSC",
+    "duration_ms": 2800,
+    "capabilities": [
+      "lcd.ppm",
+      "usb.audio.in.s16le",
+      "usb.midi.host_to_device",
+      "usb.midi.bidirectional",
+      "usb.sysex.read",
+      "panel.input"
+    ],
+    "events": [
+      {
+        "at_ms": 2000,
+        "type": "note_on",
+        "channel": 1,
+        "note": 60,
+        "velocity": 100,
+        "transport": "usb"
+      },
+      {
+        "at_ms": 2400,
+        "type": "note_off",
+        "channel": 1,
+        "note": 60,
+        "velocity": 0,
+        "transport": "usb"
+      }
+    ]
+  }
+}
