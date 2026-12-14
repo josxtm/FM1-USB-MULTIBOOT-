@@ -49,3 +49,10 @@ Resuelta la lectura y edición bidireccional de patrones en el banco sintético 
 ## TD3-CJ-003 · 2026-12-14
 
 Resueltas las once omisiones de INT-005 y la validación de la pista nativa con banco. [Resultados](evidence/TD3-CJ-003/README.md). TD3-007 sigue siendo relevante con ganancia extrema. La pista de aceptación no recortó. La opción de protección de la sesión no se aplica al exportador de pistas. Persisten los límites físicos y del contrato FM1 v1.
+
+## Seguimiento de publicación RC1 — 2026-12-15
+- Validación virtual completa acreditada por CJ-003 y auditoría del director. El DNS del entorno director impidió repetir el build; no se oculta el bloqueo histórico. En otro entorno repetir la guía Linux con pines y fuentes exactas.
+- TD3-006: contrato FM1 v1 no admite TD-3-MO; no existe servicio compartido ni ejecución desde todos los hilos. Adopción por consumidores no acreditada. Responsable: Emulator/QA y director, fase independiente.
+- TD3-007: atenuación opcional de sesión comprobada; pistas nativas pueden recortar a niveles extremos, sin protección equivalente. No afirmar ausencia general de saturación.
+- Calibración física, entradas Filter In/FM y voltajes CV/Gate/Sync, USB de SO, gestos y formato Track originales pendientes; no enviar comandos físicos.
+- Archivo privado de esta publicación: pendiente de comprobación, no certificar cierre de almacenamiento hasta evidencia de copias autorizadas según v1.4.
