@@ -1,6 +1,6 @@
 {
   "schema": "fm1.acquisition.queue/v1",
-  "revision": 2,
+  "revision": 3,
   "policy": "FWI-VERSION-001",
   "items": [
     {
@@ -173,6 +173,114 @@
       "kind": "release",
       "license": "GPL-3.0-only",
       "evidence": "Author stable release asset digest and exact tag README; full-byte acceptance required"
+    },
+    {
+      "id": "obervave",
+      "version": "4.0",
+      "name": "obervave-4.0.fwsc",
+      "bytes": 612280,
+      "sha": "17724f28fec093f7a21a126a535b46126c6e090ed98a0b8bc83751493201f6a3",
+      "repo": "zvenson/obervave",
+      "ref": "v4.0",
+      "kind": "release",
+      "license": "GPL-3.0",
+      "evidence": "Exact FM-1 author-tagged release; original size and SHA-256 verified by public CI 49404438138/49404614863"
+    },
+    {
+      "id": "mutable",
+      "version": "2.5",
+      "name": "Mutable-Dreams-2.5.fwsc",
+      "bytes": 614944,
+      "sha": "732081bd3a85aa4b631b1706f66cb60832e943bfd8c305108fc7dee1d077dab2",
+      "repo": "kidbee85-beep/mutable-dreams",
+      "ref": "v2.5",
+      "kind": "release",
+      "license": "GPL-3.0",
+      "evidence": "Exact FM-1 author-tagged release; original size and SHA-256 verified by public CI 49404438138/49404614863"
+    },
+    {
+      "id": "x0x",
+      "version": "1.3.1",
+      "name": "x0x-1.3.1.fwsc",
+      "bytes": 609682,
+      "sha": "bf42d520804739ce298ebbfdb13176731851b85f95c4c451ce646bc31f91d07b",
+      "repo": "charlesvestal/fm1-x0x",
+      "ref": "v1.3.1",
+      "kind": "release",
+      "license": "GPL-3.0-only",
+      "evidence": "Exact FM-1 author-tagged release; original size and SHA-256 verified by public CI 49404438138/49404614863; author labels X0X beta, acquisition for lab only, no automatic promotion"
+    },
+    {
+      "id": "obervave",
+      "version": "3.9",
+      "name": "obervave-3.9.fwsc",
+      "bytes": 612280,
+      "sha": "d07834a07f5c225b4ce804d11d8d5ab69ecdfe795fabbbcee74297b417243b3d",
+      "repo": "zvenson/obervave",
+      "ref": "v3.9",
+      "kind": "release",
+      "license": "GPL-3.0",
+      "evidence": "Exact FM-1 author-tagged release; original size and SHA-256 verified by public CI 49404438138/49404614863"
+    },
+    {
+      "id": "obervave",
+      "version": "3.8",
+      "name": "obervave-3.8.fwsc",
+      "bytes": 612280,
+      "sha": "17d95f48258680d3c663d6148ff6b3b6173ea2bc64c63e15d22d03655d29ce8d",
+      "repo": "zvenson/obervave",
+      "ref": "v3.8",
+      "kind": "release",
+      "license": "GPL-3.0",
+      "evidence": "Exact FM-1 author-tagged release; original size and SHA-256 verified by public CI 49404438138/49404614863"
+    },
+    {
+      "id": "mutable",
+      "version": "2.4",
+      "name": "Mutable-Dreams-2.4.fwsc",
+      "bytes": 614944,
+      "sha": "0923a0e1bb05f8b0fc6111e4274be38436e37a2a66790a58d12bf60bb7a2e004",
+      "repo": "kidbee85-beep/mutable-dreams",
+      "ref": "v2.4",
+      "kind": "release",
+      "license": "GPL-3.0",
+      "evidence": "Exact FM-1 author-tagged release; original size and SHA-256 verified by public CI 49404438138/49404614863"
+    },
+    {
+      "id": "mutable",
+      "version": "2.3",
+      "name": "Mutable-Dreams-2.3.fwsc",
+      "bytes": 614944,
+      "sha": "c70c4371a4287ecbf68b1bb6f53d8d519f968276417ec94a058a0051c6b1ca96",
+      "repo": "kidbee85-beep/mutable-dreams",
+      "ref": "v2.3",
+      "kind": "release",
+      "license": "GPL-3.0",
+      "evidence": "Exact FM-1 author-tagged release; original size and SHA-256 verified by public CI 49404438138/49404614863"
+    },
+    {
+      "id": "x0x",
+      "version": "1.3",
+      "name": "x0x-1.3.fwsc",
+      "bytes": 609682,
+      "sha": "6275d8989432eb12f966a9fe80282746c631455c4ee95407d1816e198e9b3fc1",
+      "repo": "charlesvestal/fm1-x0x",
+      "ref": "v1.3",
+      "kind": "release",
+      "license": "GPL-3.0-only",
+      "evidence": "Exact FM-1 author-tagged release; original size and SHA-256 verified by public CI 49404438138/49404614863; author labels X0X beta, acquisition for lab only, no automatic promotion"
+    },
+    {
+      "id": "x0x",
+      "version": "1.2.2",
+      "name": "x0x-1.2.2.fwsc",
+      "bytes": 609682,
+      "sha": "bbe601bc260e54f7109e54821e200f17a11ddba8fcce0bb2b612d72eaf448dd3",
+      "repo": "charlesvestal/fm1-x0x",
+      "ref": "v1.2.2",
+      "kind": "release",
+      "license": "GPL-3.0-only",
+      "evidence": "Exact FM-1 author-tagged release; original size and SHA-256 verified by public CI 49404438138/49404614863; author labels X0X beta, acquisition for lab only, no automatic promotion"
     }
   ],
   "rules": [
