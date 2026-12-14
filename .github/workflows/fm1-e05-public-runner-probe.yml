@@ -6,11 +6,7 @@ on:
 permissions: {}
 jobs:
   probe:
-    strategy:
-      fail-fast: false
-      matrix:
-        image: [ubuntu-22.04, ubuntu-24.04]
-    runs-on: ${{ matrix.image }}
+    runs-on: ubuntu-22.04
     timeout-minutes: 8
     steps:
       - name: Install ordinary Bubblewrap package on ephemeral runner
@@ -30,3 +26,23 @@ jobs:
           curl --fail --silent --show-error --location --max-time 30 --proto '=https' 'https://raw.githubusercontent.com/josxtm/FM1-USB-MULTIBOOT-/85f1c7b129ba1c3366777506c839a1cf5f31733a/fm1-practice/knowledge-base/emulator/headless/probe_e05_runner.py' -o probe_e05_runner.py
           echo '022ebd3efcfb56fdf2f9310946c9bb52ba8c77a6e390ecbd238331903231ec16  probe_e05_runner.py' | sha256sum -c -
           python3 -B probe_e05_runner.py
+      - name: Acquire public pinned releases without publishing or executing them
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          work="$(mktemp -d "$RUNNER_TEMP/fm1-public-inputs.XXXXXX")"
+          trap 'rm -rf -- "$work"' EXIT
+          cd "$work"
+          curl --fail --silent --show-error --location --max-time 60 --max-filesize 3039602 --proto '=https' 'https://github.com/joakimeriksson/fm1-emu/releases/download/v0.6.0/fm1-emu-0.6.0-linux-x86_64.tar.gz' -o engine.tar.gz
+          curl --fail --silent --show-error --location --max-time 60 --max-filesize 610286 --proto '=https' 'https://github.com/hugelton/Felucca/releases/download/v1.8.4/felucca-1.8.4.fwsc' -o firmware.fwsc
+          test "$(stat -c %s engine.tar.gz)" = 3039602
+          test "$(stat -c %s firmware.fwsc)" = 610286
+          printf '%s\n' '68ab90db2ed4aac39de8f97c48c934350a5c489c5ab50669d56b2aef26a2d5d0  engine.tar.gz' 'fdc33af18a8af69a5c4a490afe94e116a5b486608ebb0a17ecb6e539ee3c4ebe  firmware.fwsc' | sha256sum -c -
+          gzip -t engine.tar.gz
+          tar -xOzf engine.tar.gz fm1-emu-0.6.0-linux-x86_64/fm1-live > fm1-live
+          echo 'dcd6016abb2c8166e919ff9b4742543f04b1df916c568b5fe80afdf1774302b6  fm1-live' | sha256sum -c -
+          python3 -c 'import hashlib,sys; print("PYTHON_SYSTEM",sys.version.split()[0],"FILE_DIGEST",hasattr(hashlib,"file_digest"))'
+          getconf GNU_LIBC_VERSION
+          readelf --version-info fm1-live | grep -oE 'GLIBC_[0-9.]+' | sort -Vu | tail -1
+          echo PUBLIC_ASSETS_VERIFIED_NO_EXECUTION
