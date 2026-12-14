@@ -200,4 +200,14 @@
     <string name="role_pad_text">琴键文字</string>
     <string name="role_button_active">活动按钮</string>
     <string name="role_copy">副本</string>
+    <string name="felucca_title">FELUCCA 1.8.4 · 离线虚拟</string>
+    <string name="felucca_description">离线虚拟图像，非实体 LCD</string>
+    <string name="felucca_original">虚拟启动</string>
+    <string name="felucca_synthetic">合成状态</string>
+    <string name="felucca_cancel">取消</string>
+    <string name="felucca_busy">正在生成虚拟图像…</string>
+    <string name="felucca_invalid">虚拟图像未验证</string>
+    <string name="felucca_unavailable">不可用</string>
+    <string name="felucca_empty">无图像 · 实体 LCD 未同步</string>
+    <string name="felucca_close">关闭虚拟查看器</string>
 </resources>

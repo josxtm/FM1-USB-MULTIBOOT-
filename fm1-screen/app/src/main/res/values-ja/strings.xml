@@ -200,4 +200,14 @@
     <string name="role_pad_text">キー文字</string>
     <string name="role_button_active">アクティブボタン</string>
     <string name="role_copy">コピー</string>
+    <string name="felucca_title">FELUCCA 1.8.4 · オフライン仮想</string>
+    <string name="felucca_description">オフライン仮想画像、実機 LCD ではありません</string>
+    <string name="felucca_original">仮想起動</string>
+    <string name="felucca_synthetic">合成状態</string>
+    <string name="felucca_cancel">キャンセル</string>
+    <string name="felucca_busy">仮想画像を生成中…</string>
+    <string name="felucca_invalid">仮想画像未検証</string>
+    <string name="felucca_unavailable">利用不可</string>
+    <string name="felucca_empty">画像なし · 実機 LCD 未同期</string>
+    <string name="felucca_close">仮想ビューアを閉じる</string>
 </resources>

@@ -25,9 +25,24 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.ui.platform.testTag
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.Button
+import androidx.compose.material3.TextButton
+import androidx.compose.ui.viewinterop.AndroidView
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
+import com.josxtm.fm1screen.felucca.FeluccaVirtualPanel
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.getValue
@@ -78,6 +93,8 @@ import com.josxtm.fm1screen.transport.MirrorStats
 import com.josxtm.fm1screen.transport.Target
 import com.josxtm.fm1screen.transport.TransportListener
 import com.josxtm.fm1screen.ui.Settings
+import com.josxtm.fm1screen.ui.screenString
+import com.josxtm.fm1screen.ui.LanguageSelector
 import com.josxtm.fm1screen.ui.SettingsGear
 import com.josxtm.fm1screen.ui.QuickCapture
 import com.josxtm.fm1screen.ui.faceplate.FaceplateUi
@@ -114,6 +131,14 @@ class MainActivity : ComponentActivity(), TransportListener {
     private fun selectLanguage(value: com.josxtm.fm1screen.ui.ScreenLanguage) {
         screenLanguage = value
         prefs.edit().putString("screenLanguage", value.tag).apply()
+    }
+    // Experimental debug-only view; never feeds the physical LCD or the transport.
+    private var feluccaVisible by mutableStateOf(false)
+    private var feluccaPanel: FeluccaVirtualPanel? = null
+    private fun closeFelucca() {
+        feluccaPanel?.clear()
+        feluccaPanel = null
+        feluccaVisible = false
     }
     private val main = Handler(Looper.getMainLooper())
     private val disk = Executors.newSingleThreadExecutor()
@@ -279,11 +304,13 @@ class MainActivity : ComponentActivity(), TransportListener {
         if (!autoProfile) updateProfile(profiles.firstOrNull { it.id == prefs.getString("profile", "") })
         stayAwake = prefs.getBoolean("stayAwake", true)
         applyScreenFlag()
-        transport = MidiTransport(this, this, prefs.getString("usbDevice", null), performanceMonitor)
+        transport = MidiTransport(this, this, prefs.getString("usbDevice", null), performanceMonitor,
+            receiveOnly = BuildConfig.FELUCCA_LAB)
         feed.transport = transport
         transport.setPresentationMode(presentation)
         transport.use(link)
-        if (BuildConfig.DEBUG && intent.getBooleanExtra("fm1.demo", false)) changeDemo(true)
+        // The separately installable acceptance build starts offline, without ADB.
+        if (BuildConfig.DEBUG && (BuildConfig.FELUCCA_LAB || intent.getBooleanExtra("fm1.demo", false))) changeDemo(true)
         setContent {
             com.josxtm.fm1screen.ui.ScreenLanguageProvider(screenLanguage, ::selectLanguage) {
             MaterialTheme(colorScheme = darkColorScheme()) {
@@ -295,8 +322,23 @@ class MainActivity : ComponentActivity(), TransportListener {
                     else -> PanelChip.SEARCHING
                 }
                 val safeArea = Modifier.windowInsetsPadding(WindowInsets.safeDrawing)
-                Box(Modifier.fillMaxSize().semantics { testTagsAsResourceId = true }) {
-                    val inset = if (faceplate.displayAlone) Modifier else safeArea
+                val labHeader = BuildConfig.DEBUG && BuildConfig.FELUCCA_LAB && demo && !faceplate.displayAlone
+                Column(Modifier.fillMaxSize().then(if (labHeader) safeArea else Modifier)
+                    .semantics { testTagsAsResourceId = true }) {
+                    if (labHeader) {
+                        Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp),
+                            verticalAlignment = Alignment.CenterVertically) {
+                            Text("NO LIVE", modifier = Modifier.weight(1f))
+                            Button(onClick = { feluccaVisible = true }, enabled = !faceplate.sheetOpen,
+                                modifier = Modifier.widthIn(min = 112.dp).heightIn(min = 48.dp)
+                                    .testTag("felucca-entry")) {
+                                Text("FELUCCA")
+                            }
+                        }
+                    }
+                    val panelSafeArea = if (labHeader) Modifier else safeArea
+                    Box(Modifier.weight(1f).fillMaxWidth()) {
+                    val inset = if (faceplate.displayAlone) Modifier else panelSafeArea
                     val panelSemantics = if (faceplate.sheetOpen) Modifier.semantics { hideFromAccessibility() } else Modifier
                     FaceplateView(feed, faceplate, active, chip, protector, modifier = inset.then(panelSemantics))
                     Settings(this@MainActivity, active, faceplate.sheetOpen) {
@@ -304,10 +346,46 @@ class MainActivity : ComponentActivity(), TransportListener {
                         clearMessage()
                     }
                     if (!faceplate.displayAlone && !faceplate.sheetOpen) {
-                        Box(Modifier.align(Alignment.TopEnd).then(safeArea).padding(end = 4.dp)) {
+                        Box(Modifier.align(Alignment.TopEnd).then(panelSafeArea).padding(end = 4.dp)) {
                             androidx.compose.foundation.layout.Row {
                                 QuickCapture(this@MainActivity, active)
                                 SettingsGear(active) { faceplate.sheetOpen = true }
+                            }
+                        }
+                    }
+                    }
+                }
+                if (BuildConfig.DEBUG && BuildConfig.FELUCCA_LAB && demo && feluccaVisible) {
+                    val labels = FeluccaVirtualPanel.Labels(
+                        screenString(R.string.felucca_title), screenString(R.string.felucca_description),
+                        screenString(R.string.felucca_original), screenString(R.string.felucca_synthetic),
+                        screenString(R.string.felucca_cancel), screenString(R.string.felucca_busy),
+                        screenString(R.string.felucca_invalid), screenString(R.string.felucca_unavailable),
+                        screenString(R.string.felucca_empty)
+                    )
+                    Dialog(onDismissRequest = ::closeFelucca,
+                        properties = DialogProperties(usePlatformDefaultWidth = false, dismissOnClickOutside = false)) {
+                        Surface(Modifier.fillMaxSize()) {
+                            Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
+                                if (LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE) {
+                                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                                        LanguageSelector(MaterialTheme.colorScheme.onSurface, MaterialTheme.colorScheme.primary,
+                                            32f, 12f, Modifier.weight(1f).padding(horizontal = 8.dp))
+                                        TextButton(onClick = ::closeFelucca) {
+                                            Text(screenString(R.string.felucca_close))
+                                        }
+                                    }
+                                } else {
+                                    TextButton(onClick = ::closeFelucca, modifier = Modifier.align(Alignment.End)) {
+                                        Text(screenString(R.string.felucca_close))
+                                    }
+                                    LanguageSelector(MaterialTheme.colorScheme.onSurface, MaterialTheme.colorScheme.primary,
+                                        32f, 12f, Modifier.fillMaxWidth().padding(horizontal = 12.dp))
+                                }
+                                AndroidView(factory = { context ->
+                                    FeluccaVirtualPanel(context).also { feluccaPanel = it }
+                                }, modifier = Modifier.weight(1f).fillMaxSize(),
+                                    update = { it.setLabels(labels) })
                             }
                         }
                     }
@@ -368,6 +446,7 @@ class MainActivity : ComponentActivity(), TransportListener {
     }
 
     override fun onPause() {
+        closeFelucca()
         foreground = false
         cancelAnalysis()
         updateTelemetry()
@@ -381,6 +460,7 @@ class MainActivity : ComponentActivity(), TransportListener {
     }
 
     override fun onDestroy() {
+        closeFelucca()
         dead = true
         compatibility.close()
         main.removeCallbacks(metrics)
@@ -530,6 +610,7 @@ class MainActivity : ComponentActivity(), TransportListener {
 
     val requestBlocked: String?
         get() = when {
+            BuildConfig.FELUCCA_LAB -> "LAB · RX ONLY · NO LIVE"
             demo -> "Desactiva el modo DEMO para solicitar la pantalla"
             !connected || !midiPorts.rxOpen -> "Conecta un puerto MIDI del FM-1"
             mirrorStats.identity.packageId?.startsWith("ota-", ignoreCase = true) == true -> "El equipo anuncia un cargador"
@@ -581,6 +662,13 @@ class MainActivity : ComponentActivity(), TransportListener {
     }
 
     fun changeDemo(value: Boolean) {
+        if (BuildConfig.FELUCCA_LAB) {
+            // A mode change cannot restore a previous request or remote-control state.
+            closeFelucca()
+            setWatching(false)
+            viewOnly = true
+            clearPanel()
+        }
         demo = value
         updateTelemetry()
         applyScreenFlag()
@@ -597,9 +685,9 @@ class MainActivity : ComponentActivity(), TransportListener {
 
     private fun configure() {
         if (!::transport.isInitialized) return
-        val remote = !viewOnly && canAuthorizeControl
+        val remote = !BuildConfig.FELUCCA_LAB && !viewOnly && canAuthorizeControl
         feed.setControls(remote)
-        transport.configure(protocol, watch && !demo && foreground, remote)
+        transport.configure(protocol, !BuildConfig.FELUCCA_LAB && watch && !demo && foreground, remote)
     }
 
     override fun frameBuffer(source: FrameBuffer?, timing: FrameTiming?) {
@@ -609,7 +697,7 @@ class MainActivity : ComponentActivity(), TransportListener {
     }
 
     private fun updateTelemetry() {
-        if (::transport.isInitialized) transport.setPanelTelemetry(dynamicPanel && foreground && connected && !demo)
+        if (::transport.isInitialized) transport.setPanelTelemetry(!BuildConfig.FELUCCA_LAB && dynamicPanel && foreground && connected && !demo)
     }
 
     private fun clearPanel() {

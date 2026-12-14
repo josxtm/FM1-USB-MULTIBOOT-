@@ -200,4 +200,14 @@
     <string name="role_pad_text">Tastenbeschriftung</string>
     <string name="role_button_active">Aktiver Knopf</string>
     <string name="role_copy">Kopie</string>
+    <string name="felucca_title">FELUCCA 1.8.4 · VIRTUELL OFFLINE</string>
+    <string name="felucca_description">Virtuelles Offline-Bild; nicht das physische LCD</string>
+    <string name="felucca_original">Virtueller Start</string>
+    <string name="felucca_synthetic">Synthetischer Zustand</string>
+    <string name="felucca_cancel">Abbrechen</string>
+    <string name="felucca_busy">Virtuelles Bild wird erzeugt…</string>
+    <string name="felucca_invalid">Virtuelles Bild nicht verifiziert</string>
+    <string name="felucca_unavailable">Nicht verfügbar</string>
+    <string name="felucca_empty">Kein Bild · Physisches LCD nicht synchronisiert</string>
+    <string name="felucca_close">Virtuelle Ansicht schließen</string>
 </resources>

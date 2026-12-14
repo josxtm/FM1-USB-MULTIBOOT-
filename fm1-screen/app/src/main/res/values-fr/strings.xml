@@ -200,4 +200,14 @@
     <string name="role_pad_text">Texte des touches</string>
     <string name="role_button_active">Bouton actif</string>
     <string name="role_copy">copie</string>
+    <string name="felucca_title">FELUCCA 1.8.4 · VIRTUEL HORS LIGNE</string>
+    <string name="felucca_description">Image virtuelle hors ligne, pas le LCD physique</string>
+    <string name="felucca_original">Démarrage virtuel</string>
+    <string name="felucca_synthetic">État synthétique</string>
+    <string name="felucca_cancel">Annuler</string>
+    <string name="felucca_busy">Génération de l’image virtuelle…</string>
+    <string name="felucca_invalid">Image virtuelle non vérifiée</string>
+    <string name="felucca_unavailable">Indisponible</string>
+    <string name="felucca_empty">Sans image · LCD physique non synchronisé</string>
+    <string name="felucca_close">Fermer la vue virtuelle</string>
 </resources>

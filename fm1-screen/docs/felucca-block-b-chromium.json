@@ -1,0 +1,40 @@
+{
+  "chromium": "151.0.7922.34",
+  "runs": [
+    {
+      "route": "original",
+      "passes": 5,
+      "draws": [
+        105,
+        105,
+        105,
+        105,
+        105
+      ],
+      "sha256": "be958ccdd96fa929898101e6677192c0f6732683456668be04d62c7009378642",
+      "linearMemoryInitialBytes": 33554432,
+      "medianNavigationToFrameMs": 204.74,
+      "maxNavigationToFrameMs": 267.65,
+      "medianRenderAndReturnMs": 132.18
+    },
+    {
+      "route": "bridge",
+      "passes": 5,
+      "draws": [
+        126,
+        126,
+        126,
+        126,
+        126
+      ],
+      "sha256": "05c817275cb37744f9e5b03bbb9ed0a98d2c61f7d249b3a8a1141ddfeee5a7b0",
+      "linearMemoryInitialBytes": 33554432,
+      "medianNavigationToFrameMs": 211.69,
+      "maxNavigationToFrameMs": 269.13,
+      "medianRenderAndReturnMs": 148.63
+    }
+  ],
+  "networkRequests": 0,
+  "pageErrors": 0,
+  "scope": "Linux Chromium, not Android"
+}

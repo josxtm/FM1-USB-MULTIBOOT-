@@ -1,0 +1,7 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <application android:label="FM1 SCREEN LAB" tools:replace="android:label">
+        <activity android:name="com.josxtm.fm1screen.lab.FeluccaLabActivity"
+            android:exported="false" android:label="Felucca virtual offline" />
+    </application>
+</manifest>

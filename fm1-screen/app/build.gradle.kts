@@ -21,6 +21,11 @@ android {
             sourceSets[variant].manifest.srcFile(approvedIcon)
         }
     }
+    // Only the dedicated laboratory workflow enables this unexported activity.
+    // Normal debug/release builds retain their original manifest and assets.
+    if (providers.gradleProperty("feluccaIntegration").orNull == "true") {
+        sourceSets["debug"].manifest.srcFile("src/feluccaIntegration/AndroidManifest.xml")
+    }
     defaultConfig {
         applicationId = "com.josxtm.fm1screen"
         minSdk = 29
@@ -29,6 +34,13 @@ android {
         versionCode = buildNumber.get()
         versionName = "1.0"
         buildConfigField("int", "COMPILATION", buildNumber.get().toString())
+        buildConfigField("boolean", "FELUCCA_LAB", "false")
+    }
+    if (providers.gradleProperty("feluccaIntegration").orNull == "true") {
+        buildTypes.getByName("debug").apply {
+            applicationIdSuffix = ".felucca"
+            buildConfigField("boolean", "FELUCCA_LAB", "true")
+        }
     }
     if (signingPath != null) {
         signingConfigs {

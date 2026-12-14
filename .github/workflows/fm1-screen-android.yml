@@ -133,6 +133,14 @@ jobs:
           git -C .. archive --format=zip --output="$PWD/distribution/corresponding-source.zip" HEAD fm1-screen shared/compatibility/android .github/workflows/fm1-screen-android.yml
           "$sdktools/apksigner" verify --verbose --print-certs "distribution/$apk" > distribution/apk-signature.txt
           "$sdktools/aapt" dump badging "distribution/$apk" > distribution/apk-metadata.txt
+          "$sdktools/aapt" dump xmltree "distribution/$apk" AndroidManifest.xml > distribution/apk-manifest-tree.txt
+          unzip -Z1 "distribution/$apk" > distribution/apk-entries.txt
+          if grep -Fq 'com.josxtm.fm1screen.lab.FeluccaLabActivity' distribution/apk-manifest-tree.txt ||
+             grep -Eq '^assets/felucca-lab/(felucca(-bridge)?\.wasm|recipe\.json)$' distribution/apk-entries.txt; then
+            echo 'Unexpected opt-in Felucca laboratory components in standard APK' >&2
+            exit 1
+          fi
+          echo 'FELUCCA_STANDARD_APK_ISOLATION_PASS'
           grep -F 'fm1_launcher' distribution/apk-metadata.txt
           grep -F "name='com.josxtm.fm1screen' versionCode='$FM1_BUILD' versionName='1.0'" distribution/apk-metadata.txt
           (

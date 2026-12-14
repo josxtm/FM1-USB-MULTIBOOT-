@@ -69,6 +69,10 @@ internal fun ConnectionSettings(app: MainActivity) {
         else -> HealthLevel.UNKNOWN
     }
     Status(level, app.connectionText)
+    if (BuildConfig.FELUCCA_LAB) {
+        Toggle("DEMO", app.demo, change = app::changeDemo)
+        Note(if (app.demo) "FELUCCA · VIRTUAL OFFLINE" else "RX ONLY · NO LIVE")
+    }
     ChoiceMenu(screenString(R.string.page_transport), app.link.title, LinkKind.entries, LinkKind::title, choose = app::selectLink)
     if (app.deviceList.isNotEmpty()) {
         val selected = app.deviceList.firstOrNull { app.connected && app.connectionText.substringBefore(" · ") == it.name }

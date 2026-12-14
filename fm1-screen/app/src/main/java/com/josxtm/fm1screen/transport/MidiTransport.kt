@@ -52,6 +52,7 @@ class MidiTransport(
     private val listener: TransportListener,
     preferredUsb: String?,
     private val performance: PerformanceMonitor,
+    private val receiveOnly: Boolean = false,
 ) : PanelOutput {
     private val app = context.applicationContext
     private val midi = app.getSystemService(MidiManager::class.java)
@@ -187,20 +188,20 @@ class MidiTransport(
     fun configure(protocol: Wire, watching: Boolean, control: Boolean) {
         worker.post {
             choice = protocol
-            watch = watching
-            remote = control
+            watch = watching && !receiveOnly
+            remote = control && !receiveOnly
             session?.configure(choice, permitted, watch, remote, scope)
         }
     }
 
     fun setPanelTelemetry(enabled: Boolean) {
         worker.post {
-            telemetry = enabled
-            session?.panelTelemetry = enabled
+            telemetry = enabled && !receiveOnly
+            session?.panelTelemetry = telemetry
         }
     }
 
-    fun refreshPicture() { worker.post { session?.requestRefresh() } }
+    fun refreshPicture() { if (!receiveOnly) worker.post { session?.requestRefresh() } }
 
     fun reopenPorts() {
         worker.post {
@@ -411,7 +412,7 @@ class MidiTransport(
                     return@OnDeviceOpenedListener
                 }
                 // Android MidiManager owns the USB interface; no direct claims or raw USB transfers.
-                input = if (target.recognized && opened.info.inputPortCount > 0)
+                input = if (!receiveOnly && target.recognized && opened.info.inputPortCount > 0)
                     runCatching { opened.openInputPort(0) }.getOrNull() else null
                 scope = target.scope
                 permitted = target.recognized && input != null
@@ -469,6 +470,7 @@ class MidiTransport(
     }
 
     private fun write(bytes: ByteArray): Boolean {
+        if (receiveOnly) return false
         val port = input ?: return false
         return try {
             port.send(bytes, 0, bytes.size)
