@@ -2,7 +2,7 @@
 Cada fase se cierra con fuente/revisión, comandos, evidencia PASS/FAIL/SKIPPED, límites y artefactos identificados. No contar investigación como prueba ejecutada.
 | Fase | Entrega | Puerta de aceptación | Estado inicial |
 |---|---|---|---|
-| F00 | Infraestructura, contrato, inventario | Rama, documentos, pruebas de contrato y lectura posterior | Preparada |
+| F00 | Infraestructura, contrato, inventario | Rama, documentos, pruebas de contrato y lectura posterior | Validada localmente |
 | F01 | Auditoría de fuentes y licencias | Fijar SHA, licencia por archivo/dependencia, builds reproducibles; seleccionar backend por evidencia | Pendiente |
 | F02 | Motor analógico headless | Render WAV mono offline, determinismo por semilla, VCO/VCF/VCA, estabilidad y medidas | Pendiente |
 | F03 | Extensiones MO | Caracterizar suboscilador, FM, ataque, decays, tracking, sweep, accent y muffler; mapear controles verificados | Pendiente |
@@ -14,3 +14,15 @@ Cada fase se cierra con fuente/revisión, comandos, evidencia PASS/FAIL/SKIPPED,
 | F09 | QA musical y regresiones | Corpus propio, WAV/JSON con hashes, pruebas de casos límite, informe reproducible | Pendiente |
 | F10 | Consolidación | Licencias, manual CLI, cobertura y limitaciones, revisión CHOA por vías existentes | Pendiente |
 Prioridad: F01 -> F02/F04 -> F03/F05 -> F06 -> F07 -> F08/F09 -> F10. JC-303 es candidato comparativo, Acid-303 candidato analógico, TD-3 Commander candidato digital. Selección no definitiva. No importar binarios ni código hasta F01. Sin cambios físicos ni envío MIDI real sin autorización.
+
+## Avance comprobado 2026-12-14
+- F01 auditoría inicial de 5 repositorios; revisión de dependencias completa pendiente.
+- F02 referencia DSP ejecutada; Acid-303 bloqueado en checkout, no compilado.
+- F03 suboscilador y controles de referencia parciales; control MO real no calibrado.
+- F04 secuenciador normalizado y memoria sintética probados; tracks y timing real pendientes.
+- F05 0x77/0x78 y trazas MIDI virtuales probadas; códec original copiado, adaptador sin ejecución; USB real y virtual de sistema pendientes.
+- F06 gate lógico por muestras; CV/Sync eléctrico y transportes pendientes.
+- F07 sin prueba física.
+- F08 capacidades JSON y propuestas documentales; adaptación universal no ejecutada.
+- F09 12 pruebas locales PASS, 2 pruebas de códec preparadas no ejecutadas; QA físico pendiente.
+- F10 no cierre integral.
