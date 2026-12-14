@@ -1,2 +1,5 @@
 # MIDI transport
 Network MIDI Virtual Device candidato prioritario; evaluar protocolo real antes de elegir adaptador host. Servicio separado, conexión loopback aislada, autenticación/allowlist y cuotas; no red pública ni salida a hardware. Comprobar enumeración Android TYPE_VIRTUAL, puertos, TX/RX y bytes exactos con fixture controlado. Si la APK no admite dispositivo virtual, declarar BLOCKED o utilizar APK QA explícitamente identificada. No confundir loopback sintético con E2E. Extender contrato de procedencia versionado antes de registrar capturas virtuales reales de APK original (el V1 actual solo admite REAL_APK_QA/REAL_USB/SYNTHETIC); no etiquetar como USB. Estado NOT_EXECUTED.
+
+## FAB-DJ-003
+NetUMP y BEBSDK fijados: compilación reproducida y sesión bidireccional UDP real entre dos extremos de laboratorio. [Informe, hashes y reproducción](../../../evidence/FAB-DJ-003/README.md). Este resultado se limita al host; no acredita Android, USB, APK ni el emulador central.
