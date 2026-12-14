@@ -1,0 +1,46 @@
+test_adapter_rejects_trailing_data (test_acid303.Acid303Tests.test_adapter_rejects_trailing_data) ... ok
+test_devil_fish_bypass (test_acid303.Acid303Tests.test_devil_fish_bypass) ... ok
+test_mapped_controls (test_acid303.Acid303Tests.test_mapped_controls) ... ok
+test_muffler_and_stability (test_acid303.Acid303Tests.test_muffler_and_stability) ... ok
+test_pcm_clipping (test_acid303.Acid303Tests.test_pcm_clipping) ... ok
+test_pitch_and_sub (test_acid303.Acid303Tests.test_pitch_and_sub) ... ok
+test_repeat_and_sysex (test_acid303.Acid303Tests.test_repeat_and_sysex) ... ok
+test_rest (test_acid303.Acid303Tests.test_rest) ... ok
+test_manifest_checks_disk_bytes (test_acid303.InputTests.test_manifest_checks_disk_bytes) ... ok
+test_reject_invalid_wire_inputs (test_acid303.InputTests.test_reject_invalid_wire_inputs) ... ok
+test_reject_short_or_nonfinite_audio (test_acid303.InputTests.test_reject_short_or_nonfinite_audio) ... ok
+test_empty (test_commander_adapter.CommanderTests.test_empty) ... ok
+test_packed (test_commander_adapter.CommanderTests.test_packed) ... ok
+test_cli_json (test_contract.ContractTests.test_cli_json) ... ok
+test_no_false_capabilities (test_contract.ContractTests.test_no_false_capabilities) ... ok
+test_render_rejected (test_contract.ContractTests.test_render_rejected) ... ok
+test_invalid_controls (test_native.NativeContractTests.test_invalid_controls) ... ok
+test_invalid_segment (test_native.NativeContractTests.test_invalid_segment) ... ok
+test_request (test_native.NativeContractTests.test_request) ... ok
+test_invalid_controls (test_reference.ReferenceTests.test_invalid_controls) ... ok
+test_render_determinism (test_reference.ReferenceTests.test_render_determinism) ... ok
+test_silence (test_reference.ReferenceTests.test_silence) ... ok
+test_end_to_end (test_run.SessionTests.test_end_to_end) ... ok
+test_invalid_no_output (test_run.SessionTests.test_invalid_no_output) ... ok
+test_native_no_fallback (test_run.SessionTests.test_native_no_fallback) ... ok
+test_no_overwrite (test_run.SessionTests.test_no_overwrite) ... ok
+test_repeat_deterministic (test_run.SessionTests.test_repeat_deterministic) ... ok
+test_sysex_end_to_end (test_run.SessionTests.test_sysex_end_to_end) ... ok
+test_sysex_invalid (test_run.SessionTests.test_sysex_invalid) ... ok
+test_clock_120 (test_sync.SyncTests.test_clock_120) ... ok
+test_control (test_sync.SyncTests.test_control) ... ok
+test_invalid (test_sync.SyncTests.test_invalid) ... ok
+test_no_accumulated_drift (test_sync.SyncTests.test_no_accumulated_drift) ... ok
+test_ppq (test_sync.SyncTests.test_ppq) ... ok
+test_transport (test_sync.SyncTests.test_transport) ... ok
+test_64_slots (test_virtual.VirtualTests.test_64_slots) ... ok
+test_fractional_clock_and_repeats (test_virtual.VirtualTests.test_fractional_clock_and_repeats) ... ok
+test_invalid (test_virtual.VirtualTests.test_invalid) ... ok
+test_tie_after_rest (test_virtual.VirtualTests.test_tie_after_rest) ... ok
+test_timing_and_overlap (test_virtual.VirtualTests.test_timing_and_overlap) ... ok
+test_validation (test_virtual.VirtualTests.test_validation) ... ok
+
+----------------------------------------------------------------------
+Ran 41 tests in 12.461s
+
+OK

@@ -1,12 +1,13 @@
-# Incidencias abiertas
-- TD3-001: motor DSP no integrado. F01/F02; impacto: no render WAV. Sin evidencia de compilación.
+# Incidencias e historial de resolución
+- TD3-001 resuelta en el alcance headless por [TD3-CJ-001](evidence/TD3-CJ-001/README.md). El bloqueo histórico de descarga se superó mediante Git HTTPS con acceso de red autorizado. Build nativo y render verificados en Linux x86-64.
+- TD3-007 abierta. La salida F32LE puede exceder ±1 con ganancia elevada. A 48 kHz el patrón de estrés recortó 12 296 muestras con muffler 0, 8875 con 1 y 0 con 2. Revisar el pico antes de exportar y reducir volumen para conservar margen. Evaluar otras combinaciones por separado.
 - TD3-002: equivalencia Devil Fish vs TD-3-MO no demostrada. F03/F07; impacto: fidelidad desconocida.
 - TD3-003: protocolo exacto por firmware, secuenciador y USB sin validación. F04/F05.
 - TD3-004: niveles eléctricos y temporización CV/Gate/Sync no caracterizados. F06/F07. No conectar hardware.
 - TD3-005: licencias transitivas y revisiones de terceros no auditadas. F01; bloquea incorporación de código.
 - TD3-006: integración universal FM1 y destino CHO no habilitados. F08; solo relaciones conceptuales.
 
-## Actualización 2026-12-14
+## Antecedentes previos a TD3-CJ-001 · 2026-12-14
 - TD3-001: referencia DSP operativa como diagnóstico; motor Acid-303 sigue bloqueado por DNS local (exit 128). Script x86 preparado. No sustituir por aproximación sin etiquetar.
 - TD3-003: banco sintético y scheduler probados; firmware 2.0.1 externo documentado; codec MIT exacto y adaptador publicados, ejecución del adaptador pendiente. Track/song no documentado por SysEx. Triplet y gate ratio provisionales; mismo pitch con slide no equivale a dos notas MIDI superpuestas.
 - TD3-004: segmentos gate lógicos disponibles, no voltajes, calibración ni puertos del SO.
