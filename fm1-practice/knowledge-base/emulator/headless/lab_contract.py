@@ -8,6 +8,8 @@ from pathlib import Path
 SCHEMA = 'fm1.emulator.test/v1'
 NATIVE = 'dcd6016abb2c8166e919ff9b4742543f04b1df916c568b5fe80afdf1774302b6'
 PCM24 = '2abda55046f1eccc5d514b6123e9f5aed99fad9425213a96e98e6525dcf7e283'
+PCM24_CANDIDATE = '48acffcc085ca2bb32108a188ba9de29f519484d81422a6539d9162222794453'
+PCM24_ENGINES = frozenset((PCM24, PCM24_CANDIDATE))
 V15 = 'db1642b2b6fa5c2cccb11ffd13878068bb28601678d3644049f99dc40e7edb8a'
 FELUCCA = 'fdc33af18a8af69a5c4a490afe94e116a5b486608ebb0a17ecb6e539ee3c4ebe'
 TETHER = '3fbd019be5619e9498a149a38137df98323ea4e66143acdff24cde44e4d274f7'
@@ -56,6 +58,12 @@ for name, sha in (
 PROFILES['pocket-v15'] = profile('FULL_SYSTEM_WASM',
     '2c98fd12edb681eaae08924107b7a844b3b2c7e70916ebc25e8f407ec54bfd87', V15,
     'FWSC', 'pocket-interpreter-v1', WASM_CAPS + ' lcd.frame', '#225')
+
+# Isolated test-branch candidate profiles, not production admission.
+for name, original in (('candidate-pcm24-v15', 'native-pcm24-v15'),
+                       ('candidate-pcm24-felucca-184', 'native-pcm24-felucca-184')):
+    PROFILES[name] = dict(PROFILES[original], engine_sha256=PCM24_CANDIDATE,
+                          prior_evidence='PCM24 acceptance run 49205982935; candidate only')
 
 FIELDS = {'schema', 'profile', 'mode', 'engine_sha256', 'subject_sha256', 'subject_kind',
           'duration_ms', 'capabilities', 'events'}

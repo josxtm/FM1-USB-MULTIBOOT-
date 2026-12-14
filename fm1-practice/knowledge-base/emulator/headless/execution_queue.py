@@ -24,7 +24,10 @@ def sha(value):
 
 
 class Queue:
-    def __init__(self, path, planner, allowed_consumers):
+    def __init__(self, path, planner, allowed_consumers, *, lab_pin=PIN):
+        if type(lab_pin) is not str or not re.fullmatch(r'[0-9a-f]{40}', lab_pin) or lab_pin == '0'*40:
+            raise ValueError('invalid release pin')
+        self._lab_pin = lab_pin
         # Caller provisions the DB and its parent on private durable storage.
         self.db = sqlite3.connect(path, isolation_level=None, timeout=5)
         self.db.row_factory = sqlite3.Row
@@ -37,6 +40,24 @@ class Queue:
           state TEXT NOT NULL, token TEXT, receipt_sha TEXT,
           PRIMARY KEY (consumer, request_id, attempt))''')
         self.db.execute("CREATE UNIQUE INDEX IF NOT EXISTS single_running ON jobs(state) WHERE state='running'")
+        # A queue belongs to one immutable runtime release. Never reuse jobs or
+        # approvals from a different release, including a candidate variant.
+        try:
+            with self.transaction():
+                self.db.execute('CREATE TABLE IF NOT EXISTS queue_identity (singleton INTEGER PRIMARY KEY CHECK(singleton=1), lab_commit TEXT NOT NULL)')
+                row = self.db.execute('SELECT lab_commit FROM queue_identity WHERE singleton=1').fetchone()
+                if ((row is not None and row[0] != self.lab_pin)
+                        or self.db.execute('SELECT 1 FROM jobs WHERE lab_commit != ? LIMIT 1', (self.lab_pin,)).fetchone()):
+                    raise ValueError('queue release mismatch')
+                if row is None:
+                    self.db.execute('INSERT INTO queue_identity VALUES (1,?)', (self.lab_pin,))
+        except BaseException:
+            self.db.close()
+            raise
+
+    @property
+    def lab_pin(self):
+        return self._lab_pin
 
     @contextmanager
     def transaction(self):
@@ -56,8 +77,12 @@ class Queue:
         if (principal not in self.allowed or not isinstance(key, str) or not ID.fullmatch(key)
                 or type(attempt) is not int or not 1 <= attempt <= 100
                 or type(expires) is not int or type(now) is not int or expires <= now
-                or envelope['lab_commit'] != PIN):
+                or envelope['lab_commit'] != self.lab_pin):
             raise ValueError('admission denied')
+        if (self.lab_pin == PIN and isinstance(envelope['request'], dict)
+                and isinstance(envelope['request'].get('profile'), str)
+                and envelope['request']['profile'].startswith('candidate-')):
+            raise ValueError('candidate requires separate release')
         raw = canonical(envelope['request'])
         if len(raw) > 65536:
             raise ValueError('request quota')
@@ -67,7 +92,7 @@ class Queue:
             raise ValueError('contract mismatch')
         with self.transaction():
             rows = self.db.execute('SELECT * FROM jobs WHERE consumer=? AND request_id=? ORDER BY attempt', (principal,key)).fetchall()
-            if any(row['request_sha'] != digest or row['lab_commit'] != PIN for row in rows):
+            if any(row['request_sha'] != digest or row['lab_commit'] != self.lab_pin for row in rows):
                 raise ValueError('immutable request identity conflict')
             existing = next((row for row in rows if row['attempt'] == attempt), None)
             if existing:
@@ -81,7 +106,7 @@ class Queue:
                   or rows[-1]['state'] not in TERMINAL):
                 raise ValueError('repeat requires explicit authorization and terminal prior attempt')
             self.db.execute('INSERT INTO jobs VALUES (?,?,?,?,?,?,?,\'pending\',NULL,NULL)',
-                            (principal,key,attempt,digest,raw,PIN,expires))
+                            (principal,key,attempt,digest,raw,self.lab_pin,expires))
         return 'pending'
 
     def claim(self, *, now):

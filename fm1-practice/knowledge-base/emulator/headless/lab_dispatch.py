@@ -5,7 +5,7 @@ import re
 import wave
 from pathlib import Path
 
-from lab_contract import (DUPLEX, HELLO, MIDI, PANEL, PCM24, S16, S24, TAP, TETHER,
+from lab_contract import (DUPLEX, HELLO, MIDI, PANEL, PCM24_ENGINES, S16, S24, TAP, TETHER,
                           V15, WASM_MODES, canonical, plan, unique_pairs)
 from lab_native import QUERIES, check_inputs, digest, native_shot, scripts, settings
 from pcm_capture import decode, write_capture
@@ -67,7 +67,7 @@ def lcd(directory, m, caps, create):
 def audio(directory, m, cap, create):
     log = directory/'engine.log'
     legacy = evidence(directory, 'usb.raw', m)
-    if m['engine_sha256'] != PCM24:
+    if m['engine_sha256'] not in PCM24_ENGINES:
         matches = [match.groups() for line in log.read_text().splitlines()
                    if (match := USB_SAVE.match(line))]
         if len(matches) != 1 or cap != S16:
