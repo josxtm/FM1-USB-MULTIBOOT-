@@ -1,0 +1,62 @@
+{
+  "candidate": {
+    "commit": "ec7ea14f3c18e4c8ec4b75cd1da2f06454b3bbee",
+    "verified_files": 16
+  },
+  "deployment": "NOT_EXECUTED",
+  "fwi": {
+    "commit": "4db2dae6759d62a360117ac09f2c60350c49d080",
+    "consumer_acceptance": "NOT_VERIFIED",
+    "documentary_cases": 3,
+    "raw_capture_readback": "NOT_EXECUTED",
+    "verified_files": 9
+  },
+  "originals": {
+    "EMU-CJ-002-v0.6.0-linux-x86_64.zip": {
+      "byte_equal": true,
+      "bytes": 1998883,
+      "crc": "PASS",
+      "manifest_files": 14,
+      "members": 15,
+      "sha256": "6263d08253cf3b8c8c1817a54c3b9894a9d253a5a43ceaac8ae96519b47f5ea3"
+    },
+    "EMU-CJ-003-native-headless-v0.6.0-linux-x86_64.zip": {
+      "byte_equal": true,
+      "bytes": 2086572,
+      "crc": "PASS",
+      "manifest_files": 72,
+      "members": 73,
+      "sha256": "2964e0202e17e3d73fb15c6d0357c49eb6e17811c3cd815aeeb6692cbea0699a"
+    },
+    "FM1-EMULATOR-LAB-EMU-DJ-001-r1.zip": {
+      "byte_equal": true,
+      "bytes": 20146,
+      "crc": "PASS",
+      "manifest_files": 12,
+      "members": 13,
+      "sha256": "73f9b1ed91a4ce65b159c7293562f3332fbc28563c0a5d28fb17c362737879f1"
+    },
+    "FM1-EMULATOR-LAB-EMU-DJAV-003-r1.zip": {
+      "byte_equal": true,
+      "bytes": 22003,
+      "crc": "PASS",
+      "manifest_files": 7,
+      "members": 8,
+      "sha256": "be8037a041b929d68bcbe3f730c4fce834f815b93b9a128aa9add91938a22b82"
+    },
+    "felucca-1.8.4.fwsc": {
+      "byte_equal": true,
+      "bytes": 610286,
+      "crc": "NOT_APPLICABLE",
+      "sha256": "fdc33af18a8af69a5c4a490afe94e116a5b486608ebb0a17ecb6e539ee3c4ebe"
+    },
+    "fm1-emu-0.6.0-linux-x86_64.tar.gz": {
+      "byte_equal": true,
+      "bytes": 3039602,
+      "crc": "PASS",
+      "members": 4,
+      "sha256": "68ab90db2ed4aac39de8f97c48c934350a5c489c5ab50669d56b2aef26a2d5d0"
+    }
+  },
+  "status": "PASS_CUSTODY_READBACK"
+}
