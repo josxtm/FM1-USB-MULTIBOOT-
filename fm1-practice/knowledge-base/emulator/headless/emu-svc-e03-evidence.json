@@ -1,0 +1,69 @@
+{
+  "base": "4e1f93465dfbde69f0d0fc5c4df61d7db2718cf7",
+  "exclusions": [
+    "E02_WORKER",
+    "E05_CHANNEL_DEPLOYMENT",
+    "E06_CONSUMERS",
+    "MULTIUSER",
+    "PHYSICAL"
+  ],
+  "platform": {
+    "arch": "x86_64",
+    "node": "24.24.0",
+    "os": "Linux",
+    "python": "3.12.16",
+    "sqlite": "3.53.1"
+  },
+  "sha256": {
+    "check_execution_admission_wasm.py": "5c2cadec5cd4c8182d32fc0942a777d4a50e7a9f91c0ef482c407a6aecc1c40e",
+    "execution_admission.py": "52b2ebc0baeff76da8a27a8d8635aa072fcdf8ecc071147ece3e40f06a8344ff",
+    "test_execution_admission.py": "dfbea226ae1be38149cd78469f916ecf1703b64eaf321e09a0039494e479fae1"
+  },
+  "unit_tests": {
+    "e03_only": 11,
+    "normal": 59,
+    "optimized": 59
+  },
+  "wasm": {
+    "normal": [
+      {
+        "artifacts": 2,
+        "duplicate": "NO_NEW_CLAIM",
+        "final_state": "verified",
+        "mode": "HOST_WASM",
+        "modified_envelope": "REJECTED",
+        "profile": "sloop-wasm",
+        "receipt_sha256": "75296a7d493fc1f898873d7d4fa4c195d06d9aab03a1cce6aad8fd8beb437361",
+        "request_sha256": "518aabc42b0420ca4be26679b61ee8ca0c69855b44221025e66d220e0cbfda1d",
+        "wrong_receipt_pin": "REJECTED"
+      },
+      {
+        "artifacts": 2,
+        "duplicate": "NO_NEW_CLAIM",
+        "final_state": "verified",
+        "mode": "HOST_WASM",
+        "modified_envelope": "REJECTED",
+        "profile": "felucca-wasm",
+        "receipt_sha256": "0098759167d05166c6e419ffbad2fa4e51af94da1152b1b8af961d49c2494c70",
+        "request_sha256": "ecea3cf87ca9ae3d5177d4a6903b36aabe516306c5606e17022960932cf613c8",
+        "wrong_receipt_pin": "REJECTED"
+      },
+      {
+        "artifacts": 2,
+        "duplicate": "NO_NEW_CLAIM",
+        "final_state": "verified",
+        "mode": "FULL_SYSTEM_WASM",
+        "modified_envelope": "REJECTED",
+        "profile": "pocket-v15",
+        "receipt_sha256": "5c7fa74a5b47007f6ec9a232cd8dae82820e9d428f46e2a6572960855d05292b",
+        "request_sha256": "243e7d1eb890bbc9ca59965ffb86857f90b7f138aa23174bc7aa68d54dd4abfc",
+        "wrong_receipt_pin": "REJECTED"
+      }
+    ],
+    "optimized_equal": true,
+    "workbench": {
+      "prior_real": "#232 / #233",
+      "status": "PLAN_ONLY_IN_E03"
+    }
+  }
+}
