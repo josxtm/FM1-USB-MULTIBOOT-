@@ -28,3 +28,6 @@ Las 78 pruebas previas se ejecutaron íntegramente por CODEXJOS y su entrega sup
 
 ## TD3-RC1-INT-004
 Recuperado códec exacto, lectura del banco con referencia validada y edición lógica de patrones integrada mediante BankPanel. 66/66 tests locales en normal/-O. Puerta vigente 132 por modo; no ejecutada íntegramente. [Evidencias](docs/TD3-RC1-INT-004.md).
+
+## Actualización TD3-RC1-INT-005
+Regresión consolidada: 132 descubiertas, 121 PASS, 0 FAIL, 11 SKIP exclusivamente de Acid-303, normal y -O. LINK y contrato FM1 exactos recuperados; escenario universal reproducido con su SHA histórico. [Informe](docs/TD3-RC1-INT-005.md) · [normal](evidence/TD3-RC1-INT-005/normal.log) · [optimizado](evidence/TD3-RC1-INT-005/optimized.log). Puerta estricta no superada hasta ejecutar las 132 sin skips y pista nativa. Los estados anteriores son históricos.
