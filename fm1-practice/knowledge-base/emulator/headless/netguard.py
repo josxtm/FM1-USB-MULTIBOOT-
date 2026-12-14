@@ -25,7 +25,10 @@ def worker_probe(parent):
     current = namespace()
     if current == parent:
         raise RuntimeError('network namespace did not change')
-    subprocess.run([IP, 'link', 'set', 'lo', 'up'], check=True, timeout=5)
+    # Bubblewrap already raises lo, then drops network administration privileges.
+    link = json.loads(subprocess.check_output([IP, '-j', 'link', 'show', 'lo'], timeout=5))
+    if 'UP' not in link[0]['flags']:
+        subprocess.run([IP, 'link', 'set', 'lo', 'up'], check=True, timeout=5)
     interfaces = sorted(name for _, name in socket.if_nameindex())
     if interfaces != ['lo']:
         raise RuntimeError('unexpected network interface')

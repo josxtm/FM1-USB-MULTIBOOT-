@@ -1,12 +1,37 @@
+diff --git a/crates/fm1-live/src/main.rs b/crates/fm1-live/src/main.rs
+index 00741f9..1b52e0f 100644
+--- a/crates/fm1-live/src/main.rs
++++ b/crates/fm1-live/src/main.rs
+@@ -1153,2 +1153,4 @@ fn shot(o: &Opts, ms: u64, theme: &'static panel::Theme) {
+         usb_audio_save(&m);
++        // run_tail still receives packets after the host has saved its recording.
++        m.soc.usb.finish_pcm_trace();
+     }
 diff --git a/crates/fm1-soc/src/usb.rs b/crates/fm1-soc/src/usb.rs
+index 37c1447..003736f 100644
 --- a/crates/fm1-soc/src/usb.rs
 +++ b/crates/fm1-soc/src/usb.rs
-@@ -1029,9 +1029,38 @@
-                     if self.trace && !(per_ms.saturating_sub(2)..=per_ms + 2).contains(&(d.len() / frame)) {
-                         self.log(|| format!("audio: a packet of {} frames ({} B, max {})", d.len() / frame, d.len(), a.max_packet));
+@@ -261,2 +261,3 @@ pub struct Usb {
+     audio_want: Option<u32>,
++    pcm_trace: bool,
+     pub audio_stream: Option<AudioStream>,
+@@ -294,2 +295,3 @@ impl Usb {
+         self.audio_want = old.audio_want;
++        self.pcm_trace = old.pcm_trace;
+         self.audio = std::mem::take(&mut old.audio);
+@@ -303,2 +305,8 @@ impl Usb {
+         self.audio_want = Some(rate);
++        self.pcm_trace = std::env::var_os("FM1_USB_PCM_TRACE").is_some();
++    }
++
++    /// End the trace at the host snapshot without stopping USB or changing s16 audio.
++    pub fn finish_pcm_trace(&mut self) {
++        self.pcm_trace = false;
+     }
+@@ -1031,2 +1039,31 @@ impl Usb {
                      }
 +                    // Opt-in diagnostic capture: preserve the packet before legacy s16 decoding.
-+                    if std::env::var_os("FM1_USB_PCM_TRACE").is_some() {
++                    if self.pcm_trace {
 +                        let (mut tag, mut bits) = (0u16, 0u8);
 +                        let mut selected = false;
 +                        let mut i = 0usize;
@@ -35,8 +60,17 @@ diff --git a/crates/fm1-soc/src/usb.rs b/crates/fm1-soc/src/usb.rs
 +                            bits, tag, a.ep, hex);
 +                    }
                      if a.sample_bytes == 2 {
-                         self.audio.extend(d.chunks_exact(2).map(|b| i16::from_le_bytes([b[0], b[1]])));
-                     }
-                 }
-             }
-         }
+@@ -1473,2 +1510,13 @@ mod tests {
+
++    #[test]
++    fn pcm_trace_follows_recording_across_reset_and_stays_closed_after_save() {
++        let mut old = Usb { pcm_trace: true, ..Default::default() };
++        let mut fresh = Usb::default();
++        fresh.keep_recording(&mut old);
++        assert!(fresh.pcm_trace);
++        fresh.finish_pcm_trace();
++        old.keep_recording(&mut fresh);
++        assert!(!old.pcm_trace);
++    }
++
+     /// A configuration whose wTotalLength is too short for one (or 0) fails the enumeration

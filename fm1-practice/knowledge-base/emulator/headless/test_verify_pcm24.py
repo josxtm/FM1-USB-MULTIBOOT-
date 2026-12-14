@@ -3,7 +3,7 @@ from unittest.mock import patch
 import tempfile
 import unittest
 from pathlib import Path
-from verify_pcm24 import assess, verified_copy, assess_signal, signal_stats, shot
+from verify_pcm24 import assess, verified_copy, assess_signal, signal_stats, shot, check_snapshot
 
 
 def meta(raw, width):
@@ -53,6 +53,36 @@ class AcceptanceTests(unittest.TestCase):
             self.assertFalse((root/'bad').exists())
             dest = verified_copy(src, root/'ok', self.m24['sha256'])
             self.assertEqual(dest.read_bytes(), self.raw24)
+
+
+class SnapshotTests(unittest.TestCase):
+    def check_save(self, width=3, packets=1863, samples=0, copies=1):
+        capture = dict(meta(bytes(2 * width * packets), width), packets=packets, empty_packets=0)
+        line = (f'usb audio: 2 ch at 44100 Hz, {samples} samples in 1863 packets '
+                '(0 empty, 0 of them underruns) -> legacy.raw\n')
+        with tempfile.TemporaryDirectory() as tmp:
+            log = Path(tmp) / 'engine.log'
+            warning = 'usb audio: 3-byte samples are not decoded (16-bit only); nothing recorded\n'
+            log.write_text((warning if width == 3 else '') + line * copies)
+            return check_snapshot(log, capture)
+
+    def test_s24_has_packets_but_no_legacy_samples(self):
+        self.assertEqual(self.check_save()['packets'], 1863)
+
+    def test_rejects_tail_and_missing_packets(self):
+        for packets in (1903, 1862):
+            with self.subTest(packets=packets), self.assertRaisesRegex(ValueError, 'boundary'):
+                self.check_save(packets=packets)
+
+    def test_requires_exactly_one_save(self):
+        for copies in (0, 2):
+            with self.subTest(copies=copies), self.assertRaisesRegex(ValueError, 'one USB'):
+                self.check_save(copies=copies)
+
+    def test_s16_checks_interleaved_sample_count(self):
+        self.assertEqual(self.check_save(width=2, samples=3726)['s16_samples'], 3726)
+        with self.assertRaisesRegex(ValueError, 'boundary'):
+            self.check_save(width=2, samples=3725)
 
 
 class SignalControlTests(unittest.TestCase):
