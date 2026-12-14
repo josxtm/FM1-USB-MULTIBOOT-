@@ -23,3 +23,6 @@ Los campos booleanos quedan en false hasta obtener evidencia específica y admis
 - Aislar dispositivos; cada sesión mantiene propio estado y cuota.
 - Evitar perder eventos sin notificación; error overflow y stream MIDI malformado.
 - CC, SysEx, clock y PANIC no se reinterpretan como Note On/Off.
+
+## Nota ADR-002
+El V1 implementado no contempla captura de APK original vía TYPE_VIRTUAL. Antes de integrar Network MIDI se aprobará una extensión versionada con procedencia específica; no usar REAL_USB ni REAL_APK_QA para falsificar esta clase. Los validadores V1 actuales se conservan. Mobile MCP es control UI, no fuente de eventos MIDI.
