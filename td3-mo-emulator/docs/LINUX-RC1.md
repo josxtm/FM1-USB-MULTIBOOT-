@@ -61,3 +61,6 @@ La salida nativa puede superar ±1. De forma predeterminada el exportador conser
 
 ## 5. Candidata consolidada TD3-RC1-INT-003
 La guía y los resultados de arriba corresponden a CODEXJOS #251. Para el árbol consolidado usar la rama `feat/td3-mo-rc1-consolidated` y `sh tools/validate_rc.sh output/rc1-consolidated`. Esta versión exige 122 pruebas por modo, el recibo universal y los ensayos de pista con banco y ambos backends. La ejecución integral aún está pendiente. Véase [estado](../RC1-CONSOLIDATION.md).
+
+## 6. Actualización INT-004
+En la rama consolidada tools/validate_rc.sh requiere ahora 132 pruebas exactas, sin omisiones, por modo. La lectura del banco con DSP de referencia y la edición mediante BankPanel ya se han probado localmente; el render nativo de pistas y toda la puerta siguen pendientes. Véase [TD3-RC1-INT-004](TD3-RC1-INT-004.md).
