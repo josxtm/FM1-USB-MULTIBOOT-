@@ -1,0 +1,66 @@
+{
+  "id": "EMU-DJOS-003",
+  "status": "PARTIAL_BLOCKED_COMBINED_NAMESPACE",
+  "parent": "3b000b3fa515445b11aaa000881758abbde8add3",
+  "assets": {
+    "dropbox_readback": "PASS",
+    "engine": {
+      "bytes": 3039602,
+      "sha256": "68ab90db2ed4aac39de8f97c48c934350a5c489c5ab50669d56b2aef26a2d5d0",
+      "gzip": "PASS"
+    },
+    "firmware": {
+      "bytes": 610286,
+      "sha256": "fdc33af18a8af69a5c4a490afe94e116a5b486608ebb0a17ecb6e539ee3c4ebe"
+    }
+  },
+  "tests": {
+    "normal": {
+      "pass": 16,
+      "fail": 0
+    },
+    "optimized": {
+      "pass": 16,
+      "fail": 0
+    },
+    "synthetic_cpu_as_fsize": "PASS",
+    "synthetic_group_cancel_restart": "PASS"
+  },
+  "runtime": {
+    "arch": "Linux x86_64",
+    "kernel": "6.18.64",
+    "bubblewrap": "0.12.0"
+  },
+  "combined": {
+    "netguard_exit": 1,
+    "cohorts": [
+      {
+        "attempted": 4,
+        "ready": 0,
+        "child_exits": [
+          1,
+          -9,
+          -9,
+          -9
+        ]
+      },
+      {
+        "attempted": 4,
+        "ready": 0,
+        "child_exits": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    "error": "Failed to create NETLINK_ROUTE socket: Operation not permitted",
+    "engine_started": false,
+    "fallback": false
+  },
+  "hashes": {
+    "runner": "77f0c6b85a00a1ec8033b5ce8a94e0a52ec6d2fd252dfbbfcd51c3519a1f3a93",
+    "tests": "377b557e83b03aa2375e987f2c1f8f5afea3a91e42277b53711bfd86b96a4677"
+  }
+}
