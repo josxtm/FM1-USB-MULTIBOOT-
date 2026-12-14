@@ -42,7 +42,7 @@ run_suite() {
     fi
     tail -n 4 "$log"
     # unittest returns success even for skips or an empty discovery.
-    grep -qx 'OK' "$log" && [ "$(grep -c ' \.\.\. ok$' "$log")" -ge 88 ] || {
+    grep -qx 'OK' "$log" && [ "$(grep -c ' \.\.\. ok$' "$log")" -eq 122 ] || {
         echo "incomplete test suite: $log" >&2
         exit 1
     }
@@ -65,3 +65,20 @@ cmp "$out/native/trace.json" "$out/reference/trace.json"
 cmp "$out/native/audio.wav" evidence/TD3-CJ-001/audio.wav
 (cd "$out" && sha256sum midi_engine.py lab_contract.py build/native_voice build/tbtest \
     native/* reference/* *-interop.json > sessions.sha256 && sha256sum -c sessions.sha256)
+
+# Consolidated acceptance: retain all previous evidence gates, then exercise the
+# proposed universal scenario and the bank/panel/track audio with real DSP.
+python3 -m td3mo.universal fixtures/td3-dj-002-scenario.json "$out/reference" fixtures/diagnostic.json \
+    --expected-report-sha256 "$ref_pin" --fm1-contract "$TD3_FM1_CONTRACT" --link-source "$TD3_LINK_SOURCE" > "$out/universal-receipt.json"
+(cd "$out" && printf '%s  universal-receipt.json\n' ec1002b652e5c8c06a53b3749b5acfd3aa5106c79dd40a55869bd92f939eb839 | sha256sum -c -)
+python3 -m tools.check_rc1_track "$out/track-reference" --backend reference --with-bank
+python3 -m tools.check_rc1_track "$out/track-native" --backend native --with-bank \
+    --executable "$TD3MO_NATIVE" --expected-executable-sha256 "$exe_pin"
+python3 -O -m tools.check_rc1_track "$out/track-reference-optimized" --backend reference --with-bank
+python3 -O -m tools.check_rc1_track "$out/track-native-optimized" --backend native --with-bank \
+    --executable "$TD3MO_NATIVE" --expected-executable-sha256 "$exe_pin"
+diff -rq "$out/track-reference" "$out/track-reference-optimized"
+diff -rq "$out/track-native" "$out/track-native-optimized"
+(cd "$out" && sha256sum universal-receipt.json track-reference/* track-native/* \
+    track-reference-optimized/* track-native-optimized/* > consolidated.sha256 && sha256sum -c consolidated.sha256)
+echo "TD3-RC1 consolidated acceptance PASS (122 tests per mode, offline scope only)"
