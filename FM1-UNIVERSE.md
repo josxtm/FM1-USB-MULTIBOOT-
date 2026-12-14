@@ -1,6 +1,6 @@
 # FM1 UNIVERSE — ARCHITECTURE & PROTOCOLS
 
-**Revisión 1.6.0 · 2026-12-14 · MWAVE-FM1**
+**Revisión 1.6.0 · 2026-12-15 · MWAVE-FM1**
 
 Referencia descriptiva común: [FM1-UNIVERSE.json](FM1-UNIVERSE.json). Separa inventario humano, relaciones técnicas declaradas, hipótesis e integraciones demostradas. Este mapa no es un sistema ejecutor, una nueva automatización ni una autorización.
 
@@ -41,7 +41,7 @@ Referencia descriptiva común: [FM1-UNIVERSE.json](FM1-UNIVERSE.json). Separa in
 | firmware-lab | FM1 FIRMWARE LAB | initiative | Investigación comparativa, primeros pasos y diseño transversal de reutilización de firmwares; sin ejecutor autónomo. | [canónica](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/docs/module-coordination/firmware-lab.md) |
 
 | chords | FM1 CHORDS !! | product | APK Android independiente de visualización armónica animada y audio offline; prototipo fuente, compilación y paridad 99% pendientes. | [canónica](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/feat/fm1-chords-android/fm1-chords/README.md) |
-| td3-mo-emulator | TD-3-MO EMULATOR LAB | product | Banco headless independiente; infraestructura y contrato verificados localmente (3 tests); DSP, secuenciador, puertos y validación física pendientes. | [canónica](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/feat/td3-mo-emulator-lab/td3-mo-emulator/README.md) |
+| td3-mo-emulator | TD-3-MO EMULATOR LAB | product | RC1 headless Linux aceptada en alcance virtual: 132/132 pruebas por modo, Acid-303, banco de 64 slots y secuenciador experimental; calibración física, servicio compartido y admisión FM1 v1 pendientes. | [canónica](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/feat/td3-mo-rc1-consolidated/td3-mo-emulator/README.md) |
 
 ## Mapa de relaciones
 
