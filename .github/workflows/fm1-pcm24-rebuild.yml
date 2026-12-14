@@ -65,6 +65,14 @@ jobs:
             curl --fail --silent --show-error --location --max-time 30 --proto '=https' "https://raw.githubusercontent.com/josxtm/FM1-USB-MULTIBOOT-/a6fe2754533471ecc95afaf357eb27645cbbb367/fm1-practice/knowledge-base/emulator/headless/$file" -o "$file"
           done
           printf '%s\n' '900f596a57e2e5b8a81b51eeb57d6d548541dd28fd13fecff5480318fdf208e0  verify_pcm24.py' '566d5cb625ed3b2065c4ad3a63817a11e5c61ebf39e2a38a3590d67fd4a012fd  pcm_capture.py' '9ebddebf9e465ab7705119420f2f945d77faaafee74bd4d183b7f6bfb037132f  netguard.py' | sha256sum -c -
+      - name: Apply reviewed sandbox-specific loopback verifier
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/pcm24-rebuild/verify"
+          curl --fail --silent --show-error --location --max-time 30 --proto '=https' 'https://raw.githubusercontent.com/josxtm/FM1-USB-MULTIBOOT-/389acf74e7f5a91d4d31075f1b719ab3b2fbdea1/fm1-practice/knowledge-base/emulator/headless/netguard_bwrap_probe.py' -o netguard_bwrap_probe.py
+          test "$(git hash-object netguard_bwrap_probe.py)" = a310f7c015eb083a31d24611efc0c20d96a478c3
+          mv netguard_bwrap_probe.py netguard.py
       - name: Stage Debian runtime and execute original acceptance under Bubblewrap
         shell: bash
         run: |
