@@ -158,6 +158,30 @@ def main():
         raw=(found[0]/'capture/receipt.json').read_bytes()
         r=json.loads(raw)
         require(sha(raw)==status['receipt_sha256'] and r['request_sha256']==request_pin,'receipt pin')
+        import zipfile
+        expected={'screen':'2ec4abfa0359dd295b8685a1de387a06bed38a2754be61b8d8f252800982d468','fwi-001':'a871321ffb33a0e6240e4dfbe78b28a7bef10c569585842ca6d2d9dd9da3f312'}
+        require(sha(raw)==expected[consumer],'fixed receipt pin')
+        members={'request.json':canonical(request),'receipt.json':raw}
+        caps={'lcd.ppm':('work/lcd.ppm','lcd.ppm')}
+        if consumer=='fwi-001': caps['usb.audio.in.s16le']=('usb.raw','audio.s16le')
+        for cap,(rel,name) in caps.items():
+            meta=r['capabilities'][cap]['artifact']
+            p=found[0]/'capture/run'/rel
+            require(meta['path']==rel and p.is_file() and not p.is_symlink(),'capture path')
+            data=p.read_bytes()
+            require(len(data)==meta['bytes'] and sha(data)==meta['sha256'],'capture hash')
+            members[name]=data
+        manifest={'schema':'fm1.public.ledger.capture/v1','classification':'PUBLIC_FIXED_SYNTHETIC_ONLY',
+          'job':job_id,'claim':claim,'run_id':os.environ['GITHUB_RUN_ID'],'request_sha256':request_pin,
+          'receipt_sha256':sha(raw),'files':{n:{'bytes':len(v),'sha256':sha(v)} for n,v in members.items()}}
+        archive=Path(os.environ['RUNNER_TEMP'])/'fm1-ledger-capture.zip'
+        with zipfile.ZipFile(archive,'x',compression=zipfile.ZIP_DEFLATED) as z:
+            for n,v in members.items(): z.writestr(n,v)
+            z.writestr('manifest.json',canonical(manifest))
+        with zipfile.ZipFile(archive) as z:
+            require(z.testzip() is None and set(z.namelist())==set(members)|{'manifest.json'},'export integrity')
+            require(all(z.read(n)==v for n,v in members.items()),'export reread')
+        print('FM1_LEDGER_CAPTURE_EXPORT',json.dumps({'job':job_id,'inner_sha256':sha(archive.read_bytes()),'bytes':archive.stat().st_size},sort_keys=True),flush=True)
         print('FM1_PUBLIC_REQUEST_RESULT',json.dumps({'status':'CAPTURE_VERIFIED','consumer_label':consumer,
           'source_commit':commit,'request_sha256':request_pin,'receipt_sha256':sha(raw),
           'profile':request['profile'],'capabilities':{k:v['status'] for k,v in r['capabilities'].items()},
