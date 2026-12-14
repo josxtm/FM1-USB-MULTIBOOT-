@@ -1,0 +1,11 @@
+A>B note_on 40903c00 80000000
+A>B cc 40b04a00 3456789a
+A>B note_off 40803c00 30000000
+A>B sysex7 30037d01 02000000
+A>B clock 10f80000
+B>A note_on 41914100 65000000
+B>A cc 41b10700 fedcba98
+B>A note_off 41814100 20000000
+B>A sysex7 31037d03 04000000
+B>A clock 11f80000
+PASS open=2 messages=10 remote_bye=1 binds=2 udp_sent=6 udp_received=5 denied=0 negative_guard=1
