@@ -1,0 +1,9 @@
+{
+  "start": [0, 250],
+  "stop": [96000, 252],
+  "slide_note_overlap": [[248], [144, 43, 80], [128, 36, 0]],
+  "cv_gate_first_two": [
+    {"sample": 0, "pitch_target_octaves": 0.0, "gate": true, "accent": true, "slide": false, "trigger": true},
+    {"sample": 6000, "pitch_target_octaves": 0.5833333333333334, "gate": true, "accent": false, "slide": true, "trigger": false}
+  ]
+}
