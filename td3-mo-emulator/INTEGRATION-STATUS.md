@@ -22,3 +22,6 @@ Evidencia independiente: se recuperó interop.py original con blob aefefce82a20f
 Se completó la puerta conjunta sobre la cabeza `5f9ca9c` de la PR #248. Pasaron 78/78 pruebas tanto en Python normal como con `-O`. La RC1 `afa7c7a` pasó 88/88 en cada modo, sin fallos ni omisiones. Se usaron ambos consumidores fijados y el build nativo real. La verificación por pines de las sesiones nativa y de referencia, la reproducción del WAV y la comparación de trazas se completaron. [Registros y resultados](evidence/TD3-CJ-002/README.md) · [Procedimiento Linux](docs/LINUX-RC1.md).
 
 Esta evidencia sustituye las anotaciones históricas de ejecución conjunta pendiente. La admisión a FM1 v1, la integración física y la publicación estable quedan fuera de esta validación.
+
+## TD3-RC1-INT-003
+Las 78 pruebas previas se ejecutaron íntegramente por CODEXJOS y su entrega supera 88 por modo. La rama consolidada contiene las aportaciones nuevas de DOTJOS y el director. Puerta actual: 122 tests previstos, sin omisiones, más comprobaciones de pista nativa y escenario universal. Regresión local parcial 54/54 y pista de referencia reproducible; ver [consolidación](RC1-CONSOLIDATION.md). No afirmar aceptación integral.
