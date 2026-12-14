@@ -1,0 +1,154 @@
+ref-36ce168 normal | Ran 74 tests in 0.264s | OK
+ref-36ce168 -O | Ran 74 tests in 0.226s | OK
+ref-f6206a2 normal | Ran 61 tests in 0.176s | OK
+ref-f6206a2 -O | Ran 61 tests in 0.101s | OK
+ref-2cc4f70 normal | Ran 76 tests in 0.379s | OK
+ref-2cc4f70 -O | Ran 76 tests in 0.222s | OK
+native-tests normal | Ran 74 tests in 0.297s | OK
+native-tests -O | Ran 74 tests in 0.176s | OK
+wasm-tests normal | Ran 65 tests in 0.134s | OK
+wasm-tests -O | Ran 65 tests in 0.097s | OK
+reread-tests normal | Ran 80 tests in 0.330s | OK
+reread-tests -O | Ran 80 tests in 0.114s | OK
+convergence-tests normal | Ran 7 tests in 0.036s | OK
+convergence-tests -O | Ran 7 tests in 0.028s | OK
+
+Integrated test names (each listed once)
+test_absence_consent_hash_and_mode_guards (test_wasm_integration.WasmContract.test_absence_consent_hash_and_mode_guards) ... ok
+test_ack_required_even_if_requested_message_logged (test_native_profiles.UsbTests.test_ack_required_even_if_requested_message_logged) ... ok
+test_active_above_control (test_verify_pcm24.SignalControlTests.test_active_above_control) ... ok
+test_all_profiles_plan_only (test_lab_contract.ContractTests.test_all_profiles_plan_only) ... ok
+test_anchor_distinguishes_self_consistent_rewrite (test_lab_wasm_verify.VerifyWasmTests.test_anchor_distinguishes_self_consistent_rewrite) ... ok
+test_anchor_rejects_rewritten_receipt (test_lab_wasm_verify.VerifyWasmTests.test_anchor_rejects_rewritten_receipt) ... ok
+test_approval_is_strict_and_no_fallback (test_convergence.Convergence.test_approval_is_strict_and_no_fallback) ... ok
+test_artifact_file_and_receipt_quota (test_lab_wasm_verify.VerifyWasmTests.test_artifact_file_and_receipt_quota) ... ok
+test_bad_control_hash (test_verify_pcm24.SignalControlTests.test_bad_control_hash) ... ok
+test_bad_hash (test_verify_pcm24.AcceptanceTests.test_bad_hash) ... ok
+test_bad_rate (test_verify_pcm24.AcceptanceTests.test_bad_rate) ... ok
+test_baseline_difference (test_verify_pcm24.AcceptanceTests.test_baseline_difference) ... ok
+test_capture_fixture (test_lab_dispatch.DispatchTests.test_capture_fixture) ... ok
+test_changed_artifact_digest (test_lab_wasm_verify.VerifyWasmTests.test_changed_artifact_digest) ... ok
+test_copy_and_reject_wrong_digest (test_verify_pcm24.AcceptanceTests.test_copy_and_reject_wrong_digest) ... ok
+test_corrupt_cache_not_overwritten (test_acquire.AcquisitionTests.test_corrupt_cache_not_overwritten) ... ok
+test_deterministic_hash_and_snapshot (test_lab_contract.ContractTests.test_deterministic_hash_and_snapshot) ... ok
+test_duplicate_caps (test_lab_contract.ContractTests.test_duplicate_caps) ... ok
+test_duplicate_json_key (test_lab_contract.ContractTests.test_duplicate_json_key) ... ok
+test_duplicate_keys_and_invalid_state (test_lab_wasm_verify.VerifyWasmTests.test_duplicate_keys_and_invalid_state) ... ok
+test_empty (test_verify_pcm24.AcceptanceTests.test_empty) ... ok
+test_equal_size_wrong_digest (test_acquire.AcquisitionTests.test_equal_size_wrong_digest) ... ok
+test_exact_kit_and_regular_input_required (test_wasm_integration.WasmContract.test_exact_kit_and_regular_input_required) ... ok
+test_exact_parity (test_verify_pcm24.AcceptanceTests.test_exact_parity) ... ok
+test_exact_profile_set_and_native_examples (test_convergence.Convergence.test_exact_profile_set_and_native_examples) ... ok
+test_examples_are_pinned (test_native_profiles.ProfileTests.test_examples_are_pinned) ... ok
+test_explicit_online_with_mock_transport (test_acquire.AcquisitionTests.test_explicit_online_with_mock_transport) ... ok
+test_external_path_symlink_unexpected_files_and_fifo (test_lab_wasm_verify.VerifyWasmTests.test_external_path_symlink_unexpected_files_and_fifo) ... ok
+test_extra_field (test_lab_contract.ContractTests.test_extra_field) ... ok
+test_fixed_probes_count_toward_quota (test_native_profiles.ProfileTests.test_fixed_probes_count_toward_quota) ... ok
+test_foreign_request (test_native_profiles.ReceiptTests.test_foreign_request) ... ok
+test_huge_integer_and_nonfinite_json (test_lab_wasm_verify.VerifyWasmTests.test_huge_integer_and_nonfinite_json) ... ok
+test_identical_control_rejected (test_verify_pcm24.SignalControlTests.test_identical_control_rejected) ... ok
+test_invalid_cli_combinations_never_execute (test_convergence.Convergence.test_invalid_cli_combinations_never_execute) ... ok
+test_invalid_duration (test_lab_contract.ContractTests.test_invalid_duration) ... ok
+test_legacy_difference (test_verify_pcm24.AcceptanceTests.test_legacy_difference) ... ok
+test_local_and_cache_reuse (test_acquire.AcquisitionTests.test_local_and_cache_reuse) ... ok
+test_louder_control_rejected (test_verify_pcm24.SignalControlTests.test_louder_control_rejected) ... ok
+test_missing_descriptor_reply (test_native_profiles.UsbTests.test_missing_descriptor_reply) ... ok
+test_missing_offline (test_acquire.AcquisitionTests.test_missing_offline) ... ok
+test_missing_verifier_stops_before_execution (test_convergence.Convergence.test_missing_verifier_stops_before_execution) ... ok
+test_modes_and_input_schema (test_wasm_integration.WasmContract.test_modes_and_input_schema) ... ok
+test_network_failure_leaves_no_partial_file (test_acquire.AcquisitionTests.test_network_failure_leaves_no_partial_file) ... ok
+test_no_automatic_execution (test_lab_dispatch.DispatchTests.test_no_automatic_execution) ... ok
+test_no_cross_backend_transport_or_capabilities (test_convergence.Convergence.test_no_cross_backend_transport_or_capabilities) ... ok
+test_no_overwrite (test_native_profiles.ReceiptTests.test_no_overwrite) ... ok
+test_no_pcm24_claim (test_lab_contract.ContractTests.test_no_pcm24_claim) ... ok
+test_no_physical_or_wireless (test_lab_contract.ContractTests.test_no_physical_or_wireless) ... ok
+test_no_profile_substitution (test_native_profiles.ProfileTests.test_no_profile_substitution) ... ok
+test_no_unsupported_capability_fallback (test_lab_dispatch.DispatchTests.test_no_unsupported_capability_fallback) ... ok
+test_note_and_order (test_lab_contract.ContractTests.test_note_and_order) ... ok
+test_note_routing_and_silence (test_native_profiles.ProfileTests.test_note_routing_and_silence) ... ok
+test_notes (test_lab_dispatch.DispatchTests.test_notes) ... ok
+test_oversize (test_acquire.AcquisitionTests.test_oversize) ... ok
+test_padded_samples_are_diagnostic_only (test_verify_pcm24.SignalControlTests.test_padded_samples_are_diagnostic_only) ... ok
+test_pcm16_legacy_exact (test_pcm_capture.CaptureTests.test_pcm16_legacy_exact) ... ok
+test_pcm24_signed_extremes_preserved (test_pcm_capture.CaptureTests.test_pcm24_signed_extremes_preserved) ... ok
+test_pcm_nan_with_updated_hash_rejected (test_lab_wasm_verify.VerifyWasmTests.test_pcm_nan_with_updated_hash_rejected) ... ok
+test_physical_or_ambiguous_transport_rejected (test_native_profiles.ProfileTests.test_physical_or_ambiguous_transport_rejected) ... ok
+test_pocket_partial_quantum_and_lcd_alias (test_lab_wasm_verify.VerifyWasmTests.test_pocket_partial_quantum_and_lcd_alias) ... ok
+test_quiet_shot_disables_both_note_paths (test_verify_pcm24.SignalControlTests.test_quiet_shot_disables_both_note_paths) ... ok
+test_rejects_24_in_32 (test_pcm_capture.CaptureTests.test_rejects_24_in_32) ... ok
+test_rejects_empty_and_malformed (test_pcm_capture.CaptureTests.test_rejects_empty_and_malformed) ... ok
+test_rejects_misaligned (test_pcm_capture.CaptureTests.test_rejects_misaligned) ... ok
+test_rejects_non_pcm (test_pcm_capture.CaptureTests.test_rejects_non_pcm) ... ok
+test_rejects_oversized_packet (test_pcm_capture.CaptureTests.test_rejects_oversized_packet) ... ok
+test_rejects_rate_change (test_pcm_capture.CaptureTests.test_rejects_rate_change) ... ok
+test_rejects_sequence_gap_or_duplicate (test_pcm_capture.CaptureTests.test_rejects_sequence_gap_or_duplicate) ... ok
+test_rejects_tail_and_missing_packets (test_verify_pcm24.SnapshotTests.test_rejects_tail_and_missing_packets) ... ok
+test_replay_does_not_run (test_native_profiles.ReceiptTests.test_replay_does_not_run) ... ok
+test_request_or_engine_identity (test_lab_wasm_verify.VerifyWasmTests.test_request_or_engine_identity) ... ok
+test_requires_exactly_one_save (test_verify_pcm24.SnapshotTests.test_requires_exactly_one_save) ... ok
+test_s16_checks_interleaved_sample_count (test_verify_pcm24.SnapshotTests.test_s16_checks_interleaved_sample_count) ... ok
+test_s24_has_packets_but_no_legacy_samples (test_verify_pcm24.SnapshotTests.test_s24_has_packets_but_no_legacy_samples) ... ok
+test_second_input_failure_preserves_verified_first (test_acquire.AcquisitionTests.test_second_input_failure_preserves_verified_first) ... ok
+test_silent_v15 (test_verify_pcm24.AcceptanceTests.test_silent_v15) ... ok
+test_sysex_packing (test_native_profiles.UsbTests.test_sysex_packing) ... ok
+test_tamper (test_native_profiles.ReceiptTests.test_tamper) ... ok
+test_tampered_capture (test_lab_dispatch.DispatchTests.test_tampered_capture) ... ok
+test_trust_is_explicit (test_native_profiles.ProfileTests.test_trust_is_explicit) ... ok
+test_unknown_profile (test_lab_contract.ContractTests.test_unknown_profile) ... ok
+test_unknown_schema (test_lab_contract.ContractTests.test_unknown_schema) ... ok
+test_valid_readonly_pinned_and_unanchored (test_lab_wasm_verify.VerifyWasmTests.test_valid_readonly_pinned_and_unanchored) ... ok
+test_variable_packet_sizes_and_empty (test_pcm_capture.CaptureTests.test_variable_packet_sizes_and_empty) ... ok
+test_verification_status_and_external_pin (test_convergence.Convergence.test_verification_status_and_external_pin) ... ok
+test_virtual_input_bounds_and_nonphysical (test_wasm_integration.WasmContract.test_virtual_input_bounds_and_nonphysical) ... ok
+test_virtual_panel_bounds_and_mixed_timeline (test_convergence.Convergence.test_virtual_panel_bounds_and_mixed_timeline) ... ok
+test_wasm_not_usb (test_lab_contract.ContractTests.test_wasm_not_usb) ... ok
+test_wave_roundtrip (test_pcm_capture.CaptureTests.test_wave_roundtrip) ... ok
+test_wrong_engine (test_lab_contract.ContractTests.test_wrong_engine) ... ok
+test_wrong_event_receipt_and_physical_route (test_lab_wasm_verify.VerifyWasmTests.test_wrong_event_receipt_and_physical_route) ... ok
+test_wrong_flash_change_and_isolation (test_lab_wasm_verify.VerifyWasmTests.test_wrong_flash_change_and_isolation) ... ok
+test_wrong_format (test_lab_dispatch.DispatchTests.test_wrong_format) ... ok
+test_wrong_input_never_launches (test_lab_dispatch.DispatchTests.test_wrong_input_never_launches) ... ok
+test_wrong_kind (test_lab_contract.ContractTests.test_wrong_kind) ... ok
+test_wrong_lcd_and_boot (test_lab_wasm_verify.VerifyWasmTests.test_wrong_lcd_and_boot) ... ok
+test_wrong_manifest (test_lab_dispatch.DispatchTests.test_wrong_manifest) ... ok
+test_wrong_mode (test_lab_contract.ContractTests.test_wrong_mode) ... ok
+test_wrong_pcm_peak_and_label (test_lab_wasm_verify.VerifyWasmTests.test_wrong_pcm_peak_and_label) ... ok
+test_wrong_subject (test_lab_contract.ContractTests.test_wrong_subject) ... ok
+
+final-native
+official16 CAPTURE_VERIFIED
+candidate16 CAPTURE_VERIFIED
+candidate24 CAPTURE_VERIFIED
+quiet24 CAPTURE_VERIFIED
+tether-standalone CAPTURE_VERIFIED
+tether-standalone-no-panel CAPTURE_VERIFIED
+native-felucca-184 CAPTURE_VERIFIED
+native-felucca-184-no-panel CAPTURE_VERIFIED
+native-v15 CAPTURE_VERIFIED
+native-v15-no-panel CAPTURE_VERIFIED
+native-tether-12 CAPTURE_VERIFIED
+native-tether-12-no-panel CAPTURE_VERIFIED
+native-pcm24-v15 CAPTURE_VERIFIED
+native-pcm24-felucca-184 CAPTURE_VERIFIED
+
+final-native-O
+official16 CAPTURE_VERIFIED
+candidate16 CAPTURE_VERIFIED
+candidate24 CAPTURE_VERIFIED
+quiet24 CAPTURE_VERIFIED
+tether-standalone CAPTURE_VERIFIED
+tether-standalone-no-panel CAPTURE_VERIFIED
+native-felucca-184 CAPTURE_VERIFIED
+native-felucca-184-no-panel CAPTURE_VERIFIED
+native-v15 CAPTURE_VERIFIED
+native-v15-no-panel CAPTURE_VERIFIED
+native-tether-12 CAPTURE_VERIFIED
+native-tether-12-no-panel CAPTURE_VERIFIED
+native-pcm24-v15 CAPTURE_VERIFIED
+native-pcm24-felucca-184 CAPTURE_VERIFIED
+
+CLI felucca-wasm | CAPTURE_VERIFIED | RECEIPT_VERIFIED | 9ccaff386f22bb29bb89ded662736266a0b14c278695830a17c9f485bf4871b6
+CLI native-pcm24-v15 | CAPTURE_VERIFIED | CAPTURE_VERIFIED | b88cf56276c5940d9ded921ea43b648872117006cd367f9201e96350f6674054
+CLI pocket-v15 | CAPTURE_VERIFIED | RECEIPT_VERIFIED | 6b0789301d7143ca2b82b3980a487bddd81c29680c564df47d3acbf2565de486
+CLI sloop-wasm | CAPTURE_VERIFIED | RECEIPT_VERIFIED | 8b7f8de6fda6cf4e67b22bf3abc99ab835e98def5ec1303d99f99be7c77ea806
+CLI workbench-v14 | CAPTURE_VERIFIED | RECEIPT_VERIFIED | a27d8abbec9f1f883b7fefe777ad2b4d49d347eecec5f893bb069a5a52212b7b
