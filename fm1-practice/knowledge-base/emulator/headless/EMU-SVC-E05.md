@@ -1,0 +1,24 @@
+# EMU-SVC-001 / E05.1–E05.2 — consolidated installation candidate
+14/12/2026. Base #237 c86e7376dcfc55b1f08a5616231648d2db8c4be0, containing #233, #235 and #236 as ancestors. E04 evidence from dce6291178f176fe06b2839a28ea99438434446d imported unchanged: 4/4 Git blobs match. Runtime inventory 16/16 Git blobs match base. No product branch, emulator engine, existing workflow or approval changed.
+
+## Installation integrity
+execution-install-manifest.json enumerates the 16 selected runtime and dependency files (113965 bytes) from the pinned base, with SHA-256 per member. External SHA-256 of manifest: f7a5f3ada5712587304954dc01d2917a929e4e85812127f9bd6ed0f977fae46c. The verifier is separate from the runtime: stage exactly the named files in a clean private directory, not the entire source tree. No downloads or executable installation are performed by the verifier. Reject changed or missing file, unexpected module, bad manifest pin, duplicate key, path traversal and symlink. Verify before importing runtime code; keep code and parent directories immutable to the emulator user and verify again before execution. The manifest is not a signature, OS dependency lock, private input inventory or host certificate.
+
+```sh
+python3 -B e05_verify_install.py /private/staged-code execution-install-manifest.json --manifest-sha256 f7a5f3ada5712587304954dc01d2917a929e4e85812127f9bd6ed0f977fae46c
+python3 -B -m unittest -v test_e05_verify_install
+python3 -O -B -m unittest -q test_e05_verify_install
+```
+
+Local tests run with Python 3.13.5: 8/8 normal and 8/8 optimized, synthetic files only. Published SHA-256 of verifier be4d3e5e0eb0d61cac51bd668830183ff7acb3566885b064518015f34df9dda5 and test 052da6d62641aefe525adc64e431684cfdcec795525d06fa6388d07fae4aa237 matched the locally tested bytes. No real installation or firmware run claimed.
+
+## E05.2 hosting decision
+GitHub hosted Linux runner is a plausible on-demand compute backend, not a persistent VM. The existing public repository is the only FM1 repository found in the accessible affiliation listing. Standard hosted public runners are free under current GitHub documentation; private repository compute/storage may count against included usage or incur charges. Do not infer this account's quota. The current connector exposes repository changes and workflow reads/reruns, not initial workflow dispatch. workflow_dispatch requires a workflow on the default branch and Actions write permission for the calling token. Do not configure or use credentials from chat, expose private firmware in public logs/artifacts, or execute PR-controlled code in a privileged runner. No new workflow or credential enabled.
+
+Preferred conditional route A: private execution repository on GitHub Actions (or another explicitly authorized isolated runner), with immutable reviewed runtime, private approved binary staging, durable queue/attempt ledger external to ephemeral jobs, strict host probes, separately scoped admission and publication, explicit cost cap and retention. Trigger only from an authenticated approved submission path, never directly from arbitrary public PR or comment. A secret-free initial probe must verify namespace/Bubblewrap, process supervision, Node WASM permissions and resource limits before any protected input is staged. Reacquire or restore approved objects by SHA each run; no cached secret or public artifact. The existing E01 SQLite and E03 local UID adapter cannot themselves guarantee cross-job persistence or remote consumer identity. Route A is conditional on owner-approved private storage and actual trigger capability, not implemented.
+
+Fallback route B: existing authorized private Linux machine/VM with durable local objects and SQLite, private queue admission and authenticated remote relay. No private machine confirmed. E04's host lacks successful Bubblewrap network isolation; this session also has no bwrap or input binaries. No persistent service activated. GitHub public source remains the reference for code and sanitized evidence only.
+
+Sources: https://docs.github.com/en/actions/how-tos/write-workflows/choose-where-workflows-run/choose-the-runner-for-a-job ; https://docs.github.com/en/actions/reference/security/secure-use ; https://docs.github.com/en/rest/actions/workflows ; https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows ; https://docs.github.com/en/actions/concepts/billing-and-usage .
+
+E05.1 consolidated candidate prepared; E05.2 conditional options documented, BLOCKED_HOST / BLOCKED_TRIGGER. E05.3–E06 remain pending actual authorized host, durable admission, callback composition, verification, custody of all profile inputs and real end-to-end testing. No merge, service installation, new spend or permission change.
