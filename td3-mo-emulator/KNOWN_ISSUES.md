@@ -13,3 +13,8 @@
 - TD3-005: cinco pins y licencias iniciales, Open303 no verificada en raíz, dependencias transitivas pendientes. No binario AGPL distribuido.
 
 - Native transfer: pinned source readable through GitHub connector, but local compiler cannot retrieve it (DNS; archive and raw access attempts also unavailable). Manifest and adapter ready; C++ stub only, not a real backend. Commander codec execution still pending. No new workflows created.
+
+## Resolución parcial posterior
+- TD3-003: cerrado únicamente el subbloqueo de ejecución del codec original, blob b7fce58fbe698b652bd13fb70d41883d8287ddb2; pruebas sintéticas PASS. Persisten hardware, USB y tracks. No confundir con certificación física.
+- TD3-006: sesión offline integrada disponible; contrato del ecosistema FM1 no modificado ni integrado.
+- TD3-001: intentos de descarga directa ZIP/raw continúan sin acceso; el transporte de archivos fuente como texto con comprobación de blob sí funcionó para el codec MIT. Motor Acid-303 pendiente de recuperación íntegra y build.
