@@ -1,0 +1,52 @@
+{
+  "schema": "mwfm1.emulator.scenario/v1-proposal",
+  "purpose": "OFFLINE_ONLY",
+  "clock": {
+    "master": "internal",
+    "bpm": 120,
+    "ppqn": 24
+  },
+  "subjects": {
+    "fm1_a": {
+      "schema": "fm1.emulator.test/v1",
+      "profile": "native-felucca-184",
+      "mode": "FULL_SYSTEM",
+      "engine_sha256": "dcd6016abb2c8166e919ff9b4742543f04b1df916c568b5fe80afdf1774302b6",
+      "subject_sha256": "fdc33af18a8af69a5c4a490afe94e116a5b486608ebb0a17ecb6e539ee3c4ebe",
+      "subject_kind": "FWSC",
+      "duration_ms": 2000,
+      "capabilities": [
+        "lcd.ppm"
+      ],
+      "events": []
+    },
+    "fm1_b": {
+      "schema": "fm1.emulator.test/v1",
+      "profile": "sloop-wasm",
+      "mode": "HOST_WASM",
+      "engine_sha256": "51e59fe254602733d2fce4b78a3464351997026db0a4004a27bcbde7e2f7373f",
+      "subject_sha256": "51e59fe254602733d2fce4b78a3464351997026db0a4004a27bcbde7e2f7373f",
+      "subject_kind": "APP_WASM",
+      "duration_ms": 2000,
+      "capabilities": [
+        "lcd.rgb565.native"
+      ],
+      "events": []
+    },
+    "td3": {
+      "profile": "td3-mo-reference-offline/1",
+      "request_sha256": "e4b88beb8f9aeb996e3016eb427a337205a291895e0bb88bebe1f84b3d154777",
+      "capabilities": [
+        "audio.wav.mono.s16le",
+        "midi.logical.notes",
+        "midi.logical.clock24",
+        "sync.logical.pulses",
+        "cv.pitch.relative",
+        "gate.logical",
+        "accent.logical",
+        "slide.logical",
+        "pattern.diagnostic"
+      ]
+    }
+  }
+}

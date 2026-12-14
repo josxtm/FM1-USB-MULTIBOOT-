@@ -1,0 +1,36 @@
+{
+  "diagnostic": {
+    "seconds": [
+      0.3566091540001253,
+      0.3423185660001309,
+      0.3496180010001808,
+      0.3440411239998866,
+      0.3449491680000847
+    ],
+    "median_seconds": 0.3449491680000847,
+    "audio_seconds": 2.0,
+    "samples": 96000,
+    "peak_f32": 0.23340682685375214,
+    "peak_pcm16": 7648,
+    "clipped_samples": 0,
+    "pcm_export": null,
+    "f32le_sha256": "3b29ad5fc95a2e1afdebbf3e13ce2179f2e2390756885502c2dc8c9d3f96fd01",
+    "wav_sha256": "d8a0d73da4a84cc5ca36becfd1f730f43b816162522179f13f7c19ca599b3394",
+    "executable_sha256": "25e4c3f2ebcf6bd4cfb7e9f4c215e1f5f61612bb22b7efc77e51f68b782bebd0"
+  },
+  "stress": {
+    "seconds": [
+      16.318368159999864
+    ],
+    "median_seconds": 16.318368159999864,
+    "audio_seconds": 120.0,
+    "samples": 5760000,
+    "peak_f32": 2.465517282485962,
+    "peak_pcm16": 32767,
+    "clipped_samples": 1150053,
+    "pcm_export": null,
+    "f32le_sha256": "8c2ff745f5e6a2fa83b815ba61b007bfd3beed8a4229ceaea57ce4b95d5284d0",
+    "wav_sha256": "9c6802e46b4eda9561820d24986968b8b16c41d1083ebf83d350ef5367bf7221",
+    "executable_sha256": "25e4c3f2ebcf6bd4cfb7e9f4c215e1f5f61612bb22b7efc77e51f68b782bebd0"
+  }
+}

@@ -38,3 +38,24 @@ F04/F05: códec MIT original recuperado localmente y blob exacto verificado; 2 p
 - F01 y F02 avanzan con checkout limpio, nueve blobs cotejados, dos compilaciones y render nativo reproducible. Sigue pendiente cualquier redistribución del ejecutable.
 - F03 y F09 cuentan con [resultados medidos](evidence/TD3-CJ-001/README.md) de 20 controles, afinación, estrés, recorte, determinismo y equivalencia entre pasos y SysEx sintético.
 - Pendientes de F03/F07 quedan las curvas físicas de los controles y tolerancias frente a capturas autorizadas. F08 y F10 siguen abiertos.
+
+## TD3-CJ-002 · 2026-12-14
+
+F08 y F09 cuentan con la [regresión conjunta y la verificación de recibos nativos](evidence/TD3-CJ-002/README.md). F10 dispone de v0.1.0-RC1 y procedimiento Linux reproducible para revisión. Siguen pendientes un perfil FM1 compatible y la validación física autorizada. No se publica una versión estable.
+
+## Estado vigente RC1 — 2026-12-15
+Referencia funcional ensayada: 39652299480b777ae4f434782d6b01502ee2d37d. [Aceptación virtual](RC1-ACCEPTANCE.md), [validación original](evidence/TD3-CJ-003/README.md).
+| Fase | Estado vigente y criterio restante |
+|---|---|
+| F00 | Infraestructura y contrato local probados. Alta descriptiva #244 separada. |
+| F01 | Acid-303 y Commander fijados, licencias AGPL-3.0/MIT y nueve blobs comprobados; no redistribución de binarios. |
+| F02 | Motor Acid-303 compilado y probado; WAV mono, determinismo, 44.1/48/96 kHz. |
+| F03 | 20 controles con pruebas software; curvas y equivalencia MO física pendientes. |
+| F04 | Secuenciador, banco 64 slots, panel y pistas experimentales probados. Formato Track original no emulado. |
+| F05 | MIDI/SysEx virtual probados; USB de sistema operativo y puerto físico no implementados. |
+| F06 | CV relativo, Gate, Sync lógico probados; niveles eléctricos y entradas analógicas no acreditados. |
+| F07 | Pendiente calibración física autorizada. |
+| F08 | Propuesta offline y LINK exacto probados; dos FM1 planificados, no ejecutados; alta FM1 v1, servicio compartido y adopción consumidores pendientes. |
+| F09 | 132/132 pruebas por modo, 0 omisiones; render nativo de pistas y estrés. Corpus/calibración física separados. |
+| F10 | RC1 virtual aceptada; difusión documental y respaldo sujetos a protocolo, no release estable. |
+No se modifica el objetivo histórico ni se afirma cierre de F07/F08 físico/operativo. La siguiente fase requiere autorización y criterios independientes.

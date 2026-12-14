@@ -30,3 +30,29 @@ El verificador interop acepta únicamente el backend de referencia, no Acid-303.
 ## TD3-INT-002
 - Resuelto en alcance de recibos sintéticos: interop admite metadatos y WAV de sesión nativa mediante pin explícito del ejecutable e informe. Falta prueba con recibo completo real del motor, no se verifican bytes F32 o binario mediante este adaptador.
 - TD3-006 sigue abierta: perfil TD-3-MO no registrado en FM1 v1. No habilitar destinos ni cambiar consumidor.
+
+## TD3-CJ-002 · v0.1.0-RC1
+
+- TD3-007 mitigada en exportación. La opción nativa `--prevent-clipping` evita los recortes de conversión observados en el [ensayo de 120 segundos](evidence/TD3-CJ-002/README.md). La salida predeterminada conserva el recorte anterior con aviso. Puede persistir saturación propia del circuito.
+- Se cerró la prueba pendiente de recibo nativo real. Persisten los límites de verificación sin F32 original y TD3-006 sobre admisión a FM1 v1. El modo estricto depende de reproducir el SHA del ejecutable histórico.
+- Corregidos casos observados en la base. Una velocidad MIDI de 110,5 y Sync de 24,0 PPQ producían sesiones rechazadas por interop. El verificador admitía una primera nota en la muestra −1. Ahora se rechazan estos valores, las claves JSON repetidas, tamaños de petición por encima de 64 KiB y discrepancias de frecuencia. [Regresiones](tests/test_rc.py).
+
+## TD3-DJ-002 · Límites del escenario universal
+Los dos roles FM1 son planes con sumideros virtuales, no motores ejecutados. CONNECTION y TD-3 PRACTICE tienen datos diagnósticos, no integración validada. Los puertos de filtro no están implementados por el adaptador, y la prueba lógica no sustituye calibración física. [Seguimiento y criterios](docs/TD3-DJ-002.md).
+
+## TD3-RC1-INT-003
+Track y panel son modelos experimentales: panel y banco persistente no están enlazados, el audio de pista nativo requiere ensayo Acid-303, y el envoltorio universal todavía no ejecuta tres motores. La consolidación de fuentes no certifica el conjunto. Puerta de 122 tests, normal y -O, sin omisiones, más prueba de pista nativa. No modificar main, consumidores ni destinos CHO.
+
+## TD3-RC1-INT-004
+Resuelta la lectura y edición bidireccional de patrones en el banco sintético por BankPanel; no se persiste Track Mode ni se acredita paridad física. Pista de referencia con banco validada; pista nativa y regresión completa de 132 pendientes. Sin alta FM1 v1 ni transporte físico.
+
+## TD3-CJ-003 · 2026-12-14
+
+Resueltas las once omisiones de INT-005 y la validación de la pista nativa con banco. [Resultados](evidence/TD3-CJ-003/README.md). TD3-007 sigue siendo relevante con ganancia extrema. La pista de aceptación no recortó. La opción de protección de la sesión no se aplica al exportador de pistas. Persisten los límites físicos y del contrato FM1 v1.
+
+## Seguimiento de publicación RC1 — 2026-12-15
+- Validación virtual completa acreditada por CJ-003 y auditoría del director. El DNS del entorno director impidió repetir el build; no se oculta el bloqueo histórico. En otro entorno repetir la guía Linux con pines y fuentes exactas.
+- TD3-006: contrato FM1 v1 no admite TD-3-MO; no existe servicio compartido ni ejecución desde todos los hilos. Adopción por consumidores no acreditada. Responsable: Emulator/QA y director, fase independiente.
+- TD3-007: atenuación opcional de sesión comprobada; pistas nativas pueden recortar a niveles extremos, sin protección equivalente. No afirmar ausencia general de saturación.
+- Calibración física, entradas Filter In/FM y voltajes CV/Gate/Sync, USB de SO, gestos y formato Track originales pendientes; no enviar comandos físicos.
+- Archivo privado de esta publicación: pendiente de comprobación, no certificar cierre de almacenamiento hasta evidencia de copias autorizadas según v1.4.

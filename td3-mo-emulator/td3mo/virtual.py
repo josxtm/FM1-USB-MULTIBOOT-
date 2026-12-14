@@ -84,7 +84,7 @@ def schedule(steps, bpm=120, sample_rate=48000, triplet=False, bars=1, gate_rati
 
 def midi_trace(segments, channel=0, accent_velocity=110):
     """Virtual MIDI trace; note overlap expresses slide. No port access."""
-    if type(channel) is not int or not 0 <= channel <= 15 or not 1 <= accent_velocity <= 127:
+    if type(channel) is not int or not 0 <= channel <= 15 or type(accent_velocity) is not int or not 1 <= accent_velocity <= 127:
         raise ValueError('invalid MIDI channel/velocity')
     trace, held = [], None
     for s in segments:

@@ -1,7 +1,7 @@
 """Validated text protocol for a local Acid-303 subprocess. No hardware I/O."""
 import math
 import os
-import struct
+import sys
 import subprocess
 from pathlib import Path
 
@@ -54,6 +54,8 @@ def render_native(executable, segments, sample_rate=48000, controls=None, timeou
     env = {k: v for k, v in os.environ.items() if not k.startswith('TB_')}
     p = subprocess.run([str(exe)], input=payload, capture_output=True, timeout=timeout,
                        check=True, env=env)
-    if len(p.stdout) != count * 4 or any(not math.isfinite(v[0]) for v in struct.iter_unpack('<f', p.stdout)):
+    if len(p.stdout) != count * 4 or sys.byteorder != 'little':
+        raise ValueError('invalid native audio output')
+    if not all(map(math.isfinite, memoryview(p.stdout).cast('f'))):
         raise ValueError('invalid native audio output')
     return p.stdout
