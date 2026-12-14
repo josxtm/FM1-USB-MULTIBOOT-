@@ -20,7 +20,7 @@ async function get(url,limit){
   try{
    const r=await fetch('https://api.github.com/repos/'+t.repo+'/releases?per_page=20',{headers:{Accept:'application/vnd.github+json','User-Agent':'MWAVE-FM1-FWI/1.0'},signal:AbortSignal.timeout(25000)});
    if(!r.ok)throw Error('API_HTTP_'+r.status);
-   const rows=(await r.json()).filter(x=>!x.draft).sort((a,b)=>Date.parse(b.published_at)-Date.parse(a.published_at));
+   const rows=(await r.json()).filter(x=>!x.draft && (t.id!=='mutable'||!x.prerelease)).sort((a,b)=>Date.parse(b.published_at)-Date.parse(a.published_at));
    const ix=rows.findIndex(x=>x.tag_name===t.tag);
    if(ix<0)throw Error('TAG_NOT_FOUND');
    console.log('REVIEW_HISTORY '+JSON.stringify({id:t.id,newer:rows.slice(0,ix).map(x=>({tag:x.tag_name,pre:x.prerelease})),history:rows.slice(ix,ix+3).map(x=>({tag:x.tag_name,published:x.published_at,pre:x.prerelease,assets:x.assets.filter(a=>/\.fwsc$/i.test(a.name)).map(a=>({name:a.name,size:a.size,digest:a.digest??null}))}))}));
