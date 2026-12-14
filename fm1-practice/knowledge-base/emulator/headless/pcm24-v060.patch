@@ -1,0 +1,42 @@
+diff --git a/crates/fm1-soc/src/usb.rs b/crates/fm1-soc/src/usb.rs
+--- a/crates/fm1-soc/src/usb.rs
++++ b/crates/fm1-soc/src/usb.rs
+@@ -1029,9 +1029,38 @@
+                     if self.trace && !(per_ms.saturating_sub(2)..=per_ms + 2).contains(&(d.len() / frame)) {
+                         self.log(|| format!("audio: a packet of {} frames ({} B, max {})", d.len() / frame, d.len(), a.max_packet));
+                     }
++                    // Opt-in diagnostic capture: preserve the packet before legacy s16 decoding.
++                    if std::env::var_os("FM1_USB_PCM_TRACE").is_some() {
++                        let (mut tag, mut bits) = (0u16, 0u8);
++                        let mut selected = false;
++                        let mut i = 0usize;
++                        while i + 2 <= self.conf.len() {
++                            let n = self.conf[i] as usize;
++                            if n < 2 || i + n > self.conf.len() { break; }
++                            let desc = &self.conf[i..i+n];
++                            match desc[1] {
++                                4 if n >= 9 => {
++                                    selected = desc[2] == a.interface && desc[3] == a.alt
++                                        && desc[5] == 1 && desc[6] == 2;
++                                }
++                                0x24 if selected && n >= 7 && desc[2] == 1 => {
++                                    tag = u16::from_le_bytes([desc[5], desc[6]]);
++                                }
++                                0x24 if selected && n >= 8 && desc[2] == 2 && desc[3] == 1 => {
++                                    bits = desc[6];
++                                }
++                                _ => {}
++                            }
++                            i += n;
++                        }
++                        let hex = d.iter().map(|b| format!("{b:02x}")).collect::<Vec<_>>().join("");
++                        eprintln!("FM1_PCM_V1 {} {} {} {} {} {} {} {}",
++                            self.audio_packets, self.audio_rate, a.channels, a.sample_bytes,
++                            bits, tag, a.ep, hex);
++                    }
+                     if a.sample_bytes == 2 {
+                         self.audio.extend(d.chunks_exact(2).map(|b| i16::from_le_bytes([b[0], b[1]])));
+                     }
+                 }
+             }
+         }
