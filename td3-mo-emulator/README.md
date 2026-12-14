@@ -19,3 +19,7 @@ Script de upstream fijado por SHA; requiere checkout exacto o red para obtenerlo
 ## Documentación
 [Guion](ROADMAP.md) · [Arquitectura](ARCHITECTURE.md) · [Auditoría upstream](UPSTREAM-AUDIT.md) · [Historial](HISTORY.md) · [Incidencias](KNOWN_ISSUES.md) · [Fuentes](SOURCES.json).
 Sin conexión MIDI/USB física, niveles CV calibrados, ROM propietaria o automatizaciones nuevas. No es un destino CHO habilitado ni modifica rutas de órdenes. Integración central propuesta por PR #244; aplicar FM1-DOCUMENTATION-STANDARD.md y políticas de archivo para futuros entregables privados.
+
+## Native bridge and logical synchronization
+- `td3mo.sync`: offline MIDI Clock/Start/Stop (24 PPQ), logical pulse traces at 2/24/48 PPQ and pitch target in octaves, gate/accent/slide. No calibrated volts or physical I/O.
+- `td3mo.native`: request validator and local subprocess bridge to `tools/native_voice.cpp` (20 normalized upstream controls, F32LE). Explicit native binary required; no silent fallback to reference synthesis. `tools/build_acid303.sh` builds both harness and adapter from pinned clean checkout. `tools/acid303-manifest.json` pins minimal source blobs. Real build still blocked by source transfer; upstream AGPL obligations must be respected before redistribution. No native binary published.
