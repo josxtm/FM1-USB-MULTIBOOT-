@@ -7,7 +7,7 @@ permissions: {}
 jobs:
   reproduce:
     runs-on: ubuntu-22.04
-    timeout-minutes: 22
+    timeout-minutes: 25
     steps:
       - name: Fetch pinned public build inputs
         shell: bash
@@ -103,6 +103,14 @@ jobs:
               out.append({'round':i,'status':r['status'],'hashes':got,'v15_peak':r['v15_peak'],'v15_frames':r['v15_frames'],'felucca_frames':r['felucca_frames'],'quiet_peak':r['v15_signal_control']['quiet']['peak']})
           print('FM1_PCM24_NEW_CANDIDATE_ACCEPTANCE',json.dumps({'status':'MATCHED_HISTORICAL_PCM_TWO_ROUNDS','candidate_sha256':'48acffcc085ca2bb32108a188ba9de29f519484d81422a6539d9162222794453','rounds':out},sort_keys=True))
           PY
+      - name: Test full isolated candidate contract profiles and independent receipt verification
+        shell: bash
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/pcm24-rebuild"
+          curl --fail --silent --show-error --location --max-time 30 --proto '=https' 'https://raw.githubusercontent.com/josxtm/FM1-USB-MULTIBOOT-/81a2379bf136f75926a7b5aa82a062a679719a65/fm1-practice/knowledge-base/emulator/headless/probe_pcm24_candidate_contract.py' -o "$work/probe_pcm24_candidate_contract.py"
+          test "$(git hash-object "$work/probe_pcm24_candidate_contract.py")" = d03ca408b64765edf5fb5871afde13a40588ba47
+          python3 -B "$work/probe_pcm24_candidate_contract.py" "$work" "$work/rootfs/usr"
       - name: Clean ephemeral build directory
         if: always()
         shell: bash
