@@ -42,3 +42,6 @@ Los dos roles FM1 son planes con sumideros virtuales, no motores ejecutados. CON
 
 ## TD3-RC1-INT-003
 Track y panel son modelos experimentales: panel y banco persistente no están enlazados, el audio de pista nativo requiere ensayo Acid-303, y el envoltorio universal todavía no ejecuta tres motores. La consolidación de fuentes no certifica el conjunto. Puerta de 122 tests, normal y -O, sin omisiones, más prueba de pista nativa. No modificar main, consumidores ni destinos CHO.
+
+## TD3-RC1-INT-004
+Resuelta la lectura y edición bidireccional de patrones en el banco sintético por BankPanel; no se persiste Track Mode ni se acredita paridad física. Pista de referencia con banco validada; pista nativa y regresión completa de 132 pendientes. Sin alta FM1 v1 ni transporte físico.
