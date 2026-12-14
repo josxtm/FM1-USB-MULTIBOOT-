@@ -1,0 +1,145 @@
+== Python 3.12.14, normal ==
+test_all_profiles_plan_only (test_lab_contract.ContractTests.test_all_profiles_plan_only) ... ok
+test_deterministic_hash_and_snapshot (test_lab_contract.ContractTests.test_deterministic_hash_and_snapshot) ... ok
+test_duplicate_caps (test_lab_contract.ContractTests.test_duplicate_caps) ... ok
+test_duplicate_json_key (test_lab_contract.ContractTests.test_duplicate_json_key) ... ok
+test_extra_field (test_lab_contract.ContractTests.test_extra_field) ... ok
+test_invalid_duration (test_lab_contract.ContractTests.test_invalid_duration) ... ok
+test_no_pcm24_claim (test_lab_contract.ContractTests.test_no_pcm24_claim) ... ok
+test_no_physical_or_wireless (test_lab_contract.ContractTests.test_no_physical_or_wireless) ... ok
+test_note_and_order (test_lab_contract.ContractTests.test_note_and_order) ... ok
+test_unknown_profile (test_lab_contract.ContractTests.test_unknown_profile) ... ok
+test_unknown_schema (test_lab_contract.ContractTests.test_unknown_schema) ... ok
+test_wasm_not_usb (test_lab_contract.ContractTests.test_wasm_not_usb) ... ok
+test_wrong_engine (test_lab_contract.ContractTests.test_wrong_engine) ... ok
+test_wrong_kind (test_lab_contract.ContractTests.test_wrong_kind) ... ok
+test_wrong_mode (test_lab_contract.ContractTests.test_wrong_mode) ... ok
+test_wrong_subject (test_lab_contract.ContractTests.test_wrong_subject) ... ok
+test_capture_fixture (test_lab_dispatch.DispatchTests.test_capture_fixture) ... ok
+test_no_automatic_execution (test_lab_dispatch.DispatchTests.test_no_automatic_execution) ... ok
+test_no_unsupported_capability_fallback (test_lab_dispatch.DispatchTests.test_no_unsupported_capability_fallback) ... ok
+test_notes (test_lab_dispatch.DispatchTests.test_notes) ... ok
+test_tampered_capture (test_lab_dispatch.DispatchTests.test_tampered_capture) ... ok
+test_wrong_format (test_lab_dispatch.DispatchTests.test_wrong_format) ... ok
+test_wrong_input_never_launches (test_lab_dispatch.DispatchTests.test_wrong_input_never_launches) ... ok
+test_wrong_manifest (test_lab_dispatch.DispatchTests.test_wrong_manifest) ... ok
+test_examples_are_pinned (test_native_profiles.ProfileTests.test_examples_are_pinned) ... ok
+test_fixed_probes_count_toward_quota (test_native_profiles.ProfileTests.test_fixed_probes_count_toward_quota) ... ok
+test_no_profile_substitution (test_native_profiles.ProfileTests.test_no_profile_substitution) ... ok
+test_note_routing_and_silence (test_native_profiles.ProfileTests.test_note_routing_and_silence) ... ok
+test_physical_or_ambiguous_transport_rejected (test_native_profiles.ProfileTests.test_physical_or_ambiguous_transport_rejected) ... ok
+test_trust_is_explicit (test_native_profiles.ProfileTests.test_trust_is_explicit) ... ok
+test_foreign_request (test_native_profiles.ReceiptTests.test_foreign_request) ... ok
+test_no_overwrite (test_native_profiles.ReceiptTests.test_no_overwrite) ... ok
+test_replay_does_not_run (test_native_profiles.ReceiptTests.test_replay_does_not_run) ... ok
+test_tamper (test_native_profiles.ReceiptTests.test_tamper) ... ok
+test_ack_required_even_if_requested_message_logged (test_native_profiles.UsbTests.test_ack_required_even_if_requested_message_logged) ... ok
+test_missing_descriptor_reply (test_native_profiles.UsbTests.test_missing_descriptor_reply) ... ok
+test_sysex_packing (test_native_profiles.UsbTests.test_sysex_packing) ... ok
+test_pcm16_legacy_exact (test_pcm_capture.CaptureTests.test_pcm16_legacy_exact) ... ok
+test_pcm24_signed_extremes_preserved (test_pcm_capture.CaptureTests.test_pcm24_signed_extremes_preserved) ... ok
+test_rejects_24_in_32 (test_pcm_capture.CaptureTests.test_rejects_24_in_32) ... ok
+test_rejects_empty_and_malformed (test_pcm_capture.CaptureTests.test_rejects_empty_and_malformed) ... ok
+test_rejects_misaligned (test_pcm_capture.CaptureTests.test_rejects_misaligned) ... ok
+test_rejects_non_pcm (test_pcm_capture.CaptureTests.test_rejects_non_pcm) ... ok
+test_rejects_oversized_packet (test_pcm_capture.CaptureTests.test_rejects_oversized_packet) ... ok
+test_rejects_rate_change (test_pcm_capture.CaptureTests.test_rejects_rate_change) ... ok
+test_rejects_sequence_gap_or_duplicate (test_pcm_capture.CaptureTests.test_rejects_sequence_gap_or_duplicate) ... ok
+test_variable_packet_sizes_and_empty (test_pcm_capture.CaptureTests.test_variable_packet_sizes_and_empty) ... ok
+test_wave_roundtrip (test_pcm_capture.CaptureTests.test_wave_roundtrip) ... ok
+test_bad_hash (test_verify_pcm24.AcceptanceTests.test_bad_hash) ... ok
+test_bad_rate (test_verify_pcm24.AcceptanceTests.test_bad_rate) ... ok
+test_baseline_difference (test_verify_pcm24.AcceptanceTests.test_baseline_difference) ... ok
+test_copy_and_reject_wrong_digest (test_verify_pcm24.AcceptanceTests.test_copy_and_reject_wrong_digest) ... ok
+test_empty (test_verify_pcm24.AcceptanceTests.test_empty) ... ok
+test_exact_parity (test_verify_pcm24.AcceptanceTests.test_exact_parity) ... ok
+test_legacy_difference (test_verify_pcm24.AcceptanceTests.test_legacy_difference) ... ok
+test_silent_v15 (test_verify_pcm24.AcceptanceTests.test_silent_v15) ... ok
+test_active_above_control (test_verify_pcm24.SignalControlTests.test_active_above_control) ... ok
+test_bad_control_hash (test_verify_pcm24.SignalControlTests.test_bad_control_hash) ... ok
+test_identical_control_rejected (test_verify_pcm24.SignalControlTests.test_identical_control_rejected) ... ok
+test_louder_control_rejected (test_verify_pcm24.SignalControlTests.test_louder_control_rejected) ... ok
+test_padded_samples_are_diagnostic_only (test_verify_pcm24.SignalControlTests.test_padded_samples_are_diagnostic_only) ... ok
+test_quiet_shot_disables_both_note_paths (test_verify_pcm24.SignalControlTests.test_quiet_shot_disables_both_note_paths) ... ok
+test_rejects_tail_and_missing_packets (test_verify_pcm24.SnapshotTests.test_rejects_tail_and_missing_packets) ... ok
+test_requires_exactly_one_save (test_verify_pcm24.SnapshotTests.test_requires_exactly_one_save) ... ok
+test_s16_checks_interleaved_sample_count (test_verify_pcm24.SnapshotTests.test_s16_checks_interleaved_sample_count) ... ok
+test_s24_has_packets_but_no_legacy_samples (test_verify_pcm24.SnapshotTests.test_s24_has_packets_but_no_legacy_samples) ... ok
+test_corrupt_cache_not_overwritten (test_acquire.AcquisitionTests.test_corrupt_cache_not_overwritten) ... ok
+test_equal_size_wrong_digest (test_acquire.AcquisitionTests.test_equal_size_wrong_digest) ... ok
+test_explicit_online_with_mock_transport (test_acquire.AcquisitionTests.test_explicit_online_with_mock_transport) ... ok
+test_local_and_cache_reuse (test_acquire.AcquisitionTests.test_local_and_cache_reuse) ... ok
+test_missing_offline (test_acquire.AcquisitionTests.test_missing_offline) ... ok
+test_network_failure_leaves_no_partial_file (test_acquire.AcquisitionTests.test_network_failure_leaves_no_partial_file) ... ok
+test_oversize (test_acquire.AcquisitionTests.test_oversize) ... ok
+test_second_input_failure_preserves_verified_first (test_acquire.AcquisitionTests.test_second_input_failure_preserves_verified_first) ... ok
+
+----------------------------------------------------------------------
+Ran 74 tests in 0.058s
+
+OK
+== Python 3.12.14, -O ==
+----------------------------------------------------------------------
+Ran 74 tests in 0.061s
+
+OK
+== Dispatcher normal ==
+official16 CAPTURE_VERIFIED
+candidate16 CAPTURE_VERIFIED
+candidate24 CAPTURE_VERIFIED
+quiet24 CAPTURE_VERIFIED
+tether-standalone CAPTURE_VERIFIED
+tether-standalone-no-panel CAPTURE_VERIFIED
+native-felucca-184 CAPTURE_VERIFIED
+native-felucca-184-no-panel CAPTURE_VERIFIED
+native-v15 CAPTURE_VERIFIED
+native-v15-no-panel CAPTURE_VERIFIED
+native-tether-12 CAPTURE_VERIFIED
+native-tether-12-no-panel CAPTURE_VERIFIED
+native-pcm24-v15 CAPTURE_VERIFIED
+native-pcm24-felucca-184 CAPTURE_VERIFIED
+== Dispatcher -O ==
+official16 CAPTURE_VERIFIED
+candidate16 CAPTURE_VERIFIED
+candidate24 CAPTURE_VERIFIED
+quiet24 CAPTURE_VERIFIED
+tether-standalone CAPTURE_VERIFIED
+tether-standalone-no-panel CAPTURE_VERIFIED
+native-felucca-184 CAPTURE_VERIFIED
+native-felucca-184-no-panel CAPTURE_VERIFIED
+native-v15 CAPTURE_VERIFIED
+native-v15-no-panel CAPTURE_VERIFIED
+native-tether-12 CAPTURE_VERIFIED
+native-tether-12-no-panel CAPTURE_VERIFIED
+native-pcm24-v15 CAPTURE_VERIFIED
+native-pcm24-felucca-184 CAPTURE_VERIFIED
+== Tamper checks on copies of a candidate24 run ==
+receipt.json rejected JSONDecodeError
+request.json rejected JSONDecodeError
+run/manifest.json rejected JSONDecodeError
+run/trace/usb.json rejected JSONDecodeError
+run/trace/usb.pcm rejected ValueError
+run/trace/usb.wav rejected ValueError
+run/engine.log rejected ValueError
+== verify_pcm24 regression1, independent readback ==
+official16/legacy.raw db4abb81b2129ffef36b0391e3aa0a48132d3f411d25d1ccfd9b181db3eafa8d
+candidate16/legacy.raw db4abb81b2129ffef36b0391e3aa0a48132d3f411d25d1ccfd9b181db3eafa8d
+pcm16 107484 db4abb81b2129ffef36b0391e3aa0a48132d3f411d25d1ccfd9b181db3eafa8d trace/PCM/WAV OK
+pcm24 82158 cd33b4ff4e585a172bd74d4793e24fcd22423a200d64c6b23cc7f44e8f073627 trace/PCM/WAV OK
+pcm24-quiet 82158 fe571523f2e013ed3e49d56c4d16b03fd586e89acfe6391fc87ebe672cd86482 trace/PCM/WAV OK
+official16 engine.log 98f694d8930a39861041be4db868f8308bdec45b78be859ec76d94cac39934b6
+candidate16 engine.log 3012634de19f4dce54807810755e8e64a0ab772407bb67b1716c181ca032c984
+candidate24 engine.log 04b6ab7850afa05d4b669915fef579df0a705478edb800992b4f974d7123ac17
+quiet24 engine.log 00de7a9f023d3eb6ec174ce8ffb4f81fc30f8bb8885c0fcaebbf8c6c683c2ffa
+PASS
+== verify_pcm24 regression2, independent readback ==
+official16/legacy.raw db4abb81b2129ffef36b0391e3aa0a48132d3f411d25d1ccfd9b181db3eafa8d
+candidate16/legacy.raw db4abb81b2129ffef36b0391e3aa0a48132d3f411d25d1ccfd9b181db3eafa8d
+pcm16 107484 db4abb81b2129ffef36b0391e3aa0a48132d3f411d25d1ccfd9b181db3eafa8d trace/PCM/WAV OK
+pcm24 82158 cd33b4ff4e585a172bd74d4793e24fcd22423a200d64c6b23cc7f44e8f073627 trace/PCM/WAV OK
+pcm24-quiet 82158 fe571523f2e013ed3e49d56c4d16b03fd586e89acfe6391fc87ebe672cd86482 trace/PCM/WAV OK
+official16 engine.log 25a42361fb10b5fa2e135e4559fc13d8166555160f376f25d40239e770b2cf2c
+candidate16 engine.log 81c93d28ef2921032fae9f672d75b18ac1b14ffc1d3210947539868f44b73506
+candidate24 engine.log 2158ea73fa07ddce55b657466896167d33d17533f459a97e507e15e678e87a01
+quiet24 engine.log 9ae4a639b651e177d4e351acfe8c31c64bcdce49a391b1153af512d060c46546
+PASS

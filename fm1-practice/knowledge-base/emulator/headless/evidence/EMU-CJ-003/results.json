@@ -1,0 +1,984 @@
+{
+  "code_revision": "99a8c0884bac492a1ff44e2c276882655cd6a6a5",
+  "inputs": {
+    "official": {
+      "bytes": 5700184,
+      "sha256": "dcd6016abb2c8166e919ff9b4742543f04b1df916c568b5fe80afdf1774302b6"
+    },
+    "candidate": {
+      "bytes": 5698464,
+      "sha256": "2abda55046f1eccc5d514b6123e9f5aed99fad9425213a96e98e6525dcf7e283"
+    },
+    "Felucca-1.8.4": {
+      "bytes": 610286,
+      "sha256": "fdc33af18a8af69a5c4a490afe94e116a5b486608ebb0a17ecb6e539ee3c4ebe"
+    },
+    "V15": {
+      "bytes": 699956,
+      "sha256": "db1642b2b6fa5c2cccb11ffd13878068bb28601678d3644049f99dc40e7edb8a"
+    },
+    "Tether-1.2": {
+      "bytes": 612223,
+      "sha256": "3fbd019be5619e9498a149a38137df98323ea4e66143acdff24cde44e4d274f7"
+    }
+  },
+  "dispatch": {
+    "status": "PASS",
+    "tether_linked_lcd_changed": false,
+    "receipt_sha256": {
+      "official16": "6667d1c07a619f620d46994f54a2279de4ca0624162210c196830a41b895b3f9",
+      "candidate16": "59c56ff5aae0f015958a41036314955d810dc3fdd2358d12232af3e34fa09970",
+      "candidate24": "1e32d53eac39434605144c87d4ef7fb8249f050ff7bd8996d984dde4887239b0",
+      "quiet24": "868bd25d32fecfebeea2851cdf362c4110c2c33a333dd97984f1c22ac3bc5a5b",
+      "tether-standalone": "63e729aeb0d7b7b71907e354e788a70a1c388cbd926a1c942be613079df6d005",
+      "tether-standalone-no-panel": "002f2f9991832313f1b8ead7f557cfd5b90d52a5e2b5a1ac08c681bf2e8d4f85",
+      "native-felucca-184": "a871321ffb33a0e6240e4dfbe78b28a7bef10c569585842ca6d2d9dd9da3f312",
+      "native-felucca-184-no-panel": "5b4c02a5e1c3b63e5e1828ec9be452952e13f4f1c08ec01ef70499cc93ddedf3",
+      "native-v15": "37276657739786dd48f168df24d4969dc6b322ac1300799e2e3710800ef0c0b5",
+      "native-v15-no-panel": "82471aac8d7742379f6a5d757a2baa376023d45debf09499e2856907fb949f1b",
+      "native-tether-12": "be0952f1f05b14bb626214f464dd16cf830e1cc4fa34793243c5c89e082a63e0",
+      "native-tether-12-no-panel": "088b0d7490649d80134e207c729f15c642bc4932551613f061ded80fdd73a2c5",
+      "native-pcm24-v15": "b88cf56276c5940d9ded921ea43b648872117006cd367f9201e96350f6674054",
+      "native-pcm24-felucca-184": "f0ce98a7a64cda1aa5a73041c006fa491b4e4cbd35883fd77be684274e3acbe6"
+    },
+    "lcd_changed": {
+      "native-v15": true,
+      "native-felucca-184": true,
+      "tether-standalone": true
+    },
+    "pcm16_parity": true,
+    "reference_hashes": {
+      "official16": "db4abb81b2129ffef36b0391e3aa0a48132d3f411d25d1ccfd9b181db3eafa8d",
+      "candidate24": "cd33b4ff4e585a172bd74d4793e24fcd22423a200d64c6b23cc7f44e8f073627",
+      "quiet24": "fe571523f2e013ed3e49d56c4d16b03fd586e89acfe6391fc87ebe672cd86482"
+    },
+    "v15_signal": {
+      "active": {
+        "samples": 164316,
+        "peak": 853292,
+        "rms": 226678.8791364385,
+        "nonzero_low_byte_samples": 124852
+      },
+      "quiet": {
+        "samples": 164316,
+        "peak": 0,
+        "rms": 0.0,
+        "nonzero_low_byte_samples": 0
+      },
+      "quiet_sha256": "fe571523f2e013ed3e49d56c4d16b03fd586e89acfe6391fc87ebe672cd86482",
+      "resolution_note": "low-byte activity is diagnostic, not effective bit depth or fidelity"
+    }
+  },
+  "matching_receipts": [
+    "normal",
+    "optimized"
+  ],
+  "cases": {
+    "official16": {
+      "request_sha256": "cac594b2b0a687c54f970b7b9373c58c13d68b38d3e2a7dd21fc30d377d42255",
+      "manifest_sha256": "771f9b28ea872ed58f8811863bf9155ee6b4ac5ce252552158e93cdab5743375",
+      "log_sha256": "ddab2b3ec11a8e8d4312b726598804096cfe6ab2ee26b0eda4d18d65f89ea1ca",
+      "profile": "native-felucca-184",
+      "artifacts": {
+        "usb.audio.in.s16le": {
+          "bytes": 429936,
+          "sha256": "db4abb81b2129ffef36b0391e3aa0a48132d3f411d25d1ccfd9b181db3eafa8d",
+          "path": "usb.raw"
+        }
+      },
+      "probes": {
+        "usb.midi.host_to_device": {
+          "status": "CAPTURE_VERIFIED",
+          "sent": [
+            [
+              2000,
+              "903c64"
+            ],
+            [
+              2400,
+              "803c00"
+            ]
+          ],
+          "acknowledged_packets": 2,
+          "received": [],
+          "received_packets": 0
+        }
+      }
+    },
+    "candidate16": {
+      "request_sha256": "48040c901820fb24122118cd6ba418d7a6cf5bbee5fddb083e3fb21ca3597507",
+      "manifest_sha256": "5d7b4eaf6342abf7ad4ea7b145dfacf03924f4a3433dabddf9fbf13cdbfe406b",
+      "log_sha256": "1927f705e79e68e5e316067988391174bfb6d55987464ff0bd8b640efc2d3171",
+      "profile": "native-pcm24-felucca-184",
+      "artifacts": {
+        "usb.audio.in.s16le": {
+          "bytes": 429936,
+          "sha256": "db4abb81b2129ffef36b0391e3aa0a48132d3f411d25d1ccfd9b181db3eafa8d",
+          "path": "trace/usb.pcm"
+        }
+      },
+      "probes": {
+        "usb.midi.host_to_device": {
+          "status": "CAPTURE_VERIFIED",
+          "sent": [
+            [
+              2000,
+              "903c64"
+            ],
+            [
+              2400,
+              "803c00"
+            ]
+          ],
+          "acknowledged_packets": 2,
+          "received": [],
+          "received_packets": 0
+        }
+      }
+    },
+    "candidate24": {
+      "request_sha256": "05083817365c9de331f37ebb2cc0ce744b0870955d2a8560bf94dc524c1ab2ad",
+      "manifest_sha256": "f3f8b7d06ee36c01b1868a82cfd3cf7ad181972148385da71eec7684344881f7",
+      "log_sha256": "c16081afd6dce63527cec373bc25b3a45509efb4f32bde51d419b86019ca50f1",
+      "profile": "native-pcm24-v15",
+      "artifacts": {
+        "usb.audio.in.s24le": {
+          "bytes": 492948,
+          "sha256": "cd33b4ff4e585a172bd74d4793e24fcd22423a200d64c6b23cc7f44e8f073627",
+          "path": "trace/usb.pcm"
+        }
+      },
+      "probes": {
+        "usb.midi.host_to_device": {
+          "status": "CAPTURE_VERIFIED",
+          "sent": [
+            [
+              2000,
+              "903c64"
+            ],
+            [
+              2400,
+              "803c00"
+            ]
+          ],
+          "acknowledged_packets": 2,
+          "received": [],
+          "received_packets": 0
+        }
+      }
+    },
+    "quiet24": {
+      "request_sha256": "d315be695bd3b4bfa2b4e2195f8bca90a4a08adad11927d3ad3ffd4ef1f83cf6",
+      "manifest_sha256": "b98800bcdb43c719b771b64947a6a7c0938b186a30ec3403936c9cb82fcaaa41",
+      "log_sha256": "ed129388e70a9d740297e139050ba2936dc34efa4ed969a481d0e85d257f8879",
+      "profile": "native-pcm24-v15",
+      "artifacts": {
+        "usb.audio.in.s24le": {
+          "bytes": 492948,
+          "sha256": "fe571523f2e013ed3e49d56c4d16b03fd586e89acfe6391fc87ebe672cd86482",
+          "path": "trace/usb.pcm"
+        }
+      },
+      "probes": {}
+    },
+    "tether-standalone": {
+      "request_sha256": "84e51eb12b1e77d7358d63db409ea574ff71afb6a8e8bb634651ffa0dc2aa868",
+      "manifest_sha256": "3e760410b4f6a2115855722398a745efd220ceb68e3692f73a7bc4bcd5c57a90",
+      "log_sha256": "c954d9517c63e60d08ba78a4574553c13a2d4f400a5da2248b6a89d6c6cba044",
+      "profile": "native-tether-12",
+      "artifacts": {
+        "lcd.ppm": {
+          "bytes": 172815,
+          "sha256": "543078ed07da70377d4b8e7192c98ca80111aeb2fbbf442c2775b41e2c376ade",
+          "path": "work/lcd.ppm"
+        },
+        "usb.audio.in.s16le": {
+          "bytes": 426948,
+          "sha256": "4f5dede267fa5c7896f0d0413671f0368c18039cfe43fabb2e1d4b8878085cd2",
+          "path": "usb.raw"
+        }
+      },
+      "probes": {
+        "panel.input": {
+          "status": "CAPTURE_VERIFIED",
+          "key_id": 21,
+          "midi_pair": [
+            "903c64",
+            "803c00"
+          ],
+          "button_id": 7,
+          "encoder_0_steps": 1,
+          "linked": false,
+          "controls": [
+            "992964",
+            "892900",
+            "b04a42"
+          ]
+        }
+      }
+    },
+    "tether-standalone-no-panel": {
+      "request_sha256": "4a1801969f6f0727829af7aa118a3f88cf2ee179f2a096e3128e1a93464e01e1",
+      "manifest_sha256": "4d58728fc0b744766ef07ce8853ff83c89019b2d1d4e41bf6246fbf176663f9f",
+      "log_sha256": "84e25d237bd9820fecb0911551fcd35720d7cdcdb93cf82efdd9e0146e8d9471",
+      "profile": "native-tether-12",
+      "artifacts": {
+        "lcd.ppm": {
+          "bytes": 172815,
+          "sha256": "9e2431ce120db2a85d402231c656b8907de21bfc724f72189de32c08506b2fe5",
+          "path": "work/lcd.ppm"
+        },
+        "usb.audio.in.s16le": {
+          "bytes": 426948,
+          "sha256": "bd3f8ba802cee2e50719c90abee70aabff143e289a0667cc2ab94077cbdbd4a3",
+          "path": "usb.raw"
+        }
+      },
+      "probes": {}
+    },
+    "native-felucca-184": {
+      "request_sha256": "f9a999cdc05939307736f328c66c39b6703b214491b4bd241e5968f45afe25b6",
+      "manifest_sha256": "20dbc62b0f7efa9da1424cf4c50580a14ad57ebb23455f040eed296fb9e75231",
+      "log_sha256": "8fd0d8817518c655a6df802a0e977dbda760f237f27dca679611578015791c21",
+      "profile": "native-felucca-184",
+      "artifacts": {
+        "lcd.ppm": {
+          "bytes": 172815,
+          "sha256": "eb45caec61df76e868b706b4104bb75cafd9fa4bfcf8edbaf108fab24ddc7cf8",
+          "path": "work/lcd.ppm"
+        },
+        "usb.audio.in.s16le": {
+          "bytes": 429936,
+          "sha256": "b740cc7e9f6727e5ff553c0a8e9ec36f344f247e0d58bc6a66860f716c9b9e64",
+          "path": "usb.raw"
+        }
+      },
+      "probes": {
+        "usb.sysex.read": {
+          "status": "CAPTURE_VERIFIED",
+          "request": "f07d464c05001df7",
+          "response": "f07d464c05001d0d0140404010404c454e0000f7",
+          "response_ms": 1202
+        },
+        "panel.input": {
+          "status": "CAPTURE_VERIFIED",
+          "key_id": 21,
+          "midi_pair": [
+            "903c64",
+            "803c00"
+          ]
+        },
+        "usb.midi.host_to_device": {
+          "status": "CAPTURE_VERIFIED",
+          "sent": [
+            [
+              1200,
+              "f07d464c05001df7"
+            ],
+            [
+              2000,
+              "903c64"
+            ],
+            [
+              2400,
+              "803c00"
+            ]
+          ],
+          "acknowledged_packets": 3,
+          "received": [
+            [
+              1202,
+              "f07d464c05001d0d0140404010404c454e0000f7"
+            ],
+            [
+              1353,
+              "903c64"
+            ],
+            [
+              1559,
+              "803c00"
+            ]
+          ],
+          "received_packets": 3
+        },
+        "usb.midi.bidirectional": {
+          "status": "CAPTURE_VERIFIED",
+          "sent": [
+            [
+              1200,
+              "f07d464c05001df7"
+            ],
+            [
+              2000,
+              "903c64"
+            ],
+            [
+              2400,
+              "803c00"
+            ]
+          ],
+          "acknowledged_packets": 3,
+          "received": [
+            [
+              1202,
+              "f07d464c05001d0d0140404010404c454e0000f7"
+            ],
+            [
+              1353,
+              "903c64"
+            ],
+            [
+              1559,
+              "803c00"
+            ]
+          ],
+          "received_packets": 3
+        }
+      }
+    },
+    "native-felucca-184-no-panel": {
+      "request_sha256": "b4788ac2553130797596e65ce5e93fad0df42c1c2e60770f5fa2d0d2aea799dd",
+      "manifest_sha256": "0afa547b9a931878ef3c2e4caf24bc7732765034673318a0e2c87dbebea47bf7",
+      "log_sha256": "abdf6e45c67a48f8743afc43eb9bc40c00bf594ba15b4b7c1899c76482c230a3",
+      "profile": "native-felucca-184",
+      "artifacts": {
+        "lcd.ppm": {
+          "bytes": 172815,
+          "sha256": "4ea8928e0e5dce3fa32028a38f53a0bc827d68ae0f6c62512d784b75c93cf111",
+          "path": "work/lcd.ppm"
+        },
+        "usb.audio.in.s16le": {
+          "bytes": 429936,
+          "sha256": "e3287ba68100b4f0b5b8a4925bbeea081a73cb7a38378f31a34f64cbf442a7a5",
+          "path": "usb.raw"
+        }
+      },
+      "probes": {
+        "usb.sysex.read": {
+          "status": "CAPTURE_VERIFIED",
+          "request": "f07d464c05001df7",
+          "response": "f07d464c05001d0d0140404010404c454e0000f7",
+          "response_ms": 1202
+        },
+        "usb.midi.host_to_device": {
+          "status": "CAPTURE_VERIFIED",
+          "sent": [
+            [
+              1200,
+              "f07d464c05001df7"
+            ],
+            [
+              2000,
+              "903c64"
+            ],
+            [
+              2400,
+              "803c00"
+            ]
+          ],
+          "acknowledged_packets": 3,
+          "received": [
+            [
+              1202,
+              "f07d464c05001d0d0140404010404c454e0000f7"
+            ]
+          ],
+          "received_packets": 1
+        }
+      }
+    },
+    "native-v15": {
+      "request_sha256": "04cae678ec870dfd088fa9e14df7dc6ce21b27b8d61a19d48ce096d269667de2",
+      "manifest_sha256": "4d1bd1b95bab5546dfcc5aa285d3d722b39d80dd10e1fc95a6636853b888e394",
+      "log_sha256": "895c9f227585c8855e237183672d230d177dd4558cf28f2385231361fce42fc6",
+      "profile": "native-v15",
+      "artifacts": {
+        "lcd.ppm": {
+          "bytes": 172815,
+          "sha256": "e39016f1422d1a2831db8b8cafbd327893e9d71e6b8b59de3980718592f59d78",
+          "path": "work/lcd.ppm"
+        },
+        "lcd.rgb565.derived": {
+          "bytes": 115200,
+          "sha256": "224780282fe105ca12f119eb8e918ec85374dc59652108f8c23a98e4da09e566",
+          "path": "lcd.derived.rgb565"
+        },
+        "audio.tap.s16le": {
+          "bytes": 494116,
+          "sha256": "20478810af24d2338d0c5abf2177bbfbc4477acbb68c07c9f505367bdf817c35",
+          "path": "frames/audio.raw"
+        }
+      },
+      "probes": {
+        "panel.input": {
+          "status": "CAPTURE_VERIFIED",
+          "key_id": 21,
+          "midi_pair": [
+            "902f5a",
+            "802f64"
+          ]
+        },
+        "usb.midi.host_to_device": {
+          "status": "CAPTURE_VERIFIED",
+          "sent": [
+            [
+              2000,
+              "903c64"
+            ],
+            [
+              2401,
+              "803c00"
+            ]
+          ],
+          "acknowledged_packets": 2,
+          "received": [
+            [
+              1423,
+              "902f5a"
+            ],
+            [
+              1583,
+              "802f64"
+            ]
+          ],
+          "received_packets": 2
+        },
+        "usb.midi.bidirectional": {
+          "status": "CAPTURE_VERIFIED",
+          "sent": [
+            [
+              2000,
+              "903c64"
+            ],
+            [
+              2401,
+              "803c00"
+            ]
+          ],
+          "acknowledged_packets": 2,
+          "received": [
+            [
+              1423,
+              "902f5a"
+            ],
+            [
+              1583,
+              "802f64"
+            ]
+          ],
+          "received_packets": 2
+        }
+      }
+    },
+    "native-v15-no-panel": {
+      "request_sha256": "ca021abb9a42095ef84929e9965f05ef0b713f9a1b2faaffac73c51fdfebbcfb",
+      "manifest_sha256": "8bcf582f96bd8c2b40ce1601b83626997839850d123bc850374282e80d2d31d1",
+      "log_sha256": "31ecb740a68d8229da2e6ce08499491b2a7d5dc2313219d3d4281035d67a0d9a",
+      "profile": "native-v15",
+      "artifacts": {
+        "lcd.ppm": {
+          "bytes": 172815,
+          "sha256": "b97d054e3e88dd3e453581cd6a30b797b68630c87057fc1c9e1a8bcdf522e4b7",
+          "path": "work/lcd.ppm"
+        },
+        "lcd.rgb565.derived": {
+          "bytes": 115200,
+          "sha256": "56b7a5e299094ee2367be0e28769b19ebeb9b955099965be423a0140778ea31f",
+          "path": "lcd.derived.rgb565"
+        },
+        "audio.tap.s16le": {
+          "bytes": 494116,
+          "sha256": "08ae1b64ecf6457c8a8d275769298292661134c6efb8edd9d159adedb6c07a0a",
+          "path": "frames/audio.raw"
+        }
+      },
+      "probes": {
+        "usb.midi.host_to_device": {
+          "status": "CAPTURE_VERIFIED",
+          "sent": [
+            [
+              2000,
+              "903c64"
+            ],
+            [
+              2400,
+              "803c00"
+            ]
+          ],
+          "acknowledged_packets": 2,
+          "received": [],
+          "received_packets": 0
+        }
+      }
+    },
+    "native-tether-12": {
+      "request_sha256": "52ee356e3be09bda945deb824b52ce7d0b238f28dee1f7d641ab346b89a784e1",
+      "manifest_sha256": "536e4c4b7c08108a83dcd2b6a9c542906dde2357e52dcb3270f0a67a9060f780",
+      "log_sha256": "790db4e8d18b3a77c99679a0a6a8938f6d4c4538cd1fc91ab216d9fd14fdf532",
+      "profile": "native-tether-12",
+      "artifacts": {
+        "lcd.ppm": {
+          "bytes": 172815,
+          "sha256": "9e2431ce120db2a85d402231c656b8907de21bfc724f72189de32c08506b2fe5",
+          "path": "work/lcd.ppm"
+        },
+        "usb.audio.in.s16le": {
+          "bytes": 426948,
+          "sha256": "bd3f8ba802cee2e50719c90abee70aabff143e289a0667cc2ab94077cbdbd4a3",
+          "path": "usb.raw"
+        }
+      },
+      "probes": {
+        "usb.sysex.hello": {
+          "status": "CAPTURE_VERIFIED",
+          "request": "f07d465054010102f7",
+          "response": "f07d465054014102001b0e070154455448455220312e3272f7",
+          "response_ms": 1202
+        },
+        "panel.input": {
+          "status": "CAPTURE_VERIFIED",
+          "key_id": 21,
+          "midi_pair": [
+            "903c64",
+            "803c00"
+          ],
+          "button_id": 7,
+          "encoder_0_steps": 1,
+          "linked": true,
+          "controls": [
+            "9f077f",
+            "8f0700",
+            "bf1441"
+          ]
+        },
+        "usb.midi.host_to_device": {
+          "status": "CAPTURE_VERIFIED",
+          "sent": [
+            [
+              1200,
+              "f07d465054010102f7"
+            ],
+            [
+              2000,
+              "903c64"
+            ],
+            [
+              2400,
+              "803c00"
+            ]
+          ],
+          "acknowledged_packets": 3,
+          "received": [
+            [
+              1202,
+              "f07d465054014102001b0e070154455448455220312e3272f7"
+            ],
+            [
+              1202,
+              "bf1b70"
+            ],
+            [
+              1353,
+              "903c64"
+            ],
+            [
+              1560,
+              "803c00"
+            ],
+            [
+              1653,
+              "9f077f"
+            ],
+            [
+              1759,
+              "8f0700"
+            ],
+            [
+              1810,
+              "bf1441"
+            ]
+          ],
+          "received_packets": 6
+        },
+        "usb.midi.bidirectional": {
+          "status": "CAPTURE_VERIFIED",
+          "sent": [
+            [
+              1200,
+              "f07d465054010102f7"
+            ],
+            [
+              2000,
+              "903c64"
+            ],
+            [
+              2400,
+              "803c00"
+            ]
+          ],
+          "acknowledged_packets": 3,
+          "received": [
+            [
+              1202,
+              "f07d465054014102001b0e070154455448455220312e3272f7"
+            ],
+            [
+              1202,
+              "bf1b70"
+            ],
+            [
+              1353,
+              "903c64"
+            ],
+            [
+              1560,
+              "803c00"
+            ],
+            [
+              1653,
+              "9f077f"
+            ],
+            [
+              1759,
+              "8f0700"
+            ],
+            [
+              1810,
+              "bf1441"
+            ]
+          ],
+          "received_packets": 6
+        }
+      }
+    },
+    "native-tether-12-no-panel": {
+      "request_sha256": "7f8d40aab8a94a73f05a515d6183a36f83a1be57e4ea416c07a2f7b59e39394d",
+      "manifest_sha256": "dc978d8b8ef56f7f204cbc9aea373cb917506bc7460a7ce884156d90f31ab467",
+      "log_sha256": "ea139358a50aa00d2685166ece0f1f750a2c38802addc0e24b4d935e72a4db40",
+      "profile": "native-tether-12",
+      "artifacts": {
+        "lcd.ppm": {
+          "bytes": 172815,
+          "sha256": "9e2431ce120db2a85d402231c656b8907de21bfc724f72189de32c08506b2fe5",
+          "path": "work/lcd.ppm"
+        },
+        "usb.audio.in.s16le": {
+          "bytes": 426948,
+          "sha256": "bd3f8ba802cee2e50719c90abee70aabff143e289a0667cc2ab94077cbdbd4a3",
+          "path": "usb.raw"
+        }
+      },
+      "probes": {
+        "usb.sysex.hello": {
+          "status": "CAPTURE_VERIFIED",
+          "request": "f07d465054010102f7",
+          "response": "f07d465054014102001b0e070154455448455220312e3272f7",
+          "response_ms": 1202
+        },
+        "usb.midi.host_to_device": {
+          "status": "CAPTURE_VERIFIED",
+          "sent": [
+            [
+              1200,
+              "f07d465054010102f7"
+            ],
+            [
+              2000,
+              "903c64"
+            ],
+            [
+              2400,
+              "803c00"
+            ]
+          ],
+          "acknowledged_packets": 3,
+          "received": [
+            [
+              1202,
+              "f07d465054014102001b0e070154455448455220312e3272f7"
+            ],
+            [
+              1202,
+              "bf1b70"
+            ]
+          ],
+          "received_packets": 1
+        }
+      }
+    },
+    "native-pcm24-v15": {
+      "request_sha256": "18ec52e8f22f0bcfa5e53fadc9d981e8b1f87f293f2942883933c5b9ab19276e",
+      "manifest_sha256": "1ef09ac409cfba1a8036a10b6c7bae2e80eb13574e20b466ab8a3d0f67fc20f0",
+      "log_sha256": "c4ecefdfac5aa9ed343f8f3f38c5014f2e342dc1c476fed9c88952d99f4cb25d",
+      "profile": "native-pcm24-v15",
+      "artifacts": {
+        "lcd.ppm": {
+          "bytes": 172815,
+          "sha256": "e39016f1422d1a2831db8b8cafbd327893e9d71e6b8b59de3980718592f59d78",
+          "path": "work/lcd.ppm"
+        },
+        "lcd.rgb565.derived": {
+          "bytes": 115200,
+          "sha256": "224780282fe105ca12f119eb8e918ec85374dc59652108f8c23a98e4da09e566",
+          "path": "lcd.derived.rgb565"
+        },
+        "usb.audio.in.s24le": {
+          "bytes": 493212,
+          "sha256": "7cc8ea3c4c7ca40e906ef891f4cca69fe0718f1b7361cca2bf58ca0c7708f917",
+          "path": "trace/usb.pcm"
+        },
+        "audio.tap.s16le": {
+          "bytes": 494116,
+          "sha256": "20478810af24d2338d0c5abf2177bbfbc4477acbb68c07c9f505367bdf817c35",
+          "path": "frames/audio.raw"
+        }
+      },
+      "probes": {
+        "panel.input": {
+          "status": "CAPTURE_VERIFIED",
+          "key_id": 21,
+          "midi_pair": [
+            "902f5a",
+            "802f64"
+          ]
+        },
+        "usb.midi.host_to_device": {
+          "status": "CAPTURE_VERIFIED",
+          "sent": [
+            [
+              2001,
+              "903c64"
+            ],
+            [
+              2400,
+              "803c00"
+            ]
+          ],
+          "acknowledged_packets": 2,
+          "received": [
+            [
+              1424,
+              "902f5a"
+            ],
+            [
+              1584,
+              "802f64"
+            ]
+          ],
+          "received_packets": 2
+        },
+        "usb.midi.bidirectional": {
+          "status": "CAPTURE_VERIFIED",
+          "sent": [
+            [
+              2001,
+              "903c64"
+            ],
+            [
+              2400,
+              "803c00"
+            ]
+          ],
+          "acknowledged_packets": 2,
+          "received": [
+            [
+              1424,
+              "902f5a"
+            ],
+            [
+              1584,
+              "802f64"
+            ]
+          ],
+          "received_packets": 2
+        }
+      }
+    },
+    "native-pcm24-felucca-184": {
+      "request_sha256": "d1e6753cd19957b42073953e6e7389b548efa1d82541f165a99e1f241a9e4f5d",
+      "manifest_sha256": "7c67c065f37be29c3329fa28932d555d5eedcb74b2674cdaf331f3dadf53533c",
+      "log_sha256": "bb1299d3f45c6289c164c1dbb07cf218c2198408b33a98674352601ac470c417",
+      "profile": "native-pcm24-felucca-184",
+      "artifacts": {
+        "lcd.ppm": {
+          "bytes": 172815,
+          "sha256": "eb45caec61df76e868b706b4104bb75cafd9fa4bfcf8edbaf108fab24ddc7cf8",
+          "path": "work/lcd.ppm"
+        },
+        "usb.audio.in.s16le": {
+          "bytes": 429936,
+          "sha256": "b740cc7e9f6727e5ff553c0a8e9ec36f344f247e0d58bc6a66860f716c9b9e64",
+          "path": "trace/usb.pcm"
+        }
+      },
+      "probes": {
+        "usb.sysex.read": {
+          "status": "CAPTURE_VERIFIED",
+          "request": "f07d464c05001df7",
+          "response": "f07d464c05001d0d0140404010404c454e0000f7",
+          "response_ms": 1202
+        },
+        "panel.input": {
+          "status": "CAPTURE_VERIFIED",
+          "key_id": 21,
+          "midi_pair": [
+            "903c64",
+            "803c00"
+          ]
+        },
+        "usb.midi.host_to_device": {
+          "status": "CAPTURE_VERIFIED",
+          "sent": [
+            [
+              1200,
+              "f07d464c05001df7"
+            ],
+            [
+              2000,
+              "903c64"
+            ],
+            [
+              2400,
+              "803c00"
+            ]
+          ],
+          "acknowledged_packets": 3,
+          "received": [
+            [
+              1202,
+              "f07d464c05001d0d0140404010404c454e0000f7"
+            ],
+            [
+              1353,
+              "903c64"
+            ],
+            [
+              1559,
+              "803c00"
+            ]
+          ],
+          "received_packets": 3
+        },
+        "usb.midi.bidirectional": {
+          "status": "CAPTURE_VERIFIED",
+          "sent": [
+            [
+              1200,
+              "f07d464c05001df7"
+            ],
+            [
+              2000,
+              "903c64"
+            ],
+            [
+              2400,
+              "803c00"
+            ]
+          ],
+          "acknowledged_packets": 3,
+          "received": [
+            [
+              1202,
+              "f07d464c05001d0d0140404010404c454e0000f7"
+            ],
+            [
+              1353,
+              "903c64"
+            ],
+            [
+              1559,
+              "803c00"
+            ]
+          ],
+          "received_packets": 3
+        }
+      }
+    }
+  },
+  "isolation": [
+    {
+      "status": "PASS",
+      "treatment": 2,
+      "instances": [
+        {
+          "before": 4279305865,
+          "after": 4279305865,
+          "exit": 0,
+          "denied_paths": 5,
+          "readonly_mounts": 3,
+          "rpc_refused": 3
+        },
+        {
+          "before": 4279305865,
+          "after": 4279305865,
+          "exit": 0,
+          "denied_paths": 5,
+          "readonly_mounts": 3,
+          "rpc_refused": 3
+        },
+        {
+          "before": 4279305865,
+          "after": 552416320,
+          "exit": 0,
+          "denied_paths": 5,
+          "readonly_mounts": 3,
+          "rpc_refused": 3
+        },
+        {
+          "before": 4279305865,
+          "after": 4279305865,
+          "exit": 0,
+          "denied_paths": 5,
+          "readonly_mounts": 3,
+          "rpc_refused": 3
+        }
+      ],
+      "network_namespaces": 4,
+      "flash_inodes": 4,
+      "overlap_ms": 2947.805,
+      "inputs_intact": true
+    },
+    {
+      "status": "PASS",
+      "treatment": 0,
+      "instances": [
+        {
+          "before": 4279305865,
+          "after": 552416320,
+          "exit": 0,
+          "denied_paths": 5,
+          "readonly_mounts": 3,
+          "rpc_refused": 3
+        },
+        {
+          "before": 4279305865,
+          "after": 4279305865,
+          "exit": 0,
+          "denied_paths": 5,
+          "readonly_mounts": 3,
+          "rpc_refused": 3
+        },
+        {
+          "before": 4279305865,
+          "after": 4279305865,
+          "exit": 0,
+          "denied_paths": 5,
+          "readonly_mounts": 3,
+          "rpc_refused": 3
+        },
+        {
+          "before": 4279305865,
+          "after": 4279305865,
+          "exit": 0,
+          "denied_paths": 5,
+          "readonly_mounts": 3,
+          "rpc_refused": 3
+        }
+      ],
+      "network_namespaces": 4,
+      "flash_inodes": 4,
+      "overlap_ms": 2905.325,
+      "inputs_intact": true
+    }
+  ]
+}
