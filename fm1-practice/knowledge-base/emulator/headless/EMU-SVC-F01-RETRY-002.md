@@ -1,0 +1,15 @@
+# EMU-SVC-F01-RETRY-002 — candidate contract retry and shared storage
+2026-12-14. Consumer EMULATOR LAB. No production admission, original pin substitution, new storage script, credentials, permission change or deletion.
+
+## Candidate contract
+Run 49207226811/job 151378340872 completed failure in full contract step, after both historical PCM parity rounds and 5/5 USB unit tests passed again. Log reports dispatch candidate-pcm24-v15: AttributeError, without full traceback inside dispatcher. Strong hypothesis: default Ubuntu 22.04 host Python 3.10 lacks hashlib.file_digest used in lab_native.digest; previous successful E06 host used Python 3.12 toolcache. This is a hypothesis, not confirmed root cause from the failure log. Branch test/fm1-pcm24-rebuild commit abfe3136895478573ca34ca46075bd0dea617895, workflow blob 3549e5cc4703e11f49970f854845a3ebad70d9ed, adds default host diagnostics and requires toolcache Python 3.12 with file_digest for existing candidate-only probe. No changes to motor, native worker, receipt gate, nine historical profile definitions or sandbox. New run 49209056631/job 151384205620 started, build in progress at record time; full result pending.
+
+## Actual independent shared storage binary readback
+Verified designated owner connection and private file/folder metadata. Traversed exact content-addressed paths using direct folder listing rather than unreliable general search. Connector materialized new Felucca and Tether copies in local environment. Independently read actual three local files with Python pathlib and hashlib, including previously fetched V15. All matched expected sizes and digest:
+- FM-1_015.fwsc 699956 bytes SHA256 db1642b2b6fa5c2cccb11ffd13878068bb28601678d3644049f99dc40e7edb8a.
+- felucca-1.8.4.fwsc 610286 bytes SHA256 fdc33af18a8af69a5c4a490afe94e116a5b486608ebb0a17ecb6e539ee3c4ebe.
+- tether.fwsc 612223 bytes SHA256 3fbd019be5619e9498a149a38137df98323ea4e66143acdff24cde44e4d274f7.
+3/3 exact, total 1922465 bytes. Real consumer HASH_VERIFIED; no claim to have executed these particular local copies, or verified direct Actions access to Drive, or Dropbox replication. Storage owner #240 reports batch acquisition and separately reported daily trigger activation, not independent confirmation of the scheduled invocation.
+
+## Original DJ001
+Owner Drive EMULATOR LAB/02-ENGINES direct listing empty at check. Dropbox get_file_metadata confirms exact original FM1-EMULATOR-LAB-EMU-DJ-001-r1.zip 20146 bytes, downloadable, in existing adapter folder. Fresh authorized single-use download URL generated; local download facility rejected it before transfer because URL not previously viewed. Do not send private bearer URL to public search or CI; no bypass or reconstructed substitute. BLOCKED_ACCESS, no raw kit bytes verified. Manual authorized copy into designated private Drive engines folder or central storage transport remains necessary. Original PCM24 likewise not recovered. Hosted pinned original coverage remains 4/9. No private file IDs, links or emails published.
