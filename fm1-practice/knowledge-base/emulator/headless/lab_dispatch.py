@@ -1,11 +1,11 @@
-"""Native capture dispatcher for trusted single-user lab workers only."""
+"""Native and WASM capture dispatcher for trusted single-user lab workers only."""
 import argparse
 import hashlib
 import json
 import re
 import shutil
 from pathlib import Path
-from lab_contract import plan, unique_pairs
+from lab_contract import plan, unique_pairs, WASM_MODES
 
 CAPS = {'lcd.ppm', 'usb.audio.in.s16le'}
 HEADER = b'P6\n240 240\n255\n'
@@ -69,9 +69,14 @@ def collect(directory, request, keys):
     return results
 
 
-def dispatch(request, root, engine=None, firmware=None, *, trusted_lab=False):
+def dispatch(request, root, engine=None, firmware=None, *, trusted_lab=False, kit=None):
     p = plan(request)
     r = p['request']
+    if p['mode'] in WASM_MODES:
+        from lab_wasm import wasm_dispatch
+        return wasm_dispatch(p, root, engine, firmware, kit, trusted_lab=trusted_lab)
+    if kit is not None:
+        raise ValueError('native dispatcher does not accept a WASM kit')
     result = {k: p[k] for k in ('schema', 'profile', 'mode', 'request_sha256', 'capabilities')}
     result.update(status='NOT_EXECUTED', isolation='NOT_CERTIFIED', limitation='Capture only; no functional or physical fidelity claim')
     if r['profile'] != 'native-felucca-184' or not set(r['capabilities']) <= CAPS:
@@ -114,13 +119,14 @@ def main():
     cli.add_argument('--root', required=True, type=Path)
     cli.add_argument('--engine', type=Path)
     cli.add_argument('--firmware', type=Path)
+    cli.add_argument('--kit', type=Path, help='Exact DJ001 r1 ZIP for HOST_WASM only')
     cli.add_argument('--trusted-lab', action='store_true')
     a = cli.parse_args()
     with a.request.open('rb') as f:
         raw = f.read(65537)
     if len(raw) > 65536:
         raise ValueError('request exceeds 64 KiB')
-    result = dispatch(json.loads(raw, object_pairs_hook=unique_pairs), a.root, a.engine, a.firmware, trusted_lab=a.trusted_lab)
+    result = dispatch(json.loads(raw, object_pairs_hook=unique_pairs), a.root, a.engine, a.firmware, trusted_lab=a.trusted_lab, kit=a.kit)
     print(json.dumps(result, indent=2))
     return 0 if result['status'] == 'CAPTURE_VERIFIED' else 2
 
