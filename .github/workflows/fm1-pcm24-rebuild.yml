@@ -115,6 +115,16 @@ jobs:
           test -x "$py"
           "$py" -I -B -c 'import hashlib,sys; print("FM1_CONTRACT_HOST",sys.version.split()[0],hasattr(hashlib,"file_digest")); assert sys.version_info[:2]==(3,12) and hasattr(hashlib,"file_digest")'
           "$py" -B "$work/probe_pcm24_candidate_contract.py" "$work" "$work/rootfs/usr"
+      - name: Verify separate candidate runtime, private admission and actual queue-worker-receipt chain
+        shell: bash
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/pcm24-rebuild"
+          curl --fail --silent --show-error --location --max-time 30 --proto '=https' 'https://raw.githubusercontent.com/josxtm/FM1-USB-MULTIBOOT-/1b5c6e5b337fcc94ce63871a6f4a0442186807e1/fm1-practice/knowledge-base/emulator/headless/probe_pcm24_candidate_service.py' -o "$work/probe_pcm24_candidate_service.py"
+          test "$(git hash-object "$work/probe_pcm24_candidate_service.py")" = f7b6351f3edd2959df6a0f39defecf6bf44c7fbb
+          py="$(find /opt/hostedtoolcache/Python -path '*/3.12.*/x64/bin/python3' -print | sort -V | tail -1)"
+          test -x "$py"
+          "$py" -B "$work/probe_pcm24_candidate_service.py" "$work" "$work/rootfs/usr"
       - name: Clean ephemeral build directory
         if: always()
         shell: bash
