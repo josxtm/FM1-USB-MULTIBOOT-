@@ -58,3 +58,6 @@ Los pines corresponden únicamente al patrón, revisión y build anteriores. La 
 ## 4. Controlar el nivel
 
 La salida nativa puede superar ±1. De forma predeterminada el exportador conserva la conversión anterior y avisa por stderr si recorta. Con `--prevent-clipping` y pico mayor que 1 aplica una ganancia constante de `0.98 / peak_f32` antes de redondear a PCM16. Registra la ganancia y el número original de muestras fuera de escala en `pcm_export`. El pico y la huella F32 describen la señal sin modificar. Si no hace falta atenuar, el informe y el WAV son idénticos a los de la exportación normal. Esta opción no corrige distorsión interna del circuito ni garantiza un techo de pico entre muestras.
+
+## 5. Candidata consolidada TD3-RC1-INT-003
+La guía y los resultados de arriba corresponden a CODEXJOS #251. Para el árbol consolidado usar la rama `feat/td3-mo-rc1-consolidated` y `sh tools/validate_rc.sh output/rc1-consolidated`. Esta versión exige 122 pruebas por modo, el recibo universal y los ensayos de pista con banco y ambos backends. La ejecución integral aún está pendiente. Véase [estado](../RC1-CONSOLIDATION.md).
