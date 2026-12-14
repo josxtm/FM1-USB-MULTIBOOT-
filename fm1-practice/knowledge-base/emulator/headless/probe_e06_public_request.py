@@ -158,6 +158,7 @@ def main():
         raw=(found[0]/'capture/receipt.json').read_bytes()
         r=json.loads(raw)
         require(sha(raw)==status['receipt_sha256'] and r['request_sha256']==request_pin,'receipt pin')
+        export_public_lcd(found[0],consumer,request,request_pin,commit,raw,status['receipt_sha256'])
         print('FM1_PUBLIC_REQUEST_RESULT',json.dumps({'status':'CAPTURE_VERIFIED','consumer_label':consumer,
           'source_commit':commit,'request_sha256':request_pin,'receipt_sha256':sha(raw),
           'profile':request['profile'],'capabilities':{k:v['status'] for k,v in r['capabilities'].items()},
@@ -165,6 +166,42 @@ def main():
           'duplicate_within_job':'NO_NEW_CLAIM','cross_runner_durability':'NOT_CERTIFIED',
           'run_id':os.environ['GITHUB_RUN_ID']},sort_keys=True),flush=True)
     finally: q.close()
+
+
+def export_public_lcd(base,consumer,request,pin,commit,receipt,receipt_pin):
+    """Export only public, event-free, LCD-only boot fixtures. Never export logs/flash."""
+    import zipfile
+    if request.get('events') != [] or request.get('capabilities') != ['lcd.ppm']:
+        return
+    require(consumer in {'screen','fwi-001'} and request['profile']=='native-felucca-184'
+            and request['mode']=='FULL_SYSTEM' and request['subject_sha256']==FW_SHA
+            and request['engine_sha256']==ENGINE_SHA,'public LCD scope')
+    q=canonical(request); r=json.loads(receipt)
+    require(sha(q)==pin and sha(receipt)==receipt_pin and len(receipt)<=65536
+            and r['request_sha256']==pin and r['status']=='CAPTURE_VERIFIED','export receipt identity')
+    cap=r['capabilities']['lcd.ppm']; meta=cap['artifact']
+    require(cap['status']=='CAPTURE_VERIFIED' and meta['path']=='work/lcd.ppm','LCD capture status')
+    root=base/'capture/run'; p=root/'work/lcd.ppm'
+    require(p.is_file() and not p.is_symlink() and p.resolve().is_relative_to(root.resolve())
+            and p.stat().st_size==172815,'LCD path/size')
+    raw=p.read_bytes()
+    require(raw.startswith(b'P6\n240 240\n255\n') and len(raw)==meta['bytes']
+            and sha(raw)==meta['sha256'],'LCD format/hash')
+    files={'request.json':q,'receipt.json':receipt,'lcd.ppm':raw}
+    manifest={'schema':'fm1.public.lcd.capture/v1','classification':'PUBLIC_EVENT_FREE_LCD_ONLY',
+              'consumer':consumer,'source_commit':commit,'run_id':os.environ['GITHUB_RUN_ID'],
+              'request_sha256':pin,'receipt_sha256':receipt_pin,
+              'files':{n:{'bytes':len(b),'sha256':sha(b)} for n,b in files.items()}}
+    dest=Path(os.environ['RUNNER_TEMP'])/'fm1-public-lcd.zip'
+    with zipfile.ZipFile(dest,'x',compression=zipfile.ZIP_DEFLATED) as z:
+        for n,b in files.items(): z.writestr(n,b)
+        z.writestr('manifest.json',canonical(manifest))
+    with zipfile.ZipFile(dest) as z:
+        require(set(z.namelist())==set(files)|{'manifest.json'} and z.testzip() is None,'export CRC')
+        require(all(z.read(n)==b for n,b in files.items()),'export readback')
+        require(z.read('manifest.json')==canonical(manifest),'manifest readback')
+    print('FM1_PUBLIC_LCD_EXPORT',json.dumps({'sha256':sha(dest.read_bytes()),'bytes':dest.stat().st_size,
+          'request_sha256':pin,'receipt_sha256':receipt_pin,'lcd_sha256':sha(raw)},sort_keys=True),flush=True)
 
 def load_public_request():
     repo='josxtm/FM1-USB-MULTIBOOT-'
