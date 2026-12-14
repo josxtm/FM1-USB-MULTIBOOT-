@@ -51,3 +51,6 @@ Se reprodujeron las 78 pruebas originales y se añadieron diez regresiones. Se a
 
 ## TD3-RC1-INT-003 · Consolidación final candidata
 Rama independiente basada en TD3-CJ-002 (9eb775fadd47e96b5696072c61821afde101308c). Importación exacta de siete archivos TD3-DJ-002 y ocho TD3-DIR-002/003, conservando el código estabilizado y todas las evidencias. Los tres documentos compartidos incorporan las adiciones de DOTJOS y estos apuntes. Regresión conjunta de 122 tests pendiente; no release. Ver RC1-CONSOLIDATION.md.
+
+## TD3-RC1-INT-004 · Banco y panel bidireccionales
+Recuperado códec exacto por conector. Prueba de pista de referencia con banco PASS, normal y -O. Añadidos BankPanel y diez tests; regresión parcial 66/66 por modo, incluye dos tests históricos Commander. Nueva puerta integral 132, pendiente. [Evidencia](docs/TD3-RC1-INT-004.md).
