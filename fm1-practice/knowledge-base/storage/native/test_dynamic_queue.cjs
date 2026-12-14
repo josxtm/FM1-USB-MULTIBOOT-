@@ -2,7 +2,7 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),crypto=require('node:crypto');
 const {test}=require('node:test');
 const src=fs.readFileSync(__dirname+'/FM1-STORAGE-v0.4.gs','utf8');
-const manifest=JSON.parse(fs.readFileSync(__dirname+'/acquisition-queue.json','utf8'));
+const manifest=JSON.parse(fs.readFileSync(__dirname+'/acquisition-queue-v1.fixture.json','utf8'));
 const plain=x=>JSON.parse(JSON.stringify(x));
 function setup(){
   const ctx=vm.createContext({console:{log(){}},manifest:plain(manifest)});
@@ -75,4 +75,14 @@ test('daily runner uses Hub guard, saved queue and same handler; errors retained
   assert.equal(r.hub,'HUB_DAILY_LIMIT');assert.equal(r.items.length,7);assert.equal(r.ok,false);assert.equal(states.length,2);
   assert.equal(states[0].items.length,4);assert.equal(states[1].attempts['felucca@1.8.5'].state,'SOURCE_HTTP_404');
   assert.equal(r.items.filter(i=>i.state==='VERIFIED_EXISTING').length,6);
+});
+
+test('current mutable queue parses; distinct versions and SHA-256, fixed identities not repeated',()=>{
+  const t=setup();t.ctx.current=JSON.parse(fs.readFileSync(__dirname+'/acquisition-queue.json','utf8'));
+  const m=plain(t.run('fm1QueueManifest_(current)'));
+  assert.ok(m.items.length>=4);
+  assert.equal(new Set(m.items.map(i=>i.id+'@'+i.version)).size,m.items.length);
+  assert.equal(new Set(m.items.map(i=>i.sha)).size,m.items.length);
+  const merged=plain(t.run('fm1QueueMerge_([],fm1QueueManifest_(current).items,FM1_BATCH_ITEMS,[])'));
+  assert.equal(merged.conflicts.length,0);assert.equal(merged.aliases.length,0);
 });
