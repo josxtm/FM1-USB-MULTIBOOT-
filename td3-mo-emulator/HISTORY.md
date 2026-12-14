@@ -58,3 +58,6 @@ Recuperado códec exacto por conector. Prueba de pista de referencia con banco P
 ## TD3-CJ-003 · Validación integral de RC1 · 2026-12-14 UTC
 
 Rama `feat/td3-mo-codexjos-final` desde la PR #253 en `39652299480b777ae4f434782d6b01502ee2d37d`. Inventario y FM1 UNIVERSE de main en `11d3ecb6d285c854a27979e99fe929cd6a28c0ad`. La consulta inicial de Git devolvió `Failed to connect to proxy port 8080`. La conexión HTTPS autorizada recuperó la candidata. Se recompiló Acid-303 y se ejecutó el procedimiento original sin modificar los criterios. Pasaron 132/132 pruebas en cada modo, incluidos los once casos omitidos en INT-005. La pista nativa se reprodujo desde el banco persistente. [Registro, entradas, logs y SHA-256](evidence/TD3-CJ-003/README.md). Evidencia local del módulo, sin alta CHO, cambios de consumidores ni release.
+
+## TD3-PUB-001 · 2026-12-15 UTC
+Normalización documental RC1 conforme a FM1 DOCUMENTATION STANDARD v1.0; actualización del guion, arquitectura, límites, entrada y protocolo de mantenimiento. Evidencia funcional: CJ-003 y RC1-ACCEPTANCE.md (132/132 por modo; 16/16 hashes auditados). No nueva compilación, versión, release, automatización ni integración de producto. Alta/aviso del universo mediante PR documental #244; acuses y archivo privado pendientes de verificación.
