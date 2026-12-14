@@ -1,0 +1,19 @@
+name: FM1 upstream release review
+on:
+  push:
+    branches:
+      - feat/fm1-storage-rclone
+    paths:
+      - 'fm1-practice/knowledge-base/storage/native/review_release_history.cjs'
+      - '.github/workflows/fm1-storage-release-review.yml'
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node fm1-practice/knowledge-base/storage/native/review_release_history.cjs
