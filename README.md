@@ -28,6 +28,7 @@ Repositorio central de proyectos independientes de software, investigación y do
 | TD-3 PRACTICE !!! | [Alcance pendiente](FM1-UNIVERSE-INTAKE.md) | `research_unverified` | Guía HTML independiente; rama y entregable no localizados. |
 | FM1 MUSIC THEORY !! | [docs/fm1-practice](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/docs/fm1-practice/fm1-practice/knowledge-base/music-theory-core/README.md) | `source_verified` | Teoría musical offline; catálogo y motor compartido versionado, integraciones de producto pendientes. |
 | FM1 CHORDS !! | [feat/fm1-chords-android](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/feat/fm1-chords-android/fm1-chords/README.md) | `source_verified` | APK Android independiente de visualización armónica animada y audio offline; prototipo fuente, compilación y paridad 99% pendientes. |
+| TD-3-MO EMULATOR LAB | [feat/td3-mo-rc1-consolidated](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/feat/td3-mo-rc1-consolidated/td3-mo-emulator/README.md) | `source_verified` | RC1 headless Linux aceptada en alcance virtual: 132/132 pruebas por modo, Acid-303, banco de 64 slots y secuenciador experimental; calibración física, servicio compartido y admisión FM1 v1 pendientes. |
 
 ## Puntos de entrada
 

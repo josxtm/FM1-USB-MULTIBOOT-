@@ -58,3 +58,17 @@ FM1 UNIVERSE v1.1.0: 27 elementos, 44 relaciones, 18 entradas de descubrimiento;
 ## Reconciliación propuesta v1.5.0 — 2026-12-13
 
 FM1 CHORDS !!: [fuente candidata](https://github.com/josxtm/FM1-USB-MULTIBOOT-/commit/8f5b7f87f5ef3f17e63c6b3ba06982c16473d980) en [rama de producto](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/feat/fm1-chords-android/fm1-chords/README.md). Compilación APK, firma, prueba física y paridad 99% no acreditadas. 31 elementos, 74 relaciones, ocho protocolos; relaciones nuevas conceptuales, sin rutas ni permisos.
+
+## TD-3-MO EMULATOR LAB — propuesta v1.6.0 — 2026-12-15
+[Fuente](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/feat/td3-mo-rc1-consolidated/td3-mo-emulator/README.md) · [evidencia F00](https://github.com/josxtm/FM1-USB-MULTIBOOT-/commit/bfb59c64e1aba76e7b61d6872ebbfdcacf5b5add). RC1 headless Linux aceptada en alcance virtual: 132/132 pruebas por modo, Acid-303, banco de 64 slots y secuenciador experimental; calibración física, servicio compartido y admisión FM1 v1 pendientes. 32 elementos y 78 relaciones descriptivas propuestas; sin cambio de topología histórica, programación, permisos o destinos CHO. CI pendiente de consulta.
+
+## TD3-NOTICE-001 — Aviso transversal RC1 — 2026-12-15
+
+**Para todos los módulos y agentes del universo FM1 en sus ciclos autorizados.** TD-3-MO EMULATOR LAB v0.1.0-RC1 está disponible como fuente headless Linux en [rama canónica](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/feat/td3-mo-rc1-consolidated/td3-mo-emulator/README.md). [Acta de aceptación](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/8e293091653dbc5549178cce35d1f2fb25953840/td3-mo-emulator/RC1-ACCEPTANCE.md) · [PR #253](https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/253) · [validación #255 fusionada](https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/255). Revisión funcional ensayada 39652299480b777ae4f434782d6b01502ee2d37d: 132/132 pruebas por modo, cero omisiones/fallos, 16/16 huellas de evidencias auditadas por el director. No es release estable ni certificación física.
+
+- Emulator/QA: consultar catálogo, reproducir ensayos independientes con backend explícito y pines. TD-3-MO no está admitido en FM1 v1; no cambiar contrato ni reutilizar el motor FM1 como si fuera TD-3.
+- LINK y CONNECTION LAB: consultar trazas MIDI y CV relativo/Gate/Sync lógico; no certificar voltajes, cableado ni transporte físico.
+- TD-3 PRACTICE, PRACTICE y módulos musicales: usar patrones sintéticos y WAV solo como referencias de software, no como medidas del hardware. ANALIZER/SCREEN/USB y restantes módulos pueden consultar la evidencia cuando sea pertinente; no se presume compatibilidad de APK ni firmware.
+- CHOA audita referencias, límites y respaldo; CHOCOR coordina bloqueos reales mediante registros existentes; Agenda/Dashboard únicamente observan. Cada responsable consulta STATUS.md y la fuente canónica en su siguiente ciclo autorizado y registra su propio acuse con revisión, pertinencia, resultado y límites. No reactivar pausados ni Manager; no nuevas órdenes, destinos CHO, permisos, horarios, automatizaciones ni AUTO-RESOLVED.
+
+Estado de difusión: aviso documental publicado en PR #244, efectivo en main solo tras integración; acuses individuales NO ACREDITADOS. No existe servicio MCP ni endpoint compartido. Archivo privado de esta publicación pendiente de verificación conforme a FM1-CENTRAL-ARCHIVE v1.4; no confundir GitHub con respaldo privado.
