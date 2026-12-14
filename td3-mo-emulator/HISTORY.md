@@ -28,3 +28,10 @@ Rama `feat/td3-mo-codexjos-native` desde `feat/td3-mo-emulator-lab` en `891eacdd
 La consulta y clonación iniciales fallaron con `Failed to connect to proxy port 8080`. La conexión Git HTTPS autorizada recuperó Acid-303 `a4b6d227000abaac707228fcf0f5f448b2519a92`. Compilación local sin parches ni dependencias adicionales. Añadidos cotejo automático de los nueve blobs, métricas F32 previas al recorte, aislamiento de ajustes experimentales de entorno, patrón nativo y análisis repetible. Actualizado el estado de capacidades y su prueba. Se documenta TD3-007 por recorte a ganancia elevada.
 
 Antes de los cambios pasaron las 30 pruebas existentes. Con el ejecutable explícito pasaron [41 de 41](evidence/TD3-CJ-001/tests.log), sin omisiones. Sin esa variable se omiten ocho integraciones. [Registro técnico, entorno, hashes y límites](evidence/TD3-CJ-001/README.md) y [comandos](README.md). La validación es local. Queda abierta la caracterización física, fuera del alcance de esta directiva.
+
+## TD3-DJ-001 · 2026-12-14 UTC
+- Auditoría independiente y adaptador de relectura offline a partir de `891eacdd465ad21ab5b5cd6796ba437070cb77ea`. 30/30 base, 39/39 normal y -O con referencias exactas de LINK y Emulator Lab. [Evidencia y reproducción](docs/TD3-DJ-001.md).
+- Sin cambios al motor existente, perfil nativo, firmware, otros módulos ni workflows; física y ejecución Acid-303 no evaluadas.
+
+## Consolidación candidata — TD3-INT-001
+Importación exacta de siete archivos de DOTJOS y cinco del director, encima del commit de CODEXJOS. Los tres documentos compartidos incorporan las adiciones de DOTJOS preservando las de CODEXJOS. La prueba digital 16/16 fue repetida localmente; no es una regresión integral. Ver INTEGRATION-STATUS.md.
