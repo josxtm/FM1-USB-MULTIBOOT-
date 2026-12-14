@@ -257,9 +257,21 @@
       "interest_hypothesis": "reference",
       "install_count": null,
       "install_rank": null,
-      "acquisition_status": "PENDING",
-      "drive_status": "NOT_VERIFIED",
-      "emulation_status": "LAB_HOSTED_FIXED_PROBE_REPORTED"
+      "acquisition_status": "VERIFIED_NATIVE_UPSTREAM_ACQUISITION",
+      "drive_status": "HASH_VERIFIED_CONSUMER_READBACK",
+      "emulation_status": "HOSTED_FIXED_PROBE_VERIFIED_NATIVE_V15_AND_POCKET_V15",
+      "version": "015",
+      "filename": "FM-1_015.fwsc",
+      "size_bytes": 699956,
+      "sha256": "db1642b2b6fa5c2cccb11ffd13878068bb28601678d3644049f99dc40e7edb8a",
+      "license": "Apache-2.0 (recovery image; upstream notices apply)",
+      "dropbox_status": "PENDING_REPLICA",
+      "evidence": {
+        "date_utc": "2026-12-14T03:39:31Z",
+        "source_git_blob": "ce49cc1595b67347c68a3ac7463017f9fa8c19dd",
+        "emulator_run": 49196428131,
+        "storage": "Owner-run Apps Script VERIFIED_NEW; independent consumer fetched full bytes and recalculated SHA-256 locally; private references omitted."
+      }
     },
     {
       "priority": 22,
