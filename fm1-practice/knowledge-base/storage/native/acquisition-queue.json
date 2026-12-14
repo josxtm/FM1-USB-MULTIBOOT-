@@ -1,6 +1,6 @@
 {
   "schema": "fm1.acquisition.queue/v1",
-  "revision": 1,
+  "revision": 2,
   "policy": "FWI-VERSION-001",
   "items": [
     {
@@ -26,7 +26,7 @@
       "ref": "v1.8.5",
       "kind": "release",
       "license": "GPL-3.0-only",
-      "evidence": "Author README stable release + Hub SHA-256; asset path pending HTTP and byte verification"
+      "evidence": "Author release and Hub pin; full upstream bytes matched in CI 49237799622"
     },
     {
       "id": "sloop",
@@ -53,6 +53,126 @@
       "dir": "docs/firmware",
       "license": "GPL-3.0-only",
       "evidence": "Independent SHA-256 of author-tagged bytes"
+    },
+    {
+      "id": "skiff",
+      "version": "2.8",
+      "name": "skiff-2.8.fwsc",
+      "bytes": 610471,
+      "sha": "a1823a4dc42b130fb7b29272fc093610a21dca7dead790c1bfa387c8852a1d8e",
+      "repo": "illuminus5/skiff",
+      "ref": "v2.8",
+      "kind": "release",
+      "license": "GPL-3.0-only",
+      "evidence": "Author release digest + exact full download verified in CI 49257099762; current releases also match Hub"
+    },
+    {
+      "id": "amb",
+      "version": "1.3.3",
+      "name": "amb-1.3.3.fwsc",
+      "bytes": 616816,
+      "sha": "e914a867ca9a817830cfb364d375ec5870a0edb68b542570840e8a327fe022c9",
+      "repo": "charlesvestal/fm1-amb",
+      "ref": "v1.3.3",
+      "kind": "release",
+      "license": "MPL-2.0",
+      "evidence": "Author release digest + exact full download verified in CI 49257099762; current releases also match Hub"
+    },
+    {
+      "id": "fmini",
+      "version": "2.6.0",
+      "name": "fmini-1-fm1-2.6.0.fwsc",
+      "bytes": 610220,
+      "sha": "625f315af1dcc78ee4251c1626a31b967667c4f396f1bcca454c570930979cf4",
+      "repo": "ruppert/fmini-1",
+      "ref": "v2.6.0",
+      "kind": "release",
+      "license": "GPL-3.0-only",
+      "evidence": "Author release digest + exact full download verified in CI 49257099762; current releases also match Hub"
+    },
+    {
+      "id": "felucca",
+      "version": "1.8.3",
+      "name": "felucca-1.8.3.fwsc",
+      "bytes": 610286,
+      "sha": "49af224db01eb1132b1f80b68788b62d949a8d2dae3b0ce10838c50bd43e34ec",
+      "repo": "hugelton/Felucca",
+      "ref": "v1.8.3",
+      "kind": "release",
+      "license": "GPL-3.0-only",
+      "evidence": "Author release digest and full-byte verification in CI 49257099762"
+    },
+    {
+      "id": "skiff",
+      "version": "2.7.2",
+      "name": "skiff-2.7.2.fwsc",
+      "bytes": 610429,
+      "sha": "0702ba6708667e84fd7d28ce474c5315d18beb272490728f0d78f971241c6c6e",
+      "repo": "illuminus5/skiff",
+      "ref": "v2.7.2",
+      "kind": "release",
+      "license": "GPL-3.0-only",
+      "evidence": "Author stable release asset digest and exact tag README; full-byte acceptance required"
+    },
+    {
+      "id": "skiff",
+      "version": "2.7.1",
+      "name": "skiff-2.7.1.fwsc",
+      "bytes": 610429,
+      "sha": "dcaba8efc2cdb2efc16c5c03ce2951f8249f682510f280f8fc1157d707e41634",
+      "repo": "illuminus5/skiff",
+      "ref": "v2.7.1",
+      "kind": "release",
+      "license": "GPL-3.0-only",
+      "evidence": "Author stable release asset digest and exact tag README; full-byte acceptance required"
+    },
+    {
+      "id": "amb",
+      "version": "1.3.2",
+      "name": "amb-1.3.2.fwsc",
+      "bytes": 614938,
+      "sha": "a949a6a2a1ced8b3857d156ad0409a55e6ba53bbdd4094d0a38f2779364064f3",
+      "repo": "charlesvestal/fm1-amb",
+      "ref": "v1.3.2",
+      "kind": "release",
+      "license": "MPL-2.0",
+      "evidence": "Author stable release asset digest and exact tag README; full-byte acceptance required"
+    },
+    {
+      "id": "amb",
+      "version": "1.3.1",
+      "name": "amb-1.3.1.fwsc",
+      "bytes": 614938,
+      "sha": "1abb966c88d979a76ab4215a4f40508f10abc9e3c220ba67898a45b3920041e8",
+      "repo": "charlesvestal/fm1-amb",
+      "ref": "v1.3.1",
+      "kind": "release",
+      "license": "MPL-2.0",
+      "evidence": "Author stable release asset digest and exact tag README; full-byte acceptance required"
+    },
+    {
+      "id": "fmini",
+      "version": "2.5.12",
+      "name": "fmini-1-fm1-2.5.12.fwsc",
+      "bytes": 610220,
+      "sha": "76cf3123fcdf197e3009ec59c1727767b037e4f6a9ad9c85699a094ad7ca7512",
+      "repo": "ruppert/fmini-1",
+      "ref": "v2.5.12",
+      "kind": "release",
+      "license": "GPL-3.0-only",
+      "evidence": "Author stable release asset digest and exact tag README; full-byte acceptance required"
+    },
+    {
+      "id": "fmini",
+      "version": "2.5.0",
+      "name": "FMini-1-v2.5.0.fwsc",
+      "bytes": 610220,
+      "sha": "3beb51e9dac507f9300f2164a3b4c147ff4b655fd30eb208daa1d5e94dc8f2e1",
+      "repo": "ruppert/fmini-1",
+      "ref": "v2.5.0",
+      "kind": "release",
+      "license": "GPL-3.0-only",
+      "evidence": "Author stable release asset digest and exact tag README; full-byte acceptance required"
     }
   ],
   "rules": [
@@ -72,6 +192,24 @@
       "repo": "hugelton/Felucca",
       "kind": "release",
       "prefix": "felucca-",
+      "chip": "new",
+      "license": "GPL-3.0"
+    },
+    {
+      "hubId": "amb",
+      "id": "amb",
+      "repo": "charlesvestal/fm1-amb",
+      "kind": "release",
+      "prefix": "amb-",
+      "chip": "new",
+      "license": "MPL-2.0"
+    },
+    {
+      "hubId": "fmini",
+      "id": "fmini",
+      "repo": "ruppert/fmini-1",
+      "kind": "release",
+      "prefix": "fmini-1-fm1-",
       "chip": "new",
       "license": "GPL-3.0"
     }
