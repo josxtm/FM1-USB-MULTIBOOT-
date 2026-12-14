@@ -26,3 +26,7 @@
 
 ## TD3-INT-001
 El verificador interop acepta únicamente el backend de referencia, no Acid-303. El contrato FM1 v1 no admite TD-3-MO. La compilación nativa está acreditada por el informe de CODEXJOS, pero no se ha repetido en el entorno del director (DNS). Falta regresión conjunta y calibración física. Recepción MIDI, persistencia y reloj se prueban como modelos separados; no se acredita transporte físico ni ejecución del firmware.
+
+## TD3-INT-002
+- Resuelto en alcance de recibos sintéticos: interop admite metadatos y WAV de sesión nativa mediante pin explícito del ejecutable e informe. Falta prueba con recibo completo real del motor, no se verifican bytes F32 o binario mediante este adaptador.
+- TD3-006 sigue abierta: perfil TD-3-MO no registrado en FM1 v1. No habilitar destinos ni cambiar consumidor.
