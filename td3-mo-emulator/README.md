@@ -64,3 +64,6 @@ Los dos pines deben provenir de una fuente independiente y confiable, no calcula
 
 ## TD3-RC1-INT-004 · Banco persistente y panel
 [Edición, lectura SysEx y prueba reproducible](docs/TD3-RC1-INT-004.md). BankPanel conserva el snapshot virtual, sin hardware. La [pista nativa con banco](evidence/TD3-CJ-003/track-native/acceptance.json) pasó en Python normal y optimizado.
+
+## Publicación y mantenimiento FM1
+[Acta RC1 y catálogo de capacidades](RC1-ACCEPTANCE.md) · [guion vigente](ROADMAP.md) · [aviso transversal y alta #244](https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/244). Rama canónica feat/td3-mo-rc1-consolidated; revisión funcional verificada por CODEXJOS 39652299480b777ae4f434782d6b01502ee2d37d. Aplican [AGENTS.md](../AGENTS.md), [FM1 DOCUMENTATION STANDARD](../FM1-DOCUMENTATION-STANDARD.md) y [archivo central privado v1.4](../FM1-CENTRAL-ARCHIVE.md). Los responsables revisan esta fuente en sus ciclos autorizados. No se crea nueva automatización ni se habilita AUTO-RESOLVED. Publicación de fuente/documentación no equivale a acuse de consumidor, instalación o respaldo privado; estado de archivo de esta publicación pendiente de comprobación.
