@@ -1,0 +1,166 @@
+== rustc 1.94.0, cargo test, exit 101 ==
+error[E0658]: `if let` guards are experimental
+    --> crates/fm1-core/src/lib.rs:3957:14
+error[E0658]: `if let` guards are experimental
+    --> crates/fm1-core/src/lib.rs:3959:14
+error: could not compile `fm1-core` (lib) due to 2 previous errors
+== release 1.100.0 ==
+upstream_commit=6aa022580b3f264b58ff60a73896436c0775c5e8
+patch_blob=c9742a7b0c727c168584ac6ec0c784cd22c5f1c5
+rustc 1.100.0 (0ef1bc386 2026-11-09)
+binary: rustc
+commit-hash: 0ef1bc386059596dada8fb65b50425aab2ea637a
+commit-date: 2026-11-09
+host: x86_64-unknown-linux-gnu
+release: 1.100.0
+LLVM version: 23.1.5
+cargo 1.100.0 (3acc79c0c 2026-11-05)
+6801cd6fb5561c58886657f3de101ab544efb3aaf816f98b1431ce8ac872e4a3  Cargo.lock
+ead3e7ebf48d74e35acb7fc59e04df72877c8aed98f95890c44af746c85c5ae6  crates/fm1-live/src/main.rs
+11d74120f0372c11b8bf80d15755e2ecd334f38b102bbeae8d4d9c0ea78a0461  crates/fm1-soc/src/usb.rs
+978cd6846ea0c59afc2aa1305ed7127bd9d2012d043cc21bd5cb7556ed84f6c2  pcm24-v060.patch
+Cloning into 'upstream'...
+HEAD is now at 6aa0225 Merge pull request #259 from joakimeriksson/release-0.6.0
+   Compiling fm1-core v0.6.0 (upstream/crates/fm1-core)
+   Compiling fm1-isa v0.6.0 (upstream/crates/fm1-isa)
+   Compiling fm1-soc v0.6.0 (upstream/crates/fm1-soc)
+    Finished `release` profile [optimized] target(s) in 43.91s
+     Running unittests src/lib.rs (target/release/build/fm1-soc/6527ac54be2bccac/out/fm1_soc-6527ac54be2bccac)
+
+running 5 tests
+test usb::tests::a_polling_device_enumerates_and_talks_midi ... ok
+test usb::tests::a_short_configuration_fails_the_enumeration ... ok
+test usb::tests::midi_packets_round_trip ... ok
+test usb::tests::pcm_trace_follows_recording_across_reset_and_stays_closed_after_save ... ok
+test usb::tests::a_usb_audio_device_is_recorded ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 164 filtered out; finished in 0.00s
+
+   Compiling cfg-if v1.0.5
+   Compiling libc v0.2.190
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.26
+   Compiling pkg-config v0.3.34
+   Compiling autocfg v1.5.1
+   Compiling xml-rs v0.8.29
+   Compiling wayland-scanner v0.29.5
+   Compiling memoffset v0.6.5
+   Compiling version_check v0.9.5
+   Compiling generic-array v0.14.7
+   Compiling wayland-sys v0.29.5
+   Compiling libloading v0.8.9
+   Compiling bitflags v1.3.2
+   Compiling once_cell v1.21.4
+   Compiling dlib v0.5.3
+   Compiling bitflags v2.13.2
+   Compiling typenum v1.20.1
+   Compiling zerocopy v0.8.63
+   Compiling lazy_static v1.5.1
+   Compiling nix v0.24.3
+   Compiling wayland-client v0.29.5
+   Compiling alsa-sys v0.3.1
+   Compiling serde_core v1.0.229
+   Compiling smallvec v1.16.3
+   Compiling wayland-commons v0.29.5
+   Compiling getrandom v0.2.17
+   Compiling scoped-tls v1.0.1
+   Compiling zmij v1.0.23
+   Compiling rustix v1.1.5
+   Compiling find-msvc-tools v0.1.14
+   Compiling downcast-rs v1.2.1
+   Compiling itoa v1.0.18
+   Compiling getrandom v0.4.3
+   Compiling shlex v2.0.1
+   Compiling cc v1.7.0
+   Compiling ppv-lite86 v0.2.21
+   Compiling rand_core v0.6.4
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.7
+   Compiling wayland-protocols v0.29.5
+   Compiling x11-dl v2.21.0
+   Compiling syn v3.0.7
+   Compiling syn v2.0.119
+   Compiling linux-raw-sys v0.12.1
+   Compiling serde v1.0.229
+   Compiling httparse v1.10.1
+   Compiling thiserror v1.0.69
+   Compiling serde_json v1.0.151
+   Compiling serde_derive v1.0.229
+   Compiling thiserror-impl v1.0.69
+   Compiling digest v0.10.7
+   Compiling alsa v0.9.1
+   Compiling rand_chacha v0.3.1
+   Compiling minifb v0.28.0
+   Compiling memchr v2.8.3
+   Compiling xcursor v0.3.11
+   Compiling fastrand v2.5.0
+   Compiling bytes v1.12.1
+   Compiling cpufeatures v0.2.17
+   Compiling cpal v0.15.3
+   Compiling sha1 v0.10.7
+   Compiling http v1.5.0
+   Compiling tempfile v3.27.0
+   Compiling wayland-cursor v0.29.5
+   Compiling rand v0.8.8
+   Compiling byteorder v1.5.0
+   Compiling dasp_sample v0.11.0
+   Compiling raw-window-handle v0.6.2
+   Compiling utf-8 v0.7.6
+   Compiling fm1-live v0.6.0 (upstream/crates/fm1-live)
+   Compiling data-encoding v2.11.1
+   Compiling log v0.4.34
+   Compiling tungstenite v0.24.0
+   Compiling fm1-map v0.6.0 (upstream/crates/fm1-map)
+   Compiling fm1-soc v0.6.0 (upstream/crates/fm1-soc)
+   Compiling midir v0.10.4
+    Finished `release` profile [optimized] target(s) in 1m 21s
+2abda55046f1eccc5d514b6123e9f5aed99fad9425213a96e98e6525dcf7e283  fm1-live-pcm24
+BUILT_NOT_FIRMWARE_VALIDATED
+== headless sources ==
+01ef28888b9f11702f3110b9c03deea4c73fa957f43e7a6b27aea762734d20ad  build_pcm24.sh
+978cd6846ea0c59afc2aa1305ed7127bd9d2012d043cc21bd5cb7556ed84f6c2  pcm24-v060.patch
+566d5cb625ed3b2065c4ad3a63817a11e5c61ebf39e2a38a3590d67fd4a012fd  pcm_capture.py
+900f596a57e2e5b8a81b51eeb57d6d548541dd28fd13fecff5480318fdf208e0  verify_pcm24.py
+9ebddebf9e465ab7705119420f2f945d77faaafee74bd4d183b7f6bfb037132f  netguard.py
+4932b7e1a3a672d63a9ca20d18445eaa6b30ae9ea54bf055a3e6d06013205ff5  test_pcm_capture.py
+5e06464c09bd42364cf9ee657694c4d6ff99ac4768bebca68c17a728ba38004d  test_verify_pcm24.py
+== tests ==
+test_pcm16_legacy_exact (test_pcm_capture.CaptureTests.test_pcm16_legacy_exact) ... ok
+test_pcm24_signed_extremes_preserved (test_pcm_capture.CaptureTests.test_pcm24_signed_extremes_preserved) ... ok
+test_rejects_24_in_32 (test_pcm_capture.CaptureTests.test_rejects_24_in_32) ... ok
+test_rejects_empty_and_malformed (test_pcm_capture.CaptureTests.test_rejects_empty_and_malformed) ... ok
+test_rejects_misaligned (test_pcm_capture.CaptureTests.test_rejects_misaligned) ... ok
+test_rejects_non_pcm (test_pcm_capture.CaptureTests.test_rejects_non_pcm) ... ok
+test_rejects_oversized_packet (test_pcm_capture.CaptureTests.test_rejects_oversized_packet) ... ok
+test_rejects_rate_change (test_pcm_capture.CaptureTests.test_rejects_rate_change) ... ok
+test_rejects_sequence_gap_or_duplicate (test_pcm_capture.CaptureTests.test_rejects_sequence_gap_or_duplicate) ... ok
+test_variable_packet_sizes_and_empty (test_pcm_capture.CaptureTests.test_variable_packet_sizes_and_empty) ... ok
+test_wave_roundtrip (test_pcm_capture.CaptureTests.test_wave_roundtrip) ... ok
+test_bad_hash (test_verify_pcm24.AcceptanceTests.test_bad_hash) ... ok
+test_bad_rate (test_verify_pcm24.AcceptanceTests.test_bad_rate) ... ok
+test_baseline_difference (test_verify_pcm24.AcceptanceTests.test_baseline_difference) ... ok
+test_copy_and_reject_wrong_digest (test_verify_pcm24.AcceptanceTests.test_copy_and_reject_wrong_digest) ... ok
+test_empty (test_verify_pcm24.AcceptanceTests.test_empty) ... ok
+test_exact_parity (test_verify_pcm24.AcceptanceTests.test_exact_parity) ... ok
+test_legacy_difference (test_verify_pcm24.AcceptanceTests.test_legacy_difference) ... ok
+test_silent_v15 (test_verify_pcm24.AcceptanceTests.test_silent_v15) ... ok
+test_active_above_control (test_verify_pcm24.SignalControlTests.test_active_above_control) ... ok
+test_bad_control_hash (test_verify_pcm24.SignalControlTests.test_bad_control_hash) ... ok
+test_identical_control_rejected (test_verify_pcm24.SignalControlTests.test_identical_control_rejected) ... ok
+test_louder_control_rejected (test_verify_pcm24.SignalControlTests.test_louder_control_rejected) ... ok
+test_padded_samples_are_diagnostic_only (test_verify_pcm24.SignalControlTests.test_padded_samples_are_diagnostic_only) ... ok
+test_quiet_shot_disables_both_note_paths (test_verify_pcm24.SignalControlTests.test_quiet_shot_disables_both_note_paths) ... ok
+test_rejects_tail_and_missing_packets (test_verify_pcm24.SnapshotTests.test_rejects_tail_and_missing_packets) ... ok
+test_requires_exactly_one_save (test_verify_pcm24.SnapshotTests.test_requires_exactly_one_save) ... ok
+test_s16_checks_interleaved_sample_count (test_verify_pcm24.SnapshotTests.test_s16_checks_interleaved_sample_count) ... ok
+test_s24_has_packets_but_no_legacy_samples (test_verify_pcm24.SnapshotTests.test_s24_has_packets_but_no_legacy_samples) ... ok
+
+----------------------------------------------------------------------
+Ran 29 tests in 0.015s
+
+OK
+----------------------------------------------------------------------
+Ran 29 tests in 0.062s
+
+OK

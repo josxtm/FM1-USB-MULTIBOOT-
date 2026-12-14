@@ -4,7 +4,8 @@ set -euo pipefail
 umask 077
 PIN=6aa022580b3f264b58ff60a73896436c0775c5e8
 USB_BLOB=37c14472bb9258eb7e92e6cd07856b865bf0c374
-PATCH_BLOB=4b080dcb5a7241aaf49ab0cb4e3b632a6ddfd0c8
+MAIN_BLOB=00741f902ccc6704cfffbf0d66b408d8549a58c2
+PATCH_BLOB=c9742a7b0c727c168584ac6ec0c784cd22c5f1c5
 if [[ $# != 3 ]]; then
     echo 'Usage: build_pcm24.sh UPSTREAM_CHECKOUT NEW_OUTPUT_DIR RUST_VERSION' >&2
     exit 2
@@ -38,16 +39,17 @@ git clone --no-hardlinks --no-checkout -- "$source_dir" "$out/upstream" > "$out/
 git -C "$out/upstream" checkout --detach "$PIN" >> "$out/checkout.log" 2>&1
 cd "$out/upstream"
 [[ ! -L crates/fm1-soc/src/usb.rs && $(git hash-object crates/fm1-soc/src/usb.rs) == "$USB_BLOB" ]]
+[[ ! -L crates/fm1-live/src/main.rs && $(git hash-object crates/fm1-live/src/main.rs) == "$MAIN_BLOB" ]]
 [[ -z $(git status --porcelain --untracked-files=no) ]]
 git apply --check "$patch"
 git apply "$patch"
-[[ $(git diff --name-only) == crates/fm1-soc/src/usb.rs ]]
+[[ $(git diff --name-only) == $'crates/fm1-live/src/main.rs\ncrates/fm1-soc/src/usb.rs' ]]
 git diff --check
 {
     printf 'upstream_commit=%s\npatch_blob=%s\n' "$PIN" "$PATCH_BLOB"
     rustc "+$full_toolchain" -vV
     cargo "+$full_toolchain" -V
-    sha256sum Cargo.lock crates/fm1-soc/src/usb.rs "$patch"
+    sha256sum Cargo.lock crates/fm1-live/src/main.rs crates/fm1-soc/src/usb.rs "$patch"
 } > "$out/provenance.txt"
 cargo "+$full_toolchain" test --release --locked --offline -p fm1-soc --lib usb::tests > "$out/usb-tests.log" 2>&1
 grep -Eq 'test result: ok\. [1-9][0-9]* passed; 0 failed' "$out/usb-tests.log"

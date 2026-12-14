@@ -1,5 +1,7 @@
 # Headless controller — candidato 0.1.0
 
+[EMU-CJ-002 · compilación y aceptación PCM24 con regresión PCM16](evidence/EMU-CJ-002/README.md) · 14 de diciembre de 2026. Dos rondas PASS. Las notas de desarrollo conservan el estado histórico de cada ensayo.
+
 ID canónico emulator-qa. Complementa el QA navegador; no modifica su request, workflow ni catálogo. No es una GUI, servidor público o nuevo agente. Fuentes: [fm1-emu v0.6.0](https://github.com/joakimeriksson/fm1-emu/tree/v0.6.0), [Felucca v1.8.4](https://github.com/hugelton/Felucca/releases/tag/v1.8.4), [alta #224](https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/224), [evidencia complementaria DOTJAV #225](https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/225). No incorpora sus archivos privados.
 
 ## Operación

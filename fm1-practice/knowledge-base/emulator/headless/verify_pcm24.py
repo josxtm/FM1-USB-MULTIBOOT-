@@ -80,6 +80,27 @@ def digest_bytes(raw):
     return hashlib.sha256(raw).hexdigest()
 
 
+USB_SAVE = re.compile(
+    r'^usb audio: (\d+) ch at (\d+) Hz, (\d+) samples in (\d+) packets '
+    r'\((\d+) empty, (\d+) of them underruns\) -> '
+)
+
+
+def check_snapshot(log, meta):
+    """Match the entire trace to fm1-live v0.6.0's save, before run_tail."""
+    with Path(log).open(encoding='utf-8') as lines:
+        saves = [m.groups() for line in lines if (m := USB_SAVE.match(line))]
+    if len(saves) != 1:
+        raise ValueError('expected one USB audio save')
+    channels, rate, samples, packets, empty, underruns = map(int, saves[0])
+    # The upstream summary counts decoded s16 samples only, even for s24.
+    decoded = meta['frames'] * meta['channels'] if meta['sample_bytes'] == 2 else 0
+    expected = (meta['channels'], meta['rate_hz'], decoded, meta['packets'], meta['empty_packets'])
+    if (channels, rate, samples, packets, empty) != expected or underruns > empty:
+        raise ValueError('USB trace does not match save boundary')
+    return {'packets': packets, 'empty': empty, 'underruns': underruns, 's16_samples': samples}
+
+
 def shot(engine, firmware, directory, trace, notes=True):
     directory.mkdir(mode=0o700)
     (directory / 'work').mkdir()
@@ -125,6 +146,14 @@ def worker(a):
         result = assess(meta24, meta16, (root / 'pcm24/usb.pcm').read_bytes(),
                         legacy16, official16, (root / 'pcm16/usb.pcm').read_bytes())
         quiet_meta = write_capture(root / 'quiet24/engine.log', root / 'pcm24-quiet')
+        result['pcm24_quiet'] = quiet_meta
+        result['pcm16_sha256'] = {'official': digest_bytes(official16),
+                                  'legacy': digest_bytes(legacy16), 'trace': meta16['sha256']}
+        result['usb_saves'] = {
+            name: check_snapshot(root / name / 'engine.log', meta)
+            for name, meta in (('official16', meta16), ('candidate16', meta16),
+                               ('candidate24', meta24), ('quiet24', quiet_meta))
+        }
         result['v15_signal_control'] = assess_signal(meta24, (root / 'pcm24/usb.pcm').read_bytes(),
                                                     quiet_meta, (root / 'pcm24-quiet/usb.pcm').read_bytes())
         for p, expected in ((candidate, a.candidate_sha), (official, OFFICIAL_SHA),
