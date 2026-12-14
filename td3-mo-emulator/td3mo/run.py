@@ -4,6 +4,7 @@ import array
 import hashlib
 import json
 import struct
+import subprocess
 import sys
 import tempfile
 import wave
@@ -77,12 +78,16 @@ def execute(request, output, backend='reference', executable=None):
             raise ValueError('native executable changed during render')
         pcm_array = array.array('h')
         clipped = 0
+        peak_f32 = 0.0
         for (x,) in struct.iter_unpack('<f', f32):
+            peak_f32 = max(peak_f32, abs(x))
             clipped += abs(x) > 1
             pcm_array.append(round(max(-1., min(1., x))*32767))
         if sys.byteorder != 'little': pcm_array.byteswap()
         pcm = pcm_array.tobytes()
-        identity = dict(kind='external_native_unverified', executable_sha256=before, calibrated=False)
+        identity = dict(kind='external_native_unverified', executable_sha256=before,
+                        calibrated=False, controls=native.CONTROL_DEFAULTS | controls,
+                        f32le_sha256=digest(f32), peak_f32=peak_f32)
     if len(pcm) != 2 * count:
         raise ValueError('audio duration mismatch')
     peak = max((abs(x[0]) for x in struct.iter_unpack('<h', pcm)), default=0)
@@ -113,7 +118,7 @@ def main():
     args = p.parse_args()
     try:
         print(json.dumps(execute(args.request,args.output,args.backend,args.executable),allow_nan=False))
-    except (ValueError, KeyError, TypeError, OSError) as exc:
+    except (ValueError, KeyError, TypeError, OSError, subprocess.SubprocessError) as exc:
         p.exit(2, f'error: {exc}\n')
 
 if __name__ == '__main__': main()

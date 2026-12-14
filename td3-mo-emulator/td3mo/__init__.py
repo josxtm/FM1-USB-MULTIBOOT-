@@ -20,6 +20,6 @@ def capabilities():
                 'native_request_contract', 'reference_integrated_session', 'commander_codec_synthetic_roundtrip'
             )
         },
-        'native_backend': 'adapter_prepared_real_build_blocked',
+        'native_backend': 'acid303_headless_software_tested',
         'commander_codec': 'software_tested_synthetic_patterns',
     }

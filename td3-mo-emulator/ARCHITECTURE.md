@@ -8,3 +8,9 @@ Niveles: documental, fixture sintético, software ejecutado, comparación físic
 
 ## Extensión de estado 2026-12-14
 capabilities v1 ahora declara prototype_offline; diagnostic_capabilities separado de objetivos hardware (software_tested_subset vs planned). CLI explícita python -m td3mo.reference REQUEST WAV REPORT. Informe td3mo.diagnostic.v1, backend reference_approximation. VirtualBank solo 0x77/0x78, rechaza otros comandos; sin transporte físico. Codec MIT upstream normaliza datos compactados, pendiente de ejecutar. Gate lógico y MIDI trazados por muestras, no voltaje CV. Futuros backends nativos no se seleccionan automáticamente.
+
+## Sesión nativa TD3-CJ-001
+
+El códec MIT ya se ejecutó sobre tramas sintéticas. Para ambos formatos de entrada, `td3mo.virtual.schedule` convierte los pasos en segmentos contiguos. El puente [td3mo.native](td3mo/native.py) serializa `TD3MO1`, frecuencia (44100, 48000 o 96000 Hz), número de segmentos, 20 controles en el orden de `CONTROL_DEFAULTS` y filas de longitud, nota MIDI, gate, accent, slide y trigger. Límites de 4096 segmentos y 120 segundos. Se excluyen del proceso hijo los ajustes experimentales de entorno `TB_*`.
+
+[El adaptador C++](tools/native_voice.cpp) crea una voz por petición, aplica los controles y pasa las líneas y el contador de disparos a `tb303::Voice::setLines`. Cada segmento conserva el estado de la voz. Se utilizan los valores predeterminados de `Calibration`. La respuesta es mono F32LE, sin cabecera. La sesión verifica duración, finitud y estabilidad del hash del ejecutable. Registra pico y huella de las muestras originales antes de limitar a ±1 y redondear a PCM16 simétrico (±32767). `clipped_samples` cuenta solo valores con módulo mayor que 1. Los hashes de la [ejecución](evidence/TD3-CJ-001/report.json) permiten comparar audio y trazas con ejecuciones posteriores.
