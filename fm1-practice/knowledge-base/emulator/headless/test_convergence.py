@@ -33,7 +33,7 @@ class Convergence(unittest.TestCase):
 
     def test_exact_profile_set_and_native_examples(self):
         self.assertEqual(SCHEMA, 'fm1.emulator.test/v1')
-        self.assertEqual(set(PROFILES), set(NATIVE + WASM))
+        self.assertEqual(set(PROFILES), set(NATIVE + WASM) | {'candidate-pcm24-v15', 'candidate-pcm24-felucca-184'})
         for name in NATIVE:
             result = plan(full_example(name))
             self.assertEqual(result['mode'], 'FULL_SYSTEM')

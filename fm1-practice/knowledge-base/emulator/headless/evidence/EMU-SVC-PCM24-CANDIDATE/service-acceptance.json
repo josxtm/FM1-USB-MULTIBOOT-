@@ -1,0 +1,184 @@
+{
+  "schema": "fm1.execution.evidence/v1",
+  "status": "PASS_PRIVATE_CANDIDATE_LAB",
+  "run_id": 49257967999,
+  "job_id": 151544376460,
+  "workflow_commit": "c7c871d86015fd754dc68741d0f913231f23c91a",
+  "runtime_commit": "41eda62baa4f7b57f1fba1c1e15a1501e800a06e",
+  "manifest_commit": "c5550ec103df698a1514c993b7799c566d6560ed",
+  "manifest_sha256": "11cd12a17bf3ff4c9a5bc012bcacb31e58bb46bbb2c7a90df6be0e46abb3604a",
+  "probe_commit": "1b5c6e5b337fcc94ce63871a6f4a0442186807e1",
+  "regression": {
+    "normal": {
+      "passed": 37,
+      "failed": 0
+    },
+    "optimized": {
+      "passed": 37,
+      "failed": 0
+    },
+    "scope": "same synthetic regression suite twice; not 74 distinct tests"
+  },
+  "parity": {
+    "candidate_sha256": "48acffcc085ca2bb32108a188ba9de29f519484d81422a6539d9162222794453",
+    "rounds": [
+      {
+        "felucca_frames": 107484,
+        "hashes": {
+          "pcm16": "db4abb81b2129ffef36b0391e3aa0a48132d3f411d25d1ccfd9b181db3eafa8d",
+          "pcm24": "cd33b4ff4e585a172bd74d4793e24fcd22423a200d64c6b23cc7f44e8f073627",
+          "pcm24-quiet": "fe571523f2e013ed3e49d56c4d16b03fd586e89acfe6391fc87ebe672cd86482"
+        },
+        "quiet_peak": 0,
+        "round": 1,
+        "status": "PASS_CAPTURE_AND_PCM16_PARITY",
+        "v15_frames": 82158,
+        "v15_peak": 853292
+      },
+      {
+        "felucca_frames": 107484,
+        "hashes": {
+          "pcm16": "db4abb81b2129ffef36b0391e3aa0a48132d3f411d25d1ccfd9b181db3eafa8d",
+          "pcm24": "cd33b4ff4e585a172bd74d4793e24fcd22423a200d64c6b23cc7f44e8f073627",
+          "pcm24-quiet": "fe571523f2e013ed3e49d56c4d16b03fd586e89acfe6391fc87ebe672cd86482"
+        },
+        "quiet_peak": 0,
+        "round": 2,
+        "status": "PASS_CAPTURE_AND_PCM16_PARITY",
+        "v15_frames": 82158,
+        "v15_peak": 853292
+      }
+    ],
+    "status": "MATCHED_HISTORICAL_PCM_TWO_ROUNDS"
+  },
+  "contract": {
+    "historical_profiles_unchanged": 9,
+    "new_profiles": 2,
+    "results": {
+      "candidate-pcm24-felucca-184": {
+        "artifact_hashes": {
+          "lcd.ppm": "eb45caec61df76e868b706b4104bb75cafd9fa4bfcf8edbaf108fab24ddc7cf8",
+          "usb.audio.in.s16le": "b740cc7e9f6727e5ff553c0a8e9ec36f344f247e0d58bc6a66860f716c9b9e64"
+        },
+        "caps": {
+          "lcd.ppm": "CAPTURE_VERIFIED",
+          "panel.input": "CAPTURE_VERIFIED",
+          "usb.audio.in.s16le": "CAPTURE_VERIFIED",
+          "usb.midi.bidirectional": "CAPTURE_VERIFIED",
+          "usb.midi.host_to_device": "CAPTURE_VERIFIED",
+          "usb.sysex.read": "CAPTURE_VERIFIED"
+        },
+        "isolation": {
+          "external_route": false,
+          "interfaces": [
+            "lo"
+          ],
+          "loopback": true,
+          "main_routes": 0,
+          "network_changed": true,
+          "readonly_inputs": true
+        },
+        "receipt_sha256": "3590cca62ed8c30fbdedc71a0a8dba2909e70cb412f2f3e790228b332196428d",
+        "request_sha256": "bf3320e8fa0fd3de630fc4e9a0ea10710deb953d5846cb2a9ec6aa66a67fc1e8"
+      },
+      "candidate-pcm24-v15": {
+        "artifact_hashes": {
+          "audio.tap.s16le": "20478810af24d2338d0c5abf2177bbfbc4477acbb68c07c9f505367bdf817c35",
+          "lcd.ppm": "e39016f1422d1a2831db8b8cafbd327893e9d71e6b8b59de3980718592f59d78",
+          "lcd.rgb565.derived": "224780282fe105ca12f119eb8e918ec85374dc59652108f8c23a98e4da09e566",
+          "usb.audio.in.s24le": "7cc8ea3c4c7ca40e906ef891f4cca69fe0718f1b7361cca2bf58ca0c7708f917"
+        },
+        "caps": {
+          "audio.tap.s16le": "CAPTURE_VERIFIED",
+          "lcd.ppm": "CAPTURE_VERIFIED",
+          "lcd.rgb565.derived": "CAPTURE_VERIFIED",
+          "panel.input": "CAPTURE_VERIFIED",
+          "usb.audio.in.s24le": "CAPTURE_VERIFIED",
+          "usb.midi.bidirectional": "CAPTURE_VERIFIED",
+          "usb.midi.host_to_device": "CAPTURE_VERIFIED"
+        },
+        "isolation": {
+          "external_route": false,
+          "interfaces": [
+            "lo"
+          ],
+          "loopback": true,
+          "main_routes": 0,
+          "network_changed": true,
+          "readonly_inputs": true
+        },
+        "receipt_sha256": "088123b1ef1973a52b06c2fb9fb646b9aa532ab3ca5db2b3e6455ee68ef357e4",
+        "request_sha256": "092f2f8762ebb20016026f9a18b981aeed1fc74d06830c9e394524fd189ac0bd"
+      }
+    },
+    "runs": 4,
+    "status": "PASS_CANDIDATE_ONLY"
+  },
+  "service": {
+    "cross_release": "REJECTED",
+    "deployment": "NOT_EXECUTED",
+    "duplicate": "NO_NEW_CLAIM",
+    "historical_profiles_unchanged": 9,
+    "public_admission": "UNCHANGED",
+    "queue_reopen": "PASS",
+    "real_runs": 2,
+    "results": {
+      "candidate-pcm24-felucca-184": {
+        "capabilities": {
+          "lcd.ppm": "CAPTURE_VERIFIED",
+          "panel.input": "CAPTURE_VERIFIED",
+          "usb.audio.in.s16le": "CAPTURE_VERIFIED",
+          "usb.midi.bidirectional": "CAPTURE_VERIFIED",
+          "usb.midi.host_to_device": "CAPTURE_VERIFIED",
+          "usb.sysex.read": "CAPTURE_VERIFIED"
+        },
+        "isolation": {
+          "external_route": false,
+          "interfaces": [
+            "lo"
+          ],
+          "loopback": true,
+          "main_routes": 0,
+          "network_changed": true,
+          "readonly_inputs": true
+        },
+        "queue_state": "verified",
+        "receipt_sha256": "3590cca62ed8c30fbdedc71a0a8dba2909e70cb412f2f3e790228b332196428d",
+        "request_sha256": "bf3320e8fa0fd3de630fc4e9a0ea10710deb953d5846cb2a9ec6aa66a67fc1e8"
+      },
+      "candidate-pcm24-v15": {
+        "capabilities": {
+          "audio.tap.s16le": "CAPTURE_VERIFIED",
+          "lcd.ppm": "CAPTURE_VERIFIED",
+          "lcd.rgb565.derived": "CAPTURE_VERIFIED",
+          "panel.input": "CAPTURE_VERIFIED",
+          "usb.audio.in.s24le": "CAPTURE_VERIFIED",
+          "usb.midi.bidirectional": "CAPTURE_VERIFIED",
+          "usb.midi.host_to_device": "CAPTURE_VERIFIED"
+        },
+        "isolation": {
+          "external_route": false,
+          "interfaces": [
+            "lo"
+          ],
+          "loopback": true,
+          "main_routes": 0,
+          "network_changed": true,
+          "readonly_inputs": true
+        },
+        "queue_state": "verified",
+        "receipt_sha256": "088123b1ef1973a52b06c2fb9fb646b9aa532ab3ca5db2b3e6455ee68ef357e4",
+        "request_sha256": "092f2f8762ebb20016026f9a18b981aeed1fc74d06830c9e394524fd189ac0bd"
+      }
+    },
+    "runtime_commit": "41eda62baa4f7b57f1fba1c1e15a1501e800a06e",
+    "status": "PASS_PRIVATE_CANDIDATE_LAB",
+    "verified_files": 18
+  },
+  "limits": [
+    "Candidate-only engine, not original private executable byte identity",
+    "Four of nine original hosted profiles remain; two separate candidates tested",
+    "Sequential private lab inside one hosted job, no persistent host or independent module identity",
+    "No public admission expansion, no raw capture custody for this run, no physical instrument"
+  ]
+}

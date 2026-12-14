@@ -25,10 +25,11 @@ def worker_probe(parent):
     current = namespace()
     if current == parent:
         raise RuntimeError('network namespace did not change')
-    # Bubblewrap already raises lo, then drops network administration privileges.
-    link = json.loads(subprocess.check_output([IP, '-j', 'link', 'show', 'lo'], timeout=5))
-    if 'UP' not in link[0]['flags']:
-        subprocess.run([IP, 'link', 'set', 'lo', 'up'], check=True, timeout=5)
+    # Bubblewrap provisions loopback before dropping privileges. Do not request
+    # CAP_NET_ADMIN in a running worker when the interface is already up.
+    links = json.loads(subprocess.check_output([IP, '-j', 'link', 'show', 'dev', 'lo'], timeout=5))
+    if len(links) != 1 or links[0].get('ifname') != 'lo' or 'UP' not in links[0].get('flags', []):
+        raise RuntimeError('loopback not provisioned by sandbox')
     interfaces = sorted(name for _, name in socket.if_nameindex())
     if interfaces != ['lo']:
         raise RuntimeError('unexpected network interface')

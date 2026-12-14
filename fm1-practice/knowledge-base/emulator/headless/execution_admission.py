@@ -32,7 +32,7 @@ def _invalid_number(_):
     raise ValueError('unsupported number')
 
 
-def parse(raw):
+def parse(raw, *, expected_pin=PIN):
     if type(raw) is not bytes or not 1 <= len(raw) <= MAX_MESSAGE:
         raise Denied('admission denied')
     try:
@@ -43,7 +43,7 @@ def parse(raw):
                 or not ID.fullmatch(envelope['request_id'])
                 or type(envelope['attempt']) is not int or not 1 <= envelope['attempt'] <= 100
                 or type(envelope['expires']) is not int or envelope['expires'] >= 2**63
-                or envelope['lab_commit'] != PIN or type(envelope['request']) is not dict):
+                or envelope['lab_commit'] != expected_pin or type(envelope['request']) is not dict):
             raise ValueError('schema')
         return envelope, hashlib.sha256(canonical(envelope)).hexdigest()
     except (ValueError, RecursionError):
@@ -107,7 +107,7 @@ class Admission:
 
     def submit(self, peer, raw):
         principal = self._principal(peer)
-        envelope, digest = parse(raw)
+        envelope, digest = parse(raw, expected_pin=self._queue.lab_pin)
         key = (principal, envelope['request_id'], envelope['attempt'])
         approval = self._approvals.get(key)
         now = int(self._clock())
@@ -120,7 +120,7 @@ class Admission:
         self._record_admission({'event': 'AUTHORIZATION_MATCHED', 'at': now,
                                 'consumer': principal, 'request_id': key[1],
                                 'attempt': key[2], 'approval_id': approval.audit_id,
-                                'envelope_sha256': digest, 'lab_commit': PIN})
+                                'envelope_sha256': digest, 'lab_commit': self._queue.lab_pin})
         try:
             state = self._queue.submit(principal, envelope, now=now,
                                        allow_repeat=(envelope['attempt'] > 1))
