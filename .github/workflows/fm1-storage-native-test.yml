@@ -1,0 +1,19 @@
+name: FM1 native storage batch tests
+on:
+  push:
+    branches:
+      - feat/fm1-storage-rclone
+    paths:
+      - 'fm1-practice/knowledge-base/storage/native/**'
+      - '.github/workflows/fm1-storage-native-test.yml'
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node --test fm1-practice/knowledge-base/storage/native/test_batch.cjs
