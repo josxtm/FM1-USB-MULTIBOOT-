@@ -5,8 +5,10 @@ import io
 import json
 import math
 import re
+import struct
 import wave
 from pathlib import Path
+from .native_evidence import check_native
 
 SCHEMA = 'td3mo.interop.v1'
 LIMIT = 48 * 1024 * 1024
@@ -107,16 +109,21 @@ def controls(trace, count):
                 unsupported=['filter_in','filter_fm_in','filter_cv_in','physical_io','usb_descriptors'])
 
 
-def inspect(root, request, report_sha256):
+def inspect(root, request, report_sha256, executable_pin=None):
     root = Path(root)
     need(not root.is_symlink() and root.is_dir(), 'regular session directory required')
     need(isinstance(report_sha256,str) and HEX.fullmatch(report_sha256), 'external report pin required')
     raw = read(root/'report.json', 65536)
     need(sha(raw) == report_sha256, 'report pin mismatch')
     r = decode(raw)
-    need(r['schema'] == 'td3mo.session.v1' and r['hardware_access'] is False
-         and r['backend'] == {'kind':'reference_approximation','calibrated':False}, 'unsupported session scope')
-    need(sha(read(request,65536)) == r['request_sha256'], 'request hash mismatch')
+    need(r['schema'] == 'td3mo.session.v1' and r['hardware_access'] is False, 'unsupported session scope')
+    request_raw = read(request,65536)
+    need(sha(request_raw) == r['request_sha256'], 'request hash mismatch')
+    native = None
+    if r['backend'] == {'kind':'reference_approximation','calibrated':False}:
+        need(executable_pin is None, 'native pin supplied for reference')
+    else:
+        native = check_native(r, decode(request_raw), executable_pin)
     blobs = {n: read(root/n) for n in ('audio.wav','trace.json')}
     need(r['artifacts'] == {n:sha(b) for n,b in blobs.items()}, 'artifact hash mismatch')
     t = decode(blobs['trace.json'])
@@ -128,14 +135,23 @@ def inspect(root, request, report_sha256):
          (t['sample_rate'],t['samples']) == (sr,count), 'trace identity mismatch')
     with wave.open(io.BytesIO(blobs['audio.wav'])) as wav:
         need((wav.getnchannels(),wav.getsampwidth(),wav.getframerate(),wav.getnframes()) ==
-             (1,2,sr,count) and len(wav.readframes(count)) == 2*count, 'WAV geometry mismatch')
-    return dict(schema=SCHEMA,status='OFFLINE_FIXTURE_VERIFIED',sample_rate=sr,samples=count,
+             (1,2,sr,count), 'WAV geometry mismatch')
+        pcm = wav.readframes(count)
+        need(len(pcm) == 2*count, 'WAV geometry mismatch')
+    if native is not None:
+        peak = max(abs(v[0]) for v in struct.iter_unpack('<h', pcm))
+        need(type(r['peak_pcm16']) is int and peak == r['peak_pcm16'], 'PCM peak mismatch')
+        need(peak == round(min(1.,r['backend']['peak_f32'])*32767), 'F32/PCM peak mismatch')
+    result = dict(schema=SCHEMA,status='OFFLINE_FIXTURE_VERIFIED',sample_rate=sr,samples=count,
                 hardware_access=False,transport_tx_attempts=0,report_sha256=report_sha256,
                 request_sha256=r['request_sha256'],artifacts=r['artifacts'],
                 link=dict(time_unit='sample_index',route='SIMULATED_ONLY',events=midi(t['midi_notes'],t['midi_transport'],count)),
                 connection=controls(t,count),
                 emulator_lab=dict(native_v1_eligible=False,status='UNSUPPORTED_PROFILE',
                                   reason='TD-3-MO is not a registered FM1 FWSC or WASM subject'))
+    if native is not None:
+        result['native_evidence'] = native
+    return result
 
 
 def main():
@@ -143,9 +159,10 @@ def main():
     p.add_argument('session')
     p.add_argument('request')
     p.add_argument('--expected-report-sha256',required=True)
+    p.add_argument('--expected-executable-sha256')
     a = p.parse_args()
     try:
-        print(json.dumps(inspect(a.session,a.request,a.expected_report_sha256),allow_nan=False,sort_keys=True))
+        print(json.dumps(inspect(a.session,a.request,a.expected_report_sha256,a.expected_executable_sha256),allow_nan=False,sort_keys=True))
     except (ValueError,TypeError,KeyError,AttributeError,OSError,EOFError,wave.Error,OverflowError) as e:
         p.exit(2, f'error: {e}\n')
 
