@@ -1,0 +1,125 @@
+== 1: initial FAIL ==
+ValueError: PCM16 regression: official, legacy and trace differ
+db4abb81b2129ffef36b0391e3aa0a48132d3f411d25d1ccfd9b181db3eafa8d  official16/legacy.raw
+db4abb81b2129ffef36b0391e3aa0a48132d3f411d25d1ccfd9b181db3eafa8d  candidate16/legacy.raw
+a73f72e8b5972c434d8bca02f78c50483aa1278d6a0ef5cd41786c609a566630  pcm16/usb.pcm
+ 429936 official16/legacy.raw
+ 429936 candidate16/legacy.raw
+ 436992 pcm16/usb.pcm
+1296864 total
+== accept1 ==
+FAILED
+-- official16 --
+usb    324: audio: streaming at 44100 Hz
+[  2000 ms] usb out: 90 3c 64
+[  2400 ms] usb out: 80 3c 00
+usb: 29410 SIE accesses (29.4 ms of CPU at 240 cycles each), 2 packets out, 0 in
+usb audio: 2 ch at 44100 Hz, 214968 samples in 2436 packets (0 empty, 0 of them underruns) -> legacy.raw
+FM1_PCM_V1 packets 0
+-- candidate16 --
+usb    324: audio: streaming at 44100 Hz
+[  2000 ms] usb out: 90 3c 64
+[  2400 ms] usb out: 80 3c 00
+usb: 29410 SIE accesses (29.4 ms of CPU at 240 cycles each), 2 packets out, 0 in
+usb audio: 2 ch at 44100 Hz, 214968 samples in 2436 packets (0 empty, 0 of them underruns) -> legacy.raw
+FM1_PCM_V1 packets 2476
+-- candidate24 --
+usb    748: audio: streaming at 44100 Hz
+[  2000 ms] usb out: 90 3c 64
+[  2400 ms] usb out: 80 3c 00
+usb: 35918 SIE accesses (35.9 ms of CPU at 240 cycles each), 2 packets out, 0 in
+usb audio: 3-byte samples are not decoded (16-bit only); nothing recorded
+usb audio: 2 ch at 44100 Hz, 0 samples in 1863 packets (0 empty, 0 of them underruns) -> legacy.raw
+FM1_PCM_V1 packets 1903
+-- quiet24 --
+usb    748: audio: streaming at 44100 Hz
+usb: 35888 SIE accesses (35.9 ms of CPU at 240 cycles each), 0 packets out, 0 in
+usb audio: 3-byte samples are not decoded (16-bit only); nothing recorded
+usb audio: 2 ch at 44100 Hz, 0 samples in 1863 packets (0 empty, 0 of them underruns) -> legacy.raw
+FM1_PCM_V1 packets 1903
+== accept2 ==
+PASS_CAPTURE_AND_PCM16_PARITY
+-- official16 --
+usb    324: audio: streaming at 44100 Hz
+[  2000 ms] usb out: 90 3c 64
+[  2400 ms] usb out: 80 3c 00
+usb: 29410 SIE accesses (29.4 ms of CPU at 240 cycles each), 2 packets out, 0 in
+usb audio: 2 ch at 44100 Hz, 214968 samples in 2436 packets (0 empty, 0 of them underruns) -> legacy.raw
+FM1_PCM_V1 packets 0
+-- candidate16 --
+usb    324: audio: streaming at 44100 Hz
+[  2000 ms] usb out: 90 3c 64
+[  2400 ms] usb out: 80 3c 00
+usb: 29410 SIE accesses (29.4 ms of CPU at 240 cycles each), 2 packets out, 0 in
+usb audio: 2 ch at 44100 Hz, 214968 samples in 2436 packets (0 empty, 0 of them underruns) -> legacy.raw
+FM1_PCM_V1 packets 2436
+-- candidate24 --
+usb    748: audio: streaming at 44100 Hz
+[  2000 ms] usb out: 90 3c 64
+[  2400 ms] usb out: 80 3c 00
+usb: 35918 SIE accesses (35.9 ms of CPU at 240 cycles each), 2 packets out, 0 in
+usb audio: 3-byte samples are not decoded (16-bit only); nothing recorded
+usb audio: 2 ch at 44100 Hz, 0 samples in 1863 packets (0 empty, 0 of them underruns) -> legacy.raw
+FM1_PCM_V1 packets 1863
+-- quiet24 --
+usb    748: audio: streaming at 44100 Hz
+usb: 35888 SIE accesses (35.9 ms of CPU at 240 cycles each), 0 packets out, 0 in
+usb audio: 3-byte samples are not decoded (16-bit only); nothing recorded
+usb audio: 2 ch at 44100 Hz, 0 samples in 1863 packets (0 empty, 0 of them underruns) -> legacy.raw
+FM1_PCM_V1 packets 1863
+official16/legacy.raw db4abb81b2129ffef36b0391e3aa0a48132d3f411d25d1ccfd9b181db3eafa8d
+candidate16/legacy.raw db4abb81b2129ffef36b0391e3aa0a48132d3f411d25d1ccfd9b181db3eafa8d
+pcm16 107484 db4abb81b2129ffef36b0391e3aa0a48132d3f411d25d1ccfd9b181db3eafa8d trace/PCM/WAV OK
+pcm24 82158 cd33b4ff4e585a172bd74d4793e24fcd22423a200d64c6b23cc7f44e8f073627 trace/PCM/WAV OK
+pcm24-quiet 82158 fe571523f2e013ed3e49d56c4d16b03fd586e89acfe6391fc87ebe672cd86482 trace/PCM/WAV OK
+official16 engine.log 024452ea48000e8accd2cc7a62a3ebf9301ec539bdba61588aedcd67b96382ff
+candidate16 engine.log dc012adfaeeecd48fa4ea93c59c82d1fa22100e7bb37f355eebbf6eb8799d2db
+candidate24 engine.log fb0c906c6519b085402e6e101259e23efe4c1dcea9f09932b15c4e93aefb1664
+quiet24 engine.log 7263c66fcbf5c4223601dedfbaf4144d1a22570191be7722ce1d266934ec3d6e
+PASS
+b15d3525738d74810986a1a1ef790995f530bf2792387055b8bdde8638653a89  pcm16/usb.wav
+1d00a7004ccf82f1b18d2d6757edbb567330f6773d4f667fd2b339d5384c620e  pcm24-quiet/usb.wav
+39cdfcc82e5355f6aa7aa492d587793d09becebfbdd5abcbb81fe866c1162d89  pcm24/usb.wav
+== accept3 ==
+PASS_CAPTURE_AND_PCM16_PARITY
+-- official16 --
+usb    324: audio: streaming at 44100 Hz
+[  2000 ms] usb out: 90 3c 64
+[  2400 ms] usb out: 80 3c 00
+usb: 29410 SIE accesses (29.4 ms of CPU at 240 cycles each), 2 packets out, 0 in
+usb audio: 2 ch at 44100 Hz, 214968 samples in 2436 packets (0 empty, 0 of them underruns) -> legacy.raw
+FM1_PCM_V1 packets 0
+-- candidate16 --
+usb    324: audio: streaming at 44100 Hz
+[  2000 ms] usb out: 90 3c 64
+[  2400 ms] usb out: 80 3c 00
+usb: 29410 SIE accesses (29.4 ms of CPU at 240 cycles each), 2 packets out, 0 in
+usb audio: 2 ch at 44100 Hz, 214968 samples in 2436 packets (0 empty, 0 of them underruns) -> legacy.raw
+FM1_PCM_V1 packets 2436
+-- candidate24 --
+usb    748: audio: streaming at 44100 Hz
+[  2000 ms] usb out: 90 3c 64
+[  2400 ms] usb out: 80 3c 00
+usb: 35918 SIE accesses (35.9 ms of CPU at 240 cycles each), 2 packets out, 0 in
+usb audio: 3-byte samples are not decoded (16-bit only); nothing recorded
+usb audio: 2 ch at 44100 Hz, 0 samples in 1863 packets (0 empty, 0 of them underruns) -> legacy.raw
+FM1_PCM_V1 packets 1863
+-- quiet24 --
+usb    748: audio: streaming at 44100 Hz
+usb: 35888 SIE accesses (35.9 ms of CPU at 240 cycles each), 0 packets out, 0 in
+usb audio: 3-byte samples are not decoded (16-bit only); nothing recorded
+usb audio: 2 ch at 44100 Hz, 0 samples in 1863 packets (0 empty, 0 of them underruns) -> legacy.raw
+FM1_PCM_V1 packets 1863
+official16/legacy.raw db4abb81b2129ffef36b0391e3aa0a48132d3f411d25d1ccfd9b181db3eafa8d
+candidate16/legacy.raw db4abb81b2129ffef36b0391e3aa0a48132d3f411d25d1ccfd9b181db3eafa8d
+pcm16 107484 db4abb81b2129ffef36b0391e3aa0a48132d3f411d25d1ccfd9b181db3eafa8d trace/PCM/WAV OK
+pcm24 82158 cd33b4ff4e585a172bd74d4793e24fcd22423a200d64c6b23cc7f44e8f073627 trace/PCM/WAV OK
+pcm24-quiet 82158 fe571523f2e013ed3e49d56c4d16b03fd586e89acfe6391fc87ebe672cd86482 trace/PCM/WAV OK
+official16 engine.log 165976863708691390c61248213de56dcb66d31a0fe69f5e23ea25f24d450f5f
+candidate16 engine.log 2451fc513b80d59d134a2d1c827c21dc14ae380d90bd3a2836c0b6427e4c3ae9
+candidate24 engine.log d1c9c3e90c26e0f3020f6426e516c074462618172df07bf983c514b105c8d081
+quiet24 engine.log e60d8876719756581b1e5d84fd3bcd70020f2d6937ab0bc6e787c61a3f9ab4b8
+PASS
+b15d3525738d74810986a1a1ef790995f530bf2792387055b8bdde8638653a89  pcm16/usb.wav
+1d00a7004ccf82f1b18d2d6757edbb567330f6773d4f667fd2b339d5384c620e  pcm24-quiet/usb.wav
+39cdfcc82e5355f6aa7aa492d587793d09becebfbdd5abcbb81fe866c1162d89  pcm24/usb.wav

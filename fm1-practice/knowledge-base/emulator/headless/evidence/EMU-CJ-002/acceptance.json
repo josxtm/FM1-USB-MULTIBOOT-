@@ -1,0 +1,112 @@
+{
+  "status": "PASS_CAPTURE_AND_PCM16_PARITY",
+  "v15_peak": 853292,
+  "v15_frames": 82158,
+  "felucca_frames": 107484,
+  "limitation": "not physical fidelity, full USB continuity, or semantic audio validation",
+  "pcm24_quiet": {
+    "schema": 1,
+    "source": "USB_ISO_IN_TRACE",
+    "rate_hz": 44100,
+    "channels": 2,
+    "sample_bytes": 3,
+    "valid_bits": 24,
+    "endpoint": 131,
+    "packets": 1863,
+    "empty_packets": 0,
+    "frames": 82158,
+    "bytes": 492948,
+    "sha256": "fe571523f2e013ed3e49d56c4d16b03fd586e89acfe6391fc87ebe672cd86482",
+    "continuity": "received_payload_only_no_gap_reconstruction"
+  },
+  "pcm16_sha256": {
+    "official": "db4abb81b2129ffef36b0391e3aa0a48132d3f411d25d1ccfd9b181db3eafa8d",
+    "legacy": "db4abb81b2129ffef36b0391e3aa0a48132d3f411d25d1ccfd9b181db3eafa8d",
+    "trace": "db4abb81b2129ffef36b0391e3aa0a48132d3f411d25d1ccfd9b181db3eafa8d"
+  },
+  "usb_saves": {
+    "official16": {
+      "packets": 2436,
+      "empty": 0,
+      "underruns": 0,
+      "s16_samples": 214968
+    },
+    "candidate16": {
+      "packets": 2436,
+      "empty": 0,
+      "underruns": 0,
+      "s16_samples": 214968
+    },
+    "candidate24": {
+      "packets": 1863,
+      "empty": 0,
+      "underruns": 0,
+      "s16_samples": 0
+    },
+    "quiet24": {
+      "packets": 1863,
+      "empty": 0,
+      "underruns": 0,
+      "s16_samples": 0
+    }
+  },
+  "v15_signal_control": {
+    "active": {
+      "samples": 164316,
+      "peak": 853292,
+      "rms": 226678.8791364385,
+      "nonzero_low_byte_samples": 124852
+    },
+    "quiet": {
+      "samples": 164316,
+      "peak": 0,
+      "rms": 0.0,
+      "nonzero_low_byte_samples": 0
+    },
+    "quiet_sha256": "fe571523f2e013ed3e49d56c4d16b03fd586e89acfe6391fc87ebe672cd86482",
+    "resolution_note": "low-byte activity is diagnostic, not effective bit depth or fidelity"
+  },
+  "network_probe": {
+    "interfaces": [
+      "lo"
+    ],
+    "main_routes": 0,
+    "loopback": true,
+    "external_route": false,
+    "changed": true
+  },
+  "candidate_sha256": "2abda55046f1eccc5d514b6123e9f5aed99fad9425213a96e98e6525dcf7e283",
+  "official_sha256": "dcd6016abb2c8166e919ff9b4742543f04b1df916c568b5fe80afdf1774302b6",
+  "v15_sha256": "db1642b2b6fa5c2cccb11ffd13878068bb28601678d3644049f99dc40e7edb8a",
+  "felucca_sha256": "fdc33af18a8af69a5c4a490afe94e116a5b486608ebb0a17ecb6e539ee3c4ebe",
+  "pcm24": {
+    "schema": 1,
+    "source": "USB_ISO_IN_TRACE",
+    "rate_hz": 44100,
+    "channels": 2,
+    "sample_bytes": 3,
+    "valid_bits": 24,
+    "endpoint": 131,
+    "packets": 1863,
+    "empty_packets": 0,
+    "frames": 82158,
+    "bytes": 492948,
+    "sha256": "cd33b4ff4e585a172bd74d4793e24fcd22423a200d64c6b23cc7f44e8f073627",
+    "continuity": "received_payload_only_no_gap_reconstruction"
+  },
+  "pcm16": {
+    "schema": 1,
+    "source": "USB_ISO_IN_TRACE",
+    "rate_hz": 44100,
+    "channels": 2,
+    "sample_bytes": 2,
+    "valid_bits": 16,
+    "endpoint": 132,
+    "packets": 2436,
+    "empty_packets": 0,
+    "frames": 107484,
+    "bytes": 429936,
+    "sha256": "db4abb81b2129ffef36b0391e3aa0a48132d3f411d25d1ccfd9b181db3eafa8d",
+    "continuity": "received_payload_only_no_gap_reconstruction"
+  }
+}
