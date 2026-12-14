@@ -1,0 +1,21 @@
+{
+  "schema": "fm1.execution.ledger-dispatch/v1",
+  "consumer": "screen",
+  "request_sha256": "bdf8a0f85775a4dd0eb335029c84fa00b4ef50ae80b8cd52017f7371e2cfb083",
+  "request": {
+    "schema": "fm1.emulator.test/v1",
+    "profile": "native-felucca-184",
+    "mode": "FULL_SYSTEM",
+    "engine_sha256": "dcd6016abb2c8166e919ff9b4742543f04b1df916c568b5fe80afdf1774302b6",
+    "subject_sha256": "fdc33af18a8af69a5c4a490afe94e116a5b486608ebb0a17ecb6e539ee3c4ebe",
+    "subject_kind": "FWSC",
+    "duration_ms": 2800,
+    "capabilities": [
+      "lcd.ppm"
+    ],
+    "events": []
+  },
+  "job_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "claim": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "ledger_blob": "df429bc634d33c7e8687c14bb8bf1260c9c0fb37"
+}
