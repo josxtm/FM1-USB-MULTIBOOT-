@@ -25,3 +25,6 @@ Esta evidencia sustituye las anotaciones históricas de ejecución conjunta pend
 
 ## TD3-RC1-INT-003
 Las 78 pruebas previas se ejecutaron íntegramente por CODEXJOS y su entrega supera 88 por modo. La rama consolidada contiene las aportaciones nuevas de DOTJOS y el director. Puerta actual: 122 tests previstos, sin omisiones, más comprobaciones de pista nativa y escenario universal. Regresión local parcial 54/54 y pista de referencia reproducible; ver [consolidación](RC1-CONSOLIDATION.md). No afirmar aceptación integral.
+
+## TD3-RC1-INT-004
+Recuperado códec exacto, lectura del banco con referencia validada y edición lógica de patrones integrada mediante BankPanel. 66/66 tests locales en normal/-O. Puerta vigente 132 por modo; no ejecutada íntegramente. [Evidencias](docs/TD3-RC1-INT-004.md).
