@@ -3,10 +3,7 @@ import math
 import re
 
 HEX = re.compile(r'[0-9a-f]{64}')
-DEFAULTS = dict(cutoff=.5, resonance=.5, envMod=.5, decay=.5, accent=.5,
-                volume=.7, square=0, devilFish=1, overdrive=0, slideTime=0,
-                softAttack=.2, normalDecay=.2, accentDecay=.27, filterTracking=0,
-                filterFM=0, accentSweep=2, sweepSpeed=1, muffler=0, waveOff=0, subOsc=0)
+from .native import CONTROL_DEFAULTS as DEFAULTS
 
 
 def require(ok, message):
@@ -17,6 +14,7 @@ def require(ok, message):
 def check_native(report, request, executable_pin):
     """Require independent executable pin; F32 is recorded, not independently read."""
     backend = report['backend']
+    require(type(report['sample_rate']) is int and report['sample_rate'] in (44100,48000,96000), 'invalid native sample rate')
     require(isinstance(executable_pin, str) and HEX.fullmatch(executable_pin), 'external native executable pin required')
     require(set(backend) == {'kind','calibrated','executable_sha256','controls','f32le_sha256','peak_f32'}, 'invalid native backend fields')
     require(backend['kind'] == 'external_native_unverified' and backend['calibrated'] is False, 'unsupported native backend')
