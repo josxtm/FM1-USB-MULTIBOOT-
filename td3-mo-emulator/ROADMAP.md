@@ -29,3 +29,6 @@ Prioridad: F01 -> F02/F04 -> F03/F05 -> F06 -> F07 -> F08/F09 -> F10. JC-303 es 
 
 ## Avance adicional — 2026-12-14
 F02/F03: native C++ adapter and Python request validation prepared; 20 controls mapped to upstream symbols, not calibrated MO controls. Stub-only smoke PASS; real native compile remains blocked. F05/F06: 24 PPQ MIDI clock and Start/Stop, 2/24/48 PPQ logical pulse traces, pitch in octaves and gate/accent/slide; 6 tests PASS. F09: 3 additional native contract tests PASS; 2 stub checks PASS, not DSP validation. F07/F08/F10 remain open.
+
+## Nueva evidencia conjunta — 2026-12-14
+F04/F05: códec MIT original recuperado localmente y blob exacto verificado; 2 pruebas pendientes superadas, más flujo sintético banco -> SysEx -> audio/trazas. F08: interfaz de sesión propia lista para ensayos, no integración efectiva con FM1. F09: 30/30 tests en una única ejecución. F02/F03: Acid-303 aún sin compilar; reconstrucción exacta de fuente extensa pendiente. F07 y F10 abiertos.
