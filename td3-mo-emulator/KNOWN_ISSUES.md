@@ -36,3 +36,9 @@ El verificador interop acepta únicamente el backend de referencia, no Acid-303.
 - TD3-007 mitigada en exportación. La opción nativa `--prevent-clipping` evita los recortes de conversión observados en el [ensayo de 120 segundos](evidence/TD3-CJ-002/README.md). La salida predeterminada conserva el recorte anterior con aviso. Puede persistir saturación propia del circuito.
 - Se cerró la prueba pendiente de recibo nativo real. Persisten los límites de verificación sin F32 original y TD3-006 sobre admisión a FM1 v1. El modo estricto depende de reproducir el SHA del ejecutable histórico.
 - Corregidos casos observados en la base. Una velocidad MIDI de 110,5 y Sync de 24,0 PPQ producían sesiones rechazadas por interop. El verificador admitía una primera nota en la muestra −1. Ahora se rechazan estos valores, las claves JSON repetidas, tamaños de petición por encima de 64 KiB y discrepancias de frecuencia. [Regresiones](tests/test_rc.py).
+
+## TD3-DJ-002 · Límites del escenario universal
+Los dos roles FM1 son planes con sumideros virtuales, no motores ejecutados. CONNECTION y TD-3 PRACTICE tienen datos diagnósticos, no integración validada. Los puertos de filtro no están implementados por el adaptador, y la prueba lógica no sustituye calibración física. [Seguimiento y criterios](docs/TD3-DJ-002.md).
+
+## TD3-RC1-INT-003
+Track y panel son modelos experimentales: panel y banco persistente no están enlazados, el audio de pista nativo requiere ensayo Acid-303, y el envoltorio universal todavía no ejecuta tres motores. La consolidación de fuentes no certifica el conjunto. Puerta de 122 tests, normal y -O, sin omisiones, más prueba de pista nativa. No modificar main, consumidores ni destinos CHO.
