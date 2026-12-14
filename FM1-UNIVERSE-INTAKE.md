@@ -67,6 +67,9 @@ Todos los módulos existentes y futuros, incluidos productores auxiliares y agen
 ## Reconciliación FM1 UNIVERSE v1.4 — 2026-12-08
 30 elementos, 69 relaciones descriptivas, 19 proyectos y ocho protocolos/mecanismos. FIRMWARE LAB es iniciativa transversal (F6 diseño; F5 abierta), no agente ni destino adicional. [Ficha](docs/module-coordination/firmware-lab.md). CONNECTION LAB: entregables privados localizados, lectura binaria independiente de candidato pendiente; TD-3 sin fuente localizada. MUSIC THEORY CORE integrado, consumidores privados pendientes. La certificación v1.2 sigue siendo histórica; esta revisión requiere CI del inventario y verificación independiente de los visores. Directiva de respaldo v1.4 aplicable; evidencia privada permanece en índice privado. No se modifican autoridades, topología histórica, programación ni ramas de producto.
 
+## FM1 CHORDS !! — 2026-12-13
+
+Solicitud del propietario: APK Android independiente con comportamiento visual y animación de referencia, objetivo >=99% medido. Rama [feat/fm1-chords-android](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/feat/fm1-chords-android/fm1-chords/README.md), entrada fm1-chords/README.md, fuente [8f5b7f87f5ef](https://github.com/josxtm/FM1-USB-MULTIBOOT-/commit/8f5b7f87f5ef3f17e63c6b3ba06982c16473d980). Prototipo nativo offline; no APK, instalación, firma, CI ni paridad acreditados. No redistribuir vídeo de referencia. Relaciones conceptuales con MUSIC THEORY, PRACTICE, MUSIC ANALIZER, LINK y Emulator/QA; sin integración, permisos, destinos CHO, AUTO-RESOLVED ni automatización nuevos. Aplicar archivo central privado al generar artefactos.
 
 ## 💪 FM1 EMULATOR LAB — ampliación de alcance de Emulator/QA (2026-12-13)
 
