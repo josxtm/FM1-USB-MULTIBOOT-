@@ -1,6 +1,6 @@
-# FAB-MASTER-001 — Guion maestro y viabilidad v1.0
+# FAB-MASTER-001 — Guion maestro y viabilidad v1.1
 
-Fecha: 2026-12-15. **Estado: ESTUDIO + CONTRATOS PROPUESTOS; SIN QA EJECUTADA**.
+Fecha: 2026-12-15. **Estado: REORGANIZACIÓN REUSE-FIRST + CONTRATOS PROPUESTOS; SIN QA RUNTIME ACREDITADA**.
 
 ## Viabilidad resumida
 - **Alta (condicional):** arrancar APK real en AVD; inspección/UI con ADB/UI Automator; traza local y oráculo offline.
@@ -29,25 +29,25 @@ No transformar CC/SysEx/clock/PANIC a notas ni cortar silenciosamente mensajes M
 ## Fases y puertas
 | Fase | Entrega | Criterio |
 | --- | --- | --- |
-| FAB-00 | Inventario y pins | Commit, APK SHA/cert, Android SDK/AVD, KVM, binarios backend, permisos, capacidad: GO/BLOCKED |
+| FAB-00 | Inventario y auditoría upstream | Commit, licencia, APK SHA/cert, Android SDK/AVD, KVM, backends, permisos, capacidades: GO/BLOCKED |
 | FAB-01 | Contratos/esquemas/tests | Rechazo de campos inválidos, cuotas, capacidades y separación real/synthetic, sin claims E2E |
-| FAB-02 | Android black-box | instalar APK exacta, lanzar, navegar, reabrir/rotar; screenshots + logcat con identidad |
-| FAB-03 | Captura/replay | TX real de QA o transporte, bytes exactos y parseo MIDI stream, tests negativos |
+| FAB-02 | Android black-box / Mobile MCP | ADB baseline, Mobile MCP candidato; instalar APK exacta, lanzar, navegar, reabrir/rotar; screenshots + logcat con identidad |
+| FAB-03 | Network MIDI / captura/replay | enumerar TYPE_VIRTUAL y probar TX/RX real; QA identificada si filtro USB; bytes exactos y tests negativos |
 | FAB-04 | FM1 E2E | acto UI C4 on/off -> traza real -> dispatcher central autorizado -> receipt auténtico -> audio/LCD sólo si capacidad |
 | FAB-05 | Multiinstrumento | dos identidades FM1, sesiones aisladas, límites de cola, desconexión y cierre seguro |
 | FAB-06 | TD-3-MO | adaptar contrato validado del candidato nativo, no suponer API/síntesis completa |
-| FAB-07 | USB producción | investigación USB virtual admitida, pruebas black-box APK original sin QA y evidencia de enumeración |
+| FAB-07 | USB producción (paralela, no bloquea MVP) | USB Gadget/Raw Gadget/QBridge; UDC y guest AVD acreditados, enumeración TYPE_USB y APK exacta |
 | FAB-08 | QA unificada | harness un comando, evidencias hashes, matriz por APK/perfil/Android, CI bajo control |
 | FAB-09 | Entrega | revisión independientes + PR + ausencia de regresiones, limitaciones físicas expresas |
 
 ## Asignación por límites de archivos y agentes
-- **Dirección:** contrato universal, endpoints de dispatcher, revisión riesgo, reporte, integración documentada. No fusionar.
-- **CODEXJOS — FAB-CJ-001 (propuesta, no instrucción entregada):** `adapters/android/`, harness AVD/ADB, preflight y pruebas UI APK byte-identificada; rama separada propia, sin editar firmas ni producción; comprobar tareas previas.
-- **DOTJOS — FAB-DJ-001 (propuesta, no instrucción entregada):** revisión de seguridad/licencias/capacidades, contrato de evidencia y matriz de aceptación independientes; sin pisar código de CODEXJOS; comprobar disponibilidad.
-- **Integración:** después del informe de ambos y autorización de canal central; ninguna herramienta habilita tareas autónomas a otros agentes por sí misma.
+Encargos FAB-CJ-002 / FAB-DJ-002 sustituyen los borradores anteriores. Ver [AGENT-HANDOFF](AGENT-HANDOFF.md). Dirección conserva contratos y adaptadores instrumentales. Acuses pendientes.
 
 ## Evidencia por cada ejecución
 `manifest.json`, `apk.sha256`, `screenshots/`, `logcat.txt`, `trace.jsonl`, `request.json`, `receipt.json`, `SHA256SUMS`, `report.md`. Registrar archivos realmente generados y ausencia de otros. `PASS` solo prueba ejecutada y comprobada, `BLOCKED` si falta acceso/admisión, `NOT_EXECUTED` si no lanzada. No publicar secretos, firmware ni APK privada, no alterar main.
 
 ## Decisión inicial
 Autorizar únicamente infraestructura documental y tests contractuales aislados. No activar hardware/USB host, no generar APK QA ni lanzar CI; estas operaciones necesitarán entorno real y revisión de gates. SEQTIK consumer futuro opcional.
+
+## ADR-002 — estrategia de reutilización (vigente)
+[REUSE-REGISTER](REUSE-REGISTER.md) establece candidatos y puertas. Mobile MCP para control, Network MIDI para transporte virtual, USB Gadget como investigación avanzada. Separar control y datos. ADB/QA son fallback, no equivalencia USB. No importar código ni declarar licencia válida sin pin y revisión. El contrato V1 de traza permanece intacto hasta definir procedencia explícita para captura de APK original por MIDI virtual. No bajar gates de FM1 ni TD3. El MVP no depende de USB avanzado ni del TD3. 
