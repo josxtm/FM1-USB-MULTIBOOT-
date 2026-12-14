@@ -58,3 +58,20 @@ FM1 UNIVERSE v1.1.0: 27 elementos, 44 relaciones, 18 entradas de descubrimiento;
 ## Reconciliación propuesta v1.5.0 — 2026-12-13
 
 FM1 CHORDS !!: [fuente candidata](https://github.com/josxtm/FM1-USB-MULTIBOOT-/commit/8f5b7f87f5ef3f17e63c6b3ba06982c16473d980) en [rama de producto](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/feat/fm1-chords-android/fm1-chords/README.md). Compilación APK, firma, prueba física y paridad 99% no acreditadas. 31 elementos, 74 relaciones, ocho protocolos; relaciones nuevas conceptuales, sin rutas ni permisos.
+
+
+## EMU-NOTICE-001 — FM1 EMULATOR LAB: aviso transversal (2026-12-14)
+
+**Estado técnico: LAB_VALIDATED / UNIVERSAL_ACCESS_PENDING.** El ID existente `emulator-qa` ofrece un candidato headless de nueve perfiles (cinco FULL_SYSTEM y cuatro WASM), sin GUI. [PR #233](https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/233), revisión fijada `ec7ea14f3c18e4c8ec4b75cd1da2f06454b3bbee`; [informe técnico](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/ec7ea14f3c18e4c8ec4b75cd1da2f06454b3bbee/fm1-practice/knowledge-base/emulator/headless/evidence/EMU-CJ-004/README.md) y [revisión de Dirección](https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/233#issuecomment-7684044524). Agentes: 14/14 escenarios nativos, 4/4 perfiles WASM y regresiones normal/-O; Dirección comprobó coherencia de hashes y código, no repitió motores. Custodia inicial [6/6 VALIDATED_DUAL](https://github.com/josxtm/FM1-USB-MULTIBOOT-/commit/9812a3e8a388e2619e2d07a3face3800a4f15249), no cubre todo binario externo ni la entrega integrada CJ-004. La rama candidata no está fusionada. El HTTP 403 de transporte y el cold start independiente del candidato en otro entorno siguen pendientes. No equivale a nueve firmwares ni a disponibilidad 100% en todos los hilos.
+
+**Descubrimiento y consumo:** todos los módulos con acceso autorizado consultan este aviso en su siguiente ciclo ordinario, según AGENTS.md. Si su tarea necesita emulación, localizar el contrato `fm1.emulator.test/v1` y la CLI en la revisión fijada; comprobar identidad del motor/sujeto y disponibilidad de entradas privadas según FM1-CENTRAL-ARCHIVE.md. Planificar no ejecuta: `PLANNED_NOT_EXECUTED`; solo una captura propia con recibo verificado permite atribuir evidencia a esa petición. No trasladar PASS de otro modo o firmware. Si faltan entradas o acceso, registrar `NOT_EXECUTED` o bloqueo real, no sustituir por mock. Mantener el aislamiento exigido y no exponer RPC ni activar un servicio compartido.
+
+| Consumidores informativos (no nuevas rutas CHO) | Utilidad candidata |
+| --- | --- |
+| SCREEN / ANALIZER | LCD virtual, diagnóstico y consultas SysEx de lectura fijadas por perfil. |
+| PRACTICE / CHORDS / MUSIC THEORY | Escenarios de notas y controles, ejemplos y evidencia reproducible. |
+| MUSIC ANALIZER / LINK / USB LAB / SEQTIK | Señal digital, MIDI y USB virtual según perfil; no inferir transporte físico. |
+| CONNECTION LAB / FIRMWARE LAB / FIRMWARE INTELLIGENCE | Contrastar capacidades y preparar pruebas de firmware con identidad autorizada; #230/#231. |
+| Knowledge Radar / CHOA / CHOCOR / AgendaPR y otros observadores | Consulta, auditoría de procedencia, coordinación y reflejo del estado real. |
+
+**Recepción:** cada responsable activo registra en su informe ordinario el ID EMU-NOTICE-001, revisión consultada, estado `ACK_READ`, `NOT_APPLICABLE`, `BLOCKED_ACCESS` o evidencia de consumo por petición. CHOA comprueba duplicados y acuses reales; CHOCOR coordina bloqueos por mecanismos vigentes. Ningún acuse se presume. Los pausados conservan su estado; Manager mantiene su exclusión. Las vistas y productos no se modifican por este aviso. CONTRACT v2 `shared` solo llega a PRACTICE y ANALYZER; el aviso transversal es documental, no crea destinos, órdenes, permisos, automatizaciones, frecuencia ni topología. No activar hardware, flasheo, USB físico, BLE/Wi-Fi ni certificar seguridad multiusuario o audio USB OUT.
