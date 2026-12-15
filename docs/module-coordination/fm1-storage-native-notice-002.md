@@ -1,5 +1,5 @@
 # STORAGE-NOTICE-002 — Transporte binario nativo FM1
-Fecha: 2026-12-15. Estado: propuesta documental, sin despliegue universal. Alcance de contingencia manual aceptado por el propietario; no certifica recuperación desatendida ni acuses de otros módulos.
+Fecha: 2026-12-15. Estado: procedimiento aceptado para el alcance validado, efectivo tras integración documental; sin despliegue universal. Alcance de contingencia manual aceptado por el propietario; no certifica recuperación desatendida ni acuses de otros módulos.
 
 ## Objeto y autoridad
 Complementa el [piloto STORAGE-NOTICE-001](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/977362fb1db4d95f72f605222b3a8c385563c412/docs/module-coordination/fm1-storage-native-notice.md). Mantiene [FM1-CENTRAL-ARCHIVE v1.4](../../FM1-CENTRAL-ARCHIVE.md) y la regla de cuenta exclusiva FM1-DRIVE-001 documentada en #239. No sustituye la Biblioteca canónica por Drive. Drive es transporte/almacén operativo para flujos autorizados; Dropbox es respaldo y contingencia manual. Rclone y FM1 WORKER quedan suspendidos, no son dependencias. Apps Script existente, sus activadores y límites permanecen intactos. No crea nodo, ejecutor, permisos, canal de órdenes ni automatización.
@@ -17,7 +17,7 @@ Complementa el [piloto STORAGE-NOTICE-001](https://github.com/josxtm/FM1-USB-MUL
 - OPT-NATIVE-002: dos sondas sintéticas de 4.212 y 12.583.028 bytes subidas y recuperadas; coincidencia SHA-256. La entrada directa de archivo materializado funcionó, no se ha reparado la incompatibilidad de la referencia genérica del conector.
 - OPT-NATIVE-003: recibo independiente de FWI, 2/2 coincidencias SHA-256 y MD5, depósito del recibo confirmado. No acredita otros entornos ni tamaños ilimitados.
 - OPT-NATIVE-004: tres réplicas históricas contrastadas por content_hash; una restauración manual pequeña entregada por el propietario coincide con el original. No es recuperación directa del laboratorio desde Dropbox.
-- OPT-NATIVE-005: consolidación documental y comprobaciones de manifiestos; la aceptación de contingencia manual no elimina el bloqueo de recuperación automática. Nueva escritura Dropbox desde el entorno actual, custodia Biblioteca/Dropbox del nuevo entregable y adopción individual siguen pendientes de verificación.
+- OPT-NATIVE-005: consolidación documental y comprobaciones de manifiestos; la aceptación de contingencia manual no elimina el bloqueo de recuperación automática. Nueva escritura Dropbox desde este laboratorio: paquete de consolidación depositado y nombre/tamaño comprobados por consulta posterior (ARCHIVED_VERIFIED; no HASH_VERIFIED por relectura). Biblioteca canónica inaccesible en este entorno: VALIDATED_SINGLE, conciliación pendiente por mecanismo existente. Adopción individual pendiente.
 - El procedimiento no modifica ni certifica funcionalmente Apps Script. No se afirma CI ejecutado ni servicio universal desplegado.
 
 ## Criterio de difusión
