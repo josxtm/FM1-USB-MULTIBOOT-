@@ -1,0 +1,59 @@
+diff --git a/emulator/qemu/hw/arm/l6max.c b/emulator/qemu/hw/arm/l6max.c
+--- a/emulator/qemu/hw/arm/l6max.c
++++ b/emulator/qemu/hw/arm/l6max.c
+@@ -428,2 +428,3 @@
+-    FILE *audio_tdm_capture;
+-    FILE *audio_dma_source_capture;
++    FILE *audio_tdm_capture;
++    unsigned audio_tdm_capture_bus; /* index in profile->sai_bases */
++    FILE *audio_dma_source_capture;
+@@ -3079,2 +3080,11 @@
+-                if (i == 0 && s->audio_tdm_capture) {
+-                    if (!s->audio_tdm_capture_slots) {
++                if (i == s->audio_tdm_capture_bus && s->audio_tdm_capture) {
++                    /* L6 SAI3 AUX candidate: fail closed on a non-two-word frame. */
++                    if (i == 1 && words != 2) {
++                        qemu_log_mask(LOG_GUEST_ERROR,
++                                      "L6 SAI3 capture: unexpected frame width\n");
++                        fclose(s->audio_tdm_capture);
++                        s->audio_tdm_capture = NULL;
++                    }
++                }
++                if (i == s->audio_tdm_capture_bus && s->audio_tdm_capture) {
++                    if (!s->audio_tdm_capture_slots) {
+@@ -3167,1 +3177,4 @@
+-            static const uint8_t header[4] = { 'L', '6', 'T', 'D' };
++            const uint8_t header[4] = {
++                'L', '6', s->audio_tdm_capture_bus ? 'A' : 'T',
++                s->audio_tdm_capture_bus ? '3' : 'D'
++            };
+@@ -4689,2 +4702,12 @@
+-        if (tdm_capture_path && *tdm_capture_path) {
+-            s->audio_tdm_capture = g_fopen(tdm_capture_path, "wb");
++        const char *tdm_bus = g_getenv("L6_AUDIO_TDM_BUS");
++        if (tdm_bus && strcmp(tdm_bus, "1")) {
++            if (strcmp(tdm_bus, "3") || profile->sai_count != 2 ||
++                profile->sai_bases[1] != 0x38c000 ||
++                !tdm_capture_path || !*tdm_capture_path) {
++                error_setg(&error_fatal,
++                           "L6_AUDIO_TDM_BUS=3 requires stock L6 SAI3 and a capture path");
++            }
++            s->audio_tdm_capture_bus = 1;
++        }
++        if (tdm_capture_path && *tdm_capture_path) {
++            s->audio_tdm_capture = g_fopen(tdm_capture_path, "wb");
+@@ -4698,4 +4721,10 @@
+-            if (limit_seconds && *limit_seconds) {
+-                char *end = NULL;
+-                guint64 seconds = g_ascii_strtoull(limit_seconds, &end, 10);
+-                if (!end || *end || !seconds || seconds > 3600) {
++            if (s->audio_tdm_capture_bus == 1 &&
++                (!limit_seconds || !*limit_seconds)) {
++                error_setg(&error_fatal,
++                           "SAI3 capture requires L6_AUDIO_TDM_CAPTURE_SECONDS (1..60)");
++            }
++            if (limit_seconds && *limit_seconds) {
++                char *end = NULL;
++                guint64 seconds = g_ascii_strtoull(limit_seconds, &end, 10);
++                if (!end || *end || !seconds || seconds >
++                    (s->audio_tdm_capture_bus == 1 ? 60 : 3600)) {
