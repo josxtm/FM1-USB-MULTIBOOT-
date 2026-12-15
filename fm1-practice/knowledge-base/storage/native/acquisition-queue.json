@@ -1,6 +1,6 @@
 {
   "schema": "fm1.acquisition.queue/v1",
-  "revision": 5,
+  "revision": 6,
   "policy": "FWI-VERSION-001",
   "items": [
     {
@@ -461,6 +461,150 @@
       "ref": "drum-v0.26.0",
       "kind": "release",
       "evidence": "Author version tag, exact release asset, full byte SHA-256 CI 49411525950; pre-1.0 historical lab only; BLE variant, stereo only"
+    },
+    {
+      "id": "grimm",
+      "version": "3.0",
+      "name": "grimm.fwsc",
+      "bytes": 612555,
+      "sha": "0730994764986566214bc2053512f06a88b955c1fc46412d5f4a300a9f9a8112",
+      "repo": "GRiMMBIENT/grimm",
+      "ref": "v3.0",
+      "kind": "release",
+      "license": "GPL-3.0",
+      "evidence": "FM-1 author-tagged release; complete bytes verified CI 49626846052 job 152836887635; acquisition only, no physical or emulator approval"
+    },
+    {
+      "id": "grimm",
+      "version": "2.0.2",
+      "name": "grimm.fwsc",
+      "bytes": 610160,
+      "sha": "d85c0dd3d668f48157afad7b9a1eb2e49e376f931afd2349bebef9014eb1375d",
+      "repo": "GRiMMBIENT/grimm",
+      "ref": "v2.0.2",
+      "kind": "release",
+      "license": "GPL-3.0",
+      "evidence": "FM-1 author-tagged release; complete bytes verified CI 49626846052 job 152836887635; acquisition only, no physical or emulator approval"
+    },
+    {
+      "id": "grimm",
+      "version": "2.0.1",
+      "name": "grimm.fwsc",
+      "bytes": 610160,
+      "sha": "2635f44b63d53f9ed9aabebd4c41d9fae870cb4dcf2a6bc96aa6fbba2c2a30cf",
+      "repo": "GRiMMBIENT/grimm",
+      "ref": "v2.0.1",
+      "kind": "release",
+      "license": "GPL-3.0",
+      "evidence": "FM-1 author-tagged release; complete bytes verified CI 49626846052 job 152836887635; acquisition only, no physical or emulator approval"
+    },
+    {
+      "id": "melodee",
+      "version": "1.6.1",
+      "name": "melodee-1.6.1.fwsc",
+      "bytes": 668948,
+      "sha": "8555dc54670a9e39b352e228cf5fb5ecc877fc2b702f19631f155dd85e58ba66",
+      "repo": "keremimo/melodee",
+      "ref": "v1.6.1",
+      "kind": "release",
+      "license": "GPL-3.0-only",
+      "evidence": "FM-1 author-tagged release; complete bytes verified CI 49626846052 job 152836887635; acquisition only, no physical or emulator approval"
+    },
+    {
+      "id": "melodee",
+      "version": "1.6.0",
+      "name": "melodee-1.6.0.fwsc",
+      "bytes": 668692,
+      "sha": "f51bfc75654129874ea5b7d033335127c7112d7d8a3df056806fef38774eaf44",
+      "repo": "keremimo/melodee",
+      "ref": "v1.6.0",
+      "kind": "release",
+      "license": "GPL-3.0-only",
+      "evidence": "FM-1 author-tagged release; complete bytes verified CI 49626846052 job 152836887635; acquisition only, no physical or emulator approval"
+    },
+    {
+      "id": "melodee",
+      "version": "1.5.1",
+      "name": "melodee-1.5.1.fwsc",
+      "bytes": 610583,
+      "sha": "172afb5b000f093bbe060922e76e11cd9334b12895a7e659bd20da515fb2d640",
+      "repo": "keremimo/melodee",
+      "ref": "v1.5.1",
+      "kind": "release",
+      "license": "GPL-3.0-only",
+      "evidence": "FM-1 author-tagged release; complete bytes verified CI 49626846052 job 152836887635; acquisition only, no physical or emulator approval"
+    },
+    {
+      "id": "ghoulbox",
+      "version": "2.4.1",
+      "name": "ghoulbox-2.4.1.fwsc",
+      "bytes": 610086,
+      "sha": "306b95a341a49f90d17fb4b555d91c10fef8de04ef5d18a4ff8a7ab41c205886",
+      "repo": "jasonpersinger/ghoulbox-fm1-dungeon-synth",
+      "ref": "ghoulbox-v2.4.1",
+      "kind": "release",
+      "license": "GPL-3.0-only",
+      "evidence": "FM-1 author-tagged release; complete bytes verified CI 49626846052 job 152836887635; acquisition only, no physical or emulator approval"
+    },
+    {
+      "id": "ghoulbox",
+      "version": "2.4",
+      "name": "ghoulbox-2.4.fwsc",
+      "bytes": 610086,
+      "sha": "92630ae278d4a0b4233ff2512b62ad9b5dbe976a4c9083046222d9293a8df749",
+      "repo": "jasonpersinger/ghoulbox-fm1-dungeon-synth",
+      "ref": "ghoulbox-v2.4",
+      "kind": "release",
+      "license": "GPL-3.0-only",
+      "evidence": "FM-1 author-tagged release; complete bytes verified CI 49626846052 job 152836887635; acquisition only, no physical or emulator approval"
+    },
+    {
+      "id": "ghoulbox",
+      "version": "2.3.2",
+      "name": "ghoulbox-2.3.2.fwsc",
+      "bytes": 610086,
+      "sha": "069f6d783db1e05776a89006ecba07a0abfcd2cc7a0fe6fa64db096b5ecad4c8",
+      "repo": "jasonpersinger/ghoulbox-fm1-dungeon-synth",
+      "ref": "ghoulbox-v2.3.2",
+      "kind": "release",
+      "license": "GPL-3.0-only",
+      "evidence": "FM-1 author-tagged release; complete bytes verified CI 49626846052 job 152836887635; acquisition only, no physical or emulator approval"
+    },
+    {
+      "id": "dub",
+      "version": "1.6.2",
+      "name": "dub-1.6.2.fwsc",
+      "bytes": 609975,
+      "sha": "1745bbdb604654cf201bb772d71bf0903902e1c1491a442f9ea6d1849d70623f",
+      "repo": "sbegueria/fm1-dub",
+      "ref": "v1.6.2",
+      "kind": "release",
+      "license": "GPL-3.0-only",
+      "evidence": "FM-1 author-tagged release; complete bytes verified CI 49626846052 job 152836887635; acquisition only, no physical or emulator approval"
+    },
+    {
+      "id": "dub",
+      "version": "1.6.1",
+      "name": "dub-1.6.1.fwsc",
+      "bytes": 609975,
+      "sha": "30901147a03969e1fed26473d3690b367210ee236c430418bb56eeb463ca0ac9",
+      "repo": "sbegueria/fm1-dub",
+      "ref": "v1.6.1",
+      "kind": "release",
+      "license": "GPL-3.0-only",
+      "evidence": "FM-1 author-tagged release; complete bytes verified CI 49626846052 job 152836887635; acquisition only, no physical or emulator approval"
+    },
+    {
+      "id": "dub",
+      "version": "1.6.0",
+      "name": "dub-1.6.0.fwsc",
+      "bytes": 609975,
+      "sha": "64ba4b14a0b2d2297d38e2a11c554be766c6f6f391cf9cabf0ba4f750d1be227",
+      "repo": "sbegueria/fm1-dub",
+      "ref": "v1.6.0",
+      "kind": "release",
+      "license": "GPL-3.0-only",
+      "evidence": "FM-1 author-tagged release; complete bytes verified CI 49626846052 job 152836887635; acquisition only, no physical or emulator approval"
     }
   ],
   "rules": [
