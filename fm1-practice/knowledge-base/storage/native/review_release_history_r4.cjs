@@ -3,7 +3,15 @@ const crypto=require('node:crypto');
 const targets=[
  {id:'coralflower',repo:'FicusFicusov/CoralFlower',tag:'v8.0.2',sha:'73aa165f10e0340b53fe6d8b5b656b6e68ade46610bf0ef86aaabf9e91e594e1',size:610313},
  {id:'clipper',repo:'isod89/clipper-fm1',tag:'v1.3.1',sha:'b29d53498a7bc40eb6d8409270b15b53576a6d116c2839217ac6210bf96e752a',size:610105},
- {id:'frasil',repo:'styvesgoupil/frasil',tag:'v3.5',sha:'957e9ee83e6293a7b2f85809350ab625db9e69e7602c0eb921c5436a18f05703',size:616816}
+ {id:'frasil',repo:'styvesgoupil/frasil',tag:'v3.5',sha:'957e9ee83e6293a7b2f85809350ab625db9e69e7602c0eb921c5436a18f05703',size:616816},
+ {"id":"grimm","repo":"GRiMMBIENT/grimm","tag":"v3.0","sha":"0730994764986566214bc2053512f06a88b955c1fc46412d5f4a300a9f9a8112","size":612555},
+ {"id":"melodee","repo":"keremimo/melodee","tag":"v1.6.1","sha":"8555dc54670a9e39b352e228cf5fb5ecc877fc2b702f19631f155dd85e58ba66","size":668948},
+ {"id":"choralroot","repo":"Quixotic7/ChoralRootFM1","tag":"v0.46","sha":"8f1501b681a26c3985bf9188239023065c80807b731a22c27c22f9549c51f288","size":676628,"labOnly":true},
+ {"id":"ghoulbox","repo":"jasonpersinger/ghoulbox-fm1-dungeon-synth","tag":"ghoulbox-v2.4.1","sha":"306b95a341a49f90d17fb4b555d91c10fef8de04ef5d18a4ff8a7ab41c205886","size":610086},
+ {"id":"loom","repo":"charlesvestal/fm1-loom","tag":"v0.36","sha":"b47292a885019a7d315c36910675f6cb34a90fb2c42258cd6fc06c7946907f1e","size":723220,"labOnly":true},
+ {"id":"h1","repo":"jakehandy/h1","tag":"v0.4.0","sha":"e4c76478e8093d89a108d0f11e8ad3cae299a239ae950eb1cd2a1abafa8045a1","size":616099,"labOnly":true},
+ {"id":"niagara","repo":"evanyerburgh/niagara-drift","tag":"v0.5","sha":"45810215988134220278a0dcd8ef397ad580c28d1a84e925cd5d391f1b421f59","size":611729,"labOnly":true},
+ {"id":"dub","repo":"sbegueria/fm1-dub","tag":"v1.6.2","sha":"1745bbdb604654cf201bb772d71bf0903902e1c1491a442f9ea6d1849d70623f","size":609975}
 ];
 const allowed=new Set(['github.com','release-assets.githubusercontent.com','objects.githubusercontent.com']);
 async function get(url,limit){
@@ -20,10 +28,10 @@ async function get(url,limit){
   try{
    const r=await fetch('https://api.github.com/repos/'+t.repo+'/releases?per_page=15',{headers:{Accept:'application/vnd.github+json','User-Agent':'MWAVE-FM1-FWI/1.0'},signal:AbortSignal.timeout(25000)});
    if(!r.ok)throw Error('API_HTTP_'+r.status);
-   const rows=(await r.json()).filter(x=>!x.draft&&!x.prerelease).sort((a,b)=>Date.parse(b.published_at)-Date.parse(a.published_at));
+   const rows=(await r.json()).filter(x=>!x.draft&&(!x.prerelease||t.labOnly===true)).sort((a,b)=>Date.parse(b.published_at)-Date.parse(a.published_at));
    const ix=rows.findIndex(x=>x.tag_name===t.tag);
    if(ix<0)throw Error('TAG_NOT_FOUND');
-   console.log('RELEASE_HISTORY '+JSON.stringify({id:t.id,anchor:t.tag,history:rows.slice(ix,ix+3).map(x=>({tag:x.tag_name,published:x.published_at,assets:x.assets.filter(a=>/\.fwsc$/i.test(a.name)).map(a=>({name:a.name,size:a.size,digest:a.digest??null}))}))}));
+   console.log('RELEASE_HISTORY '+JSON.stringify({id:t.id,anchor:t.tag,labOnly:t.labOnly===true,newer:rows.slice(0,ix).map(x=>({tag:x.tag_name,pre:x.prerelease})),history:rows.slice(ix,ix+3).map(x=>({tag:x.tag_name,published:x.published_at,pre:x.prerelease,assets:x.assets.filter(a=>/\.fwsc$/i.test(a.name)).map(a=>({name:a.name,size:a.size,digest:a.digest??null}))}))}));
    const release=rows[ix],assets=release.assets.filter(a=>/\.fwsc$/i.test(a.name)&&(t.name?t.name.test(a.name):a.size===t.size));
    const matches=[];
    for(const a of assets){
@@ -32,7 +40,7 @@ async function get(url,limit){
     if(bytes.length!==a.size||a.digest&&a.digest!=='sha256:'+sha||t.sha&&t.sha!==sha)continue;
     matches.push({name:a.name,size:bytes.length,sha,releaseDigest:a.digest??null,tag:t.tag,repo:t.repo});
    }
-   console.log('RELEASE_MATCH '+JSON.stringify({id:t.id,matches}));
+   console.log('RELEASE_MATCH '+JSON.stringify({id:t.id,labOnly:t.labOnly===true,matches}));
   }catch(e){console.log('RELEASE_BLOCKED '+JSON.stringify({id:t.id,reason:String(e.message).slice(0,100)}));}
  }
 })().catch(e=>{console.error(String(e.message));process.exitCode=1;});
