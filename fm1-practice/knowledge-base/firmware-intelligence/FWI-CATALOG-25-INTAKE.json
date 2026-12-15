@@ -1,11 +1,12 @@
 {
   "schema": "fm1.fwi.intake/v1",
   "date": "2026-12-14",
-  "status": "PROVISIONAL_INTAKE_NOT_OFFICIAL_RANKING",
+  "status": "TOP20_GENERAL_RANK_RECONCILED_AUTHOR_TARGETS_AND_SOURCES_VERIFIED",
   "notes": [
     "25 previously proposed candidates, priority is a research order, not verified installation ranking.",
     "Acquisition claims apply only to entries with verified evidence. Null fields remain unresolved. Check exact release URL, license, chip, version and package SHA before acquiring further candidates. FM1 Open V14 is a strategic SDK/motor reference, not necessarily a standalone firmware package.",
-    "Primary logical storage FIRMWARE LAB/01-ORIGINALS (Drive); Dropbox fallback; no private identifiers. No automatic execution or profile expansion."
+    "Primary logical storage FIRMWARE LAB/01-ORIGINALS (Drive); Dropbox fallback; no private identifiers. No automatic execution or profile expansion.",
+    "15/12 review: install_rank and install_count now correspond to the general snapshot, not original priority or device-certified ranking. Existing version/evidence fields are historical and must not be joined to review_2026_12_15 by name alone. All 20 current + two historical identities reconciled against source pins. No change to private index."
   ],
   "catalog_policy_source": "https://thefirmwarehub.com/kb/",
   "candidates": [
@@ -15,8 +16,8 @@
       "group": "provisional_popular",
       "reference": "https://thefirmwarehub.com/firmware/felucca/",
       "interest_hypothesis": "synthesis/modulation",
-      "install_count": null,
-      "install_rank": null,
+      "install_count": 7470,
+      "install_rank": 4,
       "acquisition_status": "VERIFIED_NATIVE_UPSTREAM_ACQUISITION",
       "drive_status": "HASH_VERIFIED_CONSUMER_READBACK",
       "emulation_status": "HOSTED_PILOT_CAPTURE_VERIFIED_1.8.4",
@@ -31,6 +32,32 @@
         "receipt_sha256": "8cb9bfbace2c6941c33b636e63777ff6c294665038b7340b7ab724576d16adb7",
         "storage": "Owner-run Apps Script VERIFIED_NEW, independent consumer raw fetch + local SHA-256 and size match. Private refs omitted.",
         "emulator_run": 49194580718
+      },
+      "review_2026_12_15": {
+        "id": "felucca",
+        "rank_scope": "GENERAL_HUB_SNAPSHOT_NOT_DEVICE_CERTIFIED",
+        "target": "FM-1 author documentation reviewed",
+        "version": "1.8.5",
+        "sha256": "c4d82ec1a7f9fc2bfac3becaae0c871144d9143a7b79659bfce7fd8e7e95688f",
+        "size_bytes": 612216,
+        "hub_beta": false,
+        "lab_only": false,
+        "source_status": "SOURCE_BYTES_HASH_VERIFIED",
+        "previous_versions": [
+          {
+            "version": "1.8.3",
+            "sha256": "49af224db01eb1132b1f80b68788b62d949a8d2dae3b0ce10838c50bd43e34ec",
+            "size_bytes": 610286
+          },
+          {
+            "version": "1.8.4",
+            "sha256": "fdc33af18a8af69a5c4a490afe94e116a5b486608ebb0a17ecb6e539ee3c4ebe",
+            "size_bytes": 610286
+          }
+        ],
+        "exact_prior_fwsc_profiles": [],
+        "new_emulator_run": "NOT_EXECUTED",
+        "storage_route": "QUEUE_R7"
       }
     },
     {
@@ -39,11 +66,37 @@
       "group": "provisional_popular",
       "reference": "https://thefirmwarehub.com/firmware/sloop/",
       "interest_hypothesis": "loops/live",
-      "install_count": null,
-      "install_rank": null,
+      "install_count": 21843,
+      "install_rank": 1,
       "acquisition_status": "PENDING",
       "drive_status": "NOT_VERIFIED",
-      "emulation_status": "LAB_WASM_PROFILE_REPORTED"
+      "emulation_status": "LAB_WASM_PROFILE_REPORTED",
+      "review_2026_12_15": {
+        "id": "sloop",
+        "rank_scope": "GENERAL_HUB_SNAPSHOT_NOT_DEVICE_CERTIFIED",
+        "target": "FM-1 author documentation reviewed",
+        "version": "2.8.5",
+        "sha256": "b0446effb840740a3aa5c386ce004e79334e4f833d48d82a9eb5edbfde92ae67",
+        "size_bytes": 610076,
+        "hub_beta": false,
+        "lab_only": false,
+        "source_status": "SOURCE_BYTES_HASH_VERIFIED",
+        "previous_versions": [
+          {
+            "version": "2.8.4",
+            "sha256": "5a6a0843c868650dba6718cf85e43e719aec18c3dc5cc803c57c38b382158d4e",
+            "size_bytes": 610052
+          },
+          {
+            "version": "2.8.3",
+            "sha256": "5444afd3c69c409352e1aed35a56205f13f11e60790de146593c4618a43f3528",
+            "size_bytes": 610052
+          }
+        ],
+        "exact_prior_fwsc_profiles": [],
+        "new_emulator_run": "NOT_EXECUTED",
+        "storage_route": "QUEUE_R7"
+      }
     },
     {
       "priority": 3,
@@ -51,11 +104,37 @@
       "group": "provisional_popular",
       "reference": "https://thefirmwarehub.com/firmware/skiff/",
       "interest_hypothesis": "sequencing",
-      "install_count": null,
-      "install_rank": null,
+      "install_count": 10990,
+      "install_rank": 3,
       "acquisition_status": "PENDING",
       "drive_status": "NOT_VERIFIED",
-      "emulation_status": "PENDING_PROFILE"
+      "emulation_status": "PENDING_PROFILE",
+      "review_2026_12_15": {
+        "id": "skiff",
+        "rank_scope": "GENERAL_HUB_SNAPSHOT_NOT_DEVICE_CERTIFIED",
+        "target": "FM-1 author documentation reviewed",
+        "version": "2.8",
+        "sha256": "a1823a4dc42b130fb7b29272fc093610a21dca7dead790c1bfa387c8852a1d8e",
+        "size_bytes": 610471,
+        "hub_beta": false,
+        "lab_only": false,
+        "source_status": "SOURCE_BYTES_HASH_VERIFIED",
+        "previous_versions": [
+          {
+            "version": "2.7.2",
+            "sha256": "0702ba6708667e84fd7d28ce474c5315d18beb272490728f0d78f971241c6c6e",
+            "size_bytes": 610429
+          },
+          {
+            "version": "2.7.1",
+            "sha256": "dcaba8efc2cdb2efc16c5c03ce2951f8249f682510f280f8fc1157d707e41634",
+            "size_bytes": 610429
+          }
+        ],
+        "exact_prior_fwsc_profiles": [],
+        "new_emulator_run": "NOT_EXECUTED",
+        "storage_route": "QUEUE_R7"
+      }
     },
     {
       "priority": 4,
@@ -63,11 +142,37 @@
       "group": "provisional_popular",
       "reference": "https://thefirmwarehub.com/firmware/jiant/",
       "interest_hypothesis": "sound design",
-      "install_count": null,
-      "install_rank": null,
+      "install_count": 14859,
+      "install_rank": 2,
       "acquisition_status": "PENDING",
       "drive_status": "NOT_VERIFIED",
-      "emulation_status": "PENDING_PROFILE"
+      "emulation_status": "PENDING_PROFILE",
+      "review_2026_12_15": {
+        "id": "jiant",
+        "rank_scope": "GENERAL_HUB_SNAPSHOT_NOT_DEVICE_CERTIFIED",
+        "target": "FM-1 author documentation reviewed",
+        "version": "V10.9.25",
+        "sha256": "d3ace195d1a5333666f9bcf5603db638c84eaeacb5f0a676c9dc1010cac7442b",
+        "size_bytes": 718080,
+        "hub_beta": false,
+        "lab_only": false,
+        "source_status": "SOURCE_BYTES_HASH_VERIFIED",
+        "previous_versions": [
+          {
+            "version": "V10.9.20",
+            "sha256": "b48249c0ce9fe881abf127bd7a0470fe73c337ad2c79ce48ef4b3d0145e5d396",
+            "size_bytes": 718080
+          },
+          {
+            "version": "V10.9.07",
+            "sha256": "1f7cad84b240452de99f74b298ac104974e96aaa777cddbba6f8764e5b66cb6f",
+            "size_bytes": 718088
+          }
+        ],
+        "exact_prior_fwsc_profiles": [],
+        "new_emulator_run": "NOT_EXECUTED",
+        "storage_route": "MANUAL_NATIVE_TRANSFER_PENDING"
+      }
     },
     {
       "priority": 5,
@@ -75,11 +180,37 @@
       "group": "provisional_popular",
       "reference": "https://thefirmwarehub.com/firmware/x0x/",
       "interest_hypothesis": "acid/drums",
-      "install_count": null,
-      "install_rank": null,
+      "install_count": 4415,
+      "install_rank": 9,
       "acquisition_status": "PENDING",
       "drive_status": "NOT_VERIFIED",
-      "emulation_status": "PENDING_PROFILE"
+      "emulation_status": "PENDING_PROFILE",
+      "review_2026_12_15": {
+        "id": "x0x",
+        "rank_scope": "GENERAL_HUB_SNAPSHOT_NOT_DEVICE_CERTIFIED",
+        "target": "FM-1 author documentation reviewed",
+        "version": "1.3.1",
+        "sha256": "bf42d520804739ce298ebbfdb13176731851b85f95c4c451ce646bc31f91d07b",
+        "size_bytes": 609682,
+        "hub_beta": false,
+        "lab_only": true,
+        "source_status": "SOURCE_BYTES_HASH_VERIFIED",
+        "previous_versions": [
+          {
+            "version": "1.3",
+            "sha256": "6275d8989432eb12f966a9fe80282746c631455c4ee95407d1816e198e9b3fc1",
+            "size_bytes": 609682
+          },
+          {
+            "version": "1.2.2",
+            "sha256": "bbe601bc260e54f7109e54821e200f17a11ddba8fcce0bb2b612d72eaf448dd3",
+            "size_bytes": 609682
+          }
+        ],
+        "exact_prior_fwsc_profiles": [],
+        "new_emulator_run": "NOT_EXECUTED",
+        "storage_route": "QUEUE_R7"
+      }
     },
     {
       "priority": 6,
@@ -87,11 +218,37 @@
       "group": "provisional_popular",
       "reference": "https://thefirmwarehub.com/firmware/loom/",
       "interest_hypothesis": "multitrack",
-      "install_count": null,
-      "install_rank": null,
+      "install_count": 2583,
+      "install_rank": 17,
       "acquisition_status": "PENDING",
       "drive_status": "NOT_VERIFIED",
-      "emulation_status": "PENDING_PROFILE"
+      "emulation_status": "PENDING_PROFILE",
+      "review_2026_12_15": {
+        "id": "loom",
+        "rank_scope": "GENERAL_HUB_SNAPSHOT_NOT_DEVICE_CERTIFIED",
+        "target": "FM-1 author documentation reviewed",
+        "version": "0.36",
+        "sha256": "b47292a885019a7d315c36910675f6cb34a90fb2c42258cd6fc06c7946907f1e",
+        "size_bytes": 723220,
+        "hub_beta": true,
+        "lab_only": true,
+        "source_status": "SOURCE_BYTES_HASH_VERIFIED",
+        "previous_versions": [
+          {
+            "version": "0.35",
+            "sha256": "8a2faafac722a473e416a6bf87e1fbbb52f08135313f07045cc7ca8e694b9ffa",
+            "size_bytes": 723220
+          },
+          {
+            "version": "0.34",
+            "sha256": "2fe04bcaffc3625ca3b872732d5a809d85f854970a2a6b913ac11c7d7a6e313d",
+            "size_bytes": 723220
+          }
+        ],
+        "exact_prior_fwsc_profiles": [],
+        "new_emulator_run": "NOT_EXECUTED",
+        "storage_route": "QUEUE_R7"
+      }
     },
     {
       "priority": 7,
@@ -99,11 +256,37 @@
       "group": "provisional_popular",
       "reference": "https://thefirmwarehub.com/firmware/fmini/",
       "interest_hypothesis": "bass/lead",
-      "install_count": null,
-      "install_rank": null,
+      "install_count": 6172,
+      "install_rank": 6,
       "acquisition_status": "PENDING",
       "drive_status": "NOT_VERIFIED",
-      "emulation_status": "PENDING_PROFILE"
+      "emulation_status": "PENDING_PROFILE",
+      "review_2026_12_15": {
+        "id": "fmini",
+        "rank_scope": "GENERAL_HUB_SNAPSHOT_NOT_DEVICE_CERTIFIED",
+        "target": "FM-1 author documentation reviewed",
+        "version": "2.6.0",
+        "sha256": "625f315af1dcc78ee4251c1626a31b967667c4f396f1bcca454c570930979cf4",
+        "size_bytes": 610220,
+        "hub_beta": false,
+        "lab_only": false,
+        "source_status": "SOURCE_BYTES_HASH_VERIFIED",
+        "previous_versions": [
+          {
+            "version": "2.5.12",
+            "sha256": "76cf3123fcdf197e3009ec59c1727767b037e4f6a9ad9c85699a094ad7ca7512",
+            "size_bytes": 610220
+          },
+          {
+            "version": "2.5.0",
+            "sha256": "3beb51e9dac507f9300f2164a3b4c147ff4b655fd30eb208daa1d5e94dc8f2e1",
+            "size_bytes": 610220
+          }
+        ],
+        "exact_prior_fwsc_profiles": [],
+        "new_emulator_run": "NOT_EXECUTED",
+        "storage_route": "QUEUE_R7"
+      }
     },
     {
       "priority": 8,
@@ -111,11 +294,37 @@
       "group": "provisional_popular",
       "reference": "https://thefirmwarehub.com/firmware/clipper/",
       "interest_hypothesis": "sound engines",
-      "install_count": null,
-      "install_rank": null,
+      "install_count": 3771,
+      "install_rank": 11,
       "acquisition_status": "PENDING",
       "drive_status": "NOT_VERIFIED",
-      "emulation_status": "PENDING_PROFILE"
+      "emulation_status": "PENDING_PROFILE",
+      "review_2026_12_15": {
+        "id": "clipper",
+        "rank_scope": "GENERAL_HUB_SNAPSHOT_NOT_DEVICE_CERTIFIED",
+        "target": "FM-1 author documentation reviewed",
+        "version": "1.3.1",
+        "sha256": "b29d53498a7bc40eb6d8409270b15b53576a6d116c2839217ac6210bf96e752a",
+        "size_bytes": 610105,
+        "hub_beta": false,
+        "lab_only": false,
+        "source_status": "SOURCE_BYTES_HASH_VERIFIED",
+        "previous_versions": [
+          {
+            "version": "1.3",
+            "sha256": "cb976dff03c73032d1265be2a925bf0ec703565096c03aba3c72a818ab4628f1",
+            "size_bytes": 610072
+          },
+          {
+            "version": "1.2",
+            "sha256": "9a24d5dd20a5bff863709d328f2c277fa710dd317c897bcc0e840c5d3040a2e6",
+            "size_bytes": 610072
+          }
+        ],
+        "exact_prior_fwsc_profiles": [],
+        "new_emulator_run": "NOT_EXECUTED",
+        "storage_route": "QUEUE_R7"
+      }
     },
     {
       "priority": 9,
@@ -123,11 +332,37 @@
       "group": "provisional_popular",
       "reference": "https://thefirmwarehub.com/firmware/obervave/",
       "interest_hypothesis": "polyphony",
-      "install_count": null,
-      "install_rank": null,
+      "install_count": 5375,
+      "install_rank": 7,
       "acquisition_status": "PENDING",
       "drive_status": "NOT_VERIFIED",
-      "emulation_status": "PENDING_PROFILE"
+      "emulation_status": "PENDING_PROFILE",
+      "review_2026_12_15": {
+        "id": "obervave",
+        "rank_scope": "GENERAL_HUB_SNAPSHOT_NOT_DEVICE_CERTIFIED",
+        "target": "FM-1 author documentation reviewed",
+        "version": "4.0",
+        "sha256": "17724f28fec093f7a21a126a535b46126c6e090ed98a0b8bc83751493201f6a3",
+        "size_bytes": 612280,
+        "hub_beta": false,
+        "lab_only": false,
+        "source_status": "SOURCE_BYTES_HASH_VERIFIED",
+        "previous_versions": [
+          {
+            "version": "3.9",
+            "sha256": "d07834a07f5c225b4ce804d11d8d5ab69ecdfe795fabbbcee74297b417243b3d",
+            "size_bytes": 612280
+          },
+          {
+            "version": "3.8",
+            "sha256": "17d95f48258680d3c663d6148ff6b3b6173ea2bc64c63e15d22d03655d29ce8d",
+            "size_bytes": 612280
+          }
+        ],
+        "exact_prior_fwsc_profiles": [],
+        "new_emulator_run": "NOT_EXECUTED",
+        "storage_route": "QUEUE_R7"
+      }
     },
     {
       "priority": 10,
@@ -135,11 +370,37 @@
       "group": "provisional_popular",
       "reference": "https://thefirmwarehub.com/firmware/dub/",
       "interest_hypothesis": "dub",
-      "install_count": null,
-      "install_rank": null,
+      "install_count": 2093,
+      "install_rank": 20,
       "acquisition_status": "PENDING",
       "drive_status": "NOT_VERIFIED",
-      "emulation_status": "PENDING_PROFILE"
+      "emulation_status": "PENDING_PROFILE",
+      "review_2026_12_15": {
+        "id": "dub",
+        "rank_scope": "GENERAL_HUB_SNAPSHOT_NOT_DEVICE_CERTIFIED",
+        "target": "FM-1 author documentation reviewed",
+        "version": "1.6.2",
+        "sha256": "1745bbdb604654cf201bb772d71bf0903902e1c1491a442f9ea6d1849d70623f",
+        "size_bytes": 609975,
+        "hub_beta": false,
+        "lab_only": false,
+        "source_status": "SOURCE_BYTES_HASH_VERIFIED",
+        "previous_versions": [
+          {
+            "version": "1.6.1",
+            "sha256": "30901147a03969e1fed26473d3690b367210ee236c430418bb56eeb463ca0ac9",
+            "size_bytes": 609975
+          },
+          {
+            "version": "1.6.0",
+            "sha256": "64ba4b14a0b2d2297d38e2a11c554be766c6f6f391cf9cabf0ba4f750d1be227",
+            "size_bytes": 609975
+          }
+        ],
+        "exact_prior_fwsc_profiles": [],
+        "new_emulator_run": "NOT_EXECUTED",
+        "storage_route": "QUEUE_R7"
+      }
     },
     {
       "priority": 11,
@@ -147,11 +408,37 @@
       "group": "provisional_popular",
       "reference": null,
       "interest_hypothesis": "modulation",
-      "install_count": null,
-      "install_rank": null,
+      "install_count": 4752,
+      "install_rank": 8,
       "acquisition_status": "PENDING",
       "drive_status": "NOT_VERIFIED",
-      "emulation_status": "PENDING_PROFILE"
+      "emulation_status": "PENDING_PROFILE",
+      "review_2026_12_15": {
+        "id": "mutable",
+        "rank_scope": "GENERAL_HUB_SNAPSHOT_NOT_DEVICE_CERTIFIED",
+        "target": "FM-1 author documentation reviewed",
+        "version": "2.5",
+        "sha256": "732081bd3a85aa4b631b1706f66cb60832e943bfd8c305108fc7dee1d077dab2",
+        "size_bytes": 614944,
+        "hub_beta": false,
+        "lab_only": false,
+        "source_status": "SOURCE_BYTES_HASH_VERIFIED",
+        "previous_versions": [
+          {
+            "version": "2.4",
+            "sha256": "0923a0e1bb05f8b0fc6111e4274be38436e37a2a66790a58d12bf60bb7a2e004",
+            "size_bytes": 614944
+          },
+          {
+            "version": "2.3",
+            "sha256": "c70c4371a4287ecbf68b1bb6f53d8d519f968276417ec94a058a0051c6b1ca96",
+            "size_bytes": 614944
+          }
+        ],
+        "exact_prior_fwsc_profiles": [],
+        "new_emulator_run": "NOT_EXECUTED",
+        "storage_route": "QUEUE_R7"
+      }
     },
     {
       "priority": 12,
@@ -159,11 +446,37 @@
       "group": "provisional_popular",
       "reference": null,
       "interest_hypothesis": "scales",
-      "install_count": null,
-      "install_rank": null,
+      "install_count": 3410,
+      "install_rank": 14,
       "acquisition_status": "PENDING",
       "drive_status": "NOT_VERIFIED",
-      "emulation_status": "PENDING_PROFILE"
+      "emulation_status": "PENDING_PROFILE",
+      "review_2026_12_15": {
+        "id": "melodee",
+        "rank_scope": "GENERAL_HUB_SNAPSHOT_NOT_DEVICE_CERTIFIED",
+        "target": "FM-1 author documentation reviewed",
+        "version": "1.6.1",
+        "sha256": "8555dc54670a9e39b352e228cf5fb5ecc877fc2b702f19631f155dd85e58ba66",
+        "size_bytes": 668948,
+        "hub_beta": false,
+        "lab_only": false,
+        "source_status": "SOURCE_BYTES_HASH_VERIFIED",
+        "previous_versions": [
+          {
+            "version": "1.6.0",
+            "sha256": "f51bfc75654129874ea5b7d033335127c7112d7d8a3df056806fef38774eaf44",
+            "size_bytes": 668692
+          },
+          {
+            "version": "1.5.1",
+            "sha256": "172afb5b000f093bbe060922e76e11cd9334b12895a7e659bd20da515fb2d640",
+            "size_bytes": 610583
+          }
+        ],
+        "exact_prior_fwsc_profiles": [],
+        "new_emulator_run": "NOT_EXECUTED",
+        "storage_route": "QUEUE_R7"
+      }
     },
     {
       "priority": 13,
@@ -171,11 +484,37 @@
       "group": "provisional_popular",
       "reference": null,
       "interest_hypothesis": "chords",
-      "install_count": null,
-      "install_rank": null,
+      "install_count": 4314,
+      "install_rank": 10,
       "acquisition_status": "PENDING",
       "drive_status": "NOT_VERIFIED",
-      "emulation_status": "PENDING_PROFILE"
+      "emulation_status": "PENDING_PROFILE",
+      "review_2026_12_15": {
+        "id": "coralflower",
+        "rank_scope": "GENERAL_HUB_SNAPSHOT_NOT_DEVICE_CERTIFIED",
+        "target": "FM-1 author documentation reviewed",
+        "version": "8.0.2",
+        "sha256": "73aa165f10e0340b53fe6d8b5b656b6e68ade46610bf0ef86aaabf9e91e594e1",
+        "size_bytes": 610313,
+        "hub_beta": false,
+        "lab_only": false,
+        "source_status": "SOURCE_BYTES_HASH_VERIFIED",
+        "previous_versions": [
+          {
+            "version": "8.0.1",
+            "sha256": "ba1fdd6af8a47e32cef72477a1bfbdced3396002b59b4b9347bda98bca6597ab",
+            "size_bytes": 610313
+          },
+          {
+            "version": "8.0",
+            "sha256": "c8ca2652d0a75f7352609f13e4173b3902fad13a3c75aaddbc4a00eee124f21a",
+            "size_bytes": 610313
+          }
+        ],
+        "exact_prior_fwsc_profiles": [],
+        "new_emulator_run": "NOT_EXECUTED",
+        "storage_route": "QUEUE_R7"
+      }
     },
     {
       "priority": 14,
@@ -183,11 +522,37 @@
       "group": "provisional_popular",
       "reference": null,
       "interest_hypothesis": "harmony",
-      "install_count": null,
-      "install_rank": null,
+      "install_count": 3005,
+      "install_rank": 15,
       "acquisition_status": "PENDING",
       "drive_status": "NOT_VERIFIED",
-      "emulation_status": "PENDING_PROFILE"
+      "emulation_status": "PENDING_PROFILE",
+      "review_2026_12_15": {
+        "id": "choralroot",
+        "rank_scope": "GENERAL_HUB_SNAPSHOT_NOT_DEVICE_CERTIFIED",
+        "target": "FM-1 author documentation reviewed",
+        "version": "0.46",
+        "sha256": "8f1501b681a26c3985bf9188239023065c80807b731a22c27c22f9549c51f288",
+        "size_bytes": 676628,
+        "hub_beta": true,
+        "lab_only": true,
+        "source_status": "SOURCE_BYTES_HASH_VERIFIED",
+        "previous_versions": [
+          {
+            "version": "0.45",
+            "sha256": "63e5e501d2ae1e0cdedd89d3f4e2d458beb3a2953c52ef79455fab9d605ea89e",
+            "size_bytes": 676628
+          },
+          {
+            "version": "0.44",
+            "sha256": "d680c0e0e70098cdff38c7bbed5763630db9c7f3f8d265771901bc80467acd5b",
+            "size_bytes": 676628
+          }
+        ],
+        "exact_prior_fwsc_profiles": [],
+        "new_emulator_run": "NOT_EXECUTED",
+        "storage_route": "QUEUE_R7"
+      }
     },
     {
       "priority": 15,
@@ -195,11 +560,37 @@
       "group": "provisional_popular",
       "reference": null,
       "interest_hypothesis": "ambient",
-      "install_count": null,
-      "install_rank": null,
+      "install_count": 6546,
+      "install_rank": 5,
       "acquisition_status": "PENDING",
       "drive_status": "NOT_VERIFIED",
-      "emulation_status": "PENDING_PROFILE"
+      "emulation_status": "PENDING_PROFILE",
+      "review_2026_12_15": {
+        "id": "amb",
+        "rank_scope": "GENERAL_HUB_SNAPSHOT_NOT_DEVICE_CERTIFIED",
+        "target": "FM-1 author documentation reviewed",
+        "version": "1.3.3",
+        "sha256": "e914a867ca9a817830cfb364d375ec5870a0edb68b542570840e8a327fe022c9",
+        "size_bytes": 616816,
+        "hub_beta": false,
+        "lab_only": false,
+        "source_status": "SOURCE_BYTES_HASH_VERIFIED",
+        "previous_versions": [
+          {
+            "version": "1.3.2",
+            "sha256": "a949a6a2a1ced8b3857d156ad0409a55e6ba53bbdd4094d0a38f2779364064f3",
+            "size_bytes": 614938
+          },
+          {
+            "version": "1.3.1",
+            "sha256": "1abb966c88d979a76ab4215a4f40508f10abc9e3c220ba67898a45b3920041e8",
+            "size_bytes": 614938
+          }
+        ],
+        "exact_prior_fwsc_profiles": [],
+        "new_emulator_run": "NOT_EXECUTED",
+        "storage_route": "QUEUE_R7"
+      }
     },
     {
       "priority": 16,
@@ -207,11 +598,37 @@
       "group": "provisional_popular",
       "reference": "https://thefirmwarehub.com/firmware/frasil/",
       "interest_hypothesis": "ambient/multitrack USB",
-      "install_count": null,
-      "install_rank": null,
+      "install_count": 3697,
+      "install_rank": 12,
       "acquisition_status": "PENDING",
       "drive_status": "NOT_VERIFIED",
-      "emulation_status": "PENDING_PROFILE"
+      "emulation_status": "PENDING_PROFILE",
+      "review_2026_12_15": {
+        "id": "frasil",
+        "rank_scope": "GENERAL_HUB_SNAPSHOT_NOT_DEVICE_CERTIFIED",
+        "target": "FM-1 author documentation reviewed",
+        "version": "3.5",
+        "sha256": "957e9ee83e6293a7b2f85809350ab625db9e69e7602c0eb921c5436a18f05703",
+        "size_bytes": 616816,
+        "hub_beta": false,
+        "lab_only": false,
+        "source_status": "SOURCE_BYTES_HASH_VERIFIED",
+        "previous_versions": [
+          {
+            "version": "3.4.1",
+            "sha256": "9d616e9bdf5c3589bfb19f4d038f766763fab913688a5a5e9293ec4fb3e477e9",
+            "size_bytes": 616003
+          },
+          {
+            "version": "3.4",
+            "sha256": "288f8fb0f64a5811ebd781a986d7c93237e21bbc1e437a05eb89a5c7aba403c5",
+            "size_bytes": 616003
+          }
+        ],
+        "exact_prior_fwsc_profiles": [],
+        "new_emulator_run": "NOT_EXECUTED",
+        "storage_route": "QUEUE_R7"
+      }
     },
     {
       "priority": 17,
@@ -219,11 +636,37 @@
       "group": "provisional_popular",
       "reference": null,
       "interest_hypothesis": "textures",
-      "install_count": null,
-      "install_rank": null,
+      "install_count": 2150,
+      "install_rank": 19,
       "acquisition_status": "PENDING",
       "drive_status": "NOT_VERIFIED",
-      "emulation_status": "PENDING_PROFILE"
+      "emulation_status": "PENDING_PROFILE",
+      "review_2026_12_15": {
+        "id": "niagara",
+        "rank_scope": "GENERAL_HUB_SNAPSHOT_NOT_DEVICE_CERTIFIED",
+        "target": "FM-1 author documentation reviewed",
+        "version": "0.5",
+        "sha256": "45810215988134220278a0dcd8ef397ad580c28d1a84e925cd5d391f1b421f59",
+        "size_bytes": 611729,
+        "hub_beta": true,
+        "lab_only": true,
+        "source_status": "SOURCE_BYTES_HASH_VERIFIED",
+        "previous_versions": [
+          {
+            "version": "0.4.2",
+            "sha256": "f6c341969ec862db4fc8c1eb8e537968f69c077808a56e0e9a656e60477c7abb",
+            "size_bytes": 611729
+          },
+          {
+            "version": "0.4.1",
+            "sha256": "b82cca477dff25be6d992e21e5af8eb4364b59f09a044e1a2ac4847e8755da84",
+            "size_bytes": 609781
+          }
+        ],
+        "exact_prior_fwsc_profiles": [],
+        "new_emulator_run": "NOT_EXECUTED",
+        "storage_route": "QUEUE_R7"
+      }
     },
     {
       "priority": 18,
@@ -231,11 +674,37 @@
       "group": "provisional_popular",
       "reference": null,
       "interest_hypothesis": "granular",
-      "install_count": null,
-      "install_rank": null,
+      "install_count": 3483,
+      "install_rank": 13,
       "acquisition_status": "PENDING",
       "drive_status": "NOT_VERIFIED",
-      "emulation_status": "PENDING_PROFILE"
+      "emulation_status": "PENDING_PROFILE",
+      "review_2026_12_15": {
+        "id": "grimm",
+        "rank_scope": "GENERAL_HUB_SNAPSHOT_NOT_DEVICE_CERTIFIED",
+        "target": "FM-1 author documentation reviewed",
+        "version": "3.0",
+        "sha256": "0730994764986566214bc2053512f06a88b955c1fc46412d5f4a300a9f9a8112",
+        "size_bytes": 612555,
+        "hub_beta": false,
+        "lab_only": false,
+        "source_status": "SOURCE_BYTES_HASH_VERIFIED",
+        "previous_versions": [
+          {
+            "version": "2.0.2",
+            "sha256": "d85c0dd3d668f48157afad7b9a1eb2e49e376f931afd2349bebef9014eb1375d",
+            "size_bytes": 610160
+          },
+          {
+            "version": "2.0.1",
+            "sha256": "2635f44b63d53f9ed9aabebd4c41d9fae870cb4dcf2a6bc96aa6fbba2c2a30cf",
+            "size_bytes": 610160
+          }
+        ],
+        "exact_prior_fwsc_profiles": [],
+        "new_emulator_run": "NOT_EXECUTED",
+        "storage_route": "QUEUE_R7"
+      }
     },
     {
       "priority": 19,
@@ -243,11 +712,37 @@
       "group": "provisional_popular",
       "reference": null,
       "interest_hypothesis": "dark ambient",
-      "install_count": null,
-      "install_rank": null,
+      "install_count": 2797,
+      "install_rank": 16,
       "acquisition_status": "PENDING",
       "drive_status": "NOT_VERIFIED",
-      "emulation_status": "PENDING_PROFILE"
+      "emulation_status": "PENDING_PROFILE",
+      "review_2026_12_15": {
+        "id": "ghoulbox",
+        "rank_scope": "GENERAL_HUB_SNAPSHOT_NOT_DEVICE_CERTIFIED",
+        "target": "FM-1 author documentation reviewed",
+        "version": "2.4.1",
+        "sha256": "306b95a341a49f90d17fb4b555d91c10fef8de04ef5d18a4ff8a7ab41c205886",
+        "size_bytes": 610086,
+        "hub_beta": false,
+        "lab_only": false,
+        "source_status": "SOURCE_BYTES_HASH_VERIFIED",
+        "previous_versions": [
+          {
+            "version": "2.4",
+            "sha256": "92630ae278d4a0b4233ff2512b62ad9b5dbe976a4c9083046222d9293a8df749",
+            "size_bytes": 610086
+          },
+          {
+            "version": "2.3.2",
+            "sha256": "069f6d783db1e05776a89006ecba07a0abfcd2cc7a0fe6fa64db096b5ecad4c8",
+            "size_bytes": 610086
+          }
+        ],
+        "exact_prior_fwsc_profiles": [],
+        "new_emulator_run": "NOT_EXECUTED",
+        "storage_route": "QUEUE_R7"
+      }
     },
     {
       "priority": 20,
@@ -255,11 +750,37 @@
       "group": "provisional_popular",
       "reference": null,
       "interest_hypothesis": "experimental",
-      "install_count": null,
-      "install_rank": null,
+      "install_count": 2518,
+      "install_rank": 18,
       "acquisition_status": "PENDING",
       "drive_status": "NOT_VERIFIED",
-      "emulation_status": "PENDING_PROFILE"
+      "emulation_status": "PENDING_PROFILE",
+      "review_2026_12_15": {
+        "id": "h1",
+        "rank_scope": "GENERAL_HUB_SNAPSHOT_NOT_DEVICE_CERTIFIED",
+        "target": "FM-1 author documentation reviewed",
+        "version": "0.4.0",
+        "sha256": "e4c76478e8093d89a108d0f11e8ad3cae299a239ae950eb1cd2a1abafa8045a1",
+        "size_bytes": 616099,
+        "hub_beta": true,
+        "lab_only": true,
+        "source_status": "SOURCE_BYTES_HASH_VERIFIED",
+        "previous_versions": [
+          {
+            "version": "0.3.2",
+            "sha256": "aa0179ce212cb8956a3c3daa604c648c76d54eb6b3d49d51758e38ff59323820",
+            "size_bytes": 616099
+          },
+          {
+            "version": "0.3.1",
+            "sha256": "557b16f634e6db8bc780e434f02f4f670dc5e0d3873516287ceb3c243e4fac0f",
+            "size_bytes": 616099
+          }
+        ],
+        "exact_prior_fwsc_profiles": [],
+        "new_emulator_run": "NOT_EXECUTED",
+        "storage_route": "QUEUE_R7"
+      }
     },
     {
       "priority": 21,
@@ -283,6 +804,19 @@
         "source_git_blob": "ce49cc1595b67347c68a3ac7463017f9fa8c19dd",
         "emulator_run": 49196428131,
         "storage": "Owner-run Apps Script VERIFIED_NEW; independent consumer fetched full bytes and recalculated SHA-256 locally; private references omitted."
+      },
+      "review_2026_12_15": {
+        "subject_kind": "FWSC",
+        "version": "015",
+        "sha256": "db1642b2b6fa5c2cccb11ffd13878068bb28601678d3644049f99dc40e7edb8a",
+        "source_status": "SOURCE_BYTES_HASH_VERIFIED",
+        "exact_prior_fwsc_profiles": [
+          "native-pcm24-v15",
+          "native-v15",
+          "pocket-v15"
+        ],
+        "history": "UNRESOLVED",
+        "new_emulator_run": "NOT_EXECUTED"
       }
     },
     {
@@ -295,7 +829,17 @@
       "install_rank": null,
       "acquisition_status": "PENDING",
       "drive_status": "NOT_VERIFIED",
-      "emulation_status": "LAB_WASM_PROFILE_REPORTED"
+      "emulation_status": "LAB_WASM_PROFILE_REPORTED",
+      "review_2026_12_15": {
+        "subject_kind": "APP_WASM",
+        "version": "workbench-v14",
+        "sha256": "a62ea3c162750815e8b18b5760ba24c4b5e12fdcd690ce69c038c3c76f3c9b80",
+        "prior_profile": [
+          "workbench-v14"
+        ],
+        "note": "SDK/engine reference, not FWSC",
+        "new_emulator_run": "NOT_EXECUTED"
+      }
     },
     {
       "priority": 23,
@@ -319,6 +863,17 @@
         "receipt_sha256": "8cb9bfbace2c6941c33b636e63777ff6c294665038b7340b7ab724576d16adb7",
         "storage": "Owner-run Apps Script VERIFIED_NEW, independent consumer raw fetch + local SHA-256 and size match. Private refs omitted.",
         "emulator_run": 49196428131
+      },
+      "review_2026_12_15": {
+        "subject_kind": "FWSC",
+        "versions": [
+          "1.2",
+          "1.0"
+        ],
+        "source_status": "SOURCE_BYTES_HASH_VERIFIED",
+        "history": "THIRD_VERSION_AND_ORDER_UNRESOLVED",
+        "note": "Keep both; firmware GPL-3.0 per author, emulator MIT",
+        "new_emulator_run": "NOT_EXECUTED"
       }
     },
     {
@@ -331,7 +886,18 @@
       "install_rank": null,
       "acquisition_status": "PENDING",
       "drive_status": "NOT_VERIFIED",
-      "emulation_status": "PENDING_PROFILE"
+      "emulation_status": "PENDING_PROFILE",
+      "review_2026_12_15": {
+        "subject_kind": "FWSC",
+        "versions": [
+          "1.5.83",
+          "1.5.82",
+          "1.5.81"
+        ],
+        "source_status": "AUTHOR_ARTIFACT_BYTES_HASH_VERIFIED",
+        "storage_route": "MANUAL_NATIVE_TRANSFER_PENDING",
+        "new_emulator_run": "NOT_EXECUTED"
+      }
     },
     {
       "priority": 25,
@@ -343,7 +909,31 @@
       "install_rank": null,
       "acquisition_status": "PENDING",
       "drive_status": "NOT_VERIFIED",
-      "emulation_status": "PENDING_PROFILE"
+      "emulation_status": "PENDING_PROFILE",
+      "review_2026_12_15": {
+        "subject_kind": "FWSC",
+        "versions": [
+          "3.1.6",
+          "3.1.5",
+          "3.1.4"
+        ],
+        "source_status": "SOURCE_BYTES_HASH_VERIFIED",
+        "storage_route": "QUEUE_R7",
+        "new_emulator_run": "NOT_EXECUTED"
+      }
     }
-  ]
+  ],
+  "review_2026_12_15": {
+    "date": "2026-12-15",
+    "snapshot_utc": "2026-12-15T05:50:39.735Z",
+    "attribution": "The Firmware Hub – https://thefirmwarehub.com, CC BY 4.0",
+    "rank_basis": "20 largest installation counts in cached general catalog, 488 rows, normalized device null; not official device-specific ranking",
+    "source_coverage": 20,
+    "latest_plus_two": 20,
+    "strategic_references": 5,
+    "queue_revision": 7,
+    "queue_source_test": "49629283656/152845599250",
+    "scope": "Public upstream identities and evidence only. Historical acquisition/emulation fields retained as prior intake records; consult review_2026_12_15 for current identity. No private IDs or new firmware execution.",
+    "music": "interest_hypothesis remains documentary, no scores without approved mapping, three runs and evidence"
+  }
 }
