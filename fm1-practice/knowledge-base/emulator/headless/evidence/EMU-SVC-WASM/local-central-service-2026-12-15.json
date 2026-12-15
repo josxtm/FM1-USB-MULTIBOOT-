@@ -1,0 +1,78 @@
+{
+  "schema": "fm1.execution.evidence/v1",
+  "date": "2026-12-15",
+  "status": "PASS_LOCAL_CENTRAL_QUEUE_WORKER_RECEIPT",
+  "runtime": {
+    "source_commit": "c86e7376dcfc55b1f08a5616231648d2db8c4be0",
+    "dispatcher_revision": "ec7ea14f3c18e4c8ec4b75cd1da2f06454b3bbee",
+    "manifest_sha256": "f7a5f3ada5712587304954dc01d2917a929e4e85812127f9bd6ed0f977fae46c",
+    "verified_files": 16,
+    "source_transfer": {
+      "run": 49595913204,
+      "artifact": 16906617787,
+      "zip_bytes": 45362,
+      "zip_sha256": "9e72d5a64daa3050f87a56ef894962b74bf989a17c1140247efd16ab0cac9e2b",
+      "crc": "PASS",
+      "classification": "PUBLIC_RUNTIME_SOURCE_ONLY"
+    }
+  },
+  "host": {
+    "node": "22.16.0",
+    "local_address_space_bytes": 17179869184,
+    "physical_cgroup_limit_bytes": 4294967296,
+    "heap_mb": 256,
+    "network": "separate namespace, only loopback, IPv4/IPv6 main tables empty",
+    "host_adapter_sha256": "abb54343d32dde0b818fdd60def0953ab55301b8544b01072f92d02431be47d9",
+    "local_probe_sha256": "5f2d57883201ab65e2b95bbfe623b88308ebaf7d613a00b29a8970c478438abd",
+    "note": "Host adapter changes only address-space limit in private test; original 16 source files unchanged. Owner test principal via AF_UNIX; no real consumer identity."
+  },
+  "kit_sha256": "73f9b1ed91a4ce65b159c7293562f3332fbc28563c0a5d28fb17c362737879f1",
+  "profiles": {
+    "sloop-wasm": {
+      "request_sha256": "25f32d599dc5c4638fbf0fe4319278526bf7c5442f932630ef1bff9b8641d217",
+      "receipt_sha256": "a68d9326376d632c1d3dd5a4c5214d16eaa227f133faff729d2c86376ab9181b",
+      "lcd_sha256": "d5b6d0a2819cbf1c990c958185ea2824897c7c3ec8f6179c944a9c4e7c5ec065",
+      "pcm_sha256": "48935164e55968060281c6ef47d500536334ee31603171046ffaa227f99e62ba",
+      "runs": 2,
+      "capabilities": {
+        "lcd": "CAPTURE_VERIFIED",
+        "audio": "CAPTURE_VERIFIED",
+        "panel": "DISPATCHED",
+        "midi": "DISPATCHED",
+        "flash": "RESTORE_VERIFIED",
+        "boot": "OBSERVED"
+      }
+    },
+    "felucca-wasm": {
+      "request_sha256": "56469e3c728c3fa3884d13f9bbd3e3f6a8db16220d6cc4364a4b6994c6061e86",
+      "receipt_sha256": "ae77592025747f22eef7da61d444a9f8336899099ee7bc9ea506c32f18d2be21",
+      "lcd_sha256": "5d725332dfe96790ca6808a7d7d688f766f5d1fb33db479feba1cd234ef3c32d",
+      "pcm_sha256": "181b6b2f5fe9fe07e5b8ca012f8246ba71ed06bab756d4d1c212baf028f34a83",
+      "runs": 2,
+      "capabilities": {
+        "lcd": "CAPTURE_VERIFIED",
+        "audio": "CAPTURE_VERIFIED",
+        "panel": "DISPATCHED",
+        "midi": "DISPATCHED",
+        "flash": "RESTORE_VERIFIED",
+        "boot": "OBSERVED"
+      }
+    }
+  },
+  "checks": {
+    "real_runs": 4,
+    "receipt_reread": "4/4",
+    "exact_repetition": "2/2 profiles",
+    "queue_reopen": "PASS",
+    "duplicate": "NO_NEW_CLAIM",
+    "unauthorized_request": "DENIED",
+    "original_worker_capture_hash_parity": "PASS"
+  },
+  "limitations": [
+    "Local single-user executor only, no production deployment or independent module identity",
+    "No change to original hosted coverage 4/9",
+    "Panel and MIDI DISPATCHED, not physical port or semantic response oracle; flash unchanged",
+    "Raw captures not published or archived in this cycle",
+    "Workbench reactor not yet recovered locally; exact build historical run 49202716907 produced no downloadable artifact"
+  ]
+}
