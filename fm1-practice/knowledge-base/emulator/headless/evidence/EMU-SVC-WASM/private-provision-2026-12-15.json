@@ -1,0 +1,32 @@
+{
+  "schema": "fm1.execution.evidence/v1",
+  "date": "2026-12-15",
+  "status": "PASS_FRESH_PROVISION_SERVICE",
+  "archive": {
+    "bytes": 1262501,
+    "sha256": "557b710236fd42b9ed78ee5b7f05f4212fe75f3687cb56614197bd19360e6e13",
+    "classification": "PRIVATE_HOST_WASM_PROVISION",
+    "custody": "VALIDATED_SINGLE",
+    "replica": "PENDING",
+    "private_retrieval_automation": "NOT_VALIDATED"
+  },
+  "offline_install": {
+    "runtime_files": 16,
+    "verified_objects": 4,
+    "kit_manifest_members": 12,
+    "negative_cases_rejected": 5
+  },
+  "real_local_jobs": 3,
+  "queue_receipts": {
+    "workbench-v14": "88a8b5ae9233cd1e9efdaed466b5b146944aca1d771e6fd523764cc941439ce7",
+    "sloop-wasm": "a68d9326376d632c1d3dd5a4c5214d16eaa227f133faff729d2c86376ab9181b",
+    "felucca-wasm": "ae77592025747f22eef7da61d444a9f8336899099ee7bc9ea506c32f18d2be21"
+  },
+  "notes": [
+    "Fresh installation from private bundle; all three receipt pins match previous independent runs.",
+    "Negative cases: wrong external SHA, existing destination, altered original engine despite matching outer SHA, extra member, missing member.",
+    "Original runtime and stock limits unchanged; private nonroot queue test with isolated network namespace.",
+    "No binary, private path or locator in public Git. Archive provider receipt verified and index re-read; no independent raw download of newly archived bundle.",
+    "Not permanent deployment, no additional hosted profiles or consumer ACK."
+  ]
+}
