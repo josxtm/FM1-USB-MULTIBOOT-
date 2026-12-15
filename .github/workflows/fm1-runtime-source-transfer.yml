@@ -1,0 +1,46 @@
+name: FM1 public runtime source transfer (one-off)
+on:
+  push:
+    branches: [test/fm1-runtime-source-transfer]
+    paths: ['.github/workflows/fm1-runtime-source-transfer.yml']
+permissions: {}
+jobs:
+  package:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 5
+    steps:
+      - name: Verify and package existing public source only
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B - <<'PY'
+          import hashlib,json,os,pathlib,re,urllib.request
+          root=pathlib.Path(os.environ['RUNNER_TEMP'])/'fm1-public-runtime-source'
+          root.mkdir(mode=0o700)
+          base='https://raw.githubusercontent.com/josxtm/FM1-USB-MULTIBOOT-/'
+          prefix='/fm1-practice/knowledge-base/emulator/headless/'
+          source='c86e7376dcfc55b1f08a5616231648d2db8c4be0'
+          def fetch(url,limit,pin):
+              with urllib.request.urlopen(url,timeout=30) as f:
+                  raw=f.read(limit+1)
+              if not 0<len(raw)<=limit or hashlib.sha256(raw).hexdigest()!=pin:
+                  raise RuntimeError('source identity')
+              return raw
+          manifest=fetch(base+'8ddaec49ab615c72578ae74770f0e79f5d1acab1'+prefix+'execution-install-manifest.json',65536,'f7a5f3ada5712587304954dc01d2917a929e4e85812127f9bd6ed0f977fae46c')
+          doc=json.loads(manifest)
+          if doc['source_commit']!=source or len(doc['files'])!=16: raise RuntimeError('manifest scope')
+          for name,meta in doc['files'].items():
+              if not re.fullmatch(r'[A-Za-z0-9_][A-Za-z0-9_.-]*',name): raise RuntimeError('filename')
+              raw=fetch(base+source+prefix+name,meta['bytes'],meta['sha256'])
+              if len(raw)!=meta['bytes']: raise RuntimeError('file size')
+              (root/name).write_bytes(raw)
+          (root/'execution-install-manifest.json').write_bytes(manifest)
+          print('FM1_PUBLIC_SOURCE_TRANSFER_VERIFIED 16',flush=True)
+          PY
+      - name: Return existing public source files to operator
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: fm1-public-runtime-source
+          path: ${{ runner.temp }}/fm1-public-runtime-source/
+          retention-days: 1
+          if-no-files-found: error
