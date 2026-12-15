@@ -6,3 +6,29 @@ The existing FM1 and TD3 motors produce digital audio captures in their own form
 Two independent FM1 captures plus TD3 capture, routed to separate L6 channels, test level, selective mute, PAN and SD recording. A test with generated tones may qualify the adapter, not execution of FM1 or TD3 engines. The cross-engine acceptance requires new verified captures from the actual motors, a real L6 run with those inputs, and independent receipt re-reading. Not yet executed. MUSUK source recordings remain private and optional for separate musical validation; not a substitute for the three-engine test.
 ## Current limits
 File-backed offline input and diagnostic USB are distinct from a host OS audio device, Android APK bridge, or live synchronized streams. USB 4-out/12-in short transport observed in INIT-013; no sustained or physical qualification. AUX routing lacks a verified capture point. No central profile registration, new service, consumer change or execution authorization created.
+
+## INIT-014 — implemented offline preparation and one historical TD3 capture test
+Use `python pcm_adapter.py manifest.json NEW_PRIVATE_AUDIO_DIR` with Python, NumPy 2.3.5 and SciPy 1.17.0 (tested versions). Manifest is an array of 1–6 sources, each with fields channel (1–6), path, sha256 (of the complete source file), container (raw or PCM WAV), format (s16le, packed s24le, s32le, raw f32le), rate, lanes (1 or 2), frames, map (explicit source lane index for mono destination or two indexes for stereo), gain (0..1 explicit), offset_frames (at 48 kHz). Max 60 seconds per converted source including offset. Output is independent stereo f32le 48 kHz channel files plus SHA-256 receipt; status PREPARED_NOT_EXECUTED. No float WAV parsing yet, no implicit downmix, clipping, normalization, or live transport. Only trusted local sources and private directories; this is not a hardened public service.
+Adapter + unit tests published at 50336f31d2647e96030425ce3400e710d6fe0377; ten cases both normal and -O, and an independent real L6 run with three synthetic sources in the same formats as FM1/TD3 captures. See INIT-014 in KNOWN_ISSUES.md.
+Historical TD3 native WAV source (not a new engine run): https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/9eb775fadd47e96b5696072c61821afde101308c/td3-mo-emulator/evidence/TD3-CJ-001/audio.wav . Full SHA256 d8a0d73da4a84cc5ca36becfd1f730f43b816162522179f13f7c19ca599b3394, 192044 bytes, PCM16 mono 48000 Hz, 96000 frames. Read and checked via authorized GitHub connector. Direct download into worker failed; exact 2400-frame excerpt transferred as encoded bytes and independently verified. Do not copy the full WAV or excerpt into public code. With the verified WAV locally available, extract the 50-ms contiguous segment starting at frame 50400 (zero-based), e.g.:
+```python
+import hashlib, wave
+from pathlib import Path
+src = Path("audio.wav")
+if hashlib.sha256(src.read_bytes()).hexdigest() != "d8a0d73da4a84cc5ca36becfd1f730f43b816162522179f13f7c19ca599b3394":
+    raise ValueError("source mismatch")
+with wave.open(str(src), "rb") as w:
+    if (w.getframerate(), w.getnchannels(), w.getsampwidth(), w.getnframes()) != (48000, 1, 2, 96000):
+        raise ValueError("format mismatch")
+    w.setpos(50400)
+    excerpt = w.readframes(2400)
+if hashlib.sha256(excerpt).hexdigest() != "5e2816a9b95ef9612ec817a2b1ea0e9a9f92480052131b1c962d8be650ea59e2":
+    raise ValueError("excerpt mismatch")
+with Path("td3_excerpt.s16le").open("xb") as out:
+    out.write(excerpt)
+```
+Place the excerpt in the private working directory containing td3_excerpt_probe.py and pcm_adapter.py; do not commit it. The diagnostic script (9b723153b50294fc318c10756053dcf5e515e69e) executes the actual stock L6 with this looped excerpt:
+```sh
+timeout 55 python td3_excerpt_probe.py APPIMAGE_EXTRACTED_ROOT PRIVATE_FIRMWARE_ZIP
+```
+Run in a trusted, isolated local environment with pinned inputs; check exit and both QEMU process exits, not just printed PASS. Local supervisor uses wall-time settling and is experimental; consolidated host remains pending. Result: PASS for a short historical native capture fed into actual L6; not full-pattern playback, fresh TD3 execution, simultaneous FM1 engines or live stream. The explicit test gain is 0.01 to avoid clipping; this is not physical level calibration.
