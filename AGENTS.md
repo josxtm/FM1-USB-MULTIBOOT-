@@ -35,3 +35,6 @@ Excepción vigente: no normalizar ni revisar periódicamente la documentación d
 
 ## Almacén central privado — regla transversal
 Aplicar [FM1-CENTRAL-ARCHIVE.md](FM1-CENTRAL-ARCHIVE.md) a todo archivo entregable generado por cualquier productor FM1, consultar el depósito privado antes de solicitar otra subida y aplicar la puerta de cierre v1.4: almacén central y Dropbox verificados si ambos son accesibles y autorizados; al menos una copia verificada si el otro destino está bloqueado, con incidencia registrada; ninguna copia verificada impide validar la entrega. CHOA audita y CHOCOR coordina bloqueos; no publicar datos privados, ampliar permisos, reactivar nodos ni modificar frecuencias. La publicación no acredita adopción individual.
+
+### FM1-DRIVE-001 — verificación obligatoria de cuenta
+Antes de cualquier operación de Google Drive para MWAVE-FM1, aplicar la sección v1.5 de [FM1-CENTRAL-ARCHIVE.md](FM1-CENTRAL-ARCHIVE.md): solo la cuenta de José designada en las instrucciones privadas del propietario; la de Javier y cualquier otra quedan excluidas. Sin identidad comprobada, detener la operación y registrar el bloqueo. Todos los módulos y agentes consultan la directiva y registran acuse real en su siguiente ejecución autorizada. Mantener intactas las reglas v1.4 de respaldo, privacidad y pausas.
