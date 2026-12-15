@@ -1,0 +1,141 @@
+{
+  "schema": "fm1.execution.evidence/v1",
+  "status": "PASS_BOUNDED_WASM_SERVICE_LAB",
+  "run_id": 49540369126,
+  "job_id": 152527646990,
+  "workflow_commit": "b958b8c20a9d1ff2b95cab67ac2d26f68d407ef1",
+  "probe_commit": "023f55e4ef0c9624da83b5214e0dbf7e4e216522",
+  "matrix": {
+    "native-tether-12": {
+      "capabilities": {
+        "lcd.ppm": "CAPTURE_VERIFIED",
+        "panel.input": "CAPTURE_VERIFIED",
+        "usb.audio.in.s16le": "CAPTURE_VERIFIED",
+        "usb.midi.bidirectional": "CAPTURE_VERIFIED",
+        "usb.midi.host_to_device": "CAPTURE_VERIFIED",
+        "usb.sysex.hello": "CAPTURE_VERIFIED"
+      },
+      "engine_sha256": "dcd6016abb2c8166e919ff9b4742543f04b1df916c568b5fe80afdf1774302b6",
+      "isolation": {
+        "external_route": false,
+        "interfaces": [
+          "lo"
+        ],
+        "loopback": true,
+        "main_routes": 0,
+        "network_changed": true,
+        "readonly_inputs": true
+      },
+      "receipt_sha256": "be0952f1f05b14bb626214f464dd16cf830e1cc4fa34793243c5c89e082a63e0",
+      "request_sha256": "52ee356e3be09bda945deb824b52ce7d0b238f28dee1f7d641ab346b89a784e1",
+      "status": "CAPTURE_VERIFIED",
+      "subject_sha256": "3fbd019be5619e9498a149a38137df98323ea4e66143acdff24cde44e4d274f7"
+    },
+    "native-v15": {
+      "capabilities": {
+        "audio.tap.s16le": "CAPTURE_VERIFIED",
+        "lcd.ppm": "CAPTURE_VERIFIED",
+        "lcd.rgb565.derived": "CAPTURE_VERIFIED",
+        "panel.input": "CAPTURE_VERIFIED",
+        "usb.midi.bidirectional": "CAPTURE_VERIFIED",
+        "usb.midi.host_to_device": "CAPTURE_VERIFIED"
+      },
+      "engine_sha256": "dcd6016abb2c8166e919ff9b4742543f04b1df916c568b5fe80afdf1774302b6",
+      "isolation": {
+        "external_route": false,
+        "interfaces": [
+          "lo"
+        ],
+        "loopback": true,
+        "main_routes": 0,
+        "network_changed": true,
+        "readonly_inputs": true
+      },
+      "receipt_sha256": "92f938ec45998d45bc06bb40e055d3239943353c065ea49fa6aa6d1320ca4789",
+      "request_sha256": "04cae678ec870dfd088fa9e14df7dc6ce21b27b8d61a19d48ce096d269667de2",
+      "status": "CAPTURE_VERIFIED",
+      "subject_sha256": "db1642b2b6fa5c2cccb11ffd13878068bb28601678d3644049f99dc40e7edb8a"
+    },
+    "pocket-v15": {
+      "capabilities": {
+        "audio.tap.f32le": "CAPTURE_VERIFIED",
+        "boot.observed": "OBSERVED",
+        "flash.roundtrip": "RESTORE_VERIFIED",
+        "lcd.frame": "CAPTURE_VERIFIED",
+        "lcd.rgb565.native": "CAPTURE_VERIFIED",
+        "midi.virtual.input": "DISPATCHED",
+        "panel.input": "NOT_EXERCISED"
+      },
+      "engine_sha256": "2c98fd12edb681eaae08924107b7a844b3b2c7e70916ebc25e8f407ec54bfd87",
+      "isolated_network": true,
+      "receipt_sha256": "f1ff76b54df26e5c8e8b0cabf5ccad13befa128b15fcd71b427b02830bdb8baa",
+      "request_sha256": "81165f9a091efcafb503417204ead8259af5b369a3882d15ad6e2961cbb7f24b",
+      "reread": "RECEIPT_VERIFIED",
+      "status": "CAPTURE_VERIFIED",
+      "subject_sha256": "db1642b2b6fa5c2cccb11ffd13878068bb28601678d3644049f99dc40e7edb8a"
+    }
+  },
+  "service": {
+    "deployment": "NOT_EXECUTED",
+    "duplicate": "NO_NEW_CLAIM",
+    "missing_input_blocked": 3,
+    "original_profiles": 9,
+    "public_admission": "UNCHANGED",
+    "queue_reopen": "PASS",
+    "real_executions": 1,
+    "results": {
+      "felucca-wasm": {
+        "engine_verified": true,
+        "reason": "ORIGINAL_KIT_NOT_STAGED",
+        "status": "BLOCKED_NOT_EXECUTED",
+        "worker_launched": false
+      },
+      "pocket-v15": {
+        "capabilities": {
+          "audio.tap.f32le": "CAPTURE_VERIFIED",
+          "boot.observed": "OBSERVED",
+          "flash.roundtrip": "RESTORE_VERIFIED",
+          "lcd.frame": "CAPTURE_VERIFIED",
+          "lcd.rgb565.native": "CAPTURE_VERIFIED",
+          "midi.virtual.input": "DISPATCHED",
+          "panel.input": "NOT_EXERCISED"
+        },
+        "independent_readback": "RECEIPT_VERIFIED",
+        "isolated_network": true,
+        "queue_state": "verified",
+        "receipt_sha256": "f1ff76b54df26e5c8e8b0cabf5ccad13befa128b15fcd71b427b02830bdb8baa",
+        "request_sha256": "81165f9a091efcafb503417204ead8259af5b369a3882d15ad6e2961cbb7f24b",
+        "status": "CAPTURE_VERIFIED"
+      },
+      "sloop-wasm": {
+        "engine_verified": true,
+        "reason": "ORIGINAL_KIT_NOT_STAGED",
+        "status": "BLOCKED_NOT_EXECUTED",
+        "worker_launched": false
+      },
+      "workbench-v14": {
+        "engine_verified": false,
+        "reason": "ENGINE_AND_KIT_NOT_STAGED",
+        "status": "BLOCKED_NOT_EXECUTED",
+        "worker_launched": false
+      }
+    },
+    "status": "PASS_BOUNDED_WASM_SERVICE_LAB",
+    "verified_inventory": 16
+  },
+  "kit_recovery_after_run": {
+    "status": "ORIGINAL_RECOVERED_LOCAL_SHA_VERIFIED",
+    "bytes": 20146,
+    "sha256": "73f9b1ed91a4ce65b159c7293562f3332fbc28563c0a5d28fb17c362737879f1",
+    "headless_member_sha256": "298a2901a776b4b847926e151d7dcbd8bad19d572a503e0ffb9cb9ba36357184",
+    "crc": "PASS",
+    "manifest_entries_verified": 12,
+    "zip_members": 13,
+    "scope": "User supplied original ZIP; locally read bytes after hosted run. No private binary publication, not staged in hosted runner."
+  },
+  "limits": [
+    "Local public WASM acquisition blocked by DNS; no fresh HOST_WASM execution",
+    "4/9 original hosted coverage; Pocket already in historical coverage",
+    "No permanent host, deployment, independent consumer identity or physical hardware claim"
+  ]
+}

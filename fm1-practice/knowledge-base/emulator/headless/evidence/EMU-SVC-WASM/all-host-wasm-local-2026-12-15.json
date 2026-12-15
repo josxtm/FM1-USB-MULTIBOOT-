@@ -1,0 +1,81 @@
+{
+  "schema": "fm1.execution.evidence/v1",
+  "date": "2026-12-15",
+  "status": "PASS_LOCAL_ALL_THREE_HOST_WASM",
+  "build": {
+    "run": 49601090161,
+    "job": 152744283192,
+    "workflow_commit": "7547702c78c2ede6c552cd18c147449dfc55fca2",
+    "source": "m-vave/fm1_open",
+    "source_commit": "4c7496daac04a95ff10d1afdcc8f9ead2dbabc41",
+    "wasi_sdk": 27,
+    "exact_builds": 2,
+    "reactor_bytes": 295723,
+    "reactor_sha256": "a62ea3c162750815e8b18b5760ba24c4b5e12fdcd690ce69c038c3c76f3c9b80",
+    "artifact": 16909890210,
+    "archive_bytes": 487236,
+    "archive_sha256": "2e5f3b20a168ff67675c6d5d69a1b7e278a02ee339d63c0e737dd0c5f45de2e2"
+  },
+  "runtime": {
+    "source_commit": "c86e7376dcfc55b1f08a5616231648d2db8c4be0",
+    "verified_files": 16,
+    "stock_virtual_address_bytes": 8589934592,
+    "kit_sha256": "73f9b1ed91a4ce65b159c7293562f3332fbc28563c0a5d28fb17c362737879f1",
+    "probe_commit": "810d4d52df70f18cd2e3ea909d1f5fad2d368bbc",
+    "probe_blob": "039c90657eab97d8539116e7185601ffe63695cc",
+    "probe_sha256": "8868c350b91a341c15f242178b4cb832140f5a2a9c3b19c1677aee23b57502c7"
+  },
+  "local_batches": {
+    "initial": {
+      "verified_queue_jobs": 6,
+      "independent_receipt_checks": 6
+    },
+    "reusable_probe": {
+      "verified_queue_jobs": 6,
+      "independent_receipt_checks": 6
+    },
+    "exact_repeat_across_batches": true,
+    "queue_reopen": "PASS",
+    "duplicate": "NO_NEW_CLAIM"
+  },
+  "profiles": {
+    "workbench-v14": {
+      "request_sha256": "5abe38bbf90605cc914b9470b0d664c502ed45b1c91e0b28f6f781647d56bb7a",
+      "receipt_sha256": "88a8b5ae9233cd1e9efdaed466b5b146944aca1d771e6fd523764cc941439ce7",
+      "lcd_sha256": "2ba7781b32c5ed036b6ec1bf0090b7d36f2ba707336afad3647eba0bd2a08419",
+      "pcm_sha256": "b96c14cf164b9acce1c3821d9a54b52011bcba461471ae923873a08b60a2b8d0",
+      "runs": 4
+    },
+    "sloop-wasm": {
+      "request_sha256": "25f32d599dc5c4638fbf0fe4319278526bf7c5442f932630ef1bff9b8641d217",
+      "receipt_sha256": "a68d9326376d632c1d3dd5a4c5214d16eaa227f133faff729d2c86376ab9181b",
+      "runs": 4
+    },
+    "felucca-wasm": {
+      "request_sha256": "56469e3c728c3fa3884d13f9bbd3e3f6a8db16220d6cc4364a4b6994c6061e86",
+      "receipt_sha256": "ae77592025747f22eef7da61d444a9f8336899099ee7bc9ea506c32f18d2be21",
+      "runs": 4
+    }
+  },
+  "common_capabilities": {
+    "lcd.rgb565.native": "CAPTURE_VERIFIED",
+    "audio.tap.f32le": "CAPTURE_VERIFIED",
+    "boot.observed": "OBSERVED",
+    "flash.roundtrip": "RESTORE_VERIFIED",
+    "midi.virtual.input": "DISPATCHED",
+    "panel.input": "DISPATCHED"
+  },
+  "negative_workbench": {
+    "wrong_receipt_pin": "REJECTED",
+    "altered_request": "REJECTED",
+    "altered_lcd": "REJECTED",
+    "altered_pcm": "REJECTED",
+    "extra_artifact": "REJECTED"
+  },
+  "limits": [
+    "12 local jobs, not 12 new firmware profiles; original hosted coverage remains 4/9",
+    "Flash unchanged in these fixtures; no semantic save claim",
+    "No independent module identity, permanent deployment, physical ports or new private custody claim",
+    "Private kit not published; no raw captures in Git"
+  ]
+}

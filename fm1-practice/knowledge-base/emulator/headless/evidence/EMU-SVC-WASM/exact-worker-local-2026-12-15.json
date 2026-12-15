@@ -1,0 +1,73 @@
+{
+  "schema": "fm1.execution.evidence/v1",
+  "date": "2026-12-15",
+  "status": "PASS_EXACT_CENTRAL_WASM_WORKER_LOCAL",
+  "worker": {
+    "source_commit": "c86e7376dcfc55b1f08a5616231648d2db8c4be0",
+    "sha256": "613112be71e4a24ba35f84b1996c618aab6b5292a5f9eaae07fc6c1064a424d4",
+    "git_blob": "4a77538a69230e2fab7aebf0753d69e95c13e0d0",
+    "bytes": 8767
+  },
+  "kit": {
+    "sha256": "73f9b1ed91a4ce65b159c7293562f3332fbc28563c0a5d28fb17c362737879f1",
+    "headless_sha256": "298a2901a776b4b847926e151d7dcbd8bad19d572a503e0ffb9cb9ba36357184",
+    "crc": "PASS",
+    "manifest_entries": 12
+  },
+  "environment": {
+    "node": "22.16.0",
+    "isolation": "separate user/network namespace, only lo, IPv4/IPv6 main tables empty, Node file allowlist",
+    "address_space_bytes": 17179869184,
+    "heap_mb": 256,
+    "cpu_seconds": 30,
+    "artifact_limit_bytes": 4194304
+  },
+  "scenario": {
+    "duration_ms": 1400,
+    "note_on_ms": 300,
+    "note_off_ms": 700,
+    "button_down_ms": 850,
+    "button_up_ms": 950,
+    "encoder_ms": 1100
+  },
+  "profiles": {
+    "sloop-wasm": {
+      "engine_sha256": "51e59fe254602733d2fce4b78a3464351997026db0a4004a27bcbde7e2f7373f",
+      "request_sha256": "25f32d599dc5c4638fbf0fe4319278526bf7c5442f932630ef1bff9b8641d217",
+      "worker_stdout_sha256": "f8a1b80f224cb92bc1fd947022eecc3dd7dc2b0965d2934d2c05532f218b5d5d",
+      "lcd_sha256": "d5b6d0a2819cbf1c990c958185ea2824897c7c3ec8f6179c944a9c4e7c5ec065",
+      "pcm_sha256": "48935164e55968060281c6ef47d500536334ee31603171046ffaa227f99e62ba",
+      "peak": 0.42724609375
+    },
+    "felucca-wasm": {
+      "engine_sha256": "b6918fca8fa30bb70bb2038f6aeed3f586f74e169f0a8b49c4dd0467a8d2a5c2",
+      "request_sha256": "56469e3c728c3fa3884d13f9bbd3e3f6a8db16220d6cc4364a4b6994c6061e86",
+      "worker_stdout_sha256": "a8cbea4601b01d6f25abcb623fa4abb36473c73890f137e96060735744875a09",
+      "lcd_sha256": "5d725332dfe96790ca6808a7d7d688f766f5d1fb33db479feba1cd234ef3c32d",
+      "pcm_sha256": "181b6b2f5fe9fe07e5b8ca012f8246ba71ed06bab756d4d1c212baf028f34a83",
+      "peak": 0.496490478515625
+    }
+  },
+  "common": {
+    "runs_per_profile": 2,
+    "repeat_json_equal": true,
+    "lcd_bytes": 115200,
+    "lcd_geometry": "240x240 RGB565LE nonuniform",
+    "pcm_bytes": 494592,
+    "pcm_frames": 61824,
+    "pcm_channels": 2,
+    "pcm_rate": 44100,
+    "independent_artifact_hash_and_finite_sample_readback": "PASS",
+    "panel": "DISPATCHED",
+    "midi": "DISPATCHED",
+    "boot": "OBSERVED",
+    "flash": "RESTORE_VERIFIED",
+    "flash_changed": false
+  },
+  "limitations": [
+    "Local staging harness calls exact worker directly, not central dispatcher, queue or central receipt verifier",
+    "16 GiB address space local test limit only; original policy unchanged",
+    "No physical MIDI/USB/analog, no semantic flash save or independent remote consumer identity",
+    "No new hosted profile coverage, no raw capture or private kit publication"
+  ]
+}
