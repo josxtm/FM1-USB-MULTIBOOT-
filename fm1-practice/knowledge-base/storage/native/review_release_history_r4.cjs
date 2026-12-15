@@ -13,6 +13,31 @@ const targets=[
  {"id":"niagara","repo":"evanyerburgh/niagara-drift","tag":"v0.5","sha":"45810215988134220278a0dcd8ef397ad580c28d1a84e925cd5d391f1b421f59","size":611729,"labOnly":true},
  {"id":"dub","repo":"sbegueria/fm1-dub","tag":"v1.6.2","sha":"1745bbdb604654cf201bb772d71bf0903902e1c1491a442f9ea6d1849d70623f","size":609975}
 ];
+// TOP20 historical variants: only exact primary FM-1 asset names, no SMK/card/1core substitutions.
+const prefixes={grimm:'grimm',melodee:'melodee',choralroot:'choralroot',ghoulbox:'ghoulbox',loom:'loom',h1:'h1',niagara:'niagara-drift',dub:'dub'};
+function primaryAssetName(t,tag){
+ const p=prefixes[t.id];if(!p)return null;
+ const v=tag.match(t.id==='ghoulbox'?/^ghoulbox-v([0-9]+\.[0-9]+(?:\.[0-9]+)?)$/:/^v([0-9]+\.[0-9]+(?:\.[0-9]+)?)$/)?.[1];
+ return v?(t.id==='grimm'?'grimm.fwsc':p+'-'+v+'.fwsc'):null;
+}
+async function verifyHistory(t,rows,ix){
+ if(!prefixes[t.id])return;
+ const eligible=rows.slice(ix).filter(r=>!r.prerelease&&primaryAssetName(t,r.tag_name));
+ if(eligible.length<3){console.log('TOP20_HISTORY_BLOCKED '+JSON.stringify({id:t.id,reason:'INSUFFICIENT_HISTORY',eligible:eligible.length}));return;}
+ for(const r of eligible.slice(1,3)){
+  const name=primaryAssetName(t,r.tag_name),assets=r.assets.filter(a=>a.name===name);
+  if(assets.length!==1){console.log('TOP20_HISTORY_BLOCKED '+JSON.stringify({id:t.id,tag:r.tag_name,reason:'ASSET_NOT_UNIQUE'}));continue;}
+  const a=assets[0],expected='https://github.com/'+t.repo+'/releases/download/'+r.tag_name+'/'+name;
+  if(a.browser_download_url!==expected||!/^sha256:[0-9a-f]{64}$/.test(a.digest||'')||!Number.isSafeInteger(a.size)||a.size<1||a.size>16*1024*1024){
+   console.log('TOP20_HISTORY_BLOCKED '+JSON.stringify({id:t.id,tag:r.tag_name,reason:'INVALID_PIN'}));continue;
+  }
+  try{
+   const bytes=await get(expected,16*1024*1024),sha=crypto.createHash('sha256').update(bytes).digest('hex');
+   if(bytes.length!==a.size||a.digest!=='sha256:'+sha)throw Error('DIGEST_MISMATCH');
+   console.log('TOP20_HISTORY_MATCH '+JSON.stringify({id:t.id,tag:r.tag_name,name,size:bytes.length,sha,labOnly:t.labOnly===true,repo:t.repo,published:r.published_at}));
+  }catch(e){console.log('TOP20_HISTORY_BLOCKED '+JSON.stringify({id:t.id,tag:r.tag_name,reason:String(e.message).slice(0,100)}));}
+ }
+}
 const allowed=new Set(['github.com','release-assets.githubusercontent.com','objects.githubusercontent.com']);
 async function get(url,limit){
  for(let n=0;n<4;n++){
@@ -41,6 +66,7 @@ async function get(url,limit){
     matches.push({name:a.name,size:bytes.length,sha,releaseDigest:a.digest??null,tag:t.tag,repo:t.repo});
    }
    console.log('RELEASE_MATCH '+JSON.stringify({id:t.id,labOnly:t.labOnly===true,matches}));
+   if(matches.length===1)await verifyHistory(t,rows,ix);
   }catch(e){console.log('RELEASE_BLOCKED '+JSON.stringify({id:t.id,reason:String(e.message).slice(0,100)}));}
  }
 })().catch(e=>{console.error(String(e.message));process.exitCode=1;});
