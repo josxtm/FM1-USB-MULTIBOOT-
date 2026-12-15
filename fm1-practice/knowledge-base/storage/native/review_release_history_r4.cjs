@@ -11,10 +11,12 @@ const targets=[
  {"id":"loom","repo":"charlesvestal/fm1-loom","tag":"v0.36","sha":"b47292a885019a7d315c36910675f6cb34a90fb2c42258cd6fc06c7946907f1e","size":723220,"labOnly":true},
  {"id":"h1","repo":"jakehandy/h1","tag":"v0.4.0","sha":"e4c76478e8093d89a108d0f11e8ad3cae299a239ae950eb1cd2a1abafa8045a1","size":616099,"labOnly":true},
  {"id":"niagara","repo":"evanyerburgh/niagara-drift","tag":"v0.5","sha":"45810215988134220278a0dcd8ef397ad580c28d1a84e925cd5d391f1b421f59","size":611729,"labOnly":true},
- {"id":"dub","repo":"sbegueria/fm1-dub","tag":"v1.6.2","sha":"1745bbdb604654cf201bb772d71bf0903902e1c1491a442f9ea6d1849d70623f","size":609975}
+ {"id":"dub","repo":"sbegueria/fm1-dub","tag":"v1.6.2","sha":"1745bbdb604654cf201bb772d71bf0903902e1c1491a442f9ea6d1849d70623f","size":609975},
+ {"id":"karma","repo":"eatyourgreensstudio-dotcom/karma-fm1","tag":"v3.1.6","sha":"e9620b28b2d29f816036dbf40f824b9339da6b68ab0a0cead8c65135152c41e1","size":610092},
+ {"id":"tether","repo":"utopick/fm1-pocket","tag":"tether-v1.0","sha":"98e6deff2277889d4880cf655c407d72addcd589b4164bf59fef3dbbdd1a6d35","size":612223}
 ];
 // TOP20 historical variants: only exact primary FM-1 asset names, no SMK/card/1core substitutions.
-const prefixes={grimm:'grimm',melodee:'melodee',choralroot:'choralroot',ghoulbox:'ghoulbox',loom:'loom',h1:'h1',niagara:'niagara-drift',dub:'dub'};
+const prefixes={grimm:'grimm',melodee:'melodee',choralroot:'choralroot',ghoulbox:'ghoulbox',loom:'loom',h1:'h1',niagara:'niagara-drift',dub:'dub',karma:'karma'};
 function primaryAssetName(t,tag){
  const p=prefixes[t.id];if(!p)return null;
  const v=tag.match(t.id==='ghoulbox'?/^ghoulbox-v([0-9]+\.[0-9]+(?:\.[0-9]+)?)$/:/^v([0-9]+\.[0-9]+(?:\.[0-9]+)?)$/)?.[1];
