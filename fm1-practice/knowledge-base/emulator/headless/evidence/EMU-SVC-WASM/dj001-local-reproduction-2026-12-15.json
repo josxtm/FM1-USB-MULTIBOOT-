@@ -1,0 +1,83 @@
+{
+  "schema": "fm1.execution.evidence/v1",
+  "date": "2026-12-15",
+  "status": "PASS_LOCAL_ORIGINAL_ADAPTER_REPRODUCTION",
+  "adapter": {
+    "name": "FM1-EMULATOR-LAB-EMU-DJ-001-r1.zip",
+    "bytes": 20146,
+    "sha256": "73f9b1ed91a4ce65b159c7293562f3332fbc28563c0a5d28fb17c362737879f1",
+    "headless_sha256": "298a2901a776b4b847926e151d7dcbd8bad19d572a503e0ffb9cb9ba36357184",
+    "manifest": "12/12",
+    "crc": "PASS"
+  },
+  "environment": {
+    "node": "22.16.0",
+    "network_namespace": "distinct; only lo; IPv4 and IPv6 main tables empty",
+    "node_fs_permissions": "read only exact script and engine; no write grant",
+    "virtual_address_limit_bytes": 17179869184,
+    "heap_mb": 256,
+    "cpu_seconds": 30,
+    "core": 0,
+    "cgroup_memory_max_bytes": 4294967296
+  },
+  "initial_attempts": [
+    {
+      "status": "NOT_EXECUTED",
+      "reason": "sysfs interface check did not reflect network namespace; replaced test by socket.if_nameindex"
+    },
+    {
+      "status": "ERROR",
+      "reason": "Node V8 allocation failure with 8 GiB virtual address limit; one SLOOP attempt aborted"
+    }
+  ],
+  "profiles": {
+    "sloop-wasm": {
+      "engine_sha256": "51e59fe254602733d2fce4b78a3464351997026db0a4004a27bcbde7e2f7373f",
+      "bytes": 1037422,
+      "executions": 2,
+      "repeat_stdout_identical": true,
+      "baseline_json_exact": true,
+      "lcd": {
+        "idle": "0234094f1af7577b4ab32fffa21182b6fd335119263ebf1648dcffc5b1988ab4",
+        "button": "8ea807fe7a0b77d048809a865c6e327ed2eca4f7ab2aa9f8d04ef5fc44ae57b3",
+        "encoder": "e2f77ef442336ab1ad095a863dfa8b1dcb1eac6593bd0dc3b33d1108c57d8084"
+      },
+      "midi_on": {
+        "frames": 14080,
+        "peak": 0.4443359375,
+        "sha256": "d0c18133de291210bbdc9d2bf57979a77e0e0cfca8e38d79197904b5ae74bbd5"
+      },
+      "flash_bytes": 458752,
+      "flash_changed": false,
+      "flash_restored_equal": true
+    },
+    "felucca-wasm": {
+      "engine_sha256": "b6918fca8fa30bb70bb2038f6aeed3f586f74e169f0a8b49c4dd0467a8d2a5c2",
+      "bytes": 982652,
+      "executions": 2,
+      "repeat_stdout_identical": true,
+      "baseline_json_exact": true,
+      "lcd": {
+        "idle": "04ebcd827395607c154caf809e2f7f99b84aed5a39ff2a07ed5eedd62efed2dd",
+        "button": "2b3af16a96f4c484c844e491d89122660327583119d005c68e5fd4e8423215a5",
+        "encoder": "57e04a21b19b9840033e6d0348f0fcc5c0f74a2d4c30639abf400a147ef3ac5a"
+      },
+      "midi_on": {
+        "frames": 14080,
+        "peak": 0.49932861328125,
+        "sha256": "612d5db91f6f55890191ce1470a5c8ba110f856597cdbc6a96685bbcd826fe0f"
+      },
+      "flash_bytes": 458752,
+      "flash_changed": false,
+      "flash_restored_equal": true
+    }
+  },
+  "limits": [
+    "Original DJ001 headless.mjs probe, not central dispatcher or queue",
+    "Local single-user executor only; hosted original coverage remains 4/9",
+    "16 GiB virtual address limit is local test adaptation, not change to central policy",
+    "Flash unchanged in these fixtures; no semantic save claim",
+    "No physical USB, analog output, SysEx or production deployment claim",
+    "No raw signals or private adapter published"
+  ]
+}
