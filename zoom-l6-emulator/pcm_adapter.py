@@ -69,6 +69,8 @@ def prepare(sources, output):
     check(type(sources) is list and 1 <= len(sources) <= 6, 'source count')
     converted = [convert(s) for s in sources]
     check(len({c for c,_,_ in converted}) == len(converted), 'duplicate destination')
+    # QEMU shares one loop cursor; shorter channels would be zero-padded by the guest model.
+    check(len({r['output_frames'] for _,_,r in converted}) == 1, 'incompatible loop lengths after conversion; align inputs explicitly')
     output = Path(output)
     output.mkdir(mode=0o700, exist_ok=False)
     try:
