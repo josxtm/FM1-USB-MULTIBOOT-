@@ -1,0 +1,174 @@
+{
+  "schema": 1,
+  "version": "1.0.0",
+  "date": "2026-12-08",
+  "quality": "research",
+  "limitations": "Análisis de los MP4 aportados por el propietario; se recuperó la voz del segundo y se leyeron los rótulos del primero, sin transcripción oral utilizable. Las referencias YouTube corresponden al orden aportado. Versiones del tutorial no visibles; las versiones de ports Teensy no identifican las versiones nativas del vídeo. Sin pruebas físicas propias, compilación ni TX. No publicar vídeos, transcripción literal ni archivos privados. Solo investigación documental; no autoriza cambios de firmware, hardware, bootloader, QueryGate ni fases STEPPA. LINK y MUSIC ANALYZER no son destinos técnicos habilitados en project-registry.json; solo se anotan como interesados conceptuales. CI inicial rechazó los destinos de servicio/consumidor directo; se conservan solo practice/analyzer, SCREEN consume compatibilidad de ANALIZER. No ampliar registros ni permisos.",
+  "tutorials": {
+    "FM-1 original": {
+      "ver": "no identificada",
+      "typ": "video",
+      "src": "https://youtu.be/7G52RcD3Bdw",
+      "goal": "Guía de controles y primera secuencia según vídeo 02:54–10:16",
+      "steps": [
+        "Seleccionar preset y algoritmo; MASTER regula volumen y OCTAVE cambia octava.",
+        "EFFECT ajusta tipo, frecuencia de corte, resonancia y activación; SELECT navega y permite ordenar efectos.",
+        "EDIT selecciona uno de seis operadores; SELECT cambia páginas; GLOBAL configura MIDI y velocidad.",
+        "SAVE guarda el preset; ARP activa arpegios; RECORD introduce notas, PLAY reproduce y SEQUENCE configura el patrón."
+      ],
+      "warning": "Contrastar controles con versión nativa; no generalizar equivalencia exacta con DX7.",
+      "module": "firmware.tutorials",
+      "targets": [
+        "practice"
+      ],
+      "verification_status": "confirmed",
+      "evidence": [
+        {
+          "kind": "video",
+          "reference": "https://youtu.be/7G52RcD3Bdw"
+        }
+      ],
+      "integration_status": {
+        "practice": "pending"
+      }
+    },
+    "Mutable Dreams": {
+      "ver": "no identificada",
+      "typ": "video",
+      "src": "https://youtu.be/7G52RcD3Bdw",
+      "goal": "Ayuda contextual y control de seis pistas según vídeo 12:07–15:05",
+      "steps": [
+        "SELECT potenciómetro elige pista y ALGORITHM su sonido.",
+        "PRESET cambia el conjunto de sonidos previa confirmación.",
+        "SELECT botón silencia pista, ENVELOPE deshace, LFO congela la memoria granular.",
+        "Mantener pulsado un botón para consultar ayuda contextual; EDIT modifica la pista."
+      ],
+      "warning": "La asignación corresponde a la versión demostrada, no a todas las versiones.",
+      "module": "firmware.tutorials",
+      "targets": [
+        "practice"
+      ],
+      "verification_status": "confirmed",
+      "evidence": [
+        {
+          "kind": "video",
+          "reference": "https://youtu.be/7G52RcD3Bdw"
+        }
+      ],
+      "integration_status": {
+        "practice": "pending"
+      }
+    },
+    "SLOOP": {
+      "ver": "no identificada",
+      "typ": "video",
+      "src": "https://youtu.be/7G52RcD3Bdw",
+      "goal": "Crear percusión y bajo en una groovebox de cuatro pistas según vídeo 15:05–20:00",
+      "steps": [
+        "SELECT ajusta BPM, PRESET sonido y ALGORITHM pista.",
+        "Seleccionar pista 4; en SEQUENCE elegir sonido con teclas superiores y pasos con las inferiores.",
+        "Elegir pista de bajo y sonido; RECORD espera la primera nota.",
+        "HOME muestra niveles, pasos y panorámica. SAVE guarda proyecto."
+      ],
+      "warning": "La combinación SELECT/SAVE para el navegador de sonidos requiere confirmación por versión; no se presume port Teensy ni hardware propio.",
+      "module": "firmware.tutorials",
+      "targets": [
+        "practice"
+      ],
+      "verification_status": "confirmed",
+      "evidence": [
+        {
+          "kind": "video",
+          "reference": "https://youtu.be/7G52RcD3Bdw"
+        }
+      ],
+      "integration_status": {
+        "practice": "pending"
+      }
+    }
+  },
+  "catalogue": [],
+  "extra_leads": [
+    {
+      "name": "BBL MOD SWAPPER — arquitectura externa y ports",
+      "url": "https://github.com/UnkleBlairy/BBL-MOD-SWAPPER/blob/gh-pages/source/README.md",
+      "status": "El Teensy 4.1 ejecuta firmwares C portados; el FM-1 requiere firmware terminal. ROMS/*.R1, SD FAT32 y almacenamiento DATA/STATES. Catálogo ports/index.html muestra 122 entradas, cinco porter tested (BBL Jam Box 1.0.1, Felucca 1.8.1, JIANT FM 10.8.42, SLOOP 2.8.5, X0X 1.3); las restantes no probadas según tabla, no equivalen a validación independiente. README resumen antiguo discrepa en versiones. No confundir con firmware nativo. GPL-3.0 runtime; terminal MPL-2.0. No instalar.",
+      "module": "documentation.leads",
+      "targets": [
+        "practice"
+      ],
+      "verification_status": "confirmed",
+      "evidence": [
+        {
+          "kind": "documentation",
+          "reference": "https://github.com/UnkleBlairy/BBL-MOD-SWAPPER/blob/gh-pages/source/README.md"
+        },
+        {
+          "kind": "documentation",
+          "reference": "https://unkleblairy.github.io/BBL-MOD-SWAPPER/guide/"
+        },
+        {
+          "kind": "documentation",
+          "reference": "https://unkleblairy.github.io/BBL-MOD-SWAPPER/ports/"
+        },
+        {
+          "kind": "video",
+          "reference": "https://youtu.be/G_-TGSgE2Ec"
+        }
+      ],
+      "integration_status": {
+        "practice": "pending"
+      }
+    },
+    {
+      "name": "BBL terminal CDC — discrepancia de informe I y protocolo A5 5A",
+      "url": "https://github.com/UnkleBlairy/BBL-MOD-SWAPPER/blob/gh-pages/source/fm1-terminal/terminal.c",
+      "status": "LINK_PROTOCOL.md describe trama A5 5A tipo longitud LE y L spans RLE RGB565 panel high byte first, A audio estéreo PCM16 LE 44.1 kHz 128 frames, D LED, Z sync, I entradas cada 4 ms, R redraw. terminal.c blob b7b099c56236b9115aa9de8c53923cc97a31677f líneas 407–535 y 717–738 fija PK_MAX=4096, emite I de 30 bytes con rst offset 27, boots 28, gen 29; doc omite los dos bytes de diagnóstico. No confundir con SysEx fm1-base. No hay CRC de paquete en framing descrito. El terminal emite I y R, por lo que RX ONLY no permite operar el protocolo completo. Propuesta de fixture pasivo offline, no implementación.",
+      "module": "transport.usb",
+      "targets": [
+        "analyzer"
+      ],
+      "verification_status": "confirmed",
+      "evidence": [
+        {
+          "kind": "source_code",
+          "reference": "https://github.com/UnkleBlairy/BBL-MOD-SWAPPER/blob/gh-pages/source/fm1-terminal/terminal.c#L717-L738"
+        },
+        {
+          "kind": "documentation",
+          "reference": "https://github.com/UnkleBlairy/BBL-MOD-SWAPPER/blob/gh-pages/source/docs/LINK_PROTOCOL.md"
+        }
+      ],
+      "integration_status": {
+        "analyzer": "pending"
+      }
+    },
+    {
+      "name": "BBL MOD SWAPPER — audio USB multipista y MIDI",
+      "url": "https://unkleblairy.github.io/BBL-MOD-SWAPPER/ports/",
+      "status": "El vídeo muestra 12 pistas DAW y afirma canales separados por pista y FX; ports/index.html blob ebcb259de5f2584003c5c2c17b6264d4d17a30a1 menciona grabación de 18 canales (máster estéreo + hasta seis stems estéreo + delay y reverb estéreo), no 10. La lectura directa de source/docs/MULTITRACK.md y source/ports/common/teensy_stems.h devolvió 404: falta confirmar descriptores, versión y mapeo real en ALSA. El MIDI.md documenta USB MIDI en Teensy y TRS IN reenviado en M; hay diferencias de revisión respecto de LINK_PROTOCOL.md. El audio aislado puede servir como referencia de MUSIC ANALIZER y el MIDI a LINK, sin asignar destinos no registrados. No se ha hecho ensayo físico ni enumeración USB.",
+      "module": "transport.usb",
+      "targets": [
+        "analyzer"
+      ],
+      "verification_status": "pending",
+      "evidence": [
+        {
+          "kind": "video",
+          "reference": "https://youtu.be/G_-TGSgE2Ec"
+        },
+        {
+          "kind": "documentation",
+          "reference": "https://unkleblairy.github.io/BBL-MOD-SWAPPER/ports/"
+        },
+        {
+          "kind": "documentation",
+          "reference": "https://github.com/UnkleBlairy/BBL-MOD-SWAPPER/blob/gh-pages/source/docs/MIDI.md"
+        }
+      ],
+      "integration_status": {
+        "analyzer": "pending"
+      }
+    }
+  ]
+}
