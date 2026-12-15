@@ -32,3 +32,17 @@ Place the excerpt in the private working directory containing td3_excerpt_probe.
 timeout 55 python td3_excerpt_probe.py APPIMAGE_EXTRACTED_ROOT PRIVATE_FIRMWARE_ZIP
 ```
 Run in a trusted, isolated local environment with pinned inputs; check exit and both QEMU process exits, not just printed PASS. Local supervisor uses wall-time settling and is experimental; consolidated host remains pending. Result: PASS for a short historical native capture fed into actual L6; not full-pattern playback, fresh TD3 execution, simultaneous FM1 engines or live stream. The explicit test gain is 0.01 to avoid clipping; this is not physical level calibration.
+
+## INIT-016 — reusable private L6 session and independent readback
+The existing `l6_session.py` was re-read from the feature branch and matches local executed blob 08405a4593438863559a63781e8707aca1ba3a1a. This is a private local candidate, not an installed service. Use the same input manifest described in INIT-014, actual pinned QEMU AppImage extraction and owner firmware ZIP:
+```sh
+timeout 80 python l6_session.py APPIMAGE_EXTRACTED_ROOT PRIVATE_FIRMWARE_ZIP manifest.json NEW_PRIVATE_RUN_DIR --duration 2000
+```
+The runner supports 500–5000 guest ms, fixed MASTER ADC and channel level gestures, automatic isolated temporary state, file-backed looping inputs and a bounded capture of MASTER. The input sources must remain available for independent readback. The run output has guest logs, master.s32 (48 kHz stereo s32le) and receipt.json; original inputs are not republished. No user-defined control sequences, SD session API, arbitrary ports, USB or MIDI streaming through this candidate API yet. Guest clocks and wall time differ; the capture window is buffered, not sample-exact. The executable SHA is pinned; the extracted dependency tree is not independently pinned by this runner. Use only a trusted local single-user environment.
+Consumers can verify a capture without starting QEMU, using an independently supplied receipt SHA and source manifest, the same pinned pcm_adapter.py and tested NumPy/SciPy versions:
+```sh
+python verify_session.py PRIVATE_RUN_DIR --receipt-sha256 EXPECTED_RECEIPT_SHA256 --manifest manifest.json
+python -m unittest -v test_pcm_adapter test_verify_session
+python -O -m unittest -q test_pcm_adapter test_verify_session
+```
+READBACK_VERIFIED means the receipt matches an external digest, original source bytes are re-read and preparation recomputed, metadata/command count/exit and capture length/hash checks pass, and numerical peak/RMS are measured. Guest capture tolerance is up to 200 ms clock overshoot and +/-4800 frames vs elapsed, not evidence of exact sample timing. The verifier is offline, does not authenticate origin, independently verify executed guest commands, validate timing in real time, or qualify physical fidelity. Source path authorization and external pin custody belong to the existing private protocol. No new central dispatcher registration, service deployment or CHO destination. See INIT-016 in KNOWN_ISSUES.md.
