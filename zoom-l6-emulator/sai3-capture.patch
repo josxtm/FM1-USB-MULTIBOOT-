@@ -1,13 +1,22 @@
 diff --git a/emulator/qemu/hw/arm/l6max.c b/emulator/qemu/hw/arm/l6max.c
 --- a/emulator/qemu/hw/arm/l6max.c
 +++ b/emulator/qemu/hw/arm/l6max.c
-@@ -428,2 +428,3 @@
+@@ -425,8 +425,9 @@
+     GByteArray *audio_pending;
+     bool audio_primed;
+     FILE *audio_raw_capture;
 -    FILE *audio_tdm_capture;
 -    FILE *audio_dma_source_capture;
 +    FILE *audio_tdm_capture;
 +    unsigned audio_tdm_capture_bus; /* index in profile->sai_bases */
 +    FILE *audio_dma_source_capture;
-@@ -3079,2 +3080,11 @@
+     bool audio_dma_source_capture_header_written;
+     unsigned audio_tdm_capture_slots;
+     uint64_t audio_tdm_capture_limit_frames;
+@@ -3076,8 +3077,17 @@
+                     }
+                 }
+                 words = l6_sai_tx_frame(sai, tx_samples, words);
 -                if (i == 0 && s->audio_tdm_capture) {
 -                    if (!s->audio_tdm_capture_slots) {
 +                if (i == s->audio_tdm_capture_bus && s->audio_tdm_capture) {
@@ -21,13 +30,25 @@ diff --git a/emulator/qemu/hw/arm/l6max.c b/emulator/qemu/hw/arm/l6max.c
 +                }
 +                if (i == s->audio_tdm_capture_bus && s->audio_tdm_capture) {
 +                    if (!s->audio_tdm_capture_slots) {
-@@ -3167,1 +3177,4 @@
+                         s->audio_tdm_capture_slots = words;
+                     }
+                     for (unsigned slot = 0;
+@@ -3164,7 +3174,10 @@
+     if (s->audio_tdm_capture && s->audio_tdm_capture_slots) {
+         uint8_t raw_tdm[64 * L6_SAI_FIFO_DEPTH * sizeof(uint32_t)];
+         if (ftell(s->audio_tdm_capture) == 0) {
 -            static const uint8_t header[4] = { 'L', '6', 'T', 'D' };
 +            const uint8_t header[4] = {
 +                'L', '6', s->audio_tdm_capture_bus ? 'A' : 'T',
 +                s->audio_tdm_capture_bus ? '3' : 'D'
 +            };
-@@ -4689,2 +4702,12 @@
+             uint8_t metadata[12];
+             stl_le_p(metadata, s->audio_service_rate_hz);
+             stl_le_p(metadata + 4, s->audio_tdm_capture_slots);
+@@ -4686,8 +4699,18 @@
+                                  raw_capture_path);
+             }
+         }
 -        if (tdm_capture_path && *tdm_capture_path) {
 -            s->audio_tdm_capture = g_fopen(tdm_capture_path, "wb");
 +        const char *tdm_bus = g_getenv("L6_AUDIO_TDM_BUS");
@@ -42,7 +63,13 @@ diff --git a/emulator/qemu/hw/arm/l6max.c b/emulator/qemu/hw/arm/l6max.c
 +        }
 +        if (tdm_capture_path && *tdm_capture_path) {
 +            s->audio_tdm_capture = g_fopen(tdm_capture_path, "wb");
-@@ -4698,4 +4721,10 @@
+             if (!s->audio_tdm_capture) {
+                 error_setg_errno(&error_fatal, errno,
+                                  "could not open L6_AUDIO_TDM_CAPTURE '%s'",
+@@ -4695,10 +4718,16 @@
+             }
+             const char *limit_seconds =
+                 g_getenv("L6_AUDIO_TDM_CAPTURE_SECONDS");
 -            if (limit_seconds && *limit_seconds) {
 -                char *end = NULL;
 -                guint64 seconds = g_ascii_strtoull(limit_seconds, &end, 10);
@@ -57,3 +84,6 @@ diff --git a/emulator/qemu/hw/arm/l6max.c b/emulator/qemu/hw/arm/l6max.c
 +                guint64 seconds = g_ascii_strtoull(limit_seconds, &end, 10);
 +                if (!end || *end || !seconds || seconds >
 +                    (s->audio_tdm_capture_bus == 1 ? 60 : 3600)) {
+                     error_setg(&error_fatal,
+                                "L6_AUDIO_TDM_CAPTURE_SECONDS must be an integer from 1 to 3600");
+                 } else {
