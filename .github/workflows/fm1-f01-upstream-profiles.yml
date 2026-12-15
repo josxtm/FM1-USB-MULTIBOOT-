@@ -48,3 +48,7 @@ jobs:
           py="$(find /opt/hostedtoolcache/Python -path '*/3.12.*/x64/bin/python3' -print | sort -V | tail -1)"
           test -x "$py"
           "$py" -B pilot.py "$work/pilot" "$work/rootfs/usr"
+          # Reuse the staged, hash-verified inventory; no new public ingress.
+          curl --fail --silent --show-error --location --max-time 30 --proto '=https' 'https://raw.githubusercontent.com/josxtm/FM1-USB-MULTIBOOT-/023f55e4ef0c9624da83b5214e0dbf7e4e216522/fm1-practice/knowledge-base/emulator/headless/probe_wasm_service_readiness.py' -o wasm_service.py
+          test "$(git hash-object wasm_service.py)" = '1513dfa55698f734eafa0dc6ca63cf25fd796eab'
+          "$py" -B wasm_service.py "$work/pilot"
