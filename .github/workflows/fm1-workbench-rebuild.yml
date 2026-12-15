@@ -61,6 +61,44 @@ jobs:
           print('FM1_WORKBENCH_REPRODUCTION', 'EXACT_MATCH' if hashes==[expected,expected] else 'DIFFERENT_CANDIDATE_NOT_ACCEPTED')
           if hashes[0]!=hashes[1]: raise RuntimeError('nondeterministic output')
           PY
+      - name: Package exact open reactor and corresponding-source information
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/workbench-rebuild"
+          test "$(stat -c %s reactor-0.wasm)" = 295723
+          echo 'a62ea3c162750815e8b18b5760ba24c4b5e12fdcd690ce69c038c3c76f3c9b80  reactor-0.wasm' | sha256sum -c -
+          cmp reactor-0.wasm reactor-1.wasm
+          mkdir transfer
+          cp reactor-0.wasm transfer/workbench-v14.wasm
+          cp source/LICENSE.md source/THIRD_PARTY.md transfer/
+          cp source/tools/Build-Web.ps1 transfer/
+          curl --fail --silent --show-error --location --max-time 30 --proto '=https' 'https://raw.githubusercontent.com/josxtm/FM1-USB-MULTIBOOT-/7c4341d24bcd352a47817a4388d4bf32b0e926cb/fm1-practice/knowledge-base/emulator/headless/build_workbench_reactor.py' -o transfer/build_workbench_reactor.py
+          test "$(git hash-object transfer/build_workbench_reactor.py)" = a589df60e45954972b217b917c536df9f2ab38d7
+          cat > transfer/SOURCE.txt <<'EOF'
+          Unmodified manufacturer open web reactor; GPLv3 and applicable third-party terms.
+          Corresponding source, including headers and manufacturer build scripts:
+          https://github.com/m-vave/fm1_open/tree/4c7496daac04a95ff10d1afdcc8f9ead2dbabc41
+          https://github.com/m-vave/fm1_open/archive/4c7496daac04a95ff10d1afdcc8f9ead2dbabc41.tar.gz
+          WASI SDK 27:
+          https://github.com/WebAssembly/wasi-sdk/releases/tag/wasi-sdk-27
+          https://github.com/WebAssembly/wasi-sdk/tree/wasi-sdk-27
+          Reproduce with included build_workbench_reactor.py in a fresh directory
+          containing the pinned source/ and wasi-sdk-27.0-x86_64-linux/ directories.
+          No proprietary device SDK binary library is linked or included here.
+          No private adapter, firmware, physical hardware or GUI.
+          EOF
+          # Include complete open web compilation source, headers, notices and
+          # scripts; no proprietary device libraries or hardware firmware.
+          git -C source archive --format=tar.gz --prefix=source/ --output="$PWD/transfer/corresponding-web-source.tar.gz" HEAD app web third_party/synth sdk/include tools/Build-Web.ps1 LICENSE.md THIRD_PARTY.md
+          echo 'FM1_WORKBENCH_TRANSFER_EXACT 295723 a62ea3c162750815e8b18b5760ba24c4b5e12fdcd690ce69c038c3c76f3c9b80'
+      - name: Return open reactor with notices and source
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: fm1-workbench-exact-open-reactor
+          path: ${{ runner.temp }}/workbench-rebuild/transfer/
+          retention-days: 1
+          if-no-files-found: error
       - name: Remove ephemeral inputs and output
         if: always()
         shell: bash
