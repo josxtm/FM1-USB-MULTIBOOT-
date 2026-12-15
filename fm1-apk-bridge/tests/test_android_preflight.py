@@ -1,6 +1,6 @@
 import subprocess
 import unittest
-from android_preflight import inspect
+from checks.android_preflight import inspect
 
 class AndroidPreflightTests(unittest.TestCase):
     def check(self, values, serial='emulator-5554'):
