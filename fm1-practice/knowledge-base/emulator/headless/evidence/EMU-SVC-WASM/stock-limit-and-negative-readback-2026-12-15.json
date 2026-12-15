@@ -1,0 +1,49 @@
+{
+  "schema": "fm1.execution.evidence/v1",
+  "date": "2026-12-15",
+  "status": "PASS_STOCK_RESOURCE_LIMIT_AND_NEGATIVE_READBACK",
+  "prior_evidence_commit": "651f2f07f1af797a7f20ca4cc62b4d60db3488bf",
+  "resource_policy": {
+    "stock_virtual_address_bytes": 8589934592,
+    "heap_mb": 256,
+    "cpu_seconds": 30,
+    "artifact_limit_bytes": 4194304,
+    "cgroup_memory_bytes": 4294967296,
+    "node": "22.16.0",
+    "local_host_adapter": "Explicit Node PATH and isolated network preflight; stock prlimit binary, no override",
+    "previous_16GiB_test": "PASS, not necessary in subsequent nonroot runs; prior direct probe allocation failure not established as general defect"
+  },
+  "real_service_runs": 4,
+  "standalone_dispatcher_smoke_runs": 1,
+  "profile_receipts": {
+    "sloop-wasm": {
+      "runs": 2,
+      "receipt_sha256": "a68d9326376d632c1d3dd5a4c5214d16eaa227f133faff729d2c86376ab9181b"
+    },
+    "felucca-wasm": {
+      "runs": 2,
+      "receipt_sha256": "ae77592025747f22eef7da61d444a9f8336899099ee7bc9ea506c32f18d2be21"
+    }
+  },
+  "checks": {
+    "receipt_hashes_equal_previous": "PASS",
+    "queue_reopen": "PASS",
+    "duplicate": "NO_NEW_CLAIM",
+    "unauthorized_request": "DENIED",
+    "negative_verifier_cases_per_profile": 5,
+    "negative_verifier_total": 10,
+    "negative_results": {
+      "wrong_external_pin": "REJECTED",
+      "altered_request": "REJECTED",
+      "altered_LCD_byte": "REJECTED",
+      "altered_PCM_byte": "REJECTED",
+      "unexpected_artifact": "REJECTED"
+    }
+  },
+  "limitations": [
+    "Local single-user executor; original source and resource policy unchanged",
+    "Negative checks performed on previous 16GiB-run captures; altered copies only, originals preserved",
+    "No new hosted coverage or independent consumer identity",
+    "Workbench historical exact compile output not locally available; no matching reactor artifact returned from run 49202716907"
+  ]
+}
