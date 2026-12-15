@@ -1,0 +1,500 @@
+{
+  "schema": "fm1.fwi.abstract-fixture/v1",
+  "id": "FWI-BB-COMMON-001",
+  "status": "PLANNED_NOT_EXECUTED",
+  "source": "FWI-TEST-MATRIX-001.md",
+  "tempo_bpm": 128,
+  "steps": 16,
+  "bars_per_independent_run": 1,
+  "duration_ms": 3000,
+  "pre_roll_ms": 500,
+  "bar_end_ms": 2375,
+  "post_roll_ms": 625,
+  "timing_quantization": "round absolute sixteenth-note timestamp to nearest ms",
+  "repetitions_required": 3,
+  "role_mapping": "UNAPPROVED_PROFILE_ADAPTER_REQUIRED",
+  "notes": [
+    {
+      "role": "kick",
+      "step": 1,
+      "note": 36,
+      "velocity": 100,
+      "length_steps": 1
+    },
+    {
+      "role": "kick",
+      "step": 5,
+      "note": 36,
+      "velocity": 100,
+      "length_steps": 1
+    },
+    {
+      "role": "kick",
+      "step": 9,
+      "note": 36,
+      "velocity": 100,
+      "length_steps": 1
+    },
+    {
+      "role": "kick",
+      "step": 13,
+      "note": 36,
+      "velocity": 100,
+      "length_steps": 1
+    },
+    {
+      "role": "hat",
+      "step": 3,
+      "note": 42,
+      "velocity": 75,
+      "length_steps": 1
+    },
+    {
+      "role": "hat",
+      "step": 7,
+      "note": 42,
+      "velocity": 75,
+      "length_steps": 1
+    },
+    {
+      "role": "hat",
+      "step": 11,
+      "note": 42,
+      "velocity": 75,
+      "length_steps": 1
+    },
+    {
+      "role": "hat",
+      "step": 15,
+      "note": 42,
+      "velocity": 75,
+      "length_steps": 1
+    },
+    {
+      "role": "bass",
+      "step": 3,
+      "note": 36,
+      "velocity": 100,
+      "length_steps": 1
+    },
+    {
+      "role": "bass",
+      "step": 6,
+      "note": 36,
+      "velocity": 100,
+      "length_steps": 1
+    },
+    {
+      "role": "bass",
+      "step": 8,
+      "note": 39,
+      "velocity": 100,
+      "length_steps": 1
+    },
+    {
+      "role": "bass",
+      "step": 11,
+      "note": 36,
+      "velocity": 100,
+      "length_steps": 1
+    },
+    {
+      "role": "bass",
+      "step": 14,
+      "note": 43,
+      "velocity": 100,
+      "length_steps": 1
+    },
+    {
+      "role": "pluck",
+      "step": 1,
+      "note": 60,
+      "velocity": 85,
+      "length_steps": 1
+    },
+    {
+      "role": "pluck",
+      "step": 4,
+      "note": 63,
+      "velocity": 85,
+      "length_steps": 1
+    },
+    {
+      "role": "pluck",
+      "step": 7,
+      "note": 67,
+      "velocity": 85,
+      "length_steps": 1
+    },
+    {
+      "role": "pluck",
+      "step": 10,
+      "note": 60,
+      "velocity": 85,
+      "length_steps": 1
+    },
+    {
+      "role": "pluck",
+      "step": 13,
+      "note": 70,
+      "velocity": 85,
+      "length_steps": 1
+    },
+    {
+      "role": "pluck",
+      "step": 16,
+      "note": 67,
+      "velocity": 85,
+      "length_steps": 1
+    },
+    {
+      "role": "pad",
+      "step": 1,
+      "note": 48,
+      "velocity": 65,
+      "length_steps": 8
+    },
+    {
+      "role": "pad",
+      "step": 1,
+      "note": 55,
+      "velocity": 65,
+      "length_steps": 8
+    },
+    {
+      "role": "pad",
+      "step": 1,
+      "note": 60,
+      "velocity": 65,
+      "length_steps": 8
+    }
+  ],
+  "events": [
+    {
+      "at_ms": 500,
+      "type": "note_on",
+      "role": "kick",
+      "note": 36,
+      "velocity": 100
+    },
+    {
+      "at_ms": 500,
+      "type": "note_on",
+      "role": "pad",
+      "note": 48,
+      "velocity": 65
+    },
+    {
+      "at_ms": 500,
+      "type": "note_on",
+      "role": "pad",
+      "note": 55,
+      "velocity": 65
+    },
+    {
+      "at_ms": 500,
+      "type": "note_on",
+      "role": "pad",
+      "note": 60,
+      "velocity": 65
+    },
+    {
+      "at_ms": 500,
+      "type": "note_on",
+      "role": "pluck",
+      "note": 60,
+      "velocity": 85
+    },
+    {
+      "at_ms": 617,
+      "type": "note_off",
+      "role": "kick",
+      "note": 36,
+      "velocity": 0
+    },
+    {
+      "at_ms": 617,
+      "type": "note_off",
+      "role": "pluck",
+      "note": 60,
+      "velocity": 0
+    },
+    {
+      "at_ms": 734,
+      "type": "note_on",
+      "role": "bass",
+      "note": 36,
+      "velocity": 100
+    },
+    {
+      "at_ms": 734,
+      "type": "note_on",
+      "role": "hat",
+      "note": 42,
+      "velocity": 75
+    },
+    {
+      "at_ms": 852,
+      "type": "note_off",
+      "role": "bass",
+      "note": 36,
+      "velocity": 0
+    },
+    {
+      "at_ms": 852,
+      "type": "note_off",
+      "role": "hat",
+      "note": 42,
+      "velocity": 0
+    },
+    {
+      "at_ms": 852,
+      "type": "note_on",
+      "role": "pluck",
+      "note": 63,
+      "velocity": 85
+    },
+    {
+      "at_ms": 969,
+      "type": "note_off",
+      "role": "pluck",
+      "note": 63,
+      "velocity": 0
+    },
+    {
+      "at_ms": 969,
+      "type": "note_on",
+      "role": "kick",
+      "note": 36,
+      "velocity": 100
+    },
+    {
+      "at_ms": 1086,
+      "type": "note_off",
+      "role": "kick",
+      "note": 36,
+      "velocity": 0
+    },
+    {
+      "at_ms": 1086,
+      "type": "note_on",
+      "role": "bass",
+      "note": 36,
+      "velocity": 100
+    },
+    {
+      "at_ms": 1203,
+      "type": "note_off",
+      "role": "bass",
+      "note": 36,
+      "velocity": 0
+    },
+    {
+      "at_ms": 1203,
+      "type": "note_on",
+      "role": "hat",
+      "note": 42,
+      "velocity": 75
+    },
+    {
+      "at_ms": 1203,
+      "type": "note_on",
+      "role": "pluck",
+      "note": 67,
+      "velocity": 85
+    },
+    {
+      "at_ms": 1320,
+      "type": "note_off",
+      "role": "hat",
+      "note": 42,
+      "velocity": 0
+    },
+    {
+      "at_ms": 1320,
+      "type": "note_off",
+      "role": "pluck",
+      "note": 67,
+      "velocity": 0
+    },
+    {
+      "at_ms": 1320,
+      "type": "note_on",
+      "role": "bass",
+      "note": 39,
+      "velocity": 100
+    },
+    {
+      "at_ms": 1438,
+      "type": "note_off",
+      "role": "bass",
+      "note": 39,
+      "velocity": 0
+    },
+    {
+      "at_ms": 1438,
+      "type": "note_off",
+      "role": "pad",
+      "note": 48,
+      "velocity": 0
+    },
+    {
+      "at_ms": 1438,
+      "type": "note_off",
+      "role": "pad",
+      "note": 55,
+      "velocity": 0
+    },
+    {
+      "at_ms": 1438,
+      "type": "note_off",
+      "role": "pad",
+      "note": 60,
+      "velocity": 0
+    },
+    {
+      "at_ms": 1438,
+      "type": "note_on",
+      "role": "kick",
+      "note": 36,
+      "velocity": 100
+    },
+    {
+      "at_ms": 1555,
+      "type": "note_off",
+      "role": "kick",
+      "note": 36,
+      "velocity": 0
+    },
+    {
+      "at_ms": 1555,
+      "type": "note_on",
+      "role": "pluck",
+      "note": 60,
+      "velocity": 85
+    },
+    {
+      "at_ms": 1672,
+      "type": "note_off",
+      "role": "pluck",
+      "note": 60,
+      "velocity": 0
+    },
+    {
+      "at_ms": 1672,
+      "type": "note_on",
+      "role": "bass",
+      "note": 36,
+      "velocity": 100
+    },
+    {
+      "at_ms": 1672,
+      "type": "note_on",
+      "role": "hat",
+      "note": 42,
+      "velocity": 75
+    },
+    {
+      "at_ms": 1789,
+      "type": "note_off",
+      "role": "bass",
+      "note": 36,
+      "velocity": 0
+    },
+    {
+      "at_ms": 1789,
+      "type": "note_off",
+      "role": "hat",
+      "note": 42,
+      "velocity": 0
+    },
+    {
+      "at_ms": 1906,
+      "type": "note_on",
+      "role": "kick",
+      "note": 36,
+      "velocity": 100
+    },
+    {
+      "at_ms": 1906,
+      "type": "note_on",
+      "role": "pluck",
+      "note": 70,
+      "velocity": 85
+    },
+    {
+      "at_ms": 2023,
+      "type": "note_off",
+      "role": "kick",
+      "note": 36,
+      "velocity": 0
+    },
+    {
+      "at_ms": 2023,
+      "type": "note_off",
+      "role": "pluck",
+      "note": 70,
+      "velocity": 0
+    },
+    {
+      "at_ms": 2023,
+      "type": "note_on",
+      "role": "bass",
+      "note": 43,
+      "velocity": 100
+    },
+    {
+      "at_ms": 2141,
+      "type": "note_off",
+      "role": "bass",
+      "note": 43,
+      "velocity": 0
+    },
+    {
+      "at_ms": 2141,
+      "type": "note_on",
+      "role": "hat",
+      "note": 42,
+      "velocity": 75
+    },
+    {
+      "at_ms": 2258,
+      "type": "note_off",
+      "role": "hat",
+      "note": 42,
+      "velocity": 0
+    },
+    {
+      "at_ms": 2258,
+      "type": "note_on",
+      "role": "pluck",
+      "note": 67,
+      "velocity": 85
+    },
+    {
+      "at_ms": 2375,
+      "type": "note_off",
+      "role": "pluck",
+      "note": 67,
+      "velocity": 0
+    }
+  ],
+  "checks": {
+    "note_count": true,
+    "event_count": true,
+    "balanced": true,
+    "tempo_exact": true,
+    "window": true,
+    "sorted": true,
+    "quota_native": true,
+    "continuous_four_bars_over_quota": true,
+    "roles": true,
+    "valid_midi": true,
+    "pairing": true
+  },
+  "limitations": [
+    "Abstract roles, not a universal emulator v1 request. No MIDI channel mapping approved.",
+    "Three independent repetitions cannot establish continuous four-bar sequencing, persistence or clock stability.",
+    "Do not execute until exact subject, profile, engine, capability mapping, isolation and custody are verified."
+  ]
+}
