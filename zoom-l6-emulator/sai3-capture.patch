@@ -85,5 +85,6 @@ diff --git a/emulator/qemu/hw/arm/l6max.c b/emulator/qemu/hw/arm/l6max.c
 +                if (!end || *end || !seconds || seconds >
 +                    (s->audio_tdm_capture_bus == 1 ? 60 : 3600)) {
                      error_setg(&error_fatal,
-                                "L6_AUDIO_TDM_CAPTURE_SECONDS must be an integer from 1 to 3600");
+-                               "L6_AUDIO_TDM_CAPTURE_SECONDS must be an integer from 1 to 3600");
++                               "L6_AUDIO_TDM_CAPTURE_SECONDS outside allowed range");
                  } else {
