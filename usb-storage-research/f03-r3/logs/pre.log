@@ -1,0 +1,162 @@
+    Updating crates.io index
+ Downloading crates ...
+  Downloaded alsa v0.9.1
+  Downloaded downcast-rs v1.2.1
+  Downloaded cc v1.7.0
+  Downloaded httparse v1.10.1
+  Downloaded alsa-sys v0.3.1
+  Downloaded nix v0.24.3
+  Downloaded cpufeatures v0.2.17
+  Downloaded crypto-common v0.1.7
+  Downloaded block-buffer v0.10.4
+  Downloaded fastrand v2.5.0
+  Downloaded getrandom v0.2.17
+  Downloaded bytes v1.12.1
+  Downloaded generic-array v0.14.7
+  Downloaded find-msvc-tools v0.1.14
+  Downloaded bitflags v2.13.2
+  Downloaded autocfg v1.5.1
+  Downloaded dasp_sample v0.11.0
+  Downloaded dlib v0.5.3
+  Downloaded memoffset v0.6.5
+  Downloaded cfg-if v1.0.5
+  Downloaded digest v0.10.7
+  Downloaded errno v0.3.14
+  Downloaded itoa v1.0.18
+  Downloaded jobserver v0.1.35
+  Downloaded lazy_static v1.5.1
+  Downloaded bitflags v1.3.2
+  Downloaded byteorder v1.5.0
+  Downloaded data-encoding v2.11.1
+  Downloaded libloading v0.8.9
+  Downloaded getrandom v0.4.3
+  Downloaded log v0.4.34
+  Downloaded midir v0.10.4
+  Downloaded once_cell v1.21.4
+  Downloaded pkg-config v0.3.34
+  Downloaded memchr v2.8.3
+  Downloaded http v1.5.0
+  Downloaded minifb v0.28.0
+  Downloaded cpal v0.15.3
+  Downloaded libc v0.2.190
+  Downloaded ppv-lite86 v0.2.21
+  Downloaded proc-macro2 v1.0.107
+  Downloaded rand_chacha v0.3.1
+  Downloaded rand_core v0.6.4
+  Downloaded rand v0.8.8
+  Downloaded scoped-tls v1.0.1
+  Downloaded raw-window-handle v0.6.2
+  Downloaded quote v1.0.47
+  Downloaded rustix v1.1.5
+  Downloaded thiserror v1.0.69
+  Downloaded serde v1.0.229
+  Downloaded wayland-client v0.29.5
+  Downloaded shlex v2.0.1
+  Downloaded serde_core v1.0.229
+  Downloaded syn v2.0.119
+  Downloaded wayland-scanner v0.29.5
+  Downloaded serde_derive v1.0.229
+  Downloaded utf-8 v0.7.6
+  Downloaded wayland-cursor v0.29.5
+  Downloaded zmij v1.0.23
+  Downloaded sha1 v0.10.7
+  Downloaded thiserror-impl v1.0.69
+  Downloaded version_check v0.9.5
+  Downloaded xcursor v0.3.11
+  Downloaded smallvec v1.16.3
+  Downloaded typenum v1.20.1
+  Downloaded tempfile v3.27.0
+  Downloaded x11-dl v2.21.0
+  Downloaded unicode-ident v1.0.26
+  Downloaded serde_json v1.0.151
+  Downloaded wayland-commons v0.29.5
+  Downloaded xml-rs v0.8.29
+  Downloaded wayland-protocols v0.29.5
+  Downloaded tungstenite v0.24.0
+  Downloaded wayland-sys v0.29.5
+  Downloaded syn v3.0.7
+  Downloaded zerocopy v0.8.63
+  Downloaded linux-raw-sys v0.12.1
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.26
+   Compiling quote v1.0.47
+   Compiling cfg-if v1.0.5
+   Compiling libc v0.2.190
+   Compiling pkg-config v0.3.34
+   Compiling fm1-core v0.6.0 (/tmp/e/crates/fm1-core)
+   Compiling fm1-isa v0.6.0 (/tmp/e/crates/fm1-isa)
+   Compiling xml-rs v0.8.29
+   Compiling autocfg v1.5.1
+   Compiling memoffset v0.6.5
+   Compiling wayland-scanner v0.29.5
+   Compiling version_check v0.9.5
+   Compiling generic-array v0.14.7
+   Compiling wayland-sys v0.29.5
+   Compiling libloading v0.8.9
+   Compiling serde_core v1.0.229
+   Compiling once_cell v1.21.4
+   Compiling bitflags v1.3.2
+   Compiling dlib v0.5.3
+   Compiling fm1-soc v0.6.0 (/tmp/e/crates/fm1-soc)
+   Compiling zmij v1.0.23
+   Compiling zerocopy v0.8.63
+   Compiling bitflags v2.13.2
+   Compiling itoa v1.0.18
+   Compiling lazy_static v1.5.1
+   Compiling typenum v1.20.1
+   Compiling nix v0.24.3
+   Compiling wayland-client v0.29.5
+   Compiling alsa-sys v0.3.1
+   Compiling syn v3.0.7
+   Compiling smallvec v1.16.3
+   Compiling serde_json v1.0.151
+   Compiling serde v1.0.229
+   Compiling wayland-commons v0.29.5
+error: failed to run custom build command for `alsa-sys v0.3.1`
+
+Caused by:
+  process didn't exit successfully: `/tmp/e/target/debug/build/alsa-sys/01f06a4c5fbf5a33/out/build_script_build` (exit status: 101)
+  --- stdout
+  cargo:rerun-if-env-changed=ALSA_NO_PKG_CONFIG
+  cargo:rerun-if-env-changed=PKG_CONFIG_x86_64-unknown-linux-gnu
+  cargo:rerun-if-env-changed=PKG_CONFIG_x86_64_unknown_linux_gnu
+  cargo:rerun-if-env-changed=HOST_PKG_CONFIG
+  cargo:rerun-if-env-changed=PKG_CONFIG
+  cargo:rerun-if-env-changed=ALSA_STATIC
+  cargo:rerun-if-env-changed=ALSA_DYNAMIC
+  cargo:rerun-if-env-changed=PKG_CONFIG_ALL_STATIC
+  cargo:rerun-if-env-changed=PKG_CONFIG_ALL_DYNAMIC
+  cargo:rerun-if-env-changed=PKG_CONFIG_PATH_x86_64-unknown-linux-gnu
+  cargo:rerun-if-env-changed=PKG_CONFIG_PATH_x86_64_unknown_linux_gnu
+  cargo:rerun-if-env-changed=HOST_PKG_CONFIG_PATH
+  cargo:rerun-if-env-changed=PKG_CONFIG_PATH
+  cargo:rerun-if-env-changed=PKG_CONFIG_LIBDIR_x86_64-unknown-linux-gnu
+  cargo:rerun-if-env-changed=PKG_CONFIG_LIBDIR_x86_64_unknown_linux_gnu
+  cargo:rerun-if-env-changed=HOST_PKG_CONFIG_LIBDIR
+  cargo:rerun-if-env-changed=PKG_CONFIG_LIBDIR
+  cargo:rerun-if-env-changed=PKG_CONFIG_SYSROOT_DIR_x86_64-unknown-linux-gnu
+  cargo:rerun-if-env-changed=PKG_CONFIG_SYSROOT_DIR_x86_64_unknown_linux_gnu
+  cargo:rerun-if-env-changed=HOST_PKG_CONFIG_SYSROOT_DIR
+  cargo:rerun-if-env-changed=PKG_CONFIG_SYSROOT_DIR
+
+  --- stderr
+
+  thread 'main' (1920) panicked at /home/USER/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/alsa-sys-0.3.1/build.rs:13:18:
+
+  pkg-config exited with status code 1
+  > PKG_CONFIG_ALLOW_SYSTEM_LIBS=1 PKG_CONFIG_ALLOW_SYSTEM_CFLAGS=1 pkg-config --libs --cflags alsa
+
+  pkg-config output:
+    Package alsa was not found in the pkg-config search path.
+    Perhaps you should add the directory containing `alsa.pc'
+    to the PKG_CONFIG_PATH environment variable
+    Package 'alsa', required by 'virtual:world', not found
+
+  The system library `alsa` required by crate `alsa-sys` was not found.
+  The file `alsa.pc` needs to be installed and the PKG_CONFIG_PATH environment variable must contain its parent directory.
+  The PKG_CONFIG_PATH environment variable is not set.
+
+  HINT: if you have installed the library, try setting PKG_CONFIG_PATH to the directory containing `alsa.pc`.
+
+  note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+warning: build failed, waiting for other jobs to finish...

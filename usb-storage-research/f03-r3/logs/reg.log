@@ -1,0 +1,90 @@
++ set -e
++ inc=vendor/fm1-usb-stick/src
++ cc -std=c11 -shared -fPIC -O2 -Wall -Wextra -Werror -Ivendor/fm1-usb-stick/src -If02-r3 f02-r2/msc.c vendor/fm1-usb-stick/src/fat_ro.c f02-r4/fat_bridge.c -o /tmp/libbridge.so
++ python f02-r4/test_fat_bridge.py /tmp/libbridge.so -v
+test_bad_cluster (__main__.Tests.test_bad_cluster) ... ok
+test_cycle (__main__.Tests.test_cycle) ... ok
+test_duplicate (__main__.Tests.test_duplicate) ... ok
+test_early_eoc (__main__.Tests.test_early_eoc) ... ok
+test_fragmented (__main__.Tests.test_fragmented) ... ok
+test_geometry (__main__.Tests.test_geometry) ... ok
+test_lfn_rejected (__main__.Tests.test_lfn_rejected) ... ok
+test_long_chain (__main__.Tests.test_long_chain) ... ok
+test_mbr (__main__.Tests.test_mbr) ... ok
+test_mirror (__main__.Tests.test_mirror) ... ok
+test_payload_digest (__main__.Tests.test_payload_digest) ... ok
+test_read_error (__main__.Tests.test_read_error) ... ok
+test_root_crosslink (__main__.Tests.test_root_crosslink) ... ok
+test_unchanged (__main__.Tests.test_unchanged) ... ok
+test_undersized_buffer (__main__.Tests.test_undersized_buffer) ... ok
+test_wrong_name (__main__.Tests.test_wrong_name) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 1.032s
+
+OK
++ python -O f02-r4/test_fat_bridge.py /tmp/libbridge.so -q
+----------------------------------------------------------------------
+Ran 16 tests in 0.592s
+
+OK
++ cc -std=c11 -shared -fPIC -O1 -g -fsanitize=undefined -fno-sanitize-recover=all -Wall -Wextra -Werror -Ivendor/fm1-usb-stick/src -If02-r3 f02-r2/msc.c vendor/fm1-usb-stick/src/fat_ro.c f02-r4/fat_bridge.c -o /tmp/libbridge-ubsan.so
++ python f02-r4/test_fat_bridge.py /tmp/libbridge-ubsan.so -q
+----------------------------------------------------------------------
+Ran 16 tests in 1.070s
+
+OK
++ python f03-host/test_usb_host.py /tmp/libbridge.so -v
+test_address (__main__.Tests.test_address) ... ok
+test_bad_cbw (__main__.Tests.test_bad_cbw) ... ok
+test_bus_reset_invalidates (__main__.Tests.test_bus_reset_invalidates) ... ok
+test_config_before_address (__main__.Tests.test_config_before_address) ... ok
+test_configuration_descriptor (__main__.Tests.test_configuration_descriptor) ... ok
+test_detach_mid_read (__main__.Tests.test_detach_mid_read) ... ok
+test_device_descriptor (__main__.Tests.test_device_descriptor) ... ok
+test_digest (__main__.Tests.test_digest) ... ok
+test_enumerate (__main__.Tests.test_enumerate) ... ok
+test_extract (__main__.Tests.test_extract) ... ok
+test_immutable_medium (__main__.Tests.test_immutable_medium) ... ok
+test_isolation (__main__.Tests.test_isolation) ... ok
+test_mbr (__main__.Tests.test_mbr) ... ok
+test_same_capacity_replacement (__main__.Tests.test_same_capacity_replacement) ... ok
+test_stall_recovery (__main__.Tests.test_stall_recovery) ... ok
+test_timeout_recovery (__main__.Tests.test_timeout_recovery) ... ok
+test_unconfigured (__main__.Tests.test_unconfigured) ... ok
+test_write_rejected (__main__.Tests.test_write_rejected) ... ok
+test_wrong_endpoint (__main__.Tests.test_wrong_endpoint) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 2.357s
+
+OK
++ python -O f03-host/test_usb_host.py /tmp/libbridge.so -q
+----------------------------------------------------------------------
+Ran 19 tests in 2.603s
+
+OK
++ python f03-host/test_usb_host.py /tmp/libbridge-ubsan.so -q
+----------------------------------------------------------------------
+Ran 19 tests in 3.497s
+
+OK
++ python f03-sie/test_sie.py /tmp/libbridge.so -q
+----------------------------------------------------------------------
+Ran 14 tests in 1.783s
+
+OK
++ python -O f03-sie/test_sie.py /tmp/libbridge.so -q
+----------------------------------------------------------------------
+Ran 14 tests in 1.917s
+
+OK
++ python f03-sie/test_sie.py /tmp/libbridge-ubsan.so -q
+----------------------------------------------------------------------
+Ran 14 tests in 2.302s
+
+OK
++ sha256sum /tmp/libbridge-ubsan.so /tmp/libbridge.so
+5540cfbfa7e45c8bdd63dd72056a662302ee1ed52f09d5bd3bc3ed5e61841719  /tmp/libbridge-ubsan.so
+dbe1ac96be417cdbbd86df5e85663e56c378d61ee912be370d30f6d04636d9bd  /tmp/libbridge.so
+0

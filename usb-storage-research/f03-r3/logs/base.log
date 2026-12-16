@@ -1,0 +1,174 @@
+   Compiling serde_derive v1.0.229
+   Compiling alsa-sys v0.3.1
+   Compiling wayland-client v0.29.5
+   Compiling zmij v1.0.23
+   Compiling zerocopy v0.8.63
+   Compiling getrandom v0.2.17
+   Compiling rustix v1.1.5
+   Compiling memchr v2.8.3
+   Compiling shlex v2.0.1
+   Compiling scoped-tls v1.0.1
+   Compiling getrandom v0.4.3
+   Compiling downcast-rs v1.2.1
+   Compiling find-msvc-tools v0.1.14
+   Compiling cc v1.7.0
+   Compiling ppv-lite86 v0.2.21
+   Compiling serde_json v1.0.151
+   Compiling rand_core v0.6.4
+   Compiling serde v1.0.229
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.7
+   Compiling wayland-protocols v0.29.5
+   Compiling x11-dl v2.21.0
+   Compiling syn v2.0.119
+   Compiling linux-raw-sys v0.12.1
+   Compiling thiserror v1.0.69
+   Compiling httparse v1.10.1
+   Compiling thiserror-impl v1.0.69
+   Compiling digest v0.10.7
+   Compiling alsa v0.9.1
+   Compiling rand_chacha v0.3.1
+   Compiling minifb v0.28.0
+   Compiling cpufeatures v0.2.17
+   Compiling cpal v0.15.3
+   Compiling xcursor v0.3.11
+   Compiling fastrand v2.5.0
+   Compiling bytes v1.12.1
+   Compiling http v1.5.0
+   Compiling tempfile v3.27.0
+   Compiling wayland-cursor v0.29.5
+   Compiling sha1 v0.10.7
+   Compiling rand v0.8.8
+   Compiling fm1-map v0.6.0 (/tmp/e/crates/fm1-map)
+   Compiling log v0.4.34
+   Compiling fm1-live v0.6.0 (/tmp/e/crates/fm1-live)
+   Compiling byteorder v1.5.0
+   Compiling fm1-emu v0.6.0 (/tmp/e/crates/fm1-emu)
+   Compiling utf-8 v0.7.6
+   Compiling dasp_sample v0.11.0
+   Compiling raw-window-handle v0.6.2
+   Compiling data-encoding v2.11.1
+   Compiling tungstenite v0.24.0
+   Compiling midir v0.10.4
+   Compiling fm1-web v0.6.0 (/tmp/e/crates/fm1-web)
+   Compiling fm1-soc v0.6.0 (/tmp/e/crates/fm1-soc)
+   Compiling fm1-core v0.6.0 (/tmp/e/crates/fm1-core)
+   Compiling fm1-isa v0.6.0 (/tmp/e/crates/fm1-isa)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 53.74s
+     Running unittests src/lib.rs (target/debug/build/fm1-core/31b325d195003bb5/out/fm1_core-31b325d195003bb5)
+
+running 97 tests
+test jit::tests::a_block_cut_at_32_ops_has_no_probe_copy ... ok
+test jit::tests::a_probe_copy_ends_the_runners_call_at_the_stop ... ok
+test jit::tests::a_runners_stretch_leaves_where_a_call_would_end ... ok
+test jit::tests::a_window_shorter_than_the_access_takes_the_bus ... ok
+test jit::tests::an_evicted_body_is_listed_again ... ok
+test jit::tests::code_store_exits_before_following_instruction ... ok
+test jit::tests::a_dropped_code_cache_is_unmapped ... ok
+test jit::tests::compiled_blocks_match_interpreter ... ok
+test jit::tests::compiled_blocks_match_interpreter_off_the_inline_ram_paths ... ok
+test jit::tests::compiled_ops_match_interpreter_from_random_state ... ok
+test jit::tests::compiled_swapped_pairs_match_the_pair_rule ... ok
+test jit::tests::computed_jump_to_all_ones_goes_back_to_rust ... ok
+test jit::tests::computed_jumps_continue_through_the_table ... ok
+test jit::tests::direct_ops_match_interpreter_with_aliases_and_edge_fields ... ok
+test jit::tests::if_else_blocks_with_their_then_part_match_the_careful_path ... ok
+test jit::tests::ram_chain_rejects_changed_target_and_respects_budget ... ok
+test jit::tests::ram_guards_compare_the_write_count_inline ... ok
+test jit::tests::what_compiled_code_refers_to_is_kept_with_it ... ok
+test jit_x64::tests::encodings_match_llvm_mc ... ok
+test size_report::line_sizes ... ok
+test tests::a_4_byte_alu_pair_head_is_a_pair ... ok
+test tests::a_blocks_sizes_give_what_len_to_counts ... ok
+test tests::a_callees_own_loop_does_not_end_the_callers_construct ... ok
+test tests::a_callees_own_loop_does_not_end_the_callers_construct_in_blocks ... ok
+test tests::a_goto_back_out_of_a_then_part_ends_the_construct ... ok
+test tests::a_goto_back_out_of_a_then_part_ends_the_construct_in_blocks ... ok
+test tests::a_refused_jit_is_not_asked_for_again ... ok
+test tests::a_store_into_its_own_block_runs_the_new_instruction ... ok
+test tests::a_word_the_chip_traps_on_is_the_buses_to_raise_or_the_runs_halt ... ok
+test tests::alu4_shapes ... ok
+test jit::tests::compiled_ops_match_interpreter_off_the_inline_ram_paths ... ok
+test tests::and_not_takes_a_register_above_r7 ... ok
+test tests::bit_test_branches_both_ways ... ok
+test tests::bitfield_extract_is_not_an_add ... ok
+test tests::bit_ops_as_an_fm1_runs_them ... ok
+test tests::block_moves_up_and_down ... ok
+test tests::builtin_encodings ... ok
+test tests::call_l6_jumps_and_sets_rets ... ok
+test tests::carry_flags_64bit_add_sub ... ok
+test tests::compiled_swapped_pairs_stop_where_the_interpreter_does ... ok
+test tests::composed_matches_observed_table ... ok
+test tests::corpus_unseen_offsets_decode ... ok
+test tests::dsp_encodings ... ok
+test tests::fast_head_part_is_head_part ... ok
+test tests::flag_producer_with_a_later_reader_stays_careful ... ok
+test tests::flags_and_stack_words_as_an_fm1_has_them ... ok
+test tests::flags_of_logic_ops_and_shifts ... ok
+test tests::flags_read_after_a_jump_keep_the_add_careful ... ok
+test tests::float_nans_as_an_fm1_gives_them ... ok
+test tests::fpu_ops_and_float_compare ... ok
+test tests::goto_rel_jumps ... ok
+test tests::icfg_restores_the_global_enable ... ok
+test tests::if_block_with_else ... ok
+test tests::compiled_prefixes_inside_constructs_match_the_careful_path ... ok
+test tests::lockset_retries_while_the_other_core_holds_it ... ok
+test tests::mem_shift_by_register ... ok
+test tests::memory_accesses_as_an_fm1_runs_them ... ok
+test tests::mov_imm_l2_loads_algebra ... ok
+test tests::multiply_immediate_dual_issue ... ok
+test tests::nested_if_blocks_are_counted_to_a_depth ... ok
+test tests::nop_runs_at_entry ... ok
+test tests::pair_access_modes ... ok
+test tests::pair_head_and_not_shifted_runs ... ok
+test tests::pair_head_byte_extract ... ok
+test tests::pair_head_special_register_moves ... ok
+test tests::pair_heads_keep_what_they_wrote_as_an_fm1_does ... ok
+test tests::pair_multiply_accumulate ... ok
+test tests::pair_multiply_subtract ... ok
+test tests::pair_multiply_subtract_dual_issue ... ok
+test tests::pair_op_heads_from_their_bytes_run_in_blocks_as_stepped ... FAILED
+test tests::pair_store_and_load ... ok
+test tests::psr_bits_as_an_fm1_has_them ... ok
+test tests::push_pop_register_mask ... ok
+test tests::push_pop_sparse_register_mask_without_rets ... ok
+test tests::register_increment_accesses ... ok
+test tests::rep_block_runs_register_count_times ... ok
+test tests::rep_runs_at_most_32_times ... ok
+test tests::rets_mask_pop_and_pair_micro_ops ... ok
+test tests::sets_flags_is_what_exec_fast_does ... ok
+test tests::shift_and_add_fields ... ok
+test tests::shift_counts_as_an_fm1_takes_them ... ok
+test tests::shift_imm_high_source_register ... ok
+test tests::short_shift_by_32 ... ok
+test tests::slow_path_histogram_keys ... ok
+test tests::sp_pair_store_and_rev8 ... ok
+test tests::sp_pair_store_large_offset ... ok
+test tests::sreg_moves_any_register ... ok
+test tests::strict_costs_of_a_swapped_pair_match_step ... ok
+test tests::swapped_pair_in_a_block ... ok
+test tests::inc_mem_micro_ops_match_the_raw_arm ... ok
+test tests::swapped_pairs_match_the_pair_rule ... ok
+test tests::the_block_table_begun_again_mid_run_changes_nothing ... ok
+test tests::syntax_micro_ops_match_exec_syntax ... ok
+test tests::unsupported_class_halts ... ok
+test tests::the_pair_ops_registers_are_the_ones_they_use ... ok
+test tests::word_negative_offsets ... ok
+test tests::vendor_encodings ... ok
+
+failures:
+
+---- tests::pair_op_heads_from_their_bytes_run_in_blocks_as_stepped stdout ----
+
+thread 'tests::pair_op_heads_from_their_bytes_run_in_blocks_as_stepped' (6628) panicked at crates/fm1-core/src/lib.rs:7153:113:
+attempt to add with overflow
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    tests::pair_op_heads_from_their_bytes_run_in_blocks_as_stepped
+
+test result: FAILED. 96 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 26.00s
+
+error: test failed, to rerun pass `-p fm1-core --lib`
+101

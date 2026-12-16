@@ -1,0 +1,514 @@
+diff --git a/crates/fm1-soc/examples/probe.rs b/crates/fm1-soc/examples/probe.rs
+new file mode 100644
+index 0000000..dc4efdc
+--- /dev/null
++++ b/crates/fm1-soc/examples/probe.rs
+@@ -0,0 +1,28 @@
++//! Bridge for the research fixture. No CPU instructions or firmware.
++use fm1_core::Bus;
++use fm1_soc::{usb::USB_LO, Soc, RAM_BASE};
++use std::io::{self, Read, Write};
++fn main() -> io::Result<()> {
++    let mut soc = Soc::new(65536, vec![]);
++    soc.attach_host(std::fs::read("medium.img")?);
++    let mut input = io::stdin().lock();
++    let mut out = io::stdout().lock();
++    let mut req = [0; 200];
++    while input.read(&mut req[..1])? != 0 {
++        input.read_exact(&mut req[1..])?;
++        let a = u32::from_le_bytes(req[..4].try_into().unwrap());
++        let v = u32::from_le_bytes(req[4..8].try_into().unwrap());
++        assert!((USB_LO..=USB_LO + 32).contains(&a));
++        let pointer = matches!(a - USB_LO, 24 | 28 | 32);
++        for (i, &b) in req[8..].iter().enumerate() {
++            soc.ram.write8(i as u32, b)
++        }
++        soc.write32(a, if pointer { RAM_BASE + v } else { v });
++        let r = soc.read32(a);
++        out.write_all(&if pointer { r - RAM_BASE } else { r }.to_le_bytes())?;
++        let bytes: [u8; 512] = std::array::from_fn(|i| soc.ram.read8(i as u32));
++        out.write_all(&bytes)?;
++        out.flush()?;
++    }
++    Ok(())
++}
+diff --git a/crates/fm1-soc/src/host.rs b/crates/fm1-soc/src/host.rs
+new file mode 100644
+index 0000000..23de8c6
+--- /dev/null
++++ b/crates/fm1-soc/src/host.rs
+@@ -0,0 +1,378 @@
++//! Synthetic polled USB0 host, based on the F03-R2 register fixture.
++use super::{Ram, RAM_BASE};
++use std::collections::VecDeque;
++const DEVICE: [u8; 18] = [18, 1, 0, 2, 0, 0, 0, 64, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1];
++const CONFIG: [u8; 32] = [
++    9, 2, 32, 0, 1, 1, 0, 128, 50, 9, 4, 0, 0, 2, 8, 6, 80, 0, 7, 5, 1, 2, 64, 0, 0, 7, 5, 129, 2,
++    64, 0, 0,
++];
++#[derive(Default)]
++pub struct Host {
++    image: Box<[u8]>,
++    generation: u64,
++    session: Option<u64>,
++    mm: [u32; 9],
++    global: [u8; 16],
++    ep: [[u8; 32]; 2],
++    address: u8,
++    configured: bool,
++    halt: [bool; 2],
++    setup: Option<[u8; 8]>,
++    status_out: bool,
++    packets: VecDeque<Vec<u8>>,
++}
++impl Host {
++    pub fn new(image: Vec<u8>) -> Self {
++        assert!(
++            !image.is_empty() && image.len() % 512 == 0 && image.len() / 512 <= u32::MAX as usize
++        );
++        Self {
++            image: image.into_boxed_slice(),
++            ..Self::default()
++        }
++    }
++    pub fn disconnect(&mut self) {
++        let generation = self.generation.wrapping_add(1);
++        *self = Self {
++            generation,
++            ..Self::default()
++        };
++    }
++    pub fn reset(&mut self) {
++        let image = std::mem::take(&mut self.image);
++        self.disconnect();
++        self.image = image;
++    }
++    pub fn read(&self, i: usize) -> u32 {
++        match i {
++            0 => self.mm[0] | if self.image.is_empty() { 0 } else { 0x20000 },
++            1..=3 | 6..=8 => self.mm[i],
++            _ => 0,
++        }
++    }
++    pub fn write(&mut self, i: usize, v: u32, ram: &mut Ram) {
++        match i {
++            0 if v == 0x25 => self.mm[0] = v,
++            0 => self.reset(),
++            2 | 3 | 6..=8 => self.mm[i] = v,
++            1 => {
++                self.mm[1] = 0;
++                if self.mm[0] != 0x25 || self.image.is_empty() {
++                    return;
++                }
++                let r = ((v >> 8) & 63) as usize;
++                if r >= 48 {
++                    return;
++                }
++                let mut b = v as u8;
++                let e = self.global[14] as usize;
++                if v & 0x4000 != 0 {
++                    b = if r < 16 {
++                        self.global[r]
++                    } else {
++                        self.ep[e][r - 16]
++                    };
++                } else if r < 16 {
++                    match r {
++                        14 if b > 1 => return,
++                        15 => {
++                            self.global[r] = if b == 3 { 0x47 } else { b & 3 };
++                        }
++                        1 => {
++                            if self.global[1] & 8 != 0 && b & 8 == 0 {
++                                self.session = Some(self.generation);
++                                self.address = 0;
++                                self.configured = false;
++                                self.halt = [false; 2];
++                                self.packets.clear();
++                                self.setup = None;
++                                self.status_out = false;
++                                self.ep = [[0; 32]; 2];
++                                self.global[0] = 0;
++                            }
++                            self.global[r] = b;
++                        }
++                        _ => self.global[r] = b,
++                    }
++                } else {
++                    let active = self.session == Some(self.generation)
++                        && self.global[15] & 4 != 0
++                        && self.global[1] & 8 == 0
++                        && self.global[0] == self.address;
++                    let value = match (e, r, b) {
++                        (_, 17, 0) | (1, 17, 8 | 0x48) => 0,
++                        (0, 17, _) => {
++                            if active {
++                                self.control(b, ram).unwrap_or(0x10)
++                            } else {
++                                0x10
++                            }
++                        }
++                        (1, 17, 1)
++                            if active
++                                && self.configured
++                                && self.ep[1][8] == 0x21
++                                && !self.halt[0] =>
++                        {
++                            if self.command(ram).is_some() {
++                                0
++                            } else {
++                                self.halt = [true; 2];
++                                0x20
++                            }
++                        }
++                        (1, 17, _) => 0x20,
++                        (1, 20, 0 | 16 | 144) => {
++                            self.ep[1][6] = 0;
++                            0
++                        }
++                        (1, 20, _) if self.halt[1] => 64,
++                        (1, 20, 32)
++                            if active
++                                && self.configured
++                                && self.ep[1][10] == 0x21
++                                && self.ep[1][4] & 1 == 0 =>
++                        {
++                            self.receive(ram).unwrap_or(8)
++                        }
++                        (1, 20, _) => 8,
++                        _ => b,
++                    };
++                    self.ep[e][r - 16] = value;
++                }
++                self.mm[1] = 0x8000 | b as u32;
++            }
++            _ => (),
++        }
++    }
++    fn dma(&self, ram: &Ram, i: usize, n: u32) -> Option<u32> {
++        let p = self.mm[i].checked_sub(RAM_BASE)?;
++        (n <= 64 && p.checked_add(n)? as usize <= ram.len()).then_some(p)
++    }
++    fn control(&mut self, b: u8, ram: &mut Ram) -> Option<u8> {
++        if b == 10 {
++            self.status_out = false;
++            self.setup = None;
++            if self.mm[2] != 8 {
++                return None;
++            }
++            let p = self.dma(ram, 6, 8)?;
++            self.setup = Some(std::array::from_fn(|i| ram.read8(p + i as u32)));
++            return Some(0);
++        }
++        if b == 0x42 && self.status_out && self.mm[2] == 0 {
++            self.status_out = false;
++            return Some(0);
++        }
++        let s = self.setup.take()?;
++        match (b, s) {
++            (32, [128, 6, 0, 1 | 2, 0, 0, _, _]) | (32, [161, 254, 0, 0, 0, 0, 1, 0]) => {
++                let src: &[u8] = match s[3] {
++                    1 => &DEVICE,
++                    2 => &CONFIG,
++                    _ => &[0],
++                };
++                let n = src.len().min(u16::from_le_bytes([s[6], s[7]]) as usize);
++                let p = self.dma(ram, 6, n as u32)?;
++                for (i, &x) in src[..n].iter().enumerate() {
++                    ram.write8(p + i as u32, x)
++                }
++                self.ep[0][6] = n as u8;
++                self.status_out = true;
++            }
++            (96, [0, 5, a @ 1..=127, 0, 0, 0, 0, 0]) => self.address = a,
++            (96, [0, 9, 1, 0, 0, 0, 0, 0]) if self.address != 0 => self.configured = true,
++            (96, [33, 255, 0, 0, 0, 0, 0, 0]) => self.packets.clear(),
++            (96, [2, 1, 0, 0, a @ (1 | 129), 0, 0, 0]) => self.halt[(a >> 7) as usize] = false,
++            _ => return None,
++        }
++        if b == 96 {
++            self.ep[0][6] = 0
++        }
++        Some(1)
++    }
++    fn receive(&mut self, ram: &mut Ram) -> Option<u8> {
++        let p = self.dma(ram, 8, 64)?;
++        let packet = self.packets.pop_front()?;
++        self.ep[1][6] = packet.len() as u8;
++        for (i, x) in packet.into_iter().enumerate() {
++            ram.write8(p + i as u32, x)
++        }
++        Some(1)
++    }
++    fn command(&mut self, ram: &Ram) -> Option<()> {
++        if self.mm[3] != 31 || !self.packets.is_empty() {
++            return None;
++        }
++        let p = self.dma(ram, 7, 31)?;
++        let c: [u8; 31] = std::array::from_fn(|i| ram.read8(p + i as u32));
++        let n = u32::from_le_bytes(c[8..12].try_into().ok()?);
++        if &c[..4] != b"USBC"
++            || c[13] != 0
++            || !(1..=16).contains(&c[14])
++            || n > 8192
++            || (n > 0 && c[12] != 128)
++        {
++            return None;
++        }
++        let mut status = 0;
++        let data = match (c[15], c[14], n) {
++            (0, 6, 0) => vec![],
++            (37, 10, 8) => [
++                ((self.image.len() / 512 - 1) as u32).to_be_bytes(),
++                512u32.to_be_bytes(),
++            ]
++            .concat(),
++            (18, 6, 36) => b"\0\x80\x04\x02\x1f\0\0\0FM1 TESTVIRTUAL DISK    0001".to_vec(),
++            (3, 6, 18) => {
++                let mut d = vec![0; 18];
++                d[0] = 112;
++                d[7] = 10;
++                d
++            }
++            (40, 10, _) => {
++                let lba = u32::from_be_bytes(c[17..21].try_into().ok()?);
++                let count = u16::from_be_bytes([c[22], c[23]]) as u32;
++                if count > 0
++                    && count * 512 == n
++                    && lba as u64 + count as u64 <= (self.image.len() / 512) as u64
++                {
++                    let start = lba as usize * 512;
++                    self.image[start..start + n as usize].to_vec()
++                } else {
++                    status = 1;
++                    vec![]
++                }
++            }
++            _ => {
++                status = 1;
++                vec![]
++            }
++        };
++        self.packets.extend(data.chunks(64).map(Vec::from));
++        self.packets.push_back(
++            [
++                &b"USBS"[..],
++                &c[4..8],
++                &(n - data.len() as u32).to_le_bytes(),
++                &[status],
++            ]
++            .concat(),
++        );
++        Some(())
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use crate::{usb::USB_LO, Soc};
++    use fm1_core::Bus;
++    fn wr(h: &mut Host, r: u32, b: u32, ram: &mut Ram) {
++        h.write(1, r << 8 | b, ram)
++    }
++    fn active() -> (Host, Ram) {
++        let mut h = Host::new(vec![7; 512]);
++        let mut ram = Ram::new(512);
++        h.write(0, 37, &mut ram);
++        for (r, b) in [(15, 3), (1, 8), (1, 0)] {
++            wr(&mut h, r, b, &mut ram)
++        }
++        (h, ram)
++    }
++    #[test]
++    fn disconnected_timeout_and_no_device_fallback() {
++        let mut s = Soc::new(65536, vec![]);
++        s.attach_host(vec![0; 512]);
++        s.write32(USB_LO, 0x3c);
++        s.write32(USB_LO + 4, 0x4000);
++        assert_eq!(s.read32(USB_LO + 4), 0);
++        s.disconnect_host();
++        s.usb_plug();
++        assert!(!s.usb.cable);
++        s.write32(USB_LO, 37);
++        s.write32(USB_LO + 4, 0x4000);
++        for _ in 0..128 {
++            assert_eq!(s.read32(USB_LO + 4), 0)
++        }
++        assert_eq!(s.read32(USB_LO) & 0x20000, 0);
++    }
++    #[test]
++    fn bounds_and_pending_packet() {
++        let (mut h, mut ram) = active();
++        h.packets.push_back(vec![13; 64]);
++        for p in [0, RAM_BASE - 1, RAM_BASE + 449, u32::MAX] {
++            h.mm[8] = p;
++            assert_eq!(h.receive(&mut ram), None);
++        }
++        h.mm[8] = RAM_BASE + 448;
++        assert!(h.dma(&ram, 8, 65).is_none());
++        assert_eq!(h.receive(&mut ram), Some(1));
++        assert_eq!(ram.read8(511), 13);
++        assert_eq!(h.receive(&mut ram), None);
++    }
++    #[test]
++    fn bad_cbw_reset_and_clear_both_halts() {
++        let (mut h, mut ram) = active();
++        h.configured = true;
++        h.mm[6] = RAM_BASE;
++        h.mm[2] = 8;
++        for (r, b) in [(14, 1), (24, 33), (17, 1)] {
++            wr(&mut h, r, b, &mut ram)
++        }
++        assert_eq!(h.halt, [true, true]);
++        wr(&mut h, 14, 0, &mut ram);
++        for setup in [
++            [33, 255, 0, 0, 0, 0, 0, 0],
++            [2, 1, 0, 0, 1, 0, 0, 0],
++            [2, 1, 0, 0, 129, 0, 0, 0],
++        ] {
++            for (i, b) in setup.into_iter().enumerate() {
++                ram.write8(i as u32, b)
++            }
++            wr(&mut h, 17, 10, &mut ram);
++            wr(&mut h, 17, 96, &mut ram);
++            assert_eq!(h.ep[0][1], 1);
++            if setup[0] == 33 {
++                assert_eq!(h.halt, [true, true])
++            }
++        }
++        assert_eq!(h.halt, [false, false]);
++    }
++    #[test]
++    fn stale_session_cannot_resume() {
++        let (mut h, mut ram) = active();
++        let old = h.session;
++        h.packets.push_back(vec![5]);
++        h.setup = Some([0; 8]);
++        h.reset();
++        assert_ne!(old, Some(h.generation));
++        assert!(h.packets.is_empty() && h.setup.is_none());
++        assert!(h.session.is_none());
++        assert_eq!(h.image[0], 7);
++        h.write(0, 37, &mut ram);
++        wr(&mut h, 17, 96, &mut ram);
++        assert_eq!(h.ep[0][1], 16);
++    }
++    #[test]
++    fn reject_write_and_out_of_range() {
++        let (mut h, mut ram) = active();
++        h.mm[3] = 31;
++        h.mm[7] = RAM_BASE;
++        for (i, b) in b"USBC".iter().enumerate() {
++            ram.write8(i as u32, *b)
++        }
++        ram.write8(14, 10);
++        ram.write8(9, 2);
++        ram.write8(15, 42);
++        assert!(h.command(&ram).is_none());
++        ram.write8(12, 128);
++        ram.write8(15, 40);
++        ram.write8(20, 1);
++        ram.write8(23, 1);
++        h.command(&ram).unwrap();
++        assert_eq!(h.packets.len(), 1);
++        assert_eq!(h.packets[0][12], 1);
++        assert_eq!(&*h.image, &[7; 512]);
++    }
++}
+diff --git a/crates/fm1-soc/src/lib.rs b/crates/fm1-soc/src/lib.rs
+index bbccae2..291fb9d 100644
+--- a/crates/fm1-soc/src/lib.rs
++++ b/crates/fm1-soc/src/lib.rs
+@@ -41,6 +41,7 @@ pub mod refill;
+ pub mod smk;
+ mod spiflash;
+ pub mod usb;
++pub mod host;
+
+ pub use lcd::{write_bmp, Lcd};
+ pub use periph::{Action, Periph, CPU_HZ, VEC_BASE};
+@@ -397,6 +398,7 @@ pub struct Soc {
+     pub hwsrc: hwsrc::HwSrc,
+     /// USB0 and, with a cable (`usb_plug`), a host on the other end (usb.rs).
+     pub usb: usb::Usb,
++    host: Option<host::Host>,
+     /// Exact skipping of cpu0's polling loops (`machine::run_blocks`).
+     pub loop_skip: machine::LoopSkip,
+     /// Chip resets so far (the watchdog's, PR_PWR's: p33.rs), and the cause of one to come
+@@ -577,6 +579,7 @@ impl Soc {
+             hweq: hweq::HwEq::new(),
+             hwsrc: Default::default(),
+             usb: Default::default(),
++            host: None,
+             // (FM1_TRACE: a trace shows every instruction as it runs, not a probe's)
+             loop_skip: machine::LoopSkip::new(std::env::var_os("FM1_NO_LOOPSKIP").is_none() && std::env::var_os("FM1_TRACE").is_none()),
+             resets: 0,
+@@ -643,6 +646,7 @@ impl Soc {
+         self.resets += 1;
+         self.periph.chip_reset();
+         self.p33.chip_reset(cause);
++        if let Some(h) = self.host.as_mut() { h.reset(); }
+         let mut old = std::mem::take(&mut self.usb);
+         if old.cable {
+             self.usb.plug(self.periph.hz);
+@@ -717,7 +721,7 @@ impl Soc {
+         let fm1 = self.board == Board::Fm1;
+         match self.region(addr) {
+             Region::Xip | Region::XipFlash | Region::Ram | Region::Ovl | Region::Sram2 => true,
+-            Region::Usb => self.usb.pure(addr),
++            Region::Usb => self.host.is_none() && self.usb.pure(addr),
+             Region::Irqc | Region::Iomap | Region::Clk | Region::Ana | Region::Bt | Region::Dbg | Region::Guard => true,
+             Region::Spi2 | Region::Crc | Region::P33 | Region::Alnk | Region::Uart1 | Region::Sfcenc => true,
+             // the tick counter's word counts the clock
+@@ -801,7 +805,7 @@ impl Soc {
+         if let Some((at, b)) = due.uart_rx {
+             self.write8(at, b);
+         }
+-        if due.usb_frame {
++        if due.usb_frame && self.host.is_none() {
+             let pullup = self.sfr_get(usb::USB_IO_CON0) & 0x40 != 0;
+             let mut u = std::mem::take(&mut self.usb);
+             u.frame(self, pullup);
+@@ -825,6 +829,7 @@ impl Soc {
+
+     /// A USB cable to a host (usb.rs): the SIE answers, and a frame every millisecond.
+     pub fn usb_plug(&mut self) {
++        if self.host.is_some() { return; }
+         self.usb.plug(self.periph.hz);
+         self.periph.usb_period = (self.periph.hz / 1000).max(1);
+         self.periph.usb_next = self.periph.cycles + self.periph.usb_period;
+@@ -1388,6 +1393,7 @@ impl Soc {
+                     _ => v,
+                 }
+             }
++            Region::Usb if self.host.is_some() && (usb::USB_LO..=usb::USB_HI).contains(&addr) => self.host.as_ref().unwrap().read(((addr - usb::USB_LO) / 4) as usize),
+             Region::Usb if (usb::USB_LO..=usb::USB_HI).contains(&addr) => self.usb.read(addr, self.periph.cycles),
+             // (the second USB PHY ready: bit 4 of its control word, once it is powered up)
+             Region::Usb if addr == 0x16800 => self.sfr_get(addr) | 0x10,
+@@ -1566,6 +1572,9 @@ impl Soc {
+                 }
+                 self.sfr_set(addr, value)
+             }
++            Region::Usb if self.host.is_some() && (usb::USB_LO..=usb::USB_HI).contains(&addr) => {
++                self.host.as_mut().unwrap().write(((addr - usb::USB_LO) / 4) as usize, value, &mut self.ram);
++            }
+             Region::Usb if (usb::USB_LO..=usb::USB_HI).contains(&addr) => {
+                 self.usb.write(addr, value, self.periph.cycles);
+                 self.periph.set_usb_irqs(self.usb.irq_lines());
+@@ -2165,3 +2174,15 @@ impl usb::Dma for Soc {
+         self.write8(addr, v)
+     }
+ }
++
++impl Soc {
++    /// Opt in on a fresh machine. Disconnect never selects device mode.
++    pub fn attach_host(&mut self, medium: Vec<u8>) {
++        assert!(!self.usb.cable);
++        self.host = Some(host::Host::new(medium));
++    }
++
++    pub fn disconnect_host(&mut self) {
++        if let Some(h) = self.host.as_mut() { h.disconnect(); }
++    }
++}

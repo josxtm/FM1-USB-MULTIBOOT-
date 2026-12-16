@@ -1,0 +1,88 @@
+   Compiling fm1-emu v0.6.0 (/tmp/e/crates/fm1-emu)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.20s
+     Running unittests src/main.rs (target/debug/build/fm1-emu/46cdd98ae91895f2/out/fm1_emu-46cdd98ae91895f2)
+
+running 1 test
+test key_script_tests::names_are_the_boards_own ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/cli.rs (target/debug/build/fm1-emu/0ba92332fa84594f/out/cli-0ba92332fa84594f)
+
+running 3 tests
+test a_file_that_cannot_be_written_is_said_and_exits_1 ... ok
+test quiet_still_writes_the_wav_and_the_screen_and_says_why_it_halted ... ok
+test a_halt_exits_1_and_the_step_limit_0 ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.32s
+
+     Running unittests src/lib.rs (target/debug/build/fm1-soc/03dfd565eb8a66e0/out/fm1_soc-03dfd565eb8a66e0)
+
+running 168 tests
+test flaky::tests::byte_and_halfword_lanes ... ok
+test flaky::tests::rate_one_always_flips_bit_21 ... ok
+test flaky::tests::rate_zero_never_misreads ... ok
+test fwsc::tests::a_firmwares_package_cut_short_or_changed_is_an_error_or_unpacks ... ok
+test flaky::tests::rate_is_about_right_and_seeded ... ok
+test fwsc::tests::container_counts_blocks_and_reads_the_identity ... ok
+test fwsc::tests::default_bank_in_each_boards_usr_layout ... ok
+test fwsc::tests::resource_regions_as_the_update_loaders_write_them ... ok
+test fwsc::tests::the_boot_block_has_the_chip_key ... ok
+test hwdsp::tests::a_con_write_does_a_bounded_amount_of_work ... ok
+test hwdsp::tests::a_job_runs_from_its_descriptor_and_reads_done ... ok
+test hwdsp::tests::outputs_wrap_into_29_bits ... ok
+test hwdsp::tests::real_fft_of_an_impulse_is_flat_and_inverts ... ok
+test hwdsp::tests::the_inverse_divides_by_a_power_of_two ... ok
+test hwdsp::tests::the_real_inverse_takes_im_x0_as_the_nyquist_bin ... ok
+test hwdsp::tests::vector_rounds_half_away_from_zero_and_wraps_adds ... ok
+test hwdsp::tests::vector_sums_of_64_bit_products_wrap ... ok
+test hweq::tests::each_coefficient_does_what_the_fm1_showed ... ok
+test hweq::tests::integers_round_half_away_and_saturate ... ok
+test hweq::tests::the_chips_state_words_x_2_to_the_32 ... ok
+test hweq::tests::the_state_carries_on_into_the_next_run ... ok
+test hweq::tests::the_states_kept_are_bounded ... ok
+test hwsrc::tests::a_run_ends_at_run_max_whatever_the_lengths_say ... ok
+test hwsrc::tests::one_to_one_is_the_kernel_at_its_taps ... ok
+test hwsrc::tests::the_phase_counts_exactly_and_the_stream_goes_on ... ok
+test lcd::tests::revision_tracks_partial_updates_and_reset ... ok
+test machine::machine_tests::a_bank_goes_over_the_flash_as_it_is_and_the_base_stays_the_booted_chip ... ok
+test machine::machine_tests::a_package_boots_and_runs_as_the_recipe_written_out ... ok
+test machine::machine_tests::a_restored_sector_reads_as_the_firmwares_own_erase_and_program_left_it ... ok
+test machine::machine_tests::a_restored_sector_replaces_its_whole_sector_in_the_window ... ok
+test machine::machine_tests::a_run_that_cannot_go_on_halts_with_its_reason_and_runs_no_more ... ok
+test machine::machine_tests::a_tick_spent_on_the_next_instruction_is_carried_to_the_next_run ... ok
+test machine::machine_tests::an_invalid_restore_writes_nothing ... ok
+test machine::machine_tests::the_options_set_the_chip_and_cpu0 ... ok
+test machine::machine_tests::with_the_chip_key_a_restored_sector_of_the_app_area_shows_decrypted ... ok
+test machine::tests::a_chip_reset_clears_the_guards ... ok
+test machine::tests::a_chip_reset_clears_the_hw_units ... ok
+test machine::tests::a_chip_reset_drops_what_a_skip_past_the_slice_kept_for_core_1 ... ok
+test machine::tests::a_core_1_that_faults_holding_the_lock_releases_it ... ok
+test machine::tests::a_fault_on_core_1_halts_the_machine_unless_it_survives ... ok
+test machine::tests::a_flash_word_core_1_polls_changed_between_the_look_and_the_probe ... ok
+test fwsc::tests::a_malformed_package_is_an_error_not_a_panic ... ok
+test machine::tests::a_handler_changing_a_word_core_1_stores_without_reading has been running for over 60 seconds
+test machine::tests::a_handler_resuming_a_core_1_the_look_found_held has been running for over 60 seconds
+test machine::tests::a_handler_changing_a_word_core_1_stores_without_reading ... ok
+error: test failed, to rerun pass `-p fm1-soc --lib`
+
+Caused by:
+  process didn't exit successfully: `/tmp/e/target/debug/build/fm1-soc/03dfd565eb8a66e0/out/fm1_soc-03dfd565eb8a66e0` (signal: 15, SIGTERM: termination signal)
+     Running tests/hwdsp_fm1.rs (target/debug/build/fm1-soc/fba819f9f8196a83/out/hwdsp_fm1-fba819f9f8196a83)
+
+running 3 tests
+test the_eq_model_returns_what_the_fm1_did ... ok
+test the_model_returns_what_the_fm1_did ... ok
+test the_src_model_returns_what_the_fm1_did ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.83s
+
+   Doc-tests fm1_soc
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: 1 target failed:
+    `-p fm1-soc --lib`
+101

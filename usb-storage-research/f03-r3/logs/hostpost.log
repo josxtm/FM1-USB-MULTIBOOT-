@@ -1,0 +1,19 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.11s
+     Running unittests src/lib.rs (target/debug/build/fm1-soc/03dfd565eb8a66e0/out/fm1_soc-03dfd565eb8a66e0)
+
+running 5 tests
+test host::tests::bad_cbw_reset_and_clear_both_halts ... ok
+test host::tests::bounds_and_pending_packet ... ok
+test host::tests::reject_write_and_out_of_range ... ok
+test host::tests::stale_session_cannot_resume ... ok
+test host::tests::disconnected_timeout_and_no_device_fallback ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 168 filtered out; finished in 0.00s
+
+     Running tests/hwdsp_fm1.rs (target/debug/build/fm1-soc/fba819f9f8196a83/out/hwdsp_fm1-fba819f9f8196a83)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+0

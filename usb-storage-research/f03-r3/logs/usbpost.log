@@ -1,0 +1,20 @@
+   Compiling fm1-soc v0.6.0 (/tmp/e/crates/fm1-soc)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 15.41s
+     Running unittests src/lib.rs (target/debug/build/fm1-soc/03dfd565eb8a66e0/out/fm1_soc-03dfd565eb8a66e0)
+
+running 5 tests
+test usb::tests::a_polling_device_enumerates_and_talks_midi ... ok
+test usb::tests::a_short_configuration_fails_the_enumeration ... ok
+test tests::usb_frame_and_bus_reset_interrupts_are_acknowledged_independently ... ok
+test usb::tests::midi_packets_round_trip ... ok
+test usb::tests::a_usb_audio_device_is_recorded ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 168 filtered out; finished in 0.00s
+
+     Running tests/hwdsp_fm1.rs (target/debug/build/fm1-soc/fba819f9f8196a83/out/hwdsp_fm1-fba819f9f8196a83)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+0

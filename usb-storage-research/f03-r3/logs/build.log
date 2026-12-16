@@ -1,0 +1,24 @@
+   Compiling fm1-soc v0.6.0 (/tmp/e/crates/fm1-soc)
+error[E0277]: the trait bound `[u8; 48]: Default` is not satisfied
+  --> crates/fm1-soc/src/host.rs:16:5
+   |
+ 9 | #[derive(Default)]
+   |          ------- in this derive macro expansion
+...
+16 |     ep: [[u8; 48]; 2],
+   |     ^^^^^^^^^^^^^^^^^ the trait `Default` is not implemented for `[u8; 48]`
+   |
+   = help: the following other types implement trait `Default`:
+             &[T]
+             &mut [T]
+             [T; 0]
+             [T; 1]
+             [T; 2]
+             [T; 3]
+             [T; 4]
+             [T; 5]
+           and 27 others
+   = note: required for `[[u8; 48]; 2]` to implement `Default`
+
+For more information about this error, try `rustc --explain E0277`.
+error: could not compile `fm1-soc` (lib) due to 1 previous error
