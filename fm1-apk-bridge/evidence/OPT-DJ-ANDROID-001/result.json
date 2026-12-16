@@ -1,0 +1,66 @@
+{
+  "id": "OPT-DJ-ANDROID-001",
+  "date_utc": "2026-12-16",
+  "base": "9ea019dcebabc1dba613c3678f3a5c86c8d0050c",
+  "status": "PARTIAL_BLOCKED_AVD_BOOT_INCOMPLETE",
+  "host": {
+    "arch": "x86_64",
+    "visible_logical_cpus": 9,
+    "memory_mib": 9967,
+    "kvm": "ENOENT",
+    "vmx_or_svm": false,
+    "adb": "37.0.3-16887417",
+    "emulator": "37.3.10.0 build 16970787"
+  },
+  "checks": {
+    "sdk_digests": "PASS",
+    "adb_guest_detection": "PASS",
+    "guest_kernel_qemu": "1",
+    "guest_api": 31,
+    "guest_abi": "x86_64",
+    "guest_has_midi_feature": true,
+    "guest_sys_boot_completed": "",
+    "guest_init_svc_bootanim": "stopped",
+    "avd_preflight": {
+      "reason": "avd_boot_incomplete",
+      "status": "BLOCKED"
+    },
+    "type_virtual": "NOT_RUN",
+    "midi_tx_rx": "NOT_RUN",
+    "remote_ci": "NOT_RUN"
+  },
+  "attempts": [
+    {
+      "mode": "default -accel off",
+      "result": "Native emulator refused without a hardware accelerator or explicit TCG opt-in."
+    },
+    {
+      "mode": "TCG cold, private ADB port 5497, emulator-5584",
+      "result": "avd_boot_incomplete",
+      "exit": 1
+    },
+    {
+      "mode": "TCG cold, ADB port 5037, emulator-5554",
+      "result": "avd_boot_incomplete",
+      "exit": 1,
+      "guest_observed_uptime_at_least_s": 464
+    },
+    {
+      "mode": "TCG reboot with initialized disposable data (no snapshot), ADB port 5037",
+      "result": "avd_boot_incomplete",
+      "exit": 2,
+      "host_poll_budget_s": 235
+    }
+  ],
+  "probe": {
+    "package": "io.github.josxtm.fab.synthetic",
+    "min_sdk": 31,
+    "target_sdk": 35,
+    "bytes": 12755,
+    "sha256": "29e4eb8d445c5e662524c2ad0d34db265b08c46b6b6e96ab4acd0d8d9e29de43",
+    "signature": "v3 verified",
+    "cert_sha256": "77ad9401164268f9c034d5588804c985bd1b06b3907ee781214189684e6c3a1a",
+    "installed": false
+  },
+  "storage": "NOT_APPLICABLE_TO_DELIVERY: APK was disposable local QA tooling; deliverable is source, methodology and sanitized evidence. No APK, SDK or keys distributed."
+}

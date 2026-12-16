@@ -1,0 +1,12 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="io.github.josxtm.fab.synthetic">
+    <uses-sdk android:minSdkVersion="31" android:targetSdkVersion="35"/>
+    <uses-feature android:name="android.software.midi" android:required="true"/>
+    <application android:label="FAB Synthetic MIDI">
+        <service android:name=".VirtualEndpoint" android:exported="true"
+                 android:permission="android.permission.BIND_MIDI_DEVICE_SERVICE" android:process=":midi">
+            <intent-filter><action android:name="android.media.midi.MidiDeviceService"/></intent-filter>
+            <meta-data android:name="android.media.midi.MidiDeviceService" android:resource="@xml/device"/>
+        </service>
+    </application>
+    <instrumentation android:name=".Probe" android:targetPackage="io.github.josxtm.fab.synthetic"/>
+</manifest>

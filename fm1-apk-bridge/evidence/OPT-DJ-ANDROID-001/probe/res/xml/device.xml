@@ -1,0 +1,6 @@
+<devices>
+    <device name="FM1-FAB-SYNTHETIC" private="true">
+        <input-port name="FAB-In"/>
+        <output-port name="FAB-Out"/>
+    </device>
+</devices>
