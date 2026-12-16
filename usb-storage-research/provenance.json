@@ -1,0 +1,90 @@
+{
+  "upstream": "mlcmgmt/fm1-usb-stick",
+  "commit": "4b7a95b71637f42cf123645ae10ef39da9f95d19",
+  "license": "MIT",
+  "snapshot": "partial, isolated; no patch files",
+  "files": [
+    {
+      "path": "LICENSE",
+      "blob_sha": "5b5f5fd307b18b290d58e969ffba1e019b5a15fb"
+    },
+    {
+      "path": "Makefile",
+      "blob_sha": "22e15f982072048fdaa5a54e3c4d44a437fbc083"
+    },
+    {
+      "path": "README.md",
+      "blob_sha": "9e8626808b4725443868b1cfae55b1cc19c68776"
+    },
+    {
+      "path": "src/fat_ro.c",
+      "blob_sha": "76292da198171441444d081f23adc427f428358c"
+    },
+    {
+      "path": "src/fat_ro.h",
+      "blob_sha": "5d28e0db39556a26b334702ce8dd3f1a17b988ba"
+    },
+    {
+      "path": "src/fm1_stick.c",
+      "blob_sha": "0ff8a3bb3442623639cd29bc325dd17702497aab"
+    },
+    {
+      "path": "src/fm1_stick.h",
+      "blob_sha": "0d16b3a2e7f450a833a85f3eeba25322e2700229"
+    },
+    {
+      "path": "src/msc.c",
+      "blob_sha": "0b8800c1fde093f56cd537170cd7cd9472a5c45f"
+    },
+    {
+      "path": "src/msc.h",
+      "blob_sha": "c7dff0a40da668be10b98b9971e1be1a2b512988"
+    },
+    {
+      "path": "src/stick_libc.h",
+      "blob_sha": "56990dab8c284f4d8e2c3d6cace51f0e6a9c4f10"
+    },
+    {
+      "path": "tests/fake_stick.c",
+      "blob_sha": "d333242e1dd6360040b45731a02ab0f70671ddbe"
+    },
+    {
+      "path": "tests/fake_stick.h",
+      "blob_sha": "deed1b4edfb864187023638c8faac389f27aa13e"
+    },
+    {
+      "path": "tests/mkgpt.py",
+      "blob_sha": "b36bcf42fa194afd1b0a812f1c1fcd480e8c383e"
+    },
+    {
+      "path": "tests/mkimage.sh",
+      "blob_sha": "fbaec28fba3864a00b885a1e3ec2aa98deb8c0fe"
+    },
+    {
+      "path": "tests/test_fat.c",
+      "blob_sha": "e5e33448129a0bdd9ec697bc0f23ff7c726f471b"
+    },
+    {
+      "path": "tests/test_fm1_stick.c",
+      "blob_sha": "6a2dad1320d666c0c64727716e2551f327c0e896"
+    },
+    {
+      "path": "tests/test_hint.c",
+      "blob_sha": "64f3b4df0af5cf774d9d967c18bc3aec9a8ad8cd"
+    },
+    {
+      "path": "tests/test_msc.c",
+      "blob_sha": "c9589e09ed3533df1aed656b95fe2d3d14801723"
+    },
+    {
+      "path": "tests/test_stick.c",
+      "blob_sha": "c4de9478f2ea279f4c574923dc6b8a3523df5daa"
+    }
+  ],
+  "candidate": {
+    "source": "src/msc.c",
+    "base_blob": "0b8800c1fde093f56cd537170cd7cd9472a5c45f",
+    "status": "static_audit_unexecuted",
+    "license": "MIT"
+  }
+}
