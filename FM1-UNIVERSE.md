@@ -1,11 +1,11 @@
 # FM1 UNIVERSE — ARCHITECTURE & PROTOCOLS
 
-**Revisión 1.6.0 · 2026-12-15 · MWAVE-FM1**
+**Revisión 1.7.0 · 2026-12-15 · MWAVE-FM1**
 
 Referencia descriptiva común: [FM1-UNIVERSE.json](FM1-UNIVERSE.json). Separa inventario humano, relaciones técnicas declaradas, hipótesis e integraciones demostradas. Este mapa no es un sistema ejecutor, una nueva automatización ni una autorización.
 
 ## Inventario
-32 elementos de representación (incluye roles, registros, infraestructura y observadores; no 32 agentes), 78 relaciones descriptivas. Se conservan las 16 identidades y 23 aristas históricas de AUTO-RESOLVED. PROJECTS.json conserva identidades de descubrimiento; los alias kb → knowledge, knowledge (subrol) → knowledge-radar y choa/chocor → cho evitan duplicidades.
+36 elementos de representación (incluye roles, registros, infraestructura y observadores; no 36 agentes), 87 relaciones descriptivas. Se conservan las 16 identidades y 23 aristas históricas de AUTO-RESOLVED. PROJECTS.json conserva identidades de descubrimiento; los alias kb → knowledge, knowledge (subrol) → knowledge-radar y choa/chocor → cho evitan duplicidades.
 
 | ID | Elemento | Tipo | Responsabilidad | Fuente |
 | --- | --- | --- | --- | --- |
@@ -39,9 +39,12 @@ Referencia descriptiva común: [FM1-UNIVERSE.json](FM1-UNIVERSE.json). Separa in
 | youtube-radar | YouTube FM1 Radar | subrole | Especialización de Radar para vídeo: descubrimiento, deduplicación, clasificación y registro; no productor independiente. | [canónica](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/docs/module-coordination/youtube-radar.md) |
 | music-theory | FM1 MUSIC THEORY !! | product | Teoría musical offline; catálogo y motor compartido versionado, integraciones de producto pendientes. | [canónica](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/docs/fm1-practice/fm1-practice/knowledge-base/music-theory-core/README.md) |
 | firmware-lab | FM1 FIRMWARE LAB | initiative | Investigación comparativa, primeros pasos y diseño transversal de reutilización de firmwares; sin ejecutor autónomo. | [canónica](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/docs/module-coordination/firmware-lab.md) |
-
 | chords | FM1 CHORDS !! | product | APK Android independiente de visualización armónica animada y audio offline; prototipo fuente, compilación y paridad 99% pendientes. | [canónica](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/feat/fm1-chords-android/fm1-chords/README.md) |
 | td3-mo-emulator | TD-3-MO EMULATOR LAB | product | RC1 headless Linux aceptada en alcance virtual: 132/132 pruebas por modo, Acid-303, banco de 64 slots y secuenciador experimental; calibración física, servicio compartido y admisión FM1 v1 pendientes. | [canónica](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/feat/td3-mo-rc1-consolidated/td3-mo-emulator/README.md) |
+| zoom-l6-emulator | ZOOM L6 EMULATOR LAB | product | Laboratorio headless Zoom L6: ejecución local documentada; continuidad de audio y conexión instrumental pendientes de auditoría. | [canónica](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/5bc97319e4da6068d1fbc6575915a7b5a7aa2587/zoom-l6-emulator/README.md) |
+| apk-bridge | FM1 APK BRIDGE | service | Adaptador de APK y motores existentes: planificación contractual offline documentada; AVD, transporte real y E2E pendientes. | [canónica](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/9ea019dcebabc1dba613c3678f3a5c86c8d0050c/fm1-apk-bridge/README.md) |
+| storage | FM1 STORAGE | service | Transporte nativo Drive validado en piloto cruzado; Dropbox contingencia manual, Biblioteca canónica y adopción individual separadas. | [canónica](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/1d9084e5faa34d4d0a4d25d2ca6ae6a0c69ffca2/docs/module-coordination/fm1-storage-native-notice-002.md) |
+| synoptik | SYNOPTIK !! | product | Captura óptica Android independiente de SCREEN; candidato UVC y recorte manual, aceptación física pendiente. | [canónica](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/7f16dfbe8a4b90da47595cd812eee27084e67aa1/synoptik/README.md) |
 
 ## Mapa de relaciones
 
@@ -171,7 +174,6 @@ Diagrama resumido; el inventario de aristas completo es el JSON. Las flechas no 
 | firmware-lab | td3-practice | acid-learning-design | conceptual | descriptive_only |
 | firmware-lab | steppa | reuse-coordination | conceptual | descriptive_only |
 | firmware-lab | emulator-qa | validation-design | conceptual | descriptive_only |
-
 | chords | music-theory | harmony-reference | conceptual | descriptive_only |
 | chords | practice | musical-learning | conceptual | descriptive_only |
 | chords | music-analyzer | harmonic-visualization | conceptual | descriptive_only |
@@ -181,6 +183,15 @@ Diagrama resumido; el inventario de aristas completo es el JSON. Las flechas no 
 | td3-mo-emulator | connection-lab | virtual-connection | conceptual | descriptive_only |
 | td3-mo-emulator | link | midi-observation | conceptual | descriptive_only |
 | td3-mo-emulator | td3-practice | musical-learning | conceptual | descriptive_only |
+| zoom-l6-emulator | emulator-qa | candidate-dispatch | conceptual | descriptive_only |
+| zoom-l6-emulator | td3-mo-emulator | candidate-mixing | conceptual | descriptive_only |
+| zoom-l6-emulator | apk-bridge | candidate-adapter | conceptual | descriptive_only |
+| zoom-l6-emulator | link | candidate-midi | conceptual | descriptive_only |
+| zoom-l6-emulator | music-analyzer | candidate-audio | conceptual | descriptive_only |
+| apk-bridge | emulator-qa | candidate-adapter | conceptual | descriptive_only |
+| apk-bridge | td3-mo-emulator | candidate-adapter | conceptual | descriptive_only |
+| storage | emulator-qa | candidate-storage | conceptual | descriptive_only |
+| storage | firmware-lab | candidate-storage | conceptual | descriptive_only |
 
 ## Protocolos y directivas
 
