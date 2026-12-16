@@ -7,6 +7,7 @@ export function replay(events) {
   const number = x => Number.isSafeInteger(x) && x > 0;
   const jobs = Object.create(null);
   const runIds = new Set();
+  const claimIds = new Set();
   require(Array.isArray(events) && events.length <= 10000,"invalid ledger");
   for (const e of events) {
     require(e && pin(e.id) && typeof e.type === "string","invalid event");
@@ -27,7 +28,8 @@ export function replay(events) {
       case "claim":
         require(fields(e,[...common,"claim"]) && j.state==="pending" && pin(e.claim) &&
           !Object.values(jobs).some(x=>["claimed","running"].includes(x.state)) &&
-          !Object.values(jobs).some(x=>x.claim===e.claim),"claim denied");
+          !claimIds.has(e.claim),"claim denied");
+        claimIds.add(e.claim);
         j.claim=e.claim; j.state="claimed"; break;
       case "bind":
         require(fields(e,[...common,"claim","run","run_attempt","revision"]) && j.state==="claimed" &&
