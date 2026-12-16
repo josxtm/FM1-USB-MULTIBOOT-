@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "checked": "2026-11-28",
+  "policies": [
+    {
+      "id": "atlatl-v125-v1",
+      "firmware": "skiff-atlatl",
+      "versions": [
+        "1.2.5"
+      ],
+      "transport": "USB MIDI",
+      "wire": "P01",
+      "resolution": [
+        240,
+        240
+      ],
+      "pixels": "RGB565",
+      "compression": "RLE-565-7bit",
+      "negotiation": [
+        "atlatl.info",
+        "atlatl.start"
+      ],
+      "renewal": "atlatl.renew",
+      "recovery": "atlatl.full",
+      "minimumTxIntervalMs": 900,
+      "identityTimeoutMs": 3000,
+      "initialFrameTimeoutMs": 4000,
+      "windowMs": 90000,
+      "status": "DOCUMENTADO",
+      "scope": "política local; el consumidor debe resolver sus propios identificadores"
+    }
+  ]
+}

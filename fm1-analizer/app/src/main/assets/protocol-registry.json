@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "checked": "2026-11-28",
+  "protocols": [
+    {
+      "id": "P01",
+      "name": "Big Screen V1",
+      "transport": "MIDI SysEx, USB observado",
+      "compression": "RLE por tramos de fila · RGB565 en tres grupos de 7 bits",
+      "status": "SIMULADO",
+      "detail": "RX codificado y probado. En Atlatl, la app permite un ensayo activo local tras autorización. El firmware emite actualizaciones incrementales y caduca si cesan los mensajes.",
+      "url": "https://github.com/LIkst4/skiff-atlatl/blob/2d4e390bc024640d7c8ca0621fc475363be7dd6e/firmware/src/mirror.c#L2-L13",
+      "keepAliveMs": 900,
+      "emitterTimeoutMs": 3000,
+      "rxWidth": 240,
+      "rxHeight": 240,
+      "queryIds": [
+        "atlatl.start",
+        "atlatl.renew",
+        "atlatl.full",
+        "atlatl.sound"
+      ]
+    },
+    {
+      "id": "P02",
+      "name": "Big Screen V2",
+      "transport": "MIDI SysEx · soporte del receptor",
+      "compression": "Rectángulos, RLE y caché de 64 colores RGB565",
+      "status": "SIMULADO",
+      "detail": "INFO, rectángulos y SYNC observables. SYNC indica el cierre de la ráfaga de cambios. La detección es pasiva.",
+      "url": "https://github.com/konsumer/foma/blob/885100f027356014b42a1d9c7d9902eb3ac41801/bigscreen/README.md#L21-L64",
+      "emitterTimeoutMs": 3000,
+      "rxWidth": 240,
+      "rxHeight": 240
+    },
+    {
+      "id": "P03",
+      "name": "fm1-base Mirror",
+      "transport": "MIDI SysEx · USB/BLE según firmware",
+      "compression": "Rectángulos, caché, RLE, relleno RGB565 y checksum",
+      "status": "SIMULADO",
+      "detail": "0x50 anuncia versión, 0x51–0x52 dibujan y 0x53 recibe estado. Los mandos 0x54 son de panel y quedan excluidos de TX.",
+      "url": "https://github.com/charlesvestal/fm1-base/blob/e4863fab25fcb5cf2be6d625992a017e1217d781/device/mirror.c#L5-L40",
+      "rxWidth": 240,
+      "rxHeight": 240
+    },
+    {
+      "id": "P04",
+      "name": "RemoteFM1",
+      "transport": "USB MIDI y BLE documentados",
+      "compression": "Formato de transporte de panel propio",
+      "status": "DOCUMENTADO",
+      "detail": "El host envía píxeles a la unidad en la ruta principal y la unidad envía entradas. Compartir fm1-base no aporta prueba de que un firmware emita su LCD. USB bulk y duplicación inversa pendientes de evidencia por versión.",
+      "url": "https://github.com/Quixotic7/RemoteFM1/blob/26338e52a28c0ceba400384bc1d160ea03570fae/README.md#L13-L42"
+    },
+    {
+      "id": "P05",
+      "name": "Felucca Editor INFO",
+      "transport": "MIDI SysEx sobre USB",
+      "compression": "Información ASCII de versión en INFO",
+      "status": "DOCUMENTADO",
+      "detail": "La respuesta de identidad es un servicio independiente del LCD. El intérprete puede leer respuestas y QueryGate ofrece la consulta en el candidato Atlatl.",
+      "url": "https://github.com/hugelton/Felucca/blob/a099e112dafc1654127ad5c9e560257dd0d31159/firmware/src/editor.c#L467-L490",
+      "queryIds": [
+        "atlatl.info"
+      ]
+    }
+  ]
+}

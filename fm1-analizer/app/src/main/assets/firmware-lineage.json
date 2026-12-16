@@ -1,0 +1,210 @@
+{
+  "schema": 1,
+  "checked": "2026-11-28",
+  "relations": [
+    {
+      "id": "felucca-bsp",
+      "name": "felucca-bsp",
+      "parent": "felucca",
+      "relation": "extracción de plataforma",
+      "codeFamily": "plataforma",
+      "status": "DOCUMENTADO",
+      "url": "https://github.com/hugelton/felucca-bsp/blob/fdd709fd0066b878b03c144776404d63811db13e/README.md"
+    },
+    {
+      "id": "fm1-base",
+      "name": "fm1-base",
+      "parent": "felucca-bsp",
+      "relation": "submódulo de plataforma",
+      "codeFamily": "plataforma",
+      "status": "DOCUMENTADO",
+      "url": "https://github.com/charlesvestal/fm1-base/blob/faa386fd901d022e5fa3be01afd288ede59426e6/.gitmodules"
+    },
+    {
+      "id": "dub",
+      "name": "DUB-1",
+      "parent": "amb",
+      "relation": "fork",
+      "codeFamily": "rama AMB/DUB",
+      "status": "DOCUMENTADO",
+      "url": "https://github.com/sbegueria/fm1-dub/blob/f3ef9ed0d7c81d0057034d628f3470508b8a2fa4/README.md#L13-L18"
+    },
+    {
+      "id": "tenor-sax",
+      "name": "Tenor Sax",
+      "parent": "nachtfahrt",
+      "alsoBasedOn": [
+        "hybrid-piano"
+      ],
+      "relation": "ascendencia declarada por NACHTBAR",
+      "codeFamily": "rama AMB/DUB",
+      "status": "DOCUMENTADO",
+      "url": "https://github.com/FartyPants/fm1-nachtbar/blob/febc3117ee91b4c866dac82efd30653037a63010/README.md#L87-L94"
+    },
+    {
+      "id": "felucca",
+      "name": "Felucca",
+      "parent": null,
+      "relation": null,
+      "codeFamily": "Felucca",
+      "status": "PENDIENTE",
+      "url": "https://github.com/hugelton/Felucca/blob/a099e112dafc1654127ad5c9e560257dd0d31159/README.md"
+    },
+    {
+      "id": "skiff",
+      "name": "Skiff",
+      "parent": "felucca",
+      "relation": "fork",
+      "codeFamily": "Felucca",
+      "status": "DOCUMENTADO",
+      "url": "https://github.com/illuminus5/skiff/blob/392c1dfab4d8d2700e0d24f1ef61cc071d2529ab/README.md"
+    },
+    {
+      "id": "skiff-atlatl",
+      "name": "Skiff Atlatl",
+      "parent": "skiff",
+      "relation": "fork",
+      "codeFamily": "Felucca",
+      "status": "DOCUMENTADO",
+      "url": "https://github.com/LIkst4/skiff-atlatl/blob/2d4e390bc024640d7c8ca0621fc475363be7dd6e/README.md#L29-L40"
+    },
+    {
+      "id": "sloop",
+      "name": "Sloop",
+      "parent": "felucca",
+      "relation": "fork",
+      "codeFamily": "Felucca",
+      "status": "DOCUMENTADO",
+      "url": "https://github.com/isod89/sloop-fm1/blob/bac9c05ea7627449405aa10e48da21d75b6c8c56/README.md#L1-L6"
+    },
+    {
+      "id": "x0x",
+      "name": "X0X",
+      "parent": "felucca",
+      "relation": "fork",
+      "codeFamily": "Felucca",
+      "status": "DOCUMENTADO",
+      "url": "https://github.com/charlesvestal/fm1-x0x/blob/6515e77d978c23414c80162558532f0b4312dd4f/README.md#L34-L41"
+    },
+    {
+      "id": "melodee",
+      "name": "Melodee",
+      "parent": "felucca",
+      "relation": "fork",
+      "codeFamily": "Felucca",
+      "status": "DOCUMENTADO",
+      "url": "https://github.com/keremimo/melodee/blob/73b54d4946c945a17b28bd99462dbaa07afecca2/README.md#L43-L48"
+    },
+    {
+      "id": "ghoulbox",
+      "name": "Ghoulbox",
+      "parent": "felucca",
+      "relation": "fork",
+      "codeFamily": "Felucca",
+      "status": "DOCUMENTADO",
+      "url": "https://github.com/jasonpersinger/ghoulbox-fm1-dungeon-synth/blob/3b61f24384bcbe32b95c49c8e898c6a56ad92758/README.md#L5-L7"
+    },
+    {
+      "id": "jiant",
+      "name": "JIANT FM",
+      "parent": "felucca",
+      "relation": "fork",
+      "codeFamily": "Felucca",
+      "status": "DOCUMENTADO",
+      "url": "https://github.com/juanjiant-bit/JIANT/blob/45944befcce8b8c8147f275f4d0c697510c09e7d/README.md#L12-L16"
+    },
+    {
+      "id": "amb",
+      "name": "AMB-1",
+      "parent": "fm1-base",
+      "relation": "dependencia",
+      "codeFamily": "fm1-base",
+      "status": "DOCUMENTADO",
+      "url": "https://github.com/charlesvestal/fm1-amb/blob/da0047dc468a7f4f299e0d54fd12bac0c0c11a96/README.md#L40-L46"
+    },
+    {
+      "id": "loom",
+      "name": "LOOM-8",
+      "parent": "fm1-base",
+      "relation": "dependencia",
+      "codeFamily": "fm1-base",
+      "status": "DOCUMENTADO",
+      "url": "https://github.com/charlesvestal/fm1-loom/blob/c9b9712ddc815a3029e4fe1fe16d126848ff663b/README.md#L28-L33"
+    },
+    {
+      "id": "dark",
+      "name": "DARK-1",
+      "parent": "perf1",
+      "relation": "modificación",
+      "codeFamily": "rama PERF/HYP/AMB",
+      "status": "DOCUMENTADO",
+      "url": "https://github.com/sparky480v/Dark-1/blob/518372aca446b5570390307d51add77a340e48f1/README.md#L13-L27"
+    },
+    {
+      "id": "nachtfahrt",
+      "name": "Nachtfahrt",
+      "parent": "dub",
+      "relation": "fork",
+      "codeFamily": "rama AMB/DUB",
+      "status": "DOCUMENTADO",
+      "url": "https://github.com/FartyPants/fm1-nachtfahrt/blob/f2de0d6f884d02ef29be58c010056224ef5dd98d/README.md#L55-L58"
+    },
+    {
+      "id": "nachtbar",
+      "name": "Nachtbar",
+      "parent": "tenor-sax",
+      "relation": "ascendencia declarada",
+      "codeFamily": "rama AMB/DUB",
+      "status": "DOCUMENTADO",
+      "url": "https://github.com/FartyPants/fm1-nachtbar/blob/febc3117ee91b4c866dac82efd30653037a63010/README.md#L87-L94"
+    },
+    {
+      "id": "ctl",
+      "name": "CTL-1",
+      "parent": "fm1-base",
+      "relation": "dependencia",
+      "codeFamily": "fm1-base",
+      "status": "DOCUMENTADO",
+      "url": "https://github.com/charlesvestal/fm1-ctl/blob/e9c9c62895c48946ec21cbf3905cec1f7be62da9/.gitmodules#L1-L3"
+    },
+    {
+      "id": "hybrid-piano",
+      "name": "Hybrid Piano",
+      "parent": null,
+      "relation": null,
+      "codeFamily": "desconocida",
+      "status": "PENDIENTE",
+      "url": "https://github.com/FartyPants/fm1-piano/tree/f3881bb70864a692e4f012950b465e6d721b1542"
+    },
+    {
+      "id": "baudgirl",
+      "name": "Baud Girl VA",
+      "parent": null,
+      "relation": null,
+      "codeFamily": "desconocida",
+      "status": "PENDIENTE",
+      "url": "https://github.com/aroum/fm1-custom-fw/blob/b4ef642f650fadfc358bb252bfc9bfd99befae40/README.md#L180"
+    },
+    {
+      "id": "perf1",
+      "name": "PERF-1",
+      "parent": "hyp1",
+      "alsoBasedOn": [
+        "amb"
+      ],
+      "relation": "fork atribuido por DARK-1",
+      "codeFamily": "rama PERF/HYP/AMB",
+      "status": "DOCUMENTADO",
+      "url": "https://github.com/sparky480v/Dark-1/blob/518372aca446b5570390307d51add77a340e48f1/README.md#L13-L27"
+    },
+    {
+      "id": "hyp1",
+      "name": "HYP-1",
+      "parent": null,
+      "relation": null,
+      "codeFamily": "rama PERF/HYP/AMB",
+      "status": "PENDIENTE",
+      "url": "https://github.com/RustyPawz/fm1-HYP1"
+    }
+  ]
+}
