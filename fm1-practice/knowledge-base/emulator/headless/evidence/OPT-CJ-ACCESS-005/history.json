@@ -1,0 +1,32 @@
+{
+  "history": {
+    "status": "HISTORY_CHECKED",
+    "tip": "7f566ded6a043ef87ecf5f1ffc7f8527a557831d",
+    "sha256": "9ac635b45453e96380d86fe09b7929c78bf77f34568bcfc98759890f2c6746f7",
+    "appends": 0,
+    "events": 8,
+    "states": [
+      "verified",
+      "verified"
+    ],
+    "dispatch_authorized": false
+  },
+  "matching_prefixes_including_empty": 9,
+  "candidate": "fc64d56ebd54a416b15975f4b3ebefe49343dc14",
+  "workflow": "67ab9a2370bc00445ab10addb97cca608bf47286",
+  "probe": "7b1a70d9dfe1c184d49bb7b0798f93a6079f1f02",
+  "reducer_pinned_by_probe": "4f3797dc88d49bcff5409a4f968702958e594c96",
+  "candidate_live": false,
+  "fixture": {
+    "status": "HISTORY_CHECKED",
+    "tip": "5f85cacb48b3fca520f4f3332920880022fe56a9",
+    "sha256": "346bbcd8a4efdbc1bd4379be5830671495587e0625384cb70ee4662591515903",
+    "appends": 1,
+    "events": 2,
+    "states": [
+      "claimed"
+    ],
+    "dispatch_authorized": false
+  },
+  "second_claim_denied": true
+}

@@ -1,0 +1,49 @@
+{
+  "checked_utc": "2026-12-16 17:53:05 UTC",
+  "repository": "josxtm/FM1-USB-MULTIBOOT-",
+  "branches": [
+    {
+      "branch": "test/fm1-r01-live-ledger",
+      "sha": "7f566ded6a043ef87ecf5f1ffc7f8527a557831d",
+      "protected": false,
+      "protection_enabled": false,
+      "rules": {
+        "count": 0,
+        "rule_types": []
+      }
+    },
+    {
+      "branch": "test/fm1-e06-public-request",
+      "sha": "ff384da6ec45810bc4fff836d721e39a5bdb4c8f",
+      "protected": false,
+      "protection_enabled": false,
+      "rules": {
+        "count": 0,
+        "rule_types": []
+      }
+    },
+    {
+      "branch": "feat/fm1-execution-e05-consolidated",
+      "sha": "7c4341d24bcd352a47817a4388d4bf32b0e926cb",
+      "protected": false,
+      "protection_enabled": false,
+      "rules": {
+        "count": 0,
+        "rule_types": []
+      }
+    },
+    {
+      "branch": "test/fm1-wasm-service-readiness",
+      "sha": "fdd69f9ff8738422f4f7c04643587d44d96b7ab1",
+      "protected": false,
+      "protection_enabled": false,
+      "rules": {
+        "count": 0,
+        "rule_types": []
+      }
+    }
+  ],
+  "visible_rulesets_including_parents": 0,
+  "admin_protection_detail_first_three": "HTTP 403 via integration",
+  "remote_policy_certified": false
+}

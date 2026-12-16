@@ -1,0 +1,18 @@
+{
+  "dispatch_authorized": false,
+  "installation": {
+    "firmware_executed": false,
+    "host_certified": false,
+    "source_commit": "c86e7376dcfc55b1f08a5616231648d2db8c4be0",
+    "status": "PASS_INSTALL_INVENTORY",
+    "verified_files": 16
+  },
+  "new_firmware_runs": 0,
+  "readback": {
+    "new_receipts": 0,
+    "read_only": true,
+    "receipt_sha256": "03bfebee68a9f7e999eec2bd892897fa81b8768f82ba28b2039532ea292b1912",
+    "request_sha256": "f9a999cdc05939307736f328c66c39b6703b214491b4bd241e5968f45afe25b6",
+    "status": "HISTORICAL_RECEIPT_RECHECKED"
+  }
+}

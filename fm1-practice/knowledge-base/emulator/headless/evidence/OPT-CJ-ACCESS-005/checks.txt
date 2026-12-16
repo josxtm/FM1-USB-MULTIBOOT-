@@ -1,0 +1,110 @@
+OPT-CJ-ACCESS-005  2026-12-16 UTC
+Linux x86_64
+git version 2.56.1
+Python 3.12.14
+v24.22.3
+bubblewrap 0.12.0
+RC1 candidate byte comparison OK
+BASELINE 4f3797dc88d49bcff5409a4f968702958e594c96 / expected negative controls
+not ok 1 - reject reuse by a later attempt of the same job
+not ok 2 - reject reuse by another job while the first is pending again
+not ok 3 - both prior claims remain spent after two retries
+ok 4 - new claim succeeds, old run remains spent and the third failure is final
+ok 5 - an unbound claim cannot be retried, replay is independent and repeatable
+# tests 5
+# pass 2
+# fail 3
+CANDIDATE fc64d56ebd54a416b15975f4b3ebefe49343dc14 + CAS + local Git
+ok 1 - append
+ok 2 - idempotent exact duplicate
+ok 3 - conflict then exact duplicate
+ok 4 - conflict then competing claim rejects
+ok 5 - unknown write outcome stops
+ok 6 - bounded conflicts
+ok 7 - corrupt ledger rejects
+ok 8 - six competing claim IDs serialize
+ok 9 - six identical claims deduplicate
+ok 10 - distinct submissions rebase on a verified append, preserving all three jobs
+ok 11 - lost reply after commit: reopen, deduplicate, keep unbound claim blocked
+ok 12 - synthetic provider cancellation: reconcile, retry, reject old claim and old run
+ok 13 - deny rollback, prefix rewrite, batch append and transient policy change
+ok 14 - stop on a conflict followed by a valid but shortened snapshot
+ok 15 - reject duplicate keys, blank records, truncation, noncanonical data and over-quota append
+ok 16 - unknown outcome without commit or malformed reply never causes automatic retry
+ok 17 - reject reuse by a later attempt of the same job
+ok 18 - reject reuse by another job while the first is pending again
+ok 19 - both prior claims remain spent after two retries
+ok 20 - new claim succeeds, old run remains spent and the third failure is final
+ok 21 - an unbound claim cannot be retried, replay is independent and repeatable
+# tests 21
+# pass 21
+# fail 0
+# skipped 0
+test_cleanup_aggregate.mjs
+11 checks passed
+two complete acknowledgments, one absent, one ack missing, one replica bad, wrong artifact, wrong run, wrong receipt, duplicated evidence, live run, malformed inventory, extra unknown data
+test_execution_ledger.mjs
+17 checks passed
+full lifecycle, duplicate ID, duplicate request, private class, unexpected field, parallel claim, wrong revision, wrong run, missing replica, wrong acknowledgement, retry while live, retry ambiguous claim, terminal retry, stale worker, reuse run, ack before archive, unverified archive
+test_execution_ledger_reconcile.mjs
+12 checks passed
+verified, terminal cancelled, running, wrong run, rerun, wrong actor, wrong claim, wrong capabilities, wrong receipt, expired artifact, bad readback, no readback
+PYTHON normal
+test_attempt_limit_and_ttl_even_with_matching_digests (test_execution_once.Tests.test_attempt_limit_and_ttl_even_with_matching_digests) ... ok
+test_expiry_during_preflight (test_execution_once.Tests.test_expiry_during_preflight) ... ok
+test_failed_audit_keeps_worker_reserved (test_execution_once.Tests.test_failed_audit_keeps_worker_reserved) ... ok
+test_four_processes_crash_reopen_stop_confirm_retry_stale_completion (test_execution_once.Tests.test_four_processes_crash_reopen_stop_confirm_retry_stale_completion) ... ok
+test_grant_bound_to_consumer_and_admission_even_for_identical_payloads (test_execution_once.Tests.test_grant_bound_to_consumer_and_admission_even_for_identical_payloads) ... ok
+test_host_veto_before_or_after_probe (test_execution_once.Tests.test_host_veto_before_or_after_probe) ... ok
+test_inventory_must_pass_before_claim (test_execution_once.Tests.test_inventory_must_pass_before_claim) ... ok
+test_missing_grant (test_execution_once.Tests.test_missing_grant) ... ok
+test_revocation_during_preflight (test_execution_once.Tests.test_revocation_during_preflight) ... ok
+test_approval_is_private_snapshot (test_execution_admission.TestAdmission.test_approval_is_private_snapshot) ... ok
+test_audit_record_and_projection_allowlists (test_execution_admission.TestAdmission.test_audit_record_and_projection_allowlists) ... ok
+test_duplicate_race_and_no_second_claim (test_execution_admission.TestAdmission.test_duplicate_race_and_no_second_claim) ... ok
+test_exact_expiry_future_approval_and_ttl (test_execution_admission.TestAdmission.test_exact_expiry_future_approval_and_ttl) ... ok
+test_explicit_repeat_and_immutability (test_execution_admission.TestAdmission.test_explicit_repeat_and_immutability) ... ok
+test_four_wasm_profiles_only_plan_no_engine (test_execution_admission.TestAdmission.test_four_wasm_profiles_only_plan_no_engine) ... ok
+test_kernel_peer_and_no_identity_in_payload (test_execution_admission.TestAdmission.test_kernel_peer_and_no_identity_in_payload) ... ok
+test_mutation_and_parser_fail_closed (test_execution_admission.TestAdmission.test_mutation_and_parser_fail_closed) ... ok
+test_process_exit_after_claim_is_not_replayed (test_execution_admission.TestAdmission.test_process_exit_after_claim_is_not_replayed) ... ok
+test_sink_error_fails_before_queue (test_execution_admission.TestAdmission.test_sink_error_fails_before_queue) ... ok
+test_unknown_approval_and_cross_consumer_output (test_execution_admission.TestAdmission.test_unknown_approval_and_cross_consumer_output) ... ok
+test_duplicate_and_conflict (test_execution_queue.TestQueue.test_duplicate_and_conflict) ... ok
+test_expiry (test_execution_queue.TestQueue.test_expiry) ... ok
+test_principal_pin_and_schema (test_execution_queue.TestQueue.test_principal_pin_and_schema) ... ok
+test_restart_no_automatic_replay (test_execution_queue.TestQueue.test_restart_no_automatic_replay) ... ok
+test_terminal_receipt_and_stale_claim (test_execution_queue.TestQueue.test_terminal_receipt_and_stale_claim) ... ok
+test_two_consumers_and_single_claim (test_execution_queue.TestQueue.test_two_consumers_and_single_claim) ... ok
+test_blocked_error (test_execution_worker.Tests.test_blocked_error) ... ok
+test_expired (test_execution_worker.Tests.test_expired) ... ok
+test_identity (test_execution_worker.Tests.test_identity) ... ok
+test_native_reread (test_execution_worker.Tests.test_native_reread) ... ok
+test_revoked (test_execution_worker.Tests.test_revoked) ... ok
+test_uncertain (test_execution_worker.Tests.test_uncertain) ... ok
+test_verified (test_execution_worker.Tests.test_verified) ... ok
+test_wasm_pin (test_execution_worker.Tests.test_wasm_pin) ... ok
+test_bad_reread_keeps_claim (test_execution_worker_process.Tests.test_bad_reread_keeps_claim) ... ok
+test_corrupt_input (test_execution_worker_process.Tests.test_corrupt_input) ... ok
+test_preflight_denial (test_execution_worker_process.Tests.test_preflight_denial) ... ok
+test_roundtrip_and_duplicate (test_execution_worker_process.Tests.test_roundtrip_and_duplicate) ... ok
+test_two_consumers_different_requests (test_execution_worker_process.Tests.test_two_consumers_different_requests) ... ok
+test_bad_manifest_pin (test_e05_verify_install.Tests.test_bad_manifest_pin) ... ok
+test_duplicate_manifest_key (test_e05_verify_install.Tests.test_duplicate_manifest_key) ... ok
+test_exact (test_e05_verify_install.Tests.test_exact) ... ok
+test_extra_module (test_e05_verify_install.Tests.test_extra_module) ... ok
+test_missing (test_e05_verify_install.Tests.test_missing) ... ok
+test_modified (test_e05_verify_install.Tests.test_modified) ... ok
+test_symlink (test_e05_verify_install.Tests.test_symlink) ... ok
+test_traversal (test_e05_verify_install.Tests.test_traversal) ... ok
+Ran 47 tests in 1.552s
+
+OK
+PYTHON -O (same checks)
+Ran 47 tests in 2.870s
+
+OK
+PRECHECK -I -B / -I -O -B equal to preflight.json
+HISTORY check_access_history.mjs equal to history.json
+HISTORICAL read-only: correct independent pins accepted, changed receipt pin rejected
+No new firmware runs.
