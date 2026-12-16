@@ -1,5 +1,7 @@
 # Headless controller — candidato 0.1.0
 
+[OPT-CJ-ACCESS-005 · registro y ejecución privada bajo demanda](OPT-CJ-ACCESS-005.md) · 16 de diciembre de 2026. Candidato de revisión. Se mantiene `UNIVERSAL_ACCESS_PENDING`.
+
 [EMU-CJ-003 · perfiles nativos, guía de uso y resultados del dispatcher](evidence/EMU-CJ-003/README.md) · 14 de diciembre de 2026. Las secciones siguientes conservan el historial de desarrollo.
 
 ID canónico emulator-qa. Complementa el QA navegador; no modifica su request, workflow ni catálogo. No es una GUI, servidor público o nuevo agente. Fuentes: [fm1-emu v0.6.0](https://github.com/joakimeriksson/fm1-emu/tree/v0.6.0), [Felucca v1.8.4](https://github.com/hugelton/Felucca/releases/tag/v1.8.4), [alta #224](https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/224), [evidencia complementaria DOTJAV #225](https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/225). No incorpora sus archivos privados.

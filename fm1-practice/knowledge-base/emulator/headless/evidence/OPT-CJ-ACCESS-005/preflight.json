@@ -1,0 +1,149 @@
+{
+  "dispatch_authorized": false,
+  "installation": {
+    "firmware_executed": false,
+    "host_certified": false,
+    "source_commit": "c86e7376dcfc55b1f08a5616231648d2db8c4be0",
+    "status": "PASS_INSTALL_INVENTORY",
+    "verified_files": 16
+  },
+  "local": {
+    "case": "AF_UNIX_LOCAL_FIXTURE",
+    "empty_objects": true,
+    "isolation": {
+      "external_route": false,
+      "interfaces": [
+        "lo"
+      ],
+      "loopback": true,
+      "main_routes": 0,
+      "network_changed": true,
+      "no_devices": true,
+      "planned": "0a71cdd5af33f881d6ea455d3405946d0fd2201f1cbc8ff91319c36a0f1b143e",
+      "readonly": true
+    },
+    "queue_reopened": true,
+    "receipt": false,
+    "rows": 1,
+    "run_directories": 0,
+    "second_call": "idle",
+    "submissions": 3,
+    "worker_state": "blocked"
+  },
+  "new_firmware_runs": 0,
+  "plans": [
+    {
+      "capabilities": [
+        "lcd.ppm",
+        "usb.audio.in.s16le",
+        "usb.midi.host_to_device"
+      ],
+      "case": "FAB-ACCESS-001",
+      "duration_ms": 2800,
+      "events": 2,
+      "profile": "native-felucca-184",
+      "request_sha256": "5fdec28a30a96e748c4fa0eff786d271634dfdee9510408db6647b1b57fd4c5d",
+      "status": "PLANNED_NOT_EXECUTED",
+      "usb": true
+    },
+    {
+      "capabilities": [
+        "usb.audio.in.s16le"
+      ],
+      "case": "UAL-B02",
+      "duration_ms": 2800,
+      "events": 0,
+      "profile": "native-felucca-184",
+      "request_sha256": "90e327287e276c1002a5324207397e625e5de23be624db1dd48d3fc0365e3904",
+      "status": "PLANNED_NOT_EXECUTED",
+      "usb": true
+    },
+    {
+      "capabilities": [
+        "usb.audio.in.s16le",
+        "usb.midi.host_to_device"
+      ],
+      "case": "UAL-B02",
+      "duration_ms": 2800,
+      "events": 2,
+      "profile": "native-felucca-184",
+      "request_sha256": "4c0147bdf457d526079a0f8a97c3f511d082696eff094c5921f2a63cdf4ce122",
+      "status": "PLANNED_NOT_EXECUTED",
+      "usb": true
+    },
+    {
+      "capabilities": [
+        "usb.audio.in.s24le"
+      ],
+      "case": "UAL-B02",
+      "duration_ms": 2800,
+      "events": 0,
+      "profile": "native-pcm24-v15",
+      "request_sha256": "d315be695bd3b4bfa2b4e2195f8bca90a4a08adad11927d3ad3ffd4ef1f83cf6",
+      "status": "PLANNED_NOT_EXECUTED",
+      "usb": true
+    },
+    {
+      "capabilities": [
+        "usb.audio.in.s24le",
+        "usb.midi.host_to_device"
+      ],
+      "case": "UAL-B02",
+      "duration_ms": 2800,
+      "events": 2,
+      "profile": "native-pcm24-v15",
+      "request_sha256": "53a36823fcc82092ce74bce6505a37b3e8697e66df3ccbeef870c20dcaf3a096",
+      "status": "PLANNED_NOT_EXECUTED",
+      "usb": true
+    },
+    {
+      "capabilities": [
+        "usb.audio.in.s16le"
+      ],
+      "case": "AL-Q15",
+      "duration_ms": 6840,
+      "events": 0,
+      "profile": "native-felucca-184",
+      "request_sha256": "e880864b2822f337af259ed832eb9f8acb494b213463f01f634a46adf497b7ee",
+      "status": "PLANNED_NOT_EXECUTED",
+      "usb": true
+    },
+    {
+      "capabilities": [
+        "usb.audio.in.s16le",
+        "usb.midi.host_to_device"
+      ],
+      "case": "AL-Q15",
+      "duration_ms": 6840,
+      "events": 2,
+      "profile": "native-felucca-184",
+      "request_sha256": "650e4d3eec4a036b797d82776067f316cada091ed53581d354e58dc112a3e8f4",
+      "status": "PLANNED_NOT_EXECUTED",
+      "usb": true
+    },
+    {
+      "capabilities": [
+        "audio.tap.s16le"
+      ],
+      "case": "AL-Q15",
+      "duration_ms": 6840,
+      "events": 0,
+      "profile": "native-v15",
+      "request_sha256": "b14e484a6b29c10d355bb50d9cd2400eeeea9806a95266540b5f26782296a7bf",
+      "status": "PLANNED_NOT_EXECUTED",
+      "usb": false
+    },
+    {
+      "capabilities": [
+        "audio.tap.s16le"
+      ],
+      "case": "AL-Q15",
+      "duration_ms": 6840,
+      "events": 2,
+      "profile": "native-v15",
+      "request_sha256": "b2673d07323b56064b0b9ab9317d0ea34a083572ff21f47fe1c48d4c7d6ab4c1",
+      "status": "PLANNED_NOT_EXECUTED",
+      "usb": false
+    }
+  ]
+}

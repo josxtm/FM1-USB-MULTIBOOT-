@@ -1,0 +1,42 @@
+{
+  "repository": "josxtm/FM1-USB-MULTIBOOT-",
+  "branch": "fix/opt-cj-access-005-claim-history",
+  "operation": "update_ref",
+  "fixture_only": true,
+  "force": false,
+  "expected_sha": "9027c18037d913aada1d31323acf96d376799a54",
+  "path": "fm1-practice/knowledge-base/emulator/headless/evidence/OPT-CJ-ACCESS-005/git-ref-fixture.jsonl",
+  "initial_file_sha256": "c3488e00ddffe3e23e4b7d46dc0648d70cf45c676f44ba966766afbdba51a2de",
+  "client_count": 1,
+  "requests": [
+    {
+      "side": "a",
+      "sha": "1ec708e4b6854c913504ef19a8f47517d6f0e03c",
+      "parent": "9027c18037d913aada1d31323acf96d376799a54",
+      "tree": "c04a0e8c73984803bdcc5def9ee8d53a701d4d6d",
+      "client_started": "2026-12-16T17:52:07.937Z",
+      "client_returned": "2026-12-16T17:52:11.032Z",
+      "result": {
+        "error": "Action failed",
+        "error_code": "UNKNOWN"
+      }
+    },
+    {
+      "side": "b",
+      "sha": "5f85cacb48b3fca520f4f3332920880022fe56a9",
+      "parent": "9027c18037d913aada1d31323acf96d376799a54",
+      "tree": "0fcb562819d05c59dc72d457d3f3e57a64a75a75",
+      "client_started": "2026-12-16T17:52:07.937Z",
+      "client_returned": "2026-12-16T17:52:09.529Z",
+      "result": {
+        "success": true
+      }
+    }
+  ],
+  "observed_head": "5f85cacb48b3fca520f4f3332920880022fe56a9",
+  "observed_file_sha256": "346bbcd8a4efdbc1bd4379be5830671495587e0625384cb70ee4662591515903",
+  "automatic_retries": 0,
+  "server_overlap_known": false,
+  "independent_principals": false,
+  "dispatch": false
+}
