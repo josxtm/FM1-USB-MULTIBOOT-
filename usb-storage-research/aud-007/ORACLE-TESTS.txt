@@ -1,0 +1,16 @@
+test_bad_wav (__main__.Controls.test_bad_wav) ... ok
+test_boot_mismatch (__main__.Controls.test_boot_mismatch) ... ok
+test_each_limit_and_exits (__main__.Controls.test_each_limit_and_exits) ... ok
+test_effect_not_just_identical_end_bytes (__main__.Controls.test_effect_not_just_identical_end_bytes) ... ok
+test_explicit_profiles (__main__.Controls.test_explicit_profiles) ... ok
+test_fallback (__main__.Controls.test_fallback) ... ok
+test_identity_change (__main__.Controls.test_identity_change) ... ok
+test_isolation_controls (__main__.Controls.test_isolation_controls) ... ok
+test_no_original_authority (__main__.Controls.test_no_original_authority) ... ok
+test_role_causality (__main__.Controls.test_role_causality) ... ok
+test_wrong_profile (__main__.Controls.test_wrong_profile) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.003s
+
+OK
