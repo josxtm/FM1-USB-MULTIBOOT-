@@ -1,0 +1,44 @@
+{
+  "scope": "CJAV-004 / F03-R7 / EMULATOR LAB review only",
+  "status": "BLOCKED_PROFILE",
+  "execution": "NOT_EXECUTED",
+  "external_admission": null,
+  "flash_selection": "UNKNOWN",
+  "asset": {
+    "name": "flutter-0.2-beta.fwsc",
+    "id": 892695397,
+    "bytes": 915844,
+    "identity": "FM-1_827000200",
+    "sha256": "2878b35efa4c299225530355460ca1d68fc8649bef69f03d3bc614218e3a8bfd"
+  },
+  "pins": {
+    "base": "28ff1545133e175f172b0b0e3b3d940c44ce8c86",
+    "flutter": "27bcdef17658a3ef5937696aa4f95e86138a74bf",
+    "fm1-base": "4ac1a169be2d95da77b4b82c9fddfcf78f64ac68",
+    "felucca-bsp": "90fca9db7c30a8c012bed75b9ba5d6451d8c07fb",
+    "fm1-emu": "6aa022580b3f264b58ff60a73896436c0775c5e8",
+    "AUD-005": "894667a708445e75de607362f60abe85d48a2036",
+    "AUD-006": "67de1ac63f794bde4265fc0d93687a084db7b22d"
+  },
+  "flash_candidates": {"OLD": "856014", "NEW": "B36014", "UNKNOWN": "STOP"},
+  "map": {
+    "entry": "0x02000120", "boot_params": "0x01c7fc00",
+    "nor_bytes": 1048576, "xip_flash_offset": "0x4000",
+    "protected_end": "0xdc000", "usr": "0xea000", "ram_bytes": 1048576
+  },
+  "synthetic_layout_only": {
+    "mhz": 360, "strict": true, "user": true, "sfc": true, "lcd_timed": true,
+    "jit": false, "skip_idle": false, "cpu1_survives": false, "flaky_core1": null
+  },
+  "effective_synthetic_r6_limits": {
+    "steps_cpu0": 100000, "cpu1": "absent", "wall_seconds": 15,
+    "cpu_seconds": 10, "address_space_bytes": 536870912,
+    "stdout_stderr_bytes": 2097152, "core_dump_bytes": 0,
+    "media_bytes_each": 34603008, "sessions": 3
+  },
+  "original_runner": null,
+  "stop_reasons": [
+    "NO_SPECIFIC_ADMISSION", "UNKNOWN_FLASH", "BOOT_HANDOFF_NOT_QUALIFIED",
+    "REAL_PORT_SWITCH_UNVERIFIED", "ORIGINAL_DUAL_CORE_LIMITS_AND_WRITE_GUARD_UNQUALIFIED"
+  ]
+}

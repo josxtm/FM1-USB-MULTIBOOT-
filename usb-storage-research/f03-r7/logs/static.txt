@@ -1,0 +1,10 @@
+FWSC 915844 2878b35efa4c299225530355460ca1d68fc8649bef69f03d3bc614218e3a8bfd
+FM-1_827000200 raw=0xdc000 NOR=0x100000 area=0x4000 protected_end=0xdc000 USR=Some(958464) resources=none
+RAM=0x1c00000..0x1d00000 boot_params=0x1c7fc00 XIP=0x2000000..0x20d8000 app=0x2000120..0x20d70dc app_flash=0x4120
+XIP literal at 0x201ad80 immediate_load=true
+static decoder pc=0x201ad7e kind=r_mov_i width=6
+JEDEC=856014 literal_le32_count=1 STATIC_ONLY
+XIP literal at 0x201ad72 immediate_load=true
+static decoder pc=0x201ad70 kind=r_mov_i width=6
+JEDEC=B36014 literal_le32_count=1 STATIC_ONLY
+UNKNOWN BLOCKED_PROFILE NOT_EXECUTED

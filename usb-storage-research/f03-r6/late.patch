@@ -1,0 +1,49 @@
+diff --git a/crates/fm1-soc/src/host.rs b/crates/fm1-soc/src/host.rs
+index 31eb5aca71c3db4e658d44a3c461ac2e54bc2cfd..2b231c272528dd33dd4c8aa655d72820f60b2662 100644
+--- a/crates/fm1-soc/src/host.rs
++++ b/crates/fm1-soc/src/host.rs
+@@ -22,7 +22,25 @@ pub struct Host {
+     status_out: bool,
+     packets: VecDeque<Vec<u8>>,
+ }
++/// Opaque fault-injection token, captured from a real queued CSW.
++pub struct DelayedCsw(u64, Vec<u8>);
++
+ impl Host {
++    pub(super) fn take_csw(&mut self) -> Option<DelayedCsw> {
++        if self.packets.front()?.len() != 13 {
++            return None;
++        }
++        Some(DelayedCsw(self.session?, self.packets.pop_front()?))
++    }
++
++    pub(super) fn retry_csw(&mut self, token: DelayedCsw) -> bool {
++        if self.generation != token.0 || self.session != Some(token.0) || !self.packets.is_empty() {
++            return false;
++        }
++        self.packets.push_back(token.1);
++        true
++    }
++
+     pub fn new(image: Vec<u8>) -> Self {
+         assert!(
+             !image.is_empty() && image.len() % 512 == 0 && image.len() / 512 <= u32::MAX as usize
+diff --git a/crates/fm1-soc/src/lib.rs b/crates/fm1-soc/src/lib.rs
+index 0ad4c33052c40a93be0af148cfdfe1df522028fc..7f8a8de4f0bf9a4d3fb740002db7185e94f1335a 100644
+--- a/crates/fm1-soc/src/lib.rs
++++ b/crates/fm1-soc/src/lib.rs
+@@ -2196,6 +2196,14 @@ impl Soc {
+         self.periph.next_due = 0;
+     }
+
++    pub fn delay_host_csw(&mut self) -> Option<host::DelayedCsw> {
++        self.host.as_mut()?.take_csw()
++    }
++
++    pub fn retry_host_csw(&mut self, token: host::DelayedCsw) -> bool {
++        self.host.as_mut().is_some_and(|h| h.retry_csw(token))
++    }
++
+     pub fn host_matches(&self, disk: &[u8]) -> bool {
+         self.host.as_ref().is_some_and(|h| h.matches(disk))
+     }
