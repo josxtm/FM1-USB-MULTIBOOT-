@@ -1,0 +1,62 @@
+rustc 1.100.1 (20ddd0171 2026-11-25)
+cargo 1.100.1 (3acc79c0c 2026-11-05)
+Python 3.12.14
+6aa022580b3f264b58ff60a73896436c0775c5e8
+6801cd6fb5561c58886657f3de101ab544efb3aaf816f98b1431ce8ac872e4a3  Cargo.lock
+README.md: OK
+fixtures.json: OK
+make_fixture.py: OK
+verify_fixture.py: OK
+EVIDENCE.txt: OK
+7179d2d25f074666129613ecfcee8f717d2d74d9179e17e857aa6a6f8eea1c18  -
+24c5a1849f47287febaf6132bbbe84959aedc1b9ad2b0767dc2f1c5264efee33  -
+70a547141aee4e639e1fedafe00595492efd9c1d5461eca55b9f80049fe6ca8b  -
+
+running 17 tests
+test fwsc::tests::container_counts_blocks_and_reads_the_identity ... ok
+test host::r5::disconnect_before_data_between_packets_and_before_csw ... ok
+test host::r5::ep2_bad_pointer_preserves_packet_and_ep1 ... ok
+test host::r5::sof_irq9_gate_ack_and_wrap ... ok
+test host::tests::bad_cbw_reset_and_clear_both_halts ... ok
+test host::tests::bounds_and_pending_packet ... ok
+test host::tests::disconnected_timeout_and_no_device_fallback ... ok
+test host::tests::reject_write_and_out_of_range ... ok
+test host::tests::stale_session_cannot_resume ... ok
+test periph::tests::audio_frames_follow_the_dac_clock ... ok
+test periph::tests::uart_midi_in_dma_latch_and_timeout ... ok
+test script::tests::schedules_keys_encoders_and_midi_in_stable_time_order ... ok
+test tests::usb_frame_and_bus_reset_interrupts_are_acknowledged_independently ... ok
+test usb::tests::a_polling_device_enumerates_and_talks_midi ... ok
+test usb::tests::a_short_configuration_fails_the_enumeration ... ok
+test usb::tests::a_usb_audio_device_is_recorded ... ok
+test usb::tests::midi_packets_round_trip ... ok
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 159 filtered out; finished in 0.01s
+
+EP1 R4 trace unchanged
+64289106e22844abcfe48c90107fba4f4af9d86ff29392e85d61913fa627c4fa  guest.bin
+e95a7269f3780d9640329d8ff8c13b1357c9a993f2cbd2339cca13a2146ae8d9  irq.trace
+irq 0 A steps 7759 irq9 105 frames observed 7 EP2 92 READ_OK=10 OOR=FAILED/512 WRITE=STALL/0 recovery=OK medium 830a69797ca8929187e444267821e115ba38144e046a0a70321789c7759ce707
+TONEA.WAV [1089, 1090] wav 67dd4670d16754d69660ac5e7e5a4eb97bebfdf85033147a4fa050b443eb8c45 pcm 8fb06875b9423b3e368ed2a83d77a592536bbea78f22517715c5fb585b4f14f0
+TONEB.WAV [1173, 1117, 1281] wav 16ac2b0ebb2af53e41aff9221fd5026911fd71f712c127077e65bb328bfdba56 pcm c3f0b215302ef899d208976a5b34dff8c5f4be17d6925da2bb22e9c117b53eea
+irq 1 B steps 7759 irq9 105 frames observed 7 EP2 92 READ_OK=10 OOR=FAILED/512 WRITE=STALL/0 recovery=OK medium 6e36b9fe6f0759881f3448840a54e3bbba9abf31a10cbc3d9a9ed5ed2cbd8e23
+TONEA.WAV [1089, 1090] wav 7af75acae5cea203c5eb548e98da1527a3c4b0bcb565f843c567ea0f6bcc141a pcm aee224fc061d85b1c521f4b0fe5b6e7c357ac58612fe77848fa5a31d5d0d9bcc
+TONEB.WAV [1173, 1117, 1281] wav 1cd2723bf371b5bcd30da10aa9a042d5f54c2710dfd4a63e9127079fe420125f pcm 63abd3b15c01080851ef0358c571668478d588f176e08ed5dd3ec09167876270
+irq 2 A steps 7759 irq9 105 frames observed 7 EP2 92 READ_OK=10 OOR=FAILED/512 WRITE=STALL/0 recovery=OK medium 830a69797ca8929187e444267821e115ba38144e046a0a70321789c7759ce707
+TONEA.WAV [1089, 1090] wav 67dd4670d16754d69660ac5e7e5a4eb97bebfdf85033147a4fa050b443eb8c45 pcm 8fb06875b9423b3e368ed2a83d77a592536bbea78f22517715c5fb585b4f14f0
+TONEB.WAV [1173, 1117, 1281] wav 16ac2b0ebb2af53e41aff9221fd5026911fd71f712c127077e65bb328bfdba56 pcm c3f0b215302ef899d208976a5b34dff8c5f4be17d6925da2bb22e9c117b53eea
+PASS irq A/B/A 0ab3dec7e4ec24e723002522b888fd198bdbb0d894128d0392a1cd6d52e293ef 8a22b63fc8ab27ce7c40499c62d553e24f053c55f94cb8ca34a39769e91f5cd9 0ab3dec7e4ec24e723002522b888fd198bdbb0d894128d0392a1cd6d52e293ef
+irq corrupt CBW trace rejected
+2bcdb01643c3378fc20c141abff0790dbd2ed80d0de27c1ddc8402e725e2030d  guest.bin
+2bed005ee326c2ddbc36db6bccc0a84446fdcd72a4c5e1f5dc09fcc2b4df32c0  poll.trace
+poll 0 A steps 7024 irq9 0 frames observed 6 EP2 92 READ_OK=10 OOR=FAILED/512 WRITE=STALL/0 recovery=OK medium 830a69797ca8929187e444267821e115ba38144e046a0a70321789c7759ce707
+TONEA.WAV [1089, 1090] wav 67dd4670d16754d69660ac5e7e5a4eb97bebfdf85033147a4fa050b443eb8c45 pcm 8fb06875b9423b3e368ed2a83d77a592536bbea78f22517715c5fb585b4f14f0
+TONEB.WAV [1173, 1117, 1281] wav 16ac2b0ebb2af53e41aff9221fd5026911fd71f712c127077e65bb328bfdba56 pcm c3f0b215302ef899d208976a5b34dff8c5f4be17d6925da2bb22e9c117b53eea
+poll 1 B steps 7024 irq9 0 frames observed 6 EP2 92 READ_OK=10 OOR=FAILED/512 WRITE=STALL/0 recovery=OK medium 6e36b9fe6f0759881f3448840a54e3bbba9abf31a10cbc3d9a9ed5ed2cbd8e23
+TONEA.WAV [1089, 1090] wav 7af75acae5cea203c5eb548e98da1527a3c4b0bcb565f843c567ea0f6bcc141a pcm aee224fc061d85b1c521f4b0fe5b6e7c357ac58612fe77848fa5a31d5d0d9bcc
+TONEB.WAV [1173, 1117, 1281] wav 1cd2723bf371b5bcd30da10aa9a042d5f54c2710dfd4a63e9127079fe420125f pcm 63abd3b15c01080851ef0358c571668478d588f176e08ed5dd3ec09167876270
+poll 2 A steps 7024 irq9 0 frames observed 6 EP2 92 READ_OK=10 OOR=FAILED/512 WRITE=STALL/0 recovery=OK medium 830a69797ca8929187e444267821e115ba38144e046a0a70321789c7759ce707
+TONEA.WAV [1089, 1090] wav 67dd4670d16754d69660ac5e7e5a4eb97bebfdf85033147a4fa050b443eb8c45 pcm 8fb06875b9423b3e368ed2a83d77a592536bbea78f22517715c5fb585b4f14f0
+TONEB.WAV [1173, 1117, 1281] wav 16ac2b0ebb2af53e41aff9221fd5026911fd71f712c127077e65bb328bfdba56 pcm c3f0b215302ef899d208976a5b34dff8c5f4be17d6925da2bb22e9c117b53eea
+PASS poll A/B/A 0ab3dec7e4ec24e723002522b888fd198bdbb0d894128d0392a1cd6d52e293ef 8a22b63fc8ab27ce7c40499c62d553e24f053c55f94cb8ca34a39769e91f5cd9 0ab3dec7e4ec24e723002522b888fd198bdbb0d894128d0392a1cd6d52e293ef
+poll corrupt CBW trace rejected

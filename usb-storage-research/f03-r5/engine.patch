@@ -1,0 +1,339 @@
+diff --git a/crates/fm1-soc/src/host.rs b/crates/fm1-soc/src/host.rs
+index 23de8c65112e0a0be55f92c3743d2bf2f6cdae7c..31eb5aca71c3db4e658d44a3c461ac2e54bc2cfd 100644
+--- a/crates/fm1-soc/src/host.rs
++++ b/crates/fm1-soc/src/host.rs
+@@ -1,4 +1,4 @@
+-//! Synthetic polled USB0 host, based on the F03-R2 register fixture.
++//! Synthetic read-only USB0 host, based on the F03-R2 register fixture.
+ use super::{Ram, RAM_BASE};
+ use std::collections::VecDeque;
+ const DEVICE: [u8; 18] = [18, 1, 0, 2, 0, 0, 0, 64, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1];
+@@ -11,9 +11,10 @@ pub struct Host {
+     image: Box<[u8]>,
+     generation: u64,
+     session: Option<u64>,
+-    mm: [u32; 9],
++    sof: bool,
++    mm: [u32; 11],
+     global: [u8; 16],
+-    ep: [[u8; 32]; 2],
++    ep: [[u8; 32]; 3],
+     address: u8,
+     configured: bool,
+     halt: [bool; 2],
+@@ -31,6 +32,12 @@ impl Host {
+             ..Self::default()
+         }
+     }
++    pub(super) fn advance_generation(&mut self, old: &Self) {
++        self.generation = old.generation.wrapping_add(1);
++    }
++    pub(super) fn matches(&self, disk: &[u8]) -> bool {
++        self.image.as_ref() == disk
++    }
+     pub fn disconnect(&mut self) {
+         let generation = self.generation.wrapping_add(1);
+         *self = Self {
+@@ -43,21 +50,55 @@ impl Host {
+         self.disconnect();
+         self.image = image;
+     }
++    fn pending(&self) -> bool {
++        [2, 4, 6]
++            .iter()
++            .any(|&i| self.global[i] & self.global[i + 5] != 0)
++    }
++    pub fn lines(&self) -> (bool, bool) {
++        (
++            self.sof && self.mm[0] & 0x400 != 0,
++            self.pending() && self.mm[0] & 0x800 != 0,
++        )
++    }
++    pub fn frame(&mut self) {
++        if self.session != Some(self.generation)
++            || self.global[15] & 4 == 0
++            || self.global[1] & 8 != 0
++        {
++            return;
++        }
++        let n = (u16::from_le_bytes([self.global[12], self.global[13]]) + 1) & 2047;
++        self.global[12..14].copy_from_slice(&n.to_le_bytes());
++        self.global[6] |= 8;
++        self.sof = true;
++    }
+     pub fn read(&self, i: usize) -> u32 {
+         match i {
+-            0 => self.mm[0] | if self.image.is_empty() { 0 } else { 0x20000 },
+-            1..=3 | 6..=8 => self.mm[i],
++            0 => {
++                self.mm[0]
++                    | ((self.pending() as u32) << 14)
++                    | ((self.sof as u32) << 13)
++                    | if self.image.is_empty() { 0 } else { 0x20000 }
++            }
++            1..=3 | 6..=8 | 10 => self.mm[i],
+             _ => 0,
+         }
+     }
+     pub fn write(&mut self, i: usize, v: u32, ram: &mut Ram) {
+         match i {
+-            0 if v == 0x25 => self.mm[0] = v,
++            // Ignore read-only line/pending bits on CON0 read-modify-write.
++            0 if v & !0x27c00 == 0x25 => {
++                if v & 0x1000 != 0 {
++                    self.sof = false;
++                }
++                self.mm[0] = v & 0xc25;
++            }
+             0 => self.reset(),
+-            2 | 3 | 6..=8 => self.mm[i] = v,
++            2 | 3 | 6..=8 | 10 => self.mm[i] = v,
+             1 => {
+                 self.mm[1] = 0;
+-                if self.mm[0] != 0x25 || self.image.is_empty() {
++                if self.mm[0] & 0x25 != 0x25 || self.image.is_empty() {
+                     return;
+                 }
+                 let r = ((v >> 8) & 63) as usize;
+@@ -68,26 +109,34 @@ impl Host {
+                 let e = self.global[14] as usize;
+                 if v & 0x4000 != 0 {
+                     b = if r < 16 {
+-                        self.global[r]
++                        let old = self.global[r];
++                        if (2..=6).contains(&r) {
++                            self.global[r] = 0;
++                        }
++                        old
+                     } else {
+                         self.ep[e][r - 16]
+                     };
+                 } else if r < 16 {
+                     match r {
+-                        14 if b > 1 => return,
++                        2..=6 | 12 | 13 => (),
++                        14 if b > 2 => return,
+                         15 => {
+                             self.global[r] = if b == 3 { 0x47 } else { b & 3 };
+                         }
+                         1 => {
+                             if self.global[1] & 8 != 0 && b & 8 == 0 {
+                                 self.session = Some(self.generation);
++                                self.global[2..7].fill(0);
++                                self.sof = false;
++                                self.global[12..14].fill(0);
+                                 self.address = 0;
+                                 self.configured = false;
+                                 self.halt = [false; 2];
+                                 self.packets.clear();
+                                 self.setup = None;
+                                 self.status_out = false;
+-                                self.ep = [[0; 32]; 2];
++                                self.ep = [[0; 32]; 3];
+                                 self.global[0] = 0;
+                             }
+                             self.global[r] = b;
+@@ -122,23 +171,29 @@ impl Host {
+                             }
+                         }
+                         (1, 17, _) => 0x20,
+-                        (1, 20, 0 | 16 | 144) => {
+-                            self.ep[1][6] = 0;
++                        (1 | 2, 20, 0 | 16 | 144) => {
++                            self.ep[e][6] = 0;
+                             0
+                         }
+-                        (1, 20, _) if self.halt[1] => 64,
+-                        (1, 20, 32)
++                        (1 | 2, 20, _) if self.halt[1] => 64,
++                        (1 | 2, 20, 32)
+                             if active
+                                 && self.configured
+-                                && self.ep[1][10] == 0x21
+-                                && self.ep[1][4] & 1 == 0 =>
++                                && self.ep[e][10] == 0x21
++                                && self.ep[e][4] & 1 == 0 =>
+                         {
+                             self.receive(ram).unwrap_or(8)
+                         }
+-                        (1, 20, _) => 8,
++                        (1 | 2, 20, _) => 8,
+                         _ => b,
+                     };
+                     self.ep[e][r - 16] = value;
++                    if e == 1 && r == 17 && b == 1 {
++                        self.global[2] |= 2;
++                    }
++                    if e != 0 && r == 20 && b == 32 {
++                        self.global[4] |= 1 << e;
++                    }
+                 }
+                 self.mm[1] = 0x8000 | b as u32;
+             }
+@@ -192,9 +247,11 @@ impl Host {
+         Some(1)
+     }
+     fn receive(&mut self, ram: &mut Ram) -> Option<u8> {
+-        let p = self.dma(ram, 8, 64)?;
++        // Local EP2 receives remote endpoint 1. Keep EP1 for R3/R4.
++        let e = if self.global[14] == 2 { 2 } else { 1 };
++        let p = self.dma(ram, 6 + 2 * e, 64)?;
+         let packet = self.packets.pop_front()?;
+-        self.ep[1][6] = packet.len() as u8;
++        self.ep[e][6] = packet.len() as u8;
+         for (i, x) in packet.into_iter().enumerate() {
+             ram.write8(p + i as u32, x)
+         }
+@@ -376,3 +433,97 @@ mod tests {
+         assert_eq!(&*h.image, &[7; 512]);
+     }
+ }
++
++#[cfg(test)]
++mod r5 {
++    use super::*;
++    use crate::{usb::USB_LO as U, Soc};
++    use fm1_core::Bus;
++    #[test]
++    fn sof_irq9_gate_ack_and_wrap() {
++        let mut s = Soc::new(65536, vec![]);
++        s.attach_host(vec![0; 512]);
++        s.write32(0x1eef104, 0x11);
++        s.write32(U, 37);
++        for v in [0xf03, 0x168, 0x160, 0xb3f] {
++            s.write32(U + 4, v);
++        }
++        let period = s.periph.usb_period;
++        s.advance(period - 1);
++        assert_eq!(s.read32(U) & 0x6000, 0);
++        s.advance(1);
++        assert_eq!(s.pending_irq(), None);
++        let c = s.read32(U);
++        assert_eq!(c & 0x6000, 0x6000);
++        s.write32(U, c | 0x800);
++        assert_eq!(s.pending_irq(), Some((9, 0)));
++        s.write32(U + 4, 0x4600);
++        assert_eq!(s.read32(U + 4), 0x8008);
++        assert_eq!(s.pending_irq(), None);
++        s.write32(U, 0x425);
++        assert_eq!(s.pending_irq(), Some((8, 0)));
++        s.write32(U, 0x1425);
++        assert_eq!(s.pending_irq(), None);
++        for _ in 1..2048 {
++            s.advance(period);
++        }
++        for r in [12, 13] {
++            s.write32(U + 4, 0x4000 | (r << 8));
++            assert_eq!(s.read32(U + 4), 0x8000);
++        }
++        s.disconnect_host();
++        assert_eq!(s.pending_irq(), None);
++    }
++    #[test]
++    fn ep2_bad_pointer_preserves_packet_and_ep1() {
++        let mut h = Host::new(vec![0; 512]);
++        let mut r = Ram::new(512);
++        h.global[14] = 2;
++        h.mm[8] = RAM_BASE;
++        h.packets.push_back(vec![99; 64]);
++        for p in [0, RAM_BASE - 1, RAM_BASE + 449, u32::MAX] {
++            h.mm[10] = p;
++            assert_eq!(h.receive(&mut r), None);
++        }
++        h.mm[10] = RAM_BASE + 448;
++        assert_eq!(h.receive(&mut r), Some(1));
++        assert_eq!(
++            (r.read8(511), r.read8(0), h.ep[2][6], h.ep[1][6]),
++            (99, 0, 64, 0)
++        );
++    }
++
++    #[test]
++    fn disconnect_before_data_between_packets_and_before_csw() {
++        for consumed in [0, 3, 8] {
++            let mut s = Soc::new(65536, vec![]);
++            s.attach_host(vec![42; 512]);
++            let h = s.host.as_mut().unwrap();
++            let old = h.generation;
++            h.session = Some(old);
++            h.global[14] = 2;
++            h.mm[10] = RAM_BASE;
++            for _ in 0..8 {
++                h.packets.push_back(vec![42; 64]);
++            }
++            h.packets.push_back(vec![0; 13]);
++            for _ in 0..consumed {
++                h.receive(&mut s.ram).unwrap();
++            }
++            s.ram.write8(0, 91);
++            s.disconnect_host();
++            for _ in 0..16 {
++                s.write32(U + 4, 0x1420);
++                assert_eq!(s.read32(U + 4), 0);
++                assert_eq!(s.pending_irq(), None);
++            }
++            s.attach_host(vec![8; 512]);
++            let h = s.host.as_ref().unwrap();
++            assert_ne!(h.generation, old);
++            assert!(h.session.is_none() && h.packets.is_empty());
++            assert_eq!(h.mm[10], 0);
++            assert_eq!(s.ram.read8(0), 91);
++            assert_eq!(s.pending_irq(), None);
++        }
++    }
++}
+diff --git a/crates/fm1-soc/src/lib.rs b/crates/fm1-soc/src/lib.rs
+index 291fb9d597ffd5a7c1a57b7f68ec522f871465d2..0ad4c33052c40a93be0af148cfdfe1df522028fc 100644
+--- a/crates/fm1-soc/src/lib.rs
++++ b/crates/fm1-soc/src/lib.rs
+@@ -805,7 +805,11 @@ impl Soc {
+         if let Some((at, b)) = due.uart_rx {
+             self.write8(at, b);
+         }
+-        if due.usb_frame && self.host.is_none() {
++        if due.usb_frame && self.host.is_some() {
++            let h = self.host.as_mut().unwrap();
++            h.frame();
++            self.periph.set_usb_irqs(h.lines());
++        } else if due.usb_frame {
+             let pullup = self.sfr_get(usb::USB_IO_CON0) & 0x40 != 0;
+             let mut u = std::mem::take(&mut self.usb);
+             u.frame(self, pullup);
+@@ -1573,7 +1577,9 @@ impl Soc {
+                 self.sfr_set(addr, value)
+             }
+             Region::Usb if self.host.is_some() && (usb::USB_LO..=usb::USB_HI).contains(&addr) => {
+-                self.host.as_mut().unwrap().write(((addr - usb::USB_LO) / 4) as usize, value, &mut self.ram);
++                let h = self.host.as_mut().unwrap();
++                h.write(((addr - usb::USB_LO) / 4) as usize, value, &mut self.ram);
++                self.periph.set_usb_irqs(h.lines());
+             }
+             Region::Usb if (usb::USB_LO..=usb::USB_HI).contains(&addr) => {
+                 self.usb.write(addr, value, self.periph.cycles);
+@@ -2179,10 +2185,24 @@ impl Soc {
+     /// Opt in on a fresh machine. Disconnect never selects device mode.
+     pub fn attach_host(&mut self, medium: Vec<u8>) {
+         assert!(!self.usb.cable);
+-        self.host = Some(host::Host::new(medium));
++        let mut next = host::Host::new(medium);
++        if let Some(old) = &self.host {
++            next.advance_generation(old);
++        }
++        self.host = Some(next);
++        self.periph.set_usb_irqs((false, false));
++        self.periph.usb_period = (self.periph.hz / 1000).max(1);
++        self.periph.usb_next = self.periph.cycles + self.periph.usb_period;
++        self.periph.next_due = 0;
+     }
+
++    pub fn host_matches(&self, disk: &[u8]) -> bool {
++        self.host.as_ref().is_some_and(|h| h.matches(disk))
++    }
+     pub fn disconnect_host(&mut self) {
+-        if let Some(h) = self.host.as_mut() { h.disconnect(); }
++        if let Some(h) = self.host.as_mut() {
++            h.disconnect();
++            self.periph.set_usb_irqs(h.lines());
++        }
+     }
+ }

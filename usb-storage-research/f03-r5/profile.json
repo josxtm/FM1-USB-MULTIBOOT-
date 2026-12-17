@@ -1,0 +1,41 @@
+{
+  "profile": "F03-R5-FLUTTER-0.2-beta",
+  "status": "BLOCKED_PROFILE",
+  "execution": "NOT_EXECUTED",
+  "admission": "REQUIRES_EXPLICIT_DIRECCION_EMU",
+  "asset": {
+    "url": "https://github.com/substatica/flutter-fm1/releases/download/v0.2-beta/flutter-0.2-beta.fwsc",
+    "id": 892695397,
+    "bytes": 915844,
+    "sha256": "2878b35efa4c299225530355460ca1d68fc8649bef69f03d3bc614218e3a8bfd",
+    "identity": "FM-1_827000200",
+    "manifest_commit": "febe7467b9dbed734832d7d56b79834b92443a98",
+    "reference_source": "27bcdef17658a3ef5937696aa4f95e86138a74bf",
+    "reference_patch_blob": "ed13596ba0dfd6844f777ceb750531155956bf3c",
+    "source_binary_equivalence": "UNPROVEN"
+  },
+  "engine": {
+    "fm1-emu": "6aa022580b3f264b58ff60a73896436c0775c5e8",
+    "R3": "c837351546e76b5835bcfcb8ceb0fc1a0f459b49",
+    "R4": "a23986f2727b428504751384429cce5d7e99b015",
+    "R5_patch_sha256": "70a547141aee4e639e1fedafe00595492efd9c1d5461eca55b9f80049fe6ca8b"
+  },
+  "flash": {
+    "selected": "UNKNOWN",
+    "UNKNOWN": "STOP",
+    "OLD": {"part": "P25Q80", "jedec": "856014"},
+    "NEW": {"part": "UC25HQ80", "jedec": "B36014"},
+    "support": "DECLARED_NOT_TESTED"
+  },
+  "read_only": {
+    "AUD-005": "894667a708445e75de607362f60abe85d48a2036",
+    "A": "830a69797ca8929187e444267821e115ba38144e046a0a70321789c7759ce707",
+    "B": "6e36b9fe6f0759881f3448840a54e3bbba9abf31a10cbc3d9a9ed5ed2cbd8e23"
+  },
+  "proposed_limits_only": {
+    "steps": 50000000, "wall_seconds": 60, "process_mib": 512, "trace_mib": 64,
+    "network": false, "physical_io": false, "persistent_writes": false,
+    "abort_on": ["limit", "missing_boot_input", "unexpected_mmio", "write_attempt", "trace_gap", "hash_mismatch"]
+  },
+  "required_trace": ["session", "step", "pc", "mmio", "irq_or_poll", "dma_address_count", "cbw_tag_lba", "csw_status_residue", "payload_sha256"]
+}
