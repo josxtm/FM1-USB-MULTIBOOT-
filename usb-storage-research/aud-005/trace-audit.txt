@@ -1,0 +1,7 @@
+irq A irq9 105 EP2 requests 92 unique read sectors 9 WAV SHA-256 67dd4670d16754d69660ac5e7e5a4eb97bebfdf85033147a4fa050b443eb8c45 16ac2b0ebb2af53e41aff9221fd5026911fd71f712c127077e65bb328bfdba56
+irq B irq9 105 EP2 requests 92 unique read sectors 9 WAV SHA-256 7af75acae5cea203c5eb548e98da1527a3c4b0bcb565f843c567ea0f6bcc141a 1cd2723bf371b5bcd30da10aa9a042d5f54c2710dfd4a63e9127079fe420125f
+irq A irq9 105 EP2 requests 92 unique read sectors 9 WAV SHA-256 67dd4670d16754d69660ac5e7e5a4eb97bebfdf85033147a4fa050b443eb8c45 16ac2b0ebb2af53e41aff9221fd5026911fd71f712c127077e65bb328bfdba56
+poll A irq9 0 EP2 requests 92 unique read sectors 9 WAV SHA-256 67dd4670d16754d69660ac5e7e5a4eb97bebfdf85033147a4fa050b443eb8c45 16ac2b0ebb2af53e41aff9221fd5026911fd71f712c127077e65bb328bfdba56
+poll B irq9 0 EP2 requests 92 unique read sectors 9 WAV SHA-256 7af75acae5cea203c5eb548e98da1527a3c4b0bcb565f843c567ea0f6bcc141a 1cd2723bf371b5bcd30da10aa9a042d5f54c2710dfd4a63e9127079fe420125f
+poll A irq9 0 EP2 requests 92 unique read sectors 9 WAV SHA-256 67dd4670d16754d69660ac5e7e5a4eb97bebfdf85033147a4fa050b443eb8c45 16ac2b0ebb2af53e41aff9221fd5026911fd71f712c127077e65bb328bfdba56
+Control negativo: firma CBW alterada en copia de traza; rechazado.
