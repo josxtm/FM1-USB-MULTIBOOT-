@@ -1,0 +1,44 @@
+[
+  {
+    "case": "FAT-MIRROR",
+    "media_sha256": "2c0db93a767657ade25860aa1bcbdc323f229d1b95f6301c8dc405e68b4110cd",
+    "bytes": 34603008,
+    "oracle": "FAT_MIRROR"
+  },
+  {
+    "case": "FAT-CYCLE",
+    "media_sha256": "5d1b874d28c240b17f14f38d72413e555b333932935e9091749e26112c9ac887",
+    "bytes": 34603008,
+    "oracle": "FAT_CYCLE"
+  },
+  {
+    "case": "FAT-TRUNC",
+    "media_sha256": "6e66563aad6d8e893d496f9c78388113bacc8c3c04be494d749e6a40f6b2ca84",
+    "bytes": 34603008,
+    "oracle": "FAT_TRUNCATED"
+  },
+  {
+    "case": "FAT-BAD",
+    "media_sha256": "189924ef03a8977468b22e67c013250fb32588e739fcb01cd797ef374b58fd93",
+    "bytes": 34603008,
+    "oracle": "FAT_BAD_CLUSTER"
+  },
+  {
+    "case": "FAT-RANGE",
+    "media_sha256": "e94f75cbcc5abf37ad65dc1cb3f23fd69dff7976359dd16f514da74498e0efb8",
+    "bytes": 34603008,
+    "oracle": "FAT_OUT_OF_RANGE"
+  },
+  {
+    "case": "WAV-MUTATED",
+    "media_sha256": "76858bd19e2b4e66bccc6af38c4bf71cd4408cf3a4bf6bdb72854755144ede3e",
+    "bytes": 34603008,
+    "oracle": "PAYLOAD_MISMATCH"
+  },
+  {
+    "case": "MEDIA-B-MOVED",
+    "media_sha256": "5fee36dd56ca13b53d394963a981fe45662626a83b26c89d053906a8c5ff833c",
+    "bytes": 34603008,
+    "oracle": "MATCH_B_WAV"
+  }
+]
