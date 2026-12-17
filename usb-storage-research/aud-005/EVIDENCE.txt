@@ -1,0 +1,10 @@
+Python 3.12.16
+A PASS FAT32 mirror+backup and both WAV/PCM digests
+B PASS FAT32 mirror+backup and both WAV/PCM digests
+negative PASS: WAV digest
+negative PASS: FAT mirror
+A PASS FAT32 mirror+backup and both WAV/PCM digests
+B PASS FAT32 mirror+backup and both WAV/PCM digests
+negative PASS: WAV digest
+negative PASS: FAT mirror
+Regeneración: dos imágenes idénticas

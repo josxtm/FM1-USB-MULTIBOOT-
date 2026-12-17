@@ -1,0 +1,102 @@
+[
+  {
+    "variant": "A",
+    "media_bytes": 34603008,
+    "sector_bytes": 512,
+    "media_total_sectors": 67584,
+    "root_lba": 1072,
+    "format": "FAT32_SUPERFLOPPY",
+    "volume_id": "41554435",
+    "files": [
+      {
+        "name": "TONEA.WAV",
+        "channels": 1,
+        "sample_rate": 44100,
+        "frames": 257,
+        "bits": 16,
+        "wav_bytes": 558,
+        "wav_sha256": "67dd4670d16754d69660ac5e7e5a4eb97bebfdf85033147a4fa050b443eb8c45",
+        "pcm_sha256": "8fb06875b9423b3e368ed2a83d77a592536bbea78f22517715c5fb585b4f14f0",
+        "clusters": [
+          19,
+          20
+        ],
+        "lbas": [
+          1089,
+          1090
+        ]
+      },
+      {
+        "name": "TONEB.WAV",
+        "channels": 2,
+        "sample_rate": 44100,
+        "frames": 257,
+        "bits": 16,
+        "wav_bytes": 1072,
+        "wav_sha256": "16ac2b0ebb2af53e41aff9221fd5026911fd71f712c127077e65bb328bfdba56",
+        "pcm_sha256": "c3f0b215302ef899d208976a5b34dff8c5f4be17d6925da2bb22e9c117b53eea",
+        "clusters": [
+          103,
+          47,
+          211
+        ],
+        "lbas": [
+          1173,
+          1117,
+          1281
+        ]
+      }
+    ],
+    "media_sha256": "830a69797ca8929187e444267821e115ba38144e046a0a70321789c7759ce707"
+  },
+  {
+    "variant": "B",
+    "media_bytes": 34603008,
+    "sector_bytes": 512,
+    "media_total_sectors": 67584,
+    "root_lba": 1072,
+    "format": "FAT32_SUPERFLOPPY",
+    "volume_id": "41554436",
+    "files": [
+      {
+        "name": "TONEA.WAV",
+        "channels": 1,
+        "sample_rate": 44100,
+        "frames": 257,
+        "bits": 16,
+        "wav_bytes": 558,
+        "wav_sha256": "7af75acae5cea203c5eb548e98da1527a3c4b0bcb565f843c567ea0f6bcc141a",
+        "pcm_sha256": "aee224fc061d85b1c521f4b0fe5b6e7c357ac58612fe77848fa5a31d5d0d9bcc",
+        "clusters": [
+          19,
+          20
+        ],
+        "lbas": [
+          1089,
+          1090
+        ]
+      },
+      {
+        "name": "TONEB.WAV",
+        "channels": 2,
+        "sample_rate": 44100,
+        "frames": 257,
+        "bits": 16,
+        "wav_bytes": 1072,
+        "wav_sha256": "1cd2723bf371b5bcd30da10aa9a042d5f54c2710dfd4a63e9127079fe420125f",
+        "pcm_sha256": "63abd3b15c01080851ef0358c571668478d588f176e08ed5dd3ec09167876270",
+        "clusters": [
+          103,
+          47,
+          211
+        ],
+        "lbas": [
+          1173,
+          1117,
+          1281
+        ]
+      }
+    ],
+    "media_sha256": "6e36b9fe6f0759881f3448840a54e3bbba9abf31a10cbc3d9a9ed5ed2cbd8e23"
+  }
+]
