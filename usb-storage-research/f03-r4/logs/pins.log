@@ -1,0 +1,12 @@
+6aa022580b3f264b58ff60a73896436c0775c5e8
+rustc 1.100.1 (20ddd0171 2026-11-25)
+cargo 1.100.1 (3acc79c0c 2026-11-05)
+Python 3.12.14
+6801cd6fb5561c58886657f3de101ab544efb3aaf816f98b1431ce8ac872e4a3  Cargo.lock
+4d461b408698dd27fd119c0f39cff927c94520c1a078e7a3028474c7beda4a82  crates/fm1-core/src/lib.rs
+142229038babb0fa01062cce63dbb682feaf1f4e30f16ebdcd71bf1b32260cf1  crates/fm1-soc/src/lib.rs
+cf0844f55bb8cf16dd92496dfa7e1f5ea53b869a5bd4857dace315f3ab6c31a2  crates/fm1-soc/src/usb.rs
+a959946b6ea5f9818584db611080574e1585ee1163464d2da7f6fb63616a5d19  crates/fm1-soc/src/host.rs
+d43eb87943bcbc6e123414a3435af7e090c10ce0c620c511dfd904697966f28c  /tmp/guesttarget/debug/examples/cpu_usb
+aea0543a5abdac518b49f29579e07279f3ef27f3bf9073a2df9e6d0d6d8b7043  target/debug/examples/cpu_usb
+debug == opt

@@ -1,0 +1,6 @@
+   Compiling fm1-core v0.6.0 (/tmp/r4/crates/fm1-core)
+   Compiling fm1-isa v0.6.0 (/tmp/r4/crates/fm1-isa)
+   Compiling fm1-soc v0.6.0 (/tmp/r4/crates/fm1-soc)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 49.92s
+     Running `/tmp/guesttarget/debug/examples/cpu_usb`
+0

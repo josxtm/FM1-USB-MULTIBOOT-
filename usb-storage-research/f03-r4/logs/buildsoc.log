@@ -1,0 +1,6 @@
+   Compiling fm1-core v0.6.0 (/tmp/r4/crates/fm1-core)
+   Compiling fm1-isa v0.6.0 (/tmp/r4/crates/fm1-isa)
+   Compiling fm1-soc v0.6.0 (/tmp/r4/crates/fm1-soc)
+    Finished `test` profile [optimized + debuginfo] target(s) in 1m 05s
+  Executable unittests src/lib.rs (target/debug/build/fm1-soc/5cef1763205063f3/out/fm1_soc-5cef1763205063f3)
+  Executable tests/hwdsp_fm1.rs (target/debug/build/fm1-soc/d83554e18d12ddcf/out/hwdsp_fm1-d83554e18d12ddcf)

@@ -1,0 +1,24 @@
+   Compiling fm1-core v0.6.0 (/tmp/r4/crates/fm1-core)
+   Compiling fm1-isa v0.6.0 (/tmp/r4/crates/fm1-isa)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 10.05s
+     Running unittests src/lib.rs (target/debug/build/fm1-core/31b325d195003bb5/out/fm1_core-31b325d195003bb5)
+
+running 1 test
+test tests::pair_op_heads_from_their_bytes_run_in_blocks_as_stepped ... FAILED
+
+failures:
+
+---- tests::pair_op_heads_from_their_bytes_run_in_blocks_as_stepped stdout ----
+
+thread 'tests::pair_op_heads_from_their_bytes_run_in_blocks_as_stepped' (971) panicked at crates/fm1-core/src/lib.rs:7153:113:
+attempt to add with overflow
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    tests::pair_op_heads_from_their_bytes_run_in_blocks_as_stepped
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 96 filtered out; finished in 6.68s
+
+error: test failed, to rerun pass `-p fm1-core --lib`
+101
