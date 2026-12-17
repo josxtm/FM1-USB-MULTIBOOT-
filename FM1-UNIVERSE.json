@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": "1.6.0",
+  "revision": "1.7.0",
   "review_date": "2026-12-15",
   "repository": "josxtm/FM1-USB-MULTIBOOT-",
   "authority": "descriptive_only",
@@ -337,6 +337,46 @@
       "project_id": "td3-mo-emulator",
       "scope": "RC1 headless Linux aceptada en alcance virtual: 132/132 pruebas por modo, Acid-303, banco de 64 slots y secuenciador experimental; calibración física, servicio compartido y admisión FM1 v1 pendientes.",
       "source": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/feat/td3-mo-rc1-consolidated/td3-mo-emulator/README.md",
+      "auto_resolved_reference": "sin autorización documentada"
+    },
+    {
+      "id": "zoom-l6-emulator",
+      "parent": null,
+      "name": "ZOOM L6 EMULATOR LAB",
+      "kind": "product",
+      "project_id": "zoom-l6-emulator",
+      "scope": "Laboratorio headless Zoom L6: ejecución local documentada; continuidad de audio y conexión instrumental pendientes de auditoría.",
+      "source": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/5bc97319e4da6068d1fbc6575915a7b5a7aa2587/zoom-l6-emulator/README.md",
+      "auto_resolved_reference": "sin autorización documentada"
+    },
+    {
+      "id": "apk-bridge",
+      "parent": null,
+      "name": "FM1 APK BRIDGE",
+      "kind": "service",
+      "project_id": "apk-bridge",
+      "scope": "Adaptador de APK y motores existentes: planificación contractual offline documentada; AVD, transporte real y E2E pendientes.",
+      "source": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/9ea019dcebabc1dba613c3678f3a5c86c8d0050c/fm1-apk-bridge/README.md",
+      "auto_resolved_reference": "sin autorización documentada"
+    },
+    {
+      "id": "storage",
+      "parent": null,
+      "name": "FM1 STORAGE",
+      "kind": "service",
+      "project_id": "storage",
+      "scope": "Transporte nativo Drive validado en piloto cruzado; Dropbox contingencia manual, Biblioteca canónica y adopción individual separadas.",
+      "source": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/1d9084e5faa34d4d0a4d25d2ca6ae6a0c69ffca2/docs/module-coordination/fm1-storage-native-notice-002.md",
+      "auto_resolved_reference": "sin autorización documentada"
+    },
+    {
+      "id": "synoptik",
+      "parent": null,
+      "name": "SYNOPTIK !!",
+      "kind": "product",
+      "project_id": "synoptik",
+      "scope": "Captura óptica Android independiente de SCREEN; candidato UVC y recorte manual, aceptación física pendiente.",
+      "source": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/7f16dfbe8a4b90da47595cd812eee27084e67aa1/synoptik/README.md",
       "auto_resolved_reference": "sin autorización documentada"
     }
   ],
@@ -1175,6 +1215,98 @@
       "evidence": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/8e293091653dbc5549178cce35d1f2fb25953840/td3-mo-emulator/RC1-ACCEPTANCE.md",
       "transport_verified": false,
       "note": "Relación descriptiva basada en RC1 virtual; no integración efectiva, transporte ni autorización operativa."
+    },
+    {
+      "id": "zoom-l6-emulator:emulator-qa:candidate-dispatch",
+      "source": "zoom-l6-emulator",
+      "target": "emulator-qa",
+      "kind": "candidate-dispatch",
+      "status": "conceptual",
+      "scope": "descriptive_only",
+      "evidence": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/257",
+      "transport_verified": false
+    },
+    {
+      "id": "zoom-l6-emulator:td3-mo-emulator:candidate-mixing",
+      "source": "zoom-l6-emulator",
+      "target": "td3-mo-emulator",
+      "kind": "candidate-mixing",
+      "status": "conceptual",
+      "scope": "descriptive_only",
+      "evidence": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/257",
+      "transport_verified": false
+    },
+    {
+      "id": "zoom-l6-emulator:apk-bridge:candidate-adapter",
+      "source": "zoom-l6-emulator",
+      "target": "apk-bridge",
+      "kind": "candidate-adapter",
+      "status": "conceptual",
+      "scope": "descriptive_only",
+      "evidence": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/257",
+      "transport_verified": false
+    },
+    {
+      "id": "zoom-l6-emulator:link:candidate-midi",
+      "source": "zoom-l6-emulator",
+      "target": "link",
+      "kind": "candidate-midi",
+      "status": "conceptual",
+      "scope": "descriptive_only",
+      "evidence": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/257",
+      "transport_verified": false
+    },
+    {
+      "id": "zoom-l6-emulator:music-analyzer:candidate-audio",
+      "source": "zoom-l6-emulator",
+      "target": "music-analyzer",
+      "kind": "candidate-audio",
+      "status": "conceptual",
+      "scope": "descriptive_only",
+      "evidence": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/257",
+      "transport_verified": false
+    },
+    {
+      "id": "apk-bridge:emulator-qa:candidate-adapter",
+      "source": "apk-bridge",
+      "target": "emulator-qa",
+      "kind": "candidate-adapter",
+      "status": "conceptual",
+      "scope": "descriptive_only",
+      "evidence": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/254",
+      "transport_verified": false
+    },
+    {
+      "id": "apk-bridge:td3-mo-emulator:candidate-adapter",
+      "source": "apk-bridge",
+      "target": "td3-mo-emulator",
+      "kind": "candidate-adapter",
+      "status": "conceptual",
+      "scope": "descriptive_only",
+      "evidence": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/254",
+      "transport_verified": false
+    },
+    {
+      "id": "storage:emulator-qa:candidate-storage",
+      "source": "storage",
+      "target": "emulator-qa",
+      "kind": "candidate-storage",
+      "status": "conceptual",
+      "scope": "descriptive_only",
+      "evidence": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/259",
+      "transport_verified": false,
+      "note": "Referencia descriptiva al procedimiento nativo; no acredita transporte por este consumidor."
+    },
+    {
+      "id": "storage:firmware-lab:candidate-storage",
+      "source": "storage",
+      "target": "firmware-lab",
+      "kind": "candidate-storage",
+      "status": "conceptual",
+      "scope": "descriptive_only",
+      "evidence": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/259",
+      "transport_verified": false,
+      "note": "Referencia descriptiva al procedimiento nativo; no acredita transporte por este consumidor."
     }
   ],
   "protocols": [

@@ -229,6 +229,50 @@
       "scope": "RC1 headless Linux aceptada en alcance virtual: 132/132 pruebas por modo, Acid-303, banco de 64 slots y secuenciador experimental; calibración física, servicio compartido y admisión FM1 v1 pendientes.",
       "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/feat/td3-mo-rc1-consolidated/td3-mo-emulator/README.md",
       "physical_validation": "not_audited"
+    },
+    {
+      "id": "zoom-l6-emulator",
+      "name": "ZOOM L6 EMULATOR LAB",
+      "branch": "feat/zoom-l6-emulator-lab",
+      "entry": "zoom-l6-emulator/README.md",
+      "status": "documentation_verified",
+      "scope": "Laboratorio headless Zoom L6: ejecución local documentada; continuidad de audio y conexión instrumental pendientes de auditoría.",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/feat/zoom-l6-emulator-lab/zoom-l6-emulator/README.md",
+      "physical_validation": "not_audited",
+      "pull_request": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/257"
+    },
+    {
+      "id": "apk-bridge",
+      "name": "FM1 APK BRIDGE",
+      "branch": "feat/fm1-apk-bridge-foundation",
+      "entry": "fm1-apk-bridge/README.md",
+      "status": "documentation_verified",
+      "scope": "Adaptador de APK y motores existentes: planificación contractual offline documentada; AVD, transporte real y E2E pendientes.",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/feat/fm1-apk-bridge-foundation/fm1-apk-bridge/README.md",
+      "physical_validation": "not_audited",
+      "pull_request": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/254"
+    },
+    {
+      "id": "storage",
+      "name": "FM1 STORAGE",
+      "branch": "main",
+      "entry": "docs/module-coordination/fm1-storage-native-notice-002.md",
+      "status": "documentation_verified",
+      "scope": "Transporte nativo Drive validado en piloto cruzado; Dropbox contingencia manual, Biblioteca canónica y adopción individual separadas.",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/docs/module-coordination/fm1-storage-native-notice-002.md",
+      "physical_validation": "not_audited",
+      "pull_request": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/259"
+    },
+    {
+      "id": "synoptik",
+      "name": "SYNOPTIK !!",
+      "branch": "feat/synoptik-android",
+      "entry": "synoptik/README.md",
+      "status": "documentation_verified",
+      "scope": "Captura óptica Android independiente de SCREEN; candidato UVC y recorte manual, aceptación física pendiente.",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/feat/synoptik-android/synoptik/README.md",
+      "physical_validation": "not_audited",
+      "pull_request": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/256"
     }
   ],
   "observed_branches": [
@@ -283,10 +327,13 @@
     "test/fm1-manager-integral-validation",
     "zero-w-android",
     "feat/fm1-chords-android",
-    "feat/td3-mo-rc1-consolidated"
+    "feat/td3-mo-rc1-consolidated",
+    "feat/zoom-l6-emulator-lab",
+    "feat/fm1-apk-bridge-foundation",
+    "feat/synoptik-android"
   ],
   "universe": {
-    "revision": "1.6.0",
+    "revision": "1.7.0",
     "path": "FM1-UNIVERSE.json",
     "guide": "FM1-UNIVERSE.md",
     "scope": "Mapa descriptivo; rutas operativas y estados se verifican en fuentes propias."
