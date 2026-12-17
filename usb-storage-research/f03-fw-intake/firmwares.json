@@ -1,0 +1,76 @@
+{
+  "schema": "mwav-fm1.usb-storage.fw-intake/1",
+  "mission": "USB-STORAGE-DJOS-001",
+  "base": "78ea6defd979c6b5dabc24c4593730ab7d4052bb",
+  "status": "TWO_ORIGINALS_VERIFIED_EXECUTION_BLOCKED",
+  "execution_authorized_by_manifest": false,
+  "reference_candidate": "c837351546e76b5835bcfcb8ceb0fc1a0f459b49",
+  "central_contract": {
+    "revision": "ec7ea14f3c18e4c8ec4b75cd1da2f06454b3bbee",
+    "blob": "54d9d57b041165db19ce379c94ce163bcba85187",
+    "host_msc_profile": null
+  },
+  "firmwares": [
+    {
+      "id": "flutter",
+      "version": "0.2-beta",
+      "author": "substatica",
+      "source": "https://github.com/substatica/flutter-fm1/releases/tag/v0.2-beta",
+      "source_revision": "27bcdef17658a3ef5937696aa4f95e86138a74bf",
+      "input_url": "https://github.com/substatica/flutter-fm1/releases/download/v0.2-beta/flutter-0.2-beta.fwsc",
+      "asset_id": 892695397,
+      "package_format": "M-VAVE FWSC",
+      "package_identity": "FM-1_827000200",
+      "size_bytes": 915844,
+      "sha256": "2878b35efa4c299225530355460ca1d68fc8649bef69f03d3bc614218e3a8bfd",
+      "digest_origin": "GitHub release asset",
+      "license": "GPL-3.0-only; mixed upstream component notices",
+      "flash_claim": {
+        "old": "856014",
+        "new": "B36014",
+        "source": "firmware.json at source_revision",
+        "proof": "DECLARED_NOT_TESTED"
+      },
+      "host_msc_evidence": "UPSTREAM_SOURCE_AND_RELEASE",
+      "candidate": "PRIMARY",
+      "execution": "NOT_EXECUTED",
+      "central_admission": "BLOCKED_PROFILE"
+    },
+    {
+      "id": "sampla",
+      "version": "1.6",
+      "author": "DanZai",
+      "source": "https://danzaimusic.com/firmware/sampla/",
+      "source_revision": null,
+      "input_url": "https://danzaimusic.com/firmware/sampla/SAMPLA-1.6-Installer.html",
+      "container_sha256": "6be3fdb124dd3d6fa49fb6867a3f51da4a78eae5ffe26e85b580479828bbf497",
+      "extraction": "Decode only the literal FW_B64 as strict Base64 without executing the installer. Compare size, meta.sha256 and meta.product. Exclude STOCK_V15 and WASM.",
+      "package_format": "M-VAVE FWSC",
+      "package_identity": "FM-1_987",
+      "size_bytes": 612225,
+      "sha256": "7fb613e3db2a54ef2e20e3357120483e7edb23cce323feb128a84f4a1c33d855",
+      "digest_origin": "Author installer meta.sha256",
+      "license": "GPL-3.0 declared by author; source archive not located",
+      "flash_claim": {
+        "old": "Puya",
+        "new": "UC25HQ80",
+        "source": "author installer and manual",
+        "proof": "DECLARED_NOT_TESTED"
+      },
+      "host_msc_evidence": "UPSTREAM_MANUAL_AND_DEMONSTRATION",
+      "candidate": "SECONDARY",
+      "execution": "NOT_EXECUTED",
+      "central_admission": "BLOCKED_PROFILE"
+    }
+  ],
+  "archive_f03r3": {
+    "size_bytes": 110550,
+    "sha256": "7b22b7581ad3dc974c20e52f5adab907c95c3b0fcda308efca238497e72995fa",
+    "archive_crc": "PASS",
+    "manifest_entries_verified": 19,
+    "dropbox": "HASH_VERIFIED",
+    "canonical_library": "HASH_VERIFIED",
+    "state": "VALIDATED_DUAL",
+    "functional_status_unchanged": true
+  }
+}
