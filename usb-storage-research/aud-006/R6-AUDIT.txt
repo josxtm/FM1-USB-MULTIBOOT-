@@ -1,0 +1,14 @@
+irq-0.trace.gz PASS end 39649 late_rejected 0
+irq-8.trace.gz PASS end 40066 late_rejected 1
+irq-8-moved.trace.gz PASS end 40066 late_rejected 1
+poll-0.trace.gz PASS end 35603 late_rejected 0
+poll-8.trace.gz PASS end 35964 late_rejected 1
+poll-8-moved.trace.gz PASS end 35964 late_rejected 1
+FAT-MIRROR PASS negative
+FAT-CYCLE PASS negative
+FAT-TRUNC PASS negative
+FAT-BAD PASS negative
+FAT-RANGE PASS negative
+WAV-MUTATED PASS negative
+PASS 36 WAV and PCM pairs; 12 cuts; elapsed 200 203
+Control negativo independiente: byte DMA alterado, rechazado.
