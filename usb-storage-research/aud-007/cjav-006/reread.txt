@@ -1,0 +1,7 @@
+36/36 manifest members; 2/2 external manifest pins
+OLD-irq CPU0=18438 IRQ=171 CON0=6740 EP0=7860 BOT=17/17 RX=153 WAV/PCM=2/2
+OLD-poll CPU0=17241 IRQ=0 CON0=6740 EP0=7853 BOT=17/17 RX=153 WAV/PCM=2/2
+NEW-irq CPU0=18438 IRQ=171 CON0=6740 EP0=7860 BOT=17/17 RX=153 WAV/PCM=2/2
+NEW-poll CPU0=17241 IRQ=0 CON0=6740 EP0=7853 BOT=17/17 RX=153 WAV/PCM=2/2
+OLD/NEW: post-header traces identical for each mode; not profile selection for original
+14/14 archived controls matched; TREE_EMPTY is a producer observation, not an independent host measurement
