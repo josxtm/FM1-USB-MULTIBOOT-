@@ -1,0 +1,31 @@
+{
+  "schema": "FAB_UPSTREAM_LOCK_V1",
+  "dependencies": [
+    {
+      "repo": "bbouchez/NetUMP",
+      "commit": "fdea8aacd733b69049135ed3179fd518402daca5",
+      "files": {
+        "LICENSE": "9a2325e9909cf83e192cbdb4f4e14edc9af69108",
+        "NetUMP.cpp": "ce822f14bfc19dc8bfa5268f1251f1a03b6001fc",
+        "NetUMP.h": "110ae233fc8a90cbb3de31b18a04ef80046c16ce",
+        "NetUMP_SessionProtocol.cpp": "a00c2285de6402e8e0787e885e5dd990d9f07bdc",
+        "UMP_Transcoder.c": "1a19556022f077e7d113a8d31ef80e8a2059d4c1",
+        "UMP_Transcoder.h": "0e7a1b99b906c217c57b584eea52ba608e875078"
+      }
+    },
+    {
+      "repo": "bbouchez/BEBSDK",
+      "commit": "022d0f2cd8512b0227148fa253c2a4ffbfb4210f",
+      "files": {
+        "LICENSE": "30986693d1765e26f08c4471282ceb41b947edbc",
+        "CThread.cpp": "abae51d528c63473128d0de729971e7ae0b5e0cd",
+        "CThread.h": "6c0473c1ad99b0ad47117c400545564c5f38b7eb",
+        "SystemSleep.cpp": "89e9ed6759141adde026be528d667f89ed508b69",
+        "SystemSleep.h": "e45243d24e25ef85d1bd740f478717481d60aec4",
+        "TargetTypes.h": "01870f140a7b8cc005b538cfa7f5890fa608eb6a",
+        "network.cpp": "3601a11f3c1c2294b5ac0fc6089206e8d0c19d20",
+        "network.h": "250e8f8c437b3b9b09a89175b65c7853ea7db136"
+      }
+    }
+  ]
+}

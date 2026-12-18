@@ -1,0 +1,109 @@
+{
+  "android_apk_executed": false,
+  "ar": "GNU ar (GNU Binutils for Debian) 2.44",
+  "archive": {
+    "bytes": 27972,
+    "clean_builds_byte_identical": 2,
+    "name": "libfab-netump.a",
+    "sha256": "4c33d5acb8353b6301ab2a48fae14da042d21ed2cb252026964f5e68ee282740"
+  },
+  "build_script_sha256": "938bd3025129a7464fd7357f5db83f666661818613f47362e58e0f7815af91a3",
+  "central_emulator_executed": false,
+  "check_script_sha256": "5fd15dc623ef26b759387b3ad87e5f8c8c279c508ec07d12c2041db6c9033005",
+  "g++": "g++ (Debian 14.2.0-19) 14.2.0",
+  "gcc": "gcc (Debian 14.2.0-19) 14.2.0",
+  "harness_source_sha256": "09a36134df7b7d0cf62a5e5e6f05101491483c6af7ef74ab0c6dc439fdcd971a",
+  "isolation": "127.0.0.1, two UDP sockets and peer ports enforced by test linker guards",
+  "lock_sha256": "2c6dfd1fc10f029092c22c4859f7201ee7636ebf14391373bfaee346a2e873d8",
+  "mission": "FAB-DJ-003",
+  "physical_devices_used": false,
+  "platform": "Linux x86_64",
+  "private_network_namespace": false,
+  "probe_sha256": "89d0cc27041ee48095f28ddae3b4ae64b4c2d5cd2c5ad188593552dd1c327fa6",
+  "runs": [
+    {
+      "exit": 0,
+      "name": "loopback-1.log",
+      "sha256": "281b08dfab068a82e898e7cba048563e25d76ecc083077341366d2e6c8b8118b"
+    },
+    {
+      "exit": 0,
+      "name": "loopback-2.log",
+      "sha256": "281b08dfab068a82e898e7cba048563e25d76ecc083077341366d2e6c8b8118b"
+    },
+    {
+      "exit": 0,
+      "name": "loopback-3.log",
+      "sha256": "281b08dfab068a82e898e7cba048563e25d76ecc083077341366d2e6c8b8118b"
+    }
+  ],
+  "status": "PASS_HOST_UDP_LOOPBACK_ONLY",
+  "upstream": {
+    "bbouchez/BEBSDK": {
+      "commit": "022d0f2cd8512b0227148fa253c2a4ffbfb4210f",
+      "files": {
+        "CThread.cpp": {
+          "git_blob": "abae51d528c63473128d0de729971e7ae0b5e0cd",
+          "sha256": "759b9cbe28db94200fc6d54ef7876dd35895772b67d94e1d46d3c8623c134a32"
+        },
+        "CThread.h": {
+          "git_blob": "6c0473c1ad99b0ad47117c400545564c5f38b7eb",
+          "sha256": "15fef51614fcef46ee36e6a4dbe91c4339ddcc6c41c096d52e71c3816c867f60"
+        },
+        "LICENSE": {
+          "git_blob": "30986693d1765e26f08c4471282ceb41b947edbc",
+          "sha256": "6111ee3613583d42c795b4110fdd85f6e7833985ffa68da542cfdef77c8e1263"
+        },
+        "SystemSleep.cpp": {
+          "git_blob": "89e9ed6759141adde026be528d667f89ed508b69",
+          "sha256": "1c039eae5084709cda710f45bb378528748c20e17b9fe603690205cec6acc09b"
+        },
+        "SystemSleep.h": {
+          "git_blob": "e45243d24e25ef85d1bd740f478717481d60aec4",
+          "sha256": "a9e096d399d5066e993e9709868507abc3ecfa4a038222307dc012e236c20a5f"
+        },
+        "TargetTypes.h": {
+          "git_blob": "01870f140a7b8cc005b538cfa7f5890fa608eb6a",
+          "sha256": "9f350ef48724e65c84c8eb8b0b1ad7309b059e07bb64b8e85ad379e1b8d13130"
+        },
+        "network.cpp": {
+          "git_blob": "3601a11f3c1c2294b5ac0fc6089206e8d0c19d20",
+          "sha256": "a2422c489557979e53aeb1d5bfbcda2a669d6a17d5e22df2a7b0d9aba7e7a428"
+        },
+        "network.h": {
+          "git_blob": "250e8f8c437b3b9b09a89175b65c7853ea7db136",
+          "sha256": "38374ee4268d17b74ddbf09bd1faeca8f6cf5939f99c4821ea45672ecef2f00f"
+        }
+      }
+    },
+    "bbouchez/NetUMP": {
+      "commit": "fdea8aacd733b69049135ed3179fd518402daca5",
+      "files": {
+        "LICENSE": {
+          "git_blob": "9a2325e9909cf83e192cbdb4f4e14edc9af69108",
+          "sha256": "15fa913bcdfd8b018d08aa8d5848781e3f7fa5f8db7e0be10e60cc5e6c986f0f"
+        },
+        "NetUMP.cpp": {
+          "git_blob": "ce822f14bfc19dc8bfa5268f1251f1a03b6001fc",
+          "sha256": "9d3c5d7950bf5df45391cc353c345837c350ba42a2979c07cce58f2ab6e70f20"
+        },
+        "NetUMP.h": {
+          "git_blob": "110ae233fc8a90cbb3de31b18a04ef80046c16ce",
+          "sha256": "71d4784ca7c525a78fdc9ab9dd7d9b00b2fe6c4d9b46559b0914654efcef1c0d"
+        },
+        "NetUMP_SessionProtocol.cpp": {
+          "git_blob": "a00c2285de6402e8e0787e885e5dd990d9f07bdc",
+          "sha256": "3131c05711b0739b1669dd45030f8b71f41b6a6bf1f7e6ca356c8e5e3f28141f"
+        },
+        "UMP_Transcoder.c": {
+          "git_blob": "1a19556022f077e7d113a8d31ef80e8a2059d4c1",
+          "sha256": "b91c9c7e60ff54083be3e68d3e23398b82cd6f82ae43333573c6d179db3e22a6"
+        },
+        "UMP_Transcoder.h": {
+          "git_blob": "0e7a1b99b906c217c57b584eea52ba608e875078",
+          "sha256": "89e123ce45b53813c64c6355b9e8ff352209240aefdb24650d46d378308d11c7"
+        }
+      }
+    }
+  }
+}

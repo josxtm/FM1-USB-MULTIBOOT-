@@ -1,0 +1,83 @@
+{
+  "contract_blob": "54d9d57b041165db19ce379c94ce163bcba85187",
+  "results": [
+    {
+      "capabilities": [
+        "lcd.ppm",
+        "usb.audio.in.s16le",
+        "usb.midi.host_to_device"
+      ],
+      "execution": "NOT_EXECUTED",
+      "profile": "native-felucca-184",
+      "request_sha256": "5fdec28a30a96e748c4fa0eff786d271634dfdee9510408db6647b1b57fd4c5d",
+      "result": "PLAN_ACCEPTED"
+    },
+    {
+      "capabilities": [
+        "audio.tap.s16le",
+        "lcd.ppm",
+        "lcd.rgb565.derived",
+        "usb.midi.host_to_device"
+      ],
+      "execution": "NOT_EXECUTED",
+      "profile": "native-v15",
+      "request_sha256": "13943fc3880e1d6f3586e19b0d5031b437a152dd36fa098579d0f55f6f02f82e",
+      "result": "PLAN_ACCEPTED"
+    },
+    {
+      "capabilities": [
+        "lcd.ppm",
+        "usb.audio.in.s16le",
+        "usb.midi.host_to_device"
+      ],
+      "execution": "NOT_EXECUTED",
+      "profile": "native-tether-12",
+      "request_sha256": "06983b984790c90d18cadbdf91cc520764e92b00601013466b274ef9a77b3802",
+      "result": "PLAN_ACCEPTED"
+    },
+    {
+      "capabilities": [
+        "audio.tap.s16le",
+        "lcd.ppm",
+        "lcd.rgb565.derived",
+        "usb.audio.in.s24le",
+        "usb.midi.host_to_device"
+      ],
+      "execution": "NOT_EXECUTED",
+      "profile": "native-pcm24-v15",
+      "request_sha256": "0c2fc259ee9bcfb83ea168051772184c10ff0ebe83e81b05167d66fa8085d302",
+      "result": "PLAN_ACCEPTED"
+    },
+    {
+      "capabilities": [
+        "lcd.ppm",
+        "usb.audio.in.s16le",
+        "usb.midi.host_to_device"
+      ],
+      "execution": "NOT_EXECUTED",
+      "profile": "native-pcm24-felucca-184",
+      "request_sha256": "96a676b31d62a9467cf320f70a8f523d8ed20e4ab22823d6d9b97b5a28ad0aed",
+      "result": "PLAN_ACCEPTED"
+    },
+    {
+      "profile": "workbench-v14",
+      "reason": "native_only",
+      "result": "EXPECTED_REJECTION"
+    },
+    {
+      "profile": "sloop-wasm",
+      "reason": "native_only",
+      "result": "EXPECTED_REJECTION"
+    },
+    {
+      "profile": "felucca-wasm",
+      "reason": "native_only",
+      "result": "EXPECTED_REJECTION"
+    },
+    {
+      "profile": "pocket-v15",
+      "reason": "native_only",
+      "result": "EXPECTED_REJECTION"
+    }
+  ]
+}
