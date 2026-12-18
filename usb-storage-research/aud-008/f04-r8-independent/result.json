@@ -1,0 +1,15 @@
+{
+  "W01": "PASS CSW1/13/14=A; after publish=C",
+  "W02": "PASS reversed order; stale repeated publish; log=7840",
+  "W03": "PASS FAT2 and backup FSInfo negatives; no durable change",
+  "W04": "PASS equal bad FSInfo, and matching FATs with wrong file size; no durable change",
+  "W05": "PASS file read only, immutable bytes; same-capacity B rejected by marker identity",
+  "W06": "PASS 3 boundaries; stale generation and same-tag reuse; fresh complete commit",
+  "W07": "PASS 3 boundaries; stale generation and same-tag reuse; fresh complete commit",
+  "W08": "PASS reset/detach then process exit after publish before client ACK; C",
+  "W09": "PASS process exit; partial_append=A, log_synced=A, marker_synced=A, marker_replaced=C, directory_synced=C",
+  "W10": "PASS 2 tails recovered; short/missing marker and truncated/corrupt committed prefix rejected",
+  "W11": "PARTIAL 31/32 accepted staging; 33 abort; repeated LBA bounded; 1048320 B then journal-full, no disk growth; no count limit demonstrated",
+  "W12": "PARTIAL injected ENOSPC at append/temporary marker open, fresh process A; no actual FS quota",
+  "W13": "PARTIAL default OFF, same-Supervisor busy and invalid sequence; no cross-process exclusion proof"
+}
