@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "revision": "1.7.0",
-  "review_date": "2026-12-15",
+  "revision": "1.8.0",
+  "review_date": "2026-12-17",
   "repository": "josxtm/FM1-USB-MULTIBOOT-",
   "authority": "descriptive_only",
   "canonical_path": "FM1-UNIVERSE.json",
@@ -377,6 +377,16 @@
       "project_id": "synoptik",
       "scope": "Captura óptica Android independiente de SCREEN; candidato UVC y recorte manual, aceptación física pendiente.",
       "source": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/7f16dfbe8a4b90da47595cd812eee27084e67aa1/synoptik/README.md",
+      "auto_resolved_reference": "sin autorización documentada"
+    },
+    {
+      "id": "auto-patch",
+      "parent": null,
+      "name": "FM1 AUTO PATCH",
+      "kind": "product",
+      "project_id": "auto-patch",
+      "scope": "Catálogo FWSC, adaptación LCD, validación y diseño de instalación USB; investigación offline, APK y hardware no validados.",
+      "source": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/5ccb7618fc0395e7b18ce7cbe39a7da111d96d6e/fm1-auto-patch/MASTER.md",
       "auto_resolved_reference": "sin autorización documentada"
     }
   ],

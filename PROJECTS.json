@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "repository": "josxtm/FM1-USB-MULTIBOOT-",
-  "review_date": "2026-12-15",
+  "review_date": "2026-12-17",
   "default_branch": "main",
   "purpose": "Directorio de descubrimiento. Arquitectura completa en FM1-UNIVERSE.json; no certificación de releases ni autorización de destinos.",
   "knowledge_base": {
@@ -273,6 +273,17 @@
       "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/feat/synoptik-android/synoptik/README.md",
       "physical_validation": "not_audited",
       "pull_request": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/256"
+    },
+    {
+      "id": "auto-patch",
+      "name": "FM1 AUTO PATCH",
+      "branch": "feat/fm1-auto-patch-android",
+      "entry": "fm1-auto-patch/MASTER.md",
+      "status": "documentation_verified",
+      "scope": "Catálogo FWSC, adaptación LCD, validación y diseño de instalación USB; investigación offline, APK y hardware no validados.",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/5ccb7618fc0395e7b18ce7cbe39a7da111d96d6e/fm1-auto-patch/MASTER.md",
+      "physical_validation": "not_audited",
+      "pull_request": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/262"
     }
   ],
   "observed_branches": [
@@ -330,10 +341,11 @@
     "feat/td3-mo-rc1-consolidated",
     "feat/zoom-l6-emulator-lab",
     "feat/fm1-apk-bridge-foundation",
-    "feat/synoptik-android"
+    "feat/synoptik-android",
+    "feat/fm1-auto-patch-android"
   ],
   "universe": {
-    "revision": "1.7.0",
+    "revision": "1.8.0",
     "path": "FM1-UNIVERSE.json",
     "guide": "FM1-UNIVERSE.md",
     "scope": "Mapa descriptivo; rutas operativas y estados se verifican en fuentes propias."

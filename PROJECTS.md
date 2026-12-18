@@ -29,6 +29,7 @@ Fuente estructurada: [PROJECTS.json](PROJECTS.json). Cada fila representa un pro
 | FM1 APK BRIDGE | [feat/fm1-apk-bridge-foundation](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/feat/fm1-apk-bridge-foundation/fm1-apk-bridge/README.md) | `documentation_verified` | Adaptador de APK y motores existentes: planificación contractual offline documentada; AVD, transporte real y E2E pendientes. |
 | FM1 STORAGE | [main · STORAGE-NOTICE-002](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/main/docs/module-coordination/fm1-storage-native-notice-002.md) | `documentation_verified` | Transporte nativo Drive validado en piloto cruzado; Dropbox contingencia manual, Biblioteca canónica y adopción individual separadas. |
 | SYNOPTIK !! | [feat/synoptik-android](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/feat/synoptik-android/synoptik/README.md) | `documentation_verified` | Captura óptica Android independiente de SCREEN; candidato UVC y recorte manual, aceptación física pendiente. |
+| FM1 AUTO PATCH | [feat/fm1-auto-patch-android](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/5ccb7618fc0395e7b18ce7cbe39a7da111d96d6e/fm1-auto-patch/MASTER.md) · [PR #262](https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/262) | `documentation_verified` | Catálogo FWSC, adaptación LCD, validación y diseño de instalación USB; investigación offline, APK y hardware no validados. |
 
 ## Ramas observadas durante el inventario
 

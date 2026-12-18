@@ -1,11 +1,11 @@
 # FM1 UNIVERSE — ARCHITECTURE & PROTOCOLS
 
-**Revisión 1.7.0 · 2026-12-15 · MWAVE-FM1**
+**Revisión 1.8.0 · 2026-12-17 · MWAVE-FM1**
 
 Referencia descriptiva común: [FM1-UNIVERSE.json](FM1-UNIVERSE.json). Separa inventario humano, relaciones técnicas declaradas, hipótesis e integraciones demostradas. Este mapa no es un sistema ejecutor, una nueva automatización ni una autorización.
 
 ## Inventario
-36 elementos de representación (incluye roles, registros, infraestructura y observadores; no 36 agentes), 87 relaciones descriptivas. Se conservan las 16 identidades y 23 aristas históricas de AUTO-RESOLVED. PROJECTS.json conserva identidades de descubrimiento; los alias kb → knowledge, knowledge (subrol) → knowledge-radar y choa/chocor → cho evitan duplicidades.
+37 elementos de representación (incluye roles, registros, infraestructura y observadores; no 37 agentes), 87 relaciones descriptivas. Se conservan las 16 identidades y 23 aristas históricas de AUTO-RESOLVED. PROJECTS.json conserva identidades de descubrimiento; los alias kb → knowledge, knowledge (subrol) → knowledge-radar y choa/chocor → cho evitan duplicidades.
 
 | ID | Elemento | Tipo | Responsabilidad | Fuente |
 | --- | --- | --- | --- | --- |
@@ -45,6 +45,7 @@ Referencia descriptiva común: [FM1-UNIVERSE.json](FM1-UNIVERSE.json). Separa in
 | apk-bridge | FM1 APK BRIDGE | service | Adaptador de APK y motores existentes: planificación contractual offline documentada; AVD, transporte real y E2E pendientes. | [canónica](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/9ea019dcebabc1dba613c3678f3a5c86c8d0050c/fm1-apk-bridge/README.md) |
 | storage | FM1 STORAGE | service | Transporte nativo Drive validado en piloto cruzado; Dropbox contingencia manual, Biblioteca canónica y adopción individual separadas. | [canónica](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/1d9084e5faa34d4d0a4d25d2ca6ae6a0c69ffca2/docs/module-coordination/fm1-storage-native-notice-002.md) |
 | synoptik | SYNOPTIK !! | product | Captura óptica Android independiente de SCREEN; candidato UVC y recorte manual, aceptación física pendiente. | [canónica](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/7f16dfbe8a4b90da47595cd812eee27084e67aa1/synoptik/README.md) |
+| auto-patch | FM1 AUTO PATCH | product | Catálogo FWSC, adaptación LCD, validación y diseño de instalación USB; investigación offline, APK y hardware no validados. | [canónica](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/5ccb7618fc0395e7b18ce7cbe39a7da111d96d6e/fm1-auto-patch/MASTER.md) |
 
 ## Mapa de relaciones
 
