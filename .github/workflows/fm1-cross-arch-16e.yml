@@ -1,0 +1,71 @@
+name: FM1 frozen WAV cross-architecture diagnostic
+on:
+  workflow_dispatch:
+  push:
+    branches: [feat/fm1-music-analizer-hybrid-engine]
+    paths: ['.github/workflows/fm1-cross-arch-16e.yml', 'fm1-music-analizer/hybrid/cross_arch_16e.py']
+permissions:
+  contents: read
+jobs:
+  inputs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: python -m pip install numpy==1.26.4 soundfile==0.14.0
+      - run: python fm1-music-analizer/hybrid/cross_arch_16e.py generate "$RUNNER_TEMP/synthetic-frozen"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FM1-16E-synthetic-frozen-${{ github.run_id }}
+          path: ${{ runner.temp }}/synthetic-frozen/
+          retention-days: 7
+  inference:
+    needs: inputs
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: x86-64
+            runner: ubuntu-latest
+          - platform: arm64
+            runner: ubuntu-24.04-arm
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - uses: actions/download-artifact@v4
+        with:
+          name: FM1-16E-synthetic-frozen-${{ github.run_id }}
+          path: ${{ runner.temp }}/synthetic-frozen/
+      - run: python -m pip install --no-deps -r fm1-music-analizer/hybrid/requirements-onnx-lock.txt -r fm1-music-analizer/hybrid/requirements-qa-lock.txt 'basic-pitch==0.4.0' 'setuptools==80.10.2'
+      - name: Ejecutar Basic Pitch sobre exactamente los mismos WAV
+        shell: bash
+        env: {OMP_NUM_THREADS: '2', OPENBLAS_NUM_THREADS: '1'}
+        run: |
+          set -euo pipefail
+          MODEL=$(python -c 'from pathlib import Path; import basic_pitch; print(Path(basic_pitch.__file__).parent / "saved_models/icassp_2022/nmp.onnx")' 2>/dev/null)
+          python fm1-music-analizer/hybrid/cross_arch_16e.py infer "$RUNNER_TEMP/synthetic-frozen" "$MODEL" "$RUNNER_TEMP/output"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FM1-16E-result-${{ matrix.platform }}-${{ github.run_id }}
+          path: ${{ runner.temp }}/output/results.json
+          retention-days: 7
+  comparison:
+    needs: inference
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: FM1-16E-result-*-${{ github.run_id }}
+          path: ${{ runner.temp }}/results/
+      - run: python fm1-music-analizer/hybrid/cross_arch_16e.py compare "$RUNNER_TEMP/results/FM1-16E-result-x86-64-${{ github.run_id }}/results.json" "$RUNNER_TEMP/results/FM1-16E-result-arm64-${{ github.run_id }}/results.json" | tee "$RUNNER_TEMP/comparison.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FM1-16E-parity-${{ github.run_id }}
+          path: ${{ runner.temp }}/comparison.json
+          retention-days: 14

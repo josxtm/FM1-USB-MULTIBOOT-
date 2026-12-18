@@ -1,0 +1,58 @@
+name: FM1 ARM64 Dettato diagnostic
+on:
+  workflow_dispatch:
+  push:
+    branches: [feat/fm1-music-analizer-hybrid-engine]
+    paths: ['.github/workflows/fm1-arm64-dettato.yml']
+permissions:
+  contents: read
+jobs:
+  dettato:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Preparar entorno CPU y registrar dependencias
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/dettato-report"
+          python -m pip install 'torch==2.7.1' --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install --no-deps -r fm1-music-analizer/hybrid/requirements-dettato-lock.txt -r fm1-music-analizer/hybrid/requirements-qa-lock.txt
+          # Torch 2.7.1 exige sympy >=1.13.3; mir_eval requiere decorator.
+          python -m pip install --no-deps 'sympy==1.14.0' 'decorator==5.3.2'
+          python -m pip check > "$RUNNER_TEMP/dettato-report/pip-check.txt" 2>&1
+          cat "$RUNNER_TEMP/dettato-report/pip-check.txt"
+          python -m pip freeze > "$RUNNER_TEMP/dettato-report/packages.txt"
+          uname -a > "$RUNNER_TEMP/dettato-report/platform.txt"
+          ldd --version >> "$RUNNER_TEMP/dettato-report/platform.txt" 2>&1
+      - name: Obtener pesos oficiales con hashes fijados
+        run: python fm1-music-analizer/hybrid/fetch_dettato.py "$RUNNER_TEMP/dettato-models" > "$RUNNER_TEMP/dettato-report/models.txt"
+      - name: Inferencia real y exportación
+        shell: bash
+        env:
+          HF_HUB_OFFLINE: '1'
+          OMP_NUM_THREADS: '2'
+          OPENBLAS_NUM_THREADS: '1'
+        run: |
+          set -euo pipefail
+          python - "$RUNNER_TEMP/synthetic.wav" <<'PY'
+          import math,struct,sys,wave
+          sr=22050
+          with wave.open(sys.argv[1],'wb') as w:
+              w.setnchannels(1);w.setsampwidth(2);w.setframerate(sr)
+              w.writeframes(b''.join(struct.pack('<h', int(5000*math.sin(2*math.pi*220*i/sr)) if sr//4<i<sr*5//4 else 0) for i in range(sr*2)))
+          PY
+          /usr/bin/time -v -o "$RUNNER_TEMP/dettato-report/time.txt" python fm1-music-analizer/hybrid/pipeline.py "$RUNNER_TEMP/synthetic.wav" --engine dettato --model "$RUNNER_TEMP/dettato-models/manifest.json" --sha256 0aaffa4a736ec77bd4085903f7fa08aad3db5b5109b84266623bcee888fd9e52 --out "$RUNNER_TEMP/dettato.zip" > "$RUNNER_TEMP/dettato-report/inference.txt" 2>&1
+          unzip -t "$RUNNER_TEMP/dettato.zip" > "$RUNNER_TEMP/dettato-report/zip-check.txt"
+          unzip -p "$RUNNER_TEMP/dettato.zip" report.json > "$RUNNER_TEMP/dettato-report/report.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: FM1-arm64-dettato-diagnostic-${{ github.run_id }}
+          path: ${{ runner.temp }}/dettato-report/
+          if-no-files-found: warn
+          retention-days: 14

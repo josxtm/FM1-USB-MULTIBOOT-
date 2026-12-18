@@ -1,0 +1,43 @@
+name: FM1 Raspberry Pi 4 Experimental
+on:
+  workflow_dispatch:
+  push:
+    branches: [feat/fm1-music-analizer-hybrid-engine]
+    paths: ['.github/workflows/fm1-rpi4-experimental.yml']
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 8029808f631748ac79e6f79ae4ffb37c074cd46e
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Preparar dependencias de QA
+        run: python -m pip install mir_eval==0.8.2 jsonschema==4.23.0 pretty_midi==0.2.11.post0 soundfile==0.13.1
+      - name: Ejecutar pruebas ligeras
+        run: |
+          mkdir -p "$RUNNER_TEMP/fm1-rpi4"
+          python -m unittest discover -s fm1-music-analizer/hybrid/tests -v 2>&1 | tee "$RUNNER_TEMP/fm1-rpi4/TEST-RESULTS.txt"
+        shell: bash
+        env:
+          FM1_REQUIRE_QA_DEPS: '1'
+      - name: Construir y comprobar ZIP
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/fm1-rpi4"
+          python "$GITHUB_WORKSPACE/fm1-music-analizer/hybrid/package_rpi4.py" FM1-MUSIC-ANALIZER-RPI4-ARM64-v0.1.0.zip
+          printf '%s  %s\n' 'b9f668b7c11e366ce2195bf1fae36333b7efd4afb26006af09f93a6f141198dc' 'FM1-MUSIC-ANALIZER-RPI4-ARM64-v0.1.0.zip' | sha256sum --check
+          unzip -p FM1-MUSIC-ANALIZER-RPI4-ARM64-v0.1.0.zip CANDIDATE-MANIFEST.json > CANDIDATE-MANIFEST.json
+          sha256sum FM1-MUSIC-ANALIZER-RPI4-ARM64-v0.1.0.zip CANDIDATE-MANIFEST.json > SHA256SUMS
+          printf 'Prototipo experimental; NO probado en Raspberry Pi ni ARM64.\nCommit: %s\nSin audio, pesos ni maestro.\nConsulte RPI4-ARM64-DEPLOYMENT.md en el ZIP.\n' '8029808f631748ac79e6f79ae4ffb37c074cd46e' > VERSION.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FM1-MUSIC-ANALIZER-RPI4-ARM64-v0.1.0-8029808
+          path: ${{ runner.temp }}/fm1-rpi4/
+          if-no-files-found: error
+          retention-days: 30

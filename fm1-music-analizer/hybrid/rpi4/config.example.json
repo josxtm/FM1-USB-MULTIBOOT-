@@ -1,0 +1,12 @@
+{
+  "bind": "127.0.0.1",
+  "port": 8765,
+  "token_file": "/home/pi/.config/fm1-analizer/token",
+  "data_dir": "/home/pi/.local/share/fm1-analizer/jobs",
+  "analysis_address_space_bytes": 2684354560,
+  "min_available_bytes": 536870912,
+  "min_disk_bytes": 1073741824,
+  "max_upload_bytes": 104857600,
+  "max_temp_c": 80,
+  "engines": {}
+}

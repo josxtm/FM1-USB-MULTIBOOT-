@@ -1,0 +1,43 @@
+{
+  "scope": "tonal, non-quarantined; references are command gates, not acoustic ends; retrospective diagnostic only",
+  "raw_quarantined": 2,
+  "trace_sha256": "e5af8d7700c050da2883cbedfbc6bb99c7b1d7238c4fad6ad222bde9b15e1311",
+  "wav_sha256": "4dfc27d04fa2556a7dec29ac2bd3fa635b3efa9b0bcaffcb1bd66cf4f3b40bf7",
+  "stock_archive_sha256": "20e30e402f85d442d2539a17927e02483cc8d303e475d837abef7017c9ad33ad",
+  "metrics": {
+    "onset": {
+      "baseline_tp": 117,
+      "baseline_fp": 2,
+      "baseline_fn": 6,
+      "candidate_tp": 115,
+      "candidate_fp": 0,
+      "candidate_fn": 8,
+      "conserved": 113,
+      "recovered": 2,
+      "lost": 4,
+      "reassigned": 0,
+      "changed_events": 113
+    },
+    "complete": {
+      "baseline_tp": 111,
+      "baseline_fp": 8,
+      "baseline_fn": 12,
+      "candidate_tp": 104,
+      "candidate_fp": 11,
+      "candidate_fn": 19,
+      "conserved": 100,
+      "recovered": 4,
+      "lost": 11,
+      "reassigned": 0,
+      "changed_events": 113
+    },
+    "attack_anchored_complete": {
+      "baseline_correct": 111,
+      "candidate_correct": 104,
+      "conserved": 100,
+      "recovered": 4,
+      "lost": 11,
+      "method": "one-to-one onset assignment, evaluate end on the same pair"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+# FM1-PRACTICE-TRANSFER/0 — propuesta experimental
+
+Fecha UTC: 2026-12-05. Estado: contrato propuesto, **no integrado en FM1 PRACTICE ni validado con firmware físico**. La cohorte de 15 variantes de `docs/FM1-PRACTICE-COHORT-16C.md` es provisional, no una lista canónica ni garantía de compatibilidad.
+
+`python practice_transfer.py AUDIO.wav RESULTADO.zip --out TRANSFERENCIA.zip` revalida el WAV y la integridad del resultado, y crea `manifest.json` y `events.json`; no sobrescribe el destino. El manifiesto registra hashes del WAV de origen y del archivo de análisis, el motor, modelo y hash de `events.json`. Las entradas no contienen audio. Deben verificarse los hashes por un canal de confianza; el manifiesto sin firma no autentica origen.
+
+Cada evento conserva segundos detectados, muestras aproximadas por redondeo, altura, pista, velocidad, instrumento y rol cuando existan. Sus ID están anclados al SHA del resultado y al índice, y no deben interpretarse como identidad estable entre inferencias. Los campos de comando permanecen desconocidos, como también el ataque acústico: la salida detectada no se convierte en MIDI Note Off. El final audible y MIDI Note Off solo se trasladan cuando la fuente los contiene. El rol está estimado o sin conocer y `confidence` es null. Tempo, patrones, licencia y parámetros de síntesis son null cuando no se dispone de evidencia. No hay envío a hardware, presets originales ni adaptaciones automáticas. Los eventos en cuarentena no se promueven; se indica su número.
+
+Dependencias: las del pipeline y evaluador, incluido `pretty_midi`, `jsonschema`, NumPy y SciPy. Rollback: no exportar o descartar solo el ZIP de transferencia propio. Pendiente: esquema acordado con PRACTICE, validación de formatos de patrones, cohorte canónica, firmware, instrumentos y licencias. No modificar PRACTICE en esta fase.

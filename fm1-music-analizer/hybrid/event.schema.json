@@ -1,0 +1,156 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FM1 experimental event v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "pitch",
+    "onset",
+    "end",
+    "engine",
+    "duration"
+  ],
+  "properties": {
+    "pitch": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 127
+    },
+    "onset": {
+      "type": "number",
+      "minimum": 0
+    },
+    "end": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "duration": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "engine": {
+      "type": "string",
+      "minLength": 1
+    },
+    "frequency_hz": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "exclusiveMinimum": 0
+    },
+    "note_off": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "audible_end": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "velocity": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 127
+    },
+    "instrument": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "family": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "role": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "track_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "confidence": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "raw_score": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "calibration_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "spectral_evidence": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "validation": {
+      "type": "string"
+    },
+    "model_family": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "model_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "model_revision": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "gm_program": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 127
+    },
+    "program_source": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "velocity_source": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

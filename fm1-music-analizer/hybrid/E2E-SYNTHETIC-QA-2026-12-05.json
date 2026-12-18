@@ -1,0 +1,91 @@
+{
+  "scope": "synthetic original signals; real Basic Pitch ONNX 0.4.0 CPU; no musical accuracy assertions",
+  "model_sha256": "2c3c1d144bfa61ad236e92e169c13535c880469a12a047d4e73451f2c059a0ec",
+  "results": {
+    "silence": {
+      "status": "PASS",
+      "wav_sha256": "f638dd437d6716f92426930858bef90586b9e048bdc885db6c0cfbd3ee7fdfdb",
+      "wav_format": {
+        "channels": 1,
+        "sample_rate": 22050,
+        "frames": 66150
+      },
+      "events": 0,
+      "quarantine": 0,
+      "midi_abstentions": 0,
+      "seconds": 1.8161,
+      "zip_sha256": "97a971026b092fe2bf3b06dfed2a95405572453f6b1ee2ad26e12ace2439fbd6"
+    },
+    "single_note": {
+      "status": "PASS",
+      "wav_sha256": "45e2f6e4676fb3c4fb7d1124c68818ce644850c74d27e6c1d2dc715a71a6cf09",
+      "wav_format": {
+        "channels": 1,
+        "sample_rate": 22050,
+        "frames": 66150
+      },
+      "events": 1,
+      "quarantine": 0,
+      "midi_abstentions": 0,
+      "seconds": 0.0931,
+      "zip_sha256": "d9f87f02fc15df7edadf01cf4ec2c15f8940d44107978b65b6f7849e78798bba"
+    },
+    "short_reattacks": {
+      "status": "PASS",
+      "wav_sha256": "62b81901291307d9dcd3dc54a2255d9d82f5ce595eda214555a34436959fde0f",
+      "wav_format": {
+        "channels": 1,
+        "sample_rate": 22050,
+        "frames": 66150
+      },
+      "events": 1,
+      "quarantine": 0,
+      "midi_abstentions": 0,
+      "seconds": 0.0931,
+      "zip_sha256": "409f8bac2ca145ce10659d9ff0846a5c5ca0a9b3cc2d68dcc9c3c6598aa844b6"
+    },
+    "chord": {
+      "status": "PASS",
+      "wav_sha256": "d4af6576e98e6032e81a4f9c73ca0f4d3e8d9fa1f3f5728815ef17daba7cf611",
+      "wav_format": {
+        "channels": 1,
+        "sample_rate": 22050,
+        "frames": 66150
+      },
+      "events": 3,
+      "quarantine": 0,
+      "midi_abstentions": 0,
+      "seconds": 0.0927,
+      "zip_sha256": "b173e1bd6e268d9e1a157f5f3de83cdf98ecbc721d3fc0605bec089e30eefc0a"
+    },
+    "bass_and_kick": {
+      "status": "PASS",
+      "wav_sha256": "32f166d9031abae256490c0dd1dadb03f95a980a82e286e47e7d583a97b5ed83",
+      "wav_format": {
+        "channels": 1,
+        "sample_rate": 22050,
+        "frames": 66150
+      },
+      "events": 2,
+      "quarantine": 0,
+      "midi_abstentions": 0,
+      "seconds": 0.0951,
+      "zip_sha256": "9dcfe37c17bc2bf42dce9fee88bed7bbf6ca2d7568d5f6a63a018515adfe1d15"
+    },
+    "arp_poly": {
+      "status": "PASS",
+      "wav_sha256": "76f03a0e0aac1dbc8a4e137a612e8c6f6029b41f17bb039c4f31e116abbfe141",
+      "wav_format": {
+        "channels": 1,
+        "sample_rate": 22050,
+        "frames": 66150
+      },
+      "events": 8,
+      "quarantine": 0,
+      "midi_abstentions": 0,
+      "seconds": 0.1009,
+      "zip_sha256": "363494318e46aec4c6160ac3e2b4748e5b2fe2e61816e43ea7bd00e9501c7e37"
+    }
+  },
+  "peak_rss_kib": 295496
+}

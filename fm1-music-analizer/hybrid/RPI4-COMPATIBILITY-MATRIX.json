@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "date_utc": "2026-12-05",
+  "target": "Raspberry Pi 4 Model B, 4 GB, Cortex-A72, Raspberry Pi OS Lite 64-bit",
+  "status_legend": {
+    "A": "wheel o paquete preseleccionado por metadatos",
+    "B": "instalación ARM64 reproducida",
+    "C": "ejecución emulada",
+    "D": "ejecución física Pi 4",
+    "E": "incompatibilidad demostrada",
+    "F": "pendiente o no comprobado"
+  },
+  "components": {
+    "Python": {
+      "availability": "F",
+      "installation": "F",
+      "physical": "F",
+      "note": "Verificar versión y glibc del Raspberry Pi OS real; no sustituir Python del sistema."
+    },
+    "NumPy 1.26.4": {
+      "availability": "A",
+      "installation": "F",
+      "physical": "F",
+      "note": "PyPI publica wheel CP312 manylinux aarch64; no ejecutada.",
+      "native_arm64_ci": "PASS: instalación e importación en Ubuntu ARM64 genérico, workflow 47548986409; no Raspberry física"
+    },
+    "SciPy 1.16.3": {
+      "availability": "A",
+      "installation": "F",
+      "physical": "F",
+      "note": "PyPI publica wheel CP312 manylinux aarch64; no ejecutada.",
+      "native_arm64_ci": "PASS: instalación e importación en Ubuntu ARM64 genérico, workflow 47548986409; no Raspberry física"
+    },
+    "SoundFile 0.14.0": {
+      "availability": "A",
+      "installation": "F",
+      "physical": "F",
+      "note": "Wheel puro publicado; libsndfile y carga nativa deben verificarse en ARM64.",
+      "native_arm64_ci": "PASS: instalación e importación en Ubuntu ARM64 genérico, workflow 47548986409; no Raspberry física"
+    },
+    "ONNX Runtime 1.32.0": {
+      "availability": "A",
+      "installation": "F",
+      "physical": "F",
+      "note": "Wheel CP312 manylinux_2_28 aarch64; glibc y CPU deben comprobarse.",
+      "native_arm64_ci": "PASS: instalación e importación en Ubuntu ARM64 genérico, workflow 47548986409; no Raspberry física"
+    },
+    "Basic Pitch 0.4.0": {
+      "availability": "A",
+      "installation": "F",
+      "physical": "F",
+      "note": "ONNX real ejecutado con seis WAV sintéticos en CI ARM64 genérico. Instalación parcial: pip check detecta TensorFlow ausente; no se modificaron metadatos.",
+      "native_arm64_ci": "PASS: instalación e importación en Ubuntu ARM64 genérico, workflow 47548986409; no Raspberry física",
+      "offline_arm64": "PASS limitado: contenedor Debian ARM64 network none, inferencia real; pip check FAIL por TensorFlow ausente, CI 47551109622. No hardware físico.",
+      "phase16c": "Perfil ONNX parcial de laboratorio: código 2 si falta solo TensorFlow; pip check FAIL, no instalación completa ni certificación física."
+    },
+    "PyTorch 2.7.1 CPU": {
+      "availability": "A",
+      "installation": "F",
+      "physical": "F",
+      "note": "Índice CPU oficial lista aarch64; no se ha medido RAM ni inferencia en Pi."
+    },
+    "Dettato 2.0.1": {
+      "availability": "A",
+      "installation": "F",
+      "physical": "F",
+      "note": "Wheel puro publicado; dependencias/modelos y memoria ARM64 pendientes.",
+      "native_arm64_ci": "PASS limitado: inferencia sintética y exportación en runner genérico 47551477760, pip check PASS tras ajustar sympy y decorator; no Pi física ni instalación offline.",
+      "offline_arm64": "PASS limitado: instalación en venv y prueba secuencial sin red, workflow 47556576001; límite cgroup alcanzado, no Pi física."
+    },
+    "YourMT3+": {
+      "availability": "F",
+      "installation": "F",
+      "physical": "F",
+      "note": "Backend y pesos no verificados en ARM64; opcional."
+    },
+    "SCNet": {
+      "availability": "F",
+      "installation": "F",
+      "physical": "F",
+      "note": "Separación no aprobada como corrector y dependencias ARM64 no verificadas."
+    },
+    "FM1 privado": {
+      "availability": "F",
+      "installation": "F",
+      "physical": "F",
+      "note": "Contrato externo; maestro no inspeccionado ni incluido."
+    },
+    "Mido 1.3.3": {
+      "availability": "A",
+      "installation": "F",
+      "physical": "F",
+      "note": "Wheel puro publicado.",
+      "native_arm64_ci": "PASS: instalación e importación en Ubuntu ARM64 genérico, workflow 47548986409; no Raspberry física"
+    },
+    "PrettyMIDI 0.2.10": {
+      "availability": "F",
+      "installation": "F",
+      "physical": "F",
+      "note": "Sin wheel oficial PyPI en preselección; construcción py3-none-any requiere verificación y licencia.",
+      "native_arm64_ci": "PASS: instalación e importación en Ubuntu ARM64 genérico, workflow 47548986409; no Raspberry física"
+    },
+    "FFmpeg": {
+      "availability": "F",
+      "installation": "F",
+      "physical": "F",
+      "note": "Paquete del SO no inspeccionado en Pi; no obligatorio para el WAV de esta ruta."
+    },
+    "Servidor web": {
+      "availability": "A",
+      "installation": "F",
+      "physical": "F",
+      "note": "Usa biblioteca estándar de Python; HTTPS en LAN, ninguna CDN. A no prueba despliegue."
+    }
+  },
+  "evidence": [
+    "../docs/ARM64-WHEEL-ABI-PREFLIGHT-225.md",
+    "../docs/ARM64-WHEEL-ABI-EVIDENCE-225.json",
+    "https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/47548986409"
+  ],
+  "emulation": "F: no hay qemu-aarch64 disponible en este entorno",
+  "hardware": "F: sin acceso a Raspberry Pi 4 ni tablet física; runner ARM64 genérico no equivale al dispositivo.",
+  "phase16d_memory": "ARM64 genérico 47565622115: caché tras instalación Dettato 1508786176 bytes; pico cgroup acumulado 2684354560 bytes; sin OOM. No Pi física ni optimización demostrada.",
+  "phase16e": "CI 47570603952: WAV sintéticos idénticos entre x86/ARM genérico, mismas notas y tiempos, diferencias numéricas y PCM remuestreado; no certifica Pi física. BP memmap experimental sin aprobación por prueba bajo carga concurrente."
+}

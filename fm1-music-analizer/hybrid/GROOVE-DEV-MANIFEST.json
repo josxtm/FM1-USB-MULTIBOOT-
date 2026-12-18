@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "partition": "development_not_holdout",
+  "dataset": "Groove MIDI Dataset v1.0.0, Google LLC, CC BY 4.0",
+  "dataset_url": "https://magenta.withgoogle.com/datasets/groove",
+  "archive_url": "https://storage.googleapis.com/magentadata/datasets/groove/groove-v1.0.0.zip",
+  "archive_etag_md5": "99db7e2a087761a913b2abfb19e86181",
+  "member_wav": "groove/drummer1/session3/6_dance-disco_120_beat_4-4.wav",
+  "member_midi": "groove/drummer1/session3/6_dance-disco_120_beat_4-4.mid",
+  "member_wav_sha256": "a95d0c1e9d4ec05b97d57887c70b815e6fbb2963f0924a69f422eb02e953bd21",
+  "member_midi_sha256": "866559edca020bd4513bd0c1759ce9a375a80dea85040e5874f10860d4bfd208",
+  "crop": {"start_s": 0.0, "end_s": 8.0, "sha256": "c7cf50ee243f9521339200b6aba405c99396a3e39c20a59838baeee1ab278390"},
+  "evaluation": {"boundary_start_s": 0.05, "boundary_end_s": 7.95, "onset_tolerance_s": 0.05, "matching": "one-to-one exact GM pitch, mir_eval, no offset", "reference": "original drum MIDI; not acoustic role verification"},
+  "models": {"basic_pitch_sha256":"2c3c1d144bfa61ad236e92e169c13535c880469a12a047d4e73451f2c059a0ec","dettato_manifest_sha256":"0aaffa4a736ec77bd4085903f7fa08aad3db5b5109b84266623bcee888fd9e52"},
+  "scope": "one human-performed electronic drum control; no bass, harmony or independent holdout; no inferred tonal ground truth"
+}
