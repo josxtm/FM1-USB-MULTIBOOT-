@@ -1,0 +1,20 @@
+{
+  "board": "FM-1",
+  "part": "OLD",
+  "jedec": "856014",
+  "scope": "SYNTHETIC_ONLY",
+  "ram": 1048576,
+  "nor": 1048576,
+  "usr": "ERASED_FF",
+  "sfc": true,
+  "entry": "02000120",
+  "r0": "01c7fc00",
+  "handoff": "SPL_APP",
+  "mhz": 360,
+  "strict": true,
+  "user": true,
+  "jit": false,
+  "lcd_timed": true,
+  "skip_idle": false,
+  "read_only": true
+}

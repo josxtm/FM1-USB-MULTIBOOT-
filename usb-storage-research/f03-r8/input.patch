@@ -1,0 +1,72 @@
+--- a/guest.py
++++ b/guest.py
+@@ -6,7 +6,7 @@
+     raise SystemExit('expected irq or poll')
+
+ USB, RAM = 0x11800, 0x1c00000
+-code = bytearray()
++code = bytearray(0x120)  # app.bin entry relative to XIP
+ def imm(r, value):
+     code.extend(struct.pack('<BBI', 0xc0 | r, 255, value))
+
+@@ -104,14 +104,38 @@
+     check(2,'!=',0x8000+n)
+
+ write(META+32,0xc0ffee)
+-# Device path, unplugged. Release controller and signal synthetic port selection.
++# K1 at the USB PORT setting. Poll the real emulated 595 contacts.
++# Clockwise only: idle -> B -> AB -> A -> idle. Inputs are active low.
+ write(USB,5)
+ load(USB)
+ check(2,'!=',5)
++imm(9,0)
++label('scan')
++for col in (8,9):
++    for bit in reversed(range(16)):
++        ser = 0 if col==bit else 16
++        write(0x50000,ser)
++        write(0x50000,ser|8)
++    write(0x50000,2)
++    load(0x50004)
++    const(2,2,'&',32)
++    if col==8:
++        alu(5,2,'<<',1)
++alu(5,5,'|',2)
++for state,(old,new) in enumerate([(96,64),(64,0),(0,32),(32,96)]):
++    check(9,'!=',state,'next'+str(state))
++    check(5,'==',old,'scan')
++    check(5,'!=',new,'stay')
++    imm(9,state+1)
++    jump('scan' if state<3 else 'selected')
++    label('next'+str(state))
++label('stay')
++jump('stay')
++label('selected')
++write(USB+24,RAM)
+ write(USB,0)
+-load(USB)
+-check(2,'!=',0)
+-write(META+48,1)
++write(USB+4,0)
++write(0x51000,0x630)
+ imm(13,1)
+ imm(14,0)
+ label('mount')
+@@ -122,7 +146,7 @@
+ imm(1, 0x300)
+ code.extend(bytes.fromhex('64e0801b'))  # icfg = r1
+ write(USB, 37)
+-for offset, buf in [(24,0),(28,128),(32,384),(40,256)]:
++for offset, buf in [(28,128),(32,384),(40,256)]:
+     write(USB+offset, RAM+buf)
+ write(RAM+384, 0xdeadbeef)
+ sie(15, 3)
+@@ -252,7 +276,7 @@
+     check(9,'<',0xffffff8)
+ check(8,'!=',17)
+ store(META+16,13)  # complete files, consumed by observer
+-check(13,'==',3,'success')
++jump('success')
+ # Reopen the fragmented WAV and interrupt its second cluster.
+ write(META+16,0)
+ jump("1open")

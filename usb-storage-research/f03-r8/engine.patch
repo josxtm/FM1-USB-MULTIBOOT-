@@ -1,0 +1,187 @@
+diff --git a/crates/fm1-soc/src/fwsc.rs b/crates/fm1-soc/src/fwsc.rs
+index 277d578b00fbf31702a3a253ff6b265c6f6b2d32..544ccfd70ca6ab3ef0d2f3b3dbe74bc072799c62 100644
+--- a/crates/fm1-soc/src/fwsc.rs
++++ b/crates/fm1-soc/src/fwsc.rs
+@@ -903,3 +903,22 @@ mod tests {
+         assert!(unpacked > 0, "a byte changed in the app's code still unpacks");
+     }
+ }
++
++/// R8 laboratory handoff: verify every protected byte, not just the entry word.
++pub fn lab_xip_matches(nor: &[u8], xip: &[u8], key: u16) -> bool {
++    if nor.len() != 0x100000 || xip.len() != 0xd8000 {
++        return false;
++    }
++    let mut image = nor[..0xdc000].to_vec();
++    unscramble(&mut image, 0x4000, xip.len(), 0x4000, key);
++    image[0x4000..] == *xip && nor[0xdc000..].iter().all(|&b| b == 255)
++}
++
++/// No package or chip-specific key. Used only for the synthetic guest.
++pub fn lab_synthetic_flash(xip: &[u8]) -> Vec<u8> {
++    assert_eq!(xip.len(), 0xd8000);
++    let mut nor = vec![255; 0x100000];
++    nor[0x4000..0xdc000].copy_from_slice(xip);
++    unscramble(&mut nor, 0x4000, xip.len(), 0x4000, 0);
++    nor
++}
+diff --git a/crates/fm1-soc/src/host.rs b/crates/fm1-soc/src/host.rs
+index 2b231c272528dd33dd4c8aa655d72820f60b2662..fe9fe7be63c0c8c27981067484e8d5eb5c54cdfe 100644
+--- a/crates/fm1-soc/src/host.rs
++++ b/crates/fm1-soc/src/host.rs
+@@ -8,6 +8,7 @@ const CONFIG: [u8; 32] = [
+ ];
+ #[derive(Default)]
+ pub struct Host {
++    pub(super) denied: bool,
+     image: Box<[u8]>,
+     generation: u64,
+     session: Option<u64>,
+@@ -282,6 +283,11 @@ impl Host {
+         let p = self.dma(ram, 7, 31)?;
+         let c: [u8; 31] = std::array::from_fn(|i| ram.read8(p + i as u32));
+         let n = u32::from_le_bytes(c[8..12].try_into().ok()?);
++        // Accept only R3 inquiry/status and read operations, before BOT dispatch.
++        if (n != 0 && c[12] != 128) || !matches!(c[15], 0 | 3 | 18 | 37 | 40) {
++            self.denied = true;
++            return None;
++        }
+         if &c[..4] != b"USBC"
+             || c[13] != 0
+             || !(1..=16).contains(&c[14])
+diff --git a/crates/fm1-soc/src/lib.rs b/crates/fm1-soc/src/lib.rs
+index 7f8a8de4f0bf9a4d3fb740002db7185e94f1335a..f4eb475f8fbb336a2cffecacdd45dc3487dfe998 100644
+--- a/crates/fm1-soc/src/lib.rs
++++ b/crates/fm1-soc/src/lib.rs
+@@ -399,6 +399,8 @@ pub struct Soc {
+     /// USB0 and, with a cable (`usb_plug`), a host on the other end (usb.rs).
+     pub usb: usb::Usb,
+     host: Option<host::Host>,
++    // Staging media alone never changes role. Only the guest can drive the pads.
++    staged_ro: Option<Vec<u8>>,
+     /// Exact skipping of cpu0's polling loops (`machine::run_blocks`).
+     pub loop_skip: machine::LoopSkip,
+     /// Chip resets so far (the watchdog's, PR_PWR's: p33.rs), and the cause of one to come
+@@ -580,6 +582,7 @@ impl Soc {
+             hwsrc: Default::default(),
+             usb: Default::default(),
+             host: None,
++            staged_ro: None,
+             // (FM1_TRACE: a trace shows every instruction as it runs, not a probe's)
+             loop_skip: machine::LoopSkip::new(std::env::var_os("FM1_NO_LOOPSKIP").is_none() && std::env::var_os("FM1_TRACE").is_none()),
+             resets: 0,
+@@ -1582,6 +1585,22 @@ impl Soc {
+                 self.periph.set_usb_irqs(h.lines());
+             }
+             Region::Usb if (usb::USB_LO..=usb::USB_HI).contains(&addr) => {
++                // felucca-bsp chip/fm1_usb.h: host pads, controller reset,
++                // PHY_ON | USB_NRST | VBUS. Preserve pre-programmed DMA registers.
++                if addr == usb::USB_LO && value == 0x25 && !self.usb.cable
++                    && self.staged_ro.is_some() && self.sfr_get(usb::USB_IO_CON0) == 0x630
++                    && self.usb.read(addr, self.periph.cycles) & 5 == 0
++                {
++                    let disk = self.staged_ro.take().unwrap();
++                    self.attach_host(disk);
++                    let h = self.host.as_mut().unwrap();
++                    for i in [6, 7, 8, 10] {
++                        let pointer = self.usb.read(addr + 4 * i, self.periph.cycles);
++                        h.write(i as usize, pointer, &mut self.ram);
++                    }
++                    h.write(0, value, &mut self.ram);
++                    return;
++                }
+                 self.usb.write(addr, value, self.periph.cycles);
+                 self.periph.set_usb_irqs(self.usb.irq_lines());
+             }
+@@ -1742,6 +1761,25 @@ pub fn stock_boot(soc: &mut Soc, flash: &[u8], params: u32, board: Board) -> u32
+ /// The trim value in the boot-parameter block: the one an FM-1 had (`write_boot_info`).
+ const BOOT_TRIM: u32 = 0xf80a;
+
++fn boot_fields(at:u32, flash:&[u8]) -> ([u32;6],[u8;32]) {
++    let mut head = [0u8; 32];
++    head.copy_from_slice(&flash[..32]);
++    fwsc::unmask(&mut head, 0xffff);
++    let chip = fwsc::flash_key(flash).unwrap_or(0) as u32;
++    ([at + 24, 0x4000, XIP_BASE, chip | BOOT_TRIM << 16, u32::MAX, u32::MAX],head)
++}
++
++/// Check the same SPL fields as stock_boot without constructing a Machine.
++pub fn lab_handoff_valid(st: &Stock) -> bool {
++    if st.flash.len() != FLASH_SIZE || fwsc::flash_key(&st.flash) != Some(st.key) {
++        return false;
++    }
++    let (w,h) = boot_fields(machine::BOOT_PARAMS, &st.flash);
++    w[0] == 0x01c7fc18 && w[1] == XIP_FLASH_OFFSET as u32 && w[2] == XIP_BASE
++        && w[3] as u16 == st.key && w[3] >> 16 == BOOT_TRIM
++        && w[4..] == [u32::MAX; 2] && h != [0; 32]
++}
++
+ /// The boot-parameter block the SPL (uboot.boot) hands the stock app in r0, as the SDK's
+ /// `BOOT_DEVICE_INFO` (include_lib/system/boot.h) and the SPL's own code at 0x31B2..0x3200
+ /// build it: fs_info (-> the flash header copied right after the struct), sfc_base_addr (the
+@@ -1754,11 +1792,7 @@ const BOOT_TRIM: u32 = 0xf80a;
+ /// entry (pi32v2-isa hw/fm1-2026-11-14-bootprobe): chip_id is the chip key (the flash's, `flash_key`:
+ /// 0x980F there), trim_value that unit's 0xF80A, the MAC all 0xFF (none programmed).
+ pub fn write_boot_info(soc: &mut Soc, at: u32, flash: &[u8]) -> u32 {
+-    let mut head = [0u8; 32];
+-    head.copy_from_slice(&flash[..32]);
+-    fwsc::unmask(&mut head, 0xffff);
+-    let chip = fwsc::flash_key(flash).unwrap_or(0) as u32;
+-    let words = [at + 24, 0x4000, XIP_BASE, chip | BOOT_TRIM << 16, u32::MAX, u32::MAX];
++    let (words, head) = boot_fields(at, flash);
+     for (i, w) in words.iter().enumerate() {
+         soc.write32(at + 4 * i as u32, *w);
+     }
+@@ -2183,6 +2217,17 @@ impl usb::Dma for Soc {
+
+ impl Soc {
+     /// Opt in on a fresh machine. Disconnect never selects device mode.
++    pub fn stage_ro(&mut self, medium: Vec<u8>) {
++        assert!(self.host.is_none() && self.staged_ro.is_none() && !self.usb.cable);
++        assert!(!self.flash.busy() && self.flash.ops == 0);
++        self.flash.read_only = true;
++        self.staged_ro = Some(medium);
++    }
++
++    pub fn ro_violation(&self) -> bool {
++        self.flash.denied || self.host.as_ref().is_some_and(|h| h.denied)
++    }
++
+     pub fn attach_host(&mut self, medium: Vec<u8>) {
+         assert!(!self.usb.cable);
+         let mut next = host::Host::new(medium);
+diff --git a/crates/fm1-soc/src/spiflash.rs b/crates/fm1-soc/src/spiflash.rs
+index 14f481791626d447fe3a2138758af8fb06e0826e..205977c9fd9f2ecec70e0ae4754527d0fc479a03 100644
+--- a/crates/fm1-soc/src/spiflash.rs
++++ b/crates/fm1-soc/src/spiflash.rs
+@@ -77,6 +77,8 @@ pub struct SpiFlash {
+     pub revision: u32,
+     /// Erases and page programs so far (the power-cut points)
+     pub ops: u32,
++    pub(crate) read_only: bool,
++    pub(crate) denied: bool,
+     /// FM1_FLASH_CUT: the op that is cut half way; none reach the chip after it
+     pub cut_at: Option<u32>,
+ }
+@@ -104,6 +106,8 @@ impl SpiFlash {
+             changed: None,
+             revision: 0,
+             ops: 0,
++            read_only: false,
++            denied: false,
+             cut_at: std::env::var("FM1_FLASH_CUT").ok().and_then(|v| v.parse().ok()),
+         }
+     }
+@@ -148,6 +152,12 @@ impl SpiFlash {
+         if !self.cs_low {
+             return 0xff;
+         }
++        // Reject before WEL, address assembly, pending_prog or erase.
++        if self.read_only && (self.denied || (self.nbytes == 0
++            && !matches!(out, 0x9f | 0x4b | 0x05 | 0x35 | 0x03 | 0x0b))) {
++            self.denied = true;
++            return 0xff;
++        }
+         let i = self.nbytes;
+         self.nbytes += 1;
+         if i == 0 {
