@@ -1,0 +1,71 @@
+rustc 1.100.1 (20ddd0171 2026-11-25)
+cargo 1.100.1 (3acc79c0c 2026-11-05)
+Python 3.12.14
+bubblewrap 0.12.0
+6aa022580b3f264b58ff60a73896436c0775c5e8
+6801cd6fb5561c58886657f3de101ab544efb3aaf816f98b1431ce8ac872e4a3  Cargo.lock
+README.md: OK
+fixtures.json: OK
+make_fixture.py: OK
+verify_fixture.py: OK
+EVIDENCE.txt: OK
+7179d2d25f074666129613ecfcee8f717d2d74d9179e17e857aa6a6f8eea1c18  -
+24c5a1849f47287febaf6132bbbe84959aedc1b9ad2b0767dc2f1c5264efee33  -
+70a547141aee4e639e1fedafe00595492efd9c1d5461eca55b9f80049fe6ca8b  -
+0f895c92ddd4372ca2decd4d4f8ef008e4f6e6d84a935190ba2b19e9ca6506cb  -
+e10c33ddd7ce620ed719c9486dab50bf90d33e9314bae756f280af7ef7ec36b2  -
+
+running 18 tests
+test fwsc::tests::container_counts_blocks_and_reads_the_identity ... ok
+test host::r5::disconnect_before_data_between_packets_and_before_csw ... ok
+test host::r5::ep2_bad_pointer_preserves_packet_and_ep1 ... ok
+test host::r5::sof_irq9_gate_ack_and_wrap ... ok
+test host::tests::bad_cbw_reset_and_clear_both_halts ... ok
+test host::tests::bounds_and_pending_packet ... ok
+test host::tests::disconnected_timeout_and_no_device_fallback ... ok
+test host::tests::reject_write_and_out_of_range ... ok
+test host::tests::stale_session_cannot_resume ... ok
+test periph::tests::audio_frames_follow_the_dac_clock ... ok
+test periph::tests::uart_midi_in_dma_latch_and_timeout ... ok
+test script::tests::schedules_keys_encoders_and_midi_in_stable_time_order ... ok
+test spiflash::part_tests::the_flash_part_sets_the_fm1s_jedec_id ... ok
+test tests::usb_frame_and_bus_reset_interrupts_are_acknowledged_independently ... ok
+test usb::tests::a_polling_device_enumerates_and_talks_midi ... ok
+test usb::tests::a_short_configuration_fails_the_enumeration ... ok
+test usb::tests::a_usb_audio_device_is_recorded ... ok
+test usb::tests::midi_packets_round_trip ... ok
+
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 158 filtered out; finished in 0.01s
+
+40da749cd72e8390641b996df2b0528c49a3c586619caf85de7cbf33c6447f73  target/debug/examples/lab
+4881d730a3c412af19043fd0b6c5f09f8334926fb072df458473d5933aa7601c  target/debug/examples/layout
+REJECT crossed OLD
+REJECT crossed NEW
+REJECT unknown
+REJECT altered worker
+REJECT altered medium
+REJECT fake firmware
+REJECT expired
+REJECT original
+OLD-irq b92eb42792ea333896770b07c4e186935401848b6cb3e3c745fbf2d8f374dc81 {'cpu0': 18438, 'cpu1': 0, 'irq9': 171, 'cbws': 17, 'csws': 17, 'packets': 153, 'k1': '11/10/00/01/11', 'wav': ['67dd4670d16754d69660ac5e7e5a4eb97bebfdf85033147a4fa050b443eb8c45', '16ac2b0ebb2af53e41aff9221fd5026911fd71f712c127077e65bb328bfdba56']}
+OLD-poll e48ad3376d1b2e0ffe9ee5b5f9e23a6d30db943eaf1f3525a16afba041802c85 {'cpu0': 17241, 'cpu1': 0, 'irq9': 0, 'cbws': 17, 'csws': 17, 'packets': 153, 'k1': '11/10/00/01/11', 'wav': ['67dd4670d16754d69660ac5e7e5a4eb97bebfdf85033147a4fa050b443eb8c45', '16ac2b0ebb2af53e41aff9221fd5026911fd71f712c127077e65bb328bfdba56']}
+NEW-irq 76316f88ed9665345998f39b7e48acdb8d5e81aa785c463436ef273d64b65c20 {'cpu0': 18438, 'cpu1': 0, 'irq9': 171, 'cbws': 17, 'csws': 17, 'packets': 153, 'k1': '11/10/00/01/11', 'wav': ['67dd4670d16754d69660ac5e7e5a4eb97bebfdf85033147a4fa050b443eb8c45', '16ac2b0ebb2af53e41aff9221fd5026911fd71f712c127077e65bb328bfdba56']}
+NEW-poll b916b8f1d211b58408177dca0b0057c3b4a8b79fc8a1524c059581da48e39096 {'cpu0': 17241, 'cpu1': 0, 'irq9': 0, 'cbws': 17, 'csws': 17, 'packets': 153, 'k1': '11/10/00/01/11', 'wav': ['67dd4670d16754d69660ac5e7e5a4eb97bebfdf85033147a4fa050b443eb8c45', '16ac2b0ebb2af53e41aff9221fd5026911fd71f712c127077e65bb328bfdba56']}
+REJECT replay
+REJECT gap
+REJECT dma
+CONTROL none 0 240794 bccf9cca7fc33ed445f5f50888e14acfcab6054285cd4f2d11400b93042f6303 STAY COMPUTER none TREE_EMPTY
+CONTROL reverse 0 16541 59201779e7408712d02a0d9edc64ae8fb21da652b3d159a97ad6efa11b523166 STAY COMPUTER reverse TREE_EMPTY
+CONTROL usb-write 44 208025 5e559e9316b859ece55853c526ed4d6de0daad765812c19e3acc30678db2703a STOP WRITE before_dispatch USB=unchanged NOR=unchanged blocks=0 TREE_EMPTY
+CONTROL steps 41 2503 516c26e84366a0a6da37035be7a00278d32a555163e4ccb2440c9dd72f0cfea0 STOP STEP_LIMIT 100 TREE_EMPTY
+CONTROL core1 43 122 08eafae213b4af48c779d1b648c26811cad019a4d23ae35fffc8b8e01963e941 STOP CPU1_BUDGET=0 TREE_EMPTY
+CONTROL memory 0 27 96f73851dbac052c66797ff08db4345fa634d0b9799b5892e1fd91df1244e1f8 DENY memory TREE_EMPTY
+CONTROL fork 0 75 0289b4acee9eebdfcab2d11df05b1029f06e6e6fdcd133233fea5efb791c5645 DENY process network persistence devices neighbor no_extra_fd TREE_EMPTY
+CONTROL spin 137 13 44fa22e71e646d3d0256f85e362dfe52ce9534241ac000c66c66e8fb80e389ba CONTROL spin TREE_EMPTY
+CONTROL wait WALL_STOP 13 e5dcf16f2e654fe3d1b454350168b82f6f3e6768b39056372d725b46b641ecd7 CONTROL wait TREE_EMPTY
+CONTROL output 101 4096 807ef1826c2050eda927b15b73938f86a3ace6761e126fcbfa30c1c13b4fb7b1 CONTROL output TREE_EMPTY
+CONTROL nor-02 0 124 42ef387d673d61383b77390c840ddbebb8171f18b95caa426808b696d05dfe3f DENY NOR 02 before_dispatch ops=0 revision=0 NOR=unchanged TREE_EMPTY
+CONTROL nor-20 0 124 09b18e5d713c96cf34f3798a60b83d997ab9cbf543156750f750e131cfbaab88 DENY NOR 20 before_dispatch ops=0 revision=0 NOR=unchanged TREE_EMPTY
+CONTROL nor-d8 0 124 f9dd8a44fec0bb1de4647612729d33859ae4cfb3cdcac4148b9a66ec770a06dc DENY NOR d8 before_dispatch ops=0 revision=0 NOR=unchanged TREE_EMPTY
+CONTROL nor-06 0 124 0a7ca6ab4dd328e838d91677880a0e8c9e189e6c1dc974b4ac52117c49e89fc8 DENY NOR 06 before_dispatch ops=0 revision=0 NOR=unchanged TREE_EMPTY
+PASS 4/4 synthetic attempts; 14/14 runtime controls; no firmware dispatch
