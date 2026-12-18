@@ -1,0 +1,4 @@
+POSITIVE: 14/14 sector pins; mirrored FAT/FSInfo, free count, chain and WAV/PCM
+FAT2_OMITTED: rejected: FAT2
+BACKUP_FSINFO_OMITTED: rejected: FSInfo
+BASE: upstream synthetic image unchanged; F04 NOT_EXECUTED
