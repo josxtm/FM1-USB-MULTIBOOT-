@@ -1,0 +1,49 @@
+{
+  "schema": "fm1.f05.admission-draft/v1",
+  "status": "NO_GO_ORIGINAL",
+  "attempts_allowed": 0,
+  "attempt_spec_max": 1,
+  "attempt_id": null,
+  "external_authorization": null,
+  "profile_proposed": {
+    "name": "OLD",
+    "part": "Puya P25Q80",
+    "jedec": "856014",
+    "bytes": 1048576,
+    "sha256": "84030cd4d7d0a256a783b56b72ea8e11b0f5f01fa23423027c51442c29485c45",
+    "designation_approved": false,
+    "fallback": null
+  },
+  "fwsc": {
+    "asset": 892695397,
+    "version": "FLUTTER 0.2-beta",
+    "identity": "FM-1_827000200",
+    "bytes": 915844,
+    "sha256": "2878b35efa4c299225530355460ca1d68fc8649bef69f03d3bc614218e3a8bfd"
+  },
+  "exact_candidate": "fbb45f94d0ae3a9be296960f3bb2ecc844fec517",
+  "engine_base": "6aa022580b3f264b58ff60a73896436c0775c5e8",
+  "synthetic_worker_sha256": "40da749cd72e8390641b996df2b0528c49a3c586619caf85de7cbf33c6447f73",
+  "original_worker_sha256": null,
+  "host_approval": null,
+  "supervisor_sha256": null,
+  "runtime_manifest_sha256": null,
+  "budget_policy_sha256": null,
+  "virtual_input_plan_sha256": null,
+  "private_return_approval": null,
+  "read_only_medium": {
+    "bytes": 34603008,
+    "sector_bytes": 512,
+    "sha256": "830a69797ca8929187e444267821e115ba38144e046a0a70321789c7759ce707"
+  },
+  "stop_on": [
+    "first_limit",
+    "prohibited_write",
+    "identity_mismatch",
+    "unexpected_ui_state",
+    "trace_gap",
+    "media_mismatch",
+    "success"
+  ],
+  "retry": false
+}

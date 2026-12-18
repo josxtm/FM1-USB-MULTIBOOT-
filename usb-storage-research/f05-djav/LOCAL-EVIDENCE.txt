@@ -1,0 +1,15 @@
+Linux x86_64 non_root=True
+bwrap=AVAILABLE
+device snd visible=False
+device bus/usb visible=False
+device kvm visible=False
+cgroup_view_readonly=False
+cpu.max NOT_VISIBLE
+memory.max NOT_VISIBLE
+pids.max NOT_VISIBLE
+task_cgroup_delegated= False
+PASS RLIMIT_AS 64 MiB denies 80 MiB allocation
+PASS RLIMIT_FSIZE rejects excess; parent readback 4096 B
+PASS synthetic timeout; controlled group no longer exists
+NOT_RUN: qualified host isolation, per-job aggregate quotas, external supervisor
+NOT_RUN: host_probe, emulator, original firmware
