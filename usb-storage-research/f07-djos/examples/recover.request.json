@@ -1,0 +1,14 @@
+{
+  "schema": "fm1.usb-storage.request/v1",
+  "request_id": "status",
+  "consumer": "emulator-qa",
+  "operation": "status",
+  "profile": "SYNTHETIC_RW_A",
+  "identity": {
+    "family": "NEW",
+    "evidence": "PINNED_SYNTHETIC_PROFILE"
+  },
+  "params": {
+    "transaction_id": "fixture-tx-1"
+  }
+}

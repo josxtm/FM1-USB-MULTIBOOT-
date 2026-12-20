@@ -1,0 +1,15 @@
+{
+  "schema": "fm1.usb-storage.result/v1",
+  "request_id": "read-blocks",
+  "request_sha256": "60ee2e4c5006894436fab3579b49d938e840c15e4ab1a5fb7ab408dbd419701e",
+  "effective": {
+    "profile": "SYNTHETIC_RO",
+    "family": "OLD"
+  },
+  "status": "READ_VERIFIED",
+  "artifact": {
+    "kind": "BLOCKS_LE",
+    "bytes": 512,
+    "sha256": "076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560"
+  }
+}

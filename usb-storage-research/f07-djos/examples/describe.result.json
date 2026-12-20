@@ -1,0 +1,13 @@
+{
+  "schema": "fm1.usb-storage.result/v1",
+  "request_id": "describe",
+  "request_sha256": "db1a53da2a510fff704c7a6bb6b56023db913a4cd45a3f8b19de47c9d437fa9f",
+  "effective": {
+    "profile": "SYNTHETIC_RO",
+    "family": "OLD"
+  },
+  "status": "DESCRIBED",
+  "capabilities": [
+    "usb.storage.synthetic.ro"
+  ]
+}

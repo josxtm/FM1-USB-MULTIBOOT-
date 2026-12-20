@@ -1,0 +1,11 @@
+{
+  "schema": "fm1.usb-storage.result/v1",
+  "request_id": "read-blocks",
+  "request_sha256": "ecff13689a11613ee0bc9324d791c34532866242866ccf0b2d5b320a40259caf",
+  "effective": {
+    "profile": "SYNTHETIC_RO",
+    "family": "UNKNOWN"
+  },
+  "status": "REJECTED",
+  "error": "UNKNOWN_IDENTITY"
+}

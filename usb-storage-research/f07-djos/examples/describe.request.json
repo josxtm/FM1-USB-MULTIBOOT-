@@ -1,0 +1,12 @@
+{
+  "schema": "fm1.usb-storage.request/v1",
+  "request_id": "describe",
+  "consumer": "emulator-qa",
+  "operation": "describe",
+  "profile": "SYNTHETIC_RO",
+  "identity": {
+    "family": "OLD",
+    "evidence": "PINNED_SYNTHETIC_PROFILE"
+  },
+  "params": {}
+}

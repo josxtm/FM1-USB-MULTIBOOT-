@@ -1,0 +1,15 @@
+test_bounds_and_geometry (__main__.F07.test_bounds_and_geometry) ... ok
+test_capture (__main__.F07.test_capture) ... ok
+test_conflict_precedence (__main__.F07.test_conflict_precedence) ... ok
+test_duplicate_keys_nonfinite_and_limits (__main__.F07.test_duplicate_keys_nonfinite_and_limits) ... ok
+test_examples (__main__.F07.test_examples) ... ok
+test_hash_does_not_ignore_reserialization (__main__.F07.test_hash_does_not_ignore_reserialization) ... ok
+test_readonly (__main__.F07.test_readonly) ... ok
+test_receipt_pins (__main__.F07.test_receipt_pins) ... ok
+test_recover_requires_original_context (__main__.F07.test_recover_requires_original_context) ... ok
+test_reject (__main__.F07.test_reject) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 1.620s
+
+OK

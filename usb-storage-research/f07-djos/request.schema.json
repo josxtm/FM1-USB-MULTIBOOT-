@@ -1,0 +1,324 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:fm1:usb-storage:request:v1",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "fm1.usb-storage.request/v1"
+    },
+    "request_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$",
+      "maxLength": 64
+    },
+    "consumer": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$",
+      "maxLength": 64
+    },
+    "operation": {
+      "enum": [
+        "describe",
+        "read_blocks",
+        "write_a",
+        "cancel",
+        "status"
+      ]
+    },
+    "profile": {
+      "enum": [
+        "SYNTHETIC_RO",
+        "SYNTHETIC_RW_A",
+        "ORIGINAL_FW_RESERVED",
+        "PHYSICAL_RESERVED"
+      ]
+    },
+    "identity": {
+      "type": "object",
+      "properties": {
+        "family": {
+          "enum": [
+            "OLD",
+            "NEW",
+            "UNKNOWN"
+          ]
+        },
+        "evidence": {
+          "enum": [
+            "PINNED_SYNTHETIC_PROFILE",
+            "UNVERIFIED",
+            "CONFLICT"
+          ]
+        }
+      },
+      "required": [
+        "family",
+        "evidence"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "family": {
+                "const": "UNKNOWN"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "evidence": {
+                "enum": [
+                  "UNVERIFIED",
+                  "CONFLICT"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "evidence": {
+                "const": "PINNED_SYNTHETIC_PROFILE"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "medium": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$",
+          "maxLength": 64
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$",
+          "minLength": 64,
+          "maxLength": 64
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 512,
+          "maximum": 9007199254740991
+        },
+        "sector_bytes": {
+          "const": 512
+        }
+      },
+      "required": [
+        "id",
+        "sha256",
+        "bytes",
+        "sector_bytes"
+      ],
+      "additionalProperties": false
+    },
+    "params": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "schema",
+    "request_id",
+    "consumer",
+    "operation",
+    "profile",
+    "identity",
+    "params"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "describe"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "type": "object",
+            "properties": {},
+            "required": [],
+            "additionalProperties": false
+          }
+        },
+        "not": {
+          "required": [
+            "medium"
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "read_blocks"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "type": "object",
+            "properties": {
+              "lba": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "blocks": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 32
+              }
+            },
+            "required": [
+              "lba",
+              "blocks"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "medium"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "write_a"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "type": "object",
+            "properties": {
+              "transaction_id": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$",
+                "maxLength": 64
+              },
+              "prior_generation": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "plan_sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$",
+                "minLength": 64,
+                "maxLength": 64
+              },
+              "view_sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$",
+                "minLength": 64,
+                "maxLength": 64
+              },
+              "payload_sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$",
+                "minLength": 64,
+                "maxLength": 64
+              },
+              "lba": {
+                "const": 1089
+              },
+              "blocks": {
+                "const": 2
+              }
+            },
+            "required": [
+              "transaction_id",
+              "prior_generation",
+              "plan_sha256",
+              "view_sha256",
+              "payload_sha256",
+              "lba",
+              "blocks"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "medium"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "cancel"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "type": "object",
+            "properties": {
+              "transaction_id": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$",
+                "maxLength": 64
+              }
+            },
+            "required": [
+              "transaction_id"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "not": {
+          "required": [
+            "medium"
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "status"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "type": "object",
+            "properties": {
+              "transaction_id": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$",
+                "maxLength": 64
+              }
+            },
+            "required": [
+              "transaction_id"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "not": {
+          "required": [
+            "medium"
+          ]
+        }
+      }
+    }
+  ]
+}

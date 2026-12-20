@@ -1,0 +1,26 @@
+{
+  "schema": "fm1.usb-storage.request/v1",
+  "request_id": "write-a",
+  "consumer": "emulator-qa",
+  "operation": "write_a",
+  "profile": "SYNTHETIC_RW_A",
+  "identity": {
+    "family": "NEW",
+    "evidence": "PINNED_SYNTHETIC_PROFILE"
+  },
+  "medium": {
+    "id": "synthetic-a",
+    "sha256": "830a69797ca8929187e444267821e115ba38144e046a0a70321789c7759ce707",
+    "bytes": 34603008,
+    "sector_bytes": 512
+  },
+  "params": {
+    "transaction_id": "fixture-tx-1",
+    "prior_generation": 0,
+    "plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "view_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "payload_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "lba": 1089,
+    "blocks": 2
+  }
+}

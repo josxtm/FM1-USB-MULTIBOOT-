@@ -1,0 +1,10 @@
+{
+  "schema": "fm1.usb-storage.result/v1",
+  "request_id": "cancel",
+  "request_sha256": "7ddf04a3738e1823729cbab6489fc56f270770445895c9931ebe4239eb9483dc",
+  "effective": {
+    "profile": "SYNTHETIC_RW_A",
+    "family": "NEW"
+  },
+  "status": "CANCELLED"
+}

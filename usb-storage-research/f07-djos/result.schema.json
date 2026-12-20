@@ -1,0 +1,520 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:fm1:usb-storage:result:v1",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "fm1.usb-storage.result/v1"
+    },
+    "request_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$",
+      "maxLength": 64
+    },
+    "request_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "minLength": 64,
+      "maxLength": 64
+    },
+    "effective": {
+      "type": "object",
+      "properties": {
+        "profile": {
+          "enum": [
+            "SYNTHETIC_RO",
+            "SYNTHETIC_RW_A",
+            "ORIGINAL_FW_RESERVED",
+            "PHYSICAL_RESERVED"
+          ]
+        },
+        "family": {
+          "enum": [
+            "OLD",
+            "NEW",
+            "UNKNOWN"
+          ]
+        }
+      },
+      "required": [
+        "profile",
+        "family"
+      ],
+      "additionalProperties": false
+    },
+    "status": {
+      "enum": [
+        "DESCRIBED",
+        "READ_VERIFIED",
+        "STAGED",
+        "CSW_OBSERVED",
+        "DURABLE",
+        "CANCELLED",
+        "REJECTED",
+        "FAILED",
+        "INDETERMINATE"
+      ]
+    },
+    "capabilities": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "usb.storage.synthetic.ro",
+          "usb.storage.synthetic.rw.a"
+        ]
+      }
+    },
+    "error": {
+      "enum": [
+        "INVALID_REQUEST",
+        "UNSUPPORTED_VERSION",
+        "UNKNOWN_IDENTITY",
+        "IDENTITY_CONFLICT",
+        "PROFILE_NOT_ADMITTED",
+        "CAPABILITY_UNAVAILABLE",
+        "DENIED",
+        "INPUT_MISMATCH",
+        "OUT_OF_RANGE",
+        "STALE_CONTEXT",
+        "DUPLICATE_CONFLICT",
+        "ENOSPC",
+        "TIMEOUT",
+        "IO_ERROR",
+        "RECOVERY_REQUIRED",
+        "NOT_FOUND"
+      ]
+    },
+    "artifact": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "BLOCKS_LE"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$",
+          "minLength": 64,
+          "maxLength": 64
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 512,
+          "maximum": 16384
+        }
+      },
+      "required": [
+        "kind",
+        "sha256",
+        "bytes"
+      ],
+      "additionalProperties": false
+    },
+    "receipt": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "fm1.usb-storage.receipt/v1"
+        },
+        "transaction_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$",
+          "maxLength": 64
+        },
+        "session_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$",
+          "maxLength": 64
+        },
+        "usb_generation": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "prior_generation": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "generation": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "medium_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$",
+          "minLength": 64,
+          "maxLength": 64
+        },
+        "payload_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$",
+          "minLength": 64,
+          "maxLength": 64
+        },
+        "plan_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$",
+          "minLength": 64,
+          "maxLength": 64
+        },
+        "view_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$",
+          "minLength": 64,
+          "maxLength": 64
+        },
+        "record_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$",
+          "minLength": 64,
+          "maxLength": 64
+        }
+      },
+      "required": [
+        "schema",
+        "transaction_id",
+        "session_id",
+        "usb_generation",
+        "prior_generation",
+        "generation",
+        "medium_sha256",
+        "payload_sha256",
+        "plan_sha256",
+        "view_sha256",
+        "record_sha256"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schema",
+    "request_id",
+    "request_sha256",
+    "effective",
+    "status"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "DESCRIBED"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "capabilities"
+        ],
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "artifact"
+              ]
+            },
+            {
+              "required": [
+                "receipt"
+              ]
+            },
+            {
+              "required": [
+                "error"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "READ_VERIFIED"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "artifact"
+        ],
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "capabilities"
+              ]
+            },
+            {
+              "required": [
+                "receipt"
+              ]
+            },
+            {
+              "required": [
+                "error"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "STAGED"
+          }
+        }
+      },
+      "then": {
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "capabilities"
+              ]
+            },
+            {
+              "required": [
+                "artifact"
+              ]
+            },
+            {
+              "required": [
+                "receipt"
+              ]
+            },
+            {
+              "required": [
+                "error"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "CSW_OBSERVED"
+          }
+        }
+      },
+      "then": {
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "capabilities"
+              ]
+            },
+            {
+              "required": [
+                "artifact"
+              ]
+            },
+            {
+              "required": [
+                "receipt"
+              ]
+            },
+            {
+              "required": [
+                "error"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "DURABLE"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "receipt"
+        ],
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "capabilities"
+              ]
+            },
+            {
+              "required": [
+                "artifact"
+              ]
+            },
+            {
+              "required": [
+                "error"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "CANCELLED"
+          }
+        }
+      },
+      "then": {
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "capabilities"
+              ]
+            },
+            {
+              "required": [
+                "artifact"
+              ]
+            },
+            {
+              "required": [
+                "receipt"
+              ]
+            },
+            {
+              "required": [
+                "error"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "REJECTED"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "error"
+        ],
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "capabilities"
+              ]
+            },
+            {
+              "required": [
+                "artifact"
+              ]
+            },
+            {
+              "required": [
+                "receipt"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "FAILED"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "error"
+        ],
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "capabilities"
+              ]
+            },
+            {
+              "required": [
+                "artifact"
+              ]
+            },
+            {
+              "required": [
+                "receipt"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "INDETERMINATE"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "error"
+        ],
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "capabilities"
+              ]
+            },
+            {
+              "required": [
+                "artifact"
+              ]
+            },
+            {
+              "required": [
+                "receipt"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "INDETERMINATE"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "error": {
+            "const": "RECOVERY_REQUIRED"
+          }
+        }
+      }
+    }
+  ]
+}

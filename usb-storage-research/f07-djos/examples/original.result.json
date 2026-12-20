@@ -1,0 +1,11 @@
+{
+  "schema": "fm1.usb-storage.result/v1",
+  "request_id": "describe",
+  "request_sha256": "4711c9170a9f4df5e85bbf85a0e52ae6e39bc7315f12ca9da5fb48554a893121",
+  "effective": {
+    "profile": "ORIGINAL_FW_RESERVED",
+    "family": "UNKNOWN"
+  },
+  "status": "REJECTED",
+  "error": "PROFILE_NOT_ADMITTED"
+}

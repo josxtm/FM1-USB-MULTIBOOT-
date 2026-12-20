@@ -1,0 +1,21 @@
+{
+  "schema": "fm1.usb-storage.request/v1",
+  "request_id": "read-blocks",
+  "consumer": "emulator-qa",
+  "operation": "read_blocks",
+  "profile": "SYNTHETIC_RO",
+  "identity": {
+    "family": "UNKNOWN",
+    "evidence": "UNVERIFIED"
+  },
+  "medium": {
+    "id": "synthetic-a",
+    "sha256": "830a69797ca8929187e444267821e115ba38144e046a0a70321789c7759ce707",
+    "bytes": 34603008,
+    "sector_bytes": 512
+  },
+  "params": {
+    "lba": 0,
+    "blocks": 1
+  }
+}
