@@ -1,0 +1,19 @@
+test_after_replace (test_guarded.Tests.test_after_replace) ... ok
+test_before_replace (test_guarded.Tests.test_before_replace) ... ok
+test_budget (test_guarded.Tests.test_budget) ... ok
+test_commit_and_receipt (test_guarded.Tests.test_commit_and_receipt) ... ok
+test_corruption (test_guarded.Tests.test_corruption) ... ok
+test_exclusive (test_guarded.Tests.test_exclusive) ... ok
+test_explicit_profile (test_guarded.Tests.test_explicit_profile) ... ok
+test_history (test_guarded.Tests.test_history) ... ok
+test_incomplete (test_guarded.Tests.test_incomplete) ... ok
+test_replace_failure (test_guarded.Tests.test_replace_failure) ... ok
+test_stale (test_guarded.Tests.test_stale) ... ok
+test_timeout (test_guarded.Tests.test_timeout) ... ok
+test_wrong_approval (test_guarded.Tests.test_wrong_approval) ... ok
+test_wrong_base (test_guarded.Tests.test_wrong_base) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 2.420s
+
+OK
