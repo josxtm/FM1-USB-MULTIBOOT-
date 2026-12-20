@@ -1,0 +1,2 @@
+# Post-CSW cancellation candidate
+Overlay these three files onto the pinned e80177d f04-close harness. Run its existing build and supervisor in the authorized sandbox. Modes 6/7/8 stage then disconnect/reset/abort before publication; worker aborts and rejects subsequent publish, supervisor reopens and checks empty state. Trusted synchronous laboratory only, not asynchronous generation binding. NOT_EXECUTED: Rust, Python integration, guest writer, native ENOSPC after committed generation. No promotion.
