@@ -1,0 +1,8 @@
+2026-12-20T10:22:21Z
+Linux x86_64
+Python 3.12.14
+prlimit from util-linux 2.41.5
+timeout (GNU coreutils) 9.7
+overlay
+QA address space: 268435456 bytes; file size: 1048576 bytes; CPU: 80 seconds; wall: 90 seconds plus 2-second kill grace.
+Dedicated tmpfs mount probe: mount permission denied in user/mount namespace. ENOSPC and EDQUOT not exercised.

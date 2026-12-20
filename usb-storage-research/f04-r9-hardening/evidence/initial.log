@@ -1,0 +1,129 @@
+test_corruption_and_missing_state (test_hardening.Hardening.test_corruption_and_missing_state) ... ok
+test_exact_vectors_receipt_and_source_integrity (test_hardening.Hardening.test_exact_vectors_receipt_and_source_integrity) ... ok
+test_fat_validator_mandatory_even_with_matching_pins (test_hardening.Hardening.test_fat_validator_mandatory_even_with_matching_pins) ... ok
+test_interruption_after_replace (test_hardening.Hardening.test_interruption_after_replace) ... ok
+test_interruption_before_replace (test_hardening.Hardening.test_interruption_before_replace) ... ok
+test_kernel_file_quota (test_hardening.Hardening.test_kernel_file_quota) ... ok
+test_obsolete_generation_and_full_rollback_with_external_checkpoint (test_hardening.Hardening.test_obsolete_generation_and_full_rollback_with_external_checkpoint) ... ok
+test_repeated_operations_and_wire_bytes (test_hardening.Hardening.test_repeated_operations_and_wire_bytes) ... FAIL
+test_reset_and_stale_session_at_three_boundaries (test_hardening.Hardening.test_reset_and_stale_session_at_three_boundaries) ... ok
+test_response_lost_after_sync (test_hardening.Hardening.test_response_lost_after_sync) ... ERROR
+test_reverse_order_and_replay (test_hardening.Hardening.test_reverse_order_and_replay) ... ERROR
+test_sector_budget_and_repeated_lba (test_hardening.Hardening.test_sector_budget_and_repeated_lba) ... ERROR
+test_state_capacity_and_recovery (test_hardening.Hardening.test_state_capacity_and_recovery) ... ok
+test_time_budget_and_incomplete (test_hardening.Hardening.test_time_budget_and_incomplete) ... ERROR
+test_two_processes_and_death (test_hardening.Hardening.test_two_processes_and_death) ... ok
+test_validator_rejects_mutable_and_corrupt_pcm (test_hardening.Hardening.test_validator_rejects_mutable_and_corrupt_pcm) ... ERROR
+test_worker_hard_memory_and_wall_timeout (test_hardening.Hardening.test_worker_hard_memory_and_wall_timeout) ... ok
+test_wrong_approval (test_hardening.Hardening.test_wrong_approval) ... ERROR
+test_wrong_profiles_and_base (test_hardening.Hardening.test_wrong_profiles_and_base) ... ERROR
+
+======================================================================
+ERROR: test_response_lost_after_sync (test_hardening.Hardening.test_response_lost_after_sync)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/f04-r9-hardening/usb-storage-research/f04-r9-hardening/test_hardening.py", line 211, in test_response_lost_after_sync
+    begin(store)
+  File "/workspace/scratch/f04-r9-hardening/usb-storage-research/f04-r9-hardening/test_hardening.py", line 35, in begin
+    result, _, pin = plan(store.image, changes)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/f04-r9-hardening/usb-storage-research/f04-r9-hardening/store.py", line 55, in plan
+    return b''.join(parts), rows, sha(canon(rows))
+           ^^^^^^^^^^^^^^^
+MemoryError
+
+======================================================================
+ERROR: test_reverse_order_and_replay (test_hardening.Hardening.test_reverse_order_and_replay)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/f04-r9-hardening/usb-storage-research/f04-r9-hardening/test_hardening.py", line 139, in test_reverse_order_and_replay
+    session = begin(store)
+              ^^^^^^^^^^^^
+  File "/workspace/scratch/f04-r9-hardening/usb-storage-research/f04-r9-hardening/test_hardening.py", line 35, in begin
+    result, _, pin = plan(store.image, changes)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/f04-r9-hardening/usb-storage-research/f04-r9-hardening/store.py", line 55, in plan
+    return b''.join(parts), rows, sha(canon(rows))
+           ^^^^^^^^^^^^^^^
+MemoryError
+
+======================================================================
+ERROR: test_sector_budget_and_repeated_lba (test_hardening.Hardening.test_sector_budget_and_repeated_lba)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/f04-r9-hardening/usb-storage-research/f04-r9-hardening/test_hardening.py", line 268, in test_sector_budget_and_repeated_lba
+    session = begin(store)
+              ^^^^^^^^^^^^
+  File "/workspace/scratch/f04-r9-hardening/usb-storage-research/f04-r9-hardening/test_hardening.py", line 35, in begin
+    result, _, pin = plan(store.image, changes)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/f04-r9-hardening/usb-storage-research/f04-r9-hardening/store.py", line 55, in plan
+    return b''.join(parts), rows, sha(canon(rows))
+           ^^^^^^^^^^^^^^^
+MemoryError
+
+======================================================================
+ERROR: test_time_budget_and_incomplete (test_hardening.Hardening.test_time_budget_and_incomplete)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/f04-r9-hardening/usb-storage-research/f04-r9-hardening/test_hardening.py", line 294, in test_time_budget_and_incomplete
+    session = begin(store)
+              ^^^^^^^^^^^^
+  File "/workspace/scratch/f04-r9-hardening/usb-storage-research/f04-r9-hardening/test_hardening.py", line 35, in begin
+    result, _, pin = plan(store.image, changes)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/f04-r9-hardening/usb-storage-research/f04-r9-hardening/store.py", line 55, in plan
+    return b''.join(parts), rows, sha(canon(rows))
+           ^^^^^^^^^^^^^^^
+MemoryError
+
+======================================================================
+ERROR: test_validator_rejects_mutable_and_corrupt_pcm (test_hardening.Hardening.test_validator_rejects_mutable_and_corrupt_pcm)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/f04-r9-hardening/usb-storage-research/f04-r9-hardening/test_hardening.py", line 172, in test_validator_rejects_mutable_and_corrupt_pcm
+    validate(bytearray(BASE))
+             ^^^^^^^^^^^^^^^
+MemoryError
+
+======================================================================
+ERROR: test_wrong_approval (test_hardening.Hardening.test_wrong_approval)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/f04-r9-hardening/usb-storage-research/f04-r9-hardening/test_hardening.py", line 264, in test_wrong_approval
+    session.publish()
+  File "/workspace/scratch/f04-r9-hardening/usb-storage-research/f04-r9-hardening/store.py", line 275, in publish
+    return self.store._commit(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/f04-r9-hardening/usb-storage-research/f04-r9-hardening/store.py", line 196, in _commit
+    view, rows, changes_sha = plan(self.image, session.pending)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/f04-r9-hardening/usb-storage-research/f04-r9-hardening/store.py", line 55, in plan
+    return b''.join(parts), rows, sha(canon(rows))
+           ^^^^^^^^^^^^^^^
+MemoryError
+
+======================================================================
+ERROR: test_wrong_profiles_and_base (test_hardening.Hardening.test_wrong_profiles_and_base)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/f04-r9-hardening/usb-storage-research/f04-r9-hardening/test_hardening.py", line 184, in test_wrong_profiles_and_base
+    Store(self.directory, bytes(build(1)[0]), profile=PROFILE)
+                                ^^^^^^^^
+  File "/workspace/scratch/f04-r9-hardening/usb-storage-research/f04-r9-hardening/make_fixture.py", line 42, in build
+    image = bytearray(TOTAL * SECTOR)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^
+MemoryError
+
+======================================================================
+FAIL: test_repeated_operations_and_wire_bytes (test_hardening.Hardening.test_repeated_operations_and_wire_bytes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/f04-r9-hardening/usb-storage-research/f04-r9-hardening/test_hardening.py", line 289, in test_repeated_operations_and_wire_bytes
+    self.assertGreater(session.nbytes,32768)
+AssertionError: 32508 not greater than 32768
+
+----------------------------------------------------------------------
+Ran 19 tests in 6.199s
+
+FAILED (failures=1, errors=7)

@@ -1,0 +1,47 @@
+test_bad_opcode (test_adapter.Tests.test_bad_opcode) ... ok
+test_busy (test_adapter.Tests.test_busy) ... ok
+test_detach (test_adapter.Tests.test_detach) ... ok
+test_failure (test_adapter.Tests.test_failure) ... ok
+test_length (test_adapter.Tests.test_length) ... ok
+test_overflow (test_adapter.Tests.test_overflow) ... ok
+test_range (test_adapter.Tests.test_range) ... ok
+test_readonly (test_adapter.Tests.test_readonly) ... ok
+test_short (test_adapter.Tests.test_short) ... ok
+test_write (test_adapter.Tests.test_write) ... ok
+test_bad_cbw (test_bot.Tests.test_bad_cbw) ... ok
+test_busy (test_bot.Tests.test_busy) ... ok
+test_length (test_bot.Tests.test_length) ... ok
+test_overrun (test_bot.Tests.test_overrun) ... ok
+test_partial_journal (test_bot.Tests.test_partial_journal) ... ok
+test_readonly (test_bot.Tests.test_readonly) ... ok
+test_reset (test_bot.Tests.test_reset) ... ok
+test_short (test_bot.Tests.test_short) ... ok
+test_success (test_bot.Tests.test_success) ... ok
+test_multicommand_not_atomic (test_fat_bot.FATBot.test_multicommand_not_atomic) ... ok
+test_partial (test_fat_bot.FATBot.test_partial) ... ok
+test_readonly (test_fat_bot.FATBot.test_readonly) ... ok
+test_wav_replace (test_fat_bot.FATBot.test_wav_replace) ... ok
+test_commit (test_persistent.Persistent.test_commit) ... ok
+test_corruption (test_persistent.Persistent.test_corruption) ... ok
+test_crashes (test_persistent.Persistent.test_crashes) ... ok
+test_disconnect (test_persistent.Persistent.test_disconnect) ... ok
+test_partial (test_persistent.Persistent.test_partial) ... ok
+test_readonly (test_persistent.Persistent.test_readonly) ... ok
+test_wrong_base (test_persistent.Persistent.test_wrong_base) ... ok
+test_abort (test_staging.Tests.test_abort) ... ok
+test_cut (test_staging.Tests.test_cut) ... ok
+test_divergence (test_staging.Tests.test_divergence) ... ok
+test_empty (test_staging.Tests.test_empty) ... ok
+test_relocate (test_staging.Tests.test_relocate) ... ok
+test_stale (test_staging.Tests.test_stale) ... ok
+test_bad_packet_discards (test_supervisor.Tests.test_bad_packet_discards) ... ok
+test_busy (test_supervisor.Tests.test_busy) ... ok
+test_default_disabled (test_supervisor.Tests.test_default_disabled) ... ok
+test_detach_discards (test_supervisor.Tests.test_detach_discards) ... ok
+test_failed_csw_discards (test_supervisor.Tests.test_failed_csw_discards) ... ok
+test_reset_discards (test_supervisor.Tests.test_reset_discards) ... ok
+
+----------------------------------------------------------------------
+Ran 42 tests in 1.684s
+
+OK
