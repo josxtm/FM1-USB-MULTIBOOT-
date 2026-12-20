@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/test/worker.py", line 384, in <module>
+    main(sys.argv[1], int(sys.argv[2]))
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/test/worker.py", line 380, in main
+    attempt(base, name, profile)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/test/worker.py", line 313, in attempt
+    with Slots(base, profile=PROFILE, create=name == 'init', crash=name) as s:
+         ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/test/worker.py", line 51, in __init__
+    require(len(data) == length and self.seal(self.slot, data) == seal, 'slot')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/test/worker.py", line 26, in require
+    raise Invalid(msg)
+guarded.Invalid: slot

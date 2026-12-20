@@ -1,0 +1,67 @@
+2026-12-20T16:38:03Z
+6aa022580b3f264b58ff60a73896436c0775c5e8
+rustc 1.100.1 (20ddd0171 2026-11-25)
+cargo 1.100.1 (3acc79c0c 2026-11-05)
+cc (Debian 14.2.0-19) 14.2.0
+Python 3.12.14
+Python 3.13.5
+bubblewrap 0.12.0
+cpu.max 200000 100000
+memory.max 8589934592
+pids.max max
+ 1B-blocks      Avail
+8417406976 6834757632
+PASS bwrap preflight
+bot_write.py: OK
+bounded_run.py: OK
+guarded.py: OK
+test_integrated.py: OK
+test_limits.py: OK
+test_read.py: OK
+test_reallocation.py: OK
+test_worker.py: OK
+write_adapter.py: OK
+fat_read.c: OK
+patching file guarded.py
+Hunk #1 succeeded at 71 (offset 4 lines).
+patching file fat_read.c
+f04-write-poll.bin 24f0e2c86cb0af08a9f938b56c7d53f82dfa066b1c8f8334d3a19f893ff972b1
+f04-write2-poll.bin 17ca8f37b2ee2678f0da6e07c39d719c22dc04adb8864a85e083f278fcbf4257
+f04-read-poll.bin cdf32560ec82c4f4d1cbdeb295c327749597f9832535dcf06f6d6d4575c6e85c
+f04-denied-poll.bin 2be5ee80fa04749d5cd8c48e6bb08234f3684d762f1bede2593161cefc2d0eab
+f04-bad-poll.bin ef63d6441f0bcb9dee80a661972c6490fde4a8c61c93627ccedc8c5d7e049482
+f04-outside-poll.bin 951adad25fecb3ad8446a26bf29c1f7114848924b7d502f39104138167fdc1d0
+f04-short-poll.bin 20f6578126d40b6a509c5f96a17175acbe6b4e2fce1d765eaeb2a65a727c3561
+f04-reset-poll.bin ac4bb469462329804fc49f90b0a697e51a5f876e14605f973e369b9c8651bdf1
+f04-early-poll.bin 64a660c5116274ff46a5f9a98009dfa8683e8b39c00c79f6a3bfcf6b7b4b4b0b
+f04-write-irq.bin 2a2146e33991ef90ef469bae329d609e07ba814eda2e308fff553e81381316f7
+f04-write2-irq.bin f7207ebde7dd5b3aea3a3b5bbbcf081bfedf246e656b1f8ceb6e9661269ff445
+f04-read-irq.bin 3b39a54097b21f10690dbc1bc1bf3b492e399bcc22cd1dd6ae4b93ff8893ffa9
+f04-denied-irq.bin 0fd7a8c866378ac384a9ff4c8a1513a7e5642c592b059f65f5312fac391b034a
+f04-bad-irq.bin e71eeeaac46aac84ad5d817d00cf3cf311de401e28337337e20bb2d4275e934e
+f04-outside-irq.bin 4bbc9e2f678e55d90b53c621ab82e4db0818d619fd3db3f94e1e05a95926dde7
+f04-short-irq.bin d0b3b9c5c4c341f35ef91089ece5bd2dde703a218de128b08d29cc5979caf251
+f04-reset-irq.bin f33ffea30c616657883314c19cb21d4c9d0212d973c49cb06f4bda6d454676cc
+f04-early-irq.bin 5993653d5377e0d9c5c05c9a33752b89e8d94d6c70ce438bcdee2c5741eea74c
+   Compiling fm1-core v0.6.0 (<emu>/crates/fm1-core)
+   Compiling fm1-isa v0.6.0 (<emu>/crates/fm1-isa)
+   Compiling fm1-soc v0.6.0 (<emu>/crates/fm1-soc)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 8.99s
+38fb51cc3c74bf36824dc6ba5edcd4b540ee13fc2115427e0450aaa776bc4959  target/bridge.so
+c962cc78802efe3938a582800d93deb307d77641da1e4da3a3513094a1f9177e  target/debug/examples/lab
+f2c5a23829a61ffa660b949076bb66f47f3608dbce0160dfb5de3c7429cd9c6c  backend/fat.so
+830a69797ca8929187e444267821e115ba38144e046a0a70321789c7759ce707  media/AUD005-A.img
+   Compiling fm1-soc v0.6.0 (<emu>/crates/fm1-soc)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 7.33s
+     Running unittests src/lib.rs (target/debug/build/fm1-soc/03dfd565eb8a66e0/out/fm1_soc-03dfd565eb8a66e0)
+
+running 7 tests
+test host::tests::reject_write_and_out_of_range ... ok
+test host::tests::stale_session_cannot_resume ... ok
+test tests::usb_frame_and_bus_reset_interrupts_are_acknowledged_independently ... ok
+test usb::tests::a_polling_device_enumerates_and_talks_midi ... ok
+test usb::tests::a_short_configuration_fails_the_enumeration ... ok
+test usb::tests::a_usb_audio_device_is_recorded ... ok
+test usb::tests::midi_packets_round_trip ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 169 filtered out; finished in 0.00s

@@ -1,0 +1,162 @@
+--- a/crates/fm1-soc/src/host.rs
++++ b/crates/fm1-soc/src/host.rs
+@@ -14,7 +14,10 @@
+     pub(super) stage: Option<Stage>,
+     outgoing: Option<([u8; 31], Vec<u8>)>,
+     image: Box<[u8]>,
+-    generation: u64,
++    pub(super) generation: u64,
++    pub(super) binding: Option<[u8; 32]>,
++    prepared: Option<u64>,
++    delivered: bool,
+     session: Option<u64>,
+     sof: bool,
+     mm: [u32; 11],
+@@ -61,6 +64,23 @@
+     pub(super) fn matches(&self, disk: &[u8]) -> bool {
+         self.image.as_ref() == disk
+     }
++    pub(super) fn revoke(&mut self) {
++        self.binding = None;
++        self.stage = None;
++        self.prepared = None;
++        self.delivered = false;
++        self.outgoing = None;
++    }
++    pub(super) fn take_permit(&mut self, binding: [u8; 32], epoch: u64) -> bool {
++        let ok = self.binding == Some(binding)
++            && self.generation == epoch
++            && self.session == Some(epoch)
++            && self.prepared == Some(epoch) && self.delivered
++            && self.configured && self.global[1] & 8 == 0 && self.global[15] & 4 != 0
++            && self.halt == [false; 2] && self.packets.is_empty() && !self.denied;
++        self.revoke();
++        ok
++    }
+     pub fn disconnect(&mut self) {
+         let generation = self.generation.wrapping_add(1);
+         *self = Self {
+@@ -148,6 +168,11 @@
+                             self.global[r] = if b == 3 { 0x47 } else { b & 3 };
+                         }
+                         1 => {
++                            if b & 8 != 0 && self.session.is_some() {
++                                self.revoke();
++                                self.generation = self.generation.checked_add(1).unwrap();
++                                self.session = None;
++                            }
+                             if self.global[1] & 8 != 0 && b & 8 == 0 {
+                                 self.session = Some(self.generation);
+                                 self.global[2..7].fill(0);
+@@ -190,7 +215,7 @@
+                             if self.command(ram).is_some() {
+                                 0
+                             } else {
+-                                self.outgoing = None;
++                                self.revoke();
+                                 self.halt = [true; 2];
+                                 0x20
+                             }
+@@ -264,7 +289,7 @@
+             (96, [0, 9, 1, 0, 0, 0, 0, 0]) if self.address != 0 => self.configured = true,
+             (96, [33, 255, 0, 0, 0, 0, 0, 0]) => {
+                 self.packets.clear();
+-                self.outgoing = None;
++                self.revoke();
+             }
+             (96, [2, 1, 0, 0, a @ (1 | 129), 0, 0, 0]) => self.halt[(a >> 7) as usize] = false,
+             _ => return None,
+@@ -279,6 +304,9 @@
+         let e = if self.global[14] == 2 { 2 } else { 1 };
+         let p = self.dma(ram, 6 + 2 * e, 64)?;
+         let packet = self.packets.pop_front()?;
++        if e == 2 && packet.len() == 13 && self.prepared == Some(self.generation) {
++            self.delivered = true;
++        }
+         self.ep[e][6] = packet.len() as u8;
+         for (i, x) in packet.into_iter().enumerate() {
+             ram.write8(p + i as u32, x)
+@@ -286,6 +314,10 @@
+         Some(1)
+     }
+     fn command(&mut self, ram: &Ram) -> Option<()> {
++        if self.prepared.is_some() {
++            self.revoke();
++            return None;
++        }
+         if let Some((cbw, mut bytes)) = self.outgoing.take() {
+             let count = u32::from_le_bytes(cbw[8..12].try_into().ok()?) as usize;
+             if self.mm[3] != 64 || !self.packets.is_empty() {
+@@ -300,6 +332,7 @@
+                 if &csw[..4] != b"USBS" || csw[4..8] != cbw[4..8] || csw[8..] != [0; 5] {
+                     return None;
+                 }
++                self.prepared = Some(self.generation);
+                 self.packets.push_back(csw.to_vec());
+             }
+             return Some(());
+@@ -314,7 +347,7 @@
+             let lba = u32::from_be_bytes(c[17..21].try_into().ok()?);
+             let blocks = u16::from_be_bytes([c[22], c[23]]) as u32;
+             if &c[..4] != b"USBC" || c[12..15] != [0, 0, 10] || c[16] != 0
+-                || c[21] != 0 || c[24..] != [0; 7] || !(1..=16).contains(&blocks)
++                || c[21] != 0 || c[24..] != [0; 7] || lba != 1089 || blocks != 2
+                 || n != 512 * blocks || lba as u64 + blocks as u64 > self.image.len() as u64 / 512
+             {
+                 return None;
+--- a/crates/fm1-soc/src/lib.rs
++++ b/crates/fm1-soc/src/lib.rs
+@@ -401,6 +401,7 @@
+     host: Option<host::Host>,
+     // Staging media alone never changes role. Only the guest can drive the pads.
+     staged_ro: Option<Vec<u8>>,
++    lab_arm: Option<(host::Stage, [u8;32])>,
+     /// Exact skipping of cpu0's polling loops (`machine::run_blocks`).
+     pub loop_skip: machine::LoopSkip,
+     /// Chip resets so far (the watchdog's, PR_PWR's: p33.rs), and the cause of one to come
+@@ -583,6 +584,7 @@
+             usb: Default::default(),
+             host: None,
+             staged_ro: None,
++            lab_arm: None,
+             // (FM1_TRACE: a trace shows every instruction as it runs, not a probe's)
+             loop_skip: machine::LoopSkip::new(std::env::var_os("FM1_NO_LOOPSKIP").is_none() && std::env::var_os("FM1_TRACE").is_none()),
+             resets: 0,
+@@ -1594,6 +1596,10 @@
+                     let disk = self.staged_ro.take().unwrap();
+                     self.attach_host(disk);
+                     let h = self.host.as_mut().unwrap();
++                    if let Some((stage, binding)) = self.lab_arm.take() {
++                        h.stage = Some(stage);
++                        h.binding = Some(binding);
++                    }
+                     for i in [6, 7, 8, 10] {
+                         let pointer = self.usb.read(addr + 4 * i, self.periph.cycles);
+                         h.write(i as usize, pointer, &mut self.ram);
+@@ -2228,12 +2234,20 @@
+         self.flash.denied || self.host.as_ref().is_some_and(|h| h.denied)
+     }
+
+-    /// One fresh, non-RO synthetic host. A reset/disconnect drops the capability.
+-    pub fn attach_f04_lab(&mut self, medium: Vec<u8>, stage: host::Stage) {
+-        assert!(self.host.is_none() && self.staged_ro.is_none() && !self.flash.read_only);
+-        self.attach_host(medium);
+-        self.flash.read_only = true;
+-        self.host.as_mut().unwrap().stage = Some(stage);
++    /// Only a fresh machine may arm one write. Reuse the pinned K1 transition.
++    pub fn stage_f04(&mut self, medium: Vec<u8>, stage: host::Stage, binding: [u8;32]) {
++        assert!(!self.flash.read_only && self.lab_arm.is_none());
++        self.stage_ro(medium);
++        self.lab_arm = Some((stage, binding));
++    }
++    pub fn f04_epoch(&self) -> Option<u64> {
++        self.host.as_ref().map(|h| h.generation)
++    }
++    pub fn cancel_f04(&mut self) {
++        if let Some(h) = self.host.as_mut() { h.revoke(); }
++    }
++    pub fn take_f04(&mut self, binding: [u8;32], epoch: u64) -> bool {
++        self.host.as_mut().is_some_and(|h| h.take_permit(binding, epoch))
+     }
+
+     pub fn attach_host(&mut self, medium: Vec<u8>) {

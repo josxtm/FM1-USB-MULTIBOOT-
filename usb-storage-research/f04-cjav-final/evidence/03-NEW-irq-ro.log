@@ -1,0 +1,5 @@
+BOOT NEW RDID=B36014 PC=02000120 r0=01c7fc00 SFC=020d8000 USR=FF
+CPU 8197 pc=0200262a MMIO 11804=1101 EP1 DMA 01c00080 55534243490000000004000000000a2a000000044100000200000000000000
+END mode=0 steps=8233 irq=2 CPU1=0 NOR=unchanged out=1 in=0 guest_csw_tag=0
+GATE captured=0 presented=0 live=0 accepted=false reuse=false
+DENIED 0 direct publish refused, receipt=none

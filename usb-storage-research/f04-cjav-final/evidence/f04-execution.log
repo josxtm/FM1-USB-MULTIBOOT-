@@ -1,0 +1,49 @@
+Independent expected sectors/WAV/image [('3efa7b2c7a4e25e7371be5f54a3e6bbb1045e66db42dea1cc022a5be364c817a', '67dd4670d16754d69660ac5e7e5a4eb97bebfdf85033147a4fa050b443eb8c45', '830a69797ca8929187e444267821e115ba38144e046a0a70321789c7759ce707'), ('d6532ee8995fc97f68ccd6335a8ef95c666591da36ac3aff13fbc4f82c56d498', '3da54a0214cc5f5deadc0165428b094f2dec845685b1dd6099cc3bd760b669ab', 'ef864c57f5c554501193a74a78a62c18e1b7d39c1db089ac3e1ab27f5fd017a9'), ('390189ae0054973bdd508ec36cbccf83f075a2f42bba79b64483717e7029d397', '2fdda3efaf1f1c68878a48dc885accc629e68bba0888bb59cf5e17e88b30fbc2', 'e691746adf090c9c54c520c0ff4ec113d5a2f03c79bcc59b2acee7b3ffd0695d')]
+rebuilt lab c962cc78802efe3938a582800d93deb307d77641da1e4da3a3513094a1f9177e
+OLD irq b92eb42792ea333896770b07c4e186935401848b6cb3e3c745fbf2d8f374dc81 {'cpu0': 18438, 'cpu1': 0, 'irq9': 171, 'cbws': 17, 'csws': 17, 'packets': 153, 'k1': '11/10/00/01/11', 'wav': ['67dd4670d16754d69660ac5e7e5a4eb97bebfdf85033147a4fa050b443eb8c45', '16ac2b0ebb2af53e41aff9221fd5026911fd71f712c127077e65bb328bfdba56']}
+OLD poll e48ad3376d1b2e0ffe9ee5b5f9e23a6d30db943eaf1f3525a16afba041802c85 {'cpu0': 17241, 'cpu1': 0, 'irq9': 0, 'cbws': 17, 'csws': 17, 'packets': 153, 'k1': '11/10/00/01/11', 'wav': ['67dd4670d16754d69660ac5e7e5a4eb97bebfdf85033147a4fa050b443eb8c45', '16ac2b0ebb2af53e41aff9221fd5026911fd71f712c127077e65bb328bfdba56']}
+NEW irq 76316f88ed9665345998f39b7e48acdb8d5e81aa785c463436ef273d64b65c20 {'cpu0': 18438, 'cpu1': 0, 'irq9': 171, 'cbws': 17, 'csws': 17, 'packets': 153, 'k1': '11/10/00/01/11', 'wav': ['67dd4670d16754d69660ac5e7e5a4eb97bebfdf85033147a4fa050b443eb8c45', '16ac2b0ebb2af53e41aff9221fd5026911fd71f712c127077e65bb328bfdba56']}
+NEW poll b916b8f1d211b58408177dca0b0057c3b4a8b79fc8a1524c059581da48e39096 {'cpu0': 17241, 'cpu1': 0, 'irq9': 0, 'cbws': 17, 'csws': 17, 'packets': 153, 'k1': '11/10/00/01/11', 'wav': ['67dd4670d16754d69660ac5e7e5a4eb97bebfdf85033147a4fa050b443eb8c45', '16ac2b0ebb2af53e41aff9221fd5026911fd71f712c127077e65bb328bfdba56']}
+00-OLD-poll-limits.log 0 0.125 s 1048576 B 0c850a0eab10537b4fa64e3871bddd0f2cf17c1730c71568735ab7d981e1142e
+adopted exits [-9] tree empty
+01-OLD-poll-wall.log wall 1.082 s 0 B e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+02-OLD-poll-init.log 0 0.563 s 4284 B cfadbf3e947dd3b6b8ca488c03b9ebfdbc8bb4732c2728ba94fa4256bacd06b0
+03-NEW-irq-ro.log 0 0.467 s 4284 B cfadbf3e947dd3b6b8ca488c03b9ebfdbc8bb4732c2728ba94fa4256bacd06b0
+04-NEW-irq-invalid.log 0 0.469 s 4284 B cfadbf3e947dd3b6b8ca488c03b9ebfdbc8bb4732c2728ba94fa4256bacd06b0
+05-NEW-irq-outside.log 0 0.52 s 4284 B cfadbf3e947dd3b6b8ca488c03b9ebfdbc8bb4732c2728ba94fa4256bacd06b0
+06-NEW-irq-short.log 0 0.465 s 4284 B cfadbf3e947dd3b6b8ca488c03b9ebfdbc8bb4732c2728ba94fa4256bacd06b0
+07-NEW-irq-before-csw.log 0 0.461 s 4284 B cfadbf3e947dd3b6b8ca488c03b9ebfdbc8bb4732c2728ba94fa4256bacd06b0
+08-NEW-irq-post-unplug.log 0 0.47 s 4284 B cfadbf3e947dd3b6b8ca488c03b9ebfdbc8bb4732c2728ba94fa4256bacd06b0
+09-NEW-irq-post-reset.log 0 0.487 s 4284 B cfadbf3e947dd3b6b8ca488c03b9ebfdbc8bb4732c2728ba94fa4256bacd06b0
+10-NEW-irq-post-abort.log 0 0.614 s 4284 B cfadbf3e947dd3b6b8ca488c03b9ebfdbc8bb4732c2728ba94fa4256bacd06b0
+11-NEW-irq-reconnect.log 0 0.514 s 4284 B cfadbf3e947dd3b6b8ca488c03b9ebfdbc8bb4732c2728ba94fa4256bacd06b0
+12-NEW-irq-wrong-binding.log 0 0.465 s 4284 B cfadbf3e947dd3b6b8ca488c03b9ebfdbc8bb4732c2728ba94fa4256bacd06b0
+13-NEW-irq-wrong-epoch.log 0 0.474 s 4284 B cfadbf3e947dd3b6b8ca488c03b9ebfdbc8bb4732c2728ba94fa4256bacd06b0
+14-NEW-irq-wrong-plan.log 0 0.666 s 4284 B cfadbf3e947dd3b6b8ca488c03b9ebfdbc8bb4732c2728ba94fa4256bacd06b0
+15-NEW-irq-wrong-view.log 0 0.566 s 4284 B cfadbf3e947dd3b6b8ca488c03b9ebfdbc8bb4732c2728ba94fa4256bacd06b0
+16-OLD-poll-pre-save.log 70 0.673 s 4284 B cfadbf3e947dd3b6b8ca488c03b9ebfdbc8bb4732c2728ba94fa4256bacd06b0
+17-OLD-poll-empty.log 0 0.414 s 4284 B cfadbf3e947dd3b6b8ca488c03b9ebfdbc8bb4732c2728ba94fa4256bacd06b0
+18-OLD-poll-before.log 71 0.672 s 530958 B 58d579974e5a5243910e670bd750f0099bf93c9685880a5ae0dc25aa9ca74686
+19-OLD-poll-empty.log 0 0.465 s 4284 B cfadbf3e947dd3b6b8ca488c03b9ebfdbc8bb4732c2728ba94fa4256bacd06b0
+20-OLD-poll-after.log 72 0.773 s 530958 B 92d77e1277e32cdbe7c975e6e94addbec5b7eb4ae9b1362cbd2fa9781aa9a496
+21-OLD-poll-recover.log 0 0.773 s 530958 B 92d77e1277e32cdbe7c975e6e94addbec5b7eb4ae9b1362cbd2fa9781aa9a496
+22-OLD-poll-init.log 0 0.623 s 4284 B cfadbf3e947dd3b6b8ca488c03b9ebfdbc8bb4732c2728ba94fa4256bacd06b0
+23-OLD-poll-commit.log 0 0.966 s 530958 B 92d77e1277e32cdbe7c975e6e94addbec5b7eb4ae9b1362cbd2fa9781aa9a496
+24-OLD-poll-recover.log 0 0.765 s 530958 B 92d77e1277e32cdbe7c975e6e94addbec5b7eb4ae9b1362cbd2fa9781aa9a496
+25-OLD-irq-init.log 0 0.464 s 4284 B cfadbf3e947dd3b6b8ca488c03b9ebfdbc8bb4732c2728ba94fa4256bacd06b0
+26-OLD-irq-commit.log 0 0.723 s 530958 B 92d77e1277e32cdbe7c975e6e94addbec5b7eb4ae9b1362cbd2fa9781aa9a496
+27-OLD-irq-recover.log 0 0.611 s 530958 B 92d77e1277e32cdbe7c975e6e94addbec5b7eb4ae9b1362cbd2fa9781aa9a496
+28-NEW-poll-init.log 0 0.462 s 4284 B cfadbf3e947dd3b6b8ca488c03b9ebfdbc8bb4732c2728ba94fa4256bacd06b0
+29-NEW-poll-commit.log 0 1.065 s 530958 B 92d77e1277e32cdbe7c975e6e94addbec5b7eb4ae9b1362cbd2fa9781aa9a496
+30-NEW-poll-recover.log 0 0.615 s 530958 B 92d77e1277e32cdbe7c975e6e94addbec5b7eb4ae9b1362cbd2fa9781aa9a496
+31-NEW-irq-init.log 0 0.413 s 4284 B cfadbf3e947dd3b6b8ca488c03b9ebfdbc8bb4732c2728ba94fa4256bacd06b0
+32-NEW-irq-commit.log 0 0.966 s 530958 B 92d77e1277e32cdbe7c975e6e94addbec5b7eb4ae9b1362cbd2fa9781aa9a496
+33-NEW-irq-recover.log 0 0.614 s 530958 B 92d77e1277e32cdbe7c975e6e94addbec5b7eb4ae9b1362cbd2fa9781aa9a496
+34-NEW-irq-cancel-second.log 0 0.823 s 530958 B 92d77e1277e32cdbe7c975e6e94addbec5b7eb4ae9b1362cbd2fa9781aa9a496
+35-NEW-irq-second.log 0 1.018 s 530958 B e827cb67c945a2f0c6598c521e55896af196473dd34e46f12deb5237e2c92533
+36-NEW-irq-both.log 0 0.866 s 530958 B e827cb67c945a2f0c6598c521e55896af196473dd34e46f12deb5237e2c92533
+37-NEW-irq-enospc.log 0 3.653 s 530958 B e827cb67c945a2f0c6598c521e55896af196473dd34e46f12deb5237e2c92533
+38-OLD-poll-recover.log 1 0.268 s 530958 B 549d2b8f9d5c1a18f1ad61b8f1cc0f07135b78bee2cc1a7411bfd4b7c4b461e8
+39-OLD-poll-recover.log 1 0.214 s 530958 B 6a3567a1ab2118b4244d5d316900a6dd8b59d22c37af6c7b03b6611d03f98b14
+40-OLD-poll-cpu.log 137 23.077 s 0 B e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS supervised attempts 41 RO traces 4 base 830a69797ca8929187e444267821e115ba38144e046a0a70321789c7759ce707
