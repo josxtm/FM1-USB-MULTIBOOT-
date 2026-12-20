@@ -1,0 +1,35 @@
+00-isolation PASS 0
+01-cpu-limit PASS 137
+02-wall-limit PASS WALL_STOP
+OLD-commit PASS 0
+OLD-backup PASS 0
+OLD-restore PASS 0
+NEW-commit PASS 0
+NEW-backup PASS 0
+NEW-restore PASS 0
+OLD-cross-profile PASS 2 profile-mismatch
+OLD-cross-backup PASS 2 backup-profile
+NEW-cross-profile PASS 2 profile-mismatch
+NEW-cross-backup PASS 2 backup-profile
+unknown-jedec PASS 2 identity-unknown
+contradictory-jedec PASS 2 identity-unknown
+identity-incomplete PASS 2 identity-unknown
+nor-capacity-contradiction PASS 2 identity-unknown
+configuration-altered PASS 2 identity-unknown
+unknown-backup PASS 2 identity-unknown
+unknown-restore PASS 2 identity-unknown
+request-sha-mismatch PASS 2 authorization-sha256
+manifest-corrupt PASS 2 request-manifest
+manifest-duplicate-key PASS 2 request-manifest
+plan-incompatible PASS 2 request-incompatible
+media-short PASS 2 media-capacity
+media-bpb-changed PASS 2 media-geometry
+media-byte-changed PASS 2 media-sha256
+backup-state-tampered PASS 2 state-seal
+backup-content-tampered PASS 2 backup-integrity
+backup-header-tampered PASS 2 backup-manifest
+restore-without-approval PASS 2 authorization-sha256
+restore-with-write-approval PASS 2 request-incompatible
+restore-wrong-target PASS 2 target-identity
+restore-target-populated PASS 2 target-not-empty
+34/34 PASS, original=830a69797ca8929187e444267821e115ba38144e046a0a70321789c7759ce707
