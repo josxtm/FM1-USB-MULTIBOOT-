@@ -16,3 +16,6 @@ Ejecutar pruebas Python desde directorio fm1-auto-patch. No conexión física. N
 
 ## AP-INTAKE-001 — 2026-12-20
 [Recibo de ejecución](docs/AP-INTAKE-001.md). AP-02/03 parciales: modelo interno y TOP25 editorial, SHA256 por bloques, selección de candidato offline por hash/chip exacto. 10/10 nuevas pruebas sintéticas ejecutadas; blobs GitHub cotejados con locales. Catálogo JSON inaccesible, adaptador real y parser FWSC pendientes. AP-01 y AP-04 no cerradas, sin cambio de autorización. NO-GO físico. No APK ni integración de producto.
+
+## AP-SAFE-002 — 2026-12-20
+[Recibo de ejecución](docs/AP-SAFE-002.md). Comprobador offline de consistencia de snapshots e identidad declarada, 14/14 nuevas pruebas sintéticas; hashes Git verificados. AP-04 parcial: falta autenticar observaciones, mapa de hardware, lecturas USB independientes, formato M-Flasher y recuperación física. No integrado en gate de escritura. AP-02/03 y perfiles de conversión pendientes; no APK, no hardware, NO-GO físico.
