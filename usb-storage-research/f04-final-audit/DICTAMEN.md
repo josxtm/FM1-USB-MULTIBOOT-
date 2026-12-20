@@ -1,0 +1,25 @@
+# USB-STORAGE-DJOS-F04-FINAL-005 · Dictamen independiente
+
+20 de diciembre de 2026 UTC · [Coordinación #263](https://github.com/josxtm/FM1-USB-MULTIBOOT-/issues/263) · Candidato `d479d6fd41491d1825805f7d0539bd056ea72f3a` · ZIP técnico `3614e512cac9baa97ae4bde7b7b862f4de46c47f`. Sustituye el bloqueo de acceso de FINAL-004 para Drive y Biblioteca, no la aceptación del alcance ni el cierre previo experimental.
+
+**GO técnico independiente para F04 nativa sintética A. NO-GO para el cierre formal con doble respaldo mientras Dropbox no se acredite.** Custodia actual **VALIDATED_SINGLE**. Drive operativo no cuenta como segundo destino v1.4.
+
+| Puerta | Estado | Evidencia |
+|---|---|---|
+| Fuentes y registros del candidato | PASS | 61/61 SHA-256 recalculados desde tar del commit fijado; manifiesto `beb365d1ed1de7b51e43b32076e42a1c0ec650819aa709e58aac6f6290e9446f`. |
+| Identidad y procedencia del ZIP | PASS | 403.908 B, SHA-256 `f419dbdb848d8a4b6dfd2941993925c7f7434f43800dcb609fd2865619f243d6`, CRC PASS. 60/60 entradas del manifiesto interno. 75/75 archivos restantes del ZIP idénticos al commit, dependencias incluidas. El propio manifiesto difiere solo por la incorporación posterior de CUSTODY.md; no es F04-R11. |
+| Validación nativa del productor | PASS (evidencia) | 13/13 escenarios trazados a 41/41 intentos, 7/7 Rust elegidos en el log, 4/4 regresiones RO. No se recompiló ni se ejecutó otra vez la batería. |
+| Verificación independiente | PASS | Script propio: hashes, 41 emparejamientos de registros, cobertura de 13 filas e invariantes de recuperación; verificador de trazas ejecutado desde cero contra fixture AUD-005 regenerado y manifiesto idéntico, 41 resultados y comparación DMA; 4 trazas descomprimidas idénticas a F03-R9 `fbb45f94d0ae3a9be296960f3bb2ecc844fec517`. |
+| Escritura y lectura OLD/NEW | PASS (sintético) | 22–33: CPU0, CBW mediante MMIO/DMA, WRITE10 y CSW válido con tag 73; READ10 en proceso distinto. Solo dos sectores; los sectores leídos y el WAV FAT coinciden con el oráculo del fixture, con IRQ y sondeo. |
+| Cancelación, desconexión, reset y rechazo RO | PASS (sintético) | 08–11 y 34: CSW recibido, aceptación falsa, sin DURABLE, hash persistente conservado. 03–07, 12–15: RO, longitud/LBA/transferencia erróneos y aprobación obsoleta. Permiso de un uso ligado a sesión y generación. |
+| Diario, recibos, ENOSPC | PASS (sintético) | 16–21: salidas controladas 70/71/72, reapertura al estado vacío exacto antes del selector y a generación 1 después. 34–37: cancelación preserva recibo previo; errno 28 al extender slot tras generación 1, sin recibo fallido; nueva sesión y generación 2 con dos recibos. Reapertura entre procesos acreditada por 35–36 en archivo separado, no en el tmpfs de 37. 38–39: rechazo de evidencias persistentes alteradas. |
+| Aislamiento y límites | PASS acotado | Namespaces, raíz/entradas RO, estado montado RW, seccomp y recolección de descendientes por el supervisor en 41 intentos. Límite por archivo de 1 MiB, AS por proceso, pruebas de CPU/timeout y tmpfs de 16 KiB en ENOSPC. El log de timeout registra la recolección tras SIGKILL. No se acredita cuota global de 2 MiB ni RSS agregado. |
+| Biblioteca privada | PASS | Copia original y recibo releídos en directorio nuevo, comparación binaria de ambos y CRC del ZIP. Recibo de auditoría registrado en carpeta canónica y releído. |
+| Dropbox / índice maestro | PARTIAL | No había réplica exacta. La carga exige confirmar rutas exactas; pendiente de réplica. Recibo nuevo de módulo verificado; no se atribuye actualización ni relectura del índice maestro global. |
+| Corte eléctrico, escritura FAT general, concurrencia arbitraria, hardware y firmware originales | NOT_EXECUTED / fuera de alcance | Escritor de confianza único y síncrono; no modela carreras durante fsync, selector cortado por apagón, medio adversario ni pérdida de alimentación. No habilita integración de producto ni F05. |
+
+## Reproducción del control de auditoría
+
+Obtener el checkout fijado y el ZIP por el almacén autorizado, no por GitHub. Ejecutar `python3 audit.py <raíz-del-checkout> <ZIP-original>`. Para contrastar trazas existentes, preparar únicamente el fixture de AUD-005 `894667a708445e75de607362f60abe85d48a2036` en `audit/` y las trazas de F03-R9 en `ref/f03-r9/logs/`; desde ese directorio generar `media/` con `python3 audit/make_fixture.py media`, cotejar sus manifiestos y ejecutar `python3 -B <checkout>/usb-storage-research/f04-cjav-final/check_evidence.py <checkout>/usb-storage-research/f04-cjav-final/evidence`. No ejecutar `reproduce.sh` para este control documental/binario. La validación no certifica el host del auditor ni sustituye pruebas físicas.
+
+[FM1 CENTRAL ARCHIVE v1.4](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/4723660deea399a58a010f844fc499abb5aceaad/FM1-CENTRAL-ARCHIVE.md) · [STORAGE-NOTICE-002](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/4723660deea399a58a010f844fc499abb5aceaad/docs/module-coordination/fm1-storage-native-notice-002.md). No se modificó código funcional, main, permisos, automatizaciones ni infraestructura. Sin fusiones ni ejecución de firmware original.

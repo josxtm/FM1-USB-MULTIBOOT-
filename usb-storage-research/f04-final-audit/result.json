@@ -1,0 +1,62 @@
+{
+  "mission": "USB-STORAGE-DJOS-F04-FINAL-005",
+  "candidate": "d479d6fd41491d1825805f7d0539bd056ea72f3a",
+  "technical": "GO_SYNTHETIC_A",
+  "formal": "NO_GO_PENDING_DUAL_CUSTODY",
+  "zip": {
+    "bytes": 403908,
+    "sha256": "f419dbdb848d8a4b6dfd2941993925c7f7434f43800dcb609fd2865619f243d6",
+    "crc": "PASS",
+    "internal_manifest": [
+      60,
+      60
+    ],
+    "other_entries_matching_git": [
+      75,
+      75
+    ]
+  },
+  "verified": {
+    "git_manifest": [
+      61,
+      61
+    ],
+    "attempts_trace_readback": [
+      41,
+      41
+    ],
+    "scenario_mapping": [
+      13,
+      13
+    ],
+    "ro_trace_comparison": [
+      4,
+      4
+    ]
+  },
+  "producer": {
+    "rust_selected": [
+      7,
+      7
+    ],
+    "native_attempts": [
+      41,
+      41
+    ]
+  },
+  "native_rerun": false,
+  "custody": {
+    "library": "HASH_VERIFIED",
+    "drive_operational": "HASH_VERIFIED",
+    "dropbox": "PENDING_REPLICA",
+    "gate": "VALIDATED_SINGLE",
+    "module_receipt": "HASH_VERIFIED",
+    "master_index": "PENDING_RECONCILIATION"
+  },
+  "excluded": [
+    "physical hardware",
+    "original firmware",
+    "generic product deployment",
+    "F05"
+  ]
+}

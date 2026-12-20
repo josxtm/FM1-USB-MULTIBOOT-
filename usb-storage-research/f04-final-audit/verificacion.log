@@ -1,0 +1,6 @@
+CRC PASS, Git 61/61, ZIP 60/60; 75/75 other ZIP entries equal Git.
+13/13 scenario mappings; 41/41 paired logs; 7/7 Rust recorded; post-CSW and recovery invariants PASS.
+PASS 41 captured outcomes, independent guest DMA comparison, 4 RO traces
+AUD-005: regenerated media manifest cmp PASS.
+Drive and Library ZIP/receipt: binary cmp PASS; ZIP CRC PASS.
+Audit custody receipt: independent Library readback cmp PASS.
