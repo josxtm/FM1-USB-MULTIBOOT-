@@ -1,0 +1,22 @@
+test_capacity (test_read.Tests.test_capacity) ... ok
+test_cycle (test_read.Tests.test_cycle) ... ok
+test_duplicate (test_read.Tests.test_duplicate) ... ok
+test_mirror (test_read.Tests.test_mirror) ... ok
+test_truncated (test_read.Tests.test_truncated) ... ok
+test_valid (test_read.Tests.test_valid) ... ok
+test_enospc_exact_store (test_integrated.Integration.test_enospc_exact_store) ... ok
+test_mbr (test_integrated.Integration.test_mbr) ... ok
+test_superfloppy (test_integrated.Integration.test_superfloppy) ... ok
+test_mbr (test_reallocation.Reallocation.test_mbr) ... ok
+test_superfloppy (test_reallocation.Reallocation.test_superfloppy) ... ok
+test_direct_rewrites (test_limits.Limits.test_direct_rewrites) ... ok
+test_replay_without_plan_copy (test_limits.Limits.test_replay_without_plan_copy) ... ok
+test_file (test_worker.Worker.test_file) ... ok
+test_limits (test_worker.Worker.test_limits) ... ok
+test_memory (test_worker.Worker.test_memory) ... ok
+test_timeout (test_worker.Worker.test_timeout) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 5.638s
+
+OK

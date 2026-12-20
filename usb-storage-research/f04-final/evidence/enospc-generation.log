@@ -1,0 +1,6 @@
+test_enospc_then_reopen_and_retry (__main__.PublishedGeneration.test_enospc_then_reopen_and_retry) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+OK
