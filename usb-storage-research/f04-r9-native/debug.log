@@ -1,0 +1,11 @@
+test_exact_native_data_into_hardened_durable_store (test_native.Native.test_exact_native_data_into_hardened_durable_store) ... ok
+test_native_wire_budgets (test_native.Native.test_native_wire_budgets) ... ok
+test_opcode_range_count_and_length_fail_csw (test_native.Native.test_opcode_range_count_and_length_fail_csw) ... ok
+test_reset_discards_partial_data_and_tag_can_repeat (test_native.Native.test_reset_discards_partial_data_and_tag_can_repeat) ... ok
+test_short_extra_bad_direction_and_truncated_frame (test_native.Native.test_short_extra_bad_direction_and_truncated_frame) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.370s
+
+OK
+{"native_csw_count": 14, "receipt": {"base": "830a69797ca8929187e444267821e115ba38144e046a0a70321789c7759ce707", "generation": 1, "plan": "26044fe5e3375a1431bd2929446280b37c4e813bee22ccaab341028b47322409", "prefix": "3bc212bbcf5bf4cd42cb4f64e948ef2c4e82a86b9dab894d648ece18dc56cf0c", "profile": "f04-r9-synthetic-fat32-rw-v2", "sequence": 1, "state": "COMMITTED", "tx": "1111111111111111111111111111111111111111111111111111111111111111", "view": "a7cc87449cb00b64efb33513e7ac643978d0c18d2b7b27ac99b18e27b803a495"}, "view": "a7cc87449cb00b64efb33513e7ac643978d0c18d2b7b27ac99b18e27b803a495"}
