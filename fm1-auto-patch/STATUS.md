@@ -13,3 +13,6 @@ Ejecutar pruebas Python desde directorio fm1-auto-patch. No conexión física. N
 
 ## AP-01-AUDIT-001 — 2026-12-20
 [Auditoría de fuentes prioritarias](docs/AP-01-AUDIT-001.md), commit 4fc0ec26f0d1f51413843c507a36b19746e60212. Confirmado registro en arquitectura integrada v1.8.0 y PROJECTS.json. Doce repositorios externos fijados por commit; revisión documental y estática parcial, no admisión de código. Big Screen Builds declara 258 adaptaciones no certificadas. Candidato fuente After Images 3.11. M-Flasher issue #61 abierta; recuperación y respaldo por unidad siguen bloqueantes. JSON del catálogo inaccesible en esta ejecución; no inventar esquema ni ranking. GO diseño offline AP-02/AP-03, AP-01 continúa con auditoría de dependencias y licencias; NO-GO hardware. Sin APK, pruebas físicas, CI nuevo ni cambios en otros módulos.
+
+## AP-INTAKE-001 — 2026-12-20
+[Recibo de ejecución](docs/AP-INTAKE-001.md). AP-02/03 parciales: modelo interno y TOP25 editorial, SHA256 por bloques, selección de candidato offline por hash/chip exacto. 10/10 nuevas pruebas sintéticas ejecutadas; blobs GitHub cotejados con locales. Catálogo JSON inaccesible, adaptador real y parser FWSC pendientes. AP-01 y AP-04 no cerradas, sin cambio de autorización. NO-GO físico. No APK ni integración de producto.
