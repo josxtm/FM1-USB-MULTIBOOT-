@@ -1,0 +1,49 @@
+limits 0 0.038 s AS MemoryError, FSIZE EFBIG, extra file denied, fork EPERM [(1073741824, 1073741824), (20, 20), (2097152, 2097152), (64, 64), (0, 0)]
+cpu 137 21.415 s
+wall wall 1.014 s
+adopted exits [-9] tree empty
+init 0 0.243 s READ10 830a69797ca8929187e444267821e115ba38144e046a0a70321789c7759ce707 null
+ro 0 0.376 s ro no stage
+invalid 0 0.173 s invalid no stage
+unplug 0 0.163 s unplug no stage
+reset 0 0.172 s reset no stage
+enospc 0 0.542 s tmpfs ENOSPC, prior generation intact
+before 71 0.312 s
+empty 0 0.161 s READ10 830a69797ca8929187e444267821e115ba38144e046a0a70321789c7759ce707 null
+after 72 0.304 s
+recover 0 0.269 s READ10 ef864c57f5c554501193a74a78a62c18e1b7d39c1db089ac3e1ab27f5fd017a9 {"base": "830a69797ca8929187e444267821e115ba38144e046a0a70321789c7759ce707", "generation": 1, "plan": "bc2227774a1640a70edf339ac1743e0d1b4decbceb9a35b104e0c9526acc8c8c", "profile": "synthetic-rw-pinned-v1", "record": "f7428f36bd83278b3a9ada927a9b1df4ab058c132440570f5c26c930aaf0f015", "state": "COMMITTED", "tx": "408da999342cf66b98e8b6c5d14ed6f4657766815146f42a37beb1bb9d4a2cdd", "view": "ef864c57f5c554501193a74a78a62c18e1b7d39c1db089ac3e1ab27f5fd017a9"}
+recover 1 0.146 s Traceback (most recent call last):
+  File "/test/worker.py", line 223, in <module>
+    main(sys.argv[1])
+    ~~~~^^^^^^^^^^^^^
+  File "/test/worker.py", line 185, in main
+    with Slots(base, profile=PROFILE, create=name == 'init', crash=name) as s:
+         ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/test/worker.py", line 46, in __init__
+    require(self.slot in (0, 1) and 0 < length <= SLOT, 'selector')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/test/worker.py", line 24, in require
+    raise Invalid(msg)
+guarded.Invalid: selector
+init 0 0.173 s READ10 830a69797ca8929187e444267821e115ba38144e046a0a70321789c7759ce707 null
+commit 0 0.327 s {"packets": [["55534243490000000004000000000a2a000000044100000200000000000000", "d6532ee8995fc97f68ccd6335a8ef95c666591da36ac3aff13fbc4f82c56d498", "55534253490000000000000000"]], "receipt": {"base": "830a69797ca8929187e444267821e115ba38144e046a0a70321789c7759ce707", "generation": 1, "plan": "bc2227774a1640a70edf339ac1743e0d1b4decbceb9a35b104e0c9526acc8c8c", "profile": "synthetic-rw-pinned-v1", "record": "f7428f36bd83278b3a9ada927a9b1df4ab058c132440570f5c26c930aaf0f015", "state": "COMMITTED", "tx": "408da999342cf66b98e8b6c5d14ed6f4657766815146f42a37beb1bb9d4a2cdd", "view": "ef864c57f5c554501193a74a78a62c18e1b7d39c1db089ac3e1ab27f5fd017a9"}}
+recover 0 0.474 s READ10 ef864c57f5c554501193a74a78a62c18e1b7d39c1db089ac3e1ab27f5fd017a9 {"base": "830a69797ca8929187e444267821e115ba38144e046a0a70321789c7759ce707", "generation": 1, "plan": "bc2227774a1640a70edf339ac1743e0d1b4decbceb9a35b104e0c9526acc8c8c", "profile": "synthetic-rw-pinned-v1", "record": "f7428f36bd83278b3a9ada927a9b1df4ab058c132440570f5c26c930aaf0f015", "state": "COMMITTED", "tx": "408da999342cf66b98e8b6c5d14ed6f4657766815146f42a37beb1bb9d4a2cdd", "view": "ef864c57f5c554501193a74a78a62c18e1b7d39c1db089ac3e1ab27f5fd017a9"}
+recover 1 0.172 s Traceback (most recent call last):
+  File "/test/worker.py", line 223, in <module>
+    main(sys.argv[1])
+    ~~~~^^^^^^^^^^^^^
+  File "/test/worker.py", line 185, in main
+    with Slots(base, profile=PROFILE, create=name == 'init', crash=name) as s:
+         ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/test/worker.py", line 48, in __init__
+    require(len(data) == length and self.seal(self.slot, data) == seal, 'slot')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/test/worker.py", line 24, in require
+    raise Invalid(msg)
+guarded.Invalid: slot
+persistent bytes 1055246 base 830a69797ca8929187e444267821e115ba38144e046a0a70321789c7759ce707
+rebuilt lab b71ecf9399fc6b2f0adf43cc7beeaed443ce105fecedce3bff78b9d2e132ddd2
+OLD irq b92eb42792ea333896770b07c4e186935401848b6cb3e3c745fbf2d8f374dc81 {'cpu0': 18438, 'cpu1': 0, 'irq9': 171, 'cbws': 17, 'csws': 17, 'packets': 153, 'k1': '11/10/00/01/11', 'wav': ['67dd4670d16754d69660ac5e7e5a4eb97bebfdf85033147a4fa050b443eb8c45', '16ac2b0ebb2af53e41aff9221fd5026911fd71f712c127077e65bb328bfdba56']}
+OLD poll e48ad3376d1b2e0ffe9ee5b5f9e23a6d30db943eaf1f3525a16afba041802c85 {'cpu0': 17241, 'cpu1': 0, 'irq9': 0, 'cbws': 17, 'csws': 17, 'packets': 153, 'k1': '11/10/00/01/11', 'wav': ['67dd4670d16754d69660ac5e7e5a4eb97bebfdf85033147a4fa050b443eb8c45', '16ac2b0ebb2af53e41aff9221fd5026911fd71f712c127077e65bb328bfdba56']}
+NEW irq 76316f88ed9665345998f39b7e48acdb8d5e81aa785c463436ef273d64b65c20 {'cpu0': 18438, 'cpu1': 0, 'irq9': 171, 'cbws': 17, 'csws': 17, 'packets': 153, 'k1': '11/10/00/01/11', 'wav': ['67dd4670d16754d69660ac5e7e5a4eb97bebfdf85033147a4fa050b443eb8c45', '16ac2b0ebb2af53e41aff9221fd5026911fd71f712c127077e65bb328bfdba56']}
+NEW poll b916b8f1d211b58408177dca0b0057c3b4a8b79fc8a1524c059581da48e39096 {'cpu0': 17241, 'cpu1': 0, 'irq9': 0, 'cbws': 17, 'csws': 17, 'packets': 153, 'k1': '11/10/00/01/11', 'wav': ['67dd4670d16754d69660ac5e7e5a4eb97bebfdf85033147a4fa050b443eb8c45', '16ac2b0ebb2af53e41aff9221fd5026911fd71f712c127077e65bb328bfdba56']}

@@ -1,0 +1,108 @@
+diff --git a/crates/fm1-soc/src/host.rs b/crates/fm1-soc/src/host.rs
+index fe9fe7b..3977c47 100644
+--- a/crates/fm1-soc/src/host.rs
++++ b/crates/fm1-soc/src/host.rs
+@@ -6,9 +6,13 @@ const CONFIG: [u8; 32] = [
+     9, 2, 32, 0, 1, 1, 0, 128, 50, 9, 4, 0, 0, 2, 8, 6, 80, 0, 7, 5, 1, 2, 64, 0, 0, 7, 5, 129, 2,
+     64, 0, 0,
+ ];
++// Explicit laboratory opt-in only. A CSW acknowledges staging, never durability.
++pub type Stage = fn(&[u8; 31], &[u8]) -> Option<[u8; 13]>;
+ #[derive(Default)]
+ pub struct Host {
+     pub(super) denied: bool,
++    pub(super) stage: Option<Stage>,
++    outgoing: Option<([u8; 31], Vec<u8>)>,
+     image: Box<[u8]>,
+     generation: u64,
+     session: Option<u64>,
+@@ -153,6 +157,7 @@ impl Host {
+                                 self.configured = false;
+                                 self.halt = [false; 2];
+                                 self.packets.clear();
++                                self.outgoing = None;
+                                 self.setup = None;
+                                 self.status_out = false;
+                                 self.ep = [[0; 32]; 3];
+@@ -185,6 +190,7 @@ impl Host {
+                             if self.command(ram).is_some() {
+                                 0
+                             } else {
++                                self.outgoing = None;
+                                 self.halt = [true; 2];
+                                 0x20
+                             }
+@@ -256,7 +262,10 @@ impl Host {
+             }
+             (96, [0, 5, a @ 1..=127, 0, 0, 0, 0, 0]) => self.address = a,
+             (96, [0, 9, 1, 0, 0, 0, 0, 0]) if self.address != 0 => self.configured = true,
+-            (96, [33, 255, 0, 0, 0, 0, 0, 0]) => self.packets.clear(),
++            (96, [33, 255, 0, 0, 0, 0, 0, 0]) => {
++                self.packets.clear();
++                self.outgoing = None;
++            }
+             (96, [2, 1, 0, 0, a @ (1 | 129), 0, 0, 0]) => self.halt[(a >> 7) as usize] = false,
+             _ => return None,
+         }
+@@ -277,12 +286,42 @@ impl Host {
+         Some(1)
+     }
+     fn command(&mut self, ram: &Ram) -> Option<()> {
++        if let Some((cbw, mut bytes)) = self.outgoing.take() {
++            let count = u32::from_le_bytes(cbw[8..12].try_into().ok()?) as usize;
++            if self.mm[3] != 64 || !self.packets.is_empty() {
++                return None;
++            }
++            let p = self.dma(ram, 7, 64)?;
++            bytes.extend((0..64).map(|i| ram.read8(p + i)));
++            if bytes.len() < count {
++                self.outgoing = Some((cbw, bytes));
++            } else {
++                let csw = (self.stage?)(&cbw, &bytes)?;
++                if &csw[..4] != b"USBS" || csw[4..8] != cbw[4..8] || csw[8..] != [0; 5] {
++                    return None;
++                }
++                self.packets.push_back(csw.to_vec());
++            }
++            return Some(());
++        }
+         if self.mm[3] != 31 || !self.packets.is_empty() {
+             return None;
+         }
+         let p = self.dma(ram, 7, 31)?;
+         let c: [u8; 31] = std::array::from_fn(|i| ram.read8(p + i as u32));
+         let n = u32::from_le_bytes(c[8..12].try_into().ok()?);
++        if self.stage.is_some() && c[15] == 42 {
++            let lba = u32::from_be_bytes(c[17..21].try_into().ok()?);
++            let blocks = u16::from_be_bytes([c[22], c[23]]) as u32;
++            if &c[..4] != b"USBC" || c[12..15] != [0, 0, 10] || c[16] != 0
++                || c[21] != 0 || c[24..] != [0; 7] || !(1..=16).contains(&blocks)
++                || n != 512 * blocks || lba as u64 + blocks as u64 > self.image.len() as u64 / 512
++            {
++                return None;
++            }
++            self.outgoing = Some((c, Vec::with_capacity(n as usize)));
++            return Some(());
++        }
+         // Accept only R3 inquiry/status and read operations, before BOT dispatch.
+         if (n != 0 && c[12] != 128) || !matches!(c[15], 0 | 3 | 18 | 37 | 40) {
+             self.denied = true;
+diff --git a/crates/fm1-soc/src/lib.rs b/crates/fm1-soc/src/lib.rs
+index f4eb475..1049833 100644
+--- a/crates/fm1-soc/src/lib.rs
++++ b/crates/fm1-soc/src/lib.rs
+@@ -2228,6 +2228,14 @@ impl Soc {
+         self.flash.denied || self.host.as_ref().is_some_and(|h| h.denied)
+     }
+
++    /// One fresh, non-RO synthetic host. A reset/disconnect drops the capability.
++    pub fn attach_f04_lab(&mut self, medium: Vec<u8>, stage: host::Stage) {
++        assert!(self.host.is_none() && self.staged_ro.is_none() && !self.flash.read_only);
++        self.attach_host(medium);
++        self.flash.read_only = true;
++        self.host.as_mut().unwrap().stage = Some(stage);
++    }
++
+     pub fn attach_host(&mut self, medium: Vec<u8>) {
+         assert!(!self.usb.cable);
+         let mut next = host::Host::new(medium);

@@ -1,0 +1,26 @@
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.18s
+   Compiling fm1-soc v0.6.0 (/workspace/scratch/run04/crates/fm1-soc)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 8.79s
+     Running unittests src/lib.rs (target/debug/deps/fm1_soc-b830e0aa6ab83290)
+
+running 18 tests
+test fwsc::tests::container_counts_blocks_and_reads_the_identity ... ok
+test host::r5::disconnect_before_data_between_packets_and_before_csw ... ok
+test host::r5::ep2_bad_pointer_preserves_packet_and_ep1 ... ok
+test host::r5::sof_irq9_gate_ack_and_wrap ... ok
+test host::tests::bad_cbw_reset_and_clear_both_halts ... ok
+test host::tests::bounds_and_pending_packet ... ok
+test host::tests::disconnected_timeout_and_no_device_fallback ... ok
+test host::tests::reject_write_and_out_of_range ... ok
+test host::tests::stale_session_cannot_resume ... ok
+test periph::tests::audio_frames_follow_the_dac_clock ... ok
+test periph::tests::uart_midi_in_dma_latch_and_timeout ... ok
+test script::tests::schedules_keys_encoders_and_midi_in_stable_time_order ... ok
+test spiflash::part_tests::the_flash_part_sets_the_fm1s_jedec_id ... ok
+test tests::usb_frame_and_bus_reset_interrupts_are_acknowledged_independently ... ok
+test usb::tests::a_polling_device_enumerates_and_talks_midi ... ok
+test usb::tests::a_short_configuration_fails_the_enumeration ... ok
+test usb::tests::a_usb_audio_device_is_recorded ... ok
+test usb::tests::midi_packets_round_trip ... ok
+
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 158 filtered out; finished in 0.01s

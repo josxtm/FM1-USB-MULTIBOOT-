@@ -1,0 +1,23 @@
+Sun Dec 20 14:23:27 UTC 2026
+Linux x86_64
+rustc 1.96.0 (ac68faa20 2026-05-25) (built from a source tarball)
+binary: rustc
+commit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96
+commit-date: 2026-05-25
+host: x86_64-unknown-linux-gnu
+release: 1.96.0
+LLVM version: 22.1.8
+cargo 1.85.1 (d73d2caf9 2024-12-31)
+Python 3.12.14
+Python 3.13.5
+bubblewrap 0.12.0
+6aa022580b3f264b58ff60a73896436c0775c5e8
+6801cd6fb5561c58886657f3de101ab544efb3aaf816f98b1431ce8ac872e4a3  Cargo.lock
+c6539c5c6120a137f4f2047bc6df69b241b817b3c491618c53d7e58e97815d94  target/bridge.so
+b71ecf9399fc6b2f0adf43cc7beeaed443ce105fecedce3bff78b9d2e132ddd2  target/debug/examples/lab
+830a69797ca8929187e444267821e115ba38144e046a0a70321789c7759ce707  media/AUD005-A.img
+f08101dfa5161708fe253ff7a04f162a98158e1e5aabc5985a04cb2316eaccf1  backend/bot_write.py
+1a2ea47124712401a72cb3b5efb5d0b5eba05e699ec1ba69641f3913af0b0ed4  backend/guarded.py
+aa44a81cf3b761525a423a21a40a06f8bc69ba94de3fef22695e0202b86e67cb  backend/write_adapter.py
+686a4b9f915e16ba4ac097ee2b1e46f3b6f65c7ba02da2777ec1678511aeb67b  crates/fm1-soc/src/lib.rs
+ae439951a2e756b58320084c17f489791e096a667ff48a9c6f66c12f832d16a8  crates/fm1-soc/src/host.rs

@@ -1,0 +1,45 @@
+    Updating crates.io index
+   Compiling fm1-core v0.6.0 (<engine>/crates/fm1-core)
+   Compiling fm1-isa v0.6.0 (<engine>/crates/fm1-isa)
+error[E0658]: `if let` guards are experimental
+    --> crates/fm1-core/src/lib.rs:3957:14
+     |
+3957 |         None if let Some(entry) = sreg_move_raw(win) => Ok(fm1_isa::Instruction { addr: pc, raw: win & 0xffff_ffff, entry }),
+     |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+     = note: see issue #51114 <https://github.com/rust-lang/rust/issues/51114> for more information
+     = help: you can write `if matches!(<expr>, <pattern>)` instead of `if let <pattern> = <expr>`
+
+error[E0658]: `if let` guards are experimental
+    --> crates/fm1-core/src/lib.rs:3959:14
+     |
+3959 |         None if let Some(entry) = pre_table_raw(win & 0xffff_ffff) => Ok(fm1_isa::Instruction { addr: pc, raw: win & 0xffff_ffff, entry }),
+     |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+     = note: see issue #51114 <https://github.com/rust-lang/rust/issues/51114> for more information
+     = help: you can write `if matches!(<expr>, <pattern>)` instead of `if let <pattern> = <expr>`
+
+For more information about this error, try `rustc --explain E0658`.
+error: could not compile `fm1-core` (lib) due to 2 previous errors
+limits 0 0.057 s AS MemoryError, FSIZE EFBIG, extra file denied, fork EPERM [(1073741824, 1073741824), (20, 20), (2097152, 2097152), (64, 64), (0, 0)]
+cpu 137 1.075 s
+Traceback (most recent call last):
+  File "run.py", line 112, in <module>
+    exercise()
+  File "run.py", line 91, in exercise
+    run(f, 'cpu', -signal.SIGKILL)
+  File "run.py", line 79, in run
+    assert rc == expected, (case, rc, expected)
+           ^^^^^^^^^^^^^^
+AssertionError: ('cpu', 137, -9)
+limits 0 0.037 s AS MemoryError, FSIZE EFBIG, extra file denied, fork EPERM [(1073741824, 1073741824), (20, 20), (2097152, 2097152), (64, 64), (0, 0)]
+cpu 137 20.796 s
+wall wall 1.007 s
+Traceback (most recent call last):
+  File "run.py", line 129, in <module>
+    exercise()
+  File "run.py", line 103, in exercise
+    run(f, 'wall', 'wall')
+  File "run.py", line 87, in run
+    raise RuntimeError(('unexpected descendant', child))
+RuntimeError: ('unexpected descendant', (3838, 9))

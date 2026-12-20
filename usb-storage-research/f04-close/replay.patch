@@ -1,0 +1,14 @@
+--- guarded.py
++++ guarded.py
+@@ -67,7 +67,10 @@
+     def _load(self):
+         p=self.path/'state'
+         if p.stat().st_size>CAP: raise Invalid('journal capacity')
+-        body,sep,digest=p.read_bytes().rpartition(b'\n')
++        self.replay(p.read_bytes())
++    def replay(self,raw):
++        if len(raw)>CAP: raise Invalid('journal capacity')
++        body,sep,digest=raw.rpartition(b'\n')
+         if not sep or sha(body).encode()!=digest: raise Invalid('journal checksum')
+         obj=json.loads(body)
+         if obj['base']!=self.identity or obj['profile']!=PROFILE: raise Invalid('journal identity')
