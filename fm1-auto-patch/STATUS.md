@@ -10,3 +10,6 @@ Añadido: guion, arquitectura, inventario de fuentes, modelo de puerta offline y
 - Icono binario pendiente de depósito e incorporación.
 ## Operación
 Ejecutar pruebas Python desde directorio fm1-auto-patch. No conexión física. No instalar archivos de esta rama. Mantener ciclo documental del estándar común; informes y entregables privados bajo directiva central vigente. Registro descriptivo en main mediante PR separada, sin órdenes ni nuevas rutas CHO.
+
+## AP-01-AUDIT-001 — 2026-12-20
+[Auditoría de fuentes prioritarias](docs/AP-01-AUDIT-001.md), commit 4fc0ec26f0d1f51413843c507a36b19746e60212. Confirmado registro en arquitectura integrada v1.8.0 y PROJECTS.json. Doce repositorios externos fijados por commit; revisión documental y estática parcial, no admisión de código. Big Screen Builds declara 258 adaptaciones no certificadas. Candidato fuente After Images 3.11. M-Flasher issue #61 abierta; recuperación y respaldo por unidad siguen bloqueantes. JSON del catálogo inaccesible en esta ejecución; no inventar esquema ni ranking. GO diseño offline AP-02/AP-03, AP-01 continúa con auditoría de dependencias y licencias; NO-GO hardware. Sin APK, pruebas físicas, CI nuevo ni cambios en otros módulos.
