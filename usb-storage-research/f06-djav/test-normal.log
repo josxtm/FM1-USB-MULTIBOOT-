@@ -1,0 +1,24 @@
+test_01_commit_both_profiles (test_model.Model.test_01_commit_both_profiles) ... ok
+test_02_wrong_layout_both_directions (test_model.Model.test_02_wrong_layout_both_directions) ... ok
+test_03_wrong_product (test_model.Model.test_03_wrong_product) ... ok
+test_04_bad_digest (test_model.Model.test_04_bad_digest) ... ok
+test_05_invalid_lengths (test_model.Model.test_05_invalid_lengths) ... ok
+test_06_cut_before_staging (test_model.Model.test_06_cut_before_staging) ... ok
+test_07_cut_mid_staging (test_model.Model.test_07_cut_mid_staging) ... ok
+test_08_cut_after_staging (test_model.Model.test_08_cut_after_staging) ... ok
+test_09_cut_during_trial (test_model.Model.test_09_cut_during_trial) ... ok
+test_10_cut_immediately_before_commit (test_model.Model.test_10_cut_immediately_before_commit) ... ok
+test_11_cut_after_commit_lost_ack (test_model.Model.test_11_cut_after_commit_lost_ack) ... ok
+test_12_failed_trial_rolls_back (test_model.Model.test_12_failed_trial_rolls_back) ... ok
+test_13_staged_corruption_prevents_activation (test_model.Model.test_13_staged_corruption_prevents_activation) ... ok
+test_14_old_or_replayed_version (test_model.Model.test_14_old_or_replayed_version) ... ok
+test_15_corruption_after_commit_returns_to_previous (test_model.Model.test_15_corruption_after_commit_returns_to_previous) ... ok
+test_16_manual_recovery_if_both_unusable (test_model.Model.test_16_manual_recovery_if_both_unusable) ... ok
+test_17_invalid_active_during_trial_never_boots_candidate (test_model.Model.test_17_invalid_active_during_trial_never_boots_candidate) ... ok
+test_18_later_interruption_keeps_last_stable_bytes (test_model.Model.test_18_later_interruption_keeps_last_stable_bytes) ... ok
+test_19_failed_trial_candidate_not_used_as_recovery (test_model.Model.test_19_failed_trial_candidate_not_used_as_recovery) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.001s
+
+OK
