@@ -1,0 +1,63 @@
+{
+  "mission": "USB-STORAGE-DJOS-CLOSE-057",
+  "date": "2026-12-20",
+  "decision": "GO_DOCUMENTAL_Y_CUSTODIA",
+  "activation": false,
+  "central_incremental_readback": "PASS",
+  "dropbox_f07_incremental_readback": "PASS",
+  "f05_packaged_revision": "1ee960137b35cd6f547a1fa77c8a08b57535a201",
+  "f05_packaged_manifest_sha256": "f45a28e6fb66ef57e2c458c157423f9fd0c24e038c672fa48968d4d1c38a55ee",
+  "phases": [
+    {
+      "phase": "F05",
+      "commit": "6ba3a771ec1cccafced837a8f4b4b0d182cd650a",
+      "zip": "FM1-USB-STORAGE-CJAV-F05-001-r1.zip",
+      "bytes": 41208,
+      "sha256": "b812fe050b355efd2d499ffb9ed4f824715ff0216040f6308d7c76d9cecac0a4",
+      "git_entries": 42,
+      "zip_entries": 41,
+      "git_manifest_sha256": "3b4e32753b98b55b8c0380f4d022fb6356442263a258c37ef4846e4c01f79593",
+      "evidence_reported": "34/34",
+      "independent_functional_rerun": false,
+      "crc": "PASS",
+      "byte_comparison": "PASS",
+      "library": "HASH_VERIFIED",
+      "dropbox": "HASH_VERIFIED",
+      "custody": "VALIDATED_DUAL"
+    },
+    {
+      "phase": "F06",
+      "commit": "2e614524ef87e8b5d5b3b04028709887453c0777",
+      "zip": "FM1-USB-STORAGE-DJAV-F06-001-r1.zip",
+      "bytes": 13165,
+      "sha256": "8ee63dc23a2cb460ceba0c058a2a8dc8eb1dca5e7ed4b3604d27b6b91ea199de",
+      "git_entries": 6,
+      "zip_entries": 6,
+      "git_manifest_sha256": "c7c895bb671d2f6494f485c7b5f46af6857f20ca9d0f195e682e19a79668c5e2",
+      "evidence_reported": "19/19 normal y 19/19 -O",
+      "independent_functional_rerun": false,
+      "crc": "PASS",
+      "byte_comparison": "PASS",
+      "library": "HASH_VERIFIED",
+      "dropbox": "HASH_VERIFIED",
+      "custody": "VALIDATED_DUAL"
+    },
+    {
+      "phase": "F07",
+      "commit": "1d51fd5a5bf1b2c48a0b04b1d0fe931baacfa533",
+      "zip": "FM1-USB-STORAGE-F07-DJOS-001-v1.0.zip",
+      "bytes": 22790,
+      "sha256": "3e4c38d856cda725b045907b1bfe0ca1fd03e20289016cddb5ad6e8d09a3d8a7",
+      "git_entries": 29,
+      "zip_entries": 29,
+      "git_manifest_sha256": "4fcea79aaf89c8100057c9bd2cd04c90eb798e90ccb59dde88efbe6001fdbe37",
+      "evidence_reported": "10/10 normal y 10/10 -O",
+      "independent_functional_rerun": false,
+      "crc": "PASS",
+      "byte_comparison": "PASS",
+      "library": "HASH_VERIFIED",
+      "dropbox": "HASH_VERIFIED",
+      "custody": "VALIDATED_DUAL"
+    }
+  ]
+}
