@@ -1,0 +1,30 @@
+/workspace/ma-dt/bin/python -B -m unittest discover -s tests -p test_cuda_device.py -v
+test_cpu_does_not_import_cuda (test_cuda_device.CudaTests.test_cpu_does_not_import_cuda) ... ok
+test_invalid_runtime_and_insufficient_memory (test_cuda_device.CudaTests.test_invalid_runtime_and_insufficient_memory) ... ok
+test_pascal_cap_and_reserve (test_cuda_device.CudaTests.test_pascal_cap_and_reserve) ... ok
+test_unknown_device (test_cuda_device.CudaTests.test_unknown_device) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+OK
+/workspace/ma-dt/bin/python -B -m unittest discover -s tests -p test_msi.py -v
+test_assignment_denied (test_msi.JobSimulation.test_assignment_denied) ... ok
+test_suspended_before_assignment (test_msi.JobSimulation.test_suspended_before_assignment) ... ok
+test_timeout_tree (test_msi.JobSimulation.test_timeout_tree) ... ok
+test_backend_platform (test_msi.MSI.test_backend_platform) ... ok
+test_cpu_operator_real (test_msi.MSI.test_cpu_operator_real) ... ok
+test_dettato_routing_real_features_stub_weights (test_msi.MSI.test_dettato_routing_real_features_stub_weights) ... ok
+test_operator_failure (test_msi.MSI.test_operator_failure) ... ok
+test_pascal_no_silent_fallback (test_msi.MSI.test_pascal_no_silent_fallback) ... ok
+test_provider_and_memory (test_msi.MSI.test_provider_and_memory) ... ok
+test_windows_lock (test_msi.MSI.test_windows_lock) ... skipped 'requires Windows'
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.198s
+
+OK (skipped=1)
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python msi_wheels.py /workspace/win cpu
+cpu 43 compatible wheel tags, SHA256 and dependency closure OK
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python msi_wheels.py /workspace/win cu124
+cu124 43 compatible wheel tags, SHA256 and dependency closure OK
