@@ -1,0 +1,70 @@
+{
+  "equal": true,
+  "wav": "ec2d5c4bf81b07c683e099a7de69b3422c0c667746d6f80462e450b605877143",
+  "manifest": null,
+  "scope": "seeded operators and artificial maps only",
+  "runs": {
+    "stock": {
+      "result": {
+        "parameters": "ff098e2735ad3a8b9f188f298af71b7cd3766e282d9ba83364a5d7f682ab5818",
+        "operators": {
+          "lane": "b4a47ff910d186cba4885de4fd54a6fb9d89edf90c6bda632d5691dcd2792a0d",
+          "evidence": "a8e86f93c19461e61014b8334819a53bb95f68d10ca4a0696ecd6e8d56eee977",
+          "group": "0f2209e380438b0baaf5dd5cc80b8a7cd0e301dbe486755d00e5d49b5974bf52",
+          "drum": "aa6c16a553533b12a5cec2cb547f16069220eced935f5e31124b4c50e8c5957f",
+          "attention": "19f3dcef807c281c7ea9df424e7f3163f3c40aa53af5167869853565a988fdc9"
+        },
+        "synthetic_map_notes": [
+          [
+            0.08,
+            0.28,
+            51
+          ],
+          [
+            0.08,
+            0.48,
+            64
+          ],
+          [
+            0.6,
+            0.8,
+            51
+          ]
+        ]
+      },
+      "seconds": 0.32035185600000204,
+      "peak_rss_KiB": 241556
+    },
+    "variant": {
+      "result": {
+        "parameters": "ff098e2735ad3a8b9f188f298af71b7cd3766e282d9ba83364a5d7f682ab5818",
+        "operators": {
+          "lane": "b4a47ff910d186cba4885de4fd54a6fb9d89edf90c6bda632d5691dcd2792a0d",
+          "evidence": "a8e86f93c19461e61014b8334819a53bb95f68d10ca4a0696ecd6e8d56eee977",
+          "group": "0f2209e380438b0baaf5dd5cc80b8a7cd0e301dbe486755d00e5d49b5974bf52",
+          "drum": "aa6c16a553533b12a5cec2cb547f16069220eced935f5e31124b4c50e8c5957f",
+          "attention": "19f3dcef807c281c7ea9df424e7f3163f3c40aa53af5167869853565a988fdc9"
+        },
+        "synthetic_map_notes": [
+          [
+            0.08,
+            0.28,
+            51
+          ],
+          [
+            0.08,
+            0.48,
+            64
+          ],
+          [
+            0.6,
+            0.8,
+            51
+          ]
+        ]
+      },
+      "seconds": 0.17350442099996144,
+      "peak_rss_KiB": 242144
+    }
+  }
+}

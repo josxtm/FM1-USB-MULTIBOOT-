@@ -1,0 +1,115 @@
+{
+  "drums/features.py": {
+    "stock": "789a738780c082b9a49b80039fd5fd590a20d36f563454984028363f04cd2ad1",
+    "variant": "789a738780c082b9a49b80039fd5fd590a20d36f563454984028363f04cd2ad1",
+    "sites": [
+      "90 \"\"\"Mono audio at 44.1 kHz -> (T, 280) float16 features [lo | hi | cq] at 100 frames per second.\"\"\"",
+      "100 return np.concatenate([lo[:T], hi[:T], cq[:T]], 1).astype(np.float16)"
+    ]
+  },
+  "drums/infer.py": {
+    "stock": "92de508ae1b23da4fb566887c8f35046d16f404904bf53ea57452f3617bb077f",
+    "variant": "15acd17e69ecb197fe9a65bb4df3115aa989b9d48a829cafb7591573a7f1b0d8",
+    "sites": [
+      "80 def _autocast(self):",
+      "81 return torch.autocast(self.device.type, dtype=torch.bfloat16, enabled=self.device.type == \"cuda\")",
+      "89 with self._autocast():",
+      "93 with self._autocast():"
+    ]
+  },
+  "drums/model.py": {
+    "stock": "7c53eb3e813ce0c0f87aa7f51e8547b42abfc40930bb10eb0fbb765cb0439a18",
+    "variant": "7c53eb3e813ce0c0f87aa7f51e8547b42abfc40930bb10eb0fbb765cb0439a18",
+    "sites": [
+      "87 with torch.autocast(h.device.type, enabled=False):",
+      "118 with torch.autocast(x.device.type, enabled=False):",
+      "165 with torch.autocast(h.device.type, enabled=False):"
+    ]
+  },
+  "evidence/features.py": {
+    "stock": "aec4ed4827bec85ac5d929c31b9c5ef31d71e3ad5f46dd4643fac449f8c56a21",
+    "variant": "aec4ed4827bec85ac5d929c31b9c5ef31d71e3ad5f46dd4643fac449f8c56a21",
+    "sites": [
+      "162 evf = np.concatenate([mf, la[:, None], lmn[:, None]], 1).astype(np.float16)",
+      "168 \"\"\"The transcriber's maps and hidden state H (T, 88, C float16, on the device or in host memory), both averaged over all"
+    ]
+  },
+  "evidence/repair.py": {
+    "stock": "f408c925945447c4dbab0decc63e93767a0d3c8c72f849ab9cad94f582c32ea8",
+    "variant": "f408c925945447c4dbab0decc63e93767a0d3c8c72f849ab9cad94f582c32ea8",
+    "sites": [
+      "174 \"\"\"The same from a transcriber pass already made: its maps and its hidden state (T, 88, 368 float16, on the device or in"
+    ]
+  },
+  "grouper/core.py": {
+    "stock": "1518e130ec00b216a3bcfca8f205397985df4eedb674fb9c2e2d2bd7370e8dca",
+    "variant": "eaec01cbcb292921d75371f2c4e2814361fafa74413b9d9ef9f3a56234cbf856",
+    "sites": [
+      "34 def _autocast(device):",
+      "35 return torch.autocast(\"cuda\", dtype=torch.bfloat16, enabled=str(device).startswith(\"cuda\"))",
+      "83 feat (N, 3, C) int8 + fsc (N, 3) float16 per-row scales: H at the onset, H over the note (<= 1 s), S over the first 200 ms.\"\"\"",
+      "89 return np.zeros((0, 12), np.float32), np.zeros((0, 3, Cc), np.int8), np.zeros((0, 3), np.float16)",
+      "127 return meta, feat, sc.cpu().numpy().astype(np.float16)",
+      "187 feat=np.zeros((B, N, 3, FEAT_DIM), np.float16))",
+      "247 \"\"\"-> per-note predictions: probs (n, K), emb (n, E) unit vectors, h (n, d) float16, wins [(t0, sel, emb, probs)].\"\"\"",
+      "259 with _autocast(self.device), _deterministic(self.device):",
+      "272 h = np.zeros((n, hh.shape[-1]), np.float16)",
+      "277 wins.append((float(t0), sel, e[k, :m].astype(np.float16), p[k, :m].astype(np.float16)))"
+    ]
+  },
+  "grouper/front.py": {
+    "stock": "b8b69d655c312bd78f51bc2f211ca32ff30be341682b5d5a9e7f9c41991f07b6",
+    "variant": "b8b69d655c312bd78f51bc2f211ca32ff30be341682b5d5a9e7f9c41991f07b6",
+    "sites": [
+      "57 with torch.autocast(\"cuda\", enabled=False):"
+    ]
+  },
+  "pipeline.py": {
+    "stock": "009f0ee0cc86cb9aad66c31fec3ca242534eac24844f6629053ab74ef1f84e0f",
+    "variant": "009f0ee0cc86cb9aad66c31fec3ca242534eac24844f6629053ab74ef1f84e0f",
+    "sites": [
+      "23 HOST_BUF_AFTER_S = MAX_S_1PASS   # above this length the transcriber's tap buffers (3 float16 arrays of T x 88 x 368, ~10 MB per"
+    ]
+  },
+  "transcriber/core.py": {
+    "stock": "7ee9242cfbfec0a016848826239883969091c0f194a17e36c2342a88d6b7cf0a",
+    "variant": "1eab13a5c43e416daf8c5bea83e09f3cc5fcf4ba0f2161788be118e43402166f",
+    "sites": [
+      "25 def _autocast(device):",
+      "26 return torch.autocast(\"cuda\", dtype=torch.bfloat16, enabled=str(device).startswith(\"cuda\"))",
+      "30 \"\"\"A (T, 88, C) float16 sum kept in host memory while the windows are added on the device.",
+      "34 by its weight sum (the same float16 division as the on-device path) and copied to the host once. The host array is allocated",
+      "39 self.host = torch.zeros(T, N_KEYS, C, dtype=torch.float16)",
+      "40 self.act = torch.zeros(cap, N_KEYS, C, dtype=torch.float16, device=device)",
+      "53 self.host[self.base:self.base + n] = (self.act[:n] / ws[self.base:self.base + n, None, None].half()).cpu()",
+      "73 x = (v[k, :, a - g0:b - g0, :N_KEYS].permute(1, 2, 0).float() * wt[:, None, None]).half()",
+      "80 self.buf[name] = torch.zeros(self.T, N_KEYS, v.shape[1], device=self.device, dtype=torch.float16)",
+      "93 buf /= ws[:, None, None].half()",
+      "151 with _autocast(self.device):",
+      "158 \"\"\"-> (maps {head: (T, 88) float32 numpy}, {tap: (T, 88, C) float16 tensor}); with ``sub_hop_frac`` also a third",
+      "168 buf_device: where the float16 tap buffers live (default: the model's device). \"cpu\" keeps them in host memory so a long"
+    ]
+  },
+  "transcriber/frontend.py": {
+    "stock": "211900eab1ed8cfb2b92b1f5bc67725598dc8433ad48d1c10b561e9f96833c69",
+    "variant": "211900eab1ed8cfb2b92b1f5bc67725598dc8433ad48d1c10b561e9f96833c69",
+    "sites": [
+      "63 @torch.autocast(\"cuda\", enabled=False)"
+    ]
+  },
+  "transcriber/model.py": {
+    "stock": "5a048559a2ba1429108fd61781a42f36f33ce0dde55ffb3e30f621d529c6f2f2",
+    "variant": "253d8b4cfab147eafb5d63db17bf90e8cff7075013f59b57f8f9bf9e08860d13",
+    "sites": [
+      "111 On CUDA it runs in bfloat16 (float32 parameters cast per call), as it was trained.\"\"\"",
+      "113 def __init__(self, c, hidden=192, bf16=True):",
+      "118 self.bf16 = bf16",
+      "123 if self.bf16 and x.is_cuda:",
+      "124 inp = self.ln(s).to(torch.bfloat16)",
+      "125 w = [p.to(torch.bfloat16) for p in self.gru._flat_weights]",
+      "129 with torch.autocast(\"cuda\", enabled=False):",
+      "158 attn_axes=(\"pitch\", \"time\"), attn_heads=8, gru_at=(5, 10, 15), gru_hidden=192, gru_bf16=True,",
+      "174 self.layers.append(LaneGRU(c, gru_hidden, bf16=gru_bf16))"
+    ]
+  }
+}
