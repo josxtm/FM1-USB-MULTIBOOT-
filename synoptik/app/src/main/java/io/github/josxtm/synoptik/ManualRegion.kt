@@ -17,7 +17,17 @@ internal enum class PanelAspect(val label: String, val ratio: Float) {
     val height get() = if (ratio >= 1f) (480 / ratio).roundToInt() else 480
 }
 
-internal data class ManualRegion(val id: String, val aspect: PanelAspect, val corners: List<Point>) {
+internal data class ManualRegion(val id: String, val aspect: PanelAspect, val corners: List<Point>, val turns: Int = 0, val mirrorX: Boolean = false, val mirrorY: Boolean = false) {
+    init { require(turns in 0..3) }
+    fun rotated(delta: Int) = copy(turns = ((turns + delta) % 4 + 4) % 4)
+    // Map source corners to output corners; dimensions remain the physical LCD aspect.
+    fun outputCornerIndices(): List<Int> = (0..3).map { i ->
+        var j = (i + turns) % 4
+        if (mirrorX) j = listOf(1, 0, 3, 2)[j]
+        if (mirrorY) j = listOf(3, 2, 1, 0)[j]
+        j
+    }
+
     fun withCorner(index: Int, point: Point) =
         copy(corners = corners.toMutableList().apply { set(index, point) })
 

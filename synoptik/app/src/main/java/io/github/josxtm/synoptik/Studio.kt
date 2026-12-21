@@ -162,6 +162,14 @@ internal fun RegionEditor(
         }
     }
     FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        OutlinedButton(onClick = { onEdit(region.rotated(-1)) }) { Text("Girar -90°") }
+        OutlinedButton(onClick = { onEdit(region.rotated(1)) }) { Text("Girar +90°") }
+        FilterChip(region.mirrorX, onClick = { onEdit(region.copy(mirrorX = !region.mirrorX)) }, label = { Text("Espejo H") })
+        FilterChip(region.mirrorY, onClick = { onEdit(region.copy(mirrorY = !region.mirrorY)) }, label = { Text("Espejo V") })
+        OutlinedButton(onClick = { onEdit(region.copy(turns = 0, mirrorX = false, mirrorY = false)) }) { Text("Orientación 0°") }
+        Text("${region.turns * 90}°")
+    }
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         PanelAspect.entries.forEach { aspect ->
             FilterChip(region.aspect == aspect, onClick = { onEdit(region.copy(aspect = aspect)) },
                 label = { Text(aspect.label) })

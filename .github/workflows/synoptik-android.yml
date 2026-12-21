@@ -2,12 +2,12 @@ name: SYNOPTIK Android
 
 on:
   pull_request:
-    branches: [feat/synoptik-android]
+    branches: [feat/synoptik-android, staging/synoptik-orientation-01, synoptik/cj-usb-01]
     paths:
       - "synoptik/**"
       - ".github/workflows/synoptik-android.yml"
   push:
-    branches: [feat/synoptik-android]
+    branches: [feat/synoptik-android, staging/synoptik-orientation-01, synoptik/cj-usb-01]
     paths:
       - "synoptik/**"
       - ".github/workflows/synoptik-android.yml"
@@ -37,7 +37,7 @@ jobs:
         with:
           packages: "platform-tools platforms;android-35 build-tools;35.0.0"
       - name: Compile, unit test and lint
-        run: ./gradlew --no-daemon :app:testDebugUnitTest :app:lintDebug :app:assembleDebug :app:assembleDebugAndroidTest
+        run: ./gradlew --no-daemon :app:testDebugUnitTest :app:lintDebug :app:assembleDebug :app:assembleDebugAndroidTest :app:testManualUnitTest :app:lintManual :app:assembleManual
       - name: Verify the debug APK
         run: |
           APK=app/build/outputs/apk/debug/app-debug.apk
