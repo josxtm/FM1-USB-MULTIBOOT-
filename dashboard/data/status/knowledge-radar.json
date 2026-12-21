@@ -4,10 +4,10 @@
   "project": "MWAVE-FM1",
   "module": "firmware.tutorials",
   "status": "in_progress",
-  "stage": "Tercer lote integrado y auditoría posterior verificada",
-  "updated_at": "2026-12-08T08:42:37.971Z",
-  "last_order_summary": "Cerrar CI posterior #168; auditar matriz y publicar Demake, Penumbra y OFFWORLD mediante #169.",
-  "summary": "PR #169 fusionada con CI verde antes y después; lote releído e índice definitivo auditado. Matriz nominal 590 filas: 67 tutoriales, 13 referencias y 510 pendientes. Tres fichas musicales adicionales.",
+  "stage": "Reconciliación documental de PR integradas",
+  "updated_at": "2026-12-21T17:36:52.261Z",
+  "last_order_summary": "Verificar PR #168, #169, #199 y #200 y reconciliar panel sin repetir lotes.",
+  "summary": "PR #168, #169, #199 y #200 confirmadas fusionadas. Catálogo y solicitud diaria integrados siguen fechados 08/12; el directorio Radar incorpora 30 fuentes según #200. Cobertura actual no medida.",
   "evidence": [
     "PR #150: ff66718b8e3b02acda880ca2caae59f3a0c4bca5",
     "PR #167: CI 48019628031, artefacto 16149094169",
@@ -20,15 +20,18 @@
     "Run integrado #168 48020810982 success, ZIP 16150520105 CRC y SHA-256 verificados.",
     "PR #169 merge d7f6118bf31dc16ad6591701bf33a51c17acc2d5; blob 7a8d9a6ccdb6a327078d19c828f27aadd86c491e releído. CI 48021844172 y 48021844177 success.",
     "Run integrado #169 48021958137 success; ZIP 16149961827 SHA-256 f06d3747b4e38bdad6067bd4b0bdc7820f0fd8afdb0c8758e42d2c2448a1fcea CRC correcto; 20 lotes, 77 tutoriales PRACTICE, 54 fichas, 66 conflictos y 0 errores.",
-    "AUTO-RESOLVED: cuatro órdenes propias closed; sin delivery propia. SQ-80 sigue único, entrega a practice; no se repite efecto ni acuse."
+    "AUTO-RESOLVED: cuatro órdenes propias closed; sin delivery propia. SQ-80 sigue único, entrega a practice; no se repite efecto ni acuse.",
+    "PR #199 merge 1769349fe9b1656f9beb7a8b07b4cef4fa58882f; PR #200 merge 1d223e8bb5eb4e98ee8b938ed7a095254d0cc055; ambas confirmadas por API GitHub.",
+    "PR #168 y #169 confirmadas fusionadas por API; no repetir fichas."
   ],
   "blockers": [
     "66 conflictos: 58 original/seed y 8 original/research; requieren revisión CHOA, no eliminación automática.",
     "PR #148 en borrador, sin revisiones registradas y con prohibición de fusión automática.",
     "Checkpoint no incluido en artefactos Knowledge consultados; script localizado, búsqueda de PR/commits no devolvió resultados.",
-    "Cobertura exhaustiva por identidad y enriquecimiento musical global no medidos."
+    "Cobertura exhaustiva por identidad y enriquecimiento musical global no medidos.",
+    "Catálogo integrado desactualizado; no se ha verificado solicitud diaria posterior ni CI de #199/#200 en este ciclo."
   ],
-  "next_step": "Revisar ocho discrepancias original/research con CHOA y siguiente lote Chipbox, ECHOFIELD, Golana; recuperar checkpoint sin repetir rastreo.",
+  "next_step": "Verificar CI y solicitudes diarias pendientes; recuperar matriz y comprobar Chipbox, ECHOFIELD y Golana antes de investigar.",
   "links": [
     {
       "label": "PR #150",
@@ -61,13 +64,21 @@
     {
       "label": "Knowledge v2.1.219-r1",
       "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/48021958137/artifacts/16149961827"
+    },
+    {
+      "label": "Radar #199",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/199"
+    },
+    {
+      "label": "Radar #200",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/200"
     }
   ],
   "progress": {
     "overall_percent": null,
     "quality": "unknown",
     "as_of": null,
-    "basis": "Matriz v0.7.0 de 08/12/2026, artefacto integrado 16149961827. Cruce nominal no equivale a cobertura exhaustiva ni a enriquecimiento musical validado.",
+    "basis": "Última matriz histórica 08/12/2026; no se ha recuperado una matriz vigente. Sin porcentaje de cobertura.",
     "phases": [
       {
         "id": "discovery",
