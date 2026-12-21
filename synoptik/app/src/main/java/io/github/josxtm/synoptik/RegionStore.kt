@@ -46,7 +46,8 @@ internal class RegionStore(context: Context) {
                             val xy = corners.getJSONArray(index)
                             Point(xy.getDouble(0).toFloat(), xy.getDouble(1).toFloat())
                         }
-                        val region = ManualRegion(fallback.id, PanelAspect.valueOf(record.getString("aspect")), points)
+                        val region = ManualRegion(fallback.id, PanelAspect.valueOf(record.getString("aspect")), points,
+                            record.optInt("turns", 0), record.optBoolean("mirrorX", false), record.optBoolean("mirrorY", false))
                         require(points.all { it.inFrame() } && (!validate || region.isValid(4096, 4096)))
                         region
                     }.getOrDefault(fallback)
@@ -59,7 +60,8 @@ internal class RegionStore(context: Context) {
             regions.forEach { region ->
                 val corners = JSONArray()
                 region.corners.forEach { corners.put(JSONArray().put(it.x.toDouble()).put(it.y.toDouble())) }
-                records.put(JSONObject().put("id", region.id).put("aspect", region.aspect.name).put("corners", corners))
+                records.put(JSONObject().put("id", region.id).put("aspect", region.aspect.name).put("corners", corners).put("turns", region.turns)
+                    .put("mirrorX", region.mirrorX).put("mirrorY", region.mirrorY))
             }
             return JSONObject().put("version", 1).put("source", source.orEmpty()).put("regions", records).toString()
         }

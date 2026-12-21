@@ -16,7 +16,8 @@ internal fun rectify(frame: Bitmap, region: ManualRegion): Bitmap? {
     val height = region.aspect.height
     val right = width - .5f
     val bottom = height - .5f
-    val output = floatArrayOf(.5f, .5f, right, .5f, right, bottom, .5f, bottom)
+    val target = listOf(.5f to .5f, right to .5f, right to bottom, .5f to bottom)
+    val output = region.outputCornerIndices().flatMap { listOf(target[it].first, target[it].second) }.toFloatArray()
     val homography = Matrix()
     val inverse = Matrix()
     if (!homography.setPolyToPoly(input, 0, output, 0, 4) || !homography.invert(inverse)) return null
