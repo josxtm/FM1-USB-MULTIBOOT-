@@ -2,7 +2,7 @@ name: SYNOPTIK Android
 
 on:
   pull_request:
-    branches: [feat/synoptik-android, staging/synoptik-orientation-01, synoptik/cj-usb-01]
+    branches: [codex/rc-close-01, feat/synoptik-android, staging/synoptik-orientation-01, synoptik/cj-usb-01]
     paths:
       - "synoptik/**"
       - ".github/workflows/synoptik-android.yml"
@@ -36,9 +36,23 @@ jobs:
         uses: android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407 # v3
         with:
           packages: "platform-tools platforms;android-35 build-tools;35.0.0"
+      - name: Compile and verify candidate parity without release signing
+        if: github.base_ref == 'codex/rc-close-01'
+        run: |
+          ./gradlew --no-daemon -PsynoptikQa :app:compileReleaseKotlin :app:compileManualKotlin :app:lintQa :app:assembleQa :app:assembleQaAndroidTest :app:dependencies --configuration qaRuntimeClasspath
+          APK=app/build/outputs/apk/qa/app-qa.apk
+          TOOLS="$ANDROID_HOME/build-tools/35.0.0"
+          "$TOOLS/apksigner" verify --print-certs "$APK"
+          "$TOOLS/zipalign" -c -P 16 4 "$APK"
+          "$TOOLS/aapt" dump permissions "$APK"
+          sha256sum "$APK"
+          echo "4f1295a6c6b5e8590fb7dde3c60f30a94166db45c2d07efa63c85d5da8bfff17  $(find ~/.gradle/caches/modules-2/files-2.1/com.herohan/UVCAndroid/1.0.13 -name '*.aar' -print -quit)" | sha256sum -c -
+          echo "f71846a313388d9da667a59be1e921669fcf792d1ba264b3898253ca789bc3f0  $(find ~/.gradle/caches/modules-2/files-2.1/org.opencv/opencv/4.12.0 -name '*.aar' -print -quit)" | sha256sum -c -
       - name: Compile, unit test and lint
+        if: github.base_ref != 'codex/rc-close-01'
         run: ./gradlew --no-daemon :app:testDebugUnitTest :app:lintDebug :app:assembleDebug :app:assembleDebugAndroidTest :app:testManualUnitTest :app:lintManual :app:assembleManual
       - name: Verify the debug APK
+        if: github.base_ref != 'codex/rc-close-01'
         run: |
           APK=app/build/outputs/apk/debug/app-debug.apk
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs "$APK"
@@ -56,4 +70,4 @@ jobs:
           arch: x86_64
           disable-animations: true
           working-directory: synoptik
-          script: ./gradlew --no-daemon :app:connectedDebugAndroidTest
+          script: ./gradlew --no-daemon ${{ github.base_ref == 'codex/rc-close-01' && '-PsynoptikQa :app:connectedQaAndroidTest' || ':app:connectedDebugAndroidTest' }}

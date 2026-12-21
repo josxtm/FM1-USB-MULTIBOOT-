@@ -24,7 +24,7 @@ internal class OpticalCapture(private val source: String, directory: File) : Opt
     private var session = ActiveSession(source, UUID.randomUUID().toString(), SourceKind.USB_UVC)
     private val file = AtomicFile(File(directory, UUID.nameUUIDFromBytes(source.toByteArray()).toString()))
     private var engine: OpticalEngine? = null
-    private var sequence = 0L
+    private val identities = IdentityGuard()
     private var scanning = true
 
     private fun learn(action: OpticalAction.Learn) {
@@ -81,7 +81,7 @@ internal class OpticalCapture(private val source: String, directory: File) : Opt
         val image = Mat()
         try {
             Utils.bitmapToMat(input.image, image)
-            val meta = FrameMeta(session.sourceId, session.sessionId, sequence++, input.received * 1_000_000,
+            val meta = FrameMeta(session.sourceId, session.sessionId, input.stamp.sequence, input.received * 1_000_000,
                 ClockOrigin.HOST_RECEIPT, session.kind, image.cols(), image.rows())
             active.process(image, meta, scan = scanning).use { result ->
                 if (scanning) {
@@ -89,6 +89,7 @@ internal class OpticalCapture(private val source: String, directory: File) : Opt
                         val selection = resolve(action.targets, result.candidates)
                         if (selection != null) {
                             active.confirm(selection)
+                            identities.confirm(selection.keys, input.received)
                             scanning = false
                             return OpticalOutput(label = "Identidad confirmada")
                         }
@@ -97,21 +98,24 @@ internal class OpticalCapture(private val source: String, directory: File) : Opt
                         if (action is OpticalAction.Assign) "Posición cambiante · confirma de nuevo"
                         else "Escáner · ${result.candidates.size} detectadas")
                 }
-                var oldest = input.received
+                val revoked = identities.observe(input.received,
+                    result.panels.mapValues { it.value.diagnostics.quad }, result.needsConfirmation)
                 val panels = regions.map { region ->
                     val panel = result.panels[region.id]
-                    val pixels = panel?.pixelsAt(session, SystemClock.elapsedRealtimeNanos())
+                    val hidden = region.id in revoked
+                    val pixels = if (hidden) null else panel?.pixelsAt(session, SystemClock.elapsedRealtimeNanos())
                     val copy = pixels?.let {
-                        oldest = minOf(oldest, requireNotNull(panel).observation.frame.hostTimeNs / 1_000_000)
                         Bitmap.createBitmap(it.cols(), it.rows(), Bitmap.Config.ARGB_8888).also { out ->
                             Utils.matToBitmap(it, out)
                         }
                     }
-                    Rectified(region, copy, panel?.diagnostics?.issue?.name ?: "Sin confirmar",
-                        active.profile.width.toFloat() / active.profile.height)
+                    Rectified(region, copy,
+                        if (hidden) "Reconfirmar ${region.id}" else panel?.diagnostics?.issue?.name ?: "Sin confirmar",
+                        active.profile.width.toFloat() / active.profile.height,
+                        panel?.observation?.frame?.hostTimeNs?.div(1_000_000L))
                 }
-                return OpticalOutput(panels, label = if (result.needsConfirmation.isEmpty()) "Seguimiento"
-                    else "Identidad dudosa · volver a escanear", expiresFrom = oldest)
+                return OpticalOutput(panels, label = if (revoked.isEmpty()) "Seguimiento"
+                    else "Identidad dudosa · volver a escanear")
             }
         } finally {
             image.release()

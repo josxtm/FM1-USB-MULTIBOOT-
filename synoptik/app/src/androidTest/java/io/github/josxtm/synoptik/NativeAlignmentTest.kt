@@ -13,7 +13,26 @@ import org.junit.runner.RunWith
 
 @RunWith(AndroidJUnit4::class)
 class NativeAlignmentTest {
-    // Universal debug APK, standard ZIP (no ZIP64). Check the installed artifact
+    @Test fun opticalPackageAndPermissions() {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val pkg = context.packageName
+        assertNotNull(opticalFactory)
+        @Suppress("DEPRECATION")
+        val info = context.packageManager.getPackageInfo(pkg, android.content.pm.PackageManager.GET_PERMISSIONS)
+        assertEquals(2L, info.longVersionCode)
+        assertTrue(pkg == "io.github.josxtm.synoptik.qa" || pkg == "io.github.josxtm.synoptik.dev")
+        assertFalse(context.applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_ALLOW_BACKUP != 0)
+        val permissions = info.requestedPermissions.orEmpty().toSet()
+        assertTrue("android.permission.CAMERA" in permissions)
+        assertTrue(permissions.toString(), permissions.all {
+            it == "android.permission.CAMERA" || it == "$pkg.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+        })
+        for (notice in listOf("OpenCV-4.12.0", "UVCAndroid-1.0.13")) {
+            context.assets.open("notices/$notice.txt").use { assertTrue(it.read() >= 0) }
+        }
+    }
+
+    // Universal APK, standard ZIP (no ZIP64). Check the installed artifact
     // including transitive JNI dependencies even on the x86_64 emulator.
     @Test fun arm64LibrariesSupport16KiBPages() {
         val path = InstrumentationRegistry.getInstrumentation().targetContext.applicationInfo.sourceDir

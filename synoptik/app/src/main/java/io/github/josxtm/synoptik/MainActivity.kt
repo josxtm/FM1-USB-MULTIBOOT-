@@ -11,7 +11,12 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.sizeIn
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
@@ -107,9 +112,13 @@ class MainActivity : ComponentActivity() {
                         }
                     }
                     LaunchedEffect(locked, diagnostic) {
+                        val bars = WindowCompat.getInsetsController(window, window.decorView)
                         if (locked && !diagnostic) {
+                            bars.systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+                            bars.hide(WindowInsetsCompat.Type.systemBars())
                             window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
                         } else {
+                            bars.show(WindowInsetsCompat.Type.systemBars())
                             window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
                         }
                     }
@@ -131,37 +140,41 @@ class MainActivity : ComponentActivity() {
                             },
                         )
                     }
-                    Column(Modifier.windowInsetsPadding(WindowInsets.safeDrawing).padding(16.dp)) {
-                        FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                Image(painterResource(R.drawable.synoptik_icon), null, Modifier.size(36.dp))
-                                Text("SYNOPTIK !!", style = MaterialTheme.typography.headlineSmall)
+                    Box(Modifier.fillMaxSize()) {
+                        Column(if (locked) Modifier.fillMaxSize() else Modifier.windowInsetsPadding(WindowInsets.safeDrawing).padding(16.dp)) {
+                            if (!locked) FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                    Image(painterResource(R.drawable.synoptik_icon), null, Modifier.size(36.dp))
+                                    Text("SYNOPTIK !!", style = MaterialTheme.typography.headlineSmall)
+                                }
+                                if (diagnostic) {
+                                    OutlinedButton(onClick = { diagnostic = false }) { Text("Volver al Studio") }
+                                } else {
+                                    OutlinedButton(onClick = { picker.launch(arrayOf("video/*")) }) { Text("Abrir vídeo") }
+                                    OutlinedButton(onClick = {
+                                        usb = null
+                                        video = null
+                                        importError = null
+                                        preferences.edit().remove("video").apply()
+                                    }, enabled = video != null || usb != null) { Text("Demo") }
+                                    OutlinedButton(onClick = { diagnostic = true }) { Text("USB") }
+                                    Button(onClick = { locked = true }) { Text("Bloquear Studio") }
+                                }
                             }
+                            if (!locked) importError?.let { Text(it, color = MaterialTheme.colorScheme.error) }
                             if (diagnostic) {
-                                OutlinedButton(onClick = { diagnostic = false }) { Text("Volver al Studio") }
-                            } else if (locked) {
-                                Button(onClick = { confirmUnlock = true }) { Text("Studio bloqueado · Salir") }
-                            } else {
-                                OutlinedButton(onClick = { picker.launch(arrayOf("video/*")) }) { Text("Abrir vídeo") }
-                                OutlinedButton(onClick = {
-                                    usb = null
-                                    video = null
+                                UsbDiagnostics { model ->
+                                    usb = model
+                                    diagnostic = false
                                     importError = null
-                                    preferences.edit().remove("video").apply()
-                                }, enabled = video != null || usb != null) { Text("Demo") }
-                                OutlinedButton(onClick = { diagnostic = true }) { Text("USB") }
-                                Button(onClick = { locked = true }) { Text("Bloquear Studio") }
+                                }
+                            } else key(usb, video) {
+                                Studio(usb ?: video, locked, store, usb != null)
                             }
                         }
-                        importError?.let { Text(it, color = MaterialTheme.colorScheme.error) }
-                        if (diagnostic) {
-                            UsbDiagnostics { model ->
-                                usb = model
-                                diagnostic = false
-                                importError = null
-                            }
-                        } else key(usb, video) {
-                            Studio(usb ?: video, locked, store, usb != null)
+                        if (locked) {
+                            Button(onClick = { confirmUnlock = true }, modifier = Modifier.align(Alignment.TopEnd)
+                                .sizeIn(minWidth = 48.dp, minHeight = 48.dp)) { Text("Salir") }
                         }
                     }
                 }
@@ -199,13 +212,18 @@ private fun Studio(source: String?, locked: Boolean, store: RegionStore, usb: Bo
     var status by remember { mutableStateOf("Conectando") }
     var received by remember { mutableLongStateOf(0) }
 
+    var currentGate by remember { mutableStateOf<UsbPublication?>(null) }
+    fun clearUsb(reason: String) {
+        frame = null
+        panels = emptyList()
+        optical = OpticalOutput()
+        action = null
+        status = reason
+    }
     if (usb) LifecycleStartEffect(source) {
         onStopOrDispose {
-            frame = null
-            panels = emptyList()
-            optical = OpticalOutput()
-            action = null
-            status = "Conectando"
+            currentGate?.close()
+            clearUsb("Conectando")
         }
     }
 
@@ -213,9 +231,18 @@ private fun Studio(source: String?, locked: Boolean, store: RegionStore, usb: Bo
         lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
             if (usb) {
                 val capture = opticalFactory?.invoke(requireNotNull(source), context.noBackupFilesDir)
+                lateinit var gate: UsbPublication
+                gate = UsbPublication { id ->
+                    launch(Dispatchers.Main.immediate) {
+                        gate.clearIfLost(id) { clearUsb("Desconectada") }
+                    }
+                }
+                currentGate = gate
                 val watchdog = launch {
                     while (true) {
-                        if (frame != null && !freshUsbFrame(SystemClock.elapsedRealtime(), received)) {
+                        val now = SystemClock.elapsedRealtime()
+                        panels = panels?.expire(now)
+                        if (frame != null && !freshUsbFrame(now, received)) {
                             frame = null
                             panels = emptyList()
                             optical = OpticalOutput()
@@ -225,21 +252,23 @@ private fun Studio(source: String?, locked: Boolean, store: RegionStore, usb: Bo
                     }
                 }
                 try {
-                    captureUsb(context, requireNotNull(source)) { state, incoming ->
+                    captureUsb(context, requireNotNull(source), gate) { state, incoming ->
+                        if (incoming == null) {
+                            capture?.close()
+                            clearUsb(state)
+                            return@captureUsb
+                        }
                         val snapshot = regions
                         val auto = automatic
                         val pending = action
                         var result = OpticalOutput()
                         var failed = false
-                        val outputs = if (incoming == null) {
-                            capture?.close()
-                            emptyList()
-                        } else withContext(Dispatchers.Default) {
+                        val outputs = withContext(Dispatchers.Default) {
                             if (auto && opticalError != null) {
                                 emptyList()
                             } else if (!auto) {
                                 capture?.close()
-                                snapshot.map { Rectified(it, rectify(incoming.image, it)) }
+                                snapshot.map { Rectified(it, rectify(incoming.image, it), received = incoming.received) }
                             } else {
                                 try {
                                     result = checkNotNull(capture).process(incoming, snapshot, pending)
@@ -255,15 +284,14 @@ private fun Studio(source: String?, locked: Boolean, store: RegionStore, usb: Bo
                             }
                         }
                         if (auto == automatic && pending === action) {
-                            action = null
-                            if (failed) {
-                                opticalError = result.label + " Elige Manual o vuelve a calibrar."
-                            }
-                            if (incoming == null || freshUsbFrame(SystemClock.elapsedRealtime(), incoming.received)) {
-                                received = minOf(incoming?.received ?: 0L, result.expiresFrom)
-                                optical = result
-                                panels = if (freshUsbFrame(SystemClock.elapsedRealtime(), received)) outputs else emptyList()
-                                frame = incoming?.image
+                            val now = SystemClock.elapsedRealtime()
+                            gate.publish(incoming.stamp, incoming.received, now) {
+                                action = null
+                                if (failed) opticalError = result.label + " Elige Manual o vuelve a calibrar."
+                                received = incoming.received
+                                optical = result.copy(panels = emptyList())
+                                panels = outputs.expire(now)
+                                frame = incoming.image
                                 status = state
                             }
                         }
@@ -275,6 +303,7 @@ private fun Studio(source: String?, locked: Boolean, store: RegionStore, usb: Bo
                 } catch (_: LinkageError) {
                     status = "Biblioteca UVC incompatible con este dispositivo."
                 } finally {
+                    gate.close()
                     watchdog.cancel()
                     capture?.close()
                     optical = OpticalOutput()
@@ -320,6 +349,20 @@ private fun Studio(source: String?, locked: Boolean, store: RegionStore, usb: Bo
         }
     }
 
+    if (locked) {
+        Box(Modifier.fillMaxSize()) {
+            PanelPreviews(frame, regions, false, Modifier.fillMaxSize(), panels, source ?: "demo", true)
+            val label = when {
+                !usb -> "REPLAY"
+                frame == null -> "USB · $status"
+                panels.orEmpty().none { it.image != null } -> opticalError ?: optical.label.ifBlank { "Sin señal" }
+                automatic -> "LIVE · ${optical.label}"
+                else -> "LIVE · Manual"
+            }
+            Text(label, Modifier.align(Alignment.BottomStart), color = MaterialTheme.colorScheme.primary)
+        }
+        return
+    }
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Text(
             when {
@@ -404,8 +447,6 @@ private fun Studio(source: String?, locked: Boolean, store: RegionStore, usb: Bo
             }
             if (desktop) {
                 PanelPreviews(frame, regions, wide, Modifier.fillMaxSize(), panels, source ?: "demo", locked)
-            } else if (locked) {
-                PanelPreviews(frame, regions, wide, Modifier.fillMaxSize().verticalScroll(rememberScrollState()), panels)
             } else if (wide) {
                 Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                     panelEditor(Modifier.weight(1.25f).verticalScroll(rememberScrollState()))

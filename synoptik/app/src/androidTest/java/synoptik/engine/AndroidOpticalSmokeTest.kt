@@ -14,7 +14,7 @@ import org.opencv.core.Core
 import org.opencv.core.Mat
 import synoptik.contract.*
 
-/** Debug-only integration smoke tests. Synthetic and replay, never physical LIVE. */
+/** Optical integration smoke tests. Synthetic and replay, never physical LIVE. */
 @RunWith(AndroidJUnit4::class)
 class AndroidOpticalSmokeTest {
     @Before fun loadNative() {

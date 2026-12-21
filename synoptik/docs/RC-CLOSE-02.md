@@ -1,0 +1,18 @@
+# SYNOPTIK v0.1.0-RC1 · preparación
+
+Base #270 en `881702fcfe3a93bd17a0561495371a028e996e92`. La CI diferencial compila Kotlin de release y manual, ensambla QA y su instrumentación y comprueba el paquete instalado. No ejecuta assembleRelease. Los resultados por SHA se registran en [SYNC](https://github.com/josxtm/FM1-USB-MULTIBOOT-/issues/207).
+
+## Dependencias y avisos
+
+- El informe qaRuntimeClasspath registra las resoluciones transitivas. CI verifica SHA-256 de los AAR de UVCAndroid 1.0.13 y OpenCV 4.12.0. Los avisos se incluyen en assets/notices. AndroidX, Kotlin y coroutines usan Apache-2.0. Se conservan las licencias y avisos integrados por las dependencias.
+- [OpenCV Android SDK 4.12.0](https://github.com/opencv/opencv/releases/tag/4.12.0) aporta LICENSE y sdk/etc/licenses. La biblioteca ARM64 tiene SHA-256 `144bbc9ad0b0bac4ba58f7d53198aead64379e5314f68200968c703d2c1c14ab` tanto en el SDK como en el AAR. Se incluyen además los avisos de WebP y libc++.
+- [UVCAndroid 1.0.13](https://github.com/shiyinghan/UVCAndroid/tree/1.0.13) declara Apache-2.0. Revisar también libuvc y libyuv (BSD), RapidJSON y libjpeg-turbo (avisos propios). libusb es una biblioteca compartida LGPL-2.1. Antes de distribuir, conservar y ofrecer junto al binario el [código correspondiente y archivos de construcción](https://github.com/shiyinghan/UVCAndroid/tree/1.0.13/libuvccamera/src/main/jni), permitir su sustitución y depuración, y verificar la correspondencia con el binario. No atribuir Apache-2.0 al conjunto.
+- El control del manifiesto instalado permite CAMERA y la protección interna de receptores AndroidX. No se admiten permisos de audio, archivos ni red. Se verifican ZIP y segmentos ELF de todas las bibliotecas arm64-v8a. La ejecución en hardware queda separada de la comprobación estática.
+
+## Puerta de generación y custodia
+
+1. Dirección debe aprobar `io.github.josxtm.synoptik`, versionName `0.1.0-RC1` y versionCode propuesto 2. Contrastar el historial privado de ese paquete. Si ya existe, exigir código superior al máximo entregado y comprobar continuidad con el certificado anterior. Los sufijos .dev, .manual y .qa son instalaciones independientes.
+2. Mantener release sin firma automática. El custodio debe identificar el certificado duradero por SHA-256 en un registro privado. Para un paquete nuevo sin firmante, crear la clave en almacén seguro del propietario con copia cifrada recuperable. Nunca poner clave, alias sensible, contraseñas ni enlaces privados en Git, logs o APK. No reutilizar la clave de depuración. Verificar recuperación y acceso antes de autorizar.
+3. Solo tras autorización de Dirección, empaquetar el SHA aprobado, alinear con zipalign -P 16 antes de firmar por vía privada y verificar con apksigner verify --verbose --print-certs. Comparar huella, paquete, versión, manifest, ABI y alineación con el registro. Probar actualización conservando datos si procede.
+4. Conforme a [CENTRAL ARCHIVE v1.4](../../FM1-CENTRAL-ARCHIVE.md), registrar privadamente SHA del commit y del binario, bytes, certificado, paquete, versiones, run y fecha UTC. Custodiar APK y manifiesto en el almacén central y Dropbox privados, sin sobrescribir. Recuperar cada copia y comparar bytes y SHA-256. Registrar incidencias y mantener la clave fuera de ambos depósitos de binarios. La CI pública no publica artefactos.
+5. Tras disponer de QA equivalente o de la candidata autorizada, verificar UVC y gestos en tablet, pérdida y cruce A/B, reconexión del mismo modelo y arranque nativo ARM64 con PAGE_SIZE 16384 sin compatibilidad. Separar esta aceptación física de la decisión de generación.

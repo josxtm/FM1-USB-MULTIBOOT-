@@ -4,6 +4,7 @@ import android.graphics.Bitmap
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.IntOffset
 import kotlin.math.roundToInt
@@ -151,7 +152,7 @@ internal fun RegionEditor(
     FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         markers.forEachIndexed { index, marker ->
             FilterChip(corner == index, onClick = { corner = index }, label = { Text(marker) },
-                modifier = Modifier.semantics { contentDescription = names[index] })
+                modifier = Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp).semantics { contentDescription = names[index] })
         }
     }
     FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -189,7 +190,15 @@ internal fun RegionEditor(
     }
 }
 
-internal data class Rectified(val region: ManualRegion, val image: Bitmap?, val issue: String? = null, val ratio: Float = region.aspect.ratio)
+internal data class Rectified(val region: ManualRegion, val image: Bitmap?, val issue: String? = null, val ratio: Float = region.aspect.ratio,
+    val received: Long? = null)
+
+internal fun List<Rectified>.expire(now: Long): List<Rectified> {
+    fun stale(panel: Rectified) = panel.image != null &&
+        (panel.received == null || !freshUsbFrame(now, panel.received))
+    if (none(::stale)) return this
+    return map { if (stale(it)) it.copy(image = null, issue = "Imagen caducada") else it }
+}
 
 @Composable
 internal fun PanelPreviews(frame: Bitmap?, regions: List<ManualRegion>, sideBySide: Boolean, modifier: Modifier,
@@ -258,7 +267,7 @@ internal fun PanelPreviews(frame: Bitmap?, regions: List<ManualRegion>, sideBySi
                         Image(image.asImageBitmap(), region.id, Modifier.fillMaxSize(), contentScale = ContentScale.Fit)
                     } else Text(output?.issue ?: "Sin imagen", Modifier.align(Alignment.Center))
                     Text(region.id, Modifier.background(Color.Black))
-                    if (!locked) Text("↘", Modifier.align(Alignment.BottomEnd).size(44.dp)
+                    if (!locked) Text("↘", Modifier.align(Alignment.BottomEnd).size(48.dp)
                         .background(Color.Black).then(gesture(true)).padding(8.dp))
                 }
             }

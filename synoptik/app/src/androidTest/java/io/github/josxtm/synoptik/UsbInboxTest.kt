@@ -32,6 +32,6 @@ class UsbInboxTest {
         val (a, b) = defaultRegions(false).map { requireNotNull(rectify(frame, it)) }
         assertEquals(Color.RED, a.getPixel(120, 120))
         assertEquals(Color.BLUE, b.getPixel(120, 120))
-        assertEquals(2, inbox.callbacks.get())
+        assertEquals(2L, inbox.callbacks.get())
     }
 }
