@@ -1,49 +1,31 @@
 package io.github.josxtm.synoptik
 
-import android.content.Intent
-import android.os.SystemClock
-import android.view.KeyEvent
-import android.view.accessibility.AccessibilityNodeInfo
+import androidx.compose.ui.test.assertHeightIsAtLeast
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertWidthIsAtLeast
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import androidx.test.platform.app.InstrumentationRegistry
-import org.junit.Assert.*
+import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 
 @RunWith(AndroidJUnit4::class)
 class LiveLockTest {
+    @get:Rule val studio = createAndroidComposeRule<MainActivity>()
+
     @Test fun replayStaysReplayAndBothExitsRequireConfirmation() {
-        val instrument = InstrumentationRegistry.getInstrumentation()
-        val ui = instrument.uiAutomation
-        val activity = instrument.startActivitySync(Intent(instrument.targetContext, MainActivity::class.java)
-            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-        fun node(text: String): AccessibilityNodeInfo {
-            repeat(60) {
-                val match = ui.rootInActiveWindow?.findAccessibilityNodeInfosByText(text)
-                    ?.firstOrNull { it.isVisibleToUser }
-                if (match != null) return match
-                SystemClock.sleep(100)
-            }
-            error("Missing control: $text")
-        }
-        fun click(text: String) {
-            var target = node(text)
-            while (!target.isClickable) target = checkNotNull(target.parent)
-            assertTrue(target.performAction(AccessibilityNodeInfo.ACTION_CLICK))
-            instrument.waitForIdleSync()
-        }
-        try {
-            click("Bloquear Studio")
-            assertEquals("REPLAY", node("REPLAY").text.toString())
-            assertTrue(requireNotNull(ui.rootInActiveWindow).findAccessibilityNodeInfosByText("Abrir vídeo").isEmpty())
-            click("Salir")
-            click("Cancelar")
-            node("REPLAY")
-            instrument.sendKeyDownUpSync(KeyEvent.KEYCODE_BACK)
-            click("Salir del bloqueo")
-            node("Bloquear Studio")
-        } finally {
-            instrument.runOnMainSync { activity.finish() }
-        }
+        studio.onNodeWithText("Bloquear Studio").assertIsDisplayed().performClick()
+        studio.onNodeWithText("REPLAY").assertIsDisplayed()
+        studio.onNodeWithText("Abrir vídeo").assertDoesNotExist()
+        studio.onNodeWithText("Salir").assertIsDisplayed()
+            .assertWidthIsAtLeast(48.dp).assertHeightIsAtLeast(48.dp).performClick()
+        studio.onNodeWithText("Cancelar").assertIsDisplayed().performClick()
+        studio.onNodeWithText("REPLAY").assertIsDisplayed()
+        studio.runOnIdle { studio.activity.onBackPressedDispatcher.onBackPressed() }
+        studio.onNodeWithText("Salir del bloqueo").assertIsDisplayed().performClick()
+        studio.onNodeWithText("Bloquear Studio").assertIsDisplayed()
     }
 }
