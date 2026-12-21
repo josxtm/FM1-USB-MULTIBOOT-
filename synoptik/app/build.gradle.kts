@@ -22,7 +22,6 @@ android {
             applicationIdSuffix = ".dev"
             versionNameSuffix = "-dev"
         }
-        // Keep the manual USB bench independent of staging-only debug JNI libraries.
         create("manual") {
             initWith(getByName("debug"))
             matchingFallbacks += "debug"
@@ -43,8 +42,7 @@ android {
 kotlin {
     compilerOptions.jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
 
-    // Experimental debug build only: use exact sources from the consolidated tree.
-    sourceSets.named("debug") {
+    sourceSets.named("main") {
         kotlin.srcDirs("../engine/src", "../contracts/v0.1")
         kotlin.exclude("**/ContractTest.kt")
     }
@@ -58,8 +56,7 @@ kotlin {
 
 dependencies {
     implementation("com.herohan:UVCAndroid:1.0.13")
-    // Staging only; pending ABI, 16 KiB, manifest and native license review.
-    debugImplementation("org.opencv:opencv:4.9.0")
+    implementation("org.opencv:opencv:4.12.0")
     implementation(platform("androidx.compose:compose-bom:2025.04.01"))
     implementation("androidx.activity:activity-compose:1.10.1")
     implementation("androidx.compose.foundation:foundation")

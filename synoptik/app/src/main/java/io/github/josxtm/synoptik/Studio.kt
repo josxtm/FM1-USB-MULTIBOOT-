@@ -1,6 +1,12 @@
 package io.github.josxtm.synoptik
 
 import android.graphics.Bitmap
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.size
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.IntOffset
+import kotlin.math.roundToInt
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -77,6 +83,7 @@ internal fun RegionEditor(
     onSelect: (Int) -> Unit, onEdit: (ManualRegion) -> Unit,
 ) {
     var corner by remember(selected) { mutableStateOf(0) }
+    var fine by remember { mutableStateOf(false) }
     val region = regions[selected]
     val currentRegion by rememberUpdatedState(region)
     val update by rememberUpdatedState(onEdit)
@@ -147,6 +154,7 @@ internal fun RegionEditor(
         }
     }
     FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        FilterChip(fine, onClick = { fine = !fine }, label = { Text("Fino · 1 px") })
         listOf(
             Triple("←", "Mover a la izquierda", Point(-.005f, 0f)),
             Triple("↑", "Mover hacia arriba", Point(0f, -.005f)),
@@ -156,7 +164,7 @@ internal fun RegionEditor(
             OutlinedButton(onClick = {
                 val old = region.corners[corner]
                 onEdit(region.withCorner(corner, Point(
-                    (old.x + delta.x).coerceIn(0f, 1f), (old.y + delta.y).coerceIn(0f, 1f),
+                    (old.x + (if (fine) kotlin.math.sign(delta.x) / (frame.width - 1) else delta.x)).coerceIn(0f, 1f), (old.y + (if (fine) kotlin.math.sign(delta.y) / (frame.height - 1) else delta.y)).coerceIn(0f, 1f),
                 )))
             }, modifier = Modifier.semantics { contentDescription = label }) { Text(arrow) }
         }
@@ -177,11 +185,11 @@ internal fun RegionEditor(
     }
 }
 
-internal data class Rectified(val region: ManualRegion, val image: Bitmap?)
+internal data class Rectified(val region: ManualRegion, val image: Bitmap?, val issue: String? = null, val ratio: Float = region.aspect.ratio)
 
 @Composable
 internal fun PanelPreviews(frame: Bitmap?, regions: List<ManualRegion>, sideBySide: Boolean, modifier: Modifier,
-    live: List<Rectified>? = null,
+    live: List<Rectified>? = null, desktop: String? = null, locked: Boolean = false,
 ) {
     var results by remember { mutableStateOf<List<Rectified>>(emptyList()) }
     if (live == null) LaunchedEffect(frame, regions) {
@@ -193,14 +201,15 @@ internal fun PanelPreviews(frame: Bitmap?, regions: List<ManualRegion>, sideBySi
         val output = (live ?: results).firstOrNull { it.region == region }
         val bitmap = if (frame == null) null else output?.image
         Column(placement, verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text("Pantalla ${region.id} · ${region.aspect.label}", style = MaterialTheme.typography.titleMedium)
+            Text("Pantalla ${region.id}", style = MaterialTheme.typography.titleMedium)
             Box(
-                Modifier.fillMaxWidth().aspectRatio(region.aspect.ratio).background(Color(0xff080d11)),
+                Modifier.fillMaxWidth().aspectRatio(output?.ratio ?: region.aspect.ratio).background(Color(0xff080d11)),
                 contentAlignment = Alignment.Center,
             ) {
                 if (bitmap == null) {
                     Text(when {
                         frame == null -> "Sin imagen"
+                        output?.issue != null -> output.issue
                         !region.isValid(frame.width, frame.height) || output != null -> "Revisa las cuatro esquinas"
                         else -> "Rectificando…"
                     }, modifier = Modifier.padding(12.dp))
@@ -211,7 +220,45 @@ internal fun PanelPreviews(frame: Bitmap?, regions: List<ManualRegion>, sideBySi
             }
         }
     }
-    if (sideBySide) {
+    if (desktop != null) {
+        val prefs = LocalContext.current.getSharedPreferences("desktop", 0)
+        BoxWithConstraints(modifier.background(Color(0xff080d11))) {
+            val w = constraints.maxWidth.coerceAtLeast(1)
+            val h = constraints.maxHeight.coerceAtLeast(1)
+            regions.forEachIndexed { index, region ->
+                val key = "$desktop/${region.id}"
+                var bounds by remember(key) {
+                    mutableStateOf(PanelBounds(
+                        prefs.getFloat("$key/x", index * .5f),
+                        prefs.getFloat("$key/y", 0f),
+                        prefs.getFloat("$key/w", .5f),
+                        prefs.getFloat("$key/h", .8f),
+                    ))
+                }
+                fun gesture(resize: Boolean) = Modifier.pointerInput(key, locked, w, h, resize) {
+                    if (!locked) detectDragGestures(onDragEnd = {
+                        prefs.edit().putFloat("$key/x", bounds.x).putFloat("$key/y", bounds.y)
+                            .putFloat("$key/w", bounds.width).putFloat("$key/h", bounds.height).apply()
+                    }) { change, delta ->
+                        change.consume()
+                        bounds = bounds.drag(delta.x / w, delta.y / h, resize)
+                    }
+                }
+                Box(Modifier.offset { IntOffset((bounds.x*w).roundToInt(), (bounds.y*h).roundToInt()) }
+                    .size(maxWidth * bounds.width, maxHeight * bounds.height)
+                    .background(Color(0xff141d23)).then(gesture(false))) {
+                    val output = (live ?: results).firstOrNull { it.region == region }
+                    val image = output?.image
+                    if (image != null && frame != null) {
+                        Image(image.asImageBitmap(), region.id, Modifier.fillMaxSize(), contentScale = ContentScale.Fit)
+                    } else Text(output?.issue ?: "Sin imagen", Modifier.align(Alignment.Center))
+                    Text(region.id, Modifier.background(Color.Black))
+                    if (!locked) Text("↘", Modifier.align(Alignment.BottomEnd).size(44.dp)
+                        .background(Color.Black).then(gesture(true)).padding(8.dp))
+                }
+            }
+        }
+    } else if (sideBySide) {
         Row(modifier, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             regions.forEach { panel(it, Modifier.weight(1f)) }
         }
