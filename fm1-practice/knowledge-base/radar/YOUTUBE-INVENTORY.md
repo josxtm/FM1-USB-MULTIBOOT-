@@ -34,6 +34,21 @@ Orden del usuario: todo vídeo nuevo interesante para MWAVE-FM1 se incorpora al 
 | nUyt8tn1IxU | [Protege tu FM1](https://www.youtube.com/watch?v=nUyt8tn1IxU) | Hardware | P1 | PRACTICE | Título; solo documentación |
 | pVxKGFMZkeg | [FM2 evo](https://www.youtube.com/watch?v=pVxKGFMZkeg) | Concepto | P2 | Knowledge Radar | Autor lo describe como render no oficial; no producto real |
 
+## 2026-12-09 — ampliación aportada por Jose (fuentes permanentes)
+
+Identidad de canales y metadatos contrastados por TubeAlfred el 2026-12-09; no visionado, fecha exacta de publicación ni prueba física. Los tres enlaces aportados corresponden a Animatek, Becky Santos y Luis Vivas. Otros resultados localizados por consulta de Bojanek/Vestal. Deduplicación contra inventario integrado y revisión abierta #128 por ID. Ver [directorio de fuentes](SOURCE-REGISTRY.md).
+
+| ID | Canal | Vídeo | Prioridad | Destino de interés | Evidencia y pendiente |
+|---|---|---|---|---|---|
+| tHdZthKB6Uw | Animatek | [El sintetizador de 70 € que ha vuelto loca a la industria](https://www.youtube.com/watch?v=tHdZthKB6Uw) | P1 | PRACTICE, ANALIZER | Plataforma y comunidad; contrastar especificaciones |
+| xmiWFjo3zao | Becky Santos | [M-VAVE FM-1: un sinte barato que puede convertirse en casi cualquier cosa](https://www.youtube.com/watch?v=xmiWFjo3zao) | P2 | PRACTICE, LINK | Identidad del canal corregida; no certificar Bluetooth ni operadores |
+| 8Fmh1OBy9ek | Luis Vivas | [M-Vave FM1 — desembalaje y revisión](https://www.youtube.com/watch?v=8Fmh1OBy9ek) | P2 | PRACTICE | Primeros pasos |
+| VqT_5yYlk8I | Grzegorz Bojanek | [FM-1 dub techno — Groove OS en directo](https://www.youtube.com/watch?v=VqT_5yYlk8I) | P1 | PRACTICE, MUSIC ANALYZER | Demostración; sin análisis musical completo |
+| cZLYrZaLDUk | Charles Vestal | [X0X — Higher State of Consciousness](https://www.youtube.com/watch?v=cZLYrZaLDUk) | P1 | PRACTICE, MUSIC ANALYZER | Demostración X0X; contrastar versión |
+| pahaM6nzucE | Charles Vestal | [FoMni-1 — firmware inspirado en Omnichord](https://www.youtube.com/watch?v=pahaM6nzucE) | P2 | PRACTICE | Metadatos |
+| d84QXnfulRE | Charles Vestal | [LOOM-8 — groovebox de secuenciación](https://www.youtube.com/watch?v=d84QXnfulRE) | P1 | PRACTICE, LINK | Metadatos |
+| c2sSxVVMzxQ | Charles Vestal | [Polly — arreglista de bolsillo](https://www.youtube.com/watch?v=c2sSxVVMzxQ) | P2 | PRACTICE | Metadatos |
+
 ## 2026-12-04 — búsqueda retrospectiva 2026-11-04 a 2026-12-04
 
 Origen: resultados de la sesión de búsqueda solicitada por el usuario el 04-12-2026. Windsor.ai solo permite analítica de canales propios; TubeAlfred devolvió HTTP 402, sin créditos. La sesión informó resultados de búsqueda web, cobertura parcial. Este registro conserva esos resultados como **candidatos pendientes**, no como una validación independiente de su existencia, fechas, títulos, duración, BPM o prestaciones. No se ha reproducido ningún vídeo en esta operación de archivo. Fecha de referencia comunitaria distinta de fecha de subida.

@@ -15,7 +15,7 @@ flowchart LR
 El flujo representa responsabilidades, no tráfico observado ni un envío automático. Knowledge Radar comparte una sola tarea; no simular mensajes entre funciones.
 
 1. Leer [base central](../README.md), [contrato](../CONTRACT.md), lotes existentes e índices/auditoría del SHA pertinente; verificar si la misma fuente, variante y versión ya están documentadas.
-2. Priorizar una laguna de PRACTICE, una solicitud real o una novedad no duplicada. Consultar fuentes primarias y utilizar fuentes comunitarias con atribución y limitación.
+2. Consultar el [directorio permanente de fuentes](SOURCE-REGISTRY.md) y aplicar sus prioridades y límites en el ciclo existente; recuperar checkpoints de consulta y deduplicar por identidad canónica. Priorizar una laguna de PRACTICE, una solicitud real o una novedad no duplicada. Consultar fuentes primarias y utilizar fuentes comunitarias con atribución y limitación.
 3. Registrar URL, autor, fecha de consulta, versión/tag/commit si consta, afirmación, tipo de fuente y verificación. Si solo se localiza el recurso, no afirmar lectura. Distinguir pre-release y release ordinaria.
 4. Si hay bloqueo de acceso, registrar la búsqueda real y motivo en [investigaciones](../catalogue/INVESTIGATIONS.md) cuando corresponda a su esquema. Probar una alternativa permitida, no repetir consultas indefinidamente ni concluir ausencia de manual por HTTP 403/429.
 5. Aportar novedad en lote conforme a CONTRACT v2, con destinos y evidencia explícitos; conservar lotes previos. Knowledge contrasta la afirmación y justifica clasificación; ANALIZER conserva autoridad de compatibilidad. Si no existe novedad, no-op justificado.
