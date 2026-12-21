@@ -19,7 +19,7 @@ import synoptik.contract.*
 class AndroidOpticalSmokeTest {
     @Before fun loadNative() {
         assertTrue("OpenCV native library failed to load", OpenCVLoader.initLocal())
-        assertEquals("4.9.0", Core.VERSION)
+        assertEquals("4.12.0", Core.VERSION)
         Core.setNumThreads(2)
     }
 

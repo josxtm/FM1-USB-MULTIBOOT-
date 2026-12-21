@@ -22,3 +22,17 @@ No modifica firmware, bootloader ni hardware de los instrumentos, no transmite M
 
 ## Coordinación
 [SYNOPTIK SYNC #207](https://github.com/josxtm/FM1-USB-MULTIBOOT-/issues/207): ACK, dependencias, evidencias y bloqueos.
+
+## RC-CLOSE-01 · integración de desarrollo
+
+La variante debug conecta el motor de #214 a USB mediante OpenCV 4.12.0. Manual y release conservan el banco sin esa dependencia. El escritorio y el ajuste fino son comunes.
+
+1. Abre USB, elige la cámara y encuadra una carcasa con textura fija visible alrededor del LCD. Evita incluir otras pantallas al calibrar.
+2. Ajusta las cuatro esquinas del LCD y la proporción. Usa Fino para desplazar un píxel por pulsación y los giros hasta que la previsualización se lea derecha. Desactiva los espejos antes de calibrar. Guardar recortes conserva los ajustes manuales por separado.
+3. Pulsa Calibrar en el panel elegido. Se guarda una referencia de carcasa por modelo de cámara en el almacenamiento privado, sin guardar fotos ni asignaciones. Escanear referencia recupera la última. La homografía del motor conserva las esquinas físicas al girar la cámara.
+4. Confirma A, B o la pareja según los centros porcentuales en la imagen. Se rechazan coincidencias múltiples, desplazadas o caducadas. Ante duda, vuelve a escanear. Volver a manual recupera los recortes fijos. El bloqueo impide editar hasta confirmar la salida.
+5. En Escritorio libre arrastra el cuerpo para mover y la esquina ↘ para redimensionar. Las posiciones y el orden se guardan por fuente al soltar.
+
+La detección conjunta cubre dos unidades de la misma referencia. No identifica números de serie. Una cámara del mismo VID/PID puede requerir recalibración. El modo manual no certifica identidad ni detecta duplicados del transporte.
+
+Pruebas de desarrollo sobre #269 en Linux con Kotlin 2.0.20 y OpenCV de escritorio 4.9.0. Pasaron 13 pruebas JUnit y engine/test.sh con el contrato local. En 5.000 fotogramas sintéticos de dos paneles hubo 201 escaneos y un error máximo de 0,148 px. Se verificaron esquinas físicas a 0°, 37°, 90°, 135°, 180°, 227°, 270° y 315°. La comprobación ELF de los siete binarios ARM64 de ambos AAR dio alineación de 16 KiB. La instrumentación de CI comprueba también el ZIP instalado. El emulador x86_64 no acredita aceptación física con UVC, dos instrumentos ni ejecución ARM64 con páginas de 16 KiB. Evidencia por revisión en [SYNC #207](https://github.com/josxtm/FM1-USB-MULTIBOOT-/issues/207).

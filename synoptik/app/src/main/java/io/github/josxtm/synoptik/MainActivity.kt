@@ -26,6 +26,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
@@ -183,6 +184,17 @@ private fun Studio(source: String?, locked: Boolean, store: RegionStore, usb: Bo
     var error by remember { mutableStateOf<String?>(null) }
     var message by remember { mutableStateOf("") }
 
+    var desktop by rememberSaveable { mutableStateOf(false) }
+    var automatic by rememberSaveable { mutableStateOf(false) }
+    var opticalError by remember { mutableStateOf<String?>(null) }
+    var action by remember { mutableStateOf<OpticalAction?>(null) }
+    var optical by remember { mutableStateOf(OpticalOutput()) }
+    fun request(next: OpticalAction?) {
+        opticalError = null
+        automatic = next != null
+        action = next
+        optical = OpticalOutput()
+    }
     var panels by remember { mutableStateOf<List<Rectified>?>(if (usb) emptyList() else null) }
     var status by remember { mutableStateOf("Conectando") }
     var received by remember { mutableLongStateOf(0) }
@@ -191,6 +203,8 @@ private fun Studio(source: String?, locked: Boolean, store: RegionStore, usb: Bo
         onStopOrDispose {
             frame = null
             panels = emptyList()
+            optical = OpticalOutput()
+            action = null
             status = "Conectando"
         }
     }
@@ -198,11 +212,13 @@ private fun Studio(source: String?, locked: Boolean, store: RegionStore, usb: Bo
     LaunchedEffect(source, lifecycle) {
         lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
             if (usb) {
+                val capture = opticalFactory?.invoke(requireNotNull(source), context.noBackupFilesDir)
                 val watchdog = launch {
                     while (true) {
                         if (frame != null && !freshUsbFrame(SystemClock.elapsedRealtime(), received)) {
                             frame = null
                             panels = emptyList()
+                            optical = OpticalOutput()
                             status = "Imagen caducada"
                         }
                         delay(25)
@@ -211,14 +227,45 @@ private fun Studio(source: String?, locked: Boolean, store: RegionStore, usb: Bo
                 try {
                     captureUsb(context, requireNotNull(source)) { state, incoming ->
                         val snapshot = regions
-                        val outputs = if (incoming == null) emptyList() else withContext(Dispatchers.Default) {
-                            snapshot.map { Rectified(it, rectify(incoming.image, it)) }
+                        val auto = automatic
+                        val pending = action
+                        var result = OpticalOutput()
+                        var failed = false
+                        val outputs = if (incoming == null) {
+                            capture?.close()
+                            emptyList()
+                        } else withContext(Dispatchers.Default) {
+                            if (auto && opticalError != null) {
+                                emptyList()
+                            } else if (!auto) {
+                                capture?.close()
+                                snapshot.map { Rectified(it, rectify(incoming.image, it)) }
+                            } else {
+                                try {
+                                    result = checkNotNull(capture).process(incoming, snapshot, pending)
+                                    result.panels
+                                } catch (failure: Throwable) {
+                                    if (failure is CancellationException ||
+                                        (failure !is Exception && failure !is LinkageError)) throw failure
+                                    capture?.close()
+                                    failed = true
+                                    result = OpticalOutput(label = "Calibración no disponible. Revisa esquinas y carcasa.")
+                                    emptyList()
+                                }
+                            }
                         }
-                        if (incoming == null || freshUsbFrame(SystemClock.elapsedRealtime(), incoming.received)) {
-                            received = incoming?.received ?: 0
-                            panels = outputs
-                            frame = incoming?.image
-                            status = state
+                        if (auto == automatic && pending === action) {
+                            action = null
+                            if (failed) {
+                                opticalError = result.label + " Elige Manual o vuelve a calibrar."
+                            }
+                            if (incoming == null || freshUsbFrame(SystemClock.elapsedRealtime(), incoming.received)) {
+                                received = minOf(incoming?.received ?: 0L, result.expiresFrom)
+                                optical = result
+                                panels = if (freshUsbFrame(SystemClock.elapsedRealtime(), received)) outputs else emptyList()
+                                frame = incoming?.image
+                                status = state
+                            }
                         }
                     }
                 } catch (cancelled: CancellationException) {
@@ -229,6 +276,8 @@ private fun Studio(source: String?, locked: Boolean, store: RegionStore, usb: Bo
                     status = "Biblioteca UVC incompatible con este dispositivo."
                 } finally {
                     watchdog.cancel()
+                    capture?.close()
+                    optical = OpticalOutput()
                     panels = emptyList()
                     frame = null
                 }
@@ -274,7 +323,8 @@ private fun Studio(source: String?, locked: Boolean, store: RegionStore, usb: Bo
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Text(
             when {
-                usb && frame != null -> "USB · LIVE · $status"
+                usb && automatic -> "USB · ${opticalError ?: optical.label} · $status"
+                usb && frame != null -> "USB · Manual · $status"
                 usb -> "USB · $status"
                 source == null -> "DEMO · REPLAY"
                 else -> "VÍDEO LOCAL · REPLAY"
@@ -283,6 +333,14 @@ private fun Studio(source: String?, locked: Boolean, store: RegionStore, usb: Bo
             style = MaterialTheme.typography.labelLarge,
         )
         error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+        if (usb && automatic && !locked) {
+            OutlinedButton(onClick = {
+                panels = emptyList()
+                request(null)
+            }) { Text("Volver a manual") }
+        }
+        if (!locked) FilterChip(desktop, onClick = { desktop = !desktop },
+            label = { Text(if (desktop) "Volver al editor" else "Escritorio libre · arrastra ↘ para ajustar") })
         BoxWithConstraints(Modifier.fillMaxWidth().weight(1f)) {
             val wide = maxWidth >= 780.dp
             val editRegion = regions[selected]
@@ -296,6 +354,32 @@ private fun Studio(source: String?, locked: Boolean, store: RegionStore, usb: Bo
                         seekTo = it
                     })
                     frame?.let { current ->
+                        if (usb && opticalFactory != null) {
+                            Text("Ajusta el LCD en posición de lectura con la carcasa visible. Calibra sin espejo. Confirma los centros (x, y) desde arriba a la izquierda.")
+                            FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                fun switch(next: OpticalAction?) {
+                                    panels = emptyList()
+                                    request(next)
+                                }
+                                Button(onClick = { switch(OpticalAction.Learn(current, editRegion)) },
+                                    enabled = !editRegion.mirrorX && !editRegion.mirrorY &&
+                                        editRegion.isValid(current.width, current.height)) { Text("Calibrar ${editRegion.id}") }
+                                Button(onClick = { switch(OpticalAction.Scan) }) { Text("Escanear referencia") }
+                                val choices = optical.choices
+                                choices.forEach { first ->
+                                    regions.forEach { region ->
+                                        OutlinedButton(onClick = {
+                                            switch(OpticalAction.Assign(mapOf(region.id to first)))
+                                        }) { Text("${region.id} ${first.positionLabel()}") }
+                                    }
+                                    choices.filter { it != first }.forEach { second ->
+                                        Button(onClick = {
+                                            switch(OpticalAction.Assign(mapOf("A" to first, "B" to second)))
+                                        }) { Text("A ${first.positionLabel()} · B ${second.positionLabel()}") }
+                                    }
+                                }
+                            }
+                        }
                         RegionEditor(current, regions, selected, onSelect = { selected = it }, onEdit = { replacement ->
                             regions = regions.toMutableList().apply { set(selected, replacement) }
                             message = ""
@@ -318,7 +402,9 @@ private fun Studio(source: String?, locked: Boolean, store: RegionStore, usb: Bo
                     if (message.isNotEmpty()) Text(message)
                 }
             }
-            if (locked) {
+            if (desktop) {
+                PanelPreviews(frame, regions, wide, Modifier.fillMaxSize(), panels, source ?: "demo", locked)
+            } else if (locked) {
                 PanelPreviews(frame, regions, wide, Modifier.fillMaxSize().verticalScroll(rememberScrollState()), panels)
             } else if (wide) {
                 Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
