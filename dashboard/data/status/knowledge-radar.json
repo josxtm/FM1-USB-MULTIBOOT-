@@ -4,10 +4,10 @@
   "project": "MWAVE-FM1",
   "module": "firmware.tutorials",
   "status": "in_progress",
-  "stage": "Reconciliación documental de PR integradas",
-  "updated_at": "2026-12-21T17:36:52.261Z",
-  "last_order_summary": "Verificar PR #168, #169, #199 y #200 y reconciliar panel sin repetir lotes.",
-  "summary": "PR #168, #169, #199 y #200 confirmadas fusionadas. Catálogo y solicitud diaria integrados siguen fechados 08/12; el directorio Radar incorpora 30 fuentes según #200. Cobertura actual no medida.",
+  "stage": "CI histórico verificado; matriz recuperada; solicitud diaria abierta",
+  "updated_at": "2026-12-21T17:45:22.080Z",
+  "last_order_summary": "Verificar CI #199/#200, recuperar matriz y abrir solicitud diaria #267.",
+  "summary": "CI integrado #199 y #200 correcto; artefacto 17462602213 verificado SHA y CRC. Matriz nominal 590 filas, 67 tutoriales, 13 referencias, 510 pendientes; catálogo 08/12. PR #267 abierta, CI en cola.",
   "evidence": [
     "PR #150: ff66718b8e3b02acda880ca2caae59f3a0c4bca5",
     "PR #167: CI 48019628031, artefacto 16149094169",
@@ -22,16 +22,20 @@
     "Run integrado #169 48021958137 success; ZIP 16149961827 SHA-256 f06d3747b4e38bdad6067bd4b0bdc7820f0fd8afdb0c8758e42d2c2448a1fcea CRC correcto; 20 lotes, 77 tutoriales PRACTICE, 54 fichas, 66 conflictos y 0 errores.",
     "AUTO-RESOLVED: cuatro órdenes propias closed; sin delivery propia. SQ-80 sigue único, entrega a practice; no se repite efecto ni acuse.",
     "PR #199 merge 1769349fe9b1656f9beb7a8b07b4cef4fa58882f; PR #200 merge 1d223e8bb5eb4e98ee8b938ed7a095254d0cc055; ambas confirmadas por API GitHub.",
-    "PR #168 y #169 confirmadas fusionadas por API; no repetir fichas."
+    "PR #168 y #169 confirmadas fusionadas por API; no repetir fichas.",
+    "CI #199 48385027640 y #200 50859420709 completed success.",
+    "Artefacto 17462602213 SHA-256 ee264aaf3d62132836d9b370210b2eca546c58c505b8d04d1ec2a2ab95c12fad y CRC verificados; 21 lotes, 77 tutoriales, 54 fichas, 66 conflictos.",
+    "AUTO-RESOLVED: cuatro órdenes propias closed en artefacto; no se repiten.",
+    "PR #267 head f432f2bd7682add037942f3df5c9d7558334daa8; CI 50861279388 y 50861279567 en cola."
   ],
   "blockers": [
     "66 conflictos: 58 original/seed y 8 original/research; requieren revisión CHOA, no eliminación automática.",
     "PR #148 en borrador, sin revisiones registradas y con prohibición de fusión automática.",
     "Checkpoint no incluido en artefactos Knowledge consultados; script localizado, búsqueda de PR/commits no devolvió resultados.",
     "Cobertura exhaustiva por identidad y enriquecimiento musical global no medidos.",
-    "Catálogo integrado desactualizado; no se ha verificado solicitud diaria posterior ni CI de #199/#200 en este ciclo."
+    "PR #267 pendiente CI; checkpoint ausente del artefacto recuperado."
   ],
-  "next_step": "Verificar CI y solicitudes diarias pendientes; recuperar matriz y comprobar Chipbox, ECHOFIELD y Golana antes de investigar.",
+  "next_step": "Verificar CI #267 y fusionar solo verde; investigar Chipbox 1.7.0-signatureshowcase, ECHOFIELD 0.2.15 y Golana 1.3 pendientes en matriz.",
   "links": [
     {
       "label": "PR #150",
@@ -72,13 +76,21 @@
     {
       "label": "Radar #200",
       "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/200"
+    },
+    {
+      "label": "Solicitud diaria #267",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/267"
+    },
+    {
+      "label": "Artefacto verificado",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/actions/runs/50859420709/artifacts/17462602213"
     }
   ],
   "progress": {
     "overall_percent": null,
     "quality": "unknown",
     "as_of": null,
-    "basis": "Última matriz histórica 08/12/2026; no se ha recuperado una matriz vigente. Sin porcentaje de cobertura.",
+    "basis": "Artefacto 17462602213 verificado; matriz nominal v0.7.0 con catálogo 08/12, no certifica cobertura por identidad.",
     "phases": [
       {
         "id": "discovery",
