@@ -186,9 +186,11 @@ private fun Studio(source: String?, locked: Boolean, store: RegionStore, usb: Bo
 
     var desktop by rememberSaveable { mutableStateOf(false) }
     var automatic by rememberSaveable { mutableStateOf(false) }
+    var opticalError by remember { mutableStateOf<String?>(null) }
     var action by remember { mutableStateOf<OpticalAction?>(null) }
     var optical by remember { mutableStateOf(OpticalOutput()) }
     fun request(next: OpticalAction?) {
+        opticalError = null
         automatic = next != null
         action = next
         optical = OpticalOutput()
@@ -210,7 +212,7 @@ private fun Studio(source: String?, locked: Boolean, store: RegionStore, usb: Bo
     LaunchedEffect(source, lifecycle) {
         lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
             if (usb) {
-                val capture = OpticalCapture(requireNotNull(source), context.noBackupFilesDir)
+                val capture = opticalFactory?.invoke(requireNotNull(source), context.noBackupFilesDir)
                 val watchdog = launch {
                     while (true) {
                         if (frame != null && !freshUsbFrame(SystemClock.elapsedRealtime(), received)) {
@@ -230,20 +232,22 @@ private fun Studio(source: String?, locked: Boolean, store: RegionStore, usb: Bo
                         var result = OpticalOutput()
                         var failed = false
                         val outputs = if (incoming == null) {
-                            capture.close()
+                            capture?.close()
                             emptyList()
                         } else withContext(Dispatchers.Default) {
-                            if (!auto) {
-                                capture.close()
+                            if (auto && opticalError != null) {
+                                emptyList()
+                            } else if (!auto) {
+                                capture?.close()
                                 snapshot.map { Rectified(it, rectify(incoming.image, it)) }
                             } else {
                                 try {
-                                    result = capture.process(incoming, snapshot, pending)
+                                    result = checkNotNull(capture).process(incoming, snapshot, pending)
                                     result.panels
                                 } catch (failure: Throwable) {
                                     if (failure is CancellationException ||
                                         (failure !is Exception && failure !is LinkageError)) throw failure
-                                    capture.close()
+                                    capture?.close()
                                     failed = true
                                     result = OpticalOutput(label = "Calibración no disponible. Revisa esquinas y carcasa.")
                                     emptyList()
@@ -253,8 +257,7 @@ private fun Studio(source: String?, locked: Boolean, store: RegionStore, usb: Bo
                         if (auto == automatic && pending === action) {
                             action = null
                             if (failed) {
-                                automatic = false
-                                message = result.label + " · Modo manual"
+                                opticalError = result.label + " Elige Manual o vuelve a calibrar."
                             }
                             if (incoming == null || freshUsbFrame(SystemClock.elapsedRealtime(), incoming.received)) {
                                 received = minOf(incoming?.received ?: 0L, result.expiresFrom)
@@ -273,7 +276,7 @@ private fun Studio(source: String?, locked: Boolean, store: RegionStore, usb: Bo
                     status = "Biblioteca UVC incompatible con este dispositivo."
                 } finally {
                     watchdog.cancel()
-                    capture.close()
+                    capture?.close()
                     optical = OpticalOutput()
                     panels = emptyList()
                     frame = null
@@ -320,7 +323,7 @@ private fun Studio(source: String?, locked: Boolean, store: RegionStore, usb: Bo
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Text(
             when {
-                usb && automatic -> "USB · ${optical.label} · $status"
+                usb && automatic -> "USB · ${opticalError ?: optical.label} · $status"
                 usb && frame != null -> "USB · Manual · $status"
                 usb -> "USB · $status"
                 source == null -> "DEMO · REPLAY"
@@ -330,6 +333,12 @@ private fun Studio(source: String?, locked: Boolean, store: RegionStore, usb: Bo
             style = MaterialTheme.typography.labelLarge,
         )
         error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+        if (usb && automatic && !locked) {
+            OutlinedButton(onClick = {
+                panels = emptyList()
+                request(null)
+            }) { Text("Volver a manual") }
+        }
         if (!locked) FilterChip(desktop, onClick = { desktop = !desktop },
             label = { Text(if (desktop) "Volver al editor" else "Escritorio libre · arrastra ↘ para ajustar") })
         BoxWithConstraints(Modifier.fillMaxWidth().weight(1f)) {
@@ -345,14 +354,13 @@ private fun Studio(source: String?, locked: Boolean, store: RegionStore, usb: Bo
                         seekTo = it
                     })
                     frame?.let { current ->
-                        if (usb) {
+                        if (usb && opticalFactory != null) {
                             Text("Ajusta el LCD en posición de lectura con la carcasa visible. Calibra sin espejo. Confirma los centros (x, y) desde arriba a la izquierda.")
                             FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                                 fun switch(next: OpticalAction?) {
                                     panels = emptyList()
                                     request(next)
                                 }
-                                OutlinedButton(onClick = { switch(null) }) { Text("Manual") }
                                 Button(onClick = { switch(OpticalAction.Learn(current, editRegion)) },
                                     enabled = !editRegion.mirrorX && !editRegion.mirrorY &&
                                         editRegion.isValid(current.width, current.height)) { Text("Calibrar ${editRegion.id}") }

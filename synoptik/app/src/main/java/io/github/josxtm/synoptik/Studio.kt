@@ -33,6 +33,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.zIndex
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
@@ -163,8 +164,11 @@ internal fun RegionEditor(
         ).forEach { (arrow, label, delta) ->
             OutlinedButton(onClick = {
                 val old = region.corners[corner]
+                fun step(value: Float, dimension: Int) =
+                    if (fine) kotlin.math.sign(value) / (dimension - 1).coerceAtLeast(1) else value
                 onEdit(region.withCorner(corner, Point(
-                    (old.x + (if (fine) kotlin.math.sign(delta.x) / (frame.width - 1) else delta.x)).coerceIn(0f, 1f), (old.y + (if (fine) kotlin.math.sign(delta.y) / (frame.height - 1) else delta.y)).coerceIn(0f, 1f),
+                    (old.x + step(delta.x, frame.width)).coerceIn(0f, 1f),
+                    (old.y + step(delta.y, frame.height)).coerceIn(0f, 1f),
                 )))
             }, modifier = Modifier.semantics { contentDescription = label }) { Text(arrow) }
         }
@@ -225,6 +229,7 @@ internal fun PanelPreviews(frame: Bitmap?, regions: List<ManualRegion>, sideBySi
         BoxWithConstraints(modifier.background(Color(0xff080d11))) {
             val w = constraints.maxWidth.coerceAtLeast(1)
             val h = constraints.maxHeight.coerceAtLeast(1)
+            var front by remember(desktop) { mutableStateOf(prefs.getString("$desktop/front", null)) }
             regions.forEachIndexed { index, region ->
                 val key = "$desktop/${region.id}"
                 var bounds by remember(key) {
@@ -236,15 +241,15 @@ internal fun PanelPreviews(frame: Bitmap?, regions: List<ManualRegion>, sideBySi
                     ))
                 }
                 fun gesture(resize: Boolean) = Modifier.pointerInput(key, locked, w, h, resize) {
-                    if (!locked) detectDragGestures(onDragEnd = {
-                        prefs.edit().putFloat("$key/x", bounds.x).putFloat("$key/y", bounds.y)
+                    if (!locked) detectDragGestures(onDragStart = { front = region.id }, onDragEnd = {
+                        prefs.edit().putString("$desktop/front", region.id).putFloat("$key/x", bounds.x).putFloat("$key/y", bounds.y)
                             .putFloat("$key/w", bounds.width).putFloat("$key/h", bounds.height).apply()
                     }) { change, delta ->
                         change.consume()
                         bounds = bounds.drag(delta.x / w, delta.y / h, resize)
                     }
                 }
-                Box(Modifier.offset { IntOffset((bounds.x*w).roundToInt(), (bounds.y*h).roundToInt()) }
+                Box(Modifier.zIndex(if (front == region.id) 1f else 0f).offset { IntOffset((bounds.x*w).roundToInt(), (bounds.y*h).roundToInt()) }
                     .size(maxWidth * bounds.width, maxHeight * bounds.height)
                     .background(Color(0xff141d23)).then(gesture(false))) {
                     val output = (live ?: results).firstOrNull { it.region == region }

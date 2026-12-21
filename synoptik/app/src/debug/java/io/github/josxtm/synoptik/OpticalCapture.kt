@@ -14,48 +14,14 @@ import org.opencv.imgproc.Imgproc
 import synoptik.contract.*
 import synoptik.engine.OpticalEngine
 import synoptik.engine.OpticalProfile
-import java.io.Closeable
 import java.io.File
 import java.util.UUID
 
-internal sealed interface OpticalAction {
-    data class Learn(val image: Bitmap, val region: ManualRegion) : OpticalAction
-    data object Scan : OpticalAction
-    data class Assign(val targets: Map<String, Candidate>) : OpticalAction
-}
-
-internal data class OpticalOutput(
-    val panels: List<Rectified> = emptyList(),
-    val choices: List<Candidate> = emptyList(),
-    val label: String = "",
-    val expiresFrom: Long = Long.MAX_VALUE,
-)
-
-// The operator confirms positions on a live scan. Never reuse a candidate object
-// from an earlier process() call or infer identity from detection order.
-internal fun resolve(targets: Map<String, Candidate>, current: List<Candidate>): Map<String, Candidate>? {
-    val matches = targets.mapValues { (_, old) ->
-        current.singleOrNull { next ->
-            val age = next.frame.hostTimeNs - old.frame.hostTimeNs
-            old.frame.sessionId == next.frame.sessionId && old.frame.sourceId == next.frame.sourceId &&
-                age in 0 until 450_000_000L && old.profileId == next.profileId &&
-                old.quad.points().zip(next.quad.points()).all { (a, b) ->
-                    kotlin.math.hypot(a.x - b.x, a.y - b.y) < .025
-                }
-        } ?: return null
-    }
-    return matches.takeIf { it.isNotEmpty() && it.values.distinct().size == it.size }
-}
-
-private fun Quad.points() = listOf(tl, tr, br, bl)
-
-internal fun Candidate.positionLabel() = quad.points().let { points ->
-    "(${(points.sumOf { it.x } * 25).toInt()}%, ${(points.sumOf { it.y } * 25).toInt()}%)"
-}
+internal val opticalFactory: ((String, File) -> OpticalSession)? = ::OpticalCapture
 
 // Owned by one serial USB collector. Never persist tracks or camera frames.
-internal class OpticalCapture(source: String, directory: File) : Closeable {
-    private val session = ActiveSession(source, UUID.randomUUID().toString(), SourceKind.USB_UVC)
+internal class OpticalCapture(private val source: String, directory: File) : OpticalSession {
+    private var session = ActiveSession(source, UUID.randomUUID().toString(), SourceKind.USB_UVC)
     private val file = AtomicFile(File(directory, UUID.nameUUIDFromBytes(source.toByteArray()).toString()))
     private var engine: OpticalEngine? = null
     private var sequence = 0L
@@ -102,7 +68,7 @@ internal class OpticalCapture(source: String, directory: File) : Closeable {
         }
     }
 
-    fun process(input: UsbImage, regions: List<ManualRegion>, action: OpticalAction?): OpticalOutput {
+    override fun process(input: UsbImage, regions: List<ManualRegion>, action: OpticalAction?): OpticalOutput {
         if (engine == null || action is OpticalAction.Learn || action == OpticalAction.Scan) {
             close()
             check(OpenCVLoader.initLocal())
@@ -153,6 +119,7 @@ internal class OpticalCapture(source: String, directory: File) : Closeable {
     }
 
     override fun close() {
+        if (engine != null) session = ActiveSession(source, UUID.randomUUID().toString(), SourceKind.USB_UVC)
         engine?.close()
         engine = null
     }
