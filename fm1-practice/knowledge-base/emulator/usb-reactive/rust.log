@@ -1,0 +1,255 @@
+   Compiling fm1-soc v0.6.0 (/tmp/emu/crates/fm1-soc)
+   Compiling fm1-live v0.6.0 (/tmp/emu/crates/fm1-live)
+    Finished `release` profile [optimized] target(s) in 1m 23s
+     Running unittests src/main.rs (target/release/build/fm1-live/adeedc2abb6e36bd/out/fm1_live-adeedc2abb6e36bd)
+
+running 44 tests
+test panel::tests::base_uses_theme_body_color ... ok
+test panel::tests::base_accepts_theme_and_produces_correct_size ... ok
+test panel::tests::by_name_falls_back_to_default ... ok
+test panel::tests::by_name_returns_matching_theme ... ok
+test panel::tests::default_theme_matches_original_constants ... ok
+test panel::tests::draw_accepts_theme ... ok
+test panel::tests::draw_uses_theme_button_colors ... ok
+test panel::tests::key_line_is_derived_lighter_than_key_top ... ok
+test panel::tests::put_blends_as_mix_does ... ok
+test panel::tests::theme_struct_has_all_color_fields ... ok
+test panel::tests::themes_array_has_seven_entries ... ok
+test panel::tests::themes_have_correct_names ... ok
+test remote::tests::a_halted_machine_says_so ... ok
+test remote::tests::a_head_is_its_method_its_path_and_its_headers_whatever_their_case ... ok
+test remote::tests::a_host_is_an_address_or_localhost_and_never_a_name ... ok
+test remote::tests::a_message_is_a_call_with_its_answer_or_an_input_without_one ... ok
+test remote::tests::a_part_of_the_lcd_is_inside_the_lcd ... ok
+test remote::tests::a_press_of_a_held_control_moves_its_release_and_a_key_event_takes_it_over ... ok
+test remote::tests::a_websocket_comes_from_this_servers_page_or_from_no_page ... ok
+test panel::tests::rrect_matches_the_per_pixel_sdf ... ok
+test remote::tests::the_hash_moves_with_any_pixel_and_base64_pads ... ok
+test remote::tests::what_a_call_asks_for_is_checked_before_the_machine_sees_it ... ok
+test remote::tests::what_was_played_is_counted_in_frames_with_its_peak ... ok
+test tests::a_burst_at_the_start_comes_back_down_in_minutes ... ok
+test tests::a_firmware_that_does_not_load_is_named_by_its_own_file ... ok
+test tests::a_high_latency_stays_where_it_was_set ... ok
+test tests::a_shot_records_the_key_it_plays_and_the_audio_starts_after_boot ... ok
+test tests::f4_carries_over_how_it_runs_not_the_firmware ... ok
+test tests::fw_says_why_it_finds_no_firmware ... ok
+test tests::lcd_ppm_is_240_by_240_rgb ... ok
+test tests::leading_silence_is_the_frames_before_the_dma_started ... ok
+test tests::leading_silence_never_underflows ... ok
+test tests::panel_ppm_unpacks_0xrrggbb ... ok
+test tests::ppm_is_a_p6_header_then_the_bytes ... ok
+test tests::record_needs_shot ... ok
+test tests::rgb565_expands_to_the_full_range ... ok
+test tests::seed_needs_flaky_core1 ... ok
+test tests::the_last_40_ms_of_a_shot_have_frames_too ... ok
+test tests::the_remote_listens_on_this_computer_unless_told_and_its_options_need_it ... ok
+test tests::the_target_settles_where_the_device_is_fed_and_stays ... ok
+test wav::tests::a_second_take_with_the_same_name_does_not_overwrite_the_first ... ok
+test wav::tests::a_stopped_recording_says_so_when_finished ... ok
+test wav::tests::the_header_follows_the_recording_while_it_runs ... ok
+test remote::tests::jobs_without_end_get_their_share_of_the_thread_and_no_more ... ok
+
+test result: ok. 44 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.22s
+
+     Running tests/remote_e2e.rs (target/release/build/fm1-live/e6f15883d2bf2105/out/remote_e2e-e6f15883d2bf2105)
+
+running 4 tests
+test a_headless_run_ends_at_quit_with_its_flash_saved ... ok
+test the_calls_read_the_machine_and_play_it ... ok
+test the_emulation_keeps_its_pace_whatever_a_connection_does ... ok
+test the_page_arrives_whole_and_other_sites_are_refused ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/release/build/fm1-soc/d828247957461188/out/fm1_soc-d828247957461188)
+
+running 171 tests
+test flaky::tests::byte_and_halfword_lanes ... ok
+test flaky::tests::rate_one_always_flips_bit_21 ... ok
+test flaky::tests::rate_zero_never_misreads ... ok
+test fwsc::tests::a_firmwares_package_cut_short_or_changed_is_an_error_or_unpacks ... ok
+test flaky::tests::rate_is_about_right_and_seeded ... ok
+test fwsc::tests::container_counts_blocks_and_reads_the_identity ... ok
+test fwsc::tests::default_bank_in_each_boards_usr_layout ... ok
+test fwsc::tests::resource_regions_as_the_update_loaders_write_them ... ok
+test fwsc::tests::the_boot_block_has_the_chip_key ... ok
+test hwdsp::tests::a_con_write_does_a_bounded_amount_of_work ... ok
+test hwdsp::tests::a_job_runs_from_its_descriptor_and_reads_done ... ok
+test hwdsp::tests::outputs_wrap_into_29_bits ... ok
+test hwdsp::tests::real_fft_of_an_impulse_is_flat_and_inverts ... ok
+test hwdsp::tests::the_inverse_divides_by_a_power_of_two ... ok
+test hwdsp::tests::the_real_inverse_takes_im_x0_as_the_nyquist_bin ... ok
+test hwdsp::tests::vector_rounds_half_away_from_zero_and_wraps_adds ... ok
+test hwdsp::tests::vector_sums_of_64_bit_products_wrap ... ok
+test hweq::tests::each_coefficient_does_what_the_fm1_showed ... ok
+test hweq::tests::integers_round_half_away_and_saturate ... ok
+test hweq::tests::the_chips_state_words_x_2_to_the_32 ... ok
+test hweq::tests::the_state_carries_on_into_the_next_run ... ok
+test hweq::tests::the_states_kept_are_bounded ... ok
+test fwsc::tests::a_malformed_package_is_an_error_not_a_panic ... ok
+test hwsrc::tests::one_to_one_is_the_kernel_at_its_taps ... ok
+test hwsrc::tests::the_phase_counts_exactly_and_the_stream_goes_on ... ok
+test lcd::tests::revision_tracks_partial_updates_and_reset ... ok
+test machine::machine_tests::a_bank_goes_over_the_flash_as_it_is_and_the_base_stays_the_booted_chip ... ok
+test machine::machine_tests::a_package_boots_and_runs_as_the_recipe_written_out ... ok
+test machine::machine_tests::a_restored_sector_reads_as_the_firmwares_own_erase_and_program_left_it ... ok
+test machine::machine_tests::a_restored_sector_replaces_its_whole_sector_in_the_window ... ok
+test machine::machine_tests::a_run_that_cannot_go_on_halts_with_its_reason_and_runs_no_more ... ok
+test hwsrc::tests::a_run_ends_at_run_max_whatever_the_lengths_say ... ok
+test machine::machine_tests::an_invalid_restore_writes_nothing ... ok
+test machine::machine_tests::a_tick_spent_on_the_next_instruction_is_carried_to_the_next_run ... ok
+test machine::machine_tests::the_options_set_the_chip_and_cpu0 ... ok
+test machine::machine_tests::with_the_chip_key_a_restored_sector_of_the_app_area_shows_decrypted ... ok
+test machine::tests::a_chip_reset_clears_the_guards ... ok
+test machine::tests::a_chip_reset_clears_the_hw_units ... ok
+test machine::tests::a_chip_reset_drops_what_a_skip_past_the_slice_kept_for_core_1 ... ok
+test machine::tests::a_core_1_that_faults_holding_the_lock_releases_it ... ok
+test machine::tests::a_fault_on_core_1_halts_the_machine_unless_it_survives ... ok
+test machine::tests::a_flash_word_core_1_polls_changed_between_the_look_and_the_probe ... ok
+test machine::tests::a_handler_changing_a_word_core_1_stores_without_reading ... ok
+test machine::tests::a_long_handler_changing_a_word_core_1_stores_blindly ... ok
+test machine::tests::a_handler_resuming_a_core_1_the_look_found_held ... ok
+test machine::tests::a_misreading_core_1_draws_from_its_generator_as_without_the_skip ... ok
+test machine::tests::a_probe_leaves_a_round_outside_the_pc_limits_to_the_block_loop ... ok
+test machine::tests::a_probe_skips_past_the_slice_only_with_core_1s_words_as_they_were ... ok
+test machine::tests::a_reset_abandons_the_flash_command_under_way ... ok
+test machine::tests::a_reset_mid_slice_still_runs_n ... ok
+test machine::tests::a_second_release_with_core_1_running_latches_nothing ... ok
+test machine::tests::a_skip_goes_past_the_slice_only_while_core_1_polls_what_cpu0_leaves_alone ... ok
+test machine::tests::a_try_lock_taken_once_records_no_wait ... ok
+test machine::tests::a_watchdog_reset_in_the_last_slice_of_a_skip_past_the_slices ... ok
+test machine::tests::a_word_an_fm1_traps_on_raises_the_illegal_instruction_exception ... ok
+test machine::tests::adc_poll_of_a_pulled_up_row_converts_every_round ... ok
+test machine::tests::adc_poll_with_the_pot_moving_skipped_to_the_cycle ... ok
+test machine::tests::after_a_skip_past_the_slices_core_1_runs_for_the_last_slice_alone ... ok
+test machine::tests::both_cores_taking_one_byte_lock_in_their_rounds ... ok
+test machine::tests::code_outside_the_pc_limits_raises_the_exception ... ok
+test machine::tests::core_1_before_an_idle_or_a_lock_is_not_quiet_and_an_unaligned_store_notes_both_words ... ok
+test machine::tests::core_1_from_work_to_polling_and_back_with_cpu0_polling_is_the_same_with_the_skip ... ok
+test machine::tests::core_1_is_quiet_in_a_round_that_leaves_everything_as_it_was ... ok
+test machine::tests::core_1_polling_timer4_ends_its_run ... ok
+test machine::tests::a_long_handler_resuming_or_holding_core_1_after_the_look ... ok
+test machine::tests::core_1_sleeps_on_idle_until_an_interrupt_from_its_bank_is_pending ... ok
+test machine::tests::core_1_storing_a_word_it_does_not_read_and_the_word_changed_in_line ... ok
+test machine::tests::core_1_resumed_in_line_after_a_look_that_found_it_held ... ok
+test machine::tests::core_1s_time_past_a_runs_cap_is_counted ... ok
+test machine::tests::cpu0_gets_the_byte_lock_core_1_holds_within_its_slice ... ok
+test machine::tests::cpu0_gets_the_hardware_lock_core_1_holds_within_its_slice ... ok
+test machine::tests::cpu0_held_after_the_look ... ok
+test machine::tests::cpu0_polling_what_cpu1_stores_skipped_to_the_cycle ... ok
+test machine::tests::core_1_woken_by_its_own_interrupt_after_skips_past_the_slices ... ok
+test machine::tests::emu_msg_reads_its_causes_and_a_write_clears_them ... ok
+test machine::tests::failed_probe_undoes_the_adc_start ... ok
+test machine::tests::flaky_core1_misreads_loads_not_fetches_nor_core0 ... ok
+test machine::tests::flaky_core1_only_in_ram ... ok
+test machine::tests::good_core1_reads_what_is_there ... ok
+test machine::tests::latched_release_in_the_dual_phase_stops_cpu0_where_it_would_without_the_skip ... ok
+test machine::tests::loop_with_side_effects_not_skipped ... ok
+test machine::tests::misaligned_words_move_the_aligned_down_word ... ok
+test machine::tests::no_probe_on_the_strict_clock ... ok
+test machine::tests::no_reset_for_a_cpu0_that_ran_before_the_runner ... ok
+test machine::tests::null_page_access_raises_the_exception_once_armed ... ok
+test machine::tests::polling_loop_skipped_to_the_cycle ... ok
+test machine::tests::pr_pwr_from_core_1_stops_it_there ... ok
+test machine::tests::pr_pwr_resets_at_the_same_instruction_compiled_or_not ... ok
+test machine::tests::cpu0_releasing_core_1_in_the_last_slice_of_a_skip_past_the_slices ... ok
+test machine::tests::pr_pwr_resets_the_chip_and_ram_stays ... ok
+test machine::tests::pure_reads_change_nothing_and_hold_still ... ok
+test machine::tests::probe_without_a_loop_changes_nothing ... ok
+test machine::tests::release_forfeits_the_rest_of_its_4096 ... ok
+test machine::tests::round_that_changes_ram_not_skipped ... ok
+test machine::tests::round_that_stores_what_is_there_skipped ... ok
+test machine::tests::random_two_core_machines_with_long_handlers ... ok
+test machine::tests::strict_costs_core_1_as_core_0 ... ok
+test machine::tests::the_exception_is_dropped_when_irq_1_is_not_enabled ... ok
+test machine::tests::the_pc_limits_trip_once_until_dbg_con_bit_18 ... ok
+test machine::tests::the_reference_loop_has_the_pc_limits_and_takes_the_exception_once ... ok
+test machine::tests::the_watchdog_resets_where_it_would_without_the_skip ... ok
+test machine::tests::timer5_pending_poll_skipped_to_the_cycle ... ok
+test machine::tests::watchdog_armed_from_code_resets_at_the_same_cycle_compiled_or_not ... ok
+test machine::tests::watchdog_kick_through_p33_skipped ... ok
+test machine::tests::watchdog_off_or_fed_does_not_reset ... ok
+test machine::tests::watchdog_resets_one_period_after_the_last_feed ... ok
+test machine::tests::watchdog_resets_while_core_1_holds_core_0 ... ok
+test machine::tests::what_is_left_of_a_slice_after_a_lock_wait_gets_no_look ... ok
+test machine::tests::what_is_left_of_a_slice_after_a_real_lock_wait_gets_no_look ... ok
+test p33::tests::reads_back_what_was_written_and_combined ... ok
+test periph::tests::a_dim_led_whose_pulses_fall_unevenly_into_frames_looks_steady ... ok
+test periph::tests::a_led_blinking_on_the_beat_still_blinks ... ok
+test periph::tests::a_pressed_button_lights_and_goes_out_at_once ... ok
+test periph::tests::a_timer_counts_on_through_a_new_prescaler_or_period ... ok
+test periph::tests::a_timer_keeps_the_crystals_time_at_any_cpu_clock ... ok
+test periph::tests::a_timer_s_periods_add_up_exactly_through_late_pending_clears ... ok
+test periph::tests::audio_frames_follow_the_dac_clock ... ok
+test periph::tests::idle_skips_to_one_cycle_short_of_the_next_event ... ok
+test periph::tests::led_peek_reads_the_fractions_without_taking_them ... ok
+test periph::tests::spi1_takes_its_bytes_time_at_any_baud ... ok
+test periph::tests::the_firmwares_words_at_their_ends_overflow_nothing ... ok
+test periph::tests::the_rows_read_a_keys_pill ... ok
+test periph::tests::timer4_polls_skip_from_the_third_close_read ... ok
+test periph::tests::timer4_polls_skip_to_the_next_event_and_not_in_an_isr ... ok
+test periph::tests::timer5_alnk_and_the_os_tick_at_100_mhz ... ok
+test periph::tests::uart_midi_in_dma_latch_and_timeout ... ok
+test periph::tests::writes_that_leave_compiled_code_running_move_no_event ... ok
+test ram::tests::roundtrip_all_widths ... ok
+test refill::tests::a_chip_reset_forgets_the_halves_and_keeps_the_count ... ok
+test refill::tests::a_half_played_again_unchanged_is_counted ... ok
+test refill::tests::a_refilled_half_is_not_counted ... ok
+test refill::tests::a_silence_at_its_own_level_on_each_side_played_again_is_not_counted ... ok
+test refill::tests::a_tail_fading_in_its_last_bits_is_not_counted ... ok
+test refill::tests::every_other_half_silent_is_counted_once_it_lasts ... ok
+test refill::tests::silence_played_again_is_not_counted ... ok
+test script::tests::schedules_keys_encoders_and_midi_in_stable_time_order ... ok
+test script::tests::smk_velocity_is_the_contact_time_and_analog_inputs_are_set ... ok
+test script::tests::velocity_and_pressure ... ok
+test smk::tests::keys_buttons_and_encoders_show_in_their_columns ... ok
+test smk::tests::led_peek_reads_the_fractions_without_taking_them ... ok
+test smk::tests::names ... ok
+test smk::tests::pad_frame_decodes_grb_in_chain_order ... ok
+test spiflash::part_tests::a_page_program_programs_every_byte_up_to_the_chips_size ... ok
+test spiflash::part_tests::the_flash_part_sets_the_fm1s_jedec_id ... ok
+test tests::a_power_cut_stops_half_way_through_an_op ... ok
+test tests::a_restored_flash_shows_through_xip ... ok
+test tests::a_word_over_the_end_of_a_ram_moves_the_bytes_that_are_there ... ok
+test tests::core_1_polling_timer4_does_not_move_the_clock ... ok
+test tests::core_1_starts_held_and_timer4_keeps_its_period ... ok
+test tests::flash_writes_show_through_xip ... ok
+test tests::fm1_lcd_timing_is_the_socs_own ... ok
+test tests::hw_unit_jobs_take_their_cycles_on_the_strict_clock ... ok
+test tests::pll0_reads_as_the_bootloader_left_it ... ok
+test tests::region_by_table_matches_the_chain ... ok
+test tests::sfr_table_matches_ranges ... ok
+test tests::smk37_spi1_done_bit_is_busy_after_a_read_modify_write ... ok
+test tests::spi1_con_clears_its_interrupt_enable ... ok
+test tests::spi1_interrupt_comes_after_the_bytes_time_on_the_wire ... ok
+test tests::spi1_interrupt_disabled_before_it_is_due_never_comes ... ok
+test tests::the_bytes_below_a_memory_are_not_its_first ... ok
+test tests::the_console_keeps_its_first_mebibyte ... ok
+test tests::the_sfc_decrypts_below_the_plain_window ... ok
+test tests::usb_frame_and_bus_reset_interrupts_are_acknowledged_independently ... ok
+test usb::reactive::tests::boundaries_and_fifo ... ok
+test usb::reactive::tests::bounded_queues_and_partial_recovery ... ok
+test usb::tests::a_polling_device_enumerates_and_talks_midi ... ok
+test usb::tests::a_short_configuration_fails_the_enumeration ... ok
+test usb::tests::a_usb_audio_device_is_recorded ... ok
+test usb::tests::midi_packets_round_trip ... ok
+test usb::tests::reactive_reenumeration_invalidates_both_directions ... ok
+test machine::tests::six_hundred_random_two_core_machines_with_a_handler_are_the_same_with_the_skip has been running for over 60 seconds
+test machine::tests::six_hundred_random_two_core_machines_with_a_handler_are_the_same_with_the_skip ... ok
+
+test result: ok. 171 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 122.59s
+
+     Running tests/hwdsp_fm1.rs (target/release/build/fm1-soc/799b5869751403e6/out/hwdsp_fm1-799b5869751403e6)
+
+running 3 tests
+test the_eq_model_returns_what_the_fm1_did ... ok
+test the_model_returns_what_the_fm1_did ... ok
+test the_src_model_returns_what_the_fm1_did ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+   Doc-tests fm1_soc
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s

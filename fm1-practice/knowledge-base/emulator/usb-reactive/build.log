@@ -1,0 +1,9 @@
+Tue Dec 22 20:09:47 UTC 2026
+rustc 1.100.1 (20ddd0171 2026-11-25)
+cargo 1.100.1 (3acc79c0c 2026-11-05)
+Linux x86_64
+cargo build --release --locked -p fm1-live
+    Blocking waiting for file lock on build directory
+   Compiling fm1-live v0.6.0 (/tmp/emu/crates/fm1-live)
+    Finished `release` profile [optimized] target(s) in 1m 44s
+863eb7d474cdb9fc45001288366abc8fb9925181e2e8d396ced2625c2a90518b  /tmp/emu/target/release/fm1-live

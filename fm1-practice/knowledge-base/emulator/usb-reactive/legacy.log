@@ -1,0 +1,16 @@
+--remote: cannot listen on 0.0.0.0 port 18137: loopback required
+bind_exit=1
+[   892 ms] usb: Configured { product: "FM-1", vid: 19530, pid: 51029 }
+[   893 ms] usb in:  90 2f 5a
+[   894 ms] usb in:  90 33 5a
+[   894 ms] usb in:  90 36 5a
+[  1200 ms] usb out: f0 00 32 45 00 00 00 40 7f f7
+[  1202 ms] usb in:  f0 00 32 45 58 01 00 00 23 4d 5a 44 79 05 26 4c 1a 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 20 06 f7
+usb: 486 SIE accesses (0.5 ms of CPU at 240 cycles each), 1 packets out, 3 in
+irq levels at the end: [], ie true, skipped 168040730 cycles
+last 40 ms: 4% of instructions in ISRs = 5.5 M ISR instructions per second (clock 240 MHz)
+LED on-fractions: 0:0.071 1:0.018 2:0.018 3:0.018 4:0.018 5:0.018 6:0.018 7:0.018 8:0.037 9:0.018 10:0.018 11:0.018 12:0.018 13:0.018 21:0.090 25:0.090 28:0.091
+work/panel.ppm at 1600 ms; LEDs lit: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 21, 25, 28], glowing: []; audio peak over the last 0.5 s: 4711
+flash: 103 erases / programs
+shot_exit=0
+db1642b2b6fa5c2cccb11ffd13878068bb28601678d3644049f99dc40e7edb8a  /tmp/V15.fwsc
