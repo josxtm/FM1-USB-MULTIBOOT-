@@ -3,20 +3,17 @@
   "version": "1.0.0",
   "date": "2026-12-22",
   "quality": "research",
-  "limitations": "FM1-EXT-ADA-001. Auditoría estática; siete blobs cotejados con commit 988cbb98eb45afeaedda7fa6bf9e1b63a2196a4f. GPL-3.0-only: sin copiar código a producto. No pruebas ejecutadas ni hardware, custodia privada pendiente, no merge. AUTO PATCH, FWI, OPTIMIZATION, STORAGE y USB HOST por DIR-SYNC #264 comentario 7964060529; no crear destinos ni reactivar proyectos.",
+  "limitations": "FM1-EXT-ADA-001. Auditoría estática; siete blobs cotejados con commit 988cbb98eb45afeaedda7fa6bf9e1b63a2196a4f. GPL-3.0-only: sin copiar código a producto. No pruebas ejecutadas ni hardware, custodia privada pendiente, no merge. AUTO PATCH, FWI, OPTIMIZATION, STORAGE y USB HOST por DIR-SYNC #264 comentario 7964060529; no crear destinos ni reactivar proyectos. Enrutamiento efectivo analyzer; restantes destinatarios por aviso DIR-SYNC, sin ampliar registro.",
   "tutorials": {},
   "catalogue": [],
   "extra_leads": [
     {
       "name": "Adafruit FM1 Flasher — FWSC streaming e integridad",
       "url": "https://github.com/adafruit/Adafruit_Learning_System_Guides/blob/988cbb98eb45afeaedda7fa6bf9e1b63a2196a4f/FM-1_Flasher/FM-1_Flasher_Code/lib/fm1proto.py",
-      "status": "Parser de cabecera 64 B, entradas 80 B, CRC16/XMODEM, SHA256, límites, solapes y streaming. check_sha256 acepta None; exigir hash disponible y verificado. No usar verify=False en instalación. Hash no implica firma.",
+      "status": "Parser de cabecera 64 B, entradas 80 B, CRC16/XMODEM, SHA256, límites, solapes y streaming. check_sha256 acepta None; exigir hash disponible y verificado. No usar verify=False en instalación. Hash no implica firma. Otros consumidores por DIR-SYNC #264: knowledge-radar, emulator-qa, multiboot. El registro técnico solo habilita índices practice/analyzer.",
       "module": "documentation.leads",
       "targets": [
-        "analyzer",
-        "knowledge-radar",
-        "emulator-qa",
-        "multiboot"
+        "analyzer"
       ],
       "verification_status": "confirmed",
       "evidence": [
@@ -26,21 +23,16 @@
         }
       ],
       "integration_status": {
-        "analyzer": "pending",
-        "knowledge-radar": "pending",
-        "emulator-qa": "pending",
-        "multiboot": "pending"
+        "analyzer": "pending"
       }
     },
     {
       "name": "Adafruit FM1 Flasher — Máquina de estados OTA",
       "url": "https://github.com/adafruit/Adafruit_Learning_System_Guides/blob/988cbb98eb45afeaedda7fa6bf9e1b63a2196a4f/FM-1_Flasher/FM-1_Flasher_Code/lib/fm1update.py",
-      "status": "Transferencia a petición del dispositivo, dos etapas, reenumeración, repetición finish, timeouts. Identidad final no acredita hash completo. No equivale al protocolo m-bootloader.",
+      "status": "Transferencia a petición del dispositivo, dos etapas, reenumeración, repetición finish, timeouts. Identidad final no acredita hash completo. No equivale al protocolo m-bootloader. Otros consumidores por DIR-SYNC #264: multiboot, emulator-qa. El registro técnico solo habilita índices practice/analyzer.",
       "module": "documentation.leads",
       "targets": [
-        "analyzer",
-        "multiboot",
-        "emulator-qa"
+        "analyzer"
       ],
       "verification_status": "confirmed",
       "evidence": [
@@ -50,19 +42,16 @@
         }
       ],
       "integration_status": {
-        "analyzer": "pending",
-        "multiboot": "pending",
-        "emulator-qa": "pending"
+        "analyzer": "pending"
       }
     },
     {
       "name": "Adafruit FM1 Flasher — USB MIDI y reenumeración",
       "url": "https://github.com/adafruit/Adafruit_Learning_System_Guides/blob/988cbb98eb45afeaedda7fa6bf9e1b63a2196a4f/FM-1_Flasher/FM-1_Flasher_Code/lib/fm1usb.py",
-      "status": "Transporte separado, data toggles y recuperación de enlace. Probar desconexión y múltiples candidatos sin TX físico.",
+      "status": "Transporte separado, data toggles y recuperación de enlace. Probar desconexión y múltiples candidatos sin TX físico. Otros consumidores por DIR-SYNC #264: emulator-qa. El registro técnico solo habilita índices practice/analyzer.",
       "module": "documentation.leads",
       "targets": [
-        "analyzer",
-        "emulator-qa"
+        "analyzer"
       ],
       "verification_status": "confirmed",
       "evidence": [
@@ -72,17 +61,15 @@
         }
       ],
       "integration_status": {
-        "analyzer": "pending",
-        "emulator-qa": "pending"
+        "analyzer": "pending"
       }
     },
     {
       "name": "Adafruit FM1 Flasher — Catálogo y persistencia",
       "url": "https://github.com/adafruit/Adafruit_Learning_System_Guides/blob/988cbb98eb45afeaedda7fa6bf9e1b63a2196a4f/FM-1_Flasher/FM-1_Flasher_Code/lib/fm1catalog.py",
-      "status": "Metadatos y SHA/tamaño, descargas parciales; replace elimina destino antes de rename, no transacción atómica. Usar objetos inmutables y manifiestos. chip old=solo antiguo, new=ambos según upstream, any=no chequeo, vacío=desconocido.",
+      "status": "Metadatos y SHA/tamaño, descargas parciales; replace elimina destino antes de rename, no transacción atómica. Usar objetos inmutables y manifiestos. chip old=solo antiguo, new=ambos según upstream, any=no chequeo, vacío=desconocido. Otros consumidores por DIR-SYNC #264: knowledge-radar. El registro técnico solo habilita índices practice/analyzer.",
       "module": "documentation.leads",
       "targets": [
-        "knowledge-radar",
         "analyzer"
       ],
       "verification_status": "confirmed",
@@ -93,19 +80,16 @@
         }
       ],
       "integration_status": {
-        "knowledge-radar": "pending",
         "analyzer": "pending"
       }
     },
     {
       "name": "Adafruit FM1 Flasher — Cabecera Flash y estado por unidad",
       "url": "https://github.com/adafruit/Adafruit_Learning_System_Guides/blob/988cbb98eb45afeaedda7fa6bf9e1b63a2196a4f/FM-1_Flasher/FM-1_Flasher_Code/lib/fm1ui/heads.py",
-      "status": "CRC de cabecera 16 KiB, avisos de incompatibilidad por loader; historial global y caché slug/version no acreditan estado físico. Separar unidad y revisión; no instalar puente automáticamente.",
+      "status": "CRC de cabecera 16 KiB, avisos de incompatibilidad por loader; historial global y caché slug/version no acreditan estado físico. Separar unidad y revisión; no instalar puente automáticamente. Otros consumidores por DIR-SYNC #264: multiboot, emulator-qa. El registro técnico solo habilita índices practice/analyzer.",
       "module": "documentation.leads",
       "targets": [
-        "multiboot",
-        "analyzer",
-        "emulator-qa"
+        "analyzer"
       ],
       "verification_status": "confirmed",
       "evidence": [
@@ -115,20 +99,16 @@
         }
       ],
       "integration_status": {
-        "multiboot": "pending",
-        "analyzer": "pending",
-        "emulator-qa": "pending"
+        "analyzer": "pending"
       }
     },
     {
       "name": "Adafruit FM1 Flasher — Filtro de chip",
       "url": "https://github.com/adafruit/Adafruit_Learning_System_Guides/blob/988cbb98eb45afeaedda7fa6bf9e1b63a2196a4f/FM-1_Flasher/FM-1_Flasher_Code/lib/fm1ui/catalog.py",
-      "status": "Filtro manual que oculta old. Referencias externas 0x856014 y UC25HQ80 0xB36014; no lectura física propia. No interpretar any como certificación.",
+      "status": "Filtro manual que oculta old. Referencias externas 0x856014 y UC25HQ80 0xB36014; no lectura física propia. No interpretar any como certificación. Otros consumidores por DIR-SYNC #264: knowledge-radar, multiboot. El registro técnico solo habilita índices practice/analyzer.",
       "module": "documentation.leads",
       "targets": [
-        "analyzer",
-        "knowledge-radar",
-        "multiboot"
+        "analyzer"
       ],
       "verification_status": "confirmed",
       "evidence": [
@@ -138,19 +118,16 @@
         }
       ],
       "integration_status": {
-        "analyzer": "pending",
-        "knowledge-radar": "pending",
-        "multiboot": "pending"
+        "analyzer": "pending"
       }
     },
     {
       "name": "Adafruit FM1 Flasher — Selector manual NEW",
       "url": "https://github.com/adafruit/Adafruit_Learning_System_Guides/blob/988cbb98eb45afeaedda7fa6bf9e1b63a2196a4f/FM-1_Flasher/FM-1_Flasher_Code/lib/fm1ui/settings.py",
-      "status": "Ajuste manual de UI, no detección JEDEC; exigir evidencia de revisión y bloquear desconocidos antes de escritura.",
+      "status": "Ajuste manual de UI, no detección JEDEC; exigir evidencia de revisión y bloquear desconocidos antes de escritura. Otros consumidores por DIR-SYNC #264: multiboot. El registro técnico solo habilita índices practice/analyzer.",
       "module": "documentation.leads",
       "targets": [
-        "analyzer",
-        "multiboot"
+        "analyzer"
       ],
       "verification_status": "confirmed",
       "evidence": [
@@ -160,8 +137,7 @@
         }
       ],
       "integration_status": {
-        "analyzer": "pending",
-        "multiboot": "pending"
+        "analyzer": "pending"
       }
     }
   ]
