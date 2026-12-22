@@ -1,0 +1,677 @@
+{
+  "cases": [
+    {
+      "detail": {
+        "expected": "invalid firmware metadata",
+        "observed": "FM1Error: invalid firmware metadata"
+      },
+      "id": "N01_MISSING_METADATA_SHA",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "expected": "stock firmware check failed",
+        "observed": "FM1Error: stock firmware check failed"
+      },
+      "id": "N02_WRONG_METADATA_SHA",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "expected": "package SHA-256 check failed",
+        "observed": "FM1Error: package SHA-256 check failed"
+      },
+      "id": "N03_WRONG_CONTENT_SHA",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "expected": "entry CRC failed",
+        "observed": "FM1Error: entry CRC failed: flash.bin"
+      },
+      "id": "N04_CRC",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "expected": "digest mismatch",
+        "observed": "FM1Error: digest mismatch"
+      },
+      "id": "ADA01_WRONG_COMPUTED_DIGEST",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "defect_reproduced": true,
+        "expected_security": "reject",
+        "observed": "accepts unavailable digest"
+      },
+      "id": "ADA01_MISSING_COMPUTED_DIGEST",
+      "status": "FAIL"
+    },
+    {
+      "detail": {
+        "after_present": false,
+        "before": "dd842600456cdda66a29d2ffd4e6c3c0e9bbdf4201883abdfe1189862f48418b",
+        "defect_reproduced": true,
+        "errno": 2,
+        "error": "FileNotFoundError"
+      },
+      "id": "ADA04_PERSISTENCE",
+      "status": "FAIL"
+    },
+    {
+      "detail": {
+        "accepted_bytes": {
+          "app": 22017,
+          "loader": 603136
+        },
+        "actual_virtual_flash": "NOT_EXECUTED",
+        "error": null,
+        "expected_factory_sha256": "ecad0b8620f9d784d46c8da1e3c5de02c40214649ed8dec218026431046aad25",
+        "expected_flash_entry_sha256": "c1068a403c04a6378a626afb66cc217f72d13f10aa200e983b7a9817cc1dac03",
+        "factory_chunks": 32,
+        "factory_received_sha256": "ecad0b8620f9d784d46c8da1e3c5de02c40214649ed8dec218026431046aad25",
+        "fault_injected": false,
+        "final_identity": "FM-1_015",
+        "finish_markers": [
+          [
+            "app",
+            3758096384
+          ],
+          [
+            "app",
+            3758096384
+          ],
+          [
+            "loader",
+            4026531840
+          ]
+        ],
+        "frames": 3761,
+        "identities": [
+          "FM-1_900",
+          "FM-1_900",
+          "ota-FM-1_015",
+          "FM-1_015",
+          "FM-1_015",
+          "FM-1_015",
+          "FM-1_015"
+        ],
+        "reconstructed_covered_bytes": 603136,
+        "resets": [
+          "loader",
+          "app"
+        ],
+        "shadow_final_sha256": "a4c558a2437e79755be3ad71049d394089ef9d38152954ad246c5af0105405a5",
+        "shadow_flash_entry_sha256": "c1068a403c04a6378a626afb66cc217f72d13f10aa200e983b7a9817cc1dac03",
+        "shadow_initial_sha256": "0e72bede5e46bce4884ac560a421b78c21d23b0c503920a066a7abdad6c51dd1",
+        "stage2_expected_bytes": 603136,
+        "trace_sha256": "94b20e16201dd387162e6d66957374561932a12cf80fe27010a2561359852e6a",
+        "virtual_ms": 21920,
+        "wire_invalid": 0
+      },
+      "id": "P01_TRANSFER_REFERENCE",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "accepted_bytes": {
+          "app": 22017,
+          "loader": 603136
+        },
+        "actual_virtual_flash": "NOT_EXECUTED",
+        "error": null,
+        "expected_factory_sha256": "ecad0b8620f9d784d46c8da1e3c5de02c40214649ed8dec218026431046aad25",
+        "expected_flash_entry_sha256": "c1068a403c04a6378a626afb66cc217f72d13f10aa200e983b7a9817cc1dac03",
+        "factory_chunks": 32,
+        "factory_received_sha256": "ecad0b8620f9d784d46c8da1e3c5de02c40214649ed8dec218026431046aad25",
+        "fault_injected": true,
+        "final_identity": "FM-1_015",
+        "finish_markers": [
+          [
+            "app",
+            3758096384
+          ],
+          [
+            "app",
+            3758096384
+          ],
+          [
+            "loader",
+            4026531840
+          ]
+        ],
+        "frames": 3762,
+        "identities": [
+          "FM-1_900",
+          "FM-1_900",
+          "ota-FM-1_015",
+          "FM-1_015",
+          "FM-1_015",
+          "FM-1_015",
+          "FM-1_015"
+        ],
+        "note": "Initial injector changed a header bit, not checksum. Retained as separate valid malformed-header case; corrected targeted run N05b.",
+        "reconstructed_covered_bytes": 603136,
+        "resets": [
+          "loader",
+          "app"
+        ],
+        "shadow_final_sha256": "a4c558a2437e79755be3ad71049d394089ef9d38152954ad246c5af0105405a5",
+        "shadow_flash_entry_sha256": "c1068a403c04a6378a626afb66cc217f72d13f10aa200e983b7a9817cc1dac03",
+        "shadow_initial_sha256": "0e72bede5e46bce4884ac560a421b78c21d23b0c503920a066a7abdad6c51dd1",
+        "stage2_expected_bytes": 603136,
+        "trace_sha256": "99670c50fcf464147b51535bb9f97ffa7f90b0600b2d9c5a3f07a86b2d5d768e",
+        "virtual_ms": 22920,
+        "wire_invalid": 1
+      },
+      "id": "N05a_BAD_VENDOR_HEADER_RECOVERY",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "accepted_bytes": {
+          "app": 22017,
+          "loader": 603136
+        },
+        "actual_virtual_flash": "NOT_EXECUTED",
+        "error": null,
+        "expected_factory_sha256": "ecad0b8620f9d784d46c8da1e3c5de02c40214649ed8dec218026431046aad25",
+        "expected_flash_entry_sha256": "c1068a403c04a6378a626afb66cc217f72d13f10aa200e983b7a9817cc1dac03",
+        "factory_chunks": 32,
+        "factory_received_sha256": "ecad0b8620f9d784d46c8da1e3c5de02c40214649ed8dec218026431046aad25",
+        "fault_injected": true,
+        "final_identity": "FM-1_015",
+        "finish_markers": [
+          [
+            "app",
+            3758096384
+          ],
+          [
+            "app",
+            3758096384
+          ],
+          [
+            "loader",
+            4026531840
+          ]
+        ],
+        "frames": 3762,
+        "identities": [
+          "FM-1_900",
+          "FM-1_900",
+          "ota-FM-1_015",
+          "FM-1_015",
+          "FM-1_015",
+          "FM-1_015",
+          "FM-1_015"
+        ],
+        "reconstructed_covered_bytes": 603136,
+        "resets": [
+          "loader",
+          "app"
+        ],
+        "shadow_final_sha256": "a4c558a2437e79755be3ad71049d394089ef9d38152954ad246c5af0105405a5",
+        "shadow_flash_entry_sha256": "c1068a403c04a6378a626afb66cc217f72d13f10aa200e983b7a9817cc1dac03",
+        "shadow_initial_sha256": "0e72bede5e46bce4884ac560a421b78c21d23b0c503920a066a7abdad6c51dd1",
+        "stage2_expected_bytes": 603136,
+        "trace_sha256": "7ddcb243a6a822c5bd316d71f56293d6ddd115477a04523424d4212fcef19c06",
+        "virtual_ms": 22920,
+        "wire_invalid": 1
+      },
+      "id": "N05b_WIRE_CHECKSUM_RECOVERY",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "accepted_bytes": {
+          "app": 22017,
+          "loader": 603136
+        },
+        "actual_virtual_flash": "NOT_EXECUTED",
+        "error": null,
+        "expected_factory_sha256": "ecad0b8620f9d784d46c8da1e3c5de02c40214649ed8dec218026431046aad25",
+        "expected_flash_entry_sha256": "c1068a403c04a6378a626afb66cc217f72d13f10aa200e983b7a9817cc1dac03",
+        "factory_chunks": 32,
+        "factory_received_sha256": "ecad0b8620f9d784d46c8da1e3c5de02c40214649ed8dec218026431046aad25",
+        "fault_injected": true,
+        "final_identity": "FM-1_015",
+        "finish_markers": [
+          [
+            "app",
+            3758096384
+          ],
+          [
+            "app",
+            3758096384
+          ],
+          [
+            "loader",
+            4026531840
+          ]
+        ],
+        "frames": 3762,
+        "identities": [
+          "FM-1_900",
+          "FM-1_900",
+          "ota-FM-1_015",
+          "FM-1_015",
+          "FM-1_015",
+          "FM-1_015",
+          "FM-1_015"
+        ],
+        "reconstructed_covered_bytes": 603136,
+        "resets": [
+          "loader",
+          "app"
+        ],
+        "shadow_final_sha256": "a4c558a2437e79755be3ad71049d394089ef9d38152954ad246c5af0105405a5",
+        "shadow_flash_entry_sha256": "c1068a403c04a6378a626afb66cc217f72d13f10aa200e983b7a9817cc1dac03",
+        "shadow_initial_sha256": "0e72bede5e46bce4884ac560a421b78c21d23b0c503920a066a7abdad6c51dd1",
+        "stage2_expected_bytes": 603136,
+        "trace_sha256": "0517d44e878e9ceefe39c49346bef4dea5730fa9f0c1f6acd3dc60445bec972d",
+        "virtual_ms": 22920,
+        "wire_invalid": 1
+      },
+      "id": "N06_TRUNCATED_REQUEST_RECOVERY",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "accepted_bytes": {
+          "app": 0,
+          "loader": 0
+        },
+        "actual_virtual_flash": "NOT_EXECUTED",
+        "error": {
+          "kind": "FM1Error",
+          "message": "request outside package"
+        },
+        "expected_factory_sha256": "ecad0b8620f9d784d46c8da1e3c5de02c40214649ed8dec218026431046aad25",
+        "expected_flash_entry_sha256": "c1068a403c04a6378a626afb66cc217f72d13f10aa200e983b7a9817cc1dac03",
+        "factory_chunks": 0,
+        "factory_received_sha256": "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe",
+        "fault_injected": true,
+        "final_identity": "FM-1_900",
+        "finish_markers": [],
+        "frames": 7,
+        "identities": [
+          "FM-1_900",
+          "FM-1_900"
+        ],
+        "reconstructed_covered_bytes": 0,
+        "resets": [],
+        "shadow_final_sha256": "0e72bede5e46bce4884ac560a421b78c21d23b0c503920a066a7abdad6c51dd1",
+        "shadow_flash_entry_sha256": "e965e2af5c543236eb13bd05519b3ffa984b5edb2b24d6f0929c1c9661263686",
+        "shadow_initial_sha256": "0e72bede5e46bce4884ac560a421b78c21d23b0c503920a066a7abdad6c51dd1",
+        "stage2_expected_bytes": 603136,
+        "trace_sha256": "bc3e2cbe2a7e6dcf382a043414e3ed55f8f75c1d22d0d373e405dcc4a83eb8af",
+        "virtual_ms": 3500,
+        "wire_invalid": 0
+      },
+      "id": "N07_OUT_OF_RANGE",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "accepted_bytes": {
+          "app": 0,
+          "loader": 0
+        },
+        "actual_virtual_flash": "NOT_EXECUTED",
+        "error": {
+          "kind": "FM1Error",
+          "message": "invalid request length"
+        },
+        "expected_factory_sha256": "ecad0b8620f9d784d46c8da1e3c5de02c40214649ed8dec218026431046aad25",
+        "expected_flash_entry_sha256": "c1068a403c04a6378a626afb66cc217f72d13f10aa200e983b7a9817cc1dac03",
+        "factory_chunks": 0,
+        "factory_received_sha256": "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe",
+        "fault_injected": true,
+        "final_identity": "FM-1_900",
+        "finish_markers": [],
+        "frames": 7,
+        "identities": [
+          "FM-1_900",
+          "FM-1_900"
+        ],
+        "reconstructed_covered_bytes": 0,
+        "resets": [],
+        "shadow_final_sha256": "0e72bede5e46bce4884ac560a421b78c21d23b0c503920a066a7abdad6c51dd1",
+        "shadow_flash_entry_sha256": "e965e2af5c543236eb13bd05519b3ffa984b5edb2b24d6f0929c1c9661263686",
+        "shadow_initial_sha256": "0e72bede5e46bce4884ac560a421b78c21d23b0c503920a066a7abdad6c51dd1",
+        "stage2_expected_bytes": 603136,
+        "trace_sha256": "063fbc1b54bc8609da1c409d93dc0e5a29f7864aa08b141f806d1b950e14c69e",
+        "virtual_ms": 3500,
+        "wire_invalid": 0
+      },
+      "id": "N08_LENGTH_513",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "accepted_bytes": {
+          "app": 0,
+          "loader": 0
+        },
+        "actual_virtual_flash": "NOT_EXECUTED",
+        "error": {
+          "kind": "AssertionError",
+          "message": "served bytes differ at 0x0"
+        },
+        "expected_factory_sha256": "ecad0b8620f9d784d46c8da1e3c5de02c40214649ed8dec218026431046aad25",
+        "expected_flash_entry_sha256": "c1068a403c04a6378a626afb66cc217f72d13f10aa200e983b7a9817cc1dac03",
+        "factory_chunks": 0,
+        "factory_received_sha256": "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe",
+        "fault_injected": true,
+        "final_identity": "FM-1_900",
+        "finish_markers": [],
+        "frames": 9,
+        "identities": [
+          "FM-1_900",
+          "FM-1_900"
+        ],
+        "reconstructed_covered_bytes": 0,
+        "resets": [],
+        "shadow_final_sha256": "0e72bede5e46bce4884ac560a421b78c21d23b0c503920a066a7abdad6c51dd1",
+        "shadow_flash_entry_sha256": "e965e2af5c543236eb13bd05519b3ffa984b5edb2b24d6f0929c1c9661263686",
+        "shadow_initial_sha256": "0e72bede5e46bce4884ac560a421b78c21d23b0c503920a066a7abdad6c51dd1",
+        "stage2_expected_bytes": 603136,
+        "trace_sha256": "14693b2559b9c0a48c63a0612be1eecc196845fa788d3bf22564a61f6bc39002",
+        "virtual_ms": 3510,
+        "wire_invalid": 0
+      },
+      "id": "N09_TRUNCATED_REPLY",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "accepted_bytes": {
+          "app": 512,
+          "loader": 0
+        },
+        "actual_virtual_flash": "NOT_EXECUTED",
+        "error": {
+          "kind": "AssertionError",
+          "message": "reply header does not echo the request"
+        },
+        "expected_factory_sha256": "ecad0b8620f9d784d46c8da1e3c5de02c40214649ed8dec218026431046aad25",
+        "expected_flash_entry_sha256": "c1068a403c04a6378a626afb66cc217f72d13f10aa200e983b7a9817cc1dac03",
+        "factory_chunks": 0,
+        "factory_received_sha256": "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe",
+        "fault_injected": true,
+        "final_identity": "FM-1_900",
+        "finish_markers": [],
+        "frames": 12,
+        "identities": [
+          "FM-1_900",
+          "FM-1_900"
+        ],
+        "reconstructed_covered_bytes": 0,
+        "resets": [],
+        "shadow_final_sha256": "0e72bede5e46bce4884ac560a421b78c21d23b0c503920a066a7abdad6c51dd1",
+        "shadow_flash_entry_sha256": "e965e2af5c543236eb13bd05519b3ffa984b5edb2b24d6f0929c1c9661263686",
+        "shadow_initial_sha256": "0e72bede5e46bce4884ac560a421b78c21d23b0c503920a066a7abdad6c51dd1",
+        "stage2_expected_bytes": 603136,
+        "trace_sha256": "11fa6e42e2e4e84dd9bc7e0a0aad9897833b3321a2900efd18ba0ea97d9a2ee8",
+        "virtual_ms": 3520,
+        "wire_invalid": 0
+      },
+      "id": "N10_DUPLICATE_OLD_REPLY",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "accepted_bytes": {
+          "app": 22017,
+          "loader": 603136
+        },
+        "actual_virtual_flash": "NOT_EXECUTED",
+        "error": null,
+        "expected_factory_sha256": "ecad0b8620f9d784d46c8da1e3c5de02c40214649ed8dec218026431046aad25",
+        "expected_flash_entry_sha256": "c1068a403c04a6378a626afb66cc217f72d13f10aa200e983b7a9817cc1dac03",
+        "factory_chunks": 32,
+        "factory_received_sha256": "ecad0b8620f9d784d46c8da1e3c5de02c40214649ed8dec218026431046aad25",
+        "fault_injected": true,
+        "final_identity": "FM-1_015",
+        "finish_markers": [
+          [
+            "app",
+            3758096384
+          ],
+          [
+            "app",
+            3758096384
+          ],
+          [
+            "loader",
+            4026531840
+          ]
+        ],
+        "frames": 3763,
+        "identities": [
+          "FM-1_900",
+          "FM-1_900",
+          "ota-FM-1_015",
+          "FM-1_015",
+          "FM-1_015",
+          "FM-1_015",
+          "FM-1_015"
+        ],
+        "reconstructed_covered_bytes": 603136,
+        "resets": [
+          "loader",
+          "app"
+        ],
+        "shadow_final_sha256": "a4c558a2437e79755be3ad71049d394089ef9d38152954ad246c5af0105405a5",
+        "shadow_flash_entry_sha256": "c1068a403c04a6378a626afb66cc217f72d13f10aa200e983b7a9817cc1dac03",
+        "shadow_initial_sha256": "0e72bede5e46bce4884ac560a421b78c21d23b0c503920a066a7abdad6c51dd1",
+        "stage2_expected_bytes": 603136,
+        "trace_sha256": "c446dc708f30cc7f3d93b6994dd5db4fc9e4b77ed42556f75b1bb4b7a5363b00",
+        "virtual_ms": 22920,
+        "wire_invalid": 0
+      },
+      "id": "N11_LOST_REPLY_RECOVERY",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "accepted_bytes": {
+          "app": 0,
+          "loader": 0
+        },
+        "actual_virtual_flash": "NOT_EXECUTED",
+        "error": {
+          "kind": "FM1Error",
+          "message": "device stopped requesting data"
+        },
+        "expected_factory_sha256": "ecad0b8620f9d784d46c8da1e3c5de02c40214649ed8dec218026431046aad25",
+        "expected_flash_entry_sha256": "c1068a403c04a6378a626afb66cc217f72d13f10aa200e983b7a9817cc1dac03",
+        "factory_chunks": 0,
+        "factory_received_sha256": "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe",
+        "fault_injected": true,
+        "final_identity": "FM-1_900",
+        "finish_markers": [],
+        "frames": 12,
+        "identities": [
+          "FM-1_900",
+          "FM-1_900"
+        ],
+        "reconstructed_covered_bytes": 0,
+        "resets": [],
+        "shadow_final_sha256": "0e72bede5e46bce4884ac560a421b78c21d23b0c503920a066a7abdad6c51dd1",
+        "shadow_flash_entry_sha256": "e965e2af5c543236eb13bd05519b3ffa984b5edb2b24d6f0929c1c9661263686",
+        "shadow_initial_sha256": "0e72bede5e46bce4884ac560a421b78c21d23b0c503920a066a7abdad6c51dd1",
+        "stage2_expected_bytes": 603136,
+        "trace_sha256": "3ead1de78c26c7b538269e2db3f8ecc6cf9ead8851d51b71191a95c2395867be",
+        "virtual_ms": 17510,
+        "wire_invalid": 0
+      },
+      "id": "N12_TIMEOUT",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "accepted_bytes": {
+          "app": 512,
+          "loader": 0
+        },
+        "actual_virtual_flash": "NOT_EXECUTED",
+        "error": {
+          "kind": "OSError",
+          "message": "QA synthetic disconnect during transfer"
+        },
+        "expected_factory_sha256": "ecad0b8620f9d784d46c8da1e3c5de02c40214649ed8dec218026431046aad25",
+        "expected_flash_entry_sha256": "c1068a403c04a6378a626afb66cc217f72d13f10aa200e983b7a9817cc1dac03",
+        "factory_chunks": 0,
+        "factory_received_sha256": "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe",
+        "fault_injected": true,
+        "final_identity": "FM-1_900",
+        "finish_markers": [],
+        "frames": 11,
+        "identities": [
+          "FM-1_900",
+          "FM-1_900"
+        ],
+        "reconstructed_covered_bytes": 0,
+        "resets": [],
+        "shadow_final_sha256": "0e72bede5e46bce4884ac560a421b78c21d23b0c503920a066a7abdad6c51dd1",
+        "shadow_flash_entry_sha256": "e965e2af5c543236eb13bd05519b3ffa984b5edb2b24d6f0929c1c9661263686",
+        "shadow_initial_sha256": "0e72bede5e46bce4884ac560a421b78c21d23b0c503920a066a7abdad6c51dd1",
+        "stage2_expected_bytes": 603136,
+        "trace_sha256": "1e3a4aee9eedc692d039ca98144388e5815034a2801a82238a8e78e3fe25638e",
+        "virtual_ms": 3520,
+        "wire_invalid": 0
+      },
+      "id": "N13_INTERRUPTION",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "accepted_bytes": {
+          "app": 0,
+          "loader": 0
+        },
+        "actual_virtual_flash": "NOT_EXECUTED",
+        "error": {
+          "kind": "FM1Error",
+          "message": "confirm the migration and reconnect with force"
+        },
+        "expected_factory_sha256": "ecad0b8620f9d784d46c8da1e3c5de02c40214649ed8dec218026431046aad25",
+        "expected_flash_entry_sha256": "c1068a403c04a6378a626afb66cc217f72d13f10aa200e983b7a9817cc1dac03",
+        "factory_chunks": 0,
+        "factory_received_sha256": "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe",
+        "fault_injected": false,
+        "final_identity": "FM-1_900",
+        "finish_markers": [],
+        "frames": 2,
+        "identities": [
+          "FM-1_900"
+        ],
+        "reconstructed_covered_bytes": 0,
+        "resets": [],
+        "shadow_final_sha256": "0e72bede5e46bce4884ac560a421b78c21d23b0c503920a066a7abdad6c51dd1",
+        "shadow_flash_entry_sha256": "e965e2af5c543236eb13bd05519b3ffa984b5edb2b24d6f0929c1c9661263686",
+        "shadow_initial_sha256": "0e72bede5e46bce4884ac560a421b78c21d23b0c503920a066a7abdad6c51dd1",
+        "stage2_expected_bytes": 603136,
+        "trace_sha256": "5bc1e870d27e067b85f3dfa76963a0c87be2ddc6c27196db12b27f2e3c58c971",
+        "virtual_ms": 0,
+        "wire_invalid": 0
+      },
+      "id": "N14_INCOMPATIBLE_IDENTITY",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "accepted_bytes": {
+          "app": 0,
+          "loader": 0
+        },
+        "actual_virtual_flash": "NOT_EXECUTED",
+        "error": {
+          "kind": "FM1Error",
+          "message": "more than one possible FM-1 found"
+        },
+        "expected_factory_sha256": "ecad0b8620f9d784d46c8da1e3c5de02c40214649ed8dec218026431046aad25",
+        "expected_flash_entry_sha256": "c1068a403c04a6378a626afb66cc217f72d13f10aa200e983b7a9817cc1dac03",
+        "factory_chunks": 0,
+        "factory_received_sha256": "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe",
+        "fault_injected": false,
+        "final_identity": "FM-1_900",
+        "finish_markers": [],
+        "frames": 4,
+        "identities": [
+          "FM-1_900",
+          "FM-1_901"
+        ],
+        "reconstructed_covered_bytes": 0,
+        "resets": [],
+        "shadow_final_sha256": "0e72bede5e46bce4884ac560a421b78c21d23b0c503920a066a7abdad6c51dd1",
+        "shadow_flash_entry_sha256": "e965e2af5c543236eb13bd05519b3ffa984b5edb2b24d6f0929c1c9661263686",
+        "shadow_initial_sha256": "0e72bede5e46bce4884ac560a421b78c21d23b0c503920a066a7abdad6c51dd1",
+        "stage2_expected_bytes": 603136,
+        "trace_sha256": "a51240adf3c33604a5462fc53f7e22aa28e978d0fbc09aae2e1528a2f6c36e01",
+        "virtual_ms": 0,
+        "wire_invalid": 0
+      },
+      "id": "N15_TWO_CANDIDATES",
+      "status": "PASS"
+    }
+  ],
+  "counts": {
+    "BLOCKED": 0,
+    "FAIL": 2,
+    "NOT_EXECUTED": 0,
+    "PASS": 18
+  },
+  "emulator_lab": {
+    "complete_ota": "NOT_EXECUTED",
+    "contract": "DIR-SYNC 7965751472; design only, no candidate SHA or implemented adapter observed",
+    "flash_before_after": "NOT_EXECUTED",
+    "reactive_transport": "BLOCKED_PENDING_CANDIDATE"
+  },
+  "firmware": {
+    "bytes": 699956,
+    "sha256": "db1642b2b6fa5c2cccb11ffd13878068bb28601678d3644049f99dc40e7edb8a",
+    "verified_unchanged_post_run": true
+  },
+  "historical_native": {
+    "identity": "PASS_REPORTED",
+    "kick_and_first_request": "PASS_REPORTED",
+    "loader_second_stage_final_flash": "NOT_EXECUTED",
+    "next_requested_block": "PASS_REPORTED",
+    "reactive_rpc": "BLOCKED_-32601",
+    "scope": "reported_by_prior_producer_only"
+  },
+  "inputs": {
+    "FM-1_Flasher_Code/lib/fm1catalog.py": {
+      "bytes": 14614,
+      "git_blob": "1cfb21afe83a8c45fd51622ed4878b568b6bc390",
+      "sha256": "33c598458558917029a94a86ea1f91fb389fde5d6e7970276181a5efe66563e1"
+    },
+    "FM-1_Flasher_Code/lib/fm1proto.py": {
+      "bytes": 22310,
+      "git_blob": "e98e2a75339d9de58771d85ed267b6d8913e7e3a",
+      "sha256": "a15fc28db7c7ac30e07433c07ee4a264166f4e353c464a58f19043f644174fed"
+    },
+    "FM-1_Flasher_Code/lib/fm1update.py": {
+      "bytes": 22226,
+      "git_blob": "ca451e11680ec191f8acdd6552860b11ddaa2c28",
+      "sha256": "255a5f288ce62ed72d192b6dd98bc8299c10d518b8850caed1ce6a59906a510a"
+    },
+    "tools/fake_fm1.py": {
+      "bytes": 10456,
+      "git_blob": "ba4d248f5d3d63e12025225c6b90d95a0c2cae64",
+      "sha256": "99b1ef91dabbd6693b43adecf99290e0a9738df81d0daa84b2cd554b16d1a987"
+    }
+  },
+  "scope": "FAKEFM1_PROTOCOL_MODEL_ONLY",
+  "upstream_archive": {
+    "bytes": 762046,
+    "crc": "PASS",
+    "sha256": "858ed3b374eaf66e483b5768af7dc8b0829214f1a4f79fb6d7ecd53f7497bdbc",
+    "zip_entries": 76
+  },
+  "upstream_commit": "988cbb98eb45afeaedda7fa6bf9e1b63a2196a4f"
+}

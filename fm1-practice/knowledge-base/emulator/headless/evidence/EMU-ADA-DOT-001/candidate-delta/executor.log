@@ -1,0 +1,12 @@
+Sanitized transcript of prelaunch environment check, 2026-12-22.
+bwrap --unshare-net ... /usr/bin/true
+bwrap: loopback: Failed to create NETLINK_ROUTE socket: Operation not permitted
+bwrap_test=1
+unshare -Urn true
+sandbox_test=0
+unshare -Urn bash -c 'ip link set lo up && ip -br addr'
+Cannot open netlink socket: Operation not permitted
+isolation=1
+python3 -m pip show websocket-client
+WARNING: Package(s) not found: websocket-client
+No execution of candidate binary; no permissions expanded; no hardware.
