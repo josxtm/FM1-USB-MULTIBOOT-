@@ -11,7 +11,7 @@
       "name": "Adafruit FM1 Flasher — FWSC streaming e integridad",
       "url": "https://github.com/adafruit/Adafruit_Learning_System_Guides/blob/988cbb98eb45afeaedda7fa6bf9e1b63a2196a4f/FM-1_Flasher/FM-1_Flasher_Code/lib/fm1proto.py",
       "status": "Parser de cabecera 64 B, entradas 80 B, CRC16/XMODEM, SHA256, límites, solapes y streaming. check_sha256 acepta None; exigir hash disponible y verificado. No usar verify=False en instalación. Hash no implica firma.",
-      "module": "firmware.external-audit",
+      "module": "documentation.leads",
       "targets": [
         "analyzer",
         "knowledge-radar",
@@ -36,7 +36,7 @@
       "name": "Adafruit FM1 Flasher — Máquina de estados OTA",
       "url": "https://github.com/adafruit/Adafruit_Learning_System_Guides/blob/988cbb98eb45afeaedda7fa6bf9e1b63a2196a4f/FM-1_Flasher/FM-1_Flasher_Code/lib/fm1update.py",
       "status": "Transferencia a petición del dispositivo, dos etapas, reenumeración, repetición finish, timeouts. Identidad final no acredita hash completo. No equivale al protocolo m-bootloader.",
-      "module": "firmware.external-audit",
+      "module": "documentation.leads",
       "targets": [
         "analyzer",
         "multiboot",
@@ -59,7 +59,7 @@
       "name": "Adafruit FM1 Flasher — USB MIDI y reenumeración",
       "url": "https://github.com/adafruit/Adafruit_Learning_System_Guides/blob/988cbb98eb45afeaedda7fa6bf9e1b63a2196a4f/FM-1_Flasher/FM-1_Flasher_Code/lib/fm1usb.py",
       "status": "Transporte separado, data toggles y recuperación de enlace. Probar desconexión y múltiples candidatos sin TX físico.",
-      "module": "firmware.external-audit",
+      "module": "documentation.leads",
       "targets": [
         "analyzer",
         "emulator-qa"
@@ -80,7 +80,7 @@
       "name": "Adafruit FM1 Flasher — Catálogo y persistencia",
       "url": "https://github.com/adafruit/Adafruit_Learning_System_Guides/blob/988cbb98eb45afeaedda7fa6bf9e1b63a2196a4f/FM-1_Flasher/FM-1_Flasher_Code/lib/fm1catalog.py",
       "status": "Metadatos y SHA/tamaño, descargas parciales; replace elimina destino antes de rename, no transacción atómica. Usar objetos inmutables y manifiestos. chip old=solo antiguo, new=ambos según upstream, any=no chequeo, vacío=desconocido.",
-      "module": "firmware.external-audit",
+      "module": "documentation.leads",
       "targets": [
         "knowledge-radar",
         "analyzer"
@@ -101,7 +101,7 @@
       "name": "Adafruit FM1 Flasher — Cabecera Flash y estado por unidad",
       "url": "https://github.com/adafruit/Adafruit_Learning_System_Guides/blob/988cbb98eb45afeaedda7fa6bf9e1b63a2196a4f/FM-1_Flasher/FM-1_Flasher_Code/lib/fm1ui/heads.py",
       "status": "CRC de cabecera 16 KiB, avisos de incompatibilidad por loader; historial global y caché slug/version no acreditan estado físico. Separar unidad y revisión; no instalar puente automáticamente.",
-      "module": "firmware.external-audit",
+      "module": "documentation.leads",
       "targets": [
         "multiboot",
         "analyzer",
@@ -124,7 +124,7 @@
       "name": "Adafruit FM1 Flasher — Filtro de chip",
       "url": "https://github.com/adafruit/Adafruit_Learning_System_Guides/blob/988cbb98eb45afeaedda7fa6bf9e1b63a2196a4f/FM-1_Flasher/FM-1_Flasher_Code/lib/fm1ui/catalog.py",
       "status": "Filtro manual que oculta old. Referencias externas 0x856014 y UC25HQ80 0xB36014; no lectura física propia. No interpretar any como certificación.",
-      "module": "firmware.external-audit",
+      "module": "documentation.leads",
       "targets": [
         "analyzer",
         "knowledge-radar",
@@ -147,7 +147,7 @@
       "name": "Adafruit FM1 Flasher — Selector manual NEW",
       "url": "https://github.com/adafruit/Adafruit_Learning_System_Guides/blob/988cbb98eb45afeaedda7fa6bf9e1b63a2196a4f/FM-1_Flasher/FM-1_Flasher_Code/lib/fm1ui/settings.py",
       "status": "Ajuste manual de UI, no detección JEDEC; exigir evidencia de revisión y bloquear desconocidos antes de escritura.",
-      "module": "firmware.external-audit",
+      "module": "documentation.leads",
       "targets": [
         "analyzer",
         "multiboot"
