@@ -1,0 +1,326 @@
+{
+  "schema": 1,
+  "version": "1.0.0",
+  "date": "2026-12-21",
+  "quality": "research",
+  "limitations": "Auditoría documental y estática selectiva; árbol completo 214 entradas sin truncamiento. No compilación, ejecución host ni pruebas físicas propias; compatibilidad OLD/NEW pendiente. Destinos solo del registro vigente; candidatos adicionales en status para coordinación, no integración. Revisión externa 4369325997a095061acb5bbfca24515584faaadc.",
+  "tutorials": {},
+  "catalogue": [
+    {
+      "name": "ForrestPanda fm1-midi-bridge",
+      "version": "0.2.0 / revisión 4369325",
+      "kind": "firmware",
+      "status": "Alpha; autor declara una unidad probada, sustituye sintetizador; sin validación propia",
+      "url": "https://github.com/ForrestPanda/fm1-midi-bridge/blob/4369325997a095061acb5bbfca24515584faaadc/README.md",
+      "module": "firmware.catalogue",
+      "targets": [
+        "practice",
+        "knowledge"
+      ],
+      "verification_status": "confirmed",
+      "evidence": [
+        {
+          "kind": "documentation",
+          "reference": "https://github.com/ForrestPanda/fm1-midi-bridge/blob/4369325997a095061acb5bbfca24515584faaadc/README.md"
+        }
+      ]
+    }
+  ],
+  "extra_leads": [
+    {
+      "name": "ForrestPanda — Hardware y mapa Flash",
+      "url": "https://github.com/ForrestPanda/fm1-midi-bridge/blob/4369325997a095061acb5bbfca24515584faaadc/docs/hardware.md",
+      "status": "AC791N, 512 KiB SRAM, 1 MiB NOR en unidad externa. Cabecera [0,0x4000), APP [0x4000,0x93000), VM modificado hasta 0xE0000; no extrapolar a OLD/NEW.",
+      "module": "documentation.leads",
+      "targets": [
+        "practice",
+        "multiboot",
+        "emulator-qa"
+      ],
+      "verification_status": "confirmed",
+      "evidence": [
+        {
+          "kind": "documentation",
+          "reference": "https://github.com/ForrestPanda/fm1-midi-bridge/blob/4369325997a095061acb5bbfca24515584faaadc/docs/hardware.md"
+        }
+      ]
+    },
+    {
+      "name": "ForrestPanda — SDK y empaquetado ELF",
+      "url": "https://github.com/ForrestPanda/fm1-midi-bridge/blob/4369325997a095061acb5bbfca24515584faaadc/docs/sdk-notes.md",
+      "status": "SDK AC79NN V1.2.1, XIP 0x02000120; concatenación .text/.data/.ram0_data/.cache_ram_data. No acredita ejecución integral SRAM.",
+      "module": "documentation.leads",
+      "targets": [
+        "multiboot",
+        "practice"
+      ],
+      "verification_status": "confirmed",
+      "evidence": [
+        {
+          "kind": "documentation",
+          "reference": "https://github.com/ForrestPanda/fm1-midi-bridge/blob/4369325997a095061acb5bbfca24515584faaadc/docs/sdk-notes.md"
+        }
+      ]
+    },
+    {
+      "name": "ForrestPanda — Matriz y retroiluminación",
+      "url": "https://github.com/ForrestPanda/fm1-midi-bridge/blob/4369325997a095061acb5bbfca24515584faaadc/app/input/matrix_port.c",
+      "status": "PA2 compartido con /OE; scan 100 us por columna, settle oscuro 4 us; ISR y estado en RAM. Verificar variante.",
+      "module": "documentation.leads",
+      "targets": [
+        "screen",
+        "emulator-qa"
+      ],
+      "verification_status": "confirmed",
+      "evidence": [
+        {
+          "kind": "source_code",
+          "reference": "https://github.com/ForrestPanda/fm1-midi-bridge/blob/4369325997a095061acb5bbfca24515584faaadc/app/input/matrix_port.c"
+        }
+      ]
+    },
+    {
+      "name": "ForrestPanda — LCD DMA",
+      "url": "https://github.com/ForrestPanda/fm1-midi-bridge/blob/4369325997a095061acb5bbfca24515584faaadc/app/ui/lcd.c",
+      "status": "DMA desde RAM, timeout 50 ms, degradación tras 3 fallos; revisar división por cero si ancho 0 antes de guardia en lcd_fill.",
+      "module": "documentation.leads",
+      "targets": [
+        "screen",
+        "emulator-qa"
+      ],
+      "verification_status": "confirmed",
+      "evidence": [
+        {
+          "kind": "source_code",
+          "reference": "https://github.com/ForrestPanda/fm1-midi-bridge/blob/4369325997a095061acb5bbfca24515584faaadc/app/ui/lcd.c"
+        }
+      ]
+    },
+    {
+      "name": "ForrestPanda — BLE central",
+      "url": "https://github.com/ForrestPanda/fm1-midi-bridge/blob/4369325997a095061acb5bbfca24515584faaadc/app/bt_ble/ble_host.c",
+      "status": "Timeout conexión 10 s, descubrimiento 15 s, pairing 4 s; recuperación bond obsoleto y orden de bytes. Un rol BLE a la vez; no acredita USB Host. Candidato APK BRIDGE/LINK.",
+      "module": "documentation.leads",
+      "targets": [
+        "analyzer",
+        "emulator-qa",
+        "multiboot"
+      ],
+      "verification_status": "confirmed",
+      "evidence": [
+        {
+          "kind": "source_code",
+          "reference": "https://github.com/ForrestPanda/fm1-midi-bridge/blob/4369325997a095061acb5bbfca24515584faaadc/app/bt_ble/ble_host.c"
+        }
+      ]
+    },
+    {
+      "name": "ForrestPanda — USB MIDI Device",
+      "url": "https://github.com/ForrestPanda/fm1-midi-bridge/blob/4369325997a095061acb5bbfca24515584faaadc/app/usb/usb_midi.c",
+      "status": "Clase USB MIDI Device, bulk IN/OUT, TXCSR y espera acotada; no confundir con USB Host. Candidato USB HOST como referencia negativa.",
+      "module": "documentation.leads",
+      "targets": [
+        "analyzer",
+        "emulator-qa"
+      ],
+      "verification_status": "confirmed",
+      "evidence": [
+        {
+          "kind": "source_code",
+          "reference": "https://github.com/ForrestPanda/fm1-midi-bridge/blob/4369325997a095061acb5bbfca24515584faaadc/app/usb/usb_midi.c"
+        }
+      ]
+    },
+    {
+      "name": "ForrestPanda — Router MIDI",
+      "url": "https://github.com/ForrestPanda/fm1-midi-bridge/blob/4369325997a095061acb5bbfca24515584faaadc/app/midi/router.c",
+      "status": "Filtros, remap, transposición, velocity, sinks. Candidato LINK, no sustituir motor existente.",
+      "module": "documentation.leads",
+      "targets": [
+        "analyzer",
+        "emulator-qa"
+      ],
+      "verification_status": "confirmed",
+      "evidence": [
+        {
+          "kind": "source_code",
+          "reference": "https://github.com/ForrestPanda/fm1-midi-bridge/blob/4369325997a095061acb5bbfca24515584faaadc/app/midi/router.c"
+        }
+      ]
+    },
+    {
+      "name": "ForrestPanda — Colisión notas",
+      "url": "https://github.com/ForrestPanda/fm1-midi-bridge/blob/4369325997a095061acb5bbfca24515584faaadc/app/midi/merge.c",
+      "status": "Contador por canal/nota, retrigger, supresión note-off mientras contador >1; revisar saturación y desconexión de fuentes. Candidato LINK.",
+      "module": "documentation.leads",
+      "targets": [
+        "analyzer",
+        "emulator-qa"
+      ],
+      "verification_status": "confirmed",
+      "evidence": [
+        {
+          "kind": "source_code",
+          "reference": "https://github.com/ForrestPanda/fm1-midi-bridge/blob/4369325997a095061acb5bbfca24515584faaadc/app/midi/merge.c"
+        }
+      ]
+    },
+    {
+      "name": "ForrestPanda — Grabador",
+      "url": "https://github.com/ForrestPanda/fm1-midi-bridge/blob/4369325997a095061acb5bbfca24515584faaadc/app/midi/recorder.c",
+      "status": "Grabador temporal finito, omite SysEx, bucle sin deriva acumulada; candidato TRACK STUDIO solo como fixture.",
+      "module": "documentation.leads",
+      "targets": [
+        "analyzer",
+        "emulator-qa"
+      ],
+      "verification_status": "confirmed",
+      "evidence": [
+        {
+          "kind": "source_code",
+          "reference": "https://github.com/ForrestPanda/fm1-midi-bridge/blob/4369325997a095061acb5bbfca24515584faaadc/app/midi/recorder.c"
+        }
+      ]
+    },
+    {
+      "name": "ForrestPanda — UART MIDI",
+      "url": "https://github.com/ForrestPanda/fm1-midi-bridge/blob/4369325997a095061acb5bbfca24515584faaadc/app/trs_uart.c",
+      "status": "PH8 UART1, DMA 256 bytes, latch HRXCNT y orden de flags, timeout 1 ms; revisar pérdida y alineación en overrun.",
+      "module": "documentation.leads",
+      "targets": [
+        "analyzer",
+        "emulator-qa",
+        "multiboot"
+      ],
+      "verification_status": "confirmed",
+      "evidence": [
+        {
+          "kind": "source_code",
+          "reference": "https://github.com/ForrestPanda/fm1-midi-bridge/blob/4369325997a095061acb5bbfca24515584faaadc/app/trs_uart.c"
+        }
+      ]
+    },
+    {
+      "name": "ForrestPanda — Actualización loader",
+      "url": "https://github.com/ForrestPanda/fm1-midi-bridge/blob/4369325997a095061acb5bbfca24515584faaadc/app/update/fm1_update.c",
+      "status": "CRC16 y lectura de verificación, cuerpo antes de cabecera, registro de actualización. CRC no autentica; candidato AUTO PATCH.",
+      "module": "documentation.leads",
+      "targets": [
+        "multiboot",
+        "analyzer",
+        "emulator-qa"
+      ],
+      "verification_status": "confirmed",
+      "evidence": [
+        {
+          "kind": "source_code",
+          "reference": "https://github.com/ForrestPanda/fm1-midi-bridge/blob/4369325997a095061acb5bbfca24515584faaadc/app/update/fm1_update.c"
+        }
+      ]
+    },
+    {
+      "name": "ForrestPanda — Recuperación",
+      "url": "https://github.com/ForrestPanda/fm1-midi-bridge/blob/4369325997a095061acb5bbfca24515584faaadc/docs/recovery.md",
+      "status": "Autor declara recuperación Mask ROM y restore-app, no restore integral ejecutado; RP2040 no validado. No ejecutar en equipo propio.",
+      "module": "documentation.leads",
+      "targets": [
+        "multiboot",
+        "practice",
+        "emulator-qa"
+      ],
+      "verification_status": "confirmed",
+      "evidence": [
+        {
+          "kind": "documentation",
+          "reference": "https://github.com/ForrestPanda/fm1-midi-bridge/blob/4369325997a095061acb5bbfca24515584faaadc/docs/recovery.md"
+        }
+      ]
+    },
+    {
+      "name": "ForrestPanda — Diagnóstico",
+      "url": "https://github.com/ForrestPanda/fm1-midi-bridge/blob/4369325997a095061acb5bbfca24515584faaadc/app/health.c",
+      "status": "Heartbeat, reset reason, CRC y log persistente ante stall; revisar desgaste y concurrencia. Candidato OPTIMIZATION LAB.",
+      "module": "documentation.leads",
+      "targets": [
+        "multiboot",
+        "analyzer",
+        "emulator-qa"
+      ],
+      "verification_status": "confirmed",
+      "evidence": [
+        {
+          "kind": "source_code",
+          "reference": "https://github.com/ForrestPanda/fm1-midi-bridge/blob/4369325997a095061acb5bbfca24515584faaadc/app/health.c"
+        }
+      ]
+    },
+    {
+      "name": "ForrestPanda — Editor SysEx",
+      "url": "https://github.com/ForrestPanda/fm1-midi-bridge/blob/4369325997a095061acb5bbfca24515584faaadc/docs/web-editor.md",
+      "status": "ID 7D no comercial, pack7, configuración y diagnóstico; protocolo específico del firmware, no universal. Candidato APK BRIDGE.",
+      "module": "documentation.leads",
+      "targets": [
+        "analyzer",
+        "emulator-qa"
+      ],
+      "verification_status": "confirmed",
+      "evidence": [
+        {
+          "kind": "documentation",
+          "reference": "https://github.com/ForrestPanda/fm1-midi-bridge/blob/4369325997a095061acb5bbfca24515584faaadc/docs/web-editor.md"
+        }
+      ]
+    },
+    {
+      "name": "ForrestPanda — Pruebas host",
+      "url": "https://github.com/ForrestPanda/fm1-midi-bridge/blob/4369325997a095061acb5bbfca24515584faaadc/tests/run_tests.sh",
+      "status": "7 familias de pruebas, 8 ejecutables, casos de paquete ausente pueden omitir pruebas; no ejecutadas independientemente.",
+      "module": "documentation.leads",
+      "targets": [
+        "emulator-qa"
+      ],
+      "verification_status": "confirmed",
+      "evidence": [
+        {
+          "kind": "source_code",
+          "reference": "https://github.com/ForrestPanda/fm1-midi-bridge/blob/4369325997a095061acb5bbfca24515584faaadc/tests/run_tests.sh"
+        }
+      ]
+    },
+    {
+      "name": "ForrestPanda — Licencias",
+      "url": "https://github.com/ForrestPanda/fm1-midi-bridge/blob/4369325997a095061acb5bbfca24515584faaadc/LICENSE",
+      "status": "MIT, Apache-2.0, GPL-3.0-only herramientas/loader, Bitstream Vera y bibliotecas binarias SDK. Verificar SPDX y obligaciones antes de importar.",
+      "module": "documentation.leads",
+      "targets": [
+        "knowledge",
+        "practice"
+      ],
+      "verification_status": "confirmed",
+      "evidence": [
+        {
+          "kind": "documentation",
+          "reference": "https://github.com/ForrestPanda/fm1-midi-bridge/blob/4369325997a095061acb5bbfca24515584faaadc/LICENSE"
+        }
+      ]
+    },
+    {
+      "name": "ForrestPanda — Radio y conectividad",
+      "url": "https://github.com/ForrestPanda/fm1-midi-bridge/blob/4369325997a095061acb5bbfca24515584faaadc/docs/ble-midi.md",
+      "status": "BLE MIDI 1.0, GATT y timestamps 13 bits; no acredita Wi-Fi operativo. iOS/macOS no probados.",
+      "module": "documentation.leads",
+      "targets": [
+        "wifi",
+        "analyzer",
+        "practice"
+      ],
+      "verification_status": "confirmed",
+      "evidence": [
+        {
+          "kind": "documentation",
+          "reference": "https://github.com/ForrestPanda/fm1-midi-bridge/blob/4369325997a095061acb5bbfca24515584faaadc/docs/ble-midi.md"
+        }
+      ]
+    }
+  ]
+}
