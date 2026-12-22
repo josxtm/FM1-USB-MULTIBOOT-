@@ -1,0 +1,43 @@
+{
+  "candidate_sha": "e6c32973027866a4bc54ccd59838677801783f97",
+  "cases": [
+    {
+      "detail": "client returned success silently when accepted=2 of 3; server contract promises whole-message admission, so this is robustness gap against contract violation, not observed real backend failure",
+      "id": "CX01_SHORT_ACCEPTED",
+      "status": "FAIL"
+    },
+    {
+      "detail": "client closed on generation change",
+      "id": "CX02_STALE_GENERATION",
+      "status": "PASS"
+    },
+    {
+      "detail": "client closed on increased dropped",
+      "id": "CX03_DROPPED",
+      "status": "PASS"
+    },
+    {
+      "detail": "client rejects wrong RPC correlation and closes",
+      "id": "CX04_RPC_ID",
+      "status": "PASS"
+    }
+  ],
+  "native_evidence": {
+    "archive_bytes": 2020573,
+    "archive_crc": "PASS 16 entries",
+    "archive_sha256": "af6cf338a859057824f6fa8a0096b9a554b4f305d34fe06d7c55c6ab6063dc28",
+    "binary_sha256": "863eb7d474cdb9fc45001288366abc8fb9925181e2e8d396ced2625c2a90518b",
+    "bwrap_error": "loopback: Failed to create NETLINK_ROUTE socket: Operation not permitted",
+    "firmware_sha256_unchanged": "db1642b2b6fa5c2cccb11ffd13878068bb28601678d3644049f99dc40e7edb8a",
+    "manifest": "15/15 private; 13/13 public",
+    "native_run": "NOT_EXECUTED",
+    "real_flash_readback": "NOT_EXECUTED",
+    "unshare_lo_error": "Cannot open netlink socket: Operation not permitted",
+    "unshare_lo_exit": 1,
+    "websocket_client": "not installed"
+  },
+  "native_execution": "BLOCKED_EXECUTOR",
+  "ota": "NOT_EXECUTED",
+  "scope": "SCRIPTED_RPC_CLIENT_UNIT_ONLY",
+  "transport_sha256": "6761757395443352bd8b817a7a095989f443d253c04ed8b7ab1729b64ff969f2"
+}
