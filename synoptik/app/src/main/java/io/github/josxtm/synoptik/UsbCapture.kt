@@ -63,10 +63,10 @@ internal class UsbInbox(private val mode: UsbProfile, private val generation: Lo
 }
 
 // UVCCamera.open() asks this hook for a default before setPreviewSize.
-private class StudioCamera : UVCCamera(UVCParam()) {
+private class StudioCamera(private val detail: Boolean) : UVCCamera(UVCParam()) {
     fun modes() = profiles(supportedSizeList.filter { it.type == MJPEG }.flatMap { size ->
         (size.fpsList + size.fps).map { UsbProfile(size.width, size.height, it) }
-    })
+    }, detail)
 
     override fun getSupportedSizeOne(): Size? = modes().firstOrNull()?.let {
         Size(MJPEG, it.width, it.height, it.fps, listOf(it.fps))
@@ -80,7 +80,7 @@ private suspend fun stream(
     var owned: StudioCamera? = null
     var renderer: RendererHolder? = null
     try {
-        withContext(Dispatchers.Main) { owned = StudioCamera() }
+        withContext(Dispatchers.Main) { owned = StudioCamera(connection.gate.preferDetail) }
         val camera = requireNotNull(owned)
         check(camera.open(block) == 0)
         val mode = camera.modes().firstOrNull {
@@ -100,12 +100,19 @@ private suspend fun stream(
         val inbox = UsbInbox(mode, connection.generation)
         camera.setFrameCallback(inbox::receive, UVCCamera.PIXEL_FORMAT_RGBX)
         camera.startPreview()
+        val control = camera.control
+        var controlState = readCameraControls(control)
+        connection.gate.controls = controlState
         emit("$mode · esperando imagen", null)
         var sample = elapsedRealtime()
         var last = sample
         var previousCount = 0L
         var rate = "midiendo"
         while (!connection.detached) {
+            connection.gate.cameraCommand.getAndSet(null)?.let { command ->
+                controlState = applyCameraCommand(control, command)
+                if (!connection.detached) connection.gate.controls = controlState
+            }
             val now = elapsedRealtime()
             if (now - sample >= 1000) {
                 val count = inbox.callbacks.get()

@@ -141,16 +141,16 @@ class MainActivity : ComponentActivity() {
                         )
                     }
                     Box(Modifier.fillMaxSize()) {
-                        Column(if (locked) Modifier.fillMaxSize() else Modifier.windowInsetsPadding(WindowInsets.safeDrawing).padding(16.dp)) {
-                            if (!locked) FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Column(if (locked) Modifier.fillMaxSize() else Modifier.windowInsetsPadding(WindowInsets.safeDrawing).padding(8.dp)) {
+                            if (!locked) FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalArrangement = Arrangement.spacedBy(0.dp)) {
                                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                    Image(painterResource(R.drawable.synoptik_icon), null, Modifier.size(36.dp))
-                                    Text("SYNOPTIK !!", style = MaterialTheme.typography.headlineSmall)
+                                    Image(painterResource(R.drawable.synoptik_icon), null, Modifier.size(24.dp))
+                                    Text("SYNOPTIK !!", style = MaterialTheme.typography.titleMedium)
                                 }
                                 if (diagnostic) {
                                     OutlinedButton(onClick = { diagnostic = false }) { Text("Volver al Studio") }
                                 } else {
-                                    OutlinedButton(onClick = { picker.launch(arrayOf("video/*")) }) { Text("Abrir vídeo") }
+                                    OutlinedButton(onClick = { picker.launch(arrayOf("video/*")) }) { Text("Vídeo") }
                                     OutlinedButton(onClick = {
                                         usb = null
                                         video = null
@@ -217,6 +217,7 @@ internal fun Studio(
     var status by remember { mutableStateOf("Conectando") }
     var received by remember { mutableLongStateOf(0) }
 
+    var cameraControls by remember { mutableStateOf(CameraControls()) }
     var currentGate by remember { mutableStateOf<UsbPublication?>(null) }
     fun clearUsb(reason: String) {
         frame = null
@@ -224,6 +225,7 @@ internal fun Studio(
         optical = OpticalOutput()
         action = null
         status = reason
+        cameraControls = CameraControls()
     }
     if (usb) LifecycleStartEffect(source) {
         onStopOrDispose {
@@ -243,10 +245,12 @@ internal fun Studio(
                         gate.clearIfLost(id) { clearUsb("Desconectada") }
                     }
                 }
+                gate.preferDetail = context.getSharedPreferences("source", 0).getBoolean("detail4k", true)
                 currentGate = gate
                 val watchdog = launch {
                     while (true) {
                         val now = SystemClock.elapsedRealtime()
+                        cameraControls = gate.controls
                         panels = panels?.expire(now)
                         if (frame != null && !freshUsbFrame(now, received)) {
                             frame = null
@@ -378,7 +382,7 @@ internal fun Studio(
         }
         return
     }
-    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Text(
             when {
                 usb && automatic -> "USB · ${opticalError ?: optical.label} · $status"
@@ -398,12 +402,12 @@ internal fun Studio(
             }) { Text("Volver a manual") }
         }
         if (!locked) FilterChip(desktop, onClick = { desktop = !desktop },
-            label = { Text(if (desktop) "Volver al editor" else "Escritorio libre · arrastra ↘ para ajustar") })
+            label = { Text(if (desktop) "Volver al editor" else "Escritorio libre") })
         BoxWithConstraints(Modifier.fillMaxWidth().weight(1f)) {
-            val wide = maxWidth >= 780.dp
+            val wide = maxWidth >= 600.dp
             val editRegion = regions[selected]
             val panelEditor: @Composable (Modifier) -> Unit = { modifier ->
-                Column(modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Column(modifier, verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     if (!usb) ReplayControls(playing, position, duration, onPlay = {
                         seekTo = if (!playing && position >= duration - 1) 0L else null
                         playing = !playing
@@ -412,7 +416,12 @@ internal fun Studio(
                         seekTo = it
                     })
                     frame?.let { current ->
+                        if (usb) CameraSettings(cameraControls) { currentGate?.cameraCommand?.set(it) }
+                        var showOptics by remember { mutableStateOf(false) }
                         if (usb && opticalFactory != null) {
+                            FilterChip(showOptics, onClick = { showOptics = !showOptics }, label = { Text("Calibración automática") })
+                        }
+                        if (usb && opticalFactory != null && (showOptics || optical.choices.isNotEmpty())) {
                             Text("Ajusta el LCD en posición de lectura con la carcasa visible. Calibra sin espejo. Confirma los centros (x, y) desde arriba a la izquierda.")
                             FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                                 fun switch(next: OpticalAction?) {
@@ -463,9 +472,9 @@ internal fun Studio(
             if (desktop) {
                 PanelPreviews(frame, regions, wide, Modifier.fillMaxSize(), panels, source ?: "demo", locked)
             } else if (wide) {
-                Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     panelEditor(Modifier.weight(1.25f).verticalScroll(rememberScrollState()))
-                    PanelPreviews(frame, regions, false, Modifier.weight(1f).verticalScroll(rememberScrollState()), panels)
+                    PanelPreviews(frame, regions, false, Modifier.weight(1f).fillMaxSize(), panels, source ?: "demo", true)
                 }
             } else {
                 Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {

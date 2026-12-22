@@ -5,6 +5,9 @@ internal data class UsbStamp(val generation: Long, val sequence: Long)
 // Detach may run on a monitor thread during native processing. Serialize the
 // last validity check and the UI write with invalidation, never with JNI work.
 internal class UsbPublication(private val onLoss: (Long) -> Unit = {}) {
+    @Volatile var preferDetail = true
+    val cameraCommand = java.util.concurrent.atomic.AtomicReference<CameraCommand?>(null)
+    @Volatile var controls = CameraControls()
     private var generation = 0L
     private var active = false
     private var closed = false
@@ -13,6 +16,8 @@ internal class UsbPublication(private val onLoss: (Long) -> Unit = {}) {
     @Synchronized fun begin(): Long {
         check(!closed)
         last = 0
+        cameraCommand.set(null)
+        controls = CameraControls()
         active = true
         return ++generation
     }
@@ -20,6 +25,8 @@ internal class UsbPublication(private val onLoss: (Long) -> Unit = {}) {
     @Synchronized fun invalidate(id: Long) {
         if (active && generation == id) {
             active = false
+            cameraCommand.set(null)
+            controls = CameraControls()
             onLoss(id)
         }
     }
@@ -27,6 +34,8 @@ internal class UsbPublication(private val onLoss: (Long) -> Unit = {}) {
     @Synchronized fun close() {
         closed = true
         active = false
+        cameraCommand.set(null)
+        controls = CameraControls()
     }
 
     @Synchronized fun clearIfLost(id: Long, clear: () -> Unit) {

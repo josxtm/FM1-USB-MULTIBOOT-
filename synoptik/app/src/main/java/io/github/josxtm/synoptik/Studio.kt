@@ -27,6 +27,9 @@ import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Slider
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -87,6 +90,7 @@ internal fun RegionEditor(
 ) {
     var corner by remember(selected) { mutableStateOf(0) }
     var fine by remember { mutableStateOf(false) }
+    var advanced by remember { mutableStateOf(false) }
     val region = regions[selected]
     val currentRegion by rememberUpdatedState(region)
     val update by rememberUpdatedState(onEdit)
@@ -97,7 +101,7 @@ internal fun RegionEditor(
 
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         regions.forEachIndexed { index, item ->
-            FilterChip(selected == index, onClick = { onSelect(index) }, label = { Text("Editar ${item.id}") })
+            FilterChip(selected == index, onClick = { onSelect(index) }, label = { Text("${item.id}") })
         }
     }
     Box(
@@ -150,7 +154,14 @@ internal fun RegionEditor(
             }
         }
     }
-    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+        FilterChip(advanced, onClick = { advanced = !advanced }, label = { Text("Ajuste fino") })
+        TextButton(onClick = { onEdit(region.rotated(-1)) }, contentPadding = PaddingValues(4.dp)) { Text("↶ 90°") }
+        TextButton(onClick = { onEdit(region.rotated(1)) }, contentPadding = PaddingValues(4.dp)) { Text("↷ 90°") }
+        Text("${region.turns * 90}°")
+    }
+    if (advanced) {
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
         markers.forEachIndexed { index, marker ->
             FilterChip(corner == index, onClick = { corner = index }, label = { Text(marker) },
                 modifier = Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp).semantics { contentDescription = names[index] })
@@ -176,14 +187,12 @@ internal fun RegionEditor(
         }
     }
     FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-        OutlinedButton(onClick = { onEdit(region.rotated(-1)) }) { Text("Girar -90°") }
-        OutlinedButton(onClick = { onEdit(region.rotated(1)) }) { Text("Girar +90°") }
         FilterChip(region.mirrorX, onClick = { onEdit(region.copy(mirrorX = !region.mirrorX)) }, label = { Text("Espejo H") })
         FilterChip(region.mirrorY, onClick = { onEdit(region.copy(mirrorY = !region.mirrorY)) }, label = { Text("Espejo V") })
         OutlinedButton(onClick = { onEdit(region.copy(turns = 0, mirrorX = false, mirrorY = false)) }) { Text("Orientación 0°") }
-        Text("${region.turns * 90}°")
     }
-    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+    }
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
         PanelAspect.entries.forEach { aspect ->
             FilterChip(region.aspect == aspect, onClick = { onEdit(region.copy(aspect = aspect)) },
                 label = { Text(aspect.label) })

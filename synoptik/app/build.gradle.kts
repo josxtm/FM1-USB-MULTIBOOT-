@@ -12,8 +12,8 @@ android {
         applicationId = "io.github.josxtm.synoptik"
         minSdk = 28
         targetSdk = 35
-        versionCode = 2
-        versionName = "0.1.0-RC1"
+        versionCode = 3
+        versionName = "0.1.0-RC2"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         if (providers.gradleProperty("synoptikQa").isPresent) {
             testInstrumentationRunnerArguments["class"] = if (providers.gradleProperty("studioDelta").isPresent) {
@@ -36,8 +36,8 @@ android {
         create("qa") {
             initWith(getByName("release"))
             matchingFallbacks += "release"
-            applicationIdSuffix = ".qa"
-            versionNameSuffix = "-qa"
+            applicationIdSuffix = ".rc2"
+            versionNameSuffix = ""
             signingConfig = signingConfigs.getByName("debug")
         }
         debug {

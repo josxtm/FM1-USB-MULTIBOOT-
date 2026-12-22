@@ -1,0 +1,37 @@
+name: SYNOPTIK RC2 APK
+on:
+  push:
+    branches: [staging/synoptik-rc2-optics]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407
+        with:
+          packages: "platform-tools platforms;android-35 build-tools;35.0.0"
+      - name: Build once and verify
+        working-directory: synoptik
+        run: |
+          ./gradlew --no-daemon -PsynoptikQa :app:assembleQa
+          APK=app/build/outputs/apk/qa/app-qa.apk
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs "$APK"
+          "$ANDROID_HOME/build-tools/35.0.0/zipalign" -c -P 16 4 "$APK"
+          mkdir -p /tmp/synoptik-delivery
+          cp "$APK" /tmp/synoptik-delivery/SYNOPTIK-v0.1.0-RC2.apk
+          cd /tmp/synoptik-delivery
+          sha256sum SYNOPTIK-v0.1.0-RC2.apk > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SYNOPTIK-RC2
+          path: /tmp/synoptik-delivery/
+          retention-days: 7
+          compression-level: 0
