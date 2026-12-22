@@ -129,16 +129,19 @@ class StudioIntegrationTest {
         assertNotEquals(before, saved)
         ui.onNodeWithText("Bloquear Studio").performClick()
         ui.onNodeWithTag("resize-A").assertDoesNotExist()
-        val decor = ui.activity.window.decorView
-        ui.waitUntil(5000) {
-            var hidden = false
-            InstrumentationRegistry.getInstrumentation().runOnMainSync {
-                val bars = decor.rootWindowInsets
-                hidden = bars != null && !bars.isVisible(WindowInsets.Type.statusBars()) &&
-                    !bars.isVisible(WindowInsets.Type.navigationBars())
+        fun waitForBars(visible: Boolean) {
+            val decor = ui.activity.window.decorView
+            ui.waitUntil(5000) {
+                var ready = false
+                InstrumentationRegistry.getInstrumentation().runOnMainSync {
+                    val bars = decor.rootWindowInsets
+                    ready = bars != null && bars.isVisible(WindowInsets.Type.statusBars()) == visible &&
+                        bars.isVisible(WindowInsets.Type.navigationBars()) == visible
+                }
+                ready
             }
-            hidden
         }
+        waitForBars(false)
         val locked = bounds()
         a.performTouchInput {
             swipe(center, center + Offset(width * .3f, 0f))
@@ -148,11 +151,19 @@ class StudioIntegrationTest {
         assertEquals(saved, prefs.all)
         ui.onNodeWithText("Salir").performClick()
         ui.onNodeWithText("Salir del bloqueo").performClick()
-        ui.waitForIdle()
+        waitForBars(true)
         ui.activityRule.scenario.recreate()
-        ui.onNodeWithTag("panel-A").assertIsDisplayed()
-        assertEquals(savedBounds, bounds())
-        assertEquals(other, b.fetchSemanticsNode().boundsInRoot)
+        waitForBars(true)
+        // The system can move the entire desktop. Check the actual saved coordinate space.
+        val desk = ui.onNodeWithTag("desktop").fetchSemanticsNode().boundsInRoot
+        for ((index, id) in listOf("A", "B").withIndex()) {
+            val panel = ui.onNodeWithTag("panel-$id").assertIsDisplayed().fetchSemanticsNode().boundsInRoot
+            fun value(field: String, fallback: Float) = saved["demo/$id/$field"] as? Float ?: fallback
+            assertEquals("x $id", value("x", index * .5f) * desk.width, panel.left - desk.left, 1f)
+            assertEquals("y $id", value("y", 0f) * desk.height, panel.top - desk.top, 1f)
+            assertEquals("width $id", value("w", .5f) * desk.width, panel.width, 1f)
+            assertEquals("height $id", value("h", .8f) * desk.height, panel.height, 1f)
+        }
         assertEquals(saved, prefs.all)
     }
 }

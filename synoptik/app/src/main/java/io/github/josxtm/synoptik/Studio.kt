@@ -236,7 +236,7 @@ internal fun PanelPreviews(frame: Bitmap?, regions: List<ManualRegion>, sideBySi
     }
     if (desktop != null) {
         val prefs = LocalContext.current.getSharedPreferences("desktop", 0)
-        BoxWithConstraints(modifier.background(Color(0xff080d11))) {
+        BoxWithConstraints(modifier.testTag("desktop").background(Color(0xff080d11))) {
             val w = constraints.maxWidth.coerceAtLeast(1)
             val h = constraints.maxHeight.coerceAtLeast(1)
             var front by remember(desktop) { mutableStateOf(prefs.getString("$desktop/front", null)) }
