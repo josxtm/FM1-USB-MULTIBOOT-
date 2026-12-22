@@ -40,15 +40,15 @@ class Tutorial:
         return key
 
     def button(self, label, button_id, ms=100, settle=0.5):
-        if type(button_id) is not int or not 0<=button_id<=255 or type(ms) is not int or not 1<=ms<=500 or not 0<=settle<=2:
+        if type(button_id) is not int or not 0<=button_id<=13 or type(ms) is not int or not 1<=ms<=500 or not 0<=settle<=2:
             raise ValueError("Invalid bounded virtual input")
-        action={"method":"pressButton","id":button_id,"ms":ms}
+        action={"method":"pressButton","id":button_id,"ms":ms,"button":("OCT-","OCT+","FX","SCL","ENV","LFO","EDIT","GLO","HOME","SAVE","ARP","SEQ","PLAY","REC")[button_id]}
         self.session.call("pressButton",id=button_id,ms=ms)
         time.sleep(settle)
         return self.capture(label,action)
 
     def finish(self):
-        manifest={"schema":"fm1.tutorial/v1","source":"emulator_rpc_getLcd","display":"unidentified_rpc_surface","coverage":"scripted_partial","firmware_sha256":self.session.expected_sha,"frames":self.frames,"steps":self.steps}
+        manifest={"schema":"fm1.tutorial/v1","source":"emulator_rpc_getLcd","display":"single_rpc_lcd_240x240","coverage":"scripted_partial","firmware_sha256":self.session.expected_sha,"frames":self.frames,"steps":self.steps}
         (self.output/"manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2),encoding="utf-8")
         sections=[]
         for i,s in enumerate(self.steps,1):
@@ -72,7 +72,14 @@ def main():
         tutorial=Tutorial(session,args.output)
         tutorial.capture("Estado inicial tras arranque")
         tutorial.button("Estado después del botón virtual 7",7)
-    tutorial.finish()
+    manifest=tutorial.finish()
+    from fm1_lab import sha
+    manifest["engine_sha256"]=sha(session.engine)
+    manifest["rpc_log_sha256"]=sha(session.directory/"rpc.json")
+    manifest["engine_log_sha256"]=sha(session.directory/"engine.log")
+    (tutorial.output/"rpc.json").write_bytes((session.directory/"rpc.json").read_bytes())
+    (tutorial.output/"engine.log").write_bytes((session.directory/"engine.log").read_bytes())
+    (tutorial.output/"manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2),encoding="utf-8")
 
 if __name__=="__main__":
     main()
