@@ -4,6 +4,8 @@ import android.graphics.Bitmap
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.sizeIn
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.IntOffset
 import kotlin.math.roundToInt
@@ -151,7 +153,7 @@ internal fun RegionEditor(
     FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         markers.forEachIndexed { index, marker ->
             FilterChip(corner == index, onClick = { corner = index }, label = { Text(marker) },
-                modifier = Modifier.semantics { contentDescription = names[index] })
+                modifier = Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp).semantics { contentDescription = names[index] })
         }
     }
     FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -189,7 +191,15 @@ internal fun RegionEditor(
     }
 }
 
-internal data class Rectified(val region: ManualRegion, val image: Bitmap?, val issue: String? = null, val ratio: Float = region.aspect.ratio)
+internal data class Rectified(val region: ManualRegion, val image: Bitmap?, val issue: String? = null, val ratio: Float = region.aspect.ratio,
+    val received: Long? = null)
+
+internal fun List<Rectified>.expire(now: Long): List<Rectified> {
+    fun stale(panel: Rectified) = panel.image != null &&
+        (panel.received == null || !freshUsbFrame(now, panel.received))
+    if (none(::stale)) return this
+    return map { if (stale(it)) it.copy(image = null, issue = "Imagen caducada") else it }
+}
 
 @Composable
 internal fun PanelPreviews(frame: Bitmap?, regions: List<ManualRegion>, sideBySide: Boolean, modifier: Modifier,
@@ -226,7 +236,7 @@ internal fun PanelPreviews(frame: Bitmap?, regions: List<ManualRegion>, sideBySi
     }
     if (desktop != null) {
         val prefs = LocalContext.current.getSharedPreferences("desktop", 0)
-        BoxWithConstraints(modifier.background(Color(0xff080d11))) {
+        BoxWithConstraints(modifier.testTag("desktop").background(Color(0xff080d11))) {
             val w = constraints.maxWidth.coerceAtLeast(1)
             val h = constraints.maxHeight.coerceAtLeast(1)
             var front by remember(desktop) { mutableStateOf(prefs.getString("$desktop/front", null)) }
@@ -251,15 +261,20 @@ internal fun PanelPreviews(frame: Bitmap?, regions: List<ManualRegion>, sideBySi
                 }
                 Box(Modifier.zIndex(if (front == region.id) 1f else 0f).offset { IntOffset((bounds.x*w).roundToInt(), (bounds.y*h).roundToInt()) }
                     .size(maxWidth * bounds.width, maxHeight * bounds.height)
-                    .background(Color(0xff141d23)).then(gesture(false))) {
+                    .testTag("panel-${region.id}").background(Color(0xff141d23))) {
                     val output = (live ?: results).firstOrNull { it.region == region }
                     val image = output?.image
                     if (image != null && frame != null) {
                         Image(image.asImageBitmap(), region.id, Modifier.fillMaxSize(), contentScale = ContentScale.Fit)
                     } else Text(output?.issue ?: "Sin imagen", Modifier.align(Alignment.Center))
                     Text(region.id, Modifier.background(Color.Black))
-                    if (!locked) Text("↘", Modifier.align(Alignment.BottomEnd).size(44.dp)
-                        .background(Color.Black).then(gesture(true)).padding(8.dp))
+                    if (!locked) {
+                        // Siblings give the handle exclusive hit testing over the move surface.
+                        Box(Modifier.matchParentSize().then(gesture(false)))
+                        Text("↘", Modifier.align(Alignment.BottomEnd).size(48.dp)
+                            .testTag("resize-${region.id}").background(Color.Black)
+                            .then(gesture(true)).padding(8.dp))
+                    }
                 }
             }
         }

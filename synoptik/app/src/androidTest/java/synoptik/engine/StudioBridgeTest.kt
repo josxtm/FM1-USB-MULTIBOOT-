@@ -29,7 +29,7 @@ class StudioBridgeTest {
                 Point((it.x / 359).toFloat(), (it.y / 259).toFloat())
             })
             fun scan(action: OpticalAction) = OpticalCapture("usb:test", directory).use {
-                it.process(UsbImage(bitmap, SystemClock.elapsedRealtime()), regions, action)
+                it.process(UsbImage(bitmap, SystemClock.elapsedRealtime(), UsbStamp(1, 1)), regions, action)
             }
             val first = scan(OpticalAction.Learn(bitmap, region)).choices.single()
             val restored = scan(OpticalAction.Scan)

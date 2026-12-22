@@ -11,7 +11,7 @@ import com.serenegiant.usb.UVCCamera
 import com.serenegiant.usb.UVCParam
 import com.serenegiant.usb.Size
 import com.serenegiant.utils.UVCUtils
-import java.util.concurrent.atomic.AtomicInteger
+import java.util.concurrent.atomic.AtomicLong
 import java.util.concurrent.atomic.AtomicReference
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
@@ -19,15 +19,16 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 
-internal data class UsbImage(val image: Bitmap, val received: Long)
+internal data class UsbImage(val image: Bitmap, val received: Long, val stamp: UsbStamp)
 
-private class Connection(val target: UsbDevice) : USBMonitor.OnDeviceConnectListener {
+private class Connection(val target: UsbDevice, val generation: Long, val gate: UsbPublication) : USBMonitor.OnDeviceConnectListener {
     val opened = CompletableDeferred<USBMonitor.UsbControlBlock?>()
     @Volatile var detached = false
 
     override fun onAttach(device: UsbDevice) = Unit
     override fun onDetach(device: UsbDevice) {
         if (device == target) {
+            gate.invalidate(generation)
             detached = true
             opened.complete(null)
         }
@@ -45,19 +46,19 @@ private class Connection(val target: UsbDevice) : USBMonitor.OnDeviceConnectList
 private const val MJPEG = UVCCamera.UVC_VS_FRAME_MJPEG
 
 // Session-local mailbox. Never retain a JNI buffer, queue frames on main or recycle a displayed bitmap.
-internal class UsbInbox(private val mode: UsbProfile) {
+internal class UsbInbox(private val mode: UsbProfile, private val generation: Long = 0) {
     val latest = AtomicReference<UsbImage?>()
-    val callbacks = AtomicInteger()
+    val callbacks = AtomicLong()
 
     fun receive(buffer: java.nio.ByteBuffer) {
         val now = elapsedRealtime()
         if (buffer.remaining() != mode.bytes) return
-        callbacks.incrementAndGet()
+        val sequence = callbacks.incrementAndGet()
         if (latest.get() != null) return
         val image = Bitmap.createBitmap(mode.width, mode.height, Bitmap.Config.ARGB_8888)
         image.copyPixelsFromBuffer(buffer.duplicate())
         image.setHasAlpha(false)
-        latest.set(UsbImage(image, now))
+        latest.compareAndSet(null, UsbImage(image, now, UsbStamp(generation, sequence)))
     }
 }
 
@@ -96,17 +97,20 @@ private suspend fun stream(
         }
         renderer = RendererHolder(mode.width, mode.height, null)
         camera.setPreviewDisplay(renderer.primarySurface)
-        val inbox = UsbInbox(mode)
+        val inbox = UsbInbox(mode, connection.generation)
         camera.setFrameCallback(inbox::receive, UVCCamera.PIXEL_FORMAT_RGBX)
         camera.startPreview()
         emit("$mode · esperando imagen", null)
         var sample = elapsedRealtime()
         var last = sample
+        var previousCount = 0L
         var rate = "midiendo"
         while (!connection.detached) {
             val now = elapsedRealtime()
             if (now - sample >= 1000) {
-                rate = "${inbox.callbacks.getAndSet(0) * 1000L / (now - sample)} fps recibidos"
+                val count = inbox.callbacks.get()
+                rate = "${(count - previousCount) * 1000L / (now - sample)} fps recibidos"
+                previousCount = count
                 sample = now
             }
             val frame = inbox.latest.getAndSet(null)
@@ -129,7 +133,7 @@ private suspend fun stream(
     }
 }
 
-internal suspend fun captureUsb(context: Context, model: String, publish: suspend (String, UsbImage?) -> Unit): Unit =
+internal suspend fun captureUsb(context: Context, model: String, gate: UsbPublication, publish: suspend (String, UsbImage?) -> Unit): Unit =
     withContext(Dispatchers.IO) {
         UVCUtils.init(context)
         val manager = context.getSystemService(UsbManager::class.java)
@@ -144,7 +148,7 @@ internal suspend fun captureUsb(context: Context, model: String, publish: suspen
                 delay(300)
                 continue
             }
-            val connection = Connection(target)
+            val connection = Connection(target, gate.begin(), gate)
             val monitor = USBMonitor(context, connection)
             try {
                 emit("Esperando permiso USB", null)
@@ -166,6 +170,7 @@ internal suspend fun captureUsb(context: Context, model: String, publish: suspen
                 // Never loop on a denial or a failed negotiation.
                 while (!connection.detached && manager.deviceList.containsKey(target.deviceName)) delay(250)
             } finally {
+                gate.invalidate(connection.generation)
                 monitor.destroy()
             }
             emit("Desconectada", null)

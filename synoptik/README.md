@@ -36,3 +36,11 @@ La variante debug conecta el motor de #214 a USB mediante OpenCV 4.12.0. Manual 
 La detección conjunta cubre dos unidades de la misma referencia. No identifica números de serie. Una cámara del mismo VID/PID puede requerir recalibración. El modo manual no certifica identidad ni detecta duplicados del transporte.
 
 Pruebas de desarrollo sobre #269 en Linux con Kotlin 2.0.20 y OpenCV de escritorio 4.9.0. Pasaron 13 pruebas JUnit y engine/test.sh con el contrato local. En 5.000 fotogramas sintéticos de dos paneles hubo 201 escaneos y un error máximo de 0,148 px. Se verificaron esquinas físicas a 0°, 37°, 90°, 135°, 180°, 227°, 270° y 315°. La comprobación ELF de los siete binarios ARM64 de ambos AAR dio alineación de 16 KiB. La instrumentación de CI comprueba también el ZIP instalado. El emulador x86_64 no acredita aceptación física con UVC, dos instrumentos ni ejecución ARM64 con páginas de 16 KiB. Evidencia por revisión en [SYNC #207](https://github.com/josxtm/FM1-USB-MULTIBOOT-/issues/207).
+
+## RC-CLOSE-02 · candidata de software
+
+Esta revisión sustituye la restricción anterior de óptica exclusiva de debug. Release y QA comparten con debug el mismo adaptador, motor y OpenCV. Manual sigue aislada. Para verificar sin generar RC1 se usa `-PsynoptikQa :app:connectedQaAndroidTest`. El paquete QA tiene sufijo propio y firma de prueba.
+
+Studio bloqueado oculta las barras y desactiva los gestos del escritorio. Salir o Atrás requieren confirmación. REPLAY conserva su etiqueta. Cada imagen USB caduca a los 450 ms de su recepción. La pérdida de carcasa exige reconfirmar la pantalla afectada. Si se solapan los recuadros de ambas pantallas, se retiran ambas hasta escanear y asignar de nuevo. Los instrumentos visualmente idénticos intercambiados fuera de observación no se pueden identificar por número de serie.
+
+Consultar [preparación de firma y custodia](docs/RC-CLOSE-02.md).
