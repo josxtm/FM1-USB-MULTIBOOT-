@@ -35,11 +35,14 @@ class Tests(unittest.TestCase):
             m=t.finish()
             self.assertEqual(len(m["frames"]),2); self.assertEqual(len(m["steps"]),3)
             self.assertEqual(m["coverage"],"scripted_partial")
+            self.assertEqual(m["display"],"single_rpc_lcd_240x240")
+            self.assertEqual(m["steps"][-1]["action"]["button"],"GLO")
             self.assertIn("&lt;script&gt;",(t.output/"tutorial.html").read_text())
             self.assertEqual(json.loads((t.output/"manifest.json").read_text()),m)
     def test_bad_button(self):
         with tempfile.TemporaryDirectory() as d:
             s=FakeSession(); t=Tutorial(s,Path(d)/"out")
-            with self.assertRaises(ValueError): t.button("bad",999)
+            for invalid in (-1,14,40,41,999,True):
+                with self.assertRaises(ValueError): t.button("bad",invalid)
             self.assertEqual(s.calls,[])
 if __name__=="__main__": unittest.main()
