@@ -1,0 +1,23 @@
+863eb7d474cdb9fc45001288366abc8fb9925181e2e8d396ced2625c2a90518b  /tmp/emu/target/release/fm1-live
+lo               UNKNOWN        127.0.0.1/8 ::1/128
+remote: http://127.0.0.1:18137 (the LCD, in a browser) and ws://127.0.0.1:18137 (JSON-RPC)
+initial {'dropped': 0, 'generation': 3, 'pendingPackets': 0, 'product': 'FM-1', 'queued': 0, 'state': 'ready'}
+getInfo ['board', 'firmware', 'halted', 'mhz', 'status', 'uptime_ms']
+getEngineState ['halted', 'ms']
+lcdHash ['hash']
+rejected -32602 one complete MIDI message, max 8192 bytes
+rejected -32602 one complete MIDI message, max 8192 bytes
+rejected -32602 one complete MIDI message, max 8192 bytes
+rejected -32001 USB unavailable or generation changed
+rejected -32602 timeoutMs: a whole number from 0 to 5000
+identity FM-1_015
+CAPABILITY timeout
+identity FM-1_015
+empty wait ms 50 {'dropped': 0, 'generation': 3, 'pendingPackets': 0, 'product': 'FM-1', 'queued': 0, 'state': 'ready'}
+CMD_READ (0, 0, 512) {'dropped': 0, 'generation': 3, 'pendingPackets': 0, 'product': 'FM-1', 'queued': 0, 'state': 'ready'}
+flash: 103 erases / programs
+quit {}
+closed True
+exit=0
+db1642b2b6fa5c2cccb11ffd13878068bb28601678d3644049f99dc40e7edb8a  V15.fwsc
+V15.fwsc: OK

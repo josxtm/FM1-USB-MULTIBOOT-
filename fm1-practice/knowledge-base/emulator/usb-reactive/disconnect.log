@@ -1,0 +1,3 @@
+remote: http://127.0.0.1:18138 (the LCD, in a browser) and ws://127.0.0.1:18138 (JSON-RPC)
+ready {'dropped': 0, 'generation': 3, 'pendingPackets': 0, 'product': 'FM-1', 'queued': 0, 'state': 'ready'}
+process terminated, lost and closed True True
