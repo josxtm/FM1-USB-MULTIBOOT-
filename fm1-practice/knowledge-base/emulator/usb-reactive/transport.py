@@ -72,7 +72,17 @@ class Transport:
     def send(self, sysex):
         if self.lost:
             raise ConnectionError("USB session lost")
-        self.call("sendUsbMidi", generation=self.generation, data=list(sysex))
+        payload = list(sysex)
+        try:
+            result = self.call("sendUsbMidi", generation=self.generation, data=payload)
+            accepted = result.get("accepted") if isinstance(result, dict) else None
+            if type(accepted) is not int or accepted != len(payload):
+                raise ConnectionError("USB admission mismatch; session aborted")
+        except RpcError:
+            raise
+        except Exception:
+            self.close()
+            raise
 
     def recv(self, timeout_ms):
         """Return one complete SysEx or None. Ignore non-SysEx like the installer."""
