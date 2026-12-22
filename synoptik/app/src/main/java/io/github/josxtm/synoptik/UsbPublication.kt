@@ -33,8 +33,11 @@ internal class UsbPublication(private val onLoss: (Long) -> Unit = {}) {
         if (!closed && !active && generation == id) clear()
     }
 
+    @Synchronized fun accepts(stamp: UsbStamp) =
+        active && stamp.generation == generation && stamp.sequence > last
+
     @Synchronized fun publish(stamp: UsbStamp, received: Long, now: Long, write: () -> Unit): Boolean {
-        if (!active || stamp.generation != generation || stamp.sequence <= last) return false
+        if (!accepts(stamp)) return false
         last = stamp.sequence
         if (!freshUsbFrame(now, received)) return false
         write()

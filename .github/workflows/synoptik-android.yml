@@ -70,4 +70,4 @@ jobs:
           arch: x86_64
           disable-animations: true
           working-directory: synoptik
-          script: ./gradlew --no-daemon ${{ github.base_ref == 'codex/rc-close-01' && '-PsynoptikQa :app:connectedQaAndroidTest' || ':app:connectedDebugAndroidTest' }}
+          script: ./gradlew --no-daemon ${{ github.base_ref == 'codex/rc-close-01' && '-PsynoptikQa -PstudioDelta :app:connectedQaAndroidTest' || ':app:connectedDebugAndroidTest' }}

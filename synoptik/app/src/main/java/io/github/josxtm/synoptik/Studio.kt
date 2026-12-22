@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.sizeIn
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.IntOffset
 import kotlin.math.roundToInt
@@ -258,7 +259,7 @@ internal fun PanelPreviews(frame: Bitmap?, regions: List<ManualRegion>, sideBySi
                         bounds = bounds.drag(delta.x / w, delta.y / h, resize)
                     }
                 }
-                Box(Modifier.zIndex(if (front == region.id) 1f else 0f).offset { IntOffset((bounds.x*w).roundToInt(), (bounds.y*h).roundToInt()) }
+                Box(Modifier.testTag("panel-${region.id}").zIndex(if (front == region.id) 1f else 0f).offset { IntOffset((bounds.x*w).roundToInt(), (bounds.y*h).roundToInt()) }
                     .size(maxWidth * bounds.width, maxHeight * bounds.height)
                     .background(Color(0xff141d23)).then(gesture(false))) {
                     val output = (live ?: results).firstOrNull { it.region == region }
@@ -267,7 +268,7 @@ internal fun PanelPreviews(frame: Bitmap?, regions: List<ManualRegion>, sideBySi
                         Image(image.asImageBitmap(), region.id, Modifier.fillMaxSize(), contentScale = ContentScale.Fit)
                     } else Text(output?.issue ?: "Sin imagen", Modifier.align(Alignment.Center))
                     Text(region.id, Modifier.background(Color.Black))
-                    if (!locked) Text("↘", Modifier.align(Alignment.BottomEnd).size(48.dp)
+                    if (!locked) Text("↘", Modifier.testTag("resize-${region.id}").align(Alignment.BottomEnd).size(48.dp)
                         .background(Color.Black).then(gesture(true)).padding(8.dp))
                 }
             }

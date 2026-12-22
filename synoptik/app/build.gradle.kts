@@ -16,7 +16,10 @@ android {
         versionName = "0.1.0-RC1"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         if (providers.gradleProperty("synoptikQa").isPresent) {
-            testInstrumentationRunnerArguments["class"] = listOf(
+            testInstrumentationRunnerArguments["class"] = if (providers.gradleProperty("studioDelta").isPresent) {
+                "io.github.josxtm.synoptik.StudioIntegrationTest"
+            } else listOf(
+                "io.github.josxtm.synoptik.StudioIntegrationTest",
                 "io.github.josxtm.synoptik.PublicationTest",
                 "io.github.josxtm.synoptik.LiveLockTest",
                 "io.github.josxtm.synoptik.NativeAlignmentTest",

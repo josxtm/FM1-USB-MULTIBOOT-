@@ -184,7 +184,12 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-private fun Studio(source: String?, locked: Boolean, store: RegionStore, usb: Boolean) {
+internal fun Studio(
+    source: String?, locked: Boolean, store: RegionStore, usb: Boolean,
+    stream: suspend (android.content.Context, String, UsbPublication, suspend (String, UsbImage?) -> Unit) -> Unit = ::captureUsb,
+    createOptics: ((String, java.io.File) -> OpticalSession)? = opticalFactory,
+    startAutomatic: Boolean = false,
+) {
     val context = LocalContext.current.applicationContext
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     var regions by rememberSaveable(stateSaver = RegionStore.saver(source)) { mutableStateOf(store.load(source)) }
@@ -198,7 +203,7 @@ private fun Studio(source: String?, locked: Boolean, store: RegionStore, usb: Bo
     var message by remember { mutableStateOf("") }
 
     var desktop by rememberSaveable { mutableStateOf(false) }
-    var automatic by rememberSaveable { mutableStateOf(false) }
+    var automatic by rememberSaveable { mutableStateOf(startAutomatic) }
     var opticalError by remember { mutableStateOf<String?>(null) }
     var action by remember { mutableStateOf<OpticalAction?>(null) }
     var optical by remember { mutableStateOf(OpticalOutput()) }
@@ -230,7 +235,8 @@ private fun Studio(source: String?, locked: Boolean, store: RegionStore, usb: Bo
     LaunchedEffect(source, lifecycle) {
         lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
             if (usb) {
-                val capture = opticalFactory?.invoke(requireNotNull(source), context.noBackupFilesDir)
+                var opticalGeneration: Long? = null
+                val capture = createOptics?.invoke(requireNotNull(source), context.noBackupFilesDir)
                 lateinit var gate: UsbPublication
                 gate = UsbPublication { id ->
                     launch(Dispatchers.Main.immediate) {
@@ -252,11 +258,20 @@ private fun Studio(source: String?, locked: Boolean, store: RegionStore, usb: Bo
                     }
                 }
                 try {
-                    captureUsb(context, requireNotNull(source), gate) { state, incoming ->
+                    stream(context, requireNotNull(source), gate) frameCallback@{ state, incoming ->
                         if (incoming == null) {
                             capture?.close()
                             clearUsb(state)
-                            return@captureUsb
+                            return@frameCallback
+                        }
+                        // An old callback must not mutate native tracking even if its UI write is rejected.
+                        if (!gate.accepts(incoming.stamp)) return@frameCallback
+                        if (opticalGeneration != incoming.stamp.generation) {
+                            if (opticalGeneration != null) {
+                                capture?.close()
+                                clearUsb("Nueva sesión USB")
+                            }
+                            opticalGeneration = incoming.stamp.generation
                         }
                         val snapshot = regions
                         val auto = automatic
