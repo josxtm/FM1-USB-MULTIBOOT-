@@ -46,6 +46,8 @@ internal fun UsbDiagnostics(onStart: (String) -> Unit) {
     var selected by remember { mutableStateOf<UsbDevice?>(null) }
     var devices by remember { mutableStateOf<List<UsbDevice>>(emptyList()) }
     var message by remember { mutableStateOf<String?>(null) }
+    val preferences = context.getSharedPreferences("source", 0)
+    var detail by remember { mutableStateOf(preferences.getBoolean("detail4k", true)) }
     var modes by remember { mutableStateOf<List<UvcMode>>(emptyList()) }
 
     fun requestUsb(device: UsbDevice) {
@@ -132,7 +134,11 @@ internal fun UsbDiagnostics(onStart: (String) -> Unit) {
         }
         message?.let { Text(it) }
         selected?.let { device ->
-            OutlinedButton(onClick = { onStart(device.usbKey()) }, enabled = requested == null) {
+            androidx.compose.foundation.layout.Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                androidx.compose.material3.FilterChip(detail, onClick = { detail = true }, label = { Text("Detalle 4K") })
+                androidx.compose.material3.FilterChip(!detail, onClick = { detail = false }, label = { Text("Full HD") })
+            }
+            OutlinedButton(onClick = { preferences.edit().putBoolean("detail4k", detail).apply(); onStart(device.usbKey()) }, enabled = requested == null) {
                 Text("Iniciar captura USB")
             }
             Text("Modos anunciados · captura sin negociar", color = MaterialTheme.colorScheme.primary)

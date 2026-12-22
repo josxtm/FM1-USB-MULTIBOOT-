@@ -8,9 +8,10 @@ class UsbPolicyTest {
     private val ultra = UsbProfile(3840, 2160, 30)
     private val hd = UsbProfile(1280, 720, 30)
 
-    @Test fun prefersFullHdThenLowerBandwidthBeforeUltraHd() {
+    @Test fun selectsDetailOrFullHdAccordingToPreference() {
         val slow = full.copy(fps = 15)
-        assertEquals(listOf(full, slow, hd, ultra), profiles(listOf(ultra, slow, hd, full, full)))
+        assertEquals(listOf(ultra, full, slow, hd), profiles(listOf(ultra, slow, hd, full, full)))
+        assertEquals(listOf(full, slow, hd, ultra), profiles(listOf(ultra, slow, hd, full, full), false))
         assertEquals(8294400, full.bytes)
         assertEquals(33177600, ultra.bytes)
     }

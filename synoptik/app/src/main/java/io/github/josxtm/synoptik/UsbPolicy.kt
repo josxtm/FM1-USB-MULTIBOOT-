@@ -6,10 +6,13 @@ internal data class UsbProfile(val width: Int, val height: Int, val fps: Int) {
 }
 
 // Only full-size RGBX buffers from a bounded set of MJPEG modes are accepted.
-internal fun profiles(options: List<UsbProfile>) = options.filter {
+internal fun profiles(options: List<UsbProfile>, preferDetail: Boolean = true) = options.filter {
     it.width in 1..3840 && it.height in 1..2160 && it.fps in 1..30
 }.distinct().sortedWith(compareBy<UsbProfile> {
     when {
+        preferDetail && it.width == 3840 && it.height == 2160 -> -1
+        preferDetail && (it.width > 1920 || it.height > 1080) -> 0
+        preferDetail -> 1
         it.width == 1920 && it.height == 1080 -> 0
         it.width <= 1920 && it.height <= 1080 -> 1
         else -> 2
