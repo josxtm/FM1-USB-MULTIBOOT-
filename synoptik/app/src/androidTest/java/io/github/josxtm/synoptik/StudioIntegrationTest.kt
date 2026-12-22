@@ -118,11 +118,12 @@ class StudioIntegrationTest {
         val original = bounds()
         val other = b.fetchSemanticsNode().boundsInRoot
         a.performTouchInput { swipe(center, center + Offset(width * .32f, 0f)) }
-        assertTrue(bounds().left > original.left)
+        assertTrue("Move $original -> ${bounds()} saved=${prefs.all}", bounds().left > original.left)
         ui.onNodeWithTag("resize-A").assertWidthIsAtLeast(48.dp).assertHeightIsAtLeast(48.dp)
             .performTouchInput { swipe(center, center - Offset(original.width * .3f, original.height * .25f)) }
         val savedBounds = bounds()
-        assertTrue(savedBounds.width < original.width && savedBounds.height < original.height)
+        assertTrue("Resize $original -> $savedBounds saved=${prefs.all}",
+            savedBounds.width < original.width && savedBounds.height < original.height)
         assertEquals(other, b.fetchSemanticsNode().boundsInRoot)
         val saved = prefs.all
         assertNotEquals(before, saved)
@@ -147,6 +148,7 @@ class StudioIntegrationTest {
         assertEquals(saved, prefs.all)
         ui.onNodeWithText("Salir").performClick()
         ui.onNodeWithText("Salir del bloqueo").performClick()
+        ui.waitForIdle()
         ui.activityRule.scenario.recreate()
         ui.onNodeWithTag("panel-A").assertIsDisplayed()
         assertEquals(savedBounds, bounds())

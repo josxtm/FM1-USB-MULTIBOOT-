@@ -259,17 +259,22 @@ internal fun PanelPreviews(frame: Bitmap?, regions: List<ManualRegion>, sideBySi
                         bounds = bounds.drag(delta.x / w, delta.y / h, resize)
                     }
                 }
-                Box(Modifier.testTag("panel-${region.id}").zIndex(if (front == region.id) 1f else 0f).offset { IntOffset((bounds.x*w).roundToInt(), (bounds.y*h).roundToInt()) }
+                Box(Modifier.zIndex(if (front == region.id) 1f else 0f).offset { IntOffset((bounds.x*w).roundToInt(), (bounds.y*h).roundToInt()) }
                     .size(maxWidth * bounds.width, maxHeight * bounds.height)
-                    .background(Color(0xff141d23)).then(gesture(false))) {
+                    .testTag("panel-${region.id}").background(Color(0xff141d23))) {
                     val output = (live ?: results).firstOrNull { it.region == region }
                     val image = output?.image
                     if (image != null && frame != null) {
                         Image(image.asImageBitmap(), region.id, Modifier.fillMaxSize(), contentScale = ContentScale.Fit)
                     } else Text(output?.issue ?: "Sin imagen", Modifier.align(Alignment.Center))
                     Text(region.id, Modifier.background(Color.Black))
-                    if (!locked) Text("↘", Modifier.testTag("resize-${region.id}").align(Alignment.BottomEnd).size(48.dp)
-                        .background(Color.Black).then(gesture(true)).padding(8.dp))
+                    if (!locked) {
+                        // Siblings give the handle exclusive hit testing over the move surface.
+                        Box(Modifier.matchParentSize().then(gesture(false)))
+                        Text("↘", Modifier.align(Alignment.BottomEnd).size(48.dp)
+                            .testTag("resize-${region.id}").background(Color.Black)
+                            .then(gesture(true)).padding(8.dp))
+                    }
                 }
             }
         }
