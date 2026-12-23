@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "version": "emu-dj-001-r1",
+  "date": "2026-12-13",
+  "quality": "research",
+  "limitations": "Evidencia headless por firmware y modo, sin pruebas físicas ni promoción de fase. Kit privado. No se mezclan pruebas históricas de navegador con este lote. La ruta canónica Emulator/QA no es destino indexado. Registros sin routing hasta revisión; sin cambios de permisos.",
+  "tutorials": {},
+  "catalogue": [],
+  "extra_leads": [
+    {
+      "name": "EMU-DJ-001 Workbench V14 headless",
+      "url": "https://github.com/m-vave/fm1_open/tree/4c7496daac04a95ff10d1afdcc8f9ead2dbabc41",
+      "status": "HOST_WASM; RGB565, PCM, panel, Note On/Off, SysEx virtual y guardado/restauración verificados; sin USB físico.",
+      "module": "documentation.leads",
+      "targets": [],
+      "verification_status": "confirmed",
+      "evidence": [
+        {
+          "kind": "source_code",
+          "reference": "https://github.com/m-vave/fm1_open/tree/4c7496daac04a95ff10d1afdcc8f9ead2dbabc41"
+        },
+        {
+          "kind": "software_test",
+          "reference": "fm1-practice/knowledge-base/emulator/EMU-DJ-001.md",
+          "section": "DJ03/DJ04 · Evidencia ejecutada"
+        }
+      ]
+    },
+    {
+      "name": "EMU-DJ-001 Full-system v0.6.0 V15 y Tether",
+      "url": "https://github.com/joakimeriksson/fm1-emu/releases/tag/v0.6.0",
+      "status": "V15 JIT/intérprete: LCD/PCM iguales en un guion; USB MIDI virtual. UAC16 Tether PASS; UAC24 V15 sin decodificar.",
+      "module": "documentation.leads",
+      "targets": [],
+      "verification_status": "confirmed",
+      "evidence": [
+        {
+          "kind": "source_code",
+          "reference": "https://github.com/joakimeriksson/fm1-emu/releases/tag/v0.6.0"
+        },
+        {
+          "kind": "software_test",
+          "reference": "fm1-practice/knowledge-base/emulator/EMU-DJ-001.md",
+          "section": "DJ03/DJ04 · Evidencia ejecutada"
+        }
+      ]
+    },
+    {
+      "name": "EMU-DJ-001 SLOOP y Felucca WASM",
+      "url": "https://github.com/sabliran/sloop-web-emu/tree/bbfd8e5b3bfc452520f61afb0d94e2fdfe93fd9d",
+      "status": "HOST_WASM; LCD, panel y PCM sin navegador; sin USB audio ni SysEx validados.",
+      "module": "documentation.leads",
+      "targets": [],
+      "verification_status": "confirmed",
+      "evidence": [
+        {
+          "kind": "source_code",
+          "reference": "https://github.com/sabliran/sloop-web-emu/tree/bbfd8e5b3bfc452520f61afb0d94e2fdfe93fd9d"
+        },
+        {
+          "kind": "software_test",
+          "reference": "fm1-practice/knowledge-base/emulator/EMU-DJ-001.md",
+          "section": "DJ03/DJ04 · Evidencia ejecutada"
+        }
+      ]
+    },
+    {
+      "name": "EMU-DJ-001 Pocket intérprete WASM",
+      "url": "https://github.com/utopick/fm1-pocket/tree/70dde7fde2e4567808fb1f4e4a4aecbed6b9f5c4",
+      "status": "FULL_SYSTEM_WASM; recuperación V15 con LCD y PCM. Sin ejecutar aplicación ni interfaz.",
+      "module": "documentation.leads",
+      "targets": [],
+      "verification_status": "confirmed",
+      "evidence": [
+        {
+          "kind": "source_code",
+          "reference": "https://github.com/utopick/fm1-pocket/tree/70dde7fde2e4567808fb1f4e4a4aecbed6b9f5c4"
+        },
+        {
+          "kind": "software_test",
+          "reference": "fm1-practice/knowledge-base/emulator/EMU-DJ-001.md",
+          "section": "DJ03/DJ04 · Evidencia ejecutada"
+        }
+      ]
+    }
+  ]
+}
