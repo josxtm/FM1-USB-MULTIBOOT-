@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "date": "2026-12-23",
   "quality": "original",
-  "limitations": "Referencia documental a STD-GESTOS-001 v1.0; la convención conceptual ha sido aprobada por el propietario. No implica integración en main, adopción por un consumidor, mapa físico válido, verificación de firmware ni autorización de ejecución. No contiene el maestro privado ni tutoriales de un firmware.",
+  "limitations": "Referencia documental a STD-GESTOS-001 v1.0; la convención conceptual ha sido aprobada por el propietario. No implica integración en main, adopción por un consumidor, mapa físico válido, verificación de firmware ni autorización de ejecución. No contiene el maestro privado ni tutoriales de un firmware. Knowledge Radar y otros módulos consultan la referencia canónica por coordinación; no son destinos indexados de este lote.",
   "tutorials": {},
   "catalogue": [],
   "extra_leads": [
@@ -13,8 +13,7 @@
       "status": "Norma visual aprobada; PR #277 pendiente de integración. Referencia única reutilizable, no duplicación de la guía.",
       "module": "documentation.leads",
       "targets": [
-        "practice",
-        "knowledge-radar"
+        "practice"
       ],
       "verification_status": "confirmed",
       "evidence": [
@@ -28,8 +27,7 @@
         }
       ],
       "integration_status": {
-        "practice": "pending",
-        "knowledge-radar": "pending"
+        "practice": "pending"
       }
     }
   ]
