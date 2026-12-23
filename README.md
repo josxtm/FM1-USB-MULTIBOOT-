@@ -52,3 +52,4 @@ El inventario separa código localizado, documentación y líneas de investigaci
 ## Hardware del laboratorio
 
 - [Zoom LiveTrak L6 — registro de adquisición e integración](FM1-HARDWARE-ZOOM-L6.md): disponible desde 2026-12-09; pruebas físicas pendientes.
+- [TrimUI Brick Hammer — registro de adquisición y OZMA](FM1-HARDWARE-TRIMUI-BRICK-HAMMER.md): adquisición comunicada el 2026-12-23; instalación y pruebas físicas pendientes.
