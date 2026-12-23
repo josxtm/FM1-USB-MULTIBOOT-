@@ -1,0 +1,36 @@
+{
+  "schema": 2,
+  "version": "1.0.0",
+  "date": "2026-12-23",
+  "quality": "original",
+  "limitations": "Referencia documental a STD-GESTOS-001 v1.0; la convención conceptual ha sido aprobada por el propietario. No implica integración en main, adopción por un consumidor, mapa físico válido, verificación de firmware ni autorización de ejecución. No contiene el maestro privado ni tutoriales de un firmware.",
+  "tutorials": {},
+  "catalogue": [],
+  "extra_leads": [
+    {
+      "name": "FM1 STUDIO LAB — Leyenda gestos v1.0 (STD-GESTOS-001)",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/5bf96ba52940ff44a11999893fb975b441650c9c/docs/module-coordination/fm1-leyenda-gestos.md",
+      "status": "Norma visual aprobada; PR #277 pendiente de integración. Referencia única reutilizable, no duplicación de la guía.",
+      "module": "documentation.leads",
+      "targets": [
+        "practice",
+        "knowledge-radar"
+      ],
+      "verification_status": "confirmed",
+      "evidence": [
+        {
+          "kind": "documentation",
+          "reference": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/5bf96ba52940ff44a11999893fb975b441650c9c/docs/module-coordination/fm1-leyenda-gestos.md"
+        },
+        {
+          "kind": "documentation",
+          "reference": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/277"
+        }
+      ],
+      "integration_status": {
+        "practice": "pending",
+        "knowledge-radar": "pending"
+      }
+    }
+  ]
+}
