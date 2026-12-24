@@ -1,0 +1,37 @@
+{
+  "schema": "fm1.emulator.profile-proposal/v1",
+  "proposal_id": "FM1-EMU-UPGRADE-061-R5-INTEGRATION",
+  "profile": "native-custom061-felucca-184-r2",
+  "state": "DISABLED_PENDING_ADMISSION",
+  "enabled": false,
+  "execution_allowed": false,
+  "admission": "NOT_GRANTED",
+  "functional_evidence": "NOT_EXECUTED",
+  "source": {
+    "upstream_commit": "c782d1ea02d02b65b957e5b54378220f407d2886",
+    "r2_base": "229af7ef204dbf1cbb08037835c86e75a394679e",
+    "r2_archive_sha256": "ba02197175a200384f48313b5dafdd4840d46a63ac94c43ea4b41d590f67e845",
+    "patch_sha256": "57b9d39b04f4af722ea2cc93dddfdb18042320cfce9e4d7db760d7a9b655bea0",
+    "contract_commit": "ec7ea14f3c18e4c8ec4b75cd1da2f06454b3bbee",
+    "contract_sha256": "c12cc677cbe53a5a2758c3e2d56d01430bbddaee07613b6137aae566691e0e15"
+  },
+  "mode": "FULL_SYSTEM",
+  "subject_kind": "FWSC",
+  "subject_sha256": "fdc33af18a8af69a5c4a490afe94e116a5b486608ebb0a17ecb6e539ee3c4ebe",
+  "subject_bytes": 610286,
+  "engine_role": "fm1-live-061-r2",
+  "engine_sha256": "77941a74f54efc408e8fc29d4dc801fa3d868cf05abfec41f140e94fb4c46e64",
+  "engine_bytes": 6157432,
+  "batch_identity_not_admitted": {
+    "role": "fm1-emu-061-r2",
+    "sha256": "e73392dda925b82f2a614a00891276733d5383f1491e042eabacaa8778c121b7",
+    "bytes": 3768296
+  },
+  "adapter_proposal": "native-trace",
+  "adapter_state": "NOT_INTEGRATED",
+  "capabilities_proposed": ["lcd.ppm", "usb.audio.in.s16le", "usb.midi.host_to_device", "usb.midi.bidirectional", "usb.sysex.read", "panel.input"],
+  "capabilities_initial_validation": ["lcd.ppm", "panel.input"],
+  "limits_reference": "INHERIT_UNCHANGED_CONTRACT_V1_AND_H01_H06",
+  "required_gates": ["H01", "H02", "H03", "H04", "H05", "H06", "ADAPTER_DELTA_AUDIT", "FUNCTIONAL_VALIDATION_AUTHORIZED", "DIRECTION_ACTIVATION_DECISION"],
+  "prohibited": ["fallback", "arbitrary_rpc", "raw_sysex", "usb_reactive_ota", "physical_hardware", "engine_pin_replacement", "host_policy_changes"]
+}
