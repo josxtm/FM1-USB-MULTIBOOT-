@@ -1,0 +1,21 @@
+test_blocked_preserved (test_envelope.EnvelopeTests.test_blocked_preserved) ... ok
+test_complexity (test_envelope.EnvelopeTests.test_complexity) ... ok
+test_duplicate (test_envelope.EnvelopeTests.test_duplicate) ... ok
+test_exact_byte_identity (test_envelope.EnvelopeTests.test_exact_byte_identity) ... ok
+test_exact_five_outputs (test_envelope.EnvelopeTests.test_exact_five_outputs) ... ok
+test_execution_contradiction (test_envelope.EnvelopeTests.test_execution_contradiction) ... ok
+test_invalid_root (test_envelope.EnvelopeTests.test_invalid_root) ... ok
+test_live_contradiction (test_envelope.EnvelopeTests.test_live_contradiction) ... ok
+test_no_private_payload (test_envelope.EnvelopeTests.test_no_private_payload) ... ok
+test_no_promote_receipt (test_envelope.EnvelopeTests.test_no_promote_receipt) ... ok
+test_nonfinite (test_envelope.EnvelopeTests.test_nonfinite) ... ok
+test_oversize (test_envelope.EnvelopeTests.test_oversize) ... ok
+test_source_contradiction (test_envelope.EnvelopeTests.test_source_contradiction) ... ok
+test_unknown_disposition (test_envelope.EnvelopeTests.test_unknown_disposition) ... ok
+test_unknown_schema (test_envelope.EnvelopeTests.test_unknown_schema) ... ok
+test_unknown_version (test_envelope.EnvelopeTests.test_unknown_version) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.895s
+
+OK
