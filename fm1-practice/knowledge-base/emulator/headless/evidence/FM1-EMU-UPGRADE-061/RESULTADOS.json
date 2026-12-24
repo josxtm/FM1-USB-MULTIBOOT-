@@ -1,0 +1,120 @@
+{
+  "id": "FM1-EMU-UPGRADE-061",
+  "base_fm1": "ec7ea14f3c18e4c8ec4b75cd1da2f06454b3bbee",
+  "upstream_060": "6aa022580b3f264b58ff60a73896436c0775c5e8",
+  "upstream_061": "c782d1ea02d02b65b957e5b54378220f407d2886",
+  "inputs": {
+    "fm1-emu-0.6.1-linux-x86_64.tar.gz": {
+      "bytes": 3150331,
+      "sha256": "a26285236b9e1c912031753c46544c88c045581142efb448706d04179fb2a212"
+    },
+    "fm1-emu-0.6.0-linux-x86_64.tar.gz": {
+      "bytes": 3039602,
+      "sha256": "68ab90db2ed4aac39de8f97c48c934350a5c489c5ab50669d56b2aef26a2d5d0"
+    },
+    "EMU-CJ-003-native-headless-v0.6.0-linux-x86_64.zip": {
+      "bytes": 2086572,
+      "sha256": "2964e0202e17e3d73fb15c6d0357c49eb6e17811c3cd815aeeb6692cbea0699a"
+    },
+    "FM1-EMULATOR-LAB-EMU-ADA-CX-001-r1-e6c3297.zip": {
+      "bytes": 2020573,
+      "sha256": "af6cf338a859057824f6fa8a0096b9a554b4f305d34fe06d7c55c6ab6063dc28"
+    }
+  },
+  "manifest_original": {
+    "native_003": "72/72",
+    "ada_cx_001": "15/15"
+  },
+  "patches": {
+    "pcm24-v061-candidate.patch": "353f29a9aaea17ffecafddd6bfcac4adcee2df342b46733327897401c936b0a2",
+    "usb-reactive-v061-candidate.patch": "325e9f924159f820c9098d772e6f04d3344bca9f49e35c40b686f2d0f3fb4bdf",
+    "combined-v061-candidate.patch": "57b9d39b04f4af722ea2cc93dddfdb18042320cfce9e4d7db760d7a9b655bea0"
+  },
+  "replay": {
+    "crates/fm1-live/src/main.rs": "b7dd6ff2ecd9c88363c8055ed8e851e461f9277e1d624097b145772b08cbabf9",
+    "crates/fm1-live/src/remote.rs": "e37d0b6d110d8661fb080729f8a769df8b056b29b3d304523f50014d95163a33",
+    "crates/fm1-live/src/remote/usb.rs": "2c922b7247a9d6a1f4de40976585dcaf1132276a0300cea4658b28a3fa5ca07a",
+    "crates/fm1-soc/src/usb.rs": "fd6245465b4955da4fa33c2479bbd339f31bf8acfb4480e9b4c46cbcd64f4d41",
+    "crates/fm1-soc/src/usb/reactive.rs": "564d5815a1c28f5371d2bc5cee800c4ba484a9e99fb6609f1eafdd028df65bf8"
+  },
+  "stock_cli": {
+    "both_binaries": "4/4 help exit 0",
+    "help_parity": "2/2 byte-identical",
+    "timings": {
+      "0.6.0-fm1-live": {
+        "samples_ms": [
+          3.876059,
+          3.434406,
+          3.828229,
+          7.615438,
+          3.473685,
+          2.219691,
+          3.664567,
+          6.260585,
+          3.725888,
+          3.763273
+        ],
+        "median_ms": 3.7445804999999996
+      },
+      "0.6.0-fm1-emu": {
+        "samples_ms": [
+          3.786147,
+          1.362539,
+          1.299521,
+          1.480194,
+          3.673125,
+          1.478235,
+          1.525485,
+          3.539842,
+          3.631748,
+          3.649315
+        ],
+        "median_ms": 2.5326635
+      },
+      "0.6.1-fm1-live": {
+        "samples_ms": [
+          3.931001,
+          3.479113,
+          3.701502,
+          3.520695,
+          7.929806,
+          3.580763,
+          3.810212,
+          3.484682,
+          3.636535,
+          3.672454
+        ],
+        "median_ms": 3.6544945
+      },
+      "0.6.1-fm1-emu": {
+        "samples_ms": [
+          1.311478,
+          3.545581,
+          1.343436,
+          7.663439,
+          3.426324,
+          3.650627,
+          1.521299,
+          1.292531,
+          4.641952,
+          3.492273
+        ],
+        "median_ms": 3.4592985
+      }
+    }
+  },
+  "python_regression": {
+    "normal": "42/42",
+    "optimized": "42/42",
+    "scope": "original adapters and fixtures, no guest"
+  },
+  "build": "BLOCKED_TOOLCHAIN: cargo/rustc/rustup absent",
+  "isolation": "BLOCKED_EXECUTOR: bwrap: loopback: Failed to create NETLINK_ROUTE socket: Operation not permitted",
+  "firmware": "NOT_EXECUTED",
+  "lcd_actual": "NOT_EXECUTED",
+  "studio_compatibility": "NOT_EXECUTED",
+  "engine_performance": "NOT_EXECUTED",
+  "admission": "NO_GO_ACTIVATION",
+  "live_status": "UNKNOWN",
+  "baseline": "UNCHANGED"
+}
