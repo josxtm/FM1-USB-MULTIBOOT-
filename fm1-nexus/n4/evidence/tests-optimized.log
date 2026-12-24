@@ -1,0 +1,24 @@
+test_case_limit (test_timing_qa.ScalarTests.test_case_limit) ... ok
+test_case_order (test_timing_qa.ScalarTests.test_case_order) ... ok
+test_collapsed (test_timing_qa.ScalarTests.test_collapsed) ... ok
+test_duplicate_key (test_timing_qa.ScalarTests.test_duplicate_key) ... ok
+test_exact_reexpression (test_timing_qa.ScalarTests.test_exact_reexpression) ... ok
+test_exponent_outside_profile (test_timing_qa.ScalarTests.test_exponent_outside_profile) ... ok
+test_geometry (test_timing_qa.ScalarTests.test_geometry) ... ok
+test_half_frame_tie (test_timing_qa.ScalarTests.test_half_frame_tie) ... ok
+test_informational_duration (test_timing_qa.ScalarTests.test_informational_duration) ... ok
+test_invalid_duration (test_timing_qa.ScalarTests.test_invalid_duration) ... ok
+test_negative_nonzero (test_timing_qa.ScalarTests.test_negative_nonzero) ... ok
+test_no_extra_fields (test_timing_qa.ScalarTests.test_no_extra_fields) ... ok
+test_no_injection (test_timing_qa.ScalarTests.test_no_injection) ... ok
+test_no_number_coercion (test_timing_qa.ScalarTests.test_no_number_coercion) ... ok
+test_pin_changed (test_timing_qa.ScalarTests.test_pin_changed) ... ok
+test_rational_end_excess (test_timing_qa.ScalarTests.test_rational_end_excess) ... ok
+test_signed_zero (test_timing_qa.ScalarTests.test_signed_zero) ... ok
+test_source_absent (test_timing_qa.ScalarTests.test_source_absent) ... ok
+test_sources_intact (test_timing_qa.ScalarTests.test_sources_intact) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 3.465s
+
+OK
