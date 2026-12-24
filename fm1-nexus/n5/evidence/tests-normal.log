@@ -1,0 +1,21 @@
+test_all_connections (test_catalog.CatalogTests.test_all_connections) ... ok
+test_all_nodes (test_catalog.CatalogTests.test_all_nodes) ... ok
+test_capability_scope (test_catalog.CatalogTests.test_capability_scope) ... ok
+test_changed_universe (test_catalog.CatalogTests.test_changed_universe) ... ok
+test_core_route (test_catalog.CatalogTests.test_core_route) ... ok
+test_excluded_manager (test_catalog.CatalogTests.test_excluded_manager) ... ok
+test_guide_route (test_catalog.CatalogTests.test_guide_route) ... ok
+test_history_route (test_catalog.CatalogTests.test_history_route) ... ok
+test_info (test_catalog.CatalogTests.test_info) ... ok
+test_missing_projects (test_catalog.CatalogTests.test_missing_projects) ... ok
+test_no_symlink (test_catalog.CatalogTests.test_no_symlink) ... ok
+test_paused_multiboot (test_catalog.CatalogTests.test_paused_multiboot) ... ok
+test_reject_other_group (test_catalog.CatalogTests.test_reject_other_group) ... ok
+test_summary (test_catalog.CatalogTests.test_summary) ... ok
+test_timing_route (test_catalog.CatalogTests.test_timing_route) ... ok
+test_unknown_node (test_catalog.CatalogTests.test_unknown_node) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 4.860s
+
+OK

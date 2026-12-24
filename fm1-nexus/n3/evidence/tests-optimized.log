@@ -1,0 +1,25 @@
+test_bad_name (test_guide_qa.GuideTests.test_bad_name) ... ok
+test_case_collision (test_guide_qa.GuideTests.test_case_collision) ... ok
+test_citation_not_dependency (test_guide_qa.GuideTests.test_citation_not_dependency) ... ok
+test_crc (test_guide_qa.GuideTests.test_crc) ... ok
+test_css_and_script (test_guide_qa.GuideTests.test_css_and_script) ... ok
+test_depth_limit (test_guide_qa.GuideTests.test_depth_limit) ... ok
+test_duplicate (test_guide_qa.GuideTests.test_duplicate) ... ok
+test_duplicate_anchor (test_guide_qa.GuideTests.test_duplicate_anchor) ... ok
+test_exact_template (test_guide_qa.GuideTests.test_exact_template) ... ok
+test_excess_members (test_guide_qa.GuideTests.test_excess_members) ... ok
+test_missing_anchor (test_guide_qa.GuideTests.test_missing_anchor) ... ok
+test_missing_icon (test_guide_qa.GuideTests.test_missing_icon) ... ok
+test_no_outside (test_guide_qa.GuideTests.test_no_outside) ... ok
+test_no_symlink (test_guide_qa.GuideTests.test_no_symlink) ... ok
+test_no_title (test_guide_qa.GuideTests.test_no_title) ... ok
+test_not_html (test_guide_qa.GuideTests.test_not_html) ... ok
+test_readonly (test_guide_qa.GuideTests.test_readonly) ... ok
+test_symlink_member (test_guide_qa.GuideTests.test_symlink_member) ... ok
+test_two_guides (test_guide_qa.GuideTests.test_two_guides) ... ok
+test_unknown_gesture (test_guide_qa.GuideTests.test_unknown_gesture) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 3.059s
+
+OK

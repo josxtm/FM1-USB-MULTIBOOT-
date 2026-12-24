@@ -1,0 +1,125 @@
+=== tests optimized ===
+test_artifact_change_detected (test_nexus.NexusTests.test_artifact_change_detected) ... ok
+test_audio_metadata_exact_and_unchanged (test_nexus.NexusTests.test_audio_metadata_exact_and_unchanged) ... ok
+test_audio_truncated (test_nexus.NexusTests.test_audio_truncated) ... ok
+test_bad_request (test_nexus.NexusTests.test_bad_request) ... ok
+test_duplicate_json (test_nexus.NexusTests.test_duplicate_json) ... ok
+test_examples_all_profiles_equivalence (test_nexus.NexusTests.test_examples_all_profiles_equivalence) ... ok
+test_full_system_wasm_actual_dispatcher_equivalence (test_nexus.NexusTests.test_full_system_wasm_actual_dispatcher_equivalence) ... ok
+test_guide_incomplete (test_nexus.NexusTests.test_guide_incomplete) ... ok
+test_guide_metadata_and_no_exec (test_nexus.NexusTests.test_guide_metadata_and_no_exec) ... ok
+test_host_wasm_actual_dispatcher_equivalence (test_nexus.NexusTests.test_host_wasm_actual_dispatcher_equivalence) ... ok
+test_info (test_nexus.NexusTests.test_info) ... ok
+test_input_hardlink_rejected (test_nexus.NexusTests.test_input_hardlink_rejected) ... ok
+test_input_symlink_and_fifo_rejected (test_nexus.NexusTests.test_input_symlink_and_fifo_rejected) ... ok
+test_native_launch_unsupported (test_nexus.NexusTests.test_native_launch_unsupported) ... ok
+test_native_receipt_blocked (test_nexus.NexusTests.test_native_receipt_blocked) ... ok
+test_no_backend_fallback_or_unpinned_execution (test_nexus.NexusTests.test_no_backend_fallback_or_unpinned_execution) ... ok
+test_nonfinite_json (test_nexus.NexusTests.test_nonfinite_json) ... ok
+test_oversized_request (test_nexus.NexusTests.test_oversized_request) ... ok
+test_path_escape_and_absolute_rejected (test_nexus.NexusTests.test_path_escape_and_absolute_rejected) ... ok
+test_plan_all_profiles_equivalence (test_nexus.NexusTests.test_plan_all_profiles_equivalence) ... ok
+test_profiles_equivalence (test_nexus.NexusTests.test_profiles_equivalence) ... ok
+test_receipt_pin_mandatory (test_nexus.NexusTests.test_receipt_pin_mandatory) ... ok
+test_receipt_pin_mismatch (test_nexus.NexusTests.test_receipt_pin_mismatch) ... ok
+test_receipt_symlink_rejected (test_nexus.NexusTests.test_receipt_symlink_rejected) ... ok
+test_unknown_profile (test_nexus.NexusTests.test_unknown_profile) ... ok
+test_workspace_required (test_nexus.NexusTests.test_workspace_required) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 12.112s
+
+OK
+=== n2 optimized ===
+test_changed_bytes (test_history.TestHistory.test_changed_bytes) ... ok
+test_no_absolute (test_history.TestHistory.test_no_absolute) ... ok
+test_no_escape (test_history.TestHistory.test_no_escape) ... ok
+test_no_fallback (test_history.TestHistory.test_no_fallback) ... ok
+test_no_fifo (test_history.TestHistory.test_no_fifo) ... ok
+test_no_submit (test_history.TestHistory.test_no_submit) ... ok
+test_no_symlink (test_history.TestHistory.test_no_symlink) ... ok
+test_no_write (test_history.TestHistory.test_no_write) ... ok
+test_oversized (test_history.TestHistory.test_oversized) ... ok
+test_panel_not_exercised (test_history.TestHistory.test_panel_not_exercised) ... ok
+test_profiles_exact (test_history.TestHistory.test_profiles_exact) ... ok
+test_requests_exact (test_history.TestHistory.test_requests_exact) ... ok
+test_tap_not_usb (test_history.TestHistory.test_tap_not_usb) ... ok
+test_wrong_kind (test_history.TestHistory.test_wrong_kind) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 2.020s
+
+OK
+=== n3 optimized ===
+test_bad_name (test_guide_qa.GuideTests.test_bad_name) ... ok
+test_case_collision (test_guide_qa.GuideTests.test_case_collision) ... ok
+test_citation_not_dependency (test_guide_qa.GuideTests.test_citation_not_dependency) ... ok
+test_crc (test_guide_qa.GuideTests.test_crc) ... ok
+test_css_and_script (test_guide_qa.GuideTests.test_css_and_script) ... ok
+test_depth_limit (test_guide_qa.GuideTests.test_depth_limit) ... ok
+test_duplicate (test_guide_qa.GuideTests.test_duplicate) ... ok
+test_duplicate_anchor (test_guide_qa.GuideTests.test_duplicate_anchor) ... ok
+test_exact_template (test_guide_qa.GuideTests.test_exact_template) ... ok
+test_excess_members (test_guide_qa.GuideTests.test_excess_members) ... ok
+test_missing_anchor (test_guide_qa.GuideTests.test_missing_anchor) ... ok
+test_missing_icon (test_guide_qa.GuideTests.test_missing_icon) ... ok
+test_no_outside (test_guide_qa.GuideTests.test_no_outside) ... ok
+test_no_symlink (test_guide_qa.GuideTests.test_no_symlink) ... ok
+test_no_title (test_guide_qa.GuideTests.test_no_title) ... ok
+test_not_html (test_guide_qa.GuideTests.test_not_html) ... ok
+test_readonly (test_guide_qa.GuideTests.test_readonly) ... ok
+test_symlink_member (test_guide_qa.GuideTests.test_symlink_member) ... ok
+test_two_guides (test_guide_qa.GuideTests.test_two_guides) ... ok
+test_unknown_gesture (test_guide_qa.GuideTests.test_unknown_gesture) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 3.463s
+
+OK
+=== n4 optimized ===
+test_case_limit (test_timing_qa.ScalarTests.test_case_limit) ... ok
+test_case_order (test_timing_qa.ScalarTests.test_case_order) ... ok
+test_collapsed (test_timing_qa.ScalarTests.test_collapsed) ... ok
+test_duplicate_key (test_timing_qa.ScalarTests.test_duplicate_key) ... ok
+test_exact_reexpression (test_timing_qa.ScalarTests.test_exact_reexpression) ... ok
+test_exponent_outside_profile (test_timing_qa.ScalarTests.test_exponent_outside_profile) ... ok
+test_geometry (test_timing_qa.ScalarTests.test_geometry) ... ok
+test_half_frame_tie (test_timing_qa.ScalarTests.test_half_frame_tie) ... ok
+test_informational_duration (test_timing_qa.ScalarTests.test_informational_duration) ... ok
+test_invalid_duration (test_timing_qa.ScalarTests.test_invalid_duration) ... ok
+test_negative_nonzero (test_timing_qa.ScalarTests.test_negative_nonzero) ... ok
+test_no_extra_fields (test_timing_qa.ScalarTests.test_no_extra_fields) ... ok
+test_no_injection (test_timing_qa.ScalarTests.test_no_injection) ... ok
+test_no_number_coercion (test_timing_qa.ScalarTests.test_no_number_coercion) ... ok
+test_pin_changed (test_timing_qa.ScalarTests.test_pin_changed) ... ok
+test_rational_end_excess (test_timing_qa.ScalarTests.test_rational_end_excess) ... ok
+test_signed_zero (test_timing_qa.ScalarTests.test_signed_zero) ... ok
+test_source_absent (test_timing_qa.ScalarTests.test_source_absent) ... ok
+test_sources_intact (test_timing_qa.ScalarTests.test_sources_intact) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 3.662s
+
+OK
+=== n5 optimized ===
+test_all_connections (test_catalog.CatalogTests.test_all_connections) ... ok
+test_all_nodes (test_catalog.CatalogTests.test_all_nodes) ... ok
+test_capability_scope (test_catalog.CatalogTests.test_capability_scope) ... ok
+test_changed_universe (test_catalog.CatalogTests.test_changed_universe) ... ok
+test_core_route (test_catalog.CatalogTests.test_core_route) ... ok
+test_excluded_manager (test_catalog.CatalogTests.test_excluded_manager) ... ok
+test_guide_route (test_catalog.CatalogTests.test_guide_route) ... ok
+test_history_route (test_catalog.CatalogTests.test_history_route) ... ok
+test_info (test_catalog.CatalogTests.test_info) ... ok
+test_missing_projects (test_catalog.CatalogTests.test_missing_projects) ... ok
+test_no_symlink (test_catalog.CatalogTests.test_no_symlink) ... ok
+test_paused_multiboot (test_catalog.CatalogTests.test_paused_multiboot) ... ok
+test_reject_other_group (test_catalog.CatalogTests.test_reject_other_group) ... ok
+test_summary (test_catalog.CatalogTests.test_summary) ... ok
+test_timing_route (test_catalog.CatalogTests.test_timing_route) ... ok
+test_unknown_node (test_catalog.CatalogTests.test_unknown_node) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 14.570s
+
+OK
