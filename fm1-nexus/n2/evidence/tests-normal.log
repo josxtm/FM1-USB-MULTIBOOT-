@@ -1,0 +1,19 @@
+test_changed_bytes (test_history.TestHistory.test_changed_bytes) ... ok
+test_no_absolute (test_history.TestHistory.test_no_absolute) ... ok
+test_no_escape (test_history.TestHistory.test_no_escape) ... ok
+test_no_fallback (test_history.TestHistory.test_no_fallback) ... ok
+test_no_fifo (test_history.TestHistory.test_no_fifo) ... ok
+test_no_submit (test_history.TestHistory.test_no_submit) ... ok
+test_no_symlink (test_history.TestHistory.test_no_symlink) ... ok
+test_no_write (test_history.TestHistory.test_no_write) ... ok
+test_oversized (test_history.TestHistory.test_oversized) ... ok
+test_panel_not_exercised (test_history.TestHistory.test_panel_not_exercised) ... ok
+test_profiles_exact (test_history.TestHistory.test_profiles_exact) ... ok
+test_requests_exact (test_history.TestHistory.test_requests_exact) ... ok
+test_tap_not_usb (test_history.TestHistory.test_tap_not_usb) ... ok
+test_wrong_kind (test_history.TestHistory.test_wrong_kind) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.593s
+
+OK
