@@ -1,0 +1,36 @@
+# FM1-EMU-UPGRADE-061-R3-FINAL · DOTJAV · 2026-12-24 UTC
+
+**GO_BUILD_CANDIDATE conservado; BLOCKED_EXECUTOR; NO_GO_ACTIVATION.** No es un fallo funcional del motor. No hay un anfitrión admisible actualmente acreditado y accesible a DOTJAV. No se repiten las fases R1/R2.
+
+## Punto de partida
+[PR #284](https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/284), HEAD R2 `229af7ef204dbf1cbb08037835c86e75a394679e`, candidato upstream `c782d1ea02d02b65b957e5b54378220f407d2886` con USB reactivo experimental + PCM24. Recuperado original exacto de Library a raíz nueva; la anterior copia local no estaba presente tras conectar el recurso actual. 3.354.809 B SHA256 `ba02197175a200384f48313b5dafdd4840d46a63ac94c43ea4b41d590f67e845`; binarios dentro del ZIP cotejados directamente, sin extraer/ejecutar: fm1-live 6.157.432 B `77941a74f54efc408e8fc29d4dc801fa3d868cf05abfec41f140e94fb4c46e64`; fm1-emu 3.768.296 B `e73392dda925b82f2a614a00891276733d5383f1491e042eabacaa8778c121b7`. Copia Dropbox previamente releída exacta [custodia R2](https://github.com/josxtm/FM1-USB-MULTIBOOT-/issues/264#issuecomment-8037919216), 29 CRC/28 hashes históricos aceptados; no volver a descargarla. Custodia canónica pendiente de conciliación. No recompilar ni contar de nuevo 42/42 Python ni 29/29 Rust.
+
+## Evaluación diferencial de inventario y vigencia
+Conservar [cierre OPT #238](https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/238#issuecomment-7854445066), [N05](https://github.com/josxtm/FM1-USB-MULTIBOOT-/issues/264#issuecomment-8036034949) y [R2](https://github.com/josxtm/FM1-USB-MULTIBOOT-/issues/264#issuecomment-8037867723); relectura actual de #238/#261/#264 y PR de referencias, sin acciones de ejecución. No existe resolución nueva de admisión de anfitrión.
+
+| Recurso documentado | Evidencia válida | Disponibilidad/admisión actual |
+|---|---|---|
+| DOTJAV cloud | R2 compilación; consulta neutral R1 falló NETLINK_ROUTE, strace R2 denegado PTRACE_TRACEME | Único recurso visible; conecta, pero inventario de solo lectura confirma mismo Linux/UID 1000, bwrap 0.12.0, CapEff/CapBnd cero, NoNewPrivs 1, Seccomp 2. Workspace anterior no presente, no es prueba de cambio favorable de controles. No nuevo preflight: requisitos H01–H05 no acreditados. |
+| CODEXJOS piloto nativo | [#233 piloto 002](https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/233#issuecomment-7767669974) 2 capturas 6/6; [#261 ACCESS-011](https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/261#issuecomment-7809461656), Debian 13.7 no root, bwrap PASS histórico | No ID persistente, sesión, posibilidad de reasignación ni acceso autorizado a DOTJAV. No confundir historial con VM disponible. |
+| HOST_WASM de #258 | [N05](https://github.com/josxtm/FM1-USB-MULTIBOOT-/issues/264#issuecomment-8036034949) 12 ejecuciones, no listener persistente | HOST_WASM no es FULL_SYSTEM nativo; no ID de host ni disponibilidad actual. |
+| CODEXJAV / OPT | [#238 evaluación](https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/238#issuecomment-7854404614) NO_ELIGIBLE_EXISTING_HOST, transporte privado fixture acreditado; autorización #264 7835300467 fue para ese agente y misión, no transferible | Sin terminal/host asignado a DOTJAV, sin capacidad garantizada de control H01–H03 ni autorización de uso de sesiones ajenas. |
+| STUDIO-FEL-002-FINAL | [#276 resultado](https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/276#issuecomment-7981087493) y [auditoría DOTJOS](https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/276#issuecomment-7987294684), 45 PASS +9 históricos, 189 recorridos, 0.6.0 | Registros históricos de productor y recuperación de evidencias, no identificador de VM aún operativa ni aval para R2. |
+| Linux/VM/WSL2 propio o gestor de trabajo existente | [#238 REUSE-CLOSE](https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/238#issuecomment-7854445066), ruta viable documental | No instancia accesible identificada, sin confirmar titularidad/coste/políticas. No crear/configurar otra. VM de prueba de otros módulos no acredita contención del motor. |
+| CI/E06 histórico y otros recursos | [#261 ACCESS-008](https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/261#issuecomment-7786999360), E06 público acotado y artefactos históricos | No autorización para trasladar binarios privados/originales, ni sustitución por runner público. |
+
+Búsqueda dirigida de documentación de VM en módulo/issue y registros existentes no aporta un nuevo candidato. No afirmar desaparición de antiguas sesiones. No repetir B02 / campañas STUDIO, no invocar otros agentes, no acceder a cuentas ajenas ni crear infraestructura.
+
+## Puertas H01–H06 (pendientes del anfitrión, no del build)
+H01: custodio distinto de ejecutor, raíces/ancestros protegidos, pines código/binarios/firmware, comprobaciones pre/post; H02: supervisor externo no delegable, deadline y limpieza íntegra del árbol; H03: cuotas agregadas efectivas CPU/memoria/swap/PIDs/bytes/inodos incluyendo tmpfs, temporales y logs; H04: identidad/vigencia, aislamiento FS/red/dispositivos del contrato sin cambios; H05: retorno privado al consumidor propio, identidad, recibo y autorización de destino; H06: verificación independiente, coste marginal cero y decisión Dirección. R2 build y ZIP exactos no acreditan ninguno de estos controles en un nuevo host. **Paso único pendiente: custodio/propietario debe identificar y facilitar acceso delegado autorizado al Linux/VM privado ya existente, y acreditar H01–H06; preflight neutro solo tras esa evidencia y GO.** No modificar sandbox ni buscar otro ejecutor sin delta.
+
+## Matriz funcional comparativa y rollback
+| Capacidad | 0.6.0 (referencia histórica) | 0.6.1 CUSTOM R2 / R3 |
+|---|---|---|
+| Compilación, CLI | Stock histórico y pins | PASS R2; R3 recuperado, hashes exactos |
+| USB/PCM24, core, panel y LCD en memoria | Evidencia previa #229/#233 | 29/29 pruebas sintéticas R2; no nueva ejecución |
+| Arranque guest, Felucca 1.8.4, LCD real emulado 240x240 | PASS histórico limitado al perfil | NOT_EXECUTED: BLOCKED_EXECUTOR |
+| Capturas, navegación, controles y estabilidad | #276 historial acotado | NOT_EXECUTED |
+| Audio/PCM, persistencia, recuperación, STUDIO LAB | #276 historial acotado | NOT_EXECUTED |
+| Rendimiento guest 0.6.0 vs 0.6.1 | Historias no equivalen a comparación pareada | NOT_EXECUTED; no extrapolar tiempos CLI/compilación |
+
+Plan listo para reanudar: tras admisión, reutilizar SOP-EMU-LCD-001 / STD-LESSON-001 y muestra de campaña R2 #276 según informe R1, pin de Felucca, dos estados LCD frescos, controles, flash virtual desechable y tres mediciones pareadas por versión; conservar recibos/capturas privados con hashes. No publicar audio ni firmware, no curso nuevo. No ejecutar ninguno de los binarios hoy. 0.6.0 sigue siendo referencia activa según contrato existente (TAR SHA256 `68ab90db2ed4aac39de8f97c48c934350a5c489c5ab50669d56b2aef26a2d5d0`). Rollback: al no haber activación, no hay cambio que revertir; conservar paquete R1/R2 y pines anteriores; si una futura promoción aprobada falla, detener nueva sesión y restaurar perfil/binario/pines de 0.6.0 desde copia exacta, verificar digest y autenticación, no reutilizar estado virtual nuevo no compatible. No se solicita GO_ACTIVATION sin campaña acreditada; no merge ni manipulación de otros módulos. **Cierre R3 documental con bloqueo real y condición de reanudación.**
