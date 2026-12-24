@@ -1,0 +1,45 @@
+{
+  "crc": "VERIFIED",
+  "firmware_accuracy": "NOT_CERTIFIED",
+  "guide_count": 2,
+  "guides": [
+    {
+      "action_cards": 312,
+      "action_groups": 145,
+      "cards_missing_icon_control_or_detail": 0,
+      "duplicate_id_count": 0,
+      "embedded_media_reference_counts": {
+        "data:audio": 26
+      },
+      "gesture_structure": "MARKERS_PRESENT",
+      "missing_fragment_count": 0,
+      "nonembedded_resource_references": 0,
+      "nonfragment_navigation_links": 3,
+      "ordinal": 1,
+      "resource_indicators": "NO_DETECTED_INDICATORS",
+      "version_marked_panels": 145
+    },
+    {
+      "action_cards": 151,
+      "action_groups": 123,
+      "cards_missing_icon_control_or_detail": 0,
+      "duplicate_id_count": 0,
+      "embedded_media_reference_counts": {
+        "data:audio": 19
+      },
+      "gesture_structure": "MARKERS_PRESENT",
+      "missing_fragment_count": 0,
+      "nonembedded_resource_references": 0,
+      "nonfragment_navigation_links": 3,
+      "ordinal": 2,
+      "resource_indicators": "NO_DETECTED_INDICATORS",
+      "version_marked_panels": 123
+    }
+  ],
+  "individual_zip_content_matches": 2,
+  "media_authenticity": "NOT_CERTIFIED",
+  "offline_runtime": "NOT_CERTIFIED",
+  "rendering": "NOT_EXECUTED",
+  "root_html_only": true,
+  "scope": "Two previously delivered guides, locally authorized. Aggregate metadata only; no private paths, names of files, hashes, pictures, audio or content."
+}
