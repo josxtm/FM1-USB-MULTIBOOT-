@@ -1,0 +1,55 @@
+{
+  "status": "DISABLED_REVIEW_ONLY",
+  "candidate": "native-custom061-felucca-184-r2",
+  "source_pins": {
+    "native": "cd2767370e4d1c65da6a6b5da4c91a65a2c8487e",
+    "dispatch": "46558938e1c08335b782338f34ef24c8df70d907",
+    "contract": "54d9d57b041165db19ce379c94ce163bcba85187",
+    "patch": "6d6846bfe8cc4fc2833d491cc1700c7ba4f1468a"
+  },
+  "rows": [
+    {
+      "profile": "native-felucca-184",
+      "engine": "dcd6016abb2c8166e919ff9b4742543f04b1df916c568b5fe80afdf1774302b6",
+      "subject": "fdc33af18a8af69a5c4a490afe94e116a5b486608ebb0a17ecb6e539ee3c4ebe",
+      "audio": "LEGACY_S16",
+      "cap": "usb.audio.in.s16le"
+    },
+    {
+      "profile": "native-v15",
+      "engine": "dcd6016abb2c8166e919ff9b4742543f04b1df916c568b5fe80afdf1774302b6",
+      "subject": "db1642b2b6fa5c2cccb11ffd13878068bb28601678d3644049f99dc40e7edb8a",
+      "audio": "NO_USB_AUDIO",
+      "cap": null
+    },
+    {
+      "profile": "native-tether-12",
+      "engine": "dcd6016abb2c8166e919ff9b4742543f04b1df916c568b5fe80afdf1774302b6",
+      "subject": "3fbd019be5619e9498a149a38137df98323ea4e66143acdff24cde44e4d274f7",
+      "audio": "LEGACY_S16",
+      "cap": "usb.audio.in.s16le"
+    },
+    {
+      "profile": "native-pcm24-v15",
+      "engine": "2abda55046f1eccc5d514b6123e9f5aed99fad9425213a96e98e6525dcf7e283",
+      "subject": "db1642b2b6fa5c2cccb11ffd13878068bb28601678d3644049f99dc40e7edb8a",
+      "audio": "TRACE_S24",
+      "cap": "usb.audio.in.s24le"
+    },
+    {
+      "profile": "native-pcm24-felucca-184",
+      "engine": "2abda55046f1eccc5d514b6123e9f5aed99fad9425213a96e98e6525dcf7e283",
+      "subject": "fdc33af18a8af69a5c4a490afe94e116a5b486608ebb0a17ecb6e539ee3c4ebe",
+      "audio": "TRACE_S16",
+      "cap": "usb.audio.in.s16le"
+    },
+    {
+      "profile": "native-custom061-felucca-184-r2",
+      "engine": "77941a74f54efc408e8fc29d4dc801fa3d868cf05abfec41f140e94fb4c46e64",
+      "subject": "fdc33af18a8af69a5c4a490afe94e116a5b486608ebb0a17ecb6e539ee3c4ebe",
+      "audio": "PROPOSED_TRACE_S16",
+      "cap": "usb.audio.in.s16le"
+    }
+  ],
+  "note": "Table documents only the expected USB audio evidence type, not admission, request validation, or run configuration. Candidate remains disabled."
+}

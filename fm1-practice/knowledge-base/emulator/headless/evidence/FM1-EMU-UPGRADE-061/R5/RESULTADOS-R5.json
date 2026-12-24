@@ -1,0 +1,26 @@
+{
+  "id": "FM1-EMU-UPGRADE-061-R5-INTEGRATION",
+  "base_r4": "1a7550664970b6151c4845a90a232e90b7238f14",
+  "b01": "BLOCKED_EXECUTOR_HOST_CUSTODIAN_UNCONFIRMED",
+  "b02_proposal": "VALIDATED_STATIC_DISABLED",
+  "b02_operational": "PENDING_ADMISSION",
+  "profile_enabled": false,
+  "execution_allowed": false,
+  "firmware": "NOT_EXECUTED",
+  "activation": "NO_GO",
+  "legacy_registry_unchanged": 9,
+  "tests": {
+    "normal": 45,
+    "optimized": 45,
+    "unique": 45,
+    "failed": 0
+  },
+  "files": {
+    "profile-proposal.json": "2bc352a7564e6f5e3511e58ecbdc8281dc0225d23d71daa42b182de6c4c4c01e",
+    "proposal_validation.py": "60dc47ef65b866c054816b4c44b4eb94621827e6d74e0f7e376d19a5b05d4a64",
+    "test_proposal.py": "3c5e5f9250d96dfa044acd510dcfe5794d9a45110022d59f2e3da99875331729",
+    "tests-normal.log": "8def66f475923119ca2850e4963eefce90a893044cec9d1453daeb9c53a1bbf0",
+    "tests-optimized.log": "632790afbe13f8900968a1ccf01a62d63373630efca23f2878b0a0e5c54010fb",
+    "INFORME-R5.md": "788995e1d6a75fd7b8288dd792e83fabf58c54b979a1d8feed65f6f31fa7c791"
+  }
+}

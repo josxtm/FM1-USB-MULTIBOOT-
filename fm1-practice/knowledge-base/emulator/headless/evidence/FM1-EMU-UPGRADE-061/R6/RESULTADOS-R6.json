@@ -1,0 +1,245 @@
+{
+  "suite": "R6 static evidence-label fixtures",
+  "execution": "NOT_EXECUTED",
+  "admission": "NOT_GRANTED",
+  "tests": [
+    {
+      "name": "disabled model",
+      "result": "PASS"
+    },
+    {
+      "name": "pinned blob native",
+      "result": "PASS"
+    },
+    {
+      "name": "pinned blob dispatch",
+      "result": "PASS"
+    },
+    {
+      "name": "pinned blob contract",
+      "result": "PASS"
+    },
+    {
+      "name": "pinned blob patch",
+      "result": "PASS"
+    },
+    {
+      "name": "old producer digest predicate",
+      "result": "PASS"
+    },
+    {
+      "name": "old consumer digest predicate",
+      "result": "PASS"
+    },
+    {
+      "name": "contract validates first",
+      "result": "PASS"
+    },
+    {
+      "name": "manifest bound to settings",
+      "result": "PASS"
+    },
+    {
+      "name": "receipt canonical re-read",
+      "result": "PASS"
+    },
+    {
+      "name": "R2 trace opt-in exists",
+      "result": "PASS"
+    },
+    {
+      "name": "trace artifacts verified",
+      "result": "PASS"
+    },
+    {
+      "name": "S16 legacy equality retained",
+      "result": "PASS"
+    },
+    {
+      "name": "S24 legacy exclusion retained",
+      "result": "PASS"
+    },
+    {
+      "name": "candidate absent from operative registry",
+      "result": "PASS"
+    },
+    {
+      "name": "legacy native-felucca-184",
+      "result": "PASS"
+    },
+    {
+      "name": "no audio native-felucca-184",
+      "result": "PASS"
+    },
+    {
+      "name": "reject incompatible audio native-felucca-184",
+      "result": "PASS"
+    },
+    {
+      "name": "reject mixed R2 digest native-felucca-184",
+      "result": "PASS"
+    },
+    {
+      "name": "legacy native-v15",
+      "result": "PASS"
+    },
+    {
+      "name": "no audio native-v15",
+      "result": "PASS"
+    },
+    {
+      "name": "reject incompatible audio native-v15",
+      "result": "PASS"
+    },
+    {
+      "name": "reject mixed R2 digest native-v15",
+      "result": "PASS"
+    },
+    {
+      "name": "legacy native-tether-12",
+      "result": "PASS"
+    },
+    {
+      "name": "no audio native-tether-12",
+      "result": "PASS"
+    },
+    {
+      "name": "reject incompatible audio native-tether-12",
+      "result": "PASS"
+    },
+    {
+      "name": "reject mixed R2 digest native-tether-12",
+      "result": "PASS"
+    },
+    {
+      "name": "legacy native-pcm24-v15",
+      "result": "PASS"
+    },
+    {
+      "name": "no audio native-pcm24-v15",
+      "result": "PASS"
+    },
+    {
+      "name": "reject incompatible audio native-pcm24-v15",
+      "result": "PASS"
+    },
+    {
+      "name": "reject mixed R2 digest native-pcm24-v15",
+      "result": "PASS"
+    },
+    {
+      "name": "legacy native-pcm24-felucca-184",
+      "result": "PASS"
+    },
+    {
+      "name": "no audio native-pcm24-felucca-184",
+      "result": "PASS"
+    },
+    {
+      "name": "reject incompatible audio native-pcm24-felucca-184",
+      "result": "PASS"
+    },
+    {
+      "name": "reject mixed R2 digest native-pcm24-felucca-184",
+      "result": "PASS"
+    },
+    {
+      "name": "candidate review classification S16",
+      "result": "PASS"
+    },
+    {
+      "name": "candidate LCD or panel only: no audio",
+      "result": "PASS"
+    },
+    {
+      "name": "candidate no S24",
+      "result": "PASS"
+    },
+    {
+      "name": "candidate no DAC substitution",
+      "result": "PASS"
+    },
+    {
+      "name": "candidate no stock061 fallback",
+      "result": "PASS"
+    },
+    {
+      "name": "candidate no batch fallback",
+      "result": "PASS"
+    },
+    {
+      "name": "candidate no legacy fallback",
+      "result": "PASS"
+    },
+    {
+      "name": "candidate no other firmware",
+      "result": "PASS"
+    },
+    {
+      "name": "unknown profile",
+      "result": "PASS"
+    },
+    {
+      "name": "extra runtime flag not accepted by fixture",
+      "result": "PASS"
+    },
+    {
+      "name": "truncated hash",
+      "result": "PASS"
+    },
+    {
+      "name": "WASM outside this model workbench-v14",
+      "result": "PASS"
+    },
+    {
+      "name": "WASM outside this model sloop-wasm",
+      "result": "PASS"
+    },
+    {
+      "name": "WASM outside this model felucca-wasm",
+      "result": "PASS"
+    },
+    {
+      "name": "WASM outside this model pocket-v15",
+      "result": "PASS"
+    },
+    {
+      "name": "R5 exact candidate identity",
+      "result": "PASS"
+    },
+    {
+      "name": "R5 still disabled",
+      "result": "PASS"
+    },
+    {
+      "name": "R5 initial scope LCD panel only",
+      "result": "PASS"
+    },
+    {
+      "name": "R5 audio claim still proposed",
+      "result": "PASS"
+    },
+    {
+      "name": "original registry native-felucca-184",
+      "result": "PASS"
+    },
+    {
+      "name": "original registry native-v15",
+      "result": "PASS"
+    },
+    {
+      "name": "original registry native-tether-12",
+      "result": "PASS"
+    },
+    {
+      "name": "original registry native-pcm24-v15",
+      "result": "PASS"
+    },
+    {
+      "name": "original registry native-pcm24-felucca-184",
+      "result": "PASS"
+    }
+  ],
+  "passed": 59,
+  "total": 59
+}

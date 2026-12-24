@@ -1,0 +1,75 @@
+{
+  "id": "FM1-EMU-UPGRADE-061-R2",
+  "reference_pr_284": "4c8297b94a1848996197d8788008cc7317b22be7",
+  "upstream": "c782d1ea02d02b65b957e5b54378220f407d2886",
+  "patch_sha256": "57b9d39b04f4af722ea2cc93dddfdb18042320cfce9e4d7db760d7a9b655bea0",
+  "lock_sha256": "ba68c14cb09def5850441b4077c3082b3951bed6d68c2ea695261811b9275665",
+  "sources_unchanged": {
+    "crates/fm1-live/src/main.rs": "b7dd6ff2ecd9c88363c8055ed8e851e461f9277e1d624097b145772b08cbabf9",
+    "crates/fm1-live/src/remote.rs": "e37d0b6d110d8661fb080729f8a769df8b056b29b3d304523f50014d95163a33",
+    "crates/fm1-live/src/remote/usb.rs": "2c922b7247a9d6a1f4de40976585dcaf1132276a0300cea4658b28a3fa5ca07a",
+    "crates/fm1-soc/src/usb.rs": "fd6245465b4955da4fa33c2479bbd339f31bf8acfb4480e9b4c46cbcd64f4d41",
+    "crates/fm1-soc/src/usb/reactive.rs": "564d5815a1c28f5371d2bc5cee800c4ba484a9e99fb6609f1eafdd028df65bf8"
+  },
+  "toolchain": {
+    "rustc": "1.100.1 (20ddd0171 2026-11-25)",
+    "cargo": "1.100.1 (3acc79c0c 2026-11-05)",
+    "rustc_sha256": "4b5fa0c9e8728ad557ac46724cfeee63b8e5849dd3c3e93f9f21ff32967730df",
+    "cargo_sha256": "f5feea24962b670205ff7e8d9d465e4a2444f8e5b741beb063d3060d09c40f7f",
+    "manifest_sha256": "5b7037aed7436905b9c8ebc5af92554df9e045408a294a8f08f216ff7687d273",
+    "native_dependencies": 36,
+    "crates": 77,
+    "native_index_sha256": "be3d7d96a040eda0505c1808cccc67f183bbc05dff0842c50f88e6c396557412",
+    "native_signature": "3 signatures valid against existing Debian archive keyring"
+  },
+  "build": {
+    "fm1-live": "PASS",
+    "fm1-emu": "PASS",
+    "profile": "release - locked - offline",
+    "seconds_reported": {
+      "fm1-live": 39.38,
+      "fm1-emu": 10.81
+    }
+  },
+  "bins": {
+    "fm1-live-061-r2": {
+      "sha256": "77941a74f54efc408e8fc29d4dc801fa3d868cf05abfec41f140e94fb4c46e64",
+      "bytes": 6157432
+    },
+    "fm1-emu-061-r2": {
+      "sha256": "e73392dda925b82f2a614a00891276733d5383f1491e042eabacaa8778c121b7",
+      "bytes": 3768296
+    }
+  },
+  "tests": {
+    "usb": 6,
+    "reactive": 2,
+    "core_pi32v2": 2,
+    "panel": 17,
+    "lcd_rpc": 2,
+    "total_unique_pass": 29,
+    "fail": 0,
+    "stock_help_parity": "2/2 byte-identical"
+  },
+  "executor": {
+    "status": "BLOCKED_EXECUTOR",
+    "original_error": "bwrap: loopback: Failed to create NETLINK_ROUTE socket: Operation not permitted",
+    "new_diagnostic": "strace PTRACE_TRACEME: Operation not permitted",
+    "host": "only current cloud computer visible",
+    "uid": 1000,
+    "caps_effective": "0",
+    "caps_bounding": "0",
+    "no_new_privs": 1,
+    "seccomp": 2,
+    "bwrap": "0.12.0",
+    "alternative": "No existing admitted equivalent. unshare alone not full isolation; systemd-run no daemon; Docker/Podman/nsjail/firejail absent."
+  },
+  "guest_boot": "NOT_EXECUTED",
+  "felucca_184": "NOT_EXECUTED",
+  "lcd_emulated_guest": "NOT_EXECUTED",
+  "studio_functional": "NOT_EXECUTED",
+  "pcm_audio_guest": "NOT_EXECUTED",
+  "guest_performance_comparison": "NOT_EXECUTED",
+  "activation": "NO_GO",
+  "rollback": "0.6.0 unchanged; R1 original private copies kept"
+}

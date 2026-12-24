@@ -1,0 +1,100 @@
+diff --git a/crates/fm1-live/src/main.rs b/crates/fm1-live/src/main.rs
+index 8afe994..da75003 100644
+--- a/crates/fm1-live/src/main.rs
++++ b/crates/fm1-live/src/main.rs
+@@ -1151,6 +1151,8 @@ fn shot(o: &Opts, ms: u64, theme: &'static panel::Theme) {
+                  u.sie_accesses, u.sie_accesses as f64 * u.sie_cycles as f64 * 1000.0 / m.soc.periph.hz as f64,
+                  u.sie_cycles, u.out_packets, u.in_packets);
+         usb_audio_save(&m);
++        // run_tail still receives packets after the host has saved its recording.
++        m.soc.usb.finish_pcm_trace();
+     }
+     println!("irq levels at the end: {:?}, ie {}, skipped {} cycles", m.cpu.irq_levels, m.cpu.ie, m.soc.periph.skipped);
+     // (the LEDs' on-fractions from here: the last 40 ms, on either board, recorded or not)
+diff --git a/crates/fm1-soc/src/usb.rs b/crates/fm1-soc/src/usb.rs
+index 37c1447..003736f 100644
+--- a/crates/fm1-soc/src/usb.rs
++++ b/crates/fm1-soc/src/usb.rs
+@@ -259,6 +259,7 @@ pub struct Usb {
+     rx_sysex: Vec<u8>,
+     /// USB audio: the rate to record at (`audio_record`), the stream found, where it is.
+     audio_want: Option<u32>,
++    pcm_trace: bool,
+     pub audio_stream: Option<AudioStream>,
+     audio_step: AudioStep,
+     /// The recording: interleaved 16-bit samples as the device sent them, at `audio_rate`.
+@@ -292,6 +293,7 @@ impl Usb {
+     /// (what was asked for, the samples so far and their counts).
+     pub fn keep_recording(&mut self, old: &mut Usb) {
+         self.audio_want = old.audio_want;
++        self.pcm_trace = old.pcm_trace;
+         self.audio = std::mem::take(&mut old.audio);
+         (self.audio_rate, self.audio_packets, self.audio_empty, self.audio_underruns) =
+             (old.audio_rate, old.audio_packets, old.audio_empty, old.audio_underruns);
+@@ -301,6 +303,12 @@ impl Usb {
+     /// program would, from when it is configured on.
+     pub fn audio_record(&mut self, rate: u32) {
+         self.audio_want = Some(rate);
++        self.pcm_trace = std::env::var_os("FM1_USB_PCM_TRACE").is_some();
++    }
++
++    /// End the trace at the host snapshot without stopping USB or changing s16 audio.
++    pub fn finish_pcm_trace(&mut self) {
++        self.pcm_trace = false;
+     }
+ 
+     fn con0(&self) -> u32 {
+@@ -1029,6 +1037,35 @@ impl Usb {
+                     if self.trace && !(per_ms.saturating_sub(2)..=per_ms + 2).contains(&(d.len() / frame)) {
+                         self.log(|| format!("audio: a packet of {} frames ({} B, max {})", d.len() / frame, d.len(), a.max_packet));
+                     }
++                    // Opt-in diagnostic capture: preserve the packet before legacy s16 decoding.
++                    if self.pcm_trace {
++                        let (mut tag, mut bits) = (0u16, 0u8);
++                        let mut selected = false;
++                        let mut i = 0usize;
++                        while i + 2 <= self.conf.len() {
++                            let n = self.conf[i] as usize;
++                            if n < 2 || i + n > self.conf.len() { break; }
++                            let desc = &self.conf[i..i+n];
++                            match desc[1] {
++                                4 if n >= 9 => {
++                                    selected = desc[2] == a.interface && desc[3] == a.alt
++                                        && desc[5] == 1 && desc[6] == 2;
++                                }
++                                0x24 if selected && n >= 7 && desc[2] == 1 => {
++                                    tag = u16::from_le_bytes([desc[5], desc[6]]);
++                                }
++                                0x24 if selected && n >= 8 && desc[2] == 2 && desc[3] == 1 => {
++                                    bits = desc[6];
++                                }
++                                _ => {}
++                            }
++                            i += n;
++                        }
++                        let hex = d.iter().map(|b| format!("{b:02x}")).collect::<Vec<_>>().join("");
++                        eprintln!("FM1_PCM_V1 {} {} {} {} {} {} {} {}",
++                            self.audio_packets, self.audio_rate, a.channels, a.sample_bytes,
++                            bits, tag, a.ep, hex);
++                    }
+                     if a.sample_bytes == 2 {
+                         self.audio.extend(d.chunks_exact(2).map(|b| i16::from_le_bytes([b[0], b[1]])));
+                     }
+@@ -1471,6 +1508,17 @@ mod tests {
+         assert_eq!((fresh.audio.len(), fresh.audio_want, fresh.audio_rate), (n, Some(48_000), 44_100));
+     }
+ 
++    #[test]
++    fn pcm_trace_follows_recording_across_reset_and_stays_closed_after_save() {
++        let mut old = Usb { pcm_trace: true, ..Default::default() };
++        let mut fresh = Usb::default();
++        fresh.keep_recording(&mut old);
++        assert!(fresh.pcm_trace);
++        fresh.finish_pcm_trace();
++        old.keep_recording(&mut fresh);
++        assert!(!old.pcm_trace);
++    }
++
+     /// A configuration whose wTotalLength is too short for one (or 0) fails the enumeration
+     /// instead of reading past it.
+     #[test]
