@@ -3,7 +3,7 @@
 **ID documental:** NEXUS-CLASS-001  
 **Fecha de decisión:** 2026-12-24 UTC  
 **Decisión:** Javier ha aprobado expresamente la denominación y clasificación como **FM1 NEXUS — Capa de interoperabilidad y validación del universo MWAVE-FM1**.  
-**Estado:** clasificación aprobada por el propietario para registro documental; incorporación a main pendiente de revisión/fusión autorizada. Piloto local 0.5.0-dev terminado, no admitido en producción.
+**Estado:** clasificación aprobada por Javier e integrada en main mediante [PR #281](https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/281), merge `17da98a781b9f57246976edb2a40577aa56ce31e`. Piloto local 0.5.0-dev terminado, no admitido en producción.
 
 ## Naturaleza
 
@@ -55,3 +55,4 @@ Se inscribe en el registro de iniciativas/capas transversales [FM1-UNIVERSE-INTA
 ## Historial
 
 - 2026-12-24: clasificación aprobada por Javier; piloto local N1–N5-R0 documentado, custodia Dropbox verificada. Registro documental propuesto para revisión.
+- 2026-12-24: clasificación integrada documentalmente en main; [guion maestro NEXUS v1.0](fm1-nexus-master-v1.0.md) propuesto para revisión y aprobación de Dirección. [Matriz de alcance](fm1-nexus-master-matrix-v1.0.json). No autoriza implantación.
