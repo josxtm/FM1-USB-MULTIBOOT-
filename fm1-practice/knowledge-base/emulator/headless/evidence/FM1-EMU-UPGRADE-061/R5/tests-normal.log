@@ -1,0 +1,50 @@
+test_exact_manifest (__main__.R5.test_exact_manifest) ... ok
+test_existing_registry_and_plans_unchanged (__main__.R5.test_existing_registry_and_plans_unchanged) ... ok
+test_full_fixture_grammar_only (__main__.R5.test_full_fixture_grammar_only) ... ok
+test_manifest_bool_not_int (__main__.R5.test_manifest_bool_not_int) ... ok
+test_manifest_duplicate (__main__.R5.test_manifest_duplicate) ... ok
+test_manifest_non_json (__main__.R5.test_manifest_non_json) ... ok
+test_manifest_reject_adapter (__main__.R5.test_manifest_reject_adapter) ... ok
+test_manifest_reject_admission (__main__.R5.test_manifest_reject_admission) ... ok
+test_manifest_reject_batch (__main__.R5.test_manifest_reject_batch) ... ok
+test_manifest_reject_capabilities (__main__.R5.test_manifest_reject_capabilities) ... ok
+test_manifest_reject_enable (__main__.R5.test_manifest_reject_enable) ... ok
+test_manifest_reject_engine (__main__.R5.test_manifest_reject_engine) ... ok
+test_manifest_reject_execute (__main__.R5.test_manifest_reject_execute) ... ok
+test_manifest_reject_extra (__main__.R5.test_manifest_reject_extra) ... ok
+test_manifest_reject_functional (__main__.R5.test_manifest_reject_functional) ... ok
+test_manifest_reject_gates (__main__.R5.test_manifest_reject_gates) ... ok
+test_manifest_reject_limits (__main__.R5.test_manifest_reject_limits) ... ok
+test_manifest_reject_profile (__main__.R5.test_manifest_reject_profile) ... ok
+test_manifest_reject_prohibited (__main__.R5.test_manifest_reject_prohibited) ... ok
+test_manifest_reject_source (__main__.R5.test_manifest_reject_source) ... ok
+test_manifest_reject_state (__main__.R5.test_manifest_reject_state) ... ok
+test_manifest_reject_subject (__main__.R5.test_manifest_reject_subject) ... ok
+test_manifest_size (__main__.R5.test_manifest_size) ... ok
+test_no_active_legacy_substitution (__main__.R5.test_no_active_legacy_substitution) ... ok
+test_reference_denies_candidate (__main__.R5.test_reference_denies_candidate) ... ok
+test_request_reject_batch_engine (__main__.R5.test_request_reject_batch_engine) ... ok
+test_request_reject_bool_duration (__main__.R5.test_request_reject_bool_duration) ... ok
+test_request_reject_capability_duplicate (__main__.R5.test_request_reject_capability_duplicate) ... ok
+test_request_reject_capability_ota (__main__.R5.test_request_reject_capability_ota) ... ok
+test_request_reject_capability_s24 (__main__.R5.test_request_reject_capability_s24) ... ok
+test_request_reject_empty_caps (__main__.R5.test_request_reject_empty_caps) ... ok
+test_request_reject_events_over_quota (__main__.R5.test_request_reject_events_over_quota) ... ok
+test_request_reject_extra (__main__.R5.test_request_reject_extra) ... ok
+test_request_reject_raw_event (__main__.R5.test_request_reject_raw_event) ... ok
+test_request_reject_stock_engine (__main__.R5.test_request_reject_stock_engine) ... ok
+test_request_reject_too_long (__main__.R5.test_request_reject_too_long) ... ok
+test_request_reject_too_short (__main__.R5.test_request_reject_too_short) ... ok
+test_request_reject_usb_without_event (__main__.R5.test_request_reject_usb_without_event) ... ok
+test_request_reject_wrong_engine (__main__.R5.test_request_reject_wrong_engine) ... ok
+test_request_reject_wrong_mode (__main__.R5.test_request_reject_wrong_mode) ... ok
+test_request_reject_wrong_subject (__main__.R5.test_request_reject_wrong_subject) ... ok
+test_request_reject_wrong_subject_kind (__main__.R5.test_request_reject_wrong_subject_kind) ... ok
+test_shape_lcd_only (__main__.R5.test_shape_lcd_only) ... ok
+test_shape_lcd_panel (__main__.R5.test_shape_lcd_panel) ... ok
+test_wrong_profile_never_fallback (__main__.R5.test_wrong_profile_never_fallback) ... ok
+
+----------------------------------------------------------------------
+Ran 45 tests in 0.005s
+
+OK
