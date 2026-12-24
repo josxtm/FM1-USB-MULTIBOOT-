@@ -1,0 +1,142 @@
+{
+  "format": "steppa-s09-staging/1",
+  "purpose": "Paquete documental de traslado al responsable PRACTICE. No es esquema oficial del importador ni orden AUTO-RESOLVED; no debe ejecutarse ni importarse automáticamente.",
+  "status": "STAGED_BLOCKED_MASTER_AND_VALIDATION",
+  "firmware": "STEPPA 1.0.1",
+  "source": {
+    "commit": "1c5576c35f71847314ce87342fc1ccb319c75b19",
+    "path": "fm1-music-analizer/docs/steppa-dotjos/STEPPA-R2-S09-PRACTICAS.md",
+    "git_blob": "0ff6d1285d0f77d3373ad1163b92b12ddd6ab94a",
+    "sha256": "47af56c11245cdb5403c6162467f2068869f6806469fdf55393eebd3f255f681"
+  },
+  "source_intro_markdown": "# STEPPA R2 · S09 · Diez fichas de práctica\n\n**Estado: BORRADOR DOCUMENTAL, NO VALIDADO EN HARDWARE.** Guion [#142, revisión 251e9949](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/251e9949b9be3112ee8ccc7e83f26dc1f575d0af/fm1-practice/knowledge-base/reports/STEPPA-GUION-MAESTRO-v1.0.md). Orden P1–P10 preservado. Las rejillas e ideas musicales son ejercicios originales, no referencias de corpus ni recreaciones de artistas. No se ha tocado el maestro PRACTICE, firmware, bootloader o hardware. Sin ZIP/HTML integrado.\n\n**Ficha del instrumento.** STEPPA **1.0.1** es un firmware de DanZai para M‑VAVE FM‑1 con patrones y canciones, edición secuencial, dos partes de bajo, batería, síntesis, FX y JAM. El modo de ensayo previsto es FM‑1 ya instalado y autorizado, nunca el instalador. Fuentes: [manual 1.0.1](https://danzaimusic.com/firmware/steppa/readme/), [referencia detallada STEP/PIANO](https://danzaimusic.com/firmware/steppa/install/), [reproductor de código](https://danzaimusic.com/firmware/steppa/play.html). La segunda página se cita por el texto del manual, **no** para instalar o restaurar nada. «Mesa offline» significa completar la rejilla, cálculo o protocolo en papel/archivo local, sin simular un resultado de STEPPA. Los nombres de pantalla son los rótulos del firmware. No activar USB, Bluetooth ni TX físico durante R2; cuando una ficha describe su extensión física, queda pendiente de autorización S08. Usar proyectos propios de prueba, sin sobrescribir canciones, slots ni presets anteriores.",
+  "lessons": [
+    {
+      "id": "steppa-1.0.1-p01",
+      "source_id": "P1",
+      "title": "Reproducir un código",
+      "status": "DOCUMENTAL_NO_VALIDADO_EN_HARDWARE",
+      "allowed_scope": "lectura y ejercicios de mesa propios descritos en la ficha; sin ejecución externa",
+      "blocked_extension": [
+        "S08_AUTORIZADO"
+      ],
+      "body_markdown": "- **Objetivo:** comprobar qué identifica un código y diferenciar una base AUTO de una canción editada o un JAM. **Firmware:** STEPPA 1.0.1. **Dificultad:** inicial.\n- **Modo:** mesa offline ahora; futuro ensayo en un FM‑1 ya preparado, sin red. El reproductor web es una alternativa **externa** que necesita cargar la página; no se presupone que funcione sin red.\n- **Pasos:** prepara una tabla de dos pasadas con código, BPM mostrado, duración del patrón y observaciones de los primeros dos compases. Para un ensayo autorizado, elige una demo en `DEMOS` y pulsa `SAVE` mientras suena para ver su código; anótalo en privado. Desde `DEMOS` sin reproducción, abre `CODES` con `SAVE`, usa `OCT−` para entrar a `TYPE A CODE`, introduce el código y pulsa `PLAY`. Guardar el código de una demo no equivale a sobrescribir una canción. Compara escuchas iniciales sin mover el tempo, mute ni efectos.\n- **Resultado esperado:** con el mismo código y mismo estado, reconoces la base y observas un tempo/patrón inicial congruente. No demuestra igualdad PCM ni restaura una improvisación.\n- **Errores y evidencia:** si no coincide, revisa versión, transcripción y si estás en la demo o en una copia modificada; registra la diferencia, no ajustes hasta hacerla coincidir. Entrega la tabla sin divulgar código privado. [Manual: demos y códigos](https://danzaimusic.com/firmware/steppa/readme/)."
+    },
+    {
+      "id": "steppa-1.0.1-p02",
+      "source_id": "P2",
+      "title": "Primera canción de dos secciones",
+      "status": "DOCUMENTAL_NO_VALIDADO_EN_HARDWARE",
+      "allowed_scope": "lectura y ejercicios de mesa propios descritos en la ficha; sin ejecución externa",
+      "blocked_extension": [
+        "S08_AUTORIZADO"
+      ],
+      "body_markdown": "- **Objetivo:** montar una estructura mínima de cuatro compases con introducción y variante. **Firmware:** STEPPA 1.0.1. **Dificultad:** inicial.\n- **Modo:** diseño offline en mesa; edición y escucha en equipo autorizado, pendientes.\n- **Pasos:** dibuja A–A–B–B, con A y B de un compás. Diseña A con bombo y bajo; a B añádele un elemento rítmico. En proyecto de prueba, `START → NEW SONG` da una base generada, no un lienzo vacío. Elige un estilo apto (por ejemplo, techno o house si el menú lo ofrece), confirma un compás por patrón y usa dos patrones de trabajo. En `SONG`, coloca A y B con dos repeticiones cada uno; comprueba `PLAY SONG` antes de escuchar.\n- **Resultado esperado:** A dura dos compases y el cambio a B llega en el inicio del tercero; la variante se distingue sin cambiar el tempo.\n- **Errores y evidencia:** no confundas poner dos repeticiones con copiar el patrón dos veces y además duplicar repeticiones. Si solo suena el patrón seleccionado, comprueba el modo de reproducción. Evidencia: rejilla, número de repeticiones y verificación del cambio; no guardar sobre material anterior. [Manual: empezar y ordenar patrones](https://danzaimusic.com/firmware/steppa/readme/)."
+    },
+    {
+      "id": "steppa-1.0.1-p03",
+      "source_id": "P3",
+      "title": "Dos bajos con turnos claros",
+      "status": "DOCUMENTAL_NO_VALIDADO_EN_HARDWARE",
+      "allowed_scope": "lectura y ejercicios de mesa propios descritos en la ficha; sin ejecución externa",
+      "blocked_extension": [
+        "S08_AUTORIZADO"
+      ],
+      "body_markdown": "- **Objetivo:** separar un apoyo grave de una respuesta sin competir en cada ataque. **Firmware:** STEPPA 1.0.1. **Dificultad:** media.\n- **Modo:** rejilla offline; escucha física pendiente de permiso.\n- **Pasos:** prepara 16 pasos para un bucle minimal: BASS 1 en 1, 5, 9 y 13; BASS 2 en 4, 8, 12 y 16. Usa notas cortas de la escala del proyecto. En una copia de ensayo, selecciona `SPLIT` en la página `RECORD` y programa las líneas con `STEP`. Escucha una vuelta de cada pista en solo y otra con las dos al mismo volumen de referencia. Deja un hueco real entre el final de una nota y el ataque contrario.\n- **Resultado esperado:** alternancia nítida; cuatro ataques por línea en el diseño. En JAM, `SPLIT` cambia la cuarta parte a BASS 2; no se prueba ni se deduce control de LEAD en ese modo.\n- **Errores y evidencia:** si ambos selectores parecen señalar lo mismo, comprueba `JOINED/SPLIT`. Si se pisan aun con ataques alternos, acorta duraciones antes de subir volúmenes. Adjunta las dos rejillas y qué ocurre al hacer solo. [Manual: dos bajos](https://danzaimusic.com/firmware/steppa/readme/)."
+    },
+    {
+      "id": "steppa-1.0.1-p04",
+      "source_id": "P4",
+      "title": "Diseñar bajo y subgrave",
+      "status": "DOCUMENTAL_NO_VALIDADO_EN_HARDWARE",
+      "allowed_scope": "lectura y ejercicios de mesa propios descritos en la ficha; sin ejecución externa",
+      "blocked_extension": [
+        "S08_AUTORIZADO"
+      ],
+      "body_markdown": "- **Objetivo:** oír por separado un cambio de suboscilador y un cambio de filtro, sin atribuirlos a un preset o artista. **Firmware:** STEPPA 1.0.1. **Dificultad:** media.\n- **Modo:** ficha A/B offline; programación y escucha en FM‑1 autorizado, pendientes.\n- **Pasos:** anota una figura de una nota repetida y el nivel maestro de referencia. En la copia de prueba abre `EDIT` en la pista de bajo. A/B 1: modifica únicamente el nivel de `SUB`; deja su octava, filtro y amp envelope fijos. Restaura A. A/B 2: cambia únicamente `CUTOFF` en `FILTER` para probar un color más o menos brillante de acid/techno. Compara a volumen percibido semejante sin normalizar archivos de referencia.\n- **Resultado esperado:** puedes describir por separado grave sostenido y brillo/contorno, e identificar qué control cambió.\n- **Errores y evidencia:** más fuerte no siempre es más grave; distorsión, resonancia y altavoces pequeños también alteran la percepción. Si sub no se distingue, marca «no concluyente». Registra página, parámetro, valor mostrado y observación, no números objetivo universales. [Manual: páginas BASS](https://danzaimusic.com/firmware/steppa/readme/)."
+    },
+    {
+      "id": "steppa-1.0.1-p05",
+      "source_id": "P5",
+      "title": "Percusión con huecos para el bajo",
+      "status": "DOCUMENTAL_NO_VALIDADO_EN_HARDWARE",
+      "allowed_scope": "lectura y ejercicios de mesa propios descritos en la ficha; sin ejecución externa",
+      "blocked_extension": [
+        "S08_AUTORIZADO"
+      ],
+      "body_markdown": "- **Objetivo:** construir una rejilla techno de 16 pasos, con bombo de referencia y contraste de hi-hat. **Firmware:** STEPPA 1.0.1. **Dificultad:** inicial.\n- **Modo:** rejilla offline; comprobación física opcional no ejecutada.\n- **Pasos:** anota bombo 1‑5‑9‑13, caja 5‑13 y hat cerrado 3‑7‑11‑15. En un patrón de prueba, selecciona `DRUMS → STEP` y elige una voz antes de marcar su fila. Compara A con B, en la que solo quitas el hat de 15. Deja roll, azar y desplazamiento sin cambios para no añadir otra diferencia.\n- **Resultado esperado:** cuatro bombos, dos cajas, cuatro hats en A y tres en B; la diferencia aparece al cierre del compás y no desplaza la caja.\n- **Errores y evidencia:** no uses los números de canales MIDI como números de voz; si salen golpes inesperados revisa pista, voz, capas previas y efectos. Evidencia: rejilla por voz y conteo visual/auditivo de una vuelta. [Referencia STEP](https://danzaimusic.com/firmware/steppa/install/)."
+    },
+    {
+      "id": "steppa-1.0.1-p06",
+      "source_id": "P6",
+      "title": "Piano roll: nota, silencio y prolongación",
+      "status": "DOCUMENTAL_NO_VALIDADO_EN_HARDWARE",
+      "allowed_scope": "lectura y ejercicios de mesa propios descritos en la ficha; sin ejecución externa",
+      "blocked_extension": [
+        "S08_AUTORIZADO"
+      ],
+      "body_markdown": "- **Objetivo:** distinguir un nuevo ataque de una ligadura, y programar un motivo melódico corto. **Firmware:** STEPPA 1.0.1. **Dificultad:** media.\n- **Modo:** rejilla y cursor teórico offline; verificación futura en equipo autorizado.\n- **Pasos:** dibuja cuatro celdas: raíz, silencio, tercera de la escala, prolongación de esa tercera. En una pista `SYNTH` de ensayo, abre `PIANO` con `SEQ`; posiciona el cursor, introduce raíz, inserta `REST`, añade la tercera y extiéndela con `TIE`. Mantén las teclas separadas para no crear un acorde accidental. Vuelve al inicio y compara la rejilla con lo que ves.\n- **Resultado esperado:** dos notas atacadas y una celda silenciosa antes de la segunda; el paso ligado no se cuenta como tercer ataque.\n- **Errores y evidencia:** cursor ≠ paso que suena, y una cola audible ≠ nueva nota. Si una tecla quedó en la octava incorrecta, corrige en el motivo de prueba, no borres la pista completa. Entrega rejilla y duración esperada en pasos. [Manual PIANO](https://danzaimusic.com/firmware/steppa/install/)."
+    },
+    {
+      "id": "steppa-1.0.1-p07",
+      "source_id": "P7",
+      "title": "Automatización de knobs: cambios por paso y por sección",
+      "status": "DOCUMENTAL_NO_VALIDADO_EN_HARDWARE",
+      "allowed_scope": "lectura y ejercicios de mesa propios descritos en la ficha; sin ejecución externa",
+      "blocked_extension": [
+        "S08_AUTORIZADO"
+      ],
+      "body_markdown": "- **Objetivo:** distinguir edición por paso, cambio de sonido por patrón y automatización MIDI externa. **Firmware:** STEPPA 1.0.1. **Dificultad:** media.\n- **Modo:** plan y tabla A/B offline. Verificar los dos primeros mecanismos físicamente requeriría permiso; captura/validación CC externa no acreditada.\n- **Pasos:** planifica cuatro notas iguales de bajo en 1, 5, 9 y 13. En `STEP` ajusta solo el `TONE` de los pasos 5 y 13 con el control mostrado para el paso de bajo; conserva `Wobble rate` como control. En otro patrón de prueba, con `SOUND EDITS → THIS SECTION`, contrasta un solo ajuste de sonido del patrón con su vecino, sin mover valores por paso. Traza en papel dónde debería ocurrir cada cambio.\n- **Resultado esperado:** los cambios de paso suceden en notas concretas; el sonido de sección cambia al entrar en ese patrón. Ninguno prueba grabación continua de knobs, CC exportados ni recuperación de automatización en un DAW.\n- **Errores y evidencia:** si se alteran ambos patrones, revisa `THIS SECTION/ALL SECTIONS`. Si aparece otra diferencia, vuelve al mismo patrón base y cambia una sola variable. Registra paso, sección, valor mostrado y qué se mantuvo fijo. [Manual de STEP](https://danzaimusic.com/firmware/steppa/install/) y [edición por patrón](https://danzaimusic.com/firmware/steppa/readme/)."
+    },
+    {
+      "id": "steppa-1.0.1-p08",
+      "source_id": "P8",
+      "title": "Exportación MIDI: comparar sin perder la procedencia",
+      "status": "DOCUMENTAL_NO_VALIDADO_EN_HARDWARE",
+      "allowed_scope": "lectura y ejercicios de mesa propios descritos en la ficha; sin ejecución externa",
+      "blocked_extension": [
+        "S04-T2",
+        "RIGHTS"
+      ],
+      "body_markdown": "- **Objetivo:** separar un SMF musical propio de un MIDI Maker que contiene eventos para inicializar plugins. **Versiones:** STEPPA 1.0.1 como origen de códigos; paquete de plugins/Maker identificado por el autor como 1.0; anotar revisión/hash real cuando esté autorizado. **Dificultad:** avanzada.\n- **Modo:** mesa offline con CSV inventado propio. Maker web/local es externo y no equivalente a salida USB del FM‑1. Reproducción del plugin en host Windows y uso científico de derivados **BLOQUEADOS T2**.\n- **Pasos:** diseña un compás de SMF propio y una tabla de expectativa con pista, canal, nota y tick. Practica la lectura de canal y un Note On velocidad cero con datos propios. Para una eventual sesión permitida, usar un código autorizado y conservar intacto el `.mid` exportado por el Maker; registrar origen, versión, tempo, huella y pista/canal de cada clase. No quitar o modificar las notas de inicialización ni asumir su equivalencia con notas musicales o CC. Anotar discrepancias de tempo y canal sin arreglarlas por el nombre del archivo.\n- **Resultado esperado:** inventario reproducible del ejercicio propio y lista separada de hechos de export frente a aspectos que requieren el host. Ninguna certificación del render, determinismo, licencia ni máscara de corpus.\n- **Errores y evidencia:** no identificar un evento como cabecera solo por su baja velocidad; no usar un archivo Maker desconocido sin procedencia ni derechos. Entrega tabla y hash del fixture que sea propio; no publicar originales externos. [Plugins/MIDI Maker del autor](https://danzaimusic.com/firmware/steppa/plugins/) · [Contrato S04](https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/144)."
+    },
+    {
+      "id": "steppa-1.0.1-p09",
+      "source_id": "P9",
+      "title": "Mezclar stems sin alterar el origen",
+      "status": "DOCUMENTAL_NO_VALIDADO_EN_HARDWARE",
+      "allowed_scope": "lectura y ejercicios de mesa propios descritos en la ficha; sin ejecución externa",
+      "blocked_extension": [
+        "S04-T3",
+        "RIGHTS"
+      ],
+      "body_markdown": "- **Objetivo:** preparar una mezcla por pistas alineadas con una referencia MIX separada. **Versiones:** STEPPA 1.0.1 y exportador STEMS 1.0.1 documentado; anotar versión real. **Dificultad:** avanzada.\n- **Modo:** mesa/DAW offline con material propio independiente, si está disponible; no simula un export de STEPPA. La vía de archivo `.steppajam` local no necesita conectar el FM‑1, pero sí un JAM auténtico permitido y exportador autorizados: **BLOQUEADO T3**. No usar la vía USB en R2.\n- **Pasos:** prepara una sesión a 44,1 kHz con buses DRUMS, BASS (o BASS 1/2), CHORDS, LEAD si procede, FX y MIX de referencia. Diseña dos escuchas: con todos y aislando graves/percusión. Para una prueba futura autorizada, conserva todos los WAV originales, verifica 24-bit estéreo, número de frames, origen común y opciones de cola/mute, importa al mismo inicio sin desplazamientos y compara contra MIX con éste fuera de la suma.\n- **Resultado esperado:** un protocolo de alineación y comparación útil. Los solos pueden llevar efectos y no deben declararse suma exacta de MIX. Un JAM sobre canción guardada puede no contener el acompañamiento original; no confundirlo con AUTO.\n- **Errores y evidencia:** si aparece sonido doblado, comprueba que MIX no se suma a las pistas. No ocultar desajustes con normalización, trim, padding ni alineación al oído. Registra opciones, geometría, diferencias y derechos; no subir audio privado. [STEMS del autor](https://danzaimusic.com/firmware/steppa/stems/)."
+    },
+    {
+      "id": "steppa-1.0.1-p10",
+      "source_id": "P10",
+      "title": "MiniLab 3: entrada musical y un único reloj",
+      "status": "DOCUMENTAL_NO_VALIDADO_EN_HARDWARE",
+      "allowed_scope": "lectura y ejercicios de mesa propios descritos en la ficha; sin ejecución externa",
+      "blocked_extension": [
+        "S07",
+        "S08_TX_AUTORIZADO"
+      ],
+      "body_markdown": "- **Objetivo:** rastrear teclado, pads y transporte sin conectar un instrumento ni activar JAM. **Versiones:** STEPPA 1.0.1; MiniLab 3 sin firmware/preset de hardware acreditado; LINK S07-R1 en simulación. **Dificultad:** avanzada.\n- **Modo:** mesa offline o lectura de fixtures en memoria. Cualquier ensayo en Zero W/MiniLab/FM‑1 requiere S08 autorizado; JAM operativo no validado.\n- **Pasos:** dibuja MiniLab → LINK → FM‑1 A/B con **un** maestro interno. Escribe cuatro filas esperadas para la simulación: tecla On/Off, On con velocidad cero, pad según canal de entrada declarado → batería canal 10 de salida, y un reloj competidor que se descarta. Añade el test de desenchufe como secuencia de estados: pérdida de identidad → desarmado → verificación → rearme manual sin arranque automático. En una sesión futura, comprobar primero el puerto musical exacto y los eventos observados del preset real; no reutilizar la etiqueta MCU/HUI, DAW, DIN Thru o ALV como prueba de ruta musical.\n- **Resultado esperado:** tabla de rutas y estados consistente con el perfil de diagnóstico, sin bucles previstos ni envíos viejos a un dispositivo nuevo. JAM permanece sin TX, incluso con confirmación simulada.\n- **Errores y evidencia:** no habilites dos fuentes de Clock, no conectes en paralelo DIN y USB, no supongas CC de fábrica y no uses SysEx ni el botón de envío de mapas. Cita el fixture y marca por separado lo pendiente en hardware. [MiniLab 3 oficial](https://support.arturia.com/hc/en-us/articles/6189475866396-MiniLab-3-General-Questions) · [LINK S07 y verificación](https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/166)."
+    }
+  ],
+  "source_integration_gate_markdown": "**Puerta de integración.** El responsable PRACTICE debe localizar y reconciliar la versión/hash del maestro privado y el índice vigente; comprobar ausencia de IDs duplicados, conservación de GUI y capítulos, navegación offline, audio permitido y legibilidad en tablet. Referenciar dependencias externas sin incluirlas como offline ni empaquetar páginas, plugins, códigos, WAV, MIDI o JAM privados sin permiso. Estas fichas no inician S05, S06, S08 física, S10 ni el cierre S11.",
+  "integration_checks": [
+    "Localizar el maestro privado vigente y verificar versión y SHA-256; no sustituir por RC pública antigua.",
+    "Inspeccionar su esquema real y reconciliar IDs, índices y capítulos. Los IDs de este paquete son candidatos, no IDs existentes.",
+    "Conservar GUI, navegación, audio existente y todos los capítulos; no sobrescribir ejercicios.",
+    "Separar ejercicios de mesa de extensiones físicas o externas bloqueadas; no presentar procedimientos no validados como pruebas realizadas.",
+    "Verificar navegación offline y tablet/iPad, integridad de HTML único y ZIP, regresión y manifiesto de entrega.",
+    "No incluir binarios, HTML de terceros, códigos, audio, MIDI, JAM ni activos sin permiso."
+  ],
+  "limitations": [
+    "No se ha accedido al maestro privado ni generado un ZIP/HTML.",
+    "La comprobación de manuales oficiales por web no devolvió contenido; se conserva literalmente la documentación R2 sin certificar las instrucciones físicas.",
+    "No se autoriza hardware, TX, corpus, acceso a reserva, modificación de firmware ni fusión."
+  ]
+}

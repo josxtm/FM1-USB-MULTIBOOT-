@@ -1,0 +1,137 @@
+{
+  "schema": 1,
+  "version": "1.0.0",
+  "date": "2026-12-07",
+  "quality": "research",
+  "limitations": "Ampliación de PR #128, no nuevo inventario de vídeos. Capturas del usuario y fuentes primarias contrastadas; no vídeo completo, no pruebas físicas, software externo no ejecutado. LINK y MUSIC ANALIZER son destinatarios informativos del informe, no targets registrados. Ver reports/STEPPA-REUSE-2026-12-07.md.",
+  "tutorials": {},
+  "catalogue": [],
+  "extra_leads": [
+    {
+      "name": "STEPPA 1.0.1: MIDI Maker y plugins ARM64 como material de práctica",
+      "url": "https://danzaimusic.com/firmware/steppa/plugins/",
+      "status": "Documentado: MIDI por código; motores de síntesis y percusión en ARM64; no ejecución propia. No equivalencia bit a bit con hardware.",
+      "module": "documentation.leads",
+      "targets": [
+        "practice"
+      ],
+      "verification_status": "confirmed",
+      "evidence": [
+        {
+          "kind": "documentation",
+          "reference": "https://danzaimusic.com/firmware/steppa/plugins/"
+        }
+      ],
+      "integration_status": {
+        "practice": "pending"
+      }
+    },
+    {
+      "name": "STEPPA 1.0.1: formato JAM y exportación de stems",
+      "url": "https://danzaimusic.com/firmware/steppa/stems/",
+      "status": "Documentado: WAV 44.1 kHz 24-bit; límites AUTO vs canción guardada y master. No exportación universal ni suma exacta garantizada.",
+      "module": "documentation.leads",
+      "targets": [
+        "practice"
+      ],
+      "verification_status": "confirmed",
+      "evidence": [
+        {
+          "kind": "documentation",
+          "reference": "https://danzaimusic.com/firmware/steppa/stems/"
+        }
+      ],
+      "integration_status": {
+        "practice": "pending"
+      }
+    },
+    {
+      "name": "STEPPA 1.0.1: mapa MIDI JAM y asignaciones volátiles",
+      "url": "https://danzaimusic.com/firmware/steppa/midi-mapper/",
+      "status": "Documentado: mapeo JAM, 32 asignaciones máximo, se pierden al apagar. Protocolo y compatibilidad pendientes.",
+      "module": "transport.usb",
+      "targets": [
+        "analyzer"
+      ],
+      "verification_status": "confirmed",
+      "evidence": [
+        {
+          "kind": "documentation",
+          "reference": "https://danzaimusic.com/firmware/steppa/midi-mapper/"
+        }
+      ],
+      "integration_status": {
+        "analyzer": "pending"
+      }
+    },
+    {
+      "name": "STEPPA 1.0.1: 10 canales USB anunciados, matriz de captura pendiente",
+      "url": "https://danzaimusic.com/firmware/steppa/",
+      "status": "Documentado por autor y captura ilustrativa: 5 pares estéreo. Enumeración y formato físico sin verificar.",
+      "module": "transport.usb",
+      "targets": [
+        "analyzer"
+      ],
+      "verification_status": "confirmed",
+      "evidence": [
+        {
+          "kind": "documentation",
+          "reference": "https://danzaimusic.com/firmware/steppa/"
+        },
+        {
+          "kind": "video",
+          "reference": "https://www.youtube.com/watch?v=E_ULwXpCsTQ"
+        }
+      ],
+      "integration_status": {
+        "analyzer": "pending"
+      }
+    },
+    {
+      "name": "BANG BANG 1.2+: receptor fm1-base y compatibilidad de mirroring",
+      "url": "https://danzaimusic.com/firmware/bangbang/mirror/",
+      "status": "Documentado: USB MIDI, decodificador MPL-2.0 atribuido a fm1-base; versiones y pruebas físicas pendientes; RX ONLY inicial.",
+      "module": "transport.usb",
+      "targets": [
+        "analyzer"
+      ],
+      "verification_status": "confirmed",
+      "evidence": [
+        {
+          "kind": "documentation",
+          "reference": "https://danzaimusic.com/firmware/bangbang/mirror/"
+        },
+        {
+          "kind": "source_code",
+          "reference": "https://github.com/charlesvestal/fm1-base/blob/main/device/mirror.c"
+        }
+      ],
+      "integration_status": {
+        "analyzer": "pending"
+      }
+    },
+    {
+      "name": "STEPPA: código de canción y prácticas reproducibles",
+      "url": "https://danzaimusic.com/firmware/steppa/play.html",
+      "status": "Documentado reproductor web; código JUMQC-RHUSW observado, no probado. No copiar contenidos ajenos.",
+      "module": "documentation.leads",
+      "targets": [
+        "practice"
+      ],
+      "verification_status": "confirmed",
+      "evidence": [
+        {
+          "kind": "documentation",
+          "reference": "https://danzaimusic.com/firmware/steppa/play.html"
+        },
+        {
+          "kind": "video",
+          "reference": "https://www.youtube.com/watch?v=E_ULwXpCsTQ"
+        }
+      ],
+      "integration_status": {
+        "practice": "pending"
+      }
+    }
+  ]
+}
