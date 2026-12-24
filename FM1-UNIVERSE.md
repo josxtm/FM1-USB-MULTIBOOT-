@@ -256,6 +256,10 @@ Reconciliación v1.3: MUSIC THEORY es producto independiente con CORE compartido
 
 Reconciliación v1.4: FIRMWARE LAB se representa como iniciativa transversal, no proyecto técnico ni agente adicional. [Ficha de coordinación](docs/module-coordination/firmware-lab.md) y [F6 fijada](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/5a5b54382163b94dba2a728ced1a909dc1eb7628/fm1-practice/knowledge-base/reports/FM1-FIRMWARE-LAB-F6-GUION-APROVECHAMIENTO-2026-12-08.md). Once relaciones conceptuales, sin nueva orden, autorización o integración efectiva. CONNECTION LAB dispone de entregables privados localizados; lectura binaria independiente pendiente en este consumidor. TD-3 continúa sin fuente localizada. Aplicar [FM1 CENTRAL ARCHIVE v1.4](FM1-CENTRAL-ARCHIVE.md) a todos los entregables, sin incorporar un protocolo de tráfico nuevo.
 
+### Capa transversal FM1 NEXUS
+
+[FM1 NEXUS — capa de interoperabilidad y validación](docs/module-coordination/fm1-nexus.md), clasificación aprobada por Javier el 24/12/2026. Candidata de software local documentada en el [registro de alcance](FM1-UNIVERSE-INTAKE.md). No es un nodo ejecutor, producto independiente ni destino CHO; no se modifican los 37 nodos, 26 proyectos y 87 relaciones de v1.8.0. La clasificación no acredita integración operativa ni admisión productiva.
+
 ## Consumo y mantenimiento: fuente única
 
 - Todos los agentes y visores consultan la revisión integrada de main del JSON y fijan su SHA. Si no hay acceso, usan la última revisión verificada con aviso de obsolescencia; nunca completan aristas por inferencia. Las copias históricas y snapshots siguen identificados por su SHA.

@@ -91,3 +91,7 @@ SEQTIK tiene repositorio independiente y guion localizado en `josxtm/SEQTIK-ANDR
 ## Propuesta v1.8.0 — OPT-RECONCILE-262 (2026-12-17)
 
 Incorporación documental única de FM1 AUTO PATCH (`auto-patch`) basada en #262 y [AP-MASTER-001](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/5ccb7618fc0395e7b18ce7cbe39a7da111d96d6e/fm1-auto-patch/MASTER.md). Conserva los 36 elementos, 87 relaciones y 25 proyectos de v1.7.0; añade un nodo y un proyecto sin aristas nuevas. ZOOM L6 ya consta con `zoom-l6-emulator` (PR #257): no duplicar. No implica instalación, flasheo, permisos, rutas CHO ni integración operativa. Pendiente aceptación de la revisión candidata.
+
+## FM1 NEXUS — capa transversal de interoperabilidad y validación (2026-12-24)
+
+**Clasificación aprobada por Javier:** capa transversal de software, no producto independiente, agente, servicio de ejecución ni destino CHO. [Ficha oficial de clasificación NEXUS-CLASS-001](docs/module-coordination/fm1-nexus.md). [PR técnica #280](https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/280), rama `feat/fm1-nexus-pilot-djav`, entrada `fm1-nexus/nexusctl.py`, [informe fijado](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/aa64dab45684cce551faae6b3b7c0994bccbfd7e/fm1-nexus/INFORME-FINAL.md). GO piloto local 0.5.0-dev, 95/95 pruebas por modo, NO-GO producción. No se añade nodo, proyecto o arista al mapa estructurado; se conserva FM1 UNIVERSE 1.8.0. No activa módulos, amplía permisos ni sustituye CHOA/CHOCOR. Pendiente integración documental en main y admisión técnica de Dirección por separado.
