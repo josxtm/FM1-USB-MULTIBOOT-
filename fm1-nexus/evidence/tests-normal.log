@@ -1,0 +1,31 @@
+test_artifact_change_detected (test_nexus.NexusTests.test_artifact_change_detected) ... ok
+test_audio_metadata_exact_and_unchanged (test_nexus.NexusTests.test_audio_metadata_exact_and_unchanged) ... ok
+test_audio_truncated (test_nexus.NexusTests.test_audio_truncated) ... ok
+test_bad_request (test_nexus.NexusTests.test_bad_request) ... ok
+test_duplicate_json (test_nexus.NexusTests.test_duplicate_json) ... ok
+test_examples_all_profiles_equivalence (test_nexus.NexusTests.test_examples_all_profiles_equivalence) ... ok
+test_full_system_wasm_actual_dispatcher_equivalence (test_nexus.NexusTests.test_full_system_wasm_actual_dispatcher_equivalence) ... ok
+test_guide_incomplete (test_nexus.NexusTests.test_guide_incomplete) ... ok
+test_guide_metadata_and_no_exec (test_nexus.NexusTests.test_guide_metadata_and_no_exec) ... ok
+test_host_wasm_actual_dispatcher_equivalence (test_nexus.NexusTests.test_host_wasm_actual_dispatcher_equivalence) ... ok
+test_info (test_nexus.NexusTests.test_info) ... ok
+test_input_hardlink_rejected (test_nexus.NexusTests.test_input_hardlink_rejected) ... ok
+test_input_symlink_and_fifo_rejected (test_nexus.NexusTests.test_input_symlink_and_fifo_rejected) ... ok
+test_native_launch_unsupported (test_nexus.NexusTests.test_native_launch_unsupported) ... ok
+test_native_receipt_blocked (test_nexus.NexusTests.test_native_receipt_blocked) ... ok
+test_no_backend_fallback_or_unpinned_execution (test_nexus.NexusTests.test_no_backend_fallback_or_unpinned_execution) ... ok
+test_nonfinite_json (test_nexus.NexusTests.test_nonfinite_json) ... ok
+test_oversized_request (test_nexus.NexusTests.test_oversized_request) ... ok
+test_path_escape_and_absolute_rejected (test_nexus.NexusTests.test_path_escape_and_absolute_rejected) ... ok
+test_plan_all_profiles_equivalence (test_nexus.NexusTests.test_plan_all_profiles_equivalence) ... ok
+test_profiles_equivalence (test_nexus.NexusTests.test_profiles_equivalence) ... ok
+test_receipt_pin_mandatory (test_nexus.NexusTests.test_receipt_pin_mandatory) ... ok
+test_receipt_pin_mismatch (test_nexus.NexusTests.test_receipt_pin_mismatch) ... ok
+test_receipt_symlink_rejected (test_nexus.NexusTests.test_receipt_symlink_rejected) ... ok
+test_unknown_profile (test_nexus.NexusTests.test_unknown_profile) ... ok
+test_workspace_required (test_nexus.NexusTests.test_workspace_required) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 3.498s
+
+OK

@@ -1,0 +1,61 @@
+{
+  "base": "ec7ea14f3c18e4c8ec4b75cd1da2f06454b3bbee",
+  "files": [
+    {
+      "file": "fm1-practice/knowledge-base/emulator/headless/lab_contract.py",
+      "sha": "54d9d57b041165db19ce379c94ce163bcba85187",
+      "sha256": "c12cc677cbe53a5a2758c3e2d56d01430bbddaee07613b6137aae566691e0e15",
+      "local_git_blob_sha": "54d9d57b041165db19ce379c94ce163bcba85187",
+      "match": true
+    },
+    {
+      "file": "fm1-practice/knowledge-base/emulator/headless/lab_dispatch.py",
+      "sha": "46558938e1c08335b782338f34ef24c8df70d907",
+      "sha256": "ccf670c48f2588685a5e7c178ed63f1aedb06e46f8f5a93443734ebc2812e77e",
+      "local_git_blob_sha": "46558938e1c08335b782338f34ef24c8df70d907",
+      "match": true
+    },
+    {
+      "file": "fm1-practice/knowledge-base/emulator/headless/lab_wasm_verify.py",
+      "sha": "e724d8bfe25a4b569a60150407d9c226e394beab",
+      "sha256": "68e221c478a91973f79d0bf26644a4e5706350554dee259bdb21350c470af5a5",
+      "local_git_blob_sha": "e724d8bfe25a4b569a60150407d9c226e394beab",
+      "match": true
+    },
+    {
+      "file": "fm1-practice/knowledge-base/emulator/headless/lab_native.py",
+      "sha": "cd2767370e4d1c65da6a6b5da4c91a65a2c8487e",
+      "sha256": "724fd5064847a34db6af4ceba218a8624a03637f5c00a02fbc1567689d9952fb",
+      "local_git_blob_sha": "cd2767370e4d1c65da6a6b5da4c91a65a2c8487e",
+      "match": true
+    },
+    {
+      "file": "fm1-practice/knowledge-base/emulator/headless/pcm_capture.py",
+      "sha": "5518eef1f29fbe38bb1f8e3f016f3107be6fd6e0",
+      "sha256": "566d5cb625ed3b2065c4ad3a63817a11e5c61ebf39e2a38a3590d67fd4a012fd",
+      "local_git_blob_sha": "5518eef1f29fbe38bb1f8e3f016f3107be6fd6e0",
+      "match": true
+    },
+    {
+      "file": "fm1-practice/knowledge-base/emulator/headless/verify_pcm24.py",
+      "sha": "307b9fde7725cf8518d01cf065efd33558da15ae",
+      "sha256": "900f596a57e2e5b8a81b51eeb57d6d548541dd28fd13fecff5480318fdf208e0",
+      "local_git_blob_sha": "307b9fde7725cf8518d01cf065efd33558da15ae",
+      "match": true
+    },
+    {
+      "file": "fm1-practice/knowledge-base/emulator/headless/test_lab_wasm_verify.py",
+      "sha": "f165f4eae9522f715da83c0895e828461af4fb5e",
+      "sha256": "4fc7dd91689fd608ac716dc2d345eef183b9ce87a9fb6343f470854df2c5ac17",
+      "local_git_blob_sha": "f165f4eae9522f715da83c0895e828461af4fb5e",
+      "match": true
+    },
+    {
+      "file": "fm1-practice/knowledge-base/emulator/headless/netguard.py",
+      "sha": "496e869d96942579a948cade0a8c27764d7d512d",
+      "sha256": "15aca258b792d0a6cb024bf6b249c9fdeeb2b089274ba2395bfe750f4490deb5",
+      "local_git_blob_sha": "496e869d96942579a948cade0a8c27764d7d512d",
+      "match": true
+    }
+  ]
+}
