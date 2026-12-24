@@ -1,0 +1,255 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "properties": {
+            "adapter_id": {
+              "const": "core"
+            },
+            "native_schema": {
+              "const": "fm1.nexus.result/v1"
+            },
+            "native_version": {
+              "const": "0.1.0"
+            },
+            "reported_disposition": {
+              "enum": [
+                "OK",
+                "DECLARED_NOT_EXECUTED",
+                "PLANNED_NOT_EXECUTED",
+                "RECEIPT_VERIFIED",
+                "INSPECTED",
+                "REJECTED",
+                "BLOCKED"
+              ]
+            }
+          }
+        },
+        {
+          "properties": {
+            "adapter_id": {
+              "const": "history"
+            },
+            "native_schema": {
+              "const": "fm1.nexus.history/v1"
+            },
+            "native_version": {
+              "const": "0.2.0-dev"
+            },
+            "reported_disposition": {
+              "enum": [
+                "HISTORICAL_SNAPSHOT_MATCHED",
+                "REJECTED",
+                "BLOCKED"
+              ]
+            }
+          }
+        },
+        {
+          "properties": {
+            "adapter_id": {
+              "const": "guide"
+            },
+            "native_schema": {
+              "const": "fm1.nexus.guide-qa/v1"
+            },
+            "native_version": {
+              "const": "0.3.0-dev"
+            },
+            "reported_disposition": {
+              "enum": [
+                "STATIC_INSPECTED",
+                "REJECTED",
+                "BLOCKED"
+              ]
+            }
+          }
+        },
+        {
+          "properties": {
+            "adapter_id": {
+              "const": "timing"
+            },
+            "native_schema": {
+              "const": "fm1.nexus.scalar-result/v1"
+            },
+            "native_version": {
+              "const": "0.4.0-dev"
+            },
+            "reported_disposition": {
+              "enum": [
+                "SCALAR_DIAGNOSTIC_COMPLETE",
+                "DIVERGENCE",
+                "REJECTED",
+                "BLOCKED"
+              ]
+            }
+          }
+        },
+        {
+          "properties": {
+            "adapter_id": {
+              "const": "catalog"
+            },
+            "native_schema": {
+              "const": "fm1.nexus.catalog/v1"
+            },
+            "native_version": {
+              "const": "0.5.0-dev"
+            },
+            "reported_disposition": {
+              "enum": [
+                "SNAPSHOT_MATCHED",
+                "REJECTED",
+                "BLOCKED"
+              ]
+            }
+          }
+        }
+      ],
+      "properties": {
+        "adapter_id": {
+          "enum": [
+            "core",
+            "history",
+            "guide",
+            "timing",
+            "catalog"
+          ]
+        },
+        "consumer_ack": {
+          "const": "NOT_RECORDED"
+        },
+        "evidence_verification": {
+          "const": "NOT_EXECUTED"
+        },
+        "execution": {
+          "const": "NOT_EXECUTED"
+        },
+        "independent_review": {
+          "const": "PENDING"
+        },
+        "live_status": {
+          "const": "UNKNOWN"
+        },
+        "native_schema": {
+          "type": "string"
+        },
+        "native_version": {
+          "type": "string"
+        },
+        "physical": {
+          "const": "NOT_EXECUTED"
+        },
+        "production_admission": {
+          "const": "NOT_GRANTED"
+        },
+        "reported_disposition": {
+          "type": "string"
+        },
+        "schema": {
+          "const": "fm1.nexus.envelope/v1-draft"
+        },
+        "scope": {
+          "const": "LOCAL_METADATA_ONLY"
+        },
+        "source_authenticity": {
+          "const": "NOT_VERIFIED"
+        },
+        "source_result_bytes": {
+          "maximum": 65536,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "source_result_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "status": {
+          "const": "METADATA_INSPECTED"
+        },
+        "version": {
+          "const": "1.0.0-pre1"
+        }
+      },
+      "required": [
+        "schema",
+        "version",
+        "source_authenticity",
+        "execution",
+        "physical",
+        "production_admission",
+        "consumer_ack",
+        "live_status",
+        "status",
+        "adapter_id",
+        "native_schema",
+        "native_version",
+        "reported_disposition",
+        "source_result_sha256",
+        "source_result_bytes",
+        "evidence_verification",
+        "independent_review",
+        "scope"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "consumer_ack": {
+          "const": "NOT_RECORDED"
+        },
+        "execution": {
+          "const": "NOT_EXECUTED"
+        },
+        "live_status": {
+          "const": "UNKNOWN"
+        },
+        "physical": {
+          "const": "NOT_EXECUTED"
+        },
+        "production_admission": {
+          "const": "NOT_GRANTED"
+        },
+        "reason": {
+          "maxLength": 160,
+          "minLength": 1,
+          "type": "string"
+        },
+        "schema": {
+          "const": "fm1.nexus.envelope/v1-draft"
+        },
+        "source_authenticity": {
+          "const": "NOT_VERIFIED"
+        },
+        "status": {
+          "enum": [
+            "REJECTED",
+            "BLOCKED"
+          ]
+        },
+        "version": {
+          "const": "1.0.0-pre1"
+        }
+      },
+      "required": [
+        "schema",
+        "version",
+        "source_authenticity",
+        "execution",
+        "physical",
+        "production_admission",
+        "consumer_ack",
+        "live_status",
+        "status",
+        "reason"
+      ],
+      "type": "object"
+    }
+  ],
+  "title": "FM1 NEXUS metadata envelope candidate"
+}

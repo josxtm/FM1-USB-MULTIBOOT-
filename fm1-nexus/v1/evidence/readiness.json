@@ -1,0 +1,130 @@
+{
+  "scope": "DESCRIPTIVE_PRECHECK_ONLY",
+  "date": "2026-12-24",
+  "matrix_commit": "4141891cb2b373f0d08cdf6517fb886e5d25eb4e",
+  "source_nodes": [
+    {
+      "node": "analyzer",
+      "phase": "V1-06",
+      "status": "SOURCE_LOCATED_NOT_ADMITTED",
+      "branch": "feat/fm1-analizer-android",
+      "entry": "fm1-analizer/README.md",
+      "blob": "1d382f32f6dbac0a5c6f0d9b7c8583d03e4b6e44"
+    },
+    {
+      "node": "screen",
+      "phase": "V1-06",
+      "status": "SOURCE_LOCATED_NOT_ADMITTED",
+      "branch": "feat/fm1-screen-android",
+      "entry": "fm1-screen/README.md",
+      "blob": "9f385eb68ecb86e9832ac11edf267b57601cd844"
+    },
+    {
+      "node": "zero",
+      "phase": "V1-06",
+      "status": "SOURCE_LOCATED_NOT_ADMITTED",
+      "branch": "zero-w-android",
+      "entry": "zero-w-android/GUION.md",
+      "blob": "79211284835ee241d6231961c085e7c568a47262"
+    },
+    {
+      "node": "link",
+      "phase": "V1-06",
+      "status": "SOURCE_LOCATED_NOT_ADMITTED",
+      "branch": "feat/fm1-link",
+      "entry": "fm1-link/README.md",
+      "blob": "daa205629776b8340ca5d5189681c556369e22a7"
+    },
+    {
+      "node": "steppa",
+      "phase": "V1-05",
+      "status": "REFERENCE_LOCATED_NOT_ADMITTED",
+      "reference": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/142",
+      "head": "d3745d1a162cffa88e5961c0f5d61f74c6adc0b1"
+    },
+    {
+      "node": "connection-lab",
+      "phase": "V1-06",
+      "status": "BLOCKED_SOURCE_NOT_LOCATED"
+    },
+    {
+      "node": "td3-practice",
+      "phase": "V1-04",
+      "status": "BLOCKED_SOURCE_NOT_LOCATED"
+    },
+    {
+      "node": "music-theory",
+      "phase": "V1-06",
+      "status": "SOURCE_LOCATED_NOT_ADMITTED",
+      "branch": "docs/fm1-practice",
+      "entry": "fm1-practice/knowledge-base/music-theory-core/README.md",
+      "blob": "88c68f452eaa5b92d7dbc000b6e37e7b3d886039"
+    },
+    {
+      "node": "chords",
+      "phase": "V1-06",
+      "status": "SOURCE_LOCATED_NOT_ADMITTED",
+      "branch": "feat/fm1-chords-android",
+      "entry": "fm1-chords/README.md",
+      "blob": "e63d4311cc62027571aba11552ab28b7e6a50550"
+    },
+    {
+      "node": "td3-mo-emulator",
+      "phase": "V1-06",
+      "status": "SOURCE_LOCATED_NOT_ADMITTED",
+      "branch": "feat/td3-mo-rc1-consolidated",
+      "entry": "td3-mo-emulator/README.md",
+      "blob": "57f941b75899be2f0906d7c7bd9182667effe695"
+    },
+    {
+      "node": "zoom-l6-emulator",
+      "phase": "V1-06",
+      "status": "SOURCE_LOCATED_NOT_ADMITTED",
+      "branch": "feat/zoom-l6-emulator-lab",
+      "entry": "zoom-l6-emulator/README.md",
+      "blob": "ed9d9ac096ed56fb5dba87d1336f02fed65caea8"
+    },
+    {
+      "node": "apk-bridge",
+      "phase": "V1-06",
+      "status": "SOURCE_LOCATED_NOT_ADMITTED",
+      "branch": "feat/fm1-apk-bridge-foundation",
+      "entry": "fm1-apk-bridge/README.md",
+      "blob": "3331673481b2b59da4f4388d6747060fa462603c"
+    },
+    {
+      "node": "synoptik",
+      "phase": "V1-06",
+      "status": "SOURCE_LOCATED_NOT_ADMITTED",
+      "branch": "feat/synoptik-android",
+      "entry": "synoptik/README.md",
+      "blob": "e7773665626bdc645738e28e0cefd263bb1a1265"
+    },
+    {
+      "node": "auto-patch",
+      "phase": "V1-06",
+      "status": "SOURCE_LOCATED_NOT_ADMITTED",
+      "branch": "feat/fm1-auto-patch-android",
+      "entry": "fm1-auto-patch/MASTER.md",
+      "blob": "36aff60bf344332d56b922d86de7be60e301c3bd"
+    }
+  ],
+  "cho_registries": [
+    {
+      "name": "project-registry.json",
+      "blob": "ac2cc87b5c7a64755771cd6bf567bdd7857d5803",
+      "contains_nexus": false
+    },
+    {
+      "name": "module-registry.json",
+      "blob": "ed639fa30d732da6e2ddc40eaf84dcbdd89873d8",
+      "contains_nexus": false
+    }
+  ],
+  "counts": {
+    "located": 11,
+    "references": 1,
+    "blocked": 2
+  },
+  "production_admission": "NOT_GRANTED"
+}
