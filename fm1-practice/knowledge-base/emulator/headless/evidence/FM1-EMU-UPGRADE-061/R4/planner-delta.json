@@ -1,0 +1,62 @@
+[
+  {
+    "variant": "A_stock060",
+    "profile": "native-felucca-184",
+    "sha256": "dcd6016abb2c8166e919ff9b4742543f04b1df916c568b5fe80afdf1774302b6",
+    "result": "PLAN_ACCEPTED"
+  },
+  {
+    "variant": "A_stock060",
+    "profile": "native-pcm24-felucca-184",
+    "sha256": "dcd6016abb2c8166e919ff9b4742543f04b1df916c568b5fe80afdf1774302b6",
+    "result": "PLAN_REJECTED: identity or mode mismatch: engine_sha256"
+  },
+  {
+    "variant": "B_pcm24060",
+    "profile": "native-felucca-184",
+    "sha256": "2abda55046f1eccc5d514b6123e9f5aed99fad9425213a96e98e6525dcf7e283",
+    "result": "PLAN_REJECTED: identity or mode mismatch: engine_sha256"
+  },
+  {
+    "variant": "B_pcm24060",
+    "profile": "native-pcm24-felucca-184",
+    "sha256": "2abda55046f1eccc5d514b6123e9f5aed99fad9425213a96e98e6525dcf7e283",
+    "result": "PLAN_ACCEPTED"
+  },
+  {
+    "variant": "B2_ada060",
+    "profile": "native-felucca-184",
+    "sha256": "863eb7d474cdb9fc45001288366abc8fb9925181e2e8d396ced2625c2a90518b",
+    "result": "PLAN_REJECTED: identity or mode mismatch: engine_sha256"
+  },
+  {
+    "variant": "B2_ada060",
+    "profile": "native-pcm24-felucca-184",
+    "sha256": "863eb7d474cdb9fc45001288366abc8fb9925181e2e8d396ced2625c2a90518b",
+    "result": "PLAN_REJECTED: identity or mode mismatch: engine_sha256"
+  },
+  {
+    "variant": "C_stock061",
+    "profile": "native-felucca-184",
+    "sha256": "83ce9f97758d795c629aceef2340d4816d60c78accb6bc212fc8ba86c6fa308a",
+    "result": "PLAN_REJECTED: identity or mode mismatch: engine_sha256"
+  },
+  {
+    "variant": "C_stock061",
+    "profile": "native-pcm24-felucca-184",
+    "sha256": "83ce9f97758d795c629aceef2340d4816d60c78accb6bc212fc8ba86c6fa308a",
+    "result": "PLAN_REJECTED: identity or mode mismatch: engine_sha256"
+  },
+  {
+    "variant": "D_custom061",
+    "profile": "native-felucca-184",
+    "sha256": "77941a74f54efc408e8fc29d4dc801fa3d868cf05abfec41f140e94fb4c46e64",
+    "result": "PLAN_REJECTED: identity or mode mismatch: engine_sha256"
+  },
+  {
+    "variant": "D_custom061",
+    "profile": "native-pcm24-felucca-184",
+    "sha256": "77941a74f54efc408e8fc29d4dc801fa3d868cf05abfec41f140e94fb4c46e64",
+    "result": "PLAN_REJECTED: identity or mode mismatch: engine_sha256"
+  }
+]
