@@ -1,0 +1,25 @@
+test_altered_file (test_pre2.Pre2Tests.test_altered_file) ... ok
+test_catalog_route (test_pre2.Pre2Tests.test_catalog_route) ... ok
+test_core_route (test_pre2.Pre2Tests.test_core_route) ... ok
+test_duplicate_case (test_pre2.Pre2Tests.test_duplicate_case) ... ok
+test_envelope_route (test_pre2.Pre2Tests.test_envelope_route) ... ok
+test_exact_package (test_pre2.Pre2Tests.test_exact_package) ... ok
+test_guide_route (test_pre2.Pre2Tests.test_guide_route) ... ok
+test_history_route (test_pre2.Pre2Tests.test_history_route) ... ok
+test_info (test_pre2.Pre2Tests.test_info) ... ok
+test_missing_file (test_pre2.Pre2Tests.test_missing_file) ... ok
+test_missing_required_entry (test_pre2.Pre2Tests.test_missing_required_entry) ... ok
+test_modified_manifest (test_pre2.Pre2Tests.test_modified_manifest) ... ok
+test_no_modification (test_pre2.Pre2Tests.test_no_modification) ... ok
+test_no_unknown_group (test_pre2.Pre2Tests.test_no_unknown_group) ... ok
+test_oversize_declared (test_pre2.Pre2Tests.test_oversize_declared) ... ok
+test_symlink (test_pre2.Pre2Tests.test_symlink) ... ok
+test_timing_route (test_pre2.Pre2Tests.test_timing_route) ... ok
+test_traversal (test_pre2.Pre2Tests.test_traversal) ... ok
+test_wrong_trusted_pin (test_pre2.Pre2Tests.test_wrong_trusted_pin) ... ok
+test_wrong_version (test_pre2.Pre2Tests.test_wrong_version) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 6.232s
+
+OK
