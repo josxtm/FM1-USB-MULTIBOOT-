@@ -1,0 +1,145 @@
+name: FM1 DOTJAV bounded full userspace stage validation
+on:
+  push:
+    branches: [test/dotjav-gha-userspace-validation-002]
+    paths: ['.github/workflows/fm1-dotjav-userspace-validation-002.yml']
+permissions: {}
+concurrency:
+  group: fm1-dotjav-userspace-validation-002
+  cancel-in-progress: false
+jobs:
+  provision:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-22.04
+    timeout-minutes: 8
+    steps:
+      - name: Validate custodian staging root and freeze public userspace
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = x86_64
+          root="$(sudo mktemp -d /run/fm1-v2-work.XXXXXX)"
+          usrroot="$(sudo mktemp -d /run/fm1-v2-userspace.XXXXXX)"
+          cname="fm1-dj-usr-v2-${GITHUB_RUN_ID}"
+          basec="${cname}-base"
+          mounted=0
+          usr_mounted=0
+          cleanup() {
+            docker rm -f "$cname" "$basec" >/dev/null 2>&1 || true
+            if [ "$usr_mounted" -eq 1 ]; then sudo umount "$usrroot"; fi
+            if [ "$mounted" -eq 1 ]; then sudo umount "$root"; fi
+            sudo rmdir "$usrroot" "$root"
+          }
+          trap cleanup EXIT
+          sudo mount -t tmpfs -o size=134217728,nr_inodes=1024,nosuid,nodev,mode=0755 tmpfs "$root"
+          mounted=1
+          sudo mount -t tmpfs -o size=805306368,nr_inodes=65536,nosuid,nodev,mode=0755 tmpfs "$usrroot"
+          usr_mounted=1
+          sudo install -d -m 0755 "$usrroot/base"
+          sudo install -d -m 0700 "$root/logs"
+          image='ubuntu@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391'
+          timeout 90s docker pull --platform linux/amd64 "$image" 2>&1 | sudo tee "$root/logs/pull.log" >/dev/null
+          docker create --name "$basec" --platform linux/amd64 --read-only "$image" /bin/true >/dev/null
+          timeout 60s docker export "$basec" | sudo tar -xf - -C "$usrroot/base" --no-same-owner
+          docker rm "$basec" >/dev/null
+          sudo install -d -m 0755 "$usrroot/base/dev"
+          for n in null zero random urandom; do
+            test ! -e "$usrroot/base/dev/$n"
+            sudo touch "$usrroot/base/dev/$n"
+          done
+          # Whole writable staging root is bounded and separate from the read-only outer container.
+          # Only four standard virtual kernel devices are available in the staging chroot.
+          rc=0
+          timeout 180s docker run -i --name "$cname" --platform linux/amd64 --read-only \
+            --memory=1g --memory-swap=1g --pids-limit=64 --cpus=1 --log-driver none \
+            --mount "type=bind,src=$usrroot/base,dst=/mnt/fmroot" \
+            --mount type=bind,src=/dev/null,dst=/mnt/fmroot/dev/null \
+            --mount type=bind,src=/dev/zero,dst=/mnt/fmroot/dev/zero,readonly \
+            --mount type=bind,src=/dev/random,dst=/mnt/fmroot/dev/random,readonly \
+            --mount type=bind,src=/dev/urandom,dst=/mnt/fmroot/dev/urandom,readonly \
+            --tmpfs /tmp:rw,size=8388608,nr_inodes=1024,mode=1777 \
+            --tmpfs /run:rw,size=8388608,nr_inodes=1024 \
+            "$image" /bin/bash -se 2>&1 <<'SH' | sudo tee "$root/logs/provision.log" >/dev/null || rc=$?
+          set -euo pipefail
+          dest=/mnt/fmroot
+          test -d "$dest/usr" && test -d "$dest/var/lib/dpkg"
+          test "$(stat -c '%F' "$dest/dev/null")" = 'character special file'
+          test ! -e "$dest/dev/snd" && test ! -e "$dest/dev/bus/usb"
+          cp --remove-destination /etc/resolv.conf "$dest/etc/resolv.conf"
+          if [ ! -x "$dest/usr/sbin/policy-rc.d" ]; then
+            printf '#!/bin/sh\nexit 101\n' > "$dest/usr/sbin/policy-rc.d"
+            chmod 0755 "$dest/usr/sbin/policy-rc.d"
+          fi
+          chroot "$dest" /usr/bin/env -i PATH=/usr/sbin:/usr/bin:/sbin:/bin LANG=C DEBIAN_FRONTEND=noninteractive /bin/bash -ec '
+            apt-get update -qq
+            apt-get install -y --no-install-recommends iproute2=6.1.0-1ubuntu6.4
+            test "$(dpkg-query -W -f="${Version}" iproute2)" = "6.1.0-1ubuntu6.4"
+            echo FIXED_IPROUTE2_PASS
+            apt-get install -y --no-install-recommends python3 iproute2 util-linux libasound2t64 libx11-6 libxkbcommon0 libxcursor1 libxrandr2 libxi6 libudev1 libgl1 libxext6 libxinerama1
+            dpkg --audit > /var/lib/fm1-dpkg-audit.txt
+            test ! -s /var/lib/fm1-dpkg-audit.txt
+            dpkg-query -W -f="\${binary:Package}\t\${Version}\t\${Architecture}\n" | LC_ALL=C sort > /var/lib/fm1-package-inventory.tsv
+            apt-get clean
+            echo FULL_DEPENDENCIES_PASS
+          '
+          SH
+          # Exact causal output, if any, remains bounded; no alternate retry.
+          if [ "$rc" -ne 0 ]; then
+            sudo grep -Ein -C 5 'dpkg: error|read-only file|unable to|no space left|not permitted|sub-process|cannot |failed|FIXED_IPROUTE2_PASS' "$root/logs/provision.log" | tail -n 100 || true
+            sudo tail -n 20 "$root/logs/provision.log"
+            exit "$rc"
+          fi
+          sudo grep -qx FIXED_IPROUTE2_PASS "$root/logs/provision.log"
+          sudo grep -qx FULL_DEPENDENCIES_PASS "$root/logs/provision.log"
+          docker rm "$cname" >/dev/null
+          # Staging is no longer writable after the custodian completes installation.
+          sudo mount -o remount,ro,nosuid,nodev "$usrroot"
+          sudo python3 - "$usrroot/base" "$root/logs" <<'PY'
+          import hashlib, json, os, pathlib, stat, sys
+          base=pathlib.Path(sys.argv[1]); out=pathlib.Path(sys.argv[2])
+          def require(x,label):
+              if not x: raise RuntimeError(label)
+          def digest(path):
+              h=hashlib.sha256()
+              with path.open('rb') as f:
+                  for b in iter(lambda:f.read(1024*1024),b''): h.update(b)
+              return h.hexdigest()
+          require(os.statvfs(base).f_flag & os.ST_RDONLY,'frozen stage')
+          require((base/'var/lib/fm1-dpkg-audit.txt').stat().st_size==0,'dpkg audit')
+          pkg=base/'var/lib/fm1-package-inventory.tsv'
+          packages=pkg.read_text().splitlines()
+          inventory={}
+          for line in packages:
+              name,version,arch=line.split('\t')
+              require(bool(name and version and arch),'inventory fields')
+              inventory[name.split(':')[0]]=version
+          deps='python3 iproute2 util-linux libasound2t64 libx11-6 libxkbcommon0 libxcursor1 libxrandr2 libxi6 libudev1 libgl1 libxext6 libxinerama1'.split()
+          require(all(n in inventory for n in deps) and inventory['iproute2']=='6.1.0-1ubuntu6.4','all packages')
+          usr=base/'usr'
+          def manifest():
+              rows=[]
+              counts={'regular':0,'symlink':0,'directory':0,'regular_bytes':0}
+              for root,dirs,files in os.walk(usr,followlinks=False):
+                  for n in sorted(dirs+files):
+                      p=pathlib.Path(root)/n; st=p.lstat()
+                      e={'path':p.relative_to(usr).as_posix(),'mode':stat.S_IMODE(st.st_mode),'uid':st.st_uid,'gid':st.st_gid}
+                      if p.is_symlink(): e.update(type='symlink',target=os.readlink(p)); counts['symlink']+=1
+                      elif stat.S_ISREG(st.st_mode):
+                          e.update(type='regular',bytes=st.st_size,sha256=digest(p)); counts['regular']+=1; counts['regular_bytes']+=st.st_size
+                      elif stat.S_ISDIR(st.st_mode): e.update(type='directory'); counts['directory']+=1
+                      else: raise RuntimeError('unexpected userspace member')
+                      rows.append(e)
+              raw=b''.join((json.dumps(x,sort_keys=True,separators=(',',':'))+'\n').encode() for x in sorted(rows,key=lambda x:x['path']))
+              return raw,counts
+          raw,counts=manifest()
+          require(len(raw)<=32*1024*1024,'manifest size')
+          (out/'usr-manifest.jsonl').write_bytes(raw)
+          reread,again=manifest()
+          require(raw==reread and counts==again,'independent reread parity')
+          print('FIXED_IPROUTE2_PASS')
+          print('FULL_DEPENDENCIES_PASS',json.dumps({n:inventory[n] for n in deps},sort_keys=True))
+          print('PACKAGE_INVENTORY_SHA256',digest(pkg),'rows',len(packages),'bytes',pkg.stat().st_size)
+          for line in packages: print('PACKAGE',line)
+          print('USR_MANIFEST_SHA256',hashlib.sha256(raw).hexdigest(),'bytes',len(raw),json.dumps(counts,sort_keys=True))
+          print('READ_ONLY_INTEGRITY_PASS',json.dumps({'rootfs_bytes':os.statvfs(base).f_blocks*os.statvfs(base).f_frsize,'rootfs_inodes':os.statvfs(base).f_files,'firmware_executed':False,'engine_downloaded':False},sort_keys=True))
+          PY
