@@ -1,0 +1,39 @@
+name: FM1 DOTJAV native cloud one-off preflight
+on:
+  push:
+    branches: [test/dotjav-emu-cloud-native-preflight-001]
+    paths: ['.github/workflows/fm1-dotjav-native-preflight-001.yml']
+permissions: {}
+concurrency:
+  group: fm1-dotjav-native-preflight-001
+  cancel-in-progress: false
+jobs:
+  preflight:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-22.04
+    timeout-minutes: 8
+    steps:
+      - name: Identify standard runner and install ordinary Bubblewrap package
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = x86_64
+          test "$(id -u)" -ne 0
+          uname -srmo
+          python3 --version
+          if [ ! -x /usr/bin/bwrap ]; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends bubblewrap
+          fi
+          /usr/bin/bwrap --version
+      - name: Run original pinned synthetic host probe (no firmware)
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          work="$(mktemp -d "$RUNNER_TEMP/fm1-neutral-probe.XXXXXX")"
+          trap 'rm -rf -- "$work"' EXIT
+          cd "$work"
+          curl --fail --silent --show-error --location --max-time 30 --proto '=https' 'https://raw.githubusercontent.com/josxtm/FM1-USB-MULTIBOOT-/85f1c7b129ba1c3366777506c839a1cf5f31733a/fm1-practice/knowledge-base/emulator/headless/probe_e05_runner.py' -o probe_e05_runner.py
+          echo '022ebd3efcfb56fdf2f9310946c9bb52ba8c77a6e390ecbd238331903231ec16  probe_e05_runner.py' | sha256sum -c -
+          python3 -B probe_e05_runner.py
