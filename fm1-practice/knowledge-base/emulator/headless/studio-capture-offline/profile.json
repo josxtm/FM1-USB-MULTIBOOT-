@@ -1,0 +1,19 @@
+{
+  "schema": "fm1.studio.capture.offline-candidate/v1",
+  "mission": "EMU-STUDIO-FUNCTIONAL-RESTORE-002",
+  "profile_reference": "EMU-LCD-STOCK-060-SLOOP-285-P01",
+  "status": "OFFLINE_CANDIDATE_ONLY",
+  "execution_allowed": false,
+  "admission": "NOT_GRANTED",
+  "live_status": "UNKNOWN",
+  "engine_version": "stock 0.6.0",
+  "engine_sha256": "dcd6016abb2c8166e919ff9b4742543f04b1df916c568b5fe80afdf1774302b6",
+  "firmware_version": "SLOOP 2.8.5",
+  "firmware_sha256": "b0446effb840740a3aa5c386ce004e79334e4f833d48d82a9eb5edbfde92ae67",
+  "historical_archive_sha256": "a8d91735e63b5a4dd9b71c6173deed8b9edd36d02fa5df6b5f299bf5eb9a3fff",
+  "historical_launcher_sha256": "c664b8f47338786dae6ed9289c8545917fe78b181c3993acaba844b2737aa96b",
+  "historical_capture_sha256": "06f6b77c6954e030a1852addb19ce210bb53db3970b88b77426d9bad986768aa",
+  "future_launcher": null,
+  "host_admission": null,
+  "f06_f07_f08": "NOT_EXECUTED"
+}

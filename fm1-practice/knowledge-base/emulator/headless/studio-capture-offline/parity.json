@@ -1,0 +1,160 @@
+{
+  "no_motor": true,
+  "runs": [
+    {
+      "events": {
+        "event_count": 30,
+        "execution_allowed": false,
+        "negative_detents_events": 0,
+        "physical_map": "NOT_CERTIFIED",
+        "positive_detents_events": 0,
+        "presses": 15,
+        "releases": 15,
+        "scope": "OBSERVED_TOKEN_SUBSET_ONLY"
+      },
+      "run": "nav",
+      "samples": [
+        {
+          "frame_ref": "77",
+          "height": 240,
+          "new_png_sha256": "71fb4735dd3e759c8500a79b5ebed20a09a39045f7276246b6a9244f40515840",
+          "original_png_sha256": "d6602329c2f0d2d4950432c0b303ff5d2cee2ceccdabdf238f28e1257aaeac7a",
+          "rgb_sha256": "f86f1b1a65ce880a14ebe3d926712fdb334bb35982ed36862915d2ae25126855",
+          "width": 240
+        },
+        {
+          "frame_ref": "119",
+          "height": 240,
+          "new_png_sha256": "1dd7c28223636a90409de0a3d30a3e3f52b9e2ec6a1e3f9195bbf4f5978eed74",
+          "original_png_sha256": "17d792623ee3f11499909a67d2f60280f24fb89330c9da0ef8994ccb48657733",
+          "rgb_sha256": "dcf0a6c033bb1bdf9a4c7b8bd6b42610f10666abb2ec0995935576d9485e5c19",
+          "width": 240
+        },
+        {
+          "frame_ref": "135",
+          "height": 240,
+          "new_png_sha256": "c488ecc355c324bb7978bc6bba85c83684c7f9ee331182d5e685c6d87679dbc9",
+          "original_png_sha256": "3a59058e142b5690f45ca26f0f19c795fe335c15b3be5f7bb8f7671f51c162f6",
+          "rgb_sha256": "bdcc0e5a53e00dc010b921d4aab5d19d52faff197d9403b2776b35e47dc9ecd7",
+          "width": 240
+        },
+        {
+          "frame_ref": "166",
+          "height": 240,
+          "new_png_sha256": "c10fcb63000b572b49f5305968fc67f45b6476d2000a9e27a3eb1c32d45f68e5",
+          "original_png_sha256": "e4f66b3ab65b064a318403c0f90c9650001160fefa6b79dc95ef69f7ad49fffc",
+          "rgb_sha256": "9788f9f098e584f259ef30f7ab56aa65442b89759a9616a0cd06cc474ee8e179",
+          "width": 240
+        },
+        {
+          "frame_ref": "198",
+          "height": 240,
+          "new_png_sha256": "cae9d57ca9865c5b8c485abaf90a7182847512c62dac8cabcca464391ee33099",
+          "original_png_sha256": "ed4be0ed507578f034997e0eac4ac5f05d7b61a34317f84f60613e4d22c08a74",
+          "rgb_sha256": "27244a43f0485461592875507a46375dcd8a7a3b000353d4a9bb578ae2d24b74",
+          "width": 240
+        },
+        {
+          "frame_ref": "223",
+          "height": 240,
+          "new_png_sha256": "a30996f6fb0e699bd3c7b9f43ea359665b5a2200febce6f2fc5c3e0a129d551b",
+          "original_png_sha256": "dfd71258bde1e7da968c95456d41f64fcce105c50f53e21444d46d6571bf7663",
+          "rgb_sha256": "67a9b990a6398a50962af5155b81c9b96e75d7530cdbb4ca1f6272b261c59349",
+          "width": 240
+        }
+      ],
+      "summary": {
+        "admission": "NOT_GRANTED",
+        "classification": "INPUT_METADATA_INTEGRITY_ONLY",
+        "execution_allowed": false,
+        "frames": 372,
+        "live_status": "UNKNOWN",
+        "provenance": "NOT_ATTESTED",
+        "runtime_executed": false,
+        "scheduled_marks": 9,
+        "supplemental_marks": 0,
+        "transitions": 20,
+        "unique_ppm_digests": 10
+      }
+    },
+    {
+      "events": {
+        "event_count": 87,
+        "execution_allowed": false,
+        "negative_detents_events": 11,
+        "physical_map": "NOT_CERTIFIED",
+        "positive_detents_events": 14,
+        "presses": 31,
+        "releases": 31,
+        "scope": "OBSERVED_TOKEN_SUBSET_ONLY"
+      },
+      "run": "final",
+      "samples": [
+        {
+          "frame_ref": "11",
+          "height": 240,
+          "new_png_sha256": "d1e63ef493af8251b7b239ba2a3fe19dd11b4f3ffbbc5711d91a0b05f0655788",
+          "original_png_sha256": "b2d641a3c84aeb4f1dc7ad01e0b2c3ba770df04f2a87d0cb4ddf401b3edbf634",
+          "rgb_sha256": "682e9ed8d76d96f0ae516e36cc54692237581597c81d27130387a0718ee73f94",
+          "width": 240
+        },
+        {
+          "frame_ref": "410",
+          "height": 240,
+          "new_png_sha256": "60a0aeb157136a37284dd55a21de3e0805a6a6635edea8552ccb2cbc78fc6ca6",
+          "original_png_sha256": "3f2f7b898ea9d49006a954374354eb87191735373421d675b1ff7b341dca6528",
+          "rgb_sha256": "4638c624ea96cf690ec42456fcb1497313793c802d0ea5000852130b1564068a",
+          "width": 240
+        },
+        {
+          "frame_ref": "516",
+          "height": 240,
+          "new_png_sha256": "41d8f4f8dc93332b646def26845c8585994c7f5dd85597d3bcf0b813f959b6d4",
+          "original_png_sha256": "6668eb1b2eb52d745709f92f16ed81bab9b2998d04ad21e7652f03fa1ab78ce4",
+          "rgb_sha256": "32811b2b1eef12d65eaf1a15fdc0bc1a9c97189767af751fadc823574b5bb24d",
+          "width": 240
+        },
+        {
+          "frame_ref": "726",
+          "height": 240,
+          "new_png_sha256": "1fce6e8bf9f3f9562572b1bc65012b851dbcb1290fcb893676133764bbed387d",
+          "original_png_sha256": "622888ac9d6112d852e666dffb5846b8f33ee87c41909b8aecdc86eca247361b",
+          "rgb_sha256": "10e53f2418604f2e7675319161355909a4552ccca398a7839da552136f2473a1",
+          "width": 240
+        },
+        {
+          "frame_ref": "1210",
+          "height": 240,
+          "new_png_sha256": "9ebe376d90829ea41c3fb0bf79cea722696c710fc5498d680d63d220957dc2a3",
+          "original_png_sha256": "19bec8067ad6f32acbd4ffb50f532d47001bf89f335aa186a423fcfbd0fe739c",
+          "rgb_sha256": "d062de475765ed906c07e0d4045ee0e787f40149fddb9388662395888f981698",
+          "width": 240
+        },
+        {
+          "frame_ref": "1824",
+          "height": 240,
+          "new_png_sha256": "72c5650ba976ce4dd5e3ffb6f1d470017521becdd22071eb3a8f0c49b4c25e43",
+          "original_png_sha256": "79667e280e32d6a5f4e4531d992133e2c54a1d606d0c9c2019510835076aeacc",
+          "rgb_sha256": "5ea35d2cd60dc69f77fa526f1f5bc6547520bf5bc37e434c0509696b01964271",
+          "width": 240
+        }
+      ],
+      "summary": {
+        "admission": "NOT_GRANTED",
+        "classification": "INPUT_METADATA_INTEGRITY_ONLY",
+        "execution_allowed": false,
+        "frames": 1925,
+        "live_status": "UNKNOWN",
+        "provenance": "NOT_ATTESTED",
+        "runtime_executed": false,
+        "scheduled_marks": 21,
+        "supplemental_marks": 1,
+        "transitions": 89,
+        "unique_ppm_digests": 88
+      }
+    }
+  ],
+  "scope": "HISTORICAL_SAMPLE_ONLY",
+  "selected_pairs_verified": 12,
+  "zip_sha256": "a8d91735e63b5a4dd9b71c6173deed8b9edd36d02fa5df6b5f299bf5eb9a3fff"
+}
