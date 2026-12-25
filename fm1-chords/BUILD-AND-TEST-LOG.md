@@ -50,3 +50,5 @@ Source commit `e00a44d47d7ddf2e8fb62749edcdf5586212b0de`. Linux OpenJDK 21.0.12.
 
 ## 0.1.3-alpha — H04 selector (source candidate)
 2026-12-26. Base 207cafc5d40f6f6a1acd7fa87fa4649610aaa148; architecture main 17da98a781b9f57246976edb2a40577aa56ce31e. Removed the Unison display label (A3). Added immutable chord formulas, native root/type picker, exact shared pitch mapping, generation-token guarded audio reload and demo restore. Added ChordTest for all 204 root/type combinations; Android SDK 34 and Gradle unavailable in this session; assembleDebug, emulator, physical device, APK hash and archive NOT RUN. Preserve H03 APK. No workflow or external integration created.
+
+H04 JVM verification: OpenJDK 21.0.12.1, javac -encoding UTF-8 -d out Chord.java ChordTest.java; java -cp out com.josxtm.fm1chords.ChordTest → ChordTest PASS: 204 chords. Tested Git blob hashes: Chord.java 477284d8f3dc84411d4a5281de9573ff7a991329, ChordTest.java 606e6572419bea01ccf738797455ed4d85747c75. Validates formula, MIDI range and enharmonic spelling; no Android runtime evidence. API 23 compatible integer modulo used instead of Math.floorMod in production.
