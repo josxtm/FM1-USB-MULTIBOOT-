@@ -1,6 +1,6 @@
 # FM1 CHORDS !!
-Android standalone and offline. Current build candidate: 0.1.2-alpha (H03 debug APK).
-Owner request 2026-12-13: reproduce behavior of a 36.1s vertical reference video with target >=99% fidelity. User video shows the Bloom / line cliché visualizer by bpmcalc; no third-party video, audio, assets or source copied. Reimplementation uses independently authored Android Canvas rendering and synthetic chord audio. The demonstrated sequence is Unison → Am → Am(maj7) → Am7 → Am6 → Fmaj7 → E7sus4 → E7 → Am9. Eight colored paths, fixed playhead, scrolling past and faint future, glowing points, keyboard and progress; tap to pause/play, tap progress to seek. Pitches, durations, colors and audio synthesis are candidate approximations, not measured source MIDI/audio.
+Android standalone and offline. Last compiled APK: 0.1.2-alpha (H03 debug APK). H04 source candidate: 0.1.3-alpha, not compiled.
+Owner request 2026-12-13: reproduce behavior of a 36.1s vertical reference video with target >=99% fidelity. User video shows the Bloom / line cliché visualizer by bpmcalc; no third-party video, audio, assets or source copied. Reimplementation uses independently authored Android Canvas rendering and synthetic chord audio. The demonstrated sequence is A3 → Am → Am(maj7) → Am7 → Am6 → Fmaj7 → E7sus4 → E7 → Am9. Eight colored paths, fixed playhead, scrolling past and faint future, glowing points, keyboard and progress; tap to pause/play, tap progress to seek. Pitches, durations, colors and audio synthesis are candidate approximations, not measured source MIDI/audio.
  
 ## Build and installation
 Use JDK 17, Gradle 8.7, Android SDK Platform 34 and Build Tools 34.0.0. Run `bash build-android.sh` from this directory to execute both JVM suites, assemble the debug APK, check ZIP integrity and print the SHA-256. Install the output on Android 6+ with `adb install -r app/build/outputs/apk/debug/app-debug.apk`. The app requests neither Internet nor MIDI permissions. See the [build and test log](BUILD-AND-TEST-LOG.md) for H03 results and the scope of validation.
@@ -19,3 +19,6 @@ Frame-measured label timing and pitch geometry, loop, 27 white keys, normalized 
 
 ## 0.1.2-alpha — H02 transport
 Corrects static AudioTrack cumulative-counter semantics, pause/seek/restart, unsigned wrap and frame-aligned end; uses display vsync and explicitly labels silent fallback. Pure-JVM clock test passes 16 assertions; Android device behavior remains untested. To build manually, use `bash build-android.sh` from fm1-chords on an authorized JDK 17 / Gradle 8.7 / Android SDK 34 host. No scheduled workflow created.
+
+## 0.1.3-alpha — H04 chord selector
+Tap ACORDES to choose one of 12 roots and 17 chord qualities (204 combinations). Escuchar starts a four-second looping exercise; the keyboard, colored paths, chord spelling and synthesized PCM use the same pitches. Demostración restores the original sequence with A3 in place of its previous unison label. No changes to permissions or external modules. H04 Android build, on-device audio/rendering and release/archive are pending.
