@@ -35,6 +35,9 @@ WASM_CAPS = 'lcd.rgb565.native audio.tap.f32le panel.input midi.virtual.input fl
 WASM_MODES = {'HOST_WASM', 'FULL_SYSTEM_WASM'}
 
 PROFILES = {
+    'native-melodee-161': profile('FULL_SYSTEM', NATIVE,
+        '8555dc54670a9e39b352e228cf5fb5ecc877fc2b702f19631f155dd85e58ba66',
+        'FWSC', 'native-shot', 'lcd.ppm', '#276:8074015531; pending physical/virtual evidence'),
     'native-felucca-184': profile('FULL_SYSTEM', NATIVE, FELUCCA, 'FWSC', 'native-shot',
         FELUCCA_CAPS, '#226'),
     'native-v15': profile('FULL_SYSTEM', NATIVE, V15, 'FWSC', 'native-shot',
@@ -100,6 +103,8 @@ def plan(request):
     events = request['events']
     if not isinstance(events, list) or len(events) > 64:
         raise ValueError('event quota exceeded')
+    if name == 'native-melodee-161' and (duration != 2800 or caps != ['lcd.ppm'] or events != []):
+        raise ValueError('Melodee initial admission: event-free LCD boot only')
     fields = {'at_ms', 'type', 'channel', 'note', 'velocity'}
     wasm = p['mode'] in WASM_MODES
     note_fields = (fields,) if wasm else (fields, fields | {'transport'})
