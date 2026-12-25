@@ -2,7 +2,7 @@ package com.josxtm.fm1chords;
 
 /** Original reconstruction of a line-cliche exercise; frame-measured label boundaries, pitches inferred from marker/key geometry; not source MIDI. */
 public final class Score {
- public static final String[] NAMES={"Unison","Am","Am(maj7)","Am7","Am6","Fmaj7","E7sus4","E7","Am9"};
+ public static final String[] NAMES={"A3","Am","Am(maj7)","Am7","Am6","Fmaj7","E7sus4","E7","Am9"};
  public static final String[] MOVING={"A","A","G♯","G","F♯","F","E","G♯","A"};
  public static final double[] START={0,172/30.0,277/30.0,382/30.0,487/30.0,607/30.0,727/30.0,832/30.0,967/30.0};
  public static final double END=1074/30.0;
