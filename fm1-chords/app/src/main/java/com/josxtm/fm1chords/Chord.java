@@ -20,7 +20,7 @@ final class Chord {
  int pitch(int voice){return 36+root+I[type][voice];}
  String note(int voice){
   int letter=(LETTERS.indexOf(ROOTS[root].charAt(0))+D[type][voice])%7;
-  int delta=Math.floorMod(root+I[type][voice]-NATURAL[letter]+6,12)-6;
+  int delta=((root+I[type][voice]-NATURAL[letter]+18)%12)-6;
   String s=String.valueOf(LETTERS.charAt(letter));
   for(int j=0;j<Math.abs(delta);j++)s+=delta>0?"♯":"♭";
   return s;
