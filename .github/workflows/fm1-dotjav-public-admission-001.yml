@@ -1,0 +1,127 @@
+name: FM1 DOTJAV public admission one-off neutral controls
+on:
+  push:
+    branches: [test/dotjav-emu-public-admission-001]
+    paths: ['.github/workflows/fm1-dotjav-public-admission-001.yml']
+permissions: {}
+concurrency:
+  group: fm1-dotjav-public-admission-001
+  cancel-in-progress: false
+jobs:
+  neutral:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-22.04
+    timeout-minutes: 5
+    steps:
+      - name: Validate protected fixture, aggregate bounds and supervised completion
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = x86_64
+          test "$(id -u)" -ne 0
+          test -f /sys/fs/cgroup/cgroup.controllers
+          test "$(ps -p 1 -o comm=)" = systemd
+          systemd --version | head -n 1
+          work="$(mktemp -d "$RUNNER_TEMP/fm1-admission.XXXXXX")"
+          root="$(sudo mktemp -d /run/fm1-admission.XXXXXX)"
+          cleanup() {
+            for mode in quota error deadline; do
+              sudo systemctl stop "fm1-dj-admission-${GITHUB_RUN_ID}-$mode.service" >/dev/null 2>&1 || true
+            done
+            sudo rm -rf -- "$root"
+            rm -rf -- "$work"
+          }
+          trap cleanup EXIT
+          sudo chmod 0755 "$root"
+          printf '%s' 'FM1 neutral public admission fixture' > "$work/fixture"
+          cat > "$work/probe.py" <<'PY'
+          import errno, hashlib, json, os, pathlib, subprocess, sys, time
+          def require(condition, label):
+              if not condition:
+                  raise RuntimeError(label)
+          path = pathlib.Path(sys.argv[1])
+          mode = sys.argv[2]
+          require(os.geteuid() != 0, 'non-root')
+          require(path.read_bytes() == b'FM1 neutral public admission fixture', 'fixture')
+          require(not os.access(path, os.W_OK) and not os.access(path.parent, os.W_OK), 'fixture protection')
+          require(path.stat().st_uid == 0 and path.parent.stat().st_uid == 0, 'custodian ownership')
+          cgroup = pathlib.Path('/sys/fs/cgroup' + pathlib.Path('/proc/self/cgroup').read_text().strip().split('::',1)[1])
+          print('FIXTURE_CGROUP', str(cgroup), flush=True)
+          def value(name): return (cgroup / name).read_text().strip()
+          cpu = [int(x) for x in value('cpu.max').split()]
+          require(cpu[0] * 2 == cpu[1], 'CPU quota')
+          require(value('memory.max') == '134217728', 'memory quota')
+          require(value('memory.swap.max') == '0', 'swap quota')
+          require(value('pids.max') == '16', 'task quota')
+          if mode == 'error':
+              print('EXPECTED_ERROR', flush=True)
+              sys.exit(7)
+          if mode == 'deadline':
+              child = subprocess.Popen([sys.executable, '-B', '-c', 'import time; time.sleep(20)'])
+              print('DEADLINE_CHILD', flush=True)
+              time.sleep(20)
+              raise RuntimeError('deadline was not enforced')
+          v = os.statvfs('/tmp')
+          require(v.f_blocks * v.f_frsize == 8388608, 'temporary byte quota')
+          require(v.f_files <= 128 and v.f_files > 0, 'temporary inode quota')
+          temp = pathlib.Path('/tmp/fm1-neutral')
+          temp.mkdir()
+          bytelimit = False
+          payload = b'0' * 1048576
+          try:
+              with (temp/'bytes').open('wb') as f:
+                  for _ in range(10):
+                      f.write(payload)
+          except OSError as e:
+              require(e.errno == errno.ENOSPC, 'byte exhaustion errno')
+              bytelimit = True
+          require(bytelimit, 'byte exhaustion not enforced')
+          (temp/'bytes').unlink()
+          inode_limit = False
+          count = 0
+          try:
+              for i in range(160):
+                  (temp/str(i)).touch(exist_ok=False)
+                  count += 1
+          except OSError as e:
+              require(e.errno == errno.ENOSPC, 'inode exhaustion errno')
+              inode_limit = True
+          require(inode_limit, 'inode exhaustion not enforced')
+          for f in temp.iterdir(): f.unlink()
+          temp.rmdir()
+          print('NEUTRAL_RESULT', json.dumps({'fixture_sha256': hashlib.sha256(path.read_bytes()).hexdigest(),
+              'root_protected': True, 'cpu_max': value('cpu.max'), 'memory_max': value('memory.max'),
+              'swap_max': value('memory.swap.max'), 'pids_max': value('pids.max'),
+              'tmp_bytes': v.f_blocks*v.f_frsize, 'tmp_inodes': v.f_files,
+              'byte_enospc': bytelimit, 'inode_enospc': inode_limit, 'created_files': count}, sort_keys=True), flush=True)
+          PY
+          sudo install -o root -g root -m 0444 "$work/fixture" "$root/fixture"
+          sudo install -o root -g root -m 0444 "$work/probe.py" "$root/probe.py"
+          before="$(sha256sum "$root/fixture" "$root/probe.py")"
+          for mode in quota error deadline; do
+            unit="fm1-dj-admission-${GITHUB_RUN_ID}-$mode.service"
+            runtime=15s
+            if [ "$mode" = deadline ]; then runtime=3s; fi
+            set +e
+            timeout 30s sudo systemd-run --unit="$unit" --wait --pipe --collect --service-type=exec \
+              --property=User=nobody --property=Group=nogroup --property=NoNewPrivileges=yes \
+              --property=ProtectSystem=strict --property=ProtectHome=yes --property=PrivateDevices=yes \
+              --property=PrivateNetwork=yes --property=ProtectControlGroups=yes \
+              --property=CPUQuota=50% --property=MemoryMax=128M --property=MemorySwapMax=0 --property=TasksMax=16 \
+              --property='TemporaryFileSystem=/tmp:rw,size=8388608,nr_inodes=128,mode=1777' \
+              --property="RuntimeMaxSec=$runtime" --property=TimeoutStopSec=3s --property=KillMode=control-group \
+              /usr/bin/python3 -B "$root/probe.py" "$root/fixture" "$mode" > "$work/$mode.log" 2>&1
+            rc=$?
+            set -e
+            if [ "$mode" = quota ]; then test "$rc" -eq 0; grep -q '^NEUTRAL_RESULT ' "$work/$mode.log"; fi
+            if [ "$mode" = error ]; then test "$rc" -ne 0; grep -q '^EXPECTED_ERROR' "$work/$mode.log"; fi
+            if [ "$mode" = deadline ]; then test "$rc" -ne 0; test "$rc" -ne 124; grep -q '^DEADLINE_CHILD' "$work/$mode.log"; grep -qi 'timeout\|time limit' "$work/$mode.log"; fi
+            group="$(awk '/^FIXTURE_CGROUP /{print $2; exit}' "$work/$mode.log")"
+            test "$group" = "/sys/fs/cgroup/system.slice/$unit"
+            if [ -e "$group/cgroup.events" ]; then grep -qx 'populated 0' "$group/cgroup.events"; fi
+            printf 'SUPERVISOR_%s PASS (exit=%s, group empty or removed)\n' "$mode" "$rc"
+            grep -E '^NEUTRAL_RESULT |^EXPECTED_ERROR$|^DEADLINE_CHILD$' "$work/$mode.log"
+          done
+          test "$before" = "$(sha256sum "$root/fixture" "$root/probe.py")"
+          echo 'H01_H02_H03_NEUTRAL_CONTROLS_PASS'
+          echo 'FIRMWARE_EXECUTED=false; ACTUAL_PILOT_NOT_ADMITTED; NO_ARTIFACT_UPLOAD'
