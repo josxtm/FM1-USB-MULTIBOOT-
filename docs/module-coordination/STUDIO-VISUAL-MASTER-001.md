@@ -8,6 +8,9 @@
 El nombre es la única entrada ordinaria necesaria. Se puede indicar versión exacta; en otro caso elegir la última estable compatible. Resolver las fases en continuidad, sin pedir información disponible en el ecosistema ni confirmación ordinaria de acciones ya autorizadas. El comando no autoriza gastos, recursos protegidos, ejecución no admitida, nuevos permisos ni acceso a hardware. Si una puerta obligatoria falla, detener únicamente lo afectado, documentar causa y continuar actividades independientes; pedir intervención solamente si es imprescindible.
 
 ## 1. Recuperar estándares y recursos
+
+**Consulta previa obligatoria MASTER-CATALOG-001:** antes de iniciar una nueva campaña, consultar [FM1-STUDIO-LAB-CATALOGO-MAESTRO.md](FM1-STUDIO-LAB-CATALOGO-MAESTRO.md) y el catálogo privado R1 o su revisión aprobada más reciente. Buscar nombre/alias y versión, contrastar identidad SHA-256, cobertura y aceptación. Excluir únicamente edición completa aceptada para el mismo firmware, versión y alcance; si es parcial, recuperar evidencias y ejecutar solo el delta autorizado. Un tutorial PDF, una lección específica, material de otro motor o un expediente técnico no equivalen a guía extendida. Preservar todos los originales; no se amplían los permisos ni se omite la admisión.
+
 Consultar AGENTS.md, arquitectura integrada FM1-UNIVERSE.md/.json, catálogo PROJECTS.json, README y STATUS; fijar la revisión de main y los contratos aplicables. Recuperar SOP-EMU-LCD-001, STD-LESSON-001, STD-GESTOS-001, FM1 DOCUMENTATION STANDARD, CENTRAL ARCHIVE v1.4, CONTRACT v2, STUDIO LAB/EMULATOR LAB, perfil EMU-GHA-NATIVE-STOCK-001-R1, diseño, plantillas HTML y biblioteca gráfica. Comprobar si hay revisiones posteriores aprobadas; no confundir PR abierta con main integrado. Prevalecen seguridad, admisión y licencias; después estándares aprobados y este guion para ampliación didáctica. No improvisar el diseño.
 
 Referencias fijadas de esta consolidación:
