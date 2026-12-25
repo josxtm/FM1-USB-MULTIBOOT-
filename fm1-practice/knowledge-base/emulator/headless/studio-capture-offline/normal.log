@@ -1,0 +1,42 @@
+test_F01_imports_static (test_studio_capture.OfflineTests.test_F01_imports_static) ... ok
+test_F02_missing_pin (test_studio_capture.OfflineTests.test_F02_missing_pin) ... ok
+test_F02_png_crc (test_studio_capture.OfflineTests.test_F02_png_crc) ... ok
+test_F02_png_dimensions (test_studio_capture.OfflineTests.test_F02_png_dimensions) ... ok
+test_F02_png_excess_decoded (test_studio_capture.OfflineTests.test_F02_png_excess_decoded) ... ok
+test_F02_png_trailing (test_studio_capture.OfflineTests.test_F02_png_trailing) ... ok
+test_F02_ppm_header (test_studio_capture.OfflineTests.test_F02_ppm_header) ... ok
+test_F02_ppm_trailing (test_studio_capture.OfflineTests.test_F02_ppm_trailing) ... ok
+test_F02_ppm_truncated (test_studio_capture.OfflineTests.test_F02_ppm_truncated) ... ok
+test_F02_roundtrip (test_studio_capture.OfflineTests.test_F02_roundtrip) ... ok
+test_F02_wrong_pin (test_studio_capture.OfflineTests.test_F02_wrong_pin) ... ok
+test_F02_wrong_pixels (test_studio_capture.OfflineTests.test_F02_wrong_pixels) ... ok
+test_F03_bad_ref (test_studio_capture.OfflineTests.test_F03_bad_ref) ... ok
+test_F03_bad_time (test_studio_capture.OfflineTests.test_F03_bad_time) ... ok
+test_F03_event_positive (test_studio_capture.OfflineTests.test_F03_event_positive) ... ok
+test_F03_event_rejections (test_studio_capture.OfflineTests.test_F03_event_rejections) ... ok
+test_F03_excess_frames (test_studio_capture.OfflineTests.test_F03_excess_frames) ... ok
+test_F03_mark_outside (test_studio_capture.OfflineTests.test_F03_mark_outside) ... ok
+test_F03_missing_frame (test_studio_capture.OfflineTests.test_F03_missing_frame) ... ok
+test_F03_nonconsecutive_same_rgb (test_studio_capture.OfflineTests.test_F03_nonconsecutive_same_rgb) ... ok
+test_F03_supplemental (test_studio_capture.OfflineTests.test_F03_supplemental) ... ok
+test_F03_supplemental_invalid (test_studio_capture.OfflineTests.test_F03_supplemental_invalid) ... ok
+test_F03_timeline_alias (test_studio_capture.OfflineTests.test_F03_timeline_alias) ... ok
+test_F05_bool_exit (test_studio_capture.OfflineTests.test_F05_bool_exit) ... ok
+test_F05_duplicate_json (test_studio_capture.OfflineTests.test_F05_duplicate_json) ... ok
+test_F05_failed_exit (test_studio_capture.OfflineTests.test_F05_failed_exit) ... ok
+test_F05_forged_log (test_studio_capture.OfflineTests.test_F05_forged_log) ... ok
+test_F05_invalid_transition_count (test_studio_capture.OfflineTests.test_F05_invalid_transition_count) ... ok
+test_F05_missing_all_pins (test_studio_capture.OfflineTests.test_F05_missing_all_pins) ... ok
+test_F05_missing_filter (test_studio_capture.OfflineTests.test_F05_missing_filter) ... ok
+test_F05_missing_mark (test_studio_capture.OfflineTests.test_F05_missing_mark) ... ok
+test_F05_oversize_log (test_studio_capture.OfflineTests.test_F05_oversize_log) ... ok
+test_F05_receipt_never_authorizes (test_studio_capture.OfflineTests.test_F05_receipt_never_authorizes) ... ok
+test_F05_wrong_engine (test_studio_capture.OfflineTests.test_F05_wrong_engine) ... ok
+test_F05_wrong_firmware (test_studio_capture.OfflineTests.test_F05_wrong_firmware) ... ok
+test_F05_wrong_mark (test_studio_capture.OfflineTests.test_F05_wrong_mark) ... ok
+test_F05_wrong_pin (test_studio_capture.OfflineTests.test_F05_wrong_pin) ... ok
+
+----------------------------------------------------------------------
+Ran 37 tests in 0.037s
+
+OK

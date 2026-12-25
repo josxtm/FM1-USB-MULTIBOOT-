@@ -1,0 +1,33 @@
+{
+  "F01_F02_F03_F05": {
+    "normal_pass": 37,
+    "optimized_pass": 37,
+    "same_tests_by_group": {
+      "F01": 1,
+      "F02": 11,
+      "F03": 11,
+      "F05": 14
+    }
+  },
+  "F04": {
+    "normal_optimized_reports_identical": true,
+    "panel_token_count": 117,
+    "parity_report_sha256": "b6021b39ea726889ed722e53e42f52203de634446b23cc27329a4f9cc66cadee",
+    "runs": 2,
+    "scheduled_marks": 30,
+    "supplemental_marks": 1,
+    "tested_pairs": 12,
+    "timeline_rows": 2297,
+    "transitions": 109
+  },
+  "F06_F07_F08": "NOT_EXECUTED",
+  "admission": "NOT_GRANTED",
+  "date_utc": "2026-12-25",
+  "execution_allowed": false,
+  "mission": "EMU-STUDIO-FUNCTIONAL-RESTORE-002",
+  "motor_executions": 0,
+  "new_lcd": 0,
+  "physical_map": "NOT_CERTIFIED",
+  "python": "3.12.16",
+  "status": "GO_OFFLINE_CANDIDATE_ONLY"
+}
