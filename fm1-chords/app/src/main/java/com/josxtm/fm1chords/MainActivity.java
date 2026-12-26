@@ -60,7 +60,6 @@ public final class MainActivity extends Activity {
   @Override
   public void onCreate(Bundle b) {
     super.onCreate(b);
-    getWindow().getDecorView().setSystemUiVisibility(5894);
     LinearLayout layout = column(), top = row(), bottom = row();
     layout.setBackgroundColor(DARK);
     settings = button("", this::configure);
