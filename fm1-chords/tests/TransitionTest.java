@@ -62,8 +62,14 @@ public class TransitionTest {
     Chord c = new Chord(0, 0), am = new Chord(9, 1);
     for (int i = 0; i < 204; i++) {
       Chord a = new Chord(i / 17, i % 17), b = new Chord(11 - i / 17, 16 - i % 17);
+      for (int k = 0; k < 204; k++) {
+        Chord target = new Chord(k / 17, k % 17);
+        Chord[] direct = engine.generate(a, target, 0, Profile.HARMONIC, 5, null);
+        verify(new Timeline(direct, 120), a, target, 0);
+      }
       verify(new Timeline(engine.generate(a, b, 1, Profile.HARMONIC, i, null), 120), a, b, 1);
     }
+    System.out.println("Direct pairs PASS 41616");
     int[] major = VoiceLeadingEngine.next(new int[5], c),
         minor = VoiceLeadingEngine.next(major, am);
     int held = 0, low = 128;
