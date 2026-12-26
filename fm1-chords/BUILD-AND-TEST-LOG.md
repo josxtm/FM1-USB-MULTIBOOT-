@@ -52,3 +52,88 @@ Source commit `e00a44d47d7ddf2e8fb62749edcdf5586212b0de`. Linux OpenJDK 21.0.12.
 2026-12-26. Base 207cafc5d40f6f6a1acd7fa87fa4649610aaa148; architecture main 17da98a781b9f57246976edb2a40577aa56ce31e. Removed the Unison display label (A3). Added immutable chord formulas, native root/type picker, exact shared pitch mapping, generation-token guarded audio reload and demo restore. Added ChordTest for all 204 root/type combinations; Android SDK 34 and Gradle unavailable in this session; assembleDebug, emulator, physical device, APK hash and archive NOT RUN. Preserve H03 APK. No workflow or external integration created.
 
 H04 JVM verification: OpenJDK 21.0.12.1, javac -encoding UTF-8 -d out Chord.java ChordTest.java; java -cp out com.josxtm.fm1chords.ChordTest → ChordTest PASS: 204 chords. Tested Git blob hashes: Chord.java 477284d8f3dc84411d4a5281de9573ff7a991329, ChordTest.java 606e6572419bea01ccf738797455ed4d85747c75. Validates formula, MIDI range and enharmonic spelling; no Android runtime evidence. API 23 compatible integer modulo used instead of Math.floorMod in production.
+
+## 0.1.4-alpha H05 · 2026-12-26 UTC
+
+### Alcance y revisiones
+
+Base H04 `c80b0dc54f856ee75d8fdda8e3540becd0a7fce3` del [PR 288](https://github.com/josxtm/FM1-USB-MULTIBOOT-/pull/288).
+Se consultaron AGENTS, README, STATUS, PROJECTS, FM1-UNIVERSE.md y JSON,
+FM1 DOCUMENTATION STANDARD v1.0 y CENTRAL ARCHIVE v1.4 de main
+`17da98a781b9f57246976edb2a40577aa56ce31e`. La entrada de inventario corresponde
+a la rama de producto. El trabajo sigue la rama H04 del PR. Código y pruebas
+`e99705aa3a92347837ce9b1328e83b385ca4e4a8`. Sin cambios de manifiesto, otros módulos,
+firmware, permisos ni flujos de trabajo. Véanse [uso y arquitectura](README.md)
+y [cambios](CHANGELOG.md).
+
+### Compilación y controles
+
+Cloud Linux con Corretto 17.0.21.1, Gradle 8.7, AGP 8.5.2, SDK 34 y Build Tools 34.0.0.
+Se preparó la cadena fuera del repositorio. Se ejecutó `bash build-android.sh`,
+se amplió y repitió la parte JVM y se recompiló el ajuste final de ventana con
+`gradle --offline :app:assembleDebug`. Advertencia de API obsoleta en MainActivity.
+La primera prueba de diferenciación encontró la misma ruta armónica y diatónica.
+Se ajustaron las cadencias y las penalizaciones de raíz repetida y se repitió la suite.
+
+- H01 Score PASS, PlaybackClock 16 comprobaciones PASS y ChordTest 204 PASS.
+- TransitionTest PASS en 5520 ms con `-Xmx32m` en la ejecución registrada.
+  Incluye 41 616 pares directos ordenados, 204 pares con un intermedio y
+  C → Am con los siete perfiles, AUTO, 0–16, regeneración y semillas distintas.
+  No se cruzó cada pareja con todos los perfiles y longitudes.
+- Se comprobaron fórmulas, inversiones, dos notas retenidas de C a Am,
+  ausencia de cruces, entradas y bajas de voces, duplicación de fundamental,
+  registro 36–72, extremos, límites de evento, duración y ceros de envolvente.
+  PCM de 18 eventos a 40, 137 y 200 BPM de 1 190 700, 347 650 y 238 140 bytes.
+  El límite de heap del proceso de pruebas no mide la memoria máxima en Android.
+- Semilla 5, Armónico, de cero a tres intermedios produjo C → Am,
+  C → E7 → Am, C → Fsus2 → E7 → Am y C → F7 → B♭ → E7 → Am.
+  AUTO con semilla 42 produjo Cmaj7 → Bsus4 → E7 → Asus2 → C♯7 → F♯m9.
+  Las referencias no están codificadas en el generador.
+
+### APK de depuración
+
+`FM1-CHORDS-0.1.4-alpha-H05-debug.apk` · 50 199 bytes · SHA-256
+`fabd733dcbf1c1d5fdc3b210ceb234c0baf10e7741f62dfd6a73b41f20066e27`.
+`unzip -tq`, `zipalign -c 4` y `apksigner verify --verbose --min-sdk-version 23 --print-certs`
+correctos, v1 y v2. Certificado Android Debug SHA-256
+`40e1975bf5f4313d195b86ad0b2c11f8aef5ca2d17f06b7c5ca8d70c8362a464`.
+`aapt dump badging` y `aapt dump permissions` confirman versión 5, 0.1.4-alpha,
+mínimo 23, destino 34 y sin permisos solicitados.
+
+### Android e incidencias
+
+Sin KVM. La imagen API 34 exigía más espacio para datos del disponible al iniciar.
+Con disco disperso siguió offline en ADB y se detuvo. El emulador x86 API 23
+sí completó el arranque por software. El primer intento de interfaz mostró
+superposición de la barra de estado tras cerrar el selector. Se retiró el modo
+inmersivo y se reinstaló la compilación corregida con `adb install -r`.
+`adb shell am start -W -n com.josxtm.fm1chords/.MainActivity` devolvió
+`Status: ok` y 4401 ms de TotalTime en esta máquina emulada.
+
+Se inspeccionaron capturas PNG de `adb exec-out screencap -p` a 480 × 800,
+240 dpi. Inicio a 80 BPM, apertura del selector, GENERAR a 41 BPM, Bucle,
+reproducción de E7 y Am, REGENERAR en marcha (Fsus2 cambió a Fm),
+pausa en E7, reinicio a C y salto con reanudación. El transporte continuó más
+de un ciclo. La captura de E7 mostró cuatro voces y notas E, G♯, B y D.
+`dumpsys meminfo` marcó PSS total de 14 165 KiB tras reiniciar, una muestra
+puntual. El emulador notificó fotogramas omitidos y se ejecutó con `-no-audio`.
+No certifica escucha, latencia, continuidad sin huecos ni ausencia de residuos.
+
+Tras Inicio de Android y regreso a la tarea se observó el transporte pausado.
+Se cambió la densidad del mismo emulador a 120 dpi (640 dp de ancho).
+La vista de tablet y el diálogo conservaron ruta regenerada, tempo y bucle.
+Se enviaron cambios rápidos de tempo y pulsaciones repetidas de regeneración.
+La pantalla final mostró 57 BPM y el registro de fallos estaba vacío. No se
+midió la latencia de cada orden ni se comprobó acústicamente su cancelación.
+Prueba visual en vertical, sin hardware físico. Pendientes validación auditiva,
+rendimiento en dispositivos reales y ejecución Android 34.
+
+### FM1 Central Archive v1.4
+
+APK y fichero de suma versionados en Dropbox, módulo CHORDS. Se descargaron
+ambas copias y se verificaron con `cmp` y SHA-256. Estado HASH_VERIFIED.
+Biblioteca central BLOCKED_ACCESS en Cloud. No se encontró el índice maestro
+en Pages ni una interfaz autorizada para leer y escribir binarios de la Biblioteca.
+PENDING_REPLICA. APK VALIDATED_SINGLE. El resultado de la verificación posterior
+del paquete de fuentes, informe y capturas se registra en el PR sin publicar
+enlaces privados. La aceptación del producto sigue pendiente.
