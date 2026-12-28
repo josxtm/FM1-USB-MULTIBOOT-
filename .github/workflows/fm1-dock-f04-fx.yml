@@ -1,0 +1,116 @@
+name: FM1 DOCK F04.02 FX media
+on:
+  push:
+    branches: [audit/fm1-dock-v1.2.0-f01-f02]
+    paths: ['.github/workflows/fm1-dock-f04-fx.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  media:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Recover original evidence
+        run: |
+          set -euo pipefail
+          mkdir -p library inputs/fx inputs/crush
+          gh run download 52272674800 -R josxtm/FM1-USB-MULTIBOOT- -n FM1-DOCK-F04-CATALOG-R1 -D library
+          (cd library && sha256sum -c SHA256SUMS)
+          gh run download 52262850188 -R josxtm/FM1-USB-MULTIBOOT- -n FM1-DOCK-F03.05-FX-DSP-R1 -D inputs/fx
+          echo '6041615810d30456f20247da2528460b4869e2938620eb27ad56e12425db27e2  inputs/fx/FM1-DOCK-F03.05-FX-DSP-R1.zip' | sha256sum -c
+          unzip -q inputs/fx/FM1-DOCK-F03.05-FX-DSP-R1.zip -d inputs/fx/unpacked
+          gh run download 52264367528 -R josxtm/FM1-USB-MULTIBOOT- -n FM1-DOCK-F03.05-CRUSH-R2 -D inputs/crush
+          python3 -m pip install Pillow
+      - name: Verify and incorporate dry wet bypass and candidate media
+        run: |
+          set -euo pipefail
+          cat > enrich_fx.py <<'PY'
+          import json, csv, hashlib, shutil, wave, html, collections, re
+          from pathlib import Path
+          from PIL import Image
+          out=Path('library'); fx=Path('inputs/fx/unpacked'); crush=Path('inputs/crush')
+          dry=next(fx.rglob('emu/dry/session.json')).parent
+          emu=dry.parent
+          records=json.loads((out/'catalog.json').read_text())
+          def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+          def pcm(p):
+              with wave.open(str(p),'rb') as w:
+                  assert (w.getframerate(),w.getnchannels(),w.getsampwidth())==(44100,2,2)
+                  return w.getnframes(),hashlib.sha256(w.readframes(w.getnframes())).hexdigest()
+          def copy(p,target):
+              target.parent.mkdir(parents=True,exist_ok=True)
+              shutil.copy2(p,target)
+              return dict(path=str(target.relative_to(out)),sha256=digest(target))
+          def session(p,target):
+              s=json.loads((p/'session.json').read_text())
+              frames,sha=pcm(p/'audio.wav')
+              assert frames==s['frames'] and sha==s['sha256_pcm']
+              assert s['overruns']==0 and s['usb_clean']
+              with Image.open(p/'panel.png') as im: im.verify()
+              return {n:copy(p/n,target/n) for n in ('audio.wav','panel.png','session.json')}
+          reference=session(dry,out/'media/fx-reference/dry')
+          modes=[]
+          for r in records:
+              if r['kind']!='effect':continue
+              id=r['id']; tags=['fxtrio0','fxtrio1','fxtrio2'] if id=='fxtrio' else [id]
+              r['fx_modes']=[]
+              for tag in tags:
+                  p=emu/tag
+                  result=json.loads((p/'result.json').read_text())
+                  assert all(result['checks'].values())
+                  dest=out/'media'/id/tag
+                  mode=dict(id=tag,wet=session(p/'wet',dest/'wet'),restart_off=session(p/'restart-off',dest/'restart-off'),result=copy(p/'result.json',dest/'result.json'),metrics=result,dry_reference=reference)
+                  r['fx_modes'].append(mode);modes.append(tag)
+              r['media_status']='R1_CAPTURED_WET_RESTART_BYPASS'
+              if id=='fxcrush':
+                  vr=json.loads((crush/'virtual-result.json').read_text())
+                  assert vr['identical'] and vr['differs_from_dry']
+                  r['candidate_r2']={'result':copy(crush/'virtual-result.json',out/'media'/id/'candidate-r2/result.json')}
+                  for n in ('original','candidate','dry'):
+                      wav=next((crush/n).glob('*.wav'))
+                      frames,sha=pcm(wav)
+                      if n!='dry':assert sha==vr['sha256'] and frames*4==vr['pcm_bytes']
+                      else:assert sha!=vr['sha256']
+                      r['candidate_r2'][n]=copy(wav,out/'media'/id/'candidate-r2'/f'{n}.wav')
+                  r['media_status']='R1_CAPTURED_PLUS_R2_BIT_EXACT'
+          assert len(modes)==11 and len(set(modes))==11
+          (out/'catalog.json').write_text(json.dumps(records,indent=2,ensure_ascii=False))
+          esc=lambda x:html.escape(str(x or '—'))
+          def player(ref,label):
+              return '<p>'+esc(label)+'</p><audio controls preload="none" src="'+esc(ref['path'])+'"></audio>'
+          page=(out/'index.html').read_text()
+          # Insert effect media into the matching card without altering the existing engine cards.
+          for r in records:
+              if r['kind']!='effect':continue
+              marker='<h2>'+esc(r['name'])+'</h2>'
+              assert page.count(marker)==1
+              blocks=[]
+              for i,m in enumerate(r['fx_modes']):
+                  title=['CHORUS','FLANGER','DELAY'][i] if r['id']=='fxtrio' else r['name']
+                  blocks.append('<details><summary>'+esc(title)+'</summary><img loading="lazy" src="'+esc(m['wet']['panel.png']['path'])+'" alt="Real emulator capture">'+player(m['dry_reference']['audio.wav'],'Referencia seca (dry)')+player(m['wet']['audio.wav'],'Efecto activo (wet)')+player(m['restart_off']['audio.wav'],'Reinicio y bypass (sesión completa)')+'</details>')
+              if r.get('candidate_r2'):
+                  c=r['candidate_r2'];blocks.append('<details><summary>CRUSH R2 · regresión bit a bit</summary>'+player(c['original'],'Original')+player(c['candidate'],'Candidato R2')+player(c['dry'],'Sin efecto')+'</details>')
+              start=page.index(marker);end=page.index('</article>',start)
+              card=page[start:end].replace('<p>Sin captura incorporada en esta edición.</p>','')
+              page=page[:start]+card+''.join(blocks)+page[end:]
+          page=page.replace('Biblioteca F04 R1','Biblioteca F04 R2').replace('39 capturas y audios verificados · alcance virtual','39 motores con audio y captura · 11 configuraciones DSP · alcance virtual')
+          (out/'index.html').write_text(page)
+          summary=json.loads((out/'SUMMARY.json').read_text())
+          summary.update(fx_components=9,fx_configurations=11,fx_sessions=23,crush_r2_sessions=3,fx_modes=modes)
+          summary['limitations']=[x for x in summary['limitations'] if x!='FX media not yet incorporated']
+          (out/'SUMMARY.json').write_text(json.dumps(summary,indent=2))
+          print('F04.02',json.dumps(summary))
+          PY
+          python3 enrich_fx.py
+          cp enrich_fx.py library/
+          cd library
+          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FM1-DOCK-F04-CATALOG-R2
+          path: library/
+          if-no-files-found: error
