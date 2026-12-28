@@ -1,0 +1,112 @@
+{
+  "mission": "EMU-SOUND-005",
+  "revision": "R1",
+  "decision": "BLOCKED",
+  "scope": "Reproducción directa sostenida en la configuración ARM64 histórica",
+  "execution_authorized": false,
+  "source": {
+    "checkpoint": "7371d048e1811defd66b7beea7bcf16594dbfb37",
+    "model": "https://github.com/josxtm/SEQTIK-ANDROID/blob/7371d048e1811defd66b7beea7bcf16594dbfb37/research/sqst-cj-004/deep/budget.py",
+    "model_blob": "766183b0b0e66da49903276c956c9110ff37c504",
+    "output": "https://github.com/josxtm/SEQTIK-ANDROID/blob/7371d048e1811defd66b7beea7bcf16594dbfb37/research/sqst-cj-004/deep/results/budget.txt",
+    "protocol": "https://github.com/josxtm/SEQTIK-ANDROID/blob/39e5641bf095c07fb33e56b24dc1d9394db43644/research/sqst-cj-004/perf/PROTOCOL.md",
+    "h16": "https://github.com/josxtm/SEQTIK-ANDROID/blob/39e5641bf095c07fb33e56b24dc1d9394db43644/research/sqst-cj-004/perf/README.md#L7-L9",
+    "reference_device": "https://github.com/josxtm/SEQTIK-ANDROID/issues/5#issuecomment-8090290771",
+    "reference_only_no_per_run_binding": true
+  },
+  "target_fps": 44100,
+  "h16_owner_reported_global": {
+    "block_frames": 128,
+    "host_fps": 11169,
+    "render_mean_ms": 10.68,
+    "render_max_ms": 264.13,
+    "jitter_max_ms": 281.78,
+    "underruns": 197,
+    "cpu_thread_pct": 95.8
+  },
+  "perf011_owner_regime_transcribed": [
+    {
+      "block_frames": 128,
+      "reported_regime_fps": 6464,
+      "derived": {
+        "deadline_ms": 2.90249,
+        "implied_period_ms": 19.80198,
+        "percent_nominal": 14.6576,
+        "required_rate_factor": 6.8224,
+        "seconds_at_constant_rate_for_15s": 102.33601
+      }
+    },
+    {
+      "block_frames": 256,
+      "reported_regime_fps": 6092,
+      "derived": {
+        "deadline_ms": 5.80499,
+        "implied_period_ms": 42.02232,
+        "percent_nominal": 13.81406,
+        "required_rate_factor": 7.239,
+        "seconds_at_constant_rate_for_15s": 108.58503
+      }
+    },
+    {
+      "block_frames": 512,
+      "reported_regime_fps": 5952,
+      "derived": {
+        "deadline_ms": 11.60998,
+        "implied_period_ms": 86.02151,
+        "percent_nominal": 13.4966,
+        "required_rate_factor": 7.40927,
+        "seconds_at_constant_rate_for_15s": 111.13911
+      }
+    },
+    {
+      "block_frames": 1024,
+      "reported_regime_fps": 6140,
+      "derived": {
+        "deadline_ms": 23.21995,
+        "implied_period_ms": 166.77524,
+        "percent_nominal": 13.9229,
+        "required_rate_factor": 7.18241,
+        "seconds_at_constant_rate_for_15s": 107.73616
+      }
+    }
+  ],
+  "unavailable_per_run": [
+    "raw_monitor",
+    "provenance_binding",
+    "duration",
+    "completion",
+    "render_percentiles",
+    "actual_uart_drops",
+    "thermal_state",
+    "steady_underruns"
+  ],
+  "case_256": {
+    "reported_soc_us": 41671.2,
+    "reported_other_terms_us_unlabelled": [
+      18.4,
+      57.4,
+      186.8
+    ],
+    "derived": {
+      "measured_stages_us": 41933.8,
+      "soc_pct_stages": 99.37377,
+      "soc_pct_implied_period": 99.16443,
+      "outside_soc_us": 351.12436,
+      "unattributed_us": 88.52436,
+      "ceiling_fps_if_only_soc_remains": 6143.33161,
+      "external_only_gain_ceiling_pct": 0.84261,
+      "fixed_residual_scenarios": [
+        {
+          "reserve_fraction": 0,
+          "soc_budget_us": 5453.8643,
+          "required_soc_factor": 7.64067
+        },
+        {
+          "reserve_fraction": 0.15,
+          "soc_budget_us": 4583.116,
+          "required_soc_factor": 9.09233
+        }
+      ]
+    }
+  }
+}
