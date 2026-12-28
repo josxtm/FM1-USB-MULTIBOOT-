@@ -1,0 +1,1277 @@
+name: FM1 DOCK F03.02 BIG SCREEN — changed partial LCD delta
+on:
+  push:
+    branches: [audit/fm1-dock-v1.2.0-f01-f02]
+    paths: ['.github/workflows/fm1-dock-f03-02-visual-delta.yml']
+permissions:
+  actions: read
+  contents: read
+concurrency:
+  group: fm1-dock-f03-02-visual-delta
+  cancel-in-progress: false
+jobs:
+  provision:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-22.04
+    timeout-minutes: 10
+    steps:
+      - name: Validate original admission gates and run one fixed DOCK campaign
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = 'josxtm/FM1-USB-MULTIBOOT-'
+          test "$GITHUB_REF" = 'refs/heads/audit/fm1-dock-v1.2.0-f01-f02'
+          test "$GITHUB_ACTOR" = 'josxtm'
+          test "$GITHUB_ACTOR_ID" = '5718144'
+          test "$GITHUB_EVENT_NAME" = push
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          python3 - <<'PY'
+          import json, os, re, urllib.request
+          e=json.load(open(os.environ['GITHUB_EVENT_PATH']))
+          before,after=e['before'],e['after']
+          if not (e['ref']==os.environ['GITHUB_REF'] and after==os.environ['GITHUB_SHA'] and not e.get('forced') and not e.get('deleted') and all(re.fullmatch(r'[0-9a-f]{40}',x) and x!='0'*40 for x in (before,after))):
+              raise SystemExit('admission trigger')
+          url='https://api.github.com/repos/josxtm/FM1-USB-MULTIBOOT-/compare/'+before+'...'+after
+          request=urllib.request.Request(url,headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json','User-Agent':'fm1-dock-f03-02-one-off'})
+          with urllib.request.urlopen(request,timeout=20) as f:
+              result=json.loads(f.read(2097153))
+          files=result['files']
+          if not (result['status']=='ahead' and result['ahead_by']==1 and len(files)==1 and files[0]['status']=='added' and files[0]['filename']=='.github/workflows/fm1-dock-f03-02-visual-delta.yml'):
+              raise SystemExit('one distinct approved pilot file required')
+          assert before=='a3ae3ed06e5109e72c79c14e2920f0876ab45088'
+          print('DOCK_OWNER_ADMISSION_20261228_AUTHENTICATED_TRIGGER_PASS')
+          PY
+          test "$(uname -m)" = x86_64
+          test "$(id -u)" -ne 0
+          test -f /sys/fs/cgroup/cgroup.controllers
+          test "$(ps -p 1 -o comm=)" = systemd
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends bubblewrap
+          /usr/bin/bwrap --version
+          root="$(sudo mktemp -d /run/fm1-v2-work.XXXXXX)"
+          usrroot="$(sudo mktemp -d /run/fm1-v2-userspace.XXXXXX)"
+          cname="fm1-dock-usr-v2-${GITHUB_RUN_ID}"
+          basec="${cname}-base"
+          unit="fm1-dock-f03-02-${GITHUB_RUN_ID}.service"
+          mounted=0
+          usr_mounted=0
+          cleanup() {
+            sudo systemctl stop "$unit" >/dev/null 2>&1 || true
+            docker rm -f "$cname" "$basec" >/dev/null 2>&1 || true
+            if [ "$usr_mounted" -eq 1 ]; then sudo umount "$usrroot"; fi
+            if [ "$mounted" -eq 1 ]; then sudo umount "$root"; fi
+            sudo rmdir "$usrroot" "$root"
+          }
+          trap cleanup EXIT
+          sudo mount -t tmpfs -o size=134217728,nr_inodes=1024,nosuid,nodev,mode=0755 tmpfs "$root"
+          mounted=1
+          sudo mount -t tmpfs -o size=805306368,nr_inodes=65536,nosuid,nodev,mode=0755 tmpfs "$usrroot"
+          usr_mounted=1
+          sudo install -d -m 0755 "$usrroot/base"
+          sudo install -d -m 0700 "$root/logs"
+          image='ubuntu@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391'
+          timeout 90s docker pull --platform linux/amd64 "$image" 2>&1 | sudo tee "$root/logs/pull.log" >/dev/null
+          docker create --name "$basec" --platform linux/amd64 --read-only "$image" /bin/true >/dev/null
+          timeout 60s docker export "$basec" | sudo tar -xf - -C "$usrroot/base" --no-same-owner
+          docker rm "$basec" >/dev/null
+          sudo install -d -m 0755 "$usrroot/base/dev"
+          for n in null zero random urandom; do
+            test ! -e "$usrroot/base/dev/$n"
+            sudo touch "$usrroot/base/dev/$n"
+          done
+          # Whole writable staging root is bounded and separate from the read-only outer container.
+          # Only four standard virtual kernel devices are available in the staging chroot.
+          rc=0
+          timeout 180s docker run -i --name "$cname" --platform linux/amd64 --read-only \
+            --memory=1g --memory-swap=1g --pids-limit=64 --cpus=1 --log-driver none \
+            --mount "type=bind,src=$usrroot/base,dst=/mnt/fmroot" \
+            --mount type=bind,src=/dev/null,dst=/mnt/fmroot/dev/null \
+            --mount type=bind,src=/dev/zero,dst=/mnt/fmroot/dev/zero,readonly \
+            --mount type=bind,src=/dev/random,dst=/mnt/fmroot/dev/random,readonly \
+            --mount type=bind,src=/dev/urandom,dst=/mnt/fmroot/dev/urandom,readonly \
+            --tmpfs /tmp:rw,size=8388608,nr_inodes=1024,mode=1777 \
+            --tmpfs /run:rw,size=8388608,nr_inodes=1024 \
+            "$image" /bin/bash -se 2>&1 <<'SH' | sudo tee "$root/logs/provision.log" >/dev/null || rc=$?
+          set -euo pipefail
+          dest=/mnt/fmroot
+          test -d "$dest/usr" && test -d "$dest/var/lib/dpkg"
+          test "$(stat -c '%F' "$dest/dev/null")" = 'character special file'
+          test ! -e "$dest/dev/snd" && test ! -e "$dest/dev/bus/usb"
+          cp --remove-destination /etc/resolv.conf "$dest/etc/resolv.conf"
+          if [ ! -x "$dest/usr/sbin/policy-rc.d" ]; then
+            printf '#!/bin/sh\nexit 101\n' > "$dest/usr/sbin/policy-rc.d"
+            chmod 0755 "$dest/usr/sbin/policy-rc.d"
+          fi
+          chroot "$dest" /usr/bin/env -i PATH=/usr/sbin:/usr/bin:/sbin:/bin LANG=C DEBIAN_FRONTEND=noninteractive /bin/bash -ec '
+            apt-get update -qq
+            apt-get install -y --no-install-recommends iproute2=6.1.0-1ubuntu6.4
+            test "$(dpkg-query -W -f="\${Version}" iproute2)" = "6.1.0-1ubuntu6.4"
+            echo FIXED_IPROUTE2_PASS
+            apt-get install -y --no-install-recommends python3 iproute2 util-linux libasound2t64 libx11-6 libxkbcommon0 libxcursor1 libxrandr2 libxi6 libudev1 libgl1 libxext6 libxinerama1
+            dpkg --audit > /var/lib/fm1-dpkg-audit.txt
+            test ! -s /var/lib/fm1-dpkg-audit.txt
+            dpkg-query -W -f="\${binary:Package}\t\${Version}\t\${Architecture}\n" | LC_ALL=C sort > /var/lib/fm1-package-inventory.tsv
+            apt-get clean
+            echo FULL_DEPENDENCIES_PASS
+          '
+          SH
+          # Exact causal output, if any, remains bounded; no alternate retry.
+          if [ "$rc" -ne 0 ]; then
+            sudo grep -Ein -C 5 'dpkg: error|read-only file|unable to|no space left|not permitted|sub-process|cannot |failed|FIXED_IPROUTE2_PASS' "$root/logs/provision.log" | tail -n 100 || true
+            sudo tail -n 20 "$root/logs/provision.log"
+            exit "$rc"
+          fi
+          sudo grep -qx FIXED_IPROUTE2_PASS "$root/logs/provision.log"
+          sudo grep -qx FULL_DEPENDENCIES_PASS "$root/logs/provision.log"
+          docker rm "$cname" >/dev/null
+          # Staging is no longer writable after the custodian completes installation.
+          sudo mount -o remount,ro,nosuid,nodev "$usrroot"
+          sudo python3 - "$usrroot/base" "$root/logs" <<'PY'
+          import hashlib, json, os, pathlib, stat, sys
+          base=pathlib.Path(sys.argv[1]); out=pathlib.Path(sys.argv[2])
+          def require(x,label):
+              if not x: raise RuntimeError(label)
+          def digest(path):
+              h=hashlib.sha256()
+              with path.open('rb') as f:
+                  for b in iter(lambda:f.read(1024*1024),b''): h.update(b)
+              return h.hexdigest()
+          require(os.statvfs(base).f_flag & os.ST_RDONLY,'frozen stage')
+          require((base/'var/lib/fm1-dpkg-audit.txt').stat().st_size==0,'dpkg audit')
+          pkg=base/'var/lib/fm1-package-inventory.tsv'
+          packages=pkg.read_text().splitlines()
+          inventory={}
+          for line in packages:
+              name,version,arch=line.split('\t')
+              require(bool(name and version and arch),'inventory fields')
+              inventory[name.split(':')[0]]=version
+          deps='python3 iproute2 util-linux libasound2t64 libx11-6 libxkbcommon0 libxcursor1 libxrandr2 libxi6 libudev1 libgl1 libxext6 libxinerama1'.split()
+          require(all(n in inventory for n in deps) and inventory['iproute2']=='6.1.0-1ubuntu6.4','all packages')
+          usr=base/'usr'
+          def manifest():
+              rows=[]
+              counts={'regular':0,'symlink':0,'directory':0,'regular_bytes':0}
+              for root,dirs,files in os.walk(usr,followlinks=False):
+                  for n in sorted(dirs+files):
+                      p=pathlib.Path(root)/n; st=p.lstat()
+                      e={'path':p.relative_to(usr).as_posix(),'mode':stat.S_IMODE(st.st_mode),'uid':st.st_uid,'gid':st.st_gid}
+                      if p.is_symlink(): e.update(type='symlink',target=os.readlink(p)); counts['symlink']+=1
+                      elif stat.S_ISREG(st.st_mode):
+                          e.update(type='regular',bytes=st.st_size,sha256=digest(p)); counts['regular']+=1; counts['regular_bytes']+=st.st_size
+                      elif stat.S_ISDIR(st.st_mode): e.update(type='directory'); counts['directory']+=1
+                      else: raise RuntimeError('unexpected userspace member')
+                      rows.append(e)
+              raw=b''.join((json.dumps(x,sort_keys=True,separators=(',',':'))+'\n').encode() for x in sorted(rows,key=lambda x:x['path']))
+              return raw,counts
+          raw,counts=manifest()
+          require(len(raw)<=32*1024*1024,'manifest size')
+          (out/'usr-manifest.jsonl').write_bytes(raw)
+          reread,again=manifest()
+          require(raw==reread and counts==again,'independent reread parity')
+          require(digest(pkg)=='6843fa3298e3484924cf6d88cfc71f063677b6c0ac37b5b0bf1dbcd063c1db6d','accepted package inventory drift')
+          require(hashlib.sha256(raw).hexdigest()=='cb2c0fa5db5c6b7977d05ded373b15e5946bedd0f8d2862cc2fb75db252e1d50','accepted userspace manifest drift')
+          print('FIXED_IPROUTE2_PASS')
+          print('FULL_DEPENDENCIES_PASS',json.dumps({n:inventory[n] for n in deps},sort_keys=True))
+          print('PACKAGE_INVENTORY_SHA256',digest(pkg),'rows',len(packages),'bytes',pkg.stat().st_size)
+          for line in packages: print('PACKAGE',line)
+          print('USR_MANIFEST_SHA256',hashlib.sha256(raw).hexdigest(),'bytes',len(raw),json.dumps(counts,sort_keys=True))
+          print('READ_ONLY_INTEGRITY_PASS',json.dumps({'rootfs_bytes':os.statvfs(base).f_blocks*os.statvfs(base).f_frsize,'rootfs_inodes':os.statvfs(base).f_files,'firmware_executed':False,'engine_downloaded':False},sort_keys=True))
+          PY
+          sudo install -d -m 0755 "$root/code" "$root/inputs"
+          sudo install -d -o nobody -g nogroup -m 0700 "$root/work"
+          sudo install -d -m 0700 "$root/return"
+          fetch() {
+            sudo curl --fail --silent --show-error --location --max-time 40 --max-filesize "$2" --proto '=https' --proto-redir '=https' "$1" -o "$3"
+            test "$(sudo stat -c '%s' "$3")" = "$2"
+            printf '%s  %s\n' "$4" "$3" | sudo sha256sum -c -
+          }
+          base='https://raw.githubusercontent.com/josxtm/FM1-USB-MULTIBOOT-/c86e7376dcfc55b1f08a5616231648d2db8c4be0/fm1-practice/knowledge-base/emulator/headless'
+          # Immutable public source, exact original pin (recovery of HTTP503 prior to execution).
+          base64 -d <<'FM1_SRC' | gzip -dc | sudo tee "$root/code/lab_contract.py" >/dev/null
+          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
+          FM1_SRC
+          test "$(sudo stat -c '%s' "$root/code/lab_contract.py")" = 8833
+          echo "c12cc677cbe53a5a2758c3e2d56d01430bbddaee07613b6137aae566691e0e15  $root/code/lab_contract.py" | sudo sha256sum -c -
+          # Immutable public source, exact original pin (recovery of HTTP503 prior to execution).
+          base64 -d <<'FM1_SRC' | gzip -dc | sudo tee "$root/code/lab_native.py" >/dev/null
+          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
+          XrfzEVjnP85k7mqYFQAA
+          FM1_SRC
+          test "$(sudo stat -c '%s' "$root/code/lab_native.py")" = 5528
+          echo "724fd5064847a34db6af4ceba218a8624a03637f5c00a02fbc1567689d9952fb  $root/code/lab_native.py" | sudo sha256sum -c -
+          # Immutable public source, exact original pin (recovery of HTTP503 prior to execution).
+          base64 -d <<'FM1_SRC' | gzip -dc | sudo tee "$root/code/netguard.py" >/dev/null
+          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
+          g38ALU15s2gPAAA=
+          FM1_SRC
+          test "$(sudo stat -c '%s' "$root/code/netguard.py")" = 3944
+          echo "15aca258b792d0a6cb024bf6b249c9fdeeb2b089274ba2395bfe750f4490deb5  $root/code/netguard.py" | sudo sha256sum -c -
+          # Immutable public source, exact original pin (recovery of HTTP503 prior to execution).
+          base64 -d <<'FM1_SRC' | gzip -dc | sudo tee "$root/code/lab_dispatch.py" >/dev/null
+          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
+          Nfhf45X/ZR86AAA=
+          FM1_SRC
+          test "$(sudo stat -c '%s' "$root/code/lab_dispatch.py")" = 14879
+          echo "ccf670c48f2588685a5e7c178ed63f1aedb06e46f8f5a93443734ebc2812e77e  $root/code/lab_dispatch.py" | sudo sha256sum -c -
+          # Immutable public source, exact original pin (recovery of HTTP503 prior to execution).
+          base64 -d <<'FM1_SRC' | gzip -dc | sudo tee "$root/code/pcm_capture.py" >/dev/null
+          H4sIAAAAAAACA41WbW/bNhD+7l/BGRsopYpiO1mbBNOAtEuBfkgWNFmxIekIRqJtrhKpklReOuy/746iZDlO5umDJJLHe3n43B3H
+          4/EvIteFILp2u1KR92dTdvHujH2akt8u35Ka51+EI87wXNiUnGtihOVVXUq1INrAelHAbzoej0eyqrVxhJtFzY0V3XjJ7bKUt93w
+          L6tV9296oXt+J0ZzoyvQ6FCchIULGI5GFydXV6cfz0kGW9JcV7UsRWTonwNvo5viVfz/3teT3SO+O/+8E39P49HZye/s7R9Xp5eg
+          ffqa7JDpZHYQPqPRqBBzUniIIgha2Ph4ROApuOOw4fbRCW4Mf4xiPz2vHMyeayX8sIXPwpSoavcI30krBtChNgKIe62tUnz8dOY/
+          qbHOyDqiN+ZG0bgXkXOitGtFrOPG2XvplhFdoUHjlUJ8cq2cVI3oJyswEUBN501ZVtzlSx/ghplqXZXh0gryiZeNODVGm4hWvIR4
+          KlEQMN5SZeCsFV8T2OREQvIlV0qUNiH3snDLhNxKBwPHFwkRNXhU8TqSyiWkShdGN7WN4uvjN5/XXAJ95LusR/YVmW7zL3AYNjZC
+          5YIU0gY8pHvchDWakp+y3lf8PyRcFeRwMpngCGPB7/RohjOwtGYfn2gQX4xnHEWzBMgVJyTaT8jsII69SoicZKDJD6azI1QLQKDy
+          g/14W1yNsk2NSQLIY64i+ngQ3A2CyhtjhEJSRv95CKJeAwJ5LK3HA8nsHexUAfqwvM271hNvbgEOFo3BkpHz2jVmyI82Y4Lufrbm
+          j6XmRcgwm2JpWIqHKBAjOozX3C2FisKWmPyMqbuP1Wlt+gcS9Ye60wa/FWKp7ngpW3h5U0hN5oZXAEcpF6pCMMCKld8E3XAHC0QM
+          9HziWl9ttpkOSJGvjYZKIx5yIQpRDOyggVQ8OKGK3sAAv5AeQKV+sq1BMIXHGraM1g/cHzbEhBJoYOXlpodKg5hqlXb8C153fm6h
+          HPFMaiWFbUrXnXeLXlgAhSqsJ+RvavOlqDg9JtOEUKsbA+XmmFDwgH24/JV9OGdXH0/enVJYRfNs+Q2WvSMbeYoP7bwDqZWj1Dc5
+          wbw3sBIcp54ODP2HSR/G80rhUGoNpQykRA37wnnAMPzBnEeOrVb8+AV9nnYohHRqsYjJ3t4zlAbFndMD2RfU2iWf/fgaREOTTtuJ
+          blcKKVfIhbAueknDoJLCIRiRC3knChbYxbQqH5nSbMFrBotaQUdrcie1ov+E5npvJJxSIE5UamgGBViUiqNYSFFscP4ugAJxqmsI
+          DYq5xstHRhs33z2EAxdITJtRbJs5VEHC7dP2isSCfiT85SJb7+xtY1/Zxh6JJofuPJVJqy+FNJCAWL5sdmUaIHwFOrOJfjOZgE8P
+          0jqmv2TveWlDdx1qJHuENvY2rfOKxmkLxtMc8NHjFakNHMJ7TgMIUDz++9s2ct0MijQMUiuc6vgStRBcr+g/aLNBGHPAk6oXXsuK
+          zQ2epZhq/YYuA5/I+jBbTg/CfC4ovC72uDgodxHOpEVT1V0MCXTYAtDPZlhvaX9V6isHCgHZoMoxpsAmY9h1KWMVl4ox2qKE1ai7
+          u6YnZtFgfb/AkUc7h5sYOpYxVuicsdZGncIFmPEgHVFgJ31+ZRBbkMD7Y516eyhnwxWyhka5FuV6gvDUpwhPh6wcQBCP/gWdqMGH
+          1AsAAA==
+          FM1_SRC
+          test "$(sudo stat -c '%s' "$root/code/pcm_capture.py")" = 3028
+          echo "566d5cb625ed3b2065c4ad3a63817a11e5c61ebf39e2a38a3590d67fd4a012fd  $root/code/pcm_capture.py" | sudo sha256sum -c -
+          # Immutable public source, exact original pin (recovery of HTTP503 prior to execution).
+          base64 -d <<'FM1_SRC' | gzip -dc | sudo tee "$root/code/verify_pcm24.py" >/dev/null
+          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
+          FM1_SRC
+          test "$(sudo stat -c '%s' "$root/code/verify_pcm24.py")" = 9951
+          echo "900f596a57e2e5b8a81b51eeb57d6d548541dd28fd13fecff5480318fdf208e0  $root/code/verify_pcm24.py" | sudo sha256sum -c -
+          fetch 'https://github.com/joakimeriksson/fm1-emu/releases/download/v0.6.0/fm1-emu-0.6.0-linux-x86_64.tar.gz' 3039602 "$root/inputs/engine.tar.gz" 68ab90db2ed4aac39de8f97c48c934350a5c489c5ab50669d56b2aef26a2d5d0
+          fetch 'https://github.com/joakimeriksson/fm1-dock/releases/download/v1.2.0/fm1-dock-1.2.0-empty.fwsc' 611118 "$root/inputs/input.fwsc" 650d176c541985b2bdddd1247aeac0c2aaa3634784622926e84bfe5df826a615
+          # Only the existing F02 artifact, no compilation. Token scoped read-only and never in sandbox.
+          curl --fail --silent --show-error --location --max-time 45 --max-filesize 25904 --proto '=https' --proto-redir '=https' -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' 'https://api.github.com/repos/josxtm/FM1-USB-MULTIBOOT-/actions/artifacts/18018861158/zip' -o "$RUNNER_TEMP/f03-modules.zip"
+          unset GH_TOKEN
+          test "$(stat -c '%s' "$RUNNER_TEMP/f03-modules.zip")" = 25904
+          echo "0b53fc819c803f5fdb139c3a8685ce207e07f514c8a5ee6c6bf8d9a5916c0f47  $RUNNER_TEMP/f03-modules.zip" | sha256sum -c -
+          sudo python3 - "$root" "$RUNNER_TEMP/f03-modules.zip" <<'PY'
+          import hashlib,pathlib,sys,zipfile
+          with zipfile.ZipFile(sys.argv[2]) as z:
+              if z.testzip() is not None or len(z.namelist())!=9: raise SystemExit('artifact CRC')
+              b=z.read('mirror.dock')
+          if len(b)!=1500 or hashlib.sha256(b).hexdigest()!='9baeecf80e952d172b31f5abeebc25803c07a61e6cce3408b7d01ad47994664c': raise SystemExit('module identity')
+          (pathlib.Path(sys.argv[1])/'inputs'/'mirror.dock').write_bytes(b)
+          print('F02_ORIGINAL_MODULE_PASS')
+          PY
+          rm "$RUNNER_TEMP/f03-modules.zip"
+          dockbase='https://raw.githubusercontent.com/joakimeriksson/fm1-dock/859f94a8efa8e7261e910ccb53dc173446d187ea/tools'
+          # Immutable public source, exact original pin (recovery of HTTP503 prior to execution).
+          base64 -d <<'FM1_SRC' | gzip -dc | sudo tee "$root/code/dock.py" >/dev/null
+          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
+          FM1_SRC
+          test "$(sudo stat -c '%s' "$root/code/dock.py")" = 18727
+          echo "fbeaa4755ff86a34f588fde720f62e865cdd14948af787fffc3aed274b5cd011  $root/code/dock.py" | sudo sha256sum -c -
+          # Immutable public source, exact original pin (recovery of HTTP503 prior to execution).
+          base64 -d <<'FM1_SRC' | gzip -dc | sudo tee "$root/code/hbmod.py" >/dev/null
+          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
+          FM1_SRC
+          test "$(sudo stat -c '%s' "$root/code/hbmod.py")" = 23648
+          echo "5f20bfd5387ba1cb923468b1e908758b88505dab0a2ab291fa5f79d1a38816c4  $root/code/hbmod.py" | sudo sha256sum -c -
+          # Immutable public source, exact original pin (recovery of HTTP503 prior to execution).
+          base64 -d <<'FM1_SRC' | gzip -dc | sudo tee "$root/code/hbdeploy.py" >/dev/null
+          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
+          FM1_SRC
+          test "$(sudo stat -c '%s' "$root/code/hbdeploy.py")" = 19448
+          echo "9c4c0e0c25786f09416926fe881d6d46f69fc4f03725270f720833a70014c12c  $root/code/hbdeploy.py" | sudo sha256sum -c -
+          # Immutable public source, exact original pin (recovery of HTTP503 prior to execution).
+          base64 -d <<'FM1_SRC' | gzip -dc | sudo tee "$root/code/build.py" >/dev/null
+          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
+          CteVJSaxBh9WZTV598Jq/A+G7jkCJ20AAA==
+          FM1_SRC
+          test "$(sudo stat -c '%s' "$root/code/build.py")" = 27943
+          echo "9ec13263137057770fe7467578f4303bdfa847848a1c56c8f39fb202f76da36a  $root/code/build.py" | sudo sha256sum -c -
+          # Immutable public source, exact original pin (recovery of HTTP503 prior to execution).
+          base64 -d <<'FM1_SRC' | gzip -dc | sudo tee "$root/code/fm1pkg_make.py" >/dev/null
+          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
+          qOOeZ7CSs8K3/g8s15Wk1yoAAA==
+          FM1_SRC
+          test "$(sudo stat -c '%s' "$root/code/fm1pkg_make.py")" = 10967
+          echo "5b1b13fbe10f5b0a2a85dcc91077ef4609ca06f92d77db355e62302c938ad444  $root/code/fm1pkg_make.py" | sudo sha256sum -c -
+          # Immutable public source, exact original pin (recovery of HTTP503 prior to execution).
+          base64 -d <<'FM1_SRC' | gzip -dc | sudo tee "$root/code/lz4blk.py" >/dev/null
+          H4sIAAAAAAACA7VWXY/aRhR996+4ZaXIztrAEogiuouqpto2yraKlDxERQgN9jUeMR6j8Ti7JOk/61v/WO/MGGObtLsPrSUkc+fc
+          rzPnXriA9+9++hjd8RhlidGbBKXmKUc1h5/f3UUvhuOokOLgXcDrYn9QfJtp8F8HMBlPXsIdFvC2UkWZcc3A/2FH71tMUPA4COGX
+          v/7cotCFhDey1KrKKXTpDQaDX7nkORNw9/sUnm9EEe+eQ1qonFFoWUCqWI7kf6+41ijNEegM4RZFFccMRMESVN69Yvu9qXOrEJMD
+          ZKzMojhjXEYpWSAu8r3CsiRvJhNgkGBckKONV6JICYzxrhx67/cYzyHTel/OR6Mt11m1GZL7SHye2g/VuBkl+GmUFLExrH80Ra9d
+          zcM88fycS6D3OINpCIKVGmawOWgsQXCNiomyNjtQqZnSJSxu4GpS4zZI4dA2ijIJhsST53kJprAWKNcW5Mtg7gE9RaXhxjoypdjB
+          D6z1PuMCQZqwk9nMIWv00HAlE5/sQWOXEFmk1wNJB1GoKyXNQV3IkVG/VMSXrSiAaOHeXDoZGnwImm2olBug0g2abrNVbAhf/rBo
+          JuOsUCFwQo5DGFuj4Dk33VF1hp1HnwvHKVGYV0SwpfbEJi9b1HC4duFP3OzwQLmoxCWfc7iE6ao5io1sblwrwy1qn7An8qx5SaYV
+          YXhj5qnz4yX8VkgE0hqnRqxtAS9nsxeti7EOcEkq6JjigmZQVtgYc6KRskwBnkIHPtDUJN8T9+yTE1RHkOykySbBkZ5Ll+rakj+z
+          c2OosdW7M+q2puto6LZj/TsdCXubxsVd95yfKNbFjs7M9PhGKQQlcVzNAri+hmkAX8Gc2JCRGayrlnhbeqUoQfsCjqHsfPXoNpND
+          5bVmqkFH/fgGSCcnU5qau66vs4900XwDegbjh9vb0DosFvAq6JR37Odp5TXobnlWNuassTh2GzGe0b56TDcpl7SUa22AqmR/L/zD
+          NXmP0P4kynt017vHweksqFeQ2eH1EtqIXb2EQiBLyh/qr2YzDgb9zWTXEu9sTecVHBdPa0dQfRQ+mPeESrZlS7290RXCbAsC0pVP
+          O3oUZmj6V+3SfVAVdu3m2Zwn+5d9USc3GjyHpxTsu94PQieVQrY707LJbfehEL1+hWi3xs1ln9P1jcB2dlxPNNf2hcJfrYyGXnVT
+          TFqLr6b0GdHXnaH/n9L8v6HUhTkJwvz9WAP9X1BMbpHmOzhbAceBo9dlRMytgm8OxdIQX4t4Tpi/AU+HtZvMCQAA
+          FM1_SRC
+          test "$(sudo stat -c '%s' "$root/code/lz4blk.py")" = 2508
+          echo "bede501ca8774ba6942b35ad2c43823e9f48f13d0fb001ef9b73cdaf41460e16  $root/code/lz4blk.py" | sudo sha256sum -c -
+          sudo tee "$root/code/worker.py" >/dev/null <<'PY'
+          """One fixed FM1-DOCK virtual campaign. Run only inside original bwrap."""
+          import hashlib, json, os, pathlib, re, shutil, struct, subprocess, sys
+          from pathlib import Path
+          sys.path.insert(0,'/code')
+          from netguard import worker_probe
+          from hbdeploy import din_script
+          from dock import read_log
+          import hbmod
+          def require(x,label):
+              if not x: raise RuntimeError(label)
+          def digest(p):
+              with open(p,'rb') as f: return hashlib.file_digest(f,'sha256').hexdigest()
+          W=H=240;N=W*H
+          PREFIX=b'\xf0\x7d\x42\x53'
+          def rgb565(v):
+              r,g,b=(v>>11)&31,(v>>5)&63,v&31
+              return (r<<3|r>>2,g<<2|g>>4,b<<3|b>>2)
+          def raw565(fb):return struct.pack('<%dH'%N,*fb)
+          def packhash(c):return ((c>>11)*3+((c>>5)&63)*5+(c&31)*7)&63
+          def u14(a,b):return a|(b<<7)
+          class Decoder:
+           def __init__(self):
+            self.fb=[0]*N;self.covered=bytearray(N);self.info=self.rects=self.sync=self.bytes=0;self.rect_pixels=0
+           def consume(self,m):
+            if not m.startswith(PREFIX):return
+            if len(m)<6 or len(m)>128 or m[-1]!=247 or any(x>127 for x in m[1:-1]):raise ValueError('bad framing')
+            self.bytes+=len(m)
+            if m[4]==1:
+             if len(m)!=12 or m[5]!=2 or (u14(*m[6:8]),u14(*m[8:10]),m[10])!=(240,240,0):raise ValueError('bad INFO')
+             self.info+=1;return
+            if m[4]==3:
+             if len(m)!=6:raise ValueError('bad SYNC')
+             self.sync+=1;return
+            if m[4]!=2 or len(m)<15:raise ValueError('bad command')
+            x,y,w,h=[u14(*m[i:i+2]) for i in range(5,13,2)]
+            if not (w and h and x+w<=W and y+h<=H):raise ValueError('bad rectangle')
+            i=13;end=len(m)-1;total=w*h;cache=[0]*64;c=0;out=[]
+            while i<end:
+             b=m[i];i+=1;run=1
+             if b<0x40:c=cache[b]
+             elif b<0x60:run=(b&31)+1
+             elif b<0x70:
+              if i>=end:raise ValueError('truncated run')
+              run=((b&15)<<7|m[i])+33;i+=1
+             elif b<0x74:
+              if i+2>end:raise ValueError('truncated color')
+              c=((b&3)<<14)|(m[i]<<7)|m[i+1];i+=2;cache[packhash(c)]=c
+             else:raise ValueError('unknown pixel code')
+             if len(out)+run>total:raise ValueError('excess pixels')
+             out.extend([c]*run)
+            if len(out)!=total:raise ValueError('incomplete rectangle')
+            for row in range(h):
+             start=(y+row)*W+x;self.fb[start:start+w]=out[row*w:(row+1)*w];self.covered[start:start+w]=b'\1'*w
+            self.rects+=1;self.rect_pixels+=total
+           def stat(self):return dict(info=self.info,rects=self.rects,sync=self.sync,bytes=self.bytes,rect_pixels=self.rect_pixels,covered=sum(self.covered))
+          
+          def main():
+              p=Path('/work'); inp=Path('/inputs'); live=inp/'fm1-live'; fw=inp/'input.fwsc'; mod=inp/'mirror.dock'
+              probe=worker_probe(sys.argv[1])
+              require(all(os.statvfs(s).f_flag & os.ST_RDONLY for s in (str(live),str(fw),str(mod),'/code/worker.py')),'readonly')
+              require(not Path('/dev/snd').exists() and not Path('/dev/bus/usb').exists(),'physical devices')
+              pins={'fm1-live':'dcd6016abb2c8166e919ff9b4742543f04b1df916c568b5fe80afdf1774302b6','input.fwsc':'650d176c541985b2bdddd1247aeac0c2aaa3634784622926e84bfe5df826a615','mirror.dock':'9baeecf80e952d172b31f5abeebc25803c07a61e6cce3408b7d01ad47994664c'}
+              for n,h in pins.items(): require(digest(inp/n)==h,'pin '+n)
+              print('DOCK_WORKER_SANDBOX_PASS',json.dumps(probe,sort_keys=True),flush=True)
+              b=mod.read_bytes(); h,r,img=hbmod.parse(b)
+              require(h['abi']==2 and h['crc']==0xdae9e937 and h['name']=='BIG SCREEN' and hbmod.crc_of(b[:76],r,img)==h['crc'],'module CRC ABI')
+              out=p/'evidence'; out.mkdir(); (out/'pins.json').write_text(json.dumps(pins,sort_keys=True))
+              def shot(name,flash,ms,keys,usb=None):
+                  d=out/name;d.mkdir(); (d/'work').mkdir()
+                  env={'LANG':'C','PATH':'/usr/bin:/bin','FM1_BENCH_KEYS':keys,'FM1_DUMPRAM':str(d/'ram.bin'),'FM1_NO_PLAY':'1'}
+                  cmd=[str(live),'--fwsc',str(fw),'--flash',str(flash),'--shot',str(ms),'--lcd-only','--midi','none']
+                  if usb is not None: cmd+=['--usb'];env['FM1_USB_SEND']=usb
+                  (d/'request.json').write_text(json.dumps(dict(command=cmd,keys=keys,usb=usb),indent=2))
+                  with (d/'emu.log').open('xb') as log:
+                      cp=subprocess.run(cmd,cwd=d,env=env,stdout=log,stderr=subprocess.STDOUT,timeout=27)
+                  require(cp.returncode==0,name+' exit '+str(cp.returncode))
+                  t=(d/'emu.log').read_text(errors='replace')
+                  require(not re.search(r'(?im)^halt:',t),name+' halt')
+                  require((d/'work/lcd.ppm').is_file(),name+' lcd missing')
+                  raw=(d/'ram.bin').read_bytes();require(len(raw)==1048576,name+' RAM geometry')
+                  state=read_log(raw);(d/'firmware-log.txt').write_text(state+'\n')
+                  (d/'binary-digests.json').write_text(json.dumps({'ram_sha256':digest(d/'ram.bin'),'ram_bytes':len(raw),'flash_sha256':digest(flash),'flash_bytes':flash.stat().st_size}))
+                  print('DOCK_'+name.upper()+'_FIRMWARE_LOG',state,flush=True)
+                  return d,state,t
+              installed=p/'installed.flash'
+              entries,done=din_script(b,1000)
+              # Pin original deployment schedule, eight frames, no arbitrary bytes.
+              require(len(entries)==8 and 2300<done<2500,'deployment schedule')
+              (out/'install-din-script.sha256').write_text(hashlib.sha256(','.join(entries).encode()).hexdigest()+'\n')
+              print('DOCK_ATTEMPT_STARTED install',flush=True)
+              i,ilog,t=shot('install',installed,5000,','.join(entries))
+              require(installed.stat().st_size==1048576,'flash geometry')
+              require('deploy: done' in ilog or 'BIG SCREEN started' in ilog,'deployment not confirmed')
+              working=p/'run.flash';shutil.copyfile(installed,working)
+              require(digest(installed)==digest(working),'flash copy')
+              # Nonmusical panel changes while connected and after heartbeat timeout.
+              hello='f07d42530002'
+              usb='1200:'+hello+'01f7;2200:'+hello+'00f7;3200:'+hello+'00f7;7600:'+hello+'01f7'
+              keys='100:8^,2450:1,2600:1^,6800:0,7000:0^'
+              print('DOCK_ATTEMPT_STARTED mirror',flush=True)
+              d,rl,t=shot('mirror',working,9600,keys,usb)
+              require('BIG SCREEN started' in rl,'mirror activation absent')
+              require('last crash:' not in rl and 'strikes: none' in rl,'crash/strike')
+              require('0 overruns' in rl,'render overruns')
+              dec=Decoder(); capture=[]; syncs=[]; phase=(0,0,0); before_sync=None; last_sync=None
+              coverage=bytearray(N); previous=None; last_ms=-1
+              for line in t.splitlines():
+                  m=re.match(r'^\[\s*(\d+) ms\] usb in:\s+([0-9a-f ]+)$',line)
+                  if not m: continue
+                  ms=int(m[1]); msg=bytes.fromhex(m[2])
+                  if not msg.startswith(PREFIX): continue
+                  require(ms>=last_ms,'USB timestamp')
+                  if ms>=7600 and last_ms<7600: dec.covered=bytearray(N)
+                  last_ms=ms
+                  capture.append({'ms':ms,'hex':msg.hex()})
+                  dec.consume(msg)
+                  if msg[4]==3:
+                      raw=raw565(dec.fb); last_sync=(ms,raw,sum(dec.covered))
+                      diff=sum(a!=b for a,b in zip(previous,dec.fb)) if previous is not None else None
+                      syncs.append({'ms':ms,'rects_total':dec.rects,'pixels_written_total':dec.rect_pixels,'coverage':sum(dec.covered),'changed_pixels':diff,'sha256':hashlib.sha256(raw).hexdigest()})
+                      previous=list(dec.fb)
+              (out/'sysex.json').write_text(json.dumps(capture,separators=(',',':')))
+              (out/'syncs.json').write_text(json.dumps(syncs,indent=2))
+              result=dec.stat();result.update(messages=len(capture),syncs=syncs)
+              result['timeout_messages_6500_7599']=sum(6500<=x['ms']<7600 for x in capture)
+              result['partial_changed_sync']=any(2200<=cur['ms']<6500 and cur['changed_pixels'] is not None and 0<cur['changed_pixels']<N and 0<cur['pixels_written_total']-prev['pixels_written_total']<N for prev,cur in zip(syncs,syncs[1:]))
+              result['first_full_observed']=any(x['coverage']==N and x['ms']<6500 for x in syncs)
+              result['reconnect_full_observed']=any(x['coverage']==N and x['ms']>=7600 for x in syncs)
+              actual=(d/'work/lcd.ppm').read_bytes(); header=b'P6\n240 240\n255\n'
+              require(actual.startswith(header) and len(actual)==len(header)+N*3,'LCD PPM geometry')
+              if last_sync:
+                  ms,raw,covered=last_sync
+                  fb=struct.unpack('<%dH'%N,raw)
+                  recon=bytes(c for v in fb for c in rgb565(v))
+                  (out/'reconstructed.rgb565le').write_bytes(raw)
+                  (out/'reconstructed.ppm').write_bytes(header+recon)
+                  dif=sum(recon[i:i+3]!=actual[len(header)+i:len(header)+i+3] for i in range(0,N*3,3))
+                  result.update(last_sync_ms=ms,last_sync_coverage=covered,different_pixels=dif,lcd_sha256=hashlib.sha256(actual).hexdigest(),reconstructed_sha256=hashlib.sha256(header+recon).hexdigest())
+              (out/'result.json').write_text(json.dumps(result,indent=2))
+              print('DOCK_PROTOCOL_RESULT',json.dumps({k:v for k,v in result.items() if k!='syncs'},sort_keys=True),flush=True)
+              require(last_sync is not None and result['first_full_observed'] and result['reconnect_full_observed'] and result['timeout_messages_6500_7599']==0 and result.get('different_pixels')==0 and result['partial_changed_sync'],'native protocol incomplete or no changed partial refresh')
+              print('DOCK_NATIVE_CAPTURE_VERIFIED',flush=True)
+          if __name__=='__main__':main()
+          PY
+          sudo python3 - "$root" <<'PY'
+          import hashlib, pathlib, sys, tarfile
+          root=pathlib.Path(sys.argv[1])
+          with tarfile.open(root/'inputs/engine.tar.gz','r:gz') as t:
+              m=t.getmember('fm1-emu-0.6.0-linux-x86_64/fm1-live')
+              if not m.isfile() or not 0<m.size<16000000: raise SystemExit('engine member')
+              data=t.extractfile(m).read()
+          if hashlib.sha256(data).hexdigest()!='dcd6016abb2c8166e919ff9b4742543f04b1df916c568b5fe80afdf1774302b6': raise SystemExit('engine pin')
+          (root/'inputs/fm1-live').write_bytes(data)
+          PY
+          sudo tee "$root/code/joint.py" >/dev/null <<'PY'
+          import hashlib, json, os, pathlib, subprocess, sys
+          import lab_native, netguard
+          p=pathlib.Path(sys.argv[1])
+          usr=pathlib.Path(sys.argv[2])
+          def require(x,label):
+              if not x: raise RuntimeError(label)
+          require(os.geteuid()!=0,'UID')
+          for path in (p/'code',p/'inputs',p/'code/lab_native.py',p/'inputs/fm1-live',p/'inputs/input.fwsc',p/'inputs/mirror.dock',p/'code/worker.py'):
+              require(path.stat().st_uid==0 and not os.access(path,os.W_OK),'protected roots')
+          cg=pathlib.Path('/sys/fs/cgroup'+pathlib.Path('/proc/self/cgroup').read_text().strip().split('::',1)[1])
+          def read(n): return (cg/n).read_text().strip()
+          require(read('memory.max')=='1073741824' and read('memory.swap.max')=='0' and read('pids.max')=='64','cgroup')
+          cpu=[int(a) for a in read('cpu.max').split()]
+          require(cpu[0]==cpu[1],'CPU')
+          v=os.statvfs(p)
+          require(v.f_blocks*v.f_frsize==134217728 and v.f_files<=1024,'staging/output bounds')
+          mountmap={'/code/'+n:p/'code'/n for n in ('lab_contract.py','lab_native.py','netguard.py')}
+          mountmap.update({'/inputs/fm1-live':p/'inputs/fm1-live','/inputs/input.fwsc':p/'inputs/input.fwsc','/inputs/mirror.dock':p/'inputs/mirror.dock'})
+          mountmap.update({'/code/'+n:p/'code'/n for n in ('worker.py','dock.py','hbmod.py','hbdeploy.py','build.py','fm1pkg_make.py','lz4blk.py')})
+          payload='''import hashlib, json, os, pathlib, sys
+          sys.path.insert(0,"/code")
+          from netguard import worker_probe
+          def require(x,n):
+              if not x: raise RuntimeError(n)
+          probe=worker_probe(sys.argv[1])
+          for path in ("/inputs/fm1-live","/inputs/input.fwsc","/code/lab_native.py","/inputs/mirror.dock","/code/worker.py"):
+              require(os.statvfs(path).f_flag & os.ST_RDONLY,"read-only")
+          require(not pathlib.Path("/dev/snd").exists() and not pathlib.Path("/dev/bus/usb").exists(),"devices")
+          require(hashlib.file_digest(open("/inputs/fm1-live","rb"),"sha256").hexdigest()=="dcd6016abb2c8166e919ff9b4742543f04b1df916c568b5fe80afdf1774302b6","engine")
+          require(hashlib.file_digest(open("/inputs/input.fwsc","rb"),"sha256").hexdigest()=="650d176c541985b2bdddd1247aeac0c2aaa3634784622926e84bfe5df826a615","fw")
+          require(hashlib.file_digest(open("/inputs/mirror.dock","rb"),"sha256").hexdigest()=="9baeecf80e952d172b31f5abeebc25803c07a61e6cce3408b7d01ad47994664c","mirror")
+          print("ORIGINAL_SANDBOX_NEUTRAL_PASS",json.dumps({"interfaces":probe["interfaces"],"main_routes":probe["main_routes"],"external_route":probe["external_route"],"loopback":probe["loopback"],"firmware_executed":False}))
+          '''
+          args=lab_native.sandbox(p/'work',mountmap)
+          # Exact read-only userspace substitution from the admitted historical public E06 recipe.
+          pos=args.index('--ro-bind')
+          require(args[pos+1:pos+3]==['/usr','/usr'],'original mount shape')
+          require(not os.access(usr,os.W_OK) and usr.stat().st_uid==0,'protected userspace')
+          uv=os.statvfs(usr)
+          require(uv.f_blocks*uv.f_frsize==805306368 and uv.f_files<=65536,'userspace staging bounds')
+          args[pos+1]=str(usr)
+          # Only the original sandbox and innocuous Python are invoked, never worker/native_shot.
+          with (p/'work'/'neutral.log').open('xb') as log:
+              subprocess.run(args+['--','/usr/bin/python3','-B','-c',payload,netguard.namespace()],stdout=log,stderr=subprocess.STDOUT,timeout=30,check=True)
+          raw=(p/'work'/'neutral.log').read_bytes()
+          require(len(raw)<65536 and b'ORIGINAL_SANDBOX_NEUTRAL_PASS' in raw,'neutral evidence')
+          # Original historical dynamic-loader dependency inspection; no application entrypoint.
+          with (p/'work'/'loader.log').open('xb') as log:
+              subprocess.run(args+['--','/lib64/ld-linux-x86-64.so.2','--list','/inputs/fm1-live'],stdout=log,stderr=subprocess.STDOUT,timeout=20,check=True)
+          require((p/'work'/'loader.log').stat().st_size<65536,'dependency log')
+          print('JOINT_NEUTRAL_PASS',json.dumps({'cpu_max':read('cpu.max'),'memory_max':read('memory.max'),'swap_max':read('memory.swap.max'),'pids_max':read('pids.max'),'bounded_bytes':v.f_blocks*v.f_frsize,'bounded_inodes':v.f_files,'network_readonly_fixture':'PASS','loader_list_only':'PASS','firmware_executed':False},sort_keys=True),flush=True)
+          # One fixed DOCK campaign, after original neutral, loader, supervisor and quota gates.
+          with (p/'work'/'single-attempt').open('x') as marker:
+              marker.write('FM1-DOCK-F03.02')
+          with (p/'work'/'worker.log').open('xb') as log:
+              subprocess.run(args+['--','/usr/bin/python3','-B','/code/worker.py',netguard.namespace()],stdout=log,stderr=subprocess.STDOUT,timeout=54,check=True)
+          require(b'DOCK_NATIVE_CAPTURE_VERIFIED' in (p/'work'/'worker.log').read_bytes(),'native capture gate')
+          print('DOCK_JOINT_WORKER_VERIFIED',flush=True)
+          PY
+          sudo chmod 0444 "$root/code/"*.py "$root/inputs/input.fwsc" "$root/inputs/engine.tar.gz" "$root/inputs/mirror.dock"
+          sudo chmod 0555 "$root/code" "$root/inputs" "$root/inputs/fm1-live"
+          pin_before="$(sudo sha256sum "$root/code/"*.py "$root/inputs/"*)"
+          py="$(find /opt/hostedtoolcache/Python -path '*/3.12.*/x64/bin/python3' -print | sort -V | tail -1)"
+          test -x "$py"
+          "$py" -B -c 'import hashlib; assert hasattr(hashlib,"file_digest")'
+          rc=0
+          timeout 75s sudo systemd-run --unit="$unit" --wait --pipe --collect --service-type=exec \
+            --property=User=nobody --property=Group=nogroup --property=NoNewPrivileges=yes \
+            --property=ProtectSystem=strict --property=ProtectHome=yes --property=PrivateDevices=yes \
+            --property=PrivateNetwork=yes --property=ProtectControlGroups=yes \
+            --property="ReadWritePaths=$root/work" \
+            --property=CPUQuota=100% --property=MemoryMax=1G --property=MemorySwapMax=0 --property=TasksMax=64 \
+            --property='TemporaryFileSystem=/tmp:rw,size=8388608,nr_inodes=128,mode=1777' \
+            --property=RuntimeMaxSec=60s --property=TimeoutStopSec=3s --property=KillMode=control-group \
+            "$py" -B "$root/code/joint.py" "$root" "$usrroot/base/usr" 2>&1 | sudo tee "$root/return/joint-status.log" >/dev/null || rc=$?
+          sudo tail -n 25 "$root/return/joint-status.log"
+          if [ "$rc" -ne 0 ]; then
+            sudo tail -c 8192 "$root/work/neutral.log" 2>/dev/null || true
+            sudo tail -c 8192 "$root/work/loader.log" 2>/dev/null || true
+            sudo tail -c 8192 "$root/work/worker.log" 2>/dev/null || true
+          fi
+          test "$pin_before" = "$(sudo sha256sum "$root/code/"*.py "$root/inputs/"*)"
+          group="/sys/fs/cgroup/system.slice/$unit"
+          if [ -e "$group/cgroup.events" ]; then grep -qx 'populated 0' "$group/cgroup.events"; fi
+          sudo grep -q '^JOINT_NEUTRAL_PASS ' "$root/return/joint-status.log"
+          # Return only synthetic/test LCD, SysEx protocol and sanitized logs; no firmware, RAM,
+          # raw flash, deployment bytes, tokens, audio or private inputs. Bound from original profile.
+          sudo python3 - "$root" "$GITHUB_RUN_ID" "$GITHUB_SHA" "$rc" <<'PY'
+          import base64, hashlib, json, pathlib, sys, zipfile
+          p=pathlib.Path(sys.argv[1]);work=p/'work'; evidence=work/'evidence'
+          def require(x,label):
+              if not x: raise RuntimeError(label)
+          def h(data):return hashlib.sha256(data).hexdigest()
+          wanted=['pins.json','install-din-script.sha256','install/emu.log','install/firmware-log.txt','install/work/lcd.ppm','install/binary-digests.json','mirror/request.json','mirror/emu.log','mirror/firmware-log.txt','mirror/work/lcd.ppm','mirror/binary-digests.json','sysex.json','syncs.json','result.json','reconstructed.ppm','reconstructed.rgb565le']
+          contents={}
+          for n in wanted:
+              f=evidence/n
+              if not f.exists():continue
+              require(f.is_file() and not f.is_symlink() and f.resolve().is_relative_to(evidence.resolve()) and f.stat().st_size<=4*1024*1024,'return member')
+              contents[n]=f.read_bytes()
+          for n,f in [('joint-status.log',p/'return/joint-status.log'),('neutral.log',work/'neutral.log'),('loader.log',work/'loader.log'),('worker.log',work/'worker.log')]:
+              if f.exists():
+                  require(f.is_file() and not f.is_symlink() and f.stat().st_size<=65536,'log bound')
+                  contents[n]=f.read_bytes()
+          status='CAPTURE_VERIFIED' if sys.argv[4]=='0' and b'DOCK_NATIVE_CAPTURE_VERIFIED' in contents.get('worker.log',b'') else 'PARTIAL_OR_FAILED'
+          manifest={'schema':'fm1.dock.f03-02/v1','classification':'PUBLIC_ORIGINAL_NO_USER_DATA_SYNTHETIC_GUEST_PROTOCOL','run_id':sys.argv[2],'commit':sys.argv[3],'status':status,'exit':int(sys.argv[4]),'files':{n:{'bytes':len(b),'sha256':h(b)} for n,b in contents.items()}}
+          out=p/'return'/'dock-bigscreen.zip'
+          with zipfile.ZipFile(out,'x',zipfile.ZIP_DEFLATED) as z:
+              for n,b in contents.items():z.writestr(n,b)
+              z.writestr('manifest.json',json.dumps(manifest,sort_keys=True,separators=(',',':')))
+          with zipfile.ZipFile(out) as z:
+              require(z.testzip() is None and set(z.namelist())==set(contents)|{'manifest.json'},'ZIP CRC')
+              require(all(z.read(n)==b for n,b in contents.items()),'ZIP readback')
+          raw=out.read_bytes()
+          require(len(raw)<=262144,'return bound')
+          print('DOCK_RETURN',json.dumps({'bytes':len(raw),'sha256':h(raw),'status':status,'members':len(contents)},sort_keys=True))
+          encoded=base64.b64encode(raw).decode('ascii')
+          chunks=[encoded[i:i+2048] for i in range(0,len(encoded),2048)]
+          for i,chunk in enumerate(chunks): print('DOCK_RETURN_CHUNK',i,len(chunks),chunk)
+          PY
+          exit "$rc"
