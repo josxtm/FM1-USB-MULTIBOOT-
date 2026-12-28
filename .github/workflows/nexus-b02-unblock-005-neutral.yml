@@ -1,0 +1,467 @@
+name: NEXUS B02 UNBLOCK 005 public neutral one-off
+on:
+  push:
+    branches: [test/dotjav-nexus-b02-unblock-005-neutral]
+    paths: ['.github/workflows/nexus-b02-unblock-005-neutral.yml']
+permissions: {}
+concurrency:
+  group: nexus-b02-unblock-005-neutral
+  cancel-in-progress: false
+jobs:
+  neutral:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-22.04
+    timeout-minutes: 10
+    steps:
+      - name: Validate admission and one public synthetic WASM fixture
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = 'josxtm/FM1-USB-MULTIBOOT-'
+          test "$GITHUB_REF" = 'refs/heads/test/dotjav-nexus-b02-unblock-005-neutral'
+          test "$GITHUB_ACTOR" = 'javiermansoloredo'
+          test "$GITHUB_ACTOR_ID" = '365654905'
+          test "$GITHUB_EVENT_NAME" = push
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          python3 - <<'PY'
+          import datetime, json, os, re, urllib.request
+          e=json.load(open(os.environ['GITHUB_EVENT_PATH']))
+          before,after=e['before'],e['after']
+          if before!='17da98a781b9f57246976edb2a40577aa56ce31e': raise SystemExit('base pin')
+          if datetime.datetime.now(datetime.timezone.utc) >= datetime.datetime(2026,12,28,16,0,tzinfo=datetime.timezone.utc): raise SystemExit('admission expired')
+          if not (e['ref']==os.environ['GITHUB_REF'] and after==os.environ['GITHUB_SHA'] and not e.get('forced') and not e.get('deleted') and all(re.fullmatch(r'[0-9a-f]{40}',x) and x!='0'*40 for x in (before,after))):
+              raise SystemExit('admission trigger')
+          url='https://api.github.com/repos/josxtm/FM1-USB-MULTIBOOT-/compare/'+before+'...'+after
+          with urllib.request.urlopen(url,timeout=20) as f:
+              result=json.loads(f.read(2097153))
+          files=result['files']
+          if not (result['status']=='ahead' and result['ahead_by']==1 and len(files)==1 and files[0]['status']=='added' and files[0]['filename']=='.github/workflows/nexus-b02-unblock-005-neutral.yml'):
+              raise SystemExit('one distinct approved pilot file required')
+          print('NEXUS_OWNER_ADMISSION_8151093777_TRIGGER_PASS')
+          PY
+          test "$(uname -m)" = x86_64
+          test "$(id -u)" -ne 0
+          test -f /sys/fs/cgroup/cgroup.controllers
+          test "$(ps -p 1 -o comm=)" = systemd
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends bubblewrap
+          /usr/bin/bwrap --version
+          root="$(sudo mktemp -d /run/fm1-nexus-r5-work.XXXXXX)"
+          usrroot="$(sudo mktemp -d /run/fm1-nexus-r5-usr.XXXXXX)"
+          cname="fm1-nexus-r5-usr-${GITHUB_RUN_ID}"
+          basec="${cname}-base"
+          unit="fm1-nexus-r5-${GITHUB_RUN_ID}.service"
+          mounted=0
+          usr_mounted=0
+          cleanup() {
+            sudo systemctl stop "$unit" >/dev/null 2>&1 || true
+            docker rm -f "$cname" "$basec" >/dev/null 2>&1 || true
+            if [ "$usr_mounted" -eq 1 ]; then sudo umount "$usrroot"; usr_mounted=0; fi
+            if [ "$mounted" -eq 1 ]; then sudo umount "$root"; mounted=0; fi
+            sudo rmdir "$usrroot" "$root"
+          }
+          trap cleanup EXIT
+          sudo mount -t tmpfs -o size=134217728,nr_inodes=1024,nosuid,nodev,mode=0755 tmpfs "$root"
+          mounted=1
+          sudo mount -t tmpfs -o size=805306368,nr_inodes=65536,nosuid,nodev,mode=0755 tmpfs "$usrroot"
+          usr_mounted=1
+          sudo install -d -m 0755 "$usrroot/base"
+          sudo install -d -m 0700 "$root/logs"
+          image='ubuntu@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391'
+          timeout 90s docker pull --platform linux/amd64 "$image" 2>&1 | sudo tee "$root/logs/pull.log" >/dev/null
+          docker create --name "$basec" --platform linux/amd64 --read-only "$image" /bin/true >/dev/null
+          timeout 60s docker export "$basec" | sudo tar -xf - -C "$usrroot/base" --no-same-owner
+          docker rm "$basec" >/dev/null
+          sudo install -d -m 0755 "$usrroot/base/dev"
+          for n in null zero random urandom; do
+            test ! -e "$usrroot/base/dev/$n"
+            sudo touch "$usrroot/base/dev/$n"
+          done
+          # Whole writable staging root is bounded and separate from the read-only outer container.
+          # Only four standard virtual kernel devices are available in the staging chroot.
+          rc=0
+          timeout 180s docker run -i --name "$cname" --platform linux/amd64 --read-only \
+            --memory=1g --memory-swap=1g --pids-limit=64 --cpus=1 --log-driver none \
+            --mount "type=bind,src=$usrroot/base,dst=/mnt/fmroot" \
+            --mount type=bind,src=/dev/null,dst=/mnt/fmroot/dev/null \
+            --mount type=bind,src=/dev/zero,dst=/mnt/fmroot/dev/zero,readonly \
+            --mount type=bind,src=/dev/random,dst=/mnt/fmroot/dev/random,readonly \
+            --mount type=bind,src=/dev/urandom,dst=/mnt/fmroot/dev/urandom,readonly \
+            --tmpfs /tmp:rw,size=8388608,nr_inodes=1024,mode=1777 \
+            --tmpfs /run:rw,size=8388608,nr_inodes=1024 \
+            "$image" /bin/bash -se 2>&1 <<'SH' | sudo tee "$root/logs/provision.log" >/dev/null || rc=$?
+          set -euo pipefail
+          dest=/mnt/fmroot
+          test -d "$dest/usr" && test -d "$dest/var/lib/dpkg"
+          test "$(stat -c '%F' "$dest/dev/null")" = 'character special file'
+          test ! -e "$dest/dev/snd" && test ! -e "$dest/dev/bus/usb"
+          cp --remove-destination /etc/resolv.conf "$dest/etc/resolv.conf"
+          if [ ! -x "$dest/usr/sbin/policy-rc.d" ]; then
+            printf '#!/bin/sh\nexit 101\n' > "$dest/usr/sbin/policy-rc.d"
+            chmod 0755 "$dest/usr/sbin/policy-rc.d"
+          fi
+          chroot "$dest" /usr/bin/env -i PATH=/usr/sbin:/usr/bin:/sbin:/bin LANG=C DEBIAN_FRONTEND=noninteractive /bin/bash -ec '
+            apt-get update -qq
+            apt-get install -y --no-install-recommends iproute2=6.1.0-1ubuntu6.4
+            test "$(dpkg-query -W -f="\${Version}" iproute2)" = "6.1.0-1ubuntu6.4"
+            echo FIXED_IPROUTE2_PASS
+            apt-get install -y --no-install-recommends python3 iproute2 util-linux libasound2t64 libx11-6 libxkbcommon0 libxcursor1 libxrandr2 libxi6 libudev1 libgl1 libxext6 libxinerama1
+            dpkg --audit > /var/lib/fm1-dpkg-audit.txt
+            test ! -s /var/lib/fm1-dpkg-audit.txt
+            dpkg-query -W -f="\${binary:Package}\t\${Version}\t\${Architecture}\n" | LC_ALL=C sort > /var/lib/fm1-package-inventory.tsv
+            apt-get clean
+            echo FULL_DEPENDENCIES_PASS
+          '
+          SH
+          # Exact causal output, if any, remains bounded; no alternate retry.
+          if [ "$rc" -ne 0 ]; then
+            sudo grep -Ein -C 5 'dpkg: error|read-only file|unable to|no space left|not permitted|sub-process|cannot |failed|FIXED_IPROUTE2_PASS' "$root/logs/provision.log" | tail -n 100 || true
+            sudo tail -n 20 "$root/logs/provision.log"
+            exit "$rc"
+          fi
+          sudo grep -qx FIXED_IPROUTE2_PASS "$root/logs/provision.log"
+          sudo grep -qx FULL_DEPENDENCIES_PASS "$root/logs/provision.log"
+          docker rm "$cname" >/dev/null
+          # Add only the pinned public Node binary inside the derived staging root.
+          # Verify the original /usr inventory ignoring exactly the added Node file.
+          sudo test ! -e "$usrroot/base/usr/bin/node"
+          sudo curl --fail --silent --show-error --location --max-time 60 --max-filesize 67108864 --proto '=https' --proto-redir '=https' 'https://nodejs.org/download/release/v22.16.0/node-v22.16.0-linux-x64.tar.xz' -o "$usrroot/node.tar.xz"
+          printf '%s  %s\n' 'f4cb75bb036f0d0eddf6b79d9596df1aaab9ddccd6a20bf489be5abe9467e84e' "$usrroot/node.tar.xz" | sudo sha256sum -c -
+          sudo python3 - "$usrroot" <<'PY_NODE'
+          import hashlib,pathlib,shutil,sys,tarfile
+          p=pathlib.Path(sys.argv[1])
+          with tarfile.open(p/'node.tar.xz','r:xz') as t:
+              members=[m for m in t.getmembers() if m.name=='node-v22.16.0-linux-x64/bin/node']
+              if len(members)!=1 or not members[0].isfile() or not 0<members[0].size<=200*1024*1024:raise RuntimeError('Node tar member')
+              out=p/'base/usr/bin/node'
+              with t.extractfile(members[0]) as src, out.open('xb') as dst:shutil.copyfileobj(src,dst,1024*1024)
+              if out.stat().st_size!=members[0].size:raise RuntimeError('Node member size')
+              out.chmod(0o555)
+              h=hashlib.sha256()
+              with out.open('rb') as f:
+                  for b in iter(lambda:f.read(1024*1024),b''):h.update(b)
+              print('PINNED_NODE_MEMBER',out.stat().st_size,h.hexdigest())
+          (p/'node.tar.xz').unlink()
+          PY_NODE
+
+          # Staging is no longer writable after the custodian completes installation.
+          sudo mount -o remount,ro,nosuid,nodev "$usrroot"
+          sudo python3 - "$usrroot/base" "$root/logs" <<'PY'
+          import hashlib, json, os, pathlib, stat, sys
+          base=pathlib.Path(sys.argv[1]); out=pathlib.Path(sys.argv[2])
+          def require(x,label):
+              if not x: raise RuntimeError(label)
+          def digest(path):
+              h=hashlib.sha256()
+              with path.open('rb') as f:
+                  for b in iter(lambda:f.read(1024*1024),b''): h.update(b)
+              return h.hexdigest()
+          require(os.statvfs(base).f_flag & os.ST_RDONLY,'frozen stage')
+          require((base/'var/lib/fm1-dpkg-audit.txt').stat().st_size==0,'dpkg audit')
+          pkg=base/'var/lib/fm1-package-inventory.tsv'
+          packages=pkg.read_text().splitlines()
+          inventory={}
+          for line in packages:
+              name,version,arch=line.split('\t')
+              require(bool(name and version and arch),'inventory fields')
+              inventory[name.split(':')[0]]=version
+          deps='python3 iproute2 util-linux libasound2t64 libx11-6 libxkbcommon0 libxcursor1 libxrandr2 libxi6 libudev1 libgl1 libxext6 libxinerama1'.split()
+          require(all(n in inventory for n in deps) and inventory['iproute2']=='6.1.0-1ubuntu6.4','all packages')
+          usr=base/'usr'
+          def manifest():
+              rows=[]
+              counts={'regular':0,'symlink':0,'directory':0,'regular_bytes':0}
+              for root,dirs,files in os.walk(usr,followlinks=False):
+                  for n in sorted(dirs+files):
+                      p=pathlib.Path(root)/n; st=p.lstat()
+                      if p.relative_to(usr).as_posix()=='bin/node': continue
+                      e={'path':p.relative_to(usr).as_posix(),'mode':stat.S_IMODE(st.st_mode),'uid':st.st_uid,'gid':st.st_gid}
+                      if p.is_symlink(): e.update(type='symlink',target=os.readlink(p)); counts['symlink']+=1
+                      elif stat.S_ISREG(st.st_mode):
+                          e.update(type='regular',bytes=st.st_size,sha256=digest(p)); counts['regular']+=1; counts['regular_bytes']+=st.st_size
+                      elif stat.S_ISDIR(st.st_mode): e.update(type='directory'); counts['directory']+=1
+                      else: raise RuntimeError('unexpected userspace member')
+                      rows.append(e)
+              raw=b''.join((json.dumps(x,sort_keys=True,separators=(',',':'))+'\n').encode() for x in sorted(rows,key=lambda x:x['path']))
+              return raw,counts
+          raw,counts=manifest()
+          require(len(raw)<=32*1024*1024,'manifest size')
+          (out/'usr-manifest.jsonl').write_bytes(raw)
+          reread,again=manifest()
+          require(raw==reread and counts==again,'independent reread parity')
+          require(digest(pkg)=='6843fa3298e3484924cf6d88cfc71f063677b6c0ac37b5b0bf1dbcd063c1db6d','accepted package inventory drift')
+          require(hashlib.sha256(raw).hexdigest()=='cb2c0fa5db5c6b7977d05ded373b15e5946bedd0f8d2862cc2fb75db252e1d50','accepted userspace manifest drift')
+          print('FIXED_IPROUTE2_PASS')
+          print('FULL_DEPENDENCIES_PASS',json.dumps({n:inventory[n] for n in deps},sort_keys=True))
+          print('PACKAGE_INVENTORY_SHA256',digest(pkg),'rows',len(packages),'bytes',pkg.stat().st_size)
+          for line in packages: print('PACKAGE',line)
+          print('USR_MANIFEST_SHA256',hashlib.sha256(raw).hexdigest(),'bytes',len(raw),json.dumps(counts,sort_keys=True))
+          print('DERIVED_USR_NODE_SHA256',digest(usr/'bin/node'))
+          print('READ_ONLY_INTEGRITY_PASS',json.dumps({'rootfs_bytes':os.statvfs(base).f_blocks*os.statvfs(base).f_frsize,'rootfs_inodes':os.statvfs(base).f_files,'firmware_executed':False,'engine_downloaded':False},sort_keys=True))
+          PY
+          # Neutral fixtures only. No source/kit from NEXUS, no engine/firmware download.
+          sudo install -d -m 0755 "$root/code" "$root/inputs" "$root/sealed"
+          sudo install -d -o nobody -g nogroup -m 0700 "$root/work" "$root/verify"
+          sudo install -d -m 0700 "$root/return"
+          fetch() {
+            sudo curl --fail --silent --show-error --location --max-time 40 --max-filesize "$2" --proto '=https' --proto-redir '=https' "$1" -o "$3"
+            test "$(sudo stat -c '%s' "$3")" = "$2"
+            printf '%s  %s\n' "$4" "$3" | sudo sha256sum -c -
+          }
+          base='https://raw.githubusercontent.com/josxtm/FM1-USB-MULTIBOOT-/c86e7376dcfc55b1f08a5616231648d2db8c4be0/fm1-practice/knowledge-base/emulator/headless'
+          fetch "$base/netguard.py" 3944 "$root/code/netguard.py" 15aca258b792d0a6cb024bf6b249c9fdeeb2b089274ba2395bfe750f4490deb5
+          sudo python3 - "$root" "$GITHUB_RUN_ID" "$GITHUB_SHA" "$GITHUB_RUN_ATTEMPT" "$GITHUB_JOB" <<'PY'
+          import hashlib,json,os,pathlib,sys
+          p=pathlib.Path(sys.argv[1])
+          # WebAssembly header/type/function/export/code, export answer()->i32 returns 42.
+          raw=bytes.fromhex('0061736d010000000105016000017f03020100070a0106616e7377657200000a06010400412a0b')
+          (p/'inputs'/'neutral.wasm').write_bytes(raw)
+          q={'schema':'fm1.nexus.neutral/v1','classification':'PUBLIC_NEUTRAL_ONLY','result_expected':42,'module_sha256':hashlib.sha256(raw).hexdigest(),'run_id':sys.argv[2],'commit':sys.argv[3],'attempt':int(sys.argv[4]),'job':sys.argv[5],'nonce':os.urandom(16).hex(),'engine_executed':False}
+          (p/'inputs'/'request.json').write_bytes(json.dumps(q,sort_keys=True,separators=(',',':')).encode())
+          (p/'code'/'sentinel').write_text('FM1 public synthetic sentinel\n')
+          PY
+          sudo tee "$root/code/worker.mjs" >/dev/null <<'JS'
+          import {readFileSync,writeFileSync,existsSync} from "node:fs";
+          import {createHash} from "node:crypto";
+          import {spawnSync} from "node:child_process";
+          const sha=x=>createHash("sha256").update(x).digest("hex");
+          function require(x,label) {if(!x) throw Error(label);}
+          function denied(fn,label) {try {fn();} catch(e){require(e.code==="ERR_ACCESS_DENIED",label+" unexpected "+e.code);return;} throw Error(label+" permitted");}
+          require(process.version==="v22.16.0","Node version");
+          require(process.permission && process.permission.has("fs.read","/inputs/request.json"),"permission read");
+          require(!process.permission.has("fs.write","/inputs/request.json"),"permission write inputs");
+          const q=readFileSync("/inputs/request.json"), w=readFileSync("/inputs/neutral.wasm");
+          const req=JSON.parse(q);
+          require(req.classification==="PUBLIC_NEUTRAL_ONLY" && req.engine_executed===false && sha(w)===req.module_sha256,"scope");
+          denied(()=>readFileSync("/code/sentinel"),"outside read");
+          denied(()=>writeFileSync("/inputs/request.json","x"),"input write");
+          denied(()=>writeFileSync("/code/sentinel","x"),"outside write");
+          denied(()=>spawnSync("/usr/bin/true"),"child process");
+          const instance = await WebAssembly.instantiate(w);
+          require(instance.instance.exports.answer()===42,"constant result");
+          const receipt={schema:"fm1.nexus.neutral.receipt/v1",status:"NEUTRAL_ONLY",value:42,request_sha256:sha(q),module_sha256:sha(w),node:process.version,fs_denials:4,engine_executed:false};
+          writeFileSync("/work/receipt.json",JSON.stringify(receipt)+"\n",{flag:"wx",mode:0o600});
+          console.log("NODE_NEUTRAL_PASS "+JSON.stringify({value:42,node:process.version,fs_denials:4,engine_executed:false}));
+          JS
+          # Node entrypoint is under the granted read root as in the original runtime.
+          sudo cp "$root/code/worker.mjs" "$root/inputs/worker.mjs"
+          sudo tee "$root/code/namespace.py" >/dev/null <<'PY'
+          import errno, hashlib, json, os, pathlib, subprocess, sys
+          from netguard import namespace, worker_probe
+          def need(x,label):
+              if not x: raise RuntimeError(label)
+          def emit(tag,d): print(tag,json.dumps(d,sort_keys=True),flush=True)
+          phase,parent,passage=sys.argv[1:4]
+          role=sys.argv[4]
+          inner=phase=='inner'
+          probe=worker_probe(parent)
+          need(os.statvfs('/tmp').f_blocks*os.statvfs('/tmp').f_frsize==8388608 and os.statvfs('/tmp').f_files<=128,'bounded inner tmp')
+          need(not pathlib.Path('/dev/snd').exists() and not pathlib.Path('/dev/bus/usb').exists(),'physical devices')
+          need('GITHUB_TOKEN' not in os.environ and 'GH_TOKEN' not in os.environ,'ambient credentials')
+          for name in ('/usr/bin/node','/code','/inputs'):
+              need(os.statvfs(name).f_flag & os.ST_RDONLY,'readonly '+name)
+          if not inner:
+              emit('OUTER_NAMESPACE_PASS',dict(role=role,net=probe['worker'],parent=parent))
+              subprocess.run(['/usr/bin/unshare','-Urn','--','/usr/bin/python3','-B','/code/namespace.py','inner',namespace(),passage,role],env={'LANG':'C','TZ':'UTC','PATH':'/usr/bin:/bin'},stdin=subprocess.DEVNULL,timeout=45,check=True)
+              raise SystemExit(0)
+          emit('INNER_NAMESPACE_PASS',dict(role=role,net=probe['worker'],parent=parent,interfaces=probe['interfaces'],main_routes=probe['main_routes'],loopback=probe['loopback'],external_route=probe['external_route']))
+          need(os.getuid()==0,'namespace local UID mapping')
+          if role=='worker':
+              node=pathlib.Path('/usr/bin/node')
+              need(node.is_file() and os.statvfs(node).f_flag & os.ST_RDONLY,'protected node')
+              for path in ('/inputs/request.json','/code/sentinel'):
+                  try:
+                      fd=os.open(path,os.O_WRONLY)
+                  except OSError as e: need(e.errno in (errno.EROFS,errno.EACCES,errno.EPERM),'write denial error')
+                  else: os.close(fd); raise RuntimeError('protected file opened for write')
+              # The V8 address-space cap remains 8GiB. Never enlarge for a failure.
+              subprocess.run(['/usr/bin/prlimit','--as=8589934592','--cpu=30','--fsize=4194304','--nofile=64','--core=0','--','/usr/bin/node','--permission','--disable-wasm-trap-handler','--max-old-space-size=256','--allow-fs-read=/inputs','--allow-fs-write=/work','/inputs/worker.mjs'],cwd='/work',env={'LANG':'C','TZ':'UTC','PATH':'/usr/bin:/bin'},stdin=subprocess.DEVNULL,timeout=40,check=True)
+          elif role=='verify':
+              need(os.statvfs('/sealed').f_flag & os.ST_RDONLY,'sealed readonly')
+              def digest(raw):return hashlib.sha256(raw).hexdigest()
+              request=pathlib.Path('/inputs/request.json').read_bytes()
+              wasm=pathlib.Path('/inputs/neutral.wasm').read_bytes()
+              seal=pathlib.Path('/sealed')
+              expected=json.loads((seal/'pin.json').read_bytes())
+              raw=(seal/'receipt.json').read_bytes()
+              def verify(data,names):
+                  need(names=={'receipt.json','pin.json','altered.json'},'inventory')
+                  need(digest(data)==expected['receipt_sha256'],'external pin')
+                  r=json.loads(data)
+                  need(r=={'schema':'fm1.nexus.neutral.receipt/v1','status':'NEUTRAL_ONLY','value':42,'request_sha256':digest(request),'module_sha256':digest(wasm),'node':'v22.16.0','fs_denials':4,'engine_executed':False},'semantic receipt')
+              names={x.name for x in seal.iterdir()}
+              verify(raw,names)
+              for data,inventory in (((seal/'altered.json').read_bytes(),names),(raw,names|{'extra'})):
+                  try: verify(data,inventory)
+                  except RuntimeError: pass
+                  else: raise RuntimeError('negative accepted')
+              emit('NEUTRAL_VERIFY_PASS',dict(receipt_sha256=digest(raw),negative_rejected=2,engine_executed=False))
+          else: raise RuntimeError('unknown role')
+          PY
+          sudo tee "$root/code/joint.py" >/dev/null <<'PY'
+          import errno,hashlib,json,os,pathlib,subprocess,sys
+          p=pathlib.Path(sys.argv[1]);usr=pathlib.Path(sys.argv[2]);role=sys.argv[3]
+          sys.path.insert(0,str(p/'code'))
+          from netguard import namespace
+          def need(x,label):
+              if not x: raise RuntimeError(label)
+          def emit(t,d): print(t,json.dumps(d,sort_keys=True),flush=True)
+          need(os.geteuid()!=0,'nonroot supervisor execution')
+          for path in (p/'code',p/'inputs',p/'code/netguard.py',p/'inputs/neutral.wasm',usr,usr/'bin'/'node'):
+              need(path.stat().st_uid==0 and not os.access(path,os.W_OK),'custody '+path.name)
+          for parent in (p, p.parent, usr.parent, usr.parent.parent):
+              need(parent.stat().st_uid==0 and not os.access(parent,os.W_OK),'ancestor custody')
+          cg=pathlib.Path('/sys/fs/cgroup'+pathlib.Path('/proc/self/cgroup').read_text().strip().split('::',1)[1])
+          def read(n):return (cg/n).read_text().strip()
+          need(read('memory.max')=='1073741824' and read('memory.swap.max')=='0' and read('pids.max')=='64','cgroup')
+          cpu=[int(x) for x in read('cpu.max').split()];need(cpu==[100000,100000],'CPU quota')
+          v=os.statvfs(p);u=os.statvfs(usr);tmp=os.statvfs('/tmp')
+          need(v.f_blocks*v.f_frsize==134217728 and v.f_files<=1024,'work bounds')
+          need(u.f_blocks*u.f_frsize==805306368 and u.f_files<=65536 and u.f_flag & os.ST_RDONLY,'staging bounds')
+          need(tmp.f_blocks*tmp.f_frsize==8388608 and tmp.f_files<=128,'temporary bounds')
+          emit('HOST_LIMITS_PASS',dict(role=role,cpu_max=read('cpu.max'),memory_max=read('memory.max'),swap_max=read('memory.swap.max'),pids_max=read('pids.max'),work_bytes=v.f_blocks*v.f_frsize,work_inodes=v.f_files,tmp_bytes=tmp.f_blocks*tmp.f_frsize,tmp_inodes=tmp.f_files))
+          work=p/('work' if role=='worker' else 'verify')
+          if role=='worker':
+              f=work/'quota.fixture'; hit=False
+              try:
+                  with f.open('xb') as fp:
+                      for i in range(129):fp.write(bytes(1024*1024));fp.flush()
+              except OSError as e:
+                  need(e.errno==errno.ENOSPC,'byte quota error');hit=True
+              finally:
+                  if f.exists():f.unlink()
+              need(hit,'byte quota not enforced')
+              d=work/'inode.fixture';d.mkdir();hit=False
+              try:
+                  for i in range(1025):(d/str(i)).touch(exist_ok=False)
+              except OSError as e:
+                  need(e.errno==errno.ENOSPC,'inode quota error');hit=True
+              finally:
+                  for f in d.iterdir():f.unlink()
+                  d.rmdir()
+              need(hit,'inode quota not enforced')
+              emit('QUOTA_NEGATIVE_PASS',dict(bytes='ENOSPC',inodes='ENOSPC'))
+          # Original native namespace/RO flags as defence in depth; /tmp uses the already
+          # bounded systemd private tmpfs rather than another unbounded tmpfs.
+          # HOST_WASM's original unshare -Urn occurs within this isolated view.
+          args=['/usr/bin/bwrap','--unshare-user','--unshare-pid','--unshare-ipc','--unshare-uts','--unshare-net','--die-with-parent','--clearenv','--setenv','LANG','C','--ro-bind',str(usr),'/usr','--symlink','usr/bin','/bin','--symlink','usr/lib','/lib','--symlink','usr/lib64','/lib64','--dev','/dev','--proc','/proc','--bind','/tmp','/tmp','--bind',str(work),'/work','--chdir','/work','--ro-bind',str(p/'code'),'/code','--ro-bind',str(p/'inputs'),'/inputs']
+          if role=='verify':args+=['--ro-bind',str(p/'sealed'),'/sealed']
+          subprocess.run(args+['--','/usr/bin/python3','-B','/code/namespace.py','outer',namespace(),'neutral',role],stdin=subprocess.DEVNULL,timeout=48,check=True)
+          PY
+          # Innocuous child for external supervisor normal / error / timeout.
+          sudo tee "$root/code/lifecycle.py" >/dev/null <<'PY'
+          import subprocess,sys,time,pathlib,os
+          role=sys.argv[1]
+          # Descendant deliberately outlives parent; containment must remove it.
+          p=subprocess.Popen(['/usr/bin/python3','-B','-c','import time;time.sleep(30)'],stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,start_new_session=True)
+          print('LIFECYCLE_STARTED '+role,flush=True)
+          if role=='deadline':time.sleep(30)
+          sys.exit(7 if role=='error' else 0)
+          PY
+          sudo chmod 0444 "$root/code/"* "$root/inputs/"*
+          sudo chmod 0555 "$root/code" "$root/inputs"
+          pin_before="$(sudo sha256sum "$root/code/"* "$root/inputs/"* "$usrroot/base/usr/bin/node")"
+          sudo test ! -w "$root/code" || test "$(sudo stat -c '%a' "$root/code")" = 555
+          py="$(find /opt/hostedtoolcache/Python -path '*/3.12.*/x64/bin/python3' -print | sort -V | tail -1)"
+          test -x "$py"
+          "$py" -B -c 'import hashlib; assert hasattr(hashlib,"file_digest")'
+          # All units are sequential, not concurrent; shared hard-bounded work root;
+          # global GitHub job deadline 10 minutes, individual neutral stage <=60s.
+          run_unit() {
+            local name="$1" deadline="$2" writable="$3" log="$4"; shift 4
+            unit="$name"
+            remaining=$((global_end-SECONDS))
+            test "$remaining" -gt 3
+            if [ "$deadline" -gt "$((remaining-3))" ]; then deadline=$((remaining-3)); fi
+            rc=0
+            timeout "$((remaining+1))s" sudo systemd-run --unit="$unit" --wait --pipe --service-type=exec \
+              --property=User=nobody --property=Group=nogroup --property=NoNewPrivileges=yes \
+              --property=ProtectSystem=strict --property=ProtectHome=yes --property=PrivateDevices=yes \
+              --property=PrivateNetwork=yes --property=ProtectControlGroups=yes \
+              --property="ReadWritePaths=$writable" \
+              --property=CPUQuota=100% --property=MemoryMax=1G --property=MemorySwapMax=0 --property=TasksMax=64 \
+              --property='TemporaryFileSystem=/tmp:rw,size=8388608,nr_inodes=128,mode=1777' \
+              --property="RuntimeMaxSec=${deadline}s" --property=TimeoutStopSec=3s --property=KillMode=control-group \
+              --setenv=PATH=/usr/bin:/bin --setenv=LANG=C --setenv=TZ=UTC \
+              "$py" -B "$@" 2>&1 | sudo tee "$log" >/dev/null || rc=$?
+            test "$(sudo stat -c '%s' "$log")" -le 65536
+            result="$(sudo systemctl show "$unit" -p Result --value || true)"
+            group="/sys/fs/cgroup/system.slice/$unit"
+            sudo systemctl stop "$unit" >/dev/null 2>&1 || test ! -e "$group/cgroup.events"
+            if [ -e "$group/cgroup.events" ]; then grep -qx 'populated 0' "$group/cgroup.events"; fi
+            state="$(sudo systemctl show "$unit" -p ActiveState --value || true)"
+            case "$state" in active|activating|deactivating|reloading) exit 1 ;; esac
+            sudo systemctl reset-failed "$unit" >/dev/null 2>&1 || true
+            echo "GROUP_CLEANUP_PASS unit=$unit rc=$rc result=$result"
+          }
+          global_end=$((SECONDS+60))
+          for kind in normal error deadline; do
+            lim=10; [ "$kind" != deadline ] || lim=3
+            run_unit "fm1-nx-r5-${GITHUB_RUN_ID}-$kind.service" "$lim" "$root/work" "$root/return/lifecycle-$kind.log" "$root/code/lifecycle.py" "$kind"
+            sudo grep -qx "LIFECYCLE_STARTED $kind" "$root/return/lifecycle-$kind.log"
+            case "$kind" in
+              normal) test "$rc" -eq 0 ;;
+              error) test "$rc" -eq 7 || { test "$rc" -ne 0 && test "$result" = exit-code; } ;;
+              deadline) test "$rc" -ne 0 && { test "$result" = timeout || sudo grep -qi 'result: timeout' "$root/return/lifecycle-$kind.log"; } ;;
+            esac
+            echo "SUPERVISOR_NEUTRAL_PASS $kind"
+          done
+          run_unit "fm1-nx-r5-${GITHUB_RUN_ID}-worker.service" 60 "$root/work" "$root/return/worker.log" "$root/code/joint.py" "$root" "$usrroot/base/usr" worker
+          sudo grep -E '^(HOST_LIMITS_PASS|QUOTA_NEGATIVE_PASS|OUTER_NAMESPACE_PASS|INNER_NAMESPACE_PASS|NODE_NEUTRAL_PASS) ' "$root/return/worker.log" || true
+          if [ "$rc" -ne 0 ]; then sudo tail -c 8192 "$root/return/worker.log"; exit "$rc"; fi
+          sudo grep -q '^NODE_NEUTRAL_PASS ' "$root/return/worker.log"
+          # Custodian anchors output independently against expected synthetic semantics,
+          # rather than trusting worker's own claimed hash. Seal after unit cleanup.
+          sudo python3 - "$root" <<'PY'
+          import hashlib,json,os,pathlib,stat,sys
+          p=pathlib.Path(sys.argv[1])
+          h=lambda d:hashlib.sha256(d).hexdigest()
+          def need(x,label):
+              if not x:raise RuntimeError(label)
+          need({x.name for x in (p/'work').iterdir()}=={'receipt.json'},'worker inventory')
+          f=p/'work/receipt.json';s=f.lstat();need(stat.S_ISREG(s.st_mode) and not f.is_symlink() and 0<s.st_size<=4096,'receipt type')
+          raw=f.read_bytes();req=(p/'inputs/request.json').read_bytes();w=(p/'inputs/neutral.wasm').read_bytes()
+          expected={'schema':'fm1.nexus.neutral.receipt/v1','status':'NEUTRAL_ONLY','value':42,'request_sha256':h(req),'module_sha256':h(w),'node':'v22.16.0','fs_denials':4,'engine_executed':False}
+          need(json.loads(raw)==expected,'synthetic receipt')
+          seal=p/'sealed';(seal/'receipt.json').write_bytes(raw);(seal/'pin.json').write_bytes(json.dumps({'receipt_sha256':h(raw)},sort_keys=True).encode());(seal/'altered.json').write_bytes(raw+b'!')
+          for x in seal.iterdir():x.chmod(0o444)
+          seal.chmod(0o555)
+          print('CUSTODIAN_PIN_PASS',h(raw))
+          PY
+          run_unit "fm1-nx-r5-${GITHUB_RUN_ID}-verify.service" 60 "$root/verify" "$root/return/verifier.log" "$root/code/joint.py" "$root" "$usrroot/base/usr" verify
+          sudo grep -E '^(HOST_LIMITS_PASS|OUTER_NAMESPACE_PASS|INNER_NAMESPACE_PASS|NEUTRAL_VERIFY_PASS) ' "$root/return/verifier.log" || true
+          if [ "$rc" -ne 0 ]; then sudo tail -c 8192 "$root/return/verifier.log"; exit "$rc"; fi
+          sudo grep -q '^NEUTRAL_VERIFY_PASS ' "$root/return/verifier.log"
+          test "$SECONDS" -le "$global_end"
+          test "$pin_before" = "$(sudo sha256sum "$root/code/"* "$root/inputs/"* "$usrroot/base/usr/bin/node")"
+          # Public receipt only, not log chunks or arbitrary worker data.
+          sudo python3 - "$root" <<'PY'
+          import hashlib,json,pathlib,sys
+          p=pathlib.Path(sys.argv[1]);h=lambda b:hashlib.sha256(b).hexdigest()
+          def read_marker(file,tag):
+              a=[json.loads(l.split(' ',1)[1]) for l in file.read_text().splitlines() if l.startswith(tag+' ')]
+              if len(a)!=1:raise RuntimeError('marker '+tag)
+              return a[0]
+          w=p/'return/worker.log';v=p/'return/verifier.log'
+          wn=read_marker(w,'INNER_NAMESPACE_PASS');vn=read_marker(v,'INNER_NAMESPACE_PASS')
+          if wn['net']==vn['net'] or wn['parent']==vn['parent']:raise RuntimeError('namespace identity not separated')
+          receipt=(p/'sealed/receipt.json').read_bytes();req=(p/'inputs/request.json').read_bytes()
+          pin=json.loads((p/'sealed/pin.json').read_bytes())['receipt_sha256']
+          if h(receipt)!=pin or read_marker(v,'NEUTRAL_VERIFY_PASS')['receipt_sha256']!=pin:raise RuntimeError('receipt pin mismatch')
+          d={'classification':'PUBLIC_NEUTRAL_ONLY','request':json.loads(req),'receipt':json.loads(receipt),'request_sha256':h(req),'receipt_sha256':pin,'worker_net':wn,'verifier_net':vn,'negative_rejected':2,'engine_executed':False}
+          raw=json.dumps(d,sort_keys=True,separators=(',',':')).encode()
+          if len(raw)>65536:raise RuntimeError('return bound')
+          (p/'return'/'final.json').write_bytes(raw)
+          PY
+          # Hold ONLY the allowlisted neutral receipt in parent memory; no private data.
+          neutral_return="$(sudo cat "$root/return/final.json")"
+          neutral_sha="$(sudo sha256sum "$root/return/final.json" | awk '{print $1}')"
+          # Cleanup must succeed before the final PASS marker, including mount removal.
+          cleanup
+          trap - EXIT
+          test ! -e "$root" && test ! -e "$usrroot"
+          test "$SECONDS" -le "$global_end"
+          echo "P7_CLEANUP_PASS"
+          printf 'NEXUS_PUBLIC_NEUTRAL_RETURN_SHA256 %s\n' "$neutral_sha"
+          printf 'NEXUS_PUBLIC_NEUTRAL_RETURN %s\n' "$neutral_return"
+          echo 'GO_PUBLIC_NEUTRAL_HOST_WASM'
