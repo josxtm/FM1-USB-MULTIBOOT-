@@ -1,0 +1,89 @@
+name: FM1 DOCK F05.02-F05.04 compatibility research
+on:
+  push:
+    branches: [audit/fm1-dock-v1.2.0-f01-f02]
+    paths: ['.github/workflows/fm1-dock-f05-research.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  research:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 8
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Acquire pinned source and corrected evidence
+        run: |
+          set -euo pipefail
+          mkdir -p evidence inputs/crush inputs/play
+          git clone --no-checkout https://github.com/joakimeriksson/fm1-dock.git source
+          git -C source checkout --detach 859f94a8efa8e7261e910ccb53dc173446d187ea
+          gh run download 52264367528 -R josxtm/FM1-USB-MULTIBOOT- -n FM1-DOCK-F03.05-CRUSH-R2 -D inputs/crush
+          gh run download 52224128431 -R josxtm/FM1-USB-MULTIBOOT- -n fm1-dock-f03-play-candidate -D inputs/play
+      - name: F05.02 document PLAY source contract
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json,re,hashlib
+          from pathlib import Path
+          s=Path('source/modules/play/play.c').read_text()
+          h=Path('source/firmware/dock/hb_stage.h').read_text()
+          assert '#define HB_ST_ABI   3u' in h
+          limits={k:int(re.search(r'#define\s+'+k+r'\s+(\d+)',s)[1]) for k in ('POOL','LANES','CHORD','HELD')}
+          assert limits==dict(POOL=48,LANES=4,CHORD=4,HELD=16)
+          candidates=list(Path('inputs/play').rglob('*.patch'))
+          result=dict(base_commit='2789b3b4cc5640c642d416082ce8f88ab63bbb9c',stage_abi=3,limits=limits,source_sha256=hashlib.sha256(s.encode()).hexdigest(),candidate_patch_inventory=[dict(path=str(p),sha256=hashlib.sha256(p.read_bytes()).hexdigest()) for p in candidates],adapter='generate events only; do not replace Score v2; preserve source note identities; translate timestamps to TIK 960 and audio blocks; STOP gate and snapped-note reference counting mandatory',scope='source contract, not executable integration')
+          Path('evidence/play-contract.json').write_text(json.dumps(result,indent=2))
+          print('GATE F05.02',json.dumps(result))
+          PY
+      - name: F05.03 extract nine DSP parameter tables and static state
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json,re,hashlib
+          from pathlib import Path
+          src=Path('source')
+          rows=[]
+          for id in ('fxtrio','fxchorus','fxflanger','fxdelay','fxphaser','fxtremolo','fxdrive','fxcrush','freeverb'):
+              d=src/'modules'/id
+              files=list(d.glob('*.c'))
+              assert files,id
+              items=[]
+              for p in files:
+                  s=p.read_text()
+                  params=re.findall(r'\{\s*"([^"]+)"\s*,\s*"([^"]*)"\s*,\s*(-?\d+)\s*,\s*(-?\d+)\s*,\s*(-?\d+)\s*,\s*(-?\d+)\s*\}',s)
+                  state=[l.strip() for l in s.splitlines() if re.match(r'^static\s+(?!const\b|inline\b)',l) and '(' not in l.split(';')[0] and ';' in l]
+                  items.append(dict(file=str(p.relative_to(src)),sha256=hashlib.sha256(p.read_bytes()).hexdigest(),literal_parameters=[dict(name=n,unit=u,min=int(a),max=int(b),default=int(c),step=int(e)) for n,u,a,b,c,e in params],static_declarations=state))
+              rows.append(dict(id=id,sources=items,config=(d/'module.cfg').read_text(),status='SOURCE_REVIEW_ONLY',parameter_coverage='literal initializers only; macros and shared includes may require follow-up'))
+          p=Path('inputs/crush/crush-candidate.c')
+          assert p.exists()
+          s=p.read_text()
+          assert s.count('* (1 << s)')>=2
+          r=json.loads(Path('inputs/crush/virtual-result.json').read_text())
+          assert r['identical'] and r['differs_from_dry']
+          Path('evidence/dsp-contract.json').write_text(json.dumps(dict(effects=rows,crush_candidate_sha256=hashlib.sha256(p.read_bytes()).hexdigest(),prior_regression=r,adapter='F32 interleaved to bounded integer domain, explicit gain and saturation policy, independent effect state per instance, block-boundary updates, no allocation in render, original 44100 Hz; do not assume volatile is thread synchronization'),indent=2))
+          print('GATE F05.03',len(rows),'effects',sum(len(f['literal_parameters']) for r in rows for f in r['sources']),'literal parameters')
+          PY
+      - name: F05.04 establish runtime boundaries
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          s=Path('source/firmware/dock/hb_module.h').read_text()
+          assert '#define HB_ABI 2u' in s and 'HB_MOD_RAM_SIZE 0x44000u' in s
+          result=dict(dock=dict(abi=2,module_ram_bytes=0x44000,ram_text_bytes=0x4000,execution='single active synth XIP JieLi; host callbacks'),seqtik=dict(reference='2789b3b4cc5640c642d416082ce8f88ab63bbb9c',sample_rate=44100,block_frames=128,native_parts=4,native_voices=8,score='v2',tik=960),constraints=['DOCK binaries are not Android ARM64 libraries','separate source port from full CPU emulation','no claim of multi-instance safety','H06 backend remains blocked by admission boot PCM rate sync and panic','no audio generation outside tablet','no APK or R7 change'],next_gate='independent control-only prototype and owner-thread admission, only after review')
+          Path('evidence/runtime-contract.json').write_text(json.dumps(result,indent=2))
+          print('GATE F05.04',json.dumps(result))
+          PY
+          cp source/LICENSE source/LICENSING.md evidence/
+          cd evidence
+          sha256sum *.json LICENSE LICENSING.md > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: FM1-DOCK-F05-COMPAT-R1
+          path: evidence/
+          if-no-files-found: error
