@@ -7,6 +7,7 @@ permissions:
   contents: read
 jobs:
   catalog:
+    if: ${{ !startsWith(github.event.head_commit.message, 'F03.05') }}
     runs-on: ubuntu-22.04
     timeout-minutes: 18
     env:
@@ -156,4 +157,36 @@ jobs:
           name: fm1-dock-f03-synths
           path: evidence/
           if-no-files-found: error
+          retention-days: 30
+
+  fx-evidence:
+    if: startsWith(github.event.head_commit.message, 'F03.05')
+    runs-on: ubuntu-22.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: f03-05
+      - name: Verify archive and recompute all FX audio deltas
+        working-directory: f03-05
+        run: |
+          set -euo pipefail
+          python3 -m pip install numpy pillow
+          sha256sum -c *.zip.sha256
+          unzip -q *.zip -d checked
+          cd checked
+          sha256sum -c SHA256SUMS
+          cmp SHA256SUMS ../SHA256SUMS
+          python3 audit.py
+          grep -F 'REPLAY 1' evidence/native.log
+          grep -F 'runtime error: left shift of negative value' evidence/resume.log
+          cat README.md >> "$GITHUB_STEP_SUMMARY"
+          echo "::warning::F03.05 NO-GO - CRUSH UBSan failure reproduced on Linux. Evidence only."
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FM1-DOCK-F03.05-FX-DSP-R1
+          path: f03-05/FM1-DOCK-F03.05-FX-DSP-R1.zip
+          if-no-files-found: error
+          compression-level: 0
           retention-days: 30

@@ -1,0 +1,134 @@
+[
+  {
+    "id": "fxtrio0",
+    "native": "PASS",
+    "emu": "PASS",
+    "ratios": [
+      0.5364651128018426,
+      0.511267385924032,
+      0.0
+    ],
+    "worst": 3.7,
+    "cases": 17
+  },
+  {
+    "id": "fxtrio1",
+    "native": "PASS",
+    "emu": "PASS",
+    "ratios": [
+      0.37282678621667664,
+      0.42718595089384215,
+      0.0
+    ],
+    "worst": 3.7,
+    "cases": 17
+  },
+  {
+    "id": "fxtrio2",
+    "native": "PASS",
+    "emu": "PASS",
+    "ratios": [
+      0.5027412995710678,
+      0.5027412995710678,
+      0.0
+    ],
+    "worst": 3.7,
+    "cases": 17
+  },
+  {
+    "id": "fxchorus",
+    "native": "PASS",
+    "emu": "PASS",
+    "ratios": [
+      0.5454739890811193,
+      0.5461459085740691,
+      0.0
+    ],
+    "worst": 2.7,
+    "cases": 17
+  },
+  {
+    "id": "fxflanger",
+    "native": "PASS",
+    "emu": "PASS",
+    "ratios": [
+      0.45038718595866467,
+      0.4413864021644937,
+      0.0
+    ],
+    "worst": 2.7,
+    "cases": 20
+  },
+  {
+    "id": "fxdelay",
+    "native": "PASS",
+    "emu": "PASS",
+    "ratios": [
+      0.3021634279738858,
+      0.3021634279738858,
+      0.0
+    ],
+    "worst": 1.7,
+    "cases": 17
+  },
+  {
+    "id": "fxphaser",
+    "native": "PASS",
+    "emu": "PASS",
+    "ratios": [
+      0.28045426474202556,
+      0.06926314232240126,
+      0.0
+    ],
+    "worst": 4.0,
+    "cases": 20
+  },
+  {
+    "id": "fxtremolo",
+    "native": "PASS",
+    "emu": "PASS",
+    "ratios": [
+      0.3088618253676229,
+      0.32618880275625,
+      0.0
+    ],
+    "worst": 1.1,
+    "cases": 14
+  },
+  {
+    "id": "fxdrive",
+    "native": "PASS",
+    "emu": "PASS",
+    "ratios": [
+      1.0880209512117984,
+      1.0880209512117984,
+      0.0
+    ],
+    "worst": 2.1,
+    "cases": 20
+  },
+  {
+    "id": "fxcrush",
+    "native": "FAIL",
+    "emu": "PASS",
+    "ratios": [
+      0.09388529447510059,
+      0.09388529447510059,
+      0.0
+    ],
+    "worst": 1.3,
+    "cases": 17
+  },
+  {
+    "id": "freeverb",
+    "native": "PASS",
+    "emu": "PASS",
+    "ratios": [
+      0.40555889694040653,
+      0.40555889694040653,
+      0.0
+    ],
+    "worst": 9.2,
+    "cases": 20
+  }
+]
