@@ -1,0 +1,186 @@
+name: FM1 DOCK F03.05 CRUSH candidate
+on:
+  push:
+    branches: [audit/fm1-dock-v1.2.0-f01-f02]
+    paths: ['.github/workflows/fm1-dock-f03-crush.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  crush:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Acquire pinned source and R1 evidence
+        run: |
+          set -euo pipefail
+          mkdir -p evidence original emulator packages
+          gh run download 52262850188 -R josxtm/FM1-USB-MULTIBOOT- -n FM1-DOCK-F03.05-FX-DSP-R1 -D original
+          find original -type f | sort > evidence/r1-inventory.txt
+          python3 - <<'PY'
+          from pathlib import Path
+          import zipfile, hashlib
+          expected='6041615810d30456f20247da2528460b4869e2938620eb27ad56e12425db27e2'
+          matches=[p for p in Path('original').rglob('*.zip') if hashlib.sha256(p.read_bytes()).hexdigest()==expected]
+          assert len(matches)==1,[(str(p),hashlib.sha256(p.read_bytes()).hexdigest()) for p in Path('original').rglob('*.zip')]
+          with zipfile.ZipFile(matches[0]) as z:
+              assert z.testzip() is None
+              files=z.namelist()
+              Path('evidence/r1-inner-inventory.txt').write_text('\n'.join(files))
+              for n in files:
+                  if n.endswith('SHA256SUMS'):
+                      manifest=z.read(n).decode()
+                      from posixpath import dirname,join,normpath
+                      count=0
+                      for line in manifest.splitlines():
+                          if not line.strip():continue
+                          digest,filename=line.split(None,1)
+                          filename=filename.lstrip('*')
+                          path=normpath(join(dirname(n),filename))
+                          assert hashlib.sha256(z.read(path)).hexdigest()==digest,path
+                          count+=1
+                      print('R1 manifest verified',count)
+                      Path('evidence/r1-manifest-check.txt').write_text(f'{count} entries verified\n')
+                      break
+              else: raise AssertionError('No SHA256SUMS')
+          print('R1 inner ZIP verified',expected)
+          PY
+          git clone --no-checkout https://github.com/joakimeriksson/fm1-dock.git source
+          git -C source checkout --detach 859f94a8efa8e7261e910ccb53dc173446d187ea
+          cp source/modules/fxcrush/crush.c evidence/crush-original.c
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('source/modules/fxcrush/crush.c')
+          s=p.read_text()
+          for channel,var in enumerate(('l','r')):
+              a=f'held[{channel}] = (({var} + ((1 << s) >> 1)) >> s) << s;'
+              b=f'held[{channel}] = (({var} + ((1 << s) >> 1)) >> s) * (1 << s);'
+              assert s.count(a)==1
+              s=s.replace(a,b)
+          p.write_text(s)
+          PY
+          git -C source diff -- modules/fxcrush/crush.c > evidence/crush-fix.patch
+          cp source/modules/fxcrush/crush.c evidence/crush-candidate.c
+      - name: Native sanitizer and exhaustive PCM16 quantization
+        run: |
+          set -euo pipefail
+          cat > evidence/crush_test.c <<'C'
+          #include <stdint.h>
+          #include <stdio.h>
+          #include <stdlib.h>
+          #include <string.h>
+          #include "crush.c"
+          int main(void) {
+            unsigned long long cases=0;
+            for(int bits=2;bits<=16;bits++){
+              int step=1<<(16-bits);
+              init();set(0,bits);set(1,1);set(2,100);
+              for(int v=-32768;v<=32767;v++){
+                int64_t q=(int64_t)v+step/2;
+                int64_t f=q/step;
+                if(q<0 && q%step) f--;
+                int64_t expected=f*step;
+                if(expected>32767)expected=32767;
+                if(expected<-32767)expected=-32767;
+                int32_t lr[2]={v,v};
+                run(lr,1);
+                if(lr[0]!=expected || lr[1]!=expected){fprintf(stderr,"mismatch %d %d %d %lld\n",bits,v,lr[0],(long long)expected);return 1;}
+                cases++;
+              }
+            }
+            printf("PASS exhaustive PCM16 %llu samples per channel\n",cases);
+            for(int bits=2;bits<=16;bits++) for(int rate=1;rate<=40;rate++) for(int mix=0;mix<=100;mix+=25){
+              init();set(0,bits);set(1,rate);set(2,mix);
+              int32_t lr[512];
+              uint32_t rng=123;
+              for(int block=0;block<8;block++){
+                for(int i=0;i<512;i++){rng=rng*1664525u+1013904223u;lr[i]=(int32_t)(rng>>16)-32768;}
+                run(lr,256);
+                for(int i=0;i<512;i++) if(lr[i]<-32767 || lr[i]>32767)return 2;
+              }
+            }
+            puts("PASS 3000 parameter combinations");
+            return 0;
+          }
+          C
+          gcc -O1 -g -fsanitize=address,undefined -fno-sanitize-recover=all -I source/modules/fxcrush -I source/firmware/dock evidence/crush_test.c -o /tmp/crush_test
+          ASAN_OPTIONS=detect_leaks=0 UBSAN_OPTIONS=halt_on_error=1 /tmp/crush_test | tee evidence/native.log
+          # Original host tests for CRUSH only, using unchanged assertions.
+          python3 -m pip install numpy
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('source/tests/fx_dsp_test.py')
+          s=p.read_text()
+          start=s.index('print("DRIVE")')
+          crush=s.index('print("CRUSH")')
+          end=s.index('print("PHASER")')
+          s=s[:start]+s[crush:end]+s[s.index("print('\\nALL OK'"):]
+          p.write_text(s)
+          PY
+          python3 source/tests/fx_dsp_test.py | tee evidence/upstream-crush.log
+      - name: Compile candidate and original for JieLi
+        run: |
+          set -euo pipefail
+          cd source
+          bash tools/get_toolchain.sh
+          export JIELI_TOOLCHAIN="$HOME/.jieli/toolchain"
+          python3 tools/hbmod.py modules/fxcrush 2>&1 | tee ../evidence/build.log
+          cp build/modules/fxcrush.dock ../evidence/crush-candidate.dock
+          python3 tools/hbmod.py --info ../evidence/crush-candidate.dock | tee ../evidence/module-info.log
+          git checkout HEAD -- modules/fxcrush/crush.c
+          python3 tools/hbmod.py modules/fxcrush 2>&1 | tee -a ../evidence/build.log
+          cp build/modules/fxcrush.dock ../evidence/crush-original.dock
+          cp LICENSE LICENSING.md ../evidence/
+      - name: Virtual regression original vs candidate
+        run: |
+          set -euo pipefail
+          gh release download v0.6.0 -R joakimeriksson/fm1-emu -p 'fm1-emu-0.6.0-linux-x86_64.tar.gz'
+          echo '68ab90db2ed4aac39de8f97c48c934350a5c489c5ab50669d56b2aef26a2d5d0  fm1-emu-0.6.0-linux-x86_64.tar.gz' | sha256sum -c
+          tar -xzf fm1-emu-0.6.0-linux-x86_64.tar.gz -C emulator
+          gh release download v1.2.0 -R joakimeriksson/fm1-dock -p 'fm1-dock-1.2.0-empty.fwsc' -D packages
+          echo '650d176c541985b2bdddd1247aeac0c2aaa3634784622926e84bfe5df826a615  packages/fm1-dock-1.2.0-empty.fwsc' | sha256sum -c
+          sudo apt-get update -qq
+          sudo apt-get install -y libasound2 libudev1 libgl1 libxkbcommon0
+          python3 -m pip install Pillow
+          export FM1_LIVE="$(find "$PWD/emulator" -type f -name fm1-live -print -quit)"
+          python3 - <<'PY'
+          import sys, os, subprocess, wave, json, array, hashlib
+          from pathlib import Path
+          root=Path.cwd()
+          sys.path.insert(0,str(root/'source/tools'))
+          import dock
+          ev=root/'evidence'
+          pkg=root/'packages/fm1-dock-1.2.0-empty.fwsc'
+          script='5000:21,6500:21^,7000:24,8000:24^'
+          def run(name,module=None):
+              d=ev/name
+              cmd=[sys.executable,'source/tools/dock.py','emu','--fwsc',str(pkg),'--ms','10000','--keys',script,'--out',str(d)]
+              if module: cmd+=['--deploy',str(module),'--at','1000']
+              subprocess.run(cmd,check=True)
+              log=(d/'log.txt').read_text() if (d/'log.txt').exists() else '\n'.join(p.read_text(errors='replace') for p in d.glob('*.log'))
+              if module: assert 'effect on' in log,log[-1500:]
+              assert '0 overruns' in log,log[-1500:]
+              files=list(d.glob('*.wav'))
+              assert files, list(d.iterdir())
+              with wave.open(str(files[0]),'rb') as w: raw=w.readframes(w.getnframes())
+              samples=array.array('h');samples.frombytes(raw)
+              assert max(map(abs,samples))>1000
+              return raw
+          a=run('original',ev/'crush-original.dock')
+          b=run('candidate',ev/'crush-candidate.dock')
+          dry=run('dry')
+          assert a==b,'original/candidate PCM differs'
+          assert a!=dry,'effect equals dry'
+          result=dict(pcm_bytes=len(a),identical=True,differs_from_dry=True,sha256=hashlib.sha256(a).hexdigest())
+          (ev/'virtual-result.json').write_text(json.dumps(result,indent=2))
+          print('PASS virtual bit-exact regression',result)
+          PY
+      - name: Preserve evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: FM1-DOCK-F03.05-CRUSH-R2
+          path: evidence/
+          if-no-files-found: error
