@@ -1,0 +1,96 @@
+name: FM1 DOCK F03 PLAY
+on:
+  push:
+    branches: [audit/fm1-dock-v1.2.0-f01-f02]
+    paths: ['.github/workflows/fm1-dock-f03-play.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  play:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 18
+    steps:
+      - name: Acquire verified inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p emulator evidence derived
+          gh run download 52216299680 -R josxtm/FM1-USB-MULTIBOOT- -n fm1-dock-f02-derived-modules -D derived
+          (cd derived; sha256sum -c SHA256SUMS)
+          gh release download v0.6.0 -R joakimeriksson/fm1-emu -p 'fm1-emu-0.6.0-linux-x86_64.tar.gz'
+          echo '68ab90db2ed4aac39de8f97c48c934350a5c489c5ab50669d56b2aef26a2d5d0  fm1-emu-0.6.0-linux-x86_64.tar.gz' | sha256sum -c
+          tar -xzf fm1-emu-0.6.0-linux-x86_64.tar.gz -C emulator
+          git clone --no-checkout https://github.com/joakimeriksson/fm1-dock.git source
+          git -C source checkout --detach 859f94a8efa8e7261e910ccb53dc173446d187ea
+          mkdir -p source/build/modules
+          cp derived/play.dock source/build/modules/
+          python3 source/tools/hbmod.py --info source/build/modules/play.dock | tee evidence/module-info.log
+          gh release download v1.2.0 -R joakimeriksson/fm1-dock -p 'fm1-dock-1.2.0.fwsc' -D source/build
+          echo '4e1bc4643e7b42d9062074953f032f8bd9711a5fb3b280c7e277724a11086105  source/build/fm1-dock-1.2.0.fwsc' | sha256sum -c
+          sudo apt-get update -qq
+          sudo apt-get install -y libasound2 libudev1 libgl1 libxkbcommon0
+      - name: Adapt test harness to official package without recompilation
+        run: |
+          set -euo pipefail
+          cat > source/tests/play_receipts.py <<'PY'
+          import json, hashlib, sys, re
+          from pathlib import Path
+          import golden, play_test, fm1_install, tryit, hbmod
+          root=Path(__file__).resolve().parents[1]
+          ev=root.parent/'evidence'
+          pkg=root/'build/fm1-dock-1.2.0.fwsc'
+          _, image=fm1_install.load_package(str(pkg),False)
+          fl=next(f for f in fm1_install.package_files(image) if f[0]==0)
+          flash=image[fl[1]:fl[1]+fl[2]]
+          key=tryit.chip_key(flash)
+          assert key is not None
+          import struct
+          table=fm1_install._sfc(flash[0x18000:0x18200],0x14000,key)
+          names=[]
+          for magic,at,size,crc in struct.iter_unpack('<4I',table):
+              if magic!=tryit.SLOT_MAGIC: break
+              off=at-tryit.xip(0)
+              raw=fm1_install._sfc(flash[off:off+size],off-0x4000,key)
+              h,*_=hbmod.parse(raw)
+              names.append(h['name'])
+          assert names==['CS-1','SCINTILLA','OBERVAVE'],names
+          board=golden.Board('fm1',fwsc=pkg)
+          board.builtins=lambda:names
+          live=board.live
+          counter=0
+          def receipt(ms,keys,flash,usb=()):
+              global counter
+              counter+=1
+              pcm,mo,log=live(ms,keys,flash,usb)
+              p=ev/f'run-{counter:02d}'
+              p.mkdir(exist_ok=True)
+              (p/'audio.raw').write_bytes(pcm)
+              (p/'midi.json').write_text(json.dumps(mo))
+              (p/'log.txt').write_text(log)
+              (p/'ram.bin').write_bytes(board.last_ram)
+              (p/'request.json').write_text(json.dumps(dict(ms=ms,keys=keys,usb=list(usb))))
+              return pcm,mo,log
+          board.live=receipt
+          p=play_test.Play(board)
+          for name,test in play_test.CASES.items():
+              print('CASE',name,flush=True)
+              test(p)
+          result=dict(cases=len(play_test.CASES),failures=play_test.failures,receipts=counter,builtins=names)
+          (ev/'summary.json').write_text(json.dumps(result,indent=2))
+          print(result)
+          sys.exit(bool(play_test.failures))
+          PY
+          cp source/tests/play_receipts.py evidence/
+          export FM1_LIVE="$(find "$PWD/emulator" -type f -name fm1-live -print -quit)"
+          test -x "$FM1_LIVE"
+          PYTHONUNBUFFERED=1 timeout 720 python3 source/tests/play_receipts.py 2>&1 | tee evidence/console.log
+      - name: Preserve evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fm1-dock-f03-play
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 30
