@@ -1,0 +1,72 @@
+name: FM1 DOCK F03 baseline
+on:
+  push:
+    branches: [audit/fm1-dock-v1.2.0-f01-f02]
+    paths: ['.github/workflows/fm1-dock-f03-baseline.yml']
+permissions:
+  contents: read
+jobs:
+  baseline:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 12
+    steps:
+      - name: Acquire pinned inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p packages emulator evidence
+          gh release download v1.2.0 -R joakimeriksson/fm1-dock -p 'fm1-dock-1.2.0.fwsc' -p 'fm1-dock-1.2.0-empty.fwsc' -D packages
+          echo '4e1bc4643e7b42d9062074953f032f8bd9711a5fb3b280c7e277724a11086105  packages/fm1-dock-1.2.0.fwsc' | sha256sum -c
+          echo '650d176c541985b2bdddd1247aeac0c2aaa3634784622926e84bfe5df826a615  packages/fm1-dock-1.2.0-empty.fwsc' | sha256sum -c
+          gh release download v0.6.0 -R joakimeriksson/fm1-emu -p 'fm1-emu-0.6.0-linux-x86_64.tar.gz'
+          echo '68ab90db2ed4aac39de8f97c48c934350a5c489c5ab50669d56b2aef26a2d5d0  fm1-emu-0.6.0-linux-x86_64.tar.gz' | sha256sum -c
+          tar -xzf fm1-emu-0.6.0-linux-x86_64.tar.gz -C emulator
+          git clone --no-checkout https://github.com/joakimeriksson/fm1-dock.git source
+          git -C source checkout --detach 859f94a8efa8e7261e910ccb53dc173446d187ea
+          python3 -m pip install Pillow
+          sudo apt-get update -qq
+          sudo apt-get install -y libasound2 libudev1 libgl1 libxkbcommon0
+      - name: Run both stock baselines
+        shell: bash
+        run: |
+          set -euo pipefail
+          export FM1_LIVE="$(find "$PWD/emulator" -type f -name fm1-live -print -quit)"
+          test -x "$FM1_LIVE"
+          ldd "$FM1_LIVE" | tee evidence/ldd.log
+          status=0
+          for variant in standard empty; do
+            f=packages/fm1-dock-1.2.0.fwsc
+            if [ "$variant" = empty ]; then f=packages/fm1-dock-1.2.0-empty.fwsc; fi
+            mkdir -p "evidence/$variant"
+            if ! timeout 180 python3 source/tools/dock.py emu --fwsc "$f" --ms 4000 --keys '1000:m903c64,2500:m803c00' --out "evidence/$variant" 2>&1 | tee "evidence/$variant/console.log"; then status=1; fi
+          done
+          python3 - <<'PY'
+          import wave, array, json
+          from pathlib import Path
+          from PIL import Image
+          results=[]
+          for name in ('standard','empty'):
+              p=Path('evidence')/name
+              with wave.open(str(p/'audio.wav')) as w:
+                  frames=w.getnframes(); rate=w.getframerate()
+                  a=array.array('h',w.readframes(frames))
+              with Image.open(p/'panel.png') as img:
+                  img.verify()
+              assert (p/'ram.bin').stat().st_size>0
+              assert (p/'log.txt').stat().st_size>0
+              peak=max(map(abs,a),default=0)
+              results.append(dict(variant=name,frames=frames,rate=rate,peak=peak,ram_bytes=(p/'ram.bin').stat().st_size))
+              assert frames>0 and peak>0, name
+          Path('evidence/summary.json').write_text(json.dumps(results,indent=2))
+          print(results)
+          PY
+          exit "$status"
+      - name: Preserve evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fm1-dock-f03-baseline
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 30
