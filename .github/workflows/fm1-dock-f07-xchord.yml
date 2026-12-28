@@ -1,0 +1,102 @@
+name: FM1 DOCK F07 XCHORD native harmonic audit
+on:
+  push:
+    branches: [audit/fm1-dock-v1.2.0-f01-f02]
+    paths: ['.github/workflows/fm1-dock-f07-xchord.yml']
+permissions:
+  contents: read
+jobs:
+  harmony:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 8
+    steps:
+      - name: Recover pinned core
+        run: |
+          set -euo pipefail
+          git clone --no-checkout https://github.com/joakimeriksson/fm1-dock.git source
+          git -C source checkout --detach 859f94a8efa8e7261e910ccb53dc173446d187ea
+          mkdir -p evidence
+          cp source/modules/xchord/{xchord.c,xchord.h,README.md} evidence/
+          cp source/{LICENSE,LICENSING.md} evidence/
+      - name: F07.01-F07.03 exhaustive chord enumeration and MIDI ownership
+        run: |
+          set -euo pipefail
+          cat > evidence/audit.c <<'C'
+          #include "xchord.h"
+          #include <assert.h>
+          #include <stdio.h>
+          #include <string.h>
+          typedef struct { unsigned active[16][128],on,off,cc,duplicates,unmatched; } ledger;
+          static void emit(void *ctx,uint32_t st,uint32_t d1,uint32_t d2){
+            ledger *l=ctx;unsigned ch=st&15;
+            assert(d1<128 && d2<128);
+            if((st&240)==144 && d2){if(l->active[ch][d1]++)l->duplicates++;l->on++;}
+            else if((st&240)==128 || ((st&240)==144 && !d2)){if(l->active[ch][d1])l->active[ch][d1]--;else l->unmatched++;l->off++;}
+            else if((st&240)==176 && d1==123){memset(l->active[ch],0,sizeof l->active[ch]);l->cc++;}
+          }
+          static void clean(ledger *l){for(int c=0;c<16;c++)for(int n=0;n<128;n++)assert(!l->active[c][n]);}
+          static void expect(xc_chord_t *c,const unsigned char *n,unsigned len){assert(c->n==len && !memcmp(c->note,n,len));}
+          int main(void){
+            xc_t x;ledger l={0};xc_chord_t c;unsigned long total=0,valid=0,empty=0;
+            xc_init(&x,emit,&l);xc_set_mode(&x,XC_MODE_SCALE);xc_set_scale(&x,0);xc_set_root(&x,0);
+            assert(xc_nscales()==16);
+            assert(!xc_key_chord(&x,7,&c));expect(&c,(unsigned char[]){60,64,67},3);
+            xc_keyset_t *ks=xc_keyset(&x,7);assert(ks);ks->cplx=XC_SEVEN;
+            assert(!xc_key_chord(&x,7,&c));expect(&c,(unsigned char[]){60,64,67,71},4);
+            ks->cplx=XC_TRIAD;ks->inv=1;assert(!xc_key_chord(&x,7,&c));expect(&c,(unsigned char[]){64,67,72},3);
+            assert(!xc_detect(&x,(unsigned char[]){67,60,64},3,&c));assert(!strcmp(c.name,"C"));
+            puts("GOLDEN PASS C major Cmaj7 inversion detection");
+            for(unsigned s=0;s<xc_nscales();s++)for(unsigned r=0;r<12;r++)for(unsigned mode=0;mode<2;mode++){
+              xc_set_mode(&x,mode);xc_set_scale(&x,s);xc_set_root(&x,r);
+              for(unsigned k=0;k<XC_NKEYS;k++){
+                ks=xc_keyset(&x,k);if(!ks)continue;
+                for(unsigned cp=0;cp<XC_NCPLX;cp++)for(unsigned su=0;su<XC_NSUS;su++)for(unsigned iv=0;iv<4;iv++)for(int oct=-3;oct<=3;oct++){
+                  ks->cplx=cp;ks->sus=su;ks->inv=iv;ks->oct=oct;total++;
+                  int rc=xc_key_chord(&x,k,&c);
+                  if(rc)continue;
+                  valid++;if(!c.n)empty++;
+                  assert(c.n<=XC_MAXN);
+                  for(unsigned i=0;i<c.n;i++){assert(c.note[i]<=127);if(i)assert(c.note[i]>c.note[i-1]);}
+                  assert(memchr(c.name,0,sizeof c.name));assert(memchr(c.label,0,sizeof c.label));
+                }
+              }
+            }
+            printf("HARMONY_MATRIX attempts=%lu valid=%lu empty=%lu\n",total,valid,empty);
+            xc_init(&x,emit,&l);xc_set_mode(&x,XC_MODE_SCALE);xc_set_scale(&x,0);xc_set_root(&x,0);
+            xc_key(&x,7,1,100,0);xc_key(&x,11,1,90,1);xc_key(&x,7,0,0,2);xc_key(&x,11,0,0,3);clean(&l);
+            xc_set_strum(&x,60,XC_UP);xc_key(&x,7,1,100,100);xc_poll(&x,100);xc_panic(&x);xc_poll(&x,1000);clean(&l);
+            xc_set_strum(&x,0,XC_UP);xc_key(&x,7,1,100,1100);xc_set_chan(&x,4);clean(&l);
+            xc_key(&x,7,0,0,1101);
+            xc_set_hold(&x,1);xc_key(&x,7,1,100,1200);xc_key(&x,7,0,0,1201);xc_panic(&x);clean(&l);
+            printf("MIDI_LEDGER on=%u off=%u cc123=%u duplicate=%u unmatched=%u\n",l.on,l.off,l.cc,l.duplicates,l.unmatched);
+            assert(l.on>0 && !l.duplicates && !l.unmatched);
+            xc_preset_t pre[XC_NPRESETS]={0},back[XC_NPRESETS]={0};unsigned char packed[XC_STORE_SIZE];
+            xc_preset_take(&x,&pre[0]);xc_store_pack(&x,pre,packed);assert(!xc_store_unpack(&x,back,packed,sizeof packed));assert(back[0].used==1);
+            printf("PRESET_ROUNDTRIP bytes=%u settings=%zu core=%zu\n",(unsigned)sizeof packed,sizeof(xc_settings_t),sizeof(xc_t));
+            puts("F07_NATIVE_PASS");return 0;
+          }
+          C
+          gcc -std=c11 -O1 -g -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer -I evidence evidence/audit.c evidence/xchord.c -o /tmp/xchord-audit
+          ASAN_OPTIONS=detect_leaks=0 /tmp/xchord-audit | tee evidence/native.log
+          grep -q '^F07_NATIVE_PASS$' evidence/native.log
+      - name: F07.04 handoff to DAW
+        run: |
+          set -euo pipefail
+          cat > evidence/HANDOFF.md <<'EOF'
+          XCHORD v0.4.3 native C core, pinned DOCK v1.2.0. No preview synth or audio generated, no Android build.
+          Harmonic catalog: 16 scales, 12 roots, 6 chord families, 3 suspension modes, inversions 0..3, per-key octave -3..3, global octave -3..3.
+          The core generates diatonic chords and recognizes pitch-class sets. It does NOT generate optimized intermediate chord progressions between arbitrary endpoints.
+          SEQTIK integration candidate: map generated pitches to explicit Score v2 notes, preserve velocity, track and TIK 960 timing; adapt strum to timeline, not wall-clock polling. Keep DAW transport and note ownership; do not copy firmware panel limits into DAW.
+          Progression suggestions and voice-leading optimization require a separate algorithm with explicit endpoints, chord count and style constraints. Not implemented here.
+          GPL-3.0-only source. Host native tests only, not Android or physical validation. R7 and 1.0 hold remain unchanged. F06 parked.
+          EOF
+          cd evidence
+          sha256sum * > /tmp/manifest
+          cp /tmp/manifest SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: FM1-DOCK-F07-XCHORD-R1
+          path: evidence/
+          if-no-files-found: error
