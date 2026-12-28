@@ -1,0 +1,130 @@
+name: FM1 DOCK PLAY candidate regression
+on:
+  push:
+    branches: [audit/fm1-dock-v1.2.0-f01-f02]
+    paths: ['.github/workflows/fm1-dock-f03-play-fix.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 5
+    steps:
+      - name: Fetch pinned source
+        run: |
+          git clone --no-checkout https://github.com/joakimeriksson/fm1-dock.git source
+          git -C source checkout --detach 859f94a8efa8e7261e910ccb53dc173446d187ea
+          mkdir evidence
+          find source -name hb_module.h -o -name hb_stage.h
+      - name: Apply minimal experimental correction
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('source/modules/play/play.c')
+          s=p.read_text()
+          def edit(a,b):
+              global s
+              assert s.count(a)==1, a
+              s=s.replace(a,b)
+          edit('static uint8_t held[HELD], held_vel[HELD],', 'static uint8_t held_refs[HELD];\nstatic uint8_t held[HELD], held_vel[HELD],')
+          edit('if (i < n_held)\n        return;', 'if (i < n_held) {\n        if (held_refs[i] < 255u) held_refs[i]++;\n        return;\n    }')
+          edit('held_vel[i - 1] = held_vel[i]; }','held_vel[i - 1] = held_vel[i]; held_refs[i - 1] = held_refs[i]; }')
+          edit('held_vel[n_held++] = (uint8_t)vel;', 'held_refs[n_held] = 1;\n    held_vel[n_held++] = (uint8_t)vel;')
+          edit('if (i == n_held)\n        return;', 'if (i == n_held)\n        return;\n    if (held_refs[i] > 1u) { held_refs[i]--; return; }')
+          edit('held_vel[i] = held_vel[i + 1u]; }','held_vel[i] = held_vel[i + 1u]; held_refs[i] = held_refs[i + 1u]; }')
+          edit('lane_tick(&seq, (uint32_t)r.v[P_SRATE], us, seq_step);','if (clk_run) lane_tick(&seq, (uint32_t)r.v[P_SRATE], us, seq_step);')
+          p.write_text(s)
+          PY
+          git -C source diff -- modules/play/play.c > evidence/play-fix.patch
+          cp source/modules/play/play.c evidence/play-candidate.c
+      - name: Execute isolated PLAY core cases
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat > evidence/play_edge.c <<'C'
+          #include <stdio.h>
+          #include <stdlib.h>
+          #include <string.h>
+          #include <stdint.h>
+          #include "play.c"
+          static unsigned now, channel, count, failures;
+          static unsigned notes[4096], channels[4096], times[4096], velocities[4096];
+          static int active[16][128];
+          static unsigned char saved[240];
+          static unsigned saved_n;
+          static void out(unsigned ch,unsigned n,unsigned v){
+            if(count>=4096 || ch>=16 || n>=128) abort();
+            notes[count]=n; channels[count]=ch; times[count]=now; velocities[count++]=v;
+            if(v) active[ch][n]++; else active[ch][n]--;
+          }
+          static void mono(unsigned n,unsigned v){out(channel,n,v);}
+          static unsigned ms(void){return now;}
+          static unsigned ch(void){return channel;}
+          static unsigned can(void){return 1;}
+          static void redraw(void){}
+          static int load(void *p,unsigned n){if(n!=saved_n)return 1;memcpy(p,saved,n);return 0;}
+          static void save(const void *p,unsigned n){if(n>sizeof saved)abort();memcpy(saved,p,n);saved_n=n;}
+          static const hb_stage_host_t h={mono,ms,load,save,can,redraw,ch,out};
+          static void reset(int preserve){
+            memset(&r,0,sizeof r); memset(&arp,0,sizeof arp); memset(&seq,0,sizeof seq);
+            memset(active,0,sizeof active); memset(seq_pos,0,sizeof seq_pos); memset(seq_tr,0,sizeof seq_tr);
+            clk_ms=clk_seen=0;clk_run=1;n_held=keys_down=arp_idx=arp_dir=arp_last=arp_ch=0;
+            rnd=0x1234567;rec_ms=rec_lane=0;now=100;channel=count=0;
+            if(!preserve)saved_n=0;
+            init(&h);
+          }
+          static void check(const char *s,int ok){printf("%s %s\n",ok?"PASS":"FAIL",s);if(!ok)failures++;}
+          static void run(unsigned end){for(;now<=end;now++)tick(now);}
+          static unsigned collect(unsigned *a){unsigned k=0;for(unsigned i=0;i<count;i++)if(velocities[i])a[k++]=notes[i];return k;}
+          static int balanced(void){for(int c=0;c<16;c++)for(int n=0;n<128;n++)if(active[c][n])return 0;return 1;}
+          int main(void){
+            unsigned a[4096],n;
+            reset(0);set(P_ARP,ARP_UPDN);key(60,100,0);key(64,100,0);key(67,100,0);
+            run(800);set(P_ARP,ARP_OFF);n=collect(a);
+            unsigned want[]={60,64,67,64,60,64};
+            check("up-down order",n>=6&&!memcmp(a,want,sizeof want));check("up-down balanced",balanced());
+            reset(0);set(P_ARP,ARP_RANDOM);key(60,100,0);key(64,100,0);key(67,100,0);
+            run(3000);set(P_ARP,ARP_OFF);n=collect(a);unsigned mask=0;int valid=1;
+            for(unsigned i=0;i<n;i++){if(a[i]==60)mask|=1;else if(a[i]==64)mask|=2;else if(a[i]==67)mask|=4;else valid=0;}
+            check("random membership and diversity",n>=20&&mask==7&&valid);check("random balanced",balanced());
+            reset(0);set(P_SEQ,SEQ_REC);
+            for(unsigned i=0;i<50;i++){now+=100;key(48+i,100,0);key(48+i,0,0);}
+            check("48-step capacity",get(P_STEPS)==48&&used()==48);
+            count=0;set(P_SEQ,SEQ_PLAY);run(now+48*125-1);set(P_SEQ,SEQ_OFF);n=collect(a);
+            int ordered=n>=48;for(unsigned i=0;i<48&&i<n;i++)if(a[i]!=48+i)ordered=0;
+            check("48-step playback order",ordered);check("48-step balanced",balanced());
+            reset(0);set(P_SEQ,SEQ_REC);
+            for(unsigned c=0;c<4;c++){channel=c;for(unsigned i=0;i<c+1;i++){now+=100;key(60+c*5+i,100,0);key(60+c*5+i,0,0);}}
+            channel=4;now+=100;key(90,100,0);
+            check("four lanes max",r.n_lane==4&&used()==10&&lane_of(4)<0);
+            count=0;set(P_SEQ,SEQ_PLAY);run(now+1600);set(P_SEQ,SEQ_OFF);
+            unsigned seen=0;for(unsigned i=0;i<count;i++)if(velocities[i])seen|=1u<<channels[i];
+            check("four lanes output",seen==15);check("four lanes balanced",balanced());
+            set(P_TEMPO,137);reset(1);check("persistent record",get(P_TEMPO)==137&&r.n_lane==4&&used()==10&&saved_n==232);
+            reset(0);set(P_SEQ,SEQ_REC);key(60,100,0);now+=100;key(64,100,0);set(P_SEQ,SEQ_PLAY);
+            clock(0xFA);count=0;memset(active,0,sizeof active);seq.n_snd=0;
+            for(unsigned i=0;i<30;i++){now+=25;clock(0xF8);tick(now);}
+            unsigned prev=0,gaps=0;int exact=1;
+            for(unsigned i=0;i<count;i++)if(velocities[i]){if(prev){gaps++;if(times[i]-prev!=150)exact=0;}prev=times[i];}
+            check("external clock 100 BPM",gaps>=3&&exact);
+            clock(0xFC);unsigned before=count;run(now+250);check("clock stop while fresh",count==before);
+            run(now+500);unsigned after=0;for(unsigned i=before;i<count;i++)if(velocities[i])after++;
+            check("clock stop after timeout",after==0);
+            clock(0xFB);before=count;run(now+300);check("continue after timeout",count>before);set(P_SEQ,SEQ_OFF);check("continue balanced",balanced());
+            reset(0);set(P_SCALE,1);set(P_ARP,ARP_UP);key(60,100,0);key(61,100,0);run(300);
+            key(60,0,0);count=0;run(650);n=collect(a);check("scale collision remaining key sounds",n>0);
+            key(61,0,0);set(P_ARP,ARP_OFF);check("scale collision balanced",balanced());
+            printf("failures=%u\n",failures);return failures?1:0;
+          }
+          C
+          mod=$(find source -name hb_module.h -print -quit)
+          stage=$(find source -name hb_stage.h -print -quit)
+          gcc -std=c11 -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer -I source/modules/play -I "$(dirname "$mod")" -I "$(dirname "$stage")" evidence/play_edge.c -o /tmp/play_edge
+          ASAN_OPTIONS=detect_leaks=0 UBSAN_OPTIONS=halt_on_error=1 /tmp/play_edge 2>&1 | tee evidence/native.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fm1-dock-f03-play-fix
+          path: evidence/
+          if-no-files-found: error
