@@ -1,0 +1,84 @@
+name: FM1 DOCK v1.2.0 provenance and module audit
+on:
+  push:
+    branches:
+      - audit/fm1-dock-v1.2.0-f01-f02
+    paths:
+      - '.github/workflows/fm1-dock-f01-f02-audit.yml'
+permissions:
+  contents: read
+jobs:
+  provenance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Verify original release and source archives
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence packages
+          gh release download v1.2.0 -R joakimeriksson/fm1-dock -p '*.fwsc' -p SHA256SUMS -D packages
+          cd packages
+          test "$(find . -maxdepth 1 -name '*.fwsc' | wc -l)" -eq 17
+          sha256sum -c SHA256SUMS | tee ../evidence/sha256.log
+          status=0
+          for f in *.fwsc; do
+            if gh attestation verify "$f" -R joakimeriksson/fm1-dock --signer-repo zvenson/fm1-build > "../evidence/$f.attestation.log" 2>&1; then
+              echo "PASS $f" | tee -a ../evidence/attestation-summary.log
+            else
+              echo "FAIL $f" | tee -a ../evidence/attestation-summary.log
+              status=1
+            fi
+          done
+          cd ..
+          curl -fL --retry 2 https://github.com/joakimeriksson/fm1-dock/archive/refs/tags/v1.2.0.tar.gz -o evidence/source-v1.2.0.tar.gz
+          mkdir source
+          tar -xzf evidence/source-v1.2.0.tar.gz -C source --strip-components=1
+          (cd source; git init -q; git add -f -A; test "$(git write-tree)" = 388acbb3e427929290e8a88d315398288d902f05; git write-tree) | tee evidence/source-tree.log
+          exit "$status"
+      - name: Preserve evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fm1-dock-f01-provenance
+          path: evidence/
+          retention-days: 30
+  modules:
+    needs: provenance
+    runs-on: ubuntu-22.04
+    timeout-minutes: 15
+    steps:
+      - name: Fetch exact public source
+        run: |
+          git clone --no-checkout https://github.com/joakimeriksson/fm1-dock.git source
+          cd source
+          git checkout --detach 859f94a8efa8e7261e910ccb53dc173446d187ea
+          test "$(git rev-parse HEAD)" = 859f94a8efa8e7261e910ccb53dc173446d187ea
+      - name: Build only BIG SCREEN and PLAY
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          cd source
+          bash tools/get_toolchain.sh | tee ../evidence/toolchain.log
+          export JIELI_TOOLCHAIN="$HOME/.jieli/toolchain"
+          "$JIELI_TOOLCHAIN/pi32v2/bin/clang" --version | tee -a ../evidence/toolchain.log
+          python3 tools/hbmod.py modules/mirror modules/play 2>&1 | tee ../evidence/build.log
+          python3 tools/hbmod.py --info build/modules/mirror.dock build/modules/play.dock | tee ../evidence/module-info.log
+          cp build/modules/{mirror,play}.dock ../evidence/
+          cp LICENSE LICENSING.md ../evidence/
+          git rev-parse HEAD > ../evidence/source-commit.txt
+          cd ../evidence
+          sha256sum *.dock > SHA256SUMS
+          grep -q 'BIG SCREEN' module-info.log
+          grep -q 'PLAY' module-info.log
+          ! grep -q BAD module-info.log
+      - name: Preserve derived modules and logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fm1-dock-f02-derived-modules
+          path: evidence/
+          retention-days: 30
