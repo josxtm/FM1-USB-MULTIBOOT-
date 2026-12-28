@@ -1,0 +1,185 @@
+name: FM1 DOCK F07 R3 progression quality
+on:
+  push:
+    branches: [audit/fm1-dock-v1.2.0-f01-f02]
+    paths: ['.github/workflows/fm1-dock-f07-quality.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  quality:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Recover verified R2
+        run: |
+          set -euo pipefail
+          mkdir -p r2 evidence
+          gh run download 52281674627 -R josxtm/FM1-USB-MULTIBOOT- -n FM1-DOCK-F07-XCHORD-R2 -D r2
+          (cd r2 && sha256sum -c SHA256SUMS)
+      - name: F07.05 quality-aware harmonic generator
+        run: |
+          set -euo pipefail
+          cp r2/progression.py evidence/progression_r2.py
+          cat > evidence/harmony.py <<'PY'
+          """Bounded beam search, musical heuristics, no audio. Not an exact global optimizer."""
+          from itertools import combinations
+          from functools import lru_cache
+          from progression_r2 import SCALES
+          PROFILES={
+              'smooth':dict(motion=3,repeat=14,function=1,tension=0),
+              'balanced':dict(motion=2,repeat=22,function=3,tension=1),
+              'tension':dict(motion=1,repeat=24,function=4,tension=3)}
+          # Degree transition preferences are heuristics, not musicological rules.
+          FAVOR={0:{1,3,4,5},1:{4,6},2:{3,5},3:{1,4,6},4:{0,5},5:{1,3,4},6:{0,2}}
+          def pcs(v):return frozenset(n%12 for n in v)
+          def degree_pcs(root,scale,d,size):
+              sc=SCALES[scale]
+              return frozenset((root+sc[(d+2*i)%7])%12 for i in range(size))
+          @lru_cache(maxsize=256)
+          def pool(root,scale,size,lo,hi):
+              out=[]
+              for d in range(7):
+                  p=degree_pcs(root,scale,d,size)
+                  notes=[n for n in range(lo,hi+1) if n%12 in p]
+                  vs=[v for v in combinations(notes,size) if pcs(v)==p and v[-1]-v[0]<= (19 if size==3 else 26)]
+                  out.extend((d,v) for v in vs)
+              return tuple(out)
+          def degree(v,root,scale):
+              return next((d for d in range(7) if degree_pcs(root,scale,d,len(v))==pcs(v)),None)
+          def motion(a,b):
+              # Monotonic alignment, unmatched voices cost 5; handles 3/4/5 voice endpoints.
+              @lru_cache(None)
+              def m(i,j):
+                  if i==len(a):return (len(b)-j)*5
+                  if j==len(b):return (len(a)-i)*5
+                  return min(abs(a[i]-b[j])+m(i+1,j+1),5+m(i+1,j),5+m(i,j+1))
+              return m(0,0)
+          def generate(start,end,*,root=0,scale=0,between=2,size=3,lo=48,hi=84,profile='balanced',beam=32):
+              start,end=tuple(start),tuple(end)
+              if type(root)!=int or not 0<=root<12 or type(scale)!=int or not 0<=scale<len(SCALES):raise ValueError('tonality')
+              if type(size)!=int or size not in (3,4,5) or profile not in PROFILES:raise ValueError('mode')
+              if not (type(lo)==type(hi)==int and 0<=lo<=hi<=127 and hi-lo<=36):raise ValueError('register')
+              if not (type(beam)==int and 1<=beam<=64):raise ValueError('beam')
+              for v in (start,end):
+                  if len(v) not in (3,4,5) or any(type(n)!=int or not lo<=n<=hi for n in v) or tuple(sorted(set(v)))!=v or len(pcs(v))!=len(v):raise ValueError('endpoint')
+              if between=='AUTO':
+                  # Transparent distance heuristic, not a learned musical preference.
+                  between=min(4,max(1,(motion(start,end)+5)//6))
+              if type(between)!=int or not 0<=between<=8:raise ValueError('count')
+              p=PROFILES[profile]; candidates=pool(root,scale,size,lo,hi)
+              if between and not candidates:raise ValueError('no voicings')
+              sd,ed=degree(start,root,scale),degree(end,root,scale)
+              @lru_cache(maxsize=100000)
+              def move(a,b):return motion(a,b)
+              def transition(a,b,da,db):
+                  c=p['motion']*move(a,b)
+                  if da is not None and db is not None and db not in FAVOR[da]:c+=p['function']*3
+                  return c
+              # Keep a diversity counter for pitch-class identities across all prior chords.
+              # When possible, avoid all previous harmonic identities and reserve endpoint.
+              states=[(0,(start,),(sd,))]
+              for step in range(between):
+                  next_states=[]
+                  for cost,path,ds in states:
+                      seen=[pcs(v) for v in path]; ep=pcs(end)
+                      fresh=[(d,v) for d,v in candidates if pcs(v) not in seen and pcs(v)!=ep]
+                      choices=fresh or [(d,v) for d,v in candidates if pcs(v)!=seen[-1]] or candidates
+                      # Bound branching per predecessor after ranking all candidate voicings.
+                      ranked=[]
+                      for d,v in choices:
+                          pv=pcs(v)
+                          c=cost+transition(path[-1],v,ds[-1],d)+p['repeat']*seen.count(pv)
+                          if pv==ep:c+=p['repeat']
+                          if len(seen)>=2 and pv==seen[-2]:c+=p['repeat']
+                          if step==between-1 and ed==0 and d not in (4,6):c+=p['tension']*5
+                          ranked.append((c+transition(v,end,d,ed)//(between-step+1),c,v,d))
+                      for _,c,v,d in sorted(ranked)[:beam]:
+                          next_states.append((c,path+(v,),ds+(d,)))
+                  states=sorted(next_states,key=lambda z:(z[0]+transition(z[1][-1],end,z[2][-1],ed)//(between-step+1),z[1]))[:beam]
+              cost,path,ds=min(states,key=lambda z:(z[0]+transition(z[1][-1],end,z[2][-1],ed),z[1]))
+              cost+=transition(path[-1],end,ds[-1],ed);path=path+(end,);ds=ds+(ed,)
+              return dict(chords=path,degrees=ds,between=between,profile=profile,extension=size,score=cost,distinct=len(set(pcs(v) for v in path)),voice_motion=sum(move(a,b) for a,b in zip(path,path[1:])),scope='HEURISTIC_BEAM_SEARCH')
+          PY
+          cat > evidence/test_harmony.py <<'PY'
+          import unittest
+          from harmony import *
+          A=(60,64,67);B=(59,62,67)
+          class Tests(unittest.TestCase):
+              def test_zero(self):self.assertEqual(generate(A,B,between=0)['chords'],(A,B))
+              def test_exact_counts(self):
+                  for n in (1,2,4,8):
+                      p=generate(A,B,between=n,lo=55,hi=76,beam=12)
+                      self.assertEqual(len(p['chords']),n+2);self.assertEqual(p['chords'][0],A);self.assertEqual(p['chords'][-1],B)
+              def test_diversity(self):
+                  p=generate(A,B,between=4,lo=55,hi=76)
+                  self.assertEqual(p['distinct'],6)
+              def test_long_diversity(self):
+                  p=generate(A,B,between=8,lo=55,hi=76,beam=12)
+                  self.assertGreaterEqual(p['distinct'],7)
+                  self.assertTrue(all(pcs(a)!=pcs(b) for a,b in zip(p['chords'],p['chords'][1:])))
+              def test_extensions(self):
+                  for size in (4,5):
+                      p=generate(A,B,between=2,size=size,lo=55,hi=81,beam=12)
+                      for v in p['chords'][1:-1]:
+                          self.assertEqual(len(v),size);self.assertEqual(len(pcs(v)),size)
+                          self.assertIn(pcs(v),[degree_pcs(0,0,d,size) for d in range(7)])
+              def test_mixed_endpoints(self):
+                  b=(55,59,62,65);p=generate(A,b,between=1,size=4,lo=48,hi=76)
+                  self.assertEqual(p['chords'][-1],b)
+              def test_auto(self):
+                  p=generate(A,B,between='AUTO',lo=55,hi=76)
+                  self.assertTrue(1<=p['between']<=4)
+              def test_profiles(self):
+                  for f in PROFILES:self.assertEqual(generate(A,B,profile=f,between=1,lo=55,hi=76)['profile'],f)
+              def test_determinism(self):self.assertEqual(generate(A,B,lo=55,hi=76),generate(A,B,lo=55,hi=76))
+              def test_minor(self):
+                  p=generate((60,63,67),(58,62,67),scale=1,lo=55,hi=76)
+                  for v in p['chords'][1:-1]:self.assertIn(pcs(v),[degree_pcs(0,1,d,3) for d in range(7)])
+              def test_register(self):
+                  for v in generate(A,B,lo=55,hi=76)['chords']:self.assertTrue(all(55<=n<=76 for n in v))
+              def test_invalid(self):
+                  for kwargs in ({'between':9},{'size':6},{'profile':'x'},{'root':12},{'scale':13},{'lo':70}):
+                      with self.assertRaises(ValueError):generate(A,B,**kwargs)
+              def test_all_degrees(self):
+                  for r in range(12):
+                      for s in range(13):
+                          for d in range(7):
+                              for size in (3,4,5):self.assertEqual(len(degree_pcs(r,s,d,size)),size)
+          if __name__=='__main__':unittest.main(verbosity=2)
+          PY
+          PYTHONPATH=evidence python3 evidence/test_harmony.py 2>&1 | tee evidence/tests.log
+          grep -q '^OK$' evidence/tests.log
+          PYTHONPATH=evidence python3 - <<'PY'
+          import json
+          from pathlib import Path
+          from harmony import generate
+          a,b=(60,64,67),(59,62,67)
+          examples=[generate(a,b,between=n,lo=55,hi=76,beam=12) for n in (2,4,8,'AUTO')]
+          examples.extend(generate(a,b,between=2,size=n,lo=55,hi=81,beam=12) for n in (4,5))
+          Path('evidence/examples.json').write_text(json.dumps(examples,indent=2))
+          print('R3_EXAMPLES',json.dumps(examples))
+          PY
+      - name: F07.06 consolidate scope
+        run: |
+          set -euo pipefail
+          cp r2/{LICENSE,LICENSING.md,edges.log,R1-native.log,HANDOFF.md} evidence/
+          mv evidence/HANDOFF.md evidence/R2-HANDOFF.md
+          cat > evidence/HANDOFF.md <<'EOF'
+          F07 R3 control-only research. R1/R2 audit original C core; R3 independent Python heuristic improves harmonic diversity and supports triad/seventh/ninth diatonic pitch sets, 13 heptatonic scales, mixed endpoint cardinality, 0..8 intermediates and transparent AUTO heuristic.
+          Beam search is bounded and deterministic; no global optimality claim. Profiles are numerical preferences, not validated genre models. Fresh harmony rule can sacrifice smoothness. Extensions are pitch-class voicings, not guaranteed traditional compound-interval voicings.
+          Reuse existing Score v2/TIK 960 and owner-thread note scheduling. No audio, APK, ARM64 or physical validation, no R7 modification. No subjective musical listening approval. F06 parked; SEQTIK 1.0 hold remains.
+          EOF
+          cd evidence
+          rm -rf __pycache__
+          sha256sum * > /tmp/manifest
+          cp /tmp/manifest SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: FM1-DOCK-F07-XCHORD-R3
+          path: evidence/
+          if-no-files-found: error
