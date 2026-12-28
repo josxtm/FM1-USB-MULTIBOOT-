@@ -119,6 +119,8 @@ jobs:
           s=s[:start]+s[crush:end]+s[s.index("print('\\nALL OK'"):]
           p.write_text(s)
           PY
+          # Keep libc attributes intact; GCC supports the module attributes natively.
+          sed -i '/^#define __attribute__(x)$/d' source/tests/fx_host.c
           python3 source/tests/fx_dsp_test.py | tee evidence/upstream-crush.log
       - name: Compile candidate and original for JieLi
         run: |
