@@ -1,0 +1,152 @@
+name: FM1 DOCK F06 offline flash preflight
+on:
+  push:
+    branches: [audit/fm1-dock-v1.2.0-f01-f02]
+    paths: ['.github/workflows/fm1-dock-f06-preflight.yml']
+permissions:
+  contents: read
+jobs:
+  preflight:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 12
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Recover pinned release
+        run: |
+          set -euo pipefail
+          mkdir -p packages evidence
+          git clone --no-checkout https://github.com/joakimeriksson/fm1-dock.git source
+          git -C source checkout --detach 859f94a8efa8e7261e910ccb53dc173446d187ea
+          gh release download v1.2.0 -R joakimeriksson/fm1-dock -p '*.fwsc' -p SHA256SUMS -D packages
+          gh api repos/joakimeriksson/fm1-dock/releases/tags/v1.2.0 > release.json
+      - name: F06.02-F06.03 verified offline catalog
+        run: |
+          set -euo pipefail
+          cat > evidence/catalog.py <<'PY'
+          import json,hashlib,sys
+          from pathlib import Path
+          sys.path.insert(0,str(Path('source/tools').resolve()))
+          import fm1_install as f
+          import hbmod
+          root=Path('packages')
+          manifest={Path(n.lstrip('*')).name:h for h,n in (l.split(maxsplit=1) for l in (root/'SHA256SUMS').read_text().splitlines() if l.strip())}
+          release=json.loads(Path('release.json').read_text())
+          assets={a['name']:a for a in release['assets']}
+          rows=[]
+          for p in sorted(root.glob('*.fwsc')):
+              raw=p.read_bytes();sha=hashlib.sha256(raw).hexdigest()
+              assert manifest[p.name]==sha
+              a=assets[p.name]
+              assert a['digest']=='sha256:'+sha and a['size']==len(raw)
+              product,image=f.load_package(str(p),False)
+              board=f.package_board(image)
+              assert board in ('fm1','smk')
+              assert f.same_keyboard(product,'FM-1_906')==(board=='fm1')
+              rows.append(dict(file=p.name,sha256=sha,bytes=len(raw),product=product,board=board,app_end=f.image_end(image),release=release['html_url'],memory='UNKNOWN',status='PACKAGE_VERIFIED_NOT_INSTALL_AUTHORIZED'))
+          assert len(rows)==17
+          mods=[]
+          md=Path('source/docs/modules')
+          for p in sorted(md.glob('*.dock')):
+              raw=p.read_bytes();h,relocs,image=hbmod.parse(raw)
+              assert hbmod.crc_of(raw[:76],relocs,image)==h['crc']
+              mods.append(dict(file=p.name,sha256=hashlib.sha256(raw).hexdigest(),bytes=len(raw),abi=h['abi'],name=h['name']))
+          cat=json.loads((md/'modules.json').read_text())
+          for id,m in cat.items():
+              for pack in m.get('packs',[]):assert any(x['file']==pack for x in mods),pack
+          Path('evidence/firmwares.json').write_text(json.dumps(rows,indent=2))
+          Path('evidence/modules.json').write_text(json.dumps(mods,indent=2))
+          print('GATE F06.02-03',len(rows),'packages',len(mods),'module/data files')
+          PY
+          python3 evidence/catalog.py
+      - name: F06.04-F06.05 fail closed preflight model
+        run: |
+          set -euo pipefail
+          cat > evidence/preflight.py <<'PY'
+          """Offline decision model only. No USB, MIDI, erase or write backend."""
+          def assess(pkg,device,addons,*,inventory_complete,approved_pairs,backup_verified,recovery_verified):
+              blockers=[]
+              if pkg.get('status')!='PACKAGE_VERIFIED_NOT_INSTALL_AUTHORIZED':blockers.append('PACKAGE_UNVERIFIED')
+              if device.get('board') not in ('fm1','smk') or device.get('board')!=pkg.get('board'):blockers.append('BOARD_MISMATCH_OR_UNKNOWN')
+              memory=device.get('memory')
+              if memory not in ('OLD','NEW') or not device.get('memory_evidence'):blockers.append('MEMORY_UNKNOWN')
+              if (pkg.get('sha256'),memory) not in approved_pairs:blockers.append('MEMORY_COMPATIBILITY_UNPROVEN')
+              if not device.get('identity_verified'):blockers.append('IDENTITY_UNVERIFIED')
+              if device.get('loader_state')!='NORMAL':blockers.append('LOADER_STATE_REVIEW')
+              if not inventory_complete:blockers.append('INVENTORY_INCOMPLETE')
+              end=pkg.get('app_end')
+              top={'fm1':0x93000,'smk':0x70000}.get(pkg.get('board'),0)
+              if type(end)!=int or not 0x4000<=end<=top or end%4096:blockers.append('INVALID_LAYOUT')
+              else:
+                  for a in addons:
+                      start,size=a.get('start'),a.get('size')
+                      if type(start)!=int or type(size)!=int or start<0x4000 or size<=0 or start+size>0x100000:
+                          blockers.append('INVALID_ADDON_RANGE')
+                      elif start<end and start+size>0x4000:blockers.append('OVERLAP:'+str(a.get('name')))
+              if not backup_verified:blockers.append('BACKUP_UNVERIFIED')
+              if not recovery_verified:blockers.append('RECOVERY_UNVERIFIED')
+              return dict(blockers=blockers,preflight='BLOCKED' if blockers else 'SIMULATED_REVIEW_READY',hardware_write_authorized=False)
+          PY
+          cat > evidence/test_preflight.py <<'PY'
+          import unittest,json,copy
+          from pathlib import Path
+          from preflight import assess
+          class Tests(unittest.TestCase):
+              def setUp(self):
+                  self.p=next(x for x in json.loads(Path('evidence/firmwares.json').read_text()) if x['file']=='fm1-dock-1.2.0.fwsc')
+                  self.d=dict(board='fm1',memory='NEW',memory_evidence='SYNTHETIC_TEST_ONLY',identity_verified=True,loader_state='NORMAL')
+                  self.k=dict(inventory_complete=True,approved_pairs={(self.p['sha256'],'NEW')},backup_verified=True,recovery_verified=True)
+              def runcheck(self,a=(),**kw):return assess(self.p,self.d,a,**(self.k|kw))
+              def test_safe_fixture(self):self.assertEqual(self.runcheck()['preflight'],'SIMULATED_REVIEW_READY');self.assertFalse(self.runcheck()['hardware_write_authorized'])
+              def test_memory_unknown(self):self.d['memory']='UNKNOWN';self.assertIn('MEMORY_UNKNOWN',self.runcheck()['blockers'])
+              def test_old_unproven(self):self.d['memory']='OLD';self.assertIn('MEMORY_COMPATIBILITY_UNPROVEN',self.runcheck()['blockers'])
+              def test_no_evidence(self):self.d['memory_evidence']='';self.assertIn('MEMORY_UNKNOWN',self.runcheck()['blockers'])
+              def test_wrong_board(self):self.d['board']='smk';self.assertIn('BOARD_MISMATCH_OR_UNKNOWN',self.runcheck()['blockers'])
+              def test_inventory(self):self.assertIn('INVENTORY_INCOMPLETE',self.runcheck(inventory_complete=False)['blockers'])
+              def test_overlap(self):
+                  end=self.p['app_end']
+                  self.assertIn('OVERLAP:occupied',self.runcheck([dict(name='occupied',start=end-4096,size=4096)])['blockers'])
+              def test_adjacent(self):self.assertEqual(self.runcheck([dict(name='safe',start=self.p['app_end'],size=4096)])['blockers'],[])
+              def test_invalid_range(self):self.assertIn('INVALID_ADDON_RANGE',self.runcheck([dict(name='bad',start=-1,size=1)])['blockers'])
+              def test_recovery(self):self.assertIn('RECOVERY_UNVERIFIED',self.runcheck(recovery_verified=False)['blockers'])
+              def test_backup(self):self.assertIn('BACKUP_UNVERIFIED',self.runcheck(backup_verified=False)['blockers'])
+              def test_loader(self):self.d['loader_state']='UNKNOWN';self.assertIn('LOADER_STATE_REVIEW',self.runcheck()['blockers'])
+              def test_identity(self):self.d['identity_verified']=False;self.assertIn('IDENTITY_UNVERIFIED',self.runcheck()['blockers'])
+              def test_unverified_package(self):self.p['status']='BAD';self.assertIn('PACKAGE_UNVERIFIED',self.runcheck()['blockers'])
+              def test_corruption(self):
+                  import sys,tempfile
+                  sys.path.insert(0,str(Path('source/tools').resolve()))
+                  import fm1_install as f
+                  raw=(Path('packages')/self.p['file']).read_bytes()
+                  for bad in (raw[:800],raw[:1000]+bytes([raw[1000]^1])+raw[1001:]):
+                      import hashlib
+                      self.assertNotEqual(hashlib.sha256(bad).hexdigest(),self.p['sha256'])
+                      with tempfile.TemporaryDirectory() as td:
+                          p=Path(td)/'bad.fwsc';p.write_bytes(bad)
+                          with self.assertRaises(f.InstallError):f.load_package(str(p),False)
+          if __name__=='__main__':unittest.main(verbosity=2)
+          PY
+          python3 evidence/test_preflight.py 2>&1 | tee evidence/tests.log
+          grep -q '^OK$' evidence/tests.log
+      - name: F06 evidence and boundaries
+        run: |
+          set -euo pipefail
+          cp packages/SHA256SUMS evidence/UPSTREAM-SHA256SUMS
+          cp source/LICENSE source/LICENSING.md evidence/
+          cat > evidence/HANDOFF.md <<'EOF'
+          Offline FLASH STUDIO reference only. Existing TrimUI product source not located; no integration into it claimed.
+          FM1/SMK board layout is not OLD/NEW flash revision detection. All real package memory compatibility remains unknown until independently evidenced per exact hash and device revision.
+          Approved-pair inputs in tests are synthetic and never production evidence. Inventory must be complete; missing LIST response is not proof of empty device.
+          No physical write, USB transport, SD installation, loader recovery or TrimUI validation. Preflight never authorizes hardware writes. No automatic deletion of add-ons or force bypass.
+          Package hashes and CRCs establish integrity, not universal hardware compatibility. Use prior provenance attestation evidence separately.
+          EOF
+          cd evidence
+          rm -rf __pycache__
+          sha256sum * > /tmp/manifest
+          cp /tmp/manifest SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FM1-DOCK-F06-PREFLIGHT-R1
+          path: evidence/
+          if-no-files-found: error
