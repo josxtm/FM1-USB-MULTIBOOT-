@@ -1,0 +1,94 @@
+name: FM1 DOCK F04 catalog and media library
+on:
+  push:
+    branches: [audit/fm1-dock-v1.2.0-f01-f02]
+    paths: ['.github/workflows/fm1-dock-f04-catalog.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  catalog:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 12
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Recover pinned catalog and previous evidence
+        run: |
+          set -euo pipefail
+          mkdir -p inputs/synth inputs/kr1 inputs/fx inputs/crush inputs/audit library
+          git clone --no-checkout https://github.com/joakimeriksson/fm1-dock.git source
+          git -C source checkout --detach 859f94a8efa8e7261e910ccb53dc173446d187ea
+          gh run download 52224710443 -R josxtm/FM1-USB-MULTIBOOT- -n fm1-dock-f03-synths -D inputs/synth
+          gh run download 52260812714 -R josxtm/FM1-USB-MULTIBOOT- -n fm1-dock-f03-kr1 -D inputs/kr1
+          gh run download 52262850188 -R josxtm/FM1-USB-MULTIBOOT- -n FM1-DOCK-F03.05-FX-DSP-R1 -D inputs/fx
+          gh run download 52264367528 -R josxtm/FM1-USB-MULTIBOOT- -n FM1-DOCK-F03.05-CRUSH-R2 -D inputs/crush
+          gh run download 52265497726 -R josxtm/FM1-USB-MULTIBOOT- -n FM1-DOCK-F03.06-AUDIT-R1 -D inputs/audit
+          python3 -m pip install Pillow
+      - name: Construct traceable offline catalog
+        run: |
+          set -euo pipefail
+          cat > build_catalog.py <<'PY'
+          import json, csv, hashlib, shutil, wave, html, collections, zipfile
+          from pathlib import Path
+          from PIL import Image
+          out=Path('library'); src=Path('source'); inp=Path('inputs')
+          cat=json.loads((src/'docs/modules/modules.json').read_text())
+          assert len(cat)==52
+          audit={r['id']:r for r in json.loads((inp/'audit/audio-midi-catalog.json').read_text())}
+          assert len(audit)==39
+          records=[]
+          for id,m in cat.items():
+              d=out/'media'/id
+              rec=dict(id=id,name=m['module'],kind=m['kind'],version=m.get('version'),license=m.get('license'),source=m.get('source'),description=m.get('description'),voices=m.get('voices'),save=m.get('save'),author=m.get('by'),upstream=m.get('original'),binary=m.get('file'),packs=m.get('packs',[]),media={},validation='NOT_COVERED_BY_ENGINE_SMOKE')
+              if id in audit:
+                  p=inp/('kr1' if id=='kr-1' else 'synth')/id
+                  r=json.loads((p/'result.json').read_text())
+                  assert r['status']=='PASS_SMOKE' and r['id']==id and r['overruns']=='0'
+                  rawhash=r['audio_sha256']
+                  with wave.open(str(p/'audio.wav'),'rb') as w:
+                      assert (w.getframerate(),w.getnchannels(),w.getsampwidth())==(44100,2,2)
+                      assert hashlib.sha256(w.readframes(w.getnframes())).hexdigest()==rawhash
+                  with Image.open(p/'panel.png') as im: im.verify()
+                  d.mkdir(parents=True,exist_ok=True)
+                  for name in ('panel.png','audio.wav','request.json','result.json'):
+                      shutil.copy2(p/name,d/name)
+                      rec['media'][name]={'path':str((d/name).relative_to(out)), 'sha256':hashlib.sha256((d/name).read_bytes()).hexdigest()}
+                  rec.update(validation='PASS_SMOKE_VIRTUAL',evidence_run=52260812714 if id=='kr-1' else 52224710443,metrics=audit[id])
+              elif m['kind']=='effect':
+                  rec.update(validation='PASS_VIRTUAL_DSP_SCOPE',evidence_run=52264367528 if id=='fxcrush' else 52262850188,media_status='REFERENCED_FX_EXPEDIENT_NOT_EXTRACTED')
+              elif id=='mirror':
+                  rec.update(validation='PASS_VIRTUAL_PROTOCOL_SCOPE',evidence_run=52221405498,media_status='SEPARATE_BIG_SCREEN_R2')
+              elif id=='play':
+                  rec.update(validation='PASS_VIRTUAL_CANDIDATE_SCOPE',evidence_run=52224128431)
+              else:
+                  rec.update(validation='DEFERRED_SPECIFIC_VALIDATION')
+              records.append(rec)
+          assert sum(r['validation']=='PASS_SMOKE_VIRTUAL' for r in records)==39
+          (out/'catalog.json').write_text(json.dumps(records,indent=2,ensure_ascii=False))
+          with (out/'catalog.csv').open('w',newline='') as f:
+              fields=['id','name','kind','version','license','validation','evidence_run','binary']
+              w=csv.DictWriter(f,fieldnames=fields,extrasaction='ignore');w.writeheader();w.writerows(records)
+          esc=lambda x:html.escape(str(x or '—'))
+          cards=[]
+          for r in records:
+              media=r['media']; image=media.get('panel.png',{}).get('path'); audio=media.get('audio.wav',{}).get('path')
+              cards.append('<article data-search="'+esc(' '.join(str(r.get(k) or '') for k in ('name','kind','description','license'))).lower()+'"><h2>'+esc(r['name'])+'</h2><p class="meta">'+esc(r['kind'])+' · '+esc(r['version'])+' · '+esc(r['validation'])+'</p>'+('<img loading="lazy" src="'+esc(image)+'" alt="Captured emulator panel">' if image else '<p>Sin captura incorporada en esta edición.</p>')+('<audio controls preload="none" src="'+esc(audio)+'"></audio>' if audio else '')+'<p>'+esc(r['description'])+'</p><p>Voces: '+esc(r['voices'])+'</p><p>Guardado: '+esc(r['save'])+'</p><p>Licencia declarada: '+esc(r['license'])+'</p><p>Origen: '+esc(r['source'])+'</p><p>Dependencias: '+esc(', '.join(r['packs']))+'</p><p>Run: '+esc(r.get('evidence_run'))+'</p></article>')
+          page='''<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FM1 DOCK Library</title><style>body{background:#12171c;color:#e5e9ec;font:16px system-ui;margin:0;padding:16px}header{position:sticky;top:0;background:#12171c;padding:12px 0;z-index:2}h1{font-size:24px;margin:0 0 8px}input{box-sizing:border-box;width:100%;padding:12px;background:#232c34;color:white;border:1px solid #62727d;border-radius:8px;font-size:16px}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:12px}article{background:#1d252c;border:1px solid #38434b;border-radius:10px;padding:12px;overflow-wrap:anywhere}h2{font-size:19px;color:#95e3ae;margin:0}.meta{font-size:13px;color:#bbc8cf}img,audio{width:100%;border-radius:5px}p{margin:8px 0}article[hidden]{display:none}</style><header><h1>FM1-DOCK · Biblioteca F04 R1</h1><p>52 componentes · 39 capturas y audios verificados · alcance virtual</p><input id="q" placeholder="Buscar motor, efecto, licencia…"></header><main>'''+''.join(cards)+'''</main><script>document.getElementById('q').addEventListener('input',e=>{for(const a of document.querySelectorAll('article'))a.hidden=!a.dataset.search.includes(e.target.value.toLowerCase())})</script></html>'''
+          (out/'index.html').write_text(page)
+          shutil.copy2(src/'LICENSING.md',out/'UPSTREAM-LICENSING.md')
+          shutil.copy2(src/'LICENSE',out/'UPSTREAM-LICENSE')
+          summary=dict(entries=len(records),engine_captures=sum('panel.png' in r['media'] for r in records),engine_wavs=sum('audio.wav' in r['media'] for r in records),status=dict(collections.Counter(r['validation'] for r in records)),limitations=['FX media not yet incorporated','BIG SCREEN and PLAY evidence referenced separately','BLE and XCHORD deferred','catalog metadata not exhaustive parameter mapping','no physical validation'])
+          (out/'SUMMARY.json').write_text(json.dumps(summary,indent=2))
+          print('F04',json.dumps(summary))
+          PY
+          python3 build_catalog.py
+          cp build_catalog.py library/
+          cd library
+          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FM1-DOCK-F04-CATALOG-R1
+          path: library/
+          if-no-files-found: error
