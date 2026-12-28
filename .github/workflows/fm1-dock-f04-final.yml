@@ -1,0 +1,207 @@
+name: FM1 DOCK F04.03-F04.06 sequential consolidation
+on:
+  push:
+    branches: [audit/fm1-dock-v1.2.0-f01-f02]
+    paths: ['.github/workflows/fm1-dock-f04-final.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  library:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 18
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Recover verified R2 and pinned source
+        run: |
+          set -euo pipefail
+          mkdir -p library inputs/play
+          gh run download 52273720559 -R josxtm/FM1-USB-MULTIBOOT- -n FM1-DOCK-F04-CATALOG-R2 -D library
+          (cd library && sha256sum -c SHA256SUMS)
+          gh run download 52224128431 -R josxtm/FM1-USB-MULTIBOOT- -n fm1-dock-f03-play-candidate -D inputs/play
+          git clone --no-checkout https://github.com/joakimeriksson/fm1-dock.git source
+          git -C source checkout --detach 859f94a8efa8e7261e910ccb53dc173446d187ea
+      - name: F04.03 document special utilities
+        run: |
+          set -euo pipefail
+          cat > enrich_util.py <<'PY'
+          import json,html,shutil,hashlib
+          from pathlib import Path
+          out=Path('library'); src=Path('source'); ref=out/'technical'
+          ref.mkdir(exist_ok=True)
+          rows=json.loads((out/'catalog.json').read_text())
+          info={
+          'mirror':dict(title='BIG SCREEN',description='Protocolo Big Screen V2, RGB565 240 × 240, USB-MIDI SysEx, refresco total y parcial. F03.02 R2 aceptada virtualmente; captura de referencia preservada por separado.',paths=['docs/bigscreen.html','firmware/dock/hb_mirror.h','modules/mirror/mirror.c','modules/mirror/module.cfg'],scope='PASS_VIRTUAL_PROTOCOL_SCOPE'),
+          'play':dict(title='PLAY',description='Arpegiador, secuenciador, bloqueo de escala. Cuatro pistas y 48 pasos compartidos, reloj MIDI. R3 corrige STOP y referencias de notas coincidentes; validación virtual, no Android.',paths=['docs/INPUT-PLAN.md','firmware/dock/hb_stage.h','modules/play/play.c','modules/play/module.cfg','tests/play_test.py'],scope='PASS_VIRTUAL_CANDIDATE_SCOPE'),
+          'ble':dict(title='BLUETOOTH',description='Complemento BLE-MIDI, HX sobre Optimist. La prueba física de radio, emparejamiento y latencia no está acreditada. No declarar GO funcional.',paths=['modules/ble/module.cfg','firmware/src/ble/hx.c','docs/midi.html'],scope='DEFERRED_SPECIFIC_VALIDATION'),
+          'xchord':dict(title='XCHORD',description='Controlador MIDI de acordes y escalas, secuenciador de 16 pasos, 16 presets, strum y sonido de preescucha opcional. Fuente v0.4.3; versión de módulo 404. README original informa de pruebas propias; no equivalen a nuestra aceptación independiente F07.',paths=['modules/xchord/README.md','modules/xchord/module.cfg','modules/xchord/xchord.h','modules/xchord/xc_app.h','modules/xchord/xchord.c'],scope='DEFERRED_SPECIFIC_VALIDATION')}
+          for r in rows:
+              if r['id'] not in info:continue
+              v=info[r['id']]
+              assert r['validation']==v['scope']
+              refs=[]
+              for p in v['paths']:
+                  f=src/p
+                  assert f.is_file(),p
+                  t=ref/p
+                  t.parent.mkdir(parents=True,exist_ok=True)
+                  shutil.copy2(f,t)
+                  refs.append(dict(path=str(t.relative_to(out)),source_path=p,sha256=hashlib.sha256(t.read_bytes()).hexdigest()))
+              r['technical']=dict(description=v['description'],sources=refs,upstream_commit='859f94a8efa8e7261e910ccb53dc173446d187ea')
+          assert sum('technical' in r for r in rows)==4
+          (out/'catalog.json').write_text(json.dumps(rows,ensure_ascii=False,indent=2))
+          shutil.copy2(src/'LICENSE',ref/'LICENSE')
+          shutil.copy2(src/'LICENSING.md',ref/'LICENSING.md')
+          print('GATE F04.03 PASS',4)
+          PY
+          python3 enrich_util.py
+          cp enrich_util.py library/
+      - name: F04.04 inventory source controls and dependencies
+        run: |
+          set -euo pipefail
+          cat > enrich_controls.py <<'PY'
+          import json,re,hashlib,csv,shutil
+          from pathlib import Path
+          out=Path('library'); src=Path('source')
+          rows=json.loads((out/'catalog.json').read_text())
+          cat=json.loads((src/'docs/modules/modules.json').read_text())
+          inventory=[]
+          for r in rows:
+              id=r['id']; m=cat[id]
+              # Resolve only declared source directories, or exact matching module.cfg.
+              dirs=re.findall(r'modules/([A-Za-z0-9_-]+)',m.get('source',''))
+              if id=='sine':dirs=[]
+              elif (src/'modules'/id/'module.cfg').is_file():dirs.insert(0,id)
+              cfg=next((src/'modules'/d/'module.cfg' for d in dirs if (src/'modules'/d/'module.cfg').is_file()),None)
+              config=None
+              if cfg:
+                  config=cfg.read_text()
+                  target=out/'technical/configs'/id/'module.cfg'
+                  target.parent.mkdir(parents=True,exist_ok=True)
+                  shutil.copy2(cfg,target)
+              # Do not infer knob ranges from unrelated source constants.
+              texts={k:m[k] for k in ('description','more','voices','save','imports','tags','source','links','packs') if k in m}
+              r['control_inventory']=dict(documented=texts,build_config=str(target.relative_to(out)) if cfg else None,coverage='DECLARED_METADATA_AND_CONFIG' if cfg else 'DECLARED_METADATA_ONLY',parameter_ranges='NOT_EXHAUSTIVELY_MAPPED',dependencies=m.get('packs',[]))
+              inventory.append(dict(id=id,name=r['name'],config=r['control_inventory']['build_config'] or '',coverage=r['control_inventory']['coverage'],parameter_ranges=r['control_inventory']['parameter_ranges'],dependencies=';'.join(m.get('packs',[]))))
+          assert len(inventory)==52 and len({r['id'] for r in inventory})==52
+          (out/'catalog.json').write_text(json.dumps(rows,ensure_ascii=False,indent=2))
+          with (out/'controls-inventory.csv').open('w',newline='') as f:
+              w=csv.DictWriter(f,fieldnames=inventory[0]);w.writeheader();w.writerows(inventory)
+          print('GATE F04.04 INVENTORY PASS',len(inventory),'configs',sum(bool(r['config']) for r in inventory),'ranges not exhaustively mapped')
+          PY
+          python3 enrich_controls.py
+          cp enrich_controls.py library/
+      - name: F04.05 classify downstream usefulness
+        run: |
+          set -euo pipefail
+          cat > classify.py <<'PY'
+          import json,html
+          from pathlib import Path
+          p=Path('library'); rows=json.loads((p/'catalog.json').read_text())
+          for r in rows:
+              id=r['id']; kind=r['kind']
+              if id=='mirror': targets=['SYNOPTIK','FM1 SCREEN']
+              elif id=='play':targets=['SEQTIK STUDIO']
+              elif id=='xchord':targets=['FM1 CHORDS','SEQTIK STUDIO']
+              elif id=='ble':targets=['FM1 MIDI BRIDGE']
+              elif kind=='effect':targets=['SEQTIK STUDIO','STUDIO LAB']
+              else:targets=['STUDIO LAB','SEQTIK STUDIO']
+              r['proposed_targets']=targets
+              r['integration_status']='RESEARCH_CANDIDATE_NOT_IMPLEMENTED'
+          (p/'catalog.json').write_text(json.dumps(rows,ensure_ascii=False,indent=2))
+          page=(p/'index.html').read_text()
+          esc=lambda x:html.escape(str(x))
+          for r in rows:
+              marker='<h2>'+esc(r['name'])+'</h2>'
+              assert page.count(marker)==1,r['id']
+              start=page.index(marker); end=page.index('</article>',start)
+              extra='<details><summary>Integración y documentación</summary><p>Destinos propuestos: '+esc(', '.join(r['proposed_targets']))+'</p><p>Integración no implementada. Rangos de parámetros no cartografiados exhaustivamente.</p>'
+              if r.get('technical'):
+                  extra+='<p>'+esc(r['technical']['description'])+'</p>'
+                  for f in r['technical']['sources']:extra+='<p><a style="color:#95e3ae" href="'+esc(f['path'])+'">'+esc(f['source_path'])+'</a></p>'
+              cfg=r['control_inventory']['build_config']
+              if cfg:extra+='<p><a style="color:#95e3ae" href="'+esc(cfg)+'">Configuración de compilación original</a></p>'
+              extra+='</details>'
+              page=page[:end]+extra+page[end:]
+          page=page.replace('Biblioteca F04 R2','Biblioteca F04 R3')
+          (p/'index.html').write_text(page)
+          print('GATE F04.05 PASS',len(rows))
+          PY
+          python3 classify.py
+          cp classify.py library/
+      - name: F04.06 independent links hashes and browser validation
+        run: |
+          set -euo pipefail
+          python3 -m pip install playwright
+          python3 -m playwright install --with-deps chromium
+          cat > audit_final.py <<'PY'
+          import json,hashlib,collections
+          from pathlib import Path
+          from html.parser import HTMLParser
+          from playwright.sync_api import sync_playwright
+          p=Path('library').resolve(); rows=json.loads((p/'catalog.json').read_text())
+          assert len(rows)==52 and len({r['id'] for r in rows})==52
+          def walk(x):
+              if isinstance(x,dict):
+                  if 'path' in x and 'sha256' in x:
+                      f=p/x['path']; assert f.is_file() and hashlib.sha256(f.read_bytes()).hexdigest()==x['sha256'],f
+                      yield str(f)
+                  for v in x.values():yield from walk(v)
+              elif isinstance(x,list):
+                  for v in x:yield from walk(v)
+          files=set(walk(rows))
+          class Links(HTMLParser):
+              def __init__(self):super().__init__();self.links=[]
+              def handle_starttag(self,tag,attrs):
+                  for k,v in attrs:
+                      if k in ('src','href') and v:self.links.append(v)
+          parser=Links();parser.feed((p/'index.html').read_text())
+          for link in parser.links:
+              assert not link.startswith(('http:','https:','//')) and (p/link).is_file(),link
+          with sync_playwright() as pw:
+              browser=pw.chromium.launch(headless=True)
+              results=[]
+              for width,height in [(390,844),(1280,800)]:
+                  page=browser.new_page(viewport={'width':width,'height':height})
+                  errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
+                  page.goto((p/'index.html').as_uri())
+                  assert page.locator('article').count()==52
+                  page.locator('#q').fill('CRUSH')
+                  assert page.locator('article:visible').count()>=1
+                  assert page.get_by_role('heading',name='CRUSH',exact=True).is_visible()
+                  page.locator('#q').fill('zz_no_match_zz')
+                  assert page.locator('article:visible').count()==0
+                  page.locator('#q').fill('')
+                  assert page.locator('article:visible').count()==52
+                  assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1')
+                  assert not errors,errors
+                  # Verify browser can actually decode one engine WAV and image offline.
+                  card=page.locator('article').filter(has=page.get_by_role('heading',name='CS-1',exact=True))
+                  a=card.locator('audio').first
+                  duration=a.evaluate("""el=>new Promise((res,rej)=>{el.addEventListener('loadedmetadata',()=>res(el.duration),{once:true});el.addEventListener('error',()=>rej(Error('audio decode')),{once:true});el.load();setTimeout(()=>rej(Error('timeout')),10000)})""")
+                  assert duration>0
+                  image=card.locator('img').first
+                  image.scroll_into_view_if_needed()
+                  page.wait_for_function("(el)=>el.complete && el.naturalWidth>0",arg=image.element_handle())
+                  results.append(dict(width=width,height=height,search=True,audio_seconds=duration,image=True,overflow=False,js_errors=errors))
+                  page.screenshot(path=str(p/f'preview-{width}.png'))
+                  page.close()
+              browser.close()
+          summary=json.loads((p/'SUMMARY.json').read_text())
+          summary.update(utilities_documented=4,controls_inventory=52,classification=52,verified_media_and_source_files=len(files),html_local_links=len(parser.links),browser=results)
+          summary['limitations']=['BIG SCREEN and PLAY original evidence separately preserved; documentation incorporated','BLE and XCHORD not independently functionally accepted','parameter ranges not exhaustively mapped','no physical validation','proposed downstream classification is not implementation']
+          (p/'SUMMARY.json').write_text(json.dumps(summary,indent=2))
+          print('F04_FINAL',json.dumps(summary))
+          PY
+          python3 audit_final.py
+          cp audit_final.py library/
+          cd library
+          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: FM1-DOCK-F04-CATALOG-R3
+          path: library/
+          if-no-files-found: error
