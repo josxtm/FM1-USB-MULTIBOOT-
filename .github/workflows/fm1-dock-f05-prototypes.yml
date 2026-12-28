@@ -1,0 +1,202 @@
+name: FM1 DOCK F05.05-F05.06 control prototypes
+on:
+  push:
+    branches: [audit/fm1-dock-v1.2.0-f01-f02]
+    paths: ['.github/workflows/fm1-dock-f05-prototypes.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  control:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 8
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Recover verified contracts and catalog
+        run: |
+          set -euo pipefail
+          mkdir -p evidence inputs/compat inputs/catalog inputs/play
+          gh run download 52276706826 -R josxtm/FM1-USB-MULTIBOOT- -n FM1-DOCK-F05-COMPAT-R1 -D inputs/compat
+          (cd inputs/compat && sha256sum -c SHA256SUMS)
+          gh run download 52274853256 -R josxtm/FM1-USB-MULTIBOOT- -n FM1-DOCK-F04-CATALOG-R3 -D inputs/catalog
+          (cd inputs/catalog && sha256sum -c SHA256SUMS)
+          gh run download 52224128431 -R josxtm/FM1-USB-MULTIBOOT- -n fm1-dock-f03-play-candidate -D inputs/play
+          echo '870eeea30d0ae0c0e20076e06799c87babec5814a8cc1144d84f14d54ebdcdb2  inputs/play/play-fix.patch' | sha256sum -c
+          git clone --no-checkout https://github.com/joakimeriksson/fm1-dock.git source
+          git -C source checkout --detach 859f94a8efa8e7261e910ccb53dc173446d187ea
+          git -C source apply --check "$PWD/inputs/play/play-fix.patch"
+          git -C source apply "$PWD/inputs/play/play-fix.patch"
+      - name: F05.05 control-only prototypes
+        run: |
+          set -euo pipefail
+          cat > evidence/control.py <<'PY'
+          """Experimental control reference, not production Android code. No audio."""
+          from fractions import Fraction
+          from dataclasses import dataclass
+          import random
+          class Ledger:
+              def __init__(self):self.owners={};self.refs={}
+              def on(self,owner,channel,pitch,velocity):
+                  if owner in self.owners or not (1<=channel<=16 and 0<=pitch<=127 and 1<=velocity<=127):raise ValueError('invalid note')
+                  k=(channel,pitch);self.owners[owner]=k
+                  n=self.refs.get(k,0);self.refs[k]=n+1
+                  return [(channel,pitch,velocity)] if n==0 else []
+              def off(self,owner):
+                  if owner not in self.owners:return []
+                  k=self.owners.pop(owner);self.refs[k]-=1
+                  if self.refs[k]:return []
+                  del self.refs[k];return [(*k,0)]
+              def panic(self):
+                  events=[(*k,0) for k in sorted(self.refs)]
+                  self.owners.clear();self.refs.clear();return events
+          def arp(notes,mode,octaves=1,seed=0):
+              if not 1<=octaves<=4 or any(not 0<=n<=127 for n in notes):raise ValueError('range')
+              ns=list(dict.fromkeys(notes))
+              ns=list(dict.fromkeys(n+12*o for o in range(octaves) for n in ns if n+12*o<=127))
+              if mode=='ORDER':return ns
+              ns.sort()
+              if mode=='UP':return ns
+              if mode=='DOWN':return ns[::-1]
+              if mode=='UPDN':return ns+ns[-2:0:-1]
+              if mode=='RANDOM':random.Random(seed).shuffle(ns);return ns
+              raise ValueError('mode')
+          def tick_frame(tick,bpm):
+              if tick<0 or bpm<=0:raise ValueError('clock')
+              return Fraction(tick*60*44100,960*bpm)
+          class Clock:
+              def __init__(self):self.running=False;self.tick=0
+              def midi(self,status):
+                  if status==0xfa:self.tick=0;self.running=True
+                  elif status==0xfb:self.running=True
+                  elif status==0xfc:self.running=False
+                  elif status==0xf8 and self.running:self.tick+=40
+              def timeout(self):pass # timeout cannot implicitly restart transport
+          @dataclass(frozen=True)
+          class Param:
+              name:str;minimum:int;maximum:int;step:int
+          class FxControl:
+              def __init__(self,params):self.params=params;self.pending={};self.active={}
+              def set(self,key,value):
+                  p=self.params[key]
+                  if type(value)!=int or not p.minimum<=value<=p.maximum or (value-p.minimum)%p.step:raise ValueError('parameter')
+                  self.pending[key]=value
+              def boundary(self):self.active.update(self.pending);self.pending.clear();return dict(self.active)
+          class Admission:
+              def __init__(self,generation,capacity):self.gen=generation;self.cap=capacity;self.last=-1;self.count=0;self.fault=False
+              def offer(self,generation,frame):
+                  if generation!=self.gen:return 'STALE'
+                  if self.fault:return 'FULL'
+                  if frame<0 or frame<self.last:return 'ORDER'
+                  if self.count>=self.cap:self.fault=True;return 'FULL'
+                  self.last=frame;self.count+=1;return 'QUEUED'
+          PY
+          cat > evidence/test_control.py <<'PY'
+          import unittest,json
+          from pathlib import Path
+          from control import *
+          class Tests(unittest.TestCase):
+              def test_collision(self):
+                  l=Ledger();self.assertEqual(l.on('a',1,60,90),[(1,60,90)]);self.assertEqual(l.on('b',1,60,100),[]);self.assertEqual(l.off('a'),[]);self.assertEqual(l.off('b'),[(1,60,0)])
+              def test_channel(self):
+                  l=Ledger();l.on('a',1,60,90);l.on('b',2,60,90);self.assertEqual(l.off('a'),[(1,60,0)]);self.assertEqual(l.panic(),[(2,60,0)])
+              def test_panic(self):
+                  l=Ledger()
+                  for i in range(128):l.on(i,1+i%16,i,64)
+                  self.assertEqual(len(l.panic()),128);self.assertEqual(l.panic(),[]);self.assertEqual(l.owners,{})
+              def test_bad_note(self):
+                  l=Ledger()
+                  for c,n,v in [(0,60,90),(17,60,90),(1,128,90),(1,60,0)]:
+                      with self.assertRaises(ValueError):l.on('a',c,n,v)
+                  self.assertEqual(l.refs,{})
+              def test_duplicate_owner(self):
+                  l=Ledger();l.on('a',1,60,90)
+                  with self.assertRaises(ValueError):l.on('a',1,61,90)
+                  self.assertEqual(l.panic(),[(1,60,0)])
+              def test_unknown_release(self):self.assertEqual(Ledger().off('none'),[])
+              def test_arp_up(self):self.assertEqual(arp([67,60,64],'UP'),[60,64,67])
+              def test_arp_down(self):self.assertEqual(arp([67,60,64],'DOWN'),[67,64,60])
+              def test_arp_updn(self):self.assertEqual(arp([60,64,67],'UPDN'),[60,64,67,64])
+              def test_arp_order(self):self.assertEqual(arp([67,60,64,67],'ORDER'),[67,60,64])
+              def test_arp_random(self):self.assertEqual(arp([60,64,67],'RANDOM',seed=9),arp([60,64,67],'RANDOM',seed=9));self.assertEqual(sorted(arp([60,64,67],'RANDOM')),[60,64,67])
+              def test_arp_octave(self):self.assertEqual(arp([115,127],'UP',2),[115,127])
+              def test_arp_empty(self):self.assertEqual(arp([],'UPDN'),[])
+              def test_arp_range(self):
+                  with self.assertRaises(ValueError):arp([128],'UP')
+              def test_clock(self):
+                  c=Clock();c.midi(0xfa)
+                  for i in range(24):c.midi(0xf8)
+                  self.assertEqual(c.tick,960);c.midi(0xfc);c.timeout();c.midi(0xf8);self.assertEqual(c.tick,960);c.midi(0xfb);c.midi(0xf8);self.assertEqual(c.tick,1000);c.midi(0xfa);self.assertEqual(c.tick,0)
+              def test_exact_time(self):
+                  for bpm in (60,120,180):
+                      self.assertEqual(tick_frame(960*bpm,bpm),60*44100)
+                  self.assertEqual(tick_frame(40,120),Fraction(3675,4))
+              def test_fx_boundary(self):
+                  p={'BITS':Param('BITS',2,16,1)};a=FxControl(p);b=FxControl(p);a.set('BITS',8);self.assertEqual(a.active,{});self.assertEqual(a.boundary(),{'BITS':8});self.assertEqual(b.boundary(),{})
+              def test_fx_reject(self):
+                  a=FxControl({'BITS':Param('BITS',2,16,1)})
+                  for v in (1,17,2.5):
+                      with self.assertRaises(ValueError):a.set('BITS',v)
+                  self.assertEqual(a.boundary(),{})
+              def test_fx_all_declared(self):
+                  d=json.loads(Path('inputs/compat/dsp-contract.json').read_text());count=0
+                  for r in d['effects']:
+                      for f in r['sources']:
+                          for p in f['literal_parameters']:
+                              c=FxControl({p['name']:Param(p['name'],p['min'],p['max'],p['step'])})
+                              self.assertGreater(p['step'],0)
+                              for v in (p['min'],p['default']):
+                                  c.set(p['name'],v);self.assertEqual(c.boundary()[p['name']],v)
+                              with self.assertRaises(ValueError):c.set(p['name'],p['max']+1)
+                              count+=1
+                  self.assertEqual(count,31)
+              def test_admission(self):
+                  a=Admission(2,2);self.assertEqual(a.offer(1,0),'STALE');self.assertEqual(a.offer(2,0),'QUEUED');self.assertEqual(a.offer(2,40),'QUEUED');self.assertEqual(a.offer(2,80),'FULL');self.assertEqual(a.offer(2,81),'FULL')
+              def test_order(self):
+                  a=Admission(1,3);a.offer(1,100);self.assertEqual(a.offer(1,99),'ORDER')
+              def test_catalog(self):
+                  rows=json.loads(Path('inputs/catalog/catalog.json').read_text())
+                  self.assertEqual(len(rows),52);self.assertEqual(len({r['id'] for r in rows}),52)
+                  self.assertEqual(sum(r['kind']=='effect' for r in rows),9)
+                  self.assertEqual(sum(r['validation']=='PASS_SMOKE_VIRTUAL' for r in rows),39)
+          if __name__=='__main__':unittest.main(verbosity=2)
+          PY
+          PYTHONPATH=evidence python3 evidence/test_control.py 2>&1 | tee evidence/tests.log
+          grep -q '^OK$' evidence/tests.log
+          echo 'GATE F05.05 PASS CONTROL ONLY'
+      - name: F05.06 preserve handoff and limitations
+        run: |
+          set -euo pipefail
+          cp inputs/compat/*contract.json evidence/
+          cp inputs/play/play-fix.patch evidence/
+          cp inputs/catalog/catalog.json evidence/catalog-reference.json
+          cp source/LICENSE source/LICENSING.md evidence/
+          cat > evidence/HANDOFF.md <<'EOF'
+          # F05 experimental handoff
+          Baseline SEQTIK GUI R7 2789b3b4cc5640c642d416082ce8f88ab63bbb9c unchanged.
+          PLAY patch recovered and apply checked against pinned DOCK. Python control prototypes are independent reference models, not a port or behavioral equivalence claim.
+          Tests cover generated note ordering, owner collisions, release, clock transport, rational timing, parameter validation and instance-local pending control, admission and catalog.
+          No audio generated. No APK, ARM64 DSP execution, runtime emulation, or physical validation. DSP adapters are control-only; no render callback exists. No backend admitted. H06 blockers remain.
+          Preserve existing Score v2/TIK 960, audio owner, four parts/eight voices. Integrate only after tablet acceptance and explicit release of 1.0 hold. Use existing runtime contracts, don't replace sequencer or duplicate Felucca effects.
+          All further audio testing requires owner authorization consistent with tablet-only policy. Source licensing and per-instance DSP state require review before integration.
+          F05 research deliverable only: production integration remains deferred. No claim that PLAY algorithm matches every prototype event.
+          EOF
+          python3 - <<'PY'
+          import re,json
+          from pathlib import Path
+          p=Path('evidence')
+          n=int(re.search(r'Ran (\d+) tests', (p/'tests.log').read_text())[1])
+          assert n==22,n
+          s=dict(tests=n,passed=n,scope='CONTROL_REFERENCE_ONLY',r7_modified=False,audio_generated=False,apk_built=False,arm64_dsp_validated=False,backend_admitted=False,phase='RESEARCH_HANDOFF_READY')
+          (p/'SUMMARY.json').write_text(json.dumps(s,indent=2))
+          print('GATE F05.06',json.dumps(s))
+          PY
+          cd evidence
+          find . -type f ! -name SHA256SUMS ! -path '*/__pycache__/*' -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          rm -rf __pycache__
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FM1-DOCK-F05-PROTOTYPES-R1
+          path: evidence/
+          if-no-files-found: error
