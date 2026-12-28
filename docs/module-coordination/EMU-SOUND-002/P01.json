@@ -1,0 +1,245 @@
+{
+  "mission": "EMU-SOUND-002",
+  "revision": "R1",
+  "pilot": "P01",
+  "decision": "BLOCKED",
+  "H06": false,
+  "execution_authorized": false,
+  "cost_eur": 0,
+  "source": {
+    "stock": "6aa022580b3f264b58ff60a73896436c0775c5e8",
+    "felucca": "a099e112dafc1654127ad5c9e560257dd0d31159",
+    "engines_gitlink": "9a304aac5b2c29b14f38b8c7777f2dea5531bb92",
+    "analog_sha256": "b71e8edd0ae6e065c8f512e20503e9caba3eb2bfc68ef05eba28f516c7dcaae2",
+    "dsp_sha256": "0c629caf50d1cd60ad23623e7c7593fb3d25d51bf911f9c0da0eb38979565370",
+    "engines_license_sha256": "8d7a6483ea3289b07b1d9d5a4b760c8e6c69d22ca4248cad6fec14afa0ee5f4b",
+    "dispatcher": "c86e7376dcfc55b1f08a5616231648d2db8c4be0",
+    "gha_reference_only": "cf7d4b682255e3855c18d14c7a2b6c2874e19190",
+    "workflow_blob": "29428881e96e92fd2922ace80f928f637ddd0c54",
+    "profile_zip_sha256": "ca297d8eba9a338af7becc0b2ebed95df85ae39e2f6bda2ea84d14e859f3510b",
+    "image": "ubuntu@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391",
+    "packages_sha256": "6843fa3298e3484924cf6d88cfc71f063677b6c0ac37b5b0bf1dbcd063c1db6d",
+    "usr_sha256": "cb2c0fa5db5c6b7977d05ded373b15e5946bedd0f8d2862cc2fb75db252e1d50",
+    "pins": [
+      {
+        "path": "code/lab_contract.py",
+        "bytes": 8833,
+        "sha256": "c12cc677cbe53a5a2758c3e2d56d01430bbddaee07613b6137aae566691e0e15"
+      },
+      {
+        "path": "code/lab_native.py",
+        "bytes": 5528,
+        "sha256": "724fd5064847a34db6af4ceba218a8624a03637f5c00a02fbc1567689d9952fb"
+      },
+      {
+        "path": "code/netguard.py",
+        "bytes": 3944,
+        "sha256": "15aca258b792d0a6cb024bf6b249c9fdeeb2b089274ba2395bfe750f4490deb5"
+      },
+      {
+        "path": "code/lab_dispatch.py",
+        "bytes": 14879,
+        "sha256": "ccf670c48f2588685a5e7c178ed63f1aedb06e46f8f5a93443734ebc2812e77e"
+      },
+      {
+        "path": "code/pcm_capture.py",
+        "bytes": 3028,
+        "sha256": "566d5cb625ed3b2065c4ad3a63817a11e5c61ebf39e2a38a3590d67fd4a012fd"
+      },
+      {
+        "path": "code/verify_pcm24.py",
+        "bytes": 9951,
+        "sha256": "900f596a57e2e5b8a81b51eeb57d6d548541dd28fd13fecff5480318fdf208e0"
+      },
+      {
+        "path": "inputs/engine.tar.gz",
+        "bytes": 3039602,
+        "sha256": "68ab90db2ed4aac39de8f97c48c934350a5c489c5ab50669d56b2aef26a2d5d0"
+      },
+      {
+        "path": "inputs/input.fwsc",
+        "bytes": 610286,
+        "sha256": "fdc33af18a8af69a5c4a490afe94e116a5b486608ebb0a17ecb6e539ee3c4ebe"
+      }
+    ]
+  },
+  "cases": {
+    "A": {
+      "request": {
+        "capabilities": [
+          "usb.audio.in.s16le"
+        ],
+        "duration_ms": 3000,
+        "engine_sha256": "dcd6016abb2c8166e919ff9b4742543f04b1df916c568b5fe80afdf1774302b6",
+        "events": [],
+        "mode": "FULL_SYSTEM",
+        "profile": "native-felucca-184",
+        "schema": "fm1.emulator.test/v1",
+        "subject_kind": "FWSC",
+        "subject_sha256": "fdc33af18a8af69a5c4a490afe94e116a5b486608ebb0a17ecb6e539ee3c4ebe"
+      },
+      "request_sha256": "33ea3023af6fe4d0c3f780360f67dc2fd5f758d24a017b4127e7d17f34a4fcb4",
+      "status": "PLANNED_NOT_EXECUTED",
+      "expected_settings_subset": {
+        "mode": "FULL_SYSTEM",
+        "firmware_sha256": "fdc33af18a8af69a5c4a490afe94e116a5b486608ebb0a17ecb6e539ee3c4ebe",
+        "engine_sha256": "dcd6016abb2c8166e919ff9b4742543f04b1df916c568b5fe80afdf1774302b6",
+        "duration_ms": 3000,
+        "usb": true,
+        "keys": "",
+        "usb_events": [],
+        "interpreter": false
+      },
+      "worker_environment": {
+        "PATH": "/usr/bin:/bin",
+        "LANG": "C",
+        "HOME": "/nonexistent",
+        "FM1_BENCH_KEYS": "",
+        "FM1_USB_TRACE": "1",
+        "FM1_USB_SEND": "",
+        "FM1_USB_WAV": "usb.raw",
+        "FM1_USB_RATE": "44100"
+      }
+    },
+    "B": {
+      "request": {
+        "capabilities": [
+          "usb.audio.in.s16le",
+          "usb.midi.host_to_device"
+        ],
+        "duration_ms": 3000,
+        "engine_sha256": "dcd6016abb2c8166e919ff9b4742543f04b1df916c568b5fe80afdf1774302b6",
+        "events": [
+          {
+            "at_ms": 2000,
+            "channel": 1,
+            "note": 62,
+            "transport": "usb",
+            "type": "note_on",
+            "velocity": 80
+          },
+          {
+            "at_ms": 2300,
+            "channel": 1,
+            "note": 62,
+            "transport": "usb",
+            "type": "note_off",
+            "velocity": 0
+          }
+        ],
+        "mode": "FULL_SYSTEM",
+        "profile": "native-felucca-184",
+        "schema": "fm1.emulator.test/v1",
+        "subject_kind": "FWSC",
+        "subject_sha256": "fdc33af18a8af69a5c4a490afe94e116a5b486608ebb0a17ecb6e539ee3c4ebe"
+      },
+      "request_sha256": "f251e4ee5bf4054e759601ef07b0ab37d66affe5cea635e0c54a9c5f7d672b8f",
+      "status": "PLANNED_NOT_EXECUTED",
+      "expected_settings_subset": {
+        "mode": "FULL_SYSTEM",
+        "firmware_sha256": "fdc33af18a8af69a5c4a490afe94e116a5b486608ebb0a17ecb6e539ee3c4ebe",
+        "engine_sha256": "dcd6016abb2c8166e919ff9b4742543f04b1df916c568b5fe80afdf1774302b6",
+        "duration_ms": 3000,
+        "usb": true,
+        "keys": "",
+        "usb_events": [
+          [
+            2000,
+            "903e50"
+          ],
+          [
+            2300,
+            "803e00"
+          ]
+        ],
+        "interpreter": false
+      },
+      "worker_environment": {
+        "PATH": "/usr/bin:/bin",
+        "LANG": "C",
+        "HOME": "/nonexistent",
+        "FM1_BENCH_KEYS": "",
+        "FM1_USB_TRACE": "1",
+        "FM1_USB_SEND": "2000:903e50;2300:803e00",
+        "FM1_USB_WAV": "usb.raw",
+        "FM1_USB_RATE": "44100"
+      }
+    }
+  },
+  "order": [
+    "A",
+    "B"
+  ],
+  "retries": 0,
+  "worker_argv_only_inside_original_sandbox": [
+    "/usr/bin/prlimit",
+    "--as=1073741824",
+    "--cpu=40",
+    "--fsize=67108864",
+    "--nofile=128",
+    "--core=0",
+    "--",
+    "/inputs/fm1-live",
+    "--fwsc",
+    "/inputs/input.fwsc",
+    "--shot",
+    "3000",
+    "--lcd-only",
+    "--midi",
+    "none",
+    "--usb"
+  ],
+  "criteria": {
+    "rate_hz": 44100,
+    "channels": 2,
+    "valid_bits": 16,
+    "underruns": 0,
+    "ack_B": 2,
+    "wav_data_equals_raw": true,
+    "frame_zero_virtual_ms": null,
+    "alignment": "INCONCLUSIVE",
+    "window_ms": 200,
+    "search_margin_ms": 100,
+    "rms_floor_dbfs": -90,
+    "min_delta_db": 12,
+    "peak_exclusive_dbfs": -1,
+    "clipped_samples": 0
+  },
+  "public_return": {
+    "max_total_bytes": 32768,
+    "allowed_numeric_metrics": [
+      "frames",
+      "rate_hz",
+      "channels",
+      "valid_bits",
+      "packets",
+      "empty",
+      "underruns",
+      "ack_count",
+      "peak_l",
+      "peak_r",
+      "rms_l",
+      "rms_r",
+      "dc_l",
+      "dc_r",
+      "clip_count",
+      "wav_equal",
+      "alignment_known"
+    ],
+    "allowed_sha256": [
+      "request",
+      "receipt",
+      "raw",
+      "wav",
+      "manifest"
+    ],
+    "audio_retention": false,
+    "logs": false,
+    "artifacts": false,
+    "unknown_fields": "reject"
+  },
+  "pending": [
+    "audited_ephemeral_verifier_and_metrics_only_export",
+    "audit_before_separate_H06"
+  ]
+}
