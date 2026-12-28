@@ -1,0 +1,73 @@
+name: FM1 DOCK F03.06 MIDI semantic audit R3
+on:
+  push:
+    branches: [audit/fm1-dock-v1.2.0-f01-f02]
+    paths: ['.github/workflows/fm1-dock-f03-midi-r3.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Recover R2 without emulation
+        run: |
+          mkdir -p inputs evidence
+          gh run download 52268084671 -R josxtm/FM1-USB-MULTIBOOT- -n FM1-DOCK-F03.06-MIDI-REVIEW-R2 -D inputs
+      - name: Replay captured MIDI with channel-mode semantics
+        run: |
+          set -euo pipefail
+          cat > evidence/replay.py <<'PY'
+          import json, collections
+          from pathlib import Path
+          results=[]
+          for name in ('amb','dub','fomni','hyp'):
+              d=Path('inputs')/name
+              events=json.loads((d/'midi.json').read_text())
+              stop=json.loads((d/'request.json').read_text())['stop_ms']
+              count=collections.Counter()
+              single=set(); sustained=set(); pedal=[False]*16
+              modes=[]; duplicates=[]; extra=[]; timeline=[]
+              for t,st,n,v in events:
+                  c=st&15; k=(c,n); typ=st&240
+                  if typ==144 and v:
+                      if count[k]: duplicates.append([t,c+1,n,v])
+                      count[k]+=1; single.add(k); sustained.discard(k)
+                  elif typ==128 or (typ==144 and not v):
+                      if count[k]: count[k]-=1
+                      else: extra.append([t,c+1,n])
+                      if k in single and pedal[c]: sustained.add(k)
+                      single.discard(k)
+                  elif typ==176 and n in (64,120,121,123,124,125,126,127):
+                      modes.append([t,c+1,n,v])
+                      if n==64:
+                          pedal[c]=v>=64
+                          if not pedal[c]: sustained={k for k in sustained if k[0]!=c}
+                      elif n==121:
+                          pedal[c]=False
+                          sustained={k for k in sustained if k[0]!=c}
+                      else:
+                          if n!=120 and pedal[c]: sustained.update(k for k in single if k[0]==c)
+                          for key in list(count):
+                              if key[0]==c: count[key]=0
+                          single={k for k in single if k[0]!=c}
+                          if n==120: sustained={k for k in sustained if k[0]!=c}
+                  if t>=stop: timeline.append([t,st,n,v,sum(count.values()),len(single),len(sustained)])
+              fmt=lambda keys: [f'{c+1}:{n}' for c,n in sorted(keys)]
+              row=dict(id=name,events=len(events),channel_modes=modes,duplicate_on=duplicates,unmatched_off=extra,count_active={f'{c+1}:{n}':v for (c,n),v in count.items() if v},single_active=fmt(single),sustained=fmt(sustained),pedal_channels=[i+1 for i,v in enumerate(pedal) if v],post_stop_timeline=timeline)
+              (Path('evidence')/f'{name}.json').write_text(json.dumps(row,indent=2))
+              summary={k:v for k,v in row.items() if k not in ('duplicate_on','unmatched_off','post_stop_timeline')}
+              summary.update(duplicate_count=len(duplicates),unmatched_count=len(extra))
+              results.append(summary)
+              print('MIDI_R3',json.dumps(summary))
+          Path('evidence/summary.json').write_text(json.dumps(results,indent=2))
+          PY
+          python3 evidence/replay.py | tee evidence/replay.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: FM1-DOCK-F03.06-MIDI-SEMANTICS-R3
+          path: evidence/
