@@ -1,0 +1,74 @@
+name: FM1 DOCK F08 SEQTIK handoff
+on:
+  push:
+    branches: [audit/fm1-dock-v1.2.0-f01-f02]
+    paths: ['.github/workflows/fm1-dock-f08-seqtik.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  handoff:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 8
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Recover F04 F05 F07 evidence
+        run: |
+          set -euo pipefail
+          mkdir -p inputs/{catalog,compat,control,harmony} evidence
+          gh run download 52274853256 -R josxtm/FM1-USB-MULTIBOOT- -n FM1-DOCK-F04-CATALOG-R3 -D inputs/catalog
+          gh run download 52276706826 -R josxtm/FM1-USB-MULTIBOOT- -n FM1-DOCK-F05-COMPAT-R1 -D inputs/compat
+          gh run download 52278600568 -R josxtm/FM1-USB-MULTIBOOT- -n FM1-DOCK-F05-PROTOTYPES-R1 -D inputs/control
+          gh run download 52282134195 -R josxtm/FM1-USB-MULTIBOOT- -n FM1-DOCK-F07-XCHORD-R3 -D inputs/harmony
+          for d in inputs/*; do (cd "$d" && sha256sum -c SHA256SUMS); done
+      - name: F08 consolidate candidate backlog without production changes
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json,hashlib
+          from pathlib import Path
+          p=Path('evidence')
+          rows=json.loads(Path('inputs/catalog/catalog.json').read_text())
+          assert len(rows)==len({r['id'] for r in rows})==52
+          summary=json.loads(Path('inputs/control/SUMMARY.json').read_text())
+          assert summary['tests']==summary['passed']==22 and not summary['audio_generated'] and not summary['r7_modified']
+          assert 'Ran 13 tests' in Path('inputs/harmony/tests.log').read_text()
+          ex=json.loads(Path('inputs/harmony/examples.json').read_text())
+          assert any(x['between']==4 and x['distinct']==6 for x in ex)
+          tasks=[
+            ('S01','R7 physical acceptance and preserved projects','GATE',[], 'Tablet tests, existing 10/62 and transport, backup; no APK changes until release'),
+            ('S02','Owner-aware note release and MIDI clock','HIGH',['S01'],'Compare F05 ledger against Live and Output; preserve Score and owner; test collisions stop pause background'),
+            ('S03','XCHORD chord insertion and progression','HIGH',['S01','S02'],'Explicit editable notes, atomic undo, preserve endpoint voicings; safe octave adaptation; tablet listening'),
+            ('S04','PLAY arpeggiator','HIGH',['S01','S02'],'Adapt corrected PLAY R3 source behavior, TIK960 scheduling, no replacement of main sequencer'),
+            ('S05','CRUSH PHASER TREMOLO FLANGER','HIGH',['S01'],'Independent per-instance state, block boundary parameters, ARM64 tests; no replacement of existing effects'),
+            ('S06','Other DOCK effects','MEDIUM',['S05'],'Compare existing Felucca Drive Chorus Delay Reverb before adding alternatives'),
+            ('S07','Motor catalog and source portability','HIGH',['S01'],'39 catalog engines are candidates, not 39 new instruments; deduplicate existing engines, verify licenses, per-engine ARM64 admission'),
+            ('S08','Firmware emulation backend','RESEARCH',['S01','S02'],'Resolve H06 admission boot PCM rate sync panic, measure tablet CPU and memory; no direct JieLi binaries in JNI'),
+          ]
+          records=[dict(id=i,task=n,priority=pr,dependencies=dep,acceptance=a,status='STAND_BY' if i!='S01' else 'PHYSICAL_ACCEPTANCE_PENDING') for i,n,pr,dep,a in tasks]
+          assert len({r['id'] for r in records})==len(records)
+          for i,r in enumerate(records):assert set(r['dependencies'])<=set(x['id'] for x in records[:i])
+          out=dict(reference='2789b3b4cc5640c642d416082ce8f88ab63bbb9c',scope='RESEARCH_HANDOFF_ONLY',F06='STAND_BY',production_release_authorized=False,catalog_entries=52,control_tests=22,harmony_r3_tests=13,backlog=records)
+          (p/'ROADMAP.json').write_text(json.dumps(out,indent=2))
+          (p/'ROADMAP.md').write_text('# SEQTIK STUDIO — DOCK research handoff\n\nR7 unchanged. F06 parked. 1.0 on hold until tablet acceptance and owner release.\n\n'+'\n'.join('## '+r['id']+' '+r['task']+'\n'+r['priority']+' | '+r['status']+'\nDependencies: '+', '.join(r['dependencies'])+'\n'+r['acceptance']+'\n' for r in records))
+          (p/'catalog-reference.json').write_text(json.dumps(rows,indent=2))
+          print('F08_BACKLOG',len(records),'entries; 52 catalog; 22 control and 13 R3 historical tests; no production admission')
+          PY
+          cp inputs/control/{control.py,test_control.py,play-contract.json,dsp-contract.json,runtime-contract.json,play-fix.patch,HANDOFF.md} evidence/
+          mv evidence/HANDOFF.md evidence/F05-HANDOFF.md
+          cp inputs/harmony/{harmony.py,progression_r2.py,test_harmony.py,examples.json,HANDOFF.md} evidence/
+          mv evidence/HANDOFF.md evidence/F07-HANDOFF.md
+          cp inputs/harmony/{LICENSE,LICENSING.md} evidence/
+          cat > evidence/README.md <<'EOF'
+          Research transfer only; no APK, audio generation, production merge, or physical validation. F06 parked by owner, not marked complete. Original firmware source and licensing restrictions remain applicable. R7 existing features must be compared before implementing any candidate. 1.0 release remains unauthorized. Historical test fixtures may require original input directories; full evidence retained separately in F04/F05/F07 artifacts. Catalog-reference paths refer to original F04 bundle, not embedded multimedia.
+          EOF
+          cd evidence
+          sha256sum * > /tmp/manifest
+          cp /tmp/manifest SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FM1-DOCK-F08-SEQTIK-HANDOFF-R1
+          path: evidence/
+          if-no-files-found: error
