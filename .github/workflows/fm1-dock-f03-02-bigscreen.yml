@@ -1,0 +1,495 @@
+name: FM1 DOCK F03.02 BIG SCREEN — STOCK 0.6.0
+on:
+  push:
+    branches: [audit/fm1-dock-v1.2.0-f01-f02]
+    paths: ['.github/workflows/fm1-dock-f03-02-bigscreen.yml']
+permissions:
+  actions: read
+  contents: read
+concurrency:
+  group: fm1-dock-f03-02-bigscreen
+  cancel-in-progress: false
+jobs:
+  provision:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-22.04
+    timeout-minutes: 10
+    steps:
+      - name: Validate original admission gates and run one fixed DOCK campaign
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = 'josxtm/FM1-USB-MULTIBOOT-'
+          test "$GITHUB_REF" = 'refs/heads/audit/fm1-dock-v1.2.0-f01-f02'
+          test "$GITHUB_ACTOR" = 'josxtm'
+          test "$GITHUB_ACTOR_ID" = '5718144'
+          test "$GITHUB_EVENT_NAME" = push
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          python3 - <<'PY'
+          import json, os, re, urllib.request
+          e=json.load(open(os.environ['GITHUB_EVENT_PATH']))
+          before,after=e['before'],e['after']
+          if not (e['ref']==os.environ['GITHUB_REF'] and after==os.environ['GITHUB_SHA'] and not e.get('forced') and not e.get('deleted') and all(re.fullmatch(r'[0-9a-f]{40}',x) and x!='0'*40 for x in (before,after))):
+              raise SystemExit('admission trigger')
+          url='https://api.github.com/repos/josxtm/FM1-USB-MULTIBOOT-/compare/'+before+'...'+after
+          with urllib.request.urlopen(url,timeout=20) as f:
+              result=json.loads(f.read(2097153))
+          files=result['files']
+          if not (result['status']=='ahead' and result['ahead_by']==1 and len(files)==1 and files[0]['status']=='added' and files[0]['filename']=='.github/workflows/fm1-dock-f03-02-bigscreen.yml'):
+              raise SystemExit('one distinct approved pilot file required')
+          assert before=='fa2eea31aee98a72be10f712fd7ac2ab2544e108'
+          print('DOCK_OWNER_ADMISSION_20261228_TRIGGER_PASS')
+          PY
+          test "$(uname -m)" = x86_64
+          test "$(id -u)" -ne 0
+          test -f /sys/fs/cgroup/cgroup.controllers
+          test "$(ps -p 1 -o comm=)" = systemd
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends bubblewrap
+          /usr/bin/bwrap --version
+          root="$(sudo mktemp -d /run/fm1-v2-work.XXXXXX)"
+          usrroot="$(sudo mktemp -d /run/fm1-v2-userspace.XXXXXX)"
+          cname="fm1-dock-usr-v2-${GITHUB_RUN_ID}"
+          basec="${cname}-base"
+          unit="fm1-dock-f03-02-${GITHUB_RUN_ID}.service"
+          mounted=0
+          usr_mounted=0
+          cleanup() {
+            sudo systemctl stop "$unit" >/dev/null 2>&1 || true
+            docker rm -f "$cname" "$basec" >/dev/null 2>&1 || true
+            if [ "$usr_mounted" -eq 1 ]; then sudo umount "$usrroot"; fi
+            if [ "$mounted" -eq 1 ]; then sudo umount "$root"; fi
+            sudo rmdir "$usrroot" "$root"
+          }
+          trap cleanup EXIT
+          sudo mount -t tmpfs -o size=134217728,nr_inodes=1024,nosuid,nodev,mode=0755 tmpfs "$root"
+          mounted=1
+          sudo mount -t tmpfs -o size=805306368,nr_inodes=65536,nosuid,nodev,mode=0755 tmpfs "$usrroot"
+          usr_mounted=1
+          sudo install -d -m 0755 "$usrroot/base"
+          sudo install -d -m 0700 "$root/logs"
+          image='ubuntu@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391'
+          timeout 90s docker pull --platform linux/amd64 "$image" 2>&1 | sudo tee "$root/logs/pull.log" >/dev/null
+          docker create --name "$basec" --platform linux/amd64 --read-only "$image" /bin/true >/dev/null
+          timeout 60s docker export "$basec" | sudo tar -xf - -C "$usrroot/base" --no-same-owner
+          docker rm "$basec" >/dev/null
+          sudo install -d -m 0755 "$usrroot/base/dev"
+          for n in null zero random urandom; do
+            test ! -e "$usrroot/base/dev/$n"
+            sudo touch "$usrroot/base/dev/$n"
+          done
+          # Whole writable staging root is bounded and separate from the read-only outer container.
+          # Only four standard virtual kernel devices are available in the staging chroot.
+          rc=0
+          timeout 180s docker run -i --name "$cname" --platform linux/amd64 --read-only \
+            --memory=1g --memory-swap=1g --pids-limit=64 --cpus=1 --log-driver none \
+            --mount "type=bind,src=$usrroot/base,dst=/mnt/fmroot" \
+            --mount type=bind,src=/dev/null,dst=/mnt/fmroot/dev/null \
+            --mount type=bind,src=/dev/zero,dst=/mnt/fmroot/dev/zero,readonly \
+            --mount type=bind,src=/dev/random,dst=/mnt/fmroot/dev/random,readonly \
+            --mount type=bind,src=/dev/urandom,dst=/mnt/fmroot/dev/urandom,readonly \
+            --tmpfs /tmp:rw,size=8388608,nr_inodes=1024,mode=1777 \
+            --tmpfs /run:rw,size=8388608,nr_inodes=1024 \
+            "$image" /bin/bash -se 2>&1 <<'SH' | sudo tee "$root/logs/provision.log" >/dev/null || rc=$?
+          set -euo pipefail
+          dest=/mnt/fmroot
+          test -d "$dest/usr" && test -d "$dest/var/lib/dpkg"
+          test "$(stat -c '%F' "$dest/dev/null")" = 'character special file'
+          test ! -e "$dest/dev/snd" && test ! -e "$dest/dev/bus/usb"
+          cp --remove-destination /etc/resolv.conf "$dest/etc/resolv.conf"
+          if [ ! -x "$dest/usr/sbin/policy-rc.d" ]; then
+            printf '#!/bin/sh\nexit 101\n' > "$dest/usr/sbin/policy-rc.d"
+            chmod 0755 "$dest/usr/sbin/policy-rc.d"
+          fi
+          chroot "$dest" /usr/bin/env -i PATH=/usr/sbin:/usr/bin:/sbin:/bin LANG=C DEBIAN_FRONTEND=noninteractive /bin/bash -ec '
+            apt-get update -qq
+            apt-get install -y --no-install-recommends iproute2=6.1.0-1ubuntu6.4
+            test "$(dpkg-query -W -f="\${Version}" iproute2)" = "6.1.0-1ubuntu6.4"
+            echo FIXED_IPROUTE2_PASS
+            apt-get install -y --no-install-recommends python3 iproute2 util-linux libasound2t64 libx11-6 libxkbcommon0 libxcursor1 libxrandr2 libxi6 libudev1 libgl1 libxext6 libxinerama1
+            dpkg --audit > /var/lib/fm1-dpkg-audit.txt
+            test ! -s /var/lib/fm1-dpkg-audit.txt
+            dpkg-query -W -f="\${binary:Package}\t\${Version}\t\${Architecture}\n" | LC_ALL=C sort > /var/lib/fm1-package-inventory.tsv
+            apt-get clean
+            echo FULL_DEPENDENCIES_PASS
+          '
+          SH
+          # Exact causal output, if any, remains bounded; no alternate retry.
+          if [ "$rc" -ne 0 ]; then
+            sudo grep -Ein -C 5 'dpkg: error|read-only file|unable to|no space left|not permitted|sub-process|cannot |failed|FIXED_IPROUTE2_PASS' "$root/logs/provision.log" | tail -n 100 || true
+            sudo tail -n 20 "$root/logs/provision.log"
+            exit "$rc"
+          fi
+          sudo grep -qx FIXED_IPROUTE2_PASS "$root/logs/provision.log"
+          sudo grep -qx FULL_DEPENDENCIES_PASS "$root/logs/provision.log"
+          docker rm "$cname" >/dev/null
+          # Staging is no longer writable after the custodian completes installation.
+          sudo mount -o remount,ro,nosuid,nodev "$usrroot"
+          sudo python3 - "$usrroot/base" "$root/logs" <<'PY'
+          import hashlib, json, os, pathlib, stat, sys
+          base=pathlib.Path(sys.argv[1]); out=pathlib.Path(sys.argv[2])
+          def require(x,label):
+              if not x: raise RuntimeError(label)
+          def digest(path):
+              h=hashlib.sha256()
+              with path.open('rb') as f:
+                  for b in iter(lambda:f.read(1024*1024),b''): h.update(b)
+              return h.hexdigest()
+          require(os.statvfs(base).f_flag & os.ST_RDONLY,'frozen stage')
+          require((base/'var/lib/fm1-dpkg-audit.txt').stat().st_size==0,'dpkg audit')
+          pkg=base/'var/lib/fm1-package-inventory.tsv'
+          packages=pkg.read_text().splitlines()
+          inventory={}
+          for line in packages:
+              name,version,arch=line.split('\t')
+              require(bool(name and version and arch),'inventory fields')
+              inventory[name.split(':')[0]]=version
+          deps='python3 iproute2 util-linux libasound2t64 libx11-6 libxkbcommon0 libxcursor1 libxrandr2 libxi6 libudev1 libgl1 libxext6 libxinerama1'.split()
+          require(all(n in inventory for n in deps) and inventory['iproute2']=='6.1.0-1ubuntu6.4','all packages')
+          usr=base/'usr'
+          def manifest():
+              rows=[]
+              counts={'regular':0,'symlink':0,'directory':0,'regular_bytes':0}
+              for root,dirs,files in os.walk(usr,followlinks=False):
+                  for n in sorted(dirs+files):
+                      p=pathlib.Path(root)/n; st=p.lstat()
+                      e={'path':p.relative_to(usr).as_posix(),'mode':stat.S_IMODE(st.st_mode),'uid':st.st_uid,'gid':st.st_gid}
+                      if p.is_symlink(): e.update(type='symlink',target=os.readlink(p)); counts['symlink']+=1
+                      elif stat.S_ISREG(st.st_mode):
+                          e.update(type='regular',bytes=st.st_size,sha256=digest(p)); counts['regular']+=1; counts['regular_bytes']+=st.st_size
+                      elif stat.S_ISDIR(st.st_mode): e.update(type='directory'); counts['directory']+=1
+                      else: raise RuntimeError('unexpected userspace member')
+                      rows.append(e)
+              raw=b''.join((json.dumps(x,sort_keys=True,separators=(',',':'))+'\n').encode() for x in sorted(rows,key=lambda x:x['path']))
+              return raw,counts
+          raw,counts=manifest()
+          require(len(raw)<=32*1024*1024,'manifest size')
+          (out/'usr-manifest.jsonl').write_bytes(raw)
+          reread,again=manifest()
+          require(raw==reread and counts==again,'independent reread parity')
+          require(digest(pkg)=='6843fa3298e3484924cf6d88cfc71f063677b6c0ac37b5b0bf1dbcd063c1db6d','accepted package inventory drift')
+          require(hashlib.sha256(raw).hexdigest()=='cb2c0fa5db5c6b7977d05ded373b15e5946bedd0f8d2862cc2fb75db252e1d50','accepted userspace manifest drift')
+          print('FIXED_IPROUTE2_PASS')
+          print('FULL_DEPENDENCIES_PASS',json.dumps({n:inventory[n] for n in deps},sort_keys=True))
+          print('PACKAGE_INVENTORY_SHA256',digest(pkg),'rows',len(packages),'bytes',pkg.stat().st_size)
+          for line in packages: print('PACKAGE',line)
+          print('USR_MANIFEST_SHA256',hashlib.sha256(raw).hexdigest(),'bytes',len(raw),json.dumps(counts,sort_keys=True))
+          print('READ_ONLY_INTEGRITY_PASS',json.dumps({'rootfs_bytes':os.statvfs(base).f_blocks*os.statvfs(base).f_frsize,'rootfs_inodes':os.statvfs(base).f_files,'firmware_executed':False,'engine_downloaded':False},sort_keys=True))
+          PY
+          sudo install -d -m 0755 "$root/code" "$root/inputs"
+          sudo install -d -o nobody -g nogroup -m 0700 "$root/work"
+          sudo install -d -m 0700 "$root/return"
+          fetch() {
+            sudo curl --fail --silent --show-error --location --max-time 40 --max-filesize "$2" --proto '=https' --proto-redir '=https' "$1" -o "$3"
+            test "$(sudo stat -c '%s' "$3")" = "$2"
+            printf '%s  %s\n' "$4" "$3" | sudo sha256sum -c -
+          }
+          base='https://raw.githubusercontent.com/josxtm/FM1-USB-MULTIBOOT-/c86e7376dcfc55b1f08a5616231648d2db8c4be0/fm1-practice/knowledge-base/emulator/headless'
+          fetch "$base/lab_contract.py" 8833 "$root/code/lab_contract.py" c12cc677cbe53a5a2758c3e2d56d01430bbddaee07613b6137aae566691e0e15
+          fetch "$base/lab_native.py" 5528 "$root/code/lab_native.py" 724fd5064847a34db6af4ceba218a8624a03637f5c00a02fbc1567689d9952fb
+          fetch "$base/netguard.py" 3944 "$root/code/netguard.py" 15aca258b792d0a6cb024bf6b249c9fdeeb2b089274ba2395bfe750f4490deb5
+          fetch "$base/lab_dispatch.py" 14879 "$root/code/lab_dispatch.py" ccf670c48f2588685a5e7c178ed63f1aedb06e46f8f5a93443734ebc2812e77e
+          fetch "$base/pcm_capture.py" 3028 "$root/code/pcm_capture.py" 566d5cb625ed3b2065c4ad3a63817a11e5c61ebf39e2a38a3590d67fd4a012fd
+          fetch "$base/verify_pcm24.py" 9951 "$root/code/verify_pcm24.py" 900f596a57e2e5b8a81b51eeb57d6d548541dd28fd13fecff5480318fdf208e0
+          fetch 'https://github.com/joakimeriksson/fm1-emu/releases/download/v0.6.0/fm1-emu-0.6.0-linux-x86_64.tar.gz' 3039602 "$root/inputs/engine.tar.gz" 68ab90db2ed4aac39de8f97c48c934350a5c489c5ab50669d56b2aef26a2d5d0
+          fetch 'https://github.com/joakimeriksson/fm1-dock/releases/download/v1.2.0/fm1-dock-1.2.0-empty.fwsc' 611118 "$root/inputs/input.fwsc" 650d176c541985b2bdddd1247aeac0c2aaa3634784622926e84bfe5df826a615
+          # Only the existing F02 artifact, no compilation. Token scoped read-only and never in sandbox.
+          curl --fail --silent --show-error --location --max-time 45 --max-filesize 25904 --proto '=https' --proto-redir '=https' -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' 'https://api.github.com/repos/josxtm/FM1-USB-MULTIBOOT-/actions/artifacts/18018861158/zip' -o "$RUNNER_TEMP/f03-modules.zip"
+          unset GH_TOKEN
+          test "$(stat -c '%s' "$RUNNER_TEMP/f03-modules.zip")" = 25904
+          echo "0b53fc819c803f5fdb139c3a8685ce207e07f514c8a5ee6c6bf8d9a5916c0f47  $RUNNER_TEMP/f03-modules.zip" | sha256sum -c -
+          sudo python3 - "$root" "$RUNNER_TEMP/f03-modules.zip" <<'PY'
+          import hashlib,pathlib,sys,zipfile
+          with zipfile.ZipFile(sys.argv[2]) as z:
+              if z.testzip() is not None or len(z.namelist())!=9: raise SystemExit('artifact CRC')
+              b=z.read('mirror.dock')
+          if len(b)!=1500 or hashlib.sha256(b).hexdigest()!='9baeecf80e952d172b31f5abeebc25803c07a61e6cce3408b7d01ad47994664c': raise SystemExit('module identity')
+          (pathlib.Path(sys.argv[1])/'inputs'/'mirror.dock').write_bytes(b)
+          print('F02_ORIGINAL_MODULE_PASS')
+          PY
+          rm "$RUNNER_TEMP/f03-modules.zip"
+          dockbase='https://raw.githubusercontent.com/joakimeriksson/fm1-dock/859f94a8efa8e7261e910ccb53dc173446d187ea/tools'
+          fetch "$dockbase/dock.py" 18727 "$root/code/dock.py" fbeaa4755ff86a34f588fde720f62e865cdd14948af787fffc3aed274b5cd011
+          fetch "$dockbase/hbmod.py" 23648 "$root/code/hbmod.py" 5f20bfd5387ba1cb923468b1e908758b88505dab0a2ab291fa5f79d1a38816c4
+          fetch "$dockbase/hbdeploy.py" 19448 "$root/code/hbdeploy.py" 9c4c0e0c25786f09416926fe881d6d46f69fc4f03725270f720833a70014c12c
+          fetch "$dockbase/build.py" 27943 "$root/code/build.py" 9ec13263137057770fe7467578f4303bdfa847848a1c56c8f39fb202f76da36a
+          fetch "$dockbase/fm1pkg_make.py" 10967 "$root/code/fm1pkg_make.py" 5b1b13fbe10f5b0a2a85dcc91077ef4609ca06f92d77db355e62302c938ad444
+          fetch "$dockbase/lz4blk.py" 2508 "$root/code/lz4blk.py" bede501ca8774ba6942b35ad2c43823e9f48f13d0fb001ef9b73cdaf41460e16
+          sudo tee "$root/code/worker.py" >/dev/null <<'PY'
+          """One fixed FM1-DOCK virtual campaign. Run only inside original bwrap."""
+          import hashlib, json, os, pathlib, re, shutil, struct, subprocess, sys
+          from pathlib import Path
+          sys.path.insert(0,'/code')
+          from netguard import worker_probe
+          from hbdeploy import din_script
+          from dock import read_log
+          import hbmod
+          def require(x,label):
+              if not x: raise RuntimeError(label)
+          def digest(p):
+              with open(p,'rb') as f: return hashlib.file_digest(f,'sha256').hexdigest()
+          W=H=240;N=W*H
+          PREFIX=b'\xf0\x7d\x42\x53'
+          def rgb565(v):
+              r,g,b=(v>>11)&31,(v>>5)&63,v&31
+              return (r<<3|r>>2,g<<2|g>>4,b<<3|b>>2)
+          def raw565(fb):return struct.pack('<%dH'%N,*fb)
+          def packhash(c):return ((c>>11)*3+((c>>5)&63)*5+(c&31)*7)&63
+          def u14(a,b):return a|(b<<7)
+          class Decoder:
+           def __init__(self):
+            self.fb=[0]*N;self.covered=bytearray(N);self.info=self.rects=self.sync=self.bytes=0;self.rect_pixels=0
+           def consume(self,m):
+            if not m.startswith(PREFIX):return
+            if len(m)<6 or len(m)>128 or m[-1]!=247 or any(x>127 for x in m[1:-1]):raise ValueError('bad framing')
+            self.bytes+=len(m)
+            if m[4]==1:
+             if len(m)!=12 or m[5]!=2 or (u14(*m[6:8]),u14(*m[8:10]),m[10])!=(240,240,0):raise ValueError('bad INFO')
+             self.info+=1;return
+            if m[4]==3:
+             if len(m)!=6:raise ValueError('bad SYNC')
+             self.sync+=1;return
+            if m[4]!=2 or len(m)<15:raise ValueError('bad command')
+            x,y,w,h=[u14(*m[i:i+2]) for i in range(5,13,2)]
+            if not (w and h and x+w<=W and y+h<=H):raise ValueError('bad rectangle')
+            i=13;end=len(m)-1;total=w*h;cache=[0]*64;c=0;out=[]
+            while i<end:
+             b=m[i];i+=1;run=1
+             if b<0x40:c=cache[b]
+             elif b<0x60:run=(b&31)+1
+             elif b<0x70:
+              if i>=end:raise ValueError('truncated run')
+              run=((b&15)<<7|m[i])+33;i+=1
+             elif b<0x74:
+              if i+2>end:raise ValueError('truncated color')
+              c=((b&3)<<14)|(m[i]<<7)|m[i+1];i+=2;cache[packhash(c)]=c
+             else:raise ValueError('unknown pixel code')
+             if len(out)+run>total:raise ValueError('excess pixels')
+             out.extend([c]*run)
+            if len(out)!=total:raise ValueError('incomplete rectangle')
+            for row in range(h):
+             start=(y+row)*W+x;self.fb[start:start+w]=out[row*w:(row+1)*w];self.covered[start:start+w]=b'\1'*w
+            self.rects+=1;self.rect_pixels+=total
+           def stat(self):return dict(info=self.info,rects=self.rects,sync=self.sync,bytes=self.bytes,rect_pixels=self.rect_pixels,covered=sum(self.covered))
+          
+          def main():
+              p=Path('/work'); inp=Path('/inputs'); live=inp/'fm1-live'; fw=inp/'input.fwsc'; mod=inp/'mirror.dock'
+              probe=worker_probe(sys.argv[1])
+              require(all(os.statvfs(s).f_flag & os.ST_RDONLY for s in (str(live),str(fw),str(mod),'/code/worker.py')),'readonly')
+              require(not Path('/dev/snd').exists() and not Path('/dev/bus/usb').exists(),'physical devices')
+              pins={'fm1-live':'dcd6016abb2c8166e919ff9b4742543f04b1df916c568b5fe80afdf1774302b6','input.fwsc':'650d176c541985b2bdddd1247aeac0c2aaa3634784622926e84bfe5df826a615','mirror.dock':'9baeecf80e952d172b31f5abeebc25803c07a61e6cce3408b7d01ad47994664c'}
+              for n,h in pins.items(): require(digest(inp/n)==h,'pin '+n)
+              print('DOCK_WORKER_SANDBOX_PASS',json.dumps(probe,sort_keys=True),flush=True)
+              b=mod.read_bytes(); h,r,img=hbmod.parse(b)
+              require(h['abi']==2 and h['crc']==0xdae9e937 and h['name']=='BIG SCREEN' and hbmod.crc_of(b[:76],r,img)==h['crc'],'module CRC ABI')
+              out=p/'evidence'; out.mkdir(); (out/'pins.json').write_text(json.dumps(pins,sort_keys=True))
+              def shot(name,flash,ms,keys,usb=None):
+                  d=out/name;d.mkdir(); (d/'work').mkdir()
+                  env={'LANG':'C','PATH':'/usr/bin:/bin','FM1_BENCH_KEYS':keys,'FM1_DUMPRAM':str(d/'ram.bin'),'FM1_NO_PLAY':'1'}
+                  cmd=[str(live),'--fwsc',str(fw),'--flash',str(flash),'--shot',str(ms),'--lcd-only','--midi','none']
+                  if usb is not None: cmd+=['--usb'];env['FM1_USB_SEND']=usb
+                  (d/'request.json').write_text(json.dumps(dict(command=cmd,keys=keys,usb=usb),indent=2))
+                  with (d/'emu.log').open('xb') as log:
+                      cp=subprocess.run(cmd,cwd=d,env=env,stdout=log,stderr=subprocess.STDOUT,timeout=27)
+                  require(cp.returncode==0,name+' exit '+str(cp.returncode))
+                  t=(d/'emu.log').read_text(errors='replace')
+                  require(not re.search(r'(?im)^halt:',t),name+' halt')
+                  require((d/'work/lcd.ppm').is_file(),name+' lcd missing')
+                  raw=(d/'ram.bin').read_bytes();require(len(raw)==1048576,name+' RAM geometry')
+                  state=read_log(raw);(d/'firmware-log.txt').write_text(state+'\n')
+                  (d/'binary-digests.json').write_text(json.dumps({'ram_sha256':digest(d/'ram.bin'),'ram_bytes':len(raw),'flash_sha256':digest(flash),'flash_bytes':flash.stat().st_size}))
+                  print('DOCK_'+name.upper()+'_FIRMWARE_LOG',state,flush=True)
+                  return d,state,t
+              installed=p/'installed.flash'
+              entries,done=din_script(b,1000)
+              # Pin original deployment schedule, eight frames, no arbitrary bytes.
+              require(len(entries)==8 and 2300<done<2500,'deployment schedule')
+              (out/'install-din-script.sha256').write_text(hashlib.sha256(','.join(entries).encode()).hexdigest()+'\n')
+              print('DOCK_ATTEMPT_STARTED install',flush=True)
+              i,ilog,t=shot('install',installed,5000,','.join(entries))
+              require(installed.stat().st_size==1048576,'flash geometry')
+              require('deploy: done' in ilog or 'BIG SCREEN started' in ilog,'deployment not confirmed')
+              working=p/'run.flash';shutil.copyfile(installed,working)
+              require(digest(installed)==digest(working),'flash copy')
+              # Nonmusical panel changes while connected and after heartbeat timeout.
+              hello='f07d42530002'
+              usb='1200:'+hello+'01f7;2200:'+hello+'00f7;3200:'+hello+'00f7;7600:'+hello+'01f7'
+              keys='100:8^,2450:e2:1,2750:e2:-1,6800:e2:1,7000:e2:-1'
+              print('DOCK_ATTEMPT_STARTED mirror',flush=True)
+              d,rl,t=shot('mirror',working,9600,keys,usb)
+              require('BIG SCREEN started' in rl,'mirror activation absent')
+              require('last crash:' not in rl and 'strikes: none' in rl,'crash/strike')
+              require('0 overruns' in rl,'render overruns')
+              dec=Decoder(); capture=[]; syncs=[]; phase=(0,0,0); before_sync=None; last_sync=None
+              coverage=bytearray(N); previous=None; last_ms=-1
+              for line in t.splitlines():
+                  m=re.match(r'^\[\s*(\d+) ms\] usb in:\s+([0-9a-f ]+)$',line)
+                  if not m: continue
+                  ms=int(m[1]); msg=bytes.fromhex(m[2])
+                  if not msg.startswith(PREFIX): continue
+                  require(ms>=last_ms,'USB timestamp')
+                  if ms>=7600 and last_ms<7600: dec.covered=bytearray(N)
+                  last_ms=ms
+                  capture.append({'ms':ms,'hex':msg.hex()})
+                  dec.consume(msg)
+                  if msg[4]==3:
+                      raw=raw565(dec.fb); last_sync=(ms,raw,sum(dec.covered))
+                      diff=sum(a!=b for a,b in zip(previous,dec.fb)) if previous is not None else None
+                      syncs.append({'ms':ms,'rects_total':dec.rects,'pixels_written_total':dec.rect_pixels,'coverage':sum(dec.covered),'changed_pixels':diff,'sha256':hashlib.sha256(raw).hexdigest()})
+                      previous=list(dec.fb)
+              (out/'sysex.json').write_text(json.dumps(capture,separators=(',',':')))
+              (out/'syncs.json').write_text(json.dumps(syncs,indent=2))
+              result=dec.stat();result.update(messages=len(capture),syncs=syncs)
+              result['timeout_messages_6500_7599']=sum(6500<=x['ms']<7600 for x in capture)
+              result['first_full_observed']=any(x['coverage']==N and x['ms']<6500 for x in syncs)
+              result['reconnect_full_observed']=any(x['coverage']==N and x['ms']>=7600 for x in syncs)
+              actual=(d/'work/lcd.ppm').read_bytes(); header=b'P6\n240 240\n255\n'
+              require(actual.startswith(header) and len(actual)==len(header)+N*3,'LCD PPM geometry')
+              if last_sync:
+                  ms,raw,covered=last_sync
+                  fb=struct.unpack('<%dH'%N,raw)
+                  recon=bytes(c for v in fb for c in rgb565(v))
+                  (out/'reconstructed.rgb565le').write_bytes(raw)
+                  (out/'reconstructed.ppm').write_bytes(header+recon)
+                  dif=sum(recon[i:i+3]!=actual[len(header)+i:len(header)+i+3] for i in range(0,N*3,3))
+                  result.update(last_sync_ms=ms,last_sync_coverage=covered,different_pixels=dif,lcd_sha256=hashlib.sha256(actual).hexdigest(),reconstructed_sha256=hashlib.sha256(header+recon).hexdigest())
+              (out/'result.json').write_text(json.dumps(result,indent=2))
+              print('DOCK_PROTOCOL_RESULT',json.dumps({k:v for k,v in result.items() if k!='syncs'},sort_keys=True),flush=True)
+              require(last_sync is not None and result['first_full_observed'] and result['reconnect_full_observed'] and result['timeout_messages_6500_7599']==0 and result.get('different_pixels')==0,'native protocol incomplete')
+              print('DOCK_NATIVE_CAPTURE_VERIFIED',flush=True)
+          if __name__=='__main__':main()
+          PY
+          sudo python3 - "$root" <<'PY'
+          import hashlib, pathlib, sys, tarfile
+          root=pathlib.Path(sys.argv[1])
+          with tarfile.open(root/'inputs/engine.tar.gz','r:gz') as t:
+              m=t.getmember('fm1-emu-0.6.0-linux-x86_64/fm1-live')
+              if not m.isfile() or not 0<m.size<16000000: raise SystemExit('engine member')
+              data=t.extractfile(m).read()
+          if hashlib.sha256(data).hexdigest()!='dcd6016abb2c8166e919ff9b4742543f04b1df916c568b5fe80afdf1774302b6': raise SystemExit('engine pin')
+          (root/'inputs/fm1-live').write_bytes(data)
+          PY
+          sudo tee "$root/code/joint.py" >/dev/null <<'PY'
+          import hashlib, json, os, pathlib, subprocess, sys
+          import lab_native, netguard
+          p=pathlib.Path(sys.argv[1])
+          usr=pathlib.Path(sys.argv[2])
+          def require(x,label):
+              if not x: raise RuntimeError(label)
+          require(os.geteuid()!=0,'UID')
+          for path in (p/'code',p/'inputs',p/'code/lab_native.py',p/'inputs/fm1-live',p/'inputs/input.fwsc',p/'inputs/mirror.dock',p/'code/worker.py'):
+              require(path.stat().st_uid==0 and not os.access(path,os.W_OK),'protected roots')
+          cg=pathlib.Path('/sys/fs/cgroup'+pathlib.Path('/proc/self/cgroup').read_text().strip().split('::',1)[1])
+          def read(n): return (cg/n).read_text().strip()
+          require(read('memory.max')=='1073741824' and read('memory.swap.max')=='0' and read('pids.max')=='64','cgroup')
+          cpu=[int(a) for a in read('cpu.max').split()]
+          require(cpu[0]==cpu[1],'CPU')
+          v=os.statvfs(p)
+          require(v.f_blocks*v.f_frsize==134217728 and v.f_files<=1024,'staging/output bounds')
+          mountmap={'/code/'+n:p/'code'/n for n in ('lab_contract.py','lab_native.py','netguard.py')}
+          mountmap.update({'/inputs/fm1-live':p/'inputs/fm1-live','/inputs/input.fwsc':p/'inputs/input.fwsc','/inputs/mirror.dock':p/'inputs/mirror.dock'})
+          mountmap.update({'/code/'+n:p/'code'/n for n in ('worker.py','dock.py','hbmod.py','hbdeploy.py','build.py','fm1pkg_make.py','lz4blk.py')})
+          payload='''import hashlib, json, os, pathlib, sys
+          sys.path.insert(0,"/code")
+          from netguard import worker_probe
+          def require(x,n):
+              if not x: raise RuntimeError(n)
+          probe=worker_probe(sys.argv[1])
+          for path in ("/inputs/fm1-live","/inputs/input.fwsc","/code/lab_native.py","/inputs/mirror.dock","/code/worker.py"):
+              require(os.statvfs(path).f_flag & os.ST_RDONLY,"read-only")
+          require(not pathlib.Path("/dev/snd").exists() and not pathlib.Path("/dev/bus/usb").exists(),"devices")
+          require(hashlib.file_digest(open("/inputs/fm1-live","rb"),"sha256").hexdigest()=="dcd6016abb2c8166e919ff9b4742543f04b1df916c568b5fe80afdf1774302b6","engine")
+          require(hashlib.file_digest(open("/inputs/input.fwsc","rb"),"sha256").hexdigest()=="650d176c541985b2bdddd1247aeac0c2aaa3634784622926e84bfe5df826a615","fw")
+          require(hashlib.file_digest(open("/inputs/mirror.dock","rb"),"sha256").hexdigest()=="9baeecf80e952d172b31f5abeebc25803c07a61e6cce3408b7d01ad47994664c","mirror")
+          print("ORIGINAL_SANDBOX_NEUTRAL_PASS",json.dumps({"interfaces":probe["interfaces"],"main_routes":probe["main_routes"],"external_route":probe["external_route"],"loopback":probe["loopback"],"firmware_executed":False}))
+          '''
+          args=lab_native.sandbox(p/'work',mountmap)
+          # Exact read-only userspace substitution from the admitted historical public E06 recipe.
+          pos=args.index('--ro-bind')
+          require(args[pos+1:pos+3]==['/usr','/usr'],'original mount shape')
+          require(not os.access(usr,os.W_OK) and usr.stat().st_uid==0,'protected userspace')
+          uv=os.statvfs(usr)
+          require(uv.f_blocks*uv.f_frsize==805306368 and uv.f_files<=65536,'userspace staging bounds')
+          args[pos+1]=str(usr)
+          # Only the original sandbox and innocuous Python are invoked, never worker/native_shot.
+          with (p/'work'/'neutral.log').open('xb') as log:
+              subprocess.run(args+['--','/usr/bin/python3','-B','-c',payload,netguard.namespace()],stdout=log,stderr=subprocess.STDOUT,timeout=30,check=True)
+          raw=(p/'work'/'neutral.log').read_bytes()
+          require(len(raw)<65536 and b'ORIGINAL_SANDBOX_NEUTRAL_PASS' in raw,'neutral evidence')
+          # Original historical dynamic-loader dependency inspection; no application entrypoint.
+          with (p/'work'/'loader.log').open('xb') as log:
+              subprocess.run(args+['--','/lib64/ld-linux-x86-64.so.2','--list','/inputs/fm1-live'],stdout=log,stderr=subprocess.STDOUT,timeout=20,check=True)
+          require((p/'work'/'loader.log').stat().st_size<65536,'dependency log')
+          print('JOINT_NEUTRAL_PASS',json.dumps({'cpu_max':read('cpu.max'),'memory_max':read('memory.max'),'swap_max':read('memory.swap.max'),'pids_max':read('pids.max'),'bounded_bytes':v.f_blocks*v.f_frsize,'bounded_inodes':v.f_files,'network_readonly_fixture':'PASS','loader_list_only':'PASS','firmware_executed':False},sort_keys=True),flush=True)
+          # One fixed DOCK campaign, after original neutral, loader, supervisor and quota gates.
+          with (p/'work'/'single-attempt').open('x') as marker:
+              marker.write('FM1-DOCK-F03.02')
+          with (p/'work'/'worker.log').open('xb') as log:
+              subprocess.run(args+['--','/usr/bin/python3','-B','/code/worker.py',netguard.namespace()],stdout=log,stderr=subprocess.STDOUT,timeout=54,check=True)
+          require(b'DOCK_NATIVE_CAPTURE_VERIFIED' in (p/'work'/'worker.log').read_bytes(),'native capture gate')
+          print('DOCK_JOINT_WORKER_VERIFIED',flush=True)
+          PY
+          sudo chmod 0444 "$root/code/"*.py "$root/inputs/input.fwsc" "$root/inputs/engine.tar.gz" "$root/inputs/mirror.dock"
+          sudo chmod 0555 "$root/code" "$root/inputs" "$root/inputs/fm1-live"
+          pin_before="$(sudo sha256sum "$root/code/"*.py "$root/inputs/"*)"
+          py="$(find /opt/hostedtoolcache/Python -path '*/3.12.*/x64/bin/python3' -print | sort -V | tail -1)"
+          test -x "$py"
+          "$py" -B -c 'import hashlib; assert hasattr(hashlib,"file_digest")'
+          rc=0
+          timeout 75s sudo systemd-run --unit="$unit" --wait --pipe --collect --service-type=exec \
+            --property=User=nobody --property=Group=nogroup --property=NoNewPrivileges=yes \
+            --property=ProtectSystem=strict --property=ProtectHome=yes --property=PrivateDevices=yes \
+            --property=PrivateNetwork=yes --property=ProtectControlGroups=yes \
+            --property="ReadWritePaths=$root/work" \
+            --property=CPUQuota=100% --property=MemoryMax=1G --property=MemorySwapMax=0 --property=TasksMax=64 \
+            --property='TemporaryFileSystem=/tmp:rw,size=8388608,nr_inodes=128,mode=1777' \
+            --property=RuntimeMaxSec=60s --property=TimeoutStopSec=3s --property=KillMode=control-group \
+            "$py" -B "$root/code/joint.py" "$root" "$usrroot/base/usr" 2>&1 | sudo tee "$root/return/joint-status.log" >/dev/null || rc=$?
+          sudo tail -n 25 "$root/return/joint-status.log"
+          if [ "$rc" -ne 0 ]; then
+            sudo tail -c 8192 "$root/work/neutral.log" 2>/dev/null || true
+            sudo tail -c 8192 "$root/work/loader.log" 2>/dev/null || true
+            sudo tail -c 8192 "$root/work/worker.log" 2>/dev/null || true
+          fi
+          test "$pin_before" = "$(sudo sha256sum "$root/code/"*.py "$root/inputs/"*)"
+          group="/sys/fs/cgroup/system.slice/$unit"
+          if [ -e "$group/cgroup.events" ]; then grep -qx 'populated 0' "$group/cgroup.events"; fi
+          sudo grep -q '^JOINT_NEUTRAL_PASS ' "$root/return/joint-status.log"
+          # Return only synthetic/test LCD, SysEx protocol and sanitized logs; no firmware, RAM,
+          # raw flash, deployment bytes, tokens, audio or private inputs. Bound from original profile.
+          sudo python3 - "$root" "$GITHUB_RUN_ID" "$GITHUB_SHA" "$rc" <<'PY'
+          import base64, hashlib, json, pathlib, sys, zipfile
+          p=pathlib.Path(sys.argv[1]);work=p/'work'; evidence=work/'evidence'
+          def require(x,label):
+              if not x: raise RuntimeError(label)
+          def h(data):return hashlib.sha256(data).hexdigest()
+          wanted=['pins.json','install-din-script.sha256','install/emu.log','install/firmware-log.txt','install/work/lcd.ppm','install/binary-digests.json','mirror/request.json','mirror/emu.log','mirror/firmware-log.txt','mirror/work/lcd.ppm','mirror/binary-digests.json','sysex.json','syncs.json','result.json','reconstructed.ppm','reconstructed.rgb565le']
+          contents={}
+          for n in wanted:
+              f=evidence/n
+              if not f.exists():continue
+              require(f.is_file() and not f.is_symlink() and f.resolve().is_relative_to(evidence.resolve()) and f.stat().st_size<=4*1024*1024,'return member')
+              contents[n]=f.read_bytes()
+          for n,f in [('joint-status.log',p/'return/joint-status.log'),('neutral.log',work/'neutral.log'),('loader.log',work/'loader.log'),('worker.log',work/'worker.log')]:
+              if f.exists():
+                  require(f.is_file() and not f.is_symlink() and f.stat().st_size<=65536,'log bound')
+                  contents[n]=f.read_bytes()
+          status='CAPTURE_VERIFIED' if sys.argv[4]=='0' and b'DOCK_NATIVE_CAPTURE_VERIFIED' in contents.get('worker.log',b'') else 'PARTIAL_OR_FAILED'
+          manifest={'schema':'fm1.dock.f03-02/v1','classification':'PUBLIC_ORIGINAL_NO_USER_DATA_SYNTHETIC_GUEST_PROTOCOL','run_id':sys.argv[2],'commit':sys.argv[3],'status':status,'exit':int(sys.argv[4]),'files':{n:{'bytes':len(b),'sha256':h(b)} for n,b in contents.items()}}
+          out=p/'return'/'dock-bigscreen.zip'
+          with zipfile.ZipFile(out,'x',zipfile.ZIP_DEFLATED) as z:
+              for n,b in contents.items():z.writestr(n,b)
+              z.writestr('manifest.json',json.dumps(manifest,sort_keys=True,separators=(',',':')))
+          with zipfile.ZipFile(out) as z:
+              require(z.testzip() is None and set(z.namelist())==set(contents)|{'manifest.json'},'ZIP CRC')
+              require(all(z.read(n)==b for n,b in contents.items()),'ZIP readback')
+          raw=out.read_bytes()
+          require(len(raw)<=262144,'return bound')
+          print('DOCK_RETURN',json.dumps({'bytes':len(raw),'sha256':h(raw),'status':status,'members':len(contents)},sort_keys=True))
+          encoded=base64.b64encode(raw).decode('ascii')
+          chunks=[encoded[i:i+2048] for i in range(0,len(encoded),2048)]
+          for i,chunk in enumerate(chunks): print('DOCK_RETURN_CHUNK',i,len(chunks),chunk)
+          PY
+          exit "$rc"
