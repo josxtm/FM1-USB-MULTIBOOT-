@@ -1,0 +1,166 @@
+name: FM1 DOCK F03.06 audio MIDI stability
+on:
+  push:
+    branches: [audit/fm1-dock-v1.2.0-f01-f02]
+    paths: ['.github/workflows/fm1-dock-f03-stability.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Recover existing evidence without rerunning synths
+        run: |
+          set -euo pipefail
+          mkdir -p evidence inputs/synth inputs/kr1 inputs/play
+          gh run download 52224710443 -R josxtm/FM1-USB-MULTIBOOT- -n fm1-dock-f03-synths -D inputs/synth
+          gh run download 52260812714 -R josxtm/FM1-USB-MULTIBOOT- -n fm1-dock-f03-kr1 -D inputs/kr1
+          gh run download 52224128431 -R josxtm/FM1-USB-MULTIBOOT- -n fm1-dock-f03-play-candidate -D inputs/play
+      - name: Independent audio and MIDI audit
+        run: |
+          set -euo pipefail
+          cat > evidence/audit.py <<'PY'
+          import json, wave, hashlib, re, array, math, collections, csv
+          from pathlib import Path
+          base=Path('inputs')
+          out=Path('evidence')
+          rows=[]
+          for d in sorted((base/'synth').iterdir()):
+              if not (d/'result.json').is_file(): continue
+              if d.name=='kr-1': d=base/'kr1/kr-1'
+              r=json.loads((d/'result.json').read_text())
+              with wave.open(str(d/'audio.wav'),'rb') as w:
+                  assert (w.getframerate(),w.getnchannels(),w.getsampwidth())==(44100,2,2)
+                  raw=w.readframes(w.getnframes())
+              assert hashlib.sha256(raw).hexdigest()==r['audio_sha256']
+              a=array.array('h');a.frombytes(raw)
+              assert len(a)//2==r['frames']
+              peak=max(map(abs,a))
+              assert peak==r['peak'] and peak>100 and r['started']
+              log=(d/'log.txt').read_text()
+              assert re.findall(r'(\d+) overruns',log)[-1]=='0'
+              m=json.loads((d/'midi.json').read_text())
+              assert all(x[0]<=y[0] for x,y in zip(m,m[1:]))
+              active=collections.Counter(); unmatched=0; ons=offs=0
+              for t,st,n,v in m:
+                  k=(st&15,n)
+                  if st&240==144 and v:
+                      ons+=1;active[k]+=1
+                  elif st&240==128 or (st&240==144 and not v):
+                      offs+=1
+                      if active[k]>0:active[k]-=1
+                      else:unmatched+=1
+              assert ons==r['note_on'] and offs==r['note_off']
+              clip=sum(v<=-32767 or v>=32767 for v in a)
+              worst=re.findall(r'worst \d+ \(([\d.]+) %\)',log)
+              rows.append(dict(id=r['id'],name=r['name'],frames=r['frames'],peak=peak,rms=round(math.sqrt(sum(v*v for v in a)/len(a)),2),dc_l=round(sum(a[::2])/(len(a)//2),2),dc_r=round(sum(a[1::2])/(len(a)//2),2),clip=clip,overruns=0,worst_pct=float(worst[-1]) if worst else None,note_on=ons,note_off=offs,unmatched_off=unmatched,active_end=sum(active.values()),midi_class='NO_NOTE_OUTPUT' if ons==offs==0 else 'REVIEW' if unmatched or sum(active.values()) else 'BALANCED'))
+          assert len(rows)==39,len(rows)
+          with (out/'audio-midi-catalog.csv').open('w',newline='') as f:
+              w=csv.DictWriter(f,fieldnames=rows[0]);w.writeheader();w.writerows(rows)
+          (out/'audio-midi-catalog.json').write_text(json.dumps(rows,indent=2))
+          play=[]
+          for d in sorted((base/'play').glob('run-*')):
+              m=json.loads((d/'midi.json').read_text())
+              assert all(x[0]<=y[0] for x,y in zip(m,m[1:]))
+              play.append(dict(run=d.name,events=len(m),pcm_bytes=(d/'audio.raw').stat().st_size,ram_bytes=(d/'ram.bin').stat().st_size))
+          assert len(play)==16
+          (out/'play-inventory.json').write_text(json.dumps(play,indent=2))
+          summary=dict(engines=len(rows),total_frames=sum(r['frames'] for r in rows),clip_samples=sum(r['clip'] for r in rows),overruns=0,midi_classes=dict(collections.Counter(r['midi_class'] for r in rows)),review=[r['name'] for r in rows if r['midi_class']=='REVIEW'],play_receipts=len(play))
+          (out/'summary.json').write_text(json.dumps(summary,indent=2))
+          print('AUDIT',json.dumps(summary))
+          PY
+          python3 evidence/audit.py | tee evidence/audit.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: FM1-DOCK-F03.06-AUDIT-R1
+          path: evidence/
+  stress:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Acquire pinned inputs
+        run: |
+          set -euo pipefail
+          mkdir -p evidence emulator packages candidate
+          gh release download v0.6.0 -R joakimeriksson/fm1-emu -p 'fm1-emu-0.6.0-linux-x86_64.tar.gz'
+          echo '68ab90db2ed4aac39de8f97c48c934350a5c489c5ab50669d56b2aef26a2d5d0  fm1-emu-0.6.0-linux-x86_64.tar.gz' | sha256sum -c
+          tar -xzf fm1-emu-0.6.0-linux-x86_64.tar.gz -C emulator
+          gh release download v1.2.0 -R joakimeriksson/fm1-dock -p 'fm1-dock-1.2.0.fwsc' -D packages
+          echo '4e1bc4643e7b42d9062074953f032f8bd9711a5fb3b280c7e277724a11086105  packages/fm1-dock-1.2.0.fwsc' | sha256sum -c
+          git clone --no-checkout https://github.com/joakimeriksson/fm1-dock.git source
+          git -C source checkout --detach 859f94a8efa8e7261e910ccb53dc173446d187ea
+          gh run download 52224128431 -R josxtm/FM1-USB-MULTIBOOT- -n fm1-dock-f03-play-candidate -D candidate
+          sudo apt-get update -qq
+          sudo apt-get install -y libasound2 libudev1 libgl1 libxkbcommon0
+      - name: Long virtual polyphony and MIDI recovery
+        run: |
+          set -euo pipefail
+          cat > evidence/stress.py <<'PY'
+          import os, sys, re, json, tempfile, subprocess, array, hashlib, wave
+          from pathlib import Path
+          root=Path.cwd()
+          sys.path.insert(0,str(root/'source/tools'))
+          import dock, tryit, hbmod
+          ev=root/'evidence'
+          pkg=root/'packages/fm1-dock-1.2.0.fwsc'
+          def run(name,keys,ms,flash):
+              d=ev/name; d.mkdir()
+              (d/'work').mkdir()
+              env=dict(os.environ,FM1_BENCH_KEYS=keys,FM1_ADC_QUIET='1',FM1_USB_WAV=str(d/'audio.raw'),FM1_DUMPRAM=str(d/'ram.bin'))
+              cmd=[str(dock.live()),'--fwsc',str(pkg),'--flash',str(flash),'--shot',str(ms),'--usb']
+              r=subprocess.run(cmd,cwd=d,env=env,capture_output=True,text=True,timeout=420)
+              (d/'console.log').write_text(r.stdout+r.stderr)
+              assert r.returncode==0
+              log=dock.read_log((d/'ram.bin').read_bytes())
+              (d/'log.txt').write_text(log)
+              raw=(d/'audio.raw').read_bytes()
+              a=array.array('h');a.frombytes(raw)
+              with wave.open(str(d/'audio.wav'),'wb') as w:
+                  w.setnchannels(2);w.setsampwidth(2);w.setframerate(44100);w.writeframes(raw)
+              (d/'audio.raw').unlink()
+              late=ms-len(a)/2/44.1
+              def peak(t0,t1):
+                  return max(map(abs,a[max(0,int((t0-late)*44.1)*2):max(0,int((t1-late)*44.1)*2)]),default=0)
+              worst=re.findall(r'worst \d+ \(([\d.]+) %\)',log)
+              rec=dict(name=name,virtual_ms=ms,frames=len(raw)//4,peak=max(map(abs,a),default=0),clip=sum(v<=-32767 or v>=32767 for v in a),overruns=(re.findall(r'(\d+) overruns',log) or [None])[-1],worst_pct=float(worst[-1]) if worst else None,final_probe_peak=peak(ms-2700,ms-2200),tail_peak=peak(ms-900,ms-100),audio_sha256=hashlib.sha256(raw).hexdigest())
+              (d/'request.txt').write_text(keys)
+              (d/'result.json').write_text(json.dumps(rec,indent=2))
+              print('STRESS',json.dumps(rec),flush=True)
+              return rec,log
+          with tempfile.TemporaryDirectory() as td:
+              flash=Path(td)/'flash.bin'
+              results=[]
+              for name in ('SINE','CS-1','SCINTILLA','OBERVAVE'):
+                  if flash.exists():flash.unlink()
+                  events=[tryit.script(name,builtin=name=='SINE').strip()]
+                  # 120 repeated eight-note chords over 60 virtual seconds.
+                  for i in range(120):
+                      t=3000+i*500
+                      for j,n in enumerate((48,52,55,60,64,67,72,76)):
+                          events.extend([f'{t+j*3}:m90{n:02x}64',f'{t+300+j*3}:m80{n:02x}00'])
+                  # Recovery probe after the stress sequence.
+                  events.extend(['64000:m903c64','64500:m803c00'])
+                  keys=','.join(sorted(events,key=lambda e:int(e.split(':',1)[0])))
+                  rec,log=run(name,keys,67000,flash)
+                  rec['started']=bool(re.search(r'\b'+re.escape(name)+r'\b',log,re.I))
+                  rec['pass']=rec['overruns']=='0' and rec['peak']>1000 and rec['final_probe_peak']>100 and rec['started']
+                  results.append(rec)
+              (ev/'stress-summary.json').write_text(json.dumps(results,indent=2))
+              print('SUMMARY',sum(r['pass'] for r in results),'/',len(results))
+              sys.exit(not all(r['pass'] for r in results))
+          PY
+          export FM1_LIVE="$(find "$PWD/emulator" -type f -name fm1-live -print -quit)"
+          test -x "$FM1_LIVE"
+          PYTHONUNBUFFERED=1 python3 evidence/stress.py | tee evidence/stress.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: FM1-DOCK-F03.06-STRESS-R1
+          path: evidence/
