@@ -1,0 +1,107 @@
+{
+  "upstream": "joakimeriksson/fm1-dock",
+  "tag": "v1.2.0",
+  "commit": "859f94a8efa8e7261e910ccb53dc173446d187ea",
+  "emulator": "fm1-emu 0.6.0 Linux x86-64",
+  "evidence": [
+    {
+      "phase": "F03.01",
+      "name": "BASELINE R1",
+      "run": 52217193146,
+      "artifact": 18019240815,
+      "bytes": 439061,
+      "sha256": "ec0c4b744c237594cfabf700deacaf9bdbee235ff69214708d53cdde09cd3a08",
+      "drive_verified": true
+    },
+    {
+      "phase": "F03.02",
+      "name": "BIGSCREEN R2",
+      "run": 52221405498,
+      "artifact": null,
+      "bytes": 1485758,
+      "sha256": "ab345826fad99ea0e829b5a3b196b641891ff39bdb336e7dbbe31c2a67a5b7ff",
+      "drive_verified": true
+    },
+    {
+      "phase": "F03.03",
+      "name": "PLAY R3",
+      "run": 52224128431,
+      "artifact": 18022325030,
+      "bytes": 3905787,
+      "sha256": "2aa252ee5f35dc9f9a99ac198c7f771304513028b12ddebd50bd8d5f7a112d96",
+      "drive_verified": true
+    },
+    {
+      "phase": "F03.04",
+      "name": "SYNTHS R1",
+      "run": 52224710443,
+      "artifact": 18022042128,
+      "bytes": 48099031,
+      "sha256": "3151f6503bcf316e5696b1f883e9cc2eeea3d5e3f4dac2b3c7509fa7dbd17815",
+      "drive_verified": true
+    },
+    {
+      "phase": "F03.04",
+      "name": "KR1 R2",
+      "run": 52260812714,
+      "artifact": 18035652700,
+      "bytes": 927155,
+      "sha256": "df4462c91c076c4b9c9e5084b0e2cbede927c9d10c016e26b8b224fbc9c8bf5d",
+      "drive_verified": true
+    },
+    {
+      "phase": "F03.05",
+      "name": "FX DSP R1",
+      "run": 52262850188,
+      "artifact": 18035768574,
+      "bytes": 6129595,
+      "sha256": "0a9b27780558e14cec299ec9f982c2ffd8e8d75845fe6092602f0b8a30574855",
+      "drive_verified": true
+    },
+    {
+      "phase": "F03.05",
+      "name": "CRUSH R2",
+      "run": 52264367528,
+      "artifact": 18037572598,
+      "bytes": 459541,
+      "sha256": "b8b3ce71f8912ea993c565502fc584cfd8f3ff11d47458ce20da302642f28d9a",
+      "drive_verified": true
+    },
+    {
+      "phase": "F03.06",
+      "name": "AUDIT R1",
+      "run": 52265497726,
+      "artifact": 18035774843,
+      "bytes": 5462,
+      "sha256": "7512c08cc4ffeb7272101e0d2c1bfcef364c4719757ffff4bcfb6e412ecca12a",
+      "drive_verified": true
+    },
+    {
+      "phase": "F03.06",
+      "name": "STRESS R1",
+      "run": 52265497726,
+      "artifact": 18036014690,
+      "bytes": 35766384,
+      "sha256": "652e83dcf69a5226991885c0a32c89ce568bd9730ebd9e9b762f1346bcac8d01",
+      "drive_verified": true
+    },
+    {
+      "phase": "F03.06",
+      "name": "MIDI REVIEW R2",
+      "run": 52268084671,
+      "artifact": 18038702881,
+      "bytes": 11268064,
+      "sha256": "306eaf625fb5261de2373cb794efdcaa8d6f1456c8526384208063e75af439ed",
+      "drive_verified": true
+    },
+    {
+      "phase": "F03.06",
+      "name": "MIDI SEMANTICS R3",
+      "run": 52269713483,
+      "artifact": 18038739678,
+      "bytes": 3309,
+      "sha256": "7c651f859d0f1c11c245a8f1576044ba41aedddf02238a02cf875da2c392d32b",
+      "drive_verified": true
+    }
+  ]
+}
