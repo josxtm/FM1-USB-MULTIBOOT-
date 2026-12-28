@@ -22,7 +22,8 @@ jobs:
           gh release download v1.2.0 -R joakimeriksson/fm1-dock -p '*.fwsc' -p SHA256SUMS -D packages
           cd packages
           test "$(find . -maxdepth 1 -name '*.fwsc' | wc -l)" -eq 17
-          sha256sum -c SHA256SUMS | tee ../evidence/sha256.log
+          sed 's|  build/|  |' SHA256SUMS > ../evidence/SHA256SUMS-normalized
+          sha256sum -c ../evidence/SHA256SUMS-normalized | tee ../evidence/sha256.log
           status=0
           for f in *.fwsc; do
             if gh attestation verify "$f" -R joakimeriksson/fm1-dock --signer-repo zvenson/fm1-build > "../evidence/$f.attestation.log" 2>&1; then
