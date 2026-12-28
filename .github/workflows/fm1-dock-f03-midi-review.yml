@@ -1,0 +1,173 @@
+name: FM1 DOCK F03.06 MIDI transport review
+on:
+  push:
+    branches: [audit/fm1-dock-v1.2.0-f01-f02]
+    paths: ['.github/workflows/fm1-dock-f03-midi-review.yml']
+permissions:
+  contents: read
+jobs:
+  catalog:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 18
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Acquire pinned firmware and emulator
+        run: |
+          set -euo pipefail
+          mkdir -p emulator evidence packages
+          gh release download v0.6.0 -R joakimeriksson/fm1-emu -p 'fm1-emu-0.6.0-linux-x86_64.tar.gz'
+          echo '68ab90db2ed4aac39de8f97c48c934350a5c489c5ab50669d56b2aef26a2d5d0  fm1-emu-0.6.0-linux-x86_64.tar.gz' | sha256sum -c
+          tar -xzf fm1-emu-0.6.0-linux-x86_64.tar.gz -C emulator
+          gh release download v1.2.0 -R joakimeriksson/fm1-dock -p 'fm1-dock-1.2.0.fwsc' -p 'fm1-dock-1.2.0-empty.fwsc' -D packages
+          echo '4e1bc4643e7b42d9062074953f032f8bd9711a5fb3b280c7e277724a11086105  packages/fm1-dock-1.2.0.fwsc' | sha256sum -c
+          echo '650d176c541985b2bdddd1247aeac0c2aaa3634784622926e84bfe5df826a615  packages/fm1-dock-1.2.0-empty.fwsc' | sha256sum -c
+          git clone --no-checkout https://github.com/joakimeriksson/fm1-dock.git source
+          git -C source checkout --detach 859f94a8efa8e7261e910ccb53dc173446d187ea
+          sudo apt-get update -qq
+          sudo apt-get install -y libasound2 libudev1 libgl1 libxkbcommon0
+          python3 -m pip install Pillow
+      - name: Execute four targeted transport sessions
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat > evidence/catalog_run.py <<'PY'
+          import sys, os, re, json, struct, hashlib, subprocess, tempfile, wave, array
+          from pathlib import Path
+          from PIL import Image
+          root=Path.cwd()
+          src=root/'source'
+          sys.path[:0]=[str(src/'tools'),str(src/'tests')]
+          import tryit, dock, golden, hbmod
+          out=root/'evidence'
+          mods=src/'docs/modules'
+          catalog=json.loads((mods/'modules.json').read_text())
+          refs=json.loads((src/'tests/golden/fm1.json').read_text())['synths']
+          norm=lambda s:re.sub('[^A-Z0-9]','',s.upper())
+          refs_by={norm(k):(k,v) for k,v in refs.items()}
+          refs_by['FM1SID']=refs_by['SID']
+          packages={'standard':root/'packages/fm1-dock-1.2.0.fwsc','empty':root/'packages/fm1-dock-1.2.0-empty.fwsc'}
+          built={'CS-1','SCINTILLA','OBERVAVE','SINE'}
+          def run(pkg,flash,keys,ms,d):
+              d.mkdir(parents=True,exist_ok=True)
+              (d/'work').mkdir(exist_ok=True)
+              env=dict(os.environ,FM1_BENCH_KEYS=keys,FM1_ADC_QUIET='1',FM1_USB_WAV=str(d/'audio.raw'),FM1_DUMPRAM=str(d/'ram.bin'))
+              cmd=[str(dock.live()),'--fwsc',str(pkg),'--flash',str(flash),'--shot',str(ms),'--usb']
+              r=subprocess.run(cmd,cwd=d,env=env,capture_output=True,text=True,timeout=240)
+              (d/'console.log').write_text(r.stdout+r.stderr)
+              if r.returncode: raise RuntimeError(f'exit {r.returncode}')
+              ram=(d/'ram.bin').read_bytes()
+              log=dock.read_log(ram)
+              (d/'log.txt').write_text(log)
+              ppm=d/'work/panel.ppm'
+              if ppm.exists():
+                  with Image.open(ppm) as im: im.save(d/'panel.png')
+                  ppm.unlink()
+              return log
+          with tempfile.TemporaryDirectory() as temp:
+              td=Path(temp)
+              bases={}
+              for kind,pkg in packages.items():
+                  fl=td/f'{kind}.bin'
+                  run(pkg,fl,'',300,out/f'base-{kind}')
+                  bases[kind]=fl.read_bytes()
+              results=[]
+              for fid,m in catalog.items():
+                  if fid not in {'amb','dub','fomni','hyp'}: continue
+                  name=m['module']
+                  d=out/fid
+                  d.mkdir(exist_ok=True)
+                  kind='standard' if name in built else 'empty'
+                  pkg=packages[kind]
+                  rec=dict(id=fid,name=name,kind=m['kind'],firmware=kind,license=m.get('license'),status='REVIEW')
+                  try:
+                      flash=bytearray(bases[kind])
+                      if name not in built:
+                          blob=(mods/m['file']).read_bytes()
+                          h,*_=hbmod.parse(blob)
+                          rec['module_sha256']=hashlib.sha256(blob).hexdigest()
+                          rec['header_name']=h['name']
+                          packs=[(mods/f).read_bytes() for f in m.get('packs',[])]
+                          rec['packs']=[hashlib.sha256(p).hexdigest() for p in packs]
+                          for at,sector in tryit.sectors_for(blob,packs,tryit.package_room(pkg)).items():
+                              flash[at:at+4096]=sector
+                          name=h['name']
+                      fl=td/'case.bin'
+                      fl.write_bytes(flash)
+                      keys,ms,_=golden.session_fm1()
+                      delay=2000
+                      events=[tryit.script(name,builtin=(name=='SINE')).strip()]
+                      # Keep original test stimulus; explicit stop after the original capture.
+                      events += [str(int(k.split(':',1)[0])+delay)+':'+k.split(':',1)[1] for k in keys.split(',')]
+                      stop=ms+delay+1000
+                      if fid in {'amb','dub','hyp'}: events += [f'{stop}:12',f'{stop+100}:12^']
+                      # FOMNI: all panel notes from the original session have been released; no speculative transport toggle.
+                      end=stop+10000
+                      script=','.join(sorted(events,key=lambda e:int(e.split(':',1)[0])))
+                      (d/'request.json').write_text(json.dumps(dict(keys=script,ms=end,firmware=kind,stop_ms=stop)))
+                      log=run(pkg,fl,script,end,d)
+                      raw=(d/'audio.raw').read_bytes()
+                      samples=array.array('h');samples.frombytes(raw)
+                      rec.update(frames=len(raw)//4,peak=max(map(abs,samples),default=0),audio_sha256=hashlib.sha256(raw).hexdigest(),overruns=(re.findall(r'(\d+) overruns',log) or [None])[-1])
+                      with wave.open(str(d/'audio.wav'),'wb') as w:
+                          w.setnchannels(2);w.setsampwidth(2);w.setframerate(44100);w.writeframes(raw)
+                      (d/'audio.raw').unlink()
+                      midi=[]
+                      for match in re.finditer(r'\[\s*(\d+) ms\] usb in:((?:[ \t]+[0-9a-f]{2})+)',(d/'console.log').read_text()):
+                          b=bytes.fromhex(match.group(2))
+                          if b and b[0]==0xf0: continue
+                          i=0
+                          while i<len(b):
+                              n=1 if b[i]>=0xf8 else 2 if b[i]&0xf0 in (0xc0,0xd0) else 3
+                              if i+n>len(b):break
+                              if n>1:midi.append([int(match.group(1)),b[i],b[i+1],b[i+2] if n>2 else 0])
+                              i+=n
+                      (d/'midi.json').write_text(json.dumps(midi))
+                      rec['note_on']=sum((st&0xf0)==0x90 and v>0 for _,st,n,v in midi)
+                      rec['note_off']=sum((st&0xf0)==0x80 or ((st&0xf0)==0x90 and v==0) for _,st,n,v in midi)
+                      from collections import Counter
+                      active=Counter(); unmatched=Counter()
+                      snapshots={}
+                      for t,st,n,v in midi:
+                          if t>=stop and 'before_stop' not in snapshots: snapshots['before_stop']=sum(active.values())
+                          k=(st&15,n)
+                          if st&240==144 and v: active[k]+=1
+                          elif st&240==128 or (st&240==144 and not v):
+                              if active[k]: active[k]-=1
+                              else: unmatched[k]+=1
+                      rec.update(active_end={f'{c+1}:{n}':v for (c,n),v in active.items() if v}, unmatched_off={f'{c+1}:{n}':v for (c,n),v in unmatched.items() if v},active_before_stop=snapshots.get('before_stop',sum(active.values())),note_on_after_stop=sum(t>stop+500 and st&240==144 and v>0 for t,st,n,v in midi),tail_peak=max(map(abs,samples[-88200:]),default=0),playing_peak=max(map(abs,samples[44100*8:44100*20]),default=0))
+                      rec['started']=bool(re.search(r'\d+ started [0-9a-f]{8}\s*\n\d+ '+re.escape(name)+r'\s*(?:\n|$)',log))
+                      # SINE is the host default; SAFE may not emit a new started record.
+                      if name=='SINE' and not rec['started']:
+                          rec['started']=bool(re.search(r'\bSINE\b',log,re.I))
+                      ref=refs_by.get(norm(m['module']))
+                      if ref:
+                          rec['historical_ref']=ref[0]
+                          rec['historical_peak']=ref[1].get('loud')
+                          rec['historical_note_events']=len(ref[1].get('midi_out',[]))
+                      rec['capture']=(d/'panel.png').exists()
+                      if rec['started'] and rec['peak']>100 and rec['frames']>0 and rec['capture'] and rec['overruns']=='0':
+                          rec['status']='PASS_SMOKE'
+                      else:
+                          rec['reason']='activation, audio, capture or overruns requires review'
+                  except Exception as e:
+                      rec['reason']=str(e)
+                  (d/'result.json').write_text(json.dumps(rec,indent=2))
+                  results.append(rec)
+                  print(json.dumps(rec),flush=True)
+              assert len(results)==4,len(results)
+              (out/'summary.json').write_text(json.dumps(results,indent=2))
+              print('SUMMARY',len(results),'PASS_SMOKE',sum(r['status']=='PASS_SMOKE' for r in results),'REVIEW',sum(r['status']!='PASS_SMOKE' for r in results))
+              sys.exit(any(r['status']!='PASS_SMOKE' for r in results))
+          PY
+          export FM1_LIVE="$(find "$PWD/emulator" -type f -name fm1-live -print -quit)"
+          test -x "$FM1_LIVE"
+          PYTHONUNBUFFERED=1 python3 evidence/catalog_run.py 2>&1 | tee evidence/campaign.log
+      - name: Preserve evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: FM1-DOCK-F03.06-MIDI-REVIEW-R2
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 30
