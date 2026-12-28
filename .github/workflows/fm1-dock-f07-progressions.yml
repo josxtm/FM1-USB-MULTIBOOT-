@@ -1,0 +1,181 @@
+name: FM1 DOCK F07 R2 harmonic progression reference
+on:
+  push:
+    branches: [audit/fm1-dock-v1.2.0-f01-f02]
+    paths: ['.github/workflows/fm1-dock-f07-progressions.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  harmony:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 8
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Recover R1 evidence
+        run: |
+          set -euo pipefail
+          mkdir -p r1 evidence
+          gh run download 52279741708 -R josxtm/FM1-USB-MULTIBOOT- -n FM1-DOCK-F07-XCHORD-R1 -D r1
+          (cd r1 && sha256sum -c SHA256SUMS)
+      - name: F07.04 classify edge cases against original C core
+        run: |
+          set -euo pipefail
+          cat > evidence/edges.c <<'C'
+          #include "xchord.h"
+          #include <assert.h>
+          #include <stdio.h>
+          static void emit(void *p,uint32_t s,uint32_t a,uint32_t b){(void)p;(void)s;(void)a;(void)b;}
+          int main(void){
+            xc_t x;xc_chord_t c,base;unsigned long attempts=0,accepted=0,empty=0,partial=0,safe=0;
+            xc_init(&x,emit,0);
+            for(unsigned s=0;s<xc_nscales();s++)for(unsigned r=0;r<12;r++)for(unsigned mode=0;mode<2;mode++){
+              xc_set_mode(&x,mode);xc_set_scale(&x,s);xc_set_root(&x,r);
+              for(unsigned k=0;k<XC_NKEYS;k++){
+                xc_keyset_t *ks=xc_keyset(&x,k);if(!ks)continue;
+                for(unsigned cp=0;cp<XC_NCPLX;cp++)for(unsigned su=0;su<XC_NSUS;su++)for(unsigned iv=0;iv<4;iv++){
+                  ks->cplx=cp;ks->sus=su;ks->inv=iv;ks->oct=0;
+                  int rc=xc_key_chord(&x,k,&base);
+                  for(int oct=-3;oct<=3;oct++){
+                    ks->oct=oct;attempts++;
+                    if(xc_key_chord(&x,k,&c)){assert(rc);continue;}
+                    assert(!rc);accepted++;
+                    unsigned predicted=0;
+                    for(unsigned i=0;i<base.n;i++){int n=(int)base.note[i]+12*oct;if(n>=0 && n<=127){assert(predicted<c.n && c.note[predicted]==n);predicted++;}}
+                    assert(predicted==c.n);
+                    if(!c.n)empty++;
+                    else if(c.n<base.n)partial++;
+                    else safe++;
+                  }
+                }
+              }
+            }
+            printf("EDGE_MATRIX attempts=%lu accepted=%lu empty=%lu partial=%lu complete=%lu\n",attempts,accepted,empty,partial,safe);
+            assert(accepted==empty+partial+safe);
+            puts("EDGE_CLASSIFICATION_PASS");
+          }
+          C
+          gcc -std=c11 -O2 -Wall -I r1 evidence/edges.c r1/xchord.c -o /tmp/edges
+          /tmp/edges | tee evidence/edges.log
+          grep -q '^EDGE_CLASSIFICATION_PASS$' evidence/edges.log
+      - name: F07.05 progression and voice-leading reference
+        run: |
+          set -euo pipefail
+          cat > evidence/progression.py <<'PY'
+          """Independent triad-only harmonic reference. No sound or Android integration."""
+          from itertools import combinations
+          NOTES=('C','C#','D','D#','E','F','F#','G','G#','A','A#','B')
+          SCALES=((0,2,4,5,7,9,11),(0,2,3,5,7,8,10),(0,2,3,5,7,9,10),(0,1,3,5,7,8,10),(0,2,4,6,7,9,11),(0,2,4,5,7,9,10),(0,1,3,5,6,8,10),(0,2,3,5,7,8,11),(0,2,3,5,7,9,11),(0,2,4,5,7,8,11),(0,1,4,5,7,8,10),(0,2,3,6,7,8,11),(0,1,4,5,7,8,11))
+          def transpose_safe(notes,octaves):
+              ns=tuple(notes)
+              if not ns or len(set(ns))!=len(ns) or any(type(n)!=int or not 0<=n<=127 for n in ns):raise ValueError('invalid chord')
+              if type(octaves)!=int:raise ValueError('octaves')
+              shifts=[s for s in range(-10,11) if min(ns)+12*s>=0 and max(ns)+12*s<=127]
+              s=min(shifts,key=lambda s:(abs(s-octaves),abs(s),s))
+              return dict(notes=tuple(n+12*s for n in ns),requested=octaves,applied=s,adjusted=s!=octaves)
+          def chords(root,scale):
+              if type(root)!=int or not 0<=root<12 or type(scale)!=int or not 0<=scale<len(SCALES):raise ValueError('tonality')
+              sc=SCALES[scale]
+              return [tuple(sorted((root+sc[(d+i)%7])%12 for i in (0,2,4))) for d in range(7)]
+          def voicings(pcs,lo,hi):
+              return [v for v in combinations([n for n in range(lo,hi+1) if n%12 in pcs],3) if set(n%12 for n in v)==set(pcs) and v[-1]-v[0]<=19]
+          def motion(a,b):
+              return sum(abs(x-y) for x,y in zip(a,b))
+          def progression(start,end,root=0,scale=0,between=2,lo=48,hi=84):
+              start,end=tuple(start),tuple(end)
+              if type(between)!=int or not 0<=between<=8:raise ValueError('intermediate count')
+              if not 0<=lo<=hi<=127 or hi-lo>48:raise ValueError('register')
+              for v in (start,end):
+                  if len(v)!=3 or tuple(sorted(set(v)))!=v or len(set(n%12 for n in v))!=3 or any(type(n)!=int or not lo<=n<=hi for n in v):raise ValueError('endpoints must be sorted complete triads inside register')
+              pool=sorted(set(v for pcs in chords(root,scale) for v in voicings(pcs,lo,hi)))
+              if between and not pool:raise ValueError('no voicings')
+              # Dynamic programming: exact number of intermediates, fixed endpoints,
+              # minimize semitone motion, then a soft penalty for repeated harmonic sets.
+              def edge(a,b):
+                  return motion(a,b)+ (8 if set(n%12 for n in a)==set(n%12 for n in b) else 0)
+              states={start:(0,(start,))}
+              for layer in range(between):
+                  states={v:min((cost+edge(u,v),path+(v,)) for u,(cost,path) in states.items()) for v in pool}
+              cost,path=min((cost+edge(u,end),path+(end,)) for u,(cost,path) in states.items())
+              return dict(chords=path,cost=cost,voice_motion=sum(motion(a,b) for a,b in zip(path,path[1:])),between=between,scope='DIATONIC_TRIADS_VOICE_MOTION')
+          PY
+          cat > evidence/test_progression.py <<'PY'
+          import unittest,itertools,json
+          from progression import *
+          class Tests(unittest.TestCase):
+              def test_transpose_upper(self):
+                  p=transpose_safe((96,100,103),3);self.assertEqual(p['notes'],(120,124,127));self.assertTrue(p['adjusted'])
+              def test_transpose_lower(self):self.assertEqual(transpose_safe((0,4,7),-3)['notes'],(0,4,7))
+              def test_transpose_normal(self):self.assertEqual(transpose_safe((60,64,67),1)['notes'],(72,76,79))
+              def test_transpose_invalid(self):
+                  for v in ((),(60,60),(128,)):
+                      with self.assertRaises(ValueError):transpose_safe(v,1)
+              def test_scales(self):
+                  for root in range(12):
+                      for s in range(13):
+                          cs=chords(root,s);self.assertEqual(len(cs),7)
+                          for c in cs:self.assertEqual(len(set(c)),3)
+              def test_major(self):self.assertEqual(chords(0,0)[0],(0,4,7));self.assertEqual(chords(0,0)[1],(2,5,9))
+              def test_minor(self):self.assertEqual(chords(0,1)[0],(0,3,7))
+              def test_endpoints(self):
+                  for n in (0,1,2,4,8):
+                      a=(60,64,67);b=(59,62,67);p=progression(a,b,between=n)
+                      self.assertEqual(len(p['chords']),n+2);self.assertEqual(p['chords'][0],a);self.assertEqual(p['chords'][-1],b)
+              def test_diatonic(self):
+                  p=progression((60,64,67),(59,62,67),between=4)
+                  for v in p['chords'][1:-1]:self.assertIn(tuple(sorted(n%12 for n in v)),chords(0,0))
+              def test_minor_path(self):
+                  p=progression((60,63,67),(58,62,67),scale=1,between=2)
+                  for v in p['chords'][1:-1]:self.assertIn(tuple(sorted(n%12 for n in v)),chords(0,1))
+              def test_chromatic_endpoints(self):
+                  p=progression((61,65,68),(59,63,66),between=2)
+                  self.assertEqual(p['chords'][0],(61,65,68));self.assertEqual(p['chords'][-1],(59,63,66))
+              def test_exact_optimizer(self):
+                  a,b=(60,64,67),(59,62,67);lo,hi=59,72
+                  pool=sorted(set(v for pcs in chords(0,0) for v in voicings(pcs,lo,hi)))
+                  def edge(x,y):return motion(x,y)+(8 if set(n%12 for n in x)==set(n%12 for n in y) else 0)
+                  best=min(edge(a,x)+edge(x,y)+edge(y,b) for x,y in itertools.product(pool,repeat=2))
+                  self.assertEqual(progression(a,b,between=2,lo=lo,hi=hi)['cost'],best)
+              def test_deterministic(self):self.assertEqual(progression((60,64,67),(59,62,67)),progression((60,64,67),(59,62,67)))
+              def test_invalid(self):
+                  for n in (-1,9):
+                      with self.assertRaises(ValueError):progression((60,64,67),(59,62,67),between=n)
+                  with self.assertRaises(ValueError):progression((60,60,67),(59,62,67))
+              def test_register(self):
+                  for v in progression((60,64,67),(59,62,67),lo=55,hi=72)['chords']:self.assertTrue(all(55<=n<=72 for n in v))
+          if __name__=='__main__':unittest.main(verbosity=2)
+          PY
+          PYTHONPATH=evidence python3 evidence/test_progression.py 2>&1 | tee evidence/progression-tests.log
+          grep -q '^OK$' evidence/progression-tests.log
+          PYTHONPATH=evidence python3 - <<'PY'
+          import json
+          from pathlib import Path
+          from progression import progression
+          examples=[progression((60,64,67),(59,62,67),between=n) for n in (0,1,2,4,8)]
+          Path('evidence/examples.json').write_text(json.dumps(examples,indent=2))
+          print('PROGRESSION_EXAMPLES',json.dumps(examples))
+          PY
+      - name: F07.06 scope and handoff
+        run: |
+          set -euo pipefail
+          cp r1/LICENSE r1/LICENSING.md evidence/
+          cp r1/native.log evidence/R1-native.log
+          cat > evidence/HANDOFF.md <<'EOF'
+          F07 research only. R1 original XCHORD C core audited; R2 compares transposed notes to its zero-per-key-octave output. Full combined global and per-key octave matrix remains outside this run.
+          Independent Python progression reference supports 13 heptatonic scales, complete triads, 0..8 intermediate chords, fixed endpoint voicings and exact dynamic-programming minimum under a specified cost (voice movement plus repeated harmony penalty 8).
+          This is not a stylistic harmony expert, functional-cadence model or a seventh/ninth chord progression solver. Repeated harmonies possible. No automatic count selection, pentatonic/blues progression policy or unequal-cardinality endpoint support yet.
+          Integration recommendation: return explicit editable note events, keep existing Score v2/TIK 960 and DAW note ownership; do not copy firmware panel limits. For safe octave adapter obtain unclipped base voicing before transposition. No change to original firmware or SEQTIK R7.
+          No audio generated, no APK compiled, no ARM64 or physical validation. F06 parked; 1.0 hold remains.
+          EOF
+          cd evidence
+          rm -rf __pycache__
+          sha256sum * > /tmp/manifest
+          cp /tmp/manifest SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: FM1-DOCK-F07-XCHORD-R2
+          path: evidence/
+          if-no-files-found: error
