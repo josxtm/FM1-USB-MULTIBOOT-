@@ -1,0 +1,84 @@
+name: FM1 DOCK F03.07 master consolidation
+on:
+  push:
+    branches: [audit/fm1-dock-v1.2.0-f01-f02]
+    paths: ['.github/workflows/fm1-dock-f03-master.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  master:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: f03-07
+      - name: Consolidate pinned license inventory and evidence index
+        run: |
+          set -euo pipefail
+          mkdir -p master upstream
+          cp f03-07/* master/
+          git clone --no-checkout https://github.com/joakimeriksson/fm1-dock.git upstream/source
+          git -C upstream/source checkout --detach 859f94a8efa8e7261e910ccb53dc173446d187ea
+          cp upstream/source/LICENSE master/UPSTREAM-LICENSE
+          cp upstream/source/LICENSING.md master/UPSTREAM-LICENSING.md
+          cp upstream/source/docs/modules/modules.json master/UPSTREAM-MODULES.json
+          python3 - <<'PY'
+          import json,csv,hashlib,collections,re
+          from pathlib import Path
+          p=Path('master'); src=Path('upstream/source')
+          cat=json.loads((p/'UPSTREAM-MODULES.json').read_text())
+          rows=[]
+          for id,m in cat.items():
+              rows.append(dict(id=id,module=m['module'],kind=m['kind'],license_declared=m.get('license','UNKNOWN'),source_declared=m.get('source','host builtin'),file=m.get('file',''),packs=';'.join(m.get('packs',[])),status='DECLARED_NOT_FILE_LEVEL_CLEARED'))
+          assert len(rows)==52,len(rows)
+          assert all(r['license_declared']!='UNKNOWN' for r in rows)
+          with (p/'LICENSE-INVENTORY.csv').open('w',newline='') as f:
+              w=csv.DictWriter(f,fieldnames=rows[0]);w.writeheader();w.writerows(rows)
+          notices=[]
+          for f in sorted(src.rglob('*')):
+              if f.is_file() and '.git' not in f.parts and re.match(r'^(LICENSE|LICENCE|COPYING|NOTICE)',f.name,re.I):
+                  notices.append(dict(path=str(f.relative_to(src)),sha256=hashlib.sha256(f.read_bytes()).hexdigest()))
+                  target=p/'license-notices'/f.relative_to(src)
+                  target.parent.mkdir(parents=True,exist_ok=True)
+                  target.write_bytes(f.read_bytes())
+          (p/'LICENSE-NOTICES.json').write_text(json.dumps(notices,indent=2))
+          idx=json.loads((p/'evidence-index.json').read_text())['evidence']
+          assert len(idx)==11 and all(x['drive_verified'] for x in idx)
+          summary=dict(catalog_entries=len(rows),kinds=dict(collections.Counter(r['kind'] for r in rows)),declared_license_counts=dict(collections.Counter(r['license_declared'] for r in rows)),notice_files=len(notices),evidence_entries=len(idx),drive_metadata_verified=len(idx),limitations=['BIG SCREEN archive separately preserved; no Actions artifact','catalog metadata and notice inventory, not file-level legal clearance','no physical acceptance','no repeated firmware execution'])
+          (p/'MASTER-SUMMARY.json').write_text(json.dumps(summary,indent=2))
+          print('MASTER',json.dumps(summary))
+          PY
+      - name: Record license caveats
+        run: |
+          cat > master/LICENSE-REVIEW.md <<'EOF'
+          Catalog declarations and upstream licensing notices are preserved verbatim from the pinned tree. This is not a full file-by-file or transitive license audit.
+          PROPHET, FM6, FMINI, B3: version references in catalog and LICENSING.md differ; resolve exact file provenance before redistribution or porting.
+          AMB-1: MPL-2.0 file-level obligations. HYP-1 and other mixed-license modules require separate component review.
+          BIG SCREEN: GPL-3.0-only module; upstream protocol implementation reference MIT. Do not equate the protocol and the entire module license.
+          FREEVERB: public-domain algorithm, GPL-3.0-only implementation.
+          KR-1: GPL-3.0-only module, MIT libkrypton; decoded rhythm ROM data and font notices need separate review.
+          VECTOR37: separate V37-WT data pack under declared GPL-3.0-only.
+          JT-80X0 and other externally built binaries require corresponding source verification before redistribution.
+          Logo designburg excluded from GPL; proprietary patches, ROMs and trademarks must not be assumed licensed.
+          Preserve source, notices and corresponding source obligations before distribution. No integration clearance granted.
+          EOF
+      - name: Verify and package master
+        run: |
+          set -euo pipefail
+          cd master
+          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+          cd ..
+          python3 -m zipfile -c FM1-DOCK-F03.07-MASTER-R1.zip master/
+          python3 -m zipfile -t FM1-DOCK-F03.07-MASTER-R1.zip
+          sha256sum FM1-DOCK-F03.07-MASTER-R1.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FM1-DOCK-F03.07-MASTER-R1
+          path: FM1-DOCK-F03.07-MASTER-R1.zip
+          if-no-files-found: error
