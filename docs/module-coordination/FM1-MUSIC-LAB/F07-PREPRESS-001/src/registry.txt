@@ -1,0 +1,86 @@
+C01|waves|common01|A 220 Hz, B 440 Hz; espectro A/B 220/440/660 Hz|EXACT|AU-C01-A,AU-C01-B|100/200 Hz del esquema histórico es otro ejemplo; nuevo gráfico usa 220/440.
+C02|timing|common02|120 BPM; recto 250/250 ms; swing 333,33/166,67 ms|EXACT|AU-C02-A|Clicks de corcheas, no swing de semicorcheas a 126.
+C03|events|common03|Rejilla 120 BPM y piano roll C4 E4 G4; ejercicio hat 7 V50|PARTIAL|AU-C03-A,AU-C03-B|Audio base; modificación V50 y gate 480 no renderizados.
+C04|compare|C mayor: 0 2 4 5 7 9 11 12;D menor: 0 2 3 5 7 8 10 12;G3 55 + 7 = D4 62|Escalas e intervalos|PARTIAL|AU-C04-A|Audio compara tercera menor/mayor C; no escala D menor.
+C05|events|common05|Triadas C mayor y menor; arpegio; Am e inversión como práctica|PARTIAL|AU-C05-A|Am propuesto; audio C mayor/menor/arpegio.
+C06|compare|Seno: fundamental;Triángulo: impares 1/n²;Cuadrada: impares 1/n;Sierra: todos 1/n|Cuatro ondas a 220 Hz igualadas RMS antes del fade|EXACT|AU-C06-A|No wavetable real.
+C07|curves|common07|ADSR A50 frente A200 ms, D100 S0,6 R200; LPF 1100/350 Hz|EXACT|AU-C07-A,AU-C07-B|Dos comparaciones separadas.
+C08|curves|lfo|2 Hz; centro 1000 Hz, profundidad 0/±200 Hz|EXACT|AU-C08-A|Control de frecuencia de corte, no amplitud audio.
+C09|route|Seco → salida;Eco → 250 ms → feedback 0,35 → suma;Práctica: 100 BPM × 1,5 negras = 900 ms|Delay vs efecto difuso|PARTIAL|AU-C09-A|Audio delay seco/procesado; 900 ms propuesto.
+C10|compare|A: bajo coincide kick, ganancia 0,45;B: bajo +250 ms, ganancia 0,28;Constantes: nota C2 y duración;Dos variables: no atribuir mejora sólo al timing|Diagnóstico de enmascaramiento|PARTIAL|AU-C10-A|La receta C10 cambia dos variables; no A/B de variable única.
+G01-01|arrangement|1-48|Capas del proyecto, seis bloques|EXACT|AU-G-FINAL|Eventos y escucha del mismo proyecto.
+G01-02|compare|A compases 1–4: kick + bajo;B compases 1–4: añade pad, un acorde/compás;Constantes: tempo 126, base;Propiedad: densidad y armonía|Propuesta de evolución|PARTIAL|AU-G-DROP|Retorno real ilustra capas, no el A/B propuesto.
+G01-03|compare|A: pad ataque 180 ms;B: arp gate 120 ticks;Constante: tempo y cuatro compases;Diferencia: textura frente a articulación|Contraste propuesto de subestilos|PARTIAL|AU-G-HARMONY|No comparación sonora A/B.
+G01-04|arrangement|1-48|Ausencia kick 25–32 y retorno 33|EXACT|AU-G-FINAL,AU-G-BREAK|Audio break y proyecto.
+G02-01|compare|A: nota sostenida, filtro claro;B: misma nota, filtro oscuro;Después: +3 semitonos;Separar timbre y altura|Práctica propia, no patch Bodzin|PARTIAL|AU-G-LEAD|Instrumento aislado; no demostración del artista ni filtro A/B.
+G02-02|compare|A: triada Cm, corta y seca;B: misma triada, ataque largo y retorno moderado;Constante: alturas;Dos cambios: ataque y efecto|Propuesta de textura|PARTIAL|AU-G-BREAK|Break original no A/B; Endless contextual, no ejemplo central.
+G02-03|events|hatAB|A c14 vs variante B c15; paso 7 V70→50; paso16 V42 +29 ticks|EXACT|AU-G-RHYTHM|A/B dentro de extracto real, no tema del artista.
+G02-04|route|Base → pad;Base + pad → lead de dos notas;Compara registro → quita voz sin función|Procedimiento original|PARTIAL|AU-G-HARMONY|Audio ritmo/bajo/pad, no lead.
+G02-05|arrangement|25-40|Marcas originales: c25 45,714 s; c33 60,952 s|EXACT|AU-G-FINAL|Marcas del proyecto, no de artistas.
+G02-06|route|05:20 idea inicial → checkpoint;19:40 arp → 24:00 percusión;01:03:05 arreglo → 02:10:49 automatización|Capítulos publicados del tutorial, no obra|RELATED|AU-G-FX-AB|Audio propio de delay; tutorial documental.
+G03-01|arrangement|1-48|Ocho roles y aparición por compás|EXACT|AU-G-FINAL,AU-G-KICK,AU-G-CLAP,AU-G-HAT,AU-G-OPENHAT,AU-G-BASS-INSTR,AU-G-PAD,AU-G-LEAD,AU-G-ARP-INSTR|Ocho instrumentos aislados y mezcla final; notas aisladas no son clips del arreglo.
+G03-02|route|MIDI Note On → OSC sierra → LPF 900 Hz;ADSR → VCA;LFO → LPF (opcional);VCA → pista → maestro|Ruta de bajo, control separado|PARTIAL|AU-G-BASS|Audio base; LFO propuesto, no render del bajo.
+G03-03|compare|Bajo C2 = 36 = 65,41 Hz;Pad A C4/Eb4/G4 = 60/63/67;Pad B C5/Eb5/G5 = 72/75/79;Bajo permanece; sin cambio de clase|Registro A/B|PARTIAL|AU-G-HARMONY|Audio A; B sin render.
+G04-01|events|kick1|c1, cuatro pulsos 0/960/1920/2880; gate120, acento 1/9|PARTIAL|AU-G-RHYTHM|Extracto c13–16, mismos kick, no patrón aislado c1.
+G04-02|events|percussionAB|A kick; B añade clap y hat; hat 7 V50 variante|PARTIAL|AU-G-RHYTHM|Mezcla cuatro pistas, no A/B aislado.
+G04-03|timing|swing126|A 119,05 ms; B 133,33 ms nominal; 29 ticks = 14,385 ms|EXACT|AU-G-SWING-AB|Receta 29 ticks, unidad exacta.
+G04-04|compare|A: hat V70, gate 120;B: hat V50, gate 120;C: hat V70, gate 60;fórmula: V/127; percusión puede ignorar gate|Una variable por variante|PARTIAL|AU-C03-A|Sólo patrón base; B/C no render aislado.
+G04-05|events|hatAB|Hat c14/c15: V70→50 en 7; fantasma 16 +29 ticks|EXACT|AU-G-RHYTHM|c15 representa regla bar mod 8=7; c7 equivalente en hat.
+G04-06|events|hats13|c13, hat cerrado y abierto 7/15; 85/230 ms|PARTIAL|AU-G-OPENHAT,AU-G-RHYTHM|Audio abierto aislado y percusión en contexto.
+G05-01|events|bass5|Raíces C2/Ab1/Eb2/Bb1, pasos 3/7/11/15, c5–8|EXACT|AU-G-BASS|Mismos compases; bajo y kick.
+G05-02|curves|filter900|Sierra → LPF 900/450 Hz → ADSR A5 D90 S0,35 R60|EXACT|AU-G-FILTER-AB|Mismos eventos c5–6, control cutoff.
+G05-03|events|bassAB|A coincide kick; B contratiempo; gate240 y R60|EXACT|AU-LAB-DIAG,AU-G-BASS|AU-LAB-DIAG es ejemplo original C2 dos compases; AU-G-BASS contexto c5–8.
+G05-04|compare|C2 65,41 Hz;Seno: sólo f0;Triángulo: impares 1/n²;Sierra: todos 1/n|Modelo de parciales a raíz fija|PARTIAL|AU-G-BASS-INSTR,AU-C06-A|Aislado sierra C2/G2; cuatro ondas a 220 Hz, no C2 RMS A/B.
+G05-05|events|acid|C2 C2 G2 Eb2, pasos 3/7/11/15; A450 B900 Hz|PARTIAL|AU-LAB-ACID|Corte A/B exacto; glide 60 ms y Q no acreditados.
+G06-01|compare|C menor: C D Eb F G Ab Bb C;D menor: D E F G A Bb C D;Intervalos: 0 2 3 5 7 8 10 12;Semitonos D–Eb y G–Ab|Escala y transposición|PARTIAL|AU-G-HARMONY|Progresión original C menor, no escala D.
+G06-02|harmony|chords|Voicings y raíces exactos c9–12|EXACT|AU-G-HARMONY|Gate3360 V74.
+G06-03|harmony|inversions|Voces 60/63/67 → 60/63/68 → 63/67/70 → 62/65/70; comparación con raíz|PARTIAL|AU-G-HARMONY|A proyecto; B raíz no renderizado.
+G06-04|events|tension|A D5 240 ticks → Eb5 960; B D5 3840; pad Cm constante|PARTIAL|AU-G-HARMONY|A/B propuesto, contexto armónico audible.
+G07-01|events|lead17|c17 E♭5/C5, pasos 3/10, gates360/480|PARTIAL|AU-G-ARP|c21 mismo Cm, mezcla lead/arp/pad, no lead solo.
+G07-02|events|arp21|c21 72/75/79/72/75; pasos 2/6/9/12/16|PARTIAL|AU-G-ARP|Arp sobre lead/pad, no acorde aislado A/B.
+G07-03|events|transpose|c17 nota 75→77, 72→74; ticks y velocity idénticos|PARTIAL|AU-G-LEAD|Instrumento aislado 60/67; transposición no render.
+G07-04|events|leadAB|c17 A/B: gate de segunda nota 480→240 ticks|NEW_AUDIO|AU-G-LEAD|Sólo referencia tímbrica 60/67; receta A/B pendiente autorización.
+G08-01|curves|kick|Pitch 49+100·exp(-t/26ms); amplitud exp(-t/72ms), 260 ms|EXACT|AU-G-KICK|Modelo previo a fade, no oscilograma medido.
+G08-02|curves|clap|Envolvente doble: segundo ataque 13 ms; filtro 900–6500 Hz|EXACT|AU-G-CLAP|Modelo de contribuciones, no PCM instantáneo.
+G08-03|curves|hats|Decay cerrado 18 ms, abierto 55 ms; ventana 85/230 ms|EXACT|AU-G-HAT,AU-G-OPENHAT|Dos archivos aislados, no RMS igualado.
+G08-04|compare|OSC portadora seno;Moduladora: ratio 2:1, índice 0/0,5/1,15;LPF4200 Hz;ADSR 12/140/0,30/115 ms|FM/PM fase, comparación propuesta|PARTIAL|AU-G-LEAD|Archivo índice1,15 notas C4/G4; 0/0,5 no render.
+G08-05|curves|padAB|Ataque 180 frente 20 ms, D240 S0,6 R260|PARTIAL|AU-G-PAD|A aislado; B no render.
+G08-06|route|Cuadrada → LPF1700 Hz → VCA;ADSR 4/55/0,22/55 ms;Nota C5 y patrón de c21;Delay sólo después del instrumento|Patch arp|PARTIAL|AU-G-ARP-INSTR,AU-G-ARP|Aislado C4/G4; patrón c21.
+G08-07|compare|Seno → posición intermedia → sierra;Tabla: frame index si el motor lo permite;Alternativa: cuatro ondas 220 Hz;Sin motor wavetable acreditado|Esquema de exploración|PARTIAL|AU-C06-A|Ondas aisladas, no morph wavetable.
+G09-01|curves|lfo|LFO 2 Hz, 1000 Hz ±200; compás a 126: 0,525 Hz|EXACT|AU-C08-A|0,525 Hz sincronizado es propuesta.
+G09-02|curves|automation|Valores 450/600/900/450 Hz por compás; A/B estático 900/450|PARTIAL|AU-G-FILTER-AB|Rampa no presente en render final; no confundir con ADSR.
+G09-03|curves|performance|8 compases 33–40; 450→900→450 Hz|PARTIAL|AU-G-DROP|Retorno real; gesto no render.
+G10-01|curves|delay|Ecos discretos: 357,143 ms; 0,18·0,28^n|EXACT|AU-G-FX-AB|Lead/arp seco vs delay exacto.
+G10-02|curves|reverb|Predelay 20 ms; decay 1,8 s propuesto; diferencia frente a ecos discretos|PARTIAL|AU-G-BREAK|Sin reverb renderizada.
+G10-03|curves|saturation|A x; B tanh(2x); curva estática, no medida|PARTIAL|AU-G-BASS|B sin render, nivel a igualar.
+G10-04|route|Insert: pista → efecto → bus;Send: pista → bus directo;Copia → delay → retorno → bus;Reduce envío arp, no señal directa|Rutas propuestas|PARTIAL|AU-G-FX-AB|Render delay independiente por pista, no bus send común.
+G11-01|mix|gains|Multiplicadores lineales y dB calculados|EXACT|AU-G-FINAL|No son dBFS medidos.
+G11-02|curves|highpass|Modelo paso alto 150 Hz frente bypass|PARTIAL|AU-G-BASS|EQ no aplicado.
+G11-03|route|Kick → detector compresor;Bajo → compresor → salida;Ratio 4:1, A5 R100;Ajusta umbral ≈3 dB reducción|Sidechain propuesto|PARTIAL|AU-LAB-DIAG,AU-G-BASS|Audio timing, no compresión.
+G11-04|mix|pan|Pan -1 izquierda, +1 derecha; centro kick/bass|PARTIAL|AU-G-FINAL|Estéreo renderizado, comparación mono propuesta.
+G12-01|arrangement|1-48|Actividad por seis bloques|EXACT|AU-G-FINAL|Roles efectivos.
+G12-02|arrangement|1-8|Intro: c3 3,810 s, c5 7,619 s; primer hat/bass paso3|EXACT|AU-G-FINAL|Sustituye extracto c13–16 por final c1–8.
+G12-03|arrangement|17-40|Break c25–32 sin kick/clap/bajo/lead/openhat; retorno 33|EXACT|AU-G-BREAK,AU-G-DROP|Proyecto y ambos extractos.
+G12-04|arrangement|41-48|Salida: c41–44, c45–46, c47–48; cola1,2 s|EXACT|AU-G-FINAL|Usar final, no el retorno.
+G13-01|route|P00: 126 BPM / 4/4 / 960 PPQN;48 × 3840 = 184320 ticks;Ocho pistas → sin efectos → guardar P00|Procedimiento acumulativo|PARTIAL|AU-G-FINAL|Resultado final, P00 sesión vacía sin render.
+G13-02|events|rhythm13|c13–16 percusión; c15 variante hat|EXACT|AU-G-RHYTHM|Cuatro pistas, mismo segmento.
+G13-03|events|bass5|c5–8: raíz, paso, gate; P02|EXACT|AU-G-BASS|Receta exacta.
+G13-04|harmony|chords|c9–12: notas simultáneas; voz superior 67/68/70/70|EXACT|AU-G-HARMONY|Mismo extracto.
+G13-05|events|leadarp|c17 lead; c21 lead/arp; notas y duraciones|PARTIAL|AU-G-ARP|c21–24; c17 lead solo no render.
+G13-06|route|Lead seno FM ratio2:1 índice1,15 → LPF4200;Arp cuadrada → LPF1700;Ambos → delay 357,143 ms feedback0,28 wet0,18;P05 seco vs wet|Patches proyecto|EXACT|AU-G-FX-AB|Mismos roles y eventos A/B.
+G13-07|arrangement|24-34|C25 quita roles; C33 retorno; P06|EXACT|AU-G-BREAK,AU-G-DROP,AU-G-FINAL|Extractos y final c24–34.
+G13-08|mix|gains|P07/P08: ganancias, pico/RMS, cola exp|EXACT|AU-G-FINAL|WAV de proyecto, no medición FM1.
+G14-01|events|minimal|A cuatro compases; B c3 bajo paso11 eliminado, paso7 V65|PARTIAL|AU-LAB-MINIMAL|Audio A/B de cuatro compases, secuencia 8 compases propuesta.
+G14-02|events|acid|Dos compases A450/B900 Hz; C2 C2 G2 Eb2|PARTIAL|AU-LAB-ACID|Cambio progresivo cuatro compases/glide propuestos, no render.
+G14-03|events|group|A pasos1/5/9/13; B1/4/7/10/13/16; gate120 V70|EXACT|AU-LAB-GROUP|Acento cada tres eventos por compás.
+G14-04|harmony|lab|A i–VI–III–VII; B i–iv–VI–VII; raíces B 36/41/32/34|EXACT|AU-LAB-HARMONY|Mismos voicings/raíces/gate.
+G14-05|events|returnAB|C32 A original; B quita sólo hat pasos13–16; c33 kick inalterado|EXACT|AU-LAB-RETURN|Receta c31–33.
+G14-06|events|bassAB|A simultáneo; B contratiempo; hipótesis → prueba → resultado → corrección|EXACT|AU-LAB-DIAG|Comparación propia; nuevo proyecto del lector pendiente.
+G15-01|route|Native Synth ARM64 → producción/PCM;STOCK 0.6.0 → emulación y LCD;Proyecto universal → verificar compatibilidad|Dos rutas, no equivalencia|RELATED|AU-G-FINAL|WAV matemático, no FM1.
+G15-02|compare|Felucca 1.8.4: consultar motor y unidad;Melodee 1.6.1: consultar motor y unidad;A/D/R ms sólo si documentado;No equivalencia de presets|Lista de verificación documental|RELATED|AU-G-PAD|Pad universal, dispositivos no ensayados.
+G15-03|events|lead17|960 PPQN; c17 onset absoluto, local y duración|RELATED|AU-G-ARP|Datos universales; no import app validado.
+G15-04|route|Motor habilitado → preset INIT documentado;OSC → LPF → ADSR → mezcla;DSP-LAB gated → no activar|Ruta conceptual y permiso|RELATED|AU-G-BASS|No salida de DSP-LAB.
+G15-05|route|Reloj maestro → MIDI → instrumento;Instrumento → PCM/audio → mezclador;Mezclador → escucha;Longitud de loop y canal, no bucle reloj|Diagrama externo|RELATED|AU-G-FINAL|Ejercicio en papel, no conexión.
+G16-01|events|lead17|Paso10 onset2160, gate480, off2640; 126 BPM|PARTIAL|AU-G-SWING-AB|Audio ilustra desplazamiento, no nota del paso10.
+G16-02|route|Hipótesis → cambia una variable → registra;Escucha → mide → compara;Puntuación 0/1/2 → guarda evidencia|Autoevaluación progresiva|RELATED|AU-G-FINAL|Render final como referencia, autoevaluación pendiente.
+G16-03|compare|Bass: sierra, LPF900 Hz;ADSR A5 D90 S0,35 R60;Ganancia 0,31, pan 0;Si unidad desconocida: no convertir arbitrariamente|Receta y recuperación|EXACT|AU-G-FILTER-AB|900/450 Hz A/B, parámetros base exactos.
