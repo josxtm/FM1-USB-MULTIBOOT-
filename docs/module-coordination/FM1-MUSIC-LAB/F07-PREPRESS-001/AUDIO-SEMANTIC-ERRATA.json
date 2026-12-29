@@ -1,0 +1,17 @@
+{
+ "preserves_manifest_and_audio_R1":true,
+ "clarifications":[
+ {"id":"AU-C01-A","value":"220/440 Hz, seno, pico 0,2 antes de fade; GR-001 100/200 Hz es ejemplo conceptual independiente."},
+ {"id":"AU-C01-B","value":"Fundamental 220 Hz; B pesos 1/0,5/1/3 antes del ajuste RMS. No presentar GR-002 modelo 1/n de cinco componentes como FFT."},
+ {"id":"AU-C09-A","value":"Implementación original delay(x) defaults 250 ms, feedback 0,35, mix de eco 0,30, seis ecos máximos; A seco, B seco+eco."},
+ {"id":"AU-C10-A","value":"Implementación original: dos kick a 0 y 0,5 s, bajo C2 duración 0,5 s. A offset 0 ganancia 0,45; B offset 0,25 s ganancia 0,28. Dos variables; no causalidad de timing aislado."},
+ {"id":"AU-G-LEAD","value":"Dos notas aisladas MIDI 60 y 67, 0,45 s gate cada una, patch lead original. No es G07-04 gate A/B ni motivo del proyecto."},
+ {"id":"AU-G-SWING-AB","value":"Pares +29 ticks; 29 ticks = 14,3849 ms a 126 BPM; 56% ideal = 28,8 ticks, diferencia de cuantización."},
+ {"id":"AU-LAB-RETURN","value":"C31–33; B elimina únicamente hat de c32 con step >=13; no desplaza retorno c33."},
+ {"id":"AU-LAB-ACID","value":"Corte fijo 450 frente 900 Hz; no rampa temporal, glide ni Q ajustable."},
+ {"id":"AU-LAB-MINIMAL","value":"A y B cuatro compases cada uno; B c3 elimina bajo paso11 y cambia velocity paso7 a 65; no equivale al arreglo de ocho compases del taller."},
+ {"id":"AU-LAB-GROUP","value":"A pasos1,5,9,13 frente B1,4,7,10,13,16; nota 72 y V70, acento cada tres eventos por compás; cambia número de eventos."}
+ ],
+ "source":"audio_lab.py y variants.py originales F06, manifiesto y archivo original, sin regeneración",
+ "human_listening":"NOT_EXECUTED"
+}
