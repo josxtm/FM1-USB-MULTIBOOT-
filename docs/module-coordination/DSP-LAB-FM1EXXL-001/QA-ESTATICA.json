@@ -1,0 +1,13 @@
+{
+  "inventory_rows": 190,
+  "unique_identity": 190,
+  "csv_json_match": true,
+  "candidate_rows": 20,
+  "admitted_rows": 0,
+  "catalog_no_samples_payload": true,
+  "verified_git_blobs_text": 13,
+  "compiled": false,
+  "audio_or_render": false,
+  "source_binary_downloaded": false,
+  "status": "GO_PREPARE_ONLY"
+}
