@@ -1,0 +1,82 @@
+{
+  "id": "DSP-LAB-X0X-AOT-CONTROL-001",
+  "mode": "PREPARED_NOT_EXECUTED",
+  "authorization": "REQUIRED_BEFORE_COMPILATION",
+  "allow_compile": false,
+  "allow_render": false,
+  "allow_audio": false,
+  "allow_apk": false,
+  "allow_integration": false,
+  "version": "X0X 1.1.0 BASS303 only",
+  "source_commit": "27f6fac7e07ce97b5de158b45aec99f59a9e23fd",
+  "references": {
+    "direct_reference_commit": "1317d83dc04f1ae672bdf3b1d731105c10522fd6",
+    "direct_reference_elf_sha256": "c7cc31260000b1f2d22176bae0b61c01c22eff127c8d6e1a3cd9cab1b465d786",
+    "w2c2_commit": "bc3fd9ac23ea176555e2530503fffed13de48228",
+    "ndk": "r27c 27.2.12479018",
+    "clang": "18.0.3",
+    "abi": "arm64-v8a",
+    "api": 24
+  },
+  "source_sha256": {
+    "bass303.c": "ace73e02cd21376902af70005011fcbbfe15b58219192fc42f912519d47faf9d",
+    "bass303.h": "6ace82afd0bb7f2256d6b6383d2480a50f2fa33a91563db9ffab9a107dd72c97",
+    "fastmath.h": "71d0fb4c242e6c03e435cebacc1e978f928ce2672d6b47a48b68372e72453349",
+    "x0x_param.h": "51bc82a79fdcdb8090ec94e4dd2abe9f95cfb6171e521457678b090ca2010e27"
+  },
+  "policy": {
+    "w2c2_runtime_checks": 1,
+    "imports": "deny unless explicitly admitted",
+    "max_linear_pages_proposed": 16,
+    "grow_during_callback": false,
+    "load_arbitrary_binaries": false,
+    "samples": false,
+    "network": false,
+    "filesystem": false,
+    "device": "tablet Android only in future",
+    "resources": "supervised process, quotas pinned before run",
+    "jni": "reuse existing contract in independent lab only"
+  },
+  "gates": [
+    {
+      "id": "P01",
+      "status": "PREPARED_NOT_EXECUTED"
+    },
+    {
+      "id": "P02",
+      "status": "PREPARED_NOT_EXECUTED"
+    },
+    {
+      "id": "P03",
+      "status": "PREPARED_NOT_EXECUTED"
+    },
+    {
+      "id": "P04",
+      "status": "PREPARED_NOT_EXECUTED"
+    },
+    {
+      "id": "P05",
+      "status": "PREPARED_NOT_EXECUTED"
+    },
+    {
+      "id": "P06",
+      "status": "PREPARED_NOT_EXECUTED"
+    },
+    {
+      "id": "P07",
+      "status": "PREPARED_NOT_EXECUTED"
+    },
+    {
+      "id": "P08",
+      "status": "PREPARED_NOT_EXECUTED"
+    },
+    {
+      "id": "P09",
+      "status": "PREPARED_NOT_EXECUTED"
+    },
+    {
+      "id": "P10",
+      "status": "OUT_OF_SCOPE"
+    }
+  ]
+}
