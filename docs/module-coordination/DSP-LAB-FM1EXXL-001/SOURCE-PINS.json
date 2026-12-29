@@ -1,0 +1,190 @@
+[
+  {
+    "file": "README.md",
+    "url": "https://github.com/sunskiefer/FM1EXXL/blob/c50aa14d75d6993cf66a8921b91eae7a19ebfc38/README.md",
+    "sha256": "83a973175f3dbb27cd75a472e5d1c751f385357713acf63ef6a811daed37c238",
+    "bytes": 10514,
+    "git_blob_sha1": "faaed0c06ce3c60f1d056d7375b0a1e4f8864e91",
+    "verified_git_blob": true
+  },
+  {
+    "file": "ENGINES.md",
+    "url": "https://github.com/sunskiefer/FM1EXXL/blob/c50aa14d75d6993cf66a8921b91eae7a19ebfc38/docs/ENGINES.md",
+    "sha256": "b1570969ab5f63909801ffa965449832774ac9317a7a7cb89becb11b2fcceb16",
+    "bytes": 22823,
+    "git_blob_sha1": "d391fc7730ebad69d05c019c2c75cfa74a63e6b0",
+    "verified_git_blob": true
+  },
+  {
+    "file": "SOURCE.md",
+    "url": "https://github.com/sunskiefer/FM1EXXL/blob/c50aa14d75d6993cf66a8921b91eae7a19ebfc38/engines_src/SOURCE.md",
+    "sha256": "f7d3d50e1366c5990c77132126aa1e8a6bc9be84c11ae8dda10a8cce3acf7cf8",
+    "bytes": 1672,
+    "git_blob_sha1": "64acaa5ae9e53c556fd03e49e79c2b838f5c5b62",
+    "verified_git_blob": true
+  },
+  {
+    "file": "make_engines.py",
+    "url": "https://github.com/sunskiefer/FM1EXXL/blob/c50aa14d75d6993cf66a8921b91eae7a19ebfc38/tools/make_engines.py",
+    "sha256": "dc2149054d36fe7540f2fe59b15b714a815dd0e05976e0caf50f83047afa16e2",
+    "bytes": 10309,
+    "git_blob_sha1": "2b771140144b176ecab123ac07911f571c2b45dd",
+    "verified_git_blob": true
+  },
+  {
+    "file": "engine_api.h",
+    "url": "https://github.com/sunskiefer/FM1EXXL/blob/c50aa14d75d6993cf66a8921b91eae7a19ebfc38/src/engine_api.h",
+    "sha256": "545ac28a299ceb338432e1c215e61fb3e80fbfe5d202a67b16b84280e63238e9",
+    "bytes": 1555,
+    "git_blob_sha1": "24ec2aabd5050ef6112b876918fefa88a20995be",
+    "verified_git_blob": true
+  },
+  {
+    "file": "LICENSE",
+    "url": "https://github.com/sunskiefer/FM1EXXL/blob/c50aa14d75d6993cf66a8921b91eae7a19ebfc38/LICENSE",
+    "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+    "bytes": 35149,
+    "git_blob_sha1": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
+    "verified_git_blob": true
+  },
+  {
+    "file": "fw.h",
+    "url": "https://github.com/sunskiefer/FM1EXXL/blob/c50aa14d75d6993cf66a8921b91eae7a19ebfc38/src/fw.h",
+    "sha256": "d8cfef988720ad941a10f7e04e871eed6d0975f48999b9e2e87911a7655d5441",
+    "bytes": 10567,
+    "git_blob_sha1": "32cf10ef2ac500135057e47b932f53d185967525",
+    "verified_git_blob": true
+  },
+  {
+    "file": "fm1exxl.cc",
+    "url": "https://github.com/sunskiefer/FM1EXXL/blob/c50aa14d75d6993cf66a8921b91eae7a19ebfc38/src/fm1exxl.cc",
+    "sha256": "10cbe93bbbb76423cfadacfae9b43adf49182c79bfb6efdb2b9566b3e5a6b420",
+    "bytes": 78478,
+    "git_blob_sha1": "0eadc4b3fb4a0081ec7cc02cf327e0ad12fee272",
+    "verified_git_blob": true
+  },
+  {
+    "file": "ADD_FIRMWARES.md",
+    "url": "https://github.com/sunskiefer/FM1EXXL/blob/c50aa14d75d6993cf66a8921b91eae7a19ebfc38/docs/ADD_FIRMWARES.md",
+    "sha256": "747bf07eac96e209e4596ad87c42a2f879f14e8d5bc3c1ea78e24bcd09ba5cce",
+    "bytes": 4594,
+    "git_blob_sha1": "910a703bd985e450414ff74e86f9b364e999cc3c",
+    "verified_git_blob": true
+  },
+  {
+    "file": "engines42.json",
+    "url": "https://github.com/sunskiefer/FM1EXXL/blob/c50aa14d75d6993cf66a8921b91eae7a19ebfc38/engines_src/engines.json",
+    "sha256": "331dbb9878625e3ca29c8cdb44c0d102d8ca409023df3d15ea4ff8f40a1ae35c",
+    "bytes": 8381,
+    "git_blob_sha1": "7b881426cf96b4b9d2a7412701b1c4212735d847",
+    "verified_git_blob": true
+  },
+  {
+    "file": "X0X.patch",
+    "url": "https://github.com/slimtome-svg/efm-rack/blob/ff2295d8f00c660e5fd4c74d0880c24df6915793/firmware/patches/X0X%201.3.patch",
+    "sha256": "fc4e20408017aed25ce0a1643c80361ea999ca8acc06142d2c7a0f7bb4552797",
+    "bytes": 921,
+    "git_blob_sha1": "7608dbeaf75bdba872b1a836f801130af1df9576",
+    "verified_git_blob": true
+  },
+  {
+    "file": "X0X-LICENSING.md",
+    "url": "https://github.com/slimtome-svg/efm-rack/blob/ff2295d8f00c660e5fd4c74d0880c24df6915793/notices/X0X%201.3/LICENSING.md",
+    "sha256": "52a85bce8f16cfbf466af4c59e7a383ad602b2bb31eed1d53de558adbc2e5da0",
+    "bytes": 5867,
+    "git_blob_sha1": "68721720cb846bc714b2bdb97c2f2b1eca006bd1",
+    "verified_git_blob": true
+  },
+  {
+    "file": "efm-build.md",
+    "url": "https://github.com/slimtome-svg/efm-rack/blob/ff2295d8f00c660e5fd4c74d0880c24df6915793/BUILD.md",
+    "sha256": "864b997bba01a1dadd670796fe57b1d344e09572c05a526aa2c68b843342e4d4",
+    "bytes": 2829,
+    "git_blob_sha1": "c3015025760431fe3ca43515847db1671309f8e7",
+    "verified_git_blob": true
+  },
+  {
+    "file": "x0x11/bass303.h",
+    "url": "https://github.com/charlesvestal/fm1-x0x/blob/27f6fac7e07ce97b5de158b45aec99f59a9e23fd/firmware/src/dsp/bass303.h",
+    "bytes": 8652,
+    "sha256": "6ace82afd0bb7f2256d6b6383d2480a50f2fa33a91563db9ffab9a107dd72c97",
+    "verified_git_blob": false
+  },
+  {
+    "file": "x0x11/bass303.c",
+    "url": "https://github.com/charlesvestal/fm1-x0x/blob/27f6fac7e07ce97b5de158b45aec99f59a9e23fd/firmware/src/dsp/bass303.c",
+    "bytes": 28982,
+    "sha256": "ace73e02cd21376902af70005011fcbbfe15b58219192fc42f912519d47faf9d",
+    "verified_git_blob": false
+  },
+  {
+    "file": "x0x13/x0x_param.h",
+    "url": "https://github.com/charlesvestal/fm1-x0x/blob/6515e77d978c23414c80162558532f0b4312dd4f/firmware/src/dsp/x0x_param.h",
+    "bytes": 2219,
+    "sha256": "51bc82a79fdcdb8090ec94e4dd2abe9f95cfb6171e521457678b090ca2010e27",
+    "verified_git_blob": false
+  },
+  {
+    "file": "x0x13/bass303.h",
+    "url": "https://github.com/charlesvestal/fm1-x0x/blob/6515e77d978c23414c80162558532f0b4312dd4f/firmware/src/dsp/bass303.h",
+    "bytes": 11120,
+    "sha256": "bba3f4b403cccc443d3186f7f1a13404bf475a22bb8a93afded72c3da577b0eb",
+    "verified_git_blob": false
+  },
+  {
+    "file": "x0x13/fastmath.h",
+    "url": "https://github.com/charlesvestal/fm1-x0x/blob/6515e77d978c23414c80162558532f0b4312dd4f/firmware/src/dsp/fastmath.h",
+    "bytes": 7317,
+    "sha256": "71d0fb4c242e6c03e435cebacc1e978f928ce2672d6b47a48b68372e72453349",
+    "verified_git_blob": false
+  },
+  {
+    "file": "x0x13/bass303.c",
+    "url": "https://github.com/charlesvestal/fm1-x0x/blob/6515e77d978c23414c80162558532f0b4312dd4f/firmware/src/dsp/bass303.c",
+    "bytes": 62283,
+    "sha256": "8eb8bb3d6f9c1256ed7b10d1112897a4c26513e9306183f59e36c1180c361ecd",
+    "verified_git_blob": false
+  },
+  {
+    "file": "stock-catalog.json",
+    "url": "https://github.com/joakimeriksson/fm1-emu/blob/6aa022580b3f264b58ff60a73896436c0775c5e8/web/firmwares.json",
+    "bytes": 230701,
+    "sha256": "82487fcd84b1d9e896736ffe56b3f5747f04741c8446b18e2466a4ddfa971bd2",
+    "verified_git_blob": false
+  },
+  {
+    "file": "w2c2-readme.md",
+    "url": "https://github.com/turbolent/w2c2/blob/bc3fd9ac23ea176555e2530503fffed13de48228/README.md",
+    "bytes": 8150,
+    "sha256": "9e4dae151fcdbc173e15ba1e3cb566db89affd8e5ecae72399031b5a03868c63",
+    "verified_git_blob": false
+  },
+  {
+    "file": "tree.json",
+    "url": "https://api.github.com/repos/sunskiefer/FM1EXXL/git/trees/c50aa14d75d6993cf66a8921b91eae7a19ebfc38?recursive=1",
+    "bytes": 119054,
+    "sha256": "bd29db933e0825130369ff9668849b37815b2dde6091f2879666588231b434cb",
+    "verified_git_blob": false
+  },
+  {
+    "file": "efm-tree.json",
+    "url": "https://api.github.com/repos/slimtome-svg/efm-rack/git/trees/ff2295d8f00c660e5fd4c74d0880c24df6915793?recursive=1",
+    "bytes": 213605,
+    "sha256": "a4603182ed4eea09dcc3e510eefd80a01dc6c044ed648de8e4620b8542ac882b",
+    "verified_git_blob": false
+  },
+  {
+    "file": "releases.json",
+    "url": "https://api.github.com/repos/sunskiefer/FM1EXXL/releases?per_page=25",
+    "bytes": 45067,
+    "sha256": "3705433b07166e3dc25810f86c61b7dce53d6088e55a09a1eadc0ef81435f36e",
+    "verified_git_blob": false
+  },
+  {
+    "file": "x0x-tags.json",
+    "url": "https://api.github.com/repos/charlesvestal/fm1-x0x/tags?per_page=100",
+    "bytes": 12349,
+    "sha256": "cba566662e1993f5cbd701e05341c88f004c3ec6850a6726a05a8ec834cb68af",
+    "verified_git_blob": false
+  }
+]
