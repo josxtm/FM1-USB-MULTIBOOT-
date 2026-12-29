@@ -1,0 +1,16 @@
+# FM1 native storage route — candidate, no external installation
+
+Decision: use existing GitHub Actions standard public runner for synthetic CI and non-sensitive code/evidence, not a credentialed public worker. Do not create a new paid service or repo. Rclone v0.1 remains a tested fallback but is not the selected production dependency while the owner requests no external software.
+
+Preferred private worker: standalone Google Apps Script in the owner's Google account. It runs in Google's cloud under the owner after approval; no Rclone, npm, Python install or always-on PC. Official services: https://developers.google.com/apps-script/reference/drive/drive-app and https://developers.google.com/apps-script/guides/triggers/installable . Quotas apply (6 minutes per execution, URL Fetch response max 50 MB; use conservative batches below that; do not activate paid billing). https://developers.google.com/apps-script/guides/services/quotas .
+
+## Gate 1 — private Drive synthetic probe
+Create a NEW standalone private script at https://script.google.com/ (do not edit the existing compatibility database script). Copy reviewed Code.gs into the editor. Set script property FM1_OWNER_EMAIL to the approved account email in Project Settings; this is a private setting, never in the public repo. Verify correct signed-in account. Run fm1DriveProbe manually; review Google authorization prompt. DriveApp requests Drive access, potentially broader than a single folder; do not approve if unacceptable. The code targets only the existing uniquely named private quarantine folder, never creates folders, checks owner and sharing, writes a fixed six-byte synthetic probe, then re-reads SHA-256. It rejects duplicate names, never overwrites or deletes. No external network or trigger. Re-run to confirm VERIFIED_EXISTING. Do not grant public access or create web app. Connectors must re-read the resulting file to test consumer bytes separately. If unavailable, keep F02 blocked.
+
+## Gate 2 — private worker and acquisitions
+Only after successful probe and review: bounded time-trigger polling of private queue and verified public-source allowlist; no arbitrary URLs or dynamic code from queue. Validate exact release origin/license/size/expected hash, snapshot bytes, single-writer lock, content-addressed paths, readback and receipts. No private inputs, tokens or captures in public CI or artifacts. Persist idempotent receipts privately. No physical flashing. Production script not yet implemented; no trigger installed.
+
+## Gate 3 — Dropbox
+Existing connector remains contingency; current binary transfer still needs verification. Native official Dropbox API is possible, but a scoped App Folder cannot access the existing FM1_FILES directory. Decide between a separately authorised App Folder for new backups or explicitly approved broader access to existing storage. Do not create tokens, new folders, broader scopes or secrets without owner approval. No dual-custody PASS until Dropbox actual readback and SHA-256. No automated fallback asserted yet.
+
+GitHub Actions standard public runners free: https://docs.github.com/en/actions/concepts/billing-and-usage . Public CI does not contain cloud credentials. No additional contracted cost, quotas/storage limits remain. Existing PR #240 is draft. This is the native route prototype, not a deployed service.
