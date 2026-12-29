@@ -1,0 +1,56 @@
+{
+  "lessons": 86,
+  "prior_exact_preserved": 37,
+  "49_prior_gaps_dispositions": {
+    "EXACT": 41,
+    "DOCUMENTARY": 7,
+    "NON_AUDIO": 1
+  },
+  "overall_states": {
+    "EXACT": 78,
+    "DOCUMENTARY": 7,
+    "NON_AUDIO": 1
+  },
+  "new_audio_pairs": 31,
+  "original_audio_pairs_reused": 37,
+  "new_segment_count": 89,
+  "new_drive_mp3_readback": 31,
+  "new_qr_preflight": 31,
+  "new_link_plan_count": 136,
+  "layout_delta": {
+    "TABLET": {
+      "lessons_affected": 50,
+      "pages_planned": 102,
+      "min_technical_pt": 11
+    },
+    "PHONE": {
+      "lessons_affected": 50,
+      "pages_planned": 97,
+      "min_technical_pt": 12
+    }
+  },
+  "lead_gate_frames_identical_until": 52498,
+  "lead_gate_diff": "only second duration 480→240",
+  "one_shot_gate_PCM_identical": true,
+  "C2_equal_RMS": [
+    0.13999574997260147,
+    0.13999575491320596,
+    0.13999560614910533
+  ],
+  "saturation_equal_RMS": [
+    0.030754673197694087,
+    0.030754556319960494
+  ],
+  "sidechain_gain_reduction_db": 2.999837185597084,
+  "max_rms_mp3_delta_db": 0.4523397835052947,
+  "max_mp3_peak_dbfs": -6.658792018890381,
+  "C04": "PARTIAL_PRIMARY_EVENT_EVIDENCE / BLOCKED_TIMESTAMP_NAMED_ARTISTS",
+  "C05": "PASS_OBJECTIVE_SCOPED / PERCEPTUAL_NOT_EXECUTED",
+  "NO_GO_PDF_REBUILD": true,
+  "F08": "NOT_AUTHORIZED",
+  "human_listening": "NOT_EXECUTED",
+  "schema_validation": "86/86 PASS",
+  "actual_previews": 18,
+  "preview_review": "Contact sheets both profiles inspected; corrected SVG renderer serialization fill: None to fill: none, no data change; new effective 11/12 pt retained. Caption corrections verified on five affected IDs.",
+  "base_preservation": "86/86 kind/key/title unchanged; 37 old manifest records equal; no original PDF/audio regeneration. No complete new PDF QA."
+}
