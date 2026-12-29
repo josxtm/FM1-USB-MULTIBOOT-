@@ -1,0 +1,54 @@
+{
+  "TABLET": {
+    "pages": 215,
+    "dimensions": [
+      800,
+      500
+    ],
+    "bytes": 1017563,
+    "sha256": "dfef7b943a0bcc96fee00fa015abe90a9eff63346977cf79293d1050e5a49ce5",
+    "links": 491,
+    "internal_links": 281,
+    "external_links": 210,
+    "audio_links": 190,
+    "qr_total": 190,
+    "qr_actual_pass": 190,
+    "qr_unique_resources": 68,
+    "bookmarks": 22,
+    "logical_lessons": 86,
+    "rendered_pages": 215,
+    "technical_font_min": 11,
+    "glyph_errors": [],
+    "text_overflow": [],
+    "small_content": [],
+    "overlap_candidates": [],
+    "missing_drawing_strings": [],
+    "qr_fail": []
+  },
+  "PHONE": {
+    "pages": 197,
+    "dimensions": [
+      390,
+      844
+    ],
+    "bytes": 1011502,
+    "sha256": "9f3e0bd8ebba5697b0c7221f6c7b10b29b8d9bcd641040ca05179e924e57a21f",
+    "links": 479,
+    "internal_links": 269,
+    "external_links": 210,
+    "audio_links": 190,
+    "qr_total": 190,
+    "qr_actual_pass": 190,
+    "qr_unique_resources": 68,
+    "bookmarks": 22,
+    "logical_lessons": 86,
+    "rendered_pages": 197,
+    "technical_font_min": 12,
+    "glyph_errors": [],
+    "text_overflow": [],
+    "small_content": [],
+    "overlap_candidates": [],
+    "missing_drawing_strings": [],
+    "qr_fail": []
+  }
+}
