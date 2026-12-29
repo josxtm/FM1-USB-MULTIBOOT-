@@ -1,0 +1,20 @@
+{
+  "TABLET": {
+    "all_page_internal_destinations_exact": true,
+    "chapter_bookmarks": 17,
+    "four_route_destinations_exact": true,
+    "all_source_and_audio_uris_exact": true,
+    "glossary_entries": 72,
+    "sources": 18,
+    "chapters": 17
+  },
+  "PHONE": {
+    "all_page_internal_destinations_exact": true,
+    "chapter_bookmarks": 17,
+    "four_route_destinations_exact": true,
+    "all_source_and_audio_uris_exact": true,
+    "glossary_entries": 72,
+    "sources": 18,
+    "chapters": 17
+  }
+}
