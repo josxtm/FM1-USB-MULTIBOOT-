@@ -1,0 +1,1120 @@
+{
+  "pages": [
+    {
+      "page": 1,
+      "mode": "TABLET",
+      "file": "01-PORTADA-TABLET.png",
+      "size": [
+        3200,
+        2000
+      ],
+      "text_boxes": 10,
+      "bounds": "PASS",
+      "sha256": "c1dad0d694a0527e3e6132fef3a835ef57c9aeb4d8ebacadc6fd9740fcd97bfa"
+    },
+    {
+      "page": 2,
+      "mode": "TABLET",
+      "file": "02-RUTA-TABLET.png",
+      "size": [
+        3200,
+        2000
+      ],
+      "text_boxes": 47,
+      "bounds": "PASS",
+      "sha256": "e3bdc1344f51adbef756cd2235fee1b6796303e2cc3f65fa594c321ba825964d"
+    },
+    {
+      "page": 3,
+      "mode": "TABLET",
+      "file": "03-FRECUENCIA-TABLET.png",
+      "size": [
+        3200,
+        2000
+      ],
+      "text_boxes": 37,
+      "bounds": "PASS",
+      "sha256": "4b1b9a5c762d9e24ee9f68f026567b89eaf6331af74abcac15d27a2a4cf3edef"
+    },
+    {
+      "page": 4,
+      "mode": "TABLET",
+      "file": "04-TIMBRE-TABLET.png",
+      "size": [
+        3200,
+        2000
+      ],
+      "text_boxes": 41,
+      "bounds": "PASS",
+      "sha256": "9412f0c35bed4546b9b2ad472c4fb33c4f640c2813cce9788fdc12cfb0a071eb"
+    },
+    {
+      "page": 5,
+      "mode": "TABLET",
+      "file": "05-PULSO-TABLET.png",
+      "size": [
+        3200,
+        2000
+      ],
+      "text_boxes": 53,
+      "bounds": "PASS",
+      "sha256": "24abf74a6f7645b90f35f9bc67b459980aaa086f2c24a3904597701fd5bca935"
+    },
+    {
+      "page": 6,
+      "mode": "TABLET",
+      "file": "06-SECUENCIADOR-TABLET.png",
+      "size": [
+        3200,
+        2000
+      ],
+      "text_boxes": 60,
+      "bounds": "PASS",
+      "sha256": "532a36000354353c4da7f6f4a5883dd9307b1be53d2eed0a85807000df1a1d8a"
+    },
+    {
+      "page": 7,
+      "mode": "TABLET",
+      "file": "07-SWING-TABLET.png",
+      "size": [
+        3200,
+        2000
+      ],
+      "text_boxes": 37,
+      "bounds": "PASS",
+      "sha256": "f214ce4af61a55c30f022006824a1c2ce7e3939598b7d5e6b9c81daa09f99be6"
+    },
+    {
+      "page": 8,
+      "mode": "TABLET",
+      "file": "08-EVOLUCION-RITMICA-TABLET.png",
+      "size": [
+        3200,
+        2000
+      ],
+      "text_boxes": 57,
+      "bounds": "PASS",
+      "sha256": "60c50c834af71ffd16db0402f4148decf9cf25f8188d3070aaf5d297c710f114"
+    },
+    {
+      "page": 9,
+      "mode": "TABLET",
+      "file": "09-TECLADO-TABLET.png",
+      "size": [
+        3200,
+        2000
+      ],
+      "text_boxes": 52,
+      "bounds": "PASS",
+      "sha256": "fe28e00b58978bde3530f71fc3047bba028cc17b4b81ed9a64b928b0bc979c30"
+    },
+    {
+      "page": 10,
+      "mode": "TABLET",
+      "file": "10-ESCALA-TABLET.png",
+      "size": [
+        3200,
+        2000
+      ],
+      "text_boxes": 53,
+      "bounds": "PASS",
+      "sha256": "90e86bc54c34e4aed7e058a70cdbb3f96286a520665a8e03c7d11e50ffa6b2b3"
+    },
+    {
+      "page": 11,
+      "mode": "TABLET",
+      "file": "11-PIANO-ROLL-TABLET.png",
+      "size": [
+        3200,
+        2000
+      ],
+      "text_boxes": 41,
+      "bounds": "PASS",
+      "sha256": "97810879d6b6f093bad8f8ce06947cee32dd2056f3ecce0702247f52caf816ca"
+    },
+    {
+      "page": 12,
+      "mode": "TABLET",
+      "file": "12-ACORDES-TABLET.png",
+      "size": [
+        3200,
+        2000
+      ],
+      "text_boxes": 47,
+      "bounds": "PASS",
+      "sha256": "3c5fea3a0cb620dce710d71cd397023bb13d750a0ec32c5b2aa99b374a9fb0c6"
+    },
+    {
+      "page": 13,
+      "mode": "TABLET",
+      "file": "13-TRANSICIONES-TABLET.png",
+      "size": [
+        3200,
+        2000
+      ],
+      "text_boxes": 45,
+      "bounds": "PASS",
+      "sha256": "d6a593389e7e87050ac2a027baa8bb86592474ae192c1cccab24134624d48c68"
+    },
+    {
+      "page": 14,
+      "mode": "TABLET",
+      "file": "14-OSCILADORES-TABLET.png",
+      "size": [
+        3200,
+        2000
+      ],
+      "text_boxes": 34,
+      "bounds": "PASS",
+      "sha256": "4fee4bd37aea619ccc28ba8627b458e530f0b649b1a6db2d42d384e465c6adb4"
+    },
+    {
+      "page": 15,
+      "mode": "TABLET",
+      "file": "15-FILTROS-TABLET.png",
+      "size": [
+        3200,
+        2000
+      ],
+      "text_boxes": 42,
+      "bounds": "PASS",
+      "sha256": "92268c4fc56840065a9da509e16bc5a00b142dfcef0e974bdaade1e362d824ab"
+    },
+    {
+      "page": 16,
+      "mode": "TABLET",
+      "file": "16-ADSR-TABLET.png",
+      "size": [
+        3200,
+        2000
+      ],
+      "text_boxes": 39,
+      "bounds": "PASS",
+      "sha256": "dd4be6f4a49be2ae490adaa2f6d9231287435ed3acffb7d00c3cf80156eafdc3"
+    },
+    {
+      "page": 17,
+      "mode": "TABLET",
+      "file": "17-LFO-TABLET.png",
+      "size": [
+        3200,
+        2000
+      ],
+      "text_boxes": 38,
+      "bounds": "PASS",
+      "sha256": "76f8480742caf42e2152a3d0ba3133663754e7fb58c0842f6342820506804ef7"
+    },
+    {
+      "page": 18,
+      "mode": "TABLET",
+      "file": "18-RUTA-SENAL-TABLET.png",
+      "size": [
+        3200,
+        2000
+      ],
+      "text_boxes": 36,
+      "bounds": "PASS",
+      "sha256": "a2c048a3cbd8190f5e1cc28b611cfd3fb003c7f8cfed23e9ff9c61a15d78c578"
+    },
+    {
+      "page": 19,
+      "mode": "TABLET",
+      "file": "19-TALLER-ACUMULATIVO-TABLET.png",
+      "size": [
+        3200,
+        2000
+      ],
+      "text_boxes": 65,
+      "bounds": "PASS",
+      "sha256": "5151270a27bfedcfad39cf571ba106f307bd2af9d0f46f6f6c0085500ca22349"
+    },
+    {
+      "page": 20,
+      "mode": "TABLET",
+      "file": "20-MEZCLA-Y-REVISION-TABLET.png",
+      "size": [
+        3200,
+        2000
+      ],
+      "text_boxes": 38,
+      "bounds": "PASS",
+      "sha256": "511dec447a71f470db04113bae8745a32f693a9c8ed774312d3bedb880a0e3f6"
+    },
+    {
+      "page": 1,
+      "mode": "PHONE",
+      "file": "01-PORTADA-PHONE.png",
+      "size": [
+        1560,
+        3376
+      ],
+      "text_boxes": 10,
+      "bounds": "PASS",
+      "sha256": "dd45c47d9bbe9438999ab52cebdb67c380e81f9f55f261f591fda52993151d71"
+    },
+    {
+      "page": 2,
+      "mode": "PHONE",
+      "file": "02-RUTA-PHONE.png",
+      "size": [
+        1560,
+        3376
+      ],
+      "text_boxes": 45,
+      "bounds": "PASS",
+      "sha256": "e3d1752825d409ac5a7a7f8715ac6259ddce72c1627d1055e8ffbb8748ced38a"
+    },
+    {
+      "page": 3,
+      "mode": "PHONE",
+      "file": "03-FRECUENCIA-PHONE.png",
+      "size": [
+        1560,
+        3376
+      ],
+      "text_boxes": 39,
+      "bounds": "PASS",
+      "sha256": "d6e9d5339d80181ba98f35268a0663ff9dd482332c00d905de3ee251b653048d"
+    },
+    {
+      "page": 4,
+      "mode": "PHONE",
+      "file": "04-TIMBRE-PHONE.png",
+      "size": [
+        1560,
+        3376
+      ],
+      "text_boxes": 43,
+      "bounds": "PASS",
+      "sha256": "c70756f0bd6754c77cbbe7e3b7170aff7cef1f12651714adcf00ba664dde1482"
+    },
+    {
+      "page": 5,
+      "mode": "PHONE",
+      "file": "05-PULSO-PHONE.png",
+      "size": [
+        1560,
+        3376
+      ],
+      "text_boxes": 54,
+      "bounds": "PASS",
+      "sha256": "5ad5a6113737c2c7471d6ee23b8ad6c1fb3e458e2a60760418a1e7eaf7d669fa"
+    },
+    {
+      "page": 6,
+      "mode": "PHONE",
+      "file": "06-SECUENCIADOR-PHONE.png",
+      "size": [
+        1560,
+        3376
+      ],
+      "text_boxes": 61,
+      "bounds": "PASS",
+      "sha256": "e9bb5fb6c3a0eef92e3838d32ccde138f03e7c76f2d8eb2b1d0262a85774fc35"
+    },
+    {
+      "page": 7,
+      "mode": "PHONE",
+      "file": "07-SWING-PHONE.png",
+      "size": [
+        1560,
+        3376
+      ],
+      "text_boxes": 38,
+      "bounds": "PASS",
+      "sha256": "18365114a361e414a91f683c8aee7bc0a7e7d418672968d3a77153ba0af74039"
+    },
+    {
+      "page": 8,
+      "mode": "PHONE",
+      "file": "08-EVOLUCION-RITMICA-PHONE.png",
+      "size": [
+        1560,
+        3376
+      ],
+      "text_boxes": 60,
+      "bounds": "PASS",
+      "sha256": "a2466d522fed842da4d159f84c0a20980142a4d78f535e53efa6c4f628267501"
+    },
+    {
+      "page": 9,
+      "mode": "PHONE",
+      "file": "09-TECLADO-PHONE.png",
+      "size": [
+        1560,
+        3376
+      ],
+      "text_boxes": 55,
+      "bounds": "PASS",
+      "sha256": "713d940da67e8b377a566f076c17de96a796c441b30c1d5db61a2d907d9acd51"
+    },
+    {
+      "page": 10,
+      "mode": "PHONE",
+      "file": "10-ESCALA-PHONE.png",
+      "size": [
+        1560,
+        3376
+      ],
+      "text_boxes": 52,
+      "bounds": "PASS",
+      "sha256": "74386e48c9f96b2853a57dc3340c9b512345f897b763419a24fdd451a1f87551"
+    },
+    {
+      "page": 11,
+      "mode": "PHONE",
+      "file": "11-PIANO-ROLL-PHONE.png",
+      "size": [
+        1560,
+        3376
+      ],
+      "text_boxes": 42,
+      "bounds": "PASS",
+      "sha256": "26ced4cad6458aff7caad3b2faa3be1b0467e0b49725bd668e4cf88cc0445cf2"
+    },
+    {
+      "page": 12,
+      "mode": "PHONE",
+      "file": "12-ACORDES-PHONE.png",
+      "size": [
+        1560,
+        3376
+      ],
+      "text_boxes": 51,
+      "bounds": "PASS",
+      "sha256": "80a1b50558a6fab0c9720f0381155d46c71398d555e65664a0d138751bd88632"
+    },
+    {
+      "page": 13,
+      "mode": "PHONE",
+      "file": "13-TRANSICIONES-PHONE.png",
+      "size": [
+        1560,
+        3376
+      ],
+      "text_boxes": 47,
+      "bounds": "PASS",
+      "sha256": "b8e14a2e961af3937bcda70641b1a90f0f24cf53c30b2b7d4afc2be472e4900e"
+    },
+    {
+      "page": 14,
+      "mode": "PHONE",
+      "file": "14-OSCILADORES-PHONE.png",
+      "size": [
+        1560,
+        3376
+      ],
+      "text_boxes": 37,
+      "bounds": "PASS",
+      "sha256": "c768b30c063b93f99cf7d55a55b08ba6e003b6b24df7c5d1640775d3fad07017"
+    },
+    {
+      "page": 15,
+      "mode": "PHONE",
+      "file": "15-FILTROS-PHONE.png",
+      "size": [
+        1560,
+        3376
+      ],
+      "text_boxes": 44,
+      "bounds": "PASS",
+      "sha256": "9b0c370e78e6763972b015e9f1d5fda55319849feef7fc399692796aa938a049"
+    },
+    {
+      "page": 16,
+      "mode": "PHONE",
+      "file": "16-ADSR-PHONE.png",
+      "size": [
+        1560,
+        3376
+      ],
+      "text_boxes": 40,
+      "bounds": "PASS",
+      "sha256": "833c35d09ccc9ed3830b9eb3f615fdc7536933767d01fe2adafedb330797b25a"
+    },
+    {
+      "page": 17,
+      "mode": "PHONE",
+      "file": "17-LFO-PHONE.png",
+      "size": [
+        1560,
+        3376
+      ],
+      "text_boxes": 38,
+      "bounds": "PASS",
+      "sha256": "d1efe03147938f6e43388fc5b896f56723fcc97e00b69f642fac0fcd951ab4be"
+    },
+    {
+      "page": 18,
+      "mode": "PHONE",
+      "file": "18-RUTA-SENAL-PHONE.png",
+      "size": [
+        1560,
+        3376
+      ],
+      "text_boxes": 38,
+      "bounds": "PASS",
+      "sha256": "14ea86bc57767bd3bbb3405e864ead1700cdbcddd6a64334133bb67299b11122"
+    },
+    {
+      "page": 19,
+      "mode": "PHONE",
+      "file": "19-TALLER-ACUMULATIVO-PHONE.png",
+      "size": [
+        1560,
+        3376
+      ],
+      "text_boxes": 66,
+      "bounds": "PASS",
+      "sha256": "9e9e403062a95d504c4f1668bd83e9ab09adbb42745c63bc0de832b48aaa3e9a"
+    },
+    {
+      "page": 20,
+      "mode": "PHONE",
+      "file": "20-MEZCLA-Y-REVISION-PHONE.png",
+      "size": [
+        1560,
+        3376
+      ],
+      "text_boxes": 42,
+      "bounds": "PASS",
+      "sha256": "c3711ff3ef60059ccadb1a2e96b464843f444f91dea82f6fa596ce251466e17c"
+    }
+  ],
+  "lessons": [
+    {
+      "n": 2,
+      "slug": "RUTA",
+      "section": "INTRODUCCIÓN",
+      "title": "Tu ruta de aprendizaje",
+      "sub": "Un método acumulativo: comprendes, construyes, comparas y corriges.",
+      "graph": "route",
+      "layout": "wide",
+      "blocks": [
+        [
+          "EMPIEZA SIN EQUIPO",
+          "No necesitas conocer un sintetizador. Primero aprende a leer un pulso y una nota; después, elige cómo producir cada sonido. Un mismo patrón puede tocarse con cualquier motor compatible."
+        ],
+        [
+          "CONSTRUYE POR CAPAS",
+          "El kick será el ancla, el hat marcará el contratiempo y el bajo ocupará los huecos. A partir de ahí, añadiremos acordes y movimientos de timbre. No cambies todas las cosas a la vez."
+        ],
+        [
+          "VERIFICA Y MODIFICA",
+          "Cada bloque propone una variable y una prueba. La solución te permite comprobar los cálculos antes de escuchar. En el taller se reúnen las decisiones; no se exige reproducir una canción existente."
+        ]
+      ],
+      "note": "MÉTODO / La maqueta enseña las recetas y los resultados esperados. La ejecución sonora y la producción del piloto están reservadas para F06."
+    },
+    {
+      "n": 3,
+      "slug": "FRECUENCIA",
+      "section": "01 · SONIDO",
+      "title": "La frecuencia determina la altura",
+      "sub": "Empieza por una onda sencilla y una medida: ciclos por segundo.",
+      "graph": "freq",
+      "layout": "split",
+      "blocks": [
+        [
+          "QUÉ ES UN CICLO",
+          "Imagina un columpio: volver al mismo punto y dirección completa un ciclo. Una señal de 100 Hz completa 100 ciclos en 1 segundo. Una de 200 Hz realiza el doble."
+        ],
+        [
+          "CÓMO LEER EL GRÁFICO",
+          "El eje horizontal mide milisegundos. La misma ventana de 20 ms contiene dos ciclos a 100 Hz y cuatro a 200 Hz. El período vale T=1/f: 10 y 5 ms, respectivamente."
+        ],
+        [
+          "QUÉ CAMBIA AL OÍR",
+          "En un seno ideal, al duplicar la frecuencia subes una octava. No estás aumentando el volumen: la amplitud de las dos ondas es la misma. Altura y nivel son conceptos separados."
+        ]
+      ],
+      "note": "PRACTICA / Si f=250 Hz, ¿cuánto dura un ciclo? Solución: 1/250 s = 4 ms. Cuenta cinco ciclos en una ventana de 20 ms."
+    },
+    {
+      "n": 4,
+      "slug": "TIMBRE",
+      "section": "01 · SONIDO",
+      "title": "Altura, volumen y color",
+      "sub": "Compara dos fuentes que comparten la misma frecuencia fundamental.",
+      "graph": "timbre",
+      "layout": "split",
+      "blocks": [
+        [
+          "AMPLITUD",
+          "La amplitud es la magnitud de la señal, no la sonoridad percibida. Reducir el pico de 0,5 a 0,25 baja el nivel relativo unos 6 dB: 20·log10(0,5)."
+        ],
+        [
+          "TIMBRE",
+          "Piensa en una misma nota tocada por dos instrumentos: la altura puede coincidir, pero su carácter cambia con los parciales y su evolución. Un seno ideal tiene un solo componente; una mezcla armónica añade otros."
+        ],
+        [
+          "COMPARACIÓN CONTROLADA",
+          "El dibujo contiene modelos, no espectros medidos: A tiene 220 Hz; B conserva 220 Hz y suma armónicos a 440, 660, 880 y 1100 Hz. Para escuchar timbre, compara con nivel de referencia equivalente."
+        ]
+      ],
+      "note": "PRACTICA / No confundas “más brillante” con “más agudo”. Si sólo añades armónicos, mantienes la fundamental; si pasas de 220 a 440 Hz, cambias la altura."
+    },
+    {
+      "n": 5,
+      "slug": "PULSO",
+      "section": "02 · RITMO",
+      "title": "Pulso, compás y subdivisión",
+      "sub": "Usaremos 126 BPM en 4/4 como referencia didáctica, no como regla del género.",
+      "graph": "pulse",
+      "layout": "wide",
+      "blocks": [
+        [
+          "PULSO: TU RELOJ",
+          "Marca cuatro palmadas regulares. El BPM mide pulsos por minuto: 60 000/126 = 476,19 ms por negra. El tempo no indica cuántas notas toca cada instrumento."
+        ],
+        [
+          "COMPÁS Y PASOS",
+          "Cuatro negras forman un compás 4/4. Si cada negra se divide en cuatro partes, aparecen 16 semicorcheas. Cada paso dura 119,05 ms; los pasos 1, 5, 9 y 13 coinciden con las negras."
+        ],
+        [
+          "SILENCIO Y DURACIÓN",
+          "Puedes tocar, mantener o dejar silencio en cualquier paso. El patrón no tiene que llenar toda la rejilla. La longitud del compás es 1,905 s aproximadamente, independientemente de cuántas notas tenga."
+        ]
+      ],
+      "note": "PRACTICA / Cuenta 1-e-y-a, 2-e-y-a… Marca las negras con el pie y las corcheas con la mano. No confundas el paso 5 con un quinto pulso."
+    },
+    {
+      "n": 6,
+      "slug": "SECUENCIADOR",
+      "section": "02 · RITMO",
+      "title": "Programa el primer patrón",
+      "sub": "Dieciséis pasos, tres pistas y tres controles que no significan lo mismo.",
+      "graph": "grid",
+      "layout": "wide",
+      "blocks": [
+        [
+          "1 / ANCLA EL PULSO",
+          "Kick en 1, 5, 9, 13 (velocity 100). Acentos en 1 y 9. Clap en 5 y 13 (90). No todo sintetizador separa velocity de acento: comprueba la capacidad."
+        ],
+        [
+          "2 / DA ESPACIO AL HAT",
+          "Hat en 3, 7, 11, 15 (70). Las posiciones intermedias producen contratiempo. Mantén el kick fijo durante esta comparación. Baja la velocity del hat 7 a 50 sólo como variante posterior."
+        ],
+        [
+          "3 / GATE NO ES VOLUMEN",
+          "Con resolución 960 PPQN, un paso equivale a 240 ticks. Gate al 50 % = 120 ticks, unos 59,52 ms. Velocity es intensidad de evento; gate es duración activa y puede ser ignorado por percusión disparada."
+        ]
+      ],
+      "note": "VERIFICA / Número = velocity MIDI; punto = acento independiente; línea blanca = 50 % de gate. En el libro completo se contrastará la interpretación real por motor."
+    },
+    {
+      "n": 7,
+      "slug": "SWING",
+      "section": "02 · RITMO",
+      "title": "Swing: retrasa sin perder el pulso",
+      "sub": "Compara la colocación de la segunda semicorchea en cada pareja.",
+      "graph": "swing",
+      "layout": "split",
+      "blocks": [
+        [
+          "RECTO: 50 %",
+          "Dos pasos duran 238,10 ms. En una pareja recta, el segundo comienza a 119,05 ms. Ambos intervalos son iguales; el siguiente par empieza en el mismo sitio."
+        ],
+        [
+          "SWING: 56 %",
+          "Si la segunda semicorchea empieza al 56 % de la pareja, cae a 133,33 ms. Retraso: 14,29 ms. La pareja conserva 238,10 ms; el tempo no cambia."
+        ],
+        [
+          "DÓNDE APLICARLO",
+          "En este ejercicio mantén kick y clap en su rejilla y desplaza sólo los hats de pasos pares. Si trabajas con 960 PPQN, 56 % implica +28,8 ticks (≈29 si sólo admite enteros). Usa una convención explícita."
+        ]
+      ],
+      "note": "PRACTICA / El ajuste no afecta a los hats de pasos impares. Para oír el cambio en F06, añade un hat de paso 16 y compara recto frente a swing sin alterar nivel ni tempo."
+    },
+    {
+      "n": 8,
+      "slug": "EVOLUCION-RITMICA",
+      "section": "02 · RITMO",
+      "title": "Evoluciona sin perder el groove",
+      "sub": "Una variación pequeña hace más evidente su efecto que diez cambios a la vez.",
+      "graph": "evolve",
+      "layout": "wide",
+      "blocks": [
+        [
+          "PATRÓN A",
+          "Conserva el hat de la pág. 06: 3, 7, 11 y 15 a velocity 70. El kick y clap siguen exactamente iguales en las dos versiones. Escucha imaginariamente la regularidad."
+        ],
+        [
+          "PATRÓN B",
+          "Mantén 3, 11 y 15 a 70, reduce 7 a 50 y añade un hat fantasma en 16 con velocity 42. Su gate previsto es 120 ticks (aprox. 59,52 ms); si dispara una envolvente fija, no lo cortes artificialmente."
+        ],
+        [
+          "PRUEBA UNA VARIABLE",
+          "Primero compara A con B sin swing. Después aplica el retraso de pág. 07 al paso 16, sin mover el kick; queda antes del siguiente compás. En un ciclo de 8 compases, usa B sólo en el 7 y restablece A en 8."
+        ]
+      ],
+      "note": "DIAGNÓSTICO / Si B domina la mezcla, reduce la velocity o ganancia del hat antes de añadir más golpes. No atribuir el resultado a un motor hasta escucharlo."
+    },
+    {
+      "n": 9,
+      "slug": "TECLADO",
+      "section": "03 · NOTAS",
+      "title": "Encuentra las notas en el teclado",
+      "sub": "La referencia es Do4 = MIDI 60, aunque tu programa numere octavas distinto.",
+      "graph": "keyboard",
+      "layout": "split",
+      "blocks": [
+        [
+          "LAS TECLAS BLANCAS",
+          "Do, Re, Mi, Fa, Sol, La y Si equivalen a C, D, E, F, G, A y B. Una octava empieza de nuevo en el Do siguiente; Do4 y Do5 tienen MIDI 60 y 72."
+        ],
+        [
+          "LAS NEGRAS",
+          "Cada paso cromático es un semitono. C♯4 y D♭4 son dos escrituras del mismo pitch MIDI 61 en temperamento igual. No hay tecla negra entre E–F ni entre B–C."
+        ],
+        [
+          "ALTURA Y OCTAVA",
+          "Subir 12 números MIDI duplica frecuencia; bajar 12 la divide por dos. C2 = MIDI 36 y C4 = 60: dos octavas de diferencia. A4 (69) es 440 Hz como referencia de afinación."
+        ]
+      ],
+      "note": "PRACTICA / Localiza C4 (60), E♭4 (63) y G4 (67). Entre C y E♭ hay tres semitonos; entre C y G, siete. Estas distancias construirán el acorde menor."
+    },
+    {
+      "n": 10,
+      "slug": "ESCALA",
+      "section": "03 · NOTAS",
+      "title": "Construye tu escala menor",
+      "sub": "Una escala es una selección de alturas; no todas las teclas son igualmente útiles en este ejercicio.",
+      "graph": "scale",
+      "layout": "wide",
+      "blocks": [
+        [
+          "ORDENA DESDE DO",
+          "Desde C, los desplazamientos en semitonos de menor natural son 0, 2, 3, 5, 7, 8, 10. C–D–E♭–F–G–A♭–B♭. El último C a +12 cierra la octava."
+        ],
+        [
+          "INTERVALOS COMO DISTANCIAS",
+          "Tono = 2 semitonos; semitono = 1. La secuencia de saltos es 2–1–2–2–1–2–2. La tercera menor (3) diferencia este conjunto de la escala mayor desde Do."
+        ],
+        [
+          "APLICACIÓN MUSICAL",
+          "Para una primera melodía o bajo, restringe las alturas al conjunto mientras exploras ritmo y duración. No confundir escala con tonalidad: el centro tonal depende también del contexto y de las resoluciones."
+        ]
+      ],
+      "note": "PRACTICA / Transpón la fórmula a D: D–E–F–G–A–B♭–C–D. No memorices una fila: conserva las distancias."
+    },
+    {
+      "n": 11,
+      "slug": "PIANO-ROLL",
+      "section": "03 · NOTAS",
+      "title": "Lee y escribe un piano roll",
+      "sub": "Horizontal = tiempo; vertical = altura. Una nota larga y una nota fuerte no son lo mismo.",
+      "graph": "piano",
+      "layout": "split",
+      "blocks": [
+        [
+          "ALTURA Y POSICIÓN",
+          "Cada fila corresponde a un semitono; el eje horizontal divide el compás en 16 pasos. Una nota comienza donde está su borde izquierdo. Su ancho indica duración (no velocity)."
+        ],
+        [
+          "EJERCICIO DE CONTRATIEMPO",
+          "Coloca C2, E♭2, G2, E♭2 en pasos 3, 7, 11 y 15: MIDI 36, 39, 43, 39. Duración de cada evento: 240 ticks, 119,05 ms a 126 BPM. Velocity 86."
+        ],
+        [
+          "MANTÉN HUECOS",
+          "El siguiente kick empieza dos pasos después de cada entrada del bajo (238,10 ms). Reserva el hueco; una envolvente demasiado larga puede invadirlo. En el taller volveremos a un bajo de raíces antes de añadir variantes."
+        ]
+      ],
+      "note": "VERIFICA / Note On en ticks 480, 1440, 2400 y 3360; Note Off respectivamente 720, 1680, 2640 y 3600. El ejemplo no es transcripción de una obra."
+    },
+    {
+      "n": 12,
+      "slug": "ACORDES",
+      "section": "04 · ARMONÍA",
+      "title": "De tres notas a cuatro acordes",
+      "sub": "Progresión didáctica original en Do menor natural: i–VI–III–VII.",
+      "graph": "chords",
+      "layout": "wide",
+      "blocks": [
+        [
+          "QUÉ ES UNA TRIADA",
+          "Raíz, tercera y quinta. La triada menor está formada por 0, 3 y 7 semitonos; la mayor, 0, 4 y 7. Cm = C–E♭–G; A♭, E♭ y B♭ son triadas mayores en esta escala."
+        ],
+        [
+          "DISPOSICIÓN E INVERSIÓN",
+          "En las tarjetas aparecen notas concretas y sus MIDI. A♭/C indica acorde A♭ con C como nota inferior; B♭/D contiene D abajo. La raíz armónica y la nota inferior del voicing pueden ser distintas."
+        ],
+        [
+          "CONSTRUCCIÓN",
+          "Usa un acorde por compás, duración 3840 ticks a 960 PPQN. Velocity 84 de partida; no es nivel acústico medido. El bajo independiente seguirá la raíz y el sintetizador de acordes necesita al menos tres voces."
+        ]
+      ],
+      "note": "PRACTICA / Identifica la tercera de Cm: E♭4 (63), y explica por qué C4–E♭4–A♭4 sigue perteneciendo a A♭. Cambia disposición sin cambiar las tres clases de altura."
+    },
+    {
+      "n": 13,
+      "slug": "TRANSICIONES",
+      "section": "04 · ANÁLISIS MUSICAL",
+      "title": "Conecta los acordes sin saltos",
+      "sub": "Analizamos el ejemplo anterior por voces, no una grabación de un artista.",
+      "graph": "voice",
+      "layout": "split",
+      "blocks": [
+        [
+          "QUÉ ES LA CONDUCCIÓN",
+          "Imagina tres músicos: cada uno mantiene su línea de notas. Cuando cambia el acorde, pueden conservar una altura común o moverla poco a poco. Eso reduce saltos innecesarios."
+        ],
+        [
+          "PRIMERA TRANSICIÓN",
+          "Cm (60, 63, 67) → A♭/C (60, 63, 68): C4 y E♭4 permanecen. G4 sube un semitono a A♭4. El bajo cambia de C2 a A♭1; no debe copiar ciegamente la nota inferior del voicing."
+        ],
+        [
+          "SEGUNDA Y TERCERA",
+          "A♭/C → E♭: se mantiene E♭ como clase/altura, aunque cambia de línea. E♭ (63, 67, 70) → B♭/D (62, 65, 70): B♭4 permanece arriba; las otras voces bajan."
+        ]
+      ],
+      "note": "COMPARA / La parte superior mantiene continuidad pese al cambio armónico. Prueba inversión frente a posición fundamental; describe cuáles saltos cambian. Audio y escucha real pendientes."
+    },
+    {
+      "n": 14,
+      "slug": "OSCILADORES",
+      "section": "05 · SÍNTESIS",
+      "title": "Elige la fuente sonora",
+      "sub": "Un oscilador crea la materia prima; un filtro y una envolvente la transforman.",
+      "graph": "osc",
+      "layout": "wide",
+      "blocks": [
+        [
+          "SENO Y TRIÁNGULO",
+          "En el modelo ideal, el seno posee sólo fundamental. El triángulo contiene armónicos impares que caen rápidamente, por lo que suele percibirse menos áspero que otras ondas complejas."
+        ],
+        [
+          "CUADRADA Y SIERRA",
+          "La cuadrada simétrica contiene impares; la sierra tiene armónicos pares e impares. En dispositivos digitales hay límites de ancho de banda y distintos diseños, por eso no deben confundirse con capturas reales."
+        ],
+        [
+          "ELIGE CON INTENCIÓN",
+          "Para un bajo moldeable partimos de sierra: tenemos parciales que el filtro puede atenuar. Un seno puede servir para graves más sencillos. Mantén nota, duración y referencia de nivel al comparar."
+        ]
+      ],
+      "note": "PRACTICA / Usa C2 (≈65,41 Hz a 440 Hz de afinación) e INIT. Selecciona sine/saw de forma alternativa. No cambies el pitch ni añadas FX. Resultado esperado, no escucha realizada."
+    },
+    {
+      "n": 15,
+      "slug": "FILTROS",
+      "section": "05 · SÍNTESIS",
+      "title": "Recorta el brillo: el filtro",
+      "sub": "El cutoff describe una región de transición, no una frontera de ladrillo.",
+      "graph": "filter",
+      "layout": "split",
+      "blocks": [
+        [
+          "COMO UN COLADOR",
+          "Un paso bajo deja pasar mejor las frecuencias inferiores y atenúa las superiores. Un paso alto funciona al revés. No elimina instantáneamente todo lo que hay tras la frecuencia de corte."
+        ],
+        [
+          "CORTE EN HZ",
+          "El dibujo calcula la respuesta de un paso bajo de un polo: a fc la ganancia es unos −3 dB. Compara 900 y 450 Hz. Al bajar el corte, una mayor parte de los armónicos altos se atenúa. Es un modelo, no una medición."
+        ],
+        [
+          "RESONANCIA Y Q",
+          "Q o resonancia pueden enfatizar la transición, según el diseño. Un modelo de un polo no incluye resonancia ajustable. No asumas que un valor de knob equivale a Hz o Q: verifica el manual."
+        ]
+      ],
+      "note": "A/B / Para el bajo propone 900 Hz frente a 450 Hz. Mantén OSC, nota, ADSR y nivel de comparación. Si aparece mucha resonancia, revisa Q antes de subir el volumen."
+    },
+    {
+      "n": 16,
+      "slug": "ADSR",
+      "section": "05 · SÍNTESIS",
+      "title": "Da forma a cada nota: ADSR",
+      "sub": "Gate indica cuánto tiempo sostienes la tecla; la cola puede continuar después.",
+      "graph": "env",
+      "layout": "split",
+      "blocks": [
+        [
+          "A / ATAQUE Y D / DECAY",
+          "Ataque = tiempo para llegar al máximo. Decay = tiempo desde ese máximo al nivel de sustain. Se proponen 5 ms y 90 ms. No confundir decay de una envolvente con tempo."
+        ],
+        [
+          "S / SUSTAIN Y R / RELEASE",
+          "Sustain es un nivel (aquí 0,35), no milisegundos. Al liberar la tecla a los 119 ms, release tarda 60 ms desde el nivel actual hasta el objetivo, en este modelo lineal."
+        ],
+        [
+          "HUECO ENTRE KICK Y BAJO",
+          "El golpe bajo de paso 3 tiene 238,10 ms hasta el próximo kick. A+D=95 ms, gate=119 ms y release=60 ms: final nominal a 179 ms, así queda un margen ≈59 ms. El motor real puede usar otra curva."
+        ]
+      ],
+      "note": "PRACTICA / Si release se hace 150 ms, la cola acaba nominalmente a 269 ms: supera el margen hasta el kick. Reduce el release o mueve la nota antes de cambiar la EQ."
+    },
+    {
+      "n": 17,
+      "slug": "LFO",
+      "section": "05 · SÍNTESIS",
+      "title": "Mueve el timbre: LFO",
+      "sub": "Modulación no es lo mismo que una secuencia ni una envolvente de nota.",
+      "graph": "lfo",
+      "layout": "split",
+      "blocks": [
+        [
+          "VELOCIDAD",
+          "El LFO es un oscilador de baja frecuencia usado como control. A 2 Hz completa dos ciclos en un segundo; período 0,5 s. Su salida no es automáticamente audio audible."
+        ],
+        [
+          "PROFUNDIDAD",
+          "Modelo: cutoff medio 1000 Hz y excursión ±200 Hz. La curva oscila entre 800 y 1200 Hz. Doblar profundidad amplía la excursión; doblar la frecuencia acelera el movimiento."
+        ],
+        [
+          "DESTINO Y SINCRONÍA",
+          "Si controlas cutoff, cambia timbre; pitch produce vibrato, y nivel produce trémolo si el motor lo permite. Sincronizar un ciclo a una negra a 126 BPM requiere 2,1 Hz, no 2 Hz exactos."
+        ]
+      ],
+      "note": "A/B / En patch siguiente empieza con profundidad cero. Después propone ±200 Hz alrededor de 900 Hz (700–1100 Hz) si ese rango es válido. No automatices a la vez otro control."
+    },
+    {
+      "n": 18,
+      "slug": "RUTA-SENAL",
+      "section": "05 · SÍNTESIS",
+      "title": "Construye el bajo desde INIT",
+      "sub": "Ruta universal: audio por líneas sólidas; modulaciones por discontinuas.",
+      "graph": "signal",
+      "layout": "wide",
+      "blocks": [
+        [
+          "1 / FUENTE Y FILTRO",
+          "INIT sin FX ni muestras. Una sierra C2; velocity 86. LPF con cutoff 900 Hz. Q=0,9 sólo si el motor expresa Q; si no, registra el parámetro real. Señal hacia VCA y mixer."
+        ],
+        [
+          "2 / ENVOLVENTE",
+          "A=5 ms, D=90 ms, S=0,35 y R=60 ms. Asigna ADSR a amplitud. Gate de un paso: 240 ticks, 119 ms aprox. Ajusta nivel inicial prudente y verifica ausencia de recorte."
+        ],
+        [
+          "3 / VARIANTES CONTROLADAS",
+          "Primero LFO deshabilitado. A/B sólo cutoff (900→450 Hz). Después recupera corte 900 Hz y prueba LFO 2 Hz con ±200 Hz si está disponible. Conserva eventos y parámetros restantes."
+        ]
+      ],
+      "note": "CRITERIO / El patch debe poder reconstruirse sin banco ni muestra. No presentamos estos números como preset FM1 verificado. Audio, niveles medidos y compatibilidad se validarán aparte."
+    },
+    {
+      "n": 19,
+      "slug": "TALLER-ACUMULATIVO",
+      "section": "06 · TALLER PRÁCTICO",
+      "title": "Construye ocho compases",
+      "sub": "Una sesión vacía se convierte en arreglo mediante cuatro etapas comprobables.",
+      "graph": "arrange",
+      "layout": "wide",
+      "blocks": [
+        [
+          "1 / COMPASES 1–2",
+          "Tempo 126, 4/4, 960 PPQN. Programa percusión de pág. 06 y duplica A. No añadas efectos ni acordes aún; verifica pasos, acentos y velocity."
+        ],
+        [
+          "2 / COMPASES 3–4",
+          "Añade bajo desde patch pág. 18. C2 en 3, A♭1 en 4. En cada compás: pasos 3, 7, 11, 15, V86, gate 240 ticks. Mantén huecos respecto del kick."
+        ],
+        [
+          "3 / COMPASES 5–8",
+          "Añade acordes de pág. 12, uno por compás sostenido 3840 ticks, V84. Bajo C2–A♭1–E♭2–B♭1 (36/32/39/34). En compás 7 usa hat B de pág. 08; compás 8 vuelve a A. Conserva resto."
+        ]
+      ],
+      "note": "CHECKPOINT / Guarda una copia de cada etapa (base, bajo, armonía, variación). Debe ser reproducible por notas, posición y parámetros; no declarar ejecución de audio todavía."
+    },
+    {
+      "n": 20,
+      "slug": "MEZCLA-Y-REVISION",
+      "section": "06 · TALLER PRÁCTICO",
+      "title": "Escucha el equilibrio, no el volumen",
+      "sub": "Diagnostica el arreglo por capas y corrige una sola causa cada vez.",
+      "graph": "mix",
+      "layout": "split",
+      "blocks": [
+        [
+          "GANANCIA Y PICOS",
+          "La suma depende de fase. Dos picos de 0,4 en fase dan 0,8; todavía dentro de amplitud 1. Dos de 0,7 pueden sumar 1,4, con riesgo de clipping en salida PCM fija. Revisa el medidor, no sólo el fader."
+        ],
+        [
+          "KICK Y BAJO",
+          "Si el bajo tapa el kick, compara ambos solos y juntos. Revisa duración de nota/release, registro y nivel antes de EQ. Si usas sidechain, kick detector y bajo señal procesada: no es otro instrumento añadido."
+        ],
+        [
+          "EVALUACIÓN DEL TALLER",
+          "Reproduce las etapas 1–4 cuando esté autorizado, a nivel prudente. Comprueba: pulso estable, notas correctas, transición armónica, variación audible y ausencia de recorte. Guarda el cambio, conserva A y B."
+        ]
+      ],
+      "note": "RETO / Cambia únicamente release o el hat de compás 7. Explica qué esperas, qué observarías y cómo volver al estado previo. Resultado real y audio quedan NOT_EXECUTED en F04."
+    }
+  ],
+  "didactic_data": {
+    "bpm": 126,
+    "meter": "4/4",
+    "ppqn": 960,
+    "quarter_ticks": 960,
+    "step_ticks": 240,
+    "beat_ms": 476.1904761904762,
+    "step_ms": 119.04761904761905,
+    "swing_pair_pct": 56,
+    "swing_shift_ms": 14.285714285714292,
+    "swing_shift_ticks": 28.8,
+    "swing_rounded_ticks": 29,
+    "kick": [
+      1,
+      5,
+      9,
+      13
+    ],
+    "clap": [
+      5,
+      13
+    ],
+    "hat_A": {
+      "3": 70,
+      "7": 70,
+      "11": 70,
+      "15": 70
+    },
+    "hat_B": {
+      "3": 70,
+      "7": 50,
+      "11": 70,
+      "15": 70,
+      "16": 42
+    },
+    "bass_exercise": [
+      {
+        "step": 3,
+        "note": 36
+      },
+      {
+        "step": 7,
+        "note": 39
+      },
+      {
+        "step": 11,
+        "note": 43
+      },
+      {
+        "step": 15,
+        "note": 39
+      }
+    ],
+    "chords": [
+      [
+        60,
+        63,
+        67
+      ],
+      [
+        60,
+        63,
+        68
+      ],
+      [
+        63,
+        67,
+        70
+      ],
+      [
+        62,
+        65,
+        70
+      ]
+    ],
+    "roots": [
+      36,
+      32,
+      39,
+      34
+    ],
+    "patch": {
+      "wave": "saw",
+      "cutoff_hz": 900,
+      "resonance_Q": 0.9,
+      "attack_ms": 5,
+      "decay_ms": 90,
+      "sustain": 0.35,
+      "release_ms": 60,
+      "gate_ticks": 240,
+      "velocity": 86,
+      "lfo_rate_hz": 2,
+      "lfo_depth_hz": 200,
+      "lfo_default_depth": 0
+    },
+    "arrangement": {
+      "percussion": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "bass": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "chords": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "variation_bar": 7,
+      "bass_root_per_active_bar": [
+        36,
+        32,
+        36,
+        32,
+        39,
+        34
+      ]
+    }
+  },
+  "palette": {
+    "paper": "#F7F5EE",
+    "white": "#FFFFFF",
+    "ink": "#172B39",
+    "muted": "#4B606A",
+    "line": "#D2D9D5",
+    "teal": "#076B65",
+    "light": "#DCECE5",
+    "blue": "#245EB4",
+    "kick": "#B4482D",
+    "bass": "#087F75",
+    "chord": "#5B4DB4",
+    "lead": "#245EB4",
+    "fx": "#946200",
+    "ochre": "#D3A54B",
+    "navy": "#203C4D",
+    "cream": "#EFE9D8"
+  },
+  "revision": "R2",
+  "base_init_sha256": "7a4b4d70fe52013e18b179f19316475b824b0a53179752caa5ca801663f23bcd",
+  "base_R1_sha256": "59099e4dafb7435e5550fa4349eee9590bff02ac5477ad2d2922a6078d4913b8",
+  "scope": "PNG only, F04 R2, F05 pending, NO F06/audio/PDF",
+  "zip": {
+    "name": "FM1-MUSIC-LAB-DESIGN-002-F04-MELODIC-TECHNO-R2.zip",
+    "bytes": 12558680,
+    "sha256": "eba8f1376b57b753cfd07957f97a5f5021823a56aa429ca9c6833835e07e1947",
+    "crc": "PASS",
+    "byte_parity": "40/40"
+  },
+  "audit": {
+    "visual": "40/40 reviewed at fitted display sizes, fixed title overlap, voice labels and mix values",
+    "decode": "40/40",
+    "dimensions": "40/40",
+    "bounds": "40/40",
+    "shared_content": "19 lesson records + shared cover; independent layout",
+    "musical_math": "PASS symbolic/didactic tests",
+    "audio": "NOT_EXECUTED",
+    "F05": "PENDING",
+    "F06": "NOT_STARTED",
+    "R1_and_INIT": "HASH_IDENTICAL"
+  }
+}
