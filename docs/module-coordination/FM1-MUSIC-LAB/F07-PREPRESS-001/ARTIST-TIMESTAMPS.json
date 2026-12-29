@@ -1,0 +1,65 @@
+{
+  "gate": "BLOCKED_TIMESTAMP",
+  "entries": [
+    {
+      "artist": "Stephan Bodzin",
+      "work": "Boavista",
+      "edition": "Cercle set Piz Gloria",
+      "url": "https://www.youtube.com/watch?v=xF_QkfZI1mM",
+      "timestamp": "01:03:05",
+      "event": "localización documental del tema en el set",
+      "method": "Dirección, #290 comentario 8199729165; marca publicada; DOTJAV 29/12/2026 comprobó únicamente texto público de la descripción/indexación oficial del vídeo (sin reproducción ni extracción audio)",
+      "musical_event_verified": false,
+      "limit": "no indica evento interno del máster ni duración; no escuchado",
+      "documented_location_verified": true
+    },
+    {
+      "artist": "Boris Brejcha",
+      "work": "Space Diver",
+      "edition": "Tomorrowland 2018 set oficial",
+      "url": "https://www.youtube.com/watch?v=buCD-_1UPn4",
+      "timestamp": "13:35–18:22",
+      "event": "intervalo según tracklist del canal oficial citado por Dirección",
+      "method": "Dirección, #290 comentario 8199729165; marca documental; DOTJAV 29/12/2026 comprobó únicamente texto público de la descripción/indexación oficial del vídeo (sin reproducción ni extracción audio)",
+      "musical_event_verified": false,
+      "limit": "no indica evento interno del máster; no escuchado",
+      "documented_location_verified": true
+    },
+    {
+      "artist": "Stephan Bodzin",
+      "work": "Boavista",
+      "edition": "entrevista track-by-track",
+      "url": "https://www.attackmagazine.com/features/track-by-track/stephan-bodzin-boavista-track-by-track/",
+      "timestamp": null,
+      "event": "contexto del proceso creativo",
+      "method": "referencia documental de Dirección",
+      "musical_event_verified": false
+    },
+    {
+      "artist": "Tale Of Us",
+      "work": "Endless",
+      "edition": "lanzamiento Universal Music",
+      "url": "https://www.universalmusic.ca/2017/02/15/tale-us-announce-march-31-release-endless/",
+      "timestamp": null,
+      "event": "cruce ambient/clásica/electrónica, contextual",
+      "method": "referencia documental de Dirección",
+      "musical_event_verified": false
+    },
+    {
+      "artist": "Matador",
+      "work": "Eternity",
+      "edition": "temario Aulart",
+      "url": "https://www.aulart.com/masterclass/matador-making-a-melodic-techno-track-eternity/",
+      "timestamp": null,
+      "event": "temario de producción, no tiempo de obra",
+      "method": "referencia documental de Dirección",
+      "musical_event_verified": false
+    }
+  ],
+  "substitutions_for_Direction": [
+    "mantener las marcas de set con etiqueta DOCUMENTED_LOCATION y proponer estudio autorizado de pasajes exactos por el propietario; no presentar localización como análisis musical verificado",
+    "para enseñar análisis temporal con datos íntegros, usar Horizonte de cobre: c25 45,714 s y c33 60,952 s; no sustituye C04 salvo decisión expresa de Dirección",
+    "aceptar sólo un análisis publicado que identifique edición, tiempo y cambio musical específico, o anotaciones verificables del propietario sobre escucha autorizada"
+  ],
+  "search_limit": "Búsqueda acotada de publicación con evento musical y timestamp exacto: se recuperaron tracklists oficiales y entrevistas, no un análisis temporal de los cambios internos que cumpla C04. No tratar esto como prueba exhaustiva de inexistencia."
+}
