@@ -1,0 +1,1055 @@
+[
+  {
+    "id": "C01",
+    "title": "A 220 Hz, B 440 Hz; espectro A/B 220/440/660 Hz",
+    "graph_id": "F07-C01",
+    "kind": "waves",
+    "audio": [
+      "AU-C01-A",
+      "AU-C01-B"
+    ],
+    "audio_state": "EXACT",
+    "audio_note": "100/200 Hz del esquema histórico es otro ejemplo; nuevo gráfico usa 220/440.",
+    "source_text_sha256": "c767b2ea618c4051a351904aa6d8b9a6845de639b1fee4e3245c854da8b54a0c"
+  },
+  {
+    "id": "C02",
+    "title": "120 BPM; recto 250/250 ms; swing 333,33/166,67 ms",
+    "graph_id": "F07-C02",
+    "kind": "timing",
+    "audio": [
+      "AU-C02-A"
+    ],
+    "audio_state": "EXACT",
+    "audio_note": "Clicks de corcheas, no swing de semicorcheas a 126.",
+    "source_text_sha256": "60a4e9dcaf04966d872b56defaaa95b07c48f3e6be601c2aa3c2c11512b4e103"
+  },
+  {
+    "id": "C03",
+    "title": "Rejilla 120 BPM y piano roll C4 E4 G4; ejercicio hat 7 V50",
+    "graph_id": "F07-C03",
+    "kind": "events",
+    "audio": [
+      "AU-C03-A",
+      "AU-C03-B"
+    ],
+    "audio_state": "PARTIAL",
+    "audio_note": "Audio base; modificación V50 y gate 480 no renderizados.",
+    "source_text_sha256": "39756b43d27b313218652fc15977abb9d621d7c76e389ec9d405d86668284052"
+  },
+  {
+    "id": "C04",
+    "title": "Escalas e intervalos",
+    "graph_id": "F07-C04",
+    "kind": "compare",
+    "audio": [
+      "AU-C04-A"
+    ],
+    "audio_state": "PARTIAL",
+    "audio_note": "Audio compara tercera menor/mayor C; no escala D menor.",
+    "source_text_sha256": "c7b56d4f2e49d5e8122c13cdf190843c913f0908fb6c315d5ade456ffe114f7a"
+  },
+  {
+    "id": "C05",
+    "title": "Triadas C mayor y menor; arpegio; Am e inversión como práctica",
+    "graph_id": "F07-C05",
+    "kind": "events",
+    "audio": [
+      "AU-C05-A"
+    ],
+    "audio_state": "PARTIAL",
+    "audio_note": "Am propuesto; audio C mayor/menor/arpegio.",
+    "source_text_sha256": "ee2bf7fa4c54bc50996e81af8c5c3784d23912aaf8fc97f032e74e710889b6d3"
+  },
+  {
+    "id": "C06",
+    "title": "Cuatro ondas a 220 Hz igualadas RMS antes del fade",
+    "graph_id": "F07-C06",
+    "kind": "compare",
+    "audio": [
+      "AU-C06-A"
+    ],
+    "audio_state": "EXACT",
+    "audio_note": "No wavetable real.",
+    "source_text_sha256": "e236300c8eafe90563611fbdad0684ecbc043722410d646b498644b83d9c9362"
+  },
+  {
+    "id": "C07",
+    "title": "ADSR A50 frente A200 ms, D100 S0,6 R200; LPF 1100/350 Hz",
+    "graph_id": "F07-C07",
+    "kind": "curves",
+    "audio": [
+      "AU-C07-A",
+      "AU-C07-B"
+    ],
+    "audio_state": "EXACT",
+    "audio_note": "Dos comparaciones separadas.",
+    "source_text_sha256": "9fa45d9070efb029814443dc7044e158d0b43525cd0a8f1e8cd3289b6adfc3f7"
+  },
+  {
+    "id": "C08",
+    "title": "2 Hz; centro 1000 Hz, profundidad 0/±200 Hz",
+    "graph_id": "F07-C08",
+    "kind": "curves",
+    "audio": [
+      "AU-C08-A"
+    ],
+    "audio_state": "EXACT",
+    "audio_note": "Control de frecuencia de corte, no amplitud audio.",
+    "source_text_sha256": "db44496563da00b407ba7994d23817cb21fb673e7791074e697b546371cb724e"
+  },
+  {
+    "id": "C09",
+    "title": "Delay vs efecto difuso",
+    "graph_id": "F07-C09",
+    "kind": "route",
+    "audio": [
+      "AU-C09-A"
+    ],
+    "audio_state": "PARTIAL",
+    "audio_note": "Audio delay seco/procesado; 900 ms propuesto.",
+    "source_text_sha256": "687cf101f3935d5e561e524ae1357321a552ff923595707469871339b07ccf43"
+  },
+  {
+    "id": "C10",
+    "title": "Diagnóstico de enmascaramiento",
+    "graph_id": "F07-C10",
+    "kind": "compare",
+    "audio": [
+      "AU-C10-A"
+    ],
+    "audio_state": "PARTIAL",
+    "audio_note": "La receta C10 cambia dos variables; no A/B de variable única.",
+    "source_text_sha256": "2c947b75bcc27b8e232c165ec8324e08e70b7f93b53fbf0b2460affd114dbd15"
+  },
+  {
+    "id": "G01-01",
+    "title": "Capas del proyecto, seis bloques",
+    "graph_id": "F07-G01-01",
+    "kind": "arrangement",
+    "audio": [
+      "AU-G-FINAL"
+    ],
+    "audio_state": "EXACT",
+    "audio_note": "Eventos y escucha del mismo proyecto.",
+    "source_text_sha256": "ed903b8f3290d270578176c69fc331129f5658a9e3a8575b6eae765e560e29ff"
+  },
+  {
+    "id": "G01-02",
+    "title": "Propuesta de evolución",
+    "graph_id": "F07-G01-02",
+    "kind": "compare",
+    "audio": [
+      "AU-G-DROP"
+    ],
+    "audio_state": "PARTIAL",
+    "audio_note": "Retorno real ilustra capas, no el A/B propuesto.",
+    "source_text_sha256": "71c452f3de1a12afc7c8792a967343beb1c9b3dbbc01c45f2bd9cc30f18780e7"
+  },
+  {
+    "id": "G01-03",
+    "title": "Contraste propuesto de subestilos",
+    "graph_id": "F07-G01-03",
+    "kind": "compare",
+    "audio": [
+      "AU-G-HARMONY"
+    ],
+    "audio_state": "PARTIAL",
+    "audio_note": "No comparación sonora A/B.",
+    "source_text_sha256": "8e75b797b941e3e0ab178ac054ce4d811158ec5575e0d1f7e3795fc0d4b3502e"
+  },
+  {
+    "id": "G01-04",
+    "title": "Ausencia kick 25–32 y retorno 33",
+    "graph_id": "F07-G01-04",
+    "kind": "arrangement",
+    "audio": [
+      "AU-G-FINAL",
+      "AU-G-BREAK"
+    ],
+    "audio_state": "EXACT",
+    "audio_note": "Audio break y proyecto.",
+    "source_text_sha256": "0e03e94f8a8203b3c9c906c2e0e4b59c1c28d2117229c8e676266556c61221c4"
+  },
+  {
+    "id": "G02-01",
+    "title": "Práctica propia, no patch Bodzin",
+    "graph_id": "F07-G02-01",
+    "kind": "compare",
+    "audio": [
+      "AU-G-LEAD"
+    ],
+    "audio_state": "PARTIAL",
+    "audio_note": "Instrumento aislado; no demostración del artista ni filtro A/B.",
+    "source_text_sha256": "bee4158b0236adcdeb5ef48856206d91a14cb9bd70f38839e61410c9c8599953"
+  },
+  {
+    "id": "G02-02",
+    "title": "Propuesta de textura",
+    "graph_id": "F07-G02-02",
+    "kind": "compare",
+    "audio": [
+      "AU-G-BREAK"
+    ],
+    "audio_state": "PARTIAL",
+    "audio_note": "Break original no A/B; Endless contextual, no ejemplo central.",
+    "source_text_sha256": "d32961d2d350785aaa917f6d5d935afab7d8d49c48cd72d65a79c7023e85d1dc"
+  },
+  {
+    "id": "G02-03",
+    "title": "A c14 vs variante B c15; paso 7 V70→50; paso16 V42 +29 ticks",
+    "graph_id": "F07-G02-03",
+    "kind": "events",
+    "audio": [
+      "AU-G-RHYTHM"
+    ],
+    "audio_state": "EXACT",
+    "audio_note": "A/B dentro de extracto real, no tema del artista.",
+    "source_text_sha256": "0687be75ddc5c0bc64304406ec4d88aed50032793f69219215641aa45845248a"
+  },
+  {
+    "id": "G02-04",
+    "title": "Procedimiento original",
+    "graph_id": "F07-G02-04",
+    "kind": "route",
+    "audio": [
+      "AU-G-HARMONY"
+    ],
+    "audio_state": "PARTIAL",
+    "audio_note": "Audio ritmo/bajo/pad, no lead.",
+    "source_text_sha256": "0fcc953a9178007b00fede2be1a39729b2706af37016f3987ba679d511014ab0"
+  },
+  {
+    "id": "G02-05",
+    "title": "Marcas originales: c25 45,714 s; c33 60,952 s",
+    "graph_id": "F07-G02-05",
+    "kind": "arrangement",
+    "audio": [
+      "AU-G-FINAL"
+    ],
+    "audio_state": "EXACT",
+    "audio_note": "Marcas del proyecto, no de artistas.",
+    "source_text_sha256": "6fd63a4b204547e25bd6f022c4cc045848b99af875aa0e3b61b8c437d4637a4c"
+  },
+  {
+    "id": "G02-06",
+    "title": "Capítulos publicados del tutorial, no obra",
+    "graph_id": "F07-G02-06",
+    "kind": "route",
+    "audio": [
+      "AU-G-FX-AB"
+    ],
+    "audio_state": "RELATED",
+    "audio_note": "Audio propio de delay; tutorial documental.",
+    "source_text_sha256": "9017035c2020fc39f5c6dbb378af42c6f90c04d975ad880349215ea4f3130da6"
+  },
+  {
+    "id": "G03-01",
+    "title": "Ocho roles y aparición por compás",
+    "graph_id": "F07-G03-01",
+    "kind": "arrangement",
+    "audio": [
+      "AU-G-FINAL",
+      "AU-G-KICK",
+      "AU-G-CLAP",
+      "AU-G-HAT",
+      "AU-G-OPENHAT",
+      "AU-G-BASS-INSTR",
+      "AU-G-PAD",
+      "AU-G-LEAD",
+      "AU-G-ARP-INSTR"
+    ],
+    "audio_state": "EXACT",
+    "audio_note": "Ocho instrumentos aislados y mezcla final; notas aisladas no son clips del arreglo.",
+    "source_text_sha256": "2374424e7d86c40c5a8daf88567cee054d2b97fc89dbed9e918b4eff4d1ddf50"
+  },
+  {
+    "id": "G03-02",
+    "title": "Ruta de bajo, control separado",
+    "graph_id": "F07-G03-02",
+    "kind": "route",
+    "audio": [
+      "AU-G-BASS"
+    ],
+    "audio_state": "PARTIAL",
+    "audio_note": "Audio base; LFO propuesto, no render del bajo.",
+    "source_text_sha256": "96d1f477fc9e5da6885b592bd444ed4f97ceb34e4a08c7dbe212cd7d64b2ada0"
+  },
+  {
+    "id": "G03-03",
+    "title": "Registro A/B",
+    "graph_id": "F07-G03-03",
+    "kind": "compare",
+    "audio": [
+      "AU-G-HARMONY"
+    ],
+    "audio_state": "PARTIAL",
+    "audio_note": "Audio A; B sin render.",
+    "source_text_sha256": "e09fc6ac3766eaf90acc4ed070c4e588dc8ced49119bfafdf9652923b8d8b080"
+  },
+  {
+    "id": "G04-01",
+    "title": "c1, cuatro pulsos 0/960/1920/2880; gate120, acento 1/9",
+    "graph_id": "F07-G04-01",
+    "kind": "events",
+    "audio": [
+      "AU-G-RHYTHM"
+    ],
+    "audio_state": "PARTIAL",
+    "audio_note": "Extracto c13–16, mismos kick, no patrón aislado c1.",
+    "source_text_sha256": "1a1744a84443644b0f548c5af36c2c5106bac44e0e7ba01af57e4f93fef8d16c"
+  },
+  {
+    "id": "G04-02",
+    "title": "A kick; B añade clap y hat; hat 7 V50 variante",
+    "graph_id": "F07-G04-02",
+    "kind": "events",
+    "audio": [
+      "AU-G-RHYTHM"
+    ],
+    "audio_state": "PARTIAL",
+    "audio_note": "Mezcla cuatro pistas, no A/B aislado.",
+    "source_text_sha256": "021614934fba125d607dd620c56d50b59490b5ed642799ba8e84b81b34385deb"
+  },
+  {
+    "id": "G04-03",
+    "title": "A 119,05 ms; B 133,33 ms nominal; 29 ticks = 14,385 ms",
+    "graph_id": "F07-G04-03",
+    "kind": "timing",
+    "audio": [
+      "AU-G-SWING-AB"
+    ],
+    "audio_state": "EXACT",
+    "audio_note": "Receta 29 ticks, unidad exacta.",
+    "source_text_sha256": "aa422f4ce797b529bacb7e848d44400693c2276b3886aaeb106dc3ef2cb79e4c"
+  },
+  {
+    "id": "G04-04",
+    "title": "Una variable por variante",
+    "graph_id": "F07-G04-04",
+    "kind": "compare",
+    "audio": [
+      "AU-C03-A"
+    ],
+    "audio_state": "PARTIAL",
+    "audio_note": "Sólo patrón base; B/C no render aislado.",
+    "source_text_sha256": "255477bc7d49f01a598acd5473026472bddebddafe006eb0bc7c0d8bb9172aaa"
+  },
+  {
+    "id": "G04-05",
+    "title": "Hat c14/c15: V70→50 en 7; fantasma 16 +29 ticks",
+    "graph_id": "F07-G04-05",
+    "kind": "events",
+    "audio": [
+      "AU-G-RHYTHM"
+    ],
+    "audio_state": "EXACT",
+    "audio_note": "c15 representa regla bar mod 8=7; c7 equivalente en hat.",
+    "source_text_sha256": "ee3ab3ee868ce21a9f40d1e284ba6f7cc78e1d4e044c8748afc157fd7d4780cb"
+  },
+  {
+    "id": "G04-06",
+    "title": "c13, hat cerrado y abierto 7/15; 85/230 ms",
+    "graph_id": "F07-G04-06",
+    "kind": "events",
+    "audio": [
+      "AU-G-OPENHAT",
+      "AU-G-RHYTHM"
+    ],
+    "audio_state": "PARTIAL",
+    "audio_note": "Audio abierto aislado y percusión en contexto.",
+    "source_text_sha256": "5c27220540b0796aa9e29da4ffeaaff3458e28dd61a97ad71258fc77d8e264b4"
+  },
+  {
+    "id": "G05-01",
+    "title": "Raíces C2/Ab1/Eb2/Bb1, pasos 3/7/11/15, c5–8",
+    "graph_id": "F07-G05-01",
+    "kind": "events",
+    "audio": [
+      "AU-G-BASS"
+    ],
+    "audio_state": "EXACT",
+    "audio_note": "Mismos compases; bajo y kick.",
+    "source_text_sha256": "a9d8eae9c08d8fcbf51ce08e8ee4f9a856b1ce118773b1ab34cf6282260d312b"
+  },
+  {
+    "id": "G05-02",
+    "title": "Sierra → LPF 900/450 Hz → ADSR A5 D90 S0,35 R60",
+    "graph_id": "F07-G05-02",
+    "kind": "curves",
+    "audio": [
+      "AU-G-FILTER-AB"
+    ],
+    "audio_state": "EXACT",
+    "audio_note": "Mismos eventos c5–6, control cutoff.",
+    "source_text_sha256": "105636a449888900e0afdba7519f74199c8e8412a1afb97c2732ed39cfa80151"
+  },
+  {
+    "id": "G05-03",
+    "title": "A coincide kick; B contratiempo; gate240 y R60",
+    "graph_id": "F07-G05-03",
+    "kind": "events",
+    "audio": [
+      "AU-LAB-DIAG",
+      "AU-G-BASS"
+    ],
+    "audio_state": "EXACT",
+    "audio_note": "AU-LAB-DIAG es ejemplo original C2 dos compases; AU-G-BASS contexto c5–8.",
+    "source_text_sha256": "94f538ed4f20e550803f0a36719ce98b7d06fc1cff20e86de0bc91cb0cad6766"
+  },
+  {
+    "id": "G05-04",
+    "title": "Modelo de parciales a raíz fija",
+    "graph_id": "F07-G05-04",
+    "kind": "compare",
+    "audio": [
+      "AU-G-BASS-INSTR",
+      "AU-C06-A"
+    ],
+    "audio_state": "PARTIAL",
+    "audio_note": "Aislado sierra C2/G2; cuatro ondas a 220 Hz, no C2 RMS A/B.",
+    "source_text_sha256": "59f8fe4d8d4ffbd61b7a58435ee86ea8847be5b6e053f3001096788a5a01a769"
+  },
+  {
+    "id": "G05-05",
+    "title": "C2 C2 G2 Eb2, pasos 3/7/11/15; A450 B900 Hz",
+    "graph_id": "F07-G05-05",
+    "kind": "events",
+    "audio": [
+      "AU-LAB-ACID"
+    ],
+    "audio_state": "PARTIAL",
+    "audio_note": "Corte A/B exacto; glide 60 ms y Q no acreditados.",
+    "source_text_sha256": "18e7413d9a7a041604e08f39f60484943a6617692c2f86ec6baf67a78adbb010"
+  },
+  {
+    "id": "G06-01",
+    "title": "Escala y transposición",
+    "graph_id": "F07-G06-01",
+    "kind": "compare",
+    "audio": [
+      "AU-G-HARMONY"
+    ],
+    "audio_state": "PARTIAL",
+    "audio_note": "Progresión original C menor, no escala D.",
+    "source_text_sha256": "2ece33bba2a1d267389eeed742bd4db2c4dcc4d5637543a86d2a0f1b86000850"
+  },
+  {
+    "id": "G06-02",
+    "title": "Voicings y raíces exactos c9–12",
+    "graph_id": "F07-G06-02",
+    "kind": "harmony",
+    "audio": [
+      "AU-G-HARMONY"
+    ],
+    "audio_state": "EXACT",
+    "audio_note": "Gate3360 V74.",
+    "source_text_sha256": "9dee325b08399c6147ed835137813f52522fa0c5721c350b93510ef0c15b96ca"
+  },
+  {
+    "id": "G06-03",
+    "title": "Voces 60/63/67 → 60/63/68 → 63/67/70 → 62/65/70; comparación con raíz",
+    "graph_id": "F07-G06-03",
+    "kind": "harmony",
+    "audio": [
+      "AU-G-HARMONY"
+    ],
+    "audio_state": "PARTIAL",
+    "audio_note": "A proyecto; B raíz no renderizado.",
+    "source_text_sha256": "420d24066b1567321b3a78750f28d3595ca560a9b25685744a57cbd420b26da6"
+  },
+  {
+    "id": "G06-04",
+    "title": "A D5 240 ticks → Eb5 960; B D5 3840; pad Cm constante",
+    "graph_id": "F07-G06-04",
+    "kind": "events",
+    "audio": [
+      "AU-G-HARMONY"
+    ],
+    "audio_state": "PARTIAL",
+    "audio_note": "A/B propuesto, contexto armónico audible.",
+    "source_text_sha256": "4966d05bfd3f6dbd017e6c04feb712495fb47edc0450dc41918e1af167e400f8"
+  },
+  {
+    "id": "G07-01",
+    "title": "c17 E♭5/C5, pasos 3/10, gates360/480",
+    "graph_id": "F07-G07-01",
+    "kind": "events",
+    "audio": [
+      "AU-G-ARP"
+    ],
+    "audio_state": "PARTIAL",
+    "audio_note": "c21 mismo Cm, mezcla lead/arp/pad, no lead solo.",
+    "source_text_sha256": "937793c55141c06648b413ef2e2267a07efd96cb6c9f3ba0d291f5583bad2abc"
+  },
+  {
+    "id": "G07-02",
+    "title": "c21 72/75/79/72/75; pasos 2/6/9/12/16",
+    "graph_id": "F07-G07-02",
+    "kind": "events",
+    "audio": [
+      "AU-G-ARP"
+    ],
+    "audio_state": "PARTIAL",
+    "audio_note": "Arp sobre lead/pad, no acorde aislado A/B.",
+    "source_text_sha256": "1269579424e5e3067871f6e721e17ce94a2017adc0fd1c50ab94a37883b4e83b"
+  },
+  {
+    "id": "G07-03",
+    "title": "c17 nota 75→77, 72→74; ticks y velocity idénticos",
+    "graph_id": "F07-G07-03",
+    "kind": "events",
+    "audio": [
+      "AU-G-LEAD"
+    ],
+    "audio_state": "PARTIAL",
+    "audio_note": "Instrumento aislado 60/67; transposición no render.",
+    "source_text_sha256": "d442c4f4501e8a71e2f1c036b4398749921bf62719577634ca8b92fe1af9ade8"
+  },
+  {
+    "id": "G07-04",
+    "title": "c17 A/B: gate de segunda nota 480→240 ticks",
+    "graph_id": "F07-G07-04",
+    "kind": "events",
+    "audio": [
+      "AU-G-LEAD"
+    ],
+    "audio_state": "NEW_AUDIO",
+    "audio_note": "Sólo referencia tímbrica 60/67; receta A/B pendiente autorización.",
+    "source_text_sha256": "61071607badbb5159705246e5c0f076a3536bf382ae8a8e5d461727d55fcc271"
+  },
+  {
+    "id": "G08-01",
+    "title": "Pitch 49+100·exp(-t/26ms); amplitud exp(-t/72ms), 260 ms",
+    "graph_id": "F07-G08-01",
+    "kind": "curves",
+    "audio": [
+      "AU-G-KICK"
+    ],
+    "audio_state": "EXACT",
+    "audio_note": "Modelo previo a fade, no oscilograma medido.",
+    "source_text_sha256": "4df18ae0c5e81e7f8768b725263cc27167e997a7b9a2975948787ae93f1487b5"
+  },
+  {
+    "id": "G08-02",
+    "title": "Envolvente doble: segundo ataque 13 ms; filtro 900–6500 Hz",
+    "graph_id": "F07-G08-02",
+    "kind": "curves",
+    "audio": [
+      "AU-G-CLAP"
+    ],
+    "audio_state": "EXACT",
+    "audio_note": "Modelo de contribuciones, no PCM instantáneo.",
+    "source_text_sha256": "db08ef244013603e5669b58121ee1d3396671df7a9cd63023222733dba2afcae"
+  },
+  {
+    "id": "G08-03",
+    "title": "Decay cerrado 18 ms, abierto 55 ms; ventana 85/230 ms",
+    "graph_id": "F07-G08-03",
+    "kind": "curves",
+    "audio": [
+      "AU-G-HAT",
+      "AU-G-OPENHAT"
+    ],
+    "audio_state": "EXACT",
+    "audio_note": "Dos archivos aislados, no RMS igualado.",
+    "source_text_sha256": "2eb887ffadb1971c0886a8336390a34b8fed3efdc8f6296b6b10f336a2800e58"
+  },
+  {
+    "id": "G08-04",
+    "title": "FM/PM fase, comparación propuesta",
+    "graph_id": "F07-G08-04",
+    "kind": "compare",
+    "audio": [
+      "AU-G-LEAD"
+    ],
+    "audio_state": "PARTIAL",
+    "audio_note": "Archivo índice1,15 notas C4/G4; 0/0,5 no render.",
+    "source_text_sha256": "f258656304a4abaf77d4e458b06587be9dd7c2f2a484f74b633ef2120bd4fdcf"
+  },
+  {
+    "id": "G08-05",
+    "title": "Ataque 180 frente 20 ms, D240 S0,6 R260",
+    "graph_id": "F07-G08-05",
+    "kind": "curves",
+    "audio": [
+      "AU-G-PAD"
+    ],
+    "audio_state": "PARTIAL",
+    "audio_note": "A aislado; B no render.",
+    "source_text_sha256": "93f08d918b7258033bfd4d1c6b1533608d3a434f5b2e574e84119c5bdfc603e8"
+  },
+  {
+    "id": "G08-06",
+    "title": "Patch arp",
+    "graph_id": "F07-G08-06",
+    "kind": "route",
+    "audio": [
+      "AU-G-ARP-INSTR",
+      "AU-G-ARP"
+    ],
+    "audio_state": "PARTIAL",
+    "audio_note": "Aislado C4/G4; patrón c21.",
+    "source_text_sha256": "b521c3995ae1037b7904dc6f8fbb61731f4bb2df37437f1a2dc73394ae33e478"
+  },
+  {
+    "id": "G08-07",
+    "title": "Esquema de exploración",
+    "graph_id": "F07-G08-07",
+    "kind": "compare",
+    "audio": [
+      "AU-C06-A"
+    ],
+    "audio_state": "PARTIAL",
+    "audio_note": "Ondas aisladas, no morph wavetable.",
+    "source_text_sha256": "ace62dac5fbf079cbc129203ab88d9458878de7e1bed370f4f3435f7c7b90cea"
+  },
+  {
+    "id": "G09-01",
+    "title": "LFO 2 Hz, 1000 Hz ±200; compás a 126: 0,525 Hz",
+    "graph_id": "F07-G09-01",
+    "kind": "curves",
+    "audio": [
+      "AU-C08-A"
+    ],
+    "audio_state": "EXACT",
+    "audio_note": "0,525 Hz sincronizado es propuesta.",
+    "source_text_sha256": "2df755e5e732ddf35d38f935fb6046d3a259818e026ed784429d2ce126f1a678"
+  },
+  {
+    "id": "G09-02",
+    "title": "Valores 450/600/900/450 Hz por compás; A/B estático 900/450",
+    "graph_id": "F07-G09-02",
+    "kind": "curves",
+    "audio": [
+      "AU-G-FILTER-AB"
+    ],
+    "audio_state": "PARTIAL",
+    "audio_note": "Rampa no presente en render final; no confundir con ADSR.",
+    "source_text_sha256": "17cf33feb9909b278b70f7741457a6663e60de26e585b8d5c0a7ddca61d5c8d9"
+  },
+  {
+    "id": "G09-03",
+    "title": "8 compases 33–40; 450→900→450 Hz",
+    "graph_id": "F07-G09-03",
+    "kind": "curves",
+    "audio": [
+      "AU-G-DROP"
+    ],
+    "audio_state": "PARTIAL",
+    "audio_note": "Retorno real; gesto no render.",
+    "source_text_sha256": "74d5c2f0d92816d660cf3e5ae4e1229122800e63a6a42a62af80ab135ff340dc"
+  },
+  {
+    "id": "G10-01",
+    "title": "Ecos discretos: 357,143 ms; 0,18·0,28^n",
+    "graph_id": "F07-G10-01",
+    "kind": "curves",
+    "audio": [
+      "AU-G-FX-AB"
+    ],
+    "audio_state": "EXACT",
+    "audio_note": "Lead/arp seco vs delay exacto.",
+    "source_text_sha256": "a17a41be1937c556439e256f7fa821209a9b0060101084e0b260683240ec6481"
+  },
+  {
+    "id": "G10-02",
+    "title": "Predelay 20 ms; decay 1,8 s propuesto; diferencia frente a ecos discretos",
+    "graph_id": "F07-G10-02",
+    "kind": "curves",
+    "audio": [
+      "AU-G-BREAK"
+    ],
+    "audio_state": "PARTIAL",
+    "audio_note": "Sin reverb renderizada.",
+    "source_text_sha256": "7ee970c3acde2095714f5b802ecd34ad026bc1da3c520f97d7d62f47105020ef"
+  },
+  {
+    "id": "G10-03",
+    "title": "A x; B tanh(2x); curva estática, no medida",
+    "graph_id": "F07-G10-03",
+    "kind": "curves",
+    "audio": [
+      "AU-G-BASS"
+    ],
+    "audio_state": "PARTIAL",
+    "audio_note": "B sin render, nivel a igualar.",
+    "source_text_sha256": "12217c8df3f2137fd69e82c5210954646aa958ad589b0062219774d95312a315"
+  },
+  {
+    "id": "G10-04",
+    "title": "Rutas propuestas",
+    "graph_id": "F07-G10-04",
+    "kind": "route",
+    "audio": [
+      "AU-G-FX-AB"
+    ],
+    "audio_state": "PARTIAL",
+    "audio_note": "Render delay independiente por pista, no bus send común.",
+    "source_text_sha256": "58a7b46a20fadaffc5d1d01743d10c7adaae146bdc1ec51cafe54172a5177ca5"
+  },
+  {
+    "id": "G11-01",
+    "title": "Multiplicadores lineales y dB calculados",
+    "graph_id": "F07-G11-01",
+    "kind": "mix",
+    "audio": [
+      "AU-G-FINAL"
+    ],
+    "audio_state": "EXACT",
+    "audio_note": "No son dBFS medidos.",
+    "source_text_sha256": "2ddd817736471ab6d7de469fd9c053d6709b8c30316cfdd64eeeb411ed35c423"
+  },
+  {
+    "id": "G11-02",
+    "title": "Modelo paso alto 150 Hz frente bypass",
+    "graph_id": "F07-G11-02",
+    "kind": "curves",
+    "audio": [
+      "AU-G-BASS"
+    ],
+    "audio_state": "PARTIAL",
+    "audio_note": "EQ no aplicado.",
+    "source_text_sha256": "883801bd305b88dcbe339cad725c748fb70c04c2ad7d9b91c6a0392084a9fbdf"
+  },
+  {
+    "id": "G11-03",
+    "title": "Sidechain propuesto",
+    "graph_id": "F07-G11-03",
+    "kind": "route",
+    "audio": [
+      "AU-LAB-DIAG",
+      "AU-G-BASS"
+    ],
+    "audio_state": "PARTIAL",
+    "audio_note": "Audio timing, no compresión.",
+    "source_text_sha256": "3417b6c96e89bfb1458b07d8634067b4c960b18bb513157ca6e17d5218785788"
+  },
+  {
+    "id": "G11-04",
+    "title": "Pan -1 izquierda, +1 derecha; centro kick/bass",
+    "graph_id": "F07-G11-04",
+    "kind": "mix",
+    "audio": [
+      "AU-G-FINAL"
+    ],
+    "audio_state": "PARTIAL",
+    "audio_note": "Estéreo renderizado, comparación mono propuesta.",
+    "source_text_sha256": "a78875caa5c4234645215eb7161df4923d0ad685207423d5dd3bf1abd0aeeaaa"
+  },
+  {
+    "id": "G12-01",
+    "title": "Actividad por seis bloques",
+    "graph_id": "F07-G12-01",
+    "kind": "arrangement",
+    "audio": [
+      "AU-G-FINAL"
+    ],
+    "audio_state": "EXACT",
+    "audio_note": "Roles efectivos.",
+    "source_text_sha256": "8dcdacb6e161d785138c20733c6e323d1a4aa789405138297e8344bc9a7094ff"
+  },
+  {
+    "id": "G12-02",
+    "title": "Intro: c3 3,810 s, c5 7,619 s; primer hat/bass paso3",
+    "graph_id": "F07-G12-02",
+    "kind": "arrangement",
+    "audio": [
+      "AU-G-FINAL"
+    ],
+    "audio_state": "EXACT",
+    "audio_note": "Sustituye extracto c13–16 por final c1–8.",
+    "source_text_sha256": "45ea766508e3c64acaf56ed4155e4e1f79537c99d5f2f7d8e044563d4e26b89a"
+  },
+  {
+    "id": "G12-03",
+    "title": "Break c25–32 sin kick/clap/bajo/lead/openhat; retorno 33",
+    "graph_id": "F07-G12-03",
+    "kind": "arrangement",
+    "audio": [
+      "AU-G-BREAK",
+      "AU-G-DROP"
+    ],
+    "audio_state": "EXACT",
+    "audio_note": "Proyecto y ambos extractos.",
+    "source_text_sha256": "19ee594e4079548e1b3dd1d9885905bfb4d42042e3979d7a4208af32e3dd20da"
+  },
+  {
+    "id": "G12-04",
+    "title": "Salida: c41–44, c45–46, c47–48; cola1,2 s",
+    "graph_id": "F07-G12-04",
+    "kind": "arrangement",
+    "audio": [
+      "AU-G-FINAL"
+    ],
+    "audio_state": "EXACT",
+    "audio_note": "Usar final, no el retorno.",
+    "source_text_sha256": "b4541d9e17da72d306ab5f93da15b624c54958c693881967e56aa55dfeea1a7c"
+  },
+  {
+    "id": "G13-01",
+    "title": "Procedimiento acumulativo",
+    "graph_id": "F07-G13-01",
+    "kind": "route",
+    "audio": [
+      "AU-G-FINAL"
+    ],
+    "audio_state": "PARTIAL",
+    "audio_note": "Resultado final, P00 sesión vacía sin render.",
+    "source_text_sha256": "b35c95710cda632f85cc6170df10739f67bc4a4ddb0e7b22fdcd6370f4f6582e"
+  },
+  {
+    "id": "G13-02",
+    "title": "c13–16 percusión; c15 variante hat",
+    "graph_id": "F07-G13-02",
+    "kind": "events",
+    "audio": [
+      "AU-G-RHYTHM"
+    ],
+    "audio_state": "EXACT",
+    "audio_note": "Cuatro pistas, mismo segmento.",
+    "source_text_sha256": "e6c302deb58e66ef3635cbb9bbe416f7ca76d48c3f8345dd54fd401045f72d7e"
+  },
+  {
+    "id": "G13-03",
+    "title": "c5–8: raíz, paso, gate; P02",
+    "graph_id": "F07-G13-03",
+    "kind": "events",
+    "audio": [
+      "AU-G-BASS"
+    ],
+    "audio_state": "EXACT",
+    "audio_note": "Receta exacta.",
+    "source_text_sha256": "411e0db05af1d9ac8303693ff9d0c4264b7cbcd0ba23aeb7b53ed5bb28b8f9c4"
+  },
+  {
+    "id": "G13-04",
+    "title": "c9–12: notas simultáneas; voz superior 67/68/70/70",
+    "graph_id": "F07-G13-04",
+    "kind": "harmony",
+    "audio": [
+      "AU-G-HARMONY"
+    ],
+    "audio_state": "EXACT",
+    "audio_note": "Mismo extracto.",
+    "source_text_sha256": "d1735e0ae030aaad2190f92546f5d88d1e36530aff0dcf7b58fce996bc5c7de0"
+  },
+  {
+    "id": "G13-05",
+    "title": "c17 lead; c21 lead/arp; notas y duraciones",
+    "graph_id": "F07-G13-05",
+    "kind": "events",
+    "audio": [
+      "AU-G-ARP"
+    ],
+    "audio_state": "PARTIAL",
+    "audio_note": "c21–24; c17 lead solo no render.",
+    "source_text_sha256": "6f901408f392268eff39ec7608f80df58e776cda6b4d017be598e2e8ae1d4cc9"
+  },
+  {
+    "id": "G13-06",
+    "title": "Patches proyecto",
+    "graph_id": "F07-G13-06",
+    "kind": "route",
+    "audio": [
+      "AU-G-FX-AB"
+    ],
+    "audio_state": "EXACT",
+    "audio_note": "Mismos roles y eventos A/B.",
+    "source_text_sha256": "7ca38d4c2df6f5720520f2272b1c8575e9fb243e4583b1aa447e7b6093a49c61"
+  },
+  {
+    "id": "G13-07",
+    "title": "C25 quita roles; C33 retorno; P06",
+    "graph_id": "F07-G13-07",
+    "kind": "arrangement",
+    "audio": [
+      "AU-G-BREAK",
+      "AU-G-DROP",
+      "AU-G-FINAL"
+    ],
+    "audio_state": "EXACT",
+    "audio_note": "Extractos y final c24–34.",
+    "source_text_sha256": "b33ca4f4b687be570448c09593767f8e35abc4c9326e842355ab8b3f31158748"
+  },
+  {
+    "id": "G13-08",
+    "title": "P07/P08: ganancias, pico/RMS, cola exp",
+    "graph_id": "F07-G13-08",
+    "kind": "mix",
+    "audio": [
+      "AU-G-FINAL"
+    ],
+    "audio_state": "EXACT",
+    "audio_note": "WAV de proyecto, no medición FM1.",
+    "source_text_sha256": "693b0602a5a870b5e7cbb047cf33511bee4dd6663dd88c1a7bf2a330359c28ed"
+  },
+  {
+    "id": "G14-01",
+    "title": "A cuatro compases; B c3 bajo paso11 eliminado, paso7 V65",
+    "graph_id": "F07-G14-01",
+    "kind": "events",
+    "audio": [
+      "AU-LAB-MINIMAL"
+    ],
+    "audio_state": "PARTIAL",
+    "audio_note": "Audio A/B de cuatro compases, secuencia 8 compases propuesta.",
+    "source_text_sha256": "8ce940c5d966fecd0ecd63537d7d200a676ca8bbd8f7db9452a87fbf6c0b7637"
+  },
+  {
+    "id": "G14-02",
+    "title": "Dos compases A450/B900 Hz; C2 C2 G2 Eb2",
+    "graph_id": "F07-G14-02",
+    "kind": "events",
+    "audio": [
+      "AU-LAB-ACID"
+    ],
+    "audio_state": "PARTIAL",
+    "audio_note": "Cambio progresivo cuatro compases/glide propuestos, no render.",
+    "source_text_sha256": "59ee88782d6f5f7d529ba0b7427645e7b18bd51be3708085f72681296cfe39f3"
+  },
+  {
+    "id": "G14-03",
+    "title": "A pasos1/5/9/13; B1/4/7/10/13/16; gate120 V70",
+    "graph_id": "F07-G14-03",
+    "kind": "events",
+    "audio": [
+      "AU-LAB-GROUP"
+    ],
+    "audio_state": "EXACT",
+    "audio_note": "Acento cada tres eventos por compás.",
+    "source_text_sha256": "307d37ad1acadc2f209af0bb4d0879645f083eb1931ca5f9c616b057769e317e"
+  },
+  {
+    "id": "G14-04",
+    "title": "A i–VI–III–VII; B i–iv–VI–VII; raíces B 36/41/32/34",
+    "graph_id": "F07-G14-04",
+    "kind": "harmony",
+    "audio": [
+      "AU-LAB-HARMONY"
+    ],
+    "audio_state": "EXACT",
+    "audio_note": "Mismos voicings/raíces/gate.",
+    "source_text_sha256": "c4512cf265c603e3cce0ef6e5107ead93c69333d57aface5a0c2c87563e67375"
+  },
+  {
+    "id": "G14-05",
+    "title": "C32 A original; B quita sólo hat pasos13–16; c33 kick inalterado",
+    "graph_id": "F07-G14-05",
+    "kind": "events",
+    "audio": [
+      "AU-LAB-RETURN"
+    ],
+    "audio_state": "EXACT",
+    "audio_note": "Receta c31–33.",
+    "source_text_sha256": "3c5c2f731f215b1f1f1d2ae94671328038ac8fee709d4596709589a07c33c02b"
+  },
+  {
+    "id": "G14-06",
+    "title": "A simultáneo; B contratiempo; hipótesis → prueba → resultado → corrección",
+    "graph_id": "F07-G14-06",
+    "kind": "events",
+    "audio": [
+      "AU-LAB-DIAG"
+    ],
+    "audio_state": "EXACT",
+    "audio_note": "Comparación propia; nuevo proyecto del lector pendiente.",
+    "source_text_sha256": "13ea26b8648223e18c3be7ed718296eabeba15db8dc8241ef1671a86461bc150"
+  },
+  {
+    "id": "G15-01",
+    "title": "Dos rutas, no equivalencia",
+    "graph_id": "F07-G15-01",
+    "kind": "route",
+    "audio": [
+      "AU-G-FINAL"
+    ],
+    "audio_state": "RELATED",
+    "audio_note": "WAV matemático, no FM1.",
+    "source_text_sha256": "d7d4f1c87feaf5d39b48d29c58c316cb62d8fc187c3a3169e92f23eba4572cc3"
+  },
+  {
+    "id": "G15-02",
+    "title": "Lista de verificación documental",
+    "graph_id": "F07-G15-02",
+    "kind": "compare",
+    "audio": [
+      "AU-G-PAD"
+    ],
+    "audio_state": "RELATED",
+    "audio_note": "Pad universal, dispositivos no ensayados.",
+    "source_text_sha256": "d64e2e9d2e312ce6c761fe64c926dfe8a19b67adee4e57f6f6cd49d62c5ee58f"
+  },
+  {
+    "id": "G15-03",
+    "title": "960 PPQN; c17 onset absoluto, local y duración",
+    "graph_id": "F07-G15-03",
+    "kind": "events",
+    "audio": [
+      "AU-G-ARP"
+    ],
+    "audio_state": "RELATED",
+    "audio_note": "Datos universales; no import app validado.",
+    "source_text_sha256": "64ab33767cf5b41bc253671d737068f7df8132561862b01ac39fb0293554b1bf"
+  },
+  {
+    "id": "G15-04",
+    "title": "Ruta conceptual y permiso",
+    "graph_id": "F07-G15-04",
+    "kind": "route",
+    "audio": [
+      "AU-G-BASS"
+    ],
+    "audio_state": "RELATED",
+    "audio_note": "No salida de DSP-LAB.",
+    "source_text_sha256": "b2796f1a75701f6a6ece33abeb712c67eb845688ce1ba0edfa46e42cb54730b2"
+  },
+  {
+    "id": "G15-05",
+    "title": "Diagrama externo",
+    "graph_id": "F07-G15-05",
+    "kind": "route",
+    "audio": [
+      "AU-G-FINAL"
+    ],
+    "audio_state": "RELATED",
+    "audio_note": "Ejercicio en papel, no conexión.",
+    "source_text_sha256": "672d376d6b85f8bbf9bae895e71c0e101e77c624dacc72cb73f56c36e3cb6593"
+  },
+  {
+    "id": "G16-01",
+    "title": "Paso10 onset2160, gate480, off2640; 126 BPM",
+    "graph_id": "F07-G16-01",
+    "kind": "events",
+    "audio": [
+      "AU-G-SWING-AB"
+    ],
+    "audio_state": "PARTIAL",
+    "audio_note": "Audio ilustra desplazamiento, no nota del paso10.",
+    "source_text_sha256": "5dd374447a2080ec350909d322ba85ca259cd786dc060c42a25d63004159bf0e"
+  },
+  {
+    "id": "G16-02",
+    "title": "Autoevaluación progresiva",
+    "graph_id": "F07-G16-02",
+    "kind": "route",
+    "audio": [
+      "AU-G-FINAL"
+    ],
+    "audio_state": "RELATED",
+    "audio_note": "Render final como referencia, autoevaluación pendiente.",
+    "source_text_sha256": "99a5d3c8b441369902d70a2a84a8934f0ea13624a7edaf6dd185c5bff8184d44"
+  },
+  {
+    "id": "G16-03",
+    "title": "Receta y recuperación",
+    "graph_id": "F07-G16-03",
+    "kind": "compare",
+    "audio": [
+      "AU-G-FILTER-AB"
+    ],
+    "audio_state": "EXACT",
+    "audio_note": "900/450 Hz A/B, parámetros base exactos.",
+    "source_text_sha256": "12a0f9d07fe22fa73aa77b9b7b368b7220635073d549a4b33c8b3b4252d8c421"
+  }
+]
