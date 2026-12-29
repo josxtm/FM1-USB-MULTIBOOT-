@@ -1,0 +1,1727 @@
+[
+  {
+    "id": "C01",
+    "kind": "waves",
+    "key": "common01",
+    "audio_state": "EXACT",
+    "audio_ids": [
+      "AU-C01-A",
+      "AU-C01-B"
+    ],
+    "note": "100/200 Hz del esquema histórico es otro ejemplo; nuevo gráfico usa 220/440.",
+    "perceptual": "NOT_EXECUTED",
+    "segments": []
+  },
+  {
+    "id": "C02",
+    "kind": "timing",
+    "key": "common02",
+    "audio_state": "EXACT",
+    "audio_ids": [
+      "AU-C02-A"
+    ],
+    "note": "Clicks de corcheas, no swing de semicorcheas a 126.",
+    "perceptual": "NOT_EXECUTED",
+    "segments": []
+  },
+  {
+    "id": "C03",
+    "kind": "events",
+    "key": "common03",
+    "audio_state": "EXACT",
+    "audio_ids": [
+      "AU-C03-A",
+      "AU-C03-B",
+      "AU-P2-GRID"
+    ],
+    "note": "Patrón 120 BPM. A/B sólo hat 7 V70→50; C/D sólo gate C4 960→480. Los dos audios R1 siguen explicando el esquema base.",
+    "perceptual": "NOT_EXECUTED",
+    "segments": [
+      {
+        "audio": "AU-P2-GRID",
+        "segment_index": 0,
+        "start_frame": 0,
+        "end_frame": 141120
+      },
+      {
+        "audio": "AU-P2-GRID",
+        "segment_index": 1,
+        "start_frame": 154350,
+        "end_frame": 295470
+      },
+      {
+        "audio": "AU-P2-GRID",
+        "segment_index": 2,
+        "start_frame": 308700,
+        "end_frame": 449820
+      },
+      {
+        "audio": "AU-P2-GRID",
+        "segment_index": 3,
+        "start_frame": 463050,
+        "end_frame": 604170
+      }
+    ]
+  },
+  {
+    "id": "C04",
+    "kind": "compare",
+    "key": "C mayor: 0 2 4 5 7 9 11 12;D menor: 0 2 3 5 7 8 10 12;G3 55 + 7 = D4 62",
+    "audio_state": "EXACT",
+    "audio_ids": [
+      "AU-C04-A",
+      "AU-P2-SCALES"
+    ],
+    "note": "Escucha C mayor, D menor natural y quinta G3→D4. Intervalos aislados R1 siguen como referencia.",
+    "perceptual": "NOT_EXECUTED",
+    "segments": [
+      {
+        "audio": "AU-P2-SCALES",
+        "segment_index": 0,
+        "start_frame": 0,
+        "end_frame": 142002
+      },
+      {
+        "audio": "AU-P2-SCALES",
+        "segment_index": 2,
+        "start_frame": 310464,
+        "end_frame": 452466
+      },
+      {
+        "audio": "AU-P2-SCALES",
+        "segment_index": 3,
+        "start_frame": 465696,
+        "end_frame": 499212
+      }
+    ]
+  },
+  {
+    "id": "C05",
+    "kind": "events",
+    "key": "common05",
+    "audio_state": "EXACT",
+    "audio_ids": [
+      "AU-C05-A",
+      "AU-P2-AM"
+    ],
+    "note": "Triadas C y arpegio R1; delta Am 57/60/64 frente 60/64/69; no cambia las clases.",
+    "perceptual": "NOT_EXECUTED",
+    "segments": [
+      {
+        "audio": "AU-P2-AM",
+        "segment_index": 0,
+        "start_frame": 0,
+        "end_frame": 141120
+      },
+      {
+        "audio": "AU-P2-AM",
+        "segment_index": 1,
+        "start_frame": 154350,
+        "end_frame": 295470
+      }
+    ]
+  },
+  {
+    "id": "C06",
+    "kind": "compare",
+    "key": "Seno: fundamental;Triángulo: impares 1/n²;Cuadrada: impares 1/n;Sierra: todos 1/n",
+    "audio_state": "EXACT",
+    "audio_ids": [
+      "AU-C06-A"
+    ],
+    "note": "No wavetable real.",
+    "perceptual": "NOT_EXECUTED",
+    "segments": []
+  },
+  {
+    "id": "C07",
+    "kind": "curves",
+    "key": "common07",
+    "audio_state": "EXACT",
+    "audio_ids": [
+      "AU-C07-A",
+      "AU-C07-B"
+    ],
+    "note": "Dos comparaciones separadas.",
+    "perceptual": "NOT_EXECUTED",
+    "segments": []
+  },
+  {
+    "id": "C08",
+    "kind": "curves",
+    "key": "lfo",
+    "audio_state": "EXACT",
+    "audio_ids": [
+      "AU-C08-A"
+    ],
+    "note": "Control de frecuencia de corte, no amplitud audio.",
+    "perceptual": "NOT_EXECUTED",
+    "segments": []
+  },
+  {
+    "id": "C09",
+    "kind": "route",
+    "key": "Seco → salida;Eco → 250 ms → feedback 0,35 → suma;Práctica: 100 BPM × 1,5 negras = 900 ms",
+    "audio_state": "EXACT",
+    "audio_ids": [
+      "AU-C09-A",
+      "AU-P2-DELAY"
+    ],
+    "note": "Delta A seco, B 250ms, C 900ms (feedback 0,35), D difusión; C demuestra la solución de 100 BPM. Retornos finitos, 5 s; no atribuir reverb a R1.",
+    "perceptual": "NOT_EXECUTED",
+    "segments": [
+      {
+        "audio": "AU-P2-DELAY",
+        "segment_index": 0,
+        "start_frame": 0,
+        "end_frame": 220500
+      },
+      {
+        "audio": "AU-P2-DELAY",
+        "segment_index": 1,
+        "start_frame": 233730,
+        "end_frame": 454230
+      },
+      {
+        "audio": "AU-P2-DELAY",
+        "segment_index": 2,
+        "start_frame": 467460,
+        "end_frame": 687960
+      },
+      {
+        "audio": "AU-P2-DELAY",
+        "segment_index": 3,
+        "start_frame": 701190,
+        "end_frame": 921690
+      }
+    ]
+  },
+  {
+    "id": "C10",
+    "kind": "compare",
+    "key": "A: bajo coincide kick, ganancia 0,45;B: bajo +250 ms, ganancia 0,28;Constantes: nota C2 y duración;Dos variables: no atribuir mejora sólo al timing",
+    "audio_state": "EXACT",
+    "audio_ids": [
+      "AU-C10-A",
+      "AU-P2-MIX-C10"
+    ],
+    "note": "Gráfico R1 A/B cambia timing y gain a la vez; NO es prueba de causa única. Delta A/B sólo +250ms; B/C sólo gain 0,45→0,28. A/C ilustra el principio combinado con nuevo gate960; no es el PCM anterior ni mismo nivel total.",
+    "perceptual": "NOT_EXECUTED",
+    "segments": [
+      {
+        "audio": "AU-P2-MIX-C10",
+        "segment_index": 0,
+        "start_frame": 0,
+        "end_frame": 141120
+      },
+      {
+        "audio": "AU-P2-MIX-C10",
+        "segment_index": 1,
+        "start_frame": 154350,
+        "end_frame": 295470
+      },
+      {
+        "audio": "AU-P2-MIX-C10",
+        "segment_index": 2,
+        "start_frame": 308700,
+        "end_frame": 449820
+      }
+    ]
+  },
+  {
+    "id": "G01-01",
+    "kind": "arrangement",
+    "key": "1-48",
+    "audio_state": "EXACT",
+    "audio_ids": [
+      "AU-G-FINAL"
+    ],
+    "note": "Eventos y escucha del mismo proyecto.",
+    "perceptual": "NOT_EXECUTED",
+    "segments": []
+  },
+  {
+    "id": "G01-02",
+    "kind": "compare",
+    "key": "A compases 1–4: kick + bajo;B compases 1–4: añade pad, un acorde/compás;Constantes: tempo 126, base;Propiedad: densidad y armonía",
+    "audio_state": "EXACT",
+    "audio_ids": [
+      "AU-P2-LAYERS"
+    ],
+    "note": "Variante nueva de cuatro compases numerados 1–4, notas reutilizadas de c5–8 y pad c9–12. A kick/bajo; B conserva ambos y añade un acorde por compás. No se atribuye al proyecto c1–4 original.",
+    "perceptual": "NOT_EXECUTED",
+    "segments": [
+      {
+        "audio": "AU-P2-LAYERS",
+        "segment_index": 0,
+        "start_frame": 0,
+        "end_frame": 388920
+      },
+      {
+        "audio": "AU-P2-LAYERS",
+        "segment_index": 1,
+        "start_frame": 402150,
+        "end_frame": 791070
+      }
+    ]
+  },
+  {
+    "id": "G01-03",
+    "kind": "compare",
+    "key": "A: pad ataque 180 ms;B: arp gate 120 ticks;Constante: tempo y cuatro compases;Diferencia: textura frente a articulación",
+    "audio_state": "EXACT",
+    "audio_ids": [
+      "AU-P2-TEXTURE"
+    ],
+    "note": "A pad ataque180; B arp gate120. Misma armonía y duración, cambio de instrumento/articulación, no prueba de una sola variable ni regla universal de subestilo.",
+    "perceptual": "NOT_EXECUTED",
+    "segments": [
+      {
+        "audio": "AU-P2-TEXTURE",
+        "segment_index": 0,
+        "start_frame": 0,
+        "end_frame": 388920
+      },
+      {
+        "audio": "AU-P2-TEXTURE",
+        "segment_index": 1,
+        "start_frame": 402150,
+        "end_frame": 791070
+      }
+    ]
+  },
+  {
+    "id": "G01-04",
+    "kind": "arrangement",
+    "key": "1-48",
+    "audio_state": "EXACT",
+    "audio_ids": [
+      "AU-G-FINAL",
+      "AU-G-BREAK"
+    ],
+    "note": "Audio break y proyecto.",
+    "perceptual": "NOT_EXECUTED",
+    "segments": []
+  },
+  {
+    "id": "G02-01",
+    "kind": "compare",
+    "key": "A: nota sostenida, filtro claro;B: misma nota, filtro oscuro;Después: +3 semitonos;Separar timbre y altura",
+    "audio_state": "EXACT",
+    "audio_ids": [
+      "AU-G-LEAD",
+      "AU-P2-TIMBRE-PITCH"
+    ],
+    "note": "A/B misma nota C4 y corte 4200/450 Hz; B/C +3 semitonos. Ejercicio propio no patch ni pasaje de Bodzin.",
+    "perceptual": "NOT_EXECUTED",
+    "segments": [
+      {
+        "audio": "AU-P2-TIMBRE-PITCH",
+        "segment_index": 0,
+        "start_frame": 0,
+        "end_frame": 136920
+      },
+      {
+        "audio": "AU-P2-TIMBRE-PITCH",
+        "segment_index": 1,
+        "start_frame": 150150,
+        "end_frame": 287070
+      },
+      {
+        "audio": "AU-P2-TIMBRE-PITCH",
+        "segment_index": 2,
+        "start_frame": 300300,
+        "end_frame": 437220
+      }
+    ]
+  },
+  {
+    "id": "G02-02",
+    "kind": "compare",
+    "key": "A: triada Cm, corta y seca;B: misma triada, ataque largo y retorno moderado;Constante: alturas;Dos cambios: ataque y efecto",
+    "audio_state": "EXACT",
+    "audio_ids": [
+      "AU-P2-TEXTURE-FX"
+    ],
+    "note": "Triada Cm sostenida, ataque20/180ms, después delay moderado. A/B y B/C aislados; A/C multivariable. No reproduce Endless.",
+    "perceptual": "NOT_EXECUTED",
+    "segments": [
+      {
+        "audio": "AU-P2-TEXTURE-FX",
+        "segment_index": 0,
+        "start_frame": 0,
+        "end_frame": 136920
+      },
+      {
+        "audio": "AU-P2-TEXTURE-FX",
+        "segment_index": 1,
+        "start_frame": 150150,
+        "end_frame": 287070
+      },
+      {
+        "audio": "AU-P2-TEXTURE-FX",
+        "segment_index": 2,
+        "start_frame": 300300,
+        "end_frame": 437220
+      }
+    ]
+  },
+  {
+    "id": "G02-03",
+    "kind": "events",
+    "key": "hatAB",
+    "audio_state": "EXACT",
+    "audio_ids": [
+      "AU-G-RHYTHM"
+    ],
+    "note": "A/B dentro de extracto real, no tema del artista.",
+    "perceptual": "NOT_EXECUTED",
+    "segments": []
+  },
+  {
+    "id": "G02-04",
+    "kind": "route",
+    "key": "Base → pad;Base + pad → lead de dos notas;Compara registro → quita voz sin función",
+    "audio_state": "EXACT",
+    "audio_ids": [
+      "AU-P2-LAYERS"
+    ],
+    "note": "Base original reubicada; C base, D suma pad, E suma lead. Cada etapa conserva los eventos previos. Ejercicio propio, no reproducción de Eternity.",
+    "perceptual": "NOT_EXECUTED",
+    "segments": [
+      {
+        "audio": "AU-P2-LAYERS",
+        "segment_index": 2,
+        "start_frame": 804300,
+        "end_frame": 1193220
+      },
+      {
+        "audio": "AU-P2-LAYERS",
+        "segment_index": 3,
+        "start_frame": 1206450,
+        "end_frame": 1595370
+      },
+      {
+        "audio": "AU-P2-LAYERS",
+        "segment_index": 4,
+        "start_frame": 1608600,
+        "end_frame": 1997520
+      }
+    ]
+  },
+  {
+    "id": "G02-05",
+    "kind": "arrangement",
+    "key": "25-40",
+    "audio_state": "EXACT",
+    "audio_ids": [
+      "AU-G-FINAL"
+    ],
+    "note": "Marcas del proyecto, no de artistas.",
+    "perceptual": "NOT_EXECUTED",
+    "segments": []
+  },
+  {
+    "id": "G02-06",
+    "kind": "route",
+    "key": "05:20 idea inicial → checkpoint;19:40 arp → 24:00 percusión;01:03:05 arreglo → 02:10:49 automatización",
+    "audio_state": "DOCUMENTARY",
+    "audio_ids": [
+      "AU-P2-LAYERS"
+    ],
+    "note": "Los tiempos del tutorial son documentales. Clips propios C–F son material de práctica de capas, NO el orden ni audio del tutorial. Guardado real por el lector pendiente. No se necesita render del tutorial.",
+    "perceptual": "NOT_EXECUTED",
+    "segments": [
+      {
+        "audio": "AU-P2-LAYERS",
+        "segment_index": 2,
+        "start_frame": 804300,
+        "end_frame": 1193220
+      },
+      {
+        "audio": "AU-P2-LAYERS",
+        "segment_index": 3,
+        "start_frame": 1206450,
+        "end_frame": 1595370
+      },
+      {
+        "audio": "AU-P2-LAYERS",
+        "segment_index": 4,
+        "start_frame": 1608600,
+        "end_frame": 1997520
+      },
+      {
+        "audio": "AU-P2-LAYERS",
+        "segment_index": 5,
+        "start_frame": 2010750,
+        "end_frame": 2399670
+      }
+    ]
+  },
+  {
+    "id": "G03-01",
+    "kind": "arrangement",
+    "key": "1-48",
+    "audio_state": "EXACT",
+    "audio_ids": [
+      "AU-G-FINAL",
+      "AU-G-KICK",
+      "AU-G-CLAP",
+      "AU-G-HAT",
+      "AU-G-OPENHAT",
+      "AU-G-BASS-INSTR",
+      "AU-G-PAD",
+      "AU-G-LEAD",
+      "AU-G-ARP-INSTR"
+    ],
+    "note": "Ocho instrumentos aislados y mezcla final; notas aisladas no son clips del arreglo.",
+    "perceptual": "NOT_EXECUTED",
+    "segments": []
+  },
+  {
+    "id": "G03-02",
+    "kind": "route",
+    "key": "MIDI Note On → OSC sierra → LPF 900 Hz;ADSR → VCA;LFO → LPF (opcional);VCA → pista → maestro",
+    "audio_state": "EXACT",
+    "audio_ids": [
+      "AU-G-BASS",
+      "AU-P2-BASS-ROUTE"
+    ],
+    "note": "c5 bajo C2 seco y LFO opcional 2 Hz ±200 alrededor de 900 Hz; LFO reiniciado por nota en este modelo. La vía de control y la de audio siguen separadas.",
+    "perceptual": "NOT_EXECUTED",
+    "segments": [
+      {
+        "audio": "AU-P2-BASS-ROUTE",
+        "segment_index": 0,
+        "start_frame": 0,
+        "end_frame": 136920
+      },
+      {
+        "audio": "AU-P2-BASS-ROUTE",
+        "segment_index": 1,
+        "start_frame": 150150,
+        "end_frame": 287070
+      }
+    ]
+  },
+  {
+    "id": "G03-03",
+    "kind": "compare",
+    "key": "Bajo C2 = 36 = 65,41 Hz;Pad A C4/Eb4/G4 = 60/63/67;Pad B C5/Eb5/G5 = 72/75/79;Bajo permanece; sin cambio de clase",
+    "audio_state": "EXACT",
+    "audio_ids": [
+      "AU-P2-REGISTER"
+    ],
+    "note": "C2 sostenido fijo, Cm C4/Eb4/G4 frente C5/Eb5/G5, mismos niveles y duraciones.",
+    "perceptual": "NOT_EXECUTED",
+    "segments": [
+      {
+        "audio": "AU-P2-REGISTER",
+        "segment_index": 0,
+        "start_frame": 0,
+        "end_frame": 136920
+      },
+      {
+        "audio": "AU-P2-REGISTER",
+        "segment_index": 1,
+        "start_frame": 150150,
+        "end_frame": 287070
+      }
+    ]
+  },
+  {
+    "id": "G04-01",
+    "kind": "events",
+    "key": "kick1",
+    "audio_state": "EXACT",
+    "audio_ids": [
+      "AU-P2-PERCUSSION"
+    ],
+    "note": "Kick c1 repetido cuatro veces; pulsos 1/5/9/13, V100, gate120 y acento 1/9.",
+    "perceptual": "NOT_EXECUTED",
+    "segments": [
+      {
+        "audio": "AU-P2-PERCUSSION",
+        "segment_index": 0,
+        "start_frame": 0,
+        "end_frame": 388920
+      }
+    ]
+  },
+  {
+    "id": "G04-02",
+    "kind": "events",
+    "key": "percussionAB",
+    "audio_state": "EXACT",
+    "audio_ids": [
+      "AU-P2-PERCUSSION"
+    ],
+    "note": "B sólo kick c14, C añade clap y hat, D hat 7 V50. Misma semilla de percusión por evento, no otro compás.",
+    "perceptual": "NOT_EXECUTED",
+    "segments": [
+      {
+        "audio": "AU-P2-PERCUSSION",
+        "segment_index": 1,
+        "start_frame": 402150,
+        "end_frame": 539070
+      },
+      {
+        "audio": "AU-P2-PERCUSSION",
+        "segment_index": 2,
+        "start_frame": 552300,
+        "end_frame": 689220
+      },
+      {
+        "audio": "AU-P2-PERCUSSION",
+        "segment_index": 3,
+        "start_frame": 702450,
+        "end_frame": 839370
+      }
+    ]
+  },
+  {
+    "id": "G04-03",
+    "kind": "timing",
+    "key": "swing126",
+    "audio_state": "EXACT",
+    "audio_ids": [
+      "AU-G-SWING-AB"
+    ],
+    "note": "Receta 29 ticks, unidad exacta.",
+    "perceptual": "NOT_EXECUTED",
+    "segments": []
+  },
+  {
+    "id": "G04-04",
+    "kind": "compare",
+    "key": "A: hat V70, gate 120;B: hat V50, gate 120;C: hat V70, gate 60;fórmula: V/127; percusión puede ignorar gate",
+    "audio_state": "EXACT",
+    "audio_ids": [
+      "AU-P2-PERCUSSION"
+    ],
+    "note": "C V70 gate120; D V50 gate120; E V70 gate60. En el modelo one-shot C/E son idénticos a PCM, no afirmar diferencia sonora.",
+    "perceptual": "NOT_EXECUTED",
+    "segments": [
+      {
+        "audio": "AU-P2-PERCUSSION",
+        "segment_index": 2,
+        "start_frame": 552300,
+        "end_frame": 689220
+      },
+      {
+        "audio": "AU-P2-PERCUSSION",
+        "segment_index": 3,
+        "start_frame": 702450,
+        "end_frame": 839370
+      },
+      {
+        "audio": "AU-P2-PERCUSSION",
+        "segment_index": 4,
+        "start_frame": 852600,
+        "end_frame": 989520
+      }
+    ]
+  },
+  {
+    "id": "G04-05",
+    "kind": "events",
+    "key": "hatAB",
+    "audio_state": "EXACT",
+    "audio_ids": [
+      "AU-G-RHYTHM"
+    ],
+    "note": "c15 representa regla bar mod 8=7; c7 equivalente en hat.",
+    "perceptual": "NOT_EXECUTED",
+    "segments": []
+  },
+  {
+    "id": "G04-06",
+    "kind": "events",
+    "key": "hats13",
+    "audio_state": "EXACT",
+    "audio_ids": [
+      "AU-G-OPENHAT",
+      "AU-P2-PERCUSSION"
+    ],
+    "note": "Comparación exacta c13 cerrado vs cerrado+abierto (7/15 V60). AU-G-OPENHAT aislado conserva ventana 230 ms.",
+    "perceptual": "NOT_EXECUTED",
+    "segments": [
+      {
+        "audio": "AU-P2-PERCUSSION",
+        "segment_index": 5,
+        "start_frame": 1002750,
+        "end_frame": 1139670
+      },
+      {
+        "audio": "AU-P2-PERCUSSION",
+        "segment_index": 6,
+        "start_frame": 1152900,
+        "end_frame": 1289820
+      }
+    ]
+  },
+  {
+    "id": "G05-01",
+    "kind": "events",
+    "key": "bass5",
+    "audio_state": "EXACT",
+    "audio_ids": [
+      "AU-G-BASS"
+    ],
+    "note": "Mismos compases; bajo y kick.",
+    "perceptual": "NOT_EXECUTED",
+    "segments": []
+  },
+  {
+    "id": "G05-02",
+    "kind": "curves",
+    "key": "filter900",
+    "audio_state": "EXACT",
+    "audio_ids": [
+      "AU-G-FILTER-AB"
+    ],
+    "note": "Mismos eventos c5–6, control cutoff.",
+    "perceptual": "NOT_EXECUTED",
+    "segments": []
+  },
+  {
+    "id": "G05-03",
+    "kind": "events",
+    "key": "bassAB",
+    "audio_state": "EXACT",
+    "audio_ids": [
+      "AU-LAB-DIAG",
+      "AU-G-BASS"
+    ],
+    "note": "AU-LAB-DIAG es ejemplo original C2 dos compases; AU-G-BASS contexto c5–8.",
+    "perceptual": "NOT_EXECUTED",
+    "segments": []
+  },
+  {
+    "id": "G05-04",
+    "kind": "compare",
+    "key": "C2 65,41 Hz;Seno: sólo f0;Triángulo: impares 1/n²;Sierra: todos 1/n",
+    "audio_state": "EXACT",
+    "audio_ids": [
+      "AU-P2-C2-SPECTRUM"
+    ],
+    "note": "Seno, triángulo, sierra de C2: RMS real igualado 0,14 antes del factor común. Misma raíz y duración; no LUFS ni percepción igualada.",
+    "perceptual": "NOT_EXECUTED",
+    "segments": [
+      {
+        "audio": "AU-P2-C2-SPECTRUM",
+        "segment_index": 0,
+        "start_frame": 0,
+        "end_frame": 52920
+      },
+      {
+        "audio": "AU-P2-C2-SPECTRUM",
+        "segment_index": 1,
+        "start_frame": 66150,
+        "end_frame": 119070
+      },
+      {
+        "audio": "AU-P2-C2-SPECTRUM",
+        "segment_index": 2,
+        "start_frame": 132300,
+        "end_frame": 185220
+      }
+    ]
+  },
+  {
+    "id": "G05-05",
+    "kind": "events",
+    "key": "acid",
+    "audio_state": "EXACT",
+    "audio_ids": [
+      "AU-LAB-ACID",
+      "AU-P2-ACID-PROGRESS"
+    ],
+    "note": "Patrón exacto y filtro fijo/progresivo. AU-LAB-ACID 450/900 fijo. Q y glide de 60ms son ensayos opcionales dependientes del motor; no acreditados ni simulados como circuito real.",
+    "perceptual": "NOT_EXECUTED",
+    "segments": [
+      {
+        "audio": "AU-P2-ACID-PROGRESS",
+        "segment_index": 0,
+        "start_frame": 0,
+        "end_frame": 388920
+      },
+      {
+        "audio": "AU-P2-ACID-PROGRESS",
+        "segment_index": 1,
+        "start_frame": 402150,
+        "end_frame": 791070
+      }
+    ]
+  },
+  {
+    "id": "G06-01",
+    "kind": "compare",
+    "key": "C menor: C D Eb F G Ab Bb C;D menor: D E F G A Bb C D;Intervalos: 0 2 3 5 7 8 10 12;Semitonos D–Eb y G–Ab",
+    "audio_state": "EXACT",
+    "audio_ids": [
+      "AU-P2-SCALES"
+    ],
+    "note": "C menor natural y transpuesta D menor, misma duración y onda por nota.",
+    "perceptual": "NOT_EXECUTED",
+    "segments": [
+      {
+        "audio": "AU-P2-SCALES",
+        "segment_index": 1,
+        "start_frame": 155232,
+        "end_frame": 297234
+      },
+      {
+        "audio": "AU-P2-SCALES",
+        "segment_index": 2,
+        "start_frame": 310464,
+        "end_frame": 452466
+      }
+    ]
+  },
+  {
+    "id": "G06-02",
+    "kind": "harmony",
+    "key": "chords",
+    "audio_state": "EXACT",
+    "audio_ids": [
+      "AU-G-HARMONY"
+    ],
+    "note": "Gate3360 V74.",
+    "perceptual": "NOT_EXECUTED",
+    "segments": []
+  },
+  {
+    "id": "G06-03",
+    "kind": "harmony",
+    "key": "inversions",
+    "audio_state": "EXACT",
+    "audio_ids": [
+      "AU-G-HARMONY",
+      "AU-P2-VOICING"
+    ],
+    "note": "c9–12 conserva raíces del bajo, gate y clases; sólo cambia voicing pad.",
+    "perceptual": "NOT_EXECUTED",
+    "segments": [
+      {
+        "audio": "AU-P2-VOICING",
+        "segment_index": 0,
+        "start_frame": 0,
+        "end_frame": 388920
+      },
+      {
+        "audio": "AU-P2-VOICING",
+        "segment_index": 1,
+        "start_frame": 402150,
+        "end_frame": 791070
+      }
+    ]
+  },
+  {
+    "id": "G06-04",
+    "kind": "events",
+    "key": "tension",
+    "audio_state": "EXACT",
+    "audio_ids": [
+      "AU-P2-TENSION"
+    ],
+    "note": "Pad Cm constante. A D5 gate240 en paso1 y Eb5 gate960 en paso5; B D5 gate3840. Cambian altura y duración, comparación musical multivariable.",
+    "perceptual": "NOT_EXECUTED",
+    "segments": [
+      {
+        "audio": "AU-P2-TENSION",
+        "segment_index": 0,
+        "start_frame": 0,
+        "end_frame": 136920
+      },
+      {
+        "audio": "AU-P2-TENSION",
+        "segment_index": 1,
+        "start_frame": 150150,
+        "end_frame": 287070
+      }
+    ]
+  },
+  {
+    "id": "G07-01",
+    "kind": "events",
+    "key": "lead17",
+    "audio_state": "EXACT",
+    "audio_ids": [
+      "AU-P2-LEAD-GATE-AB",
+      "AU-P2-ARP-STAGES"
+    ],
+    "note": "c17 lead seco exacto y c17–20 con pad. La escucha del lead base ya no usa notas C4/G4 aisladas.",
+    "perceptual": "NOT_EXECUTED",
+    "segments": [
+      {
+        "audio": "AU-P2-LEAD-GATE-AB",
+        "segment_index": 0,
+        "start_frame": 0,
+        "end_frame": 136920
+      },
+      {
+        "audio": "AU-P2-ARP-STAGES",
+        "segment_index": 0,
+        "start_frame": 0,
+        "end_frame": 388920
+      }
+    ]
+  },
+  {
+    "id": "G07-02",
+    "kind": "events",
+    "key": "arp21",
+    "audio_state": "EXACT",
+    "audio_ids": [
+      "AU-P2-ARP-STAGES"
+    ],
+    "note": "c21 arp seco exacto frente acorde sostenido diferente instrumento: contraste articulación/textura, no una variable.",
+    "perceptual": "NOT_EXECUTED",
+    "segments": [
+      {
+        "audio": "AU-P2-ARP-STAGES",
+        "segment_index": 2,
+        "start_frame": 552300,
+        "end_frame": 689220
+      },
+      {
+        "audio": "AU-P2-ARP-STAGES",
+        "segment_index": 3,
+        "start_frame": 702450,
+        "end_frame": 839370
+      }
+    ]
+  },
+  {
+    "id": "G07-03",
+    "kind": "events",
+    "key": "transpose",
+    "audio_state": "EXACT",
+    "audio_ids": [
+      "AU-P2-TRANSPOSE"
+    ],
+    "note": "Dos parejas: c17 lead y c21–24 conjunto; +2 sólo partes melódicas, percusión idéntica.",
+    "perceptual": "NOT_EXECUTED",
+    "segments": [
+      {
+        "audio": "AU-P2-TRANSPOSE",
+        "segment_index": 0,
+        "start_frame": 0,
+        "end_frame": 136920
+      },
+      {
+        "audio": "AU-P2-TRANSPOSE",
+        "segment_index": 1,
+        "start_frame": 150150,
+        "end_frame": 287070
+      },
+      {
+        "audio": "AU-P2-TRANSPOSE",
+        "segment_index": 2,
+        "start_frame": 300300,
+        "end_frame": 689220
+      },
+      {
+        "audio": "AU-P2-TRANSPOSE",
+        "segment_index": 3,
+        "start_frame": 702450,
+        "end_frame": 1091370
+      }
+    ]
+  },
+  {
+    "id": "G07-04",
+    "kind": "events",
+    "key": "leadAB",
+    "audio_state": "EXACT",
+    "audio_ids": [
+      "AU-P2-LEAD-GATE-AB"
+    ],
+    "note": "M-A/M-B: c17 onsets 61920 y 63600 absolutos, notas 75/72, V87/76, gates 360/480 vs 360/240. Sólo cambia gate de C5. Misma envolvente y cola, seco, sin normalización independiente. A/B renderizado.",
+    "perceptual": "NOT_EXECUTED",
+    "segments": [
+      {
+        "audio": "AU-P2-LEAD-GATE-AB",
+        "segment_index": 0,
+        "start_frame": 0,
+        "end_frame": 136920
+      },
+      {
+        "audio": "AU-P2-LEAD-GATE-AB",
+        "segment_index": 1,
+        "start_frame": 150150,
+        "end_frame": 287070
+      }
+    ]
+  },
+  {
+    "id": "G08-01",
+    "kind": "curves",
+    "key": "kick",
+    "audio_state": "EXACT",
+    "audio_ids": [
+      "AU-G-KICK"
+    ],
+    "note": "Modelo previo a fade, no oscilograma medido.",
+    "perceptual": "NOT_EXECUTED",
+    "segments": []
+  },
+  {
+    "id": "G08-02",
+    "kind": "curves",
+    "key": "clap",
+    "audio_state": "EXACT",
+    "audio_ids": [
+      "AU-G-CLAP"
+    ],
+    "note": "Modelo de contribuciones, no PCM instantáneo.",
+    "perceptual": "NOT_EXECUTED",
+    "segments": []
+  },
+  {
+    "id": "G08-03",
+    "kind": "curves",
+    "key": "hats",
+    "audio_state": "EXACT",
+    "audio_ids": [
+      "AU-G-HAT",
+      "AU-G-OPENHAT"
+    ],
+    "note": "Dos archivos aislados, no RMS igualado.",
+    "perceptual": "NOT_EXECUTED",
+    "segments": []
+  },
+  {
+    "id": "G08-04",
+    "kind": "compare",
+    "key": "OSC portadora seno;Moduladora: ratio 2:1, índice 0/0,5/1,15;LPF4200 Hz;ADSR 12/140/0,30/115 ms",
+    "audio_state": "EXACT",
+    "audio_ids": [
+      "AU-P2-FM"
+    ],
+    "note": "C4 índice 0/0,5/1,15, ratio2:1, LPF4200, ADSR12/140/0,30/115. D aplicación original c17. No es un motor firmware.",
+    "perceptual": "NOT_EXECUTED",
+    "segments": [
+      {
+        "audio": "AU-P2-FM",
+        "segment_index": 0,
+        "start_frame": 0,
+        "end_frame": 136920
+      },
+      {
+        "audio": "AU-P2-FM",
+        "segment_index": 1,
+        "start_frame": 150150,
+        "end_frame": 287070
+      },
+      {
+        "audio": "AU-P2-FM",
+        "segment_index": 2,
+        "start_frame": 300300,
+        "end_frame": 437220
+      },
+      {
+        "audio": "AU-P2-FM",
+        "segment_index": 3,
+        "start_frame": 450450,
+        "end_frame": 587370
+      }
+    ]
+  },
+  {
+    "id": "G08-05",
+    "kind": "curves",
+    "key": "padAB",
+    "audio_state": "EXACT",
+    "audio_ids": [
+      "AU-P2-PAD-ATTACK"
+    ],
+    "note": "c9 gate3360, V74, tres voces, A180/20ms. Mantiene otros parámetros.",
+    "perceptual": "NOT_EXECUTED",
+    "segments": [
+      {
+        "audio": "AU-P2-PAD-ATTACK",
+        "segment_index": 0,
+        "start_frame": 0,
+        "end_frame": 136920
+      },
+      {
+        "audio": "AU-P2-PAD-ATTACK",
+        "segment_index": 1,
+        "start_frame": 150150,
+        "end_frame": 287070
+      }
+    ]
+  },
+  {
+    "id": "G08-06",
+    "kind": "route",
+    "key": "Cuadrada → LPF1700 Hz → VCA;ADSR 4/55/0,22/55 ms;Nota C5 y patrón de c21;Delay sólo después del instrumento",
+    "audio_state": "EXACT",
+    "audio_ids": [
+      "AU-G-FX-AB",
+      "AU-P2-ARP-STAGES"
+    ],
+    "note": "Nota C5 gate120 y patrón c21 secos; delay R1 seco/procesado como ejemplo separado.",
+    "perceptual": "NOT_EXECUTED",
+    "segments": [
+      {
+        "audio": "AU-P2-ARP-STAGES",
+        "segment_index": 1,
+        "start_frame": 402150,
+        "end_frame": 539070
+      },
+      {
+        "audio": "AU-P2-ARP-STAGES",
+        "segment_index": 2,
+        "start_frame": 552300,
+        "end_frame": 689220
+      }
+    ]
+  },
+  {
+    "id": "G08-07",
+    "kind": "compare",
+    "key": "Seno → posición intermedia → sierra;Tabla: frame index si el motor lo permite;Alternativa: cuatro ondas 220 Hz;Sin motor wavetable acreditado",
+    "audio_state": "EXACT",
+    "audio_ids": [
+      "AU-C06-A",
+      "AU-P2-MORPH"
+    ],
+    "note": "Interpolación matemática de seno/sierra A3, RMS igual, no instrumento wavetable acreditado. R1 cuatro ondas es alternativa explícita.",
+    "perceptual": "NOT_EXECUTED",
+    "segments": [
+      {
+        "audio": "AU-P2-MORPH",
+        "segment_index": 0,
+        "start_frame": 0,
+        "end_frame": 52920
+      },
+      {
+        "audio": "AU-P2-MORPH",
+        "segment_index": 1,
+        "start_frame": 66150,
+        "end_frame": 119070
+      },
+      {
+        "audio": "AU-P2-MORPH",
+        "segment_index": 2,
+        "start_frame": 132300,
+        "end_frame": 185220
+      }
+    ]
+  },
+  {
+    "id": "G09-01",
+    "kind": "curves",
+    "key": "lfo",
+    "audio_state": "EXACT",
+    "audio_ids": [
+      "AU-C08-A"
+    ],
+    "note": "0,525 Hz sincronizado es propuesta.",
+    "perceptual": "NOT_EXECUTED",
+    "segments": []
+  },
+  {
+    "id": "G09-02",
+    "kind": "curves",
+    "key": "automation",
+    "audio_state": "EXACT",
+    "audio_ids": [
+      "AU-G-FILTER-AB",
+      "AU-P2-AUTOMATION"
+    ],
+    "note": "A fijo900; B 450/600/900/450 interpolado global por compás sobre c5–8, no retrigger ADSR. R1 A/B estático permanece separado.",
+    "perceptual": "NOT_EXECUTED",
+    "segments": [
+      {
+        "audio": "AU-P2-AUTOMATION",
+        "segment_index": 0,
+        "start_frame": 0,
+        "end_frame": 388920
+      },
+      {
+        "audio": "AU-P2-AUTOMATION",
+        "segment_index": 1,
+        "start_frame": 402150,
+        "end_frame": 791070
+      }
+    ]
+  },
+  {
+    "id": "G09-03",
+    "kind": "curves",
+    "key": "performance",
+    "audio_state": "EXACT",
+    "audio_ids": [
+      "AU-P2-PERFORMANCE"
+    ],
+    "note": "c33–40 fijo900 vs 450→900→450 en ocho compases; corte sólo del bajo, control continuo por muestras. Variante no altera mezcla final R1.",
+    "perceptual": "NOT_EXECUTED",
+    "segments": [
+      {
+        "audio": "AU-P2-PERFORMANCE",
+        "segment_index": 0,
+        "start_frame": 0,
+        "end_frame": 724920
+      },
+      {
+        "audio": "AU-P2-PERFORMANCE",
+        "segment_index": 1,
+        "start_frame": 738150,
+        "end_frame": 1463070
+      }
+    ]
+  },
+  {
+    "id": "G10-01",
+    "kind": "curves",
+    "key": "delay",
+    "audio_state": "EXACT",
+    "audio_ids": [
+      "AU-G-FX-AB"
+    ],
+    "note": "Lead/arp seco vs delay exacto.",
+    "perceptual": "NOT_EXECUTED",
+    "segments": []
+  },
+  {
+    "id": "G10-02",
+    "kind": "curves",
+    "key": "reverb",
+    "audio_state": "EXACT",
+    "audio_ids": [
+      "AU-P2-REVERB"
+    ],
+    "note": "Pad bypass vs retorno difuso FIR sintético 72 taps, predelay 20ms, envolvente RT60 1,8s, wet 0,30. Modelo didáctico, no reverb física ni del proyecto R1.",
+    "perceptual": "NOT_EXECUTED",
+    "segments": [
+      {
+        "audio": "AU-P2-REVERB",
+        "segment_index": 0,
+        "start_frame": 0,
+        "end_frame": 265020
+      },
+      {
+        "audio": "AU-P2-REVERB",
+        "segment_index": 1,
+        "start_frame": 278250,
+        "end_frame": 543270
+      }
+    ]
+  },
+  {
+    "id": "G10-03",
+    "kind": "curves",
+    "key": "saturation",
+    "audio_state": "EXACT",
+    "audio_ids": [
+      "AU-P2-SAT"
+    ],
+    "note": "Bypass vs tanh(2x) más ganancia compensadora RMS explícita; no constituye prueba perceptiva.",
+    "perceptual": "NOT_EXECUTED",
+    "segments": [
+      {
+        "audio": "AU-P2-SAT",
+        "segment_index": 0,
+        "start_frame": 0,
+        "end_frame": 136920
+      },
+      {
+        "audio": "AU-P2-SAT",
+        "segment_index": 1,
+        "start_frame": 150150,
+        "end_frame": 287070
+      }
+    ]
+  },
+  {
+    "id": "G10-04",
+    "kind": "route",
+    "key": "Insert: pista → efecto → bus;Send: pista → bus directo;Copia → delay → retorno → bus;Reduce envío arp, no señal directa",
+    "audio_state": "EXACT",
+    "audio_ids": [
+      "AU-G-FX-AB",
+      "AU-P2-SEND"
+    ],
+    "note": "Dos pistas a bus compartido. Dry idéntico; cambia sólo envío arp 1→0,25. R1 delay por pista no se confunde con send.",
+    "perceptual": "NOT_EXECUTED",
+    "segments": [
+      {
+        "audio": "AU-P2-SEND",
+        "segment_index": 0,
+        "start_frame": 0,
+        "end_frame": 220920
+      },
+      {
+        "audio": "AU-P2-SEND",
+        "segment_index": 1,
+        "start_frame": 234150,
+        "end_frame": 455070
+      }
+    ]
+  },
+  {
+    "id": "G11-01",
+    "kind": "mix",
+    "key": "gains",
+    "audio_state": "EXACT",
+    "audio_ids": [
+      "AU-G-FINAL"
+    ],
+    "note": "No son dBFS medidos.",
+    "perceptual": "NOT_EXECUTED",
+    "segments": []
+  },
+  {
+    "id": "G11-02",
+    "kind": "curves",
+    "key": "highpass",
+    "audio_state": "EXACT",
+    "audio_ids": [
+      "AU-P2-HP"
+    ],
+    "note": "Pad mismo render, HP Butterworth digital de primer orden 150Hz frente bypass; gráfico de primer orden es aproximación analógica, no FFT.",
+    "perceptual": "NOT_EXECUTED",
+    "segments": [
+      {
+        "audio": "AU-P2-HP",
+        "segment_index": 0,
+        "start_frame": 0,
+        "end_frame": 220920
+      },
+      {
+        "audio": "AU-P2-HP",
+        "segment_index": 1,
+        "start_frame": 234150,
+        "end_frame": 455070
+      }
+    ]
+  },
+  {
+    "id": "G11-03",
+    "kind": "route",
+    "key": "Kick → detector compresor;Bajo → compresor → salida;Ratio 4:1, A5 R100;Ajusta umbral ≈3 dB reducción",
+    "audio_state": "EXACT",
+    "audio_ids": [
+      "AU-P2-SIDECHAIN"
+    ],
+    "note": "Detector kick, compresión sólo de bajo, 4:1, ataque5 release100ms, umbral calculado para ~3dB de control máximo. No implica demostración de hardware.",
+    "perceptual": "NOT_EXECUTED",
+    "segments": [
+      {
+        "audio": "AU-P2-SIDECHAIN",
+        "segment_index": 0,
+        "start_frame": 0,
+        "end_frame": 220920
+      },
+      {
+        "audio": "AU-P2-SIDECHAIN",
+        "segment_index": 1,
+        "start_frame": 234150,
+        "end_frame": 455070
+      }
+    ]
+  },
+  {
+    "id": "G11-04",
+    "kind": "mix",
+    "key": "pan",
+    "audio_state": "EXACT",
+    "audio_ids": [
+      "AU-G-FINAL",
+      "AU-P2-MONO"
+    ],
+    "note": "Estéreo c21–22 frente fold (L+R)/2 en ambos canales. Mismo PCM fuente, no normalización separada.",
+    "perceptual": "NOT_EXECUTED",
+    "segments": [
+      {
+        "audio": "AU-P2-MONO",
+        "segment_index": 0,
+        "start_frame": 0,
+        "end_frame": 220920
+      },
+      {
+        "audio": "AU-P2-MONO",
+        "segment_index": 1,
+        "start_frame": 234150,
+        "end_frame": 455070
+      }
+    ]
+  },
+  {
+    "id": "G12-01",
+    "kind": "arrangement",
+    "key": "1-48",
+    "audio_state": "EXACT",
+    "audio_ids": [
+      "AU-G-FINAL"
+    ],
+    "note": "Roles efectivos.",
+    "perceptual": "NOT_EXECUTED",
+    "segments": []
+  },
+  {
+    "id": "G12-02",
+    "kind": "arrangement",
+    "key": "1-8",
+    "audio_state": "EXACT",
+    "audio_ids": [
+      "AU-G-FINAL"
+    ],
+    "note": "Sustituye extracto c13–16 por final c1–8.",
+    "perceptual": "NOT_EXECUTED",
+    "segments": []
+  },
+  {
+    "id": "G12-03",
+    "kind": "arrangement",
+    "key": "17-40",
+    "audio_state": "EXACT",
+    "audio_ids": [
+      "AU-G-BREAK",
+      "AU-G-DROP"
+    ],
+    "note": "Proyecto y ambos extractos.",
+    "perceptual": "NOT_EXECUTED",
+    "segments": []
+  },
+  {
+    "id": "G12-04",
+    "kind": "arrangement",
+    "key": "41-48",
+    "audio_state": "EXACT",
+    "audio_ids": [
+      "AU-G-FINAL"
+    ],
+    "note": "Usar final, no el retorno.",
+    "perceptual": "NOT_EXECUTED",
+    "segments": []
+  },
+  {
+    "id": "G13-01",
+    "kind": "route",
+    "key": "P00: 126 BPM / 4/4 / 960 PPQN;48 × 3840 = 184320 ticks;Ocho pistas → sin efectos → guardar P00",
+    "audio_state": "NON_AUDIO",
+    "audio_ids": [],
+    "note": "P00 es checkpoint sin eventos, no se necesita grabar silencio. Fixture P00-SESSION.json conserva 48 compases, 126 BPM, 4/4, 960 PPQN y 8 pistas, sin DAW ni persistencia física validados.",
+    "perceptual": "NOT_EXECUTED",
+    "segments": []
+  },
+  {
+    "id": "G13-02",
+    "kind": "events",
+    "key": "rhythm13",
+    "audio_state": "EXACT",
+    "audio_ids": [
+      "AU-G-RHYTHM"
+    ],
+    "note": "Cuatro pistas, mismo segmento.",
+    "perceptual": "NOT_EXECUTED",
+    "segments": []
+  },
+  {
+    "id": "G13-03",
+    "kind": "events",
+    "key": "bass5",
+    "audio_state": "EXACT",
+    "audio_ids": [
+      "AU-G-BASS"
+    ],
+    "note": "Receta exacta.",
+    "perceptual": "NOT_EXECUTED",
+    "segments": []
+  },
+  {
+    "id": "G13-04",
+    "kind": "harmony",
+    "key": "chords",
+    "audio_state": "EXACT",
+    "audio_ids": [
+      "AU-G-HARMONY"
+    ],
+    "note": "Mismo extracto.",
+    "perceptual": "NOT_EXECUTED",
+    "segments": []
+  },
+  {
+    "id": "G13-05",
+    "kind": "events",
+    "key": "leadarp",
+    "audio_state": "EXACT",
+    "audio_ids": [
+      "AU-G-ARP",
+      "AU-P2-ARP-STAGES"
+    ],
+    "note": "c17–20 lead+pad, c21 arp seco y c21–24 lead/pad/arp. No afirmar importación/captura de un DAW.",
+    "perceptual": "NOT_EXECUTED",
+    "segments": [
+      {
+        "audio": "AU-P2-ARP-STAGES",
+        "segment_index": 0,
+        "start_frame": 0,
+        "end_frame": 388920
+      },
+      {
+        "audio": "AU-P2-ARP-STAGES",
+        "segment_index": 2,
+        "start_frame": 552300,
+        "end_frame": 689220
+      },
+      {
+        "audio": "AU-P2-ARP-STAGES",
+        "segment_index": 4,
+        "start_frame": 852600,
+        "end_frame": 1241520
+      }
+    ]
+  },
+  {
+    "id": "G13-06",
+    "kind": "route",
+    "key": "Lead seno FM ratio2:1 índice1,15 → LPF4200;Arp cuadrada → LPF1700;Ambos → delay 357,143 ms feedback0,28 wet0,18;P05 seco vs wet",
+    "audio_state": "EXACT",
+    "audio_ids": [
+      "AU-G-FX-AB"
+    ],
+    "note": "Mismos roles y eventos A/B.",
+    "perceptual": "NOT_EXECUTED",
+    "segments": []
+  },
+  {
+    "id": "G13-07",
+    "kind": "arrangement",
+    "key": "24-34",
+    "audio_state": "EXACT",
+    "audio_ids": [
+      "AU-G-BREAK",
+      "AU-G-DROP",
+      "AU-G-FINAL"
+    ],
+    "note": "Extractos y final c24–34.",
+    "perceptual": "NOT_EXECUTED",
+    "segments": []
+  },
+  {
+    "id": "G13-08",
+    "kind": "mix",
+    "key": "gains",
+    "audio_state": "EXACT",
+    "audio_ids": [
+      "AU-G-FINAL"
+    ],
+    "note": "WAV de proyecto, no medición FM1.",
+    "perceptual": "NOT_EXECUTED",
+    "segments": []
+  },
+  {
+    "id": "G14-01",
+    "kind": "events",
+    "key": "minimal",
+    "audio_state": "EXACT",
+    "audio_ids": [
+      "AU-LAB-MINIMAL",
+      "AU-P2-MINIMAL-8"
+    ],
+    "note": "A ocho compases control; B variantes c4 y c7 (paso11 ausente, V65 paso7). R1 cuatro compases se distingue de práctica extendida A-A-A-B-A-A-B-A.",
+    "perceptual": "NOT_EXECUTED",
+    "segments": [
+      {
+        "audio": "AU-P2-MINIMAL-8",
+        "segment_index": 0,
+        "start_frame": 0,
+        "end_frame": 724920
+      },
+      {
+        "audio": "AU-P2-MINIMAL-8",
+        "segment_index": 1,
+        "start_frame": 738150,
+        "end_frame": 1463070
+      }
+    ]
+  },
+  {
+    "id": "G14-02",
+    "kind": "events",
+    "key": "acid",
+    "audio_state": "EXACT",
+    "audio_ids": [
+      "AU-LAB-ACID",
+      "AU-P2-ACID-PROGRESS"
+    ],
+    "note": "Dos comparaciones: A/B R1 corte fijo 450/900; delta A fijo450 vs B 450/600/750/900 global 4 compases. Q/glide/versión con kick son prácticas opcionales externas, no ejecutadas.",
+    "perceptual": "NOT_EXECUTED",
+    "segments": [
+      {
+        "audio": "AU-P2-ACID-PROGRESS",
+        "segment_index": 0,
+        "start_frame": 0,
+        "end_frame": 388920
+      },
+      {
+        "audio": "AU-P2-ACID-PROGRESS",
+        "segment_index": 1,
+        "start_frame": 402150,
+        "end_frame": 791070
+      }
+    ]
+  },
+  {
+    "id": "G14-03",
+    "kind": "events",
+    "key": "group",
+    "audio_state": "EXACT",
+    "audio_ids": [
+      "AU-LAB-GROUP"
+    ],
+    "note": "Acento cada tres eventos por compás.",
+    "perceptual": "NOT_EXECUTED",
+    "segments": []
+  },
+  {
+    "id": "G14-04",
+    "kind": "harmony",
+    "key": "lab",
+    "audio_state": "EXACT",
+    "audio_ids": [
+      "AU-LAB-HARMONY"
+    ],
+    "note": "Mismos voicings/raíces/gate.",
+    "perceptual": "NOT_EXECUTED",
+    "segments": []
+  },
+  {
+    "id": "G14-05",
+    "kind": "events",
+    "key": "returnAB",
+    "audio_state": "EXACT",
+    "audio_ids": [
+      "AU-LAB-RETURN"
+    ],
+    "note": "Receta c31–33.",
+    "perceptual": "NOT_EXECUTED",
+    "segments": []
+  },
+  {
+    "id": "G14-06",
+    "kind": "events",
+    "key": "bassAB",
+    "audio_state": "EXACT",
+    "audio_ids": [
+      "AU-LAB-DIAG"
+    ],
+    "note": "Comparación propia; nuevo proyecto del lector pendiente.",
+    "perceptual": "NOT_EXECUTED",
+    "segments": []
+  },
+  {
+    "id": "G15-01",
+    "kind": "route",
+    "key": "Native Synth ARM64 → producción/PCM;STOCK 0.6.0 → emulación y LCD;Proyecto universal → verificar compatibilidad",
+    "audio_state": "DOCUMENTARY",
+    "audio_ids": [
+      "AU-G-FINAL"
+    ],
+    "note": "Anexo arquitectónico: el proyecto es ejemplo universal, no evidencia FM1/ARM64. No fabricar audios FM1 para justificar la ruta.",
+    "perceptual": "NOT_EXECUTED",
+    "segments": []
+  },
+  {
+    "id": "G15-02",
+    "kind": "compare",
+    "key": "Felucca 1.8.4: consultar motor y unidad;Melodee 1.6.1: consultar motor y unidad;A/D/R ms sólo si documentado;No equivalencia de presets",
+    "audio_state": "DOCUMENTARY",
+    "audio_ids": [
+      "AU-G-PAD"
+    ],
+    "note": "Pad universal como referencia del concepto; consultar firmware/unidades documentadas antes de usarlo, no equivalencia de presets. Prueba de aparato no autorizada.",
+    "perceptual": "NOT_EXECUTED",
+    "segments": []
+  },
+  {
+    "id": "G15-03",
+    "kind": "events",
+    "key": "lead17",
+    "audio_state": "DOCUMENTARY",
+    "audio_ids": [
+      "AU-P2-LEAD-GATE-AB"
+    ],
+    "note": "Ejemplo universal exacto c17 y datos PPQN; no valida importación SEQTIK u otro DAW.",
+    "perceptual": "NOT_EXECUTED",
+    "segments": [
+      {
+        "audio": "AU-P2-LEAD-GATE-AB",
+        "segment_index": 0,
+        "start_frame": 0,
+        "end_frame": 136920
+      }
+    ]
+  },
+  {
+    "id": "G15-04",
+    "kind": "route",
+    "key": "Motor habilitado → preset INIT documentado;OSC → LPF → ADSR → mezcla;DSP-LAB gated → no activar",
+    "audio_state": "DOCUMENTARY",
+    "audio_ids": [
+      "AU-G-BASS"
+    ],
+    "note": "Referencia didáctica universal de LPF y ADSR; DSP-LAB gated sin prueba sonora. No activar ni sintetizar una falsa salida del módulo.",
+    "perceptual": "NOT_EXECUTED",
+    "segments": []
+  },
+  {
+    "id": "G15-05",
+    "kind": "route",
+    "key": "Reloj maestro → MIDI → instrumento;Instrumento → PCM/audio → mezclador;Mezclador → escucha;Longitud de loop y canal, no bucle reloj",
+    "audio_state": "DOCUMENTARY",
+    "audio_ids": [],
+    "note": "Ruta MIDI/audio y reloj en papel no tiene audio específico. Prueba de equipos físicos fuera de alcance.",
+    "perceptual": "NOT_EXECUTED",
+    "segments": []
+  },
+  {
+    "id": "G16-01",
+    "kind": "events",
+    "key": "lead17",
+    "audio_state": "EXACT",
+    "audio_ids": [
+      "AU-P2-LEAD-GATE-AB"
+    ],
+    "note": "A exacto paso10 onset 2160 y gate480, termina tick2640. Se oye el c17 completo; no confundir con swing.",
+    "perceptual": "NOT_EXECUTED",
+    "segments": [
+      {
+        "audio": "AU-P2-LEAD-GATE-AB",
+        "segment_index": 0,
+        "start_frame": 0,
+        "end_frame": 136920
+      }
+    ]
+  },
+  {
+    "id": "G16-02",
+    "kind": "route",
+    "key": "Hipótesis → cambia una variable → registra;Escucha → mide → compara;Puntuación 0/1/2 → guarda evidencia",
+    "audio_state": "DOCUMENTARY",
+    "audio_ids": [
+      "AU-G-FINAL"
+    ],
+    "note": "Referencia original completa para autoevaluación. Escucha humana, puntuación del lector y nueva evidencia pendientes.",
+    "perceptual": "NOT_EXECUTED",
+    "segments": []
+  },
+  {
+    "id": "G16-03",
+    "kind": "compare",
+    "key": "Bass: sierra, LPF900 Hz;ADSR A5 D90 S0,35 R60;Ganancia 0,31, pan 0;Si unidad desconocida: no convertir arbitrariamente",
+    "audio_state": "EXACT",
+    "audio_ids": [
+      "AU-G-FILTER-AB"
+    ],
+    "note": "900/450 Hz A/B, parámetros base exactos.",
+    "perceptual": "NOT_EXECUTED",
+    "segments": []
+  }
+]
