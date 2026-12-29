@@ -18,3 +18,11 @@ C01 exige matriz 100% de IDs fundada en datos y revisión de gráficos; C02 revi
 
 ## PREPRESS-002 · evidencia diferencial
 C04: fuente primaria y evento interno documentado con edición/tiempo y método; tracklist, capítulo y evento interno son clases distintas. Evidencia por publicación no acredita escucha propia. C05: inventario de deltas necesarios, correspondencia por segmento/frame y receta, invariantes A/B y niveles, decodificación, hashes/relectura, QR preflight y revisión perceptiva humanamente identificada. Un recurso agrupado no sustituye la identificación de segmentos. Motivos NON_AUDIO y DOCUMENTARY justificados con límites. QA08 y autorización de rebuild permanecen independientes.
+
+## Producción PDF definitiva · comprobaciones del rebuild R2
+- QA01: ancla al pin de base/autoridad de lectura; C04 por ficha, edición y método, no transferencia de tiempo entre versiones. No aceptar atribución de escucha inexistente.
+- QA02–QA04: 1:1 de IDs, texto, figura, ejercicio, receta, segmento; preflight de cobertura Unicode run a run, anchura real, distribución equilibrada con altura de bloque y título. Conservar datos; la corrección tipográfica no altera melodía ni PCM.
+- QA05: C05 objetivo de recursos y semántica según alcance admitido, escucha humana independiente NOT_EXECUTED si no consta. No reconstruir música protegida o simular audio.
+- QA06: render visual de toda edición y revisión de contactos/puntos técnicos a escala lógica; extracción de cadenas, fuente efectiva ≥11 tablet/12 phone para información necesaria, cajas y colisiones, paginación y ausencia de pérdida de glifos. Cero defectos técnicos detectados en versión entregada o declarar fallo residual con evidencia.
+- QA07: mapa de destinos esperado vs enlace real /Dest y objeto página, no depender únicamente del tipo LINK_GOTO; verificar cada URI y QR de PDF final desde raster a URL/ID, audio y etiqueta, incluyendo biblioteca completa. Pair de hashes y relectura independiente en Drive privada. No publicar enlaces privados a terceros.
+- QA08: dictamen independiente y aceptación perceptiva/editorial posterior; GO_TECHNICAL_CANDIDATE no autoriza publicación/colección.
