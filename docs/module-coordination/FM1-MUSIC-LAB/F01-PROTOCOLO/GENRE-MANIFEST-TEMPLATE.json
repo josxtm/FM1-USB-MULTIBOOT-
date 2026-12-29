@@ -1,0 +1,13 @@
+{
+ "protocol":"MUSIC-LAB-MASTER-001@1.0",
+ "style":null,"style_slug":null,"volume":null,"version":null,"language":"es","status":"NOT_STARTED",
+ "scope":{"universal":true,"FM1_appendix":true,"no_cost":true,"no_dropbox":true,"no_codex":true},
+ "foundation":{"version":"1.0","ids":["C01","C02","C03","C04","C05","C06","C07","C08","C09","C10"],"sha256":null,"semantic_parity_required":true},
+ "research":{"sources":[],"subgenres":[],"claims":[],"artists":[],"listening_citations":[]},
+ "project":{"original":true,"stage_ids":[],"versioned_snapshots":[],"audio_refs":[],"tempo_map":[],"meter_map":[],"tracks":[]},
+ "lessons":[],"graphics":[],"audio":[],"fm1_appendix":[],
+ "navigation":{"routes":["aprendizaje","produccion","diagnostico","experimentacion"],"tablet_page_map":{},"phone_page_map":{},"topic_index":{},"bookmarks":[]},
+ "qa":{"QA01":"NOT_EXECUTED","QA02":"NOT_EXECUTED","QA03":"NOT_EXECUTED","QA04":"NOT_EXECUTED","QA05":"NOT_EXECUTED","QA06":"NOT_EXECUTED","QA07":"NOT_EXECUTED","QA08":"NOT_EXECUTED"},
+ "deliverables":{"tablet_pdf":null,"phone_pdf":null,"audio_wav":[],"audio_mp3":[],"midi":[],"presets":[],"projects":[],"offline_zip":null},
+ "owner_acceptance":null,"independent_audit":null,"cost_eur":0
+}

@@ -1,0 +1,451 @@
+{
+  "version": "1.0",
+  "palette": {
+    "ink": "#152337",
+    "mid": "#43576C",
+    "grid": "#B9C9D8",
+    "paper": "#F8FAFC",
+    "white": "#FFFFFF",
+    "kick": "#B4482D",
+    "bass": "#087F75",
+    "chord": "#5B4DB4",
+    "lead": "#245EB4",
+    "voice": "#854D9F",
+    "fx": "#946200"
+  },
+  "count": 24,
+  "graphics": [
+    {
+      "id": "GR-001",
+      "unit": "C01",
+      "title": "Frecuencia y período",
+      "alt": "Dos ondas senoidales a igual amplitud, 100 Hz (2 ciclos) y 200 Hz (4 ciclos) en 20 ms.",
+      "classification": "ESQUEMA",
+      "file": "svg/GR-001.svg",
+      "data": {
+        "freq_hz": [
+          100,
+          200
+        ],
+        "window_ms": 20
+      }
+    },
+    {
+      "id": "GR-002",
+      "unit": "C01",
+      "title": "Fundamental y armónicos",
+      "alt": "Modelo ilustrativo con fundamental 220 Hz y magnitudes 1/n. No es FFT de audio medido.",
+      "classification": "ESQUEMA",
+      "file": "svg/GR-002.svg",
+      "data": {
+        "fundamental_hz": 220,
+        "magnitudes": [
+          1,
+          0.5,
+          0.3333333333333333,
+          0.25,
+          0.2
+        ]
+      }
+    },
+    {
+      "id": "GR-003",
+      "unit": "C02",
+      "title": "Compás de 16 pasos",
+      "alt": "Un compás 4/4 a 120 BPM: 16 semicorcheas, pasos 1 5 9 13 coinciden con negras.",
+      "classification": "ESQUEMA",
+      "file": "svg/GR-003.svg",
+      "data": {
+        "bpm": 120,
+        "meter": [
+          4,
+          4
+        ],
+        "steps": 16,
+        "quarter_ms": 500,
+        "step_ms": 125
+      }
+    },
+    {
+      "id": "GR-004",
+      "unit": "C02",
+      "title": "Recto frente a swing",
+      "alt": "Una pareja dura 500 ms; recto 250+250 ms, swing 2:1 333,3+166,7 ms.",
+      "classification": "ESQUEMA",
+      "file": "svg/GR-004.svg",
+      "data": {
+        "straight_ms": [
+          250,
+          250
+        ],
+        "swing_ms": [
+          333.3333333333333,
+          166.66666666666666
+        ]
+      }
+    },
+    {
+      "id": "GR-005",
+      "unit": "C03",
+      "title": "Rejilla de percusión",
+      "alt": "Patrón didáctico: kick 1,5,9,13 V100; clap 5,13 V90; hat 3,7,11,15 V70. Gate 50%; acentos kick 1 y 9.",
+      "classification": "ESQUEMA",
+      "file": "svg/GR-005.svg",
+      "data": {
+        "bpm": 120,
+        "accent_kick_steps": [
+          1,
+          9
+        ],
+        "gate_ticks": 120,
+        "ppqn": 960,
+        "events": [
+          {
+            "role": "KICK",
+            "velocity": 100,
+            "steps": [
+              1,
+              5,
+              9,
+              13
+            ]
+          },
+          {
+            "role": "CLAP",
+            "velocity": 90,
+            "steps": [
+              5,
+              13
+            ]
+          },
+          {
+            "role": "HAT",
+            "velocity": 70,
+            "steps": [
+              3,
+              7,
+              11,
+              15
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "GR-006",
+      "unit": "C03",
+      "title": "Piano roll: altura y duración",
+      "alt": "Do4, Mi4 y Sol4 durante una negra cada uno; silencio en cuarto pulso. Eje ticks.",
+      "classification": "ESQUEMA",
+      "file": "svg/GR-006.svg",
+      "data": {
+        "ppqn": 960,
+        "bpm": 120,
+        "events": [
+          {
+            "note": 60,
+            "onset": 0,
+            "duration": 960
+          },
+          {
+            "note": 64,
+            "onset": 960,
+            "duration": 960
+          },
+          {
+            "note": 67,
+            "onset": 1920,
+            "duration": 960
+          }
+        ]
+      }
+    },
+    {
+      "id": "GR-007",
+      "unit": "C04",
+      "title": "Teclado: una octava exacta",
+      "alt": "Disposición real de teclado C4–C5, 8 blancas y 5 negras, notas MIDI 60–72.",
+      "classification": "ESQUEMA",
+      "file": "svg/GR-007.svg",
+      "data": {
+        "white_midi": [
+          60,
+          62,
+          64,
+          65,
+          67,
+          69,
+          71,
+          72
+        ],
+        "black_midi": [
+          61,
+          63,
+          66,
+          68,
+          70
+        ]
+      }
+    },
+    {
+      "id": "GR-008",
+      "unit": "C04",
+      "title": "Intervalos cromáticos",
+      "alt": "Cero a doce semitonos; m menor, M mayor, P justo, TT tritono, 8ª octava.",
+      "classification": "ESQUEMA",
+      "file": "svg/GR-008.svg",
+      "data": {
+        "semitones": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ]
+      }
+    },
+    {
+      "id": "GR-009",
+      "unit": "C04",
+      "title": "Mayor y menor natural",
+      "alt": "Dos escalas en semitonos desde la raíz; celdas coloreadas indican pertenencia.",
+      "classification": "ESQUEMA",
+      "file": "svg/GR-009.svg",
+      "data": {
+        "major": [
+          0,
+          2,
+          4,
+          5,
+          7,
+          9,
+          11,
+          12
+        ],
+        "minor": [
+          0,
+          2,
+          3,
+          5,
+          7,
+          8,
+          10,
+          12
+        ]
+      }
+    },
+    {
+      "id": "GR-010",
+      "unit": "C05",
+      "title": "Triadas mayor y menor",
+      "alt": "Comparación de C4 E4 G4 y C4 Eb4 G4; cambia tercera, raíz/quinta iguales.",
+      "classification": "ESQUEMA",
+      "file": "svg/GR-010.svg",
+      "data": {
+        "major_midi": [
+          60,
+          64,
+          67
+        ],
+        "minor_midi": [
+          60,
+          63,
+          67
+        ]
+      }
+    },
+    {
+      "id": "GR-011",
+      "unit": "C05",
+      "title": "Progresión e idea de arpegio",
+      "alt": "Ejercicio de armonía sin melodía de referencia: I vi IV V en Do mayor, un compás cada acorde.",
+      "classification": "ESQUEMA",
+      "file": "svg/GR-011.svg",
+      "data": {
+        "key": "C major",
+        "degrees": [
+          "I",
+          "vi",
+          "IV",
+          "V"
+        ],
+        "bars": 4
+      }
+    },
+    {
+      "id": "GR-012",
+      "unit": "C06",
+      "title": "Cuatro ondas ideales",
+      "alt": "Formas matemáticas esquemáticas, dos ciclos cada una; no capturas ni espectros medidos.",
+      "classification": "ESQUEMA",
+      "file": "svg/GR-012.svg",
+      "data": {}
+    },
+    {
+      "id": "GR-013",
+      "unit": "C06",
+      "title": "Familias de síntesis",
+      "alt": "Rutas conceptuales sustractiva, FM/PM y wavetable. Modulador controla portadora; no modelo de firmware.",
+      "classification": "ESQUEMA",
+      "file": "svg/GR-013.svg",
+      "data": {}
+    },
+    {
+      "id": "GR-014",
+      "unit": "C07",
+      "title": "Filtros: corte conceptual",
+      "alt": "Curvas cualitativas LPF, HPF y BPF; no respuesta medida, eje relativo.",
+      "classification": "ESQUEMA",
+      "file": "svg/GR-014.svg",
+      "data": {}
+    },
+    {
+      "id": "GR-015",
+      "unit": "C07",
+      "title": "Envolvente ADSR lineal",
+      "alt": "Ataque 50, decay 100, sustain 0.6, cierre del gate 500, release 200, total nominal 700ms.",
+      "classification": "ESQUEMA",
+      "file": "svg/GR-015.svg",
+      "data": {
+        "A_ms": 50,
+        "D_ms": 100,
+        "S": 0.6,
+        "off_ms": 500,
+        "R_ms": 200
+      }
+    },
+    {
+      "id": "GR-016",
+      "unit": "C08",
+      "title": "LFO: profundidad y velocidad",
+      "alt": "Dos ciclos por segundo, centro hipotético 1000 Hz, excursión ±200 Hz.",
+      "classification": "ESQUEMA",
+      "file": "svg/GR-016.svg",
+      "data": {
+        "rate_hz": 2,
+        "center_hz": 1000,
+        "depth_hz": 200,
+        "window_s": 1
+      }
+    },
+    {
+      "id": "GR-017",
+      "unit": "C08",
+      "title": "Ruta de modulación",
+      "alt": "Fuente, profundidad y destino de control, separados de ruta de audio.",
+      "classification": "ESQUEMA",
+      "file": "svg/GR-017.svg",
+      "data": {}
+    },
+    {
+      "id": "GR-018",
+      "unit": "C08",
+      "title": "Automatización por compases",
+      "alt": "Ejemplo cutoff en escalones por 4 compases: 800,1000,1200,1000 Hz.",
+      "classification": "ESQUEMA",
+      "file": "svg/GR-018.svg",
+      "data": {
+        "cutoff_hz": [
+          800,
+          1000,
+          1200,
+          1000
+        ]
+      }
+    },
+    {
+      "id": "GR-019",
+      "unit": "C09",
+      "title": "Insert frente a send/return",
+      "alt": "Ruta insert en serie y envío paralelo a efecto con retorno a suma.",
+      "classification": "ESQUEMA",
+      "file": "svg/GR-019.svg",
+      "data": {}
+    },
+    {
+      "id": "GR-020",
+      "unit": "C09",
+      "title": "Delay: tiempo y feedback",
+      "alt": "Impulso y cuatro repeticiones idealizadas a 250 ms, feedback 0.35.",
+      "classification": "ESQUEMA",
+      "file": "svg/GR-020.svg",
+      "data": {
+        "delay_ms": 250,
+        "feedback": 0.35,
+        "magnitudes": [
+          1,
+          0.35,
+          0.12249999999999998,
+          0.04287499999999999,
+          0.015006249999999997
+        ]
+      }
+    },
+    {
+      "id": "GR-021",
+      "unit": "C10",
+      "title": "Mezclador: pistas y master",
+      "alt": "Cinco controles de pista con panorámica y nivel, convergen al master; dibujo no medidor.",
+      "classification": "ESQUEMA",
+      "file": "svg/GR-021.svg",
+      "data": {}
+    },
+    {
+      "id": "GR-022",
+      "unit": "C10",
+      "title": "Ecualización conceptual",
+      "alt": "Curva cualitativa ilustrativa, sin frecuencia ni ganancia medidas; etiquetas graves medios agudos.",
+      "classification": "ESQUEMA",
+      "file": "svg/GR-022.svg",
+      "data": {}
+    },
+    {
+      "id": "GR-023",
+      "unit": "C10",
+      "title": "Sidechain: audio y detector",
+      "alt": "Kick dispara detector compresor bajo; sus señales llegan a la mezcla por rutas separadas.",
+      "classification": "ESQUEMA",
+      "file": "svg/GR-023.svg",
+      "data": {}
+    },
+    {
+      "id": "GR-024",
+      "unit": "C10",
+      "title": "Arreglo: 4 compases",
+      "alt": "Introducción percusión, suma bajo, variación hat, retorno. Secciones orientativas.",
+      "classification": "ESQUEMA",
+      "file": "svg/GR-024.svg",
+      "data": {
+        "bars": 4,
+        "roles": {
+          "Percusión": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "Bajo": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "Hat variación": [
+            0,
+            0,
+            1,
+            0
+          ]
+        }
+      }
+    }
+  ]
+}

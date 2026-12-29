@@ -1,0 +1,230 @@
+{
+  "version": "1.0",
+  "units": [
+    {
+      "id": "C01",
+      "title": "El sonido: qué escuchas (página equivalente 01)",
+      "reference": "FUNDAMENTOS-COMUNES-V1.0.md#C01",
+      "prerequisites": [],
+      "graphics": [
+        "GR-001",
+        "GR-002"
+      ],
+      "audio": [
+        "AU-C01-A",
+        "AU-C01-B"
+      ],
+      "exercise": "EX-C01",
+      "routes": [
+        "aprendizaje",
+        "produccion",
+        "diagnostico",
+        "experimentacion"
+      ]
+    },
+    {
+      "id": "C02",
+      "title": "Pulso, tempo, compás y subdivisión (02)",
+      "reference": "FUNDAMENTOS-COMUNES-V1.0.md#C02",
+      "prerequisites": [
+        "C01"
+      ],
+      "graphics": [
+        "GR-003",
+        "GR-004"
+      ],
+      "audio": [
+        "AU-C02-A"
+      ],
+      "exercise": "EX-C02",
+      "routes": [
+        "aprendizaje",
+        "produccion",
+        "diagnostico",
+        "experimentacion"
+      ]
+    },
+    {
+      "id": "C03",
+      "title": "Secuenciadores, pistas, pasos y piano roll (03)",
+      "reference": "FUNDAMENTOS-COMUNES-V1.0.md#C03",
+      "prerequisites": [
+        "C02"
+      ],
+      "graphics": [
+        "GR-005",
+        "GR-006"
+      ],
+      "audio": [
+        "AU-C03-A",
+        "AU-C03-B"
+      ],
+      "exercise": "EX-C03",
+      "routes": [
+        "aprendizaje",
+        "produccion",
+        "diagnostico",
+        "experimentacion"
+      ]
+    },
+    {
+      "id": "C04",
+      "title": "Notas, octavas, intervalos y escalas (04)",
+      "reference": "FUNDAMENTOS-COMUNES-V1.0.md#C04",
+      "prerequisites": [
+        "C03"
+      ],
+      "graphics": [
+        "GR-007",
+        "GR-008",
+        "GR-009"
+      ],
+      "audio": [
+        "AU-C04-A"
+      ],
+      "exercise": "EX-C04",
+      "routes": [
+        "aprendizaje",
+        "produccion",
+        "diagnostico",
+        "experimentacion"
+      ]
+    },
+    {
+      "id": "C05",
+      "title": "Acordes, progresiones y arpegios (05)",
+      "reference": "FUNDAMENTOS-COMUNES-V1.0.md#C05",
+      "prerequisites": [
+        "C04"
+      ],
+      "graphics": [
+        "GR-010",
+        "GR-011"
+      ],
+      "audio": [
+        "AU-C05-A"
+      ],
+      "exercise": "EX-C05",
+      "routes": [
+        "aprendizaje",
+        "produccion",
+        "diagnostico",
+        "experimentacion"
+      ]
+    },
+    {
+      "id": "C06",
+      "title": "Osciladores y tipos de síntesis (06)",
+      "reference": "FUNDAMENTOS-COMUNES-V1.0.md#C06",
+      "prerequisites": [
+        "C05"
+      ],
+      "graphics": [
+        "GR-012",
+        "GR-013"
+      ],
+      "audio": [
+        "AU-C06-A"
+      ],
+      "exercise": "EX-C06",
+      "routes": [
+        "aprendizaje",
+        "produccion",
+        "diagnostico",
+        "experimentacion"
+      ]
+    },
+    {
+      "id": "C07",
+      "title": "Filtros, cutoff, resonancia y envolvente ADSR (07)",
+      "reference": "FUNDAMENTOS-COMUNES-V1.0.md#C07",
+      "prerequisites": [
+        "C06"
+      ],
+      "graphics": [
+        "GR-014",
+        "GR-015"
+      ],
+      "audio": [
+        "AU-C07-A",
+        "AU-C07-B"
+      ],
+      "exercise": "EX-C07",
+      "routes": [
+        "aprendizaje",
+        "produccion",
+        "diagnostico",
+        "experimentacion"
+      ]
+    },
+    {
+      "id": "C08",
+      "title": "LFO, modulación, automatización, velocity y gate (08)",
+      "reference": "FUNDAMENTOS-COMUNES-V1.0.md#C08",
+      "prerequisites": [
+        "C07"
+      ],
+      "graphics": [
+        "GR-016",
+        "GR-017",
+        "GR-018"
+      ],
+      "audio": [
+        "AU-C08-A"
+      ],
+      "exercise": "EX-C08",
+      "routes": [
+        "aprendizaje",
+        "produccion",
+        "diagnostico",
+        "experimentacion"
+      ]
+    },
+    {
+      "id": "C09",
+      "title": "Efectos y rutas de audio (09)",
+      "reference": "FUNDAMENTOS-COMUNES-V1.0.md#C09",
+      "prerequisites": [
+        "C08"
+      ],
+      "graphics": [
+        "GR-019",
+        "GR-020"
+      ],
+      "audio": [
+        "AU-C09-A"
+      ],
+      "exercise": "EX-C09",
+      "routes": [
+        "aprendizaje",
+        "produccion",
+        "diagnostico",
+        "experimentacion"
+      ]
+    },
+    {
+      "id": "C10",
+      "title": "Mezcla: EQ, panorama, ganancia y sidechain (10)",
+      "reference": "FUNDAMENTOS-COMUNES-V1.0.md#C10",
+      "prerequisites": [
+        "C09"
+      ],
+      "graphics": [
+        "GR-021",
+        "GR-022",
+        "GR-023",
+        "GR-024"
+      ],
+      "audio": [
+        "AU-C10-A"
+      ],
+      "exercise": "EX-C10",
+      "routes": [
+        "aprendizaje",
+        "produccion",
+        "diagnostico",
+        "experimentacion"
+      ]
+    }
+  ]
+}

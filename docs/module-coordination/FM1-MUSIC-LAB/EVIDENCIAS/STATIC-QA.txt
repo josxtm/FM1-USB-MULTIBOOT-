@@ -1,0 +1,56 @@
+PASS 10 ordered common units
+PASS ten exercises present
+PASS solutions + diagnoses present
+PASS 24 unique graphics
+PASS all graphic references resolved
+PASS 13 unique audio specs
+PASS all audio refs resolved
+PASS all audio planned and no links/claims
+PASS audio event ranges
+PASS frequency and time formulas
+PASS dB relative
+PASS tempo grid
+PASS swing totals
+PASS step and velocity cross-check
+PASS accent and gate separate
+PASS piano roll events cross-check
+PASS keyboard contiguous MIDI
+PASS keyboard physical black placement
+PASS intervals
+PASS scale formulas
+PASS triads
+PASS ADSR exact recipe
+PASS LFO exact recipe
+PASS delay exact recipe
+PASS delay dotted at 100 BPM
+PASS QA eight gates
+PASS activation phrase
+PASS normative source checksum
+PASS no course PDF or audio files
+PASS GR-001 valid XML, title/desc, viewBox, no external resources
+PASS GR-002 valid XML, title/desc, viewBox, no external resources
+PASS GR-003 valid XML, title/desc, viewBox, no external resources
+PASS GR-004 valid XML, title/desc, viewBox, no external resources
+PASS GR-005 valid XML, title/desc, viewBox, no external resources
+PASS GR-006 valid XML, title/desc, viewBox, no external resources
+PASS GR-007 valid XML, title/desc, viewBox, no external resources
+PASS GR-008 valid XML, title/desc, viewBox, no external resources
+PASS GR-009 valid XML, title/desc, viewBox, no external resources
+PASS GR-010 valid XML, title/desc, viewBox, no external resources
+PASS GR-011 valid XML, title/desc, viewBox, no external resources
+PASS GR-012 valid XML, title/desc, viewBox, no external resources
+PASS GR-013 valid XML, title/desc, viewBox, no external resources
+PASS GR-014 valid XML, title/desc, viewBox, no external resources
+PASS GR-015 valid XML, title/desc, viewBox, no external resources
+PASS GR-016 valid XML, title/desc, viewBox, no external resources
+PASS GR-017 valid XML, title/desc, viewBox, no external resources
+PASS GR-018 valid XML, title/desc, viewBox, no external resources
+PASS GR-019 valid XML, title/desc, viewBox, no external resources
+PASS GR-020 valid XML, title/desc, viewBox, no external resources
+PASS GR-021 valid XML, title/desc, viewBox, no external resources
+PASS GR-022 valid XML, title/desc, viewBox, no external resources
+PASS GR-023 valid XML, title/desc, viewBox, no external resources
+PASS GR-024 valid XML, title/desc, viewBox, no external resources
+PASS lesson example schema valid
+54/54 checks passed; no PDFs, audio, browser or device tested.
+Word count foundation: 3129

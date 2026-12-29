@@ -1,0 +1,1238 @@
+{
+  "version": "1.0",
+  "status": "PLANNED_NO_AUDIO",
+  "recipes": [
+    {
+      "id": "AU-C01-A",
+      "lesson_id": "C01",
+      "kind": "CONCEPTO",
+      "status": "PLANNED",
+      "title": "Altura, 220 frente a 440 Hz",
+      "pedagogical_intent": "Altura, 220 frente a 440 Hz",
+      "originality": {
+        "source": "ORIGINAL_EDUCATIONAL_RECIPE",
+        "protected_material": false,
+        "artist_reference": "NONE",
+        "license_status": "REVIEW_BEFORE_RELEASE"
+      },
+      "recipe": {
+        "meter": null,
+        "bpm": null,
+        "ppqn": 960,
+        "midi_events": [],
+        "signal_spec": {
+          "wave": "sine",
+          "frequencies_hz": [
+            220,
+            440
+          ],
+          "duration_each_s": 1,
+          "gap_s": 0.25,
+          "amplitude_peak": 0.2
+        },
+        "seed": null,
+        "parameters": [],
+        "backend": {
+          "identity": null,
+          "version": null,
+          "hash": null,
+          "admission": null
+        },
+        "reference_level": null,
+        "comparison_constant": []
+      },
+      "expected": "Segunda altura una octava por encima.",
+      "observed": null,
+      "wav": {
+        "file": null,
+        "bytes": null,
+        "sha256": null,
+        "sample_rate_hz": null,
+        "format": null,
+        "channels": null,
+        "frames": null,
+        "peak_dbfs": null,
+        "rms_dbfs": null,
+        "clipped_frames": null
+      },
+      "mp3": {
+        "file": null,
+        "bytes": null,
+        "sha256": null,
+        "duration_s": null,
+        "bitrate_kbps": null,
+        "decoded_verified": false
+      },
+      "link": {
+        "drive_id": null,
+        "access_checked": false,
+        "url": null,
+        "qr_sha256": null,
+        "qr_decoded_verified": false
+      },
+      "validation": {
+        "render": false,
+        "listen": false,
+        "metrics": false,
+        "rights": false,
+        "correspondence": false,
+        "custody": false
+      }
+    },
+    {
+      "id": "AU-C01-B",
+      "lesson_id": "C01",
+      "kind": "COMPARACION_A_B",
+      "status": "PLANNED",
+      "title": "Timbre a fundamental fija",
+      "pedagogical_intent": "Timbre a fundamental fija",
+      "originality": {
+        "source": "ORIGINAL_EDUCATIONAL_RECIPE",
+        "protected_material": false,
+        "artist_reference": "NONE",
+        "license_status": "REVIEW_BEFORE_RELEASE"
+      },
+      "recipe": {
+        "meter": null,
+        "bpm": null,
+        "ppqn": 960,
+        "midi_events": [],
+        "signal_spec": {
+          "basis_f0_hz": 220,
+          "components_A": [
+            1
+          ],
+          "components_B": [
+            1,
+            0.5,
+            0.3333333333333333
+          ],
+          "duration_each_s": 1,
+          "comparison": "match reference RMS, prevent clipping"
+        },
+        "seed": null,
+        "parameters": [],
+        "backend": {
+          "identity": null,
+          "version": null,
+          "hash": null,
+          "admission": null
+        },
+        "reference_level": null,
+        "comparison_constant": []
+      },
+      "expected": "Misma altura, color distinto.",
+      "observed": null,
+      "wav": {
+        "file": null,
+        "bytes": null,
+        "sha256": null,
+        "sample_rate_hz": null,
+        "format": null,
+        "channels": null,
+        "frames": null,
+        "peak_dbfs": null,
+        "rms_dbfs": null,
+        "clipped_frames": null
+      },
+      "mp3": {
+        "file": null,
+        "bytes": null,
+        "sha256": null,
+        "duration_s": null,
+        "bitrate_kbps": null,
+        "decoded_verified": false
+      },
+      "link": {
+        "drive_id": null,
+        "access_checked": false,
+        "url": null,
+        "qr_sha256": null,
+        "qr_decoded_verified": false
+      },
+      "validation": {
+        "render": false,
+        "listen": false,
+        "metrics": false,
+        "rights": false,
+        "correspondence": false,
+        "custody": false
+      }
+    },
+    {
+      "id": "AU-C02-A",
+      "lesson_id": "C02",
+      "kind": "COMPARACION_A_B",
+      "status": "PLANNED",
+      "title": "Pulso recto y swing",
+      "pedagogical_intent": "Pulso recto y swing",
+      "originality": {
+        "source": "ORIGINAL_EDUCATIONAL_RECIPE",
+        "protected_material": false,
+        "artist_reference": "NONE",
+        "license_status": "REVIEW_BEFORE_RELEASE"
+      },
+      "recipe": {
+        "meter": [
+          4,
+          4
+        ],
+        "bpm": 120,
+        "ppqn": 960,
+        "midi_events": [],
+        "signal_spec": {
+          "kind": "click",
+          "straight_offsets_ticks": [
+            0,
+            480,
+            960,
+            1440,
+            1920,
+            2400,
+            2880,
+            3360
+          ],
+          "swing_offsets_ticks": [
+            0,
+            640,
+            960,
+            1600,
+            1920,
+            2560,
+            2880,
+            3520
+          ]
+        },
+        "seed": null,
+        "parameters": [],
+        "backend": {
+          "identity": null,
+          "version": null,
+          "hash": null,
+          "admission": null
+        },
+        "reference_level": null,
+        "comparison_constant": []
+      },
+      "expected": "La segunda subdivisión se retrasa, beat estable.",
+      "observed": null,
+      "wav": {
+        "file": null,
+        "bytes": null,
+        "sha256": null,
+        "sample_rate_hz": null,
+        "format": null,
+        "channels": null,
+        "frames": null,
+        "peak_dbfs": null,
+        "rms_dbfs": null,
+        "clipped_frames": null
+      },
+      "mp3": {
+        "file": null,
+        "bytes": null,
+        "sha256": null,
+        "duration_s": null,
+        "bitrate_kbps": null,
+        "decoded_verified": false
+      },
+      "link": {
+        "drive_id": null,
+        "access_checked": false,
+        "url": null,
+        "qr_sha256": null,
+        "qr_decoded_verified": false
+      },
+      "validation": {
+        "render": false,
+        "listen": false,
+        "metrics": false,
+        "rights": false,
+        "correspondence": false,
+        "custody": false
+      }
+    },
+    {
+      "id": "AU-C03-A",
+      "lesson_id": "C03",
+      "kind": "PATRON",
+      "status": "PLANNED",
+      "title": "Grid básico original de clase",
+      "pedagogical_intent": "Grid básico original de clase",
+      "originality": {
+        "source": "ORIGINAL_EDUCATIONAL_RECIPE",
+        "protected_material": false,
+        "artist_reference": "NONE",
+        "license_status": "REVIEW_BEFORE_RELEASE"
+      },
+      "recipe": {
+        "meter": [
+          4,
+          4
+        ],
+        "bpm": 120,
+        "ppqn": 960,
+        "midi_events": [
+          {
+            "note_midi": 36,
+            "onset_ticks": 0,
+            "duration_ticks": 120,
+            "velocity": 100,
+            "channel": 10,
+            "role": "kick",
+            "accent": true
+          },
+          {
+            "note_midi": 42,
+            "onset_ticks": 480,
+            "duration_ticks": 120,
+            "velocity": 70,
+            "channel": 10,
+            "role": "hat",
+            "accent": false
+          },
+          {
+            "note_midi": 36,
+            "onset_ticks": 960,
+            "duration_ticks": 120,
+            "velocity": 100,
+            "channel": 10,
+            "role": "kick",
+            "accent": false
+          },
+          {
+            "note_midi": 39,
+            "onset_ticks": 960,
+            "duration_ticks": 120,
+            "velocity": 90,
+            "channel": 10,
+            "role": "clap",
+            "accent": false
+          },
+          {
+            "note_midi": 42,
+            "onset_ticks": 1440,
+            "duration_ticks": 120,
+            "velocity": 70,
+            "channel": 10,
+            "role": "hat",
+            "accent": false
+          },
+          {
+            "note_midi": 36,
+            "onset_ticks": 1920,
+            "duration_ticks": 120,
+            "velocity": 100,
+            "channel": 10,
+            "role": "kick",
+            "accent": true
+          },
+          {
+            "note_midi": 42,
+            "onset_ticks": 2400,
+            "duration_ticks": 120,
+            "velocity": 70,
+            "channel": 10,
+            "role": "hat",
+            "accent": false
+          },
+          {
+            "note_midi": 36,
+            "onset_ticks": 2880,
+            "duration_ticks": 120,
+            "velocity": 100,
+            "channel": 10,
+            "role": "kick",
+            "accent": false
+          },
+          {
+            "note_midi": 39,
+            "onset_ticks": 2880,
+            "duration_ticks": 120,
+            "velocity": 90,
+            "channel": 10,
+            "role": "clap",
+            "accent": false
+          },
+          {
+            "note_midi": 42,
+            "onset_ticks": 3360,
+            "duration_ticks": 120,
+            "velocity": 70,
+            "channel": 10,
+            "role": "hat",
+            "accent": false
+          }
+        ],
+        "signal_spec": null,
+        "seed": null,
+        "parameters": [
+          {
+            "name": "percusion",
+            "value": "mapeo didáctico GM; verificar backend, no muestras"
+          }
+        ],
+        "backend": {
+          "identity": null,
+          "version": null,
+          "hash": null,
+          "admission": null
+        },
+        "reference_level": null,
+        "comparison_constant": []
+      },
+      "expected": "Posiciones independientes de las velocidades, acentos separados.",
+      "observed": null,
+      "wav": {
+        "file": null,
+        "bytes": null,
+        "sha256": null,
+        "sample_rate_hz": null,
+        "format": null,
+        "channels": null,
+        "frames": null,
+        "peak_dbfs": null,
+        "rms_dbfs": null,
+        "clipped_frames": null
+      },
+      "mp3": {
+        "file": null,
+        "bytes": null,
+        "sha256": null,
+        "duration_s": null,
+        "bitrate_kbps": null,
+        "decoded_verified": false
+      },
+      "link": {
+        "drive_id": null,
+        "access_checked": false,
+        "url": null,
+        "qr_sha256": null,
+        "qr_decoded_verified": false
+      },
+      "validation": {
+        "render": false,
+        "listen": false,
+        "metrics": false,
+        "rights": false,
+        "correspondence": false,
+        "custody": false
+      }
+    },
+    {
+      "id": "AU-C03-B",
+      "lesson_id": "C03",
+      "kind": "CONCEPTO",
+      "status": "PLANNED",
+      "title": "Piano roll básico: C4 E4 G4 y silencio",
+      "pedagogical_intent": "Piano roll básico: C4 E4 G4 y silencio",
+      "originality": {
+        "source": "ORIGINAL_EDUCATIONAL_RECIPE",
+        "protected_material": false,
+        "artist_reference": "NONE",
+        "license_status": "REVIEW_BEFORE_RELEASE"
+      },
+      "recipe": {
+        "meter": [
+          4,
+          4
+        ],
+        "bpm": 120,
+        "ppqn": 960,
+        "midi_events": [
+          {
+            "note_midi": 60,
+            "onset_ticks": 0,
+            "duration_ticks": 960,
+            "velocity": 80,
+            "channel": 1
+          },
+          {
+            "note_midi": 64,
+            "onset_ticks": 960,
+            "duration_ticks": 960,
+            "velocity": 80,
+            "channel": 1
+          },
+          {
+            "note_midi": 67,
+            "onset_ticks": 1920,
+            "duration_ticks": 960,
+            "velocity": 80,
+            "channel": 1
+          }
+        ],
+        "signal_spec": null,
+        "seed": null,
+        "parameters": [],
+        "backend": {
+          "identity": null,
+          "version": null,
+          "hash": null,
+          "admission": null
+        },
+        "reference_level": null,
+        "comparison_constant": []
+      },
+      "expected": "Tres negras, cuarto tiempo en silencio.",
+      "observed": null,
+      "wav": {
+        "file": null,
+        "bytes": null,
+        "sha256": null,
+        "sample_rate_hz": null,
+        "format": null,
+        "channels": null,
+        "frames": null,
+        "peak_dbfs": null,
+        "rms_dbfs": null,
+        "clipped_frames": null
+      },
+      "mp3": {
+        "file": null,
+        "bytes": null,
+        "sha256": null,
+        "duration_s": null,
+        "bitrate_kbps": null,
+        "decoded_verified": false
+      },
+      "link": {
+        "drive_id": null,
+        "access_checked": false,
+        "url": null,
+        "qr_sha256": null,
+        "qr_decoded_verified": false
+      },
+      "validation": {
+        "render": false,
+        "listen": false,
+        "metrics": false,
+        "rights": false,
+        "correspondence": false,
+        "custody": false
+      }
+    },
+    {
+      "id": "AU-C04-A",
+      "lesson_id": "C04",
+      "kind": "CONCEPTO",
+      "status": "PLANNED",
+      "title": "Intervalos aislados",
+      "pedagogical_intent": "Intervalos aislados",
+      "originality": {
+        "source": "ORIGINAL_EDUCATIONAL_RECIPE",
+        "protected_material": false,
+        "artist_reference": "NONE",
+        "license_status": "REVIEW_BEFORE_RELEASE"
+      },
+      "recipe": {
+        "meter": [
+          4,
+          4
+        ],
+        "bpm": 120,
+        "ppqn": 960,
+        "midi_events": [
+          {
+            "note_midi": 60,
+            "onset_ticks": 0,
+            "duration_ticks": 480,
+            "velocity": 80,
+            "channel": 1
+          },
+          {
+            "note_midi": 63,
+            "onset_ticks": 960,
+            "duration_ticks": 480,
+            "velocity": 80,
+            "channel": 1
+          },
+          {
+            "note_midi": 60,
+            "onset_ticks": 1920,
+            "duration_ticks": 480,
+            "velocity": 80,
+            "channel": 1
+          },
+          {
+            "note_midi": 64,
+            "onset_ticks": 2880,
+            "duration_ticks": 480,
+            "velocity": 80,
+            "channel": 1
+          }
+        ],
+        "signal_spec": null,
+        "seed": null,
+        "parameters": [],
+        "backend": {
+          "identity": null,
+          "version": null,
+          "hash": null,
+          "admission": null
+        },
+        "reference_level": null,
+        "comparison_constant": []
+      },
+      "expected": "Tercera menor y mayor, sin melodía de referencia.",
+      "observed": null,
+      "wav": {
+        "file": null,
+        "bytes": null,
+        "sha256": null,
+        "sample_rate_hz": null,
+        "format": null,
+        "channels": null,
+        "frames": null,
+        "peak_dbfs": null,
+        "rms_dbfs": null,
+        "clipped_frames": null
+      },
+      "mp3": {
+        "file": null,
+        "bytes": null,
+        "sha256": null,
+        "duration_s": null,
+        "bitrate_kbps": null,
+        "decoded_verified": false
+      },
+      "link": {
+        "drive_id": null,
+        "access_checked": false,
+        "url": null,
+        "qr_sha256": null,
+        "qr_decoded_verified": false
+      },
+      "validation": {
+        "render": false,
+        "listen": false,
+        "metrics": false,
+        "rights": false,
+        "correspondence": false,
+        "custody": false
+      }
+    },
+    {
+      "id": "AU-C05-A",
+      "lesson_id": "C05",
+      "kind": "CONCEPTO",
+      "status": "PLANNED",
+      "title": "Triadas aisladas y arpegio básico",
+      "pedagogical_intent": "Triadas aisladas y arpegio básico",
+      "originality": {
+        "source": "ORIGINAL_EDUCATIONAL_RECIPE",
+        "protected_material": false,
+        "artist_reference": "NONE",
+        "license_status": "REVIEW_BEFORE_RELEASE"
+      },
+      "recipe": {
+        "meter": [
+          4,
+          4
+        ],
+        "bpm": 120,
+        "ppqn": 960,
+        "midi_events": [
+          {
+            "note_midi": 60,
+            "onset_ticks": 0,
+            "duration_ticks": 960,
+            "velocity": 80,
+            "channel": 1
+          },
+          {
+            "note_midi": 64,
+            "onset_ticks": 0,
+            "duration_ticks": 960,
+            "velocity": 80,
+            "channel": 1
+          },
+          {
+            "note_midi": 67,
+            "onset_ticks": 0,
+            "duration_ticks": 960,
+            "velocity": 80,
+            "channel": 1
+          },
+          {
+            "note_midi": 60,
+            "onset_ticks": 1920,
+            "duration_ticks": 960,
+            "velocity": 80,
+            "channel": 1
+          },
+          {
+            "note_midi": 63,
+            "onset_ticks": 1920,
+            "duration_ticks": 960,
+            "velocity": 80,
+            "channel": 1
+          },
+          {
+            "note_midi": 67,
+            "onset_ticks": 1920,
+            "duration_ticks": 960,
+            "velocity": 80,
+            "channel": 1
+          },
+          {
+            "note_midi": 60,
+            "onset_ticks": 3840,
+            "duration_ticks": 960,
+            "velocity": 80,
+            "channel": 1
+          },
+          {
+            "note_midi": 64,
+            "onset_ticks": 4800,
+            "duration_ticks": 960,
+            "velocity": 80,
+            "channel": 1
+          },
+          {
+            "note_midi": 67,
+            "onset_ticks": 5760,
+            "duration_ticks": 960,
+            "velocity": 80,
+            "channel": 1
+          },
+          {
+            "note_midi": 64,
+            "onset_ticks": 6720,
+            "duration_ticks": 960,
+            "velocity": 80,
+            "channel": 1
+          }
+        ],
+        "signal_spec": null,
+        "seed": null,
+        "parameters": [],
+        "backend": {
+          "identity": null,
+          "version": null,
+          "hash": null,
+          "admission": null
+        },
+        "reference_level": null,
+        "comparison_constant": []
+      },
+      "expected": "Mayor/menor cambia tercera; después notas sucesivas.",
+      "observed": null,
+      "wav": {
+        "file": null,
+        "bytes": null,
+        "sha256": null,
+        "sample_rate_hz": null,
+        "format": null,
+        "channels": null,
+        "frames": null,
+        "peak_dbfs": null,
+        "rms_dbfs": null,
+        "clipped_frames": null
+      },
+      "mp3": {
+        "file": null,
+        "bytes": null,
+        "sha256": null,
+        "duration_s": null,
+        "bitrate_kbps": null,
+        "decoded_verified": false
+      },
+      "link": {
+        "drive_id": null,
+        "access_checked": false,
+        "url": null,
+        "qr_sha256": null,
+        "qr_decoded_verified": false
+      },
+      "validation": {
+        "render": false,
+        "listen": false,
+        "metrics": false,
+        "rights": false,
+        "correspondence": false,
+        "custody": false
+      }
+    },
+    {
+      "id": "AU-C06-A",
+      "lesson_id": "C06",
+      "kind": "COMPARACION_A_B",
+      "status": "PLANNED",
+      "title": "Cuatro fuentes de onda ideal",
+      "pedagogical_intent": "Cuatro fuentes de onda ideal",
+      "originality": {
+        "source": "ORIGINAL_EDUCATIONAL_RECIPE",
+        "protected_material": false,
+        "artist_reference": "NONE",
+        "license_status": "REVIEW_BEFORE_RELEASE"
+      },
+      "recipe": {
+        "meter": null,
+        "bpm": null,
+        "ppqn": 960,
+        "midi_events": [],
+        "signal_spec": {
+          "fundamental_hz": 220,
+          "waves": [
+            "sine",
+            "triangle",
+            "square",
+            "saw"
+          ],
+          "duration_each_s": 1,
+          "comparison": "match reference RMS, band-limited digital implementation"
+        },
+        "seed": null,
+        "parameters": [],
+        "backend": {
+          "identity": null,
+          "version": null,
+          "hash": null,
+          "admission": null
+        },
+        "reference_level": null,
+        "comparison_constant": []
+      },
+      "expected": "Misma fundamental, espectro y carácter cambiantes.",
+      "observed": null,
+      "wav": {
+        "file": null,
+        "bytes": null,
+        "sha256": null,
+        "sample_rate_hz": null,
+        "format": null,
+        "channels": null,
+        "frames": null,
+        "peak_dbfs": null,
+        "rms_dbfs": null,
+        "clipped_frames": null
+      },
+      "mp3": {
+        "file": null,
+        "bytes": null,
+        "sha256": null,
+        "duration_s": null,
+        "bitrate_kbps": null,
+        "decoded_verified": false
+      },
+      "link": {
+        "drive_id": null,
+        "access_checked": false,
+        "url": null,
+        "qr_sha256": null,
+        "qr_decoded_verified": false
+      },
+      "validation": {
+        "render": false,
+        "listen": false,
+        "metrics": false,
+        "rights": false,
+        "correspondence": false,
+        "custody": false
+      }
+    },
+    {
+      "id": "AU-C07-A",
+      "lesson_id": "C07",
+      "kind": "COMPARACION_A_B",
+      "status": "PLANNED",
+      "title": "Filtro paso bajo",
+      "pedagogical_intent": "Filtro paso bajo",
+      "originality": {
+        "source": "ORIGINAL_EDUCATIONAL_RECIPE",
+        "protected_material": false,
+        "artist_reference": "NONE",
+        "license_status": "REVIEW_BEFORE_RELEASE"
+      },
+      "recipe": {
+        "meter": null,
+        "bpm": null,
+        "ppqn": 960,
+        "midi_events": [],
+        "signal_spec": {
+          "fundamental_hz": 220,
+          "wave": "saw",
+          "cutoff_A_hz": 1100,
+          "cutoff_B_hz": 350,
+          "filter_model": "document before render"
+        },
+        "seed": null,
+        "parameters": [],
+        "backend": {
+          "identity": null,
+          "version": null,
+          "hash": null,
+          "admission": null
+        },
+        "reference_level": null,
+        "comparison_constant": []
+      },
+      "expected": "Corte más bajo atenúa parte de armónicos altos.",
+      "observed": null,
+      "wav": {
+        "file": null,
+        "bytes": null,
+        "sha256": null,
+        "sample_rate_hz": null,
+        "format": null,
+        "channels": null,
+        "frames": null,
+        "peak_dbfs": null,
+        "rms_dbfs": null,
+        "clipped_frames": null
+      },
+      "mp3": {
+        "file": null,
+        "bytes": null,
+        "sha256": null,
+        "duration_s": null,
+        "bitrate_kbps": null,
+        "decoded_verified": false
+      },
+      "link": {
+        "drive_id": null,
+        "access_checked": false,
+        "url": null,
+        "qr_sha256": null,
+        "qr_decoded_verified": false
+      },
+      "validation": {
+        "render": false,
+        "listen": false,
+        "metrics": false,
+        "rights": false,
+        "correspondence": false,
+        "custody": false
+      }
+    },
+    {
+      "id": "AU-C07-B",
+      "lesson_id": "C07",
+      "kind": "COMPARACION_A_B",
+      "status": "PLANNED",
+      "title": "Envolvente ADSR",
+      "pedagogical_intent": "Envolvente ADSR",
+      "originality": {
+        "source": "ORIGINAL_EDUCATIONAL_RECIPE",
+        "protected_material": false,
+        "artist_reference": "NONE",
+        "license_status": "REVIEW_BEFORE_RELEASE"
+      },
+      "recipe": {
+        "meter": null,
+        "bpm": null,
+        "ppqn": 960,
+        "midi_events": [],
+        "signal_spec": {
+          "base": {
+            "A_ms": 50,
+            "D_ms": 100,
+            "S": 0.6,
+            "off_ms": 500,
+            "R_ms": 200
+          },
+          "variant": {
+            "A_ms": 200,
+            "D_ms": 100,
+            "S": 0.6,
+            "off_ms": 500,
+            "R_ms": 200
+          },
+          "fundamental_hz": 220
+        },
+        "seed": null,
+        "parameters": [],
+        "backend": {
+          "identity": null,
+          "version": null,
+          "hash": null,
+          "admission": null
+        },
+        "reference_level": null,
+        "comparison_constant": []
+      },
+      "expected": "Ataque lento tarda más en alcanzar máximo.",
+      "observed": null,
+      "wav": {
+        "file": null,
+        "bytes": null,
+        "sha256": null,
+        "sample_rate_hz": null,
+        "format": null,
+        "channels": null,
+        "frames": null,
+        "peak_dbfs": null,
+        "rms_dbfs": null,
+        "clipped_frames": null
+      },
+      "mp3": {
+        "file": null,
+        "bytes": null,
+        "sha256": null,
+        "duration_s": null,
+        "bitrate_kbps": null,
+        "decoded_verified": false
+      },
+      "link": {
+        "drive_id": null,
+        "access_checked": false,
+        "url": null,
+        "qr_sha256": null,
+        "qr_decoded_verified": false
+      },
+      "validation": {
+        "render": false,
+        "listen": false,
+        "metrics": false,
+        "rights": false,
+        "correspondence": false,
+        "custody": false
+      }
+    },
+    {
+      "id": "AU-C08-A",
+      "lesson_id": "C08",
+      "kind": "COMPARACION_A_B",
+      "status": "PLANNED",
+      "title": "LFO hacia cutoff hipotético",
+      "pedagogical_intent": "LFO hacia cutoff hipotético",
+      "originality": {
+        "source": "ORIGINAL_EDUCATIONAL_RECIPE",
+        "protected_material": false,
+        "artist_reference": "NONE",
+        "license_status": "REVIEW_BEFORE_RELEASE"
+      },
+      "recipe": {
+        "meter": null,
+        "bpm": null,
+        "ppqn": 960,
+        "midi_events": [],
+        "signal_spec": {
+          "rate_hz": 2,
+          "center_hz": 1000,
+          "depth_A_hz": 0,
+          "depth_B_hz": 200,
+          "duration_s": 2
+        },
+        "seed": null,
+        "parameters": [],
+        "backend": {
+          "identity": null,
+          "version": null,
+          "hash": null,
+          "admission": null
+        },
+        "reference_level": null,
+        "comparison_constant": []
+      },
+      "expected": "Variación de color periódica, no cambio de tempo.",
+      "observed": null,
+      "wav": {
+        "file": null,
+        "bytes": null,
+        "sha256": null,
+        "sample_rate_hz": null,
+        "format": null,
+        "channels": null,
+        "frames": null,
+        "peak_dbfs": null,
+        "rms_dbfs": null,
+        "clipped_frames": null
+      },
+      "mp3": {
+        "file": null,
+        "bytes": null,
+        "sha256": null,
+        "duration_s": null,
+        "bitrate_kbps": null,
+        "decoded_verified": false
+      },
+      "link": {
+        "drive_id": null,
+        "access_checked": false,
+        "url": null,
+        "qr_sha256": null,
+        "qr_decoded_verified": false
+      },
+      "validation": {
+        "render": false,
+        "listen": false,
+        "metrics": false,
+        "rights": false,
+        "correspondence": false,
+        "custody": false
+      }
+    },
+    {
+      "id": "AU-C09-A",
+      "lesson_id": "C09",
+      "kind": "COMPARACION_A_B",
+      "status": "PLANNED",
+      "title": "Delay seco y procesado",
+      "pedagogical_intent": "Delay seco y procesado",
+      "originality": {
+        "source": "ORIGINAL_EDUCATIONAL_RECIPE",
+        "protected_material": false,
+        "artist_reference": "NONE",
+        "license_status": "REVIEW_BEFORE_RELEASE"
+      },
+      "recipe": {
+        "meter": null,
+        "bpm": null,
+        "ppqn": 960,
+        "midi_events": [],
+        "signal_spec": {
+          "pulse": "short synthetic click",
+          "delay_ms": 250,
+          "feedback": 0.35,
+          "mix_A": "dry",
+          "mix_B": "wet+dry, exact ratio before render"
+        },
+        "seed": null,
+        "parameters": [],
+        "backend": {
+          "identity": null,
+          "version": null,
+          "hash": null,
+          "admission": null
+        },
+        "reference_level": null,
+        "comparison_constant": []
+      },
+      "expected": "Repeticiones equidistantes con decaimiento.",
+      "observed": null,
+      "wav": {
+        "file": null,
+        "bytes": null,
+        "sha256": null,
+        "sample_rate_hz": null,
+        "format": null,
+        "channels": null,
+        "frames": null,
+        "peak_dbfs": null,
+        "rms_dbfs": null,
+        "clipped_frames": null
+      },
+      "mp3": {
+        "file": null,
+        "bytes": null,
+        "sha256": null,
+        "duration_s": null,
+        "bitrate_kbps": null,
+        "decoded_verified": false
+      },
+      "link": {
+        "drive_id": null,
+        "access_checked": false,
+        "url": null,
+        "qr_sha256": null,
+        "qr_decoded_verified": false
+      },
+      "validation": {
+        "render": false,
+        "listen": false,
+        "metrics": false,
+        "rights": false,
+        "correspondence": false,
+        "custody": false
+      }
+    },
+    {
+      "id": "AU-C10-A",
+      "lesson_id": "C10",
+      "kind": "COMPARACION_A_B",
+      "status": "PLANNED",
+      "title": "Enmascaramiento y corrección de nivel",
+      "pedagogical_intent": "Enmascaramiento y corrección de nivel",
+      "originality": {
+        "source": "ORIGINAL_EDUCATIONAL_RECIPE",
+        "protected_material": false,
+        "artist_reference": "NONE",
+        "license_status": "REVIEW_BEFORE_RELEASE"
+      },
+      "recipe": {
+        "meter": [
+          4,
+          4
+        ],
+        "bpm": 120,
+        "ppqn": 960,
+        "midi_events": [
+          {
+            "note_midi": 36,
+            "onset_ticks": 0,
+            "duration_ticks": 960,
+            "velocity": 80,
+            "channel": 2
+          },
+          {
+            "note_midi": 36,
+            "onset_ticks": 960,
+            "duration_ticks": 960,
+            "velocity": 80,
+            "channel": 2
+          }
+        ],
+        "signal_spec": null,
+        "seed": null,
+        "parameters": [
+          {
+            "name": "gain staging/temporal placement",
+            "value": "choose exact safe levels from rendered signal"
+          }
+        ],
+        "backend": {
+          "identity": null,
+          "version": null,
+          "hash": null,
+          "admission": null
+        },
+        "reference_level": null,
+        "comparison_constant": [
+          "original rhythm",
+          "pitch",
+          "duration",
+          "matched listening loudness if timbre is compared"
+        ]
+      },
+      "expected": "La corrección separa los roles sin clipping; análisis real pendiente.",
+      "observed": null,
+      "wav": {
+        "file": null,
+        "bytes": null,
+        "sha256": null,
+        "sample_rate_hz": null,
+        "format": null,
+        "channels": null,
+        "frames": null,
+        "peak_dbfs": null,
+        "rms_dbfs": null,
+        "clipped_frames": null
+      },
+      "mp3": {
+        "file": null,
+        "bytes": null,
+        "sha256": null,
+        "duration_s": null,
+        "bitrate_kbps": null,
+        "decoded_verified": false
+      },
+      "link": {
+        "drive_id": null,
+        "access_checked": false,
+        "url": null,
+        "qr_sha256": null,
+        "qr_decoded_verified": false
+      },
+      "validation": {
+        "render": false,
+        "listen": false,
+        "metrics": false,
+        "rights": false,
+        "correspondence": false,
+        "custody": false
+      }
+    }
+  ]
+}

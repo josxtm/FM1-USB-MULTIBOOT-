@@ -1,0 +1,20 @@
+{
+ "version":"1.0",
+ "scope":"F06 or later only, unless specifically authorized",
+ "record_template":{
+   "id":"AU-[UNIT]-[VARIANT]",
+   "lesson_id":"C## or G##-L###",
+   "kind":"CONCEPTO|PATCH_INIT|PATRON|COMPARACION_A_B|ETAPA|COMPOSICION_FINAL|VARIANTE",
+   "status":"PLANNED",
+   "title":"",
+   "pedagogical_intent":"",
+   "originality":{"source":"ORIGINAL_EDUCATIONAL_RECIPE","protected_material":false,"artist_reference":"NONE","license_status":"REVIEW_BEFORE_RELEASE"},
+   "recipe":{"meter":null,"bpm":null,"ppqn":960,"midi_events":[],"signal_spec":null,"seed":null,"parameters":[],"backend":{"identity":null,"version":null,"hash":null,"admission":null},"reference_level":null,"comparison_constant":[]},
+   "expected":"",
+   "observed":null,
+   "wav":{"file":null,"bytes":null,"sha256":null,"sample_rate_hz":null,"format":null,"channels":null,"frames":null,"peak_dbfs":null,"rms_dbfs":null,"clipped_frames":null},
+   "mp3":{"file":null,"bytes":null,"sha256":null,"duration_s":null,"bitrate_kbps":null,"decoded_verified":false},
+   "link":{"drive_id":null,"access_checked":false,"url":null,"qr_sha256":null,"qr_decoded_verified":false},
+   "validation":{"render":false,"listen":false,"metrics":false,"rights":false,"correspondence":false,"custody":false}
+ }
+}
