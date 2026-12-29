@@ -1,0 +1,15 @@
+{
+  "authorization": "GO_PDF_REBUILD_CANDIDATE_ONLY",
+  "reference": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/issues/290#issuecomment-8201888449",
+  "source_zip_sha256": "920406ab11399b2e5dcc6e761d6dd98207403e0b25961afae7a7489d0a844591",
+  "base_pin_sha256": "a6ae9cda65244ab7a6929a7dd09289ce9e201e47c9c936721d716bf333d667b1",
+  "scope": [
+    "TABLET",
+    "PHONE"
+  ],
+  "perceptual": "NOT_EXECUTED",
+  "final_release": "NO_GO_UNTIL_OWNER_ACCEPTANCE",
+  "C04": "DOCUMENTARY_SCOPE_ACCEPTED_BY_DIRECTION",
+  "C05": "PASS_OBJECTIVE_SCOPE",
+  "audio_regeneration": false
+}
