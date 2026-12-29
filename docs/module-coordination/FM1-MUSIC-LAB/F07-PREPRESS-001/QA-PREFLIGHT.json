@@ -1,0 +1,53 @@
+{
+  "scope": "F07 sources/preflight only, no PDF or audio generation",
+  "lessons": 86,
+  "common": 10,
+  "genre": 76,
+  "legacy_fallback_reviewed": 78,
+  "audio_semantics": {
+    "EXACT": 37,
+    "PARTIAL": 41,
+    "RELATED": 7,
+    "NEW_AUDIO": 1
+  },
+  "new_readback": 37,
+  "zip_mp3_byte_match": 37,
+  "old_qr_label_link_reconciled": 182,
+  "old_qr_decode": "F06 archived checks, not new decode",
+  "layouts": {
+    "TABLET": {
+      "lesson_pages_planned": 175,
+      "types": {
+        "análisis gráfico": 39,
+        "comparación A/B": 23,
+        "procedimiento secuencial": 10,
+        "diagnóstico": 6,
+        "taller progresivo": 10
+      },
+      "technical_font_min": 11,
+      "body_font": 13,
+      "small_tail_pages_heuristic": 2,
+      "total_model_pages_not_generated": 206
+    },
+    "PHONE": {
+      "lesson_pages_planned": 145,
+      "types": {
+        "análisis gráfico": 39,
+        "comparación A/B": 23,
+        "procedimiento secuencial": 10,
+        "diagnóstico": 6,
+        "taller progresivo": 10
+      },
+      "technical_font_min": 12,
+      "body_font": 14,
+      "small_tail_pages_heuristic": 2,
+      "total_model_pages_not_generated": 181
+    }
+  },
+  "new_link_plan_count": 218,
+  "human_listening": "NOT_EXECUTED",
+  "C04": "BLOCKED_TIMESTAMP",
+  "C05": "PARTIAL_SEMANTIC_AUDIO",
+  "build": "NO_GO_PDF_REBUILD",
+  "F08": "NOT_AUTHORIZED"
+}
