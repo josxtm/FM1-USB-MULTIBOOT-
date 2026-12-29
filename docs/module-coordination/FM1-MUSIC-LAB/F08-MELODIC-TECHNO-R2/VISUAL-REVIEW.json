@@ -1,0 +1,125 @@
+{
+  "rendered_pages": 412,
+  "contact_sheets": [
+    {
+      "file": "PHONE-001-016.jpg",
+      "sha256": "7ad929dce044c28b4d31dba79fe9892b8a02d53fb0e17384dea8c14172da03c9"
+    },
+    {
+      "file": "PHONE-017-032.jpg",
+      "sha256": "8e220609555caaf10e1502a8a41a80e2a96c1523b1d0b82aba1b36ba06dbfd3c"
+    },
+    {
+      "file": "PHONE-033-048.jpg",
+      "sha256": "489adeb934afa616732e6b51010be2a82d12074f7dd3e8b279057291e8413167"
+    },
+    {
+      "file": "PHONE-049-064.jpg",
+      "sha256": "a6a28f4b326ac25e824c2d1b48bfaf1bd66f70b9f426865f639664004053d0e1"
+    },
+    {
+      "file": "PHONE-065-080.jpg",
+      "sha256": "1314ed23ef9ef3f8b8aa1ba52f38a1be4398abd2b6da5fcf573ae882f853c512"
+    },
+    {
+      "file": "PHONE-081-096.jpg",
+      "sha256": "9a04bc70fd2c7268b6e1287ecf657d9b62e6a69841af00e1347623e609bb2605"
+    },
+    {
+      "file": "PHONE-097-112.jpg",
+      "sha256": "6cdbb8eb872cbe72031f27621d22f4c0fe6677fe283bdc828a09d4039dc920c4"
+    },
+    {
+      "file": "PHONE-113-128.jpg",
+      "sha256": "0e448260affb31de2f0d44e6feda37966e52a8344445f3f6bdd9660c4e941eaa"
+    },
+    {
+      "file": "PHONE-129-144.jpg",
+      "sha256": "a04a74b721d6546d1e33b7de7cf70181f2ca5d8a1d29640673e2be310f87fff5"
+    },
+    {
+      "file": "PHONE-145-160.jpg",
+      "sha256": "8966eed77e7dce7ce1f32b29a38729245839ce7fcec1f33eea286e7f40a9f51d"
+    },
+    {
+      "file": "PHONE-161-176.jpg",
+      "sha256": "43863580c56ce6784595c583e6ae388a51139ba091648021b9c3f1f064a284b9"
+    },
+    {
+      "file": "PHONE-177-192.jpg",
+      "sha256": "becf5b69aa57b68168f520037767e879a6275a2dcc37a2f0190739081f938348"
+    },
+    {
+      "file": "PHONE-193-197.jpg",
+      "sha256": "f344a739afecef8cb2d8d55c2f1916519c857c52f08d5e5cc618b0e1489f4f1e"
+    },
+    {
+      "file": "TABLET-001-015.jpg",
+      "sha256": "9378cf3c230137bd585d0be5fd730299e2d73767180552f0166d33ccfbd341ba"
+    },
+    {
+      "file": "TABLET-016-030.jpg",
+      "sha256": "b86a0cb8d116688290ef19d34edf4c5ca6bb420e1f9dc82c39d3533c6821cc70"
+    },
+    {
+      "file": "TABLET-031-045.jpg",
+      "sha256": "36c52a5241923fe03b29b8dc83ff344b5f7cf359af527f9c0400873b39d7d513"
+    },
+    {
+      "file": "TABLET-046-060.jpg",
+      "sha256": "4a144c6270a85094fbdbcf312e4dc7eff37445efcce161bbd129a98d021ec26a"
+    },
+    {
+      "file": "TABLET-061-075.jpg",
+      "sha256": "307edf6274d24c956b1e5a7e1461d5a36afe29713b9524311ee4be33eee5b766"
+    },
+    {
+      "file": "TABLET-076-090.jpg",
+      "sha256": "a82cb58f9fd1677124bca44032ab85f4c5675b8c96cc71315a42e84fd4c1ecc7"
+    },
+    {
+      "file": "TABLET-091-105.jpg",
+      "sha256": "217f780cf678f912ca722214164de9ba2cf016bb4d4078b1519076976d5b38c5"
+    },
+    {
+      "file": "TABLET-106-120.jpg",
+      "sha256": "51a4b1e97d2ee48159d1c5aa4006f61a208504a2e7776d78d23dd018f7ea2dda"
+    },
+    {
+      "file": "TABLET-121-135.jpg",
+      "sha256": "6a0753c182df498c6401aeb97157f95a2545ca830814345f7f893605f22f8222"
+    },
+    {
+      "file": "TABLET-136-150.jpg",
+      "sha256": "e329d41435f0f0ff97a4a23b73b01f43fb4ac759dd31f6058a9eab31eb052092"
+    },
+    {
+      "file": "TABLET-151-165.jpg",
+      "sha256": "ef199bcf6f2f0daeafad947d5071a374118fc229ddc56c5ef1d0e9a8f0be320b"
+    },
+    {
+      "file": "TABLET-166-180.jpg",
+      "sha256": "0f9bb1b77a3cafc6b8cf4aa2fd895b86912032bff12bcf610101d05abae36fcc"
+    },
+    {
+      "file": "TABLET-181-195.jpg",
+      "sha256": "a6e0b19469d2f0c9b7814ddf934ce99b272fe857042aad338d4c26340ec32961"
+    },
+    {
+      "file": "TABLET-196-210.jpg",
+      "sha256": "1aadfa13aa11ad2f2a7fe7406eefdea78074e4166236fd91a5d8eb12ef5bbe29"
+    },
+    {
+      "file": "TABLET-211-215.jpg",
+      "sha256": "fc10d421ba597cab9415a576ad3d5a19197b79235022184d8e215af473e6dc10"
+    }
+  ],
+  "reviewed_all_contact_sheets": true,
+  "native_detail_pages": [
+    "PHONE/014.png",
+    "PHONE/092.png",
+    "PHONE/108.png",
+    "TABLET/096.png"
+  ],
+  "results": "No observed overflow/clip, no missing symbols, figures render accurately; natural white space on unit tails. Technical candidate, owner acceptance pending."
+}
