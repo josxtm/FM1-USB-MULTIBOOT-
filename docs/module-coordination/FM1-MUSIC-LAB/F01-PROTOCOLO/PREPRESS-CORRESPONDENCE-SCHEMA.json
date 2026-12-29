@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "F07 lesson correspondence record",
+  "type": "object",
+  "required": [
+    "id",
+    "title",
+    "body",
+    "exercise",
+    "diagnostic",
+    "kind",
+    "key",
+    "audio",
+    "audio_state",
+    "audio_note",
+    "graph_source",
+    "source_text_sha256",
+    "audio_recipes"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^(C[0-9]{2}|G[0-9]{2}-[0-9]{2})$"
+    },
+    "audio_state": {
+      "enum": [
+        "EXACT",
+        "PARTIAL",
+        "RELATED",
+        "NEW_AUDIO"
+      ]
+    },
+    "kind": {
+      "enum": [
+        "events",
+        "curves",
+        "arrangement",
+        "harmony",
+        "mix",
+        "compare",
+        "route",
+        "waves",
+        "timing"
+      ]
+    },
+    "audio": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "source_text_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "audio_note": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}
