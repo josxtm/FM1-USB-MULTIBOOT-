@@ -1,0 +1,853 @@
+[
+  {
+    "id": "AU-C01-A",
+    "scope": "common",
+    "frames": 99225,
+    "fs": 44100,
+    "channels": 2,
+    "duration_s": 2.25,
+    "peak_dbfs": -13.980195340071585,
+    "rms_dbfs": -17.53049761320478,
+    "clipped_samples": 0,
+    "wav": {
+      "name": "AU-C01-A.wav",
+      "sha256": "2dc9d90acdafdb0cbf765e99b5e03d8fcd69719a684b0a3667c91646d2e2123a",
+      "bytes": 396944
+    },
+    "mp3": {
+      "name": "AU-C01-A.mp3",
+      "sha256": "0a36ae8add3694ed2d33c4b807fbd383ce03dfed005aea33787bed26b259dc79",
+      "bytes": 46542
+    },
+    "decode": "PASS",
+    "original": "mathematical synthesis, no samples or recordings"
+  },
+  {
+    "id": "AU-C01-B",
+    "scope": "common",
+    "frames": 101430,
+    "fs": 44100,
+    "channels": 2,
+    "duration_s": 2.3,
+    "peak_dbfs": -12.222262855144459,
+    "rms_dbfs": -17.71297761053156,
+    "clipped_samples": 0,
+    "wav": {
+      "name": "AU-C01-B.wav",
+      "sha256": "3e3e253452888257c7032d2ede9f936523204ead60479d15d10a2e28921c1e8a",
+      "bytes": 405764
+    },
+    "mp3": {
+      "name": "AU-C01-B.mp3",
+      "sha256": "0e952c2879f63d51f7327f8fb82ee1d6018f629fb48f920fbdcadb95d0a005b6",
+      "bytes": 47586
+    },
+    "decode": "PASS",
+    "original": "mathematical synthesis, no samples or recordings"
+  },
+  {
+    "id": "AU-C02-A",
+    "scope": "common",
+    "frames": 189630,
+    "fs": 44100,
+    "channels": 2,
+    "duration_s": 4.3,
+    "peak_dbfs": -16.747740599707456,
+    "rms_dbfs": -36.18346791711247,
+    "clipped_samples": 0,
+    "wav": {
+      "name": "AU-C02-A.wav",
+      "sha256": "ebb8921091eaee4a24c0eb0cfe08db84bf40b2b98d2484fa946ebb1e557edc40",
+      "bytes": 758564
+    },
+    "mp3": {
+      "name": "AU-C02-A.mp3",
+      "sha256": "3d6814aad027afa3036c6b60135e8b6a4754c8f5c7ceef8b62c2e4789f44d505",
+      "bytes": 87293
+    },
+    "decode": "PASS",
+    "original": "mathematical synthesis, no samples or recordings"
+  },
+  {
+    "id": "AU-C03-A",
+    "scope": "common",
+    "frames": 88200,
+    "fs": 44100,
+    "channels": 2,
+    "duration_s": 2.0,
+    "peak_dbfs": -9.246661200735758,
+    "rms_dbfs": -25.441202809955826,
+    "clipped_samples": 0,
+    "wav": {
+      "name": "AU-C03-A.wav",
+      "sha256": "92e73fc6493f9b28b69794b648befcda83cab473fca397bf32049867ed3cac0c",
+      "bytes": 352844
+    },
+    "mp3": {
+      "name": "AU-C03-A.mp3",
+      "sha256": "1c3078c3c3ec59023187aa9e305be1521ab96dcf450fe4b9f495869293f9cb32",
+      "bytes": 41317
+    },
+    "decode": "PASS",
+    "original": "mathematical synthesis, no samples or recordings"
+  },
+  {
+    "id": "AU-C03-B",
+    "scope": "common",
+    "frames": 88200,
+    "fs": 44100,
+    "channels": 2,
+    "duration_s": 2.0,
+    "peak_dbfs": -10.691667607552777,
+    "rms_dbfs": -22.912485558008882,
+    "clipped_samples": 0,
+    "wav": {
+      "name": "AU-C03-B.wav",
+      "sha256": "59f80b74dbc46fae4e31c837b3bca20acd6f02f8ce65cb7484f77cf85f6dbf9e",
+      "bytes": 352844
+    },
+    "mp3": {
+      "name": "AU-C03-B.mp3",
+      "sha256": "7280b54b8dcd32ca251eba8d562dfea9880ea0445b1c835c979bd4b0657b7d66",
+      "bytes": 41317
+    },
+    "decode": "PASS",
+    "original": "mathematical synthesis, no samples or recordings"
+  },
+  {
+    "id": "AU-C04-A",
+    "scope": "common",
+    "frames": 92610,
+    "fs": 44100,
+    "channels": 2,
+    "duration_s": 2.1,
+    "peak_dbfs": -14.24532092848752,
+    "rms_dbfs": -24.26785286021344,
+    "clipped_samples": 0,
+    "wav": {
+      "name": "AU-C04-A.wav",
+      "sha256": "cc3641644013f1ec171f077ac52119f2b0a1019c826c9d9796cc840227125f87",
+      "bytes": 370484
+    },
+    "mp3": {
+      "name": "AU-C04-A.mp3",
+      "sha256": "e1c0b8c265b39f22024f7550ff20be901b87ec88d13899b3dc29e7b9de014069",
+      "bytes": 43407
+    },
+    "decode": "PASS",
+    "original": "mathematical synthesis, no samples or recordings"
+  },
+  {
+    "id": "AU-C05-A",
+    "scope": "common",
+    "frames": 191835,
+    "fs": 44100,
+    "channels": 2,
+    "duration_s": 4.35,
+    "peak_dbfs": -6.026963979729719,
+    "rms_dbfs": -21.072812572742947,
+    "clipped_samples": 0,
+    "wav": {
+      "name": "AU-C05-A.wav",
+      "sha256": "7424793ea3feef3583f033f0b205431d39b13594e93d06fedb50d1e3852f058c",
+      "bytes": 767384
+    },
+    "mp3": {
+      "name": "AU-C05-A.mp3",
+      "sha256": "18ee7c628299df2d4a059edeed02d6f03ed6cabc13acb5d59f5539dc61ae7a10",
+      "bytes": 88337
+    },
+    "decode": "PASS",
+    "original": "mathematical synthesis, no samples or recordings"
+  },
+  {
+    "id": "AU-C06-A",
+    "scope": "common",
+    "frames": 216090,
+    "fs": 44100,
+    "channels": 2,
+    "duration_s": 4.9,
+    "peak_dbfs": -10.994619294309942,
+    "rms_dbfs": -17.988497190526495,
+    "clipped_samples": 0,
+    "wav": {
+      "name": "AU-C06-A.wav",
+      "sha256": "bb2d905b97c6b72cd0ff07a5c470306f6d053c14a7352f1f05c44f599ade2ee4",
+      "bytes": 864404
+    },
+    "mp3": {
+      "name": "AU-C06-A.mp3",
+      "sha256": "c9e00e0c5e6fecdecacf51a1e31514fdd3d54b80617b77ff6bbabb06db201cb8",
+      "bytes": 99309
+    },
+    "decode": "PASS",
+    "original": "mathematical synthesis, no samples or recordings"
+  },
+  {
+    "id": "AU-C07-A",
+    "scope": "common",
+    "frames": 127890,
+    "fs": 44100,
+    "channels": 2,
+    "duration_s": 2.9,
+    "peak_dbfs": -11.817210985805993,
+    "rms_dbfs": -18.37663499349592,
+    "clipped_samples": 0,
+    "wav": {
+      "name": "AU-C07-A.wav",
+      "sha256": "828971fd6e5a6a753811bd32b39b589d269b6a9c4d69579dcc36599d30cc9c78",
+      "bytes": 511604
+    },
+    "mp3": {
+      "name": "AU-C07-A.mp3",
+      "sha256": "863752f21acaad60c28e2e3e0fe31b7f32c7325e37ab975a268f7356043c0383",
+      "bytes": 59603
+    },
+    "decode": "PASS",
+    "original": "mathematical synthesis, no samples or recordings"
+  },
+  {
+    "id": "AU-C07-B",
+    "scope": "common",
+    "frames": 74970,
+    "fs": 44100,
+    "channels": 2,
+    "duration_s": 1.7,
+    "peak_dbfs": -12.435982359475087,
+    "rms_dbfs": -21.083333263636344,
+    "clipped_samples": 0,
+    "wav": {
+      "name": "AU-C07-B.wav",
+      "sha256": "98b79a8da2c73e610a021e95a6bd343ae13eed9b15018361dc18e1771d11ce59",
+      "bytes": 299924
+    },
+    "mp3": {
+      "name": "AU-C07-B.mp3",
+      "sha256": "bdb0d9344f3acefab3d000f6114b974779634667d3a4b01a0429a4054de803d0",
+      "bytes": 35570
+    },
+    "decode": "PASS",
+    "original": "mathematical synthesis, no samples or recordings"
+  },
+  {
+    "id": "AU-C08-A",
+    "scope": "common",
+    "frames": 194040,
+    "fs": 44100,
+    "channels": 2,
+    "duration_s": 4.4,
+    "peak_dbfs": -11.039853496860207,
+    "rms_dbfs": -18.47337579690747,
+    "clipped_samples": 0,
+    "wav": {
+      "name": "AU-C08-A.wav",
+      "sha256": "7437093ae9777fb7a13ff0b5a991a20295b919b42ecce3303c64aa345116a2bd",
+      "bytes": 776204
+    },
+    "mp3": {
+      "name": "AU-C08-A.mp3",
+      "sha256": "3230bd2d437b569251bf909cc24aa5b92e47ffaa192f886fc077a4a7892d06f3",
+      "bytes": 89382
+    },
+    "decode": "PASS",
+    "original": "mathematical synthesis, no samples or recordings"
+  },
+  {
+    "id": "AU-C09-A",
+    "scope": "common",
+    "frames": 189630,
+    "fs": 44100,
+    "channels": 2,
+    "duration_s": 4.3,
+    "peak_dbfs": -15.237337521336228,
+    "rms_dbfs": -43.757348200671885,
+    "clipped_samples": 0,
+    "wav": {
+      "name": "AU-C09-A.wav",
+      "sha256": "7c1daebbde39dc7d1ebf2d5e4e84c8107161df74f6630aa2572285a4227b527e",
+      "bytes": 758564
+    },
+    "mp3": {
+      "name": "AU-C09-A.mp3",
+      "sha256": "f702c1a8a9f974c9d38929a9497451b48680706a9cfc8997136c82d6ea9bc408",
+      "bytes": 87293
+    },
+    "decode": "PASS",
+    "original": "mathematical synthesis, no samples or recordings"
+  },
+  {
+    "id": "AU-C10-A",
+    "scope": "common",
+    "frames": 163170,
+    "fs": 44100,
+    "channels": 2,
+    "duration_s": 3.7,
+    "peak_dbfs": -3.6299826114494143,
+    "rms_dbfs": -20.854663818732323,
+    "clipped_samples": 0,
+    "wav": {
+      "name": "AU-C10-A.wav",
+      "sha256": "69d07b86eef8e151e135a1a85654abb49ac25f36cf4a9ed147751fe6d34d9237",
+      "bytes": 652724
+    },
+    "mp3": {
+      "name": "AU-C10-A.mp3",
+      "sha256": "fb44b31860705590d8ea9f55d761414c2a85f36e8d1e12aeb613b7b64ecf0f3e",
+      "bytes": 75276
+    },
+    "decode": "PASS",
+    "original": "mathematical synthesis, no samples or recordings"
+  },
+  {
+    "id": "AU-G-KICK",
+    "scope": "genre",
+    "frames": 36162,
+    "fs": 44100,
+    "channels": 2,
+    "duration_s": 0.82,
+    "peak_dbfs": -8.164799306236992,
+    "rms_dbfs": -21.55998009479369,
+    "clipped_samples": 0,
+    "wav": {
+      "name": "AU-G-KICK.wav",
+      "sha256": "058cbbfc0acba9bd572aa1cc98882e68eef4f5e3ceaa8ab3211647780d67e465",
+      "bytes": 144692
+    },
+    "mp3": {
+      "name": "AU-G-KICK.mp3",
+      "sha256": "74a1a9a23231549de77e493c48ed657cc68157fa02e7ac3a224b48f49442e799",
+      "bytes": 17807
+    },
+    "decode": "PASS",
+    "original": "mathematical synthesis, no samples or recordings"
+  },
+  {
+    "id": "AU-G-CLAP",
+    "scope": "genre",
+    "frames": 29988,
+    "fs": 44100,
+    "channels": 2,
+    "duration_s": 0.68,
+    "peak_dbfs": -9.491416208878622,
+    "rms_dbfs": -32.30986218653354,
+    "clipped_samples": 0,
+    "wav": {
+      "name": "AU-G-CLAP.wav",
+      "sha256": "f44dafbfc541bebd4dea7794aeac4fa2b04ecf393048022c22cf64d25d0831db",
+      "bytes": 119996
+    },
+    "mp3": {
+      "name": "AU-G-CLAP.mp3",
+      "sha256": "4091dfdbcbf23b31335716beb9225640ec330feff334cf75f73a25da569652c2",
+      "bytes": 15195
+    },
+    "decode": "PASS",
+    "original": "mathematical synthesis, no samples or recordings"
+  },
+  {
+    "id": "AU-G-HAT",
+    "scope": "genre",
+    "frames": 20728,
+    "fs": 44100,
+    "channels": 2,
+    "duration_s": 0.47002267573696144,
+    "peak_dbfs": -8.025455894305386,
+    "rms_dbfs": -31.72464523041047,
+    "clipped_samples": 0,
+    "wav": {
+      "name": "AU-G-HAT.wav",
+      "sha256": "5a96ad6dd9bfffe99d01dd7aba5d7577412d3659e12c1064c46e3c7196c67865",
+      "bytes": 82956
+    },
+    "mp3": {
+      "name": "AU-G-HAT.mp3",
+      "sha256": "fc3e18291ab26b27c6cd6db773326a1d77fdc40f8d2791749e4e70d9ba86e6db",
+      "bytes": 10493
+    },
+    "decode": "PASS",
+    "original": "mathematical synthesis, no samples or recordings"
+  },
+  {
+    "id": "AU-G-OPENHAT",
+    "scope": "genre",
+    "frames": 33516,
+    "fs": 44100,
+    "channels": 2,
+    "duration_s": 0.76,
+    "peak_dbfs": -8.03347302245373,
+    "rms_dbfs": -28.525220609156648,
+    "clipped_samples": 0,
+    "wav": {
+      "name": "AU-G-OPENHAT.wav",
+      "sha256": "32b25a177c47bbca0575df7ce81f14c2b8437e80fd4f4da9701fce237a78e739",
+      "bytes": 134108
+    },
+    "mp3": {
+      "name": "AU-G-OPENHAT.mp3",
+      "sha256": "eef83359eed553e69d11e6347cfc8ebb764a483d843f0e04eccf401a0342a416",
+      "bytes": 16762
+    },
+    "decode": "PASS",
+    "original": "mathematical synthesis, no samples or recordings"
+  },
+  {
+    "id": "AU-G-BASS-INSTR",
+    "scope": "genre",
+    "frames": 58212,
+    "fs": 44100,
+    "channels": 2,
+    "duration_s": 1.32,
+    "peak_dbfs": -7.9041027882670525,
+    "rms_dbfs": -21.592525707578062,
+    "clipped_samples": 0,
+    "wav": {
+      "name": "AU-G-BASS-INSTR.wav",
+      "sha256": "e179ff03708e04851012b29c4a190fb1937a19180755a90faa7ba3adfb923a33",
+      "bytes": 232892
+    },
+    "mp3": {
+      "name": "AU-G-BASS-INSTR.mp3",
+      "sha256": "eb9d9874cfb63b7b4f0af72a884a9789eeaf345c2f0ae6ff6a59fc325ee565de",
+      "bytes": 27733
+    },
+    "decode": "PASS",
+    "original": "mathematical synthesis, no samples or recordings"
+  },
+  {
+    "id": "AU-G-PAD",
+    "scope": "genre",
+    "frames": 75852,
+    "fs": 44100,
+    "channels": 2,
+    "duration_s": 1.72,
+    "peak_dbfs": -8.662628257033553,
+    "rms_dbfs": -18.172315567930376,
+    "clipped_samples": 0,
+    "wav": {
+      "name": "AU-G-PAD.wav",
+      "sha256": "8d96b51d0a708e617f74bcb3286c4a0636b05133dc09e81a76e8f71691e95125",
+      "bytes": 303452
+    },
+    "mp3": {
+      "name": "AU-G-PAD.mp3",
+      "sha256": "2c9ad873d50b5efa51360dbb990ea198f522e6a8ab1159556e88eb34a3d8ba82",
+      "bytes": 35570
+    },
+    "decode": "PASS",
+    "original": "mathematical synthesis, no samples or recordings"
+  },
+  {
+    "id": "AU-G-LEAD",
+    "scope": "genre",
+    "frames": 63064,
+    "fs": 44100,
+    "channels": 2,
+    "duration_s": 1.4300226757369614,
+    "peak_dbfs": -8.00411299264926,
+    "rms_dbfs": -17.72784578503786,
+    "clipped_samples": 0,
+    "wav": {
+      "name": "AU-G-LEAD.wav",
+      "sha256": "bafb4dc39db46726bca7072bf40c5ce9fc094352792e54f8445e753f59e201e7",
+      "bytes": 252300
+    },
+    "mp3": {
+      "name": "AU-G-LEAD.mp3",
+      "sha256": "b94a22cbab88fcc578e3022bd8c19b76890866565885ba1d8d413dba9da9d05c",
+      "bytes": 29823
+    },
+    "decode": "PASS",
+    "original": "mathematical synthesis, no samples or recordings"
+  },
+  {
+    "id": "AU-G-ARP-INSTR",
+    "scope": "genre",
+    "frames": 57770,
+    "fs": 44100,
+    "channels": 2,
+    "duration_s": 1.3099773242630386,
+    "peak_dbfs": -7.847653824463032,
+    "rms_dbfs": -20.213104435678115,
+    "clipped_samples": 0,
+    "wav": {
+      "name": "AU-G-ARP-INSTR.wav",
+      "sha256": "c760b3ac51d85ffe229324dfa26d7298809830bce38d70e4da818f56dbe35daf",
+      "bytes": 231124
+    },
+    "mp3": {
+      "name": "AU-G-ARP-INSTR.mp3",
+      "sha256": "96a2475530ad396963cc7ce7bc15242313990dcb248adb208523e8914d3f61d0",
+      "bytes": 27733
+    },
+    "decode": "PASS",
+    "original": "mathematical synthesis, no samples or recordings"
+  },
+  {
+    "id": "AU-G-RHYTHM",
+    "scope": "genre",
+    "frames": 388920,
+    "fs": 44100,
+    "channels": 2,
+    "duration_s": 8.81904761904762,
+    "peak_dbfs": -7.408179898453882,
+    "rms_dbfs": -23.329975658282642,
+    "clipped_samples": 0,
+    "wav": {
+      "name": "AU-G-RHYTHM.wav",
+      "sha256": "237f76cbdde9351cdd3dac59327df0f1d36db962b0a34799332cecabf01dd2f0",
+      "bytes": 1555724
+    },
+    "mp3": {
+      "name": "AU-G-RHYTHM.mp3",
+      "sha256": "0aba020a1ccc0caf06e9ccb7e2207e023fa34f2d364d2e422eac2f853629d2e5",
+      "bytes": 177676
+    },
+    "decode": "PASS",
+    "original": "mathematical synthesis, no samples or recordings"
+  },
+  {
+    "id": "AU-G-BASS",
+    "scope": "genre",
+    "frames": 388920,
+    "fs": 44100,
+    "channels": 2,
+    "duration_s": 8.81904761904762,
+    "peak_dbfs": -8.233608235320904,
+    "rms_dbfs": -22.255601578744436,
+    "clipped_samples": 0,
+    "wav": {
+      "name": "AU-G-BASS.wav",
+      "sha256": "e3beb013adee950cfedd8d434820022519942954efbe2c52288d93fae4ad1868",
+      "bytes": 1555724
+    },
+    "mp3": {
+      "name": "AU-G-BASS.mp3",
+      "sha256": "f51171a771597688dc06b4126b09a63d97b3e1fa480dcdb147f1fee86f5b8268",
+      "bytes": 177676
+    },
+    "decode": "PASS",
+    "original": "mathematical synthesis, no samples or recordings"
+  },
+  {
+    "id": "AU-G-HARMONY",
+    "scope": "genre",
+    "frames": 388920,
+    "fs": 44100,
+    "channels": 2,
+    "duration_s": 8.81904761904762,
+    "peak_dbfs": -6.972111182555375,
+    "rms_dbfs": -21.30162654038257,
+    "clipped_samples": 0,
+    "wav": {
+      "name": "AU-G-HARMONY.wav",
+      "sha256": "68eed6b47ebfd1d02408256fd1dc0227f2d091d29608e1e91b0c13451638e7c7",
+      "bytes": 1555724
+    },
+    "mp3": {
+      "name": "AU-G-HARMONY.mp3",
+      "sha256": "f606f2a78e2d9f744ee7c1e10a72b3967df374794fba33f3a62669c3f0c60b40",
+      "bytes": 177676
+    },
+    "decode": "PASS",
+    "original": "mathematical synthesis, no samples or recordings"
+  },
+  {
+    "id": "AU-G-ARP",
+    "scope": "genre",
+    "frames": 388920,
+    "fs": 44100,
+    "channels": 2,
+    "duration_s": 8.81904761904762,
+    "peak_dbfs": -12.524085481334765,
+    "rms_dbfs": -26.841017853276433,
+    "clipped_samples": 0,
+    "wav": {
+      "name": "AU-G-ARP.wav",
+      "sha256": "d42de2d2e0f9cffaa27e563938d388917493464d176fa9541b17e8f7167a7b52",
+      "bytes": 1555724
+    },
+    "mp3": {
+      "name": "AU-G-ARP.mp3",
+      "sha256": "18978b2654e2a6b399311a877e5e45985c4adca529db611ff29018da3dc37943",
+      "bytes": 177676
+    },
+    "decode": "PASS",
+    "original": "mathematical synthesis, no samples or recordings"
+  },
+  {
+    "id": "AU-G-BREAK",
+    "scope": "genre",
+    "frames": 724920,
+    "fs": 44100,
+    "channels": 2,
+    "duration_s": 16.438095238095237,
+    "peak_dbfs": -12.066684117617282,
+    "rms_dbfs": -27.588447362235122,
+    "clipped_samples": 0,
+    "wav": {
+      "name": "AU-G-BREAK.wav",
+      "sha256": "3a8f5bb8da7dafd1f657a1526c2c6892f037e2cd2f19e9458849dfdb814dcb63",
+      "bytes": 2899724
+    },
+    "mp3": {
+      "name": "AU-G-BREAK.mp3",
+      "sha256": "99b94a5cce0c2b4c95f81981543402ec73b2cf72dbb4b4506cb76c083f8951b0",
+      "bytes": 330231
+    },
+    "decode": "PASS",
+    "original": "mathematical synthesis, no samples or recordings"
+  },
+  {
+    "id": "AU-G-DROP",
+    "scope": "genre",
+    "frames": 724920,
+    "fs": 44100,
+    "channels": 2,
+    "duration_s": 16.438095238095237,
+    "peak_dbfs": -6.333658279006186,
+    "rms_dbfs": -20.653687996552975,
+    "clipped_samples": 0,
+    "wav": {
+      "name": "AU-G-DROP.wav",
+      "sha256": "3c938e8c4bd689a492806e48e85f25d6554318c99dfa8c15cf4b579b1973165b",
+      "bytes": 2899724
+    },
+    "mp3": {
+      "name": "AU-G-DROP.mp3",
+      "sha256": "c3618ba256183ed9a784be93213cd5996e842edcc5adba6335c2513bc1ebf1f3",
+      "bytes": 330231
+    },
+    "decode": "PASS",
+    "original": "mathematical synthesis, no samples or recordings"
+  },
+  {
+    "id": "AU-G-FILTER-AB",
+    "scope": "genre",
+    "frames": 455070,
+    "fs": 44100,
+    "channels": 2,
+    "duration_s": 10.31904761904762,
+    "peak_dbfs": -13.485564809203716,
+    "rms_dbfs": -29.535362439909896,
+    "clipped_samples": 0,
+    "wav": {
+      "name": "AU-G-FILTER-AB.wav",
+      "sha256": "d81d4eba47b5d9171b09f7856c2fdcc873c594175a5d6cb7c68a4a41f78c11d1",
+      "bytes": 1820324
+    },
+    "mp3": {
+      "name": "AU-G-FILTER-AB.mp3",
+      "sha256": "77d85707d1fc6d29ac65b6fbffa092721a285ce7caf1fd749fa3019e040279a5",
+      "bytes": 207978
+    },
+    "decode": "PASS",
+    "original": "mathematical synthesis, no samples or recordings"
+  },
+  {
+    "id": "AU-G-FX-AB",
+    "scope": "genre",
+    "frames": 455070,
+    "fs": 44100,
+    "channels": 2,
+    "duration_s": 10.31904761904762,
+    "peak_dbfs": -19.163668121796277,
+    "rms_dbfs": -32.80390213982328,
+    "clipped_samples": 0,
+    "wav": {
+      "name": "AU-G-FX-AB.wav",
+      "sha256": "23334ab95aa98c07f4eb3ea1a400b927f6ea9bb237bf4f8255165eca90bd0fff",
+      "bytes": 1820324
+    },
+    "mp3": {
+      "name": "AU-G-FX-AB.mp3",
+      "sha256": "4413c0d2beacb23d02f880e2fb35ea8a9a54f647ee116c8ac242c03eaa93bcad",
+      "bytes": 207978
+    },
+    "decode": "PASS",
+    "original": "mathematical synthesis, no samples or recordings"
+  },
+  {
+    "id": "AU-G-SWING-AB",
+    "scope": "genre",
+    "frames": 287070,
+    "fs": 44100,
+    "channels": 2,
+    "duration_s": 6.5095238095238095,
+    "peak_dbfs": -23.599840685406672,
+    "rms_dbfs": -34.02824234830241,
+    "clipped_samples": 0,
+    "wav": {
+      "name": "AU-G-SWING-AB.wav",
+      "sha256": "127b99fdfdada315cc0c2bbcfa78edda5a9c0eed14a4688b1555342d7e36f8b8",
+      "bytes": 1148324
+    },
+    "mp3": {
+      "name": "AU-G-SWING-AB.mp3",
+      "sha256": "d897671ad1cc04467a809fe26025182fb01155f469e21ebf1fe2b05b458bf832",
+      "bytes": 131701
+    },
+    "decode": "PASS",
+    "original": "mathematical synthesis, no samples or recordings"
+  },
+  {
+    "id": "AU-G-FINAL",
+    "scope": "genre",
+    "frames": 4084920,
+    "fs": 44100,
+    "channels": 2,
+    "duration_s": 92.62857142857143,
+    "peak_dbfs": -6.257052985345735,
+    "rms_dbfs": -21.69153712408295,
+    "clipped_samples": 0,
+    "wav": {
+      "name": "AU-G-FINAL.wav",
+      "sha256": "113f90f25dbdfc519755d3cd66977a43a20b6fc3a411ec5052990c6af1b981f0",
+      "bytes": 16339724
+    },
+    "mp3": {
+      "name": "AU-G-FINAL.mp3",
+      "sha256": "fbcaa1408336acaeb046580e53e0e27bc10a1538c1f2e3bc8c58b5a8f7a174a3",
+      "bytes": 1853693
+    },
+    "decode": "PASS",
+    "original": "mathematical synthesis, no samples or recordings"
+  },
+  {
+    "id": "AU-LAB-MINIMAL",
+    "scope": "genre",
+    "frames": 791070,
+    "fs": 44100,
+    "channels": 2,
+    "duration_s": 17.938095238095237,
+    "peak_dbfs": -8.233608235320904,
+    "rms_dbfs": -22.364430396078994,
+    "clipped_samples": 0,
+    "wav": {
+      "name": "AU-LAB-MINIMAL.wav",
+      "sha256": "fc83f717ac821b7f215fd29159a88c452d073093b591b5319aeba4c73a1990bb",
+      "bytes": 3164324
+    },
+    "mp3": {
+      "name": "AU-LAB-MINIMAL.mp3",
+      "sha256": "ee648d74274de5fb17c2da93e624ce17ad6ee00d3c4d2dbefeae2139e55a8f88",
+      "bytes": 360011
+    },
+    "decode": "PASS",
+    "original": "mathematical synthesis, no samples or recordings"
+  },
+  {
+    "id": "AU-LAB-ACID",
+    "scope": "genre",
+    "frames": 455070,
+    "fs": 44100,
+    "channels": 2,
+    "duration_s": 10.31904761904762,
+    "peak_dbfs": -13.504366800032182,
+    "rms_dbfs": -29.700385724120647,
+    "clipped_samples": 0,
+    "wav": {
+      "name": "AU-LAB-ACID.wav",
+      "sha256": "4df64473d49b082d6f5850cb7448812c6d9f70f451f319aa1cd27f27fe3770ee",
+      "bytes": 1820324
+    },
+    "mp3": {
+      "name": "AU-LAB-ACID.mp3",
+      "sha256": "b9a732fd1ba57dcfcfadc96bcd4b8304f67ad8fc88721be66ab9aeaae9f3dd76",
+      "bytes": 207978
+    },
+    "decode": "PASS",
+    "original": "mathematical synthesis, no samples or recordings"
+  },
+  {
+    "id": "AU-LAB-GROUP",
+    "scope": "genre",
+    "frames": 455070,
+    "fs": 44100,
+    "channels": 2,
+    "duration_s": 10.31904761904762,
+    "peak_dbfs": -8.097204493209379,
+    "rms_dbfs": -24.42053306896698,
+    "clipped_samples": 0,
+    "wav": {
+      "name": "AU-LAB-GROUP.wav",
+      "sha256": "eccb2a543ce11a8683a1ba2c9ea1c96459934f0fbc074d55d0ee169738e445f6",
+      "bytes": 1820324
+    },
+    "mp3": {
+      "name": "AU-LAB-GROUP.mp3",
+      "sha256": "4bda9dc499663aac6cc0470a13caec5c4e48254611b2d9001ab4627fdc54e69f",
+      "bytes": 207978
+    },
+    "decode": "PASS",
+    "original": "mathematical synthesis, no samples or recordings"
+  },
+  {
+    "id": "AU-LAB-HARMONY",
+    "scope": "genre",
+    "frames": 791070,
+    "fs": 44100,
+    "channels": 2,
+    "duration_s": 17.938095238095237,
+    "peak_dbfs": -8.897160068953557,
+    "rms_dbfs": -25.655609617831328,
+    "clipped_samples": 0,
+    "wav": {
+      "name": "AU-LAB-HARMONY.wav",
+      "sha256": "5e6af4e51059865b00228709ba6cfd411ef3f2d4ba5156cf67c848a4451d5a5a",
+      "bytes": 3164324
+    },
+    "mp3": {
+      "name": "AU-LAB-HARMONY.mp3",
+      "sha256": "3f5b5017c64f0bb75b701a02d6b1442568a1856a890ba48d0ce26b0966533494",
+      "bytes": 360011
+    },
+    "decode": "PASS",
+    "original": "mathematical synthesis, no samples or recordings"
+  },
+  {
+    "id": "AU-LAB-RETURN",
+    "scope": "genre",
+    "frames": 623070,
+    "fs": 44100,
+    "channels": 2,
+    "duration_s": 14.128571428571428,
+    "peak_dbfs": -6.333658279006186,
+    "rms_dbfs": -24.510404374995055,
+    "clipped_samples": 0,
+    "wav": {
+      "name": "AU-LAB-RETURN.wav",
+      "sha256": "82942cc1d0d72b8a90c6774135eaf28b0bd5e33c9a870ee3883cc6b215459d34",
+      "bytes": 2492324
+    },
+    "mp3": {
+      "name": "AU-LAB-RETURN.mp3",
+      "sha256": "75fc0fd497a38e8d1fbeec9f118fb34397d622c119055f4fe5c295762c3223a6",
+      "bytes": 283733
+    },
+    "decode": "PASS",
+    "original": "mathematical synthesis, no samples or recordings"
+  },
+  {
+    "id": "AU-LAB-DIAG",
+    "scope": "genre",
+    "frames": 455070,
+    "fs": 44100,
+    "channels": 2,
+    "duration_s": 10.31904761904762,
+    "peak_dbfs": -7.624181180262559,
+    "rms_dbfs": -23.72644792126993,
+    "clipped_samples": 0,
+    "wav": {
+      "name": "AU-LAB-DIAG.wav",
+      "sha256": "f6da101d3bcaa5e0372e95e3e5936f9a9630811005084f6791a4d1ee9b9068fb",
+      "bytes": 1820324
+    },
+    "mp3": {
+      "name": "AU-LAB-DIAG.mp3",
+      "sha256": "b04a19ae2eec731b21d53f89b65ea6f9fcce6f22f9e7703ea75d742506c4f387",
+      "bytes": 207978
+    },
+    "decode": "PASS",
+    "original": "mathematical synthesis, no samples or recordings"
+  }
+]

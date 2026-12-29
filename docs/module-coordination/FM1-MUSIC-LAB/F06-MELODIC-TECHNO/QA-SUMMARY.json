@@ -1,0 +1,64 @@
+{
+  "TABLET": {
+    "pages": 125,
+    "dimensions": [
+      800,
+      500
+    ],
+    "text_extract": 125,
+    "renders": 125,
+    "links_total": 333,
+    "external_links": 142,
+    "bookmarks": 22,
+    "QR_checked": 91,
+    "QR_PASS": 91
+  },
+  "PHONE": {
+    "pages": 130,
+    "dimensions": [
+      390,
+      844
+    ],
+    "text_extract": 130,
+    "renders": 130,
+    "links_total": 344,
+    "external_links": 142,
+    "bookmarks": 22,
+    "QR_checked": 91,
+    "QR_PASS": 91
+  },
+  "audio": {
+    "pairs": 37,
+    "WAV_and_MP3_decoded": 37,
+    "drive_mp3_readback": 37,
+    "clip_samples": 0,
+    "rights": "original mathematical/educational synthesis only; no protected music fetched or reproduced",
+    "auditory_human_review": "NOT_EXECUTED; decoding, sample statistics and event correspondence executed"
+  },
+  "events": {
+    "count": 801,
+    "checks": "pitch classes, onsets, event duration, velocity, unique events, break verified"
+  },
+  "midi": {
+    "format": 1,
+    "tracks": 9,
+    "resolution": 960,
+    "tempo_us_per_quarter": 476190,
+    "note_events": 801,
+    "note_on_off_exact": 1602,
+    "sha256": "1acdce0a0d7809c35c27af4e3f8f70d5ff41dea189f6d4391c5195319c36e34b",
+    "scope": "independent parse, not validated SEQTIK import"
+  },
+  "content_exact": {
+    "TABLET": {
+      "content_fields_exact_extraction": 261,
+      "pages": 125,
+      "all_graphs": 24
+    },
+    "PHONE": {
+      "content_fields_exact_extraction": 262,
+      "pages": 130,
+      "all_graphs": 24
+    }
+  }
+}
