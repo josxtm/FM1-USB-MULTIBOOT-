@@ -1,0 +1,274 @@
+{
+  "pages": [
+    {
+      "page": 1,
+      "mode": "TABLET",
+      "file": "01-PORTADA-TABLET.png",
+      "size": [
+        3200,
+        2000
+      ],
+      "text_boxes": 10,
+      "bounds": "PASS",
+      "sha256": "c881f1192e73b2b5cb103480bb67c94e46674c066acb8a5e0634f5d59a91abb4"
+    },
+    {
+      "page": 2,
+      "mode": "TABLET",
+      "file": "02-FUNDAMENTOS-TABLET.png",
+      "size": [
+        3200,
+        2000
+      ],
+      "text_boxes": 34,
+      "bounds": "PASS",
+      "sha256": "85b1dd7f9fd8043cb4cb80d66ac75b4b076eec6272428e5ec356448b9957d5ed"
+    },
+    {
+      "page": 3,
+      "mode": "TABLET",
+      "file": "03-RITMO-TABLET.png",
+      "size": [
+        3200,
+        2000
+      ],
+      "text_boxes": 50,
+      "bounds": "PASS",
+      "sha256": "bb6b88f586e5101fe4eabf8050882f0c1f04010f3b0c70b79486f347d04974be"
+    },
+    {
+      "page": 4,
+      "mode": "TABLET",
+      "file": "04-SINTESIS-TABLET.png",
+      "size": [
+        3200,
+        2000
+      ],
+      "text_boxes": 44,
+      "bounds": "PASS",
+      "sha256": "3b928946e98ea85986e8371210163e8f9523194cab70a162bd43345179881bcb"
+    },
+    {
+      "page": 5,
+      "mode": "TABLET",
+      "file": "05-ANALISIS-TABLET.png",
+      "size": [
+        3200,
+        2000
+      ],
+      "text_boxes": 43,
+      "bounds": "PASS",
+      "sha256": "28bfc39ba343ad9ff903542927de052332e0b53624583ddb8e02749a5e2ba7e1"
+    },
+    {
+      "page": 6,
+      "mode": "TABLET",
+      "file": "06-TALLER-TABLET.png",
+      "size": [
+        3200,
+        2000
+      ],
+      "text_boxes": 64,
+      "bounds": "PASS",
+      "sha256": "8ff2806f15bf1a7e99eb5ab7af16a276009c7f881d37b6168b7ba355ee6c5a69"
+    },
+    {
+      "page": 1,
+      "mode": "PHONE",
+      "file": "01-PORTADA-PHONE.png",
+      "size": [
+        1560,
+        3376
+      ],
+      "text_boxes": 10,
+      "bounds": "PASS",
+      "sha256": "bf68e2d9820659f3b5eebf88a5874b9dfb03ff35236270d47585a4642f79538b"
+    },
+    {
+      "page": 2,
+      "mode": "PHONE",
+      "file": "02-FUNDAMENTOS-PHONE.png",
+      "size": [
+        1560,
+        3376
+      ],
+      "text_boxes": 35,
+      "bounds": "PASS",
+      "sha256": "1370bf45906aa1cfb5a721f12a9a9120e2774c9ad7a7c8bd742b808d2c4b84a2"
+    },
+    {
+      "page": 3,
+      "mode": "PHONE",
+      "file": "03-RITMO-PHONE.png",
+      "size": [
+        1560,
+        3376
+      ],
+      "text_boxes": 51,
+      "bounds": "PASS",
+      "sha256": "8aaa2600f81d47674306b47d156e217c71d5362354aad098923cd3eafffac1f1"
+    },
+    {
+      "page": 4,
+      "mode": "PHONE",
+      "file": "04-SINTESIS-PHONE.png",
+      "size": [
+        1560,
+        3376
+      ],
+      "text_boxes": 45,
+      "bounds": "PASS",
+      "sha256": "35a9dcccea6b5bfd8a40782c129ea1556435d85d6e8c37b0dbecf98dde625549"
+    },
+    {
+      "page": 5,
+      "mode": "PHONE",
+      "file": "05-ANALISIS-PHONE.png",
+      "size": [
+        1560,
+        3376
+      ],
+      "text_boxes": 42,
+      "bounds": "PASS",
+      "sha256": "031f5280b8576c2ffcefb1a9741f36e157d7a5a1b73bd3acc338735417428b50"
+    },
+    {
+      "page": 6,
+      "mode": "PHONE",
+      "file": "06-TALLER-PHONE.png",
+      "size": [
+        1560,
+        3376
+      ],
+      "text_boxes": 65,
+      "bounds": "PASS",
+      "sha256": "0e46fd927087ab77ab78e01bbfb67d9ef057b70ae84f4bd89c3c3b9b5d806dc2"
+    }
+  ],
+  "content": {
+    "2": {
+      "subtitle": "Tres propiedades distintas que aprenderás a escuchar.",
+      "blocks": [
+        [
+          "01 · FRECUENCIA",
+          "Los Hz indican ciclos por segundo. 100 Hz tiene un período de 10 ms; 200 Hz, de 5 ms. Duplicar frecuencia sube una octava."
+        ],
+        [
+          "02 · AMPLITUD",
+          "La magnitud de la señal no es la sonoridad percibida. Reducir el pico a la mitad supone aproximadamente -6 dB."
+        ],
+        [
+          "03 · TIMBRE",
+          "Es el carácter del sonido. Dos notas con la misma frecuencia fundamental pueden tener parciales y formas de onda diferentes."
+        ]
+      ],
+      "practice": "Observa las ondas: cuenta los ciclos en 20 ms. Hay dos a 100 Hz y cuatro a 200 Hz. Cambia sólo la frecuencia para distinguir altura de nivel."
+    },
+    "3": {
+      "subtitle": "Patrón inicial original de práctica · 126 BPM · 4/4.",
+      "blocks": [
+        [
+          "1 / ANCLA EL PULSO",
+          "Kick en pasos 1, 5, 9 y 13; acento separado en 1 y 9. Clap en 5 y 13."
+        ],
+        [
+          "2 / CREA CONTRATIEMPO",
+          "Hat en 3, 7, 11 y 15. Baja la velocity del paso 7 de 70 a 50 para una variación."
+        ],
+        [
+          "3 / CONTROLA LA DURACIÓN",
+          "Negra = 476,19 ms. Paso = 119,05 ms. Gate al 50%: unos 59,52 ms; algunos golpes de percusión lo ignoran."
+        ]
+      ],
+      "legend": "Número = velocity MIDI · punto = acento · línea = gate 50% (120 ticks a 960 PPQN)."
+    },
+    "4": {
+      "subtitle": "Un bajo desde INIT, sin efectos ni muestras. Velocity 86.",
+      "recipe": [
+        [
+          "OSC",
+          "Saw · C2 (MIDI 36)"
+        ],
+        [
+          "Filtro",
+          "LPF · corte 900 Hz"
+        ],
+        [
+          "Resonancia",
+          "Q 0,9 si admite Q"
+        ],
+        [
+          "Attack",
+          "5 ms"
+        ],
+        [
+          "Decay",
+          "90 ms"
+        ],
+        [
+          "Sustain",
+          "0,35 (nivel)"
+        ],
+        [
+          "Release",
+          "60 ms"
+        ],
+        [
+          "Gate",
+          "119 ms (1 paso)"
+        ]
+      ],
+      "explain": "La sierra aporta armónicos; el filtro reduce brillo, y la envolvente deja margen antes del próximo kick. Los valores son didácticos, no presets verificados de un firmware.",
+      "compare": "A/B: baja el corte a 450 Hz sin cambiar nota, envolvente ni nivel de referencia. Espera un timbre más oscuro; la escucha real queda para F06."
+    },
+    "5": {
+      "subtitle": "Una progresión de cuatro compases en Do menor natural.",
+      "blocks": [
+        [
+          "LECTURA ARMÓNICA",
+          "i–VI–III–VII: Cm, A♭, E♭, B♭. Los acordes comparten notas de la escala C–D–E♭–F–G–A♭–B♭."
+        ],
+        [
+          "CONDUCCIÓN DE VOCES",
+          "De C4–E♭4–G4 a C4–E♭4–A♭4 se conservan dos notas y Sol sube un semitono. El bajo cambia de raíz."
+        ],
+        [
+          "TENSIÓN Y RETORNO",
+          "Mantener el pulso del kick mientras cambian los acordes crea continuidad. Prueba volver a Cm tras B♭ y compara el efecto."
+        ]
+      ],
+      "note": "Ejemplo armónico original de enseñanza; análisis de notas, no transcripción ni medición de una obra publicada."
+    },
+    "6": {
+      "subtitle": "Proyecto de ocho compases · 126 BPM · sin depender de un DAW.",
+      "steps": [
+        [
+          "01 / CREA LA BASE",
+          "Compases 1–2: programar la percusión de pág. 03."
+        ],
+        [
+          "02 / AÑADE BAJO",
+          "Compases 3–4: C2 (36) y A♭1 (32). Golpes en 3, 7, 11, 15; V86, gate 119 ms."
+        ],
+        [
+          "03 / SUMA LA ARMONÍA",
+          "Compases 5–8: acordes de pág. 05, uno por compás (V84). Bajo C2–A♭1–E♭2–B♭1 (36, 32, 39, 34)."
+        ],
+        [
+          "04 / VARÍA Y REVISA",
+          "Compás 7: hat paso 7 de 70 a 50. Compara niveles, deja margen y vuelve al patrón original en 8."
+        ]
+      ],
+      "check": "Éxito: patrón reconocible, bajo separado del kick, cuatro armonías identificables y nivel sin recorte. Aún no ejecutado ni escuchado."
+    }
+  },
+  "init_sha256": "7a4b4d70fe52013e18b179f19316475b824b0a53179752caa5ca801663f23bcd",
+  "base_graphics": [
+    "GR-001",
+    "GR-005",
+    "GR-015",
+    "GR-011",
+    "GR-024"
+  ],
+  "scope": "PNG mockups only; no PDF, no audio, no genre pilot"
+}
