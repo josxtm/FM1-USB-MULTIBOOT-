@@ -1,0 +1,93 @@
+{
+  "gate": "PARTIAL_PRIMARY_EVENT_EVIDENCE / BLOCKED_TIMESTAMP_NAMED_ARTISTS",
+  "entries": [
+    {
+      "artist": "Stephan Bodzin",
+      "work": "Boavista",
+      "edition": "Cercle set Piz Gloria",
+      "url": "https://www.youtube.com/watch?v=xF_QkfZI1mM",
+      "timestamp": "01:03:05",
+      "event": "localización documental del tema en el set",
+      "method": "Dirección, #290 comentario 8199729165; marca publicada; DOTJAV 29/12/2026 comprobó únicamente texto público de la descripción/indexación oficial del vídeo (sin reproducción ni extracción audio)",
+      "musical_event_verified": false,
+      "limit": "no indica evento interno del máster ni duración; no escuchado",
+      "documented_location_verified": true
+    },
+    {
+      "artist": "Boris Brejcha",
+      "work": "Space Diver",
+      "edition": "Tomorrowland 2018 set oficial",
+      "url": "https://www.youtube.com/watch?v=buCD-_1UPn4",
+      "timestamp": "13:35–18:22",
+      "event": "intervalo según tracklist del canal oficial citado por Dirección",
+      "method": "Dirección, #290 comentario 8199729165; marca documental; DOTJAV 29/12/2026 comprobó únicamente texto público de la descripción/indexación oficial del vídeo (sin reproducción ni extracción audio)",
+      "musical_event_verified": false,
+      "limit": "no indica evento interno del máster; no escuchado",
+      "documented_location_verified": true
+    },
+    {
+      "artist": "Stephan Bodzin",
+      "work": "Boavista",
+      "edition": "entrevista track-by-track",
+      "url": "https://www.attackmagazine.com/features/track-by-track/stephan-bodzin-boavista-track-by-track/",
+      "timestamp": null,
+      "event": "contexto del proceso creativo",
+      "method": "referencia documental de Dirección",
+      "musical_event_verified": false
+    },
+    {
+      "artist": "Tale Of Us",
+      "work": "Endless",
+      "edition": "lanzamiento Universal Music",
+      "url": "https://www.universalmusic.ca/2017/02/15/tale-us-announce-march-31-release-endless/",
+      "timestamp": null,
+      "event": "cruce ambient/clásica/electrónica, contextual",
+      "method": "referencia documental de Dirección",
+      "musical_event_verified": false
+    },
+    {
+      "artist": "Matador",
+      "work": "Eternity",
+      "edition": "temario Aulart",
+      "url": "https://www.aulart.com/masterclass/matador-making-a-melodic-techno-track-eternity/",
+      "timestamp": null,
+      "event": "temario de producción, no tiempo de obra",
+      "method": "referencia documental de Dirección",
+      "musical_event_verified": false
+    },
+    {
+      "artist": "Le Brave",
+      "work": "Idea",
+      "edition": "single Idea, Teoxane Production, 20 Nov 2026, 3:40; Beatport track ID 31066566 linked by label; corroborating retailer album B0HNKS7XBK",
+      "url": "https://www.beatportal.com/articles/1706194-waves-of-nostalgia-le-brave-crafts-summer-infused-cinematic-techno-on-idea",
+      "recording_reference": "https://www.beatport.com/track/idea/31066566",
+      "edition_metadata": "https://music.amazon.com.br/albums/B0HNKS7XBK",
+      "timestamp": "02:19",
+      "event": "drop final; la etiqueta explica que un loop vocal corto, inicialmente ensayado en la intro, fue desplazado a justo antes del drop. El inicio exacto de la voz NO está especificado.",
+      "method": "lectura de artículo de Teoxane Production (sello responsable de la edición; entrevista con el productor) publicado 20-11-2026; título enlace directo a track 31066566, metadata Amazon: una pista, 3:40, sello/fecha coinciden. Beatport ficha de destino no accesible por herramienta; no inferir subtítulo de mezcla.",
+      "musical_event_documented": true,
+      "musical_event_verified": false,
+      "verification_scope": "evento interno DOCUMENTADO POR FUENTE PRIMARIA, sin comprobación auditiva ni medición directa; no trasladar a remix, set ni edición diferente",
+      "lesson": "G02-05 y G12-03, tensión y retorno (contrastar con el proyecto propio, jamás copiar)"
+    },
+    {
+      "artist": "KVNDRA",
+      "work": "Cluster",
+      "edition": "vídeo del autor How to make melodic techno | song breakdown, 01 Oct 2024",
+      "url": "https://www.youtube.com/watch?v=fN5hM8Vf2m0",
+      "timestamp": "01:23; 22:52; 30:58; 32:26",
+      "event": "capítulos sobre kick/bajo, arpegios, concepto de arreglo y builds; no posiciones del máster",
+      "method": "descripción de canal oficial de artista, texto indexado; no vídeo ni sonido reproducido",
+      "musical_event_verified": false,
+      "chapter_marks_verified": true,
+      "lesson": "G02-06, material documental de método"
+    }
+  ],
+  "substitutions_for_Direction": [
+    "mantener las marcas de set con etiqueta DOCUMENTED_LOCATION y proponer estudio autorizado de pasajes exactos por el propietario; no presentar localización como análisis musical verificado",
+    "para enseñar análisis temporal con datos íntegros, usar Horizonte de cobre: c25 45,714 s y c33 60,952 s; no sustituye C04 salvo decisión expresa de Dirección",
+    "aceptar sólo un análisis publicado que identifique edición, tiempo y cambio musical específico, o anotaciones verificables del propietario sobre escucha autorizada"
+  ],
+  "search_limit": "Búsqueda acotada de publicación con evento musical y timestamp exacto: se recuperaron tracklists oficiales y entrevistas, no un análisis temporal de los cambios internos que cumpla C04. No tratar esto como prueba exhaustiva de inexistencia.",
+  "new_search_limit": "búsqueda diferencial de análisis de productores y sellos con evento interno + tiempo. Se halló una fuente primaria específica con edición identificada; no se hallaron marcas internas primarias inequívocas de Bodzin, Brejcha, Tale Of Us o Matador. C04 no PASS total; no extraer obras. Solicitud mínima a Dirección: aceptar Le Brave como caso adicional de análisis temporal documentado y mantener las referencias previas como contexto, o aportar anotaciones temporales autorizadas de las ediciones concretas."
+}
