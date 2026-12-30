@@ -1,0 +1,60 @@
+{
+  "status": "TECHNICAL_CANDIDATE_READY_FOR_QA08",
+  "tablet": 128,
+  "phone": 137,
+  "lesson_parity": 86,
+  "unique_audio": 82,
+  "new_audio": 16,
+  "reused": 66,
+  "retired_from_current_catalog": [
+    "AU-LAB-GROUP",
+    "AU-LAB-RETURN"
+  ],
+  "actual_qrs": 374,
+  "actual_pages": 265,
+  "audio_privacy": "16 new MP3 owner-only; 66 historical retained unchanged with prior verified private storage",
+  "audio_reread": 16,
+  "regressions": {
+    "filter": "different measured FFT in 7 bands, exact input",
+    "legibility": "12 pt graphs; some axes, headers and QR IDs 10–11 pt; contact sheets inspected",
+    "lead_arp": "distinct labels + palette",
+    "accents": [
+      100,
+      70,
+      70,
+      100,
+      70,
+      70
+    ],
+    "hats": [
+      4,
+      3,
+      2,
+      1
+    ],
+    "pad_cutoff": {
+      "start_bar": 25,
+      "end_bar": 32,
+      "start_hz": 600,
+      "end_hz": 1500,
+      "return_hz": 1500,
+      "interpolation": "linear until last beat of c32"
+    },
+    "silence_frames": 21000
+  },
+  "musical": {
+    "events": 837,
+    "duration": 92.82857142857142,
+    "bpm": 126,
+    "lufs": -16.9,
+    "true_peak_dbtp": -1.2
+  },
+  "known_limits": [
+    "Owner editorial and human listening QA08 not executed",
+    "No FM1 hardware or native project import certification",
+    "Some narrative pages intentionally sparse; visual reference adapted rather than pixel-identical",
+    "Historical control exercises kept separate from evolved final theme; full data in editable sources",
+    "No active dynamic limiter reduction claimed, bounded gain and measured true peak; no universal loudness target"
+  ],
+  "cost_eur": 0
+}
