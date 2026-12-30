@@ -1,0 +1,78 @@
+{
+  "dictamen": "R4_VISUAL_PRODUCTION_READY_FOR_QA08",
+  "format": "single tablet PDF 800×500 16:10",
+  "pages": 263,
+  "lesson_ids": 86,
+  "chapters": 17,
+  "master_pages": 7,
+  "visual_pages": 117,
+  "practical_pages": 95,
+  "audio_count": 82,
+  "new_audio_count": 0,
+  "r3_events": 837,
+  "reference_images": [
+    {
+      "name": "IMG_1625.png",
+      "sha256": "1b09ebd0443f0706b71be19d2cc18ad8307350d3201e8a0f2cddf24e5ef48ece"
+    },
+    {
+      "name": "IMG_1626.png",
+      "sha256": "50e41498f82f69b9f49a99bb64c7768d2b52aadc56ea00b25085671c3da02665"
+    },
+    {
+      "name": "IMG_1627.png",
+      "sha256": "7246584e92bf55590ea82148619c15c46c51602ab37ef0fecf8f6a1548c1a297"
+    },
+    {
+      "name": "IMG_1628.png",
+      "sha256": "3ebdcc1efcb52fb61174bf5686b5e3a7caa6233a8704db13301d841d52aa69f6"
+    },
+    {
+      "name": "IMG_1629.png",
+      "sha256": "f88c6bacdb540d1f8795a9c96ba81f529a24e13ee0b08a5c5538741966e76059"
+    }
+  ],
+  "lcd": 3,
+  "exact_nav": 292,
+  "total_links": 678,
+  "qr_real": 184,
+  "glyph_overflow_overlap_errors": 0,
+  "informational_spans_below_13": 0,
+  "font_sizes": {
+    "13.0": 1995,
+    "56.0": 2,
+    "17.0": 188,
+    "36.0": 1,
+    "16.0": 501,
+    "12.0": 529,
+    "34.0": 274,
+    "15.0": 667,
+    "14.0": 765,
+    "24.0": 6,
+    "20.0": 327,
+    "15.5": 1335,
+    "19.0": 3,
+    "23.0": 4,
+    "18.0": 4,
+    "22.0": 1,
+    "27.0": 5,
+    "14.5": 120
+  },
+  "controls": {
+    "QA01": "R3 project MIDI/JSON pinned and correspondence regressions retained, source theory curated; objective scope",
+    "QA02": "86 lesson IDs, visual-first redesign, progressive explanations; personal comprehension untested",
+    "QA03": "17 chapters and four routes, original project + exercises; real practice by reader pending",
+    "QA04": "native vector charts, exact event grids, roles/key/knobs, 3 authenticated historical Melodee LCD; references compared visually, no pixel-identical claim",
+    "QA05": "82/82 existing audio identities matched links; no new generation, prior custody reused; human listening NOT_EXECUTED",
+    "QA06": "263/263 pages rendered, contact sheets reviewed, reference detail pages reviewed, label overlaps corrected, zero scanned informational spans under 13pt",
+    "QA07": "actual QR payloads and direct annotations, exact internal destinations, PDF reopen; private readback pending upload",
+    "QA08": "NOT_EXECUTED, independent review and owner acceptance reserved"
+  },
+  "limits": [
+    "Some explanatory and single-graph pages retain deliberate negative space; editorial acceptance pending.",
+    "No live FM1, playback perception, hardware or DAW import testing.",
+    "No SLOOP image used; Melodee exact accepted hash verified and 3 LCD byte-extracted from authorized HTML.",
+    "Older A/B drills remain separate from finished track. Master limiter diagram illustrative, no active gain reduction asserted."
+  ],
+  "cost_eur": 0
+}
