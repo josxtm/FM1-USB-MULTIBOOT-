@@ -1,0 +1,112 @@
+{
+  "project": "Pulso de vidrio",
+  "bpm": 132,
+  "key": "Fa menor",
+  "bars": 48,
+  "note_events": 1455,
+  "midi_events_verified": 2910,
+  "midi_ppqn": 960,
+  "midi_tempo_us_per_quarter": 454545,
+  "new_audio_pairs_verified": 21,
+  "private_mp3_readbacks": 21,
+  "common_audio_reused": 18,
+  "invariants_AB_verified": [
+    "swing offset only",
+    "velocity only",
+    "filter A/B spectra differ",
+    "snare timing A/B onsets only",
+    "saturation A/B PCM differs"
+  ],
+  "snare_offset_ticks": 18,
+  "swing_ticks": 42,
+  "silent_samples": 20045,
+  "hat_counts": [
+    4,
+    3,
+    2,
+    1
+  ],
+  "filter_automation": {
+    "start_bar": 25,
+    "end_bar": 32,
+    "start_hz": 360,
+    "end_hz": 1850,
+    "return_hz": 1850
+  },
+  "pdf_pages": 201,
+  "qr_verified": 137,
+  "internal_destinations_verified": 225,
+  "all_annotations": 508,
+  "rendered": 201,
+  "visual_review": "201/201 contact sheets visually checked; twelve selected full page renders reviewed; R4 layout inherited",
+  "objective_gates": {
+    "QA01": "PASS source, project and MIDI checks; no protected track recreation",
+    "QA02": "PASS lessons and explanatory/practice design",
+    "QA03": "PASS from primer to arrangement, 4 paths",
+    "QA04": "PASS visual and data-linked graphics; real existing FM1 evidence reused",
+    "QA05": "PASS objective; independent perceptual listening NOT_EXECUTED",
+    "QA06": "PASS rendered and reviewed PDF; physical tablet NOT_EXECUTED",
+    "QA07": "PASS QR/direct URL, navigation, new MP3 and PDF readback; archive readback recorded separately",
+    "QA08": "PENDING independent review and owner acceptance"
+  },
+  "limitations": [
+    "FM1 physical and DAW import NOT_EXECUTED; the audio is original universal synthesis, not FM1 hardware audio.",
+    "ATLAS Breakbeat-specific R3 source unavailable; consulted published Atlas contract; no unverified attribution.",
+    "Independent perceptual listening not performed."
+  ],
+  "pdf_sha256": "f761331aa37c73dfad17e287df153954e84b4f0ee7b7249443a15a7bb9d913d1",
+  "pdf_bytes": 1129987,
+  "cost_additional_eur": 0,
+  "lessons": 75,
+  "genre_lessons": 65,
+  "private_primary_readback": true,
+  "ebur128_summary": "Integrated loudness:\n    I:         -15.2 LUFS\n    Threshold: -25.4 LUFS\n\n  Loudness range:\n    LRA:         7.0 LU\n    Threshold: -35.4 LUFS\n    LRA low:   -20.9 LUFS\n    LRA high:  -13.8 LUFS\n\n  True peak:\n    Peak:       -1.3 dBFS\n[out#0/null @ 0x56524ee25800] video:0KiB audio:15448KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:01:29.67 bitrate=N/A speed= 189x",
+  "files": [
+    {
+      "name": "FM1-MUSIC-LAB-06-BREAKBEAT.pdf",
+      "size": "1129987",
+      "sha256": "f761331aa37c73dfad17e287df153954e84b4f0ee7b7249443a15a7bb9d913d1",
+      "private": true,
+      "readback": true,
+      "metadata_match": true
+    },
+    {
+      "name": "PULSO-DE-VIDRIO.mid",
+      "size": "13264",
+      "sha256": "7b9879b59619431447d3f239a75d436df42e76ecc6938870a493a815cc588096",
+      "private": true,
+      "readback": true,
+      "metadata_match": true
+    },
+    {
+      "name": "PROYECTO-PULSO-DE-VIDRIO.json",
+      "size": "283034",
+      "sha256": "8c0a022b34ab2fd26fb2ee84aa81581d4adb5c65239e120fcbe6cc7b784ae78d",
+      "private": true,
+      "readback": true,
+      "metadata_match": true
+    },
+    {
+      "name": "FM1-MUSIC-LAB-06-BREAKBEAT-RECURSOS-FUENTES-QA.zip",
+      "size": "52950363",
+      "sha256": "42d2e3d0a8f332446f522462d760e0b56b553e189cea02c222d003b7c59f02f3",
+      "private": true,
+      "readback": true,
+      "metadata_match": true
+    },
+    {
+      "name": "SHA256SUMS-BREAKBEAT.txt",
+      "size": "396",
+      "sha256": "0f1f37ad898fe0eb52ce5f2f4ab12c7394fac8a31487c6507f2e4dc637a8f2de",
+      "private": true,
+      "readback": true,
+      "metadata_match": true
+    }
+  ],
+  "archive_members": 135,
+  "archive_crc": "PASS",
+  "archive_hashes": "134/134 PASS",
+  "custody": "Google Drive private, owner only; new audio 21/21, primary 3/3, archive and manifest 2/2 byte re-read. No private IDs or links published.",
+  "standard": "VISUAL PRODUCTION STANDARD R4, PDF unique horizontal 16:10",
+  "dictamen": "R1_VISUAL_PRODUCTION_READY_FOR_QA08"
+}
