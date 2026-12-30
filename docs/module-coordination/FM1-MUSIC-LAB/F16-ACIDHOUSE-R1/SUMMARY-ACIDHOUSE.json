@@ -1,0 +1,199 @@
+{
+  "project": "Luz corrosiva",
+  "bpm": 126,
+  "key": "La menor",
+  "bars": 48,
+  "note_events": 1325,
+  "midi_events_verified": 2650,
+  "midi_ppqn": 960,
+  "midi_tempo_us_per_quarter": 476190,
+  "new_audio_pairs_verified": 26,
+  "private_mp3_readbacks": 26,
+  "common_audio_reused": 18,
+  "invariants_AB_verified": [
+    "swing offset only",
+    "velocity only",
+    "filter A/B spectra differ",
+    "seven acid A/B comparisons with same events, changed parameter explicit, PCM different"
+  ],
+  "acid_ab": {
+    "SLIDE": {
+      "different_pcm_samples": 142634,
+      "changed": "slide",
+      "A": false,
+      "B": true
+    },
+    "ACCENT": {
+      "different_pcm_samples": 102828,
+      "changed": "accent",
+      "A": false,
+      "B": true
+    },
+    "RESONANCE": {
+      "different_pcm_samples": 161778,
+      "changed": "q",
+      "A": 0.8,
+      "B": 3
+    },
+    "ACIDCUT": {
+      "different_pcm_samples": 171840,
+      "changed": "cut",
+      "A": 250,
+      "B": 1500
+    },
+    "WAVE": {
+      "different_pcm_samples": 162928,
+      "changed": "kind",
+      "A": "saw",
+      "B": "square"
+    },
+    "DECAY": {
+      "different_pcm_samples": 160296,
+      "changed": "decay",
+      "A": 0.055,
+      "B": 0.105
+    },
+    "DRIVE": {
+      "different_pcm_samples": 144406,
+      "changed": "drive",
+      "A": 0,
+      "B": 1.8
+    }
+  },
+  "acid_notes": 318,
+  "slides": 79,
+  "accent_events": 120,
+  "slide_trace": "destination step 4, monotonic frequency interpolation 42 ms and A jumped; no orphan slides; no overlap",
+  "swing_ticks": 32,
+  "silent_samples": 21000,
+  "hat_counts": [
+    4,
+    3,
+    2,
+    1
+  ],
+  "filter_automation": {
+    "start_bar": 25,
+    "end_bar": 32,
+    "start_hz": 360,
+    "end_hz": 1850,
+    "return_hz": 1850
+  },
+  "acid_cutoff": {
+    "points": [
+      [
+        5,
+        400
+      ],
+      [
+        9,
+        540
+      ],
+      [
+        17,
+        850
+      ],
+      [
+        24,
+        1250
+      ],
+      [
+        25,
+        540
+      ],
+      [
+        32,
+        1700
+      ],
+      [
+        33,
+        1250
+      ],
+      [
+        40,
+        950
+      ],
+      [
+        44,
+        540
+      ]
+    ],
+    "interpolation": "linear in time; base Hz before envelope"
+  },
+  "ebur128_summary": "Integrated loudness:\n    I:         -17.2 LUFS\n    Threshold: -27.3 LUFS\n\n  Loudness range:\n    LRA:         3.3 LU\n    Threshold: -37.3 LUFS\n    LRA low:   -19.4 LUFS\n    LRA high:  -16.1 LUFS\n\n  True peak:\n    Peak:       -1.3 dBFS\n[out#0/null @ 0x5602d7395800] video:0KiB audio:16163KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:01:33.82 bitrate=N/A speed= 211x",
+  "pdf_pages": 207,
+  "qr_verified": 145,
+  "internal_destinations_verified": 231,
+  "all_annotations": 530,
+  "rendered": 207,
+  "visual_review": "207/207 contact sheets, selected full page renders including both acid sequencers, real slide trace, FFT and automation; five R4 references compared; label correction audited",
+  "objective_gates": {
+    "QA01": "PASS source, project and MIDI checks; no protected track recreation",
+    "QA02": "PASS lessons and explanatory/practice design",
+    "QA03": "PASS from primer to arrangement, 4 paths",
+    "QA04": "PASS visual and data-linked graphics; real existing FM1 evidence reused",
+    "QA05": "PASS objective; independent perceptual listening NOT_EXECUTED",
+    "QA06": "PASS rendered and reviewed PDF; physical tablet NOT_EXECUTED",
+    "QA07": "PASS QR/direct URL, navigation, new MP3 readback; PDF/ZIP readback separately",
+    "QA08": "PENDING independent review and owner acceptance"
+  },
+  "limitations": [
+    "FM1 physical and DAW import NOT_EXECUTED; audio is original universal synthesis, not hardware FM1 or circuit replica.",
+    "MIDI preserves notes and timing; accent, slide and patches preserved in JSON.",
+    "Independent perceptual listening not performed."
+  ],
+  "pdf_sha256": "4304cf60bc08fbc7c56a1d382bf38a2e966293154664ea30a365fee92fdb4cd4",
+  "pdf_bytes": 1191447,
+  "cost_additional_eur": 0,
+  "lessons": 78,
+  "genre_lessons": 68,
+  "private_primary_readback": true,
+  "files": [
+    {
+      "name": "FM1-MUSIC-LAB-07-ACIDHOUSE.pdf",
+      "size": "1191447",
+      "sha256": "4304cf60bc08fbc7c56a1d382bf38a2e966293154664ea30a365fee92fdb4cd4",
+      "private": true,
+      "readback": true,
+      "metadata_match": true
+    },
+    {
+      "name": "LUZ-CORROSIVA.mid",
+      "size": "12304",
+      "sha256": "77fa8b546ace18a48eb314677c01c8d234dc815bfecfe612ff4b81809912fdb5",
+      "private": true,
+      "readback": true,
+      "metadata_match": true
+    },
+    {
+      "name": "PROYECTO-LUZ-CORROSIVA.json",
+      "size": "267471",
+      "sha256": "71ff80e22fe37b33de3a9dda33b5c086e0d4557737e6c1d07144cd5d57ed78dc",
+      "private": true,
+      "readback": true,
+      "metadata_match": true
+    },
+    {
+      "name": "FM1-MUSIC-LAB-07-ACIDHOUSE-RECURSOS-FUENTES-QA.zip",
+      "size": "52531215",
+      "sha256": "a78f44c192dd8535f787bd552a89de3b1e3e7ca9a38672a0bd88ae746dfe5b44",
+      "private": true,
+      "readback": true,
+      "metadata_match": true
+    },
+    {
+      "name": "SHA256SUMS-ACIDHOUSE.txt",
+      "size": "392",
+      "sha256": "3bc68e150537cdf3cc8950487465edd04f74258b9a0b0fb47f0edaaf4a6dba5f",
+      "private": true,
+      "readback": true,
+      "metadata_match": true
+    }
+  ],
+  "archive_members": 150,
+  "archive_crc": "PASS",
+  "archive_hashes": "149/149 PASS",
+  "custody": "Google Drive private, owner only; new audio 26/26, primary 3/3, archive and manifest 2/2 byte re-read. No private IDs or links published.",
+  "standard": "VISUAL PRODUCTION STANDARD R4, PDF unique horizontal 16:10",
+  "dictamen": "R1_VISUAL_PRODUCTION_READY_FOR_QA08"
+}
