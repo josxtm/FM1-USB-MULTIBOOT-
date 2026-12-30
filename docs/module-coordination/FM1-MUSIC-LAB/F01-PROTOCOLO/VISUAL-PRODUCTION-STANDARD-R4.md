@@ -1,0 +1,15 @@
+# FM1 MUSIC LAB · VISUAL PRODUCTION STANDARD R4
+
+Norma permanente autorizada por el propietario. Sustituye la norma visual R3 en producción nueva; conserva ediciones anteriores como histórico. No autoriza otros géneros por sí sola.
+
+## Formato
+PDF único horizontal 16:10, 800 × 500 pt lógicos nativos, tablet. No edición móvil, ni HTML, ni control de paridad entre ediciones. Nombre FM1-MUSIC-LAB-[NN]-[GENRE].pdf. No objetivo de paginación: aplicar páginas necesarias y evitar relleno. Texto seleccionable, marcadores, índice, rutas, enlaces y QR privados.
+
+## Lenguaje gráfico
+Recuperar cinco referencias originales IMG_1625–1629 del almacén privado (portada circular, mapa, break, tensión, práctica). Comparar composición, tamaño de gráficos y jerarquía, no sólo paleta. Fondo #0D111B, paneles #151B2B, tinta #F4F5FF, secundaria #A6B0C8. Instrumentos: bombo #FF694C; palmada #FFAF22; hat cerrado #E9E56C; hat abierto #7CDDA0; bajo #32D2DF; pad #5898F6; melodía #B58AF6; arpegio #F578C5. Color y nombre siempre. Títulos 28–36; subtítulos 20–24; cuerpo 15–18; rótulos técnicos 13–16; parámetros 15–20 orientativos. Folios y metadatos de navegación aparte. Componentes nativos vectoriales: rejilla activa/inactiva, piano roll, velocidad y gate, teclado, acordes, envolventes/LFO, respuesta de filtro, espectros, knobs, faders, rutas y medidores. No convertir una receta universal en pantalla de hardware. Las gráficas medidas proceden de audios reales; identificar modelos conceptuales.
+
+## Método
+Comprender (gráfica principal y lectura) → Practicar (acciones concretas: copia, modifica, experimenta, escucha) → Corregir (pregunta, solución y acción). El proyecto original gobierna mapa global, guía rápida, progresión, capas, automatizaciones y break/retorno. Separar ejercicios base del arreglo final. Preservar teoría necesaria desde cero, fuentes documentales de artistas, taller acumulativo, referencias FM1 acreditadas y glosario bilingüe. Evitar páginas de un único QR y párrafos innecesariamente largos; repartir las funciones gráficas y texto cuando haga falta. Masterización con preparación, EQ, compresión, limitación, loudness/LUFS, true peak, rango dinámico, medidores, A/B y diagnóstico. No fijar dianas universales de sonoridad. Mantener separación entre medición y escucha humana.
+
+## Custodia y aceptación
+Reutilizar recursos acreditados sin duplicar ni regenerar. QR con zona de silencio blanca + enlace visible «Abrir en mi Drive», misma URL de archivo privada; sin permisos nuevos, sin publicación. Comprobar QR en el PDF renderizado y anotaciones exactas, identidad de recurso, enlaces internos y marcadores. Las auditorías y hashes quedan fuera del libro. QA01–QA07 en formato único: correspondencia musical, profundidad, progresión, peso visual y fidelidad a referencias, gráficos, audio, tipografía efectiva, revisión de todas las páginas y navegación. Corregir defectos. QA08 independiente y aceptación perceptiva/editorial del propietario se mantienen; no inferir aceptación ni abrir otros géneros.
