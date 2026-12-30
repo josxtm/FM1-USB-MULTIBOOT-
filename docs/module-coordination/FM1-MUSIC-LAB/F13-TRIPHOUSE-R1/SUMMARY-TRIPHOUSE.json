@@ -1,0 +1,100 @@
+{
+  "project": "Órbita de humo",
+  "bpm": 112,
+  "key": "Fa# menor",
+  "bars": 48,
+  "note_events": 1217,
+  "midi_events_verified": 2434,
+  "midi_ppqn": 960,
+  "midi_tempo_us_per_quarter": 535714,
+  "new_audio_pairs_verified": 20,
+  "private_mp3_readbacks": 20,
+  "common_audio_reused": 18,
+  "invariants_AB_verified": [
+    "swing offset only",
+    "velocity only",
+    "filter A/B spectra differ",
+    "four-on-floor and broken groove kick onsets only",
+    "pluck accents 94/61/61 twice"
+  ],
+  "clap_offset_ticks": 12,
+  "swing_ticks": 36,
+  "silent_samples": 23625,
+  "hat_counts": [
+    4,
+    3,
+    2,
+    1
+  ],
+  "filter_automation": {
+    "start_bar": 25,
+    "end_bar": 32,
+    "start_hz": 480,
+    "end_hz": 1550,
+    "return_hz": 1550
+  },
+  "pdf_pages": 200,
+  "qr_verified": 134,
+  "internal_destinations_verified": 224,
+  "all_annotations": 503,
+  "rendered": 200,
+  "visual_review": "200/200 contact sheets visually checked; twelve key page renders reviewed; direct comparison five official R4 references with final pages 1,2,165–167; sharp spellings corrected and rechecked",
+  "objective_gates": {
+    "QA01": "PASS source, project and MIDI checks; no protected track recreation",
+    "QA02": "PASS lessons and explanatory/practice design",
+    "QA03": "PASS from primer to arrangement, 4 paths",
+    "QA04": "PASS visual and data-linked graphics; real existing FM1 evidence reused",
+    "QA05": "PASS objective; independent perceptual listening NOT_EXECUTED",
+    "QA06": "PASS rendered and reviewed PDF; physical tablet NOT_EXECUTED",
+    "QA07": "PASS QR/direct URL, navigation, new MP3 and PDF readback; archive readback recorded separately",
+    "QA08": "PENDING independent review and owner acceptance"
+  },
+  "limitations": [
+    "FM1 physical and DAW import NOT_EXECUTED; the audio is original universal synthesis, not FM1 hardware audio.",
+    "ATLAS Triphouse-specific R3 source unavailable; consulted published Atlas contract; no unverified attribution.",
+    "Independent perceptual listening not performed."
+  ],
+  "pdf_sha256": "adbd2c336b6980d4543c2334e1f694adac18f00fffa209f620a7d1f428360d89",
+  "pdf_bytes": 1127890,
+  "cost_additional_eur": 0,
+  "lessons": 75,
+  "reference_comparison": "qa/COMPARACION-REFERENCIAS-R4.jpg",
+  "level": "QA08 independent and owner acceptance pending",
+  "genre_scope": "Educational hybrid; not universal genre taxonomy. Historical term and collective distinguished.",
+  "custody": {
+    "provider": "Google Drive privado, cuenta del propietario",
+    "readback": "25/25 nuevas cargas (20 MP3 + PDF + ZIP + MIDI + JSON + manifiesto): cmp, SHA-256, propietario único.",
+    "files": [
+      {
+        "name": "FM1-MUSIC-LAB-04-TRIPHOUSE.pdf",
+        "bytes": 1127890,
+        "sha256": "adbd2c336b6980d4543c2334e1f694adac18f00fffa209f620a7d1f428360d89"
+      },
+      {
+        "name": "FM1-MUSIC-LAB-04-TRIPHOUSE-RECURSOS-FUENTES-QA.zip",
+        "bytes": 55984494,
+        "sha256": "122ddc4ffef3acefb0fc6667512239f24969afdb92bc5a71cdc06f9ed521c7f1"
+      },
+      {
+        "name": "ORBITA-DE-HUMO.mid",
+        "bytes": 11304,
+        "sha256": "0f2cec575f3a363764b2e3598b503481188acb39fc8b3e6730cde13310eaa2b8"
+      },
+      {
+        "name": "PROYECTO-ORBITA-DE-HUMO.json",
+        "bytes": 237337,
+        "sha256": "70f369f776599f97f9f081c68f8293875370f403ca8d80e87d343d0250aaa9c2"
+      },
+      {
+        "name": "SHA256SUMS-TRIPHOUSE.txt",
+        "bytes": 394,
+        "sha256": "918f77ca7b5285fa1468bab39b461026a648b69947f8454552255f25d37ce493"
+      }
+    ],
+    "archive_members": 119,
+    "archive_crc": "PASS",
+    "archive_hashes": "118/118 PASS"
+  },
+  "master_standard": "VISUAL PRODUCTION STANDARD R4, #290/#8205406215",
+  "status": "TRIPHOUSE_R1_READY_FOR_QA08 (validación objetiva; perceptiva y aceptación pendientes)"
+}
