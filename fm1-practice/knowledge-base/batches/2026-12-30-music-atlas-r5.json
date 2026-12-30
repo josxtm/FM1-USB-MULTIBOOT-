@@ -1,0 +1,58 @@
+{
+  "schema": 2,
+  "version": "0.5.0-r5",
+  "date": "2026-12-30",
+  "quality": "research",
+  "limitations": "R5 preserva 452 IDs; 50 perfiles enriquecidos y 59 hallazgos documentales, no validación exhaustiva por estilo. 179 referencias de artistas documentadas y 91 pistas; no rankings individuales. 56 grabaciones sin minutajes analíticos. 18 ejercicios didácticos originales adicionales, render sintético y pruebas numéricas, sin escucha independiente. Integración de datos preparada, no instalación en productos. Destinos no habilitados: targets vacío.",
+  "tutorials": {},
+  "catalogue": [
+    {
+      "name": "FM1 ELECTRONIC MUSIC ATLAS R5",
+      "version": "0.5.0-r5",
+      "kind": "research",
+      "status": "candidate_pending_audit",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/issues/291",
+      "module": "music.atlas",
+      "targets": [],
+      "verification_status": "pending",
+      "evidence": [
+        {
+          "kind": "documentation",
+          "reference": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/issues/291"
+        },
+        {
+          "kind": "documentation",
+          "reference": "https://www.beatportal.com/articles/1739708-chart-toppers-beatports-best-selling-tracks-artists-and-labels-of-2026"
+        },
+        {
+          "kind": "documentation",
+          "reference": "https://www.beatportal.com/articles/40294-beatports-definitive-history-of-techno"
+        },
+        {
+          "kind": "documentation",
+          "reference": "https://www.beatportal.com/articles/4445-beatports-definitive-history-of-drum-bass"
+        },
+        {
+          "kind": "documentation",
+          "reference": "https://www.musicradar.com/news/beat-building-how-to-make-classic-house"
+        }
+      ],
+      "artifact": {
+        "name": "FM1-ELECTRONIC-MUSIC-ATLAS-R5.zip",
+        "size": 17436479,
+        "sha256": "7b4ea4ddee4f3881cb680f19c1dc5836b7189902a8fb5cc8e5a0016cc73845d6",
+        "custody": "Drive metadata SHA256 matches local bytes; private locator not published"
+      },
+      "consumers_prepared": [
+        "MUSIC LAB",
+        "STUDIO LAB",
+        "SEQTIK",
+        "MUSIC ANALIZER",
+        "CHORDS",
+        "DSP LAB"
+      ],
+      "integration_status": {}
+    }
+  ],
+  "extra_leads": []
+}
