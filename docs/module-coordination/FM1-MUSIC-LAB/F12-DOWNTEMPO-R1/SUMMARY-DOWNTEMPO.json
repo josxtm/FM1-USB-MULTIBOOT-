@@ -1,0 +1,97 @@
+{
+  "project": "Bruma de cristal",
+  "bpm": 90,
+  "key": "Re menor",
+  "bars": 48,
+  "note_events": 771,
+  "midi_events_verified": 1542,
+  "midi_ppqn": 960,
+  "midi_tempo_us_per_quarter": 666667,
+  "new_audio_pairs_verified": 19,
+  "private_mp3_readbacks": 19,
+  "common_audio_reused": 18,
+  "invariants_AB_verified": [
+    "swing offset only",
+    "velocity only",
+    "filter A/B spectra differ"
+  ],
+  "clap_offset_ticks": 18,
+  "swing_ticks": 48,
+  "silent_samples": 29400,
+  "hat_counts": [
+    4,
+    3,
+    2,
+    1
+  ],
+  "filter_automation": {
+    "start_bar": 25,
+    "end_bar": 32,
+    "start_hz": 420,
+    "end_hz": 1400,
+    "return_hz": 1400
+  },
+  "pdf_pages": 188,
+  "qr_verified": 126,
+  "internal_destinations_verified": 212,
+  "all_annotations": 475,
+  "rendered": 188,
+  "visual_review": "188/188 contact sheets visually checked; ten key page renders reviewed; direct comparison of five official R4 references with final pages 1,2,154–156",
+  "objective_gates": {
+    "QA01": "PASS source, project and MIDI checks; no protected track recreation",
+    "QA02": "PASS lessons and explanatory/practice design",
+    "QA03": "PASS from primer to arrangement, 4 paths",
+    "QA04": "PASS visual and data-linked graphics; real existing FM1 evidence reused",
+    "QA05": "PASS objective; independent perceptual listening NOT_EXECUTED",
+    "QA06": "PASS rendered and reviewed PDF; physical tablet NOT_EXECUTED",
+    "QA07": "PASS QR/direct URL, navigation, new MP3 and PDF readback; archive readback recorded separately",
+    "QA08": "PENDING independent review and owner acceptance"
+  },
+  "limitations": [
+    "FM1 physical and DAW import NOT_EXECUTED; the audio is original universal synthesis, not FM1 hardware audio.",
+    "ATLAS Downtempo-specific R3 source unavailable; consulted published Atlas contract; no unverified attribution.",
+    "Independent perceptual listening not performed."
+  ],
+  "pdf_sha256": "19c732977db719e583ef18e0d120c27bf1536d51a0758be1023f80e13bdfc7ea",
+  "pdf_bytes": 1070299,
+  "cost_additional_eur": 0,
+  "lessons": 70,
+  "reference_comparison": "qa/COMPARACION-REFERENCIAS-R4.jpg",
+  "level": "QA08 independent and owner acceptance pending",
+  "custody": {
+    "provider": "Google Drive privado, cuenta del propietario",
+    "readback": "24/24 nuevas cargas (19 MP3 + PDF + ZIP + MIDI + JSON + manifiesto): cmp, SHA-256, propietario único.",
+    "files": [
+      {
+        "name": "FM1-MUSIC-LAB-03-DOWNTEMPO.pdf",
+        "bytes": 1070299,
+        "sha256": "19c732977db719e583ef18e0d120c27bf1536d51a0758be1023f80e13bdfc7ea"
+      },
+      {
+        "name": "FM1-MUSIC-LAB-03-DOWNTEMPO-RECURSOS-FUENTES-QA.zip",
+        "bytes": 73630552,
+        "sha256": "32cc84c56201f3bad2ac0b6b9d13fdd7b13f2f72fb023121b0f1f0ff38d9b387"
+      },
+      {
+        "name": "BRUMA-DE-CRISTAL.mid",
+        "bytes": 7296,
+        "sha256": "26e7d090bcfd042b2f5790eb6da5c85dda25c4051f312560adbfc61125cb20e3"
+      },
+      {
+        "name": "PROYECTO-BRUMA-DE-CRISTAL.json",
+        "bytes": 151312,
+        "sha256": "f12ced41a52e31100b6d5b7e1ca44892a3f11303629d39ae9b7f16e240aeddfd"
+      },
+      {
+        "name": "SHA256SUMS-DOWNTEMPO.txt",
+        "bytes": 398,
+        "sha256": "ee44ef21da5198cfdce908af07a0bc0e7813d164f7e81ba07df78473719923a5"
+      }
+    ],
+    "archive_members": 115,
+    "archive_crc": "PASS",
+    "archive_hashes": "114/114 PASS"
+  },
+  "master_standard": "VISUAL PRODUCTION STANDARD R4, #290/#8205406215",
+  "status": "DOWNTEMPO_R1_READY_FOR_QA08 (validación objetiva; perceptiva y aceptación pendientes)"
+}
