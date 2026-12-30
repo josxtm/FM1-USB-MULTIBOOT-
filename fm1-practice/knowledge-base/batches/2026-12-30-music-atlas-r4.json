@@ -1,0 +1,54 @@
+{
+  "schema": 2,
+  "version": "0.4.0-r4",
+  "date": "2026-12-30",
+  "quality": "research",
+  "limitations": "R4 conserva R3 y admite las 59 etiquetas pendientes como fichas editoriales. Atestación de nombres no equivale a validación de rasgos. 47 fichas con 116 referencias/pistas (25 documentadas, 91 pendientes); no son rankings. Sin auditoría independiente, ejecución de consumidores ni compatibilidad física. Destinos no habilitados: targets vacío.",
+  "tutorials": {},
+  "catalogue": [
+    {
+      "name": "FM1 ELECTRONIC MUSIC ATLAS R4",
+      "version": "0.4.0-r4",
+      "kind": "research",
+      "status": "candidate_pending_audit",
+      "url": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/issues/291",
+      "module": "music.atlas",
+      "targets": [],
+      "verification_status": "pending",
+      "evidence": [
+        {
+          "kind": "documentation",
+          "reference": "https://github.com/josxtm/FM1-USB-MULTIBOOT-/issues/291"
+        },
+        {
+          "kind": "documentation",
+          "reference": "https://en.wikipedia.org/w/index.php?title=List_of_electronic_music_genres&oldid=1393391058"
+        },
+        {
+          "kind": "documentation",
+          "reference": "https://ra.co/features/4511"
+        },
+        {
+          "kind": "documentation",
+          "reference": "https://daily.redbullmusicacademy.com/2018/01/new-beat-feature/"
+        }
+      ],
+      "artifact": {
+        "name": "FM1-ELECTRONIC-MUSIC-ATLAS-R4.zip",
+        "size": 1528570,
+        "sha256": "b57c01bd8f55d836de9c42dbcb3f67e748bd1d67ad87a6262bf48e265936b6a6",
+        "custody": "Drive hash verified; private locator not published"
+      },
+      "consumers_prepared": [
+        "MUSIC LAB",
+        "STUDIO LAB",
+        "SEQTIK",
+        "MUSIC ANALIZER",
+        "CHORDS",
+        "DSP LAB"
+      ],
+      "integration_status": {}
+    }
+  ],
+  "extra_leads": []
+}
