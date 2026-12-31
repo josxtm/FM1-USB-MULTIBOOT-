@@ -1,0 +1,38 @@
+   Compiling fm1-flow-lab v0.1.0 (/workspace/flow-lab)
+    Finished `release` profile [optimized] target(s) in 6.27s
+     Running unittests src/lib.rs (target/release/deps/fm1_flow_lab-44fd89680e667cbd)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/release/deps/fm1_flow_lab-f5e18f7f4eb2f729)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/lab.rs (target/release/deps/lab-a3eea6f5347e004d)
+
+running 7 tests
+test cli ... "Synthetic DC probe" ABI=1 rate=48000 frames=128
+Parameter { id: 0, name: "gain", min: 0.0, max: 1.0, default: 0.0625, label: "", stepped: false, choices: [], automatable: true }
+notes=1 peak=0.0625 after_off_first_L=0 p50_ns=1583 p99_ns=4243 max_ns=437809 over_budget=0
+notes=4 peak=0.25 after_off_first_L=0 p50_ns=2233 p99_ns=3469 max_ns=374416 over_budget=0
+notes=8 peak=0.5 after_off_first_L=0 p50_ns=2110 p99_ns=5350 max_ns=468593 over_budget=0
+notes=16 peak=1 after_off_first_L=0 p50_ns=2334 p99_ns=81834 max_ns=1177745 over_budget=0
+ok
+test fuel ... ok
+test invalid_metadata_and_gzip ... ok
+test rejects ... ok
+test sanitize ... ok
+test stereo_contract ... ok
+test voices_and_isolation ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+   Doc-tests fm1_flow_lab
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s

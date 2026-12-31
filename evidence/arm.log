@@ -1,0 +1,31 @@
+   Compiling libm v0.2.16
+   Compiling serde_core v1.0.230
+   Compiling wasmi_core v0.47.2
+   Compiling cfg-if v1.0.5
+   Compiling simd-adler32 v0.3.10
+   Compiling adler2 v2.0.1
+   Compiling bitflags v2.13.4
+   Compiling wasmparser v0.228.0
+   Compiling miniz_oxide v0.9.1
+   Compiling crc32fast v1.5.6
+   Compiling wasmi_ir v0.47.2
+   Compiling zmij v1.0.23
+   Compiling arrayvec v0.7.9
+   Compiling itoa v1.0.19
+   Compiling memchr v2.8.4
+   Compiling wasmi_collections v0.47.2
+   Compiling smallvec v1.16.7
+   Compiling multi-stash v0.2.0
+   Compiling spin v0.9.9
+   Compiling wasmi v0.47.2
+   Compiling serde_json v1.0.158
+   Compiling serde v1.0.230
+   Compiling flate2 v1.2.0
+   Compiling anyhow v1.0.105
+   Compiling base64 v0.22.1
+   Compiling fm1-flow-lab v0.1.0 (/workspace/flow-lab)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 41.89s
+   Compiling fm1-flow-lab v0.1.0 (/workspace/flow-lab)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.99s
+   Compiling fm1-flow-lab v0.1.0 (/workspace/flow-lab)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.61s

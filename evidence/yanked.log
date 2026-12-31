@@ -1,0 +1,5 @@
+    Updating crates.io index
+error: failed to select a version for the requirement `wasmi = "=0.47.1"`
+  version 0.47.1 is yanked
+location searched: crates.io index
+required by package `fm1-flow-lab v0.1.0 (/workspace/flow-lab)`

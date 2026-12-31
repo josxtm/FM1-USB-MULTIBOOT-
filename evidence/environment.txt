@@ -1,0 +1,13 @@
+Thu Dec 31 14:32:55 UTC 2026
+rustc 1.90.0 (1159e78c4 2025-09-14)
+binary: rustc
+commit-hash: 1159e78c4747b02ef996e55082b704c09b970588
+commit-date: 2025-09-14
+host: x86_64-unknown-linux-gnu
+release: 1.90.0
+LLVM version: 20.1.8
+cargo 1.90.0 (840b83a10 2025-07-30)
+596d69421865030de3139a3d3bc299df9fb032cc
+cd6829e3f40f1e19770cffd6d6e2955abcacef4f484a256201bb5148bfce034a  /tmp/daw/crates/daw-core/src/audio/flow.rs
+c8e3f4512d1468e960f7463587a05f7b97f1e1278f5aaf48de0856a53890885a  /tmp/daw/crates/daw-core/src/audio/flow/dsp.rs
+c8e3f4512d1468e960f7463587a05f7b97f1e1278f5aaf48de0856a53890885a  src/dsp.rs
