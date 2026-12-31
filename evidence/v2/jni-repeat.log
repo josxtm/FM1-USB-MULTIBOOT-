@@ -1,0 +1,7 @@
+   Compiling fm1-flow-lab v0.2.0 (/workspace/flow-lab)
+    Finished `release` profile [optimized] target(s) in 3.80s
+MIDI fragments, running status, real-time clock, CC, SysEx skip, release PASS 144/60/99 128/62/0 176/20/127 128/61/1
+JNI x86_64 frames=256 voices=1 peak=0.168190 p50_ns=984836 p99_ns=3293723 max_ns=8020785 over_budget=3
+JNI x86_64 frames=256 voices=4 peak=0.386587 p50_ns=1500271 p99_ns=3793245 max_ns=14031072 over_budget=6
+JNI x86_64 frames=256 voices=8 peak=0.444987 p50_ns=2079655 p99_ns=5785100 max_ns=10554573 over_budget=14
+JNI x86_64 frames=256 voices=16 peak=0.547200 p50_ns=3182273 p99_ns=6955779 max_ns=34247641 over_budget=33

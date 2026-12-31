@@ -1,0 +1,67 @@
+JSON 629783 b3be5876d7417a52ddba7a2691b94f1a7a0922fde2f205e704c1c975433671bb DSP 27737 5fb02aebb600edcc319d58e76e01e8c1115271831ea8e149a2e5ef081060be05 numpy 2.3.5
+base [0.03221121 0.03264206 0.03263874 0.03295048 0.03263087 0.03244186
+ 0.03206487 0.03226757 0.03220685 0.03229092 0.03232788 0.03227152
+ 0.03217415 0.03215258 0.03219848 0.03169551]
+key=60 Hz=261.626 amplitude=0.0322112 off_ratio=0.019196 other_min_ratio=0.9489 restored=0.0321451 ok=True
+key=61 Hz=277.183 amplitude=0.0326421 off_ratio=0.039646 other_min_ratio=0.9746 restored=0.0325397 ok=True
+key=62 Hz=293.665 amplitude=0.0326387 off_ratio=0.026353 other_min_ratio=0.9854 restored=0.0314098 ok=True
+key=63 Hz=311.127 amplitude=0.0329505 off_ratio=0.000955 other_min_ratio=0.9656 restored=0.0315112 ok=True
+key=64 Hz=329.628 amplitude=0.0326309 off_ratio=0.014482 other_min_ratio=0.9841 restored=0.0315277 ok=True
+key=65 Hz=349.228 amplitude=0.0324419 off_ratio=0.006487 other_min_ratio=0.9750 restored=0.0311199 ok=True
+key=66 Hz=369.994 amplitude=0.0320649 off_ratio=0.017331 other_min_ratio=0.9630 restored=0.0327020 ok=True
+key=67 Hz=391.995 amplitude=0.0322676 off_ratio=0.006474 other_min_ratio=0.9696 restored=0.0318310 ok=True
+key=68 Hz=415.305 amplitude=0.0322069 off_ratio=0.022028 other_min_ratio=0.9796 restored=0.0321807 ok=True
+key=69 Hz=440.000 amplitude=0.0322909 off_ratio=0.007962 other_min_ratio=0.9619 restored=0.0322580 ok=True
+key=70 Hz=466.164 amplitude=0.0323279 off_ratio=0.004285 other_min_ratio=0.9502 restored=0.0318425 ok=True
+key=71 Hz=493.883 amplitude=0.0322715 off_ratio=0.001704 other_min_ratio=0.9543 restored=0.0319923 ok=True
+key=72 Hz=523.251 amplitude=0.0321741 off_ratio=0.004979 other_min_ratio=0.9755 restored=0.0320244 ok=True
+key=73 Hz=554.365 amplitude=0.0321526 off_ratio=0.012479 other_min_ratio=0.9762 restored=0.0320024 ok=True
+key=74 Hz=587.330 amplitude=0.0321985 off_ratio=0.013360 other_min_ratio=0.9753 restored=0.0322759 ok=True
+key=75 Hz=622.254 amplitude=0.0316955 off_ratio=0.016862 other_min_ratio=0.9714 restored=0.0317021 ok=True
+independent 16 /16
+dry released rms 0.0
+velocity 1 rms 0.00028635683578848566
+velocity 32 rms 0.009157667718866929
+velocity 64 rms 0.01828091150928873
+velocity 96 rms 0.027335887610281034
+velocity 127 rms 0.03601192021418477
+repeat rms delta 0.0
+0 MasterGain range -60 -6 6 rms_delta 0.094378665 peak 0.793999
+1 Osc1Wave range 0 2 3 rms_delta 0.065828265 peak 0.265158
+2 Osc1Level range 0 80 100 rms_delta 0.020210436 peak 0.264518
+3 Osc2Wave range 0 3 3 rms_delta 0.057343497 peak 0.248916
+4 Osc2Semi range -24 0 24 rms_delta 0.063911603 peak 0.271553
+5 Osc2Detune range -50 7 50 rms_delta 0.062166541 peak 0.247227
+6 Osc2Level range 0 60 100 rms_delta 0.031073371 peak 0.304071
+7 SubLevel range 0 35 100 rms_delta 0.034734262 peak 0.307209
+8 NoiseLevel range 0 5 100 rms_delta 0.031183848 peak 0.32103
+9 Glide range 0 15 500 rms_delta 0.046531788 peak 0.245611
+10 Cutoff range 40 3200 18000 rms_delta 0.03194313 peak 0.234254
+11 Resonance range 0.5 1.8 12 rms_delta 0.013489583 peak 0.267442
+12 FilterEnvAmt range -100 45 100 rms_delta 0.027429687 peak 0.227077
+13 AmpAttack range 1 8 2000 rms_delta 0.031443938 peak 0.15031
+14 AmpDecay range 1 220 2000 rms_delta 0.006028398 peak 0.249548
+15 AmpSustain range 0 75 100 rms_delta 0.00636548 peak 0.268944
+16 AmpRelease range 1 280 5000 rms_delta 0.045504321 peak 0.256174
+17 FltAttack range 1 12 2000 rms_delta 0.014837487 peak 0.259432
+18 FltDecay range 1 350 2000 rms_delta 0.006622348 peak 0.25562
+19 FltSustain range 0 30 100 rms_delta 0.004436077 peak 0.253807
+20 FltRelease range 1 300 5000 rms_delta 0.007070032 peak 0.256174
+21 LfoWave range 0 0 3 rms_delta 0.00332826 peak 0.257805
+22 LfoTarget range 0 0 2 rms_delta 0.034478496 peak 0.227011
+23 LfoRate range 0.1 2.5 20 rms_delta 0.006265934 peak 0.242357
+24 LfoDepth range 0 15 100 rms_delta 0.016652199 peak 0.252087
+25 DelayTime range 20 320 1000 rms_delta 0.011430063 peak 0.256949
+26 DelayFeedback range 0 35 85 rms_delta 0.001410404 peak 0.256174
+27 DelayMix range 0 18 100 rms_delta 0.032176559 peak 0.252509
+28 ReverbSize range 0 55 100 rms_delta 0.0046148 peak 0.255492
+29 ReverbMix range 0 20 100 rms_delta 0.034120129 peak 0.311847
+audible_delta_above_1e-6 30 /30
+dry rms windows after off +100/220/340/700ms 0.0 0.0 0.0 0.0
+delay120 rms windows after off +100/220/340/700ms 0.009811018 0.0 0.0 0.0
+delay240 rms windows after off +100/220/340/700ms 0.005192384 0.009675012 0.0 0.0
+feedback rms windows after off +100/220/340/700ms 0.009811018 0.002628023 0.002082438 0.001103764
+room20 rms windows after off +100/220/340/700ms 0.004567973 0.002054824 0.00039918 1.58e-05
+room90 rms windows after off +100/220/340/700ms 0.009710473 0.014611664 0.007511653 0.004766226
+seconds_rendered=60 notes=1920 peak 0.5697697997093201 samples_over_1 0 output_sha256 b9eb8ac6f78c3726ecfaf0969473b5967302f5376a28460193ea881ac6442042 wall_sec 39.669849803000034
+tail_5s_rms 1.151707253974125e-09

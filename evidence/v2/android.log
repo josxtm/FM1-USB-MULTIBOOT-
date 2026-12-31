@@ -1,0 +1,75 @@
+    Finished `release` profile [optimized] target(s) in 0.04s
+----------
+1. WARNING in /workspace/flow-lab/android/Lab.java (at line 93)
+	dp(12), i.getSystemWindowInsetTop() + dp(8), dp(12), i.getSystemWindowInsetBottom());
+	          ^^^^^^^^^^^^^^^^^^^^^^^^^
+The method getSystemWindowInsetTop() from the type WindowInsets is deprecated
+----------
+2. WARNING in /workspace/flow-lab/android/Lab.java (at line 93)
+	dp(12), i.getSystemWindowInsetTop() + dp(8), dp(12), i.getSystemWindowInsetBottom());
+	                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+The method getSystemWindowInsetBottom() from the type WindowInsets is deprecated
+----------
+3. WARNING in /workspace/flow-lab/android/Lab.java (at line 373)
+	for (MidiDeviceInfo info : m.getDevices())
+	                             ^^^^^^^^^^^^
+The method getDevices() from the type MidiManager is deprecated
+----------
+3 problems (3 warnings)
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: CN=FM1 Flow Lab Test
+Signer #1 certificate SHA-256 digest: 16aa59c34765550446f6b034d4097bf9bd1b80dda8dea505e6fd7411bc5d6e8c
+Signer #1 certificate SHA-1 digest: f915beabe1e1f9481d87591df4ac220b6aacaebf
+Signer #1 certificate MD5 digest: a3dc401f15964133d5758ff38603fb2b
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 3072
+Signer #1 public key SHA-256 digest: 6e3948645b81e3f7b994791ee263ed9258ed6bcd6c73636faf24383f4bcf01d1
+Signer #1 public key SHA-1 digest: 06e8c9c0326b3f595adf0c355ba2d12805bacaea
+Signer #1 public key MD5 digest: 18a97a0a8bc42b904e9c9dca977d569c
+package: name='org.fm1.flowlab' versionCode='2' versionName='0.2.0' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'
+minSdkVersion:'26'
+targetSdkVersion:'35'
+application: label='FM1 Flow Lab' icon=''
+launchable-activity: name='org.fm1.flowlab.Lab'  label='' icon=''
+feature-group: label=''
+  uses-feature-not-required: name='android.software.midi'
+  uses-feature: name='android.hardware.faketouch'
+  uses-implied-feature: name='android.hardware.faketouch' reason='default feature for all apps'
+main
+supports-screens: 'small' 'normal' 'large' 'xlarge'
+supports-any-density: 'true'
+locales:
+densities:
+native-code: 'arm64-v8a'
+package: org.fm1.flowlab
+Archive:  /workspace/flow-lab/target/FM1-FLOW-LAB-001-0.2.0-arm64.apk
+    testing: AndroidManifest.xml      OK
+    testing: resources.arsc           OK
+    testing: assets/NOTICE.txt        OK
+    testing: classes.dex              OK
+    testing: lib/arm64-v8a/libflow.so   OK
+    testing: META-INF/LAB.SF          OK
+    testing: META-INF/LAB.RSA         OK
+    testing: META-INF/MANIFEST.MF     OK
+No errors detected in compressed data of /workspace/flow-lab/target/FM1-FLOW-LAB-001-0.2.0-arm64.apk.
+  Machine:                           AArch64
+  LOAD           0x000000 0x0000000000000000 0x0000000000000000 0x07205c 0x07205c R   0x4000
+  LOAD           0x07205c 0x000000000007605c 0x000000000007605c 0x131ae4 0x131ae4 R E 0x4000
+  LOAD           0x1a3b40 0x00000000001abb40 0x00000000001abb40 0x00ed48 0x00f4c0 RW  0x4000
+  LOAD           0x1b2888 0x00000000001be888 0x00000000001be888 0x000998 0x0012a0 RW  0x4000
+  0x0000000000000001 (NEEDED)       Shared library: [libdl.so]
+  0x0000000000000001 (NEEDED)       Shared library: [liblog.so]
+  0x0000000000000001 (NEEDED)       Shared library: [libm.so]
+  0x0000000000000001 (NEEDED)       Shared library: [libc.so]
+    48: 00000000000760bc   144 FUNC    GLOBAL DEFAULT    13 Java_org_fm1_flowlab_Lab_openSynth
+    49: 000000000007614c     8 FUNC    GLOBAL DEFAULT    13 Java_org_fm1_flowlab_Lab_closeSynth
+    50: 0000000000076154    16 FUNC    GLOBAL DEFAULT    13 Java_org_fm1_flowlab_Lab_event
+    51: 0000000000076164   144 FUNC    GLOBAL DEFAULT    13 Java_org_fm1_flowlab_Lab_render
+4a9ce6592520a4c543a800e4c382aaa93cebc23a4d1b99caffd1549e3b6d7009  /workspace/flow-lab/target/FM1-FLOW-LAB-001-0.2.0-arm64.apk

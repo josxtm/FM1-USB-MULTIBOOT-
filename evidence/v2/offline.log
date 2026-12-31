@@ -1,0 +1,9 @@
+strace -f -qq -e trace=network -o TRACE target/release/fm1-flow-lab ORIGINAL
+exit 0
+network lines 0
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  TRACE
+"FM1 SYNTH LAB" ABI=1 rate=48000 frames=128
+notes=1 peak=0.16538277 after_off_first_L=0.08473002 p50_ns=479219 p99_ns=1411242 max_ns=2626066 over_budget=0
+notes=4 peak=0.36205187 after_off_first_L=-0.1687592 p50_ns=700265 p99_ns=1759878 max_ns=7420453 over_budget=2
+notes=8 peak=0.44498676 after_off_first_L=-0.13708536 p50_ns=997643 p99_ns=2154752 max_ns=4012462 over_budget=5
+notes=16 peak=0.5471996 after_off_first_L=-0.18589471 p50_ns=1598424 p99_ns=3433968 max_ns=5235854 over_budget=27

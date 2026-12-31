@@ -1,0 +1,33 @@
+2026-12-31T14:57:39Z
+608c6a5222ac8f1b6dabfd43f83370e605cb961d
+9a439b740261d4e6005581006fe5b6fa7d8568b9
+cargo 1.90.0 (840b83a10 2025-07-30)
+rustc 1.90.0 (1159e78c4 2025-09-14)
+binary: rustc
+commit-hash: 1159e78c4747b02ef996e55082b704c09b970588
+commit-date: 2025-09-14
+host: x86_64-unknown-linux-gnu
+release: 1.90.0
+LLVM version: 20.1.8
+openjdk version "21.0.13" 2026-10-20
+OpenJDK Runtime Environment (build 21.0.13+9-1-deb13u2-Debian)
+OpenJDK 64-Bit Server VM (build 21.0.13+9-1-deb13u2-Debian, mixed mode, sharing)
+Python 3.12.14
+Pkg.Desc = Android NDK
+Pkg.Revision = 27.2.12479018
+Pkg.BaseRevision = 27.2.12479018
+Pkg.ReleaseName = r27c
+c8e3f4512d1468e960f7463587a05f7b97f1e1278f5aaf48de0856a53890885a  src/dsp.rs
+386eb5d38f2fdf50de38d5dce7a8672a9a4b40803810bf05a3c5d8584c8802d7  Cargo.lock
+4a9ce6592520a4c543a800e4c382aaa93cebc23a4d1b99caffd1549e3b6d7009  release/FM1-FLOW-LAB-001-0.2.0-arm64.apk
+Verifying alignment of release/FM1-FLOW-LAB-001-0.2.0-arm64.apk (4)...
+      49 AndroidManifest.xml (OK - compressed)
+     904 resources.arsc (OK)
+     991 assets/NOTICE.txt (OK - compressed)
+    7668 classes.dex (OK - compressed)
+   32768 lib/arm64-v8a/libflow.so (OK)
+ 1817221 META-INF/LAB.SF (OK - compressed)
+ 1817674 META-INF/LAB.RSA (OK - compressed)
+ 1819173 META-INF/MANIFEST.MF (OK - compressed)
+Verification succesful
+5fb02aebb600edcc319d58e76e01e8c1115271831ea8e149a2e5ef081060be05

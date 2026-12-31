@@ -1,0 +1,6 @@
+    Finished `release` profile [optimized] target(s) in 0.15s
+MIDI fragments, running status, real-time clock, CC, SysEx skip, release PASS 144/60/99 128/62/0 176/20/127 128/61/1
+JNI x86_64 frames=256 voices=1 peak=0.168190 p50_ns=992289 p99_ns=2855996 max_ns=5683859 over_budget=1
+JNI x86_64 frames=256 voices=4 peak=0.386587 p50_ns=1495656 p99_ns=4273067 max_ns=6833078 over_budget=3
+JNI x86_64 frames=256 voices=8 peak=0.444987 p50_ns=2126669 p99_ns=5840365 max_ns=13606278 over_budget=16
+JNI x86_64 frames=256 voices=16 peak=0.547200 p50_ns=3465537 p99_ns=11915309 max_ns=83153540 over_budget=177

@@ -1,5 +1,7 @@
-# Criterios de cierre
+# Criterios de cierre · 0.2.0
 
-1. Laboratorio FM1 debe registrar procedencia, permiso y SHA-256 del original, ejecutar la CLI y contrastar cada parámetro al mínimo, valor inicial y máximo con capturas PCM.
-2. Verificar notas superpuestas por frecuencias independientes, liberación y robo de voces. Registrar resultados aunque el instrumento sea monofónico.
-3. En Android ARM64 registrar SoC, API, NDK, tasa y ruta de audio. Repetir sin red, medir p99, máximo, pérdidas y consumo sostenido frente al presupuesto de cada bloque antes de considerar integración. Mantener SEQTIK separado.
+Completadas en Linux la validación del original y la prueba de independencia de 16 voces. Compilada y firmada la APK ARM64 de laboratorio.
+
+1. Probar en teléfono ARM64 con el original, sin red y con MIDI físico según README.md. Registrar latencia, interrupciones, tasa, consumo y comportamiento al pausar y reiniciar.
+2. Medir sesiones prolongadas de 1, 4, 8 y 16 notas. Revisar presupuesto, tamaño de cola y búfer con el DSP intacto. No aprobar tiempo real sin evidencia física.
+3. Reconciliar custodia de Biblioteca y acuse siguiendo ARCHIVE v1.4 y DIR-SYNC. Mantener el laboratorio fuera de SEQTIK y sin merge.

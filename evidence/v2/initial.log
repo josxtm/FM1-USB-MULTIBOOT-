@@ -1,0 +1,35 @@
+"FM1 SYNTH LAB" ABI=1 rate=48000 frames=128
+Parameter { id: 0, name: "MasterGain", min: -60.0, max: 6.0, default: -6.0, label: "dB", stepped: false, choices: [], automatable: true }
+Parameter { id: 1, name: "Osc1Wave", min: 0.0, max: 3.0, default: 2.0, label: "", stepped: true, choices: ["Sine", "Triangle", "Saw", "Square"], automatable: true }
+Parameter { id: 2, name: "Osc1Level", min: 0.0, max: 100.0, default: 80.0, label: "%", stepped: false, choices: [], automatable: true }
+Parameter { id: 3, name: "Osc2Wave", min: 0.0, max: 3.0, default: 3.0, label: "", stepped: true, choices: ["Sine", "Triangle", "Saw", "Square"], automatable: true }
+Parameter { id: 4, name: "Osc2Semi", min: -24.0, max: 24.0, default: 0.0, label: "st", stepped: true, choices: [], automatable: true }
+Parameter { id: 5, name: "Osc2Detune", min: -50.0, max: 50.0, default: 7.0, label: "cents", stepped: false, choices: [], automatable: true }
+Parameter { id: 6, name: "Osc2Level", min: 0.0, max: 100.0, default: 60.0, label: "%", stepped: false, choices: [], automatable: true }
+Parameter { id: 7, name: "SubLevel", min: 0.0, max: 100.0, default: 35.0, label: "%", stepped: false, choices: [], automatable: true }
+Parameter { id: 8, name: "NoiseLevel", min: 0.0, max: 100.0, default: 5.0, label: "%", stepped: false, choices: [], automatable: true }
+Parameter { id: 9, name: "Glide", min: 0.0, max: 500.0, default: 15.0, label: "ms", stepped: false, choices: [], automatable: true }
+Parameter { id: 10, name: "Cutoff", min: 40.0, max: 18000.0, default: 3200.0, label: "Hz", stepped: false, choices: [], automatable: true }
+Parameter { id: 11, name: "Resonance", min: 0.5, max: 12.0, default: 1.8, label: "", stepped: false, choices: [], automatable: true }
+Parameter { id: 12, name: "FilterEnvAmt", min: -100.0, max: 100.0, default: 45.0, label: "%", stepped: false, choices: [], automatable: true }
+Parameter { id: 13, name: "AmpAttack", min: 1.0, max: 2000.0, default: 8.0, label: "ms", stepped: false, choices: [], automatable: true }
+Parameter { id: 14, name: "AmpDecay", min: 1.0, max: 2000.0, default: 220.0, label: "ms", stepped: false, choices: [], automatable: true }
+Parameter { id: 15, name: "AmpSustain", min: 0.0, max: 100.0, default: 75.0, label: "%", stepped: false, choices: [], automatable: true }
+Parameter { id: 16, name: "AmpRelease", min: 1.0, max: 5000.0, default: 280.0, label: "ms", stepped: false, choices: [], automatable: true }
+Parameter { id: 17, name: "FltAttack", min: 1.0, max: 2000.0, default: 12.0, label: "ms", stepped: false, choices: [], automatable: true }
+Parameter { id: 18, name: "FltDecay", min: 1.0, max: 2000.0, default: 350.0, label: "ms", stepped: false, choices: [], automatable: true }
+Parameter { id: 19, name: "FltSustain", min: 0.0, max: 100.0, default: 30.0, label: "%", stepped: false, choices: [], automatable: true }
+Parameter { id: 20, name: "FltRelease", min: 1.0, max: 5000.0, default: 300.0, label: "ms", stepped: false, choices: [], automatable: true }
+Parameter { id: 21, name: "LfoWave", min: 0.0, max: 3.0, default: 0.0, label: "", stepped: true, choices: ["Sine", "Triangle", "Saw", "Square"], automatable: true }
+Parameter { id: 22, name: "LfoTarget", min: 0.0, max: 2.0, default: 0.0, label: "", stepped: true, choices: ["Cutoff", "Pitch", "Amp"], automatable: true }
+Parameter { id: 23, name: "LfoRate", min: 0.1, max: 20.0, default: 2.5, label: "Hz", stepped: false, choices: [], automatable: true }
+Parameter { id: 24, name: "LfoDepth", min: 0.0, max: 100.0, default: 15.0, label: "%", stepped: false, choices: [], automatable: true }
+Parameter { id: 25, name: "DelayTime", min: 20.0, max: 1000.0, default: 320.0, label: "ms", stepped: false, choices: [], automatable: true }
+Parameter { id: 26, name: "DelayFeedback", min: 0.0, max: 85.0, default: 35.0, label: "%", stepped: false, choices: [], automatable: true }
+Parameter { id: 27, name: "DelayMix", min: 0.0, max: 100.0, default: 18.0, label: "%", stepped: false, choices: [], automatable: true }
+Parameter { id: 28, name: "ReverbSize", min: 0.0, max: 100.0, default: 55.0, label: "%", stepped: false, choices: [], automatable: true }
+Parameter { id: 29, name: "ReverbMix", min: 0.0, max: 100.0, default: 20.0, label: "%", stepped: false, choices: [], automatable: true }
+notes=1 peak=0.16538277 after_off_first_L=0.08473002 p50_ns=523999 p99_ns=3677648 max_ns=6385414 over_budget=21
+notes=4 peak=0.36205187 after_off_first_L=-0.1687592 p50_ns=813396 p99_ns=4316583 max_ns=10357062 over_budget=71
+notes=8 peak=0.44498676 after_off_first_L=-0.13708536 p50_ns=1084696 p99_ns=3516897 max_ns=5135968 over_budget=47
+notes=16 peak=0.5471996 after_off_first_L=-0.18589471 p50_ns=1901842 p99_ns=4602715 max_ns=6984931 over_budget=205
