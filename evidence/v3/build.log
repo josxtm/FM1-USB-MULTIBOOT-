@@ -1,0 +1,177 @@
+    Finished `release` profile [optimized] target(s) in 0.09s
+CMake Deprecation Warning at /tmp/android/android-ndk-r27c/build/cmake/android.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /workspace/flow-lab/target/mobile/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  CMakeLists.txt:2 (project)
+
+
+CMake Deprecation Warning at /tmp/android/android-ndk-r27c/build/cmake/android-legacy.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /tmp/android/android-ndk-r27c/build/cmake/android.toolchain.cmake:55 (include)
+  /workspace/flow-lab/target/mobile/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  CMakeLists.txt:2 (project)
+
+
+CMake Deprecation Warning at /tmp/android/android-ndk-r27c/build/cmake/flags.cmake:18 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /tmp/buildtools/cmake/data/share/cmake-3.31/Modules/Platform/Android-Clang.cmake:23 (include)
+  /tmp/buildtools/cmake/data/share/cmake-3.31/Modules/Platform/Android-Clang-ASM.cmake:1 (include)
+  /tmp/buildtools/cmake/data/share/cmake-3.31/Modules/CMakeASMInformation.cmake:38 (include)
+  CMakeLists.txt:2 (project)
+
+
+CMake Deprecation Warning at /tmp/oboe/CMakeLists.txt:1 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+
+
+-- WAMR version: 2.4.1
+-- Build Configurations:
+     Build as target AARCH64
+     Build for platform android
+     CMAKE_BUILD_TYPE Release
+     BUILD_SHARED_LIBS OFF
+     WAMR Interpreter disabled
+     Fast interpreter disabled
+     WAMR AOT enabled
+     WAMR Fast JIT disabled
+     WAMR LLVM ORC JIT disabled
+     Libc builtin disabled
+     Libc WASI disabled
+     Multiple modules disabled
+     Hardware boundary check disabled
+     Wakeup of blocking operations enabled
+     GC performance profiling disabled
+     Quick AOT/JIT entries enabled
+     AOT intrinsics enabled
+     Shrunk memory enabled
+     Extended constant expression disabled
+-- About Wasm Proposals:
+     Always-on:
+       "Multi-value"
+       "Non-trapping float-to-int conversions"
+       "Sign-extension operators"
+       "WebAssembly C and C++ API"
+     Configurable. 0 is OFF. 1 is ON:
+       "Bulk Memory Operation" via WAMR_BUILD_BULK_MEMORY: 1
+       "Extended Constant Expressions" via WAMR_BUILD_EXTENDED_CONST_EXPR: 0
+       "Fixed-width SIMD" via WAMR_BUILD_SIMD: 0
+       "Garbage collection" via WAMR_BUILD_GC: 0
+       "Legacy Exception handling" via WAMR_BUILD_EXCE_HANDLING: 0
+       "Memory64" via WAMR_BUILD_MEMORY64: 0
+       "Multiple memories" via WAMR_BUILD_MULTI_MEMORY: 0
+       "Reference Types" via WAMR_BUILD_REF_TYPES: 1
+       "Reference-Typed Strings" via WAMR_BUILD_STRINGREF: 0
+       "Tail call" via WAMR_BUILD_TAIL_CALL: 0
+       "Threads" via WAMR_BUILD_SHARED_MEMORY: 0
+       "Typed Function References" via WAMR_BUILD_GC: 0
+     Unsupported (>= Phase4):
+       "Branch Hinting"
+       "Custom Annotation Syntax in the Text Format"
+       "Exception handling"
+       "Import/Export of Mutable Globals"
+       "JS String Builtins"
+       "Relaxed SIMD"
+
+-- Configuring done (0.1s)
+-- Generating done (0.0s)
+-- Build files have been written to: /workspace/flow-lab/target/mobile
+ninja: no work to do.
+----------
+1. WARNING in /workspace/flow-lab/android/Lab.java (at line 91)
+	dp(12), i.getSystemWindowInsetTop() + dp(8), dp(12), i.getSystemWindowInsetBottom());
+	          ^^^^^^^^^^^^^^^^^^^^^^^^^
+The method getSystemWindowInsetTop() from the type WindowInsets is deprecated
+----------
+2. WARNING in /workspace/flow-lab/android/Lab.java (at line 91)
+	dp(12), i.getSystemWindowInsetTop() + dp(8), dp(12), i.getSystemWindowInsetBottom());
+	                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+The method getSystemWindowInsetBottom() from the type WindowInsets is deprecated
+----------
+3. WARNING in /workspace/flow-lab/android/Lab.java (at line 405)
+	for (MidiDeviceInfo info : m.getDevices())
+	                             ^^^^^^^^^^^^
+The method getDevices() from the type MidiManager is deprecated
+----------
+3 problems (3 warnings)
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: CN=FM1 Flow Lab Test
+Signer #1 certificate SHA-256 digest: 16aa59c34765550446f6b034d4097bf9bd1b80dda8dea505e6fd7411bc5d6e8c
+Signer #1 certificate SHA-1 digest: f915beabe1e1f9481d87591df4ac220b6aacaebf
+Signer #1 certificate MD5 digest: a3dc401f15964133d5758ff38603fb2b
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 3072
+Signer #1 public key SHA-256 digest: 6e3948645b81e3f7b994791ee263ed9258ed6bcd6c73636faf24383f4bcf01d1
+Signer #1 public key SHA-1 digest: 06e8c9c0326b3f595adf0c355ba2d12805bacaea
+Signer #1 public key MD5 digest: 18a97a0a8bc42b904e9c9dca977d569c
+package: name='org.fm1.flowlab' versionCode='3' versionName='0.3.0' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'
+minSdkVersion:'26'
+targetSdkVersion:'35'
+application: label='FM1 Flow Lab' icon=''
+launchable-activity: name='org.fm1.flowlab.Lab'  label='' icon=''
+feature-group: label=''
+  uses-feature-not-required: name='android.software.midi'
+  uses-feature: name='android.hardware.faketouch'
+  uses-implied-feature: name='android.hardware.faketouch' reason='default feature for all apps'
+main
+supports-screens: 'small' 'normal' 'large' 'xlarge'
+supports-any-density: 'true'
+locales:
+densities:
+native-code: 'arm64-v8a'
+package: org.fm1.flowlab
+Archive:  /workspace/flow-lab/target/FM1-FLOW-LAB-002-0.3.0-arm64.apk
+    testing: AndroidManifest.xml      OK
+    testing: resources.arsc           OK
+    testing: assets/NOTICE.txt        OK
+    testing: classes.dex              OK
+    testing: lib/arm64-v8a/libflow.so   OK
+    testing: META-INF/LAB.SF          OK
+    testing: META-INF/LAB.RSA         OK
+    testing: META-INF/MANIFEST.MF     OK
+No errors detected in compressed data of /workspace/flow-lab/target/FM1-FLOW-LAB-002-0.3.0-arm64.apk.
+  Machine:                           AArch64
+  LOAD           0x000000 0x0000000000000000 0x0000000000000000 0x210710 0x210710 R E 0x4000
+  LOAD           0x210710 0x0000000000214710 0x0000000000214710 0x013c68 0x0148f0 RW  0x4000
+  LOAD           0x224378 0x000000000022c378 0x000000000022c378 0x0016b8 0x0026c8 RW  0x4000
+  0x0000000000000001 (NEEDED)       Shared library: [liblog.so]
+  0x0000000000000001 (NEEDED)       Shared library: [libdl.so]
+  0x0000000000000001 (NEEDED)       Shared library: [libm.so]
+  0x0000000000000001 (NEEDED)       Shared library: [libOpenSLES.so]
+  0x0000000000000001 (NEEDED)       Shared library: [libc.so]
+   108: 000000000009ee0c   120 FUNC    GLOBAL DEFAULT    14 Java_org_fm1_flowlab_Lab_enqueue
+   114: 000000000009de3c   720 FUNC    GLOBAL DEFAULT    14 Java_org_fm1_flowlab_Lab_playNative
+   133: 000000000009ee84    20 FUNC    GLOBAL DEFAULT    14 Java_org_fm1_flowlab_Lab_requestStop
+   138: 000000000009ee98   112 FUNC    GLOBAL DEFAULT    14 Java_org_fm1_flowlab_Lab_releaseSession
+   141: 000000000009dd20   284 FUNC    GLOBAL DEFAULT    14 Java_org_fm1_flowlab_Lab_createSession
+   142: 000000000009ef08   272 FUNC    GLOBAL DEFAULT    14 Java_org_fm1_flowlab_Lab_snapshot
+050ed1aa5259be6b74dd66b70b78dce3148641dd4c4499b71ede19323f9495a0  /workspace/flow-lab/target/FM1-FLOW-LAB-002-0.3.0-arm64.apk

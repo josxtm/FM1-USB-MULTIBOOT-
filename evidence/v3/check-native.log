@@ -1,0 +1,33 @@
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: CN=FM1 Flow Lab Test
+Signer #1 certificate SHA-256 digest: 16aa59c34765550446f6b034d4097bf9bd1b80dda8dea505e6fd7411bc5d6e8c
+Signer #1 certificate SHA-1 digest: f915beabe1e1f9481d87591df4ac220b6aacaebf
+Signer #1 certificate MD5 digest: a3dc401f15964133d5758ff38603fb2b
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 3072
+Signer #1 public key SHA-256 digest: 6e3948645b81e3f7b994791ee263ed9258ed6bcd6c73636faf24383f4bcf01d1
+Signer #1 public key SHA-1 digest: 06e8c9c0326b3f595adf0c355ba2d12805bacaea
+Signer #1 public key MD5 digest: 18a97a0a8bc42b904e9c9dca977d569c
+Verifying alignment of release/FM1-FLOW-LAB-002-0.3.0-arm64.apk (4)...
+      49 AndroidManifest.xml (OK - compressed)
+     904 resources.arsc (OK)
+     991 assets/NOTICE.txt (OK - compressed)
+    8461 classes.dex (OK - compressed)
+   32768 lib/arm64-v8a/libflow.so (OK)
+ 2286565 META-INF/LAB.SF (OK - compressed)
+ 2287016 META-INF/LAB.RSA (OK - compressed)
+ 2288514 META-INF/MANIFEST.MF (OK - compressed)
+Verification succesful
+package: org.fm1.flowlab
+ZIP OK, original digest present, no raw export, DSP, WAV or key file, notices match ignoring trailing whitespace
+FM1-FLOW-LAB-002-0.3.0-arm64.apk 2294334 050ed1aa5259be6b74dd66b70b78dce3148641dd4c4499b71ede19323f9495a0
+PASS AOT digest in DEX, no AOT payload, six JNI names present, no per-block JNI render, ELF64 AArch64
+FAIL SHA256 mismatch
+PASS x86_64 benchmark rejected ARM binary before loading

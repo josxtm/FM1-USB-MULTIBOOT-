@@ -1,32 +1,30 @@
-# FM1-FLOW-LAB-001 · 0.2.0
+# FM1-FLOW-LAB-002 · 0.3.0 experimental
 
-Prototipo autónomo para ensayos físicos de FM1 SYNTH LAB con Wasmi 0.47.2. La verificación del instrumento original en Linux acreditó 30 parámetros y 16 voces independientes. Se observaron bloques tardíos. La versión Android está compilada y firmada, pendiente de ejecutar en un teléfono.
+Laboratorio Android ARM64 para comparar WAMR AOT y Wasmi con el instrumento original. Se recomienda probar primero WAMR con una pista. El banco Linux encontró margen para varias instancias y retrasos ocasionales. Falta medir esta versión en el teléfono.
 
-[Descargar APK ARM64](release/FM1-FLOW-LAB-001-0.2.0-arm64.apk) · [Informe técnico](REPORT.md) · [Huellas](SHA256SUMS) · [Registro de dirección](https://github.com/josxtm/FM1-USB-MULTIBOOT-/issues/264)
+[APK de prueba](release/FM1-FLOW-LAB-002-0.3.0-arm64.apk) · [Informe](REPORT.md) · [Datos](evidence/v3/results.csv) · [SHA-256](SHA256SUMS) · [Compilación y banco](android/BUILD.md) · [DIR-SYNC](https://github.com/josxtm/FM1-USB-MULTIBOOT-/issues/264)
 
-## Prueba física
+## Preparación
 
-1. Utiliza Android 8 o posterior, ABI arm64-v8a y un volumen inicial bajo. Copia al teléfono la APK y el archivo privado FM1_SYNTH_LAB_v1.fmx.json sin editar. Compara la huella de la APK con el informe. Instala la versión de prueba con el instalador del dispositivo o mediante `adb install release/FM1-FLOW-LAB-001-0.2.0-arm64.apk`. La clave de laboratorio no es una clave de producción.
-2. Activa modo avión, abre FM1 Flow Lab, pulsa **Abrir FMX**, elige el archivo local y pulsa **Iniciar**. La aplicación exige coincidencia binaria SHA-256. El original y el HTML permanecen fuera del paquete. Sin el archivo la aplicación no genera audio. La app no guarda una copia persistente.
-3. Pulsa las notas para mantenerlas o soltarlas. Prueba 1, 4, 8 y 16 teclas durante un minuto por carga. **Soltar 16** libera las teclas de la pantalla. **Silenciar** detiene el motor. Al salir de la aplicación el audio se detiene.
-4. Prueba los 30 controles y **Barrido** para automatizar el corte del filtro. Al parar el barrido vuelve el valor del deslizador. Para un teclado externo, conecta el controlador antes de pulsar **MIDI**. Se usa el puerto de salida 0 del primer dispositivo con salida. Los canales se combinan. CC 20–49 controlan los parámetros 0–29. CC 120 y 123 detienen el motor.
-5. Anota SoC, API, versión, ruta, volumen, tasa efectiva de salida, notas activas, tiempo, bloques tardíos, máximo en µs y cortes indicados por AudioTrack. Los contadores son acumulativos desde **Iniciar**. Para comparar cargas, detén y reinicia. Registra además ruido, latencia, recuperación tras pausa y notas atascadas. No dar por aprobado el tiempo real a partir de la mediana.
+1. Comprueba la huella de la APK en el informe. Instala en Android 8 o posterior arm64-v8a. Puede actualizar la 0.2.0 oficial del banco, con idéntico paquete y certificado, mediante `adb install -r release/FM1-FLOW-LAB-002-0.3.0-arm64.apk`. La aplicación carece de permisos de red.
+2. Guarda en el teléfono el JSON original y el archivo privado de extensión .aot para **aarch64** entregado por separado. Ambos se verifican por SHA-256 antes de la carga. No renombres ni edites el contenido. El JSON por sí solo permite usar Wasmi. El paquete público no contiene el instrumento ni su código nativo.
+3. Activa modo avión, baja el volumen y pulsa **Abrir FMX**. Selecciona el JSON. Pulsa **Cargar AOT** y selecciona el archivo ARM64. El botón mostrará **WAMR AOT** y permitirá alternar con Wasmi. Si el selector no presenta el archivo, revisa que esté descargado en almacenamiento local. No se conserva una copia al reiniciar.
+4. Si necesitas reconstruir el AOT, sigue la [receta privada](android/BUILD.md). La aplicación admite exclusivamente la huella fijada. No acepta código arbitrario.
 
-## Reproducción del banco offline
+## Medición repetible
 
-Instala Rust 1.90.0, Python 3.12 con NumPy 2.3.5 y las herramientas indicadas en [Android](android/BUILD.md). Descarga una vez las dependencias con `cargo fetch --locked` tras instalar el destino ARM64. Conserva la caché. Los comandos siguientes se ejecutan desde la raíz con FMX apuntando al original.
+- Toca el selector de pistas para recorrer 1, 2, 4 y 8. **Test ×16** dispara 16 notas sostenidas por pista con los parámetros originales y procesa 46.060 bloques de 256 tramas a 48 kHz. A ritmo nominal son 245,65 segundos. La prueba mantiene la pantalla despierta y termina automáticamente. No cambies de aplicación durante el ensayo. En caso de sobrecarga, pulsa **Silenciar** y registra el número de bloques alcanzado.
+- Durante el test se ignoran los controles manuales y MIDI. **Iniciar** activa en cambio el modo manual. Los 16 botones, el barrido de filtro y los 30 parámetros afectan a todas las pistas. MIDI utiliza la primera salida disponible del controlador, todos los canales, notas y CC 20–49. CC 120 o 123 detienen el motor.
+- Mantén pulsadas las cifras para copiar el modelo, API, motor, carga y lectura. Anota también versión, ruta, temperatura inicial, estado de batería, interrupciones y escucha. Alterna el orden de los motores y deja enfriar el dispositivo entre repeticiones.
 
-~~~sh
-export FMX=/ruta/privada/FM1_SYNTH_LAB_v1.fmx.json
-sha256sum -c SHA256SUMS
-cargo test --release --frozen -- --test-threads=1
-CARGO_PROFILE_RELEASE_PANIC=abort cargo build --release --frozen --lib --bins
-target/release/fm1-flow-lab "$FMX"
-OPENBLAS_NUM_THREADS=1 python3 measure.py "$FMX" voices automate fx soak
-bash tests/jni.sh "$FMX"
-python3 tests/check_apk.py release/*.apk "$FMX"
-~~~
+| Indicador | Lectura |
+|---|---|
+| Tarde | Bloques del productor por encima de 5.333,33 µs. Incluye eventos y mezcla. |
+| Media, máx y DSP | Microsegundos por bloque y porcentaje medio del presupuesto temporal. No representa uso total de CPU. |
+| XRuns | Contador del flujo de salida Oboe. Un guion indica que el dato no está disponible. |
+| Vacíos | Llamadas de salida sin suficientes datos y tramas completadas con silencio. Pueden coincidir con XRuns. No sumarlos como si fueran cortes distintos. |
+| Búfer | Tamaño comunicado por Oboe en tramas. La cola de la aplicación es independiente. |
 
-El banco publica medidas numéricas. La CLI requiere el original local. Nunca se emplea un WAV. Los ensayos de polifonía y efectos usan ajustes temporales mediante el ABI. El código de síntesis permanece intacto.
+El programa detiene el flujo al término del cálculo. Los bloques producidos y las tramas reproducidas pueden diferir por el contenido restante de los búferes. El test no mide latencia acústica. No es una autorización de integración.
 
-[Revisión inicial y licencias](HISTORY-0.1.0.md) · [Cambios](CHANGELOG.md) · [Incidencias](KNOWN_ISSUES.md) · [Siguientes criterios](ROADMAP.md)
+[Historial 0.2.0](HISTORY-0.2.0.md) · [Informe 0.2.0](REPORT-0.2.0.md) · [Historial 0.1.0](HISTORY-0.1.0.md) · [Cambios](CHANGELOG.md) · [Incidencias](KNOWN_ISSUES.md) · [Criterios pendientes](ROADMAP.md)

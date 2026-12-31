@@ -5,3 +5,9 @@ Completadas en Linux la validación del original y la prueba de independencia de
 1. Probar en teléfono ARM64 con el original, sin red y con MIDI físico según README.md. Registrar latencia, interrupciones, tasa, consumo y comportamiento al pausar y reiniciar.
 2. Medir sesiones prolongadas de 1, 4, 8 y 16 notas. Revisar presupuesto, tamaño de cola y búfer con el DSP intacto. No aprobar tiempo real sin evidencia física.
 3. Reconciliar custodia de Biblioteca y acuse siguiendo ARCHIVE v1.4 y DIR-SYNC. Mantener el laboratorio fuera de SEQTIK y sin merge.
+
+## 0.3.0 · cierre técnico pendiente
+
+1. Repetir 46.060 bloques en el mismo teléfono, primero con una pista por motor. Registrar tasa de tardíos, máximo, vacíos, XRuns si están disponibles, latencia y cortes percibidos. Comparar con el 3,52 % y los cuatro cortes comunicados en 0.2.0.
+2. Ensayar 2, 4 y 8 pistas en sesiones separadas. Aceptar una carga solo tras comprobar estabilidad sostenida y ausencia de cortes o vacíos. Detener ante sobrecarga. No extrapolar de QEMU ni de Linux al dispositivo.
+3. Reconciliar la copia principal y el acuse por los mecanismos FM1 existentes. Sin activar integraciones ni automatizaciones.

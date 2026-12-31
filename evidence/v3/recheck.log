@@ -1,0 +1,11 @@
+A/B samples=262144 max_abs=0 relative_rms=0
+isolated=8 engine=WAMR
+isolated=8 engine=Wasmi
+WAMR tracks=1 voices=16 frames=256 blocks=1000 mean_us=255.01 p50_us=196.21 p95_us=453.89 p99_us=872.11 max_us=3919.44 late=0 peak=0.17618638
+Wasmi tracks=1 voices=16 frames=256 blocks=1000 mean_us=3869.24 p50_us=3417.93 p95_us=6413.05 p99_us=8164.66 max_us=20955.07 late=112 peak=0.17618638
+WAMR tracks=2 voices=32 frames=256 blocks=1000 mean_us=485.71 p50_us=421.91 p95_us=835.93 p99_us=1192.66 max_us=4181.36 late=0 peak=0.17547446
+Wasmi tracks=2 voices=32 frames=256 blocks=1000 mean_us=7193.27 p50_us=6620.68 p95_us=10106.88 p99_us=13815.50 max_us=85186.98 late=991 peak=0.17547446
+WAMR tracks=4 voices=64 frames=256 blocks=1000 mean_us=1052.87 p50_us=894.64 p95_us=1758.73 p99_us=2925.34 max_us=13428.78 late=3 peak=0.17615955
+Wasmi tracks=4 voices=64 frames=256 blocks=1000 mean_us=14461.72 p50_us=13513.13 p95_us=20046.66 p99_us=24969.85 max_us=105798.83 late=1000 peak=0.17615955
+WAMR tracks=8 voices=128 frames=256 blocks=1000 mean_us=1942.86 p50_us=1797.79 p95_us=2935.09 p99_us=4227.95 max_us=6658.45 late=3 peak=0.17151995
+Wasmi tracks=8 voices=128 frames=256 blocks=1000 mean_us=30027.76 p50_us=27906.88 p95_us=44029.14 p99_us=58934.19 max_us=143663.18 late=1000 peak=0.17151995

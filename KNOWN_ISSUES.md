@@ -13,3 +13,10 @@
 - La comparación binaria de avisos detectó una línea vacía de diferencia en NOTICE.txt. El contenido coincide ignorando espacios finales.
 - Abierto el rendimiento en tiempo real. En Linux el p99 a 16 voces excede el presupuesto. Sin teléfono, MIDI físico, perfil térmico ni latencia de extremo a extremo. Registro y seguimiento en REPORT.md.
 - Custodia principal bloqueada por falta de interfaz de Biblioteca. La verificación del proveedor se distingue del SHA-256 calculado tras una descarga.
+
+## 0.3.0 · 2026-12-31
+
+- 0.2.0 cuenta ya con una medición física comunicada por el propietario. La 0.3.0 sigue pendiente de instalación y ensayo Android, incluida la admisión del código AOT por el dispositivo. Bajo carga extrema la cola puede quedarse sin datos. XRun no disponible se muestra con un guion.
+- Herramientas de Linux. El lanzador pip devolvió “cannot execute: required file not found”. Se utilizó python3 -m pip para obtener CMake y Ninja en un directorio temporal. En la primera prueba ARM, ld.lld indicó “cannot open /usr/aarch64-linux-gnu/lib/libm-2.41.a”. Se fijó el sysroot del enlazador y pasó la ejecución QEMU. El NDK y Oboe emiten avisos de compatibilidad CMake. Continúan tres avisos de API Java obsoleta por compatibilidad.
+- El ensayo largo finaliza al producir el último bloque. El flujo puede detenerse antes de reproducir la cola restante. En el teléfono se requiere mantener la aplicación en primer plano. Una recreación de la actividad exige volver a importar los archivos.
+- La Biblioteca no expone una herramienta de archivo verificable. Se utiliza la réplica permitida. El estado de custodia de cada entrega se registra en DIR-SYNC sin revelar localizadores privados.

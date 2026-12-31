@@ -1,6 +1,6 @@
 # Compilación independiente ARM64
 
-Linux x86-64, Java 21, keytool, Bash, ZIP, GCC para ensayos JNI locales, Rust 1.90.0, cargo y Python 3.12. Ver [sumas de herramientas](tools.sha256). Dependencias gratuitas descargadas de Google y Maven Central. Respetar sus licencias. No se distribuyen SDK, NDK ni claves.
+Linux x86-64, Java 21, keytool, Bash, ZIP, GCC 14, cabeceras OpenSSL para el banco, CMake 3.31.6, Ninja 1.11.1, Rust 1.90.0, cargo y Python 3.12. Ver [sumas de herramientas](tools.sha256). Dependencias gratuitas descargadas de Google y Maven Central. Respetar sus licencias. No se distribuyen SDK, NDK ni claves.
 
 ~~~sh
 rustup target add aarch64-linux-android
@@ -20,6 +20,12 @@ for pkg in android-ndk-r27c-linux build-tools_r35_linux platform-35_r02
 do
   unzip -q "$TOOLS/$pkg.zip" -d "$TOOLS"
 done
+export NDK="$TOOLS/android-ndk-r27c"
+export WAMR="$TOOLS/wamr"
+export OBOE="$TOOLS/oboe"
+git clone --depth 1 -b WAMR-2.4.1 https://github.com/bytecodealliance/wasm-micro-runtime "$WAMR"
+git clone --depth 1 -b 1.9.3 https://github.com/google/oboe "$OBOE"
+bash engine/verify-deps.sh
 export LAB_KEY="$HOME/fm1-test-local.p12"
 read -rs -p 'Contraseña local de prueba ' LAB_PASS
 export LAB_PASS
@@ -29,4 +35,39 @@ unset LAB_PASS
 
 El script crea una clave RSA local si falta. Usa una contraseña de seis o más caracteres. No subas la clave al repositorio ni al archivo de entrega. Una recompilación con otra firma exige desinstalar previamente la copia de prueba y cambia su SHA-256. La APK de salida se encuentra en target. Se usaron NDK r27c, plataforma 35 rev. 2, Build Tools 35.0.0, ECJ 3.39.0 y API mínima 26. La preparación requiere red, la ejecución local del instrumento funciona con el archivo importado.
 
-El hilo de audio posee la instancia Wasmi y consume eventos de una cola limitada. Procesa 256 tramas por llamada y pasa estéreo F32 a AudioTrack. La app recorta a ±1 y atenúa a 0,32 en la salida de escucha. Esta protección está fuera del DSP. Las pruebas numéricas miden la salida anterior a esa etapa. Los avisos de terceros se incluyen en [NOTICE.txt](NOTICE.txt) y en los recursos APK.
+## Generar el AOT privado
+
+Se necesita el JSON exacto. Los dos AOT son derivados del instrumento y deben permanecer fuera del árbol publicado. En Linux x86-64, con gh, tar y las variables anteriores, usa el compilador de la versión fijada.
+
+~~~sh
+export FMX=/ruta/privada/FM1_SYNTH_LAB_v1.fmx.json
+export PRIVATE="$HOME/fm1-private"
+umask 077
+(
+  cd "$TOOLS"
+  gh release download WAMR-2.4.1 -R bytecodealliance/wasm-micro-runtime -p 'wamrc-2.4.1-x86_64-ubuntu-22.04.tar.gz'
+  echo 'fb0c656f98613bdd9df7e67b653c6afc9ff8f090785dfe8edf56ceaeb7e9bacd  wamrc-2.4.1-x86_64-ubuntu-22.04.tar.gz' | sha256sum -c -
+  tar xzf wamrc-2.4.1-x86_64-ubuntu-22.04.tar.gz
+)
+python3 engine/aot.py "$FMX" "$TOOLS/wamrc" "$PRIVATE"
+export ARM="$PRIVATE/FM1-FLOW-LAB-002-0.3.0-aarch64.aot"
+export X86="$PRIVATE/FM1-FLOW-LAB-002-0.3.0-x86_64.aot"
+~~~
+
+El script verifica el JSON, el WebAssembly descomprimido y wamrc antes de generar archivos. Se fijan CPU genérica, nivel 3, comprobaciones de memoria y pila en software y SIMD desactivado. Se verifica la huella resultante en cada arquitectura. Un AOT es código nativo de confianza. No desactives la verificación para probar binarios externos.
+
+## Repetir pruebas
+
+~~~sh
+sha256sum -c SHA256SUMS
+cargo test --release --frozen -- --test-threads=1
+bash engine/bank.sh "$FMX" "$X86"
+bash tests/check-native.sh "$FMX" "$ARM"
+python3 engine/summary.py
+~~~
+
+El banco imprime una pasada de 1.000 bloques por carga, la toma larga de una pista WAMR y otra pasada de 1.001. Para repetir la tercera pasada tras compilar utiliza `target/desktop/bench "$FMX" "$X86" 1000`. El resumen lee las tres capturas publicadas. El control negativo de check-native pasa deliberadamente el AOT ARM a la herramienta x86-64 y espera un rechazo por huella. Para que el ensayo del paquete sea reproducible, check-native apunta a la APK de release. El script de compilación comprueba por separado la que se acaba de generar.
+
+Para la comprobación funcional opcional, instala el destino Rust aarch64-unknown-linux-gnu. Extrae mediante dpkg-deb -x los paquetes de [entorno](../evidence/v3/environment.log) bajo un mismo directorio ARMQA. Linux-headers.deb corresponde a linux-libc-dev-arm64-cross 6.12.38-1cross1. Usa `export ARMQA=/ruta/absoluta` y `bash tests/arm.sh "$FMX" "$ARM"`. Se enlaza un ejecutable estático para Linux ARM64 y se ejecuta en QEMU user. No instala Android ni mide el rendimiento del teléfono.
+
+El puente C de android/bridge.c y tests/jni.sh se conservan como referencia de 0.2.0. El enlace actual usa engine/audio.cpp. [Avisos de distribución](NOTICE.txt).

@@ -1,0 +1,47 @@
+2026-12-31T15:24:01Z
+Linux x86_64
+200000 100000
+3afe02373fcbf2806c672c0edbf7b4dedeece40b
+8ff6af313f3adb26633f79cb2379d6e6164ef62b
+rustc 1.90.0 (1159e78c4 2025-09-14)
+binary: rustc
+commit-hash: 1159e78c4747b02ef996e55082b704c09b970588
+commit-date: 2025-09-14
+host: x86_64-unknown-linux-gnu
+release: 1.90.0
+LLVM version: 20.1.8
+cargo 1.90.0 (840b83a10 2025-07-30)
+cmake version 3.31.6
+1.11.1.git.kitware.jobserver-1
+g++ (Debian 14.2.0-19) 14.2.0
+openjdk version "21.0.13" 2026-10-20
+OpenJDK Runtime Environment (build 21.0.13+9-1-deb13u2-Debian)
+OpenJDK 64-Bit Server VM (build 21.0.13+9-1-deb13u2-Debian, mixed mode, sharing)
+Android (12470979, +pgo, +bolt, +lto, +mlgo, based on r522817c) clang version 18.0.3 (https://android.googlesource.com/toolchain/llvm-project d8003a456d14a3deb8054cdaa529ffbf02d9b262)
+Pkg.Desc = Android NDK
+Pkg.Revision = 27.2.12479018
+Pkg.BaseRevision = 27.2.12479018
+Pkg.ReleaseName = r27c
+wamrc 2.4.1
+wamr
+b124f70345d712bead5c0c2393acb2dc583511de
+oboe
+b15f5e39c01a7ada306d959e5129620b145fb8b4
+moon
+da41c2369b98409ee22243977095feb15424caed
+daw
+9647df223e68c28e437a166764b79d8e4ff05752
+fb0c656f98613bdd9df7e67b653c6afc9ff8f090785dfe8edf56ceaeb7e9bacd  /tmp/wamrc-2.4.1-x86_64-ubuntu-22.04.tar.gz
+61e0b87dec4929abc9fb345ef324139498bf23ddbf0b10ca3a743b59c8ddf8bb  /tmp/armqa/libc6-dev-arm64-cross_2.41-11cross1_all.deb
+44d31567993f2f138638e3088cc75240d13c7d8a2ebe69032aafd37bc35c7a6f  /tmp/armqa/libgcc-14-dev-arm64-cross_14.2.0-19cross1_all.deb
+dc2d2e1e59f2687a6cb30f3f5ed25e795f2769482ee8f7c5835f00481bf5ad65  /tmp/armqa/libstdc++-14-dev-arm64-cross_14.2.0-19cross1_all.deb
+fd77c13fedf057038732ef1c4fc06edd753d08092fd5f92c4629551f1f69870f  /tmp/armqa/linux-headers.deb
+ca6ede739327a20ae5a3498230c8a3a9a072c586e131bc6bcc1201eb1725e336  /tmp/armqa/qemu-user_10.0.13+ds-0+deb13u1_amd64.deb
+0a274df3755e61b169266fba62d842489378bc9a6e9a63fe24f02ee6f5de419f  /tmp/wamr/LICENSE
+cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30  /tmp/oboe/LICENSE
+5f2a8eb4ba0ef07603f6af7ae283438de0485e2639fe7bb45ae6b6376f21b497  /tmp/moon/LICENSE
+e0eedba615d5cd1b986afb6c5b3a4b1ae33713e7e9dc74d19daec5e3221f9d2e  /tmp/moon/plugin/LICENSE
+7f95cd9c2c4223777e25655b0144d179b02d5fc204f5a2f2fac00a017ed3f235  /tmp/daw/LICENSE-MIT
+c8e3f4512d1468e960f7463587a05f7b97f1e1278f5aaf48de0856a53890885a  src/dsp.rs
+64689986d9ecd021d5dfb6da1f6890139f8bcccefdc0365aa8f47b460ec1b614  Cargo.lock
+050ed1aa5259be6b74dd66b70b78dce3148641dd4c4499b71ede19323f9495a0  release/FM1-FLOW-LAB-002-0.3.0-arm64.apk
