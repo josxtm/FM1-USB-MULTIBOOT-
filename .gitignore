@@ -1,1 +1,7 @@
 /target
+
+*.p12
+*.jks
+*.keystore
+*.fmx.json
+*.idsig
