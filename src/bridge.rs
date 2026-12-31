@@ -53,3 +53,22 @@ unsafe extern "C" fn flow_render(h: *mut Host, out: *mut f32, frames: usize) -> 
     let buf = unsafe { slice::from_raw_parts_mut(out, frames * 2) };
     h.render_interleaved(buf).map_or(-1, |n| n as i32)
 }
+
+// Copy the original 30 defaults once at rack setup. Caller owns 30 floats.
+#[unsafe(no_mangle)]
+unsafe extern "C" fn flow_defaults(data: *const u8, len: usize, out: *mut f32) -> i32 {
+    if data.is_null() || out.is_null() || len > 4 * 1024 * 1024 {
+        return -1;
+    }
+    let Ok(export) = PluginExport::parse(unsafe { slice::from_raw_parts(data, len) }) else {
+        return -1;
+    };
+    if export.params.len() != 30 {
+        return -1;
+    }
+    let dest = unsafe { slice::from_raw_parts_mut(out, 30) };
+    for (x, p) in dest.iter_mut().zip(&export.params) {
+        *x = p.default;
+    }
+    0
+}

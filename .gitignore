@@ -5,3 +5,5 @@
 *.keystore
 *.fmx.json
 *.idsig
+*.aot
+*.wasm

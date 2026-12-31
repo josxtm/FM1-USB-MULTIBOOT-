@@ -3,7 +3,6 @@ package org.fm1.flowlab;
 import android.app.*;
 import android.content.*;
 import android.graphics.Color;
-import android.media.*;
 import android.media.midi.*;
 import android.net.Uri;
 import android.os.*;
@@ -12,21 +11,29 @@ import android.widget.*;
 import java.io.*;
 import java.security.MessageDigest;
 import java.util.Locale;
-import java.util.concurrent.ArrayBlockingQueue;
 import org.json.*;
 
 public final class Lab extends Activity {
   static {
     System.loadLibrary("flow");
   }
-  private static native long openSynth(byte[] data);
-  private static native void closeSynth(long h);
-  private static native int event(long h, int type, int id, float v);
-  private static native int render(long h, float[] pcm);
+  private static native long createSession();
+  private static native void releaseSession(long h);
+  private static native void requestStop(long h);
+  private static native boolean enqueue(long h, int type, int index, float value);
+  private static native int playNative(long h, byte[] raw, byte[] code, int tracks, boolean test);
+  private static native void snapshot(long h, long[] stats);
+  static final String AOT_SHA = "4134df0ffa347221c7d731f4956f21b0ea599791d8945b4889e4388e69e8505c";
+  long handle;
+  final long[] stats = new long[9];
+  byte[] aot;
+  String lastRun = "Sin prueba";
+  int tracks = 1;
+  boolean fast = false, testing = false;
+  Button mode, count;
   static final String HASH = "b3be5876d7417a52ddba7a2691b94f1a7a0922fde2f205e704c1c975433671bb";
   static final int MINT = 0xff70f5c1, DARK = 0xff111820, PANEL = 0xff233140;
   final Handler ui = new Handler(Looper.getMainLooper());
-  ArrayBlockingQueue<Change> queue = new ArrayBlockingQueue<>(512);
   final Button[] pads = new Button[16];
   final SeekBar[] sliders = new SeekBar[30];
   final float[] values = new float[30];
@@ -41,15 +48,6 @@ public final class Lab extends Activity {
   MidiOutputPort port;
   int midiGeneration;
   boolean active;
-  static final class Change {
-    final int type, id;
-    final float value;
-    Change(int t, int i, float v) {
-      type = t;
-      id = i;
-      value = v;
-    }
-  }
   int dp(int px) {
     return Math.round(px * getResources().getDisplayMetrics().density);
   }
@@ -94,25 +92,27 @@ public final class Lab extends Activity {
       return i;
     });
     setContentView(root);
-    label(root, "FM1   /   FLOW LAB     ·     0.2.0", 15, MINT);
-    label(root, "SYNTH LAB", 27, Color.WHITE);
+    label(root, "FM1   /   FLOW LAB     ·     0.3.0", 15, MINT);
+    label(root, "SYNTH LAB", 23, Color.WHITE);
     state = label(root, "Abre FM1_SYNTH_LAB_v1.fmx.json desde el dispositivo.", 14, Color.WHITE);
     LinearLayout bar = row(root);
-    load = btn(bar, "Abrir FMX", v -> {
-      stopEngine();
-      disconnect();
-      Intent pick = new Intent(Intent.ACTION_OPEN_DOCUMENT)
-                        .addCategory(Intent.CATEGORY_OPENABLE)
-                        .setType("*/*")
-                        .putExtra(Intent.EXTRA_LOCAL_ONLY, true);
-      startActivityForResult(pick, 20);
-    });
+    load = btn(bar, "Abrir FMX", v -> pick(20));
     midi = btn(bar, "MIDI", v -> connect());
     btn(bar, "Silenciar", v -> {
       stopEngine();
       state.setText("Detenido. Toca Iniciar para volver.");
     });
-    meter = label(root, "48 kHz   /   256 frames   /   estéreo   /   Wasmi", 13, MINT);
+    meter = label(root, "48 kHz   /   256 tramas   /   Oboe   /   ARM64", 13, MINT);
+    meter.setOnLongClickListener(v -> {
+      ClipboardManager clipboard = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
+      if (clipboard == null)
+        return false;
+      clipboard.setPrimaryClip(ClipData.newPlainText("FM1 Flow Lab",
+          "FM1-FLOW-LAB-002 0.3.0 · " + Build.MODEL + " · API " + Build.VERSION.SDK_INT + "\n"
+              + lastRun + "\n" + meter.getText()));
+      Toast.makeText(this, "Medición copiada", Toast.LENGTH_SHORT).show();
+      return true;
+    });
     ScrollView scroll = new ScrollView(this);
     rack = new LinearLayout(this);
     rack.setOrientation(LinearLayout.VERTICAL);
@@ -121,24 +121,37 @@ public final class Lab extends Activity {
     label(rack, "01   Baja el volumen del dispositivo antes de probar.", 16, Color.WHITE);
     label(rack,
         "02   Elige el JSON original. Se comprueba SHA-256 y se carga en memoria sin abrir su "
-        + "HTML.",
+            + "HTML.",
         16, Color.WHITE);
     label(rack,
-        "03   Activa las notas con un toque y suéltalas con otro. Conecta un controlador MIDI "
-        + "antes de pulsar MIDI.",
+        "03   Para WAMR importa el archivo ARM64 con Cargar AOT. Conecta el teclado "
+            + "antes de pulsar MIDI.",
         16, Color.WHITE);
     label(rack, "El archivo queda en tu dispositivo. No se guarda una copia.", 14, MINT);
+  }
+  void pick(int request) {
+    stopEngine();
+    disconnect();
+    Intent pick = new Intent(Intent.ACTION_OPEN_DOCUMENT)
+                      .addCategory(Intent.CATEGORY_OPENABLE)
+                      .setType("*/*")
+                      .putExtra(Intent.EXTRA_LOCAL_ONLY, true);
+    startActivityForResult(pick, request);
   }
   @Override
   protected void onActivityResult(int request, int result, Intent intent) {
     super.onActivityResult(request, result, intent);
-    if (request != 20 || result != RESULT_OK || intent == null)
+    if ((request != 20 && request != 21) || result != RESULT_OK || intent == null)
       return;
     Uri uri = intent.getData();
-    data = null;
+    if (request == 20) {
+      data = null;
+      aot = null;
+      fast = false;
+      rack.removeAllViews();
+    }
     load.setEnabled(false);
-    rack.removeAllViews();
-    state.setText("Verificando FMX…");
+    state.setText("Verificando SHA-256…");
     new Thread(() -> {
       try (InputStream in = getContentResolver().openInputStream(uri)) {
         ByteArrayOutputStream buf = new ByteArrayOutputStream();
@@ -152,6 +165,20 @@ public final class Lab extends Activity {
         StringBuilder hex = new StringBuilder();
         for (byte x : MessageDigest.getInstance("SHA-256").digest(raw))
           hex.append(String.format(Locale.ROOT, "%02x", x & 255));
+        if (request == 21) {
+          if (!AOT_SHA.equals(hex.toString()))
+            throw new IOException("Código no admitido");
+          ui.post(() -> {
+            if (isDestroyed())
+              return;
+            load.setEnabled(true);
+            aot = raw;
+            fast = true;
+            updateMode();
+            state.setText("WAMR AOT verificado · elige la carga");
+          });
+          return;
+        }
         if (!HASH.equals(hex.toString()))
           throw new IOException("SHA-256 distinto");
         JSONObject obj = new JSONObject(new String(raw, "UTF-8"));
@@ -173,17 +200,40 @@ public final class Lab extends Activity {
       } catch (Exception e) {
         ui.post(() -> {
           load.setEnabled(true);
-          state.setText("Revisa el JSON original y su huella.");
+          state.setText(request == 21 ? "Solo se admite el AOT ARM64 de esta versión."
+                                      : "Revisa el archivo FMX y su huella.");
         });
       }
     }, "FMX-load").start();
   }
   void buildRack(JSONArray params) throws JSONException {
     rack.removeAllViews();
+    LinearLayout config = row(rack);
+    mode = btn(config, "Cargar AOT", v -> {
+      if (handle != 0)
+        return;
+      if (aot == null)
+        pick(21);
+      else {
+        fast = !fast;
+        updateMode();
+      }
+    });
+    count = btn(config, "", v -> {
+      if (handle == 0) {
+        tracks = tracks == 8 ? 1 : tracks * 2;
+        updateMode();
+      }
+    });
+    btn(config, "Test ×16", v -> startEngine(true));
+    updateMode();
+    label(rack,
+        "Test · 16 voces por pista durante 46.060 bloques. Mantén pulsadas las cifras para copiar.",
+        12, MINT);
     LinearLayout actions = row(rack);
     btn(actions, "Iniciar", v -> {
       if (owner == null)
-        startEngine();
+        startEngine(false);
     });
     btn(actions, "Soltar 16", v -> {
       for (int i = 0; i < 16; i++)
@@ -191,9 +241,10 @@ public final class Lab extends Activity {
           pad(i, false);
     });
     auto = btn(actions, "Barrido", v -> {
-      if (owner == null)
+      if (owner == null || testing)
         return;
       sweep = !sweep;
+      send(1, 0, sweep ? 1 : 0);
       auto.setText(sweep ? "Parar barrido" : "Barrido");
       if (!sweep)
         send(0, 10, values[10]);
@@ -206,7 +257,7 @@ public final class Lab extends Activity {
       if (i % 4 == 0)
         line = row(rack);
       pads[i] = btn(line, names[i % 12] + (4 + i / 12), v -> {
-        if (owner != null)
+        if (owner != null && !testing)
           pad(k, !held[k]);
       });
     }
@@ -249,121 +300,102 @@ public final class Lab extends Activity {
     pads[i].setTextColor(on ? DARK : Color.WHITE);
     send(on ? 144 : 128, 60 + i, on ? 94 : 0);
   }
+  void updateMode() {
+    mode.setText(aot == null ? "Cargar AOT" : fast ? "WAMR AOT" : "Wasmi");
+    count.setText(tracks + (tracks == 1 ? " pista" : " pistas"));
+    state.setText((fast ? "WAMR AOT" : "Wasmi") + " · " + tracks + " × 16 voces · " + (tracks * 16)
+        + " totales");
+  }
   void send(int kind, int index, float value) {
-    if (owner != null && !queue.offer(new Change(kind, index, value))) {
+    if (owner != null && !testing && !enqueue(handle, kind, index, value)) {
       stopEngine();
-      state.setText("Cola llena. Audio detenido.");
+      state.setText("Cola llena · audio detenido");
     }
   }
-  void startEngine() {
-    if (!active || data == null)
+  void startEngine(boolean test) {
+    if (!active || data == null || handle != 0 || !load.isEnabled())
       return;
-    stopEngine();
-    byte[] raw = data;
-    ArrayBlockingQueue<Change> events = new ArrayBlockingQueue<>(512);
-    queue = events;
-    owner = new Thread(() -> play(raw, events), "FM1-Audio");
-    state.setText("Inicializando Wasmi…");
-    for (int i = 0; i < 30; i++) {
-      send(0, i, values[i]);
-    }
+    disconnect();
+    final long h = createSession();
+    handle = h;
+    meter.setKeepScreenOn(true);
+    testing = test;
+    final byte[] raw = data, code = fast ? aot : null;
+    final int n = tracks;
+    owner = new Thread(() -> {
+      int status;
+      try {
+        android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_AUDIO);
+        status = playNative(h, raw, code, n, test);
+      } catch (RuntimeException ex) {
+        status = 6;
+      }
+      final int result = status;
+      ui.post(() -> {
+        boolean wasRunning = owner != null;
+        showStats();
+        stopEngine();
+        releaseSession(h);
+        handle = 0;
+        if (!isDestroyed() && wasRunning) {
+          String[] messages = {"Test completado", "Error de carga o ABI",
+              "Salida 48 kHz no disponible", "Error del DSP", "Oboe no pudo iniciar",
+              "Salida desconectada", "Error de audio"};
+          state.setText(messages[result] + " · " + (code == null ? "Wasmi" : "WAMR") + " × " + n);
+        }
+      });
+    }, "FM1-native");
+    if (!test)
+      for (int i = 0; i < 30; i++) send(0, i, values[i]);
+    lastRun = (fast ? "WAMR AOT" : "Wasmi") + " × " + n
+        + (test ? " · Test de " + (16 * n) + " voces" : " · Manual");
+    state.setText(lastRun);
     owner.start();
+    ui.post(poll);
+  }
+  final Runnable poll = new Runnable() {
+    public void run() {
+      if (owner == null)
+        return;
+      showStats();
+      ui.postDelayed(this, 500);
+    }
+  };
+  void showStats() {
+    if (handle == 0)
+      return;
+    snapshot(handle, stats);
+    long b = stats[0], div = Math.max(b, 1);
+    meter.setText(String.format(Locale.ROOT,
+        "%s · %d bloques · %d tarde (%.2f%%)\nMedia %d µs · máx %d µs · DSP %.1f%%\nXRuns %s · "
+            + "Vacíos %d (%d frames) · Búfer %d",
+        stats[8] == 1       ? "AAudio"
+            : stats[8] == 2 ? "OpenSL"
+                            : "Oboe",
+        b, stats[1], 100.0 * stats[1] / div, stats[3] / div, stats[2],
+        100.0 * stats[3] / div / 5333.333, stats[4] < 0 ? "—" : Long.toString(stats[4]), stats[5],
+        stats[6], stats[7]));
   }
   void stopEngine() {
+    if (owner != null)
+      requestStop(handle);
     owner = null;
-    queue.clear();
+    meter.setKeepScreenOn(false);
+    ui.removeCallbacks(poll);
     sweep = false;
+    testing = false;
     if (auto != null)
       auto.setText("Barrido");
     for (int i = 0; i < 16; i++)
       if (held[i])
         pad(i, false);
-    meter.setText("48 kHz   /   256 frames   /   estéreo   /   Wasmi");
-  }
-  void play(byte[] raw, ArrayBlockingQueue<Change> events) {
-    Thread me = Thread.currentThread();
-    long h = 0;
-    AudioTrack track = null;
-    try {
-      h = openSynth(raw);
-      if (h == 0)
-        throw new IllegalStateException("FMX ABI 1");
-      int mask = AudioFormat.CHANNEL_OUT_STEREO, enc = AudioFormat.ENCODING_PCM_FLOAT;
-      int min = AudioTrack.getMinBufferSize(48000, mask, enc);
-      if (min <= 0)
-        throw new IllegalStateException("Formato no disponible");
-      track = new AudioTrack.Builder()
-                  .setAudioAttributes(new AudioAttributes.Builder()
-                                          .setUsage(AudioAttributes.USAGE_MEDIA)
-                                          .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
-                                          .build())
-                  .setAudioFormat(new AudioFormat.Builder()
-                                      .setSampleRate(48000)
-                                      .setEncoding(enc)
-                                      .setChannelMask(mask)
-                                      .build())
-                  .setBufferSizeInBytes(Math.max(8192, min * 2))
-                  .setTransferMode(AudioTrack.MODE_STREAM)
-                  .build();
-      if (me != owner)
-        return;
-      android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_AUDIO);
-      track.play();
-      ui.post(() -> {
-        if (me == owner)
-          state.setText("Activo   ·   30 parámetros   ·   16 voces");
-      });
-      float[] pcm = new float[512];
-      long blocks = 0, late = 0, max = 0;
-      while (owner == me) {
-        long begin = System.nanoTime();
-        for (int j = 0; j < 64; j++) {
-          Change c = events.poll();
-          if (c == null)
-            break;
-          if (event(h, c.type, c.id, c.value) != 0)
-            throw new IllegalStateException("MIDI / parámetro");
-        }
-        if (sweep && event(h, 0, 10, 4200f + 4000f * (float) Math.sin(blocks * 0.00838)) != 0)
-          throw new IllegalStateException("Automatización");
-        if (render(h, pcm) != 256)
-          throw new IllegalStateException("DSP");
-        long dt = System.nanoTime() - begin;
-        if (dt > 5333333)
-          late++;
-        max = Math.max(max, dt);
-        for (int j = 0; j < 512; j++) pcm[j] = .32f * Math.max(-1f, Math.min(1f, pcm[j]));
-        for (int off = 0; off < 512 && owner == me;) {
-          int n = track.write(pcm, off, 512 - off, AudioTrack.WRITE_BLOCKING);
-          if (n <= 0)
-            throw new IllegalStateException("AudioTrack");
-          off += n;
-        }
-        if (++blocks % 188 == 0) {
-          String info = blocks + " bloques  ·  " + late + " tarde  ·  " + track.getUnderrunCount()
-              + " cortes  ·  máx " + max / 1000 + " µs";
-          ui.post(() -> {
-            if (me == owner)
-              meter.setText(info);
-          });
-        }
-      }
-    } catch (Exception ex) {
-      ui.post(() -> {
-        if (me == owner) {
-          stopEngine();
-          state.setText("Audio detenido · " + ex.getMessage());
-        }
-      });
-    } finally {
-      if (track != null)
-        track.release();
-      if (h != 0)
-        closeSynth(h);
-    }
   }
   void connect() {
     disconnect();
+    if (testing) {
+      state.setText("MIDI desactivado durante el test");
+      return;
+    }
     if (data == null || owner == null) {
       state.setText("Primero inicia el instrumento.");
       return;

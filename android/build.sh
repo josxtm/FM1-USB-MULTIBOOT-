@@ -7,9 +7,11 @@ cd "$(dirname "$0")/.."
 export LAB_PASS
 B="$TOOLS/android-15"
 J="$TOOLS/android-35/android.jar"
-N="$TOOLS/android-ndk-r27c/toolchains/llvm/prebuilt/linux-x86_64/bin"
+export NDK="$TOOLS/android-ndk-r27c"
+N="$NDK/toolchains/llvm/prebuilt/linux-x86_64/bin"
+bash engine/verify-deps.sh
 export CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER="$N/aarch64-linux-android26-clang"
-DEST="${OUT:-$PWD/target/FM1-FLOW-LAB-001-0.2.0-arm64.apk}"
+DEST="${OUT:-$PWD/target/FM1-FLOW-LAB-002-0.3.0-arm64.apk}"
 WORK=$(mktemp -d)
 trap 'rm -rf -- "$WORK"' EXIT
 cd "$WORK"
@@ -17,8 +19,9 @@ mkdir -p lib/arm64-v8a classes assets dex
 cd - >/dev/null
 cp android/NOTICE.txt "$WORK/assets/"
 CARGO_PROFILE_RELEASE_PANIC=abort cargo build --frozen --lib --release --target aarch64-linux-android
-"$CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER" -shared -fPIC -O2 -Wall -Werror -Wl,-z,max-page-size=16384,-z,defs,--exclude-libs,ALL,--gc-sections,-soname,libflow.so -s \
-    android/bridge.c target/aarch64-linux-android/release/libfm1_flow_lab.a -ldl -llog -lm -o "$WORK/lib/arm64-v8a/libflow.so"
+bash engine/configure.sh android
+cmake --build target/mobile --target flow -j2
+cp target/mobile/libflow.so "$WORK/lib/arm64-v8a/libflow.so"
 java -jar "$TOOLS/ecj.jar" -8 -proc:none -bootclasspath "$J:$B/core-lambda-stubs.jar" -d "$WORK/classes" android/*.java
 "$B/d8" --min-api 26 --release --lib "$J" --output "$WORK/dex" "$WORK"/classes/org/fm1/flowlab/*.class
 "$B/aapt2" link -I "$J" --manifest android/AndroidManifest.xml -A "$WORK/assets" -o "$WORK/base.apk"
