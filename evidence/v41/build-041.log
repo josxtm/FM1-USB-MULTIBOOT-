@@ -1,0 +1,65 @@
+$WORK/deliverables/FM1-FLOW-LAB-003-0.4.0-arm64.apk: OK
+$TEMP/lib/arm64-v8a/libflow.so: OK
+----------
+1. WARNING in $WORK/work/android/Lab.java (at line 93)
+	dp(12), i.getSystemWindowInsetTop() + dp(8), dp(12), i.getSystemWindowInsetBottom());
+	          ^^^^^^^^^^^^^^^^^^^^^^^^^
+The method getSystemWindowInsetTop() from the type WindowInsets is deprecated
+----------
+2. WARNING in $WORK/work/android/Lab.java (at line 93)
+	dp(12), i.getSystemWindowInsetTop() + dp(8), dp(12), i.getSystemWindowInsetBottom());
+	                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+The method getSystemWindowInsetBottom() from the type WindowInsets is deprecated
+----------
+3. WARNING in $WORK/work/android/Lab.java (at line 443)
+	for (MidiDeviceInfo info : m.getDevices())
+	                             ^^^^^^^^^^^^
+The method getDevices() from the type MidiManager is deprecated
+----------
+3 problems (3 warnings)
+Generating 3,072 bit RSA key pair and self-signed certificate (SHA384withRSA) with a validity of 3,650 days
+	for: CN=FM1 Flow Lab Test 0.4.1
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: CN=FM1 Flow Lab Test 0.4.1
+Signer #1 certificate SHA-256 digest: 803b863ce451364c598e95fd0ad07593d34ee47f0e704ff2464f2ab33338e733
+Signer #1 certificate SHA-1 digest: ff8c7f1d993c91fb9373c2a8f32ed12f52a551e1
+Signer #1 certificate MD5 digest: abc2a78fe883a70b28ac295d823c75d3
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 3072
+Signer #1 public key SHA-256 digest: 2fa5b7f8b61efff5d2a1299651246e33ef72a07d20b45e82af24a413ab93d41c
+Signer #1 public key SHA-1 digest: 27c382c9efedc87b71f1653051e620591b0f57fb
+Signer #1 public key MD5 digest: c1a14c76642464abcd3583bf41d26e7c
+package: name='org.fm1.flowlab.lab41' versionCode='5' versionName='0.4.1' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'
+minSdkVersion:'26'
+targetSdkVersion:'35'
+application: label='FM1 Flow Lab 0.4.1' icon=''
+launchable-activity: name='org.fm1.flowlab.Lab'  label='' icon=''
+feature-group: label=''
+  uses-feature-not-required: name='android.software.midi'
+  uses-feature: name='android.hardware.faketouch'
+  uses-implied-feature: name='android.hardware.faketouch' reason='default feature for all apps'
+main
+supports-screens: 'small' 'normal' 'large' 'xlarge'
+supports-any-density: 'true'
+locales:
+densities:
+native-code: 'arm64-v8a'
+package: org.fm1.flowlab.lab41
+Archive:  $WORK/deliverables/FM1-FLOW-LAB-004-0.4.1-arm64.apk
+    testing: AndroidManifest.xml      OK
+    testing: resources.arsc           OK
+    testing: assets/NOTICE.txt        OK
+    testing: classes.dex              OK
+    testing: lib/arm64-v8a/libflow.so   OK
+    testing: META-INF/LAB.SF          OK
+    testing: META-INF/LAB.RSA         OK
+    testing: META-INF/MANIFEST.MF     OK
+No errors detected in compressed data of $WORK/deliverables/FM1-FLOW-LAB-004-0.4.1-arm64.apk.
+71d356a98661b76099b93d3fe13c3b4b5ad32376135fdb7f560739f29c1f97f7  $WORK/deliverables/FM1-FLOW-LAB-004-0.4.1-arm64.apk

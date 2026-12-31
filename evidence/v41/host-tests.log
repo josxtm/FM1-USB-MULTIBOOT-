@@ -1,0 +1,48 @@
+PASS 18 compatible pairs at >=9 CPUs
+PASS single core restricted
+PASS duration as exact target frames
+PASS compatible pair 1/1
+PASS compatible pair 2/1
+PASS compatible pair 2/2
+PASS compatible pair 4/1
+PASS compatible pair 4/2
+PASS compatible pair 4/4
+PASS compatible pair 8/1
+PASS compatible pair 8/2
+PASS compatible pair 8/4
+PASS compatible pair 8/8
+PASS compatible pair 16/1
+PASS compatible pair 16/2
+PASS compatible pair 16/4
+PASS compatible pair 16/8
+PASS compatible pair 32/1
+PASS compatible pair 32/2
+PASS compatible pair 32/4
+PASS compatible pair 32/8
+PASS start attempt before DSP
+PASS checkpoint recovered with N/D sentinel
+PASS process death preserves attempt and cursor
+PASS retry retains original
+PASS errors retained and advance
+PASS thermal partial retained
+PASS cool timeout pause
+PASS thermal guard and unknown
+PASS late window overload
+PASS normal late window
+PASS same window not counted twice
+PASS second overload window
+PASS third distinct window stops
+PASS good window clears overload
+PASS thermal priority
+PASS sensor failure pauses
+PASS target reached
+PASS wall watchdog
+PASS overload termination
+PASS inject failed write
+PASS atomic failure retains original
+PASS full matrix durable
+PASS single self-contained ZIP
+PASS export preserves partial and error
+PASS CSV includes all attempts
+PASS persistent history
+TOTAL 47

@@ -88,3 +88,19 @@ python3 tests/check_apk.py target/FM1-FLOW-LAB-003-0.4.0-arm64.apk "$FMX" "$ARM"
 ```
 
 El host mide el bloque de render+mezcla sin reloj de audio; solo valores numéricos en memoria y CSV/log, no archivos de audio. Secuencial 1 emplea al productor; >1 usa trabajadores persistentes con Rack local. La optimización solo omite suma exacta de cero si no hay gates. 
+
+## 0.4.1 compilación diferencial (recomendada)
+Reutilizar exactamente APK 0.4.0 de custodia (SHA256 fijado por el script). La biblioteca ARM64 entera y NOTICE se extraen y cotejan byte a byte, sin recompilar DSP. Deben estar disponibles SDK35, build-tools35, ECJ 3.39.0 verificados con `tools.sha256`. Única APK:
+
+~~~sh
+export TOOLS=/ruta/herramientas
+export BASE_APK=/ruta/privada/FM1-FLOW-LAB-003-0.4.0-arm64.apk
+export LAB_KEY=/ruta/privada/sign-local.p12
+read -rs -p 'Clave local de test: ' LAB_PASS; export LAB_PASS
+bash android/build-041.sh
+unset LAB_PASS
+java -jar "$TOOLS/ecj.jar" -17 -proc:none -d target/bench-jvm android/BenchJournal.java tests/BenchJournalTest.java android/StreamMidi.java tests/MidiCheck.java
+java -cp target/bench-jvm org.fm1.flowlab.BenchJournalTest
+java -cp target/bench-jvm org.fm1.flowlab.MidiCheck
+~~~
+El script no distribuye la clave. Para prueba con nueva firma, la identidad lab41 coexiste con lab4; conserva instalaciones y exporta el historial a carpeta local. No se incluyen originales FMX/AOT ni binarios históricos en el nuevo expediente.

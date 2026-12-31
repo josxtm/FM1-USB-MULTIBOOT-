@@ -16,3 +16,6 @@ Completadas en Linux la validación del original y la prueba de independencia de
 - Acreditar equivalencia numérica y escalabilidad host antes de entregar candidato; repetir A/B físico 46.060 bloques, ruta y estado térmico controlados.
 - No declarar 256/512 voces físicas: falta contador ABI. No suspender DSP de pistas sin contrato de quiescencia; solo suma cero está admitida.
 - Verificar táctil, Oboe, latencia y condiciones térmicas reales. Mantener sin merge ni integración SEQTIK.
+
+## 0.4.1 Auto Benchmark
+Implementado y verificado JVM: matriz, persistencia, STOP/reanudar, guardas y exportación. Próxima puerta: campaña física agrupada T60 Pro; comparar datos completos/partial/error, temperatura y latencia. No producción ni integración SEQTIK.

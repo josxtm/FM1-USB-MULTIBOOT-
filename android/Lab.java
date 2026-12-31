@@ -94,15 +94,15 @@ public final class Lab extends Activity {
       return i;
     });
     setContentView(root);
-    label(root, "FM1   /   FLOW LAB     ·     0.4.0", 15, MINT);
+    label(root, "FM1   /   FLOW LAB     ·     0.4.1", 15, MINT);
     label(root, "SYNTH LAB", 23, Color.WHITE);
     state = label(root, "Abre FM1_SYNTH_LAB_v1.fmx.json desde el dispositivo.", 14, Color.WHITE);
     LinearLayout bar = row(root);
     load = btn(bar, "Abrir FMX", v -> pick(20));
     midi = btn(bar, "MIDI", v -> connect());
     btn(bar, "STOP", v -> {
-      stopEngine();
-      state.setText("Detenido. Toca Iniciar para volver.");
+      if(campaignActive||(journal!=null&&"RUNNING".equals(journal.state())))stopCampaign("USER_STOP");
+      else{stopEngine();state.setText("Detenido. Toca Iniciar para volver.");}
     });
     meter = label(root, "48 kHz   /   256 tramas   /   Oboe   /   ARM64", 13, MINT);
     meter.setOnLongClickListener(v -> {
@@ -110,11 +110,18 @@ public final class Lab extends Activity {
       if (clipboard == null)
         return false;
       clipboard.setPrimaryClip(ClipData.newPlainText("FM1 Flow Lab",
-          "FM1-FLOW-LAB-003 0.4.0 · " + Build.MODEL + " · API " + Build.VERSION.SDK_INT + "\n"
+          "FM1-FLOW-LAB-004 0.4.1 · " + Build.MODEL + " · API " + Build.VERSION.SDK_INT + "\n"
               + lastRun + "\n" + meter.getText()));
       Toast.makeText(this, "Medición copiada", Toast.LENGTH_SHORT).show();
       return true;
     });
+    LinearLayout benchBar=row(root);
+    btn(benchBar,"INICIAR TODAS",v->configureCampaign());
+    btn(benchBar,"REANUDAR",v->resumeLatest());
+    btn(benchBar,"HISTORIAL",v->historyDialog());
+    btn(benchBar,"EXPORTAR RESULTADOS",v->exportResults());
+    campaignProgress=label(root,"AUTO BENCHMARK",13,MINT);
+    recoverHistory();
     ScrollView scroll = new ScrollView(this);
     rack = new LinearLayout(this);
     rack.setOrientation(LinearLayout.VERTICAL);
@@ -132,6 +139,7 @@ public final class Lab extends Activity {
     label(rack, "El archivo queda en tu dispositivo. No se guarda una copia.", 14, MINT);
   }
   void pick(int request) {
+    if(campaignActive||handle!=0)return;
     stopEngine();
     disconnect();
     Intent pick = new Intent(Intent.ACTION_OPEN_DOCUMENT)
@@ -143,6 +151,7 @@ public final class Lab extends Activity {
   @Override
   protected void onActivityResult(int request, int result, Intent intent) {
     super.onActivityResult(request, result, intent);
+    if(request==41){if(result==RESULT_OK&&intent!=null)writeExport(intent.getData());return;}
     if ((request != 20 && request != 21) || result != RESULT_OK || intent == null)
       return;
     Uri uri = intent.getData();
@@ -212,7 +221,7 @@ public final class Lab extends Activity {
     rack.removeAllViews();
     LinearLayout config = row(rack);
     mode = btn(config, "Cargar AOT", v -> {
-      if (handle != 0)
+      if (handle != 0 || campaignActive)
         return;
       if (aot == null)
         pick(21);
@@ -222,13 +231,13 @@ public final class Lab extends Activity {
       }
     });
     count = btn(config, "", v -> {
-      if (handle == 0) {
+      if (handle == 0 && !campaignActive) {
         tracks = tracks == 32 ? 1 : tracks * 2;
         updateMode();
       }
     });
     LinearLayout testBar=row(rack);
-    parallel=btn(testBar,"Secuencial",v->{if(handle==0){requestedWorkers=requestedWorkers==8?1:requestedWorkers*2;updateMode();}});
+    parallel=btn(testBar,"Secuencial",v->{if(handle==0&&!campaignActive){requestedWorkers=requestedWorkers==8?1:requestedWorkers*2;updateMode();}});
     btn(testBar,"Test ×16",v->startEngine(true,false));
     btn(testBar,"TEST SILENCIOSO",v->startEngine(true,true));
     updateMode();
@@ -324,19 +333,22 @@ public final class Lab extends Activity {
     long now=SystemClock.elapsedRealtime();if(lastThermalSample!=0&&now-lastThermalSample<2000)return;lastThermalSample=now;
     try{
       PowerManager pm=(PowerManager)getSystemService(POWER_SERVICE);
-      if(pm!=null&&Build.VERSION.SDK_INT>=29){int st=pm.getCurrentThermalStatus();if(thermalStart<0)thermalStart=st;thermalMax=Math.max(thermalMax,st);}
+      currentThermal=-1;currentBattery=Float.NaN;
+      if(pm!=null&&Build.VERSION.SDK_INT>=29){int st=pm.getCurrentThermalStatus();currentThermal=st;if(thermalStart<0)thermalStart=st;thermalMax=Math.max(thermalMax,st);}
       if(pm!=null&&Build.VERSION.SDK_INT>=30&&now-lastThermalHeadroom>=10000){headroom=pm.getThermalHeadroom(0);lastThermalHeadroom=now;}
       Intent battery=registerReceiver(null,new IntentFilter(Intent.ACTION_BATTERY_CHANGED));
       int v=battery==null?Integer.MIN_VALUE:battery.getIntExtra(BatteryManager.EXTRA_TEMPERATURE,Integer.MIN_VALUE);
-      if(v!=Integer.MIN_VALUE){float temp=v/10f;if(Float.isNaN(batteryStart))batteryStart=temp;batteryMax=Float.isNaN(batteryMax)?temp:Math.max(batteryMax,temp);}
+      if(v!=Integer.MIN_VALUE){float temp=v/10f;currentBattery=temp;if(Float.isNaN(batteryStart))batteryStart=temp;batteryMax=Float.isNaN(batteryMax)?temp:Math.max(batteryMax,temp);}
     }catch(RuntimeException ignored){}
   }
   String temp(float x){return Float.isNaN(x)?"N/D":String.format(Locale.ROOT,"%.1f °C",x);}
   void startEngine(boolean test,boolean silent) {
-    if (!active || data == null || handle != 0 || !load.isEnabled())
+    if (!active || data == null || handle != 0 || !load.isEnabled() || exporting || (campaignActive&&!autoLaunch))
       return;
     disconnect();
+    final boolean campaignRun=autoLaunch;
     final long h = createSession();
+    if(h==0)return;
     handle = h;
     meter.setKeepScreenOn(true);
     testing = test;silentTest=silent;thermalMax=thermalStart=-1;batteryStart=batteryMax=headroom=Float.NaN;lastThermalHeadroom=lastThermalSample=0;sampleThermal();
@@ -357,6 +369,7 @@ public final class Lab extends Activity {
         stopEngine();
         releaseSession(h);
         handle = 0;
+        if(campaignRun){finishCampaignAttempt(result);return;}
         if (!isDestroyed() && wasRunning) {
           String[] messages = {"Test completado", "Error de carga o ABI",
               "Salida 48 kHz no disponible", "Error del DSP", "Oboe no pudo iniciar",
@@ -378,6 +391,7 @@ public final class Lab extends Activity {
       if (owner == null)
         return;
       showStats();
+      if(campaignActive||(journal!=null&&"RUNNING".equals(journal.state())))recordProgress();
       ui.postDelayed(this, 500);
     }
   };
@@ -416,7 +430,7 @@ public final class Lab extends Activity {
   }
   void connect() {
     disconnect();
-    if (testing) {
+    if (testing || campaignActive) {
       state.setText("MIDI desactivado durante el test");
       return;
     }
@@ -487,6 +501,204 @@ public final class Lab extends Activity {
     port = null;
     device = null;
   }
+  // Auto Benchmark controller: all campaign transitions are main-thread owned.
+  BenchJournal journal;
+  boolean campaignActive=false, autoLaunch=false, storageFailed=false, exporting=false;
+  String stopReason="";
+  long coolSince=0, runStarted=0, lastSaved=0;
+  BenchJournal.OverloadMonitor overloadMonitor;
+  int currentThermal=-1;
+  float currentBattery=Float.NaN;
+  TextView campaignProgress;
+  File historyDir(){return new File(getFilesDir(),"flow-benchmark-v1");}
+  void showProgress(String message){
+    if(campaignProgress==null)return;
+    String prefix=journal==null?"AUTO BENCHMARK · WAMR AOT":String.format(Locale.ROOT,"AUTO · %d/%d (%d%%) · %s",journal.next(),journal.size(),100*journal.next()/Math.max(1,journal.size()),journal.state());
+    campaignProgress.setText(prefix+"\n"+message);
+  }
+  void journalFailure(Exception e){
+    storageFailed=true;campaignActive=false;ui.removeCallbacks(coolTick);journal=null;
+    if(handle!=0)requestStop(handle);
+    if(meter!=null)meter.setKeepScreenOn(false);
+    showProgress("Error de almacenamiento; último checkpoint conservado. Abre Historial para recuperar. "+e.getClass().getSimpleName());
+  }
+  void recoverHistory(){
+    try{
+      for(BenchJournal j:BenchJournal.history(historyDir()))j.recover();
+      showProgress("Resultados locales recuperables · importa FMX y AOT originales para reanudar.");
+    }catch(Exception e){journalFailure(e);}
+  }
+  java.util.Map<String,String> deviceMetadata(){
+    java.util.Map<String,String> m=new java.util.TreeMap<>();
+    m.put("manufacturer",Build.MANUFACTURER);m.put("model",Build.MODEL);m.put("device",Build.DEVICE);
+    m.put("os_release",Build.VERSION.RELEASE);m.put("api",""+Build.VERSION.SDK_INT);
+    m.put("abis",java.util.Arrays.toString(Build.SUPPORTED_ABIS));m.put("processors",""+Runtime.getRuntime().availableProcessors());
+    if(Build.VERSION.SDK_INT>=31)m.put("soc",Build.SOC_MANUFACTURER+" "+Build.SOC_MODEL);
+    ActivityManager am=(ActivityManager)getSystemService(ACTIVITY_SERVICE);
+    if(am!=null){ActivityManager.MemoryInfo mi=new ActivityManager.MemoryInfo();am.getMemoryInfo(mi);m.put("ram_total_bytes",""+mi.totalMem);m.put("ram_available_at_start_bytes",""+mi.availMem);}
+    m.put("version","0.4.1");m.put("backend","WAMR AOT");m.put("fmx_sha256",HASH);m.put("aot_sha256",AOT_SHA);
+    m.put("sample_rate","48000");m.put("block_frames","256");m.put("silent_final","true");
+    return m;
+  }
+  boolean readyCampaign(){
+    if(!active||campaignActive||handle!=0||exporting||!load.isEnabled()){Toast.makeText(this,"Detén la prueba actual primero.",Toast.LENGTH_SHORT).show();return false;}
+    if(data==null||aot==null){Toast.makeText(this,"Importa primero FMX y AOT ARM64 originales.",Toast.LENGTH_LONG).show();return false;}
+    return true;
+  }
+  EditText configNumber(LinearLayout l,String title,int val){
+    label(l,title,13,Color.WHITE);
+    EditText e=new EditText(this);e.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);e.setSingleLine(true);e.setText(""+val);l.addView(e);return e;
+  }
+  void configureCampaign(){
+    if(!readyCampaign())return;
+    ScrollView s=new ScrollView(this);LinearLayout l=new LinearLayout(this);l.setOrientation(LinearLayout.VERTICAL);l.setPadding(dp(16),dp(8),dp(16),dp(8));s.addView(l);
+    int cpu=Runtime.getRuntime().availableProcessors();int combos=new BenchJournal.Config(60,15,180,25,3,45,cpu).matrix().size();
+    label(l,combos+" combinaciones compatibles con "+cpu+" CPU lógicas. Se reserva una CPU; instrumentos 1/2/4/8/16/32, workers 1/2/4/8. Siempre silencioso.",14,MINT);
+    EditText sec=configNumber(l,"Duración objetivo de cada prueba (5–245 s)",60);
+    EditText cool=configNumber(l,"Pausa mínima entre pruebas (0–300 s)",15);
+    EditText max=configNumber(l,"Enfriamiento máximo (0–1800 s, ≥ pausa)",180);
+    EditText late=configNumber(l,"Bloques tardíos máximos por ventana (%)",25);
+    EditText thermal=configNumber(l,"Límite térmico Android (1–3; 3 = grave)",3);
+    EditText bat=configNumber(l,"Temperatura de batería máxima (35–45 °C)",45);
+    AlertDialog dialog=new AlertDialog.Builder(this).setTitle("Configurar INICIAR TODAS").setView(s).setNegativeButton("Cancelar",null).setPositiveButton("Iniciar",null).create();
+    dialog.setOnShowListener(v->dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(x->{
+      try{
+        BenchJournal.Config c=new BenchJournal.Config(Integer.parseInt(sec.getText().toString()),Integer.parseInt(cool.getText().toString()),Integer.parseInt(max.getText().toString()),Integer.parseInt(late.getText().toString()),Integer.parseInt(thermal.getText().toString()),Integer.parseInt(bat.getText().toString()),cpu);
+        journal=new BenchJournal(historyDir(),c,deviceMetadata());dialog.dismiss();resumeJournal();
+      }catch(IllegalArgumentException ex){Toast.makeText(this,"Revisa los límites de configuración.",Toast.LENGTH_LONG).show();}
+      catch(IOException ex){dialog.dismiss();journalFailure(ex);}
+    }));dialog.show();
+  }
+  void resumeLatest(){
+    if(!readyCampaign())return;
+    try{
+      for(BenchJournal j:BenchJournal.history(historyDir())){j.recover();if(!j.finished()){journal=j;resumeJournal();return;}}
+      showProgress("No hay campañas pendientes. Usa INICIAR TODAS.");
+    }catch(IOException ex){journalFailure(ex);}
+  }
+  void resumeJournal(){
+    if(journal==null||journal.finished()||!readyCampaign())return;
+    if(journal.cfg.cpu!=Runtime.getRuntime().availableProcessors()){
+      showProgress("CPU disponibles distintas; inicia una nueva campaña para comparar con seguridad.");return;
+    }
+    fast=true;updateMode();storageFailed=false;campaignActive=true;stopReason="";
+    coolSince=SystemClock.elapsedRealtime();meter.setKeepScreenOn(true);
+    ui.removeCallbacks(coolTick);ui.post(coolTick);
+  }
+  final Runnable coolTick=new Runnable(){public void run(){
+    if(!campaignActive||journal==null||!active||handle!=0)return;
+    if(journal.finished()){campaignActive=false;meter.setKeepScreenOn(false);showProgress("Finalizada · exporta todos los resultados.");return;}
+    sampleThermal();long elapsed=(SystemClock.elapsedRealtime()-coolSince)/1000;
+    if(currentThermal<0&&!Float.isFinite(currentBattery)){
+      try{journal.pause("THERMAL_SENSORS_UNAVAILABLE");}catch(IOException ex){journalFailure(ex);return;}
+      campaignActive=false;meter.setKeepScreenOn(false);showProgress("Sin sensores térmicos disponibles · prueba autónoma pausada por seguridad.");return;
+    }
+    boolean hot=BenchJournal.thermalBlocked(currentThermal,currentBattery,journal.cfg);
+    if(hot&&elapsed>=journal.cfg.maxCoolSeconds){
+      try{journal.pause("COOLING_TIMEOUT");}catch(IOException ex){journalFailure(ex);return;}
+      campaignActive=false;meter.setKeepScreenOn(false);showProgress("Enfriamiento agotado. Se conserva el progreso. Reanuda cuando baje la temperatura.");return;
+    }
+    if(hot||elapsed<journal.cfg.coolSeconds){
+      showProgress("Enfriamiento "+elapsed+" s · térmico "+(currentThermal<0?"N/D":currentThermal)+" · batería "+temp(currentBattery));ui.postDelayed(this,2000);return;
+    }
+    startNext();
+  }};
+  void startNext(){
+    if(!campaignActive||journal==null||handle!=0||!active)return;
+    try{
+      int[] pair=journal.cfg.matrix().get(journal.next());tracks=pair[0];requestedWorkers=pair[1];fast=true;updateMode();
+      if(effectiveWorkers()!=requestedWorkers){journal.pause("CPU_CHANGED");campaignActive=false;meter.setKeepScreenOn(false);showProgress("CPU disponibles cambiaron. Reanuda en condiciones compatibles.");return;}
+      journal.begin();stopReason="";overloadMonitor=new BenchJournal.OverloadMonitor();runStarted=lastSaved=SystemClock.elapsedRealtime();
+      showProgress("Ensayo "+(journal.next()+1)+" · "+tracks+" instrumentos / "+requestedWorkers+" workers · SILENCIOSO");
+      autoLaunch=true;try{startEngine(true,true);}finally{autoLaunch=false;}
+      if(handle==0){journal.end("ERROR","SESSION_NOT_STARTED",-1,true);scheduleCooling();}
+    }catch(IOException ex){journalFailure(ex);}
+    catch(RuntimeException ex){try{if(handle!=0){if(owner!=null&&owner.isAlive()){stopReason="START_"+ex.getClass().getSimpleName();requestStop(handle);return;}releaseSession(handle);handle=0;owner=null;ui.removeCallbacks(poll);}if("RUNNING".equals(journal.state()))journal.end("ERROR","START_"+ex.getClass().getSimpleName(),-1,true);scheduleCooling();}catch(IOException ioe){journalFailure(ioe);}}
+  }
+  void scheduleCooling(){
+    if(!campaignActive||journal.finished()){campaignActive=false;meter.setKeepScreenOn(false);showProgress(journal.finished()?"Finalizada · exporta todos los resultados.":"Pausada. Reanuda para continuar.");return;}
+    coolSince=SystemClock.elapsedRealtime();meter.setKeepScreenOn(true);ui.removeCallbacks(coolTick);ui.post(coolTick);
+  }
+  void stopCampaign(String reason){
+    if(!campaignActive&&!(journal!=null&&"RUNNING".equals(journal.state())))return;
+    campaignActive=false;ui.removeCallbacks(coolTick);stopReason=reason;
+    if(handle!=0){requestStop(handle);showStats();
+      try{if(journal!=null&&"RUNNING".equals(journal.state()))journal.progress(stats,thermalStart,thermalMax,batteryStart,batteryMax,headroom);}
+      catch(IOException ex){journalFailure(ex);return;}
+      showProgress("Deteniendo · guardando resultado parcial…");}
+    else if(journal!=null){try{if("RUNNING".equals(journal.state()))journal.end("PARTIAL",reason,-1,false);else journal.pause(reason);}catch(IOException ex){journalFailure(ex);return;}meter.setKeepScreenOn(false);showProgress("Pausada · puedes reanudar sin perder los ensayos.");}
+  }
+  void recordProgress(){
+    if(journal==null||storageFailed||!"RUNNING".equals(journal.state())||handle==0)return;
+    long now=SystemClock.elapsedRealtime();
+    if(now-lastSaved>=5000){try{journal.progress(stats,thermalStart,thermalMax,batteryStart,batteryMax,headroom);lastSaved=now;}catch(IOException ex){journalFailure(ex);return;}}
+    if(!stopReason.isEmpty()||!campaignActive)return;
+    stopReason=BenchJournal.decision(stats,journal.cfg,currentThermal,currentBattery,overloadMonitor.observe(stats,journal.cfg),now-runStarted);
+    showProgress("Ensayo "+(journal.next()+1)+" · "+tracks+" / "+requestedWorkers+" · "+Math.min(100,100*stats[0]/Math.max(1,journal.cfg.targetBlocks()))+"% · Global "+Math.min(100,(100*journal.next()+100*Math.min(stats[0],journal.cfg.targetBlocks())/Math.max(1,journal.cfg.targetBlocks()))/Math.max(1,journal.size()))+"% · SILENCIOSO"+(stopReason.isEmpty()?"":" · "+stopReason));
+    if(!stopReason.isEmpty())requestStop(handle);
+  }
+  void finishCampaignAttempt(int result){
+    if(journal==null||storageFailed)return;
+    try{
+      journal.progress(stats,thermalStart,thermalMax,batteryStart,batteryMax,headroom);
+      String reason=stopReason;boolean advance=campaignActive&&!reason.equals("THERMAL_SENSOR_LOST");
+      if(!advance)campaignActive=false;
+      if(!advance){if(reason.isEmpty())reason="STOP";journal.end("PARTIAL",reason,result,false);}
+      else if(result!=0){journal.end("ERROR","NATIVE_"+result+(reason.isEmpty()?"":"_"+reason),result,true);}
+      else if(stats[0]>=journal.cfg.targetBlocks()&&("TARGET_REACHED".equals(reason)||reason.isEmpty()))journal.end("COMPLETE","TARGET_REACHED",result,true);
+      else journal.end("PARTIAL",reason.isEmpty()?"EARLY_NATIVE_STOP":reason,result,true);
+      scheduleCooling();
+    }catch(IOException ex){journalFailure(ex);}
+  }
+  void historyDialog(){
+    if(campaignActive||handle!=0||exporting){showProgress("Detén la medición para consultar o exportar el historial.");return;}
+    try{
+      java.util.List<BenchJournal> l=BenchJournal.history(historyDir());
+      if(l.isEmpty()){Toast.makeText(this,"Aún no hay resultados.",Toast.LENGTH_SHORT).show();return;}
+      String[] rows=new String[l.size()];
+      for(int i=0;i<rows.length;i++){BenchJournal j=l.get(i);j.recover();rows[i]=new java.text.SimpleDateFormat("dd/MM HH:mm",Locale.ROOT).format(new java.util.Date(BenchJournal.lng(j.p,"created_utc_ms",0)))+" · "+j.state()+" · "+j.next()+"/"+j.size()+" · "+j.attempts()+" intentos";}
+      new AlertDialog.Builder(this).setTitle("HISTORIAL · campañas locales").setItems(rows,(d,i)->{
+        BenchJournal j=l.get(i);StringBuilder b=new StringBuilder(rows[i]);
+        for(int a=0;a<j.attempts();a++)b.append("\n").append(j.get(a,"tracks")).append('/').append(j.get(a,"workers_requested")).append(" · ").append(j.get(a,"status")).append(" · ").append(j.get(a,"reason")).append(" · ").append(j.get(a,"blocks")).append(" bloques");
+        AlertDialog.Builder detail=new AlertDialog.Builder(this).setTitle("Resultados guardados").setMessage(b.toString()).setNegativeButton("Cerrar",null);
+        if(!j.finished())detail.setPositiveButton("Reanudar",(dd,w)->{if(readyCampaign()){journal=j;resumeJournal();}});detail.show();
+      }).setNegativeButton("Cerrar",null).show();
+    }catch(IOException ex){journalFailure(ex);}
+  }
+  void exportResults(){
+    if(campaignActive||handle!=0||exporting){showProgress("Pulsa STOP antes de exportar.");return;}
+    Intent i=new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("application/zip").putExtra(Intent.EXTRA_LOCAL_ONLY,true).putExtra(Intent.EXTRA_TITLE,"FM1-FLOW-BENCHMARK-"+System.currentTimeMillis()+".zip");startActivityForResult(i,41);
+  }
+  void writeExport(Uri uri){
+    // EXTRA_LOCAL_ONLY asks SAF to show local providers; no network permission. Refuse non-local/unknown authorities rather than offer a remote document destination.
+    if(uri==null||!"com.android.externalstorage.documents".equals(uri.getAuthority())&&!"com.android.providers.downloads.documents".equals(uri.getAuthority())&&!"com.android.providers.media.documents".equals(uri.getAuthority())){
+      showProgress("Destino rechazado. Selecciona almacenamiento interno/Descargas local.");return;
+    }
+    exporting=true;showProgress("Preparando ZIP y comprobando CRC…");
+    new Thread(()->{
+      File tmp=null;String result;
+      try{
+        tmp=File.createTempFile("bench-export-",".zip",getCacheDir());
+        try(FileOutputStream out=new FileOutputStream(tmp)){BenchJournal.export(historyDir(),out);}
+        try(java.util.zip.ZipFile z=new java.util.zip.ZipFile(tmp)){
+          java.util.Enumeration<? extends java.util.zip.ZipEntry> en=z.entries();byte[] buf=new byte[8192];
+          while(en.hasMoreElements()){
+            java.util.zip.ZipEntry e=en.nextElement();java.util.zip.CRC32 crc=new java.util.zip.CRC32();
+            try(InputStream in=z.getInputStream(e)){for(int n;(n=in.read(buf))!=-1;)crc.update(buf,0,n);}
+            if(crc.getValue()!=e.getCrc())throw new IOException("CRC");
+          }
+        }
+        try(InputStream in=new FileInputStream(tmp);OutputStream out=getContentResolver().openOutputStream(uri,"w")){
+          if(out==null)throw new IOException("No se pudo abrir destino");
+          byte[] buf=new byte[8192];for(int n;(n=in.read(buf))!=-1;)out.write(buf,0,n);out.flush();
+        }
+        result="ZIP exportado a almacenamiento local · CSV, JSON, HTML y metadatos.";
+      }catch(IOException ex){result="Error de exportación. Historial original intacto; elimina el ZIP incompleto si existe.";}
+      finally{if(tmp!=null)tmp.delete();}
+      final String done=result;ui.post(()->{exporting=false;showProgress(done);});
+    },"FM1-export").start();
+  }
+
   @Override
   protected void onResume() {
     super.onResume();
@@ -495,9 +707,9 @@ public final class Lab extends Activity {
   @Override
   protected void onPause() {
     active = false;
-    stopEngine();
+    if(campaignActive||(journal!=null&&"RUNNING".equals(journal.state())))stopCampaign("ACTIVITY_PAUSE");else stopEngine();
     disconnect();
-    if (data != null)
+    if (data != null && !campaignActive)
       state.setText("En pausa. Pulsa Iniciar.");
     super.onPause();
   }

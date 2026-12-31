@@ -18,3 +18,6 @@ Se incorpora WAMR AOT con verificación de huella, selector Wasmi/WAMR, mezcla d
 - TEST SILENCIOSO silencia al final del callback, no detiene Oboe ni el productor.
 - Telemetría gates aceptados, p99, ventanas, frames, latencia estimada Oboe, FIFO y térmica.
 - Identidad experimental separada para preservar 0.3.0. Pines FMX/AOT y dependencias sin cambios en versiones.
+
+## 0.4.1 — FM1-FLOW-LAB-004
+Auto Benchmark WAMR AOT silencioso, matriz compatible CPU, duración, enfriamiento/guards, checkpoint local por campaña, reanudación/reintento no destructivos, progreso global y ZIP local con CSV/JSON/HTML/metadatos. Motor nativo de 0.4.0 byte idéntico. 47 controles JVM y MIDI PASS; Android físico pendiente.

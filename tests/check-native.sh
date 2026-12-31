@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Check the actual signed package against both original private inputs.
 set -euo pipefail
-APK=${APK:-release/FM1-FLOW-LAB-003-0.4.0-arm64.apk}
+APK=${APK:-release/FM1-FLOW-LAB-004-0.4.1-arm64.apk}
 B="$TOOLS/android-15"
 "$B/apksigner" verify --verbose --print-certs "$APK"
 "$B/zipalign" -c -P 16 -v 4 "$APK"

@@ -26,3 +26,10 @@
 - WAMR AOT fijado no tiene fuel; STOP es cooperativo entre bloques, no se mata a un trabajador dentro del DSP. Fallo de trabajo detiene producción sin publicar un bloque parcial. El callback no espera al productor.
 - Latencia Oboe puede no estar disponible en OpenSL; no mide latencia acústica. Térmica/headroom dependen de API y dispositivo. Rendimiento Linux no garantiza tablet.
 - La firma de 0.3.0 no está presente en este entorno; identidad de prueba nueva, no se desinstala 0.3.0.
+
+## 0.4.1
+- Solo primer plano; STOP si Android pausa Activity. Reanudar conserva intentos y repite desde inicio la combinación interrumpida.
+- Duración objetivo medida por bloques con sondeo 500 ms, no reloj exacto; se registra duración real. En caso de muerte brusca, último checkpoint hasta 5 s antes.
+- Terminar/cooling con sensores disponibles, no asumir que N/D es seguro. Enfriamiento y SAF no certificados en tablet.
+- Los gates no son voces DSP reales. La capacidad sostenida de 16/32 permanece sin cualificar.
+- Identidad experimental independiente; desinstalar elimina el historial privado, usa ZIP local.

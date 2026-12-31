@@ -1,51 +1,43 @@
-# FM1-FLOW-LAB-003 · MULTICORE OPTIMIZATION · 0.4.0
-Fecha UTC 2026-12-31. Base exacta 46566bc881594b23e40123cc539afc97fc93459e, rama lab/fm1-flow-lab-003. [DIR-SYNC 0.3.0](https://github.com/josxtm/FM1-USB-MULTIBOOT-/issues/264#issuecomment-8258100071). Sin merge, SEQTIK, WAV, hardware conectado desde este entorno ni coste adicional.
-   
-## Estado inicial
-Prueba física **comunicada por el propietario**, no ejecutada por DOTJOS: WAMR AOT 0.3.0, cargas nominales 16/32/64/128 notas; DSP medio 33,9/57,7/76,1/80%; cero XRuns y vacíos, ensayos parciales detenidos manualmente. Sin trazas crudas, tiempo completo ni calor/latencia acreditados. No se repite 0.3.0. Fuente exacta 80 archivos textuales Git blob contrastados y dos APK históricos recuperados privados; 81 entradas del manifiesto SHA256 exactas. Original FMX (629.783 bytes) SHA b3be5876d7417a52ddba7a2691b94f1a7a0922fde2f205e704c1c975433671bb y WASM SHA 5fb02aebb600edcc319d58e76e01e8c1115271831ea8e149a2e5ef081060be05. AOT ARM64 existente 64.276 B SHA 4134df0ffa347221c7d731f4956f21b0ea599791d8945b4889e4388e69e8505c recuperado/recalculado. AOT Linux x86_64 74.264 B SHA 089f58a57273812df1bbe3b63eb47d62394e96004a3d397712ecb8118d25bfaf, regeneración idéntica por wamrc fijado. El original y los AOT privados no se incluyen en APK/ZIP/GitHub.
-   
-## Arquitectura
-- 1/2/4/8/16/32 instancias independientes del mismo instrumento FMX. Secuencial mantiene algoritmo original; paralelo usa 2/4/8 trabajadores solicitados (efectivos según número de pistas y CPU disponible, dejando una). Cada worker crea, usa y destruye Rack/instancias/exec_env y entorno WAMR en su propio hilo. Arranque y descarga serializados. Cada worker conserva su módulo AOT aislado; más memoria de módulo que el secuencial, sin compartir estado mutable. Wasmi también conserva single-owner. Inicialización, eventos, síntesis y liberación permanecen en el mismo propietario.
-- Coordinador entrega lote de eventos fijo (máximo 1024, rechazo explícito), barrera de generación por bloque; los workers escriben buffers separados. Si falla uno, no se publica el bloque. Suma en orden de pista, mismo gain 0,32/n y limitador, evitando variación del redondeo por reducción paralela. Sin asignaciones de buffers por bloque ni espera/mutex dentro del callback Oboe. STOP cooperativo entre bloques; AOT fijado sin fuel, no se mata un hilo activo.
-- Optimización conservadora: si no hay gate activo y bloque DSP es exactamente cero, se omite solo la suma a mezcla. Se ejecuta siempre process() de todas las instancias, incluido efecto residual y estado libre. No se presume que ausencia de gates implica ausencia de colas. El ABI 1 exacto solo exporta init, reset, getNumParams, noteOn, noteOff, process, getAbiVersion y memory. No hay contador de voces físicas ni prueba explícita de quiescencia; los gates aceptados se cuentan por pista y nota, voces DSP físicas N/D. No se alteran binarios ni cuotas originales por instancia.
-- TEST SILENCIOSO solo pone a cero la salida del callback **después** de consumir el mismo PCM. DSP, mezcla, FIFO, Oboe, sample rate y frames siguen activos. STOP separado. Estadísticas reales de XRuns, vacíos, frames, DSP medio/p99(cota histograma de 100 us)/máximo, última ventana de 188 bloques, elapsed productor, latencia estimada Oboe por timestamp y FIFO app cota superior. API29+ estado térmico, API30+ headroom cada >=10s, batería temperatura inicial/máxima; N/D si no disponible, no temperatura CPU ni medida acústica. No modifica gráficos ni estado DSP original.
-   
-## Dependencias
-Mismas versiones y revisiones 0.3.0: WAMR2.4.1 b124f70345d712bead5c0c2393acb2dc583511de; Oboe1.9.3 b15f5e39c01a7ada306d959e5129620b145fb8b4; Wasmi0.47.2 y Cargo.lock mismos paquetes; Rust1.90.0, NDK r27c, SDK35, ECJ3.39.0, build-tools35. Las dependencias se recuperaron desde fuentes oficiales con tar de commits, 1884/1161 archivos cotejados con las copias exactas, y SHA SDK/NDK/ECJ fijados. Ver NOTICE.txt y REPORT-0.3.0.md. Se reutilizan únicamente fuentes y librerías compatibles; no se añade otro motor ni modelo. Alteraciones son wrapper de laboratorio. No se distribuye toolchain.
+# FM1-FLOW-LAB-004 · AUTO BENCHMARK · 0.4.1
+2026-12-31 · Base c23c1dc5a79b28c83487e3f7a04b75f43b190085 · rama lab/fm1-flow-lab-004 · [DIR-SYNC 0.4.0](https://github.com/josxtm/FM1-USB-MULTIBOOT-/issues/264#issuecomment-8263022509).
+**GO_EXPERIMENTAL_PARTIAL** · Banco automático implementado, pruebas JVM y empaquetado ARM64 verificados. Ejecución Android real, rendimiento sostenido, sensores, Oboe y SAF físicos pendientes. No se repite la auditoría DSP anterior ni se modifica SEQTIK.
 
-## Verificaciones independientes
+## Estado y alcance
+- 101/101 blobs del commit base (100 entradas de manifiesto + SHA256SUMS); archivos verificados localmente desde la entrega original. Motor, FMX y AOT sin cambios.
+- Biblioteca ARM64 completa `libflow.so` byte a byte idéntica a APK 0.4.0; SHA256 `e186e44f9bac8014868091f7ed2e16c183efa00cd88a63b883672a26b1ea5d16`. NOTICE idéntico. WAMR 2.4.1, Oboe 1.9.3 y Wasmi 0.47.2 preservados. Native API y código fuente sin cambios; Cargo mantiene 0.4.0 deliberadamente (la aplicación es 0.4.1).
+- Tres entradas automatizadas: INICIAR TODAS, REANUDAR e HISTORIAL, más STOP común y EXPORTAR RESULTADOS. Auto Bench exige FMX + AOT ARM64 fijados, jamás ejecuta Wasmi accidentalmente. Las funciones manuales siguen disponibles, bloqueadas mientras se ejecuta la campaña.
+- Se enumeran 1/2/4/8/16/32 instancias × 1/2/4/8 workers, exclusivamente workers ≤ pistas y ≤ max(1, CPU disponibles−1). Máximo 18 pares; 15 con 8 CPU visibles; 6 con una CPU. Orden de menor a mayor carga. Validación de CPU al reanudar y antes de cada prueba. No se promete polifonía física.
+- Configuración: duración 5–245 s (60 por defecto), enfriamiento mínimo 0–300 s (15), máximo ≥ mínimo y ≤1800 s (180), umbral tardíos 1–100% (25), estado térmico 1–3 (3 = grave), batería 35–45 °C (45). Objetivo de bloques ceil(segundos×48000/256); señal STOP al alcanzar objetivo mediante polling 500 ms (posible pequeño exceso, se registran bloques y tiempo reales). Límite stock 46.060 bloques se conserva.
+- El modo siempre solicita TEST SILENCIOSO del motor original: procesa DSP y Oboe completos; PCM se anula solo al consumir salida final. Los recursos se liberan entre combinaciones. No se generan archivos de audio.
+- Guarda inicio de ensayo antes de empezar DSP, checkpoint cada 5 s, resultado al finalizar y STOP inmediatamente; archivo local privado por campaña, snapshot completo con fsync y rename atómico mismo directorio; si falla escritura, no se avanza a otra medida y el último archivo válido se conserva. Fsync de directorio best effort; no se garantiza pérdida cero ante corte eléctrico arbitrario. Se conserva cada intento, incluida repetición, y estados completo/parcial/error. Tras cierre inesperado, RUNNING pasa a PARTIAL PROCESS_INTERRUPTED conservando último checkpoint y cursor. STOP/pausa Android reintenta la combinación desde cero al reanudar (no reanuda una instancia DSP a mitad de bloque). Enfriamiento agotado o sensores no disponibles pausan; reanudación explícita desde historial y pines originales. No se borran registros ni se almacenan FMX/AOT nuevos.
+- Control térmico por estado Android y batería real; consulta cada 2 s, headroom al menos 10 s cuando disponible. Pausa si umbral o pérdida de ambos sensores. Entre ensayos, no se arranca hasta cumplir pausa mínima y valores bajo límites; timeout mantiene resto pendiente. Sobrecarga: tres ventanas distintas consecutivas tras calentamiento, tardíos por encima del umbral o ≥20 vacíos / ≥3 XRuns nuevos por ventana. Wall watchdog 2×duración+30 s. Clasifica parcial y sigue tras enfriamiento; errores nativos quedan explícitos. Sin ocultar saturación ni confundir N/D con 0. Los gates aceptados no equivalen a contador de voces físicas.
+- Progreso global combina combinaciones clasificadas y fracción del ensayo actual. Sin servicio de fondo para preservar permisos y evitar pruebas ocultas: mantener la aplicación en primer plano, pantalla despierta, pausa al salir/cambiar app. No se adquiere wakelock ni permiso INTERNET.
+- Exportación: ZIP local SAF (almacenamiento interno/Descargas/media local, EXTRA_LOCAL_ONLY, rechazo de autoridad desconocida/remota). Incluye results.csv, results.json (propiedades de campaña e intentos), report.html autónomo, devices.json y journal originales, incluidos parciales/errores y cualquier registro no interpretable para recuperación. El ZIP se construye en cache privada, verifica cada CRC antes de copiar al destino; error no borra el historial. No sincronización ni metadatos personales de cuenta/serie.
+- La firma es experimental independiente, org.fm1.flowlab.lab41, coexistencia con 0.4.0 sin Termux. Ningún acceso a proyectos de SEQTIK ni equipos físicos.
 
-RED: capacidad anterior 8; GREEN 32. FIFO de 500.000 eventos, overflow, lectura parcial, 49 frames ausentes: PASS. A/B contra Rack original: WAMR 4/16/32 instancias, Wasmi 2; 524.288 valores float comparados, diferencia absoluta máxima 0, incluyendo cambios de parámetros, ataque, release, reactivación y 80 bloques de colas por caso. Se omiten 64/256/512/32 sumas de bloques exactamente cero respectivamente; ningún process omitido. Aislamiento 32 rutas y rechazo inválido PASS. Test silencioso: mismos frames consumidos, vacíos y carga previa; solo salida final cero. Comparación numérica en memoria sin generar WAV ni archivos sonoros.
+## Matriz de aceptación
+| Requisito | Verificación |
+|---|---|
+| Matriz compatible atada a CPU | 18 pares máximo, 6 con CPU única; JVM real |
+| Duración y watchdog | cálculo y política JVM; señal a nativo por JNI existente compilada |
+| STOP/reanudación y muerte de proceso | estados persistentes probados con ficheros temporales y relectura, no Android ART |
+| Térmico y enfriamiento | umbrales, pérdida sensores, timeout y pausa en JVM; sensores físicos pendientes |
+| Sobrecarga | distingue 3 ventanas, no cuenta la misma repetida; JVM |
+| Persistencia | snapshot fsync/rename, lectura, fallo escritura inyectado conserva bytes, reintento sin borrar |
+| ZIP | CSV/JSON/HTML/metadatos/journal y registros parciales/error verificados por JVM ZipInputStream |
+| Original DSP/FMX/AOT | SHA exactos, payload ELF byte idéntico a 0.4.0; no se repite inferencia |
+| UI / integración Android | Java ECJ SDK35 compila, DEX incluye acciones y políticas, sin emulator/adb operativo |
+| APK | firma, CRC, alineación 16 KiB, ARM64, no permisos, pines y JNI, sin WAV/FM X/AOT ni secretos |
+| Medición real | pendiente físicamente; sin inventar cifras de throughput, latencia o temperatura |
 
-### Benchmark Linux x86_64 compartido (300 bloques por combinación)
+## Pruebas y limitaciones
+47 controles JVM (matriz, persistencia, recuperación, fallos, umbrales, monitor de ventanas, exportación); regresión parser MIDI PASS. RED: contrato BenchJournal ausente en base. GREEN: 47/47; compilación Java SDK35 con tres advertencias históricas de APIs Android deprecadas. No se repiten bancos de render/sonido: el binario nativo completo es exacto. Pruebas JVM verifican la lógica y los ficheros; no acreditan interacción táctil, SAF ni Oboe real. No había adb/emulador Android operativo. El checkpoint puede perder hasta 5 s de medidas desde último guardado si se mata el proceso. Historial privado de lab41 dura hasta desinstalación; ZIP local permite conservarlo. En producción no usar resultados incompletos como acreditación de capacidad. 
+## Protocolo en tablet
+1. Instalar 0.4.1 sin desinstalar 0.4.0. Abrir FMX y AOT originales. No usar teclado externo durante test.
+2. INICIAR TODAS, elegir 5–10 s y 5–15 s de pausa para piloto. Verificar que todas las combinaciones compatibles se identifican, solo salida final en silencio, avance y estado térmico.
+3. STOP durante ensayo, consultar HISTORIAL; reanudar y confirmar que retiene parcial anterior y reintenta la combinación. Repetir cerrando/abriendo la app; reimportar FMX/AOT si se cerró el proceso.
+4. Si el piloto es correcto, campaña de 60 s o 245 s por combinación. Mantener pantalla activa, observar térmica y sobrecarga; no dejar completamente desatendida si el sistema no tiene sensores fiables. Si se alcanza límite, comprobar pausa, reanudación o parcial.
+5. EXPORTAR RESULTADOS a Descargas local. Abrir ZIP y entregar los datos CSV/JSON sin audio para evaluación de escalabilidad.
 
-Bloque 256 frames/48 kHz: presupuesto 5,333 ms. No representa ARM64 real; ejecución offline en anfitrión compartido, parte del lote coincidió con compilación. Gates admitidos = 16 por instancia, no voces físicas.
-
-| Instancias | Workers | Gates | media ms | p50 ms | p99 ms | fuera de plazo /300 |
-|---:|---:|---:|---:|---:|---:|---:|
-| 4 | 1 | 64 | 2.773 | 2.184 | 11.251 | 28 |
-| 4 | 2 | 64 | 2.990 | 2.581 | 9.985 | 24 |
-| 4 | 4 | 64 | 3.710 | 3.007 | 12.991 | 73 |
-| 8 | 1 | 128 | 6.774 | 6.058 | 20.352 | 193 |
-| 8 | 2 | 128 | 5.464 | 4.532 | 24.574 | 95 |
-| 8 | 4 | 128 | 5.489 | 3.728 | 34.803 | 91 |
-| 8 | 8 | 128 | 5.523 | 4.723 | 16.949 | 125 |
-| 16 | 1 | 256 | 9.634 | 9.188 | 18.501 | 286 |
-| 16 | 2 | 256 | 9.792 | 8.946 | 21.939 | 262 |
-| 16 | 4 | 256 | 7.859 | 6.486 | 22.614 | 206 |
-| 16 | 8 | 256 | 13.307 | 10.026 | 62.945 | 272 |
-| 32 | 1 | 512 | 22.483 | 18.343 | 66.299 | 300 |
-| 32 | 2 | 512 | 17.040 | 12.914 | 69.964 | 300 |
-| 32 | 4 | 512 | 16.345 | 14.884 | 37.766 | 300 |
-| 32 | 8 | 512 | 20.155 | 18.080 | 53.182 | 299 |
-
-16 instancias: cuatro workers reducen media 9,634→7,859 ms (18,4%; 1,23×); 32: 22,483→16,345 ms (27,3%; 1,38×). Ocho workers no mejoran aquí. 16 y 32 no cumplen plazo en este host: no se acredita tiempo real ni polifonía física. Elegir experimentalmente 1/2/4/8 según tablet, sin aumento indiscriminado.
-
-## APK y protocolo físico
-
-APK 0.4.0: 2310718 bytes, SHA256 fc3cfa48bae0409e438cd9ef994753a54504f7798979cd15b49202623c362f19, DEX 015cae786ba6f0e128ea727fd288207688ce04c252ff16fe2552c3d4997f01b0; CRC 8/8. Firma experimental v2/v3, certificado SHA256 943b443f794d86330426e49fd8c53d3b7d5dc504d741c71f4a276f729534b180. Identidad org.fm1.flowlab.lab4; coexistencia con 0.3.0, sin Termux. ARM64, min26/target35, ELF y ZIP 16 KiB, sin permisos, sin FMX/AOT/WAV/secretos.
-
-En tablet: importar los mismos FMX/AOT; ejecutar 4, 8, 16, 32 instancias con workers 1/2/4/8 según disponibilidad, comparar TEST normal y SILENCIOSO con 46060 bloques (~245,7 s de programa), observar ocupación media por ventana, p99, XRuns, vacíos, latencia estimada, térmica y gates, STOP; anotar API real y valores N/D. Verificar escucha A/B física únicamente en tablet, sin muestras/exportaciones. Si aparece sobrecarga, reducir workers o instancias. No hay validación Android física, temperatura medida ni latencia medida en esta entrega.
-
-## Dictamen
-GO_EXPERIMENTAL_PARTIAL: implementación, equivalencia exacta de muestras de control y APK verificadas. NO-GO para capacidad real sostenida 16/32, polifonía física, optimización de suspensión process() y admisión de producción. Pendiente prueba agrupada en tablet. No se toca SEQTIK.
+## Artefacto
+APK `FM1-FLOW-LAB-004-0.4.1-arm64.apk`, 2.327.102 bytes, SHA-256 `71d356a98661b76099b93d3fe13c3b4b5ad32376135fdb7f560739f29c1f97f7`, DEX `b52bb8acfbbab774ab8ce185bb62d9a511af4addcf41150d8845d7d64a123d5f`. Certificado experimental SHA256 `803b863ce451364c598e95fd0ad07593d34ee47f0e704ff2464f2ab33338e733`; v2/v3 correctas, 8/8 CRC, ARM64, SDK26–35, 16 KiB, sin permisos. Se mantiene la biblioteca original y no se incluyen los pines privados como payload.

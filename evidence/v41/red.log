@@ -1,0 +1,82 @@
+----------
+1. ERROR in $WORK/work/tests/BenchJournalTest.java (at line 11)
+	BenchJournal.Config c=new BenchJournal.Config(30,5,120,25,3,45,9);
+	^^^^^^^^^^^^
+BenchJournal cannot be resolved to a type
+----------
+2. ERROR in $WORK/work/tests/BenchJournalTest.java (at line 11)
+	BenchJournal.Config c=new BenchJournal.Config(30,5,120,25,3,45,9);
+	                          ^^^^^^^^^^^^
+BenchJournal cannot be resolved to a type
+----------
+3. ERROR in $WORK/work/tests/BenchJournalTest.java (at line 13)
+	ok(new BenchJournal.Config(5,0,0,10,3,45,1).matrix().size()==6,"single core restricted");
+	       ^^^^^^^^^^^^
+BenchJournal cannot be resolved to a type
+----------
+4. ERROR in $WORK/work/tests/BenchJournalTest.java (at line 16)
+	BenchJournal j=new BenchJournal(d,c,Collections.singletonMap("model","TEST <&>"));
+	^^^^^^^^^^^^
+BenchJournal cannot be resolved to a type
+----------
+5. ERROR in $WORK/work/tests/BenchJournalTest.java (at line 16)
+	BenchJournal j=new BenchJournal(d,c,Collections.singletonMap("model","TEST <&>"));
+	                   ^^^^^^^^^^^^
+BenchJournal cannot be resolved to a type
+----------
+6. ERROR in $WORK/work/tests/BenchJournalTest.java (at line 20)
+	BenchJournal r=new BenchJournal(j.file);
+	^^^^^^^^^^^^
+BenchJournal cannot be resolved to a type
+----------
+7. ERROR in $WORK/work/tests/BenchJournalTest.java (at line 20)
+	BenchJournal r=new BenchJournal(j.file);
+	                   ^^^^^^^^^^^^
+BenchJournal cannot be resolved to a type
+----------
+8. ERROR in $WORK/work/tests/BenchJournalTest.java (at line 27)
+	ok(BenchJournal.thermalBlocked(3,30,c)&&BenchJournal.thermalBlocked(-1,46,c)&&!BenchJournal.thermalBlocked(-1,Float.NaN,c),"thermal guard and unknown");
+	   ^^^^^^^^^^^^
+BenchJournal cannot be resolved
+----------
+9. ERROR in $WORK/work/tests/BenchJournalTest.java (at line 27)
+	ok(BenchJournal.thermalBlocked(3,30,c)&&BenchJournal.thermalBlocked(-1,46,c)&&!BenchJournal.thermalBlocked(-1,Float.NaN,c),"thermal guard and unknown");
+	                                        ^^^^^^^^^^^^
+BenchJournal cannot be resolved
+----------
+10. ERROR in $WORK/work/tests/BenchJournalTest.java (at line 27)
+	ok(BenchJournal.thermalBlocked(3,30,c)&&BenchJournal.thermalBlocked(-1,46,c)&&!BenchJournal.thermalBlocked(-1,Float.NaN,c),"thermal guard and unknown");
+	                                                                               ^^^^^^^^^^^^
+BenchJournal cannot be resolved
+----------
+11. ERROR in $WORK/work/tests/BenchJournalTest.java (at line 28)
+	ok(BenchJournal.overloaded(s,c),"late window overload");
+	   ^^^^^^^^^^^^
+BenchJournal cannot be resolved
+----------
+12. ERROR in $WORK/work/tests/BenchJournalTest.java (at line 29)
+	s[18]=2;ok(!BenchJournal.overloaded(s,c),"normal late window");
+	            ^^^^^^^^^^^^
+BenchJournal cannot be resolved
+----------
+13. ERROR in $WORK/work/tests/BenchJournalTest.java (at line 31)
+	ok(r.finished()&&r.state().equals("COMPLETE")&&new BenchJournal(r.file).finished(),"full matrix durable");
+	                                               ^^^^^^^^^^^^^^^^^^^^^^^^
+BenchJournal cannot be resolved to a type
+----------
+14. ERROR in $WORK/work/tests/BenchJournalTest.java (at line 31)
+	ok(r.finished()&&r.state().equals("COMPLETE")&&new BenchJournal(r.file).finished(),"full matrix durable");
+	                                                   ^^^^^^^^^^^^
+BenchJournal cannot be resolved to a type
+----------
+15. ERROR in $WORK/work/tests/BenchJournalTest.java (at line 32)
+	ByteArrayOutputStream o=new ByteArrayOutputStream();BenchJournal.export(d,o);Set<String> names=new HashSet<>();String json="";
+	                                                    ^^^^^^^^^^^^
+BenchJournal cannot be resolved
+----------
+16. ERROR in $WORK/work/tests/BenchJournalTest.java (at line 37)
+	ok(BenchJournal.history(d).size()==1,"persistent history");
+	   ^^^^^^^^^^^^
+BenchJournal cannot be resolved
+----------
+16 problems (16 errors)
