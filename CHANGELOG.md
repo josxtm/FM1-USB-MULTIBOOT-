@@ -11,3 +11,10 @@ Validación del sintetizador original con el DSP intacto. Nuevo adaptador Rust/C
 ## 0.3.0 · 2026-12-31 · FM1-FLOW-LAB-002
 
 Se incorpora WAMR AOT con verificación de huella, selector Wasmi/WAMR, mezcla de 1, 2, 4 y 8 instancias, Oboe, colas nativas y telemetría copiable. El nuevo test mantiene 16 notas por pista durante 46.060 bloques. Se conserva el instrumento sin cambios y se separa la carga del archivo privado del paquete público.
+
+## 0.4.0 · FM1-FLOW-LAB-003
+- Rack de 32 pistas; trabajadores persistentes con instancia y exec_env propios, barrera por bloque y mezcla determinista. Secuencial sigue disponible.
+- Optimiza solo suma del bloque cero de pista sin gates; mantiene render DSP y colas de efectos.
+- TEST SILENCIOSO silencia al final del callback, no detiene Oboe ni el productor.
+- Telemetría gates aceptados, p99, ventanas, frames, latencia estimada Oboe, FIFO y térmica.
+- Identidad experimental separada para preservar 0.3.0. Pines FMX/AOT y dependencias sin cambios en versiones.

@@ -21,16 +21,18 @@ public final class Lab extends Activity {
   private static native void releaseSession(long h);
   private static native void requestStop(long h);
   private static native boolean enqueue(long h, int type, int index, float value);
-  private static native int playNative(long h, byte[] raw, byte[] code, int tracks, boolean test);
+  private static native int playNative(long h, byte[] raw, byte[] code, int tracks, boolean test, int workers, boolean silent);
   private static native void snapshot(long h, long[] stats);
   static final String AOT_SHA = "4134df0ffa347221c7d731f4956f21b0ea599791d8945b4889e4388e69e8505c";
   long handle;
-  final long[] stats = new long[9];
+  final long[] stats = new long[19];
   byte[] aot;
   String lastRun = "Sin prueba";
-  int tracks = 1;
+  int tracks = 1, requestedWorkers = 1;
+  int thermalMax=-1,thermalStart=-1;float batteryStart=Float.NaN,batteryMax=Float.NaN,headroom=Float.NaN;long lastThermalHeadroom=0,lastThermalSample=0;
+  boolean silentTest=false;
   boolean fast = false, testing = false;
-  Button mode, count;
+  Button mode, count, parallel;
   static final String HASH = "b3be5876d7417a52ddba7a2691b94f1a7a0922fde2f205e704c1c975433671bb";
   static final int MINT = 0xff70f5c1, DARK = 0xff111820, PANEL = 0xff233140;
   final Handler ui = new Handler(Looper.getMainLooper());
@@ -92,13 +94,13 @@ public final class Lab extends Activity {
       return i;
     });
     setContentView(root);
-    label(root, "FM1   /   FLOW LAB     ·     0.3.0", 15, MINT);
+    label(root, "FM1   /   FLOW LAB     ·     0.4.0", 15, MINT);
     label(root, "SYNTH LAB", 23, Color.WHITE);
     state = label(root, "Abre FM1_SYNTH_LAB_v1.fmx.json desde el dispositivo.", 14, Color.WHITE);
     LinearLayout bar = row(root);
     load = btn(bar, "Abrir FMX", v -> pick(20));
     midi = btn(bar, "MIDI", v -> connect());
-    btn(bar, "Silenciar", v -> {
+    btn(bar, "STOP", v -> {
       stopEngine();
       state.setText("Detenido. Toca Iniciar para volver.");
     });
@@ -108,7 +110,7 @@ public final class Lab extends Activity {
       if (clipboard == null)
         return false;
       clipboard.setPrimaryClip(ClipData.newPlainText("FM1 Flow Lab",
-          "FM1-FLOW-LAB-002 0.3.0 · " + Build.MODEL + " · API " + Build.VERSION.SDK_INT + "\n"
+          "FM1-FLOW-LAB-003 0.4.0 · " + Build.MODEL + " · API " + Build.VERSION.SDK_INT + "\n"
               + lastRun + "\n" + meter.getText()));
       Toast.makeText(this, "Medición copiada", Toast.LENGTH_SHORT).show();
       return true;
@@ -221,19 +223,22 @@ public final class Lab extends Activity {
     });
     count = btn(config, "", v -> {
       if (handle == 0) {
-        tracks = tracks == 8 ? 1 : tracks * 2;
+        tracks = tracks == 32 ? 1 : tracks * 2;
         updateMode();
       }
     });
-    btn(config, "Test ×16", v -> startEngine(true));
+    LinearLayout testBar=row(rack);
+    parallel=btn(testBar,"Secuencial",v->{if(handle==0){requestedWorkers=requestedWorkers==8?1:requestedWorkers*2;updateMode();}});
+    btn(testBar,"Test ×16",v->startEngine(true,false));
+    btn(testBar,"TEST SILENCIOSO",v->startEngine(true,true));
     updateMode();
     label(rack,
-        "Test · 16 voces por pista durante 46.060 bloques. Mantén pulsadas las cifras para copiar.",
+        "Test · 16 notas por pista durante 46.060 bloques. TEST SILENCIOSO mantiene DSP y Oboe activos, apaga solo salida final. Mantén cifras para copiar.",
         12, MINT);
     LinearLayout actions = row(rack);
     btn(actions, "Iniciar", v -> {
       if (owner == null)
-        startEngine(false);
+        startEngine(false,false);
     });
     btn(actions, "Soltar 16", v -> {
       for (int i = 0; i < 16; i++)
@@ -303,8 +308,10 @@ public final class Lab extends Activity {
   void updateMode() {
     mode.setText(aot == null ? "Cargar AOT" : fast ? "WAMR AOT" : "Wasmi");
     count.setText(tracks + (tracks == 1 ? " pista" : " pistas"));
-    state.setText((fast ? "WAMR AOT" : "Wasmi") + " · " + tracks + " × 16 voces · " + (tracks * 16)
-        + " totales");
+    int effective=effectiveWorkers();
+    if(parallel!=null)parallel.setText(requestedWorkers==1?"Secuencial":"Paralelo "+effective+" / "+requestedWorkers);
+    state.setText((fast ? "WAMR AOT" : "Wasmi") + " · " + tracks + " × 16 notas objetivo · " + (tracks * 16)
+        + " · "+(effective==1?"Secuencial":effective+" trabajadores"));
   }
   void send(int kind, int index, float value) {
     if (owner != null && !testing && !enqueue(handle, kind, index, value)) {
@@ -312,21 +319,34 @@ public final class Lab extends Activity {
       state.setText("Cola llena · audio detenido");
     }
   }
-  void startEngine(boolean test) {
+  int effectiveWorkers(){int cpu=Runtime.getRuntime().availableProcessors();return Math.max(1,Math.min(tracks,Math.min(requestedWorkers,Math.max(1,cpu-1))));}
+  void sampleThermal(){
+    long now=SystemClock.elapsedRealtime();if(lastThermalSample!=0&&now-lastThermalSample<2000)return;lastThermalSample=now;
+    try{
+      PowerManager pm=(PowerManager)getSystemService(POWER_SERVICE);
+      if(pm!=null&&Build.VERSION.SDK_INT>=29){int st=pm.getCurrentThermalStatus();if(thermalStart<0)thermalStart=st;thermalMax=Math.max(thermalMax,st);}
+      if(pm!=null&&Build.VERSION.SDK_INT>=30&&now-lastThermalHeadroom>=10000){headroom=pm.getThermalHeadroom(0);lastThermalHeadroom=now;}
+      Intent battery=registerReceiver(null,new IntentFilter(Intent.ACTION_BATTERY_CHANGED));
+      int v=battery==null?Integer.MIN_VALUE:battery.getIntExtra(BatteryManager.EXTRA_TEMPERATURE,Integer.MIN_VALUE);
+      if(v!=Integer.MIN_VALUE){float temp=v/10f;if(Float.isNaN(batteryStart))batteryStart=temp;batteryMax=Float.isNaN(batteryMax)?temp:Math.max(batteryMax,temp);}
+    }catch(RuntimeException ignored){}
+  }
+  String temp(float x){return Float.isNaN(x)?"N/D":String.format(Locale.ROOT,"%.1f °C",x);}
+  void startEngine(boolean test,boolean silent) {
     if (!active || data == null || handle != 0 || !load.isEnabled())
       return;
     disconnect();
     final long h = createSession();
     handle = h;
     meter.setKeepScreenOn(true);
-    testing = test;
+    testing = test;silentTest=silent;thermalMax=thermalStart=-1;batteryStart=batteryMax=headroom=Float.NaN;lastThermalHeadroom=lastThermalSample=0;sampleThermal();
     final byte[] raw = data, code = fast ? aot : null;
-    final int n = tracks;
+    final int n = tracks,workers=effectiveWorkers();
     owner = new Thread(() -> {
       int status;
       try {
         android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_AUDIO);
-        status = playNative(h, raw, code, n, test);
+        status = playNative(h, raw, code, n, test,workers,silent);
       } catch (RuntimeException ex) {
         status = 6;
       }
@@ -341,14 +361,14 @@ public final class Lab extends Activity {
           String[] messages = {"Test completado", "Error de carga o ABI",
               "Salida 48 kHz no disponible", "Error del DSP", "Oboe no pudo iniciar",
               "Salida desconectada", "Error de audio"};
-          state.setText(messages[result] + " · " + (code == null ? "Wasmi" : "WAMR") + " × " + n);
+          state.setText(messages[Math.max(0,Math.min(messages.length-1,result))] + " · " + (code == null ? "Wasmi" : "WAMR") + " × " + n);
         }
       });
     }, "FM1-native");
     if (!test)
       for (int i = 0; i < 30; i++) send(0, i, values[i]);
     lastRun = (fast ? "WAMR AOT" : "Wasmi") + " × " + n
-        + (test ? " · Test de " + (16 * n) + " voces" : " · Manual");
+        + (test ? " · Test de " + (16 * n) + " notas objetivo" : " · Manual")+" · "+(workers==1?"Secuencial":workers+" trabajadores")+(silent?" · SILENCIOSO":" · salida normal");
     state.setText(lastRun);
     owner.start();
     ui.post(poll);
@@ -364,17 +384,21 @@ public final class Lab extends Activity {
   void showStats() {
     if (handle == 0)
       return;
-    snapshot(handle, stats);
+    snapshot(handle, stats);sampleThermal();
     long b = stats[0], div = Math.max(b, 1);
+    String thermal=thermalStart<0?"N/D":thermalStart+"→pico "+thermalMax;
+    String head=Float.isNaN(headroom)?"N/D":String.format(Locale.ROOT,"%.2f",headroom);
     meter.setText(String.format(Locale.ROOT,
-        "%s · %d bloques · %d tarde (%.2f%%)\nMedia %d µs · máx %d µs · DSP %.1f%%\nXRuns %s · "
-            + "Vacíos %d (%d frames) · Búfer %d",
-        stats[8] == 1       ? "AAudio"
-            : stats[8] == 2 ? "OpenSL"
-                            : "Oboe",
-        b, stats[1], 100.0 * stats[1] / div, stats[3] / div, stats[2],
-        100.0 * stats[3] / div / 5333.333, stats[4] < 0 ? "—" : Long.toString(stats[4]), stats[5],
-        stats[6], stats[7]));
+        "%s · %d bloques · %d tarde (%.2f%%) · %d trabajadores\nMedia %d µs · p99 ≤ %s µs · máx %d µs · DSP %.1f%%\n"
+        +"Última ventana ≈1 s: %s µs · %s tarde · %.1f s productor\nXRuns %s · Vacíos %d (%d frames) · Búfer %d\n"
+        +"Oboe estimado %s · FIFO app %s · %d frames callback\nGates aceptados %d · voces DSP reales N/D (ABI) · bloques cero sin sumar %d%s\n"
+        +"Térmico inicio→máx %s · headroom %s · batería %s→%s",
+        stats[8] == 1?"AAudio":stats[8] == 2?"OpenSL":"Oboe",
+        b,stats[1],100.0*stats[1]/div,stats[9],stats[3]/div,stats[16]<0?"N/D":Long.toString(stats[16]),stats[2],
+        100.0*stats[3]/div/5333.333,stats[17]<0?"N/D":Long.toString(stats[17]),stats[18]<0?"N/D":Long.toString(stats[18]),stats[12]/1000000.0,
+        stats[4]<0?"—":Long.toString(stats[4]),stats[5],stats[6],stats[7],
+        stats[13]<0?"N/D":String.format(Locale.ROOT,"%.2f ms",stats[13]/1000.0),stats[14]<0?"N/D":String.format(Locale.ROOT,"≤ %.2f ms",stats[14]/48.0),stats[15],
+        stats[10],stats[11],silentTest?" · SILENCIO FINAL":"",thermal,head,temp(batteryStart),temp(batteryMax)));
   }
   void stopEngine() {
     if (owner != null)

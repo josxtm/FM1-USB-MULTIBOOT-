@@ -5,14 +5,16 @@
 #include <thread>
 
 #include "fifo.hpp"
+#include "multicore.hpp"
 
 namespace lab {
 using Clock = std::chrono::steady_clock;
 struct Sink final : oboe::AudioStreamDataCallback {
   AudioFifo pcm;
+  bool silent=false; // immutable before stream starts
   oboe::DataCallbackResult onAudioReady(oboe::AudioStream*, void* data,
                                         int32_t frames) override {
-    pcm.consume(static_cast<float*>(data), frames);
+    pcm.output(static_cast<float*>(data), frames, silent);
     return oboe::DataCallbackResult::Continue;
   }
 };
@@ -21,11 +23,25 @@ struct Session {
   Ring<Event, 512> events;
   std::atomic<bool> stop{false};
   std::atomic<long long> blocks{0}, late{0}, worst{0}, total{0}, xruns{-1},
-      buffer{0}, api{0};
+      buffer{0}, api{0}, workerCount{0}, activeGates{0}, zeroMix{0},
+      elapsedUs{0}, latencyUs{-1}, fifoFrames{-1}, windowUs{-1}, windowLate{-1};
+  static constexpr int Bins=257, BinUs=100;
+  std::array<std::atomic<long long>,Bins> hist{};
+  long long p99() const {
+    long long n=0;for(auto& x:hist)n+=x.load(std::memory_order_relaxed);
+    if(!n)return -1;
+    long long k=(n*99+99)/100,seen=0;
+    for(int i=0;i<Bins;++i){seen+=hist[i].load(std::memory_order_relaxed);if(seen>=k)return i==Bins-1?std::max<long long>(Bins*BinUs,worst.load()/1000):(i+1)*BinUs;}
+    return -1;
+  }
+  Session(){for(auto& x:hist)x.store(0,std::memory_order_relaxed);}
   bool sweep = false;
-  int run(const Bytes& raw, const Bytes& aot, int tracks, bool test) {
-    Rack rack;
-    if (!rack.open(raw, aot, tracks)) return 1;
+  int run(const Bytes& raw, const Bytes& aot, int tracks, bool test,int workers,bool silent) {
+    if(tracks!=1&&tracks!=2&&tracks!=4&&tracks!=8&&tracks!=16&&tracks!=32)return 1;
+    if(workers<1||workers>8)return 1;
+    MultiRack rack;
+    if (!rack.open(raw, aot, tracks,workers)) return 1;
+    workerCount=rack.workerCount();sink->silent=silent;
     if (stop) return 0;
     if (test) {
       for (int i = 0; i < tracks; i++)
@@ -51,7 +67,7 @@ struct Session {
     buffer = stream->getBufferSizeInFrames();
     api = stream->getAudioApi() == oboe::AudioApi::AAudio ? 1 : 2;
     int result = 0;
-    auto last = Clock::now();
+    auto last = Clock::now();const auto sessionStart=last;long long intervalTotal=0,intervalLate=0,intervalCount=0;
     while (!stop.load(std::memory_order_relaxed)) {
       Block* out = sink->pcm.reserve();
       if (!out) {
@@ -88,6 +104,11 @@ struct Session {
       total += ns;
       if (ns > worst) worst = ns;
       if (ns > 5333333) late++;
+      hist[std::min<long long>(Bins-1,ns/1000/BinUs)]++;
+      activeGates=rack.activeGates;zeroMix+=rack.skippedMix;
+      intervalTotal+=ns;intervalLate+=ns>5333333;intervalCount++;
+      elapsedUs=std::chrono::duration_cast<std::chrono::microseconds>(last-sessionStart).count();
+      if(intervalCount>=188){windowUs=intervalTotal/intervalCount/1000;windowLate=intervalLate;intervalTotal=intervalLate=intervalCount=0;}
       blocks = b + 1;
       if (b == 2 && stream->requestStart() != oboe::Result::OK) {
         result = 4;
@@ -97,10 +118,14 @@ struct Session {
       if ((b & 63) == 63) {
         auto x = stream->getXRunCount();
         if (x) xruns = x.value();
+        auto latency=stream->calculateLatencyMillis();
+        latencyUs=latency&&std::isfinite(latency.value())&&latency.value()>=0?static_cast<long long>(latency.value()*1000):-1;
+        fifoFrames=sink->pcm.size()*Frames;
       }
     }
     auto x = stream->getXRunCount();
     if (x) xruns = x.value();
+    fifoFrames=sink->pcm.size()*Frames;
     stream->requestStop();
     stream->close();
     return result;
@@ -123,12 +148,12 @@ FN(jlong, createSession)(JNIEnv*, jclass) {
 }
 FN(jint, playNative)
 (JNIEnv* env, jclass, jlong h, jbyteArray data, jbyteArray aot, jint tracks,
- jboolean test) {
+ jboolean test,jint workers,jboolean silent) {
   auto raw = copyBytes(env, data);
   if (env->ExceptionCheck()) return 1;
   auto code = copyBytes(env, aot);
   if (env->ExceptionCheck()) return 1;
-  return session(h)->run(raw, code, tracks, test);
+  return session(h)->run(raw, code, tracks, test,workers,silent);
 }
 FN(jboolean, enqueue)(JNIEnv*, jclass, jlong h, jint kind, jint id, jfloat v) {
   auto& q = session(h)->events;
@@ -150,6 +175,10 @@ FN(void, snapshot)(JNIEnv* env, jclass, jlong h, jlongArray a) {
                   s.sink->pcm.gaps.load(),
                   s.sink->pcm.missing.load(),
                   s.buffer.load(),
-                  s.api.load()};
-  env->SetLongArrayRegion(a, 0, 9, data);
+                  s.api.load(),
+                  s.workerCount.load(), s.activeGates.load(), s.zeroMix.load(),
+                  s.elapsedUs.load(), s.latencyUs.load(), s.fifoFrames.load(),
+                  static_cast<jlong>(s.sink->pcm.callbackFrames.load()),
+                  s.p99(),s.windowUs.load(),s.windowLate.load()};
+  if(env->GetArrayLength(a)>=19)env->SetLongArrayRegion(a, 0, 19, data);
 }

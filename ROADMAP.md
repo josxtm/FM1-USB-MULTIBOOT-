@@ -11,3 +11,8 @@ Completadas en Linux la validación del original y la prueba de independencia de
 1. Repetir 46.060 bloques en el mismo teléfono, primero con una pista por motor. Registrar tasa de tardíos, máximo, vacíos, XRuns si están disponibles, latencia y cortes percibidos. Comparar con el 3,52 % y los cuatro cortes comunicados en 0.2.0.
 2. Ensayar 2, 4 y 8 pistas en sesiones separadas. Aceptar una carga solo tras comprobar estabilidad sostenida y ausencia de cortes o vacíos. Detener ante sobrecarga. No extrapolar de QEMU ni de Linux al dispositivo.
 3. Reconciliar la copia principal y el acuse por los mecanismos FM1 existentes. Sin activar integraciones ni automatizaciones.
+
+## 0.4.0
+- Acreditar equivalencia numérica y escalabilidad host antes de entregar candidato; repetir A/B físico 46.060 bloques, ruta y estado térmico controlados.
+- No declarar 256/512 voces físicas: falta contador ABI. No suspender DSP de pistas sin contrato de quiescencia; solo suma cero está admitida.
+- Verificar táctil, Oboe, latencia y condiciones térmicas reales. Mantener sin merge ni integración SEQTIK.

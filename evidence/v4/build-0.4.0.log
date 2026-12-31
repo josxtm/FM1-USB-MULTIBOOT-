@@ -1,0 +1,228 @@
+PASS archived dependency b124f70345d712bead5c0c2393acb2dc583511de c197d6d811c23b3df0446e91abffba1091caf282e026156d19ace8ba2fc83f3e 1884 files
+PASS archived dependency b15f5e39c01a7ada306d959e5129620b145fb8b4 bc605cc0cee75126ab22443a4b4eb3d2b69d0bdc3caf07450659a11798fcb4a1 1161 files
+    Finished `release` profile [optimized] target(s) in 0.11s
+CMake Deprecation Warning at $WORK/tools/android-ndk-r27c/build/cmake/android.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  $WORK/work/target/mobile/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  CMakeLists.txt:2 (project)
+
+
+CMake Deprecation Warning at $WORK/tools/android-ndk-r27c/build/cmake/android-legacy.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  $WORK/tools/android-ndk-r27c/build/cmake/android.toolchain.cmake:55 (include)
+  $WORK/work/target/mobile/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  CMakeLists.txt:2 (project)
+
+
+CMake Deprecation Warning at $WORK/tools/android-ndk-r27c/build/cmake/flags.cmake:18 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  $WORK/tools/pypack/cmake/data/share/cmake-3.31/Modules/Platform/Android-Clang.cmake:23 (include)
+  $WORK/tools/pypack/cmake/data/share/cmake-3.31/Modules/Platform/Android-Clang-ASM.cmake:1 (include)
+  $WORK/tools/pypack/cmake/data/share/cmake-3.31/Modules/CMakeASMInformation.cmake:38 (include)
+  CMakeLists.txt:2 (project)
+
+
+CMake Deprecation Warning at $WORK/tools/oboe/CMakeLists.txt:1 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+
+
+-- WAMR version: 2.4.1
+-- Build Configurations:
+     Build as target AARCH64
+     Build for platform android
+     CMAKE_BUILD_TYPE Release
+     BUILD_SHARED_LIBS OFF
+     WAMR Interpreter disabled
+     Fast interpreter disabled
+     WAMR AOT enabled
+     WAMR Fast JIT disabled
+     WAMR LLVM ORC JIT disabled
+     Libc builtin disabled
+     Libc WASI disabled
+     Multiple modules disabled
+     Hardware boundary check disabled
+     Wakeup of blocking operations enabled
+     GC performance profiling disabled
+     Quick AOT/JIT entries enabled
+     AOT intrinsics enabled
+     Shrunk memory enabled
+     Extended constant expression disabled
+-- About Wasm Proposals:
+     Always-on:
+       "Multi-value"
+       "Non-trapping float-to-int conversions"
+       "Sign-extension operators"
+       "WebAssembly C and C++ API"
+     Configurable. 0 is OFF. 1 is ON:
+       "Bulk Memory Operation" via WAMR_BUILD_BULK_MEMORY: 1
+       "Extended Constant Expressions" via WAMR_BUILD_EXTENDED_CONST_EXPR: 0
+       "Fixed-width SIMD" via WAMR_BUILD_SIMD: 0
+       "Garbage collection" via WAMR_BUILD_GC: 0
+       "Legacy Exception handling" via WAMR_BUILD_EXCE_HANDLING: 0
+       "Memory64" via WAMR_BUILD_MEMORY64: 0
+       "Multiple memories" via WAMR_BUILD_MULTI_MEMORY: 0
+       "Reference Types" via WAMR_BUILD_REF_TYPES: 1
+       "Reference-Typed Strings" via WAMR_BUILD_STRINGREF: 0
+       "Tail call" via WAMR_BUILD_TAIL_CALL: 0
+       "Threads" via WAMR_BUILD_SHARED_MEMORY: 0
+       "Typed Function References" via WAMR_BUILD_GC: 0
+     Unsupported (>= Phase4):
+       "Branch Hinting"
+       "Custom Annotation Syntax in the Text Format"
+       "Exception handling"
+       "Import/Export of Mutable Globals"
+       "JS String Builtins"
+       "Relaxed SIMD"
+
+-- Configuring done (0.1s)
+-- Generating done (0.1s)
+-- Build files have been written to: $WORK/work/target/mobile
+ninja: warning: premature end of file; recovering
+[1/14] Building C object wamr/CMakeFiles/vmlib.dir/core/iwasm/common/wasm_native.c.o
+[2/14] Building C object wamr/CMakeFiles/vmlib.dir/core/iwasm/common/wasm_c_api.c.o
+[3/14] Building CXX object oboe/CMakeFiles/oboe.dir/src/common/StabilizedCallback.cpp.o
+[4/14] Building C object wamr/CMakeFiles/vmlib.dir/core/iwasm/common/wasm_shared_memory.c.o
+[5/14] Building ASM object wamr/CMakeFiles/vmlib.dir/core/iwasm/common/arch/invokeNative_aarch64.s.o
+clang: warning: argument unused during compilation: '-D BH_FREE=wasm_runtime_free' [-Wunused-command-line-argument]
+clang: warning: argument unused during compilation: '-D BH_MALLOC=wasm_runtime_malloc' [-Wunused-command-line-argument]
+clang: warning: argument unused during compilation: '-D BH_PLATFORM_ANDROID' [-Wunused-command-line-argument]
+clang: warning: argument unused during compilation: '-D BUILD_TARGET="AARCH64"' [-Wunused-command-line-argument]
+clang: warning: argument unused during compilation: '-D BUILD_TARGET_AARCH64' [-Wunused-command-line-argument]
+clang: warning: argument unused during compilation: '-D WASM_DISABLE_HW_BOUND_CHECK=1' [-Wunused-command-line-argument]
+clang: warning: argument unused during compilation: '-D WASM_DISABLE_STACK_HW_BOUND_CHECK=1' [-Wunused-command-line-argument]
+clang: warning: argument unused during compilation: '-D WASM_DISABLE_WAKEUP_BLOCKING_OP=0' [-Wunused-command-line-argument]
+clang: warning: argument unused during compilation: '-D WASM_ENABLE_AOT=1' [-Wunused-command-line-argument]
+clang: warning: argument unused during compilation: '-D WASM_ENABLE_AOT_INTRINSICS=1' [-Wunused-command-line-argument]
+clang: warning: argument unused during compilation: '-D WASM_ENABLE_BULK_MEMORY=1' [-Wunused-command-line-argument]
+clang: warning: argument unused during compilation: '-D WASM_ENABLE_EXTENDED_CONST_EXPR=0' [-Wunused-command-line-argument]
+clang: warning: argument unused during compilation: '-D WASM_ENABLE_FAST_INTERP=0' [-Wunused-command-line-argument]
+clang: warning: argument unused during compilation: '-D WASM_ENABLE_MINI_LOADER=0' [-Wunused-command-line-argument]
+clang: warning: argument unused during compilation: '-D WASM_ENABLE_MULTI_MODULE=0' [-Wunused-command-line-argument]
+clang: warning: argument unused during compilation: '-D WASM_ENABLE_QUICK_AOT_ENTRY=1' [-Wunused-command-line-argument]
+clang: warning: argument unused during compilation: '-D WASM_ENABLE_REF_TYPES=1' [-Wunused-command-line-argument]
+clang: warning: argument unused during compilation: '-D WASM_ENABLE_SHARED_MEMORY=0' [-Wunused-command-line-argument]
+clang: warning: argument unused during compilation: '-D WASM_ENABLE_SHRUNK_MEMORY=1' [-Wunused-command-line-argument]
+clang: warning: argument unused during compilation: '-D WASM_GLOBAL_HEAP_SIZE=10485760' [-Wunused-command-line-argument]
+clang: warning: argument unused during compilation: '-D WASM_HAVE_MREMAP=1' [-Wunused-command-line-argument]
+clang: warning: argument unused during compilation: '-D _GNU_SOURCE' [-Wunused-command-line-argument]
+clang: warning: argument unused during compilation: '-D ANDROID' [-Wunused-command-line-argument]
+clang: warning: argument unused during compilation: '-fdata-sections' [-Wunused-command-line-argument]
+clang: warning: argument unused during compilation: '-ffunction-sections' [-Wunused-command-line-argument]
+clang: warning: argument unused during compilation: '-funwind-tables' [-Wunused-command-line-argument]
+clang: warning: argument unused during compilation: '-fstack-protector-strong' [-Wunused-command-line-argument]
+clang: warning: argument unused during compilation: '-D __BIONIC_NO_PAGE_SIZE_MACRO' [-Wunused-command-line-argument]
+clang: warning: argument unused during compilation: '-D _FORTIFY_SOURCE=2' [-Wunused-command-line-argument]
+clang: warning: argument unused during compilation: '-D NDEBUG' [-Wunused-command-line-argument]
+clang: warning: argument unused during compilation: '-MD' [-Wunused-command-line-argument]
+clang: warning: argument unused during compilation: '-MT wamr/CMakeFiles/vmlib.dir/core/iwasm/common/arch/invokeNative_aarch64.s.o' [-Wunused-command-line-argument]
+clang: warning: argument unused during compilation: '-MF wamr/CMakeFiles/vmlib.dir/core/iwasm/common/arch/invokeNative_aarch64.s.o.d' [-Wunused-command-line-argument]
+[6/14] Linking CXX static library oboe/liboboe.a
+[7/14] Building C object wamr/CMakeFiles/vmlib.dir/core/iwasm/aot/aot_intrinsic.c.o
+[8/14] Building C object wamr/CMakeFiles/vmlib.dir/core/iwasm/common/wasm_runtime_common.c.o
+[9/14] Building C object wamr/CMakeFiles/vmlib.dir/core/iwasm/aot/arch/aot_reloc_aarch64.c.o
+[10/14] Building C object wamr/CMakeFiles/vmlib.dir/core/iwasm/aot/aot_runtime.c.o
+[11/14] Building C object wamr/CMakeFiles/vmlib.dir/core/iwasm/aot/aot_loader.c.o
+[12/14] Linking C static library wamr/libiwasm.a
+[13/14] Building CXX object CMakeFiles/flow.dir/audio.cpp.o
+[14/14] Linking CXX shared library libflow.so
+----------
+1. WARNING in $WORK/work/android/Lab.java (at line 93)
+	dp(12), i.getSystemWindowInsetTop() + dp(8), dp(12), i.getSystemWindowInsetBottom());
+	          ^^^^^^^^^^^^^^^^^^^^^^^^^
+The method getSystemWindowInsetTop() from the type WindowInsets is deprecated
+----------
+2. WARNING in $WORK/work/android/Lab.java (at line 93)
+	dp(12), i.getSystemWindowInsetTop() + dp(8), dp(12), i.getSystemWindowInsetBottom());
+	                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+The method getSystemWindowInsetBottom() from the type WindowInsets is deprecated
+----------
+3. WARNING in $WORK/work/android/Lab.java (at line 429)
+	for (MidiDeviceInfo info : m.getDevices())
+	                             ^^^^^^^^^^^^
+The method getDevices() from the type MidiManager is deprecated
+----------
+3 problems (3 warnings)
+Generating 3,072 bit RSA key pair and self-signed certificate (SHA384withRSA) with a validity of 3,650 days
+	for: CN=FM1 Flow Lab Test
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: CN=FM1 Flow Lab Test
+Signer #1 certificate SHA-256 digest: 943b443f794d86330426e49fd8c53d3b7d5dc504d741c71f4a276f729534b180
+Signer #1 certificate SHA-1 digest: dde54b96f33b17af2d3b427eebad9623a899d1bd
+Signer #1 certificate MD5 digest: 77b43b3436ead3309a62ed7bee7809c3
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 3072
+Signer #1 public key SHA-256 digest: ec08b6af3624fd0aa053a99a78de72314c540a0b716cdd87f869c6f3ddd370f9
+Signer #1 public key SHA-1 digest: 963d3647778107a62bd4c7f3c8de72407518e7db
+Signer #1 public key MD5 digest: 4820e4811257b720365dad75d9c52b60
+package: name='org.fm1.flowlab.lab4' versionCode='4' versionName='0.4.0' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'
+minSdkVersion:'26'
+targetSdkVersion:'35'
+application: label='FM1 Flow Lab 0.4.0' icon=''
+launchable-activity: name='org.fm1.flowlab.Lab'  label='' icon=''
+feature-group: label=''
+  uses-feature-not-required: name='android.software.midi'
+  uses-feature: name='android.hardware.faketouch'
+  uses-implied-feature: name='android.hardware.faketouch' reason='default feature for all apps'
+main
+supports-screens: 'small' 'normal' 'large' 'xlarge'
+supports-any-density: 'true'
+locales:
+densities:
+native-code: 'arm64-v8a'
+package: org.fm1.flowlab.lab4
+Archive:  $WORK/deliverables/FM1-FLOW-LAB-003-0.4.0-arm64.apk
+    testing: AndroidManifest.xml      OK
+    testing: resources.arsc           OK
+    testing: assets/NOTICE.txt        OK
+    testing: classes.dex              OK
+    testing: lib/arm64-v8a/libflow.so   OK
+    testing: META-INF/LAB.SF          OK
+    testing: META-INF/LAB.RSA         OK
+    testing: META-INF/MANIFEST.MF     OK
+No errors detected in compressed data of $WORK/deliverables/FM1-FLOW-LAB-003-0.4.0-arm64.apk.
+  Machine:                           AArch64
+  LOAD           0x000000 0x0000000000000000 0x0000000000000000 0x213e20 0x213e20 R E 0x4000
+  LOAD           0x213e20 0x0000000000217e20 0x0000000000217e20 0x013ca0 0x0141e0 RW  0x4000
+  LOAD           0x227ac0 0x000000000022fac0 0x000000000022fac0 0x0016b8 0x0026d0 RW  0x4000
+  0x0000000000000001 (NEEDED)       Shared library: [liblog.so]
+  0x0000000000000001 (NEEDED)       Shared library: [libdl.so]
+  0x0000000000000001 (NEEDED)       Shared library: [libm.so]
+  0x0000000000000001 (NEEDED)       Shared library: [libOpenSLES.so]
+  0x0000000000000001 (NEEDED)       Shared library: [libc.so]
+   100: 000000000009f8f0   336 FUNC    GLOBAL DEFAULT    14 Java_org_fm1_flowlab_Lab_createSession
+   114: 00000000000a0990    20 FUNC    GLOBAL DEFAULT    14 Java_org_fm1_flowlab_Lab_requestStop
+   120: 00000000000a0918   120 FUNC    GLOBAL DEFAULT    14 Java_org_fm1_flowlab_Lab_enqueue
+   123: 00000000000a09a4   112 FUNC    GLOBAL DEFAULT    14 Java_org_fm1_flowlab_Lab_releaseSession
+   134: 00000000000a0a14   668 FUNC    GLOBAL DEFAULT    14 Java_org_fm1_flowlab_Lab_snapshot
+   138: 000000000009fa40   740 FUNC    GLOBAL DEFAULT    14 Java_org_fm1_flowlab_Lab_playNative
+fc3cfa48bae0409e438cd9ef994753a54504f7798979cd15b49202623c362f19  $WORK/deliverables/FM1-FLOW-LAB-003-0.4.0-arm64.apk

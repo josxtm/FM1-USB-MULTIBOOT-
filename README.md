@@ -1,30 +1,15 @@
-# FM1-FLOW-LAB-002 · 0.3.0 experimental
+# FM1-FLOW-LAB-003 · 0.4.0 experimental
+Laboratorio independiente Android ARM64. Continúa 0.3.0 para comparar secuencial y multinúcleo WAMR AOT/Wasmi con el **mismo FMX y AOT fijados**, sin SEQTIK, sin WAV, sin exportar audio y sin merge. [Informe](REPORT.md) · [compilación](android/BUILD.md) · [DIR-SYNC](https://github.com/josxtm/FM1-USB-MULTIBOOT-/issues/264).
 
-Laboratorio Android ARM64 para comparar WAMR AOT y Wasmi con el instrumento original. Se recomienda probar primero WAMR con una pista. El banco Linux encontró margen para varias instancias y retrasos ocasionales. Falta medir esta versión en el teléfono.
+## Instalar y probar
+1. APK privada 0.4.0, firma experimental independiente, paquete org.fm1.flowlab.lab4 (coexiste con 0.3.0). Android ARM64 8+, sin permisos de red. No desinstalar 0.3.0. Verificar SHA-256 del informe.
+2. En modo avión, cargar el mismo FM1_SYNTH_LAB_v1.fmx.json exacto y el AOT ARM64 de 0.3.0. Son entradas privadas del propietario; la aplicación y el ZIP no los contienen. Pines sin cambios.
+3. Elegir WAMR AOT. Ajustar 1/2/4/8/16/32 pistas y ejecución secuencial o 2/4/8 trabajadores solicitados. Se limita el número efectivo al número de pistas y CPU disponibles menos una; el panel muestra ambos.
+4. **TEST SILENCIOSO** procesa las mismas 16 notas por pista y 46.060 bloques (245,65 segundos musicales a 48 kHz/256 tramas) y consume la cola Oboe. Solo pone a cero la salida final del callback. **Test ×16** hace el mismo cálculo con salida normal. Baja volumen, mantén pantalla/primer plano, no cambies controles. STOP detiene manualmente; una prueba parcial no es una sesión sostenida.
+5. Escalado: empieza 8 pistas (128 notas objetivo), compara secuencial vs paralelo con el mismo dispositivo frío y ruta, luego 16 y por último 32 si no aparecen tardíos sostenidos, XRuns/vacíos o calentamiento. Alterna orden y enfría entre series. No prometemos 256/512 voces físicas. El FMX ABI 1 no exporta contador de voces; gates aceptados son notas distintas activas, no voces físicas.
+6. Mantén pulsadas las cifras para copiar la telemetría y anota dispositivo, temperatura, bloque final, duración, ruta, resultados y si detuviste manualmente. Destino de escucha exclusivamente tu dispositivo.
 
-[APK de prueba](release/FM1-FLOW-LAB-002-0.3.0-arm64.apk) · [Informe](REPORT.md) · [Datos](evidence/v3/results.csv) · [SHA-256](SHA256SUMS) · [Compilación y banco](android/BUILD.md) · [DIR-SYNC](https://github.com/josxtm/FM1-USB-MULTIBOOT-/issues/264)
-
-## Preparación
-
-1. Comprueba la huella de la APK en el informe. Instala en Android 8 o posterior arm64-v8a. Puede actualizar la 0.2.0 oficial del banco, con idéntico paquete y certificado, mediante `adb install -r release/FM1-FLOW-LAB-002-0.3.0-arm64.apk`. La aplicación carece de permisos de red.
-2. Guarda en el teléfono el JSON original y el archivo privado de extensión .aot para **aarch64** entregado por separado. Ambos se verifican por SHA-256 antes de la carga. No renombres ni edites el contenido. El JSON por sí solo permite usar Wasmi. El paquete público no contiene el instrumento ni su código nativo.
-3. Activa modo avión, baja el volumen y pulsa **Abrir FMX**. Selecciona el JSON. Pulsa **Cargar AOT** y selecciona el archivo ARM64. El botón mostrará **WAMR AOT** y permitirá alternar con Wasmi. Si el selector no presenta el archivo, revisa que esté descargado en almacenamiento local. No se conserva una copia al reiniciar.
-4. Si necesitas reconstruir el AOT, sigue la [receta privada](android/BUILD.md). La aplicación admite exclusivamente la huella fijada. No acepta código arbitrario.
-
-## Medición repetible
-
-- Toca el selector de pistas para recorrer 1, 2, 4 y 8. **Test ×16** dispara 16 notas sostenidas por pista con los parámetros originales y procesa 46.060 bloques de 256 tramas a 48 kHz. A ritmo nominal son 245,65 segundos. La prueba mantiene la pantalla despierta y termina automáticamente. No cambies de aplicación durante el ensayo. En caso de sobrecarga, pulsa **Silenciar** y registra el número de bloques alcanzado.
-- Durante el test se ignoran los controles manuales y MIDI. **Iniciar** activa en cambio el modo manual. Los 16 botones, el barrido de filtro y los 30 parámetros afectan a todas las pistas. MIDI utiliza la primera salida disponible del controlador, todos los canales, notas y CC 20–49. CC 120 o 123 detienen el motor.
-- Mantén pulsadas las cifras para copiar el modelo, API, motor, carga y lectura. Anota también versión, ruta, temperatura inicial, estado de batería, interrupciones y escucha. Alterna el orden de los motores y deja enfriar el dispositivo entre repeticiones.
-
-| Indicador | Lectura |
-|---|---|
-| Tarde | Bloques del productor por encima de 5.333,33 µs. Incluye eventos y mezcla. |
-| Media, máx y DSP | Microsegundos por bloque y porcentaje medio del presupuesto temporal. No representa uso total de CPU. |
-| XRuns | Contador del flujo de salida Oboe. Un guion indica que el dato no está disponible. |
-| Vacíos | Llamadas de salida sin suficientes datos y tramas completadas con silencio. Pueden coincidir con XRuns. No sumarlos como si fueran cortes distintos. |
-| Búfer | Tamaño comunicado por Oboe en tramas. La cola de la aplicación es independiente. |
-
-El programa detiene el flujo al término del cálculo. Los bloques producidos y las tramas reproducidas pueden diferir por el contenido restante de los búferes. El test no mide latencia acústica. No es una autorización de integración.
-
-[Historial 0.2.0](HISTORY-0.2.0.md) · [Informe 0.2.0](REPORT-0.2.0.md) · [Historial 0.1.0](HISTORY-0.1.0.md) · [Cambios](CHANGELOG.md) · [Incidencias](KNOWN_ISSUES.md) · [Criterios pendientes](ROADMAP.md)
+## Medidas reales
+DSP es tiempo de productor por bloque / 5.333,33 µs, no CPU total. p99 cota de histograma 100 µs, extremo máximo real. Ventana de 188 bloques (~1 s musical), N/D antes de completar. XRuns si Oboe proporciona contador; vacíos/frames rellenados en FIFO; frames del callback incluyen faltantes. Oboe estima latencia de salida vía timestamp (no latencia acústica); FIFO app muestra cota superior por bloques pendientes; no sumar como medición acústica. Condición térmica Android API29+ y headroom API30+ (N/D si no disponible); temperatura de batería, no de CPU. Estado térmico Android 0 ninguno, 1 ligero, 2 moderado, 3 severo, 4 crítico, 5 emergencia, 6 apagado; detener carga prudencialmente. 
+   
+Historial de 0.3.0 preservado en [HISTORY-0.3.0.md](HISTORY-0.3.0.md) y [REPORT-0.3.0.md](REPORT-0.3.0.md). No integración ni aprobación de producción.

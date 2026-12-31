@@ -1,0 +1,21 @@
+PASS silent output only; same FIFO/callback frames/gaps
+EQUIVALENCE WAMR tracks=4 workers=2 samples=131072 max_abs=0 energy=232.755636 skipped_zero_mix=64 tail_blocks=80
+EQUIVALENCE WAMR tracks=16 workers=4 samples=131072 max_abs=0 energy=165.707371 skipped_zero_mix=256 tail_blocks=80
+EQUIVALENCE WAMR tracks=32 workers=4 samples=131072 max_abs=0 energy=105.238496 skipped_zero_mix=512 tail_blocks=80
+EQUIVALENCE Wasmi tracks=2 workers=2 samples=131072 max_abs=0 energy=262.130391 skipped_zero_mix=32 tail_blocks=80
+PASS isolation 32 lanes, targeted accepted gates, invalid routes, release
+BENCH tracks=4 workers=1 gates=64 blocks=300 mean_us=2772.93 p50_us=2183.87 p99_us=11251.04 max_us=14906.11 late=28 elapsed_us=832134 peak=0.16005692
+BENCH tracks=4 workers=2 gates=64 blocks=300 mean_us=2990.17 p50_us=2581.06 p99_us=9984.75 max_us=12837.36 late=24 elapsed_us=897399 peak=0.16005692
+BENCH tracks=4 workers=4 gates=64 blocks=300 mean_us=3710.05 p50_us=3006.58 p99_us=12990.63 max_us=15196.71 late=73 elapsed_us=1113541 peak=0.16005692
+BENCH tracks=8 workers=1 gates=128 blocks=300 mean_us=6774.30 p50_us=6058.10 p99_us=20351.95 max_us=30366.83 late=193 elapsed_us=2034384 peak=0.15073390
+BENCH tracks=8 workers=2 gates=128 blocks=300 mean_us=5463.72 p50_us=4531.88 p99_us=24573.74 max_us=79198.21 late=95 elapsed_us=1639663 peak=0.15073390
+BENCH tracks=8 workers=4 gates=128 blocks=300 mean_us=5489.48 p50_us=3727.90 p99_us=34803.05 max_us=66630.12 late=91 elapsed_us=1647373 peak=0.15073390
+BENCH tracks=8 workers=8 gates=128 blocks=300 mean_us=5523.14 p50_us=4722.95 p99_us=16949.06 max_us=43276.38 late=125 elapsed_us=1657417 peak=0.15073390
+BENCH tracks=16 workers=1 gates=256 blocks=300 mean_us=9633.96 p50_us=9188.03 p99_us=18500.69 max_us=33138.56 late=286 elapsed_us=2890444 peak=0.15270501
+BENCH tracks=16 workers=2 gates=256 blocks=300 mean_us=9792.25 p50_us=8946.03 p99_us=21939.37 max_us=28568.18 late=262 elapsed_us=2938181 peak=0.15270501
+BENCH tracks=16 workers=4 gates=256 blocks=300 mean_us=7859.01 p50_us=6486.08 p99_us=22613.88 max_us=58309.13 late=206 elapsed_us=2358180 peak=0.15270501
+BENCH tracks=16 workers=8 gates=256 blocks=300 mean_us=13306.97 p50_us=10026.37 p99_us=62945.18 max_us=125247.62 late=272 elapsed_us=3992823 peak=0.15270501
+BENCH tracks=32 workers=1 gates=512 blocks=300 mean_us=22483.42 p50_us=18342.92 p99_us=66299.49 max_us=179731.23 late=300 elapsed_us=6745815 peak=0.12756518
+BENCH tracks=32 workers=2 gates=512 blocks=300 mean_us=17039.75 p50_us=12913.80 p99_us=69964.48 max_us=160628.57 late=300 elapsed_us=5112472 peak=0.12756518
+BENCH tracks=32 workers=4 gates=512 blocks=300 mean_us=16345.33 p50_us=14883.90 p99_us=37766.13 max_us=48516.43 late=300 elapsed_us=4904010 peak=0.12756518
+BENCH tracks=32 workers=8 gates=512 blocks=300 mean_us=20154.69 p50_us=18079.51 p99_us=53181.60 max_us=96690.58 late=299 elapsed_us=6047028 peak=0.12756518

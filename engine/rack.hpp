@@ -3,6 +3,7 @@
 
 #include <algorithm>
 #include <array>
+#include <bitset>
 #include <cmath>
 #include <cstdint>
 #include <cstring>
@@ -18,7 +19,7 @@ void flow_close(void*);
 
 namespace lab {
 using Bytes = std::vector<uint8_t>;
-constexpr int Frames = 256, Samples = Frames * 2, Tracks = 8;
+constexpr int Frames = 256, Samples = Frames * 2, Tracks = 32;
 using Block = std::array<float, Samples>;
 struct Event {
   int type, key;
@@ -51,6 +52,7 @@ struct Track {
   wasm_memory_inst_t memory = nullptr;
   uint32_t base = 0;
   std::array<float, 30> params{};
+  std::bitset<128> gates;
   Track() = default;
   Track(const Track&) = delete;
   ~Track() { close(); }
@@ -101,11 +103,17 @@ struct Track {
     } else if ((e.type != 128 && e.type != 144) || e.key > 127 || e.value < 0 ||
                e.value > 127)
       return false;
-    if (wasmi) return flow_event(wasmi, e.type, e.key, e.value) == 0;
-    if (e.type == 0) return true;
+    if (e.type != 0 && std::floor(e.value) != e.value) return false;
     bool down = e.type == 144 && e.value > 0;
-    uint32_t args[2] = {uint32_t(e.key), uint32_t(e.value)};
-    return wasm_runtime_call_wasm(env, down ? on : off, down ? 2 : 1, args);
+    bool ok;
+    if (wasmi) ok = flow_event(wasmi, e.type, e.key, e.value) == 0;
+    else if (e.type == 0) ok = true;
+    else {
+      uint32_t args[2] = {uint32_t(e.key), uint32_t(e.value)};
+      ok = wasm_runtime_call_wasm(env, down ? on : off, down ? 2 : 1, args);
+    }
+    if (ok && e.type != 0) gates.set(e.key, down);
+    return ok;
   }
   bool render(Block& out) {
     if (wasmi) return flow_render(wasmi, out.data(), Frames) == Frames;
@@ -137,7 +145,7 @@ struct Rack {
     if (ownsEnv) wasm_runtime_destroy_thread_env();
   }
   bool open(const Bytes& raw, const Bytes& aot, int n) {
-    if (count || (n != 1 && n != 2 && n != 4 && n != 8)) return false;
+    if (count || n < 1 || n > Tracks) return false;
     count = n;
     if (!aot.empty()) {
       if (!initRuntime()) return false;

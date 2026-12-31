@@ -71,3 +71,20 @@ El banco imprime una pasada de 1.000 bloques por carga, la toma larga de una pis
 Para la comprobación funcional opcional, instala el destino Rust aarch64-unknown-linux-gnu. Extrae mediante dpkg-deb -x los paquetes de [entorno](../evidence/v3/environment.log) bajo un mismo directorio ARMQA. Linux-headers.deb corresponde a linux-libc-dev-arm64-cross 6.12.38-1cross1. Usa `export ARMQA=/ruta/absoluta` y `bash tests/arm.sh "$FMX" "$ARM"`. Se enlaza un ejecutable estático para Linux ARM64 y se ejecuta en QEMU user. No instala Android ni mide el rendimiento del teléfono.
 
 El puente C de android/bridge.c y tests/jni.sh se conservan como referencia de 0.2.0. El enlace actual usa engine/audio.cpp. [Avisos de distribución](NOTICE.txt).
+
+## 0.4.0 (diferencial)
+Usar las mismas revisiones WAMR/Oboe, SDK35, NDK r27c, Rust 1.90.0 y ECJ 3.39.0. Alternativa verificada a checkout Git: archivos tar.gz de las revisiones exactas, denominados wamr.tgz y oboe.tgz, extraídos en carpetas separadas. export FLOW_DEP_ARCHIVES=/ruta/herramientas; engine/verify-archives.py verifica SHA de los archivos y relectura de todos los miembros, sin simular commit Git. Las rutas por checkout Git siguen soportadas. No distribuir herramientas, FMX, AOT ni claves. CARGO_TARGET_DIR puede fijarse a una ruta separada; engine/configure.sh enlaza esa biblioteca ARM64.
+
+```sh
+# variables TOOLS, NDK, WAMR, OBOE y firmante local según arriba
+cargo build --frozen --lib --release
+bash engine/configure.sh desktop
+cmake --build target/desktop --target bench4 -j4
+target/desktop/bench4 "$FMX" "$X86" 300
+# Toma más larga de una combinación, e.g.
+target/desktop/bench4 "$FMX" "$X86" 1500 32 4
+bash android/build.sh
+python3 tests/check_apk.py target/FM1-FLOW-LAB-003-0.4.0-arm64.apk "$FMX" "$ARM"
+```
+
+El host mide el bloque de render+mezcla sin reloj de audio; solo valores numéricos en memoria y CSV/log, no archivos de audio. Secuencial 1 emplea al productor; >1 usa trabajadores persistentes con Rack local. La optimización solo omite suma exacta de cero si no hay gates. 

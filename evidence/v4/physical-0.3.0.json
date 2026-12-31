@@ -1,0 +1,1 @@
+{"source":"propietario en directiva FM1-FLOW-LAB-003, 2026-12-31","backend":"WAMR AOT 0.3.0","nominal_note_counts":[16,32,64,128],"reported_mean_dsp_budget_percent":[33.9,57.7,76.1,80.0],"reported_xruns":[0,0,0,0],"reported_fifo_gaps":[0,0,0,0],"duration":"parcial, detenidos manualmente","raw_log":null,"physical_0.4.0":"NOT_EXECUTED"}

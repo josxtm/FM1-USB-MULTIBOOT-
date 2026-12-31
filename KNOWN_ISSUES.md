@@ -20,3 +20,9 @@
 - Herramientas de Linux. El lanzador pip devolvió “cannot execute: required file not found”. Se utilizó python3 -m pip para obtener CMake y Ninja en un directorio temporal. En la primera prueba ARM, ld.lld indicó “cannot open /usr/aarch64-linux-gnu/lib/libm-2.41.a”. Se fijó el sysroot del enlazador y pasó la ejecución QEMU. El NDK y Oboe emiten avisos de compatibilidad CMake. Continúan tres avisos de API Java obsoleta por compatibilidad.
 - El ensayo largo finaliza al producir el último bloque. El flujo puede detenerse antes de reproducir la cola restante. En el teléfono se requiere mantener la aplicación en primer plano. Una recreación de la actividad exige volver a importar los archivos.
 - La Biblioteca no expone una herramienta de archivo verificable. Se utiliza la réplica permitida. El estado de custodia de cada entrega se registra en DIR-SYNC sin revelar localizadores privados.
+
+## 0.4.0
+- FMX ABI 1 exporta init/reset/getNumParams/noteOn/noteOff/process/getAbiVersion/memory, no contador de voces activas ni indicador de quiescencia. Gates aceptados visibles, voces físicas N/D. No se abandona procesamiento de efectos ni estado libre aun en cero.
+- WAMR AOT fijado no tiene fuel; STOP es cooperativo entre bloques, no se mata a un trabajador dentro del DSP. Fallo de trabajo detiene producción sin publicar un bloque parcial. El callback no espera al productor.
+- Latencia Oboe puede no estar disponible en OpenSL; no mide latencia acústica. Térmica/headroom dependen de API y dispositivo. Rendimiento Linux no garantiza tablet.
+- La firma de 0.3.0 no está presente en este entorno; identidad de prueba nueva, no se desinstala 0.3.0.

@@ -1,60 +1,51 @@
-# FM1-FLOW-LAB-002 · Optimización 0.3.0
+# FM1-FLOW-LAB-003 · MULTICORE OPTIMIZATION · 0.4.0
+Fecha UTC 2026-12-31. Base exacta 46566bc881594b23e40123cc539afc97fc93459e, rama lab/fm1-flow-lab-003. [DIR-SYNC 0.3.0](https://github.com/josxtm/FM1-USB-MULTIBOOT-/issues/264#issuecomment-8258100071). Sin merge, SEQTIK, WAV, hardware conectado desde este entorno ni coste adicional.
+   
+## Estado inicial
+Prueba física **comunicada por el propietario**, no ejecutada por DOTJOS: WAMR AOT 0.3.0, cargas nominales 16/32/64/128 notas; DSP medio 33,9/57,7/76,1/80%; cero XRuns y vacíos, ensayos parciales detenidos manualmente. Sin trazas crudas, tiempo completo ni calor/latencia acreditados. No se repite 0.3.0. Fuente exacta 80 archivos textuales Git blob contrastados y dos APK históricos recuperados privados; 81 entradas del manifiesto SHA256 exactas. Original FMX (629.783 bytes) SHA b3be5876d7417a52ddba7a2691b94f1a7a0922fde2f205e704c1c975433671bb y WASM SHA 5fb02aebb600edcc319d58e76e01e8c1115271831ea8e149a2e5ef081060be05. AOT ARM64 existente 64.276 B SHA 4134df0ffa347221c7d731f4956f21b0ea599791d8945b4889e4388e69e8505c recuperado/recalculado. AOT Linux x86_64 74.264 B SHA 089f58a57273812df1bbe3b63eb47d62394e96004a3d397712ecb8118d25bfaf, regeneración idéntica por wamrc fijado. El original y los AOT privados no se incluyen en APK/ZIP/GitHub.
+   
+## Arquitectura
+- 1/2/4/8/16/32 instancias independientes del mismo instrumento FMX. Secuencial mantiene algoritmo original; paralelo usa 2/4/8 trabajadores solicitados (efectivos según número de pistas y CPU disponible, dejando una). Cada worker crea, usa y destruye Rack/instancias/exec_env y entorno WAMR en su propio hilo. Arranque y descarga serializados. Cada worker conserva su módulo AOT aislado; más memoria de módulo que el secuencial, sin compartir estado mutable. Wasmi también conserva single-owner. Inicialización, eventos, síntesis y liberación permanecen en el mismo propietario.
+- Coordinador entrega lote de eventos fijo (máximo 1024, rechazo explícito), barrera de generación por bloque; los workers escriben buffers separados. Si falla uno, no se publica el bloque. Suma en orden de pista, mismo gain 0,32/n y limitador, evitando variación del redondeo por reducción paralela. Sin asignaciones de buffers por bloque ni espera/mutex dentro del callback Oboe. STOP cooperativo entre bloques; AOT fijado sin fuel, no se mata un hilo activo.
+- Optimización conservadora: si no hay gate activo y bloque DSP es exactamente cero, se omite solo la suma a mezcla. Se ejecuta siempre process() de todas las instancias, incluido efecto residual y estado libre. No se presume que ausencia de gates implica ausencia de colas. El ABI 1 exacto solo exporta init, reset, getNumParams, noteOn, noteOff, process, getAbiVersion y memory. No hay contador de voces físicas ni prueba explícita de quiescencia; los gates aceptados se cuentan por pista y nota, voces DSP físicas N/D. No se alteran binarios ni cuotas originales por instancia.
+- TEST SILENCIOSO solo pone a cero la salida del callback **después** de consumir el mismo PCM. DSP, mezcla, FIFO, Oboe, sample rate y frames siguen activos. STOP separado. Estadísticas reales de XRuns, vacíos, frames, DSP medio/p99(cota histograma de 100 us)/máximo, última ventana de 188 bloques, elapsed productor, latencia estimada Oboe por timestamp y FIFO app cota superior. API29+ estado térmico, API30+ headroom cada >=10s, batería temperatura inicial/máxima; N/D si no disponible, no temperatura CPU ni medida acústica. No modifica gráficos ni estado DSP original.
+   
+## Dependencias
+Mismas versiones y revisiones 0.3.0: WAMR2.4.1 b124f70345d712bead5c0c2393acb2dc583511de; Oboe1.9.3 b15f5e39c01a7ada306d959e5129620b145fb8b4; Wasmi0.47.2 y Cargo.lock mismos paquetes; Rust1.90.0, NDK r27c, SDK35, ECJ3.39.0, build-tools35. Las dependencias se recuperaron desde fuentes oficiales con tar de commits, 1884/1161 archivos cotejados con las copias exactas, y SHA SDK/NDK/ECJ fijados. Ver NOTICE.txt y REPORT-0.3.0.md. Se reutilizan únicamente fuentes y librerías compatibles; no se añade otro motor ni modelo. Alteraciones son wrapper de laboratorio. No se distribuye toolchain.
 
-**Recomendación de laboratorio: WAMR AOT para la próxima prueba física.** En el banco Linux, Wasmi excedió el presupuesto en casi todos los bloques a partir de dos instrumentos. WAMR completó los 3.001 bloques de dos instrumentos dentro del plazo. Con ocho instrumentos, WAMR llegó tarde en 58 bloques. Esta versión no está acreditada para tiempo real sostenido en Android.
+## Verificaciones independientes
 
-## Punto de partida y alcance
+RED: capacidad anterior 8; GREEN 32. FIFO de 500.000 eventos, overflow, lectura parcial, 49 frames ausentes: PASS. A/B contra Rack original: WAMR 4/16/32 instancias, Wasmi 2; 524.288 valores float comparados, diferencia absoluta máxima 0, incluyendo cambios de parámetros, ataque, release, reactivación y 80 bloques de colas por caso. Se omiten 64/256/512/32 sumas de bloques exactamente cero respectivamente; ningún process omitido. Aislamiento 32 rutas y rechazo inválido PASS. Test silencioso: mismos frames consumidos, vacíos y carga previa; solo salida final cero. Comparación numérica en memoria sin generar WAV ni archivos sonoros.
 
-Ejecución 003, 31 de diciembre de 2026 UTC. [DIR-SYNC anterior](https://github.com/josxtm/FM1-USB-MULTIBOOT-/issues/264#issuecomment-8257465236), [base 0.2.0](https://github.com/josxtm/FM1-USB-MULTIBOOT-/commit/8ff6af313f3adb26633f79cb2379d6e6164ef62b), [fuente compilada](https://github.com/josxtm/FM1-USB-MULTIBOOT-/commit/3afe02373fcbf2806c672c0edbf7b4dedeece40b). Rama lab/fm1-flow-lab-002. Sin integración, merge, CI, cambios de SEQTIK, WAV ni servicios de pago.
+### Benchmark Linux x86_64 compartido (300 bloques por combinación)
 
-El propietario comunicó una [prueba física de 0.2.0](evidence/v3/physical-0.2.0.json) con 16 voces sostenidas, 46.060 bloques, 1.621 tardíos (3,52 %), cuatro cortes y máximo de 28.386 µs. No se proporcionaron modelo, API, ruta ni traza cruda. La medición es del propietario y se conserva separada del banco producido por este laboratorio.
+Bloque 256 frames/48 kHz: presupuesto 5,333 ms. No representa ARM64 real; ejecución offline en anfitrión compartido, parte del lote coincidió con compilación. Gates admitidos = 16 por instancia, no voces físicas.
 
-## Matriz de cálculo
+| Instancias | Workers | Gates | media ms | p50 ms | p99 ms | fuera de plazo /300 |
+|---:|---:|---:|---:|---:|---:|---:|
+| 4 | 1 | 64 | 2.773 | 2.184 | 11.251 | 28 |
+| 4 | 2 | 64 | 2.990 | 2.581 | 9.985 | 24 |
+| 4 | 4 | 64 | 3.710 | 3.007 | 12.991 | 73 |
+| 8 | 1 | 128 | 6.774 | 6.058 | 20.352 | 193 |
+| 8 | 2 | 128 | 5.464 | 4.532 | 24.574 | 95 |
+| 8 | 4 | 128 | 5.489 | 3.728 | 34.803 | 91 |
+| 8 | 8 | 128 | 5.523 | 4.723 | 16.949 | 125 |
+| 16 | 1 | 256 | 9.634 | 9.188 | 18.501 | 286 |
+| 16 | 2 | 256 | 9.792 | 8.946 | 21.939 | 262 |
+| 16 | 4 | 256 | 7.859 | 6.486 | 22.614 | 206 |
+| 16 | 8 | 256 | 13.307 | 10.026 | 62.945 | 272 |
+| 32 | 1 | 512 | 22.483 | 18.343 | 66.299 | 300 |
+| 32 | 2 | 512 | 17.040 | 12.914 | 69.964 | 300 |
+| 32 | 4 | 512 | 16.345 | 14.884 | 37.766 | 300 |
+| 32 | 8 | 512 | 20.155 | 18.080 | 53.182 | 299 |
 
-Mismo instrumento original en todas las pistas. Instancias separadas, 16 notas activas por instancia, velocidad 94, notas 60–75 desplazadas un semitono hacia abajo por cada pista sucesiva. Misma carga en ambos motores. Estéreo F32, 48 kHz y 256 tramas. Tarde significa más de 5.333.333 ns por render y mezcla. Linux x86-64 compartido, 32 bloques de calentamiento. Tres series de 1.000, 1.001 y 1.000 bloques por combinación. Cronómetro monotónico, ejecución sin espera de audio. La tabla muestra mediana de los tres p50 en ms y suma de tardíos. No se promedian percentiles.
+16 instancias: cuatro workers reducen media 9,634→7,859 ms (18,4%; 1,23×); 32: 22,483→16,345 ms (27,3%; 1,38×). Ocho workers no mejoran aquí. 16 y 32 no cumplen plazo en este host: no se acredita tiempo real ni polifonía física. Elegir experimentalmente 1/2/4/8 según tablet, sin aumento indiscriminado.
 
-| Instrumentos | Voces | Wasmi p50 | WAMR p50 | Wasmi tardíos | WAMR tardíos |
-|---:|---:|---:|---:|---:|---:|
-| 1 | 16 | 3,418 | 0,196 | 536/3001 | 6/3001 |
-| 2 | 32 | 6,851 | 0,422 | 2983/3001 | 0/3001 |
-| 4 | 64 | 14,167 | 0,905 | 3001/3001 | 9/3001 |
-| 8 | 128 | 28,611 | 1,816 | 3001/3001 | 58/3001 |
+## APK y protocolo físico
 
-[Serie A](evidence/v3/linux-1000.log) · [Serie B](evidence/v3/linux-1001.log) · [Repetición](evidence/v3/recheck.log) · [CSV con extremos](evidence/v3/results.csv) · [Cálculo](engine/summary.py)
+APK 0.4.0: 2310718 bytes, SHA256 fc3cfa48bae0409e438cd9ef994753a54504f7798979cd15b49202623c362f19, DEX 015cae786ba6f0e128ea727fd288207688ce04c252ff16fe2552c3d4997f01b0; CRC 8/8. Firma experimental v2/v3, certificado SHA256 943b443f794d86330426e49fd8c53d3b7d5dc504d741c71f4a276f729534b180. Identidad org.fm1.flowlab.lab4; coexistencia con 0.3.0, sin Termux. ARM64, min26/target35, ELF y ZIP 16 KiB, sin permisos, sin FMX/AOT/WAV/secretos.
 
-La razón de medianas Wasmi/WAMR varió entre 15,7 y 17,4 aproximadamente. El p99 de WAMR con ocho pistas osciló entre 4,228 y 8,693 ms. Hubo un pico de 74,553 ms con cuatro pistas. La variabilidad y el orden fijo de las pruebas limitan la inferencia. Cero tardíos en dos pistas no garantiza ese resultado en otra ejecución.
+En tablet: importar los mismos FMX/AOT; ejecutar 4, 8, 16, 32 instancias con workers 1/2/4/8 según disponibilidad, comparar TEST normal y SILENCIOSO con 46060 bloques (~245,7 s de programa), observar ocupación media por ventana, p99, XRuns, vacíos, latencia estimada, térmica y gates, STOP; anotar API real y valores N/D. Verificar escucha A/B física únicamente en tablet, sin muestras/exportaciones. Si aparece sobrecarga, reducir workers o instancias. No hay validación Android física, temperatura medida ni latencia medida en esta entrega.
 
-En la [prueba independiente de 46.060 bloques](evidence/v3/linux-46060.log) con WAMR y una pista hubo 7 tardíos (0,0152 %), p99 de 1.004,36 µs y máximo de 94.086,49 µs. El banco computa 245,65 segundos de PCM sin reproducirlo en tiempo real. No mide cortes del dispositivo. El pico supera ampliamente el margen de la cola. Esta observación no cuantifica una reducción de los cuatro cortes del teléfono.
-
-## Integridad y pruebas funcionales
-
-- [Entrada y compilador](evidence/v3/aot.log). El SHA-256 del WebAssembly original es `5fb02aebb600edcc319d58e76e01e8c1115271831ea8e149a2e5ef081060be05`. Se descomprime el objeto exacto y se compila sin editarlo. Dos generaciones produjeron las mismas huellas. El JSON y los AOT quedan fuera del repositorio y de la APK.
-- En x86-64, las tres comparaciones de 262.144 muestras de salida por serie tuvieron diferencia máxima cero. Se incluyeron cambios de corte, delay y reverb y liberación de las notas. La prueba de aislamiento activó cada pista individualmente y verificó silencio en las aún inactivas. No se evaluó robo de voz por encima de 16 notas por instancia.
-- [Linux ARM64 bajo QEMU 10.0.13](evidence/v3/arm64.log). Se cargó el mismo AOT ARM64 de entrega. Promedio de ocho instancias WAMR frente a una Wasmi con idénticos eventos, filtro y liberación, 32.768 muestras, diferencia RMS relativa 6,32 × 10⁻⁸. Acredita ejecución de código ARM64 en Linux emulado. No acredita la plataforma Android, el controlador MIDI externo ni la latencia.
-- [Colas](evidence/v3/fifo.log). Prueba concurrente de 500.000 eventos, tamaños de callback variables, rechazo al llenarse y 49 tramas faltantes completadas con silencio. [Regresión](evidence/v3/regression.log) de siete pruebas aprobadas. [Control negativo](evidence/v3/check-native.log) con rechazo intencionado del archivo de arquitectura incorrecta antes de la carga.
-- [APK](evidence/v3/build.log). org.fm1.flowlab, versión 3, API 26 mínima y objetivo 35. ELF AArch64 alineado a 16 KiB, firmas v2/v3 y mismo certificado de ensayo que 0.2.0. [Inspección de contenido](evidence/v3/apk-check.log) con seis funciones JNI, ambas huellas en DEX, sin audio precalculado ni permisos de red. APK de 2.294.334 bytes, SHA-256 `050ed1aa5259be6b74dd66b70b78dce3148641dd4c4499b71ede19323f9495a0`.
-
-## Cambios de arquitectura
-
-Se elimina el paso de 512 floats por JNI en cada bloque. Un hilo con prioridad de audio ejecuta una llamada nativa por sesión. La interfaz envía eventos y consulta contadores cada 500 ms. El productor mezcla en serie pistas simultáneas, comparte el módulo AOT, mantiene estado y memoria propios por pista y reutiliza un bloque auxiliar. El modo Wasmi conserva la instancia aislada y el presupuesto de instrucciones por pista. La mezcla divide por el número de pistas, atenúa a 0,32 y limita la salida. El procesador del instrumento no cambia.
-
-El callback de Oboe solo consume PCM o rellena silencios. Cola preasignada para cuatro bloques con un productor y un consumidor, arranque tras tres bloques y petición de dos ráfagas al dispositivo. La reserva de la app equivale a unos 16–21,33 ms al arrancar o llenarse, más el búfer del dispositivo. Es un intercambio entre tolerancia al jitter y latencia. El cálculo no espera al callback dentro de cada medición. La cola de eventos tiene 512 entradas y consume como máximo 64 por bloque. Un fallo detiene la sesión. No se habilita descarga dinámica de código por red.
-
-WAMR mantiene comprobaciones de memoria y pila en software, sin WASI, JIT ni intérprete WAMR. Un AOT contiene código nativo y no ofrece el contador de instrucciones de Wasmi. Solo se admite el derivado exacto por huella. No se garantiza que el sistema Android permita cargarlo en todas las configuraciones. Si falla, la aplicación muestra el error y Wasmi sigue siendo seleccionable.
-
-## Dependencias y licencias
-
-Revisiones verificadas el 31 de diciembre UTC mediante checkout, archivos de licencia y [registro de entorno](evidence/v3/environment.log). [Avisos incluidos](android/NOTICE.txt).
-
-| Fuente | Revisión y uso |
-|---|---|
-| [daw-ai · Nazarii Hrubiian](https://github.com/hrubiian/daw-ai/tree/9647df223e68c28e437a166764b79d8e4ff05752/crates/daw-core/src/audio) | daw-core 0.2.6, MIT elegida. Lector adaptado y flow/dsp.rs idéntico en la ruta Wasmi. |
-| [Wasmi](https://github.com/wasmi-labs/wasmi/tree/852223aee0503646a45a89866de6f348e02d15a4) | 0.47.2, MIT/Apache-2.0, fijado por Cargo.lock. |
-| [WAMR · Bytecode Alliance](https://github.com/bytecodealliance/wasm-micro-runtime/tree/b124f70345d712bead5c0c2393acb2dc583511de) | 2.4.1, Apache-2.0 con excepción LLVM. Compilador y biblioteca de ejecución AOT. |
-| [Oboe · Google](https://github.com/google/oboe/tree/b15f5e39c01a7ada306d959e5129620b145fb8b4) | 1.9.3 Apache-2.0. Salida de audio Android por AAudio o OpenSL ES según compatibilidad. |
-| [MoonVST · kogum4](https://github.com/kogum4/moonvst/tree/da41c2369b98409ee22243977095feb15424caed) | package.json 0.1.0, licencia dividida. Se contrastó el paso WebAssembly → AOT. Su [plugin](https://github.com/kogum4/moonvst/blob/da41c2369b98409ee22243977095feb15424caed/plugin/LICENSE) JUCE usa AGPLv3 y una ABI distinta. Sin código MoonVST, JUCE ni flow-fmx-host incorporado. |
-
-## Protocolo FM1
-
-[FM1 DOCUMENTATION](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/17da98a781b9f57246976edb2a40577aa56ce31e/FM1-DOCUMENTATION-STANDARD.md), [ARCHIVE v1.4](https://github.com/josxtm/FM1-USB-MULTIBOOT-/blob/17da98a781b9f57246976edb2a40577aa56ce31e/FM1-CENTRAL-ARCHIVE.md) y [DIR-SYNC](https://github.com/josxtm/FM1-USB-MULTIBOOT-/issues/264). Continuidad del laboratorio sin alta en el inventario central. A fecha del informe, copia principal BLOCKED_ACCESS por ausencia de interfaz de Biblioteca con escritura y relectura. Réplica privada de APK y AOT ARM64 verificada por metadatos y huellas de contenido del proveedor. La recuperación binaria privada devolvió HTTP 403. No se equipara la huella del proveedor con SHA-256 de una descarga privada. La verificación del ZIP de entrega y el resultado de custodia se registran en DIR-SYNC tras empaquetar. Sin ACK supuesto.
-
-[Prueba física propuesta](README.md) · [Incidencias](KNOWN_ISSUES.md) · [Seguimiento](ROADMAP.md)
+## Dictamen
+GO_EXPERIMENTAL_PARTIAL: implementación, equivalencia exacta de muestras de control y APK verificadas. NO-GO para capacidad real sostenida 16/32, polifonía física, optimización de suspensión process() y admisión de producción. Pendiente prueba agrupada en tablet. No se toca SEQTIK.
