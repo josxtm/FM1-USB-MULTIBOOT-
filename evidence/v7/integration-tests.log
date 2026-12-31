@@ -1,0 +1,12 @@
+PASS wrong AOT pin rejects before host
+PASS Wasmi rejects AOT payload
+PASS project foreign pin rejects
+PASS unordered events reject
+PASS parameter range rejects
+PASS unknown note-off rejects
+PASS lab resource limit
+PASS project A/B samples=401408 max_abs=0 energy=8.25137563 tails=80 events=520 presets=32
+PASS fault containment and idempotent STOP
+PASS transport owner, restart, STOP and close; output only memory
+PASS Wasmi portable adapter
+PASS 8/2 stress 0.5 source scheduler A/B samples=65536 max_abs=0 energy=150.087413

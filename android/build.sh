@@ -11,7 +11,7 @@ export NDK="$TOOLS/android-ndk-r27c"
 N="$NDK/toolchains/llvm/prebuilt/linux-x86_64/bin"
 bash engine/verify-deps.sh
 export CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER="$N/aarch64-linux-android26-clang"
-DEST="${OUT:-$PWD/target/FM1-FLOW-LAB-006-0.6.0-arm64.apk}"
+DEST="${OUT:-$PWD/target/FM1-FLOW-LAB-007-0.7.0-arm64.apk}"
 WORK=$(mktemp -d)
 trap 'rm -rf -- "$WORK"' EXIT
 cd "$WORK"

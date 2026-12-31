@@ -21,7 +21,7 @@ public final class Lab extends Activity {
   private static native void releaseSession(long h);
   private static native void requestStop(long h);
   private static native boolean enqueue(long h, int type, int index, float value);
-  private static native int playNative(long h, byte[] raw, byte[] code, int tracks, boolean test, int workers, boolean silent, int profile, int policy, int workload, boolean trace);
+  private static native int playNative(long h, byte[] raw, byte[] code, int tracks, boolean test, int workers, boolean silent, int profile, int policy, int workload, boolean trace, int maxBlocks);
   private static native byte[] traceNative(long h,int kind);
   private static native void snapshot(long h, long[] stats);
   static final String AOT_SHA = "4134df0ffa347221c7d731f4956f21b0ea599791d8945b4889e4388e69e8505c";
@@ -30,7 +30,7 @@ public final class Lab extends Activity {
   byte[] aot;
   String lastRun = "Sin prueba";
   int tracks = 1, requestedWorkers = 0, schedulerProfile = 1,cyclePolicy=1,workloadMode=0;
-  boolean traceMode=false;
+  boolean traceMode=false,auditionNext=false,auditionActive=false;
   int thermalMax=-1,thermalStart=-1;float batteryStart=Float.NaN,batteryMax=Float.NaN,headroom=Float.NaN;long lastThermalHeadroom=0,lastThermalSample=0;
   boolean silentTest=false;
   boolean fast = false, testing = false;
@@ -96,7 +96,7 @@ public final class Lab extends Activity {
       return i;
     });
     setContentView(root);
-    label(root, "FM1   /   FLOW LAB     ·     0.6.0", 15, MINT);
+    label(root, "FM1   /   FLOW LAB     ·     0.7.0", 15, MINT);
     label(root, "SYNTH LAB", 23, Color.WHITE);
     state = label(root, "Abre FM1_SYNTH_LAB_v1.fmx.json desde el dispositivo.", 14, Color.WHITE);
     LinearLayout bar = row(root);
@@ -112,7 +112,7 @@ public final class Lab extends Activity {
       if (clipboard == null)
         return false;
       clipboard.setPrimaryClip(ClipData.newPlainText("FM1 Flow Lab",
-          "FM1-FLOW-LAB-006 0.6.0 · " + Build.MODEL + " · API " + Build.VERSION.SDK_INT + "\n"
+          "FM1-FLOW-LAB-007 0.7.0 · " + Build.MODEL + " · API " + Build.VERSION.SDK_INT + "\n"
               + lastRun + "\n" + meter.getText()));
       Toast.makeText(this, "Medición copiada", Toast.LENGTH_SHORT).show();
       return true;
@@ -241,10 +241,10 @@ public final class Lab extends Activity {
     LinearLayout testBar=row(rack);
     parallel=btn(testBar,"AUTO workers",v->{if(handle==0&&!campaignActive){requestedWorkers=requestedWorkers==8?0:requestedWorkers==0?1:requestedWorkers*2;updateMode();}});
     profileButton=btn(testBar,"OPTIMIZADO",v->{if(handle==0&&!campaignActive){schedulerProfile=(schedulerProfile+1)%3;updateMode();}});
-    btn(testBar,"Test ×16",v->{workloadMode=0;startEngine(true,false);});
+    btn(testBar,"ESCUCHA 15 s",v->confirmAudition());
     btn(testBar,"TEST SILENCIOSO",v->{workloadMode=0;startEngine(true,true);});
     LinearLayout cycleBar=row(rack);
-    cycleButton=btn(cycleBar,"CICLO CANDIDATO",v->{if(handle==0&&!campaignActive){cyclePolicy=1-cyclePolicy;updateMode();}});
+    cycleButton=btn(cycleBar,"CICLO CANDIDATO",v->{if(handle==0&&!campaignActive){cyclePolicy=cyclePolicy==1?0:1;updateMode();}});
     btn(cycleBar,"TEST MUSICAL SILENCIOSO",v->{if(handle==0&&!campaignActive){workloadMode=1;startEngine(true,true);}});
     updateMode();
     label(rack,
@@ -326,7 +326,7 @@ public final class Lab extends Activity {
     int effective=effectiveWorkers();
     if(parallel!=null)parallel.setText(requestedWorkers==0?"AUTO workers ("+effective+")":requestedWorkers==1?"Secuencial":"Paralelo "+effective+" / "+requestedWorkers);
     if(profileButton!=null)profileButton.setText(BenchJournal.profileName(schedulerProfile));
-    if(cycleButton!=null)cycleButton.setText(cyclePolicy==0?"CICLO REFERENCIA 0.5":"CICLO CANDIDATO");
+    if(cycleButton!=null)cycleButton.setText(cyclePolicy==2?"RUTA 0.5.0":cyclePolicy==0?"CICLO REF OBSERVADO":"CICLO CANDIDATO");
     state.setText((fast ? "WAMR AOT" : "Wasmi") + " · " + tracks + " × 16 notas objetivo · " + (tracks * 16)
         + " · "+(effective==1?"Secuencial":effective+" trabajadores"));
   }
@@ -355,6 +355,8 @@ public final class Lab extends Activity {
       return;
     disconnect();
     final boolean campaignRun=autoLaunch;
+    final boolean auditionRun=auditionNext;auditionNext=false;auditionActive=auditionRun;
+    final long auditionStart=SystemClock.elapsedRealtime();
     final long h = createSession();
     if(h==0)return;
     handle = h;
@@ -362,7 +364,7 @@ public final class Lab extends Activity {
     testing = test;silentTest=silent;thermalMax=thermalStart=-1;batteryStart=batteryMax=headroom=Float.NaN;lastThermalHeadroom=lastThermalSample=0;sampleThermal();
     final byte[] raw = data, code = fast ? aot : null;
     java.util.Arrays.fill(stats,-1);
-    final int n=tracks,profile=schedulerProfile,policy=cyclePolicy,workload=test?workloadMode:0;
+    final int n=tracks,profile=schedulerProfile,policy=cyclePolicy==2&&!campaignRun?0:cyclePolicy,workload=test?workloadMode:0;
     final boolean capture=campaignRun&&traceMode;
     final BenchJournal sourceJournal=campaignRun?journal:null;
     final int sourceAttempt=sourceJournal==null?-1:sourceJournal.attempts()-1;
@@ -371,7 +373,7 @@ public final class Lab extends Activity {
       int status;
       try {
         android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_AUDIO);
-        status = playNative(h, raw, code, n, test,workers,silent,profile,policy,workload,capture);
+        status = playNative(h, raw, code, n, test,workers,silent,profile,policy,workload,capture,auditionRun?2625:46060);
       } catch (RuntimeException ex) {
         status = 6;
       }
@@ -384,6 +386,7 @@ public final class Lab extends Activity {
         try{byte[] bytes=traceNative(h,2);if(bytes!=null)cb=TraceFiles.save(sourceJournal.file,sourceAttempt,2,bytes);}catch(IOException|RuntimeException|OutOfMemoryError ex){traceStatus="CALLBACK_ERROR";}
         if(pr!=null&&cb!=null)traceStatus="SAVED";else if(pr!=null||cb!=null)traceStatus="PARTIAL_TRACE";
       }
+      final long auditionElapsed=SystemClock.elapsedRealtime()-auditionStart;
       final int result = status;final TraceFiles.Receipt producerReceipt=pr,callbackReceipt=cb;final String receiptStatus=traceStatus;
       ui.post(() -> {
         boolean wasRunning = owner != null;
@@ -391,6 +394,7 @@ public final class Lab extends Activity {
         stopEngine();
         releaseSession(h);
         handle = 0;
+        if(auditionRun){auditionActive=false;saveAudition(result,auditionElapsed);return;}
         if(campaignRun){
           if(journal!=null&&!storageFailed){try{journal.noteTrace(sourceAttempt,producerReceipt,callbackReceipt,receiptStatus);}catch(IOException ex){journalFailure(ex);return;}}
           finishCampaignAttempt(result);return;
@@ -406,9 +410,10 @@ public final class Lab extends Activity {
     if (!test)
       for (int i = 0; i < 30; i++) send(0, i, values[i]);
     lastRun = (fast ? "WAMR AOT" : "Wasmi") + " × " + n
-        + (test ? " · Test de " + (16 * n) + " notas objetivo" : " · Manual")+" · "+(workers==1?"Secuencial":workers+" trabajadores")+" · "+BenchJournal.profileName(profile)+" · "+(policy==0?"CICLO REF":"CICLO CANDIDATO")+" · "+(workload==1?"SECUENCIA":"STRESS")+(silent?" · SILENCIOSO":" · salida normal");
+        + (test ? " · Test de " + (16 * n) + " notas objetivo" : " · Manual")+" · "+(workers==1?"Secuencial":workers+" trabajadores")+" · "+BenchJournal.profileName(profile)+" · "+(policy==2?"RUTA 0.5.0":policy==0?"CICLO REF OBSERVADO":"CICLO CANDIDATO")+" · "+(workload==1?"SECUENCIA":"STRESS")+(silent?" · SILENCIOSO":" · salida normal");
     state.setText(lastRun);
     owner.start();
+    if(auditionRun)ui.postDelayed(()->{if(handle==h&&auditionActive)requestStop(h);},14500);
     ui.post(poll);
   }
   final Runnable poll = new Runnable() {
@@ -445,7 +450,7 @@ public final class Lab extends Activity {
         int k=37+22*i;sched.append("\nW").append(i).append(": ").append(stats[k]).append(" pistas · CPU ").append(stats[k+3]).append(" · render ").append(stats[k+13]).append("µs · despertar ").append(stats[k+16]).append("µs");
         if(stats[k+1]>=0)sched.append(" · afinidad ").append(stats[k+6]==0?"OK":"errno "+stats[k+6]);
       }meter.append(sched);
-      if(stats[213]>=0)meter.append("\nCiclo "+(stats[213]==0?"REF":"CANDIDATO")+" · "+(stats[214]==1?"SECUENCIA":"STRESS")+" · intervalo p99 "+stats[224]+" µs · sin sueño p99 "+stats[227]+" µs · profundidad "+stats[245]+" frames · trazas "+(stats[215]==1?"ON":"OFF"));
+      if(stats[213]>=0)meter.append("\nCiclo "+(stats[213]==2?"RUTA 0.5.0":stats[213]==0?"REF OBSERVADO":"CANDIDATO")+" · "+(stats[214]==1?"SECUENCIA":"STRESS")+" · intervalo p99 "+stats[224]+" µs · sin sueño p99 "+stats[227]+" µs · profundidad "+stats[245]+" frames · trazas "+(stats[215]==1?"ON":"OFF"));
     }
   }
   void stopEngine() {
@@ -570,7 +575,7 @@ public final class Lab extends Activity {
     if(Build.VERSION.SDK_INT>=31)m.put("soc",Build.SOC_MANUFACTURER+" "+Build.SOC_MODEL);
     ActivityManager am=(ActivityManager)getSystemService(ACTIVITY_SERVICE);
     if(am!=null){ActivityManager.MemoryInfo mi=new ActivityManager.MemoryInfo();am.getMemoryInfo(mi);m.put("ram_total_bytes",""+mi.totalMem);m.put("ram_available_at_start_bytes",""+mi.availMem);}
-    m.put("version","0.6.0");m.put("scheduler_schema","profile-v1");m.put("realtime_schema","FLC6-v1");m.put("backend","WAMR AOT");m.put("fmx_sha256",HASH);m.put("aot_sha256",AOT_SHA);
+    m.put("version","0.7.0");m.put("scheduler_schema","profile-v1");m.put("realtime_schema","FLC6-v1");m.put("backend","WAMR AOT");m.put("fmx_sha256",HASH);m.put("aot_sha256",AOT_SHA);
     m.put("sample_rate","48000");m.put("block_frames","256");m.put("silent_final","true");
     return m;
   }
@@ -583,18 +588,38 @@ public final class Lab extends Activity {
     label(l,title,13,Color.WHITE);
     EditText e=new EditText(this);e.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);e.setSingleLine(true);e.setText(""+val);l.addView(e);return e;
   }
+  void confirmAudition(){
+    if(!readyCampaign())return;
+    if(Runtime.getRuntime().availableProcessors()<3){showProgress("Escucha SCORE-006 16/2 requiere dos workers compatibles.");return;}
+    new AlertDialog.Builder(this).setTitle("Escucha voluntaria · máximo 15 s")
+      .setMessage("Baja primero el volumen de la tablet. Se escuchará la secuencia SCORE-006 original de diagnóstico de 16 instancias. No se grabará audio; al finalizar podrás registrar si percibes cortes o distorsión.")
+      .setNegativeButton("No escuchar",null).setPositiveButton("Escuchar a volumen bajo",(d,w)->{
+        if(!readyCampaign())return;tracks=16;requestedWorkers=2;schedulerProfile=1;cyclePolicy=1;workloadMode=1;fast=true;updateMode();auditionNext=true;startEngine(true,false);if(handle==0)auditionNext=false;
+      }).show();
+  }
+  void saveAudition(int result,long wallMs){
+    try{
+      File file=ListeningEvidence.create(historyDir(),deviceMetadata(),stats.clone(),result,wallMs);
+      if(!active||isDestroyed()){showProgress("Escucha no evaluada · dato guardado.");return;}
+      new AlertDialog.Builder(this).setTitle("¿Qué has percibido?")
+        .setMessage("Esta observación es independiente del banco silencioso; no se infiere calidad acústica.")
+        .setItems(new String[]{"Sin cortes percibidos","Cortes o distorsión","No evaluado"},(d,i)->{
+          try{ListeningEvidence.observe(file,new String[]{"NO_CUTS_PERCEIVED","CUTS_OR_DISTORTION","NOT_EVALUATED"}[i]);showProgress("Observación de escucha guardada; se incluirá en el ZIP.");}
+          catch(IOException e){showProgress("Error al guardar observación; se conserva NOT_EVALUATED.");}
+        }).setNegativeButton("Cerrar sin evaluar",null).show();
+    }catch(IOException e){showProgress("No se pudo guardar la evidencia de escucha.");}
+  }
   void configureCampaign(){
     if(!readyCampaign())return;
     ScrollView s=new ScrollView(this);LinearLayout l=new LinearLayout(this);l.setOrientation(LinearLayout.VERTICAL);l.setPadding(dp(16),dp(8),dp(16),dp(8));s.addView(l);
     int cpu=Runtime.getRuntime().availableProcessors();
-    int combos=new BenchJournal.Config(245,30,180,25,3,40,cpu,true,true,4,true,true,false,false).matrix().size();
-    label(l,combos+" ensayos focalizados: 8/2 control, 16/2 ref.0.5, 16/2 candidato, 16/2 musical, 32/2 musical exploratorio si CPU admite. Siempre silencioso, búfer original.",14,MINT);
-    CheckBox explore=new CheckBox(this);explore.setText("Incluir 32/2 secuencia exploratoria");explore.setChecked(true);l.addView(explore);
-    CheckBox tracing=new CheckBox(this);tracing.setText("Trazas temporales acotadas (recomendado)");tracing.setChecked(true);l.addView(tracing);
-    CheckBox affinity=new CheckBox(this);affinity.setText("Añadir 16/2 afinidad comparativa");l.addView(affinity);
-    CheckBox untraced=new CheckBox(this);untraced.setText("Añadir 16/2 candidato sin traza (A/B coste)");l.addView(untraced);
-    EditText sec=configNumber(l,"Duración objetivo de cada prueba (5–245 s)",245);
-    EditText cool=configNumber(l,"Pausa mínima entre pruebas (0–300 s)",30);
+    if(cpu<3){showProgress("Final requiere dos workers compatibles (≥3 CPU visibles).");return;}
+    label(l,"2 ensayos finales: 8/2 stress ruta 0.5.0 original SIN traza y 16/2 musical 0.6 candidato. Siempre silencioso, búfer original. 245 s cada uno.",14,MINT);
+    CheckBox tracing=new CheckBox(this);tracing.setText("Trazas de secuencia 16/2 (opcional)");tracing.setChecked(true);l.addView(tracing);
+    CheckBox stress=new CheckBox(this);stress.setText("Añadir 16/2 stress (exploratorio)");l.addView(stress);
+    CheckBox explore=new CheckBox(this);explore.setText("Añadir 32/2 musical (exploratorio)");l.addView(explore);
+    EditText sec=configNumber(l,"Duración objetivo (245 s para dictamen; menor = piloto)",245);
+    EditText cool=configNumber(l,"Pausa mínima entre pruebas (30 s de referencia)",30);
     EditText max=configNumber(l,"Enfriamiento máximo (0–1800 s, ≥ pausa)",180);
     EditText late=configNumber(l,"Bloques tardíos máximos por ventana (%)",25);
     EditText thermal=configNumber(l,"Límite térmico Android (1–3; 3 = grave)",3);
@@ -602,7 +627,7 @@ public final class Lab extends Activity {
     AlertDialog dialog=new AlertDialog.Builder(this).setTitle("Configurar INICIAR TODAS").setView(s).setNegativeButton("Cancelar",null).setPositiveButton("Iniciar",null).create();
     dialog.setOnShowListener(v->dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(x->{
       try{
-        BenchJournal.Config c=new BenchJournal.Config(Integer.parseInt(sec.getText().toString()),Integer.parseInt(cool.getText().toString()),Integer.parseInt(max.getText().toString()),Integer.parseInt(late.getText().toString()),Integer.parseInt(thermal.getText().toString()),Integer.parseInt(bat.getText().toString()),cpu,true,explore.isChecked(),4,true,tracing.isChecked(),affinity.isChecked(),untraced.isChecked());
+        BenchJournal.Config c=new BenchJournal.Config(Integer.parseInt(sec.getText().toString()),Integer.parseInt(cool.getText().toString()),Integer.parseInt(max.getText().toString()),Integer.parseInt(late.getText().toString()),Integer.parseInt(thermal.getText().toString()),Integer.parseInt(bat.getText().toString()),cpu,true,explore.isChecked(),4,true,tracing.isChecked(),false,false,true,stress.isChecked());
         journal=new BenchJournal(historyDir(),c,deviceMetadata());dialog.dismiss();resumeJournal();
       }catch(IllegalArgumentException ex){Toast.makeText(this,"Revisa los límites de configuración.",Toast.LENGTH_LONG).show();}
       catch(IOException ex){dialog.dismiss();journalFailure(ex);}
@@ -648,14 +673,14 @@ public final class Lab extends Activity {
       int[] pair=journal.cfg.matrix().get(journal.next());tracks=pair[0];requestedWorkers=pair[1];schedulerProfile=pair[2];cyclePolicy=pair.length>3?pair[3]:0;workloadMode=pair.length>4?pair[4]:0;traceMode=pair.length>5&&pair[5]==1;fast=true;updateMode();
       if(effectiveWorkers()!=requestedWorkers){journal.pause("CPU_CHANGED");campaignActive=false;meter.setKeepScreenOn(false);showProgress("CPU disponibles cambiaron. Reanuda en condiciones compatibles.");return;}
       journal.begin();stopReason="";overloadMonitor=new BenchJournal.OverloadMonitor();runStarted=lastSaved=SystemClock.elapsedRealtime();
-      showProgress("Ensayo "+(journal.next()+1)+" · "+tracks+" instrumentos / "+requestedWorkers+" workers · "+BenchJournal.profileName(schedulerProfile)+" · "+(cyclePolicy==0?"REF":"CANDIDATO")+" · "+(workloadMode==1?"MUSICAL":"STRESS")+" · SILENCIOSO");
+      showProgress("Ensayo "+(journal.next()+1)+" · "+tracks+" instrumentos / "+requestedWorkers+" workers · "+BenchJournal.profileName(schedulerProfile)+" · "+(cyclePolicy==2?"RUTA 0.5.0":cyclePolicy==0?"REF OBSERVADO":"CANDIDATO")+" · "+(workloadMode==1?"MUSICAL":"STRESS")+" · SILENCIOSO");
       autoLaunch=true;try{startEngine(true,true);}finally{autoLaunch=false;}
       if(handle==0){journal.end("ERROR","SESSION_NOT_STARTED",-1,true);scheduleCooling();}
     }catch(IOException ex){journalFailure(ex);}
     catch(RuntimeException ex){try{if(handle!=0){if(owner!=null&&owner.isAlive()){stopReason="START_"+ex.getClass().getSimpleName();requestStop(handle);return;}releaseSession(handle);handle=0;owner=null;ui.removeCallbacks(poll);}if("RUNNING".equals(journal.state()))journal.end("ERROR","START_"+ex.getClass().getSimpleName(),-1,true);scheduleCooling();}catch(IOException ioe){journalFailure(ioe);}}
   }
   void scheduleCooling(){
-    if(!campaignActive||journal.finished()){campaignActive=false;meter.setKeepScreenOn(false);showProgress(journal.finished()?"Finalizada · exporta todos los resultados.":"Pausada. Reanuda para continuar.");return;}
+    if(!campaignActive||journal.finished()){campaignActive=false;meter.setKeepScreenOn(false);showProgress(journal.finished()?"Finalizada · "+journal.finalAssessment()+" · exporta resultados.":"Pausada. Reanuda para continuar.");return;}
     coolSince=SystemClock.elapsedRealtime();meter.setKeepScreenOn(true);ui.removeCallbacks(coolTick);ui.post(coolTick);
   }
   void stopCampaign(String reason){

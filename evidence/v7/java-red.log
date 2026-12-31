@@ -1,0 +1,57 @@
+----------
+1. ERROR in $WORK/work/tests/FinalCampaignTest.java (at line 11)
+	BenchJournal.Config c=new BenchJournal.Config(245,30,180,25,3,40,8,true,false,4,true,true,false,false,true,false);
+	                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+The constructor BenchJournal.Config(int, int, int, int, int, int, int, boolean, boolean, int, boolean, boolean, boolean, boolean, boolean, boolean) is undefined
+----------
+2. ERROR in $WORK/work/tests/FinalCampaignTest.java (at line 15)
+	BenchJournal.Config optional=new BenchJournal.Config(245,30,180,25,3,40,8,true,true,4,true,true,false,false,true,true);
+	                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+The constructor BenchJournal.Config(int, int, int, int, int, int, int, boolean, boolean, int, boolean, boolean, boolean, boolean, boolean, boolean) is undefined
+----------
+3. ERROR in $WORK/work/tests/FinalCampaignTest.java (at line 22)
+	ok(j.finalAssessment().equals("EVIDENCE_READY_REVIEW"),"both clean comparable and duration gate");
+	     ^^^^^^^^^^^^^^^
+The method finalAssessment() is undefined for the type BenchJournal
+----------
+4. ERROR in $WORK/work/tests/FinalCampaignTest.java (at line 23)
+	BenchJournal r=new BenchJournal(j.file);ok(r.cfg.finalCampaign&&r.finished()&&r.finalAssessment().equals("EVIDENCE_READY_REVIEW"),"final campaign reopen");
+	                                                 ^^^^^^^^^^^^^
+finalCampaign cannot be resolved or is not a field
+----------
+5. ERROR in $WORK/work/tests/FinalCampaignTest.java (at line 23)
+	BenchJournal r=new BenchJournal(j.file);ok(r.cfg.finalCampaign&&r.finished()&&r.finalAssessment().equals("EVIDENCE_READY_REVIEW"),"final campaign reopen");
+	                                                                                ^^^^^^^^^^^^^^^
+The method finalAssessment() is undefined for the type BenchJournal
+----------
+6. ERROR in $WORK/work/tests/FinalCampaignTest.java (at line 24)
+	BenchJournal pilot=new BenchJournal(dir,new BenchJournal.Config(10,30,180,25,3,40,8,true,false,4,true,true,false,false,true,false),Collections.emptyMap());
+	                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+The constructor BenchJournal.Config(int, int, int, int, int, int, int, boolean, boolean, int, boolean, boolean, boolean, boolean, boolean, boolean) is undefined
+----------
+7. ERROR in $WORK/work/tests/FinalCampaignTest.java (at line 27)
+	ok(pilot.finalAssessment().equals("PILOT_ONLY"),"short test never final");
+	         ^^^^^^^^^^^^^^^
+The method finalAssessment() is undefined for the type BenchJournal
+----------
+8. ERROR in $WORK/work/tests/FinalCampaignTest.java (at line 28)
+	File l=ListeningEvidence.create(dir,Collections.singletonMap("model","T"),clean(1,1),0,14000);
+	       ^^^^^^^^^^^^^^^^^
+ListeningEvidence cannot be resolved
+----------
+9. ERROR in $WORK/work/tests/FinalCampaignTest.java (at line 29)
+	ok(ListeningEvidence.read(l).getProperty("perception").equals("NOT_EVALUATED"),"no invented hearing");
+	   ^^^^^^^^^^^^^^^^^
+ListeningEvidence cannot be resolved
+----------
+10. ERROR in $WORK/work/tests/FinalCampaignTest.java (at line 30)
+	ListeningEvidence.observe(l,"CUTS_OR_DISTORTION");ok(ListeningEvidence.read(l).getProperty("perception").equals("CUTS_OR_DISTORTION"),"explicit perception saved");
+	^^^^^^^^^^^^^^^^^
+ListeningEvidence cannot be resolved
+----------
+11. ERROR in $WORK/work/tests/FinalCampaignTest.java (at line 30)
+	ListeningEvidence.observe(l,"CUTS_OR_DISTORTION");ok(ListeningEvidence.read(l).getProperty("perception").equals("CUTS_OR_DISTORTION"),"explicit perception saved");
+	                                                     ^^^^^^^^^^^^^^^^^
+ListeningEvidence cannot be resolved
+----------
+11 problems (11 errors)

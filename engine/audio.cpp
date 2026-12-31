@@ -8,10 +8,12 @@
 #include "multicore.hpp"
 #include "trace6.hpp"
 #include "score6.hpp"
+#include "legacy050.hpp"
+#include "audition07.hpp"
 
 namespace lab {
 using Clock = std::chrono::steady_clock;
-constexpr int RTHeader=43,RTCount=RTHeader+Tracks*2;
+constexpr int RTHeader=45,RTCount=RTHeader+Tracks*2;
 struct Sink final : oboe::AudioStreamDataCallback {
   AudioFifo pcm;
   bool silent=false,observed=false,tracing=false;
@@ -21,12 +23,21 @@ struct Sink final : oboe::AudioStreamDataCallback {
   std::atomic<uint64_t> traceNs{0},traceMaxNs{0},stopGaps{0};
   std::atomic<bool> stopPhase{false};
   uint32_t cbId=0;
+  uint64_t audibleCap=0;
+  std::atomic<uint64_t> audibleFrames{0};
+  void capAudition(float* dst,int frames){
+    if(!audibleCap||silent)return;
+    uint64_t used=audibleFrames.load(std::memory_order_relaxed);
+    int allowed=auditionAllowed(audibleCap,used,ns6(origin,Clock::now()),frames);
+    if(allowed<frames)std::fill_n(dst+allowed*2,(frames-allowed)*2,0.f);
+    audibleFrames.store(used+allowed,std::memory_order_relaxed);
+  }
   oboe::DataCallbackResult onAudioReady(oboe::AudioStream*, void* data,int32_t frames) override {
     if(frames<=0)return oboe::DataCallbackResult::Continue;
-    if(!observed){pcm.output(static_cast<float*>(data),frames,silent);return oboe::DataCallbackResult::Continue;}
+    if(!observed){pcm.output(static_cast<float*>(data),frames,silent);capAudition(static_cast<float*>(data),frames);return oboe::DataCallbackResult::Continue;}
     activeCallback.fetch_add(1,std::memory_order_relaxed);
     auto begin=tracing?Clock::now():Clock::time_point{};
-    ConsumeDetail detail;pcm.outputObserved(static_cast<float*>(data),frames,silent,detail);
+    ConsumeDetail detail;pcm.outputObserved(static_cast<float*>(data),frames,silent,detail);capAudition(static_cast<float*>(data),frames);
     bool ending=stopPhase.load(std::memory_order_acquire);if(ending&&detail.missing)stopGaps.fetch_add(1,std::memory_order_relaxed);
     auto epoch=detail.missing?gapEpoch.fetch_add(1,std::memory_order_release)+1:gapEpoch.load(std::memory_order_relaxed);
     if(tracing){
@@ -40,6 +51,8 @@ struct Sink final : oboe::AudioStreamDataCallback {
 };
 struct Session {
   std::shared_ptr<Sink> sink = std::make_shared<Sink>();
+  std::unique_ptr<LegacySession050> legacyOwner;
+  std::atomic<LegacySession050*> legacy{nullptr};
   Ring<Event, 512> events;
   std::atomic<bool> stop{false};
   std::atomic<long long> blocks{0}, late{0}, worst{0}, total{0}, xruns{-1},
@@ -62,7 +75,7 @@ struct Session {
     if(finished&&traceReady){v[6]=sink->trace.total();v[7]=sink->trace.stored();v[8]=sink->trace.dropped();}
     cycleMetric.write(v+9);busyMetric.write(v+12);v[15]=fullPolls;v[16]=waitReq/1000;v[17]=waitActual/1000;v[18]=waitMax/1000;v[19]=profCalls;v[20]=profSum/1000;v[21]=profMax/1000;v[22]=queryCalls;v[23]=querySum/1000;v[24]=queryMax/1000;v[25]=traceSum/1000;v[26]=traceMax/1000;v[27]=sink->traceNs.load()/1000;v[28]=sink->traceMaxNs.load()/1000;
     v[29]=sink->observed?static_cast<long long>(sink->pcm.consumedValid.load()):-1;v[30]=lastDepth<0?-1:minDepth;v[31]=lastDepth<0?-1:maxDepth;v[32]=lastDepth;
-    v[33]=workload?score.noteOn:stressIssued;v[34]=score.noteOff;v[35]=score.automation;v[36]=gateMax;v[37]=gateSum;v[38]=cycleMetric.count;v[39]=traceReady?1:0;v[40]=blocks.load();v[41]=stopRequestedUs;v[42]=sink->observed?static_cast<long long>(sink->stopGaps.load()):-1;
+    v[33]=workload?score.noteOn:stressIssued;v[34]=score.noteOff;v[35]=score.automation;v[36]=gateMax;v[37]=gateSum;v[38]=cycleMetric.count;v[39]=traceReady?1:0;v[40]=blocks.load();v[41]=stopRequestedUs;v[42]=sink->observed?static_cast<long long>(sink->stopGaps.load()):-1;v[43]=sink->audibleCap?static_cast<long long>(sink->audibleFrames.load()):-1;v[44]=sink->audibleCap?static_cast<long long>(sink->audibleCap):-1;
     for(int i=0;i<tracks;i++){v[RTHeader+2*i]=gateTrackMax[i];v[RTHeader+2*i+1]=gateTrackSum[i];}
     for(int i=0;i<RTCount;i++)realtime[i].store(v[i],std::memory_order_relaxed);
   }
@@ -77,13 +90,20 @@ struct Session {
   }
   Session(){for(auto& x:hist)x.store(0,std::memory_order_relaxed);for(auto& x:scheduleStats)x.store(-1,std::memory_order_relaxed);for(auto& x:realtime)x.store(-1,std::memory_order_relaxed);}
   bool sweep = false;
-  int run(const Bytes& raw,const Bytes& aot,int tracks,bool test,int workers,bool silent,int profile,int policy,int workload,bool trace) {
+  int run(const Bytes& raw,const Bytes& aot,int tracks,bool test,int workers,bool silent,int profile,int policy,int workload,bool trace,int maxBlocks) {
     if(tracks!=1&&tracks!=2&&tracks!=4&&tracks!=8&&tracks!=16&&tracks!=32)return 1;
-    if(workers<0||workers>8||profile<0||profile>2||policy<0||policy>1||workload<0||workload>1||(!test&&(workload||trace)))return 1;
+    if(workers<0||workers>8||profile<0||profile>2||policy<0||policy>2||workload<0||workload>1||(!test&&(workload||trace))||(test&&(maxBlocks<1||maxBlocks>46060)))return 1;
+    if(policy==2){
+      if(!test||workload||trace||!silent||profile!=1||maxBlocks!=46060||tracks!=8||workers!=2)return 1;
+      legacyOwner=std::make_unique<LegacySession050>();auto* ref=legacyOwner.get();legacy.store(ref,std::memory_order_release);
+      if(stop.load())ref->stop=true;
+      return ref->run(raw,aot,tracks,true,workers,true,profile);
+    }
     MultiRack rack;Score6 score(tracks);
     if(!rack.open(raw,aot,tracks,workers,true,profile,true))return 1;
     workerCount=rack.workerCount();sink->silent=silent;
     sink->observed=policy==1||trace;sink->tracing=trace;
+    if(test&&!silent&&workload==1&&maxBlocks<=2625)sink->audibleCap=uint64_t(maxBlocks)*Frames;
     if(trace){producerTrace.init();sink->trace.init();}
     publishProfile(rack);publishRT(policy,workload,trace,score,tracks,false);
     if(stop)return 0;
@@ -160,7 +180,7 @@ struct Session {
         previousTraceNs=ns6(t,Clock::now());traceSum+=previousTraceNs;traceMax=std::max(traceMax,previousTraceNs);
       }
       localReq=localActual=localProfile=localQuery=0;
-      if(test&&b+1==46060)break;
+      if(test&&b+1==maxBlocks)break;
     }
     // Reference retains 0.5.0 final observation order. Candidate requests
     // stop immediately, avoiding a final producer-side profiling delay.
@@ -193,8 +213,8 @@ FN(jlong, createSession)(JNIEnv*, jclass) {
 }
 FN(jint, playNative)
 (JNIEnv* env, jclass, jlong h, jbyteArray data, jbyteArray aot, jint tracks,
- jboolean test,jint workers,jboolean silent,jint profile,jint policy,jint workload,jboolean trace) {
-  try{auto raw=copyBytes(env,data);if(env->ExceptionCheck())return 1;auto code=copyBytes(env,aot);if(env->ExceptionCheck())return 1;return session(h)->run(raw,code,tracks,test,workers,silent,profile,policy,workload,trace);}catch(...){return 3;}
+ jboolean test,jint workers,jboolean silent,jint profile,jint policy,jint workload,jboolean trace,jint maxBlocks) {
+  try{auto raw=copyBytes(env,data);if(env->ExceptionCheck())return 1;auto code=copyBytes(env,aot);if(env->ExceptionCheck())return 1;return session(h)->run(raw,code,tracks,test,workers,silent,profile,policy,workload,trace,maxBlocks);}catch(...){return 3;}
 }
 FN(jbyteArray, traceNative)(JNIEnv* env,jclass,jlong h,jint kind){
   auto& s=*session(h);if(!s.traceReady.load()||(kind!=1&&kind!=2))return nullptr;
@@ -209,9 +229,30 @@ FN(jboolean, enqueue)(JNIEnv*, jclass, jlong h, jint kind, jint id, jfloat v) {
   q.commit();
   return JNI_TRUE;
 }
-FN(void, requestStop)(JNIEnv*, jclass, jlong h) { session(h)->stop = true; }
+FN(void, requestStop)(JNIEnv*, jclass, jlong h) {auto* s=session(h);s->stop=true;if(auto* ref=s->legacy.load(std::memory_order_acquire))ref->stop=true;}
 FN(void, releaseSession)(JNIEnv*, jclass, jlong h) { delete session(h); }
 FN(void, snapshot)(JNIEnv* env, jclass, jlong h, jlongArray a) {
+  if(auto* ref=session(h)->legacy.load(std::memory_order_acquire)){
+    auto& s=*ref;
+  jlong data[] = {s.blocks.load(),
+                  s.late.load(),
+                  s.worst.load() / 1000,
+                  s.total.load() / 1000,
+                  s.xruns.load(),
+                  s.sink->pcm.gaps.load(),
+                  s.sink->pcm.missing.load(),
+                  s.buffer.load(),
+                  s.api.load(),
+                  s.workerCount.load(), s.activeGates.load(), s.zeroMix.load(),
+                  s.elapsedUs.load(), s.latencyUs.load(), s.fifoFrames.load(),
+                  static_cast<jlong>(s.sink->pcm.callbackFrames.load()),
+                  s.p99(),s.windowUs.load(),s.windowLate.load()};
+  if(env->GetArrayLength(a)>=19)env->SetLongArrayRegion(a, 0, 19, data);
+  if(env->GetArrayLength(a)>=19+ProfileCount){jlong profile[ProfileCount];for(int attempt=0;attempt<3;attempt++){auto before=s.profileSeq.load(std::memory_order_acquire);if(before&1)continue;for(int i=0;i<ProfileCount;i++)profile[i]=s.scheduleStats[i].load(std::memory_order_relaxed);if(before==s.profileSeq.load(std::memory_order_acquire)){env->SetLongArrayRegion(a,19,ProfileCount,profile);break;}}}
+    if(env->GetArrayLength(a)>=19+ProfileCount+RTCount){
+      jlong rt[RTCount];std::fill(rt,rt+RTCount,-1);rt[0]=2;rt[1]=0;rt[2]=0;rt[39]=0;rt[40]=s.blocks.load();env->SetLongArrayRegion(a,19+ProfileCount,RTCount,rt);
+    }return;
+  }
   auto& s = *session(h);
   jlong data[] = {s.blocks.load(),
                   s.late.load(),

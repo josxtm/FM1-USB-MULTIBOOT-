@@ -1,0 +1,4 @@
+integration/harness.cpp:1:10: fatal error: adapter07.hpp: No such file or directory
+    1 | #include "adapter07.hpp"
+      |          ^~~~~~~~~~~~~~~
+compilation terminated.

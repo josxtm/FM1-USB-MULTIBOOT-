@@ -25,3 +25,6 @@ Puerta física: 16/2 cero vacíos/tramas/XRuns, p99 ≤5333 μs y media ≤4267 
 
 ## 0.6.0
 Puerta de estabilidad: campaña única focalizada con trazas, 16/2 stress ref/candidato, 8/2 control y secuencias de carga variable. Correlacionar episodios de FIFO a producción, wake, perfil, render y callback sin inferir causa por coincidencia. Cero vacíos sigue pendiente; 32 exploratorio, sin modificar SEQTIK.
+
+## 0.7.0
+Cierre de optimización general. Puerta final de dos cargas acreditadas; evaluar ZIP y percepción voluntaria, sin nuevas rondas automáticas. Contrato experimental para futura SEQTIK 2.0 exclusivamente tras autorización y pruebas del DAW.

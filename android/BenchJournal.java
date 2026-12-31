@@ -15,25 +15,33 @@ final class BenchJournal {
     static final String[] BASE_METRICS={"blocks","late_blocks","max_us","total_us","xruns","fifo_gaps","missing_frames","device_buffer_frames","audio_api","workers_actual","gates_accepted","zero_mix_skips","producer_elapsed_us","oboe_latency_us","fifo_frames_bound","callback_frames","p99_us_bound","window_mean_us","window_late"};
     static final String[] GLOBAL_FIELDS={"profile_requested","profile_effective","lanes_actual","allowed_cpu_count","allowed_mask_low64","dispatch_mean_us","dispatch_max_us","dispatch_p99_us","barrier_mean_us","barrier_max_us","barrier_p99_us","mix_mean_us","mix_max_us","mix_p99_us","aggregation_mean_ns","aggregation_max_ns","profile_blocks","topology_known"};
     static final String[] LANE_FIELDS={"tracks","target_cpu","first_cpu","last_cpu","mask_low64","allowed_count","affinity_errno","nice","initial_cpu_max_freq_khz","initial_cpu_capacity","event_mean_us","event_max_us","event_p99_us","render_mean_us","render_max_us","render_p99_us","wake_mean_us","wake_max_us","wake_p99_us","job_mean_us","job_max_us","job_p99_us"};
-    static final String[] RT_FIELDS={"cycle_policy","workload","trace_enabled","producer_trace_seen","producer_trace_stored","producer_trace_dropped","callback_trace_seen","callback_trace_stored","callback_trace_dropped","cycle_mean_us","cycle_max_us","cycle_p99_us","non_sleep_mean_us","non_sleep_max_us","non_sleep_p99_us","full_polls","wait_requested_total_us","wait_actual_total_us","wake_overshoot_max_us","profile_calls","profile_total_us","profile_max_us","oboe_queries","oboe_query_total_us","oboe_query_max_us","producer_trace_total_us","producer_trace_max_us","callback_trace_total_us","callback_trace_max_us","valid_consumed_frames","depth_min_sampled_frames","depth_max_sampled_frames","depth_last_sampled_frames","notes_on_issued","notes_off_issued","automation_issued","gates_peak_total","gates_sum_over_blocks","cycle_samples","trace_ready","rt_blocks_sampled","stop_requested_us","stop_phase_gaps"};
+    static final String[] RT_FIELDS={"cycle_policy","workload","trace_enabled","producer_trace_seen","producer_trace_stored","producer_trace_dropped","callback_trace_seen","callback_trace_stored","callback_trace_dropped","cycle_mean_us","cycle_max_us","cycle_p99_us","non_sleep_mean_us","non_sleep_max_us","non_sleep_p99_us","full_polls","wait_requested_total_us","wait_actual_total_us","wake_overshoot_max_us","profile_calls","profile_total_us","profile_max_us","oboe_queries","oboe_query_total_us","oboe_query_max_us","producer_trace_total_us","producer_trace_max_us","callback_trace_total_us","callback_trace_max_us","valid_consumed_frames","depth_min_sampled_frames","depth_max_sampled_frames","depth_last_sampled_frames","notes_on_issued","notes_off_issued","automation_issued","gates_peak_total","gates_sum_over_blocks","cycle_samples","trace_ready","rt_blocks_sampled","stop_requested_us","stop_phase_gaps","audible_unmuted_frames","audible_cap_frames"};
     static final String[] METRICS=metricNames();
     static String[] metricNames(){List<String> m=new ArrayList<>(Arrays.asList(BASE_METRICS));m.addAll(Arrays.asList(GLOBAL_FIELDS));for(int i=0;i<8;i++)for(String k:LANE_FIELDS)m.add("lane"+i+"_"+k);m.addAll(Arrays.asList(RT_FIELDS));for(int i=0;i<32;i++){m.add("track"+i+"_gate_max");m.add("track"+i+"_gate_sum");}return m.toArray(new String[0]);}
     static String profileName(int p){return p==0?"REFERENCIA":p==1?"OPTIMIZADO":p==2?"AFINIDAD":"N/D";}
     static final class Config {
         final int seconds,coolSeconds,maxCoolSeconds,latePercent,thermalLimit,batteryLimit,cpu,profileSelection;
-        final boolean focus,explore,realtimeCampaign,trace,affinityArm,noTraceArm;
+        final boolean focus,explore,realtimeCampaign,trace,affinityArm,noTraceArm,finalCampaign,extraStress;
         Config(int seconds,int cool,int maxCool,int late,int thermal,int battery,int cpu){this(seconds,cool,maxCool,late,thermal,battery,cpu,false,false,0);}
         Config(int seconds,int cool,int maxCool,int late,int thermal,int battery,int cpu,boolean focus,boolean explore,int profile){this(seconds,cool,maxCool,late,thermal,battery,cpu,focus,explore,profile,false,false,false,false);}
-        Config(int seconds,int cool,int maxCool,int late,int thermal,int battery,int cpu,boolean focus,boolean explore,int profile,boolean realtimeCampaign,boolean trace,boolean affinityArm,boolean noTraceArm) {
+        Config(int seconds,int cool,int maxCool,int late,int thermal,int battery,int cpu,boolean focus,boolean explore,int profile,boolean realtimeCampaign,boolean trace,boolean affinityArm,boolean noTraceArm){this(seconds,cool,maxCool,late,thermal,battery,cpu,focus,explore,profile,realtimeCampaign,trace,affinityArm,noTraceArm,false,false);}
+        Config(int seconds,int cool,int maxCool,int late,int thermal,int battery,int cpu,boolean focus,boolean explore,int profile,boolean realtimeCampaign,boolean trace,boolean affinityArm,boolean noTraceArm,boolean finalCampaign,boolean extraStress) {
             if(seconds<5||seconds>245||cool<0||cool>300||maxCool<cool||maxCool>1800||
-               late<1||late>100||thermal<1||thermal>3||battery<35||battery>45||cpu<1||profile<0||profile>4)
+               late<1||late>100||thermal<1||thermal>3||battery<35||battery>45||cpu<1||profile<0||profile>4||(finalCampaign&&cpu<3))
                 throw new IllegalArgumentException("Configuración fuera de límites");
             this.seconds=seconds;coolSeconds=cool;maxCoolSeconds=maxCool;latePercent=late;
-            thermalLimit=thermal;batteryLimit=battery;this.cpu=cpu;this.focus=focus;this.explore=explore;profileSelection=profile;this.realtimeCampaign=realtimeCampaign;this.trace=trace;this.affinityArm=affinityArm;this.noTraceArm=noTraceArm;
+            thermalLimit=thermal;batteryLimit=battery;this.cpu=cpu;this.focus=focus;this.explore=explore;profileSelection=profile;this.realtimeCampaign=realtimeCampaign;this.trace=trace;this.affinityArm=affinityArm;this.noTraceArm=noTraceArm;this.finalCampaign=finalCampaign;this.extraStress=extraStress;
         }
         int targetBlocks(){return (int)Math.ceil(seconds*48000.0/256);}
         List<int[]> matrix(){
             List<int[]> out=new ArrayList<>();
+            if(finalCampaign){
+                out.add(new int[]{8,2,1,2,0,0}); // original 0.5 source path, no new callback observation
+                out.add(new int[]{16,2,1,1,1,trace?1:0});
+                if(extraStress)out.add(new int[]{16,2,1,1,0,trace?1:0});
+                if(explore)out.add(new int[]{32,2,1,1,1,trace?1:0});
+                return out;
+            }
             if(realtimeCampaign){
                 int w=Math.max(1,Math.min(2,cpu-1)),t=trace?1:0;
                 out.add(new int[]{8,w,1,1,0,t});out.add(new int[]{16,w,1,0,0,t});out.add(new int[]{16,w,1,1,0,t});
@@ -50,8 +58,8 @@ final class BenchJournal {
             }
             return out;
         }
-        void write(Properties p){p.setProperty("seconds",""+seconds);p.setProperty("cool",""+coolSeconds);p.setProperty("maxCool",""+maxCoolSeconds);p.setProperty("late",""+latePercent);p.setProperty("thermal",""+thermalLimit);p.setProperty("battery",""+batteryLimit);p.setProperty("cpu",""+cpu);p.setProperty("focus",""+focus);p.setProperty("explore",""+explore);p.setProperty("profile_selection",""+profileSelection);p.setProperty("realtime_campaign",""+realtimeCampaign);p.setProperty("trace",""+trace);p.setProperty("affinity_arm",""+affinityArm);p.setProperty("no_trace_arm",""+noTraceArm);}
-        static Config read(Properties p){return new Config(num(p,"seconds"),num(p,"cool"),num(p,"maxCool"),num(p,"late"),num(p,"thermal"),num(p,"battery"),num(p,"cpu"),Boolean.parseBoolean(p.getProperty("focus","false")),Boolean.parseBoolean(p.getProperty("explore","false")),Integer.parseInt(p.getProperty("profile_selection","0")),Boolean.parseBoolean(p.getProperty("realtime_campaign","false")),Boolean.parseBoolean(p.getProperty("trace","false")),Boolean.parseBoolean(p.getProperty("affinity_arm","false")),Boolean.parseBoolean(p.getProperty("no_trace_arm","false")));}
+        void write(Properties p){p.setProperty("seconds",""+seconds);p.setProperty("cool",""+coolSeconds);p.setProperty("maxCool",""+maxCoolSeconds);p.setProperty("late",""+latePercent);p.setProperty("thermal",""+thermalLimit);p.setProperty("battery",""+batteryLimit);p.setProperty("cpu",""+cpu);p.setProperty("focus",""+focus);p.setProperty("explore",""+explore);p.setProperty("profile_selection",""+profileSelection);p.setProperty("realtime_campaign",""+realtimeCampaign);p.setProperty("trace",""+trace);p.setProperty("affinity_arm",""+affinityArm);p.setProperty("no_trace_arm",""+noTraceArm);p.setProperty("final_campaign",""+finalCampaign);p.setProperty("extra_stress",""+extraStress);}
+        static Config read(Properties p){return new Config(num(p,"seconds"),num(p,"cool"),num(p,"maxCool"),num(p,"late"),num(p,"thermal"),num(p,"battery"),num(p,"cpu"),Boolean.parseBoolean(p.getProperty("focus","false")),Boolean.parseBoolean(p.getProperty("explore","false")),Integer.parseInt(p.getProperty("profile_selection","0")),Boolean.parseBoolean(p.getProperty("realtime_campaign","false")),Boolean.parseBoolean(p.getProperty("trace","false")),Boolean.parseBoolean(p.getProperty("affinity_arm","false")),Boolean.parseBoolean(p.getProperty("no_trace_arm","false")),Boolean.parseBoolean(p.getProperty("final_campaign","false")),Boolean.parseBoolean(p.getProperty("extra_stress","false")));}
     }
     static int num(Properties p,String k){return Integer.parseInt(p.getProperty(k));}
     static long lng(Properties p,String k,long fallback){try{return Long.parseLong(p.getProperty(k));}catch(Exception e){return fallback;}}
@@ -94,7 +102,26 @@ final class BenchJournal {
         if(!"RUNNING".equals(state()))throw new IllegalStateException("No hay ensayo en curso");
         int a=attempts()-1;put(a,"status",status);put(a,"reason",reason);put(a,"native_code",nativeCode);put(a,"ended_utc_ms",System.currentTimeMillis());put(a,"rt_assessment",assessment(a,status));
         if(advance)p.setProperty("next",""+(next()+1));
-        p.setProperty("state",finished()?"COMPLETE":advance?"COOLING":"PAUSED");save();
+        p.setProperty("state",finished()?"COMPLETE":advance?"COOLING":"PAUSED");if(cfg.finalCampaign)p.setProperty("final_assessment",finalAssessment());save();
+    }
+    String finalAssessment(){
+        if(!cfg.finalCampaign)return "NOT_FINAL_CAMPAIGN";
+        if(cfg.seconds!=245)return "PILOT_ONLY";
+        if(next()<2)return "PENDING_REQUIRED_ARMS";
+        int[] last={-1,-1};
+        for(int a=0;a<attempts();a++){int ix=(int)lng(p,key(a,"index"),-1);if(ix>=0&&ix<2)last[ix]=a;}
+        for(int i=0;i<2;i++){
+            int a=last[i];if(a<0)return "PENDING_REQUIRED_ARMS";
+            if(!"COMPLETE".equals(get(a,"status"))||!"TARGET_CLEAN".equals(get(a,"rt_assessment"))||lng(p,key(a,"blocks"),0)<cfg.targetBlocks())return "TARGET_DEGRADED_OR_INCOMPLETE";
+            if(lng(p,key(a,"tracks"),-1)!=(i==0?8:16)||lng(p,key(a,"workers_actual"),-1)!=2||lng(p,key(a,"profile_effective"),-1)!=1||lng(p,key(a,"policy_config"),-1)!=(i==0?2:1)||lng(p,key(a,"cycle_policy"),-1)!=(i==0?2:1)||lng(p,key(a,"workload_config"),-1)!=(i==0?0:1)||lng(p,key(a,"workload"),-1)!=(i==0?0:1))return "PROFILE_MISMATCH";
+            if(lng(p,key(a,"trace_config"),0)==1&&(!"SAVED".equals(get(a,"trace_status"))||lng(p,key(a,"producer_trace_stored"),0)<=0||lng(p,key(a,"callback_trace_stored"),0)<=0||lng(p,key(a,"producer_trace_dropped"),-1)!=0||lng(p,key(a,"callback_trace_dropped"),-1)!=0))return "TRACE_REVIEW";
+            long t0=lng(p,key(a,"thermal_start"),-1),tm=lng(p,key(a,"thermal_max"),-1);
+            if(t0<0||tm<0||tm>t0||tm>=cfg.thermalLimit)return "THERMAL_REVIEW";
+            try{if(Float.parseFloat(get(a,"battery_max_c"))>=cfg.batteryLimit)return "THERMAL_REVIEW";}catch(NumberFormatException e){return "THERMAL_REVIEW";}
+        }
+        long api=lng(p,key(last[0],"audio_api"),-1),buf=lng(p,key(last[0],"device_buffer_frames"),-1);
+        if(api!=1||buf<=0||api!=lng(p,key(last[1],"audio_api"),-1)||buf!=lng(p,key(last[1],"device_buffer_frames"),-1))return "ROUTE_COMPARABILITY_REVIEW";
+        return "EVIDENCE_READY_REVIEW"; // never automatic production admission or acoustic assertion
     }
     String assessment(int a,String status){
         if(!"COMPLETE".equals(status))return "NOT_COMPLETE";
@@ -156,7 +183,7 @@ final class BenchJournal {
         return "";
     }
     static List<BenchJournal> history(File dir)throws IOException{
-        List<BenchJournal> result=new ArrayList<>();File[] fs=dir.listFiles((d,n)->n.endsWith(".properties"));
+        List<BenchJournal> result=new ArrayList<>();File[] fs=dir.listFiles((d,n)->n.endsWith(".properties")&&!n.endsWith(".listen.properties"));
         if(fs!=null)for(File f:fs){try{result.add(new BenchJournal(f));}catch(Exception e){/* damaged file unchanged, visible via raw export */}}
         result.sort((a,b)->Long.compare(lng(b.p,"created_utc_ms",0),lng(a.p,"created_utc_ms",0)));return result;
     }
@@ -173,9 +200,9 @@ final class BenchJournal {
     static void export(File dir,OutputStream output)throws IOException {
         List<BenchJournal> list=history(dir);
         try(ZipOutputStream z=new ZipOutputStream(output)){
-            StringBuilder csv=new StringBuilder(),json=new StringBuilder("["),report=new StringBuilder("<!doctype html><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>FM1 Flow Lab 0.6.0</title><style>body{font:16px system-ui;background:#111820;color:#eee;margin:24px}h1,h2{color:#70f5c1}table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid #536474;padding:9px;text-align:left}section{overflow:auto}</style><h1>FM1 · Auto Benchmark 0.6.0</h1><p>Modo silencioso: solo salida final. Gates aceptados no equivalen a voces físicas. N/D significa sin medición. Los parciales y errores se conservan. COMPLETE solo indica duración; TARGET_CLEAN exige cero vacíos, XRuns y tramas perdidas, p99 ≤ 5333 µs y media ≤ 4267 µs. No certifica acústica ni capacidad universal. Perfil 0 referencia, 1 productor participante, 2 afinidad opcional; detalle por trabajador en CSV/JSON.</p>");
+            StringBuilder csv=new StringBuilder(),json=new StringBuilder("["),report=new StringBuilder("<!doctype html><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>FM1 Flow Lab 0.7.0</title><style>body{font:16px system-ui;background:#111820;color:#eee;margin:24px}h1,h2{color:#70f5c1}table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid #536474;padding:9px;text-align:left}section{overflow:auto}</style><h1>FM1 · Auto Benchmark 0.7.0</h1><p>Modo silencioso: solo salida final. Gates aceptados no equivalen a voces físicas. N/D significa sin medición. Los parciales y errores se conservan. COMPLETE solo indica duración; TARGET_CLEAN exige cero vacíos, XRuns y tramas perdidas, p99 ≤ 5333 µs y media ≤ 4267 µs. No certifica acústica ni capacidad universal. Perfil 0 referencia, 1 productor participante, 2 afinidad opcional; detalle por trabajador en CSV/JSON.</p>");
             for(BenchJournal j:list){String c=j.csv();if(csv.length()==0)csv.append(c);else csv.append(c.substring(c.indexOf('\n')+1));if(json.length()>1)json.append(',');json.append(j.json());
-                report.append("<h2>").append(html(j.file.getName())).append("</h2><p>").append(html(j.state())).append(" · ").append(j.next()).append('/').append(j.size()).append(" combinaciones clasificadas · ").append(j.cfg.seconds).append(" s objetivo por prueba</p><p>").append(html(j.p.getProperty("device.model","N/D"))).append(" · Android API ").append(html(j.p.getProperty("device.api","N/D"))).append("</p><section><table><tr><th>Pistas</th><th>Workers</th><th>Perfil solicitado/efectivo</th><th>Ciclo / carga</th><th>Resultado</th><th>Plazo objetivo</th><th>Bloques</th><th>DSP medio µs</th><th>p99 µs</th><th>Barrera µs</th><th>XRuns</th><th>Vacíos</th><th>Térmico máx.</th></tr>");
+                report.append("<h2>").append(html(j.file.getName())).append("</h2><p>").append(html(j.state())).append(" · ").append(j.next()).append('/').append(j.size()).append(" combinaciones clasificadas · ").append(j.cfg.seconds).append(" s objetivo por prueba · ").append(html(j.finalAssessment())).append("</p><p>").append(html(j.p.getProperty("device.model","N/D"))).append(" · Android API ").append(html(j.p.getProperty("device.api","N/D"))).append("</p><section><table><tr><th>Pistas</th><th>Workers</th><th>Perfil solicitado/efectivo</th><th>Ciclo / carga</th><th>Resultado</th><th>Plazo objetivo</th><th>Bloques</th><th>DSP medio µs</th><th>p99 µs</th><th>Barrera µs</th><th>XRuns</th><th>Vacíos</th><th>Térmico máx.</th></tr>");
                 for(int a=0;a<j.attempts();a++){long blocks=lng(j.p,j.key(a,"blocks"),0),total=lng(j.p,j.key(a,"total_us"),-1);report.append("<tr>");for(String v:new String[]{j.get(a,"tracks"),j.get(a,"workers_requested")+" / "+j.get(a,"workers_actual"),profileName((int)lng(j.p,j.key(a,"profile_config"),-1))+" / "+profileName((int)lng(j.p,j.key(a,"profile_effective"),-1)),j.get(a,"policy_config")+" / "+(lng(j.p,j.key(a,"workload_config"),0)==1?"SECUENCIA":"STRESS"),j.get(a,"status")+" "+j.get(a,"reason"),j.get(a,"rt_assessment"),j.get(a,"blocks"),blocks>0&&total>=0?Long.toString(total/blocks):"N/D",j.get(a,"p99_us_bound"),j.get(a,"barrier_mean_us"),j.get(a,"xruns"),j.get(a,"fifo_gaps"),j.get(a,"thermal_max")})report.append("<td>").append(html(v)).append("</td>");report.append("</tr>");}report.append("</table></section>");
             }
             if(csv.length()==0)csv.append("campaign,attempt\n");entry(z,"results.csv",csv.toString());entry(z,"results.json",json.append(']').toString());entry(z,"report.html",report.toString());
@@ -189,7 +216,13 @@ final class BenchJournal {
                 z.putNextEntry(new ZipEntry("trace/"+f.getName()));z.write(raw);z.closeEntry();
                 ti.append(r.name).append(',').append(kind).append(',').append(r.count).append(',').append(r.seen).append(',').append(r.dropped).append(',').append(r.size).append(',').append(r.sha).append(",OK\n");
             }entry(z,"trace_index.csv",ti.toString());
-            File[] files=dir.listFiles((d,n)->n.endsWith(".properties"));if(files!=null)for(File f:files){z.putNextEntry(new ZipEntry("journal/"+f.getName()));try(InputStream in=new FileInputStream(f)){byte[] buf=new byte[4096];for(int n;(n=in.read(buf))!=-1;)z.write(buf,0,n);}z.closeEntry();}
+            StringBuilder listen=new StringBuilder("file,utc_ms,wall_ms,native_code,blocks,perception,route,xruns,gaps,missing_frames\n");
+            File[] listening=dir.listFiles((d,n)->n.endsWith(".listen.properties"));if(listening!=null)for(File f:listening){
+                Properties lp;try{lp=ListeningEvidence.read(f);}catch(IOException ex){continue;}
+                z.putNextEntry(new ZipEntry("listening/"+f.getName()));try(InputStream in=new FileInputStream(f)){byte[] buf=new byte[4096];for(int k;(k=in.read(buf))!=-1;)z.write(buf,0,k);}z.closeEntry();
+                listen.append(esc(f.getName()));for(String k:new String[]{"utc_ms","wall_ms","native_code","blocks","perception","audio_api","xruns","fifo_gaps","missing_frames"})listen.append(',').append(esc(lp.getProperty(k,"")));listen.append('\n');
+            }entry(z,"listening.csv",listen.toString());
+            File[] files=dir.listFiles((d,n)->n.endsWith(".properties")&&!n.endsWith(".listen.properties"));if(files!=null)for(File f:files){z.putNextEntry(new ZipEntry("journal/"+f.getName()));try(InputStream in=new FileInputStream(f)){byte[] buf=new byte[4096];for(int n;(n=in.read(buf))!=-1;)z.write(buf,0,n);}z.closeEntry();}
         }
     }
 }

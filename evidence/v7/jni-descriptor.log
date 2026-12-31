@@ -1,0 +1,13 @@
+    #4              : (in Lorg/fm1/flowlab/Lab;)
+      name          : 'playNative'
+      type          : '(J[B[BIZIZIIIZI)I'
+      access        : 0x010a (PRIVATE STATIC NATIVE)
+      code          : (none)
+
+--
+    #8              : (in Lorg/fm1/flowlab/Lab;)
+      name          : 'traceNative'
+      type          : '(JI)[B'
+      access        : 0x010a (PRIVATE STATIC NATIVE)
+      code          : (none)
+

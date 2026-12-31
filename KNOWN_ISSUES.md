@@ -46,3 +46,8 @@
 - Perfil de referencia 0.5 funcionalmente preservado, ahora observado; OFF reduce instrumentación, no es APK binariamente idéntica.
 - Host paced no Oboe físico. No se acredita eliminar huecos ni latencia/CPU real; medir tablet. Stop gaps se cuentan, no se ocultan. P99 con cota histograma; N/D si no disponible.
 - Score roles son el mismo FMX, no instrumentos de batería independientes ni voces físicas. La prueba musical no sustituye stress.
+
+## 0.7.0
+- 0.5 referencia exacta a nivel fuente (sólo nombres aislados), no APK binario idéntico; sin traza nueva en brazo 8/2. Ciclo candidato 0.6 conserva diagnóstico; escucha separada limita frames entregados y deadline; no medición acústica.
+- Contrato v0.1 aislado no es formato SEQTIK ni prueba de DAW. Falla cerrado, seek sólo reinicio0, sin restauración de estado DSP. Destruir host en hilo propietario. Recursos físicos y voces N/D.
+- No se acredita 0.7 tablet hasta ZIP de dos brazos y observación separada; no repetir campaña completa por defecto. Historial previo en sandbox original, exportación local.

@@ -151,3 +151,25 @@ java -cp target/bench-jvm org.fm1.flowlab.MidiCheck
 # analizar ZIP físico local (no se sube audio):
 python3 engine/decode-trace6.py /ruta/local/benchmark.zip --out target/physical-decoded
 ~~~
+
+## 0.7.0
+Recompilar wrapper/JNI con los mismos pins anteriores (selector fuente legacy050, cap escucha). android/build.sh como antes; no usar build-041.sh. Host independiente:
+~~~sh
+export OUT="$PWD/target/FM1-FLOW-LAB-007-0.7.0-arm64.apk"
+bash android/build.sh
+python3 tests/check_apk.py "$OUT" "$FMX" "$ARM"
+cargo build --frozen --lib --release
+bash engine/configure.sh desktop
+cmake --build target/desktop --target integration07 -j4
+target/desktop/integration07 --generate target/rebuilt.flowproj
+cmp target/rebuilt.flowproj integration/EXAMPLE-16.flowproj
+target/desktop/integration07 "$FMX" "$X86" integration/EXAMPLE-16.flowproj target/reopened.flowproj
+g++ -std=c++17 -Iengine tests/audition07.cpp -o target/audition07 && target/audition07
+java -jar "$TOOLS/ecj.jar" -17 -proc:none -d target/bench-jvm android/ListeningEvidence.java android/TraceFiles.java android/BenchJournal.java tests/BenchJournalTest.java tests/BenchFocusTest.java tests/RealtimeJournalTest.java tests/FinalCampaignTest.java android/StreamMidi.java tests/MidiCheck.java
+java -cp target/bench-jvm org.fm1.flowlab.BenchJournalTest
+java -cp target/bench-jvm org.fm1.flowlab.BenchFocusTest
+java -cp target/bench-jvm org.fm1.flowlab.RealtimeJournalTest
+java -cp target/bench-jvm org.fm1.flowlab.FinalCampaignTest
+java -cp target/bench-jvm org.fm1.flowlab.MidiCheck
+~~~
+No genera audio fuera de tablet, no framework SEQTIK. OpenSSL SHA sólo harness host. Ver integration/CONTRACT.md.

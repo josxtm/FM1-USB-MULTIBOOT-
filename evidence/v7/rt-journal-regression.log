@@ -1,0 +1,10 @@
+PASS five focused arms, not historical matrix
+PASS reference/candidate/stress/score distinct
+PASS optional pin and no-trace A/B
+PASS trace header/hash durable
+PASS trace originals immutable
+PASS trace validation fail closed
+PASS STOP and resume retain trace receipt
+PASS ZIP trace byte exact
+PASS complete export
+TOTAL 9

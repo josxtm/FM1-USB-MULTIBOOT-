@@ -1,0 +1,3 @@
+# FM1 FLOW LAB 0.6.0 · REALTIME STABILITY
+APK experimental ARM64 junto a 0.5.0, sin Termux. Importa FMX y AOT originales. INICIAR TODAS: cinco pruebas focalizadas por defecto, trazas ON, 245 s, pausa 30 s. 8/2 control, 16/2 referencia/candidato stress, 16/2 secuencia y 32/2 secuencia exploratoria. STOP/HISTORIAL/REANUDAR y ZIP local incluyen trazas binarias acotadas, CSV/JSON/HTML/metadatos. Manual permite perfiles anteriores, referencia/candidato ciclo y TEST MUSICAL SILENCIOSO. No hay WAV.
+Consulta [informe](REPORT.md), [compilación](android/BUILD.md), [score original](engine/SCORE-006.json), [decoder](engine/decode-trace6.py) y [evidencias](evidence/v6). 16/2 sin vacíos sigue pendiente físicamente.

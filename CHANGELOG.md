@@ -27,3 +27,6 @@ Perfiles referencia/productor participante/afinidad optativa, propiedad fija en 
 
 ## 0.6.0 — FM1-FLOW-LAB-006
 Ciclos A/B referencia 0.5/candidato, esperas acotadas y telemetría en slack, STOP adelantado en candidato, trazas FLC6 por productor/callback, profundidad con offset, gap epochs, contabilización fase stop, secuencias originales 16/32, guardado/exportación y decoder local. 854016 valores comparados exactos, 70 JVM + MIDI, prueba FIFO y correlación sintética. Android físico pendiente.
+
+## 0.7.0 — FM1-FLOW-LAB-007
+Ruta 8/2 stress fuente exacta 0.5.0, 16/2 SCORE-006 ciclo 0.6, campaña final dos ensayos, evaluación comparabilidad y trazas, escucha voluntaria acotada y registro separado. Adaptador experimental versionado y ejemplo 16 pistas/520 eventos/32 overrides, host A/B 466944 valores exactos. 81 JVM + MIDI, compilación ARM64. No SEQTIK.
