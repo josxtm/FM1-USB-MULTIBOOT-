@@ -1,0 +1,2 @@
+# Android control adapter
+OWNER CODEXJOS (propuesto; acuse pendiente). AVD real + ADB baseline, Mobile MCP candidato principal para agentes. No desarrollar servidor MCP duplicado. Interfaz propia mínima: preflight, install(sha), launch(package), action, observe, close. ADB serial explícito y allowlist de acciones; no shell arbitrario desde cliente, no APK de producción alterada. Probar mismo flujo con ADB y Mobile MCP, screenshot/logcat y acciones observadas. No instalar componentes sin pin/licencia. Estado NOT_EXECUTED.

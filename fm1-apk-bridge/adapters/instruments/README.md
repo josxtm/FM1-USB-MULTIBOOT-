@@ -1,0 +1,2 @@
+# Instrument adapters
+No motor nuevo. Adaptadores delegan al FM1 LAB #233 y TD3 LAB #253 o revisiones sucesoras expresamente auditadas. Descubrir capacidad por perfil y admisión, usar receipt auténtico. Sin conversión silenciosa de CC/SysEx/clock a notas. Mantener procesos/sesiones y flash aislados; no auto-fallback a otro perfil. Audio/LCD solo por contrato; sin claims físicos. Estado BLOCKED hasta admisión y disponibilidad real.

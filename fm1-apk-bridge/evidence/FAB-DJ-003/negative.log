@@ -1,0 +1,5 @@
+FAIL FAB-DJ-003: bbouchez/NetUMP: expected clean tracked tree at fdea8aacd733b69049135ed3179fd518402daca5
+exit=1
+blob mismatch: NetUMP-modified/NetUMP.cpp
+exit=1
+Both rejected before creating their output directory.
