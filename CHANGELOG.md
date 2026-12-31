@@ -24,3 +24,6 @@ Auto Benchmark WAMR AOT silencioso, matriz compatible CPU, duración, enfriamien
 
 ## 0.5.0 — FM1-FLOW-LAB-005
 Perfiles referencia/productor participante/afinidad optativa, propiedad fija en franjas equilibradas, AUTO workers por carga/evidencia local, telemetría de scheduler y lanes, campaña focalizada y evaluación RT explícita. Preserva DSP/pines, WAMR/Wasmi/Oboe, benchmark local. 512000 valores A/B exactos; 61 JVM + MIDI, compilación ARM64. Físico pendiente.
+
+## 0.6.0 — FM1-FLOW-LAB-006
+Ciclos A/B referencia 0.5/candidato, esperas acotadas y telemetría en slack, STOP adelantado en candidato, trazas FLC6 por productor/callback, profundidad con offset, gap epochs, contabilización fase stop, secuencias originales 16/32, guardado/exportación y decoder local. 854016 valores comparados exactos, 70 JVM + MIDI, prueba FIFO y correlación sintética. Android físico pendiente.

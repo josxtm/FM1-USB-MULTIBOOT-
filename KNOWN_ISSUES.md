@@ -39,3 +39,10 @@
 - Perfil de referencia instrumentado, no binario 0.4.1 exacto. Medición de wake/barrera incluye trabajo esperado; no overhead puro. Host no demuestra p99 ni capacidad sostenida Android.
 - AUTO ajusta entre sesiones, no migra exec_env o DSP activos. Sin certificado de quiescencia, se procesa siempre cada instancia.
 - Perfil de afinidad puede degradar; comparar en tablet. Historial 0.4.1 queda en aplicación anterior separada. No se genera audio fuera de la tablet.
+
+## 0.6.0
+- Los trazos son muestreados (64 + ventanas pre/post gap) y acotados, pueden descartar registros explícitamente; antes del cierre nativo no se lee ni guarda contenido mutable. Muerte abrupta pierde traza en RAM, checkpoint numérico anterior permanece. La estimación de profundidad de productor puede sobreestimar durante callback activo; profundidad de callback exacta al muestreo.
+- Reloj monotónico y copia acotada añaden coste; A/B OFF opcional. 245 s de programa no equivalen siempre a tiempo pared; ciclo incluye esperas intencionales.
+- Perfil de referencia 0.5 funcionalmente preservado, ahora observado; OFF reduce instrumentación, no es APK binariamente idéntica.
+- Host paced no Oboe físico. No se acredita eliminar huecos ni latencia/CPU real; medir tablet. Stop gaps se cuentan, no se ocultan. P99 con cota histograma; N/D si no disponible.
+- Score roles son el mismo FMX, no instrumentos de batería independientes ni voces físicas. La prueba musical no sustituye stress.

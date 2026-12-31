@@ -1,0 +1,37 @@
+----------
+1. ERROR in $WORK/work/tests/RealtimeJournalTest.java (at line 6)
+	BenchJournal.Config c=new BenchJournal.Config(245,30,180,25,3,40,8,true,true,4,true,true,false,false);
+	                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+The constructor BenchJournal.Config(int, int, int, int, int, int, int, boolean, boolean, int, boolean, boolean, boolean, boolean) is undefined
+----------
+2. ERROR in $WORK/work/tests/RealtimeJournalTest.java (at line 9)
+	BenchJournal.Config no32=new BenchJournal.Config(245,30,180,25,3,40,8,true,false,4,true,true,true,true);ok(no32.matrix().size()==6,"optional pin and no-trace A/B");
+	                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+The constructor BenchJournal.Config(int, int, int, int, int, int, int, boolean, boolean, int, boolean, boolean, boolean, boolean) is undefined
+----------
+3. ERROR in $WORK/work/tests/RealtimeJournalTest.java (at line 12)
+	TraceFiles.Receipt r=TraceFiles.save(j.file,attempt,1,bytes);ok(r.count==2&&r.seen==100&&r.sha.length()==64,"trace header/hash durable");
+	^^^^^^^^^^
+TraceFiles cannot be resolved to a type
+----------
+4. ERROR in $WORK/work/tests/RealtimeJournalTest.java (at line 12)
+	TraceFiles.Receipt r=TraceFiles.save(j.file,attempt,1,bytes);ok(r.count==2&&r.seen==100&&r.sha.length()==64,"trace header/hash durable");
+	                     ^^^^^^^^^^
+TraceFiles cannot be resolved
+----------
+5. ERROR in $WORK/work/tests/RealtimeJournalTest.java (at line 13)
+	try{TraceFiles.save(j.file,attempt,1,bytes);throw new AssertionError("overwrite");}catch(IOException ex){ok(true,"trace originals immutable");}
+	    ^^^^^^^^^^
+TraceFiles cannot be resolved
+----------
+6. ERROR in $WORK/work/tests/RealtimeJournalTest.java (at line 14)
+	try{TraceFiles.save(j.file,attempt,2,bytes);throw new AssertionError("wrong kind");}catch(IOException ex){ok(true,"trace validation fail closed");}
+	    ^^^^^^^^^^
+TraceFiles cannot be resolved
+----------
+7. ERROR in $WORK/work/tests/RealtimeJournalTest.java (at line 16)
+	BenchJournal recovered=new BenchJournal(j.file);ok(recovered.cfg.realtimeCampaign&&recovered.next()==0&&recovered.get(0,"producer_trace_sha256").equals(r.sha),"STOP and resume retain trace receipt");
+	                                                                 ^^^^^^^^^^^^^^^^
+realtimeCampaign cannot be resolved or is not a field
+----------
+7 problems (7 errors)

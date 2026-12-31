@@ -1,0 +1,22 @@
+[
+  {
+    "file": "sim6-producer.f6trace",
+    "kind": 1,
+    "records": 98,
+    "seen": 180,
+    "dropped": 0,
+    "stride": 64,
+    "pre": 32,
+    "post": 64
+  },
+  {
+    "file": "sim6-callback.f6trace",
+    "kind": 2,
+    "records": 104,
+    "seen": 184,
+    "dropped": 0,
+    "stride": 64,
+    "pre": 32,
+    "post": 64
+  }
+]

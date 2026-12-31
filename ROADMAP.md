@@ -22,3 +22,6 @@ Implementado y verificado JVM: matriz, persistencia, STOP/reanudar, guardas y ex
 
 ## 0.5.0
 Puerta física: 16/2 cero vacíos/tramas/XRuns, p99 ≤5333 μs y media ≤4267 μs, preservar 8/1 y 8/2. Ventana focalizada, no repetir matriz anterior. Si no cumple, investigar datos por lane y cpuset reales, sin ampliar capacidad artificial.
+
+## 0.6.0
+Puerta de estabilidad: campaña única focalizada con trazas, 16/2 stress ref/candidato, 8/2 control y secuencias de carga variable. Correlacionar episodios de FIFO a producción, wake, perfil, render y callback sin inferir causa por coincidencia. Cero vacíos sigue pendiente; 32 exploratorio, sin modificar SEQTIK.

@@ -127,3 +127,27 @@ java -cp target/bench-jvm org.fm1.flowlab.BenchFocusTest
 java -cp target/bench-jvm org.fm1.flowlab.MidiCheck
 ~~~
 El banco host no reproduce Oboe ni el hardware Android. No publicar los originales. Las métricas se leen por CSV/JSON, nombres previos conservados; perfil solicitado y efectivo distinguidos.
+
+## 0.6.0
+Recompilar wrapper ARM64/JNI con los mismos pins anteriores; `android/build.sh` (no usar build-041.sh histórico).
+~~~sh
+export OUT="$PWD/target/FM1-FLOW-LAB-006-0.6.0-arm64.apk"
+bash android/build.sh
+python3 tests/check_apk.py "$OUT" "$FMX" "$ARM"
+bash engine/configure.sh desktop
+cmake --build target/desktop --target bench6 pace6 -j4
+target/desktop/bench6 "$FMX" "$X86"
+target/desktop/pace6 "$FMX" "$X86"
+g++ -std=c++17 -pthread -Iengine -I"$WAMR/core/iwasm/include" tests/realtime6.cpp -o target/realtime6
+target/realtime6
+g++ -std=c++17 -pthread -Iengine -I"$WAMR/core/iwasm/include" tests/trace_sim6.cpp -o target/trace_sim6
+target/trace_sim6 target/sim6
+python3 engine/decode-trace6.py target/sim6-producer.f6trace target/sim6-callback.f6trace --out target/sim6-decoded
+java -jar "$TOOLS/ecj.jar" -17 -proc:none -d target/bench-jvm android/TraceFiles.java android/BenchJournal.java tests/BenchJournalTest.java tests/BenchFocusTest.java tests/RealtimeJournalTest.java android/StreamMidi.java tests/MidiCheck.java
+java -cp target/bench-jvm org.fm1.flowlab.BenchJournalTest
+java -cp target/bench-jvm org.fm1.flowlab.BenchFocusTest
+java -cp target/bench-jvm org.fm1.flowlab.RealtimeJournalTest
+java -cp target/bench-jvm org.fm1.flowlab.MidiCheck
+# analizar ZIP físico local (no se sube audio):
+python3 engine/decode-trace6.py /ruta/local/benchmark.zip --out target/physical-decoded
+~~~

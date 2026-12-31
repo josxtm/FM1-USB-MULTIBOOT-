@@ -1,0 +1,5 @@
+PASS variable callbacks, partial offset, exact depth, wrap, underflow, final mute
+PASS trace pre/post gap correlation and periodic samples
+PASS bounded overflow explicit
+PASS score 16 deterministic events=1480 hash=8289eae1c89ba528
+PASS score 32 deterministic events=2960 hash=c6057241387f23d4

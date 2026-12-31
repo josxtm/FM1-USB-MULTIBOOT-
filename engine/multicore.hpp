@@ -31,6 +31,7 @@ class MultiRack {
  SClock::time_point dispatchTime{};
  Metric dispatchMetric,barrierMetric,mixMetric,overheadMetric;
  long long serialEventNs=0;
+ long long lastDispatch=0,lastBarrier=0,lastMix=0;
  bool renderOne(Rack& r,const LanePlan& lane){
   for(int i=0;i<lane.count;++i){
    const int track=lane.ids[i];auto& t=r.tracks[i];
@@ -139,6 +140,7 @@ class MultiRack {
   float gain=.32f/count;for(float& x:out){if(!std::isfinite(x))return false;x=std::clamp(x*gain,-.32f,.32f);}
   if(profiling){
    auto t=SClock::now();mixMetric.add(std::chrono::duration_cast<std::chrono::nanoseconds>(t-mixStart).count());
+   lastDispatch=dispatchNs;lastBarrier=barrierNs;lastMix=std::chrono::duration_cast<std::chrono::nanoseconds>(t-mixStart).count();
    dispatchMetric.add(dispatchNs);barrierMetric.add(barrierNs);
    for(int w=0;w<workers;w++)laneStats[w].add(pool[w].timing);
    overheadMetric.add(nsSince(t));
@@ -154,6 +156,9 @@ class MultiRack {
   a[16]=dispatchMetric.count;a[17]=topo.known?1:0;
   for(int w=0;w<workers;w++){auto x=a+ProfileHeader+w*LaneFields;pool[w].info.exportTo(x);laneStats[w].write(x+10);}
  }
+ int trackGates(int i)const{return gates.at(i);}
+ long long dispatchNs()const{return lastDispatch;} long long barrierNs()const{return lastBarrier;} long long mixNs()const{return lastMix;}
+ LaneTiming timing(int lane)const{return pool.at(lane).timing;}
  const Block& trackBlock(int i)const{return rendered.at(i);}
 };
 } // namespace lab

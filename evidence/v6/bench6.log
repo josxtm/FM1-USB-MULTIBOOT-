@@ -1,0 +1,9 @@
+PASS silent output only; same FIFO/callback frames/gaps
+EQ6 WAMR tracks=16 workers=2 workload=stress blocks=128 samples=65536 events=514 ons=0 offs=0 max_abs=0 energy=84.8707786
+EQ6 WAMR tracks=16 workers=2 workload=score blocks=720 samples=368640 events=548 ons=276 offs=252 max_abs=0 energy=8.47552294
+EQ6 WAMR tracks=32 workers=2 workload=score blocks=720 samples=368640 events=1096 ons=552 offs=504 max_abs=0 energy=7.33539416
+EQ6 Wasmi tracks=2 workers=2 workload=score blocks=100 samples=51200 events=7 ons=4 offs=3 max_abs=0 energy=3.73750502
+TRACE_HOST observed=0 callbacks=100000 mean_ns=108.17 stored=0 dropped=0
+TRACE_HOST observed=1 callbacks=100000 mean_ns=181.09 stored=1563 dropped=0
+TRACE_HOST observed=1 callbacks=100000 mean_ns=194.80 stored=1563 dropped=0
+TRACE_HOST observed=0 callbacks=100000 mean_ns=169.44 stored=0 dropped=0

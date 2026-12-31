@@ -1,0 +1,4 @@
+tests/realtime6.cpp:2:10: fatal error: trace6.hpp: No such file or directory
+    2 | #include "trace6.hpp"
+      |          ^~~~~~~~~~~~
+compilation terminated.

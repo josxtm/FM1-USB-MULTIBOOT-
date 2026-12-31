@@ -1,0 +1,2 @@
+PACED6 virtual_callback policy=0 blocks=1000 calls=1080 valid=256000 missing=20480 gaps=97 render_mean_us=4527 p99_us=16600 cycle_mean_us=5780 cycle_p99_us=18800 full_waits=1909 wake_mean_us=657 profile_calls=15 profile_mean_us=2
+PACED6 virtual_callback policy=1 blocks=1000 calls=1043 valid=256000 missing=10752 gaps=54 render_mean_us=4113 p99_us=16700 cycle_mean_us=5551 cycle_p99_us=18200 full_waits=3351 wake_mean_us=429 profile_calls=3 profile_mean_us=2

@@ -1,0 +1,9 @@
+callback_id,gap_epoch,begin_us,missing,depth_before,last_block_consumed,stop_phase,observed_prev_block,observed_prev_commit_us,observed_next_block,observed_next_commit_us,next_cycle_us,next_wait_actual_us,next_profile_us,next_query_us,next_barrier_us,note
+76,1,421200,128,128,75,False,75,399100,76,455000,N/D,N/D,N/D,N/D,N/D,observed correlation; not causal; sampling/truncation possible
+77,2,426600,384,0,N/D,False,75,399100,76,455000,N/D,N/D,N/D,N/D,N/D,observed correlation; not causal; sampling/truncation possible
+78,3,434600,128,0,N/D,False,75,399100,76,455000,N/D,N/D,N/D,N/D,N/D,observed correlation; not causal; sampling/truncation possible
+79,4,437300,256,0,N/D,False,75,399100,76,455000,N/D,N/D,N/D,N/D,N/D,observed correlation; not causal; sampling/truncation possible
+80,5,442700,384,0,N/D,False,75,399100,76,455000,N/D,N/D,N/D,N/D,N/D,observed correlation; not causal; sampling/truncation possible
+81,6,450700,128,0,N/D,False,75,399100,76,455000,N/D,N/D,N/D,N/D,N/D,observed correlation; not causal; sampling/truncation possible
+82,7,453400,256,0,N/D,False,75,399100,76,455000,N/D,N/D,N/D,N/D,N/D,observed correlation; not causal; sampling/truncation possible
+83,8,458800,128,256,76,False,76,455000,77,459500,N/D,N/D,N/D,N/D,N/D,observed correlation; not causal; sampling/truncation possible
