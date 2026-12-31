@@ -21,18 +21,18 @@ public final class Lab extends Activity {
   private static native void releaseSession(long h);
   private static native void requestStop(long h);
   private static native boolean enqueue(long h, int type, int index, float value);
-  private static native int playNative(long h, byte[] raw, byte[] code, int tracks, boolean test, int workers, boolean silent);
+  private static native int playNative(long h, byte[] raw, byte[] code, int tracks, boolean test, int workers, boolean silent, int profile);
   private static native void snapshot(long h, long[] stats);
   static final String AOT_SHA = "4134df0ffa347221c7d731f4956f21b0ea599791d8945b4889e4388e69e8505c";
   long handle;
-  final long[] stats = new long[19];
+  final long[] stats = new long[BenchJournal.METRICS.length];
   byte[] aot;
   String lastRun = "Sin prueba";
-  int tracks = 1, requestedWorkers = 1;
+  int tracks = 1, requestedWorkers = 0, schedulerProfile = 1;
   int thermalMax=-1,thermalStart=-1;float batteryStart=Float.NaN,batteryMax=Float.NaN,headroom=Float.NaN;long lastThermalHeadroom=0,lastThermalSample=0;
   boolean silentTest=false;
   boolean fast = false, testing = false;
-  Button mode, count, parallel;
+  Button mode, count, parallel, profileButton;
   static final String HASH = "b3be5876d7417a52ddba7a2691b94f1a7a0922fde2f205e704c1c975433671bb";
   static final int MINT = 0xff70f5c1, DARK = 0xff111820, PANEL = 0xff233140;
   final Handler ui = new Handler(Looper.getMainLooper());
@@ -94,7 +94,7 @@ public final class Lab extends Activity {
       return i;
     });
     setContentView(root);
-    label(root, "FM1   /   FLOW LAB     ·     0.4.1", 15, MINT);
+    label(root, "FM1   /   FLOW LAB     ·     0.5.0", 15, MINT);
     label(root, "SYNTH LAB", 23, Color.WHITE);
     state = label(root, "Abre FM1_SYNTH_LAB_v1.fmx.json desde el dispositivo.", 14, Color.WHITE);
     LinearLayout bar = row(root);
@@ -110,7 +110,7 @@ public final class Lab extends Activity {
       if (clipboard == null)
         return false;
       clipboard.setPrimaryClip(ClipData.newPlainText("FM1 Flow Lab",
-          "FM1-FLOW-LAB-004 0.4.1 · " + Build.MODEL + " · API " + Build.VERSION.SDK_INT + "\n"
+          "FM1-FLOW-LAB-005 0.5.0 · " + Build.MODEL + " · API " + Build.VERSION.SDK_INT + "\n"
               + lastRun + "\n" + meter.getText()));
       Toast.makeText(this, "Medición copiada", Toast.LENGTH_SHORT).show();
       return true;
@@ -237,7 +237,8 @@ public final class Lab extends Activity {
       }
     });
     LinearLayout testBar=row(rack);
-    parallel=btn(testBar,"Secuencial",v->{if(handle==0&&!campaignActive){requestedWorkers=requestedWorkers==8?1:requestedWorkers*2;updateMode();}});
+    parallel=btn(testBar,"AUTO workers",v->{if(handle==0&&!campaignActive){requestedWorkers=requestedWorkers==8?0:requestedWorkers==0?1:requestedWorkers*2;updateMode();}});
+    profileButton=btn(testBar,"OPTIMIZADO",v->{if(handle==0&&!campaignActive){schedulerProfile=(schedulerProfile+1)%3;updateMode();}});
     btn(testBar,"Test ×16",v->startEngine(true,false));
     btn(testBar,"TEST SILENCIOSO",v->startEngine(true,true));
     updateMode();
@@ -318,7 +319,8 @@ public final class Lab extends Activity {
     mode.setText(aot == null ? "Cargar AOT" : fast ? "WAMR AOT" : "Wasmi");
     count.setText(tracks + (tracks == 1 ? " pista" : " pistas"));
     int effective=effectiveWorkers();
-    if(parallel!=null)parallel.setText(requestedWorkers==1?"Secuencial":"Paralelo "+effective+" / "+requestedWorkers);
+    if(parallel!=null)parallel.setText(requestedWorkers==0?"AUTO workers ("+effective+")":requestedWorkers==1?"Secuencial":"Paralelo "+effective+" / "+requestedWorkers);
+    if(profileButton!=null)profileButton.setText(BenchJournal.profileName(schedulerProfile));
     state.setText((fast ? "WAMR AOT" : "Wasmi") + " · " + tracks + " × 16 notas objetivo · " + (tracks * 16)
         + " · "+(effective==1?"Secuencial":effective+" trabajadores"));
   }
@@ -328,7 +330,7 @@ public final class Lab extends Activity {
       state.setText("Cola llena · audio detenido");
     }
   }
-  int effectiveWorkers(){int cpu=Runtime.getRuntime().availableProcessors();return Math.max(1,Math.min(tracks,Math.min(requestedWorkers,Math.max(1,cpu-1))));}
+  int effectiveWorkers(){int cpu=Runtime.getRuntime().availableProcessors();int requested=requestedWorkers==0?(tracks<=4?1:2):requestedWorkers;return Math.max(1,Math.min(tracks,Math.min(requested,Math.max(1,cpu-1))));}
   void sampleThermal(){
     long now=SystemClock.elapsedRealtime();if(lastThermalSample!=0&&now-lastThermalSample<2000)return;lastThermalSample=now;
     try{
@@ -353,12 +355,14 @@ public final class Lab extends Activity {
     meter.setKeepScreenOn(true);
     testing = test;silentTest=silent;thermalMax=thermalStart=-1;batteryStart=batteryMax=headroom=Float.NaN;lastThermalHeadroom=lastThermalSample=0;sampleThermal();
     final byte[] raw = data, code = fast ? aot : null;
-    final int n = tracks,workers=effectiveWorkers();
+    java.util.Arrays.fill(stats,-1);
+    final int n=tracks,profile=schedulerProfile;
+    final int workers=requestedWorkers==0&&fast&&aot!=null?BenchJournal.recommendWorkers(historyDir(),n,profile,Runtime.getRuntime().availableProcessors(),deviceMetadata()):effectiveWorkers();
     owner = new Thread(() -> {
       int status;
       try {
         android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_AUDIO);
-        status = playNative(h, raw, code, n, test,workers,silent);
+        status = playNative(h, raw, code, n, test,workers,silent,profile);
       } catch (RuntimeException ex) {
         status = 6;
       }
@@ -381,7 +385,7 @@ public final class Lab extends Activity {
     if (!test)
       for (int i = 0; i < 30; i++) send(0, i, values[i]);
     lastRun = (fast ? "WAMR AOT" : "Wasmi") + " × " + n
-        + (test ? " · Test de " + (16 * n) + " notas objetivo" : " · Manual")+" · "+(workers==1?"Secuencial":workers+" trabajadores")+(silent?" · SILENCIOSO":" · salida normal");
+        + (test ? " · Test de " + (16 * n) + " notas objetivo" : " · Manual")+" · "+(workers==1?"Secuencial":workers+" trabajadores")+" · "+BenchJournal.profileName(profile)+(silent?" · SILENCIOSO":" · salida normal");
     state.setText(lastRun);
     owner.start();
     ui.post(poll);
@@ -413,6 +417,14 @@ public final class Lab extends Activity {
         stats[4]<0?"—":Long.toString(stats[4]),stats[5],stats[6],stats[7],
         stats[13]<0?"N/D":String.format(Locale.ROOT,"%.2f ms",stats[13]/1000.0),stats[14]<0?"N/D":String.format(Locale.ROOT,"≤ %.2f ms",stats[14]/48.0),stats[15],
         stats[10],stats[11],silentTest?" · SILENCIO FINAL":"",thermal,head,temp(batteryStart),temp(batteryMax)));
+    if(stats[20]>=0){
+      StringBuilder sched=new StringBuilder("\nPerfil ").append(BenchJournal.profileName((int)stats[20])).append(" · CPUs permitidas ").append(stats[36]==1?Long.toString(stats[22]):"N/D")
+        .append(" · despacho ").append(stats[24]).append("µs · barrera ").append(stats[27]).append("µs · mezcla ").append(stats[30]).append("µs");
+      int lanes=(int)Math.max(0,Math.min(8,stats[21]));for(int i=0;i<lanes;i++){
+        int k=37+22*i;sched.append("\nW").append(i).append(": ").append(stats[k]).append(" pistas · CPU ").append(stats[k+3]).append(" · render ").append(stats[k+13]).append("µs · despertar ").append(stats[k+16]).append("µs");
+        if(stats[k+1]>=0)sched.append(" · afinidad ").append(stats[k+6]==0?"OK":"errno "+stats[k+6]);
+      }meter.append(sched);
+    }
   }
   void stopEngine() {
     if (owner != null)
@@ -536,7 +548,7 @@ public final class Lab extends Activity {
     if(Build.VERSION.SDK_INT>=31)m.put("soc",Build.SOC_MANUFACTURER+" "+Build.SOC_MODEL);
     ActivityManager am=(ActivityManager)getSystemService(ACTIVITY_SERVICE);
     if(am!=null){ActivityManager.MemoryInfo mi=new ActivityManager.MemoryInfo();am.getMemoryInfo(mi);m.put("ram_total_bytes",""+mi.totalMem);m.put("ram_available_at_start_bytes",""+mi.availMem);}
-    m.put("version","0.4.1");m.put("backend","WAMR AOT");m.put("fmx_sha256",HASH);m.put("aot_sha256",AOT_SHA);
+    m.put("version","0.5.0");m.put("scheduler_schema","profile-v1");m.put("backend","WAMR AOT");m.put("fmx_sha256",HASH);m.put("aot_sha256",AOT_SHA);
     m.put("sample_rate","48000");m.put("block_frames","256");m.put("silent_final","true");
     return m;
   }
@@ -552,18 +564,23 @@ public final class Lab extends Activity {
   void configureCampaign(){
     if(!readyCampaign())return;
     ScrollView s=new ScrollView(this);LinearLayout l=new LinearLayout(this);l.setOrientation(LinearLayout.VERTICAL);l.setPadding(dp(16),dp(8),dp(16),dp(8));s.addView(l);
-    int cpu=Runtime.getRuntime().availableProcessors();int combos=new BenchJournal.Config(60,15,180,25,3,45,cpu).matrix().size();
-    label(l,combos+" combinaciones compatibles con "+cpu+" CPU lógicas. Se reserva una CPU; instrumentos 1/2/4/8/16/32, workers 1/2/4/8. Siempre silencioso.",14,MINT);
+    int cpu=Runtime.getRuntime().availableProcessors();int combos=new BenchJournal.Config(60,15,180,25,3,40,cpu,true,false,4).matrix().size();
+    label(l,combos+" pruebas focalizadas por defecto (8/1, 8/2, 16/1, 16/2 y afinidad 16/2 si compatible). "+cpu+" CPU lógicas; se reserva una CPU. Siempre silencioso.",14,MINT);
+    CheckBox full=new CheckBox(this);full.setText("Matriz histórica completa (opcional, no necesaria)");l.addView(full);
+    CheckBox explore=new CheckBox(this);explore.setText("Añadir 16/4 y 32/2 exploratorios");l.addView(explore);
+    label(l,"Perfil de ensayo",13,Color.WHITE);
+    Spinner profiles=new Spinner(this);ArrayAdapter<String> adapter=new ArrayAdapter<>(this,android.R.layout.simple_spinner_dropdown_item,new String[]{"Referencia 0.4.1","Optimizado · productor participante","Afinidad opcional","A/B referencia + optimizado","Focalizado optimizado + afinidad 16/2"});
+    profiles.setAdapter(adapter);profiles.setSelection(4);l.addView(profiles);
     EditText sec=configNumber(l,"Duración objetivo de cada prueba (5–245 s)",60);
     EditText cool=configNumber(l,"Pausa mínima entre pruebas (0–300 s)",15);
     EditText max=configNumber(l,"Enfriamiento máximo (0–1800 s, ≥ pausa)",180);
     EditText late=configNumber(l,"Bloques tardíos máximos por ventana (%)",25);
     EditText thermal=configNumber(l,"Límite térmico Android (1–3; 3 = grave)",3);
-    EditText bat=configNumber(l,"Temperatura de batería máxima (35–45 °C)",45);
+    EditText bat=configNumber(l,"Temperatura de batería máxima (35–45 °C)",40);
     AlertDialog dialog=new AlertDialog.Builder(this).setTitle("Configurar INICIAR TODAS").setView(s).setNegativeButton("Cancelar",null).setPositiveButton("Iniciar",null).create();
     dialog.setOnShowListener(v->dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(x->{
       try{
-        BenchJournal.Config c=new BenchJournal.Config(Integer.parseInt(sec.getText().toString()),Integer.parseInt(cool.getText().toString()),Integer.parseInt(max.getText().toString()),Integer.parseInt(late.getText().toString()),Integer.parseInt(thermal.getText().toString()),Integer.parseInt(bat.getText().toString()),cpu);
+        BenchJournal.Config c=new BenchJournal.Config(Integer.parseInt(sec.getText().toString()),Integer.parseInt(cool.getText().toString()),Integer.parseInt(max.getText().toString()),Integer.parseInt(late.getText().toString()),Integer.parseInt(thermal.getText().toString()),Integer.parseInt(bat.getText().toString()),cpu,!full.isChecked(),explore.isChecked(),profiles.getSelectedItemPosition());
         journal=new BenchJournal(historyDir(),c,deviceMetadata());dialog.dismiss();resumeJournal();
       }catch(IllegalArgumentException ex){Toast.makeText(this,"Revisa los límites de configuración.",Toast.LENGTH_LONG).show();}
       catch(IOException ex){dialog.dismiss();journalFailure(ex);}
@@ -606,10 +623,10 @@ public final class Lab extends Activity {
   void startNext(){
     if(!campaignActive||journal==null||handle!=0||!active)return;
     try{
-      int[] pair=journal.cfg.matrix().get(journal.next());tracks=pair[0];requestedWorkers=pair[1];fast=true;updateMode();
+      int[] pair=journal.cfg.matrix().get(journal.next());tracks=pair[0];requestedWorkers=pair[1];schedulerProfile=pair[2];fast=true;updateMode();
       if(effectiveWorkers()!=requestedWorkers){journal.pause("CPU_CHANGED");campaignActive=false;meter.setKeepScreenOn(false);showProgress("CPU disponibles cambiaron. Reanuda en condiciones compatibles.");return;}
       journal.begin();stopReason="";overloadMonitor=new BenchJournal.OverloadMonitor();runStarted=lastSaved=SystemClock.elapsedRealtime();
-      showProgress("Ensayo "+(journal.next()+1)+" · "+tracks+" instrumentos / "+requestedWorkers+" workers · SILENCIOSO");
+      showProgress("Ensayo "+(journal.next()+1)+" · "+tracks+" instrumentos / "+requestedWorkers+" workers · "+BenchJournal.profileName(schedulerProfile)+" · SILENCIOSO");
       autoLaunch=true;try{startEngine(true,true);}finally{autoLaunch=false;}
       if(handle==0){journal.end("ERROR","SESSION_NOT_STARTED",-1,true);scheduleCooling();}
     }catch(IOException ex){journalFailure(ex);}
@@ -659,7 +676,7 @@ public final class Lab extends Activity {
       for(int i=0;i<rows.length;i++){BenchJournal j=l.get(i);j.recover();rows[i]=new java.text.SimpleDateFormat("dd/MM HH:mm",Locale.ROOT).format(new java.util.Date(BenchJournal.lng(j.p,"created_utc_ms",0)))+" · "+j.state()+" · "+j.next()+"/"+j.size()+" · "+j.attempts()+" intentos";}
       new AlertDialog.Builder(this).setTitle("HISTORIAL · campañas locales").setItems(rows,(d,i)->{
         BenchJournal j=l.get(i);StringBuilder b=new StringBuilder(rows[i]);
-        for(int a=0;a<j.attempts();a++)b.append("\n").append(j.get(a,"tracks")).append('/').append(j.get(a,"workers_requested")).append(" · ").append(j.get(a,"status")).append(" · ").append(j.get(a,"reason")).append(" · ").append(j.get(a,"blocks")).append(" bloques");
+        for(int a=0;a<j.attempts();a++)b.append("\n").append(j.get(a,"tracks")).append('/').append(j.get(a,"workers_requested")).append(" · ").append(BenchJournal.profileName((int)BenchJournal.lng(j.p,j.key(a,"profile_config"),-1))).append(" · ").append(j.get(a,"status")).append(" · ").append(j.get(a,"rt_assessment")).append(" · ").append(j.get(a,"reason")).append(" · ").append(j.get(a,"blocks")).append(" bloques");
         AlertDialog.Builder detail=new AlertDialog.Builder(this).setTitle("Resultados guardados").setMessage(b.toString()).setNegativeButton("Cerrar",null);
         if(!j.finished())detail.setPositiveButton("Reanudar",(dd,w)->{if(readyCampaign()){journal=j;resumeJournal();}});detail.show();
       }).setNegativeButton("Cerrar",null).show();

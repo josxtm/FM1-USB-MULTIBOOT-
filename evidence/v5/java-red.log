@@ -1,0 +1,37 @@
+----------
+1. ERROR in $WORK/work/tests/BenchFocusTest.java (at line 7)
+	BenchJournal.Config c=new BenchJournal.Config(60,0,180,25,3,45,8,true,false,4);
+	                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+The constructor BenchJournal.Config(int, int, int, int, int, int, int, boolean, boolean, int) is undefined
+----------
+2. ERROR in $WORK/work/tests/BenchFocusTest.java (at line 11)
+	BenchJournal.Config ab=new BenchJournal.Config(60,0,180,25,3,45,8,true,true,3);
+	                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+The constructor BenchJournal.Config(int, int, int, int, int, int, int, boolean, boolean, int) is undefined
+----------
+3. ERROR in $WORK/work/tests/BenchFocusTest.java (at line 13)
+	BenchJournal.Config one=new BenchJournal.Config(60,0,180,25,3,45,1,true,true,4);
+	                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+The constructor BenchJournal.Config(int, int, int, int, int, int, int, boolean, boolean, int) is undefined
+----------
+4. ERROR in $WORK/work/tests/BenchFocusTest.java (at line 21)
+	ok(BenchJournal.recommendWorkers(d,8,1,8,device)==2,"adaptive chooses qualified faster prior candidate");
+	                ^^^^^^^^^^^^^^^^
+The method recommendWorkers(File, int, int, int, Map<String,String>) is undefined for the type BenchJournal
+----------
+5. ERROR in $WORK/work/tests/BenchFocusTest.java (at line 23)
+	ok(BenchJournal.recommendWorkers(d,8,1,8,different)==2,"fallback candidate, not cross-device history");
+	                ^^^^^^^^^^^^^^^^
+The method recommendWorkers(File, int, int, int, Map<String,String>) is undefined for the type BenchJournal
+----------
+6. ERROR in $WORK/work/tests/BenchFocusTest.java (at line 29)
+	ok(r.cfg.focus&&r.cfg.profileSelection==4&&r.next()==4,"focus resume durable");
+	         ^^^^^
+focus cannot be resolved or is not a field
+----------
+7. ERROR in $WORK/work/tests/BenchFocusTest.java (at line 29)
+	ok(r.cfg.focus&&r.cfg.profileSelection==4&&r.next()==4,"focus resume durable");
+	                      ^^^^^^^^^^^^^^^^
+profileSelection cannot be resolved or is not a field
+----------
+7 problems (7 errors)

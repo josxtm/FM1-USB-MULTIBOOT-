@@ -1,0 +1,36 @@
+PASS silent output only; same FIFO/callback frames/gaps
+EQ5 WAMR tracks=8 workers=2 requested=1 effective=1 samples=102400 max_abs=0 energy=192.129051 tails=80
+EQ5 WAMR tracks=16 workers=2 requested=1 effective=1 samples=102400 max_abs=0 energy=152.002971 tails=80
+EQ5 WAMR tracks=16 workers=2 requested=2 effective=2 samples=102400 max_abs=0 energy=152.002971 tails=80
+EQ5 WAMR tracks=16 workers=4 requested=1 effective=1 samples=102400 max_abs=0 energy=152.002971 tails=80
+EQ5 Wasmi tracks=2 workers=2 requested=1 effective=1 samples=102400 max_abs=0 energy=226.01948 tails=80
+PASS striped isolation, invalid routes, queue bound and recovery
+BENCH5 tracks=8 workers=2 requested=0 effective=0 measure=1 gates=128 blocks=500 mean_us=1820.59 p50_us=1379.32 p99_us=6115.75 max_us=20039.83 late=11 elapsed_us=910826 peak=0.17151995 dispatch_mean_us=22 barrier_mean_us=1781 mix_mean_us=3 aggregation_ns=378
+LANE 0 tracks=4 target=-1 cpu_first=7 cpu_last=7 affinity_error=-1 nice=0 max_freq_khz=-1 capacity=-1 event_mean=0 render_mean=1086 render_p99=2700 wake_mean=138 job_mean=1086
+LANE 1 tracks=4 target=-1 cpu_first=0 cpu_last=2 affinity_error=-1 nice=0 max_freq_khz=-1 capacity=-1 event_mean=0 render_mean=1461 render_p99=5200 wake_mean=101 job_mean=1461
+BENCH5 tracks=8 workers=2 requested=1 effective=1 measure=1 gates=128 blocks=500 mean_us=1441.95 p50_us=1134.41 p99_us=4679.64 max_us=20219.25 late=3 elapsed_us=721317 peak=0.17151995 dispatch_mean_us=19 barrier_mean_us=171 mix_mean_us=2 aggregation_ns=158
+LANE 0 tracks=4 target=-1 cpu_first=6 cpu_last=6 affinity_error=-1 nice=0 max_freq_khz=-1 capacity=-1 event_mean=0 render_mean=1250 render_p99=4100 wake_mean=19 job_mean=1250
+LANE 1 tracks=4 target=-1 cpu_first=7 cpu_last=7 affinity_error=-1 nice=0 max_freq_khz=-1 capacity=-1 event_mean=0 render_mean=1038 render_p99=3000 wake_mean=80 job_mean=1039
+BENCH5 tracks=16 workers=2 requested=0 effective=0 measure=1 gates=256 blocks=500 mean_us=3718.83 p50_us=2662.51 p99_us=23558.13 max_us=59611.49 late=54 elapsed_us=1859902 peak=0.15467998 dispatch_mean_us=30 barrier_mean_us=3700 mix_mean_us=4 aggregation_ns=348
+LANE 0 tracks=8 target=-1 cpu_first=7 cpu_last=7 affinity_error=-1 nice=0 max_freq_khz=-1 capacity=-1 event_mean=0 render_mean=2429 render_p99=8500 wake_mean=231 job_mean=2429
+LANE 1 tracks=8 target=-1 cpu_first=0 cpu_last=0 affinity_error=-1 nice=0 max_freq_khz=-1 capacity=-1 event_mean=0 render_mean=2783 render_p99=8800 wake_mean=146 job_mean=2783
+BENCH5 tracks=16 workers=2 requested=1 effective=1 measure=1 gates=256 blocks=500 mean_us=3639.73 p50_us=2677.15 p99_us=14064.47 max_us=80313.08 late=62 elapsed_us=1820652 peak=0.15467998 dispatch_mean_us=23 barrier_mean_us=630 mix_mean_us=5 aggregation_ns=691
+LANE 0 tracks=8 target=-1 cpu_first=6 cpu_last=1 affinity_error=-1 nice=0 max_freq_khz=-1 capacity=-1 event_mean=0 render_mean=3046 render_p99=11800 wake_mean=23 job_mean=3047
+LANE 1 tracks=8 target=-1 cpu_first=7 cpu_last=7 affinity_error=-1 nice=0 max_freq_khz=-1 capacity=-1 event_mean=0 render_mean=2701 render_p99=8500 wake_mean=225 job_mean=2701
+BENCH5 tracks=16 workers=2 requested=2 effective=2 measure=1 gates=256 blocks=500 mean_us=4279.48 p50_us=3581.55 p99_us=13004.40 max_us=17713.15 late=111 elapsed_us=2140318 peak=0.15467998 dispatch_mean_us=17 barrier_mean_us=721 mix_mean_us=4 aggregation_ns=780
+LANE 0 tracks=8 target=-1 cpu_first=1 cpu_last=1 affinity_error=-1 nice=0 max_freq_khz=-1 capacity=-1 event_mean=0 render_mean=3504 render_p99=13000 wake_mean=17 job_mean=3504
+LANE 1 tracks=8 target=0 cpu_first=0 cpu_last=0 affinity_error=0 nice=0 max_freq_khz=-1 capacity=-1 event_mean=0 render_mean=3164 render_p99=7800 wake_mean=195 job_mean=3164
+BENCH5 tracks=16 workers=2 requested=1 effective=1 measure=0 gates=256 blocks=500 mean_us=5759.49 p50_us=4724.37 p99_us=22927.53 max_us=53988.39 late=194 elapsed_us=2880422 peak=0.15467998 dispatch_mean_us=-1 barrier_mean_us=-1 mix_mean_us=-1 aggregation_ns=-1
+LANE 0 tracks=8 target=-1 cpu_first=1 cpu_last=1 affinity_error=-1 nice=0 max_freq_khz=-1 capacity=-1 event_mean=-1 render_mean=-1 render_p99=-1 wake_mean=-1 job_mean=-1
+LANE 1 tracks=8 target=-1 cpu_first=2 cpu_last=2 affinity_error=-1 nice=0 max_freq_khz=-1 capacity=-1 event_mean=-1 render_mean=-1 render_p99=-1 wake_mean=-1 job_mean=-1
+BENCH5 tracks=16 workers=2 requested=1 effective=1 measure=1 gates=256 blocks=500 mean_us=4589.30 p50_us=3844.55 p99_us=14565.68 max_us=45742.98 late=124 elapsed_us=2295061 peak=0.15467998 dispatch_mean_us=21 barrier_mean_us=773 mix_mean_us=6 aggregation_ns=3588
+LANE 0 tracks=8 target=-1 cpu_first=2 cpu_last=2 affinity_error=-1 nice=0 max_freq_khz=-1 capacity=-1 event_mean=0 render_mean=3800 render_p99=13300 wake_mean=21 job_mean=3800
+LANE 1 tracks=8 target=-1 cpu_first=3 cpu_last=5 affinity_error=-1 nice=0 max_freq_khz=-1 capacity=-1 event_mean=0 render_mean=3365 render_p99=8500 wake_mean=222 job_mean=3365
+BENCH5 tracks=16 workers=4 requested=1 effective=1 measure=1 gates=256 blocks=500 mean_us=3534.08 p50_us=2915.23 p99_us=10134.56 max_us=15922.43 late=57 elapsed_us=1770953 peak=0.15467998 dispatch_mean_us=91 barrier_mean_us=1255 mix_mean_us=12 aggregation_ns=704
+LANE 0 tracks=4 target=-1 cpu_first=2 cpu_last=2 affinity_error=-1 nice=0 max_freq_khz=-1 capacity=-1 event_mean=0 render_mean=2203 render_p99=8200 wake_mean=91 job_mean=2203
+LANE 1 tracks=4 target=-1 cpu_first=3 cpu_last=1 affinity_error=-1 nice=0 max_freq_khz=-1 capacity=-1 event_mean=0 render_mean=2762 render_p99=8500 wake_mean=156 job_mean=2762
+LANE 2 tracks=4 target=-1 cpu_first=4 cpu_last=4 affinity_error=-1 nice=0 max_freq_khz=-1 capacity=-1 event_mean=0 render_mean=2148 render_p99=5700 wake_mean=166 job_mean=2148
+LANE 3 tracks=4 target=-1 cpu_first=5 cpu_last=5 affinity_error=-1 nice=0 max_freq_khz=-1 capacity=-1 event_mean=0 render_mean=1881 render_p99=6400 wake_mean=310 job_mean=1881
+BENCH5 tracks=32 workers=2 requested=1 effective=1 measure=1 gates=512 blocks=100 mean_us=8020.03 p50_us=7692.60 p99_us=15654.83 max_us=15836.54 late=92 elapsed_us=802080 peak=0.12756518 dispatch_mean_us=17 barrier_mean_us=823 mix_mean_us=33 aggregation_ns=1680
+LANE 0 tracks=16 target=-1 cpu_first=2 cpu_last=2 affinity_error=-1 nice=0 max_freq_khz=-1 capacity=-1 event_mean=2 render_mean=7199 render_p99=13800 wake_mean=17 job_mean=7201
+LANE 1 tracks=16 target=-1 cpu_first=3 cpu_last=3 affinity_error=-1 nice=0 max_freq_khz=-1 capacity=-1 event_mean=5 render_mean=6197 render_p99=13500 wake_mean=132 job_mean=6202

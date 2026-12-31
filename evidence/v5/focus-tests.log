@@ -1,0 +1,15 @@
+PASS default focus 4 optimized pairs plus 16/2 affinity
+PASS 8/1 first candidate
+PASS 16/2 affinity isolated
+PASS A/B with optional 16/4 and 32/2
+PASS CPU constrained focus
+PASS clean classification with measured counters
+PASS profile and lane persisted
+PASS adaptive chooses qualified faster prior candidate
+PASS later faster serial candidate wins on new session
+PASS fallback candidate, not cross-device history
+PASS complete with gaps not clean
+PASS N/D not zero
+PASS focus resume durable
+PASS compatible expanded CSV
+TOTAL 14

@@ -1,0 +1,4 @@
+tests/scheduler5.cpp:1:10: fatal error: scheduler.hpp: No such file or directory
+    1 | #include "scheduler.hpp"
+      |          ^~~~~~~~~~~~~~~
+compilation terminated.

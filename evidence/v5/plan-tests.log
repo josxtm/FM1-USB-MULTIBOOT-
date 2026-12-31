@@ -1,0 +1,4 @@
+PASS load-aware candidate and single-CPU fallback
+PASS all 18 compatible matrices each profile: stable ownership and exact partition
+PASS OS affinity allowed CPUs=9 low-mask=1ff
+PASS histogram bounds, mean, max

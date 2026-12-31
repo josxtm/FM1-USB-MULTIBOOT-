@@ -2,6 +2,7 @@
 # Differential package: preserve the entire verified 0.4.0 native payload byte-for-byte.
 set -euo pipefail
 cd "$(dirname "$0")/.."
+grep -q 'android:versionName="0.4.1"' android/AndroidManifest.xml || { echo "Historical 0.4.1 builder; use android/build.sh for 0.5.0"; exit 1; }
 : "${TOOLS:?SDK35, build tools35, ECJ 3.39}"
 : "${BASE_APK:?Original signed 0.4.0 APK absolute path}"
 : "${LAB_KEY:?Private experimental key outside source}"

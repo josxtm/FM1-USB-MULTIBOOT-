@@ -1,0 +1,9 @@
+
+    #4              : (in Lorg/fm1/flowlab/Lab;)
+      name          : 'playNative'
+      type          : '(J[B[BIZIZI)I'
+      access        : 0x010a (PRIVATE STATIC NATIVE)
+      code          : (none)
+
+    #5              : (in Lorg/fm1/flowlab/Lab;)
+      name          : 'releaseSession'

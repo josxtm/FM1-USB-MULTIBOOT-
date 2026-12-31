@@ -25,6 +25,9 @@ struct Session {
   std::atomic<long long> blocks{0}, late{0}, worst{0}, total{0}, xruns{-1},
       buffer{0}, api{0}, workerCount{0}, activeGates{0}, zeroMix{0},
       elapsedUs{0}, latencyUs{-1}, fifoFrames{-1}, windowUs{-1}, windowLate{-1};
+  std::array<std::atomic<long long>,ProfileCount> scheduleStats{};
+  std::atomic<uint64_t> profileSeq{0};
+  void publishProfile(const MultiRack& rack){long long v[ProfileCount];rack.profile(v);profileSeq.fetch_add(1,std::memory_order_acq_rel);for(int i=0;i<ProfileCount;i++)scheduleStats[i].store(v[i],std::memory_order_relaxed);profileSeq.fetch_add(1,std::memory_order_release);}
   static constexpr int Bins=257, BinUs=100;
   std::array<std::atomic<long long>,Bins> hist{};
   long long p99() const {
@@ -34,13 +37,14 @@ struct Session {
     for(int i=0;i<Bins;++i){seen+=hist[i].load(std::memory_order_relaxed);if(seen>=k)return i==Bins-1?std::max<long long>(Bins*BinUs,worst.load()/1000):(i+1)*BinUs;}
     return -1;
   }
-  Session(){for(auto& x:hist)x.store(0,std::memory_order_relaxed);}
+  Session(){for(auto& x:hist)x.store(0,std::memory_order_relaxed);for(auto& x:scheduleStats)x.store(-1,std::memory_order_relaxed);}
   bool sweep = false;
-  int run(const Bytes& raw, const Bytes& aot, int tracks, bool test,int workers,bool silent) {
+  int run(const Bytes& raw, const Bytes& aot, int tracks, bool test,int workers,bool silent,int profile) {
     if(tracks!=1&&tracks!=2&&tracks!=4&&tracks!=8&&tracks!=16&&tracks!=32)return 1;
-    if(workers<1||workers>8)return 1;
+    if(workers<0||workers>8||profile<0||profile>2)return 1;
     MultiRack rack;
-    if (!rack.open(raw, aot, tracks,workers)) return 1;
+    if (!rack.open(raw, aot, tracks,workers,true,profile,true)) return 1;
+    publishProfile(rack);
     workerCount=rack.workerCount();sink->silent=silent;
     if (stop) return 0;
     if (test) {
@@ -116,6 +120,7 @@ struct Session {
       }
       if (test && b + 1 == 46060) break;
       if ((b & 63) == 63) {
+        publishProfile(rack);
         auto x = stream->getXRunCount();
         if (x) xruns = x.value();
         auto latency=stream->calculateLatencyMillis();
@@ -123,6 +128,7 @@ struct Session {
         fifoFrames=sink->pcm.size()*Frames;
       }
     }
+    publishProfile(rack);
     auto x = stream->getXRunCount();
     if (x) xruns = x.value();
     fifoFrames=sink->pcm.size()*Frames;
@@ -148,12 +154,12 @@ FN(jlong, createSession)(JNIEnv*, jclass) {
 }
 FN(jint, playNative)
 (JNIEnv* env, jclass, jlong h, jbyteArray data, jbyteArray aot, jint tracks,
- jboolean test,jint workers,jboolean silent) {
+ jboolean test,jint workers,jboolean silent,jint profile) {
   auto raw = copyBytes(env, data);
   if (env->ExceptionCheck()) return 1;
   auto code = copyBytes(env, aot);
   if (env->ExceptionCheck()) return 1;
-  return session(h)->run(raw, code, tracks, test,workers,silent);
+  return session(h)->run(raw, code, tracks, test,workers,silent,profile);
 }
 FN(jboolean, enqueue)(JNIEnv*, jclass, jlong h, jint kind, jint id, jfloat v) {
   auto& q = session(h)->events;
@@ -181,4 +187,5 @@ FN(void, snapshot)(JNIEnv* env, jclass, jlong h, jlongArray a) {
                   static_cast<jlong>(s.sink->pcm.callbackFrames.load()),
                   s.p99(),s.windowUs.load(),s.windowLate.load()};
   if(env->GetArrayLength(a)>=19)env->SetLongArrayRegion(a, 0, 19, data);
+  if(env->GetArrayLength(a)>=19+ProfileCount){jlong profile[ProfileCount];for(int attempt=0;attempt<3;attempt++){auto before=s.profileSeq.load(std::memory_order_acquire);if(before&1)continue;for(int i=0;i<ProfileCount;i++)profile[i]=s.scheduleStats[i].load(std::memory_order_relaxed);if(before==s.profileSeq.load(std::memory_order_acquire)){env->SetLongArrayRegion(a,19,ProfileCount,profile);break;}}}
 }

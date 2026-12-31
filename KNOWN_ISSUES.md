@@ -33,3 +33,9 @@
 - Terminar/cooling con sensores disponibles, no asumir que N/D es seguro. Enfriamiento y SAF no certificados en tablet.
 - Los gates no son voces DSP reales. La capacidad sostenida de 16/32 permanece sin cualificar.
 - Identidad experimental independiente; desinstalar elimina el historial privado, usa ZIP local.
+
+## 0.5.0
+- Afinidad de workers es optativa, depende cpuset/Android; no se fija productor ni callback, ni se afirma big/LITTLE. Métricas de sysfs pueden ser N/D.
+- Perfil de referencia instrumentado, no binario 0.4.1 exacto. Medición de wake/barrera incluye trabajo esperado; no overhead puro. Host no demuestra p99 ni capacidad sostenida Android.
+- AUTO ajusta entre sesiones, no migra exec_env o DSP activos. Sin certificado de quiescencia, se procesa siempre cada instancia.
+- Perfil de afinidad puede degradar; comparar en tablet. Historial 0.4.1 queda en aplicación anterior separada. No se genera audio fuera de la tablet.

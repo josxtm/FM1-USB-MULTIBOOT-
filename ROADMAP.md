@@ -19,3 +19,6 @@ Completadas en Linux la validación del original y la prueba de independencia de
 
 ## 0.4.1 Auto Benchmark
 Implementado y verificado JVM: matriz, persistencia, STOP/reanudar, guardas y exportación. Próxima puerta: campaña física agrupada T60 Pro; comparar datos completos/partial/error, temperatura y latencia. No producción ni integración SEQTIK.
+
+## 0.5.0
+Puerta física: 16/2 cero vacíos/tramas/XRuns, p99 ≤5333 μs y media ≤4267 μs, preservar 8/1 y 8/2. Ventana focalizada, no repetir matriz anterior. Si no cumple, investigar datos por lane y cpuset reales, sin ampliar capacidad artificial.

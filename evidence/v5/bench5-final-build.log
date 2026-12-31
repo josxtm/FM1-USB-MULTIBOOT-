@@ -1,0 +1,7 @@
+[1/2] Building CXX object CMakeFiles/bench5.dir/bench5.cpp.o
+In file included from $WORK/work/engine/bench5.cpp:2:
+$WORK/work/engine/bench4.cpp: In function ‘int bench4_original_main(int, char**)’:
+$WORK/work/engine/bench4.cpp:79:1: warning: control reaches end of non-void function [-Wreturn-type]
+   79 | }
+      | ^
+[2/2] Linking CXX executable bench5

@@ -11,21 +11,37 @@ import java.util.zip.*;
 final class BenchJournal {
     static final int[] TRACKS={1,2,4,8,16,32}, WORKERS={1,2,4,8};
     static final String SCHEMA="fm1-flow-auto/1";
-    static final String[] METRICS={"blocks","late_blocks","max_us","total_us","xruns","fifo_gaps","missing_frames","device_buffer_frames","audio_api","workers_actual","gates_accepted","zero_mix_skips","producer_elapsed_us","oboe_latency_us","fifo_frames_bound","callback_frames","p99_us_bound","window_mean_us","window_late"};
+    static final String[] BASE_METRICS={"blocks","late_blocks","max_us","total_us","xruns","fifo_gaps","missing_frames","device_buffer_frames","audio_api","workers_actual","gates_accepted","zero_mix_skips","producer_elapsed_us","oboe_latency_us","fifo_frames_bound","callback_frames","p99_us_bound","window_mean_us","window_late"};
+    static final String[] GLOBAL_FIELDS={"profile_requested","profile_effective","lanes_actual","allowed_cpu_count","allowed_mask_low64","dispatch_mean_us","dispatch_max_us","dispatch_p99_us","barrier_mean_us","barrier_max_us","barrier_p99_us","mix_mean_us","mix_max_us","mix_p99_us","aggregation_mean_ns","aggregation_max_ns","profile_blocks","topology_known"};
+    static final String[] LANE_FIELDS={"tracks","target_cpu","first_cpu","last_cpu","mask_low64","allowed_count","affinity_errno","nice","initial_cpu_max_freq_khz","initial_cpu_capacity","event_mean_us","event_max_us","event_p99_us","render_mean_us","render_max_us","render_p99_us","wake_mean_us","wake_max_us","wake_p99_us","job_mean_us","job_max_us","job_p99_us"};
+    static final String[] METRICS=metricNames();
+    static String[] metricNames(){List<String> m=new ArrayList<>(Arrays.asList(BASE_METRICS));m.addAll(Arrays.asList(GLOBAL_FIELDS));for(int i=0;i<8;i++)for(String k:LANE_FIELDS)m.add("lane"+i+"_"+k);return m.toArray(new String[0]);}
+    static String profileName(int p){return p==0?"REFERENCIA":p==1?"OPTIMIZADO":p==2?"AFINIDAD":"N/D";}
     static final class Config {
-        final int seconds,coolSeconds,maxCoolSeconds,latePercent,thermalLimit,batteryLimit,cpu;
-        Config(int seconds,int cool,int maxCool,int late,int thermal,int battery,int cpu) {
+        final int seconds,coolSeconds,maxCoolSeconds,latePercent,thermalLimit,batteryLimit,cpu,profileSelection;
+        final boolean focus,explore;
+        Config(int seconds,int cool,int maxCool,int late,int thermal,int battery,int cpu){this(seconds,cool,maxCool,late,thermal,battery,cpu,false,false,0);}
+        Config(int seconds,int cool,int maxCool,int late,int thermal,int battery,int cpu,boolean focus,boolean explore,int profile) {
             if(seconds<5||seconds>245||cool<0||cool>300||maxCool<cool||maxCool>1800||
-               late<1||late>100||thermal<1||thermal>3||battery<35||battery>45||cpu<1)
+               late<1||late>100||thermal<1||thermal>3||battery<35||battery>45||cpu<1||profile<0||profile>4)
                 throw new IllegalArgumentException("Configuración fuera de límites");
             this.seconds=seconds;coolSeconds=cool;maxCoolSeconds=maxCool;latePercent=late;
-            thermalLimit=thermal;batteryLimit=battery;this.cpu=cpu;
+            thermalLimit=thermal;batteryLimit=battery;this.cpu=cpu;this.focus=focus;this.explore=explore;profileSelection=profile;
         }
         int targetBlocks(){return (int)Math.ceil(seconds*48000.0/256);}
-        List<int[]> matrix(){List<int[]> out=new ArrayList<>();for(int n:TRACKS)for(int w:WORKERS)
-            if(w<=n&&w<=Math.max(1,cpu-1))out.add(new int[]{n,w});return out;}
-        void write(Properties p){p.setProperty("seconds",""+seconds);p.setProperty("cool",""+coolSeconds);p.setProperty("maxCool",""+maxCoolSeconds);p.setProperty("late",""+latePercent);p.setProperty("thermal",""+thermalLimit);p.setProperty("battery",""+batteryLimit);p.setProperty("cpu",""+cpu);}
-        static Config read(Properties p){return new Config(num(p,"seconds"),num(p,"cool"),num(p,"maxCool"),num(p,"late"),num(p,"thermal"),num(p,"battery"),num(p,"cpu"));}
+        List<int[]> matrix(){
+            List<int[]> out=new ArrayList<>();
+            for(int n:TRACKS)for(int w:WORKERS){
+                if(w>n||w>Math.max(1,cpu-1))continue;
+                if(focus&&!((n==8||n==16)&&(w==1||w==2))&&!(explore&&((n==16&&w==4)||(n==32&&w==2))))continue;
+                if(profileSelection==3){out.add(new int[]{n,w,0});out.add(new int[]{n,w,1});}
+                else if(profileSelection==4){out.add(new int[]{n,w,1});if(n==16&&w==2)out.add(new int[]{n,w,2});}
+                else out.add(new int[]{n,w,profileSelection});
+            }
+            return out;
+        }
+        void write(Properties p){p.setProperty("seconds",""+seconds);p.setProperty("cool",""+coolSeconds);p.setProperty("maxCool",""+maxCoolSeconds);p.setProperty("late",""+latePercent);p.setProperty("thermal",""+thermalLimit);p.setProperty("battery",""+batteryLimit);p.setProperty("cpu",""+cpu);p.setProperty("focus",""+focus);p.setProperty("explore",""+explore);p.setProperty("profile_selection",""+profileSelection);}
+        static Config read(Properties p){return new Config(num(p,"seconds"),num(p,"cool"),num(p,"maxCool"),num(p,"late"),num(p,"thermal"),num(p,"battery"),num(p,"cpu"),Boolean.parseBoolean(p.getProperty("focus","false")),Boolean.parseBoolean(p.getProperty("explore","false")),Integer.parseInt(p.getProperty("profile_selection","0")));}
     }
     static int num(Properties p,String k){return Integer.parseInt(p.getProperty(k));}
     static long lng(Properties p,String k,long fallback){try{return Long.parseLong(p.getProperty(k));}catch(Exception e){return fallback;}}
@@ -49,7 +65,7 @@ final class BenchJournal {
     int begin()throws IOException{
         if(finished()||"RUNNING".equals(state()))throw new IllegalStateException("Ensayo activo o finalizado");
         int a=attempts(),i=next();int[] pair=cfg.matrix().get(i);
-        put(a,"index",i);put(a,"tracks",pair[0]);put(a,"workers_requested",pair[1]);put(a,"target_blocks",cfg.targetBlocks());put(a,"status","RUNNING");put(a,"started_utc_ms",System.currentTimeMillis());
+        put(a,"index",i);put(a,"tracks",pair[0]);put(a,"workers_requested",pair[1]);put(a,"profile_config",pair[2]);put(a,"target_blocks",cfg.targetBlocks());put(a,"status","RUNNING");put(a,"started_utc_ms",System.currentTimeMillis());
         p.setProperty("attempts",""+(a+1));p.setProperty("state","RUNNING");save();return a;
     }
     void progress(long[] stats,int thermalStart,int thermalMax,float batteryStart,float batteryMax,float headroom)throws IOException{
@@ -60,9 +76,31 @@ final class BenchJournal {
     }
     void end(String status,String reason,int nativeCode,boolean advance)throws IOException{
         if(!"RUNNING".equals(state()))throw new IllegalStateException("No hay ensayo en curso");
-        int a=attempts()-1;put(a,"status",status);put(a,"reason",reason);put(a,"native_code",nativeCode);put(a,"ended_utc_ms",System.currentTimeMillis());
+        int a=attempts()-1;put(a,"status",status);put(a,"reason",reason);put(a,"native_code",nativeCode);put(a,"ended_utc_ms",System.currentTimeMillis());put(a,"rt_assessment",assessment(a,status));
         if(advance)p.setProperty("next",""+(next()+1));
         p.setProperty("state",finished()?"COMPLETE":advance?"COOLING":"PAUSED");save();
+    }
+    String assessment(int a,String status){
+        if(!"COMPLETE".equals(status))return "NOT_COMPLETE";
+        long b=lng(p,key(a,"blocks"),-1),total=lng(p,key(a,"total_us"),-1),p99=lng(p,key(a,"p99_us_bound"),-1),xr=lng(p,key(a,"xruns"),-1),gaps=lng(p,key(a,"fifo_gaps"),-1),missing=lng(p,key(a,"missing_frames"),-1);
+        if(b<=0||total<0||p99<0||xr<0||gaps<0||missing<0)return "TARGET_NOT_MEASURED";
+        return xr==0&&gaps==0&&missing==0&&p99<=5333&&total/(double)b<=4267?"TARGET_CLEAN":"TARGET_DEGRADED";
+    }
+    static int recommendWorkers(File dir,int tracks,int profile,int cpu,Map<String,String> device){
+        int fallback=tracks<=4?1:Math.max(1,Math.min(2,cpu-1)),best=fallback;double time=Double.POSITIVE_INFINITY;
+        try{for(BenchJournal j:history(dir)){
+            if(j.cfg.seconds<60||j.cfg.cpu!=cpu)continue;
+            boolean same=true;for(String k:new String[]{"model","processors","fmx_sha256","aot_sha256"})if(!Objects.equals(j.p.getProperty("device."+k),device.get(k))||device.get(k)==null)same=false;
+            if(!same)continue;
+            for(int a=0;a<j.attempts();a++){
+                if(lng(j.p,j.key(a,"tracks"),-1)!=tracks||lng(j.p,j.key(a,"profile_config"),-1)!=profile||!"TARGET_CLEAN".equals(j.get(a,"rt_assessment")))continue;
+                long b=lng(j.p,j.key(a,"blocks"),0),total=lng(j.p,j.key(a,"total_us"),-1),workers=lng(j.p,j.key(a,"workers_actual"),0);
+                if(workers<1||workers>Math.min(tracks,Math.max(1,cpu-1))||workers!=lng(j.p,j.key(a,"workers_requested"),-1)||b<j.cfg.targetBlocks()||total<0)continue;
+                if(workers>1&&lng(j.p,j.key(a,"profile_effective"),-1)!=profile)continue;
+                double mean=total/(double)b;if(mean<time){time=mean;best=(int)workers;}
+            }
+        }}catch(IOException ignored){}
+        return best;
     }
     void pause(String why)throws IOException{
         if("RUNNING".equals(state()))throw new IllegalStateException("Finalizar antes de pausar");
@@ -106,7 +144,7 @@ final class BenchJournal {
         result.sort((a,b)->Long.compare(lng(b.p,"created_utc_ms",0),lng(a.p,"created_utc_ms",0)));return result;
     }
     static String esc(String s){return "\""+s.replace("\"","\"\"")+"\"";}
-    static final String[] EXTRA={"index","tracks","workers_requested","target_blocks","status","reason","native_code","started_utc_ms","checkpoint_utc_ms","ended_utc_ms","thermal_start","thermal_max","battery_start_c","battery_max_c","thermal_headroom"};
+    static final String[] EXTRA={"index","tracks","workers_requested","target_blocks","status","reason","native_code","started_utc_ms","checkpoint_utc_ms","ended_utc_ms","thermal_start","thermal_max","battery_start_c","battery_max_c","thermal_headroom","profile_config","rt_assessment"};
     String csv(){
         StringBuilder b=new StringBuilder("campaign,attempt");for(String k:EXTRA)b.append(',').append(k);for(String k:METRICS)b.append(',').append(k);b.append('\n');
         for(int a=0;a<attempts();a++){b.append(esc(file.getName())).append(',').append(a);for(String k:EXTRA)b.append(',').append(esc(get(a,k)));for(String k:METRICS)b.append(',').append(esc(get(a,k)));b.append('\n');}return b.toString();
@@ -118,10 +156,10 @@ final class BenchJournal {
     static void export(File dir,OutputStream output)throws IOException {
         List<BenchJournal> list=history(dir);
         try(ZipOutputStream z=new ZipOutputStream(output)){
-            StringBuilder csv=new StringBuilder(),json=new StringBuilder("["),report=new StringBuilder("<!doctype html><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>FM1 Flow Lab 0.4.1</title><style>body{font:16px system-ui;background:#111820;color:#eee;margin:24px}h1,h2{color:#70f5c1}table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid #536474;padding:9px;text-align:left}section{overflow:auto}</style><h1>FM1 · Auto Benchmark 0.4.1</h1><p>Modo silencioso: solo salida final. Gates aceptados no equivalen a voces físicas. N/D significa sin medición. Los parciales y errores se conservan.</p>");
+            StringBuilder csv=new StringBuilder(),json=new StringBuilder("["),report=new StringBuilder("<!doctype html><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>FM1 Flow Lab 0.5.0</title><style>body{font:16px system-ui;background:#111820;color:#eee;margin:24px}h1,h2{color:#70f5c1}table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid #536474;padding:9px;text-align:left}section{overflow:auto}</style><h1>FM1 · Auto Benchmark 0.5.0</h1><p>Modo silencioso: solo salida final. Gates aceptados no equivalen a voces físicas. N/D significa sin medición. Los parciales y errores se conservan. COMPLETE solo indica duración; TARGET_CLEAN exige cero vacíos, XRuns y tramas perdidas, p99 ≤ 5333 µs y media ≤ 4267 µs. No certifica acústica ni capacidad universal. Perfil 0 referencia, 1 productor participante, 2 afinidad opcional; detalle por trabajador en CSV/JSON.</p>");
             for(BenchJournal j:list){String c=j.csv();if(csv.length()==0)csv.append(c);else csv.append(c.substring(c.indexOf('\n')+1));if(json.length()>1)json.append(',');json.append(j.json());
-                report.append("<h2>").append(html(j.file.getName())).append("</h2><p>").append(html(j.state())).append(" · ").append(j.next()).append('/').append(j.size()).append(" combinaciones clasificadas · ").append(j.cfg.seconds).append(" s objetivo por prueba</p><p>").append(html(j.p.getProperty("device.model","N/D"))).append(" · Android API ").append(html(j.p.getProperty("device.api","N/D"))).append("</p><section><table><tr><th>Pistas</th><th>Workers</th><th>Resultado</th><th>Bloques</th><th>DSP medio µs</th><th>XRuns</th><th>Vacíos</th><th>Térmico máx.</th></tr>");
-                for(int a=0;a<j.attempts();a++){long blocks=lng(j.p,j.key(a,"blocks"),0),total=lng(j.p,j.key(a,"total_us"),-1);report.append("<tr>");for(String v:new String[]{j.get(a,"tracks"),j.get(a,"workers_requested")+" / "+j.get(a,"workers_actual"),j.get(a,"status")+" "+j.get(a,"reason"),j.get(a,"blocks"),blocks>0&&total>=0?Long.toString(total/blocks):"N/D",j.get(a,"xruns"),j.get(a,"fifo_gaps"),j.get(a,"thermal_max")})report.append("<td>").append(html(v)).append("</td>");report.append("</tr>");}report.append("</table></section>");
+                report.append("<h2>").append(html(j.file.getName())).append("</h2><p>").append(html(j.state())).append(" · ").append(j.next()).append('/').append(j.size()).append(" combinaciones clasificadas · ").append(j.cfg.seconds).append(" s objetivo por prueba</p><p>").append(html(j.p.getProperty("device.model","N/D"))).append(" · Android API ").append(html(j.p.getProperty("device.api","N/D"))).append("</p><section><table><tr><th>Pistas</th><th>Workers</th><th>Perfil solicitado/efectivo</th><th>Resultado</th><th>Plazo objetivo</th><th>Bloques</th><th>DSP medio µs</th><th>p99 µs</th><th>Barrera µs</th><th>XRuns</th><th>Vacíos</th><th>Térmico máx.</th></tr>");
+                for(int a=0;a<j.attempts();a++){long blocks=lng(j.p,j.key(a,"blocks"),0),total=lng(j.p,j.key(a,"total_us"),-1);report.append("<tr>");for(String v:new String[]{j.get(a,"tracks"),j.get(a,"workers_requested")+" / "+j.get(a,"workers_actual"),profileName((int)lng(j.p,j.key(a,"profile_config"),-1))+" / "+profileName((int)lng(j.p,j.key(a,"profile_effective"),-1)),j.get(a,"status")+" "+j.get(a,"reason"),j.get(a,"rt_assessment"),j.get(a,"blocks"),blocks>0&&total>=0?Long.toString(total/blocks):"N/D",j.get(a,"p99_us_bound"),j.get(a,"barrier_mean_us"),j.get(a,"xruns"),j.get(a,"fifo_gaps"),j.get(a,"thermal_max")})report.append("<td>").append(html(v)).append("</td>");report.append("</tr>");}report.append("</table></section>");
             }
             if(csv.length()==0)csv.append("campaign,attempt\n");entry(z,"results.csv",csv.toString());entry(z,"results.json",json.append(']').toString());entry(z,"report.html",report.toString());
             StringBuilder meta=new StringBuilder("[");for(BenchJournal j:list){if(meta.length()>1)meta.append(',');meta.append("{\"campaign\":").append(jsonString(j.file.getName()));for(String k:new TreeSet<>(j.p.stringPropertyNames()))if(k.startsWith("device."))meta.append(',').append(jsonString(k.substring(7))).append(':').append(jsonString(j.p.getProperty(k)));meta.append('}');}entry(z,"devices.json",meta.append(']').toString());

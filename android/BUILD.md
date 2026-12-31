@@ -104,3 +104,26 @@ java -cp target/bench-jvm org.fm1.flowlab.BenchJournalTest
 java -cp target/bench-jvm org.fm1.flowlab.MidiCheck
 ~~~
 El script no distribuye la clave. Para prueba con nueva firma, la identidad lab41 coexiste con lab4; conserva instalaciones y exporta el historial a carpeta local. No se incluyen originales FMX/AOT ni binarios históricos en el nuevo expediente.
+
+## 0.5.0 compilación
+No utilizar build-041.sh: el JNI del scheduler ha cambiado y debe recompilarse wrapper ARM64 con WAMR/Oboe/Rust fijados. Mismas fuentes y pines que 0.4.1; scripts anteriores permanecen históricos. APK experimental independiente.
+~~~sh
+# TOOLS, NDK, WAMR, OBOE, CARGO_HOME, LAB_KEY y LAB_PASS como en secciones anteriores
+export OUT="$PWD/target/FM1-FLOW-LAB-005-0.5.0-arm64.apk"
+bash android/build.sh
+python3 tests/check_apk.py "$OUT" "$FMX" "$ARM"
+g++ -std=c++17 -pthread -Iengine tests/scheduler5.cpp -o target/scheduler5
+target/scheduler5
+bash engine/configure.sh desktop
+cmake --build target/desktop --target bench5 -j4
+target/desktop/bench5 "$FMX" "$X86" 500
+# Solo 16/2, perfil ref/opt/afinidad y telemetría activada/desactivada:
+target/desktop/bench5 "$FMX" "$X86" 1000 16 2 0 1
+target/desktop/bench5 "$FMX" "$X86" 1000 16 2 1 1
+target/desktop/bench5 "$FMX" "$X86" 1000 16 2 2 1
+java -jar "$TOOLS/ecj.jar" -17 -proc:none -d target/bench-jvm android/BenchJournal.java tests/BenchJournalTest.java tests/BenchFocusTest.java android/StreamMidi.java tests/MidiCheck.java
+java -cp target/bench-jvm org.fm1.flowlab.BenchJournalTest
+java -cp target/bench-jvm org.fm1.flowlab.BenchFocusTest
+java -cp target/bench-jvm org.fm1.flowlab.MidiCheck
+~~~
+El banco host no reproduce Oboe ni el hardware Android. No publicar los originales. Las métricas se leen por CSV/JSON, nombres previos conservados; perfil solicitado y efectivo distinguidos.

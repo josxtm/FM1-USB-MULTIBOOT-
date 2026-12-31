@@ -21,3 +21,6 @@ Se incorpora WAMR AOT con verificación de huella, selector Wasmi/WAMR, mezcla d
 
 ## 0.4.1 — FM1-FLOW-LAB-004
 Auto Benchmark WAMR AOT silencioso, matriz compatible CPU, duración, enfriamiento/guards, checkpoint local por campaña, reanudación/reintento no destructivos, progreso global y ZIP local con CSV/JSON/HTML/metadatos. Motor nativo de 0.4.0 byte idéntico. 47 controles JVM y MIDI PASS; Android físico pendiente.
+
+## 0.5.0 — FM1-FLOW-LAB-005
+Perfiles referencia/productor participante/afinidad optativa, propiedad fija en franjas equilibradas, AUTO workers por carga/evidencia local, telemetría de scheduler y lanes, campaña focalizada y evaluación RT explícita. Preserva DSP/pines, WAMR/Wasmi/Oboe, benchmark local. 512000 valores A/B exactos; 61 JVM + MIDI, compilación ARM64. Físico pendiente.

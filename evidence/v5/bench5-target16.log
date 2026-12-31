@@ -1,0 +1,18 @@
+BENCH5 tracks=16 workers=2 requested=0 effective=0 measure=1 gates=256 blocks=1000 mean_us=3894.95 p50_us=2745.73 p99_us=13569.79 max_us=351863.72 late=125 elapsed_us=3895825 peak=0.15467998 dispatch_mean_us=53 barrier_mean_us=3834 mix_mean_us=9 aggregation_ns=456
+LANE 0 tracks=8 target=-1 cpu_first=0 cpu_last=2 affinity_error=-1 nice=0 max_freq_khz=-1 capacity=-1 event_mean=0 render_mean=2963 render_p99=8600 wake_mean=116 job_mean=2963
+LANE 1 tracks=8 target=-1 cpu_first=3 cpu_last=3 affinity_error=-1 nice=0 max_freq_khz=-1 capacity=-1 event_mean=0 render_mean=2722 render_p99=8000 wake_mean=121 job_mean=2722
+BENCH5 tracks=16 workers=2 requested=1 effective=1 measure=1 gates=256 blocks=1000 mean_us=3256.07 p50_us=2531.50 p99_us=13016.66 max_us=31814.83 late=91 elapsed_us=3256888 peak=0.15467998 dispatch_mean_us=14 barrier_mean_us=560 mix_mean_us=10 aggregation_ns=565
+LANE 0 tracks=8 target=-1 cpu_first=0 cpu_last=3 affinity_error=-1 nice=0 max_freq_khz=-1 capacity=-1 event_mean=0 render_mean=2703 render_p99=10500 wake_mean=13 job_mean=2703
+LANE 1 tracks=8 target=-1 cpu_first=1 cpu_last=1 affinity_error=-1 nice=0 max_freq_khz=-1 capacity=-1 event_mean=0 render_mean=2522 render_p99=7100 wake_mean=146 job_mean=2522
+BENCH5 tracks=16 workers=2 requested=1 effective=1 measure=0 gates=256 blocks=1000 mean_us=3479.39 p50_us=3353.39 p99_us=8298.44 max_us=77811.59 late=55 elapsed_us=3480220 peak=0.15467998 dispatch_mean_us=-1 barrier_mean_us=-1 mix_mean_us=-1 aggregation_ns=-1
+LANE 0 tracks=8 target=-1 cpu_first=0 cpu_last=0 affinity_error=-1 nice=0 max_freq_khz=-1 capacity=-1 event_mean=-1 render_mean=-1 render_p99=-1 wake_mean=-1 job_mean=-1
+LANE 1 tracks=8 target=-1 cpu_first=1 cpu_last=1 affinity_error=-1 nice=0 max_freq_khz=-1 capacity=-1 event_mean=-1 render_mean=-1 render_p99=-1 wake_mean=-1 job_mean=-1
+BENCH5 tracks=16 workers=2 requested=1 effective=1 measure=1 gates=256 blocks=1000 mean_us=3279.00 p50_us=2696.44 p99_us=10933.04 max_us=76436.94 late=62 elapsed_us=3279893 peak=0.15467998 dispatch_mean_us=15 barrier_mean_us=300 mix_mean_us=6 aggregation_ns=371
+LANE 0 tracks=8 target=-1 cpu_first=1 cpu_last=3 affinity_error=-1 nice=0 max_freq_khz=-1 capacity=-1 event_mean=0 render_mean=2969 render_p99=9600 wake_mean=15 job_mean=2969
+LANE 1 tracks=8 target=-1 cpu_first=2 cpu_last=2 affinity_error=-1 nice=0 max_freq_khz=-1 capacity=-1 event_mean=0 render_mean=3019 render_p99=9800 wake_mean=54 job_mean=3019
+BENCH5 tracks=16 workers=2 requested=2 effective=2 measure=1 gates=256 blocks=1000 mean_us=3737.60 p50_us=3117.95 p99_us=11593.48 max_us=28687.00 late=146 elapsed_us=3738402 peak=0.15467998 dispatch_mean_us=14 barrier_mean_us=1103 mix_mean_us=6 aggregation_ns=533
+LANE 0 tracks=8 target=-1 cpu_first=2 cpu_last=2 affinity_error=-1 nice=0 max_freq_khz=-1 capacity=-1 event_mean=0 render_mean=2596 render_p99=8200 wake_mean=14 job_mean=2596
+LANE 1 tracks=8 target=0 cpu_first=0 cpu_last=0 affinity_error=0 nice=0 max_freq_khz=-1 capacity=-1 event_mean=0 render_mean=3107 render_p99=9300 wake_mean=136 job_mean=3108
+BENCH5 tracks=16 workers=2 requested=0 effective=0 measure=1 gates=256 blocks=1000 mean_us=3184.11 p50_us=2991.85 p99_us=6961.62 max_us=10115.14 late=38 elapsed_us=3186442 peak=0.15467998 dispatch_mean_us=56 barrier_mean_us=3104 mix_mean_us=5 aggregation_ns=400
+LANE 0 tracks=8 target=-1 cpu_first=3 cpu_last=2 affinity_error=-1 nice=0 max_freq_khz=-1 capacity=-1 event_mean=0 render_mean=2865 render_p99=6200 wake_mean=51 job_mean=2865
+LANE 1 tracks=8 target=-1 cpu_first=1 cpu_last=1 affinity_error=-1 nice=0 max_freq_khz=-1 capacity=-1 event_mean=0 render_mean=2829 render_p99=6500 wake_mean=43 job_mean=2829
