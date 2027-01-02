@@ -1,0 +1,258 @@
+--- a/crates/fm1-eng/src/sys.rs
++++ b/crates/fm1-eng/src/sys.rs
+@@ -17,14 +17,14 @@
+         let mc = *((uctx as *mut u8).add(48) as *const *mut u8);
+         mc.add(16 + 256) as *mut u64
+     }
+-    #[cfg(target_os = "linux")]
++    #[cfg(any(target_os = "linux", target_os = "android"))]
+     {
+         (uctx as *mut u8).add(UC_PC) as *mut u64
+     }
+ }
+-#[cfg(target_os = "linux")]
++#[cfg(any(target_os = "linux", target_os = "android"))]
+ pub const UC_PC: usize = std::mem::offset_of!(libc::ucontext_t, uc_mcontext) + std::mem::offset_of!(libc::mcontext_t, pc);
+-#[cfg(target_os = "linux")]
++#[cfg(any(target_os = "linux", target_os = "android"))]
+ const _: () = assert!(UC_PC == 440, "aarch64 Linux ucontext: pc at 440");
+ 
+ /// Install `h` for `sig` (SA_SIGINFO | SA_ONSTACK, plus `extra` flags); the previous action.
+@@ -35,7 +35,7 @@
+         act.sa_flags = libc::SA_SIGINFO | libc::SA_ONSTACK | extra;
+         libc::sigemptyset(&mut act.sa_mask);
+         let mut old: libc::sigaction = std::mem::zeroed();
+-        libc::sigaction(sig, &act, &mut old);
++        assert_eq!(libc::sigaction(sig, &act, &mut old), 0, "signal handler installation refused");
+         old
+     }
+ }
+@@ -68,13 +68,13 @@
+ pub fn code_map(bytes: usize) -> *mut u8 {
+     #[cfg(target_os = "macos")]
+     let p = unsafe { libc::mmap(std::ptr::null_mut(), bytes, PROT_RW | libc::PROT_EXEC, libc::MAP_PRIVATE | libc::MAP_ANON | libc::MAP_JIT, -1, 0) };
+-    #[cfg(target_os = "linux")]
++    #[cfg(any(target_os = "linux", target_os = "android"))]
+     let p = unsafe { libc::mmap(std::ptr::null_mut(), bytes, PROT_RX, libc::MAP_PRIVATE | libc::MAP_ANONYMOUS | libc::MAP_NORESERVE, -1, 0) };
+     assert!(p != libc::MAP_FAILED, "code arena");
+     p as *mut u8
+ }
+ 
+-#[cfg(target_os = "linux")]
++#[cfg(any(target_os = "linux", target_os = "android"))]
+ fn pages(p: *mut u8, len: usize) -> (*mut c_void, usize) {
+     let ps = page_size();
+     let a = p as usize & !(ps - 1);
+@@ -90,11 +90,11 @@
+         let _ = (p, len);
+         unsafe { pthread_jit_write_protect_np(0) };
+     }
+-    #[cfg(target_os = "linux")]
++    #[cfg(any(target_os = "linux", target_os = "android"))]
+     unsafe {
+         let (a, n) = pages(p, len);
+         let r = libc::mprotect(a, n, PROT_RW);
+-        debug_assert_eq!(r, 0);
++        assert_eq!(r, 0, "W^X mprotect refused");
+         let _ = r;
+     }
+ }
+@@ -108,18 +108,18 @@
+         pthread_jit_write_protect_np(1);
+         sys_icache_invalidate(p as *mut c_void, len);
+     }
+-    #[cfg(target_os = "linux")]
++    #[cfg(any(target_os = "linux", target_os = "android"))]
+     unsafe {
+         let (a, n) = pages(p, len);
+         let r = libc::mprotect(a, n, PROT_RX);
+-        debug_assert_eq!(r, 0);
++        assert_eq!(r, 0, "W^X mprotect refused");
+         let _ = r;
+         icache_sync(p as usize, len);
+     }
+ }
+ 
+ /// dc cvau over the range, dsb, ic ivau over it, dsb, isb (the lines from CTR_EL0).
+-#[cfg(target_os = "linux")]
++#[cfg(any(target_os = "linux", target_os = "android"))]
+ #[inline]
+ pub unsafe fn icache_sync(p: usize, len: usize) {
+     use std::arch::asm;
+@@ -155,7 +155,9 @@
+     if v != 0 {
+         return v;
+     }
+-    let v = unsafe { libc::sysconf(libc::_SC_PAGESIZE) } as usize;
++    let raw = unsafe { libc::sysconf(libc::_SC_PAGESIZE) };
++    assert!(raw > 0 && (raw as usize).is_power_of_two(), "invalid host page size");
++    let v = raw as usize;
+     PS.store(v, Relaxed);
+     v
+ }
+@@ -175,7 +177,7 @@
+         unsafe { thread_selfcounts(1, b.as_mut_ptr(), 16) };
+         (b[0], b[1])
+     }
+-    #[cfg(target_os = "linux")]
++    #[cfg(any(target_os = "linux", target_os = "android"))]
+     {
+         PE.with(|pe| {
+             let (fi, fc) = pe.get().unwrap_or_else(|| {
+@@ -188,13 +190,13 @@
+     }
+ }
+ 
+-#[cfg(target_os = "linux")]
++#[cfg(any(target_os = "linux", target_os = "android"))]
+ thread_local! {
+     static PE: std::cell::Cell<Option<(i32, i32)>> = const { std::cell::Cell::new(None) };
+ }
+ 
+ /// perf_event_attr, the first 64 bytes (PERF_ATTR_SIZE_VER0)
+-#[cfg(target_os = "linux")]
++#[cfg(any(target_os = "linux", target_os = "android"))]
+ #[repr(C)]
+ struct PerfAttr {
+     type_: u32,
+@@ -210,13 +212,13 @@
+ }
+ 
+ /// PERF_TYPE_HARDWARE, config 0 = cycles, 1 = instructions; user mode only.
+-#[cfg(target_os = "linux")]
++#[cfg(any(target_os = "linux", target_os = "android"))]
+ fn perf_open(config: u64) -> i32 {
+     let a = PerfAttr { type_: 0, size: 64, config, sample_period: 0, sample_type: 0, read_format: 0, flags: (1 << 5) | (1 << 6), wakeup: 0, bp_type: 0, bp_addr: 0 };
+     unsafe { libc::syscall(libc::SYS_perf_event_open, &a as *const PerfAttr, 0, -1, -1, 0) as i32 }
+ }
+ 
+-#[cfg(target_os = "linux")]
++#[cfg(any(target_os = "linux", target_os = "android"))]
+ fn perf_read(fd: i32) -> u64 {
+     if fd < 0 {
+         return 0;
+--- a/crates/fm1-eng/src/mem.rs
++++ b/crates/fm1-eng/src/mem.rs
+@@ -28,7 +28,7 @@
+ use libc::{mmap, mprotect, munmap, MAP_FAILED, MAP_FIXED, MAP_PRIVATE, PROT_NONE, PROT_READ, PROT_WRITE};
+ #[cfg(target_os = "macos")]
+ use libc::MAP_ANON;
+-#[cfg(target_os = "linux")]
++#[cfg(any(target_os = "linux", target_os = "android"))]
+ use libc::MAP_ANONYMOUS as MAP_ANON;
+ 
+ #[cfg(target_os = "macos")]
+@@ -58,7 +58,7 @@
+     pub ram_src: Vec<(u32, usize, *mut u8)>,
+     pub xip_len: usize,
+     /// Linux: the Soc's original buffers (which Ram, data or code flags), to swap back
+-    #[cfg(target_os = "linux")]
++    #[cfg(any(target_os = "linux", target_os = "android"))]
+     saved: Vec<(u8, bool, Vec<u8>, usize)>,
+ }
+ 
+@@ -78,7 +78,7 @@
+ 
+ /// Linux: move `v` into a memfd mapped at a fresh host address (returned, with its length); the
+ /// original buffer is returned for `release`. The mapping's length is whole pages.
+-#[cfg(target_os = "linux")]
++#[cfg(any(target_os = "linux", target_os = "android"))]
+ fn share(v: &mut Vec<u8>) -> (Vec<u8>, i32, usize) {
+     let len = v.len();
+     let plen = len.div_ceil(PAGE).max(1) * PAGE;
+@@ -95,7 +95,7 @@
+ }
+ 
+ /// Linux: map `fd`'s first `len` bytes (whole pages) at `at`.
+-#[cfg(target_os = "linux")]
++#[cfg(any(target_os = "linux", target_os = "android"))]
+ fn map_at(at: *mut u8, fd: i32, len: usize) {
+     if len == 0 {
+         return;
+@@ -146,7 +146,7 @@
+         let g_len = 1usize << 32;
+         let g = reserve(g_len, PROT_NONE);
+         let mut ram_src = vec![];
+-        #[cfg(target_os = "linux")]
++        #[cfg(any(target_os = "linux", target_os = "android"))]
+         let mut saved = vec![];
+         // code flags: words of guest 0x01C0_0000.. (RAM) at F + 0x0070_0000..; SRAM2's and the
+         // overlay's (0x007C_0000.., 0x0100_0000..) read as zeros. Reserve F + 0x0070_0000 ..
+@@ -177,7 +177,7 @@
+                     remap(flags_res, r.code.as_mut_ptr(), whole / 4);
+                 }
+             }
+-            #[cfg(target_os = "linux")]
++            #[cfg(any(target_os = "linux", target_os = "android"))]
+             {
+                 let (old, fd, _) = share(&mut r.data);
+                 saved.push((k, false, old, fd as usize));
+@@ -214,7 +214,7 @@
+             f,
+             ram_src,
+             xip_len: whole,
+-            #[cfg(target_os = "linux")]
++            #[cfg(any(target_os = "linux", target_os = "android"))]
+             saved,
+         }
+     }
+@@ -223,7 +223,7 @@
+     /// or used without the engine. macOS: nothing to do. The mapping is gone after.
+     #[allow(unused_mut)]
+     pub fn release(mut self, soc: &mut fm1_soc::Soc) {
+-        #[cfg(target_os = "linux")]
++        #[cfg(any(target_os = "linux", target_os = "android"))]
+         for (k, code, mut old, _) in std::mem::take(&mut self.saved) {
+             let r = match k {
+                 0 => &mut soc.ram,
+@@ -266,7 +266,7 @@
+ impl Drop for GuestMem {
+     fn drop(&mut self) {
+         // (Linux: buffers not given back stay mapped for the Soc that still uses them)
+-        #[cfg(target_os = "linux")]
++        #[cfg(any(target_os = "linux", target_os = "android"))]
+         std::mem::forget(std::mem::take(&mut self.saved));
+         unsafe {
+             munmap(self.g as *mut c_void, self.g_len);
+--- a/crates/fm1-eng/src/engine.rs
++++ b/crates/fm1-eng/src/engine.rs
+@@ -613,7 +613,7 @@
+             return;
+         }
+         // (Linux: the mapping moved the Soc's buffers, so a changed key is another Soc)
+-        #[cfg(target_os = "linux")]
++        #[cfg(any(target_os = "linux", target_os = "android"))]
+         assert!(self.mem.is_none(), "an engine serves one Soc (release it first)");
+         self.mem = None;
+         let m = GuestMem::new(soc);
+--- a/crates/fm1-eng/src/prof.rs
++++ b/crates/fm1-eng/src/prof.rs
+@@ -57,7 +57,7 @@
+ /// on CLOCK_THREAD_CPUTIME_ID aimed at this thread; macOS: the process timer). False if refused.
+ pub fn start_thread(us: i64, range: (usize, usize)) -> bool {
+     set_range(range);
+-    #[cfg(target_os = "linux")]
++    #[cfg(any(target_os = "linux", target_os = "android"))]
+     unsafe {
+         crate::sys::install(libc::SIGPROF, on_prof, libc::SA_RESTART);
+         let mut sev: libc::sigevent = std::mem::zeroed();
+@@ -72,7 +72,7 @@
+         let its = libc::itimerspec { it_interval: ts, it_value: ts };
+         libc::timer_settime(t, 0, &its, std::ptr::null_mut()) == 0
+     }
+-    #[cfg(not(target_os = "linux"))]
++    #[cfg(not(any(target_os = "linux", target_os = "android")))]
+     {
+         start(us, range);
+         true
+--- a/crates/fm1-eng/src/harness.rs
++++ b/crates/fm1-eng/src/harness.rs
+@@ -81,7 +81,7 @@
+ }
+ 
+ /// The Soc's RAM bytes.
+-pub fn ram_soc(soc: &mut fm1_soc::Soc) -> &'static [u8] {
++pub fn ram_soc(soc: &mut fm1_soc::Soc) -> &[u8] {
+     let j = fm1_core::Bus::jit_mem(soc).expect("soc has a RAM view");
+     unsafe { std::slice::from_raw_parts(j.ram, j.ram_len as usize) }
+ }
