@@ -1,0 +1,20 @@
+33807 distinct encodings from 2 packages
+terminator [00, 02]
+690 encodings placed, by kind:
+  BitExt 51
+  BitExt# 9
+  BitIns 98
+  BitIns# 62
+  BlockMove 19
+  DecBr 51
+  StWSp 400
+DIFF DecBr at 0x1c00400 regs [01ce8bdf, 42bc55e9, 3677dd6c, 01ca9684, 09487439, 01c83844, 01ce2770, 7f800000, ff800000, 01ce187c, 0002b808, 90c82920, 01ce2710, ff800000, 3f425ac8, 0003c1e4] sp 0x1c9bf24 rets 0x4b87530 flags 11: state
+   interp Snap { pc: 1c003fe, regs: [1ce8bde, 42bc55e9, 3677dd6c, 1ca9684, 9487439, 1c83844, 1ce2770, 7f800000, ff800000, 1ce187c, 2b808, 90c82920, 1ce2710, ff800000, 3f425ac8, 3c1e4], sp: 1c9bf24, ssp: 0, usp: 0, user: false, user_irq: 0, rets: 4b87530, insn: 0, rep: (0, 0, 0), pred: [], flags: 0, sregs: [0, 0, 0, 0, 0, 0, 0], pair: false, ie: false, levels: [], nest_ok: false, hold: 0 }
+   engine Snap { pc: 1c003fe, regs: [1ce8bdd, 42bc55e9, 3677dd6c, 1ca9684, 9487439, 1c83844, 1ce2770, 7f800000, ff800000, 1ce187c, 2b808, 90c82920, 1ce2710, ff800000, 3f425ac8, 3c1e4], sp: 1c9bf24, ssp: 0, usp: 0, user: false, user_irq: 0, rets: 4b87530, insn: 0, rep: (0, 0, 0), pred: [], flags: 0, sregs: [0, 0, 0, 0, 0, 0, 0], pair: false, ie: false, levels: [], nest_ok: false, hold: 0 }
+DIFF DecBr at 0x1c004b0 regs [01cb05f6, 4c7e1806, c843907d, 01ceeccd, 341b3204, 00042368, 01c9e437, e7cdacdc, 7f800000, 80000000, 01cb1a6f, 0000000f, 01cba5c4, 00040f34, 09ff5a07, 0002c038] sp 0x1c9c3f8 rets 0x35fd4c0 flags 9: state
+   interp Snap { pc: 1c004ac, regs: [1cb05f6, 4c7e1806, c843907c, 1ceeccd, 341b3204, 42368, 1c9e437, e7cdacdc, 7f800000, 80000000, 1cb1a6f, f, 1cba5c4, 40f34, 9ff5a07, 2c038], sp: 1c9c3f8, ssp: 0, usp: 0, user: false, user_irq: 0, rets: 35fd4c0, insn: 0, rep: (0, 0, 0), pred: [], flags: 0, sregs: [0, 0, 0, 0, 0, 0, 0], pair: false, ie: false, levels: [], nest_ok: false, hold: 0 }
+   engine Snap { pc: 1c004ac, regs: [1cb05f6, 4c7e1806, c843907b, 1ceeccd, 341b3204, 42368, 1c9e437, e7cdacdc, 7f800000, 80000000, 1cb1a6f, f, 1cba5c4, 40f34, 9ff5a07, 2c038], sp: 1c9c3f8, ssp: 0, usp: 0, user: false, user_irq: 0, rets: 35fd4c0, insn: 0, rep: (0, 0, 0), pred: [], flags: 0, sregs: [0, 0, 0, 0, 0, 0, 0], pair: false, ie: false, levels: [], nest_ok: false, hold: 0 }
+singles: 1238 runs, 38 differing
+sequences: 120 runs, 0 differing
+L0: 1358 runs, 38 differing; kinds with differences: [("DecBr", 38)]
+engine: 770 blocks, io 0 esc 36 faults 21

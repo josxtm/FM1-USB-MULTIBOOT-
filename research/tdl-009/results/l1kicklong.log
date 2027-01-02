@@ -1,0 +1,5 @@
+guest 1120 ms, core 0 153907565 insns (15391 chunks of 10000), core 1 1078391 insns
+host: oracle 42.8 s, engine 18.4 s (8 M guest insns/s)
+engine: 3842 blocks translated (460.7 ms), 208784 entries, translated 99.84% / interpreted 0.16% of core 0's instructions, 7 returned to step
+  exits by reason [0, 4089, 273, 145668, 0, 58754, 0, 0]; io 1667494 esc 227327 flags 30651437 smc 0 faults 845 invalidated 0 links 4086 fallback 0
+SAME (state every chunk, memory every 100 chunks and at the end)

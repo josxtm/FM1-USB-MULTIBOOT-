@@ -1,0 +1,23 @@
+
+running 6 tests
+test midi::tests::default_map ... MIDI: C4 100
+MIDI: CC74 10  KNOB1 +0
+MIDI: CC74 13  KNOB1 +3
+MIDI: CC71 20  KNOB2 +0
+MIDI: CC71 18  KNOB2 -2
+MIDI: CC76 64  MASTER
+MIDI: CC64 127  thru
+MIDI: PC 5  PRESETS +0
+MIDI: PC 7  PRESETS +2
+MIDI: ch10 C2 100  thru
+MIDI: F2 90
+MIDI: bend +0
+ok
+test midi::tests::parse ... MIDI: midi.ini line 8: not understood: cc 200 = KNOB2
+ok
+test update::tests::sums_and_release ... ok
+test update::tests::targets ... ok
+test update::tests::unpacks ... ok
+test update::tests::versions ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.32s

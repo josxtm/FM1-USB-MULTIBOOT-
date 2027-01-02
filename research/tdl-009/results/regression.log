@@ -1,0 +1,40 @@
+prototype.py: OK
+test_prototype.py: OK
+verification.txt: OK
+README.md: OK
+transport.py: OK
+test_transport.py: OK
+verification.txt: OK
+README.md: OK
+preflight.py: OK
+test_preflight.py: OK
+verification.txt: OK
+README.md: OK
+regression-003.txt: OK
+regression-004.txt: OK
+inspect_offline.py: OK
+test_offline.py: OK
+verification.txt: OK
+catalog-audit.txt: OK
+README.md: OK
+----------------------------------------------------------------------
+Ran 10 tests in 0.017s
+
+OK
+----------------------------------------------------------------------
+Ran 15 tests in 0.001s
+
+OK
+----------------------------------------------------------------------
+Ran 31 tests in 0.381s
+
+OK
+----------------------------------------------------------------------
+Ran 36 tests in 0.085s
+
+OK
+----------------------------------------------------------------------
+Ran 32 tests in 1.222s
+
+OK
+TDL-003/004/007/008/009 [10, 15, 31, 36, 32] PASS 124

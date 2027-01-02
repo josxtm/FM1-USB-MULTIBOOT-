@@ -1,0 +1,6 @@
+t=300 ms=301/301 lcd_equal=true revisions=58845/58845 change=false resets=0/0 pending=4/4 dma=29/28
+t=450 ms=450/452 lcd_equal=true revisions=58845/58845 change=false resets=0/0 pending=3/3 dma=54/55
+t=560 ms=562/562 lcd_equal=true revisions=58845/58845 change=false resets=0/0 pending=2/2 dma=74/74
+t=655 ms=655/655 lcd_equal=true revisions=124368/124368 change=true resets=0/0 pending=1/1 dma=89/89
+t=800 ms=800/800 lcd_equal=true revisions=124368/124368 change=false resets=0/0 pending=0/0 dma=114/114
+blank=false lcd_change_observed=true flash_delta_equal=true changed_sectors=0/0

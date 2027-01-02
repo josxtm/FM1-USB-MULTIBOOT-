@@ -1,0 +1,4 @@
+set -eu
+sdl=$(echo "$CARGO_HOME"/registry/src/*/sdl2-sys-0.37.0/SDL)
+cmake -S "$sdl" -B ndk/sdl -DCMAKE_TOOLCHAIN_FILE="$ANDROID_NDK_HOME/build/cmake/android.toolchain.cmake" -DANDROID_ABI=arm64-v8a -DANDROID_PLATFORM=android-31 -DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DCMAKE_BUILD_TYPE=Release -DSDL_SENSOR=OFF -DSDL_STATIC=OFF -DSDL_SHARED=ON -DSDL_TEST=OFF -DSDL_TESTS=OFF
+cmake --build ndk/sdl -j2 --target SDL2

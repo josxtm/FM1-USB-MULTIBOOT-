@@ -1,0 +1,12 @@
+
+running 8 tests
+test asm::tests::bitmask_known ... ok
+test ctx::offsets ... ok
+test trans::t4_tests::t4_fast_is_the_divided_count ... ok
+test wait::tests::checked_shapes ... ok
+test wait::tests::far_bounds ... ok
+test wait::tests::plain_conditions ... ok
+test wait::tests::random_waits ... ok
+test wait::tests::rounds_are_the_rounds_that_run ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 12.80s

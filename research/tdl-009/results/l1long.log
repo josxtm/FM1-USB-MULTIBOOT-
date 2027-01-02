@@ -1,0 +1,6 @@
+chunk 20000: guest 919 ms, core 0 200000000 insns, host 241 s
+guest 1150 ms, core 0 249620000 insns (24962 chunks of 10000), core 1 0 insns
+host: oracle 172.6 s, engine 125.3 s (2 M guest insns/s)
+engine: 3069 blocks translated (1195.1 ms), 5014526 entries, translated 98.02% / interpreted 0.03% of core 0's instructions, 9734146 returned to step
+  exits by reason [0, 4870767, 528, 42598, 4068, 96565, 0, 0]; io 603748 esc 2066 flags 75480959 smc 0 faults 389 invalidated 0 links 3564 fallback 0
+SAME (state every chunk, memory every 100 chunks and at the end)

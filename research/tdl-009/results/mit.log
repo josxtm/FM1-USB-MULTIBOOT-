@@ -1,0 +1,7 @@
+0x856014 (old) matched ["FM-1"]
+0xB36014 (new) matched ["FM-1", "SMK-37 Pro / Elite"]
+0xEB6014 (old) matched ["SMK-37 Pro / Elite"]
+0xFFFFFF matched []
+corpus/astra-0.1.fwsc FM-1_44000100 602112 2
+corpus/fm-kick-0.5.1.fwsc FM-1_222 602112 2
+corpus/smileyface-1.3.0-tutorialtime.fwsc FM-1_303 602112 2

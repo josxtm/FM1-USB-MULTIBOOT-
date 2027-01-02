@@ -1,0 +1,116 @@
+33807 distinct encodings from 2 packages
+terminator [00, 02]
+51 encodings placed, by kind:
+  DecBr 51
+trace pc=0x1c00400 requested=1 interp=Ok((1, false))/0x1c003fe engine=Ok((1, false))/0x1c003fe equal_registers=true
+trace pc=0x1c00400 requested=1 interp=Ok((1, false))/0x1c003fe engine=Ok((3, true))/0x1c003fe equal_registers=false
+DIFF DecBr at 0x1c00400 regs [01ce8bdf, 42bc55e9, 3677dd6c, 01ca9684, 09487439, 01c83844, 01ce2770, 7f800000, ff800000, 01ce187c, 0002b808, 90c82920, 01ce2710, ff800000, 3f425ac8, 0003c1e4] sp 0x1c9bf24 rets 0x4b87530 flags 11: state
+   interp Snap { pc: 1c003fe, regs: [1ce8bde, 42bc55e9, 3677dd6c, 1ca9684, 9487439, 1c83844, 1ce2770, 7f800000, ff800000, 1ce187c, 2b808, 90c82920, 1ce2710, ff800000, 3f425ac8, 3c1e4], sp: 1c9bf24, ssp: 0, usp: 0, user: false, user_irq: 0, rets: 4b87530, insn: 0, rep: (0, 0, 0), pred: [], flags: 0, sregs: [0, 0, 0, 0, 0, 0, 0], pair: false, ie: false, levels: [], nest_ok: false, hold: 0 }
+   engine Snap { pc: 1c003fe, regs: [1ce8bdd, 42bc55e9, 3677dd6c, 1ca9684, 9487439, 1c83844, 1ce2770, 7f800000, ff800000, 1ce187c, 2b808, 90c82920, 1ce2710, ff800000, 3f425ac8, 3c1e4], sp: 1c9bf24, ssp: 0, usp: 0, user: false, user_irq: 0, rets: 4b87530, insn: 0, rep: (0, 0, 0), pred: [], flags: 0, sregs: [0, 0, 0, 0, 0, 0, 0], pair: false, ie: false, levels: [], nest_ok: false, hold: 0 }
+trace pc=0x1c00410 requested=1 interp=Ok((1, false))/0x1c0040c engine=Ok((1, false))/0x1c0040c equal_registers=true
+trace pc=0x1c00410 requested=1 interp=Ok((1, false))/0x1c0040c engine=Ok((4, true))/0x1c0040c equal_registers=false
+DIFF DecBr at 0x1c00410 regs [ff800000, 01c8d42a, 00011b2c, 01ce0b14, 2b9f5a4f, 01ca4ed4, 00027188, 01c97a32, 01cc541d, 1738e48e, 01ce1aaa, 01cc8b9b, 01cc2287, 01cb0820, 00000017, 01cd2667] sp 0x1c890fc rets 0x16789e2 flags 0: state
+   interp Snap { pc: 1c0040c, regs: [ff800000, 1c8d42a, 11b2b, 1ce0b14, 2b9f5a4f, 1ca4ed4, 27188, 1c97a32, 1cc541d, 1738e48e, 1ce1aaa, 1cc8b9b, 1cc2287, 1cb0820, 17, 1cd2667], sp: 1c890fc, ssp: 0, usp: 0, user: false, user_irq: 0, rets: 16789e2, insn: 0, rep: (0, 0, 0), pred: [], flags: 0, sregs: [0, 0, 0, 0, 0, 0, 0], pair: false, ie: false, levels: [], nest_ok: false, hold: 0 }
+   engine Snap { pc: 1c0040c, regs: [ff800000, 1c8d42a, 11b2a, 1ce0b14, 2b9f5a4f, 1ca4ed4, 27188, 1c97a32, 1cc541d, 1738e48e, 1ce1aaa, 1cc8b9b, 1cc2287, 1cb0820, 17, 1cd2667], sp: 1c890fc, ssp: 0, usp: 0, user: false, user_irq: 0, rets: 16789e2, insn: 0, rep: (0, 0, 0), pred: [], flags: 0, sregs: [0, 0, 0, 0, 0, 0, 0], pair: false, ie: false, levels: [], nest_ok: false, hold: 0 }
+trace pc=0x1c00420 requested=1 interp=Ok((1, false))/0x1c0041e engine=Ok((1, false))/0x1c0041e equal_registers=true
+trace pc=0x1c00420 requested=1 interp=Ok((1, false))/0x1c0041e engine=Ok((3, true))/0x1c0041e equal_registers=false
+trace pc=0x1c00430 requested=1 interp=Ok((1, false))/0x1c00426 engine=Ok((1, false))/0x1c00426 equal_registers=true
+trace pc=0x1c00430 requested=1 interp=Ok((1, false))/0x1c00426 engine=Ok((1, false))/0x1c00426 equal_registers=true
+trace pc=0x1c00440 requested=1 interp=Ok((1, false))/0x1c00438 engine=Ok((1, false))/0x1c00438 equal_registers=true
+trace pc=0x1c00440 requested=1 interp=Ok((1, false))/0x1c00438 engine=Ok((6, true))/0x1c00438 equal_registers=false
+trace pc=0x1c00450 requested=1 interp=Ok((1, false))/0x1c00444 engine=Ok((1, false))/0x1c00444 equal_registers=true
+trace pc=0x1c00450 requested=1 interp=Ok((1, false))/0x1c00444 engine=Ok((1, false))/0x1c00444 equal_registers=true
+trace pc=0x1c00460 requested=1 interp=Ok((1, false))/0x1c00454 engine=Ok((1, false))/0x1c00454 equal_registers=true
+trace pc=0x1c00460 requested=1 interp=Ok((1, false))/0x1c00454 engine=Ok((1, false))/0x1c00454 equal_registers=true
+trace pc=0x1c00470 requested=1 interp=Ok((1, false))/0x1c00468 engine=Ok((1, false))/0x1c00468 equal_registers=true
+trace pc=0x1c00470 requested=1 interp=Ok((1, false))/0x1c00468 engine=Ok((6, true))/0x1c00468 equal_registers=false
+trace pc=0x1c00480 requested=1 interp=Ok((1, false))/0x1c0047a engine=Ok((1, false))/0x1c0047a equal_registers=true
+trace pc=0x1c00480 requested=1 interp=Ok((1, false))/0x1c0047a engine=Ok((5, true))/0x1c0047a equal_registers=false
+trace pc=0x1c00490 requested=1 interp=Ok((1, false))/0x1c0047e engine=Ok((1, false))/0x1c0047e equal_registers=true
+trace pc=0x1c00490 requested=1 interp=Ok((1, false))/0x1c0047e engine=Ok((3, true))/0x1c0047a equal_registers=false
+trace pc=0x1c004a0 requested=1 interp=Ok((1, false))/0x1c00490 engine=Ok((1, false))/0x1c00490 equal_registers=true
+trace pc=0x1c004a0 requested=1 interp=Ok((1, false))/0x1c00490 engine=Ok((2, true))/0x1c0047e equal_registers=false
+trace pc=0x1c004b0 requested=1 interp=Ok((1, false))/0x1c00452 engine=Ok((1, false))/0x1c00452 equal_registers=true
+trace pc=0x1c004b0 requested=1 interp=Ok((1, false))/0x1c00452 engine=Ok((1, false))/0x1c00452 equal_registers=true
+trace pc=0x1c004c0 requested=1 interp=Ok((1, false))/0x1c004b4 engine=Ok((1, false))/0x1c004b4 equal_registers=true
+trace pc=0x1c004c0 requested=1 interp=Ok((1, false))/0x1c004b4 engine=Ok((1, false))/0x1c004b4 equal_registers=true
+trace pc=0x1c004d0 requested=1 interp=Ok((1, false))/0x1c003ca engine=Ok((1, false))/0x1c003ca equal_registers=true
+trace pc=0x1c004d0 requested=1 interp=Ok((1, false))/0x1c003ca engine=Ok((29, false))/0x1c003fe equal_registers=false
+trace pc=0x1c004e0 requested=1 interp=Ok((1, false))/0x1c004b2 engine=Ok((1, false))/0x1c004b2 equal_registers=true
+trace pc=0x1c004e0 requested=1 interp=Ok((1, false))/0x1c004b2 engine=Ok((7, false))/0x1c004b4 equal_registers=false
+trace pc=0x1c004f0 requested=1 interp=Ok((1, false))/0x1c004d2 engine=Ok((1, false))/0x1c004d2 equal_registers=true
+trace pc=0x1c004f0 requested=1 interp=Ok((1, false))/0x1c004d2 engine=Ok((1, false))/0x1c004d2 equal_registers=true
+trace pc=0x1c00500 requested=1 interp=Ok((1, false))/0x1c004ec engine=Ok((1, false))/0x1c004ec equal_registers=true
+trace pc=0x1c00500 requested=1 interp=Ok((1, false))/0x1c004ec engine=Ok((4, true))/0x1c004d2 equal_registers=false
+trace pc=0x1c00510 requested=1 interp=Ok((1, false))/0x1c0050e engine=Ok((1, false))/0x1c0050e equal_registers=true
+trace pc=0x1c00510 requested=1 interp=Ok((1, false))/0x1c0050e engine=Ok((3, true))/0x1c0050e equal_registers=false
+trace pc=0x1c00520 requested=1 interp=Ok((1, false))/0x1c00516 engine=Ok((1, false))/0x1c00516 equal_registers=true
+trace pc=0x1c00520 requested=1 interp=Ok((1, false))/0x1c00516 engine=Ok((1, false))/0x1c00516 equal_registers=true
+trace pc=0x1c00530 requested=1 interp=Ok((1, false))/0x1c0052e engine=Ok((1, false))/0x1c0052e equal_registers=true
+trace pc=0x1c00530 requested=1 interp=Ok((1, false))/0x1c0052e engine=Ok((3, true))/0x1c0052e equal_registers=false
+trace pc=0x1c00540 requested=1 interp=Ok((1, false))/0x1c0053c engine=Ok((1, false))/0x1c0053c equal_registers=true
+trace pc=0x1c00540 requested=1 interp=Ok((1, false))/0x1c0053c engine=Ok((4, true))/0x1c0053c equal_registers=false
+trace pc=0x1c00550 requested=1 interp=Ok((1, false))/0x1c0054e engine=Ok((1, false))/0x1c0054e equal_registers=true
+trace pc=0x1c00550 requested=1 interp=Ok((1, false))/0x1c0054e engine=Ok((3, true))/0x1c0054e equal_registers=false
+trace pc=0x1c00560 requested=1 interp=Ok((1, false))/0x1c0054c engine=Ok((1, false))/0x1c0054c equal_registers=true
+trace pc=0x1c00560 requested=1 interp=Ok((1, false))/0x1c0054c engine=Ok((4, false))/0x1c0054e equal_registers=false
+trace pc=0x1c00570 requested=1 interp=Ok((1, false))/0x1c00564 engine=Ok((1, false))/0x1c00564 equal_registers=true
+trace pc=0x1c00570 requested=1 interp=Ok((1, false))/0x1c00564 engine=Ok((1, false))/0x1c00564 equal_registers=true
+trace pc=0x1c00580 requested=1 interp=Ok((1, false))/0x1c0057c engine=Ok((1, false))/0x1c0057c equal_registers=true
+trace pc=0x1c00580 requested=1 interp=Ok((1, false))/0x1c0057c engine=Ok((4, true))/0x1c0057c equal_registers=false
+trace pc=0x1c00590 requested=1 interp=Ok((1, false))/0x1c00550 engine=Ok((1, false))/0x1c00550 equal_registers=true
+trace pc=0x1c00590 requested=1 interp=Ok((1, false))/0x1c00550 engine=Ok((2, true))/0x1c0054e equal_registers=false
+trace pc=0x1c005a0 requested=1 interp=Ok((1, false))/0x1c00592 engine=Ok((1, false))/0x1c00592 equal_registers=true
+trace pc=0x1c005a0 requested=1 interp=Ok((1, false))/0x1c00592 engine=Ok((1, false))/0x1c00592 equal_registers=true
+trace pc=0x1c005b0 requested=1 interp=Ok((1, false))/0x1c005ac engine=Ok((1, false))/0x1c005ac equal_registers=true
+trace pc=0x1c005b0 requested=1 interp=Ok((1, false))/0x1c005ac engine=Ok((4, true))/0x1c005ac equal_registers=false
+trace pc=0x1c005c0 requested=1 interp=Ok((1, false))/0x1c005b4 engine=Ok((1, false))/0x1c005b4 equal_registers=true
+trace pc=0x1c005c0 requested=1 interp=Ok((1, false))/0x1c005b4 engine=Ok((1, false))/0x1c005b4 equal_registers=true
+trace pc=0x1c005d0 requested=1 interp=Ok((1, false))/0x1c005cc engine=Ok((1, false))/0x1c005cc equal_registers=true
+trace pc=0x1c005d0 requested=1 interp=Ok((1, false))/0x1c005cc engine=Ok((4, true))/0x1c005cc equal_registers=false
+trace pc=0x1c005e0 requested=1 interp=Ok((1, false))/0x1c005de engine=Ok((1, false))/0x1c005de equal_registers=true
+trace pc=0x1c005e0 requested=1 interp=Ok((1, false))/0x1c005de engine=Ok((3, true))/0x1c005de equal_registers=false
+trace pc=0x1c005f0 requested=1 interp=Ok((1, false))/0x1c005ea engine=Ok((1, false))/0x1c005ea equal_registers=true
+trace pc=0x1c005f0 requested=1 interp=Ok((1, false))/0x1c005ea engine=Ok((5, true))/0x1c005ea equal_registers=false
+trace pc=0x1c00600 requested=1 interp=Ok((1, false))/0x1c005e4 engine=Ok((1, false))/0x1c005e4 equal_registers=true
+trace pc=0x1c00600 requested=1 interp=Ok((1, false))/0x1c005e4 engine=Ok((1, false))/0x1c005e4 equal_registers=true
+trace pc=0x1c00610 requested=1 interp=Ok((1, false))/0x1c0060c engine=Ok((1, false))/0x1c0060c equal_registers=true
+trace pc=0x1c00610 requested=1 interp=Ok((1, false))/0x1c0060c engine=Ok((4, true))/0x1c0060c equal_registers=false
+trace pc=0x1c00620 requested=1 interp=Ok((1, false))/0x1c0061a engine=Ok((1, false))/0x1c0061a equal_registers=true
+trace pc=0x1c00620 requested=1 interp=Ok((1, false))/0x1c0061a engine=Ok((5, true))/0x1c0061a equal_registers=false
+trace pc=0x1c00630 requested=1 interp=Ok((1, false))/0x1c0061a engine=Ok((1, false))/0x1c0061a equal_registers=true
+trace pc=0x1c00630 requested=1 interp=Ok((1, false))/0x1c0061a engine=Ok((5, true))/0x1c0061a equal_registers=false
+trace pc=0x1c00640 requested=1 interp=Ok((1, false))/0x1c0062e engine=Ok((1, false))/0x1c0062e equal_registers=true
+trace pc=0x1c00640 requested=1 interp=Ok((1, false))/0x1c0062e engine=Ok((3, true))/0x1c0061a equal_registers=false
+trace pc=0x1c00650 requested=1 interp=Ok((1, false))/0x1c00634 engine=Ok((1, false))/0x1c00634 equal_registers=true
+trace pc=0x1c00650 requested=1 interp=Ok((1, false))/0x1c00634 engine=Ok((1, false))/0x1c00634 equal_registers=true
+trace pc=0x1c00660 requested=1 interp=Ok((1, false))/0x1c00580 engine=Ok((1, false))/0x1c00580 equal_registers=true
+trace pc=0x1c00660 requested=1 interp=Ok((1, false))/0x1c00580 engine=Ok((2, true))/0x1c0057c equal_registers=false
+trace pc=0x1c00670 requested=1 interp=Ok((1, false))/0x1c0065a engine=Ok((1, false))/0x1c0065a equal_registers=true
+trace pc=0x1c00670 requested=1 interp=Ok((1, false))/0x1c0065a engine=Ok((5, true))/0x1c00580 equal_registers=false
+trace pc=0x1c00680 requested=1 interp=Ok((1, false))/0x1c00668 engine=Ok((1, false))/0x1c00668 equal_registers=true
+trace pc=0x1c00680 requested=1 interp=Ok((1, false))/0x1c00668 engine=Ok((6, true))/0x1c0065a equal_registers=false
+trace pc=0x1c00690 requested=1 interp=Ok((1, false))/0x1c00686 engine=Ok((1, false))/0x1c00686 equal_registers=true
+trace pc=0x1c00690 requested=1 interp=Ok((1, false))/0x1c00686 engine=Ok((1, false))/0x1c00686 equal_registers=true
+trace pc=0x1c006a0 requested=1 interp=Ok((1, false))/0x1c00654 engine=Ok((1, false))/0x1c00654 equal_registers=true
+trace pc=0x1c006a0 requested=1 interp=Ok((1, false))/0x1c00654 engine=Ok((1, false))/0x1c00654 equal_registers=true
+trace pc=0x1c006b0 requested=1 interp=Ok((1, false))/0x1c00650 engine=Ok((1, false))/0x1c00650 equal_registers=true
+trace pc=0x1c006b0 requested=1 interp=Ok((1, false))/0x1c00650 engine=Ok((2, true))/0x1c00634 equal_registers=false
+trace pc=0x1c006c0 requested=1 interp=Ok((1, false))/0x1c006ba engine=Ok((1, false))/0x1c006ba equal_registers=true
+trace pc=0x1c006c0 requested=1 interp=Ok((1, false))/0x1c006ba engine=Ok((5, true))/0x1c006ba equal_registers=false
+trace pc=0x1c006d0 requested=1 interp=Ok((1, false))/0x1c006b4 engine=Ok((1, false))/0x1c006b4 equal_registers=true
+trace pc=0x1c006d0 requested=1 interp=Ok((1, false))/0x1c006b4 engine=Ok((1, false))/0x1c006b4 equal_registers=true
+trace pc=0x1c006e0 requested=1 interp=Ok((1, false))/0x1c0066c engine=Ok((1, false))/0x1c0066c equal_registers=true
+trace pc=0x1c006e0 requested=1 interp=Ok((1, false))/0x1c0066c engine=Ok((4, true))/0x1c0065a equal_registers=false
+trace pc=0x1c006f0 requested=1 interp=Ok((1, false))/0x1c006e0 engine=Ok((1, false))/0x1c006e0 equal_registers=true
+trace pc=0x1c006f0 requested=1 interp=Ok((1, false))/0x1c006e0 engine=Ok((2, true))/0x1c0066c equal_registers=false
+trace pc=0x1c00700 requested=1 interp=Ok((1, false))/0x1c006f0 engine=Ok((1, false))/0x1c006f0 equal_registers=true
+trace pc=0x1c00700 requested=1 interp=Ok((1, false))/0x1c006f0 engine=Ok((2, true))/0x1c006e0 equal_registers=false
+trace pc=0x1c00710 requested=1 interp=Ok((1, false))/0x1bfce88 engine=Ok((1, false))/0x1bfce88 equal_registers=true
+trace pc=0x1c00710 requested=1 interp=Ok((1, false))/0x1bfce88 engine=Ok((1, false))/0x1bfce88 equal_registers=true
+trace pc=0x1c00720 requested=1 interp=Ok((1, false))/0x1c0045a engine=Ok((1, false))/0x1c0045a equal_registers=true
+trace pc=0x1c00720 requested=1 interp=Ok((1, false))/0x1c0045a engine=Ok((5, true))/0x1c00454 equal_registers=false
+singles: 102 runs, 35 differing
+sequences: 0 runs, 0 differing
+L0: 102 runs, 35 differing; kinds with differences: [("DecBr", 35)]
+engine: 79 blocks, io 0 esc 0 faults 0

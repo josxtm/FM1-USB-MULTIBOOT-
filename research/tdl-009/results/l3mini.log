@@ -1,0 +1,6 @@
+soak: 26 arena flushes, 213 faults handled before the last flush, 16 host s
+guest 160 ms, core 0 26210000 insns (2621 chunks of 10000), core 1 0 insns
+host: oracle 13.0 s, engine 1.0 s (27 M guest insns/s)
+engine: 381 blocks translated (98.7 ms), 5846 entries, translated 99.99% / interpreted 0.01% of core 0's instructions, 7 returned to step
+  exits by reason [0, 312, 38, 2905, 0, 2591, 0, 0]; io 17055 esc 2 flags 68027 smc 0 faults 0 invalidated 0 links 309 fallback 0
+SAME (state every chunk, memory every 20 chunks and at the end)

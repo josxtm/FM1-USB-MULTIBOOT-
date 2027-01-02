@@ -1,0 +1,14 @@
+33807 distinct encodings from 2 packages
+terminator [00, 02]
+690 encodings placed, by kind:
+  BitExt 51
+  BitExt# 9
+  BitIns 98
+  BitIns# 62
+  BlockMove 19
+  DecBr 51
+  StWSp 400
+singles: 1238 runs, 0 differing
+sequences: 120 runs, 0 differing
+L0: 1358 runs, 0 differing; kinds with differences: []
+engine: 871 blocks, io 0 esc 27 faults 14
