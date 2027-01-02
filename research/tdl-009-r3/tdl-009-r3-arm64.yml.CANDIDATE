@@ -1,0 +1,37 @@
+# INERT. Never commit this file under .github/workflows while admission is PENDING.
+name: TDL-009 R3 ARM64 single isolated lab
+on:
+  push:
+    branches: [test/tdl-009-r3-arm64]
+    paths: ['.github/workflows/tdl-009-r3-arm64.yml']
+permissions: {}
+concurrency:
+  group: tdl-009-r3-arm64-once
+  cancel-in-progress: false
+jobs:
+  lab:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-22.04-arm
+    timeout-minutes: 10
+    steps:
+      - name: Custodian-gated preparation and single bounded execution
+        shell: bash
+        env:
+          ADMISSION_COMMENT: 'PENDING'
+          CANDIDATE_COMMIT: 'PENDING'
+        run: |
+          set -euo pipefail
+          [[ "$ADMISSION_COMMENT" =~ ^[0-9]+$ ]]
+          [[ "$CANDIDATE_COMMIT" =~ ^[0-9a-f]{40}$ ]]
+          export TDL_CANDIDATE_DIR="$(mktemp -d)"
+          base="https://raw.githubusercontent.com/josxtm/FM1-USB-MULTIBOOT-/$CANDIDATE_COMMIT/research/tdl-009-r3/"
+          for name in prepare-and-run.sh worker.py preflight.py; do
+            curl -fsSL --proto '=https' --proto-redir '=https' --max-time 30 --max-filesize 50000 "$base/$name" -o "$TDL_CANDIDATE_DIR/$name"
+          done
+          cd "$TDL_CANDIDATE_DIR"
+          cat <<'PINS' | sha256sum -c -
+          19d34f8ee2f31e4ce87b96c1d5c32a3420a071ecc9da6f2fbc428cd8cc1a83f2  prepare-and-run.sh
+          be6059551133aa4ad9aa59f47942f1189fbb6c945943c9e3026a0edeee0c38ce  worker.py
+          0af1855f73b26edd3197f23a54f648ac35c7ac7c0d72a20000bf480d0be7a4a6  preflight.py
+          PINS
+          bash prepare-and-run.sh
